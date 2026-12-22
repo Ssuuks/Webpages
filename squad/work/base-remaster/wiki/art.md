@@ -136,3 +136,7 @@
 | `bspecial:rocket` | [정면](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/rocket/front-neutral.png) | [8프레임](../../../assets/pix/native-actors/soldier-rocket-8x1.png) | [80,0](../../../assets/battle-art/env/bg3-captive-specials.png) | [80,0](../../../assets/battle-art/env/bg3-cage-heads.png) |
 | `bspecial:flame` | [정면](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/flame/front-neutral.png) | [8프레임](../../../assets/pix/native-actors/soldier-flame-8x1.png) | [120,0](../../../assets/battle-art/env/bg3-captive-specials.png) | [120,0](../../../assets/battle-art/env/bg3-cage-heads.png) |
 <!-- special-art:end -->
+
+## 현재 제품 상태
+
+과거 SSD7 시안 비교는 후보 제작 당시 기록이다. 제품 통합은 [#625](https://github.com/Ssuuks/Webpages/pull/625) 이후 기준 main의 코드·바인딩에서 확인한다. [마을 단계](objects-index.md) · [HD3 표시 시스템](objects/systems/battle-presentation.md) · [제품 상태 대조](release-audit.md).

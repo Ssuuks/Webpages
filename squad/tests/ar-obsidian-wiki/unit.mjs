@@ -187,3 +187,85 @@ test('continuity timeline has unique event keys and cites published product scen
     for(const id of scenes)assert.ok(actual.has(id),id+' is not a published scene');
   }
 });
+
+test('Object projections remain exact and new IDs are unique, reachable and linked', () => {
+  const out=execFileSync(process.execPath,['tools/build-obsidian-objects.mjs','--check'],{cwd:squad,encoding:'utf8'});
+  assert.match(out,/CHECKED: \d+ object pages across \d+ groups, unique IDs/);
+  const dir=fileURLToPath(root), visit=p=>readdirSync(p,{withFileTypes:true}).flatMap(x=>x.isDirectory()?visit(resolve(p,x.name)):[resolve(p,x.name)]);
+  const all=visit(dir).filter(p=>p.endsWith('.md'));
+  const found=new Map();
+  for(const p of all){
+    const m=readFileSync(p,'utf8').match(/^object_id: "([^"]+)"$/m);
+    if(!m)continue;
+    assert.ok(!found.has(m[1]),'duplicate '+m[1]); found.set(m[1],p);
+    assert.match(readFileSync(p,'utf8'),/^aliases: \[.+\]$/m);
+  }
+  assert.ok(found.size>=46,'object pages missing');
+  const seen=new Set(), queue=[resolve(dir,'index.md')];
+  while(queue.length){
+    const p=queue.shift();if(seen.has(p)||!all.includes(p))continue;seen.add(p);
+    for(const [,href] of readFileSync(p,'utf8').matchAll(/\]\(([^()\s]+)\)/g)){
+      if(/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href))continue;
+      queue.push(resolve(dirname(p),decodeURIComponent(href.split('#')[0])));
+    }
+  }
+  for(const [id,p] of found)assert.ok(seen.has(p),'orphan object '+id);
+});
+test('C02 phase projection maps product scene and boss IDs, with all 90 levels covered',async()=>{
+  const {C02_REGIONS,C02_LEVELS}=await import('../../assets/c02.js');
+  const {C02_PREVIEW_REGIONS}=await import('../../assets/catalog/c02-vn.generated.js');
+  const {c02NarrativeDefinitions}=await import('../../assets/c02-scenes.js');
+  const {C02_STAGES}=await import('../../assets/mode/c02-campaign.js');
+  const sceneIds=[];
+  for(const r of C02_REGIONS){
+    const p=readFileSync(new URL('objects/phases/'+r.id.toLowerCase()+'.md',root),'utf8');
+    assert.ok(p.includes('L'+r.start+'–'+r.end));
+    assert.ok(p.includes('regions/'+r.mapId+'.md'));
+    for(const s of C02_PREVIEW_REGIONS.find(x=>x.id===r.id).scenes){
+      assert.ok(p.includes(String.fromCharCode(96)+s.id+String.fromCharCode(96)),s.id);sceneIds.push('narrative-scene:'+s.id);
+    }
+    const stages=C02_STAGES.filter(x=>x.id.startsWith(r.id+':'));assert.equal(stages.length,r.end-r.start+1);
+    for(const boss of new Set(stages.map(s=>s.bossId)))assert.ok(p.includes(boss.replace(':','-')+'.md'),boss);
+  }
+  assert.equal(C02_STAGES.length,C02_LEVELS);
+  assert.deepEqual(sceneIds.sort(),c02NarrativeDefinitions().map(s=>s.id).sort());
+});
+test('Hero wiki shows actual roster progression and C02 registered appearance metadata',async()=>{
+  const {MATES_DATA}=await import('../../assets/catalog/roster-legacy-data.js');
+  const {c02NarrativeDefinitions}=await import('../../assets/c02-scenes.js');
+  const scenes=c02NarrativeDefinitions();
+  for(const r of MATES_DATA){
+    const p=note(r.key), count=scenes.filter(s=>s.data.frames.some(f=>f.who===r.key||(f.visual?.actors??[]).some(a=>a.who===r.key))).length;
+    assert.ok(p.includes('join_kind: '+JSON.stringify(r.joinKind)),r.key);
+    assert.ok(p.includes('join_at: '+r.joinAt),r.key);
+    assert.ok(p.includes('support_eligible: '+r.support),r.key);
+    assert.ok(p.includes('c02_scene_count: '+count),r.key);
+  }
+});
+
+test('Narrative link table count, source lines, condition and rendered-frame keys stay current',()=>{
+ const result=execFileSync(process.execPath,['tools/build-obsidian-narrative-links.mjs','--check'],{cwd:squad,encoding:'utf8'});
+ assert.match(result,/CHECKED: \d+ C01 scene rows, \d+ separate C02 scene definitions/);
+});
+
+test('All 205 new story sorties and the five shipped map types are represented by their canonical owners',async()=>{
+  const {growthV3Stage}=await import('../../assets/c1.js');
+  const {C02_LEVELS}=await import('../../assets/c02.js');
+  const {MAP_TYPES}=await import('../../assets/mode/map-types.js');
+  const {C02_MAP_TYPES}=await import('../../assets/mode/c02-balance.js');
+  let covered=0;
+  for(const [cycle,count,prefix] of [[1,C1_LEVELS,'c01'],[2,C02_LEVELS,'c02']]){
+    for(let L=1;L<=count;L++){assert.equal(growthV3Stage(L,cycle),true);covered++;}
+    assert.equal(growthV3Stage(count+1,cycle),false);
+    const chapter=readFileSync(new URL('objects/chapters/'+prefix+'.md',root),'utf8');
+    assert.ok(chapter.includes('V3 적용: 본편 새 출격 '+count+'판 전체'));
+  }
+  assert.equal(covered,205);
+  assert.deepEqual(new Set(Object.values(C02_MAP_TYPES).map(x=>x.type)),new Set(Object.keys(MAP_TYPES)));
+  const phase=readFileSync(new URL('objects/phases/c02-p01.md',root),'utf8');
+  for(const [id,conf] of Object.entries(C02_MAP_TYPES)){
+    const doc=readFileSync(new URL('objects/map-types/'+conf.type+'.md',root),'utf8');
+    assert.ok(doc.includes('object_id: "map-type:'+conf.type+'"')&&doc.includes(id));
+    assert.ok(phase.includes(id+' '+MAP_TYPES[conf.type].name));
+  }
+});

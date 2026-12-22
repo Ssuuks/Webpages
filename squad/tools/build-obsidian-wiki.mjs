@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { battle } from '../assets/catalog/battle-allies.js';
 import { heroGrowthOf, trainingCombatNotes } from '../assets/training-guide.js';
 import { MATE_IDS, MATES, starPetLv } from '../assets/roster.js';
+import { C02_PREVIEW_REGIONS } from '../assets/catalog/c02-vn.generated.js';
+import { c02NarrativeDefinitions } from '../assets/c02-scenes.js';
+import { MATES_DATA } from '../assets/catalog/roster-legacy-data.js';
 import { productNarrativeDefinitions } from '../assets/catalog/narrative-product.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -92,6 +95,19 @@ for (const def of productNarrativeDefinitions()) {
   }
 }
 
+// The same C02 definitions that are registered in product. Region lookup is from
+// the common authored frame manifest, not inferred from IDs or old draft filenames.
+const appearances2 = new Map([...heroes.keys()].map(k => [k, []]));
+const c02Defs = indexUnique(c02NarrativeDefinitions(), x => x.id, 'C02 product scenes');
+for (const region of C02_PREVIEW_REGIONS) for (const scene of region.scenes) {
+  const def = c02Defs.get('narrative-scene:' + scene.id);
+  assert(def, 'Unregistered C02 scene: ' + scene.id);
+  const cast = new Set(def.data.frames.flatMap(f => [f.who, ...(f.visual?.actors ?? []).map(a => a.who)]));
+  for (const hero of cast) if (appearances2.has(hero))
+    appearances2.get(hero).push({id: scene.id, region: region.id, source: 'squad/' + scene.source.path + '#L' + scene.source.lines[0]});
+}
+const joins = indexUnique(MATES_DATA, x => x.key, 'Roster progression');
+const joinLabel = j => ({clear:'C01 L'+j.joinAt+' 승리',stars:'누적 ★'+j.joinAt,'c02-clear':'C02 L'+j.joinAt+' 승리','c02-ending':'C02 L'+j.joinAt+' 승리 후 엔딩 확인','c01-c02-perfect':'C01 115판·C02 90판 모두 ★3'}[j.joinKind] ?? j.joinKind);
 // 실제 저장과 분리된 예시. 지원 1성은 전투 카탈로그의 레벨 1과 다르다.
 const training = new Map();
 for (const id of MATE_IDS) {
@@ -132,6 +148,10 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
   });
   const sceneRows = appearances.get(id).sort((a, b) => a.region.localeCompare(b.region) || a.id.localeCompare(b.id));
   const regions = [...new Set(sceneRows.map(x => x.region))];
+  const scenes2 = appearances2.get(id);
+  const regions2 = [...new Set(scenes2.map(x=>x.region))];
+  const join = joins.get(id);
+  assert(join, "Missing roster join: "+id);
   const growth = heroGrowthOf(id);
   assert(!training.has(id) || growth || ['eutteum','click'].includes(id), 'Missing training growth role: ' + id);
   const row = {
@@ -140,6 +160,8 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
     v3_growth_role: growth?.[0] ?? '미분류',
     c01_appearance: regions.length ? '제품 서사 근거 있음' : '이 색인에서 근거 없음',
     c01_regions: regions, c01_scene_count: sceneRows.length,
+    c02_regions: regions2, c02_scene_count: scenes2.length,
+    join_kind: join.joinKind, join_at: join.joinAt, support_eligible: join.support,
     exclusive_gear_reference: gear.has(id),
     sd_status: sdApproved ? '도트화 입력 승인' : '승인 입력 미확인',
     hd3_status: hd3.has(id) ? '제품 HD3 등록' : '제품 HD3 미등록',
@@ -155,6 +177,7 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
     '- ' + link(out, SD, 'SD 승인 입력 manifest') + ': ' + row.sd_status,
     '- ' + (gear.has(id) ? link(out, gear.get(id).image, '개별 전용 무기·공구 외형') : '개별 무기·공구 원화 등록 없음') + ' (' + link(out, GEAR, '외형 참조 목록') + ')',
     '- ' + link(out, HD3, 'HD3 제품 등록') + ': ' + row.hd3_status + (hd3.has(id) ? ' · ' + link(out, hd3.get(id).file, '등록 모듈') : ''),
+    '- 전투 합류: **' + joinLabel(join) + '** · 지원 가능: ' + (join.support ? '예' : '아니오') + '. NPC 등장·소유·출격은 별도 조건. ' + link(out,'squad/assets/catalog/roster-legacy-data.js','합류 정의') + ' · ' + link(out,'squad/assets/domain/roster.js','진도 가드'),
     '', '## 훈련소와 출격 정비', '', ...trainingSection(out, id, growth ?? ['미분류', 'V3 전용 성장 유형은 아직 지정하지 않았다.']),
     '', '## C01 제품 서사 근거', '',
     link(out, INTAKE, '연결 대장') + '의 C1 지역과 ' + link(out, CATALOG, '제품 장면') + '의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.',
@@ -164,6 +187,14 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
       return '- ' + region + ' (' + matching.length + '장면) · ' + x.id + ' · ' + link(out, x.source, '원고');
     }),
     ...(sceneRows.length ? [] : ['일치 자료 없음. 캐릭터가 없다는 판정은 아니다.']), '',
+    '## C02 제품 서사 근거', '',
+    '실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.',
+    ...regions2.map(region => {
+      const matching=scenes2.filter(x=>x.region===region), x=matching[0];
+      return '- ' + link(out,WIKI+'/objects/phases/'+region.toLowerCase()+'.md',region) + ' ('+matching.length+'장면) · '+x.id+' · '+link(out,x.source,'원고');
+    }),
+    ...(regions2.length ? [] : ['일치 자료 없음. 출연하지 않는다는 확정은 아니다.']),
+    '', link(out,WIKI+'/objects/systems/formation-roster.md','동료·편성·지원') + ' · ' + link(out,WIKI+'/objects/systems/hero-automation.md','자동 발동'), '',
     link(out, WIKI + '/index.md', '조회 시작점'), ''];
   outputs.set(out, lines.join('\n'));
 }
@@ -171,10 +202,10 @@ const index = WIKI + '/heroes-index.md';
 outputs.set(index, [
   '# 영웅 조회 · GitHub용', '', notice, '',
   '[V3 영웅의 정의와 역할](engine.md#v3-영웅의-정의와-역할) · [Obsidian Bases](heroes.base) · [조회 설명](index.md)', '',
-  '| 영웅 | C01 장면 근거 지역 | 전투 배치 | V3 대장 성장 유형 | 개별 장비 원화 | SD 입력 | HD3 제품 등록 |',
-  '|---|---|---|---|---|---|---|',
+  '| 영웅 | C01 장면 근거 지역 | C02 장면 근거 지역 | 전투 합류 | 전투 배치 | V3 대장 성장 유형 | 개별 장비 원화 | SD 입력 | HD3 제품 등록 |',
+  '|---|---|---|---|---|---|---|---|---|',
   ...rows.map(x => '| ' + [link(index, GENERATED + '/hero-' + x.hero_id + '.md', x.hero_name),
-    x.c01_regions.join(', ') || '근거 없음', x.battle_row, x.v3_growth_role, x.exclusive_gear_reference ? '등록' : '미등록',
+    x.c01_regions.join(', ') || '근거 없음', x.c02_regions.join(', ') || '근거 없음', joinLabel(joins.get(x.hero_id)), x.battle_row, x.v3_growth_role, x.exclusive_gear_reference ? '등록' : '미등록',
     x.sd_status, x.hd3_status].join(' | ') + ' |'), '',
   '## 훈련소 편성', '',
   '대장 Lv.1 · 지원 ★1 기준. 영웅 이름을 누르면 상세 수치와 성장 조건을 볼 수 있다.', '',

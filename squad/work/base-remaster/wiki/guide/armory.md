@@ -6,7 +6,7 @@
 
 ## 무기
 
-- **본대가 무한 출격 전에 고르는 총:** [총기 해금과 선택 원본](../engine.md#본대-총기와-특수병-출현) · [승인 무기 계약](../../../combat-design/CD-BODY-WEAPON-RESTORE.md). 기관단총 기본, 산탄총 누적 ★50, 소총 누적 ★90. 캠페인 병과 출현과 무관하다.
+- **본대가 캠페인·무한 출격 전에 고르는 총:** [총기 해금과 선택 원본](../engine.md#본대-총기와-특수병-출현) · [승인 무기 계약](../../../combat-design/CD-BODY-WEAPON-RESTORE.md). 기관단총 기본, 산탄총 누적 ★50, 소총 누적 ★90. 캠페인 병과 출현과 무관하다.
 - **영웅·특수병 전용 무장:** 나비와 저격수의 저격총처럼 개별 능력에 묶인다. [개별 영웅 노트](../heroes-index.md), [전투 능력 카탈로그](../../../../assets/catalog/battle-allies.js), [무기·공구 원화](../../../../art-concepts/bg3-sd-roster-v2/weapons/README.md)에서 해당 객체만 읽는다. 디자인 원화는 전투 적용 여부의 증거가 아니다.
 
 ## 탄종
@@ -31,3 +31,7 @@
 
 - [전투 중 성장 V3](../engine.md#v3-핵심-변경): 본대 병력, 특수병 구간 최고 병력과 레벨, 대장 성장 축. [유형별 영웅](../engine.md#v3-영웅의-정의와-역할).
 - [영구 강화·보상·해금](../../BR4-CONTENT-PROGRESSION.md): 장과 월드 사이의 진행 정책. 현재 실제 적용은 [제품 규칙](../../../../RULES.md)과 해당 코드에서 별도로 확인한다.
+
+## 개별 객체
+
+[본대 무기·탄종·특수병 객체](../objects-index.md) · [병력 등장·강화](../objects/systems/troop-promotion.md) · [무한 모드](../objects/systems/endless.md). [#647](https://github.com/Ssuuks/Webpages/pull/647) 이후 본대 총기 선택은 캠페인·무한에 공통 적용된다. 총기별 탄종 설명은 장착 총의 실제 수치로 투영한다. [맵 유형 객체](../objects-index.md#맵-유형)에서 유리한 조합의 근거를 확인한다.

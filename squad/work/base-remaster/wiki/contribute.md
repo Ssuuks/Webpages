@@ -20,9 +20,9 @@
 
 ## 갱신 규칙
 
-1. GitHub PR에서 변경 권한이 있는 소유 원본을 먼저 고친다. 후보·미확정은 승인물과 별개로 기록한다. 특히 [시나리오](../../../lore/SCENARIO.md)의 C02 R05는 집필 초안이며 제품 장면 소스가 아니다.
+1. GitHub PR에서 변경 권한이 있는 소유 원본을 먼저 고친다. 후보·미확정은 승인물과 별개로 기록한다. C02의 승인 원고는 제품/검수 공용 빌드의 입력이다. [C02 생성·실행](objects/systems/vn-engine.md)에서 원고·생성 데이터·발동 조건을 구분한다.
 2. 영웅 속성·ID 또는 C01 서사 장면·화자·배우가 달라지면([공개 연결 대장](../narrative-intake.json)과 [제품 카탈로그](../../../assets/catalog/narrative-product.js) 포함) 같은 PR에서 저장소 루트 기준 <code>node squad/tools/build-obsidian-wiki.mjs</code>로 영웅 노트와 GitHub 표를 재생성한다. YAML 값과 결과 표를 직접 수정하거나 다른 원본을 만들지 않는다.
-3. <code>node squad/tools/build-obsidian-wiki.mjs --check</code>와 <code>node squad/tools/build-obsidian-combat-wiki.mjs --check</code>로 조회 자료를 검증한다. 적·보스 원본 변경 시 두 번째 명령의 --check를 빼고 재생성한다. 새 항목은 고유 ID, 원본 경로, 상태 근거를 명시한다. 해석이 다르면 둘을 합치지 말고 각 원본과 증거를 연결한다. C02 초안 및 인간형 공개 제한은 유지한다.
+3. <code>node squad/tools/build-obsidian-wiki.mjs --check</code>와 <code>node squad/tools/build-obsidian-combat-wiki.mjs --check</code>로 조회 자료를 검증한다. 적·보스 원본 변경 시 두 번째 명령의 --check를 빼고 재생성한다. 새 항목은 고유 ID, 원본 경로, 상태 근거를 명시한다. 해석이 다르면 둘을 합치지 말고 각 원본과 증거를 연결한다. 공개 제한은 유지한다. C02 현재 제품 장면/별도 후보를 구분한다.
 
 새 문서를 추가하거나 이름을 바꿀 땐 문서 경로를 Git에 먼저 스테이징한 뒤 <code>node squad/tools/build-obsidian-directory.mjs</code>로 전체 분류를 갱신한다. 같은 명령에 --check를 붙여 트리 누락·중복을 검사한다. 분류 기준이 애매해도 원본을 옮기거나 상태를 정하지 않는다.
 
@@ -57,3 +57,12 @@
 | 전투 데이터와 육성·해금 | [전투 카탈로그](../../../assets/catalog/), [성장·해금 정책](../BR4-CONTENT-PROGRESSION.md) | 스킬·상태·장비·수치·해금 원본으로 이동. 설계 후보와 실행 데이터 구분. |
 
 범용 관계는 ‘등장 장면’, ‘아트 참조’, ‘전투 정의’, ‘해금 조건’, ‘판단 근거’를 기본으로 한다. 링크가 닿지 않는 ID, 잘못된 분류·승인 승격, 재생성 불일치는 검수 실패로 취급한다. 전역 그래프보다 항목 주변 링크와 조회표를 먼저 쓴다.
+
+## 제품 객체 갱신
+
+- `node squad/tools/build-obsidian-objects.mjs`는 실제 카탈로그에서 무기·탄종·특수병·챕터·P·지역·시설·마을 객체를 다시 만든다. `--check`는 원본과 바이트 비교한다.
+- [시스템 객체](objects/systems/index.md)는 소유 코드와 실제 구현 상태를 연결한다. 범위를 바꾸면 해당 시스템 페이지와 관련 객체의 링크를 함께 확인한다.
+- 신규 객체는 안정 ID, 별칭, 원본 경로, 관련 객체 및 인덱스 링크를 둔다. 서사 원고/실제 수치는 소유 파일 하나만 변경한다. 후보 PR은 제품 확정 용어로 적지 않는다.
+- `node --test squad/tests/ar-obsidian-wiki/unit.mjs`로 생성 드리프트, UID 중복, 링크, 기존 이미지·문서 인덱스를 검사한다.
+
+- `node squad/tools/build-obsidian-narrative-links.mjs`는 기존 본편/인연/일상 조회표의 카탈로그 줄, 원고 줄, 조건, 프레임·표시 키·집계를 갱신한다. 기존 장면 행을 보존하며 새 장면의 연결 행이 빠지면 실패한다. `--check`로 재생성 필요 여부를 확인한다.

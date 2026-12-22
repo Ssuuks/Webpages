@@ -1,0 +1,27 @@
+---
+wiki_kind: "squad-object"
+object_id: "system:vn-engine"
+object_kind: "systems"
+aliases: ["대사", "장면", "N01"]
+---
+
+# VN 서사 실행
+
+제품 조회 — 실제 구현의 소유권은 아래 파일에 있다.
+
+C01 공개 장면과 C02 39개 실제 정의를 별개 소스에서 조회. 메니페스트에서 카탈로그·장면 큐·화자/배우·가드와 저장을 함께 확인. 테스트 프리뷰는 실제 보상이나 플레이의 그대로 재현이 아니다. 사용자 입력은 화면 탭/마우스 표준, LOG/AUTO/SKIP은 별도 제어.
+
+## 원본
+
+- [assets/c02-scenes.js](../../../../../assets/c02-scenes.js)
+- [assets/catalog/c02-vn.generated.js](../../../../../assets/catalog/c02-vn.generated.js)
+- [assets/catalog/narrative-product.js](../../../../../assets/catalog/narrative-product.js)
+- [assets/domain/narrative-condition.js](../../../../../assets/domain/narrative-condition.js)
+- [assets/domain/scene.js](../../../../../assets/domain/scene.js)
+- [assets/vn-player.js](../../../../../assets/vn-player.js)
+
+## 관련 객체
+
+[출격 해금·전투 정산](progress-settlement.md) · [음악·효과음](audio.md) · [chapters/c01](../chapters/c01.md) · [chapters/c02](../chapters/c02.md) · [guide/story.md](../../guide/story.md) · [narrative-continuity.md](../../narrative-continuity.md)
+
+[시스템 조회](index.md) · [객체 조회](../../objects-index.md)

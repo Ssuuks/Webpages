@@ -19,3 +19,9 @@
 
 - [지휘관](../../key-characters/commander.md) · [촌장](../../key-characters/chief.md) · [하루](../../key-characters/haru.md): 이력·관계·공개 금기. 특정 인물 원고부터 연다.
 - 언제 처음 알게 되는지는 [서사와 집필 → 공개 순서와 제품 연결](story.md#공개-순서와-제품-연결). 작품의 세계 법칙은 [공통 정본](../../CANON.md).
+
+## 작품 인물과 구현 객체
+
+[영웅별 현재 합류·스킬·C01/C02 장면](../heroes-index.md) · [적·보스 정의](../combat-index.md) · [동료·편성·지원](../objects/systems/formation-roster.md) · [C01/C02 장·P별 데이터](../objects-index.md). 캐릭터의 NPC 등장과 전투 합류는 별도 조건이다.
+
+[주요 인물 객체](../objects/narrative-index.md): 지휘관·촌장·하루. 전투 카탈로그 ID의 네임드·진보스와 실제 인물은 동일 관계로 읽되, 중간보스는 이름이 비슷해도 별개다.
