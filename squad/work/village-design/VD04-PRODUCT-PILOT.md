@@ -1,5 +1,7 @@
 # VD04 제품 지도 첫 적용 (2026-12-15)
 
+> **보관 (2026-12-22):** 지도 이동·줌은 2026-12-21 마을 범위 결정으로 제품 범위 밖이다. 아래 `assets/vd04map.js`·`assets/vd04/`·`vd04-preview.html`·`tests/ar-vd04/`는 [squad/archive/](../../archive/README.md)의 같은 경로에 있다.
+
 사용자 #405 VD04 지도 기준 착수 결정. 출처 exact PR head `bbef87718606259b2260c44cadc300e0a145eae9`, merge `b9eea09e3f9c1c42ab0a310902e0d619501a6403`, Drive 원본 VD04-VD04.zip `1uPPzUdCmMHOXeA_UQsi6aDNICBMePh2k`, SHA-256 `73e196637465207d14e54b9184407e1450e79ba4d875740f774fe35de2a0be94`.
 
 - 2765×2843 공통 좌표와 stage1~4 배열의 순서/좌표 유지. V1 고정(640,1060), V2 세로 이동, V3/4 자유 이동 및 확대. V4 추가 건축 없음. 원본 NPC와 바로 앞 그림자는 검토용 임시 표현이므로 제외. 실제 동료는 다음 단계에 연결한다.

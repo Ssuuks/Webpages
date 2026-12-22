@@ -4,9 +4,8 @@ import {JOIN_ART, JOIN_SCENE_MOTION, joinCrop} from './join-art.js';
 const PORTRAIT_SLOTS = ['mungchi', 'bori', 'nabi', 'fox', 'penguin', 'cat', 'sprite', 'newt', 'puppy'];
 export const PORTRAITS_SRC = productImage('product.assets.town.portraits');
 export const TOWN_CAST = productImage('product.assets.town.town-cast');
-// Settled village home and its panels (firstcamp.css). Warmed on the title screen so the village paints at once.
-export const VILLAGE_ART = Object.freeze(['v1','vd07','camp-tabs','camp-sortie-v06','camp-panel-v06',
-  'camp-dock-frame-v06','camp-nav-icons-v06','camp-plaque-v06'].map(id => productImage('product.assets.town.' + id)));
+// First settlement plate (settlement.css --town-stage-art). Warmed on the title screen so the village paints at once.
+export const VILLAGE_ART = Object.freeze([productImage('product.assets.town.v1')]);
 export function townCastTile(id) {
   const slot = PORTRAIT_SLOTS.indexOf(id);
   return slot < 0 ? null : [(slot % 3) * 72, Math.floor(slot / 3) * 96, 72, 96];

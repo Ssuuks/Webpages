@@ -37,9 +37,9 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/src/contracts/catalog.ts",
-        "squad-next/src/contracts/condition.ts",
-        "squad-next/tests/catalog.test.mjs"
+        "squad/archive/squad-next/src/contracts/catalog.ts",
+        "squad/archive/squad-next/src/contracts/condition.ts",
+        "squad/archive/squad-next/tests/catalog.test.mjs"
       ],
       "facts": [
         "현재 색인기는 cast의 sceneID/placement/owner/metadata/sourceBlob/sourceLine을 추출하며 이전 행 누락을 막는다. 실행 카탈로그가 아니다. 신규 제품은 이 추적 가치는 살리되 구 런타임 ID 마이그레이션을 강제하지 않는다.",
@@ -187,10 +187,10 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/src/contracts/save.ts",
-        "squad-next/src/contracts/battle.ts",
-        "squad-next/tests/save-contract.suite.mjs",
-        "squad-next/tests/v0-acceptance.test.mjs"
+        "squad/archive/squad-next/src/contracts/save.ts",
+        "squad/archive/squad-next/src/contracts/battle.ts",
+        "squad/archive/squad-next/tests/save-contract.suite.mjs",
+        "squad/archive/squad-next/tests/v0-acceptance.test.mjs"
       ],
       "facts": [
         "기존 save.js는 run snapshot과 backup, main.js는 run 생성·저장·재개·정산을 연결한다. main의 lastRunId 및 구 normalize는 신규 멱등 계약으로 옮기지 않는다.",
@@ -388,10 +388,10 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/src/contracts/condition.ts",
-        "squad-next/src/contracts/catalog.ts",
-        "squad-next/src/contracts/save.ts",
-        "squad-next/tests/catalog.test.mjs"
+        "squad/archive/squad-next/src/contracts/condition.ts",
+        "squad/archive/squad-next/src/contracts/catalog.ts",
+        "squad/archive/squad-next/src/contracts/save.ts",
+        "squad/archive/squad-next/tests/catalog.test.mjs"
       ],
       "facts": [
         "기존 storyview.startScene은 replay가 아니면 시작 시 markSeen/save. 신규 요구는 occurrence, 실제 완주/read, skip, ack, choice와 지급을 분리.",
@@ -556,10 +556,10 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/src/contracts/battle.ts",
-        "squad-next/src/contracts/catalog.ts",
-        "squad-next/src/battle/common/math.ts",
-        "squad-next/tests/math.test.mjs"
+        "squad/archive/squad-next/src/contracts/battle.ts",
+        "squad/archive/squad-next/src/contracts/catalog.ts",
+        "squad/archive/squad-next/src/battle/common/math.ts",
+        "squad/archive/squad-next/tests/math.test.mjs"
       ],
       "facts": [
         "core.step은 전역 RCAP 설정 뒤 이동·게이트·투사체·시설·hero/특수병 등을 한 틱에 실행한다. 순서 및 충돌 의미는 보존하되 전체 step/전역을 복사하지 않는다.",
@@ -843,8 +843,8 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/src/contracts/battle.ts",
-        "squad-next/src/contracts/save.ts"
+        "squad/archive/squad-next/src/contracts/battle.ts",
+        "squad/archive/squad-next/src/contracts/save.ts"
       ],
       "facts": [
         "기존 buildSegment는 현재 병력/성장/지역과 seed로 구간을 구성, RCAP/LEARN_ON 전역을 사용한다. newEndless는 단계별 카드/탄종/시너지/유물 및 legacy 해시 분기가 혼재.",
@@ -1025,8 +1025,8 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/src/contracts/battle.ts",
-        "squad-next/src/contracts/save.ts"
+        "squad/archive/squad-next/src/contracts/battle.ts",
+        "squad/archive/squad-next/src/contracts/save.ts"
       ],
       "facts": [
         "D8 고정 방어선은 stationary squad, 시간제 적 웨이브, 돌파 피해, 자연 보스 종료. core newRaid가 구 이동형과 고정형을 함께 구성하므로 고정형만 새 모드로 분리.",
@@ -1278,8 +1278,8 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/src/contracts/save.ts",
-        "squad-next/src/contracts/catalog.ts"
+        "squad/archive/squad-next/src/contracts/save.ts",
+        "squad/archive/squad-next/src/contracts/catalog.ts"
       ],
       "facts": [
         "기존 townStage는 capStage, townPop은 별/구 전역 L에서 계산된다. 외형 tier, population, 서비스 unlock, 소유/상한을 독립으로 모델링해야 한다.",
@@ -1446,9 +1446,9 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/src/contracts/save.ts",
-        "squad-next/src/contracts/catalog.ts",
-        "squad-next/src/contracts/battle.ts"
+        "squad/archive/squad-next/src/contracts/save.ts",
+        "squad/archive/squad-next/src/contracts/catalog.ts",
+        "squad/archive/squad-next/src/contracts/battle.ts"
       ],
       "facts": [
         "기존 mates는 소유/lead/support/호출/신호/공명과 HEROES/PETS 별도 표를 참조한다. 신규 11인 actor/kit 단일 모델과 별/성급/레벨 구분.",
@@ -1715,9 +1715,9 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/src/contracts/battle.ts",
-        "squad-next/src/contracts/catalog.ts",
-        "squad-next/src/contracts/save.ts"
+        "squad/archive/squad-next/src/contracts/battle.ts",
+        "squad/archive/squad-next/src/contracts/catalog.ts",
+        "squad/archive/squad-next/src/contracts/save.ts"
       ],
       "facts": [
         "render.js의 createRenderer/formationPlan/slotPos는 시각 자산과 old sim/roster에 결합. 새 immutable projection을 사용하고 렌더는 게임 RNG/상태를 변경하지 않는다.",
@@ -1966,9 +1966,9 @@
         "A21"
       ],
       "contracts": [
-        "squad-next/requirements-map.json",
-        "squad-next/tests/v0-acceptance.test.mjs",
-        "squad-next/tests/save-contract.suite.mjs"
+        "squad/archive/squad-next/requirements-map.json",
+        "squad/archive/squad-next/tests/v0-acceptance.test.mjs",
+        "squad/archive/squad-next/tests/save-contract.suite.mjs"
       ],
       "facts": [
         "V0 D06은 L1 실제 승리·뭉치 지급·L2 스킬 실제 효과까지. 프롤로그나 모의 결과만으로 통과 아님. V1 P01 15판·정착/의료, V2 P02 첫 방어/P03 자동, V3 본편 전체. 각 슬라이스 승인 후 실제 연결.",

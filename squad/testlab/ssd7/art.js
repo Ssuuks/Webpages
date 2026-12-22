@@ -9,7 +9,7 @@ const product = (path) => '../../' + path
 export const asset = (id) => product(productImage('product.' + id))
 export const town = (name) => asset('assets.town.' + name)
 export const art = {
-  village: town('vd07'),
+  village: '../../archive/assets/town/vd07.webp',
   camp: town('story-town-campfire'),
   emblem: asset('art-concepts.common-emblem.squad-emblem-formal-v01'),
   title: asset('assets.ux-r-art.ux-r-title-mungchi-v01'),

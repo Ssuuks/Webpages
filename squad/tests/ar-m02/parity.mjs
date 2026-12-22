@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRoster, reduceRoster, prepareSummon, growthLimit, upgradePrice, finalPrice,
   leaderPrice, pityLimit, packLeft, supportSlotCount } from '../../assets/domain/roster.js';
-import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../assets/domain/loadout.js';
+import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../archive/assets/domain/loadout.js';
 import { catalog, facts, late, wallet, port } from './fixtures.mjs';
 
 const ORACLE='c8e037a9b3da520f09ee154a573154ffab7cd5df';

@@ -10,8 +10,8 @@ const manifest=JSON.parse(readFileSync(resolve(here,"BR-C-DESIGN-INPUTS.json"),"
 const pin=manifest.legacyPin,args=process.argv.slice(2);
 const git=(...a)=>execFileSync("git",a,{cwd:root,encoding:"utf8",maxBuffer:32*1024*1024});
 let ts;
-try{ts=createRequire(resolve(root,"squad-next/package.json"))("typescript");}
-catch{console.error("Install existing dev dependency: npm --prefix squad-next install --ignore-scripts");process.exit(1);}
+try{ts=createRequire(resolve(root,"squad/archive/squad-next/package.json"))("typescript");}
+catch{console.error("Install existing dev dependency: npm --prefix squad/archive/squad-next install --ignore-scripts");process.exit(1);}
 const paths=new Set(git("ls-tree","-r","--name-only",pin,"squad/assets","squad/tests","squad/tools").split("\n").filter(x=>/\.(js|mjs)$/.test(x)));
 const cache=new Map(),norm=p=>relative(root,p).split(sep).join("/");
 function allowed(p){return paths.has(p)&&/^squad\/(?:assets|tests|tools)\/[A-Za-z0-9_./-]+$/.test(p)&&!p.split("/").includes("..");}
