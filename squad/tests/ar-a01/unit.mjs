@@ -246,6 +246,12 @@ test('P01 Moru: L5 card discovery is skippable; L5 victory alone recruits once',
   assert.equal(win.events.filter(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id).length,1);
   assert.ok(app.game().roster.members[id]);
   assert.equal(sceneNow(app.catalog,app.game()).nextId,null);
+  assert.equal(sceneUpcoming(app.catalog,app.game(),card),false,'first discovery cannot replay after victory');
+  ok(await app.dispatch({type:'scene.enqueue',where:after}));
+  assert.equal(await skipScenesUntil(app,'narrative-scene:boss_p01_l05','moru-after'),'narrative-scene:boss_p01_l05');
+  await finishScene(app,'narrative-scene:boss_p01_l05','moru-aftermath',false);
+  assert.match(productFrames('boss_p01_l05')[0].text,/밀려났다/);
+  assert.notEqual(sceneNow(app.catalog,app.game()).nextId,discover);
   const join={kind:'event',event:'join:fox'};
   assert.equal(sceneUpcoming(app.catalog,app.game(),join),true);
   ok(await app.dispatch({type:'scene.enqueue',where:join}));
@@ -272,7 +278,11 @@ test('P01 Bori: infirmary discovery is independent of battle ownership; owner aw
   ok(await earn(app,'bori-infirmary',{L:10}));
   assert.ok(sceneUpcoming(app.catalog,app.game(),after));
   ok(await app.dispatch({type:'scene.enqueue',where:after}));
-  assert.equal(await skipScenesUntil(app,discover,'bori-after'),discover);
+  assert.equal(await skipScenesUntil(app,'narrative-scene:boss_p01_l10','bori-after'),'narrative-scene:boss_p01_l10');
+  await finishScene(app,'narrative-scene:boss_p01_l10','bori-boss-skip',false);
+  // SKIP closes the boss aftermath occurrence, then the separate Bori scene is due.
+  assert.equal(app.game().scene.history['narrative-scene:boss_p01_l10'].skipped,true);
+  assert.equal(await skipScenesUntil(app,discover,'bori-after-next'),discover);
   await finishScene(app,discover,'bori-discovery',false);
   assert.equal(sceneUpcoming(app.catalog,app.game(),join),false);
   assert.equal(app.game().roster.members[id],undefined);

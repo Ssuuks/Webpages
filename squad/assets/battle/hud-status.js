@@ -3,6 +3,7 @@ import {BOSS_PAT,HEROES,UNITS,PETS} from '../roster.js';
 import {patName} from '../chronicle.js';
 import {ICONS} from '../pix/art.js';
 import {bossPatternStates} from './campaign-view.js';
+import {heroBasicStats,statFormat} from '../training-guide.js';
 
 const EFFECTS={
   'attack.mul':['화력 강화','gun'],'attack.speed':['공격속도 강화','fx_rapid'],
@@ -52,6 +53,15 @@ export function leaderStatusModel(s){
     distance:`거리 ${value(g?g.distanceMm/1000:s.squad?.z)}m`};
 }
 
+// Only the permanent level's base-attack increase: no in-run growth or temporary modifiers.
+export function leaderLevelEffect(hero){
+  if(!Number.isInteger(hero?.lv)||hero.lv<2)return '';
+  const base=heroBasicStats(hero.id,1),current=heroBasicStats(hero.id,hero.lv);
+  if(!(base?.power>0)||!Number.isFinite(current?.power))return '';
+  const pct=(current.power/base.power-1)*100;
+  return pct>0.005?`기본 공격 +${statFormat.format(pct)}%`:'';
+}
+
 export function hudStatusModel(s){
   const active=live(s),pool=active&&Number.isFinite(s.squad?.pool)?s.squad.pool:0;
   const rate=pool>0&&Number.isFinite(s.squad.recoveryRate)?Math.max(0,s.squad.recoveryRate):0;
@@ -78,14 +88,15 @@ export function mountLiveStatus(root,icon,portrait){
   const effects=document.createElement('div');effects.className='live-hud-effects';effects.dataset.liveHud='effects';
   const growth=document.createElement('div');growth.className='live-hud-growth';growth.hidden=true;
   const level=portrait?.id==='skillFace' ? document.createElement('span') : null;
-  if(level){level.className='live-hud-leader-lv';level.hidden=true;portrait.after(level);}
+  const levelEffect=level?document.createElement('span'):null;
+  if(level){level.className='live-hud-leader-lv';level.hidden=true;portrait.after(level);levelEffect.className='live-hud-level-effect';levelEffect.hidden=true;portrait.after(levelEffect);}
   const bonus=document.createElement('span'),peak=document.createElement('span');
   const chips=['operations','attack','defense'].map(role=>{
     const el=document.createElement('span');el.dataset.growthRole=role;return el;
   });
   growth.append(...chips,peak,bonus);
   root.replaceChildren(recovery,effects,growth);
-  let key='';
+  let key='',levelKey='';
   return (s,skillIntro=false)=>{
     const v=hudStatusModel(s);root.hidden=!v.active;
     // Hide only this row while the renderer actually displays a skill cut-in.
@@ -95,7 +106,15 @@ export function mountLiveStatus(root,icon,portrait){
     const g=growthStatusModel(s);
     const leader=leaderStatusModel(s);
     growth.hidden=!leader;
-    if(level){level.hidden=!leader?.level;if(leader?.level)setText(level,leader.level);}
+    if(level){
+      level.hidden=!leader?.level;if(leader?.level)setText(level,leader.level);
+      const nextLevel=leader?.level?`${s.hero.id}:${s.hero.lv}`:'';
+      if(nextLevel!==levelKey){
+        levelKey=nextLevel;
+        const label=nextLevel?leaderLevelEffect(s.hero):'';
+        setText(levelEffect,label);levelEffect.hidden=!label;
+      }
+    }
     const peakText=Number.isFinite(s?.growth?.segmentPeak)?g?.peak:'';
     setText(peak,peakText??'');peak.hidden=!peakText;
     const flash=Boolean(g?.flash&&!skillIntro);
@@ -168,17 +187,18 @@ export function mountBossStatus(root,icon,skillButton){
     let x=anchor.x;
     if(skillButton){
       const {innerWidth:w,innerHeight:h}=root.ownerDocument.defaultView;
-      const hidden=skillButton.hidden,sig=JSON.stringify([w,h,hidden,next]);
+      const hidden=skillButton.hidden,extra=!!skillButton.querySelector?.('.live-hud-level-effect:not([hidden])'),sig=JSON.stringify([w,h,hidden,next,extra]);
       if(sizing?.sig!==sig||!sizing.width){
         const full=w-2*HUD_EDGE;
         root.style.maxWidth=full+'px';
-        const labels=skillButton.querySelectorAll?.('#skillMode,#skillLbl')??[];
-        const left=Math.min(skillButton.offsetLeft,...Array.from(labels,e=>e.getBoundingClientRect().left));
+        const labels=skillButton.querySelectorAll?.('#skillMode,#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')??[];
+        const rects=Array.from(labels,e=>e.getBoundingClientRect());
+        const left=Math.min(skillButton.offsetLeft,...rects.map(r=>r.left));
         const right=hidden?w-HUD_EDGE:Math.max(2*HUD_EDGE,left-12);
         const half=hidden?0:skillButton.offsetHeight/2;
         const y=hidden?0:skillButton.offsetTop;
         sizing={sig,full,applied:full,width:root.offsetWidth,height:root.offsetHeight,
-          right,top:y-half-8,bottom:y+half+12,narrowWidth:null};
+          right,top:Math.min(y-half-8,...rects.map(r=>r.top-4)),bottom:Math.max(y+half+12,...rects.map(r=>r.bottom+4)),narrowWidth:null};
       }
       x=centerIn(x,sizing.width,w-HUD_EDGE);
       const avoid=!hidden && anchor.y<sizing.bottom && anchor.y+sizing.height>sizing.top &&

@@ -167,7 +167,7 @@ test('BG3-02 loose formation keeps at most three rows without scaling or unstabl
 import './hero-unit.mjs';
 
 import {createSquad,periodicHeal,periodicHealRate} from '../../assets/battle/squad.js';
-import {hudStatusModel,bossHudModel,mountLiveStatus} from '../../assets/battle/hud-status.js';
+import {hudStatusModel,bossHudModel,mountLiveStatus,leaderLevelEffect} from '../../assets/battle/hud-status.js';
 import {syncCampaignView} from '../../assets/battle/campaign-view.js';
 test('BG3 HUD periodic recovery reads the actual pipeline without spending the pool',()=>{
   const def={start:30,nMax:100},sq=createSquad(def);
@@ -249,6 +249,24 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     update({...s,squad:{pool:0,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
     assert.equal(root.children[0].children[1].textContent,'회복할 병력 없음');
     update({...s,phase:'won'});assert.equal(root.hidden,true);
+  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
+});
+
+test('leader level effect uses actual permanent catalog attack, not in-run growth',()=>{
+  assert.equal(leaderLevelEffect({id:'bori',lv:1}),'');
+  assert.equal(leaderLevelEffect({id:'bori',lv:3}),'기본 공격 +18%');
+  assert.equal(leaderLevelEffect({id:'unknown',lv:3}),'');
+  assert.equal(leaderLevelEffect({id:'fox',lv:3,growth:{bonusPct:80}}),'기본 공격 +18%');
+  const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{add(){},toggle(){}},
+    append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;},get lastElementChild(){return this.children.at(-1);}});
+  const old=globalThis.document;globalThis.document={createElement:make};
+  try{
+    const root=make(),badges=[],portrait={id:'skillFace',classList:{toggle(){}},after(el){badges.unshift(el);}};
+    const update=mountLiveStatus(root,null,portrait);
+    const s={phase:'run',squad:{n:20,pool:0},hero:{id:'bori',lv:3}};
+    update(s);assert.equal(badges[0].textContent,'기본 공격 +18%');assert.equal(badges[1].textContent,'Lv.3');
+    update({...s,hero:{id:'fox',lv:1}});assert.equal(badges[0].hidden,true);assert.equal(badges[1].textContent,'Lv.1');
+    update({...s,hero:null});assert.ok(badges.every(b=>b.hidden));
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
 

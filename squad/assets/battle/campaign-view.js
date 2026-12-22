@@ -87,7 +87,10 @@ export const hitForce=n=>Math.max(.2,Math.min(1,.2+.8*(Math.log10(Math.max(10,n)
 export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
   const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs;
-  screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;screen.cause=p.cause??'';
+  // The runtime's terminal cause is the generic 'wipe'. Keep the specific
+  // last loss/gate cue across the frozen result-animation ticks.
+  const keepLoss=oldPhase==='lost'&&p.phase==='lost'&&p.tick>=oldTick&&p.cause==='wipe'&&screen.cause&&screen.cause!=='wipe';
+  screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;if(!keepLoss)screen.cause=p.cause??'';
   if(p.growth){
     screen.growth=p.growth;
     if(!events || p.tick<oldTick) screen.growthFlashUntil=0;

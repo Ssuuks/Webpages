@@ -2,6 +2,7 @@
    main.js는 ctx로 그리기 도구(얼굴 · 소리 · 알림 · 저장)만 넘긴다 — main.js를 키우지 않는다 */
 import { MATES, MATE_IDS, HEROES, PETS, BIOMES, CAPS, STAR_MAX, STAR_TRAIT, CALL, PET_SLOTS, heroCost } from './roster.js';
 import { heroLvOf } from './store.js';
+import { c02RewardLevel } from './c02.js';
 import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, packLeft, resPct, isAway, pityOf, radioMemberIds } from './mates.js';
 import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
@@ -28,6 +29,8 @@ export function createMatesView(ctx) {
   const formationFace = (id, scale, detail=false) => ctx.formationFaceEl?.(id,scale,detail) ?? face(id,scale);
   const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : el('span', 'fallback', '?'));   // 단계 4: 아홉 모두 30×30 얼굴
   const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
+  const slotHelp=i=>i===0?'1장 엔딩을 확인하면 첫 지원 칸이 열려요.':
+    `코인 ${ko(PET_SLOTS[i])}으로 앞자리부터 열거나 2장 레벨 ${c02RewardLevel('slot'+(i+1))}을 깨면 지원 ${i+1}칸이 열려요.`;
   const done = () => { ctx.renderTitle(); };
   const mate = (id) => 'mate:' + id;
   const legacyId = (x) => (typeof x === 'string' && x.startsWith('mate:') ? x.slice(5) : x);
@@ -208,14 +211,16 @@ export function createMatesView(ctx) {
     for (let i = 0; i < PET_SLOTS.length; i++) {
       const id = available.includes(d.deck.sup[i]) ? d.deck.sup[i] : '';
       if (i < n) deck.appendChild(slot(id || '', id ? `지원 ${i + 1}` : '빈 지원 칸'));
-      else if (!ctx.petOpen()) deck.appendChild(slot('', '잠김'));
+      else if (!ctx.petOpen()) deck.appendChild(slot('', i===0?'1장 엔딩 후':'잠김', () => {
+        ctx.toast(i===0?slotHelp(i):'1장 엔딩 뒤 지원 편성이 열려요. '+slotHelp(i));
+      }));
       else if (i === n) {
         const cost = PET_SLOTS[i];
         deck.appendChild(slot('', `칸 열기 ${ko(cost)}`, () => {
           if (d.coins < cost) { ctx.sfx.deny(); ctx.toast(`코인 ${ko(cost)}이 있으면 지원 칸이 하나 더 열려요`); return; }
           send(ctx.roster, { type: 'buy-slot' }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderHouse(); });
         }));
-      } else deck.appendChild(slot('', '잠김'));
+      } else deck.appendChild(slot('', '잠김', () => ctx.toast(slotHelp(i))));
     }
     // 고른 동료
     const id = view, M = MATES[id], m = mateOf(d, id);
@@ -272,7 +277,7 @@ export function createMatesView(ctx) {
       }
       if (canSup(d, id)) {
         const inDeck = d.deck.sup.includes(id), n = slots();
-        const b = el('button', 'btn', id === d.deck.lead ? '대장으로 편성 중 · 지원 불가' : inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원 칸 잠김' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
+        const b = el('button', 'btn', id === d.deck.lead ? '대장으로 편성 중 · 지원 불가' : inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '1장 엔딩 후 지원 가능' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
         b.disabled = busy || id === d.deck.lead || (!inDeck && (isAway(d, id) || !n || d.deck.sup.length >= n));
         b.addEventListener('click', () => { send(ctx.roster, { type: 'toggle-support', id: mate(id) }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.click(); done(); renderHouse(); }); });
         act.appendChild(b);
