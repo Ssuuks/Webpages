@@ -5120,7 +5120,10 @@ export function createRenderer(cvs, opt = {}) {
         if(o.lean)p.x=Math.round(p.x+muzzleLean(o.lean,b.z+ext-o.z)*P.s);
         const rank=o.rank, x=p.x-(rank>=1||gold?1:0), y=p.y;
         if(o.shell&&vfxApi){
-          vfxApi.draw(ctx,'shell',p.x,p.y,.5,{scale:clamp(P.s/17,.55,1)*.95,seconds:time,seed:b.id});
+          const k=clamp(P.s/17,.55,1)*.95;
+          if(boost)boostShellTrail(p.x,p.y,k,boost);
+          vfxApi.draw(ctx,'shell',p.x,p.y,.5,{scale:k,seconds:time,seed:b.id});
+          if(boost)boostShellBand(p.x,p.y,k);
           bodyTracersDrawn++;continue;
         }
         { // 병종별 탄: 밝은 머리 · 몸 · 식어 가는 꼬리
@@ -5305,6 +5308,21 @@ export function createRenderer(cvs, opt = {}) {
     }
   }
   /* 병종 등장 강화 중의 탄 테두리: 1px 주황 — 빛을 더하지 않아 탄이 몰려도 한 덩어리로 뭉치지 않는다 */
+  /* 강화 중의 전차 포탄도 본대 탄과 같은 말로: 주황 테두리·금빛 꼬리(뒤) → 포탄 → 흰 머리·금빛 몸(위). k = 포탄 그림 배율 */
+  function boostShellTrail(x, y, k, look) {
+    const ga = ctx.globalAlpha, w = Math.max(2, Math.round(6 * k)), at = (v) => y + Math.round(v * k), len = Math.round(26 * k * look.len);
+    glow(x, y, 13 * k, 17 * k, look.glow, .8);
+    ctx.globalAlpha = ga * .5; ctx.fillStyle = look.rim; ctx.fillRect(x - (w >> 1), at(7), w, len);
+    ctx.globalAlpha = ga * .85; ctx.fillStyle = GOLD_BULLET; ctx.fillRect(x - 1, at(7), 2, Math.round(len * .7));
+    ctx.globalAlpha = ga; ctx.fillStyle = look.rim;
+    const s = Math.round(6 * k), n = Math.round(4 * k);
+    ctx.fillRect(x - s, at(-9), s * 2, at(8) - at(-9)); ctx.fillRect(x - n, at(-14), n * 2, at(9) - at(-14));
+  }
+  function boostShellBand(x, y, k) {
+    const w = Math.max(1, Math.round(3 * k)), at = (v) => y + Math.round(v * k);
+    ctx.fillStyle = GOLD_BULLET; ctx.fillRect(x - w, at(-7), w * 2, at(4) - at(-7));
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x - Math.max(1, w - 1), at(-10), Math.max(1, w - 1) * 2, at(-4) - at(-10));
+  }
   function boostRim(x, y, w, len, look) { ctx.fillStyle = look.rim; ctx.fillRect(x - 1, y, w + 2, len); ctx.fillRect(x, y - 1, w, len + 2); }
   /* 4단계 총알의 전기 불꽃: 몸 옆 한 칸에 1px — 박자(f60)와 총알 x로 왼쪽·오른쪽·몸 중간 높이를 바꾼다(그리기만, 맞는 자리는 그대로) */
   function spark4(hx, hy, len, w, bx) {
