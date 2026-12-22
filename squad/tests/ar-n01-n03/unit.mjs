@@ -13,6 +13,8 @@ import {compileCatalog} from '../../assets/catalog/compile.js';
 import {narrativeContracts} from '../../assets/catalog/narrative-data.js';
 import * as C from '../../assets/chronicle.js';
 import * as B from '../../assets/bond.js';
+import {newsRows} from '../../assets/br.js';
+import {newsFeed} from '../../assets/newsview.js';
 
 function context(maxL=11,day=0,ids=['mungchi','fox']){
   const progress=structuredClone(createProgress()),roster=structuredClone(createRoster()),village=structuredClone(createVillage());
@@ -135,6 +137,34 @@ test('F28-03/04: ordered bounded FIFO, exact head, read-only query and duplicate
   s=notice(s,c,{type:'ack-news',token:q.head.token,action:{kind:'confirm'}}).notice;
   assert.equal(s.news.length,15);assert.equal(notice(s,c,cmd).already,true);
   assert.equal(reduceNotice(s,c,{type:'project-events',receiptId:'bad',events:[entry('M05',{type:'VillageNotice',item:{k:'invalid'}})]}).ok,false);
+});
+
+test('N03 news list: any shown row can be read, and confirm-through leaves later news unread',()=>{
+  const c=context(1,0),add=(id,list)=>({type:'project-events',receiptId:id,events:list.map(item=>entry('M05',{type:'VillageNotice',item}))});
+  let s=notice(createNotice(),c,add('l1',[{k:'mig',n:1},{k:'joy',lv:1},{k:'mig',n:3}])).notice;
+  const tokens=()=>newsRows({town:{news:s.news,newsIds:s.newsIds,newsSerial:s.newsSerial}}).map(x=>x.token);
+  const [first,middle,last]=tokens();
+  assert.equal(noticeQuery(s,c).head.token,first);
+  s=notice(s,c,{type:'ack-news',token:middle,action:{kind:'move',opened:true,destination:'town',targetId:null}}).notice;
+  assert.deepEqual(tokens(),[first,last]);
+  assert.equal(reduceNotice(s,c,{type:'ack-news',token:middle}).ok,false);
+  s=notice(s,c,add('l2',[{k:'mig',n:4}])).notice;
+  s=notice(s,c,{type:'ack-news',token:last,action:{kind:'confirm-through'}}).notice;
+  assert.deepEqual(s.news,[{k:'mig',n:4}]);
+  assert.equal(reduceNotice(s,c,{type:'ack-news',token:last,action:{kind:'confirm-through'}}).ok,false);
+});
+test('news list rows: newest first, repeats folded with totals, only open screens are buttons',()=>{
+  const rows=[{k:'quest',L:4},{k:'fest',parts:10},{k:'deco',id:'desert_s1',from:'별 3'},{k:'bond',id:'fox',lv:1},{k:'gone'},
+    {k:'fest',parts:10},{k:'deco',id:'desert_s2',from:'별 3'},{k:'lab',coin:3}].map((news,i)=>({token:'t'+i,news}));
+  const to={t0:'quests',t3:'mate',t7:'lab'};   // t7: 연구소가 아직 메뉴에 없다
+  const feed=newsFeed({town:{day:0},stars:{}},rows,t=>({destination:to[t]??null}),opens=>opens!=='lab');
+  assert.deepEqual(feed.map(x=>[x.token,x.kind,x.route?.opens??null]),
+    [['t7','lab',null],['t6','deco',null],['t5','fest',null],['t3','bond','daily'],['t0','quest','quests']]);
+  assert.equal(feed[1].title,'새 꾸미기 2개');
+  assert.deepEqual([feed[2].title,feed[2].desc],['마을 축제 2번','부품 +20']);
+  assert.match(feed[3].title,/인연 1단계$/);assert.equal(feed[3].mate,'fox');
+  assert.equal(newsFeed({},rows.slice(0,1),()=>({destination:'town',reason:'alarm'}),()=>true)[0].route.opens,'quests');
+  assert.ok(feed.every(x=>x.title&&!x.title.includes(' — ')));
 });
 
 function fixtureCatalog(){

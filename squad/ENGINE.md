@@ -55,6 +55,7 @@
 | 원정 판 끝 | `settleEndless`의 `paid` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 · `village.onEndless(d, res)` — 인연 · 여명의 지도 꾸미기 · 연구소 판 밖 몫 |
 | 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(복구 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
 | 마을을 열 때 | 알림 사슬의 `showTownNews`(장면 · 합류 · 엔딩 · 안내 다음) | `village.townNews(d, 1)` — 쌓인 알림을 하나 꺼내 지운다. `village.newsLeft(d)`가 남은 수를 낸다 |
+| 마을 소식을 확인할 때 | 띠의 × · 소식 목록의 줄 · ‘모두 확인’ | N03 `ack-news` — `br.newsRows(d)`의 token 하나를 확인(`confirm` · `move`)하거나 그 소식까지 모두 확인(`confirm-through`)한다. 목록을 연 뒤에 온 소식은 남는다 |
 | 광장 · 모닥불 | `talkToVisitor` · `openCamp` | `village.tapPlaza` · `village.answerCamp` — 오른 인연 단계 · 꾸미기를 바로 알리고 `gain` · `news`를 돌려준다 |
 | 원정 출발 | `prepareEndless` | `resForRun` → `opt.res` · `village.labOpt(d)` → `opt.lab` · `opt.dawn = 1`(8-E2b에서 연결) |
 

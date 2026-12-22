@@ -71,6 +71,7 @@ import { firstSortie, recallDue, chiefSceneDue, bossBand, patName, arenaLine } f
 import { raidRecord } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsLeft, newsText, labOpt, bonusCoins } from './village.js';
+import { newsFeed, renderNewsList } from './newsview.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
 import * as BR from './br.js';
 import { sendInfo } from './send.js';
@@ -790,6 +791,7 @@ function renderTitle() {
       renderLevels();
     }
     if ($(target).hidden || $(target).inert) show(target);
+    if (!presettle && !newsWritePending) paintTownNews();
   }
 }
 /* 저장된 판의 이름: '레벨 12' 또는 '무한모드 3구간' */
@@ -862,7 +864,7 @@ async function answerCampNow(i, shown = null, {inline=false} = {}) {
 for (const image of $('scrTown').querySelectorAll('.ux-lobby-scene img[data-product-image]')) {
   image.src = productImage(image.dataset.productImage);
 }
-const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onNewsClose: dismissTownNews });
+const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onNewsOpen: () => { sfx.click(); openTownNews(); }, onNewsClose: dismissTownNews });
 const fieldView = createFieldView({
   data: () => data, village: (c) => ownerAct('M05', c), sfx, toast,
   open: (name, id) => { mode = name; show(id); armHistory(); },
@@ -1032,8 +1034,8 @@ function renderSocial(){
     if(unlocked.has(key))list.append(button(recordTitle(def.data.title),'ux-bond-stage',()=>replayRecord(key)));
   }
 }
-function openSocial(){
-  campMate='';$('socialBody').parentElement.scrollTop=0;
+function openSocial(id=''){
+  campMate=id;$('socialBody').parentElement.scrollTop=0;
   mode='social';renderSocial();show('scrSocial');armHistory();
 }
 function openBuilding(b) {
@@ -1053,7 +1055,7 @@ function openBuilding(b) {
   else if (b.opens === 'fort') fortView.open();
   else if (b.opens === 'quests') fieldView.openBoard();
   else if (b.opens === 'lab') fieldView.openLab();
-  else if (b.opens==='daily') openSocial();
+  else if (b.opens==='daily') openSocial(b.mate);
   else if (b.opens === 'past') openVillagePast('title');
   else if (b.opens === 'dawn') fieldView.openDawn();
   else if (b.opens === 'log') { $('scrLog').querySelector('[data-back]').dataset.back='title';mode='log';logVer=PATCH.ver;renderLog();show('scrLog');armHistory(); }
@@ -1296,6 +1298,7 @@ const brActions = {
   confirmAcquisition: (token, chooseLead) => noticeAct({ type: 'ack-acquisition', token, ...(typeof chooseLead === 'boolean' ? { chooseLead } : {}) }),
   confirmSettlement: token => noticeAct({ type: 'ack-settlement', token, presented: true }),
   confirmNews: token => noticeAct({ type: 'ack-news', token }),
+  confirmNewsThrough: token => noticeAct({ type: 'ack-news', token, action: { kind: 'confirm-through' } }),
   // Alarm is a separate read-only route. It never consumes the village FIFO.
   moveAlarm: async (token, open) => {
     const desc = BR.alarmAction(data);
@@ -1305,8 +1308,8 @@ const brActions = {
   },
   // Open first (screen only), then N03 re-checks the current head and destination.
   moveNews: async (token, open) => {
-    const desc = BR.newsAction(data);
-    if (!desc || desc.token !== token || !desc.destination || typeof open !== 'function') return {ok:false,changed:false,why:'stale'};
+    const desc = BR.newsAction(data, token);
+    if (!desc || !desc.destination || typeof open !== 'function') return {ok:false,changed:false,why:'stale'};
     let opened = false;
     try { opened = open({...desc}) === true; } catch { /* retain news */ }
     if (!opened) return {ok:false,changed:false,why:'route'};
@@ -1350,17 +1353,19 @@ let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어�
    저장 변경은 기존 엔진 townNews() 호출로만 한다. */
 let shownTownNews = null;
 let newsWritePending = false;
+/* 띠 그리기만. 읽지 않은 소식이 있으면 마을에 있는 동안 늘 보인다(renderTitle). */
+function paintTownNews() {
+  const head = BR.newsHead(data), text = head && newsText(head.news);
+  shownTownNews = text ? head.token : null;
+  if (text) townView.showNews(text, head.remaining); else townView.hideNews();
+  return !!text;
+}
 function showTownNews() {
   if (mode !== 'title' || presettled() || modalOpen()) return false;
   if (newsWritePending) return true;
   const head = BR.newsHead(data);
-  if (!head) { shownTownNews = null; return false; }
-  const text = newsText(head.news);
-  if (text) {
-    shownTownNews = head.token;
-    townView.showNews(text, head.remaining);
-    return true;
-  }
+  if (paintTownNews()) return true;
+  if (!head) return false;
   // Unknown old news: consume only the exact head, under the same lock.
   newsWritePending = true;
   brActions.confirmNews(head.token).then(result => {
@@ -1382,6 +1387,41 @@ async function dismissTownNews() {
   renderTitle();
   if (!result.ok && result.why !== 'stale') { toast('저장을 다시 확인해 주세요'); return false; }
   return showTownNews();
+}
+/* 알림 띠를 누르면 쌓인 소식을 모두 연다. 보기만 해서는 지워지지 않고,
+   그 소식의 화면으로 가거나 '모두 확인'을 눌러야 읽은 것이 된다. */
+function openTownNews() {
+  if (mode !== 'title' || presettled() || modalOpen() || newsWritePending) return;
+  const unread = BR.newsRows(data);
+  const menus = villageMenus(data, townFlags());
+  const feed = newsFeed(data, unread, token => BR.newsAction(data, token), opens => menus.some(m => m.opens === opens));
+  if (!feed.length) { showTownNews(); return; }
+  const { frame, scroll } = renderNewsList(feed, { faceEl: id => MATES[id] ? formationFaceEl(id, 2) : null, onOpen: item => followNews(item) });
+  notice('마을 소식', '', [
+    { label: '닫기' },
+    { label: '모두 확인', primary: true, fn: () => settleNews(() => brActions.confirmNewsThrough(unread.at(-1).token)) },
+  ], { rows: [frame] });
+  trainingView.track(scroll);
+  armHistory();
+}
+function followNews(item) {
+  sfx.click();
+  $('scrNotice').hidden = true;
+  return settleNews(() => brActions.moveNews(item.token, desc => {
+    openBuilding({ opens: item.route.opens, mate: desc.destination === 'mate' ? desc.targetId : undefined });
+    return mode !== 'title';
+  }));
+}
+/* 확인 저장 하나. 다른 탭이 먼저 읽었으면(stale) 지금 목록으로 다시 그린다. */
+async function settleNews(run) {
+  if (newsWritePending) return false;
+  newsWritePending = true;
+  let result;
+  try { result = await run(); } finally { newsWritePending = false; }
+  shownTownNews = null;
+  if (mode === 'title') { renderTitle(); showTownNews(); }
+  if (!result.ok && result.why !== 'stale') toast(result.why === 'route' ? '지금은 열 수 없어요' : '저장을 다시 확인해 주세요');
+  return result.ok;
 }
 let renderingSceneRoute = false;
 let presentedSceneRouteId = null, sceneRouteRetryId = null;
