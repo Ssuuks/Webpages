@@ -89,10 +89,13 @@ test('real fights: 900 soldiers that leave each warning lose nobody to a strike 
   for(const b of bosses)for(const [habit,rest] of Object.entries(HABITS)){
     const s=arena(40,b.id,{troops:900,hp:4e6}),known=new Map();let warned=0;
     for(let i=0;i<60*60&&!s.result();i++){
-      const v=s.view(),live=(v.telegraphs.filter(t=>t.source==='boss'&&t.kind!=='summon').forEach(t=>known.set(t.pat+':'+t.at,t)),[...known.values()].filter(t=>t.judgeAt+lasts(v,t)>=v.t-1e-6));warned+=live.length>0;
-      const spans=live.map(t=>strikeSpan(shapeOfTele(v,t),t,v.squad.z)).filter(Boolean),free=x=>spans.every(q=>x<q[0]-.04||x>q[1]+.04);
-      const spots=[v.squad.x,rest(i),...spans.flatMap(q=>[q[0]-.05,q[1]+.05])].filter(x=>Math.abs(x)<=EDGE&&free(x)&&spans.every(q=>v.squad.x>=q[0]&&v.squad.x<=q[1]||(v.squad.x<q[0])===(x<q[0])));
-      s.step({tx:live.length?spots.sort((a,c)=>Math.abs(a-v.squad.x)-Math.abs(c-v.squad.x))[0]??v.squad.x:rest(i)});
+      const v=s.view(),live=(v.telegraphs.filter(t=>t.source==='boss'&&t.kind!=='summon').forEach(t=>known.set([t.pat,t.at,t.ox].join(),t)),[...known.values()].filter(t=>t.judgeAt+lasts(v,t)>=v.t-1e-6));warned+=live.length>0;
+      // All warnings at once; a combo whose beats cover every lane in turn is left beat by beat, the first judged first.
+      const q=v.squad.x,near=(a,c)=>Math.abs(a-q)-Math.abs(c-q),real=live.filter(t=>t.kind!=='light'),soonest=Math.min(...real.map(t=>t.judgeAt>=v.t-1e-6?t.judgeAt:Infinity));
+      const pick=list=>{const bands=list.map(t=>({span:strikeSpan(shapeOfTele(v,t),t,v.squad.z),left:t.judgeAt-v.t})).filter(w=>w.span);
+        const across=(x,{span,left})=>!(q>=span[0]&&q<=span[1])&&(q<span[0])!==(x<span[0])&&Math.abs(x-q)/12+.1>left;
+        return [q,rest(i),...bands.flatMap(w=>[w.span[0]-.05,w.span[1]+.05])].filter(x=>Math.abs(x)<=EDGE&&bands.every(w=>(x<w.span[0]-.04||x>w.span[1]+.04)&&!across(x,w))).sort(near)[0];};
+      s.step({tx:real.length?pick(real)??pick(real.filter(t=>t.judgeAt<=soonest+.05))??q:rest(i)});
       const hit=s.cues().find(c=>c.kind==='loss'&&c.amount&&['boss','fire'].includes(c.cause));
       assert.ok(!hit,`${b.id} ${habit} at ${v.t.toFixed(2)}: ${JSON.stringify(hit)} squad ${v.squad.x.toFixed(2)} boss ${v.boss?.x.toFixed(2)},${(v.boss?.z-v.squad.z).toFixed(2)}`);
     }
