@@ -1018,7 +1018,12 @@ export const LEAD_IDS = MATE_IDS.filter((id) => HEROES[id]);
 export const SUP_IDS = MATE_IDS.filter((id) => PETS[id]);
 /* 진행으로 합류한 동료(1회차 그 레벨을 깼거나 별을 모았다 — 지난 진행에도 소급). maxL = 1회차의 열린 가장 높은 레벨 */
 export const matesEarned = (maxL, stars) => MATE_IDS.filter((id) => { const j = MATES[id].join; return j.type === 'stars' ? stars >= j.n : j.type === 'clear' && maxL > j.L; });
-for (const id of MATE_IDS) MATES[id].joinText = progressOnlyJoin(MATES[id].join.type) ? HEROES[id].unlock.text : MATES[id].join.type === 'stars' ? `별 ${MATES[id].join.n}개를 모으면 합류` : `레벨 ${MATES[id].join.L}을 깨면 합류`;
+/* Player-facing requirements come from the same progression data as M02.
+   MATES.join is the legacy save/import schedule, not a UI unlock source. */
+for (const {key,joinKind,joinAt} of MATES_DATA) MATES[key].joinText =
+  joinKind === 'clear' ? (HEROES[key].unlock.L === joinAt ? HEROES[key].unlock.text : `레벨 ${joinAt}을 깨면 합류`)
+    : joinKind === 'stars' ? (HEROES[key].unlock.n === joinAt ? HEROES[key].unlock.text : `별 ${joinAt}개를 모으면 합류`)
+    : HEROES[key].unlock.text;
 /* 성(1~5 ◆): 성 s의 지원 세기 = 펫 Lv 2s. 성 올리기는 신호만 — STAR_SIG[s−1]이 s → s+1(모두 44) */
 export const STAR_MAX = 5;
 export const STAR_SIG = [5, 9, 13, 17];
