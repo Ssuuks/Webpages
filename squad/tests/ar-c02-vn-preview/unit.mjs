@@ -16,7 +16,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
   assert.equal(productNarrativeDefinitions().length,314);
-  for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),s.id!=='br_click_settle');
+  for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
 test('unresolved source, duplicate scene, or out-of-order dependency fails closed',()=>{
@@ -147,10 +147,10 @@ import {ammoUnlocked} from '../../assets/domain/roster.js';
 import {labOpen} from '../../assets/lab.js';
 test('P05 unlock reactions reuse authored lines and play one at a time between the confession and the parade',()=>{
   const shock=byId('br_eutteum_progress_c2_03'), research=byId('c02p05_research');
-  for(const maxL of [70,71,73,74,76,77]){
-    // Each opens on the very clear that plays its scene: shock L73, laboratory L76.
-    assert.equal(ammoUnlocked(publishedCatalog,'roster-ammo:shock',{stars:500,cycle2MaxLevel:maxL},false),maxL>=74);
-    assert.equal(labOpen({cyc:{2:{maxL}}}),maxL>=77);
+  for(const maxL of [70,71,75,76,80,81]){
+    // Each opens on the very clear that plays its scene: shock L75, laboratory L80.
+    assert.equal(ammoUnlocked(publishedCatalog,'roster-ammo:shock',{stars:500,cycle2MaxLevel:maxL},false),maxL>=76);
+    assert.equal(labOpen({cyc:{2:{maxL}}}),maxL>=81);
   }
   assert.equal(shock.source.path,'work/base-remaster/cast/eutteum.md');
   assert.equal(shock.after,'chief56');
@@ -160,7 +160,7 @@ test('P05 unlock reactions reuse authored lines and play one at a time between t
   assert.ok(shock.frames.some(f=>f.who==='narr'&&f.visual.background==='black'));
   assert.match(text(research.id),/연구소까지.*내 천재성을.*내 설계도.*내일은 걷어드릴게요/);
   assert.equal(byId('parade').after,'chief56');
-  for(const [s,L,previous] of [[shock,73,'chief56'],[research,76,shock.id]]){
+  for(const [s,L,previous] of [[shock,75,'chief56'],[research,80,shock.id]]){
     const def=publishedCatalog.require('narrative-scene','narrative-scene:'+s.id).data;
     assert.equal(def.trigger,'after');
     assert.deepEqual(def.condition.children.slice(0,2).map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',L]]);
@@ -169,19 +169,21 @@ test('P05 unlock reactions reuse authored lines and play one at a time between t
   }
 });
 
-test('Eutteum introduces applicable research after the matching region, without a new combat or unlock gate',()=>{
+test('Eutteum introduces applicable research in the next region, after the event that inspired it, without a new combat or unlock gate',()=>{
   for(const [id,L,after,ammo] of [
-    ['br_eutteum_progress_c2_01',15,'br_click_discover','속사탄'],
-    ['br_eutteum_progress_c2_02',25,'dawn2_2','빙결탄'],
-    ['br_eutteum_progress_c2_05',55,'c02p04_evidence','작렬탄'],
+    ['br_eutteum_progress_c2_01',20,'br_click_discover','속사탄'],
+    ['br_eutteum_progress_c2_02',30,'dawn2_2','빙결탄'],
+    ['br_eutteum_progress_c2_04',45,'c02p03_memorial',null],
+    ['br_eutteum_progress_c2_05',60,'c02p04_evidence','작렬탄'],
   ]){
     const scene=byId(id);
     assert.equal(scene.after,after);
     assert.equal(scene.source.path,'work/base-remaster/cast/eutteum.md');
-    assert.ok(scene.frames.some(f=>f.who==='eutteum'&&f.text.includes(ammo)));
+    assert.ok(scene.frames.some(f=>f.who==='eutteum'&&(!ammo||f.text.includes(ammo))));
     const def=publishedCatalog.require('narrative-scene','narrative-scene:'+id).data;
     assert.equal(def.trigger,'after');
-    assert.deepEqual(def.condition.children.map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',L]]);
+    assert.deepEqual(def.condition.children.slice(0,2).map(x=>[x.metric.kind,x.value]),[['trigger-cycle',2],['max-cleared-level',L]]);
+    assert.deepEqual(def.condition.children.slice(2).map(x=>x.fact.id),['narrative-scene:'+after]);
   }
   assert.equal(byId('c02p02_relay').after,'br_click_discover');
   assert.equal(byId('c02p03_approach').after,'dawn2_2');
@@ -201,9 +203,37 @@ test('special ammo cannot open by stars before its scene, and major unlocks pop 
   const save=(maxL,seen=[],tips={})=>{const d=normalize({...defaults(),maxL:C1_LEVELS+1,endSeen:1,cycle:2,cyc:{2:{maxL,cur:maxL,stars:{}}},tips});d.story={...d.story,seen};return d;};
   const ids=d=>majorNotices(d).filter(x=>x.id!=='alarm').map(x=>x.id);
   assert.deepEqual(ids(save(1)),['pierce','slot1']);
-  assert.deepEqual(ids(save(74)),[]);
-  assert.deepEqual(ids(save(74,['narrative-scene:br_eutteum_progress_c2_03'])),['shock']);
-  assert.deepEqual(ids(save(74,['narrative-scene:br_eutteum_progress_c2_03'],{'open:shock':1})),[]);
-  assert.deepEqual(ids(save(75,['narrative-scene:br_eutteum_progress_c2_03'])),[]);
-  assert.deepEqual(ids(save(56,['narrative-scene:br_eutteum_progress_c2_05'])),['burst','slot3']);
+  assert.deepEqual(ids(save(76)),[]);
+  assert.deepEqual(ids(save(76,['narrative-scene:br_eutteum_progress_c2_03'])),['shock']);
+  assert.deepEqual(ids(save(76,['narrative-scene:br_eutteum_progress_c2_03'],{'open:shock':1})),[]);
+  assert.deepEqual(ids(save(77,['narrative-scene:br_eutteum_progress_c2_03'])),[]);
+  assert.deepEqual(ids(save(61,['narrative-scene:br_eutteum_progress_c2_05'])),['burst']);
+  assert.deepEqual(ids(save(51,['narrative-scene:c02p04_slot3'])),['slot3']);
+});
+
+test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
+  const daily=scenes.filter(s=>s.optional);
+  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_dispatch','c02p03_relics',
+    'br_click_pair_puppy_01','c02p04_slot3','br_cat_daily_19','br_click_pair_penguin_01']);
+  for(const s of daily){
+    assert.ok(!scenes.some(x=>x.after===s.id),s.id);
+    const region=regions.find(r=>r.scenes.includes(s)), end=regions.slice(0,regions.indexOf(region)+1).reduce((n,r)=>n+r.provisionalStageCount,0);
+    const rules=publishedCatalog.require('narrative-scene','narrative-scene:'+s.id).data.condition.children;
+    assert.deepEqual(rules.filter(x=>x.op==='lt').map(x=>x.value),[end]);
+    assert.ok(rules.find(x=>x.op==='gte').value<end);
+  }
+  const bad=structuredClone(C02_VN_PLAN);
+  bad['C02-P02'].scenes.at(-1).after='br_click_settle';
+  assert.throws(()=>compileC02Preview({plan:bad}),/optional/);
+});
+
+test('C02 opens something or tells something at least every five stages',()=>{
+  let start=1;const at=new Set();
+  for(const r of regions){
+    const end=start+r.provisionalStageCount-1;
+    for(const s of r.scenes)at.add(s.afterStage?start+s.afterStage-1:s.phase==='entry'?start:end);
+    start=end+1;
+  }
+  const list=[...at].sort((a,b)=>a-b);
+  list.slice(1).forEach((L,i)=>assert.ok(L-list[i]<=5,list[i]+' -> '+L));
 });

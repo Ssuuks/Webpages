@@ -15,14 +15,13 @@ export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
       const L=card&&scene.phase==='entry'?start:scene.afterStage?start+scene.afterStage-1:end;
       const rules=[eq('trigger-cycle',2),card?eq('trigger-level',L):clear(L)];
       const batch=region.id+':'+trigger+':'+L;
-      const optional='br_click_settle';
-      // The optional settlement remains in authoring review, not an automatic campaign trigger.
-      if(scene.id===optional) return null;
-      const previous=scene.after===optional?'br_click_discover':scene.after;
+      // Town talk belongs to its region: once the region is over it no longer queues up.
+      if(scene.optional)rules.push({...clear(end),op:'lt'});
+      const previous=scene.after;
       if(previous&&batches.get(previous)!==batch)rules.push({kind:'fact',fact:{kind:'scene-seen',id:vnId(previous)}});
       batches.set(scene.id,batch);
       return {namespace:'narrative-scene',id:vnId(scene.id),source:scene.source.path+':'+scene.source.lines[0],
         data:{title:scene.title,trigger,priority:priority++,condition:{kind:'all',children:rules},frames:scene.frames}};
-    }).filter(Boolean);
+    });
   });
 }

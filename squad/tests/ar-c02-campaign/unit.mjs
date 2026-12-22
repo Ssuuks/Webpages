@@ -1,3 +1,4 @@
+import {sendOpen} from '../../assets/send.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {C02_LEVELS,C02_REGIONS,c02RegionAt,c02ChaptersCleared,c02Playable} from '../../assets/c02.js';
@@ -82,11 +83,12 @@ test('actual settlement owner unlocks the next C02 level, pays once and never sk
     assert.equal(result.ok,true);
     assert.equal(result.progress.cyc[2].maxL,L+1);
     assert.equal(planCampaignSettlement(result.progress,facts,{receipt:true}).already,true);
-    if(L===15)assert.equal(chapterUnlocks(result.progress).slots,2);
-    if(L===39)assert.equal(ammoOpenOf(result.progress,'acid'),false);
-    if(L===40)assert.equal(ammoOpenOf(result.progress,'acid'),true);
-    if(L===55)assert.equal(chapterUnlocks(result.progress).slots,3);
-    if(L>=70)assert.equal(chapterUnlocks(result.progress).ammo.includes('shock'),L>=73);
+    if(L===10)assert.equal(chapterUnlocks(result.progress).slots,2);
+    if(L===27||L===28)assert.equal(sendOpen(result.progress),L===28);
+    if(L===44)assert.equal(ammoOpenOf(result.progress,'acid'),false);
+    if(L===45)assert.equal(ammoOpenOf(result.progress,'acid'),true);
+    if(L===50)assert.equal(chapterUnlocks(result.progress).slots,3);
+    if(L>=70)assert.equal(chapterUnlocks(result.progress).ammo.includes('shock'),L>=75);
     p=result.progress;
   }
   assert.equal(levelValid(p,2,91),false);

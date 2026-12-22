@@ -9,7 +9,7 @@ import {narrativeContracts} from '../assets/catalog/narrative-data.js';
 import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.js';
 
 const SOURCE='lore/SCENARIO.md';
-const castOwners=new Set(['puppy','click','eutteum']);
+const castOwners=new Set(['puppy','click','eutteum','cat']);
 const castSpeakerAliases=Object.freeze({moru:'fox'});
 const ROOT=new URL('../',import.meta.url);
 const OUTPUT=new URL('assets/catalog/c02-vn.generated.js',ROOT);
@@ -70,6 +70,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
         (prior.size===0?s.after!==null:!prior.has(s.after)))throw Error('Invalid C02 preview scene: '+s.id);
       if(s.afterStage!==undefined&&(s.phase!=='safeReturn'||!Number.isSafeInteger(s.afterStage)||s.afterStage<1||s.afterStage>r.provisionalStageCount))
         throw Error('Invalid C02 scene stage: '+s.id);
+      if(s.optional&&!s.afterStage||r.scenes.some(x=>x.optional&&x.id===s.after))throw Error('Invalid optional C02 scene: '+s.id);
       if(productNarrativeDefinitions().some(x=>x.id==='narrative-scene:'+s.id))throw Error('C02 preview shadows a shipped scene: '+s.id);
       prior.add(s.id);
       const cast=s.cast?readCast(s.cast,s.id):null;
@@ -93,7 +94,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       const condition={kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'lab:c02:'+s.id};
       defs.push({namespace:'narrative-scene',id:'narrative-scene:'+s.id,source:path+':'+source.lines[0],
         data:{title:s.title,trigger:'event',condition,priority:defs.length,frames}});
-      return {id:s.id,title:s.title,phase:s.phase,...(s.afterStage?{afterStage:s.afterStage}:{}),after:s.after,source,frames};
+      return {id:s.id,title:s.title,phase:s.phase,...(s.afterStage?{afterStage:s.afterStage}:{}),...(s.optional?{optional:true}:{}),after:s.after,source,frames};
     });
     return {id,title:r.title,mapId:r.mapId,provisionalStageCount:r.provisionalStageCount,rewardCandidates,scenes};
   });

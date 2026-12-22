@@ -43,18 +43,18 @@ test('M01 campaign reward vectors equal legacy star, coin, first-part and joy po
 test('M01 does not settle a third campaign after C02',()=>{
  assert.deepEqual(planCampaignSettlement(level(3,1),campaign(3,1),terms),{ok:false,code:'LOCKED_LEVEL'});
 });
-test('corrosion notification skips the C1 160-star milestone and fires once after C02-P03',()=>{
+test('corrosion notification skips the C1 160-star milestone and fires once at C02 L45',()=>{
  const c1=level(1,54);
  c1.stars=Object.fromEntries(Array.from({length:53},(_,i)=>[i+1,3]));
  c1.ammoSeen=159;
  const before=must(planCampaignSettlement(c1,campaign(1,54),{...terms,support:true}));
  assert.ok(!before.result.newAmmo.includes('acid'));
- const c2=level(2,40);
- const fail=must(planCampaignSettlement(c2,campaign(2,40,'lost'),terms));
+ const c2=level(2,45);
+ const fail=must(planCampaignSettlement(c2,campaign(2,45,'lost'),terms));
  assert.ok(!fail.result.newAmmo.includes('acid'));
- const win=must(planCampaignSettlement(c2,campaign(2,40),terms));
+ const win=must(planCampaignSettlement(c2,campaign(2,45),terms));
  assert.ok(win.result.newAmmo.includes('acid'));
- const replay=must(planCampaignSettlement(win.progress,{...campaign(2,40),runId:'c2-p03-repeat'},terms));
+ const replay=must(planCampaignSettlement(win.progress,{...campaign(2,45),runId:'c2-acid-repeat'},terms));
  assert.ok(!replay.result.newAmmo.includes('acid'));
 });
 test('M01 campaign first clear, replay, loss, quit and receipt',()=>{

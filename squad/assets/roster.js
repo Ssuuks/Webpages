@@ -384,15 +384,15 @@ export function openEggs(pets, n, rnd = Math.random) {
    강화가 아니라 맞바꿈이다 — 어느 탄종이든 전체 승률은 보통탄과 비슷하고 잘 맞는 상황이 다르다(tools/ammobench.mjs).
    dmg: 한 발 피해 배수, range: 사거리(m, 없으면 기본 30), pierce: 좀비를 맞힌 뒤 바로 뒤 좀비 하나에 주는 몫,
    splash·r: 좀비에 맞으면 둘레 r(m)의 다른 좀비에 주는 몫, slow·T: 맞은 좀비가 T초 동안 느려지는 몫(보스는 안 느려진다) */
-/* 특수 탄종은 2장 이야기에서 으뜸이 만들며 열린다(2026-12-22 사용자 결정). 별 문턱은 1장과 그 판까지의 별을 모두 모았을 때의 값이라
-   소개 장면보다 먼저 열리지 않는다: 속사 L15 · 빙결 L25 · 작렬 L55 · 전격 L73. 별이 모자라도 그 판을 이기면 열린다(c02WorldUnlocks) */
+/* 특수 탄종은 2장 이야기에서 으뜸이 만들며 열린다(2026-12-22 사용자 결정). 별 문턱은 그 판까지 별을 모두 모아도 닿지 않게 50 단위로 잡아
+   소개 장면보다 먼저 열리지 않는다: 속사 L20 · 빙결 L30 · 작렬 L60 · 전격 L75. 별이 모자라도 그 판을 이기면 열린다(c02WorldUnlocks) */
 export const AMMO = {
   pierce: { name: '관통탄', stars: 0, ...AMMO_NUM.pierce, color: '#F4F7FF' },
-  burst: { name: '작렬탄', stars: 510, ...AMMO_NUM.burst, color: '#FFB347' },
-  rapid: { name: '속사탄', stars: 390, ...AMMO_NUM.rapid, color: '#FFE38A' },
-  frost: { name: '빙결탄', stars: 420, ...AMMO_NUM.frost, color: '#8FD3FF' },
+  burst: { name: '작렬탄', stars: 550, ...AMMO_NUM.burst, color: '#FFB347' },
+  rapid: { name: '속사탄', stars: 450, ...AMMO_NUM.rapid, color: '#FFE38A' },
+  frost: { name: '빙결탄', stars: 500, ...AMMO_NUM.frost, color: '#8FD3FF' },
   // 24절 새 탄(개편 판 무한모드만 — b2): 출격 탄종 화면에는 '무한모드 전용'으로, 캠페인 출격에는 안 든다(보통탄으로). 효과는 fx2Val
-  shock: { name: '전격탄', stars: 564, ...AMMO_NUM.shock, color: '#D6CCFF', b2: true },
+  shock: { name: '전격탄', stars: 600, ...AMMO_NUM.shock, color: '#D6CCFF', b2: true },
   acid: { name: '부식탄', stars: 0, ...AMMO_NUM.acid, color: '#9BE36B', b2: true },
   cure: { name: '치료탄', stars: 190, ...AMMO_NUM.cure, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
 };
