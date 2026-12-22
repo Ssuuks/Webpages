@@ -132,15 +132,24 @@ test('BG3-02 natural gait keeps two transparent center pixels and modest stance'
   assert.equal(hash,0xdb560182);
 });
 
-test('BG3-02 square loose formation covers small and dense squads without scaling or unstable XY noise',()=>{
-  for(const n of [0,1,2,11,50,100,205,500]){
+test('BG3-02 loose formation keeps at most three rows without scaling or unstable XY noise',()=>{
+  for(const n of [0,1,2,11,12,13,25,50,100,200,500,9999]){
     const R=Math.min(2.4,.35+.18*Math.sqrt(Math.max(n,1)));
     const g=formGeom(R,16,10,11,17),a=bg3LooseArrange(n,g,[n,0,0,0]);
     const p=formPositions(a,g),q=p.map((v,i)=>bg3LooseTarget(v,g,i+1));
     assert.equal(p.length,a.count);
-    assert.equal(a.count,n>12?crowdArrange(n,g).count:n);
-    assert.equal(a.comp,n>12?crowdArrange(n,g).comp:[n,0,0,0].join(','));
-    assert.equal(a.columns,Math.max(1,Math.ceil(Math.sqrt(a.count))));
+    const full=n>12?crowdArrange(n,g):{count:n,comp:[n,0,0,0].join(',')};
+    assert.equal(a.columns,Math.max(1,Math.ceil(Math.sqrt(full.count))));
+    assert.equal(a.count,Math.min(full.count,a.columns*3));
+    assert.ok(a.sizes.length<=3);
+    const kept=a.comp.split(',').map(Number), previous=full.comp.split(',').map(Number);
+    assert.equal(kept.reduce((sum,x)=>sum+x,0),a.count);
+    if(n<=12)assert.deepEqual(kept,previous);
+    else {
+      assert.ok(kept.every((x,i)=>x<=previous[i]),'do not add sprites when reducing depth');
+      assert.ok(kept.every((x,i)=>!previous[i]||x>0),'keep infantry and each existing promotion tier');
+      if(n===25||n===50||n===200)assert.deepEqual(kept.slice(1),previous.slice(1));
+    }
     assert.ok(a.sizes.every(k=>k>0&&k<=a.columns));
     if(a.sizes.length)assert.ok(Math.max(...a.sizes)-Math.min(...a.sizes)<=1);
     assert.ok(p.every(v=>v.scale===1));
