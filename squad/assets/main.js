@@ -20,7 +20,7 @@ import { loadRaidOutbox, stageRaidOutbox as saveRaidOutbox, clearRaidOutbox } fr
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE, FRESH_SAVE_SLOT, saveSlotStorage, createSaveSlotSelection } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
-import { sceneNow, sceneUpcoming } from './app/commands.js';
+import { sceneNow, scenesAhead, sceneUpcoming } from './app/commands.js';
 import {catalogScenePresentation,narrativeSceneId} from './domain/scene.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
@@ -601,6 +601,25 @@ function coverEntry(id) {
   const art = screenImages($(id));
   if (!imagesWarm(art)) void cover.during(warmImages(art), { label: ENTRY_LABEL[id], cap: ENTRY_WAIT });
 }
+/* 다음 이야기의 그림을 앞 화면에서 미리 받는다(데이터 절약 모드는 제외). 순서는 실제로 열리는 순서: 엔딩 → 깬 뒤 → 합류 → 마을 → 다음 판 카드 */
+const STORY_AHEAD = new Set(['scrLanding', 'scrTown', 'scrLevels', 'scrResult']);
+let storyAhead = 0;
+function prepareStories(id) {
+  if (!STORY_AHEAD.has(id) || app.status !== 'ready' || navigator.connection?.saveData) return;
+  const mine = ++storyAhead, cycle = data.cycle, ending = (data.endSeen | 0) + 1;
+  const live = () => mine === storyAhead && mode !== 'play' && app.status === 'ready';
+  const idle = () => new Promise((resolve) => {
+    const go = () => resolve(live());
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(go, { timeout: 500 }); else setTimeout(go, 60);
+  });
+  void story.prepare(firstSortie(data) ? [{ kind: 'first' }] : [
+    ...(endedCycles(data) >= ending ? [{ kind: 'ending', cycle: ending }] : []),
+    { kind: 'after', ...(id === 'scrTown' ? { safeVillage: true } : {}) },
+    ...newlyEarned().map((who) => ({ kind: 'event', event: 'join:' + who })),
+    ...(id === 'scrTown' ? [{ kind: 'event', event: TOWN_VISIT }] : []),
+    { kind: 'card', cycle, L: curProg().cur },
+  ], idle);
+}
 /* 출격 카드 뒤의 전투 화면: 이번 판의 지역 그림이 준비될 때까지 숨긴다(직전 판·다른 지역이 비치지 않게) */
 let fieldWait = null, screenId = null;
 function syncField() {
@@ -633,6 +652,7 @@ function show(id) {
   screenId = id;
   syncField();
   coverEntry(id);
+  prepareStories(id);
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
@@ -1236,6 +1256,7 @@ const story = createStoryView({
   scene: {
     enqueue: (where) => act({ type: 'scene.enqueue', where }),
     upcoming: where => sceneUpcoming(app.catalog, app.game(), where),
+    ahead: where => scenesAhead(app.catalog, app.game(), where),
     definition: id => catalogScenePresentation(id,app.catalog),
     recordTitle,
     catalogPast: () => sceneNow(app.catalog,app.game()).past.filter(s=>s.catalog),

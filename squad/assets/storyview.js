@@ -11,7 +11,7 @@ import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { parseVNJSON } from './catalog/narrative-data.js';
-import { mountVN, visualImages, warmImages } from './vn-player.js';
+import { fetchAhead, mountVN, visualClip, visualImages, visualMotions, warmImages } from './vn-player.js';
 import { cueAt } from './story-bgm.js';
 import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
 
@@ -67,7 +67,11 @@ const lineVisual = (sc, lines, i) => {
 const usesVN = sc => !!sc && (sc.excerpt || sc.catalogVisual || Object.hasOwn(VN_PILOTS, sc.id)
   || (!sc.kind && (sc.when?.cycle === 1 || sc.when?.join || sc.when?.guard || sc.when?.firstDefenseSafe)));
 const vnArt = key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : resolvePoseArt(key);
-const FIRST_ART_WAIT = 1500;   // 장면 첫 그림을 가림막 뒤에서 기다리는 상한. 더 늦으면 VN의 '불러오는 중'이 이어받는다
+// 장면에 들어가기 전: 장면 전체를 SCENE_ART_WAIT까지 기다리고, 첫 그림이 아직이면 FIRST_ART_WAIT까지 더 기다린다.
+// 더 늦으면 VN의 '불러오는 중'이 이어받고, 큰 장면의 나머지는 읽는 동안 계속 받는다.
+const SCENE_ART_WAIT = 1500, FIRST_ART_WAIT = 3000;
+const DECODE_AHEAD = 6;    // 미리 펼쳐 둘 앞쪽 그림 수. 나머지는 내려받기만(장면 최대 25장)
+const SCENES_AHEAD = 3;    // 앞 화면에서 미리 볼 장면 수: 첫 장면은 전부, 뒤 장면은 첫 컷만
 const hasVNShell = () => typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement;
 
 export function createStoryView(ctx) {
@@ -306,14 +310,48 @@ export function createStoryView(ctx) {
     ctx.onStale?.();
     return true;
   }
-  /* 장면 첫 컷의 그림을 먼저 받아 둔다: 빈 무대에 글만 뜨지 않게 */
-  function firstArt(sc) {
+  /* 장면의 그림을 나오는 순서대로: first 첫 컷, stills 전체, motions 움직이는 컷 */
+  function sceneArt(sc, from = 0) {
     if (!sc?.lines?.length || !usesVN(sc) || !hasVNShell()) return null;
-    const line = sc.lines[0];
-    return Promise.race([
-      warmImages(visualImages(poseVisual(lineVisual(sc, sc.lines, 0), line), vnArt)),
-      new Promise(resolve => setTimeout(resolve, FIRST_ART_WAIT)),
-    ]);
+    const visuals = sc.lines.slice(from).map((line, k) => poseVisual(lineVisual(sc, sc.lines, from + k), line));
+    const clip = v => { const r = visualClip(v, vnArt); return typeof r === 'string' ? r : r?.clip; };
+    return { first: visualImages(visuals[0], vnArt), stills: [...new Set(visuals.flatMap(v => visualImages(v, vnArt)))],
+      motions: D().set.low ? [] : [...new Set(visuals.flatMap(v => [...visualMotions(v, vnArt), clip(v)]).filter(Boolean))] };
+  }
+  function loadScene(art) {
+    const near = warmImages([...art.first, ...art.stills.slice(0, DECODE_AHEAD)]);
+    const rest = fetchAhead(art.stills.slice(DECODE_AHEAD));
+    void fetchAhead(art.motions);
+    return Promise.all([near, rest]);
+  }
+  /* 장면을 열기 직전: 앞 화면에서 다 받아 두었으면 바로 끝난다 */
+  function enterArt(sc) {
+    const art = sceneArt(sc);
+    if (!art) return null;
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const all = loadScene(art), first = warmImages(art.first);
+    return Promise.race([all, wait(SCENE_ART_WAIT).then(() => Promise.race([first, wait(FIRST_ART_WAIT - SCENE_ART_WAIT)]))]);
+  }
+  /* 앞 화면(타이틀·마을·지역 선택·결과)에서: 다음에 열릴 장면의 그림을 미리 받는다. 조회만 하고 아무것도 확정하지 않는다.
+     idle은 다음 쉬는 틈을 기다리고, 그사이 화면이 바뀌었으면 false를 준다 — 계기 하나를 찾는 셈마다 틈을 나눈다 */
+  async function prepare(wheres = [], idle = async () => true) {
+    const done = new Set();
+    const load = ids => {
+      for (const id of ids) {
+        if (!id || done.has(id) || done.size >= SCENES_AHEAD) continue;
+        const now = ctx.scene.active?.();
+        const art = sceneArt(ctx.scene.definition?.(id), id === now?.occurrenceId ? now.cursor : 0);
+        if (art) { if (done.size) void warmImages(art.first); else void loadScene(art); }
+        done.add(id);
+      }
+    };
+    if (!(await idle()) || isOpen()) return;
+    const now = ctx.scene.active?.();
+    load([now && !now.replay ? now.occurrenceId : ctx.scene.next?.()]);
+    for (const where of wheres) {
+      if (done.size >= SCENES_AHEAD || !(await idle()) || isOpen()) return;
+      load(ctx.scene.ahead?.(where) ?? []);
+    }
   }
   async function nextScene(read = false, where = null) {
     if (pumping) return;
@@ -352,7 +390,7 @@ export function createStoryView(ctx) {
         }
         const id = ctx.scene.next();
         if (!id) break;
-        const art = firstArt(ctx.scene.definition?.(id));
+        const art = enterArt(ctx.scene.definition?.(id));
         const st = await ctx.scene.start(id);
         if (st.ok && art && generation===viewGeneration) await art;
         if(generation!==viewGeneration)return;
@@ -606,7 +644,7 @@ export function createStoryView(ctx) {
   $('rollTab2').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 2; renderRoll(); });
 
   return {
-    isOpen, skip, openPast, openRoll, play, playJSON, playExcerpt, playChoice, resume, playWhere, resetView,
+    isOpen, prepare, skip, openPast, openRoll, play, playJSON, playExcerpt, playChoice, resume, playWhere, resetView,
     playFirst: (done) => playWhere({ kind: 'first' }, done),
     playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
     playAfter: (done, safeVillage = false) => playWhere({ kind: 'after', ...(safeVillage ? { safeVillage: true } : {}) }, done),

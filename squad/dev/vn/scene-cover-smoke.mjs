@@ -25,7 +25,7 @@ function sampler() {
 }
 
 const browser = await chromium.launch({args: ['--no-sandbox']});
-async function run(name, {delay = 500, fail = false, reducedMotion = 'no-preference', resume = false} = {}) {
+async function run(name, {delay = 500, fail = false, reducedMotion = 'no-preference', resume = false, ahead = false} = {}) {
   const context = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, reducedMotion, serviceWorkers: 'block'});
   const page = await context.newPage(), errors = [];
   page.on('pageerror', e => errors.push(String(e)));
@@ -37,6 +37,27 @@ async function run(name, {delay = 500, fail = false, reducedMotion = 'no-prefere
     await page.locator('#landingPlay').tap({timeout: 15000});
   };
   const uncovered = () => page.waitForFunction("document.getElementById('sceneCover').hidden", null, {timeout: 9000});
+  if (ahead) {
+    // Resting on the title is enough: the whole first story is fetched there, so reading it asks the network for nothing new.
+    const asked = [];
+    page.on('request', r => { if (r.resourceType() === 'image' || r.resourceType() === 'fetch') asked.push(r.url()); });
+    await page.goto(base, {waitUntil: 'domcontentloaded'});
+    await page.waitForFunction("window.__squad?.mode==='landing'");
+    await page.waitForTimeout(delay * 6);
+    const before = new Set(asked);
+    await page.locator('#landingPlay').tap();
+    const late = [];
+    for (let i = 0; i < 60 && await page.evaluate("!document.getElementById('storyVN').hidden || __squad.mode==='landing'"); i++) {
+      late.push(...await page.evaluate(() => [...document.querySelectorAll('.vn-stage img')].map(x => x.src)));
+      await page.locator('#storyVN [data-vn=next]').evaluate(b => b.click()); await page.waitForTimeout(80);
+    }
+    assert.ok(late.length > 0, 'the story showed pictures');
+    assert.deepEqual([...new Set(late)].filter(u => !before.has(u)), [], 'story picture not fetched on the title');
+    assert.deepEqual(errors, []);
+    await context.close();
+    console.log('PASS ' + name);
+    return;
+  }
   await enter();
   await page.locator('#storyVN [data-vn=skip]').evaluate(b => { b.click(); b.click(); });
   await page.waitForFunction("__squad.mode==='play'", null, {timeout: 20000});
@@ -60,5 +81,5 @@ async function run(name, {delay = 500, fail = false, reducedMotion = 'no-prefere
   console.log('PASS ' + name);
 }
 try {
-  await Promise.all([run('slow pictures, then resume', {resume: true}), run('reduced motion', {reducedMotion: 'reduce'}), run('pictures unavailable', {fail: true})]);
+  await Promise.all([run('slow pictures, then resume', {resume: true}), run('reduced motion', {reducedMotion: 'reduce'}), run('pictures unavailable', {fail: true}), run('first story ready on the title', {ahead: true})]);
 } finally { await browser.close(); }

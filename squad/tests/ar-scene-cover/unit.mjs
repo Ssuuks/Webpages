@@ -3,6 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createSceneCover, screenImages, COVER_HINT} from '../../assets/scene-cover.js';
+import {fetchAhead} from '../../assets/vn-player.js';
+import {boot} from '../ar-a01/fixtures.mjs';
+import {scenesAhead, sceneUpcoming, sceneNow} from '../../assets/app/commands.js';
 
 function fixture(t, opt = {}) {
   t.mock.timers.enable({apis: ['setTimeout']});
@@ -73,4 +76,28 @@ test('sortie waits for the region art before the launch is committed, and a left
   const body = main.slice(main.indexOf('async function beginOwned('), main.indexOf('function rejectLaunch('));
   const wait = body.indexOf('renderer.prepareEntryArt(screen)'), left = body.indexOf('mode!==from)return'), launch = body.indexOf("type:'run.launch'");
   assert.ok(wait > 0 && wait < left && left < launch);
+});
+
+test('fetchAhead: each picture once, a few at a time, and a failed one is asked for again', async t => {
+  const real = globalThis.fetch, open = []; let calls = [], peak = 0, busy = 0;
+  t.after(() => { globalThis.fetch = real; });
+  globalThis.fetch = (src, opt) => { calls.push(src); assert.equal(opt.priority, 'low'); peak = Math.max(peak, ++busy);
+    return new Promise(done => open.push(() => { busy--; done({ok: src !== 'bad', blob: async () => ({})}); })); };
+  const drain = async () => { while (open.length) { open.shift()(); await new Promise(setImmediate); } };
+  const all = fetchAhead(['a', 'b', 'c', 'd', 'bad', 'a', null]), again = fetchAhead(['d']);
+  await drain();
+  assert.deepEqual(await all, [true, true, true, true, false]); assert.deepEqual(await again, [true]);
+  assert.deepEqual(calls, ['a', 'b', 'c', 'd', 'bad']); assert.equal(peak, 3);
+  calls = []; const retry = fetchAhead(['a', 'bad']); await drain(); await retry;
+  assert.deepEqual(calls, ['bad']);
+});
+
+test('scenesAhead names the scene that really opens and changes nothing', async () => {
+  const app = await boot(), g = app.game(), before = JSON.stringify(g), first = {kind: 'first'};
+  const ids = scenesAhead(app.catalog, g, first);
+  assert.ok(ids.length > 0); assert.equal(sceneUpcoming(app.catalog, g, first), true);
+  assert.deepEqual(scenesAhead(app.catalog, g, {kind: 'ending', cycle: 1}), []);
+  assert.equal(JSON.stringify(app.game()), before);
+  assert.equal((await app.dispatch({type: 'scene.enqueue', where: first})).ok, true);
+  assert.equal(sceneNow(app.catalog, app.game()).nextId, ids[0]);
 });

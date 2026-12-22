@@ -26,6 +26,30 @@ export function warmImage(src) {
 export const imagesWarm = (srcs) => (srcs || []).every((src) => held.get(src)?.done);
 export const warmImages = (srcs) => Promise.all([...new Set((srcs || []).filter(Boolean))].map(warmImage));
 
+/* 내려받기만 먼저(디코딩은 볼 때): 큰 장면 전체를 메모리에 펼치지 않고 브라우저 캐시에 넣어 둔다.
+   낮은 우선순위로 몇 장씩만 받고, 같은 주소는 한 번만 — 실패하면 잊어서 다음에 다시 시도한다 */
+const AHEAD_LANES = 3;
+const ahead = new Map(), aheadQueue = [];
+let aheadBusy = 0;
+function pumpAhead() {
+  while (aheadBusy < AHEAD_LANES && aheadQueue.length) {
+    const { src, done } = aheadQueue.shift();
+    aheadBusy++;
+    fetch(src, { priority: 'low' }).then((r) => (r.ok ? r.blob().then(() => true) : false)).catch(() => false)
+      .then((ok) => { aheadBusy--; if (!ok) ahead.delete(src); done(ok); pumpAhead(); });
+  }
+}
+export function fetchAhead(srcs) {
+  if (typeof fetch !== 'function') return Promise.resolve([]);
+  const all = [...new Set((srcs || []).filter(Boolean))].map((src) => {
+    if (held.has(src)) return held.get(src).ready;
+    if (!ahead.has(src)) ahead.set(src, new Promise((done) => aheadQueue.push({ src, done })));
+    return ahead.get(src);
+  });
+  pumpAhead();
+  return Promise.all(all);
+}
+
 /* 기다려도 ms를 넘기지 않는다 — 느린 망에서도 화면은 멈추지 않는다 */
 const within = (promise, ms) => Promise.race([promise, new Promise((r) => setTimeout(r, ms, false))]);
 

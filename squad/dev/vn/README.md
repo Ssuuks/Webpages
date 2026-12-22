@@ -45,7 +45,7 @@
 
 
 ### 화면 전환 가림막
-- `VN_PRODUCT_URL=http://127.0.0.1:8024/squad/ node squad/dev/vn/scene-cover-smoke.mjs`: 그림을 늦추거나 막은 실제 제품에서 이야기 → 전투 사이에 뒤 화면이 비치지 않는지, 빈 무대로 시작하지 않는지 프레임마다 확인한다.
+- `VN_PRODUCT_URL=http://127.0.0.1:8024/squad/ node squad/dev/vn/scene-cover-smoke.mjs`: 그림을 늦추거나 막은 실제 제품에서 이야기 → 전투 사이에 뒤 화면이 비치지 않는지, 빈 무대로 시작하지 않는지 프레임마다 확인한다. 첫 이야기의 그림을 타이틀에서 이미 다 받아 두는지도 본다.
 
 ### VN-05 배포 경계
 - `python squad/dev/vn/preview-location-smoke.py`: 실제 루프백에서 미리보기 실행 및 가상 공개 도메인의 동일 HTML에서 메뉴·fixture 모듈 미로딩.
