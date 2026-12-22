@@ -200,7 +200,7 @@ let SP_DONOR = false;   // 2회차가 빌려 쓰는 1회차 배치를 만드는 
 
 /* ---------- 공통 수식 ---------- */
 // Generation/reference estimate only; BR computes the actual attack.
-export function dps(n,tier=0,fireLv=0){return n<=0?0:6*n**.8*WEAPON[clamp(tier,0,WEAPON.length-1)]*(1+.05*fireLv);}
+export function dps(n,tier=0,fireLv=0){return n<=0?0:6*Math.pow(n,.8)*WEAPON[clamp(tier,0,WEAPON.length-1)]*(1+.05*fireLv);}
 
 /* 몸 반지름 상한: 보통 2.4m, 개편 판은 BUILD.narrow(세 칸 길 — 갈림 벽·세 칸 게이트·세 칸 내려찍기 — 한 칸(3.3m)에 몸이 들어가게, ENDGAME.md 20.2).
    step·buildSegment·botTarget이 그 판에 맞춰 정한다(화면은 마지막 step의 값을 쓴다) */
@@ -573,7 +573,9 @@ function makeCell(op, v, ng, x0, x1, fire = 0, o = {}) {
   const c = { op, v, v0: v, x0, x1, step: 0, acc: 0, cap: v, hitT: -9 };
   if (op === 'add') {
     const rise = o.rise ?? G(PUMP_RISE);
-    c.step = (dps(ng, 0, fire) * PUMP_T) / (rise * Math.max(ng, 6));
+    // The power in dps() differs in the last bits between JS engines (V8 versions, Safari): fix the value where it is made, so the
+    // road, its battle and its approval fingerprint are the same everywhere.
+    c.step = Math.round((dps(ng, 0, fire) * PUMP_T) / (rise * Math.max(ng, 6)) * 1e6) / 1e6;
     c.cap = o.cap ?? v + (v < 0 ? Math.max(10, nice(ng * CAP_RED)) : blueCapOf(ng));
     c.rise = rise;
     if (o.jack) c.jack = true;
@@ -2761,7 +2763,7 @@ function pickCardB(s, i, opt) {return modePickCardB(s,i,opt,{clamp,cardInfo,tier
    위협 밖의 덤이고, 바뀐 것은 덤까지 T 위로 넘친 몫도 정착한다는 것(예전엔 정리한 뒤에 보급해 다음 구간을 T + S(k)로 시작했다) */
 export const trimT = (k) => Math.max(1, Math.round(BUILD.trim.m * segBk(Math.max(1, k))));
 
-function trimB(s) {return modeTrimB(s,{trimT,segSupply,gain,BUILD,segCoins,emit,segInfo});}
+function trimB(s) {const p=petsOf(s).find(x=>PETS[x.id].stay);return modeTrimB(s,{trimT,segSupply,gain,BUILD,segCoins,emit,segInfo,stay:p?PETS[p.id].stay[p.lv-1]/100:0});}
 
 /* 다음 구간을 만드는 병력(개편 판): min(정비 전 병력, 방금 끝난 구간의 T) — 정비의 보급은 빼고, 카드로 바뀐 몫은 더한다 */
 const trimThreat = (s) => {

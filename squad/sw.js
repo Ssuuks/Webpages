@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.128.1';
+const VERSION = 'squad-v2.129.2';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -209,7 +209,8 @@ const SHELL = [
   './assets/battle/product.js',
   './assets/mode/campaign.js', './assets/mode/defense.js', './assets/mode/endless.js',
   './assets/c02.js', './assets/c02-scenes.js', './assets/catalog/c02-regions.generated.js', './assets/catalog/c02-vn.generated.js',
-  './assets/mode/campaign-stage-definition.js', './assets/mode/chapter-stages.js', './assets/mode/c02-campaign.js', './assets/mode/c02-balance.js',
+  './assets/mode/campaign-stage-definition.js',
+  './assets/mode/map-types.js', './assets/mode/chapter-stages.js', './assets/mode/c02-campaign.js', './assets/mode/c02-balance.js',
   './assets/battle/campaign-session.js',
   './assets/battle/stage-routes.js',
   './assets/battle/campaign-view.js', './assets/battle/drag-input.js',

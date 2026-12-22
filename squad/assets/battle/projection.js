@@ -2,6 +2,7 @@ import {activeSweepZones} from './foes.js';
 import {duelView} from './boss-duel.js';
 import { activeTroopPromotion, growthFacts } from './growth.js';
 import {DT} from '../kernel/contracts.js';
+import {EDGE} from './geometry.js';
 
 import {radiusOf} from './squad.js';
 import {chargeInterruptNeed} from './foes.js';
@@ -42,7 +43,7 @@ function fieldTelegraphs(st, ctxDef) {
   return out;
 }
 // growthPace: false without V3, else the mode's growth pace (growth.js GROWTH_PACE).
-export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false, troopPromotion=false) {
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false, troopPromotion=false, crowd=null, skillGain=0) {
   const promotion=activeTroopPromotion(st.growth,st.clock.tick);
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
@@ -70,7 +71,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
   const flameZones=l2.fixedCircleAreas?.(FLAME_ABILITIES)??[];
   return deepFreeze({
     ...(b?.sweep?{bossCorrosion:activeSweepZones(b,st.clock.t).map(z=>({...z}))}:{}),
-    ...(growthPace ? {growth:growthFacts(st.growth,sq,hero?.def,growthPace)} : {}),
+    ...(growthPace ? {growth:growthFacts(st.growth,sq,hero?.def,growthPace,crowd)} : {}),
     ...(troopPromotion?{troopPromotion:true}:{}),
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,
@@ -79,9 +80,10 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
       weaponRank:st.mods.find(m=>m.mod==='bmod:campaign-crate-rank'&&m.owner==='cmd'&&m.src==='campaign:crate-rank')?.lv??0,
       specials:sq.sp.map(x=>({...x})) },
     field: { row:st.field.row, props:st.field.props.flatMap(p=>{
-      const e=byId.get(p.l2);
+      const e=byId.get(p.l2), move=def(p.def).move;
       return e?.alive&&!p.bit?[{id:p.id,def:p.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,
-        halfX:p.halfX??def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable}]:[];
+        halfX:p.halfX??def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable,
+        ...(move?.kind==='sway'?{sway:{xa:Math.max(-EDGE,p.x0-move.amp),xb:Math.min(EDGE,p.x0+move.amp)}}:{})}]:[];
     }) },
     foes:st.foes.active.flatMap(f=>{
       const e=byId.get(f.l2);
@@ -119,7 +121,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
         sourceId:src?.id??null,sourceDef:src?.def??null,sourceOrder:sourceOrder??null,
         ...(src?.kind==='hero' && p.ab===heroBasic?.ability && heroBasic.visualKey ? {visualKey:heroBasic.visualKey} : {})};
     }),
-    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses,
+    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses,...(skillGain>0?{skillGain}:{}),
       x:byId.get(hero.l2).x,z:byId.get(hero.l2).z} : null,
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,
   });

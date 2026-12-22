@@ -5,7 +5,7 @@
 // N, the roster levels and the active modifiers, and only differences are written (S2 `from` keeps the cooldown, flying
 // shots keep their activation snapshot). BR calls it once at R9' and R9 and after a command, so a body tier swaps at
 // most once per point. Queue items name a ROLE slot, resolved at R6b (v4.3). No content-ID branches.
-import { activeTroopPromotion, attackForDps, bodyDps, distanceMm, growthPace, growthStep, heroDamageCoefficient, heroDps, heroGrowthRole, specialDps } from './growth.js';
+import { activeTroopPromotion, attackForDps, bodyDps, bodyWeaponTuning, distanceMm, growthPace, growthStep, heroDamageCoefficient, crowdBonusPct, heroDps, heroGrowthRole, specialDps } from './growth.js';
 import { DT } from '../kernel/contracts.js';
 import { heroDepthOffset, radiusWithCap } from './geometry.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
@@ -22,6 +22,9 @@ const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity
 export const shotsOf = (weapon, n) => weapon.shotTable[shotTierOf(weapon, n)].shots;
 /** Installed body ability for (weapon, profile key, N). */
 export function bodyAbility(weapon, n, key = null) { return variantId(profileTemplate(weapon, key), weapon.shotTable[shotTierOf(weapon, n)].shots); }
+/** Troop reference of this stage: the launch count, or the segment's own reference once it is larger (endless). Fraction
+ *  grants and the crowd bonus read this one value; it never follows the live troops, so a grant cannot compound. */
+export const troopReference = ctx => Math.max(ctx.stage?.referenceTroops ?? 0, ctx.cfg.loadout.referenceTroops ?? ctx.sqDef.start);
 /** CD-BAL: upper bound of the V3 encounter conversion (runtime applies min(this, growthEncounterScale)). */
 export const GROWTH_ENCOUNTER_MAX = 1;
 export function growthEncounterScale(content, reference, catalogWeapon) {
@@ -120,8 +123,9 @@ export function desired(ctx, n = ctx.st.squad.n) {
   // Normalize the ordinary tier, not the ammo profile: profile coefficient, pierce and riders retain their quirks.
   const bodyAtk = growthOn ? attackForDps(bodyDps(n,(cards?.body??0)/10) * (ctx.cfg.initial?.attackMul ?? 1), abilityDef(bodyAbility(w,n))) : shotAtk;
   const promotion=activeTroopPromotion(ctx.st.growth,ctx.st.clock?.tick);
-  const promotedBodyAtk=promotion?bodyAtk*(1+promotion.pct/100):bodyAtk;
-  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', promotedBodyAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', 1, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
+  const gun=bodyWeaponTuning(f.body.weapon);
+  const promotedBodyAtk=(promotion?bodyAtk*(1+promotion.pct/100):bodyAtk)*gun.power;
+  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', promotedBodyAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', gun.rate, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
   for (const s of f.sources) {
     const d = ctx.def(s.def), level = sq.sp.find(x => x.order === s.order).lv, L = specialLevel(d, level);
     const specialAtk = growthOn && abilityDef(L.ability).filter === 'hostile'
@@ -135,7 +139,7 @@ export function desired(ctx, n = ctx.st.squad.n) {
       const lv = ctx.kitLevel(k.def), curve = d.power?.attackScale;
       // The existing permanent grade contributes once, relative to its Lv1 value. The active slot still uses kitPower.
       const grade = curve?.[0] > 0 ? curve[Math.min(lv,curve.length)-1] / curve[0] : 1;
-      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth.eligibleKills,mm:distanceMm(ctx.st.growth),cards:cards?.hero??0,pace:growthPace(ctx.cfg.mode.kind)}) * grade * heroDamageCoefficient(k.def);
+      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth.eligibleKills,mm:distanceMm(ctx.st.growth),cards:cards?.hero??0,pace:growthPace(ctx.cfg.mode.kind)}) * grade * heroDamageCoefficient(k.def) * (100 + crowdBonusPct(d.crowd,n,troopReference(ctx))) / 100;
       const basic = slots.find(x => x.ability === d.basic.ability);
       const raw = mul(ctx,'attack.mul',kind,attackForDps(target,abilityDef(basic.ability)),k.def);
       basic.attack = Math.min(raw,LIMIT.atk);
@@ -189,10 +193,11 @@ export function sync(ctx) {
   // Only whole growth steps enter the key, never the raw distance or kill count.
   const peak=st.squad.segmentPeak, g=st.growth, role=heroGrowthRole(f.hero?.def);
   const bodyCards=st.mode.growthCards?.body,heroCards=st.mode.growthCards?.hero;
+  const reference=troopReference(ctx);
   const step=g ? growthStep(role,g.eligibleKills,role==='defense'?distanceMm(g):0,growthPace(ctx.cfg.mode.kind)) : 0;
   const prior=rev===undefined?null:syncedAssembly.get(ctx);
   const exposed=bossExposed(ctx);
-  if(prior?.exposed===exposed&&prior.st===st&&prior.rev===rev&&prior.n===n&&prior.peak===peak&&prior.step===step&&prior.bodyCards===bodyCards&&prior.heroCards===heroCards&&prior.body===f.body&&prior.weapon===f.body.weapon&&
+  if(prior?.exposed===exposed&&prior.st===st&&prior.rev===rev&&prior.n===n&&prior.peak===peak&&prior.step===step&&prior.reference===reference&&prior.bodyCards===bodyCards&&prior.heroCards===heroCards&&prior.body===f.body&&prior.weapon===f.body.weapon&&
      prior.hero===f.hero&&prior.supports.length===f.supports.length&&prior.sources.length===f.sources.length&&
      prior.sp.length===sp.length&&prior.supports.every((x,i)=>x===f.supports[i])&&
      prior.sources.every((x,i)=>x===f.sources[i])&&prior.sp.every(([o,lv],i)=>o===sp[i].order&&lv===sp[i].lv)) return;
@@ -203,7 +208,7 @@ export function sync(ctx) {
   b.tier = d.body.tier; b.profile = d.body.key; b.n = ctx.st.squad.n;
   f.sources.forEach((s, i) => write(ctx, s, d.sources[i]));
   kitsOf(f).forEach(([k], i) => write(ctx, k, d.kits[i]));
-  if(rev!==undefined)syncedAssembly.set(ctx,{exposed,st,rev,n,peak,step,bodyCards,heroCards,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
+  if(rev!==undefined)syncedAssembly.set(ctx,{exposed,st,rev,n,peak,step,reference,bodyCards,heroCards,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
 }
 export const refreshPower = sync;
 
@@ -278,7 +283,7 @@ function wantsPlayerAuto(ctx, k, d, foes) {
   });
   return shouldAutoActivateHero(k.def, {
     n:sq.n, peak:sq.peak, pool:sq.pool, room:ctx.sqDef.nMax-sq.n,
-    reference:ctx.cfg.loadout.referenceTroops ?? ctx.sqDef.start,
+    reference:troopReference(ctx),
     defense:ctx.cfg.loadout.kitMode === 'defense',
     hasCombatSpecial:sq.sp.some(x => x.kind !== 'bspecial:medic'),
     hasField:field.length > 0, facility,

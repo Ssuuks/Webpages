@@ -244,6 +244,15 @@ test('review: P01 CAS retry reuses draws; committed summon rejected after replen
   assert.equal((await repo.read()).envelope.game.wallet.balances[parts],100);
 });
 
+test('guns open by stars alone, before the first ending too, and one choice serves both modes',()=>{
+  const s=createRoster();
+  for(const [id,stars] of [['shotgun',50],['marksman',90]]){
+    assert.equal(doIt(s,facts({maxLevel:40,stars:stars-1}),mk('set-gun','roster-gun:'+id)).code,'LOCKED');
+    const r=must(doIt(s,facts({maxLevel:40,stars}),mk('set-gun','roster-gun:'+id)));
+    assert.equal(r.roster.gear.gun,'roster-gun:'+id);
+  }
+});
+
 test('acid ignores C1 stars and opens in both modes after C02 L45',()=>{
   const id='roster-ammo:acid', d=defaults(), s=structuredClone(createRoster());
   s.gear.endless=id; d.ammo.selE='acid';
@@ -360,7 +369,8 @@ test('C02 ownership gates: ending acknowledgement for Eutteum; every C01/C02 boa
   assert.equal(deck.deck.lead,c);
   assert.equal(must(doIt(deck,f(),{type:'set-support',slot:0,previous:null,id:e})).roster.deck.support[0],e);
   const flip=must(doIt(deck,f(),mk('set-lead',e))).roster;
-  assert.equal(doIt(flip,f(),{type:'set-support',slot:0,previous:null,id:c}).code,'UNOWNED');
+  assert.equal(must(doIt(flip,f(),{type:'set-support',slot:0,previous:null,id:c})).roster.deck.support[0],c);   // 2026-12-22: 딸깍 supports too (endless rest retention)
+  assert.equal(doIt(s,f(),{type:'set-support',slot:0,previous:null,id:c}).code,'UNOWNED');
 });
 
 test('released C02 leaders step their real product combat actions and Eutteum can support Click',async()=>{
