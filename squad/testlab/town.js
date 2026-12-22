@@ -2,7 +2,7 @@ import {newsHead, pendingAcquisitions} from '../assets/br.js';
 import {SIM} from '../assets/core.js';
 // Only main.js in the Lab document resolves the product port here.
 // Exercise the actual reducers without opening product IDB, locks or channels.
-export {createMarks, storageModeOf, STORAGE_CODES} from '../assets/app/product.js';
+export {createMarks, storageModeOf, STORAGE_CODES, FRESH_SAVE_SLOT, saveSlotStorage, createSaveSlotSelection} from '../assets/app/product.js';
 // Memory profile: settlement, records and checkpoints stay in this tab. main.js opens test-only sorties (?v3=1) only here.
 export const ISOLATED_PROFILE = true;
 import {boot, battleActive, campaignCtx, campaignFacts} from '../tests/ar-a01/fixtures.mjs';
