@@ -271,6 +271,7 @@ const SHELL = [
   './assets/town/story-p06-entrance.webp',
   './assets/town/story-p06-plaza.webp',
   './assets/town/story-p06-reopened.webp',
+  './assets/town/story-p04-memorial-clean.webp',
   './assets/town/story-town-campfire.webp',
   './assets/town/story-town-hq.webp',
   './assets/town/story-town-lit.webp',

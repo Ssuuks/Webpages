@@ -371,7 +371,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.town.story-bori-bond02-record": "./assets/town/story-bori-bond02-record.webp",
   "product.assets.town.v2": "./assets/town/town-b-v2.webp",
   "product.assets.town.v3": "./assets/town/town-b-v3.webp",
-  "product.assets.town.v4": "./assets/town/town-b-v4.webp"
+  "product.assets.town.v4": "./assets/town/town-b-v4.webp",
+  "product.assets.town.story-p04-memorial-clean": "./assets/town/story-p04-memorial-clean.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {

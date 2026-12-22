@@ -9475,7 +9475,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "균사가 걷힌 자리에 글자가 드러났다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": []
           }
         },
@@ -9483,7 +9483,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "‘한밤 놀이공원 — 마지막 퍼레이드의 밤.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": []
           }
         },
@@ -9491,7 +9491,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "그날 돌아오지 못한 사람들을 기억하며.’",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": []
           }
         },
@@ -9499,7 +9499,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "그 아래로 이름이 길게 이어졌다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9520,7 +9520,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "한밤 놀이공원…… 마지막 퍼레이드의 밤.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "penguin",
@@ -9541,7 +9541,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cat",
           "text": "……잠시만요.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9562,7 +9562,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "쪽지가 서류철에서 경위서를 꺼냈다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9583,7 +9583,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "그거 도시에서 가져온 거잖아.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9604,7 +9604,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "쪽지는 대답하지 않았다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9625,7 +9625,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "거기에 아무도 안 다쳤다고 써 있지 않았어?",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9646,7 +9646,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 비석을 다시 봤다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9667,7 +9667,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "……그럼 왜 아무도 없었다고 쓴 거야?",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9688,7 +9688,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치는 ‘놀이공원’이라는 글자에서 눈을 떼지 못했다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9709,7 +9709,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "나도 한참 이름을 읽었다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9730,7 +9730,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "쪽지가 경위서를 접으려다 다시 펼쳤다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "cat",
@@ -9793,7 +9793,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "어? 내 천인데.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -9814,7 +9814,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "알아. 빨았어.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -9835,7 +9835,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "내일 또 닦아야 하는데.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -9856,7 +9856,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "그럼 내일 또 오면 되지.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -9877,7 +9877,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "같이?",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -9898,7 +9898,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "그래. 도시락 싸 줄 테니까 아침 일찍 출발하자.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -9919,7 +9919,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "국밥도 싸 줘?",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -9940,7 +9940,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "하하하! 어떻게 싸 가려고, 그걸!",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -9961,7 +9961,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "이슬이 모루 옆에 바짝 붙어 걸었다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",

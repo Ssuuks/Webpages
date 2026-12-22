@@ -5966,6 +5966,23 @@
       "owner": "VD",
       "status": "READY",
       "notes": "모래 고개 B안 사용자 승인, 전체 프레임 유지."
+    },
+    {
+      "demandId": "demand.background.vn.p04-memorial-clean",
+      "assetKey": "background.vn.p04-memorial-clean",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "p04-memorial-clean",
+      "refs": [
+        "scene:dawn1_4",
+        "scene:c1p04_ep8",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "균사가 걷힌 추모비. 장면 연결은 vn-art-slots.json을 따른다."
     }
   ],
   "assets": [
@@ -31516,6 +31533,52 @@
         ],
         "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
       }
+    },
+    {
+      "assetId": "ap-vn.bg.p04-memorial-clean.611315dbae28",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 1",
+        "commit": "dbd8f67802142da3f681e92a7623cacfd411c534"
+      },
+      "file": {
+        "path": "squad/assets/town/story-p04-memorial-clean.webp",
+        "mime": "image/webp",
+        "bytes": 499872,
+        "sha256": "611315dbae28e7984496dd2f19e45bf6cc5305e17afe5c0d3446e04827f53248",
+        "gitBlobSha": "115b962e8b46bfc74ed3b145109fbcf2d9a4f6f2",
+        "width": 1672,
+        "height": 940
+      },
+      "semantic": {
+        "subjectId": "p04-memorial-clean",
+        "regionId": "C1-P04"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/640"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 1",
+            "commit": "dbd8f67802142da3f681e92a7623cacfd411c534"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+      }
     }
   ],
   "bindings": [
@@ -33552,6 +33615,14 @@
       "visibilityRef": "public",
       "assetId": "product.background.town.v4.f962ce025bf7",
       "approvalRef": "squad/work/village-design/VD06.md#모래-고개-b안-제품-배경"
+    },
+    {
+      "demandId": "demand.background.vn.p04-memorial-clean",
+      "assetKey": "background.vn.p04-memorial-clean",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:dawn1_4",
+      "assetId": "ap-vn.bg.p04-memorial-clean.611315dbae28",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
     }
   ],
   "specialArt": {
@@ -35492,6 +35563,10 @@
     {
       "id": "product.assets.town.v4",
       "source": "delivery:product.background.town.v4.f962ce025bf7"
+    },
+    {
+      "id": "product.assets.town.story-p04-memorial-clean",
+      "source": "delivery:ap-vn.bg.p04-memorial-clean.611315dbae28"
     }
   ]
 }
