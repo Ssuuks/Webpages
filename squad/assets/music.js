@@ -379,6 +379,29 @@ export function createMusic(ctx, dest) {
   echo.connect(echoFb); echoFb.connect(echo);
   echo.connect(echoOut); echoOut.connect(out);
 
+  /* 곡마다 따로 쓰는 줄기(bus 소리 · wet 메아리) — 곡이 바뀔 때 앞 곡은 서서히 빠지고 새 곡은 서서히 들어온다 */
+  let bus = null, wet = null;
+  function openDeck(peak, at, sec) {
+    bus = ctx.createGain(); wet = ctx.createGain();
+    bus.connect(out); wet.connect(echo);
+    for (const g of [bus, wet]) {
+      g.gain.setValueAtTime(0, ctx.currentTime);
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(g === bus ? peak : 1, at + sec);
+    }
+  }
+  function closeDeck(sec) {
+    if (!bus) return;
+    const now = ctx.currentTime, old = [bus, wet];
+    for (const g of old) {
+      const v = g.gain.value;
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(v, now);
+      g.gain.linearRampToValueAtTime(0, now + sec);
+    }
+    setTimeout(() => old.forEach((g) => g.disconnect()), (sec + 2) * 1000);
+  }
+
   const waves = {};
   function pulse(duty) {
     if (waves[duty]) return waves[duty];
@@ -409,8 +432,8 @@ export function createMusic(ctx, dest) {
     g.gain.exponentialRampToValueAtTime(vol, t + atk);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g);
-    g.connect(out);
-    if (send) g.connect(echo);
+    g.connect(bus);
+    if (send) g.connect(wet);
     o.start(t);
     o.stop(t + dur + 0.02);
   }
@@ -418,11 +441,11 @@ export function createMusic(ctx, dest) {
   function voice(spec, freq, t, dur, vol, duty, send) {
     const d = dur * (spec.hold || 1);
     const atk = spec.atk || 0.008;
-    let dest = out;
+    let dest = bus;
     if (spec.lp) {
       const f = ctx.createBiquadFilter();
       f.type = 'lowpass'; f.frequency.value = spec.lp;
-      f.connect(out);
+      f.connect(bus);
       dest = f;
     }
     const layers = (spec.partials || [[1, 1]]).map(([m, v]) => [m, v, 0]);
@@ -451,7 +474,7 @@ export function createMusic(ctx, dest) {
         l.start(t); l.stop(t + d + 0.02);
       }
       o.connect(g); g.connect(dest);
-      if (send && mult === 1) g.connect(echo);
+      if (send && mult === 1) g.connect(wet);
       o.start(t); o.stop(t + d + 0.02);
     }
   }
@@ -464,7 +487,7 @@ export function createMusic(ctx, dest) {
     o.frequency.exponentialRampToValueAtTime(f1, t + d * 0.8);
     g.gain.setValueAtTime(v, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    o.connect(g); g.connect(out);
+    o.connect(g); g.connect(bus);
     o.start(t); o.stop(t + d + 0.02);
   }
   function hiss(t, type, freq, d, v, q = 1, rise = 0.001) {
@@ -476,7 +499,7 @@ export function createMusic(ctx, dest) {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(v, t + rise);
     g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    s.connect(f); f.connect(g); g.connect(out);
+    s.connect(f); f.connect(g); g.connect(bus);
     s.start(t); s.stop(t + d + 0.02);
   }
   function hit(kind, t, vol = 1) {
@@ -494,7 +517,7 @@ export function createMusic(ctx, dest) {
       o.frequency.exponentialRampToValueAtTime(f1, t + d * 0.85);
       g.gain.setValueAtTime((kind === 'k' ? 0.5 : 0.36) * vol, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      o.connect(g); g.connect(out);
+      o.connect(g); g.connect(bus);
       o.start(t); o.stop(t + d + 0.02);
       return;
     }
@@ -509,7 +532,7 @@ export function createMusic(ctx, dest) {
     else { f.type = 'bandpass'; f.frequency.value = 1800; dur = 0.11; v = 0.3; }
     g.gain.setValueAtTime(v * vol, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(f); f.connect(g); g.connect(out);
+    s.connect(f); f.connect(g); g.connect(bus);
     s.start(t, Math.random() * 0.05); s.stop(t + dur + 0.02);
   }
 
@@ -599,26 +622,35 @@ export function createMusic(ctx, dest) {
     if (fi >= song.form.length) { fi = song.loop; pass++; }
   }
 
-  function pump() {
-    if (!song) return;
-    if (nextT < ctx.currentTime) nextT = ctx.currentTime + 0.05;
-    while (nextT < ctx.currentTime + 0.18) {
+  function fill(until) {
+    while (nextT < until) {
       if (on) schedule(nextT);
       nextT += spb();
       advance();
     }
+  }
+  function pump() {
+    if (!song) return;
+    if (nextT < ctx.currentTime) nextT = ctx.currentTime + 0.05;
+    fill(ctx.currentTime + 0.18);
   }
 
   function gainTo(to, at, tc) {
     out.gain.cancelScheduledValues(at);
     out.gain.setTargetAtTime(to, at, tc);
   }
-  const want = () => (on && song ? level * gainOf(tune) : 0);
+  const want = () => (on && song ? level : 0);   // 곡별 세기(gainOf)는 곡 줄기(bus)에
 
   return {
     /* 곡을 튼다. id: 'title' · 'run:지역' · 'boss:지역:등급'. 같은 id면 그대로 이어 간다 */
     play(id) {
       if (id === name && timer) return;
+      const now = ctx.currentTime;
+      // 판 안(달리기 ↔ 보스)은 짧게, 타이틀 · 이야기가 끼면 길게 겹쳐 넘긴다
+      const fade = /^(run|boss):/.test(id) && /^(run|boss):/.test(name) ? 0.5 : 1.6;
+      // 앞 곡은 빠지는 동안에도 이어지게 그만큼 미리 적어 두고 줄인다
+      if (song && timer) fill(now + fade);
+      closeDeck(fade);
       const tn = tuneOf(id);
       name = id;
       tune = tn;
@@ -626,11 +658,9 @@ export function createMusic(ctx, dest) {
       fi = 0; bar = 0; step = 0; pass = 0;
       rage = false; boostUntil = 0;
       mood = moodNow = tn ? tn.mood : 0.45;
-      // 앞 곡은 짧게 줄이고(이미 예약된 음이 사라지게), 새 곡은 0.22초 뒤 제 세기로
-      const now = ctx.currentTime;
-      gainTo(0, now, 0.04);
-      nextT = now + 0.22;
-      out.gain.setTargetAtTime(want(), nextT - 0.02, 0.03);
+      nextT = now + fade * 0.25;
+      openDeck(tn ? gainOf(tn) : 0, nextT, fade * 0.6);
+      if (now >= duckUntil) gainTo(want(), now, 0.05);
       if (!timer) timer = setInterval(pump, 30);
     },
     stop() {

@@ -343,7 +343,7 @@ node squad/tools/combat-balance-matrix.mjs summary matrix.jsonl        # 위 표
 - 짤랑이 강했던 원인은 병력 지급이 아니라 여덟 명을 세 번 때리는 광역 기본 공격이었다. 지급은 그대로 두었다.
 - 미검증: 실기기 체감, 총 × 대장 × 탄종 전체 조합, 별 기준(par) 재보정.
 
-**총·탄종 수치 (v2.126.0, 같은 날 사용자 승인):** 맵 유형마다 답이 되는 총·탄종이 갈리게 하는 것이 목적이다. 값은 `catalog/battle-common.js`(상성)와 `catalog/combat-tuning.js` `AMMO_LIVE`(탄종) 두 곳에만 있다.
+**총·탄종 수치 (v2.127.0, 같은 날 사용자 승인):** 맵 유형마다 답이 되는 총·탄종이 갈리게 하는 것이 목적이다. 값은 `catalog/battle-common.js`(상성)와 `catalog/combat-tuning.js` `AMMO_LIVE`(탄종) 두 곳에만 있다.
 
 | 항목 | 전 | 후 |
 | --- | --- | --- |

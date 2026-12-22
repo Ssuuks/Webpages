@@ -146,6 +146,11 @@ test('서사곡: 지정한 장면과 대사 지점이 실제로 있고, 곡이 �
       assert.ok(CUES.includes(c), `${id} ${c}`);
       assert.ok(!from || lines.some((ln) => ln.text.includes(from)), `${id}: '${from}'`);
     }
+    if (typeof pick !== 'string') {
+      assert.equal(pick.length, 2, `${id}: 장면 안 전환은 한 번`);
+      const at = lines.findIndex((ln) => ln.text.includes(pick[1][0]));
+      assert.ok(at >= 8 && lines.length - at >= 8, `${id}: 앞뒤 8줄 이상`);
+    }
   }
   for (const [id, lines] of scenes) {
     const c = cueAt({ id }, lines, 0);

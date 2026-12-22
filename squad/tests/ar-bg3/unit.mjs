@@ -18,7 +18,7 @@ import {createBG3PilotSource} from '../../testlab/bg3.js';
 import {ENGINE,FRAMES,INFANTRY_MATRIX,INFANTRY_ANIMATION,infantrySource} from '../../testlab/bg3-infantry.js';
 import {matrixHDSource} from '../../assets/pix/matrix.js';
 import {hdSheetSource} from '../../assets/pix/atlas.js';
-import {advanceFireFrame,arenaFootMarch,BODY_WALK,isMungchiBasicProjectile,drawMungchiTracer,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget,heroClearSlot} from '../../assets/render.js';
+import {advanceFireFrame,squadMarch,BODY_WALK,isMungchiBasicProjectile,drawMungchiTracer,formGeom,crowdArrange,formPositions,TIER,TROOP_ART_SCALE,bg3LooseArrange,bg3LooseTarget,heroClearSlot} from '../../assets/render.js';
 test('BG3-02 preoutlined eight-frame matrix is accepted at native HD3 size',()=>{
   assert.deepEqual([ENGINE,FRAMES],[42,8]);
   const src=infantrySource();
@@ -167,7 +167,7 @@ test('BG3-02 loose formation keeps at most three rows without scaling or unstabl
 import './hero-unit.mjs';
 
 import {createSquad,periodicHeal,periodicHealRate} from '../../assets/battle/squad.js';
-import {hudStatusModel,bossHudModel,mountLiveStatus} from '../../assets/battle/hud-status.js';
+import {hudStatusModel,bossHudModel,mountLiveStatus,leaderLevelEffect} from '../../assets/battle/hud-status.js';
 import {syncCampaignView} from '../../assets/battle/campaign-view.js';
 test('BG3 HUD periodic recovery reads the actual pipeline without spending the pool',()=>{
   const def={start:30,nMax:100},sq=createSquad(def);
@@ -252,6 +252,24 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
 
+test('leader level effect uses actual permanent catalog attack, not in-run growth',()=>{
+  assert.equal(leaderLevelEffect({id:'bori',lv:1}),'');
+  assert.equal(leaderLevelEffect({id:'bori',lv:3}),'기본 공격 +18%');
+  assert.equal(leaderLevelEffect({id:'unknown',lv:3}),'');
+  assert.equal(leaderLevelEffect({id:'fox',lv:3,growth:{bonusPct:80}}),'기본 공격 +18%');
+  const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{add(){},toggle(){}},
+    append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;},get lastElementChild(){return this.children.at(-1);}});
+  const old=globalThis.document;globalThis.document={createElement:make};
+  try{
+    const root=make(),badges=[],portrait={id:'skillFace',classList:{toggle(){}},after(el){badges.unshift(el);}};
+    const update=mountLiveStatus(root,null,portrait);
+    const s={phase:'run',squad:{n:20,pool:0},hero:{id:'bori',lv:3}};
+    update(s);assert.equal(badges[0].textContent,'기본 공격 +18%');assert.equal(badges[1].textContent,'Lv.3');
+    update({...s,hero:{id:'fox',lv:1}});assert.equal(badges[0].hidden,true);assert.equal(badges[1].textContent,'Lv.1');
+    update({...s,hero:null});assert.ok(badges.every(b=>b.hidden));
+  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
+});
+
 test('HD3 product source contains only registered matrices; no PNG or environment fallback',async()=>{
   const {createBG3MatrixSource}=await import('../../assets/pix/bg3-source.js');
   const {shotgunInfantrySource}=await import('../../assets/pix/bg3-infantry.js');
@@ -331,17 +349,13 @@ test('arithmetic gate panels match the title mark while gameplay valence stays s
   assert.equal(cellGood({op:'mul',v:1}),0);
 });
 
-test('living boss arena advances infantry frames without requiring forward motion or a mode-specific flag',()=>{
-  const live={hp:100,dead:false};
-  assert.equal(arenaFootMarch('arena',live,20),true);
-  for(const phase of ['run','won','lost','offer','aborted']) assert.equal(arenaFootMarch(phase,live,20),false);
-  assert.equal(arenaFootMarch('arena',null,20),false);
-  assert.equal(arenaFootMarch('arena',{hp:0},20),false);
-  assert.equal(arenaFootMarch('arena',{...live,dead:true},20),false);
-  assert.equal(arenaFootMarch('arena',live,0),false);
-  assert.equal(arenaFootMarch('arena',live,20,true),false);
+test('a living squad always marches, even standing still (user decision 2026-12-22)',()=>{
+  for(const phase of ['run','arena','offer']) assert.equal(squadMarch(phase,20),true,phase);
+  for(const phase of ['won','lost','aborted']) assert.equal(squadMarch(phase,20),false,phase);
+  assert.equal(squadMarch('arena',0),false);
+  assert.equal(squadMarch.length,2,'boss state, vehicle rank and reduced motion must not stop the march again');
   assert.equal(new Set(Array.from({length:8},(_,i)=>
-    advanceFireFrame(BODY_WALK,(i+.1)/BODY_WALK.fps,0,arenaFootMarch('arena',live,20)))).size,8);
+    advanceFireFrame(BODY_WALK,(i+.1)/BODY_WALK.fps,0,squadMarch('arena',20)))).size,8);
 });
 
 test('Mungchi contrast tracer uses only the authoritative basic projectile, not body fire or actives',()=>{

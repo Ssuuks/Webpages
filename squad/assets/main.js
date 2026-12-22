@@ -494,10 +494,23 @@ function toast(text, ms = 2200, townOnly = false) {
   if(townOnly && ($('scrTown').hidden || $('scrTown').inert))return;
   const el = $('toast');
   el.classList.toggle('town-only',townOnly);
+  el.classList.toggle('hero-only',mode==='hero');
   el.textContent = text;
   el.hidden = false;
   clearTimeout(toastT);
   toastT = setTimeout(() => { el.hidden = true; }, ms);
+}
+let stageStartNoticeT=0;
+function clearStageStartNotice(){
+  clearTimeout(stageStartNoticeT);
+  $('stageStartNotice').hidden=true;
+}
+function showStageStartNotice(text){
+  clearStageStartNotice();
+  if(!text)return;
+  const notice=$('stageStartNotice');
+  notice.textContent=text;notice.hidden=false;
+  stageStartNoticeT=setTimeout(clearStageStartNotice,1600);
 }
 let arenaSpeechT = 0;
 /* 보스 등장 띠(0.2초 뒤부터 1.4초)가 지나간 뒤에 띄운다 — 띠의 이름·칭호·대사를 덮지 않게(보스 체력 막대와 같은 1.6초) */
@@ -575,6 +588,7 @@ let townSceneVisible = false;
 let vnBattleReveal;
 function show(id) {
   if(id!=='scrTown' && $('toast').classList.contains('town-only'))$('toast').hidden=true;
+  if(id!=='scrHero' && $('toast').classList.contains('hero-only'))$('toast').hidden=true;
   closeResourceHint();
   vnBattleReveal?.cancel();
   vnBattleReveal = null;
@@ -598,7 +612,9 @@ function show(id) {
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('btnPause').hidden = mode !== 'play' && mode !== 'pick';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
+  if(id==='scrCard')showHudCoins(data.coins);
   if(!['play','pause','pick'].includes(mode)){$('hudBossNear').hidden=true;$('hudLiveStatus').hidden=true;}
+  if(mode!=='play')clearStageStartNotice();
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
   syncSkillAvoidRect();
@@ -878,7 +894,7 @@ async function talkToVisitor(id) {
 }
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); jumpToLevel(); armHistory(); }
 let heroTab = 'hero';
-function openHero(tab = 'hero', id = data.deck.lead, details = false, slot) { sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, details, slot); renderHero(); show('scrHero'); armHistory(); }
+function openHero(tab = 'hero', id = data.deck.lead, details = false, slot) { const reopening=mode!=='hero'; sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, details, slot); renderHero(); show('scrHero'); if(reopening){const screen=$('scrHero');for(const pane of screen.querySelectorAll('.sheet,.ssd-scroll'))pane.scrollTop=0;} armHistory(); }
 function openUpg(only = '') { if (presettled()) { sfx.deny(); toast('첫 마을 정착 뒤에 강화할 수 있어요'); return; } sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
@@ -2389,13 +2405,11 @@ function startLevel(L, opts = {}) {
     const first = L === 1 && runCycle === 1 && firstSortie(data);
     sfx.click();
     prepareRun(L);
-    begin(L, {fromVN: opts.fromVN === true});
-    if (first) return;
     const g = starGoals(par, lv);
     const bits = [`레벨 ${L}`];
     if (tg.label) bits.push(tg.label + (tg.coinMul > 1 ? ` 코인 ${mulText(tg.coinMul)}` : ''));
     bits.push(support ? `지원 +${support}명` : `★★★ ${g.three}명`);
-    toast(bits.join(' · '), 1600);
+    begin(L, {fromVN: opts.fromVN === true, stageNotice:first?'':bits.join(' · ')});
     return;
   }
   $('cardMix').textContent=stageMixText(L);
@@ -3790,7 +3804,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
   window.addEventListener('pointercancel', (e) => release(e, false));
 }
 
-function begin(L, {fromVN=false}={}) {
+function begin(L, {fromVN=false,stageNotice=''}={}) {
   if(continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
@@ -3814,13 +3828,13 @@ function begin(L, {fromVN=false}={}) {
       }
     }
     if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
-    await beginOwned(L, {fromVN});
+    await beginOwned(L, {fromVN,stageNotice});
   });
 }
 /* 출격 승인(A01): 보급품 값 · 마을 하루 · 첫 체크포인트를 run.launch 한 번으로 확정한 뒤에만 판을 움직인다.
    방어전 · 복구전은 이어하기가 없는 기존 정책 그대로(종료 사실만 defense.terminal로) */
 let launching=false;
-async function beginOwned(L, {fromVN}) {
+async function beginOwned(L, {fromVN,stageNotice}) {
   if(launching)return;
   const raid=isRaid(), record=run;
   if(!raid){
@@ -3858,6 +3872,7 @@ async function beginOwned(L, {fromVN}) {
   $('tip').hidden = true;
   setSkillFace();
   show(null);
+  showStageStartNotice(stageNotice);
   // Presentation only: the committed first battle frame is revealed in place.
   // No timer delays launch or consumes input; all other exits cancel the veil.
   if (fromVN && !blurred && !document.hidden && !data.set.low && !autoLow &&
@@ -4412,7 +4427,9 @@ function watchTips() {
 function handleEvents(ev) {
   if (!ev.length) return;
   renderer.events(s, ev);
+  const cues = renderer.takeCues();
   if (attract) return;
+  for (const c of cues) sfx.cue(c.t, c.k);
   // 이번 묶음에서 켜진 시너지(2단계): 카드·탄종 상자 알림이 이름을 함께 싣고(알림은 한 칸이라 뒤 것이 앞 것을 덮는다), 남은 것(철창·금색 칸의 특수병)은 끝에 따로
   let combos = null, combosShown = false;
   let lost = null;   // 이번 묶음에서 폭발에 부서진 상자·철창(한 폭발에 둘이 나가도 알림은 한 줄)
@@ -4426,10 +4443,16 @@ function handleEvents(ev) {
         endTutorial();   // 첫 게이트를 지나면 손대지 않았어도 느린 진행을 끝낸다
         noteGate(e);
         break;
+      case 'foeHit': sfx.hit(); break;
+      case 'bossWarn': if (e.kind !== 'summon') sfx.slamWarn(e.warn); break;
+      case 'bossCast': sfx.bossCast(e.role); vibe(e.role === 'line' ? 20 : 45); break;
+      case 'propBreak': sfx.crate(); break;
+      case 'bossHit': sfx.bossHit(e.k); break;
+      case 'bossBreak': sfx.bossBreak(); vibe(45); if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) slow(0.06, 70); break;   // 순간 멈춤
       case 'kill': sfx.kill(); seen(data, 'foe', e.kind); break;
       case 'bite': sfx.hurt(); break;
       case 'loss':
-        if (e.cause === 'saw') sfx.blade();
+        if (e.cause === 'saw') sfx.blade(); else sfx.loss(e.n);
         if (e.n >= 10) vibe(25);
         if (e.cause === 'fog' && s.endless) {   // 독안개(적 변이 — 35절): 처음 닿으면 멈추고 알려 주고, 그 뒤로는 가끔 짧게
           if (!fogTold) { fogTold = true; showGuide('초록 안개에 서면 병력이 줄어요 — 길 가운데로 오세요', '독안개'); }
@@ -4757,6 +4780,8 @@ const CAUSE = {
   spit: ['독침에 당했어요', '초록 표시가 보이면 바로 옆으로 피하세요'],
   pool: ['오염 웅덩이를 밟았어요', '보라 좀비가 쓰러진 자리를 피하세요'],
   boss: ['보스를 막지 못했어요', '빨간 구역을 피하고 보스 정면에 서세요'],
+  'boss-clash': ['보스를 막지 못했어요', '빨간 구역을 피하고 보스 정면에 서세요'],
+  wipe: ['병력이 모두 사라졌어요', '편성을 정비하고 다시 도전하세요'],
   summon: ['보스가 부른 졸개에게 당했어요', '졸개가 다가오기 전에 쏘세요'],
   crate: ['부수지 못한 상자·철창에 부딪혔어요', '다 부수거나 비켜 가세요'],
   bomb: ['자폭 좀비가 품에서 터졌어요', '빨간 고리 좀비는 멀리서 쏘세요'],
@@ -4925,7 +4950,7 @@ async function finishNow(onWriteFailure) {
   if (joined2.length) lines.push(['새 대장 합류', joined2.map((id) => HEROES[id].name).join(', ')]);
   if(newMates.includes('click')&&ownedHero('click')&&!joined2.includes('click'))lines.push(['새 대장 합류','딸깍 · 전 판 ★★★ 달성']);
   const otherMates=newMates.filter(id=>id!=='click');
-  if (otherMates.length) lines.push(['새 동료 합류', `${otherMates.map((id) => MATES[id].name).join(', ')} — 훈련소에서 만나요`]);
+  if (otherMates.length) lines.push(['새 동료 합류', `${otherMates.map((id) => MATES[id].name).join(', ')} — ${presettled() ? '동료 편성에서 만나요' : '훈련소에서 만나요'}`]);
   const newCampaignAmmo=paid ? campaignAmmoIds().filter(id=>ammoOpenOf(data,id)&&!campaignAmmoBefore.has(id)) : [];
   const newExpeditionAmmo=newAmmo.filter(id=>!campaignAmmoEligible(id));
   if(paid&&!labBefore&&labInfo(data).open)lines.push(['새로 열림','연구소']);
@@ -5093,7 +5118,7 @@ function setSkillFace() {
     $('skillLbl').textContent = HEROES[s.hero.id].skill.name;
   }
 }
-let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillPercent = -1, skillHeroId = '';
+let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillHeroId = '';
 let spKey = 0;
 function updateHeroUi() {
   const btn = $('skillBtn');
@@ -5108,16 +5133,14 @@ function updateHeroUi() {
   if(st==='active' && (skillState!=='active' || h.act>skillDuration))skillDuration=h.act;
   const p=st==='active' ? h.act/skillDuration : h.charge;
   btn.style.setProperty('--p', Math.min(1,Math.max(0,p)).toFixed(3));
-  const percent = Math.round(Math.min(1,Math.max(0,h.charge))*100);
-  if (st !== skillState || seconds !== skillSeconds || auto !== skillAuto || (st==='charge' && percent!==skillPercent) || skillHeroId!==h.id) {
+  if (st !== skillState || seconds !== skillSeconds || auto !== skillAuto || skillHeroId!==h.id) {
     skillState=st;
     skillSeconds=seconds;
     skillAuto=auto;
-    skillPercent=percent;
     skillHeroId=h.id;
     const name=HEROES[h.id].skill.name;
     const label=st==='ready' ? (auto?'자동 대기':'준비!') : st==='active' ? `발동 ${seconds}초` :
-      st==='cooldown' ? `대기 ${seconds}초` : `충전 ${percent}%`;
+      st==='cooldown' ? `대기 ${seconds}초` : '충전 중';
     btn.classList.toggle('ready', st === 'ready' && !auto);
     btn.classList.toggle('active', st === 'active');
     btn.classList.toggle('auto',auto);
@@ -5285,7 +5308,7 @@ function musicMood() {
   if (b && b.hp > 0) {
     const k = b.hp / (b.max || 1);
     const qn = Math.ceil(k * 4);
-    if (qn < bossQ) { if (bossQ <= 4 && (qn === 3 || qn === 1)) sfx.crack(); bossQ = qn; }
+    if (qn < bossQ) bossQ = qn;
     else if (qn > bossQ) bossQ = qn;
     if (music) { if (music.setTempo) music.setTempo(1); music.setMood(((s.battleTag??tagOf(s.L || 1).tag) === 'super' ? 0.85 : 0.65) + (k < 0.25 ? 0.2 : 0), !!b.enraged); }   // 보스 곡은 제 빠르기(이미 빠르다)
     return;
@@ -5371,7 +5394,7 @@ function frame(now) {
 /* 상태가 아직 없을 때 그릴 빈 길 */
 const idleState = { t: 0, L: 1, squad: { x: 0, z: 0, vz: 0, n: 0, tier: 0, sp: [] }, rows: [], props: [], saws: [], foes: [], spits: [], bullets: [], rockets: [], boss: null, hero: null, phase: 'run' };
 
-let hudCache = '';
+let hudCache = '',skillAvoidLevelKey='';
 function showHudCoins(amount) {
   $('hudCoins').textContent = compact(amount);
   $('hudCoins').setAttribute('aria-label', `코인 ${amount.toLocaleString('ko')}`);
@@ -5384,6 +5407,8 @@ function updateHud() {
   const region=s.raid?'':campaignBiome(s.L,s.endless?1:runCycle).name;
   if($('hudRegion').textContent!==region)$('hudRegion').textContent=region;
   updateLiveStatus(s,renderer.skillIntroActive);
+  const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}`:'';
+  if(skillKey!==skillAvoidLevelKey){skillAvoidLevelKey=skillKey;syncSkillAvoidRect();}
   updateNearBoss(s,renderer.bossHudAnchor,intro);
   updateBossPatternUi();
   const p = s.boss ? 1 : progress(s);
@@ -5436,7 +5461,9 @@ function syncSkillAvoidRect() {
   const button=$('skillBtn');
   if(button.hidden){renderer.setSkillAvoidRect(null);return;}
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
-  renderer.setSkillAvoidRect({left:r.left-c.left,top:r.top-c.top,right:r.right-c.left,bottom:r.bottom-c.top});
+  const labels=[...button.querySelectorAll('.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')].map(el=>el.getBoundingClientRect());
+  renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:r.top-c.top,
+    right:Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom:Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top});
 }
 function syncFormationHudTop() {
   const panel = document.querySelector('#hud .hud-bottom');
