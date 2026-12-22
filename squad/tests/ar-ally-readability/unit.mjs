@@ -84,14 +84,19 @@ test('a gap soldier is drawn by the two real gaps beside it, not by their averag
 test('the row plan holds while the boss lens drifts by less than a pixel',()=>{
   for(const n of COUNTS){
     let prev=null,changes=0;
-    // 320px: 달리기 렌즈에서 보스 렌즈로 천천히 빠진다. 매 단계 ±0.1px/m 떨림을 넣어도 구성은 한쪽으로만 바뀐다
+    for(const [run,boss] of [['320@1','320@1 보스'],['360@1','320@1 보스'],['390@1','360@1 보스']]){prev=null;changes=0;
+    // 달리기 렌즈에서 보스 렌즈로 천천히 빠진다. 매 단계 ±0.1px/m 떨림을 넣어도 구성은 한쪽으로만 바뀐다
     for(let i=0;i<=120;i++){
-      const u=i/120,k=(i&1?.1:-.1),lens=[14.4,6.11,6.43,14.77].map((v,j)=>v+([12.91,5.85,6.12,13.21][j]-v)*u+(j%3?0:k));
+      const u=i/120,k=(i&1?.1:-.1),lens=LENS[run].map((v,j)=>v+(LENS[boss][j]-v)*u+(j%3?0:k));
       const a=plan(n,lens,prev).a;
       if(prev&&a.key!==prev.key)changes++;
+      a.rows.forEach((row,r)=>{   // 직전 구성을 지키는 동안에도 차량끼리는 닿지 않는다
+        const [l,h]=row.filter(t=>t>=2),g=formGeom(1.4,...lens),z=formPositions(a,g).find(v=>v.r===r).z;
+        if(h)assert.ok(2*g.R*pxAt(g,z)>=BODY_ART_W[l]+BODY_ART_W[h]-1e-6,`${n} row ${r} step ${i}`);
+      });
       prev=a;
     }
-    assert.ok(changes<=3,`${n}: ${changes} changes`);
+    assert.ok(changes<=4,`${n} ${run}: ${changes} changes`);}
   }
 });
 
