@@ -6,7 +6,7 @@ import {prepareSummon} from '../domain/roster.js';
 import {planCampaignSettlement,planEndlessSettlement,planEnding} from '../domain/settlement.js';
 import {WALLET_IDS as W} from '../catalog/wallet-data.js';
 import {rosterFactsOf,narrativeCtx} from './owners.js';
-import {sceneQuery,sceneHasUpcoming} from '../domain/scene.js';
+import {sceneQuery,sceneHasUpcoming,sceneUpcomingIds} from '../domain/scene.js';
 import {defaults} from '../store.js';
 import {walletPort,SUPPLY_EMPTY} from './game.js';
 
@@ -34,6 +34,7 @@ const uint32=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 /** N01 read model over one game (queue head, active session, past list). */
 export const sceneNow=(catalog,g)=>sceneQuery(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog);
 export const sceneUpcoming=(catalog,g,where)=>sceneHasUpcoming(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog,where);
+export const scenesAhead=(catalog,g,where)=>sceneUpcomingIds(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog,where);
 export function createCommands({catalog}){
   function keepRoute(tx,route){
     if(route)tx.patchApp(a=>{a.sceneRoute={id:tx.newId(),route};});
