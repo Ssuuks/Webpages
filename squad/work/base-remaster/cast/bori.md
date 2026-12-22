@@ -65,7 +65,7 @@ location: "고개 보건소 앞"
 cast: ["narr","bori","mungchi"]
 purpose: "의료인과 엉뚱한 취향의 첫인상"
 conflictActionDecision: ["부대 상태 확인","몬스터에 대한 엉뚱한 관심","환자를 책임지고 함께 떠날 선택"]
-lines: [{"who":"narr","text":"구급 가방을 든 보리가 뛰어나왔다."},{"who":"bori","text":"어머, 다치신 분 계세요? 잠깐만요. 그 팔 좀 보여 주세요."},{"who":"narr","text":"보리가 다친 주민의 팔에 붕대를 감았다."},{"who":"bori","text":"네, 됐어요! 당분간은 무거운 거 들지 마세요."},{"who":"narr","text":"저쪽에서 몬스터 한 마리가 멀어졌다."},{"who":"bori","text":"어머! 저 아이 좀 보세요!"},{"who":"mungchi","text":"어디? 좀비?"},{"who":"bori","text":"다리가 저렇게 짧은데 얼마나 열심히 뛰는지 봐요. 너무 귀엽지 않아요?"},{"who":"narr","text":"뭉치가 멀어지는 녀석과 보리를 번갈아 봤다."},{"who":"mungchi","text":"……저게?"},{"who":"bori","text":"네!"},{"who":"narr","text":"보리가 보건소 쪽으로 돌아섰다."},{"who":"bori","text":"아, 지휘관님. 여기 계신 환자분들도 같이 데려가 주실 수 있어요?"},{"who":"narr","text":"고개를 끄덕였다."},{"who":"bori","text":"감사해요! 가는 동안은 제가 돌볼게요!"}]
+lines: [{"who":"narr","text":"보건소에서 구급 가방을 든 사람이 뛰어나왔다."},{"who":"bori","text":"어머, 다치신 분 계세요? 잠깐만요. 그 팔 좀 보여 주세요."},{"who":"narr","text":"그 사람이 다친 주민의 팔에 붕대를 감았다."},{"who":"bori","text":"네, 됐어요! 당분간은 무거운 거 들지 마세요."},{"who":"narr","text":"저쪽에서 몬스터 한 마리가 멀어졌다."},{"who":"bori","text":"어머! 저 아이 좀 보세요!"},{"who":"mungchi","text":"어디? 좀비?"},{"who":"bori","text":"다리가 저렇게 짧은데 얼마나 열심히 뛰는지 봐요."},{"who":"bori","text":"너무 귀엽지 않아요?"},{"who":"narr","text":"뭉치가 멀어지는 녀석과 그 사람을 번갈아 봤다."},{"who":"mungchi","text":"……저게?"},{"who":"bori","text":"네!"},{"who":"narr","text":"그 사람이 보건소 쪽으로 돌아섰다."},{"who":"bori","text":"아, 전 여기 간호사 보리예요."},{"who":"bori","text":"안에 계신 환자분들도 같이 데려가 주실 수 있어요?"},{"who":"narr","text":"고개를 끄덕였다."},{"who":"bori","text":"감사해요! 가는 동안은 제가 돌볼게요!"}]
 cue: "구급 가방, 전문적 표정에서 반색, 다시 환자를 먼저 챙기는 행동. 실제 전투에 없는 구조 인원 추가 금지; NPC 동행과 전투 영웅 지급 분리"
 estimatedReadingSeconds: 38
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
@@ -91,7 +91,7 @@ location: "마을 보건소"
 cast: ["bori","cmd"]
 purpose: "자발적 전투 합류"
 conflictActionDecision: ["현장 의료의 필요","개인적 호기심","출격 자원"]
-lines: [{"who":"bori","text":"지휘관님, 이제 저도 부대에 들어가고 싶어요. 다음 출격에 데려가 주세요!"},{"who":"bori","text":"환자가 생기면 현장에서 바로 처치하는 게 좋으니까요."},{"who":"bori","text":"그리고 출격할 때마다 신기한 아이들을 그렇게 많이 만나신다면서요? 저도 보고 싶어요!"},{"who":"narr","text":"보리가 구급 가방을 단단히 멘다."},{"who":"bori","text":"걱정 마세요. 간호는 제가 전문가니까요."}]
+lines: [{"who":"bori","text":"지휘관님, 이제 저도 부대에 들어가고 싶어요."},{"who":"bori","text":"다음 출격에 데려가 주세요!"},{"who":"bori","text":"환자가 생기면 현장에서 바로 처치하는 게 좋으니까요."},{"who":"bori","text":"그리고 출격할 때마다 신기한 아이들을 만나신다면서요?"},{"who":"bori","text":"저도 보고 싶어요!"},{"who":"narr","text":"보리가 구급 가방을 단단히 멨다."},{"who":"bori","text":"걱정 마세요. 간호는 제가 전문가니까요."}]
 cue: "기존 획득 카드/편성 명시 선택; 새 보상 없음"
 estimatedReadingSeconds: 20
 skipReplay: "기존 seen 시작 시 기록, skip/지난 이야기 유지; 지급은 joinByProgress; 카드 ack 별도"

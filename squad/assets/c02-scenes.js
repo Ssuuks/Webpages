@@ -14,9 +14,14 @@ export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
     const {start,end}=C02_REGIONS[index];
     return region.scenes.map(scene=>{
       const card=scene.phase==='entry'||scene.phase==='preBoss';
-      const trigger=scene.opens?'event':card?'card':scene.phase==='ending'?'ending':'after';
+      const trigger=scene.opens||scene.joins?'event':card?'card':scene.phase==='ending'?'ending':'after';
       const L=card&&scene.phase==='entry'?start:scene.afterStage?start+scene.afterStage-1:end;
-      const rules=scene.opens
+      // A new companion's scene comes with the join receipt. A save that already had them sees it once in the
+      // village, as long as the next region has not started.
+      const rules=scene.joins
+        ?[{kind:'any',children:[eq('trigger-event','join:'+scene.joins),{kind:'all',children:[eq('trigger-event',TOWN_VISIT),
+          {kind:'fact',fact:{kind:'member-owned',id:'mate:'+scene.joins}},clear(L-1),{...clear(L),op:'lt'}]}]}]
+        :scene.opens
         ?[eq('trigger-event',TOWN_VISIT),clear(L),{kind:'compare',metric:{kind:'total-stars'},op:'gte',value:AMMO[scene.opens].stars}]
         :[eq('trigger-cycle',2),card?eq('trigger-level',L):clear(L)];
       const batch=region.id+':'+trigger+':'+L;
