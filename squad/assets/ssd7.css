@@ -1279,8 +1279,8 @@ body:has(#scrPick:not([hidden])) #zoneBanner{display:none}
 .join-sheet .join-nameplate{padding:0;border:0;border-radius:0;background:none}
 .join-sheet #joinName{font-size:clamp(26px,8vw,36px);font-weight:800}
 .join-sheet #joinSummary{min-height:0;place-items:center start;padding:2px 0 12px;border:0;border-radius:0;background:none;text-align:left;font-size:16px;line-height:1.5}
-.join-sheet footer :is(button,button.primary){min-height:52px;background:transparent var(--product-assets-join-ui-button-navy) center/100% 100% no-repeat;font:800 16px/1.2 var(--ui-system-font)}
-.join-sheet footer button.primary{background-image:var(--product-assets-join-ui-button-gold);filter:none}
+.join-sheet footer :is(button,button.primary){min-height:52px;background:var(--product-assets-join-ui-button-navy,none) center / 100% 100% no-repeat,linear-gradient(#263e60,#182a44) center / 80% 70% no-repeat;font:800 16px/1.2 var(--ui-system-font)}
+.join-sheet footer button.primary{background-image:var(--product-assets-join-ui-button-gold,none),linear-gradient(#f1d48e,#d9ad5d);filter:none}
 .join-sheet .join-details{border:1px solid #577695;border-radius:15px;background:#0d1d34f2;padding:12px}
 .join-sheet :is(#joinReplay,#joinSkip){border:1px solid #617d9d;border-radius:8px;background:#263e60;box-shadow:none;color:#fff;font:700 14px/1.2 var(--ui-system-font)}
 #scrJoin .join-details .join-detail-title{font-family:inherit}

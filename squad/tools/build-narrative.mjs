@@ -10,6 +10,7 @@ import {compileCatalog} from '../assets/catalog/compile.js';
 import {narrativeContracts} from '../assets/catalog/narrative-data.js';
 import {walletSchemas,walletDefinitions} from '../assets/catalog/wallet-data.js';
 import {rosterSchemas,rosterDefinitions} from '../assets/catalog/roster-data.js';
+import {applySlots,readySlots} from './lib/vn-art-slots.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8');
 function fingerprint(s){let h=14695981039346656037n;for(let i=0;i<s.length;i++)h=BigInt.asUintN(64,(h^BigInt(s.charCodeAt(i)))*1099511628211n);return h.toString(16).padStart(16,'0');}
@@ -181,6 +182,13 @@ export function buildProduct(){
    if(a.fallbackArt)checkArt(resolvePoseArt(a.fallbackArt),sw,label);
   }
  });
+ // Reserved picture places take over only once their art is an approved delivery.
+ const ready=readySlots(artDelivery);
+ for(const d of defs){
+  const id=d.id.slice('narrative-scene:'.length),frames=applySlots(id,d.data.frames,ready);
+  for(const [i,f] of frames.entries())if(f!==d.data.frames[i])checkArt('./assets/town/story-'+(f.visual.cg??f.visual.background)+'.webp',sw,id+':'+i);
+  d.data.frames=frames;
+ }
  // Run the same schema, typed conditions and references as the game.
  compileCatalog({schemaVersion:1,rulesVersion:1,profile:'product',definitions:[...walletDefinitions(),...rosterDefinitions(),...defs]}, {schemas:{...walletSchemas,...rosterSchemas,...narrativeContracts.schemas},variables:narrativeContracts.variables});
  return render(defs);
