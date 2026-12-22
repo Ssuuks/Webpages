@@ -18,9 +18,9 @@ export const growthPace = kind => Object.hasOwn(GROWTH_PACE, kind) ? GROWTH_PACE
 export const maxGrowthStep = (pace = GROWTH_PACE.default) => MAX_GROWTH_BONUS_PCT / pace.pct;
 
 export const HERO_GROWTH_ROLES = Object.freeze({
-  'bhero:mungchi': 'operations', 'bhero:cat': 'operations', 'bhero:puppy': 'operations',
+  'bhero:mungchi': 'operations', 'bhero:cat': 'operations', 'bhero:puppy': 'operations', 'bhero:click': 'operations',
   'bhero:nabi': 'attack', 'bhero:fox': 'attack', 'bhero:penguin': 'attack',
-  'bhero:bori': 'defense', 'bhero:sprite': 'defense', 'bhero:newt': 'defense',
+  'bhero:bori': 'defense', 'bhero:sprite': 'defense', 'bhero:newt': 'defense', 'bhero:eutteum': 'defense',
 });
 export const SPECIAL_DAMAGE_COEFFICIENTS = Object.freeze({
   'bspecial:sniper': 1, 'bspecial:rocket': 0.45, 'bspecial:flame': 0.25, 'bspecial:medic': 0,
@@ -28,10 +28,25 @@ export const SPECIAL_DAMAGE_COEFFICIENTS = Object.freeze({
 
 // CD-BAL hero presets (V3 only): basic-slot coefficient per captain on top of the CG-01 role budget (heroDps), default 1.
 // Compensates kits whose basic attack lands less often than the role budget assumes, measured on the standard presets:
-// 모루(fox, 4 m) and 영차(newt, 5 m) are melee reach; 나비(nabi) snipes one target at a time; 짤랑(puppy) clears the
-// front obstacle first (clearFront), so part of its basic budget lands on props. Applied by forces.desired.
-export const HERO_DAMAGE_COEFFICIENTS = Object.freeze({ 'bhero:fox': 1.5, 'bhero:nabi': 1.5, 'bhero:newt': 2, 'bhero:puppy': 1.5 });
+// 모루(fox, 4 m) and 영차(newt, 5 m) are melee reach; 나비(nabi) snipes one target at a time; Below 1: 짤랑(puppy) hits up to
+// eight foes three times per cast, each at the single-target budget, so its area basic is cut (2026-12-22, was 1.5).
+// Applied by forces.desired.
+export const HERO_DAMAGE_COEFFICIENTS = Object.freeze({ 'bhero:fox': 1.5, 'bhero:nabi': 1.5, 'bhero:newt': 2, 'bhero:puppy': 0.4 });
 export const heroDamageCoefficient = id => HERO_DAMAGE_COEFFICIENTS[id] ?? 1;
+
+// Body gun trade-off, one table for every mode (2026-12-22): range stays with the gun, so the long rifle really fires
+// slower and the short shotgun hits harder. `rate` multiplies the live fire rate (the catalog period cannot do this:
+// attackForDps gives a slower period a bigger shot); `power` multiplies damage per shot. Missing = 1.
+export const BODY_WEAPON_TUNING = Object.freeze({
+  'bweapon:rifle': Object.freeze({rate: 0.92, power: 1}),
+  'bweapon:shotgun': Object.freeze({rate: 1, power: 1.2}),
+});
+const PLAIN_WEAPON = Object.freeze({rate: 1, power: 1});
+export const bodyWeaponTuning = id => Object.hasOwn(BODY_WEAPON_TUNING, id) ? BODY_WEAPON_TUNING[id] : PLAIN_WEAPON;
+/** Crowd bonus of a kit's basic attack (kit data `crowd`, V3 only), whole percent: 0 at the reference troops, `bonusPct` at
+ *  `fullRatio` times them. It follows the live count, so losses lower it. Kits without `crowd` have none. */
+export const crowdBonusPct = (crowd, n, reference) => !crowd || !(reference > 0) ? 0
+  : Math.floor(crowd.bonusPct * Math.max(0, Math.min(1, (n / reference - 1) / (crowd.fullRatio - 1))) + 1e-9);
 
 /** Unassigned captains have the temporary 0.20N budget, without a formal role. */
 export const heroGrowthRole = id => Object.hasOwn(HERO_GROWTH_ROLES, id) ? HERO_GROWTH_ROLES[id] : null;
@@ -92,11 +107,12 @@ export function nextGrowthSegment(growth, z) {
   return {eligibleKills: growth.eligibleKills, priorMm: distanceMm(growth), originZ, highZ: originZ, ...(growth.promotion?{promotion:growth.promotion}:{})};
 }
 
-export function growthFacts(growth, squad, captain, pace = GROWTH_PACE.default) {
+/** `crowd` = {pct, max} of the live crowd bonus, for a captain whose kit has one. */
+export function growthFacts(growth, squad, captain, pace = GROWTH_PACE.default, crowd = null) {
   const role = heroGrowthRole(captain), mm = distanceMm(growth);
   const step = growthStep(role, growth.eligibleKills, mm, pace);
-  return {role, segmentPeak: squad.segmentPeak, eligibleKills: growth.eligibleKills,
-    distanceMm: mm, step, bonusPct: step * pace.pct, capped: step === maxGrowthStep(pace)};
+  return {role, segmentPeak: squad.segmentPeak, eligibleKills: growth.eligibleKills, distanceMm: mm, step,
+    bonusPct: crowd ? crowd.pct : step * pace.pct, capped: crowd ? crowd.pct === crowd.max : step === maxGrowthStep(pace)};
 }
 
 /** Base single-target throughput excludes attack-speed buffs and bonus/rider effects. */

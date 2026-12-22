@@ -59,7 +59,7 @@ function definitionSet() {
     const a=source.data;
     if(p.padScale!==undefined)a.volley.lane.pad*=p.padScale;
     a.delivery.pierce.maxTargets=p.hits;
-    if(p.hits>1){a.delivery.pierce.retain=0.6;a.coefficient*=0.96;}
+    if(p.hits>1){a.delivery.pierce.retain=p.retain??0.6;a.coefficient*=0.96;}
     if(l2.has(source.id)||w.profiles.some(q=>q.key===p.key))throw new Error('Duplicate E06 profile: '+p.key);
     l2.set(source.id,source);w.profiles.push({key:p.key,template:source.id});
   }

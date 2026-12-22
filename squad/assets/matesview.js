@@ -79,6 +79,26 @@ export function createMatesView(ctx) {
     const box = el('div', 'mate-roles');
     const lead = el('div', 'skill-box');
     const H = HEROES[id], P = PETS[id], M = MATES[id];
+    // Acquisition is a short overview of the current sortie kit, not the legacy
+    // descriptions of other modes. Training keeps its full exact detail.
+    if (join) {
+      const lv = Math.max(1, heroLvOf(D(), id));
+      const notes = trainingCombatNotes(id, lv, supLv(D(), id));
+      if (notes) {
+        const compact = notes.skill
+          .replace(/전방 \d+(?:\.\d+)?m의 적을 때려 밀치고 잠시 멈춰요\./g, '전방 적 밀치기·멈춤')
+          .replace(/전방 \d+(?:\.\d+)?m의 적을 때려 밀쳐 내요\./g, '전방 적 밀치기')
+          .replace(/사거리 \d+(?:\.\d+)?m · 반경 \d+(?:\.\d+)?m /g, '')
+          .replace(/사거리 \d+(?:\.\d+)?m에서 /g, '')
+          .replace(/사거리 \d+(?:\.\d+)?m, 밀집 지점 반경 \d+(?:\.\d+)?m를 /g, '밀집 지점을 ')
+          .replace(/맞은 일반 적은 각각 (\d+(?:\.\d+)?)초 동안 움직이지 못하지만 공격은 할 수 있어요/g, '일반 적 이동만 속박 $1초');
+        lead.innerHTML = '<b>출격 대장 · Lv'+lv+'</b>스킬 · '+notes.skillName+': '+compact+'<br>패시브 · '+notes.passiveName+': '+notes.passive;
+        const support = el('div', 'skill-box');
+        support.innerHTML = '<b>출격 지원</b>'+notes.support;
+        box.append(lead, support);
+        return box;
+      }
+    }
     const shout = shoutOf(D(), id);
     const notes = join ? joinCombatNotes(id, Math.max(1, heroLvOf(D(), id)), supLv(D(), id)) : null;
     const rp = showProgression && m && m.res ? resPct(m.res) : null;
@@ -93,7 +113,7 @@ export function createMatesView(ctx) {
       // 지원 설명은 출격 카탈로그에서 읽는다(훈련소와 같은 문구). 옛 펫 설명(P.text)은 쓰지 않는다.
       const supportText = at => trainingCombatNotes(id, 1, at).support;
       sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${notes?.supportName ?? P.fxName}: ${notes?.support ?? supportText(lv)}` + (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<br><em>${st + 1}성: ${supportText(lv + 2)}</em>` : '') +
-        (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}”</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+        (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}” — 지원 효과가 발동하면 얼굴 아이콘이 반짝여요.</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;

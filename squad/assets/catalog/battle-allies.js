@@ -1,5 +1,6 @@
-// CD-E06-AB production allied definitions. All numbers provisional; no legacy or runtime imports.
+// CD-E06-AB production allied definitions. All numbers provisional; no runtime imports; ammo numbers come from combat-tuning.js.
 // IDs are stable data references, not character definitions or engine dispatch keys.
+import { AMMO_LIVE, GUN_ROUND } from './combat-tuning.js';
 const S = value => ({ value, unit: 'Sec' }), M = value => ({ value, unit: 'M' });
 const def = (namespace, key, data, anchor) => ({ namespace, id: namespace + ':' + key,
   source: 'catalog/battle-allies.js; roster.js#' + anchor, data });
@@ -25,10 +26,11 @@ export function bodyWeaponId(rosterKey) {
   if (!Object.hasOwn(BODY_WEAPON_IDS, rosterKey)) throw new TypeError('Unknown roster gun: '+rosterKey);
   return BODY_WEAPON_IDS[rosterKey];
 }
+// The two chosen guns have their own attack types: heroes and arcs of the 'rifle'/'shotgun' types keep their affinity when a gun is tuned.
 const guns = [
-  { key: 'rifle', type: 'light', hz: 10, range: 30, pad: 0.42, speed: 45, coef: 1 },
-  { key: 'shotgun', type: 'shotgun', hz: 4, range: 24, pad: 1.52, speed: 40, coef: 2 },
-  { key: 'marksman', type: 'rifle', hz: 3, range: 40, pad: 0.12, speed: 120, coef: 2.5 },
+  { key: 'rifle', type: 'light', hz: 10, range: 30, pad: 0.42, speed: 45, coef: GUN_ROUND.rifle },
+  { key: 'shotgun', type: 'body-shotgun', hz: 4, range: 24, pad: 1.52, speed: 40, coef: GUN_ROUND.shotgun },
+  { key: 'marksman', type: 'body-rifle', hz: 3, range: 40, pad: 0.12, speed: 120, coef: GUN_ROUND.marksman },
 ];
 const profiles = ['pierce'];
 const gunAbility = (g, profile = '') => ability('gun-' + g.key + (profile ? '-' + profile : ''), {
@@ -36,7 +38,7 @@ const gunAbility = (g, profile = '') => ability('gun-' + g.key + (profile ? '-' 
   targeting: { mode: 'forward' },
   autoTrigger: 'continuous',
   volley: { count: 1, spreadDeg: 0, lane: { from: 'body', pad: g.pad, jitter: 0.8 } },
-  delivery: projectile(g.speed, g.range, profile === 'pierce' ? 2 : 1, profile === 'pierce' ? 0.6 : 1)
+  delivery: projectile(g.speed, g.range, profile === 'pierce' ? AMMO_LIVE.pierce[0].hits : 1, profile === 'pierce' ? AMMO_LIVE.pierce[0].retain : 1)
 }, 'GUNS/AMMO');
 const healing = (key, coefficient, period, anchor) => ability(key, { coefficient, period: S(period), range: M(2),
   targeting: { mode: 'self' }, filter: 'friendly', shape: circle(2, 4), effects: ['l2effect:mend'] }, anchor);
@@ -50,17 +52,23 @@ const cone = (key, radius, coefficient, anchor, effects = ['l2effect:direct', E(
 export const l2 = [
   ...guns.flatMap(g => [gunAbility(g), ...profiles.map(p => gunAbility(g, p))]),
   effect('frost', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 0.75 }, ...status(0.8, { group: 'ally-frost' }) }, 'AMMO'),
-  effect('acid', { op: damage('attack', 0.1), ...status(3, { group: 'ally-acid', interval: S(1) }) }, 'AMMO'),
+  // Frost rounds hold ordinary foes hard; bosses (and the hero mist below) keep the plain `frost` slow, so boss duels are not stalled.
+  effect('frost-deep', { targetLabels: ['foe'], op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1 - AMMO_LIVE.frost[0].slow }, ...status(AMMO_LIVE.frost[0].time, { group: 'ally-frost' }) }, 'AMMO'),
+  effect('acid', { op: damage('attack', AMMO_LIVE.acid[0].dps), ...status(AMMO_LIVE.acid[0].time, { group: 'ally-acid', interval: S(1) }) }, 'AMMO'),
+  // 이슬's basic keeps its own small poison: tuning the ammo must not change a hero.
+  effect('acid-vine', { op: damage('attack', 0.1), ...status(3, { group: 'ally-acid', interval: S(1) }) }, 'HEROES'),
   // Independent on-hit arc: the L2 follow-up picks the nearest other hostile from the impact target.
   // It does not inherit riders, so pierce and other ammo stack without recursive arcs.
   effect('shock', { op: { kind: 'cast', ability: A('shock-arc') } }, 'AMMO'),
-  ability('shock-arc', { ...atk('rifle'), coefficient: 0.4, range: M(2), targeting: near('target') }, 'AMMO'),
+  ability('shock-arc', { ...atk('rifle'), coefficient: AMMO_LIVE.shock[0].share, range: M(AMMO_LIVE.shock[0].r), targeting: near('target') }, 'AMMO'),
   effect('burst', { op: { kind: 'cast', ability: A('burst-splash') } }, 'AMMO'),
-  ability('burst-splash', { ...atk('heavy'), coefficient: 0.35, range: M(1), targeting: { mode: 'self' }, shape: circle(1) }, 'AMMO'),
+  ability('burst-splash', { ...atk('heavy'), coefficient: AMMO_LIVE.burst[0].share, range: M(AMMO_LIVE.burst[0].r), targeting: { mode: 'self' }, shape: circle(AMMO_LIVE.burst[0].r) }, 'AMMO'),
   // CD-HR: ordinary ammo replaces cure. Only actual foe bodies below the post-hit HP threshold; never bosses, gates or props.
   effect('execute', { targetLabels: ['foe'], op: { kind: 'execute' }, when: { kind: 'compare', metric: { kind: 'hp-ratio' }, op: 'lte', value: 0.1 } }, 'AMMO'),
   // Eutteum-only reusable effect: chance and per-target cooldown are provisional balance inputs, not engine constants.
-  effect('knockback', { targetLabels: ['foe'], chance: 0.1, op: { kind: 'displace', distance: M(1) }, limit: { targetCooldown: S(0.4) } }, 'HEROES'),
+  effect('knockback', { targetLabels: ['foe'], chance: 0.1, op: { kind: 'displace', distance: M(2) }, limit: { targetCooldown: S(0.4) } }, 'HEROES'),
+  // The same effect per kit level (+1%p each, Lv10 19%): captain passive, captain skill and support share these ids.
+  ...Array.from({length:9},(_,i)=>effect('knockback-lv'+(i+2), { targetLabels: ['foe'], chance: (11+i)/100, op: { kind: 'displace', distance: M(2) }, limit: { targetCooldown: S(0.4) } }, 'HEROES')),
   effect('crit', { chance: 0.05, op: damage('unit', 1) }, 'PETS'),
   effect('push', { op: { kind: 'displace', distance: M(2) } }, 'HEROES'),
   effect('stun', { op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
@@ -102,7 +110,7 @@ export const l2 = [
     targeting:near('point'),delivery:area(0.45,1,0),shape:circle(1.55,5)},'HEROES'),
   aimed('basic-cat','rifle',1.2,1.4,28,{delivery:projectile(40,28,3,0.6)},'HEROES'),
   ability('basic-sprite',{...atk('rifle'),coefficient:0.75,period:S(1.3),range:M(26),
-    targeting:near('point'),shape:circle(1.2,4),effects:['l2effect:direct',E('acid'),E('root-snare')]},'HEROES'),
+    targeting:near('point'),shape:circle(1.2,4),effects:['l2effect:direct',E('acid-vine'),E('root-snare')]},'HEROES'),
   ability('basic-newt',{...atk('heavy'),coefficient:2.1,period:S(1.6),range:M(5),
     shape:{kind:'cone',radius:M(5),angleDeg:100,maxTargets:8},effects:['l2effect:direct',E('spanner-push')]},'HEROES'),
   ability('basic-puppy',{...atk('light'),coefficient:0.35,period:S(2.5),range:M(24),
@@ -113,8 +121,6 @@ export const l2 = [
   ability('basic-click',{...atk('rifle'),coefficient:1.2,period:S(1.5),range:M(18),
     shape:{kind:'cone',radius:M(18),angleDeg:100,maxTargets:12},effects:['l2effect:direct',E('sonic-push')]},'HEROES'),
 ];
-// 으뜸 지원 전용 밀치기(3m). 성급별 id를 만들지 않는다: 본대 탑승 효과 한도(MAX_RIDERS 24)에 여유가 하나뿐이다.
-l2.push(effect('support-knockback', { targetLabels:['foe'], chance:0.1, op:{ kind:'displace', distance:M(3) }, limit:{ targetCooldown:S(0.4) } }, 'CD-HR'));
 const shotTable = [1,4,9,16,25,36,49,64,81,100].map((from, i) => ({ from, shots: i + 3 }));
 const shotAttack = [{ n: 1, value: 1 }, { n: 100, value: 2 }, { n: 1000, value: 4 }, { n: 9999, value: 8 }];
 const mod = (key, effects, anchor, extra = {}) => def('bmod', 'ally-' + key, { label: key, maxLv: 1, effects, ...extra }, anchor);
@@ -140,14 +146,15 @@ const targetSpecial = id => ({src:['special'],targetIds:['bspecial:'+id]});
 const hmod = (key, effects) => mod(key,effects,'CD-HR',{
   kitOnly:true, maxLv:Math.max(...effects.map(e=>e.value?.length??e.ids?.length??1)),
 });
+const knockbackIds = [E('knockback'), ...Array.from({length:9},(_,i)=>E('knockback-lv'+(i+2)))];
 const scaled = (key,duration) => ({...timed(key,duration),scaleWithLevel:true});
 const passives = mods => mods.length ? {passive:mods.map(key=>({mod:B(key),scaleWithLevel:true}))} : {};
 const gauge = cd => ({chargeMax:100,chargePerSec:100/cd,cost:100,cd});
 const aimedBasic = ['mungchi','bori','nabi','penguin','cat','sprite','puppy','eutteum'];
 const visual = ['pistolShot','boxingHit','smgBurst','longRifle','radioBarrage','crossbowBolt','rootSnare','spannerSlam','erosionTrap','impactShot','sonicWave'];
 const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
-const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense}={}) => {
-  const shared={label,...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
+const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd}={}) => {
+  const shared={label,...(crowd?{crowd}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
     basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(id==='puppy'?{clearFront:true}:{}),...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
   const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
   return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:variant(defense.actions,defense.mods,defense.duration)}:{})},'CD-HR');
@@ -165,15 +172,12 @@ export const battle = [
   mod('saw-special-guard', [val('death.guard', 1, { causes: ['saw'] })], 'UNITS'),
   mod('ammo-pierce', [profile('pierce')], 'AMMO'),
   mod('ammo-burst', [rider('burst')], 'AMMO'),
-  mod('ammo-rapid', [val('attack.speed', 1.25, { src: ['body'] })], 'AMMO'),
-  mod('ammo-frost', [rider('frost')], 'AMMO'),
+  mod('ammo-rapid', [val('attack.speed', AMMO_LIVE.rapid[0].rate, { src: ['body'] })], 'AMMO'),
+  mod('ammo-frost', [rider('frost'), rider('frost-deep')], 'AMMO'),
   mod('ammo-shock', [rider('shock')], 'AMMO'),
   mod('ammo-acid', [rider('acid')], 'AMMO'),
   mod('ammo-execute', [rider('execute')], 'AMMO'),
   // Private kit modules: no general ammo binding and no command/card/relic acquisition.
-  mod('eutteum-knockback', [rider('knockback')], 'HEROES', { kitOnly: true }),
-  mod('eutteum-knockback-specials', [{ kind: 'attack.rider', ids: [E('knockback')], src: ['special'], targetIds: ['bspecial:sniper','bspecial:rocket','bspecial:flame'] }], 'HEROES', { kitOnly: true }),
-  mod('eutteum-knockback-sniper', [{ kind: 'attack.rider', ids: [E('knockback')], src: ['special'], targetIds: ['bspecial:sniper'] }], 'HEROES', { kitOnly: true }),
   special('medic', '의무병', 'heal'),
   special('sniper', '저격수', 'snipe', 'highestHp'),
   special('rocket', '로켓병', 'rocket', 'densest'),
@@ -198,6 +202,9 @@ export const battle = [
   hmod('newt-facility', [linear('facility.attack',1.25,0.06)]),
   hmod('puppy-passive', [linear('gain.mul',1.2,0.04,{causes:['crate']})]),
   hmod('puppy-defense', [linear('gain.mul',1.2,0.045,{causes:['skill']})]),
+  hmod('eutteum-knockback', [{ kind: 'attack.rider', ids: knockbackIds, src: ['body'] }]),
+  hmod('eutteum-knockback-specials', [{ kind: 'attack.rider', ids: knockbackIds, src: ['special'], targetIds: ['bspecial:sniper','bspecial:rocket','bspecial:flame'] }]),
+  hmod('eutteum-knockback-sniper', [{ kind: 'attack.rider', ids: knockbackIds, src: ['special'], targetIds: ['bspecial:sniper'] }]),
   hmod('eutteum-haste', [linear('attack.speed',1.25,0.045,{src:['body']})]),
   hmod('support-fox', [linear('attack.mul',1.1,0.035,{src:['hero']})]),
   hmod('support-sprite', [linear('loss.reduce',0.07,0.02)]),
@@ -209,8 +216,8 @@ export const battle = [
   hmod('support-penguin', [linear('kit.charge',1.15,0.045,{src:['hero']})]),
   hmod('support-cat', [linear('support.amp',1.12,0.035),linear('loss.contact',0.13125,0.01875)]),
   hmod('support-puppy', [linear('gain.mul',1.12,0.035,{causes:['crate','skill']}),linear('gate.reduce',0.15875,0.02125)]),
-  hmod('support-eutteum', [{kind:'attack.rider',ids:[E('support-knockback')],src:['body']},
-    {kind:'attack.rider',ids:[E('support-knockback')],src:['special'],targetIds:['bspecial:sniper']}]),
+  hmod('support-eutteum', [{kind:'attack.rider',ids:knockbackIds,src:['body']},
+    {kind:'attack.rider',ids:knockbackIds,src:['special'],targetIds:['bspecial:sniper']}]),
   captain('mungchi','뭉치',16,1.4,0.42,[active('hero-mungchi'),scaled('mungchi-horn',5)],['mungchi-passive'],{duration:5}),
   captain('fox','모루',15,2.2,0.22,[active('hero-fox'),scaled('fox-counter',3)],['fox-passive'],{duration:3}),
   captain('bori','보리',20,1.05,0.28,[active('hero-bori'),scaled('bori-guard',3)],['bori-passive'],{duration:3}),
@@ -228,8 +235,8 @@ export const battle = [
   captain('puppy','짤랑',18,0.95,0.44,[grant],['puppy-passive'],{
     defense:{mods:['puppy-defense'],actions:[grant]},
   }),
-  captain('eutteum','으뜸',17,1.5,0.42,[scaled('eutteum-haste',5),timed('eutteum-knockback-specials',5)],['eutteum-knockback'],{duration:5}),
-  captain('click','딸깍',22,1.18,0.9,[{kind:'grantTroops',fractionByLevel:curve(0.12,0.018)}],[]),
+  captain('eutteum','으뜸',17,1.5,0.42,[scaled('eutteum-haste',5),scaled('eutteum-knockback-specials',5)],['eutteum-knockback'],{duration:5}),
+  captain('click','딸깍',22,1.18,0.9,[{kind:'grantTroops',fractionByLevel:curve(0.12,0.018)}],[],{crowd:{bonusPct:50,fullRatio:4}}),
   effectSupport('mungchi','뭉치',['support-mungchi'],['support-mungchi-defense']),
   effectSupport('fox','모루',['support-fox']),
   effectSupport('bori','보리',['support-bori']),
@@ -240,7 +247,7 @@ export const battle = [
   effectSupport('newt','영차',['support-newt']),
   effectSupport('puppy','짤랑',['support-puppy']),
   effectSupport('eutteum','으뜸',['support-eutteum']),
-  // Support click's retention is AR-I-G02 only. No in-battle proxy or modifier.
+  // Support click keeps more surplus troops at the endless rest (roster.js PETS.click.stay, mode/endless.js modeTrimB); no in-battle proxy or modifier.
 ];
 export const bindings = Object.fromEntries([
   ...guns.map(g => ['weapon:' + g.key, [bodyWeaponId(g.key), A('gun-' + g.key), ...profiles.map(p => A('gun-' + g.key + '-' + p))]]),

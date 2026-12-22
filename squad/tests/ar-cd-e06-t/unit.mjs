@@ -68,7 +68,7 @@ test('T product identity, bindings, global lookahead max and actual narrow-stage
 test('T assassination: support fire and exclusive sniper ammo contribute; real boss takes damage',(t)=>{
  const base={hero:'nabi',specials:['sniper'],ammo:[{id:'rapid'}]};
  const b=make(base), h=make({...base,supports:['fox','penguin','eutteum']});
- const s=unit(h,'sniper'); assert.ok(h.l2view().slots(s.l2)[0].riders.includes('l2effect:ally-support-knockback'));
+ const s=unit(h,'sniper'); assert.ok(h.l2view().slots(s.l2)[0].riders.includes('l2effect:ally-knockback'));
  assert.ok(heroAtk(h)>heroAtk(b));
  for(const x of [b,h])assert.ok(x.command({kind:'enterArena',boss:'bboss:desert',x:1,dz:22}).ok);
  run(b,450);run(h,450);
@@ -433,7 +433,7 @@ test('E06-C production guard on heavy loss: first three protected, then no extra
 });
 
 const uniqueRiders=(mods,role,def)=>[...new Set(mods.flatMap(m=>m.effects
-  .filter(e=>e.kind==='attack.rider'&&attackSourceMatches(e,role,def)).flatMap(e=>e.ids)))];
+  .filter(e=>e.kind==='attack.rider'&&attackSourceMatches(e,role,def)).map(e=>e.ids.at(-1))))];   // an installed modifier contributes the one id of its level (ids[lv-1])
 const modData=ids=>ids.map(id=>C.battle.require('bmod',id).data);
 const stageReview={...stageEmpty,foes:[{def:'bfoe:brute',x:0,z:7}]};
 const bodySlot=b=>b.l2view().slots(b.state().forces.body.l2)[0];
@@ -451,7 +451,7 @@ test('E06 review P1-1: nine allowed effects including Focus all survive installa
  const ammo=[{id:'frost'},{id:'acid'}], opts={ammo,stage:stageReview,start:0};
  const plain=make(opts),active=make(opts);
  grant(plain,crowd);grant(active,[...crowd,'enh:rifle.legend']);
- assert.equal(bodySlot(active).riders.length,9);
+ assert.equal(bodySlot(active).riders.length,10);   // APPROVED-DIFF 2026-12-22: frost = boss slow + foe-only deep slow
  assert.ok(bodySlot(active).riders.includes(E('var','rifle-focus')));
  run(active,2,false); run(plain,2,false);
  assert.ok(active.l2view().ledger()[active.state().forces.body.l2].shots>0);
@@ -486,11 +486,11 @@ test('E06 review P1-1: all 3-slot ammo tier selections fit, even with all other 
  for(const [role,ns] of [['special','bspecial'],['hero','bhero'],['support','bsupport']]){
   for(const {id} of C.battle.list(ns)) assert.ok(uniqueRiders(all,role,id).length<=MAX_RIDERS,id);
  }
- // Exercise a conservative 23-rider full runtime slice (all non-ammo grants, not a new acquisition rule).
+ // Exercise a conservative 24-rider full runtime slice (all non-ammo grants, not a new acquisition rule).
  const b=make({hero:'eutteum',stage:stageReview,start:0,ammo:[{id:'frost',tier:1},{id:'acid',tier:2},{id:'execute',tier:1}]});
  const defs=extra.filter(x=>!x.data.kitOnly&&uniqueRiders([x.data],'body','bweapon:smg').length);
  assert.ok(b.command({kind:'setMods',add:defs.map(x=>({mod:x.id,src:x.id}))}).ok);
- assert.equal(bodySlot(b).riders.length,23);
+ assert.equal(bodySlot(b).riders.length,24);   // APPROVED-DIFF 2026-12-22: frost carries two riders
  assert.ok(bodyHit(b,2)>0);
  const copy=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
  run(b,120,false);run(copy,120,false);assert.equal(b.digest(),copy.digest());
@@ -506,13 +506,14 @@ test('E06 review P1-2: frost rare increases real second-hit damage on all three 
 });
 
 // #375: verify production affinity, not just the standalone L2 fixture.
-test('body-role restore: all 20 product affinity cells and evolved body profiles',()=>{
- const expected={light:[1.1,.9,1,1],rifle:[1,1.2,1.2,1],shotgun:[1.5,.7,1,1.5],heavy:[.8,1.2,1.5,1.5],sniper:[1.2,1.5,1.3,.5]};
+test('body-role restore: all 28 product affinity cells and evolved body profiles',()=>{
+ // APPROVED-DIFF 2026-12-22 (user): the squad's own 소총 shield/large 1.2 -> 1.35 and 산탄총 human 1.5 -> 1.7, as separate rows; the shared rows heroes use are unchanged.
+ const expected={light:[1.1,.9,1,1],rifle:[1,1.2,1.2,1],shotgun:[1.5,.7,1,1.5],'body-rifle':[1,1.35,1.35,1],'body-shotgun':[1.7,.7,1,1.5],heavy:[.8,1.2,1.5,1.5],sniper:[1.2,1.5,1.3,.5]};
  const defenses=['human','shield','large','building'];
  const rows=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
- assert.equal(rows.length,5);
+ assert.equal(rows.length,7);
  for(const row of rows)assert.deepEqual(defenses.map(d=>row[d]),expected[row.attack.split(':')[1]]);
- const roles={rifle:'light',shotgun:'shotgun',marksman:'rifle'};
+ const roles={rifle:'light',shotgun:'body-shotgun',marksman:'body-rifle'};
  for(const [key,type] of Object.entries(roles)){
    const def=C.battle.require('bweapon',bodyWeaponId(key)).data;
    assert.equal(def.aim,undefined);
