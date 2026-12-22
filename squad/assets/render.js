@@ -160,10 +160,26 @@ const PANEL = {
   zero: { hex: '#9696AF', line: '#E0E0EA', out: '#3A3550', arrow: null },
   unit: { hex: '#FFC43C', line: '#FFF09A', out: '#6E4208', arrow: null, hi: '#FFE9A0' },
 };
-// Only the farther arithmetic text under an actually closer cage is raised.
-export function cageOccludesGateLabel(mx,my,lw,lh,z,cages){
-  const x0=mx-lw/2-1,x1=mx+lw/2+1,y0=my-lh/2-1,y1=my+lh/2+1;
-  return cages.some(o=>o.z<z&&o.x0<x1&&o.x1>x0&&o.y0<y1&&o.y1>y0);
+// Keep the existing 30px role badge near its cage, but out of visible gate text.
+// Gate text is an actual screen-space reservation, including rows already drawn in front.
+export function placeCageHeadBadge(badge, labels, viewW, viewH){
+  const {x,y,w,h}=badge, pad=3;
+  const intersects=(px,py,r)=>r.x0<px+w+pad&&r.x1>px-pad&&r.y0<py+h+pad&&r.y1>py-pad;
+  if(!labels.some(r=>intersects(x,y,r)))return badge;
+  const xs=[x],ys=[y];
+  // Candidate edges give the smallest displacement that clears each rectangle.
+  for(const r of labels){
+    if(r.x1<x-w*2||r.x0>x+w*3||r.y1<y-h*2||r.y0>y+h)continue;
+    xs.push(Math.floor(r.x0-w-pad),Math.ceil(r.x1+pad));
+    ys.push(Math.floor(r.y0-h-pad));
+  }
+  let best=badge,cost=Infinity;
+  for(const px of xs)for(const py of ys){
+    if(px<pad||px+w+pad>viewW||py<pad||py+h+pad>viewH||labels.some(r=>intersects(px,py,r)))continue;
+    const d=Math.hypot((px-x)*1.25,py-y); // prefer staying above the cage, not in the next lane
+    if(d<cost){best={x:px,y:py,w,h};cost=d;}
+  }
+  return best;
 }
 // Arithmetic colors match the title mark. Evaluation and warnings still use cellGood.
 export function gatePanelStyle(c) {
@@ -2641,7 +2657,7 @@ export function createRenderer(cvs, opt = {}) {
   /* ---------- 게이트 ---------- */
   // Keep the two imminent readable rows above projectile VFX (nearest last).
   let foregroundGate=null,nextForegroundGate=null;
-  const gateLabels=[], cageOcclusions=[];
+  const gateLabels=[], gateTextBoxes=[];
   function drawRow(s, row) {
     const q = s.squad;
     const dz = row.z - q.z;
@@ -2755,10 +2771,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle = sel ? '#FFFFFF' : pumped ? (s.hero && s.hero.id === 'mungchi' && s.hero.act > 0 && c.op === 'add' && !(s.endless && s.endless.bld) ? GOLD_BULLET : '#FFFFFF') : st.line;
       trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, sel ? 2 : 1);
       const mx = (face.ax + face.bx) / 2, my = (face.ay + face.dy) / 2 - bump;
-      const numeric=c.op!=='unit'&&cageOcclusions.length&&row.z>q.z
-        ? numberGateLabel(c,pw,ph):null;
-      const cageCovered=numeric&&cageOccludesGateLabel(mx,my,numeric.lw,numeric.lh,row.z,cageOcclusions);
-      if(row===foregroundGate||(nativeHD3&&s.mode!=='raid'&&row===nextForegroundGate&&ph>=11)||cageCovered)gateLabels.push({c,st,mx,my,pw,ph,sel:row===foregroundGate&&sel,a});
+      if(row===foregroundGate||(nativeHD3&&s.mode!=='raid'&&row===nextForegroundGate&&ph>=11))gateLabels.push({c,st,mx,my,pw,ph,sel:row===foregroundGate&&sel,a});
       else cellLabel(c, st, mx, my, pw, ph, sel);
       // 파고들기(SIM 9)의 'MAX+끝' 표는 그리지 않는다(사용자 판단: 너무 노골적 — 어느 빨간 칸이 빨리 오르는지는 쏴 보고 알아낸다). 규칙은 그대로
       void maxTag; void beamY;
@@ -3264,11 +3277,29 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillStyle = '#FFD84A'; ctx.fillRect(Math.round(cx) - 1, y + ic.h + 2, 3, 1); ctx.fillRect(Math.round(cx), y + ic.h + 3, 1, 1);
     return y - 2;
   }
+  // Prepass uses the same cell geometry, size selection, and hit bump as drawRow.
+  // In particular it does NOT reserve text from rows skipped by the live renderer.
+  function rememberGateTextBoxes(row){
+    const H=row.kind==='rush'?1.3:2.7;
+    const c0=row.cells[0],cN=row.cells[row.cells.length-1];
+    if(!vface(c0.x0-.17,cN.x1+.17,H,H+.4,row.z)||!fadeIn(face.d))return;
+    const bump=time-(tickAt.get(row.id)??-9)<.06?1:0;
+    for(const c of row.cells){
+      if(c.op==='unit'||!vface(c.x0+.15,c.x1-.15,.12,H,row.z))continue;
+      const pw=face.bx-face.ax,ph=face.ay-face.dy;
+      const numeric=numberGateLabel(c,pw,ph);
+      if(!numeric)continue;
+      const {lw,lh,size,scale}=numeric,mx=(face.ax+face.bx)/2,my=(face.ay+face.dy)/2-bump;
+      const arw=gatePanelStyle(c).arrow&&cellGood(c)!==0&&(size==='big'||size==='slim')&&ph>22;
+      gateTextBoxes.push({x0:mx-lw/2-1,x1:mx+lw/2+1,y0:my-Math.max(lh/2,arw?(scale===2?18:13):0)-1,y1:my+lh/2+1});
+    }
+  }
   function drawCageHead(kind, cx, hpTop) {
     const rec = specialArt(kind)?.head;
     if (!rec || !roleHeadsReady) return hpTop;
-    const {x, y, w, h} = cageHeadBadge(cx, hpTop, CAGE_HEAD_CELL, CAGE_HEAD_CELL, cssPer, 30);
-    const middle = Math.round(cx);
+    const original=cageHeadBadge(cx,hpTop,CAGE_HEAD_CELL,CAGE_HEAD_CELL,cssPer,30);
+    const {x,y,w,h}=placeCageHeadBadge(original,gateTextBoxes,BW,BH);
+    const middle = Math.round(x+w/2);
     ctx.fillStyle = OUT;
     ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
     ctx.fillRect(middle - 2, y + h + 2, 5, 1);
@@ -3281,20 +3312,6 @@ export function createRenderer(cvs, opt = {}) {
     ctx.drawImage(cageHeadArt, rec.x, 0, CAGE_HEAD_CELL, CAGE_HEAD_CELL, x, y, w, h);
     ctx.restore();
     return y - 2;
-  }
-  // Same geometry as drawCage/drawCageHead, checked before the far→near pass.
-  // Draw each label once; never pull all distant gates forward just because a cage exists.
-  function rememberCageOcclusion(p){
-    const top=boxFaces(p,1.8,.4);
-    if(!top||!fadeIn(face.d))return;
-    cageOcclusions.push({z:p.z,x0:Math.min(face.ax,face.dx,top.tL)-1,x1:Math.max(face.bx,face.cx,top.tR)+1,y0:top.ty-1,y1:face.ay+1});
-    if(p.passed)return;
-    const h=face.ay-face.dy,cx=(face.ax+face.bx)/2,size=h>16?'big':'small',hpY=top.ty-(h>16?6:4);
-    const hpWidth=font.measure(String(Math.max(1,Math.ceil(p.hp))),size),hpHeight=font.height(size);
-    cageOcclusions.push({z:p.z,x0:cx-hpWidth/2-1,x1:cx+hpWidth/2+1,y0:hpY-hpHeight/2-1,y1:hpY+hpHeight/2+1});
-    if(!roleHeadsReady||!specialArt(p.reward?.k)?.head)return;
-    const {x,y,w:width,h:height}=cageHeadBadge(cx,hpY-Math.ceil(hpHeight/2),CAGE_HEAD_CELL,CAGE_HEAD_CELL,cssPer,30);
-    cageOcclusions.push({z:p.z,x0:x-2,x1:x+width+2,y0:y-2,y1:y+height+3});
   }
   function drawCage(s, p) {
     const top = boxFaces(p, 1.8, 0.4);
@@ -6288,17 +6305,18 @@ export function createRenderer(cvs, opt = {}) {
     nItems = 0;
     if (s.mode !== 'raid') scenery(bio);
     const zMax = view.camZ + view.zFar;
-    foregroundGate=nextForegroundGate=null;gateLabels.length=0;cageOcclusions.length=0;
+    foregroundGate=nextForegroundGate=null;gateLabels.length=0;gateTextBoxes.length=0;
+    const reserveCageLabels=nativeHD3&&s.mode!=='raid'&&roleHeadsReady&&s.props.some(p=>p.alive&&!p.passed&&p.kind==='cage'&&p.z<zMax&&p.z>view.camZ+1.5);
     for (const row of s.rows) if (!row.done && row.z < zMax) {
       push(row.z,1,row);
       if(row.z>q.z){
+        if(reserveCageLabels)rememberGateTextBoxes(row);
         if(!foregroundGate||row.z<foregroundGate.z){nextForegroundGate=foregroundGate;foregroundGate=row;}
         else if(!nextForegroundGate||row.z<nextForegroundGate.z)nextForegroundGate=row;
       }
     }
     for (const p of s.props) if (p.alive && p.z < zMax && p.z > view.camZ + 1.5) {
       push(p.z - 0.35, 2, p);
-      if(nativeHD3&&s.mode!=='raid'&&p.kind==='cage'&&p.z>q.z)rememberCageOcclusion(p);
     }
     for (const w of wrecks) if (w.on) { if (w.z < view.camZ + 1.5) w.on = false; else if (w.z < zMax) push(w.z - 0.3, 14, w); }
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);

@@ -416,32 +416,20 @@ test('ART-DELIVERY drives the four ID-keyed specialty art roles and Wiki rows', 
 import './special-rows.mjs';
 import './special-flame.mjs';
 
-test('L5/L7 distant arithmetic behind the real medic cage remains readable',async()=>{
- const {lensOpt,pickBuffer,cageOccludesGateLabel}=await import('../../assets/render.js');
- const {fitView,makeView,project,P}=await import('../../assets/view.js');
- const {ROAD,prepareLevel}=await import('../../assets/core.js');
- const {cageHeadBadge}=await import('../../assets/pix/bg3-field-art.js');
- const {CAGE_HEAD_CELL}=await import('../../assets/pix/bg3-cage-heads.generated.js');
- const {createFont,opText}=await import('../../assets/pix/font.js');
- const font=createFont(null);
- for(const [L,value] of [[5,-7],[7,-25]])for(const dpr of [1,2,3]){
-  const q=145,{VW,VH,cssPer}=pickBuffer(390,844,dpr),v=makeView();
-  fitView(v,VW,VH,ROAD,0,lensOpt(VW,VH));v.camZ=q-v.back;
-  const stage=prepareLevel(L),row=stage.rows.find(r=>r.cells.some(c=>c.v===value)),c=row.cells.find(c=>c.v===value),p=stage.props.find(p=>p.kind==='cage');
-  const at=(x,y,z)=>{assert.ok(project(v,x,y,z));return {...P}};
-  const a=at(c.x0+.15,.12,row.z),b=at(c.x1-.15,.12,row.z),top=at(c.x0+.15,2.7,row.z);
-  const ph=a.y-top.y,pw=b.x-a.x,mx=(a.x+b.x)/2,my=(a.y+top.y)/2;
-  const lw=font.measure(opText(c),'small'),lh=font.height('small');
-  assert.ok(ph>=7&&ph<11&&pw>=lw);
-  assert.equal(stage.rows.filter(r=>r.z>q&&r.z<row.z).length,1);
-  const ca=at(p.x0,0,p.z-.4),cb=at(p.x1,0,p.z-.4),ct=at(p.x0,1.8,p.z+.4),cf=at(p.x0,1.8,p.z-.4);
-  const h=ca.y-cf.y,cx=(ca.x+cb.x)/2,size=h>16?'big':'small',hpY=ct.y-(h>16?6:4),hpHeight=font.height(size);
-  const badge=cageHeadBadge(cx,hpY-Math.ceil(hpHeight/2),CAGE_HEAD_CELL,CAGE_HEAD_CELL,cssPer,30);
-  const box={z:p.z,x0:badge.x-2,x1:badge.x+badge.w+2,y0:badge.y-2,y1:badge.y+badge.h+3};
-  assert.equal(cageOccludesGateLabel(mx,my,lw,lh,row.z,[box]),true,`L${L} DPR${dpr}`);
-  assert.equal(cageOccludesGateLabel(mx,my,lw,lh,row.z,[{...box,z:row.z+1}]),false,'cage behind gate');
-  assert.equal(cageOccludesGateLabel(mx+50,my,lw,lh,row.z,[box]),false,'unobscured cell');
- }
+test('actual visible cage badge moves clear of gate text without changing its size',async()=>{
+ const {placeCageHeadBadge}=await import('../../assets/render.js');
+ const badge={x:80,y:100,w:30,h:30};
+ const box={x0:85,x1:115,y0:112,y1:125};
+ assert.strictEqual(placeCageHeadBadge(badge,[],160,250),badge);
+ assert.strictEqual(placeCageHeadBadge(badge,[{...box,x0:120,x1:140}],160,250),badge);
+ const placed=placeCageHeadBadge(badge,[box],160,250);
+ assert.notDeepEqual(placed,badge);
+ assert.equal(placed.w,badge.w);assert.equal(placed.h,badge.h);
+ assert.ok(placed.x+placed.w+3<=box.x0||placed.x-3>=box.x1||placed.y+placed.h+3<=box.y0);
+ // Both adjacent lanes reserved: preserve the badge's size and move upward.
+ const labels=[box,{x0:40,x1:79,y0:105,y1:125},{x0:116,x1:155,y0:105,y1:125}];
+ const up=placeCageHeadBadge(badge,labels,160,250);
+ assert.ok(up.y<badge.y);assert.ok(labels.every(r=>up.x+up.w+3<=r.x0||up.x-3>=r.x1||up.y+up.h+3<=r.y0||up.y-3>=r.y1));
 });
 
 test('HUD distinguishes real medic healing from periodic hero regeneration',async()=>{
