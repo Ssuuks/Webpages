@@ -7,6 +7,7 @@ import { DT } from '../kernel/contracts.js';
 import { rand } from '../kernel/rng.js';
 import { hitHalf, SQUAD_DEPTH, touches, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
+import { aimStrike } from './strike-aim.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
@@ -304,19 +305,27 @@ function canStart(ctx, b, e, i) {
   const per = Math.max(a.period.value / Math.max(e.attackSpeed, 1e-9), DT);
   let ready = slot ? slot.next : Infinity;
   for (const x of b.tele) if (x.ability === ab) ready = Math.max(ready, x.at + per);
-  return ready <= ctx.st.clock.t + p.warn + 1e-9;
+  return ready <= ctx.st.clock.t + p.warn + 1e-9 && !!aimOf(ctx, b, e, i);
 }
-/** Telegraph start: point = squad position now, origin = boss position now (the boss holds still while any telegraph is
+/** Aim of a strike or charge that starts now: the squad's spot, or the nearest one that leaves a way out on the road,
+ *  given this boss's other warnings and what it left burning or about to land. */
+function aimOf(ctx, b, e, i) {
+  const p = ctx.def(b.def).patterns[i], t = ctx.st.clock.t, ability = id => ctx.content.l2.require('l2ability', id).data, a = ability(b.slots[p.role]);
+  const warned = b.tele.filter(x => x.kind !== 'summon').map(x => ({ shape: ability(x.ability).shape, t: x, left: x.judgeAt - t, stays: (ability(x.ability).delivery.pulses ?? 1) > 1 }));
+  const ground = (ctx.l2.fixedCircleAreas?.(new Set(Object.values(b.slots))) ?? []).map(x => ({ shape: { kind: 'circle', radius: { value: x.radius } }, t: x, left: x.from - t, stays: x.until > x.from }));
+  return aimStrike({ shape: a.shape, from: e, squad: ctx.st.squad, left: p.warn + (a.delivery.kind === 'area' ? a.delivery.delay.value : 0), pending: [...warned, ...ground].filter(x => ['line', 'circle'].includes(x.shape.kind)) });
+}
+/** Telegraph start: point = squad position now (moved aside only as far as needed to leave a way out, strike-aim.js), origin = boss position now (the boss holds still while any telegraph is
  *  pending, so a line/cone judged from the source position matches the drawn origin). */
 function startTele(ctx, b, e, i) {
   if (!canStart(ctx, b, e, i)) return false;
   const d = ctx.def(b.def), p = d.patterns[i], ab = b.slots[p.role];
   const sq = ctx.st.squad, t = ctx.st.clock.t, kind = p.kind ?? 'strike';
   const a = ctx.content.l2.require('l2ability', ab).data;
-  const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
+  const aim = kind === 'summon' ? sq : aimOf(ctx, b, e, i), dx = aim.x - e.x, dz = aim.z - e.z, l = Math.hypot(dx, dz) || 1;
   const delay = kind !== 'summon' && a.delivery.kind === 'area' ? a.delivery.delay.value : 0;
   if (kind === 'charge' && d.stagger?.contactOnly) b.acc = 0;
-  b.tele.push({ pat: i, role: p.role, kind, ability: ab, x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay });
+  b.tele.push({ pat: i, role: p.role, kind, ability: ab, x: aim.x, z: aim.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay });
   return true;
 }
 /** R4: HP-threshold phase (one way; healing never reverts) applies S2 -> S8 -> S1 in one tick; then movement (only while

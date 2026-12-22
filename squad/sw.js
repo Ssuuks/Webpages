@@ -217,6 +217,7 @@ const SHELL = [
   './assets/battle/endless-product.js', './assets/battle/endless-session.js',
   './assets/battle/endless-ledger.js', './assets/battle/endless-loadout.js',
   './assets/battle/telegraph-view.js',
+  './assets/battle/strike-aim.js',
   './assets/battle/runtime.js',
   './assets/battle/growth.js',
   './assets/battle/squad.js',

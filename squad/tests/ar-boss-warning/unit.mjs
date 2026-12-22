@@ -7,6 +7,7 @@ import {prepareLevel,BOSS_GAP} from '../../assets/core.js';
 import {bandReach,visibleTelegraph,telegraphFill,judgedAt,BAND_TAIL} from '../../assets/battle/telegraph-view.js';
 import {dodgeDistance,dodgeable} from '../../assets/battle/content.js';
 import {EDGE} from '../../assets/battle/geometry.js';
+import {aimStrike,strikeSpan} from '../../assets/battle/strike-aim.js';
 
 const content=await createProductBattleContent();
 const EMPTY=['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones'];
@@ -66,6 +67,36 @@ test('the wide slam misses a full squad that leaves the middle for either edge',
       if(fired){wide++;assert.ok(!c.some(x=>x.kind==='loss'&&x.cause==='boss'),`${id} side ${side}`);}
     }
     assert.ok(wide>0,id+' must use the wide slam');
+  }
+});
+
+// Independent review of PR #642 (2026-12-22): a boss that followed the squad to one side and struck back across the road
+// covered every spot. These two run the real engine from every side, near and far.
+const shapeOfTele=(v,t)=>content.l2.require('l2ability',content.battle.require('bboss',v.boss.def).data.slots.concat(content.battle.require('bboss',v.boss.def).data.phases.flatMap(x=>x.slots)).find(x=>x.role===v.boss.patternRoles[t.pat]).ability).data.shape;
+const lasts=(v,t)=>{const d=content.l2.require('l2ability','l2ability:c-'+v.boss.patternRoles[t.pat]).data.delivery;return d.kind==='area'?(d.pulses-1)*d.interval.value:0;};
+const HABITS={right:()=>EDGE,left:()=>-EDGE,middle:()=>0,sweep:i=>Math.floor(i/150)%2?EDGE:-EDGE,lateRight:i=>i%240<200?EDGE:0,lateLeft:i=>i%240<200?-EDGE:0};
+test('a slanted strike from the side is aimed so that a full squad still has a way out',()=>{
+  const wide=content.l2.require('l2ability','l2ability:c-wide').data.shape,slam=content.l2.require('l2ability','l2ability:c-slam').data.shape;
+  for(const shape of [wide,slam])for(const bx of [-4.4,-2,0,3,4.4])for(const x of [-4.4,-1.5,0,2,4.4])for(const near of [2,3,5,8,14,27]){
+    const from={x:bx,z:near},aim=aimStrike({shape,from,squad:{x,z:0},left:1.1});
+    if(!aim){assert.ok(near<=5,`${bx} ${x} ${near} must be aimable`);continue;}
+    const dx=aim.x-bx,l=Math.hypot(dx,near),span=strikeSpan(shape,{ox:bx,oz:near,dx:dx/l,dz:-near/l},0);
+    assert.ok(x>=span[0]&&x<=span[1],'the strike covers the squad');assert.ok(span[0]>-EDGE||span[1]<EDGE,'and leaves a side open');
+  }
+  const straight=aimStrike({shape:wide,from:{x:0,z:20},squad:{x:0,z:0},left:1.1});assert.equal(straight.x,0);
+});
+test('real fights: 900 soldiers that leave each warning lose nobody to a strike or a charge, wherever the boss stands',()=>{
+  for(const b of bosses)for(const [habit,rest] of Object.entries(HABITS)){
+    const s=arena(40,b.id,{troops:900,hp:4e6}),known=new Map();let warned=0;
+    for(let i=0;i<60*60&&!s.result();i++){
+      const v=s.view(),live=(v.telegraphs.filter(t=>t.source==='boss'&&t.kind!=='summon').forEach(t=>known.set(t.pat+':'+t.at,t)),[...known.values()].filter(t=>t.judgeAt+lasts(v,t)>=v.t-1e-6));warned+=live.length>0;
+      const spans=live.map(t=>strikeSpan(shapeOfTele(v,t),t,v.squad.z)).filter(Boolean),free=x=>spans.every(q=>x<q[0]-.04||x>q[1]+.04);
+      const spots=[v.squad.x,rest(i),...spans.flatMap(q=>[q[0]-.05,q[1]+.05])].filter(x=>Math.abs(x)<=EDGE&&free(x)&&spans.every(q=>v.squad.x>=q[0]&&v.squad.x<=q[1]||(v.squad.x<q[0])===(x<q[0])));
+      s.step({tx:live.length?spots.sort((a,c)=>Math.abs(a-v.squad.x)-Math.abs(c-v.squad.x))[0]??v.squad.x:rest(i)});
+      const hit=s.cues().find(c=>c.kind==='loss'&&c.amount&&['boss','fire'].includes(c.cause));
+      assert.ok(!hit,`${b.id} ${habit} at ${v.t.toFixed(2)}: ${JSON.stringify(hit)} squad ${v.squad.x.toFixed(2)} boss ${v.boss?.x.toFixed(2)},${(v.boss?.z-v.squad.z).toFixed(2)}`);
+    }
+    assert.ok(warned>60,b.id+' '+habit);
   }
 });
 
