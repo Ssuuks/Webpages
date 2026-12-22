@@ -902,3 +902,405 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
   #briefScroll .new{font-size:15px;margin:0}
 }
 #rdNewsText{white-space:pre-line}
+
+/* ===== SSD7 톤 통일 — 옛 보라 박스가 남아 있던 화면을 같은 면·선·글자로 맞춘다 =====
+   면: 화면 틀 하나(#1c334e→#0d1d34, 선 #577695, 모서리 15) · 고르는 칸(#14233b, 선 #45607c, 모서리 9) · 목록은 칸 없이 구분선만.
+   고른 칸은 금색 선과 글자, 금색 면은 화면마다 주요 행동 하나. */
+:is(.screen,#scrTown){--display:var(--ui-system-font);--body:var(--ui-system-font);font-family:var(--ui-system-font)}
+/* 화면 폭을 넘기는 장식 그림이 옆으로 밀리지 않게 */
+.ssd-scroll{overflow-x:hidden}
+/* 옛 둥근 글꼴은 굵기 400으로 제목을 냈다. 같은 자리를 시스템 글꼴의 제목 굵기로 */
+.sheet :is(h2,h3,h4),:is(.upg-head,.skill-box,.info-card,.cyc-bar,.pick-head,.pick-rest,.run-dmg) :is(b,h4),.lv b,.near-boss b,#resNear .near-more{font-weight:750}
+:is(.field-screen,#scrPet){
+  --amber:#ffdf91;--muted:#c7d9ed;--text:#edf5ff;
+  --panel:#14233b;--panel2:#14233b;--edge:#45607c
+}
+:is(.field-screen,#scrPet).screen:not([hidden]){
+  padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));background:#061324a6;color:#edf5ff
+}
+:is(.field-screen,#scrPet).screen>.sheet{
+  display:flex;flex-direction:column;width:min(100%,440px);height:100%;max-height:850px;padding:12px;gap:8px;
+  border:1px solid #577695;border-radius:15px;box-shadow:none;background:linear-gradient(155deg,#1c334e,#0d1d34 64%);
+  font-family:var(--ui-system-font);word-break:keep-all;overflow-wrap:anywhere
+}
+.field-screen.screen>.sheet{overflow:hidden}
+.field-head,.field-actions{padding:0;background:none;border:0}
+.field-head{min-height:44px}
+.field-head .hud-art{display:none}
+.field-head h2,#scrPet>.sheet>h2{margin:0;color:#ffdf91;font:800 22px/1.25 var(--ui-system-font)}
+:is(.field-screen,#scrPet)>.sheet :is(h3,h4){margin:8px 0 6px;color:#ffdf91;font:750 16px/1.35 var(--ui-system-font)}
+/* 보조 버튼: 수비대·방어 시설의 버튼과 같은 규격 */
+:is(.field-screen,#scrPet)>.sheet .btn:not(.primary){
+  min-width:44px;min-height:48px;padding:4px 10px;border:1px solid #617d9d;border-radius:8px;background:#263e60;box-shadow:none;
+  color:#fff;font:700 14px/1.3 var(--ui-system-font);text-align:center;transform:none
+}
+:is(.field-screen,#scrPet)>.sheet .btn:not(.primary):disabled{background:#102039;border-color:#45607c;color:#b0bfd2;opacity:1}
+:is(.field-screen,#scrPet)>.sheet .btn.primary{
+  min-height:56px;padding:0 4px;border:solid transparent;border-width:0 45px;border-radius:0;
+  border-image:var(--product-assets-ui-buttons-button-primary-gold) 0 64 fill / 0 45px stretch;background:none;box-shadow:none;
+  color:#37200d;font:800 18px/1.2 var(--ui-system-font)
+}
+.field-summary{gap:4px;margin:0 0 8px}
+.field-summary :is(b,label){color:#ffdf91;font:750 16px/1.35 var(--ui-system-font)}
+.field-summary p,.field-dawn-help,.field-effect{color:#c7d9ed;font:500 13px/1.45 var(--ui-system-font)}
+.field-notice{padding:6px 8px;border:0;border-left:3px solid #779dbf;border-radius:8px;background:#10223b;color:#dceaf8;font:500 13px/1.45 var(--ui-system-font)}
+/* 지역 그림 칸 */
+.field-region-button,.field-land{border-color:#45607c;border-radius:9px;background:#14233b}
+.field-region-button[aria-pressed=true]{border-color:#ffda7c;background:#374156;box-shadow:none;color:#ffda7c}
+.field-region-tile b{background:linear-gradient(transparent,#0d1d34f2 68%);font:700 13px/1.2 var(--ui-system-font)}
+.field-state{color:#c7d9ed;font:600 13px/1.3 var(--ui-system-font)}
+.field-land-deco{color:#ffdf91;font-size:12px}
+.field-dawn-totals div{padding:8px 0;border-radius:0;background:none}
+.field-dawn-totals dd{font-weight:800}
+/* 의뢰·연구 단계: 칸을 겹치지 않고 구분선 목록 */
+.field-list{gap:0}
+.field-quest,.field-research{
+  padding:10px 2px;border:0;border-bottom:1px solid #d9ecff30;border-radius:0;background:none;color:#edf5ff
+}
+.field-list>li:last-child .field-quest,.field-research:last-child{border-bottom:0}
+.field-quest[data-state],.field-research[data-state]{background:none}
+.field-quest[data-state=locked]{opacity:.62}
+.field-row-head b,.field-row-head h3{margin:0;color:#fff;font:750 15px/1.35 var(--ui-system-font)}
+.field-quest[data-state=paused] .field-state{color:#ffceab}
+.field-choice{min-height:60px;border-color:#45607c;border-radius:9px;background:#14233b;color:#edf5ff}
+.field-choice b{font:700 14px/1.3 var(--ui-system-font)}
+.field-choice[aria-pressed=true]{border-color:#ffda7c;background:#374156}
+.field-choice[aria-pressed=true] :is(b,.field-state){color:#ffda7c}
+.field-choice:disabled:not([aria-pressed=true]){background:#102039;border-color:#3b526b}
+.field-choice:disabled:not([aria-pressed=true]) :is(b,.field-effect){color:#b0bfd2}
+
+/* 호출·파견 */
+#scrPet>.sheet>h2{display:flex;justify-content:flex-start;gap:12px;min-height:44px}
+#scrPet>.sheet>h2 :is(.coinchip,.partchip){padding:0;border:0;border-radius:0;background:none;color:#ffdf91;font:700 14px/1.2 var(--ui-system-font)}
+#scrPet>.sheet>h2 .coinchip{margin-left:auto}
+#scrPet .pet-egg{margin:0}
+#scrPet .pet-egg .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#scrPet .pet-egg .row .btn{min-width:0;min-height:56px;padding-inline:4px}
+#scrPet .pet-egg>.btn{display:block}
+#scrPet .pet-egg .btn .coinchip{margin:0;font:inherit;color:#ffdf91}
+#scrPet .pet-egg .btn small{font:500 13px/1.3 var(--ui-system-font)}
+#scrPet .btn.glow{border-color:#ffda7c;color:#ffda7c}
+#scrPet .muted{color:#c7d9ed;font:500 13px/1.45 var(--ui-system-font)}
+#scrPet .hero-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;overflow:visible}
+#scrPet .hero-pick{min-width:0;padding:6px 2px;border:1px solid #45607c;border-radius:9px;background:#14233b;color:#edf5ff;font:700 13px/1.25 var(--ui-system-font)}
+#scrPet .hero-pick.sel{border-color:#ffda7c;background:#374156;color:#ffda7c}
+#scrPet .hero-pick small{color:#c7d9ed;font:500 12px/1.3 var(--ui-system-font)}
+#scrPet .hero-pick small.mate-dia{color:#ffda7c;font-size:10px}
+#scrPet .hero-pick .mate-shout{display:none}
+#scrPet .hero-top{padding:8px 0;border:0;border-top:1px solid #d9ecff30;border-radius:0;background:none}
+#scrPet .hero-top .portrait{border:1px solid #45607c;border-radius:9px;background:#14233b;box-shadow:none}
+#scrPet .hero-name{font:800 18px/1.25 var(--ui-system-font);color:#fff}
+#scrPet .hero-role{padding:0;border:0;background:none;color:#9bdbff;font:600 13px/1.3 var(--ui-system-font)}
+#scrPet .hero-line{font:600 13px/1.4 var(--ui-system-font)}
+#scrPet .send-board{margin:0;padding:8px 0 0;border:0;border-top:1px solid #d9ecff30;border-radius:0;background:none}
+#scrPet .send-out{padding:6px 0;border-radius:0;background:none;color:#edf5ff;font-size:13px}
+#scrPet .send-land{border-color:#45607c;border-radius:9px;background:#14233b}
+#scrPet .send-land b{color:#ffdf91;font-size:14px}
+#scrPet .send-land small{color:#c7d9ed;font-size:12px}
+
+.village-tab-list>button[data-village-tab][type]:focus-visible{outline:2px solid #9bdbff !important;outline-offset:-2px}
+.village-tab-list>.ssd-tab{min-width:44px}
+:is(#scrHero,#scrUpg)[data-village-group="training"] .village-tab-list{column-gap:0}
+/* 수비대·방어 시설: 둘째 탭은 밑줄만, 자원은 글 줄 */
+.defense-tabs button[aria-pressed=true]{background:none}
+:is(#scrGuard,#scrFort) .defense-head{gap:4px 8px}
+:is(.field-screen,#scrPet)>.sheet>.field-head .btn.small,.defense-sheet .defense-head button.btn.small{min-height:44px}
+.defense-wallet{gap:16px}
+.defense-wallet button[data-resource]{flex:none;justify-content:flex-start;padding:0;border:0;border-radius:0;background:none}
+#scrRaid .raid-detail{margin:0;padding:0 2px;border:0;border-bottom:1px solid #d9ecff30;border-radius:0;background:none}
+
+/* 공통 틀(#613 시안의 "제목 줄 · 본문 · 고정 행동"): index.html에서 ssd-frame을 단 화면 모두가 쓴다
+   (작전본부 여섯 탭 · 연구소 · 밤 행렬 · 새벽 지도 · 기록 · 모닥불 · 설정 · 백업 · 패치 노트).
+   배경 위에 바로 놓고, 뒤로는 왼쪽 위 화살표, 자원은 오른쪽 위, 본문만 스크롤한다.
+   마을 묶음에서 열면(data-village-group) 묶음 이름 · 밑줄 탭 · 아래 3묶음이 붙고, 아니면 화면 이름이 뒤로 옆에 온다.
+   :not(#_)는 화면마다 #id로 적힌 옛 규칙을 이기는 용도(실제 요소를 거르지 않는다). */
+.ssd-frame.screen:not(#_):not([hidden]){
+  --ssd-ink:#081426;--ssd-deep:#030b16;--ssd-text:#fffdfa;--ssd-muted:#cbd6e6;--ssd-gold:#ffda7c;--ssd-accent:#9bdbff;--ssd-hair:#d9ecff30;
+  --ssd-shade:0 2px 3px #010815,0 0 12px #010815c9;--ssd-lift:drop-shadow(0 2px 2px #010915aa);
+  --ssd-top:max(env(safe-area-inset-top),8px);--ssd-scene:var(--product-assets-town-story-town-plaza);
+  padding:0;color:var(--ssd-text);background:linear-gradient(var(--ssd-ink),#04132ab8 31%,var(--ssd-ink) 69%),var(--ssd-scene) center top/cover no-repeat,var(--ssd-deep)
+}
+/* 정착 전에도 여는 화면은 마을 그림을 미리 보여 주지 않는다. 설정 · 백업 · 패치 노트는 타이틀과 같은 하늘 */
+:is(#scrSet,#scrBackup,#scrNotes).ssd-frame.screen:not(#_):not([hidden]){--ssd-scene:var(--product-assets-ux-r-art-ux-r-lobby-v01)}
+:is(#scrPast,#scrLog).ssd-frame.screen:not(#_):not([hidden]){--ssd-scene:var(--product-assets-town-story-camp)}
+#scrLevels.ssd-frame.screen:not(#_):not([data-village-group]):not([hidden]){--ssd-scene:none}
+:is(#scrRaid,#scrGuard:not([data-village-group]),#scrFort:not([data-village-group])).ssd-frame.screen:not(#_):not([hidden]){--ssd-scene:var(--product-assets-town-story-town-night)}
+.ssd-frame.screen:not(#_)>.sheet{
+  position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;height:100%;max-height:none;margin:0 auto;gap:0;overflow:hidden;
+  padding:calc(var(--ssd-top) + 48px) 6% max(env(safe-area-inset-bottom),12px);background:none;border:0;border-image:none;border-radius:0;box-shadow:none;filter:none
+}
+.ssd-frame.screen:not(#_)>.sheet:has(>.village-groups:not([hidden])){padding-bottom:0}
+.ssd-frame.screen:not(#_)>.sheet>*{flex:none}
+.ssd-frame.screen:not(#_)>.sheet>.ld-list{display:flex;flex:1 1 0;flex-direction:column;min-height:0;margin:0}
+.ssd-frame.screen:not(#_)>.sheet>.ld-list>.ssd-scroll{flex:1 1 0;height:auto;min-height:0;padding:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y}
+.ssd-frame.screen:not(#_)>.sheet>.ld-list.has-scroll>.ssd-scroll{padding-right:10px}
+/* 제목 줄: 뒤로 · 화면 이름 · 자원 */
+.ssd-frame.screen:not(#_)>.sheet>:is(h2,.field-head,.defense-head,.log-head){position:static;order:0;display:block;height:0;min-height:0;margin:0;padding:0;border:0;background:none;font-size:0;color:transparent}
+.ssd-frame.screen:not(#_#_)>.sheet>h2::before{content:none}
+.ssd-frame.screen:not(#_)>.sheet>:is(.field-head,.defense-head,.log-head) h2,.ssd-frame.screen:not(#_)>.sheet>h2>span:not(.coinchip,.partchip),.ssd-frame.screen:not(#_#_)>.sheet>h2:not(:has(>span)){
+  position:absolute;top:var(--ssd-top);left:calc(6% + 42px);display:flex;align-items:center;height:48px;margin:0;padding:0;
+  color:var(--ssd-text);font:800 20px/1.25 var(--ui-system-font);text-shadow:var(--ssd-shade);white-space:nowrap
+}
+.ssd-frame.screen:not(#_)[data-village-group]:not([data-village-group=records],[data-village-group=social])>.sheet>:is(.field-head,.defense-head) h2,
+.ssd-frame.screen:not(#_)[data-village-group]:not([data-village-group=records],[data-village-group=social])>.sheet>h2>span:not(.coinchip,.partchip){width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ssd-frame.screen:not(#_#_)>.sheet [data-back]{
+  position:absolute;top:var(--ssd-top);left:calc(6% - 10px);z-index:3;display:flex;align-items:center;justify-content:center;gap:0;transform:none;
+  width:48px !important;min-width:48px;height:48px;min-height:48px;margin:0 !important;padding:0;border:0;border-image:none;background:none;box-shadow:none;font-size:0;color:transparent
+}
+.ssd-frame.screen:not(#_#_)>.sheet [data-back]::before{
+  content:"";display:block;width:32px;height:32px;margin:0;background:var(--product-assets-ux-r-art-ux-r-management-nav-v01) 0 0/400% 100% no-repeat;filter:var(--ssd-lift)
+}
+.ssd-frame.screen:not(#_) :is(#mapStars,.defense-wallet,#pCoins,#pParts){
+  position:absolute;top:var(--ssd-top);right:6%;display:flex;align-items:center;gap:14px;min-height:48px;margin:0;padding:0;border:0;background:none;
+  color:var(--ssd-text);font:800 15px/1 var(--ui-system-font);text-shadow:var(--ssd-shade)
+}
+.ssd-frame.screen:not(#_) #mapStars[data-resource]{min-width:44px}
+.ssd-frame.screen:not(#_) .defense-wallet button[data-resource]{min-height:48px;font:800 15px/1 var(--ui-system-font);color:var(--ssd-text);text-shadow:inherit}
+.ssd-frame.screen:not(#_) :is(#pCoins,#pParts){gap:6px}
+.ssd-frame.screen:not(#_) #pCoins{right:calc(6% + 78px)}
+.ssd-frame.screen:not(#_) :is(.defense-wallet,h2) :is(.coinchip,.partchip){gap:6px;justify-content:flex-end;padding:0;border:0;border-radius:0;background:none;color:var(--ssd-text);font:800 15px/1 var(--ui-system-font)}
+.ssd-frame.screen:not(#_) :is(.defense-wallet,h2) :is(.coinchip,.partchip)::before{
+  content:"";flex:none;width:22px;height:22px;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--product-assets-town-hud-icons) 0 100%/400% 200% no-repeat
+}
+.ssd-frame.screen:not(#_) :is(.defense-wallet,h2) .partchip::before{background-position:33.333% 100%}
+/* 묶음 이름 · 밑줄 탭 · 아래 3묶음 */
+.ssd-frame.screen:not(#_)>.sheet>.village-tabs:not([hidden]){display:block;margin:4px 0 0;padding:0}
+.ssd-frame.screen:not(#_#_)>.sheet>.village-tabs>.village-home{display:none}
+.ssd-frame.screen:not(#_)>.sheet>.village-tabs>b{display:block;color:var(--ssd-text);font:800 23px/1.25 var(--ui-system-font);text-shadow:var(--ssd-shade)}
+.ssd-frame.screen:not(#_)>.sheet>.village-tabs>.village-tab-list{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;margin:6px 0;border:0}
+.ssd-frame.screen:not(#_)>.sheet>.village-tabs>.village-tab-list>button[data-village-tab][type]{
+  flex:none;min-width:44px;min-height:44px;padding:0 1px;border:0;border-bottom:2px solid transparent;border-image:none;border-radius:0;background:none;box-shadow:none;outline:0;
+  color:var(--ssd-muted);font:700 14px/1.2 var(--ui-system-font);letter-spacing:-.02em;white-space:nowrap;text-shadow:var(--ssd-shade)
+}
+.ssd-frame.screen:not(#_)>.sheet>.village-tabs>.village-tab-list>button[data-village-tab][aria-current="page"]{color:var(--ssd-accent);border-bottom-color:currentColor}
+.ssd-frame.screen:not(#_)[data-village-group=records]>.sheet>.village-tabs>.village-tab-list>button[data-village-tab][type]{flex:1;border-bottom-color:var(--ssd-hair)}
+.ssd-frame.screen:not(#_)[data-village-group=records]>.sheet>.village-tabs>.village-tab-list>button[data-village-tab][aria-current="page"]{border-bottom-color:currentColor}
+.ssd-frame.screen:not(#_)>.sheet>.village-groups:not([hidden]){
+  order:99;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 -6.4%;
+  padding:8px 6% max(env(safe-area-inset-bottom),10px);border-top:1px solid var(--ssd-hair);background:linear-gradient(var(--ssd-ink),var(--ssd-deep) 60%)
+}
+.ssd-frame.screen:not(#_)>.sheet>:is(.map-jumps,.cyc-bar,.defense-tabs){margin:0 0 8px}
+.ssd-frame.screen:not(#_)>.sheet>:is(.map-tools,.field-actions,.raid-shortcuts,.manage-footer){display:flex;gap:8px;margin:8px 0}
+.ssd-frame.screen:not(#_)>.sheet>:is(.map-tools,.field-actions,.raid-shortcuts,.manage-footer)>button{flex:1 1 0;min-width:0}
+/* 버튼 두 가지: 주요 행동은 금색, 나머지는 남색(전투 결과 · 일시정지와 같은 승인 그림) */
+.ssd-frame.screen:not(#_#_)>.sheet>.map-tools>button,.ssd-frame.screen:not(#_)>.sheet .btn:not([data-back],[data-village-tab],.lv,.ux-bond-stage,.camp-talk,.hero-pick){
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;padding:4px 6px;border:solid transparent;border-width:10px 12px;border-radius:0;
+  border-image:var(--product-assets-ui-buttons-button-compact-navy) 10 12 fill / 10px 12px stretch;background:none;box-shadow:none;transform:none;
+  color:#fff4db;font:700 15px/1.25 var(--ui-system-font);text-align:center;white-space:normal
+}
+.ssd-frame.screen:not(#_)>.sheet .btn:not([data-back],[data-village-tab],.lv,.ux-bond-stage,.camp-talk,.hero-pick):disabled{border-image-source:var(--product-assets-ui-buttons-button-compact-disabled);color:#c3cde0;opacity:1}
+.ssd-frame.screen:not(#_)>.sheet .btn.primary:not(.lv,.ux-bond-stage,#_),.ssd-frame.screen:not(#_)>.sheet .btn:is(#bkCopy,#bkApply){
+  width:100%;min-height:56px;padding:0 4px;border-width:0 45px;border-image:var(--product-assets-ui-buttons-button-primary-gold) 0 64 fill / 0 45px stretch;
+  color:#2a1b08;font:800 18px/1.2 var(--ui-system-font)
+}
+@media(max-width:380px){
+  .ssd-frame.screen:not(#_)>.sheet>.village-tabs>.village-tab-list>button[data-village-tab][type]{font-size:13px}
+}
+@media(max-width:350px){
+  .ssd-frame.screen:not(#_)>.sheet>.village-tabs>.village-tab-list:has(>:nth-child(6))>button[data-village-tab][type]{font-size:12px;letter-spacing:-.05em;padding:0}
+}
+/* 낮은 화면: 묶음 이름을 뒤로 버튼 옆으로 올려 본문을 넓힌다 */
+@media(max-height:660px){
+  .ssd-frame.screen:not(#_)>.sheet>.village-tabs:not([hidden]){margin:0}
+  .ssd-frame.screen:not(#_)>.sheet>.village-tabs>b{position:absolute;top:var(--ssd-top);left:calc(6% + 42px);font-size:18px;line-height:48px}
+  .ssd-frame.screen:not(#_)>.sheet>.village-tabs>.village-tab-list{margin:0 0 6px}
+}
+
+/* 모닥불: 틀은 같고, 위쪽은 고른 동료와 불빛 그림 */
+#scrSocial.ssd-frame.screen:not(#_)>.sheet{
+  background:linear-gradient(#041426b8,transparent 38%,#0814267d 63%,#081426 98%) center top/100% calc(60px + clamp(105px,26dvh,290px)) no-repeat,
+    var(--product-assets-town-story-town-campfire) center top/auto calc(60px + clamp(105px,26dvh,290px)) no-repeat,#081426
+}
+#scrSocial.ssd-frame .ssd-scroll{padding-bottom:8px}
+
+/* 밤 행렬: 침입 정보 · 수비대 수 · 방어 방식 줄. 금색 면은 직접 막기 하나 */
+#scrRaid .sheet>.raid-banner-art.raid-banner-art{margin:-48px 0 0;min-height:clamp(108px,17dvh,150px);padding:0;background:none;border:0}
+#scrRaid .raid-banner-art canvas{mask-image:linear-gradient(90deg,transparent 10%,#000 55% 80%,transparent)}
+#scrRaid .raid-banner-art{overflow:visible}
+#scrRaid .raid-banner-art::after{display:none}
+#scrRaid.ssd-frame.screen:not(#_#_)>.sheet [data-back]{top:0;right:auto;left:-10px}
+#scrRaid .raid-banner-copy{padding:8px 0}
+#scrRaid .raid-banner-copy h2{color:#fffdfa;text-shadow:0 2px 3px #010815}
+#scrRaid .raid-banner-copy p{color:#ffda7c;font:600 13px/1.4 var(--ui-system-font)}
+#scrRaid .raid-readiness{gap:0;padding:6px 0;border-block:1px solid #d9ecff30}
+#scrRaid .raid-readiness div{padding:2px;border:0;border-radius:0;background:none}
+#scrRaid .raid-readiness div+div{border-left:1px solid #d9ecff30}
+#scrRaid .raid-threat{padding-top:8px}
+#scrRaid .raid-actions{gap:0}
+#scrRaid .raid-action,#scrRaid .raid-action:is(:disabled,:not(.raid-action-direct)){min-height:60px;padding:10px 0;border:0;border-bottom:1px solid #d9ecff30;border-radius:0;background:none;box-shadow:none;color:#edf5ff}
+#scrRaid .raid-action:is(:disabled,:not(.raid-action-direct)) small{color:#cbd6e6}
+#scrRaid .raid-action:not(.raid-action-direct) strong{color:#9bdbff;font:700 13px/1.3 var(--ui-system-font)}
+#scrRaid .raid-action:disabled strong{color:#b0bfd2}
+#scrRaid .raid-action-direct:not(:disabled){padding:10px 14px;border:0;border-radius:9px;background:linear-gradient(110deg,#ffe3a5,#e7b969);color:#2a1b08}
+#scrRaid .raid-detail summary::marker{color:#9bdbff}
+#scrRaid .raid-detail>summary span{color:#ffda7c}
+#scrRaid .raid-detail>p:not(.raid-line),#scrRaid :is(.raid-box,.rd-calc,.raid-detail-note){color:#cbd6e6;font:500 13px/1.5 var(--ui-system-font)}
+#scrRaid .raid-box{padding:8px 0;border:0;border-top:1px solid #d9ecff20;border-radius:0;background:none}
+:is(#scrRaid,#scrRaidRes) .raid-line{padding:6px 0;border:0;border-radius:0;background:none;color:#dceaf8}
+#scrRaid .rd-cons button{border:1px solid #45607c;border-radius:9px;background:#14233b;color:#edf5ff}
+#scrRaid .rd-cons button.on{border-color:#ffda7c;background:#374156;color:#ffda7c}
+#scrRaid .rd-cons button:disabled{background:#102039;color:#b0bfd2}
+
+/* 상태 표시와 설계도: 알약 박스 대신 색 글자와 줄 */
+.defense-status{padding:0;border:0;border-radius:0;background:none;color:#cbd6e6;font:600 13px/1.4 var(--ui-system-font)}
+.defense-status:is([data-state=scar],[data-state=hurt]){color:#ffb9ad}
+.defense-status-row{gap:4px 14px}
+.defense-sheet .gd-bp{gap:0 16px}
+.defense-sheet .gd-bp span{min-height:44px;padding:12px 0;border-radius:0;border-bottom:1px solid #d9ecff30;background:none;color:#b0bfd2}
+.defense-sheet .gd-bp span.on{color:#ffda7c}
+#scrFort #ftBody .row2{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+#scrFort.ssd-frame.screen:not(#_#_) .row2 .btn.primary{flex-direction:column;gap:4px;height:auto;min-height:64px;line-height:1.1}
+#ftBody .row2 .btn.primary small{font:600 13px/1 var(--ui-system-font);color:inherit}
+/* 의뢰 · 연구 진행: 막대 위에 이름과 수 */
+.ssd-frame :is(#fieldQuestCount,#fieldLabNotes){color:#ffda7c;font:750 16px/1.35 var(--ui-system-font)}
+.ssd-frame .field-notice{padding:8px 0;border:0;border-radius:0;background:none;color:#ffceab}
+/* 동료 · 지원 상세 */
+#scrPet .mate-details{border:0;border-top:1px solid #d9ecff30;border-radius:0;background:none}
+
+/* 설정 · 백업 · 지난 이야기: 스위치와 이동은 모두 같은 줄. 줄 전체를 누른다 */
+#scrSet.ssd-frame .ssd-scroll>div{padding:0}
+#scrSet.ssd-frame .sheet .set-row{min-height:56px;border-bottom:1px solid #d9ecff30}
+#scrPast.ssd-frame.screen:not(#_#_)>.sheet #pastList .btn:not([hidden]),
+#scrSet.ssd-frame.screen:not(#_)>.sheet .ssd-scroll .btn:is(#setLog,#setStory,#bkMake,#bkEnter,#bkUndo,#resetAsk):not([hidden]){
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:100%;min-height:52px;margin:0;padding:8px 24px 8px 2px;border:0;border-bottom:1px solid #d9ecff30;border-image:none;background:none;
+  color:#fffdfa;font:700 16px/1.3 var(--ui-system-font);text-align:left
+}
+#scrSet.ssd-frame .btn:is(#setLog,#setStory,#bkMake,#bkEnter,#bkUndo,#resetAsk)::after{content:"›";position:absolute;right:4px;top:50%;transform:translateY(-54%);color:#9bdbff;font-size:20px;line-height:1}
+#scrSet.ssd-frame.screen:not(#_)>.sheet .ssd-scroll .btn#resetAsk:not([hidden]){color:#ffb9ad;border-bottom:0}
+#scrSet.ssd-frame .sheet :is(.data-box,.data-box .row){display:block}
+#scrSet.ssd-frame .sheet #dataInfo{margin:10px 0 4px}
+#scrSet.ssd-frame .sheet .danger{margin:0;padding:0;border:0}
+#scrSet.ssd-frame .sheet .danger .row,#scrBackup.ssd-frame .sheet .row{gap:8px}
+#scrBackup.ssd-frame .cmp{border-radius:0;background:none}
+#scrBackup.ssd-frame .cmp :is(td,th){border-bottom:1px solid #d9ecff30}
+#scrNotes.ssd-frame details{border-color:#d9ecff30}
+#scrLog.ssd-frame #logEmpty{padding:10px 0;border-radius:0;background:none}
+#scrLog.ssd-frame #logList li{padding:10px 0;border-bottom:1px solid #d9ecff30;border-radius:0;background:none}
+
+/* 수비대 · 방어 시설 · 탄종: 카드 대신 구분선 줄, 값과 고르기는 오른쪽 글(누르는 칸 48 유지) */
+:is(#gdBody,#ftBody,#ammoList) .upg{
+  grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;min-height:64px;padding:10px 0;border:0;border-bottom:1px solid #d9ecff30;border-radius:0;background:none;box-shadow:none
+}
+:is(#gdBody,#ftBody,#ammoList) .upg-head b{font:700 16px/1.3 var(--ui-system-font);color:#fffdfa}
+:is(#gdBody,#ftBody,#ammoList) .upg-eff{color:#cbd6e6;font:500 13px/1.4 var(--ui-system-font)}
+:is(#gdBody,#ftBody,#ammoList).stack,#ammoList{display:grid;gap:0}
+.defense-sheet .gd-sec .buy:is(:enabled,:disabled),#scrUpg[data-village-group="training"] #ammoList .buy:is(:enabled,:disabled){
+  min-width:64px;min-height:48px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:right;color:#ffda7c;font:800 14px/1.3 var(--ui-system-font)
+}
+.defense-sheet .gd-sec .buy:disabled{color:#cbd6e6;font-weight:600}
+.defense-sheet .gd-sec .buy small{color:#cbd6e6;font:600 12px/1.3 var(--ui-system-font);opacity:1}
+#scrUpg[data-village-group="training"] #ammoList .buy:enabled{color:#9bdbff}
+#scrUpg[data-village-group="training"] #ammoList .locked .buy:disabled{color:#b0bfd2;font-weight:600}
+:is(#scrGuard,#scrFort) .sheet .raid-line{padding:4px 0;margin:0;border:0;border-radius:0;background:none;color:#cbd6e6;font:500 13px/1.45 var(--ui-system-font)}
+:is(#scrGuard,#scrFort) .defense-tabs{gap:4px;border:0}
+:is(#scrGuard,#scrFort) .defense-tabs button{min-height:44px;border-bottom:2px solid #d9ecff30;font-size:14px}
+:is(#scrGuard,#scrFort) .defense-tabs button[aria-pressed=true]{color:#ffda7c;border-bottom-color:currentColor}
+/* 탄종 탭: 다른 훈련소 탭처럼 위(탭)는 고정하고 목록만 스크롤. 영웅 편성은 탭에 이미 있다 */
+#scrUpg[data-village-group="training"]:has(#upgAmmoBox:not([hidden]))>.sheet{overflow:hidden}
+#scrUpg[data-village-group="training"]:has(#upgAmmoBox:not([hidden]))>.sheet>.camp-roster{display:none}
+#scrUpg[data-village-group="training"]>.sheet>#upgAmmoBox:not([hidden]){flex:1 1 0;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding-right:4px}
+#scrUpg #upgAmmoBox h3{margin:4px 0;color:#ffda7c;font:700 16px/1.35 var(--ui-system-font)}
+
+/* 마을 위 알림 두 줄: 오른쪽 방어·기록 버튼과 같은 유리면(왼쪽 선만 색으로 구분) */
+#scrTown[data-static-village] .town-alerts>:is(.raid-band,.town-news){
+  border:0;border-left:3px solid #9bdbff;border-radius:0 8px 8px 0;background:var(--ssd-glass);box-shadow:none;color:var(--ssd-text)
+}
+#scrTown[data-static-village] .town-alerts>.raid-band{min-height:48px;border-left-color:#ff9d87}
+#scrTown[data-static-village] .raid-band i{color:#ffc1b2}
+#scrTown[data-static-village] .raid-band i:first-child{background:none}
+#scrTown[data-static-village] :is(.raid-band,.town-news) b{color:var(--ssd-text);font:800 15px/1.25 var(--ui-system-font)}
+#scrTown[data-static-village] .raid-band small{color:var(--ssd-muted);font:600 12px/1.3 var(--ui-system-font)}
+#scrTown[data-static-village] .town-news-count{color:var(--ssd-gold);font-size:12px}
+#scrTown[data-static-village] #townMenu:not([hidden]){
+  left:6%;right:6%;width:auto;margin:0;box-sizing:border-box;padding:12px;border:1px solid #577695;border-radius:15px;background:linear-gradient(155deg,#1c334e,#0d1d34 64%);box-shadow:none
+}
+#scrTown[data-static-village] #townMenu .town-facilities-head{padding:0 0 4px 2px}
+#scrTown[data-static-village] #townMenu h2{color:#ffdf91;font:800 20px/1.25 var(--ui-system-font)}
+#scrTown[data-static-village] #townMenu .town-menu-action{
+  min-height:48px;padding:0 2px;border:0;border-bottom:1px solid #d9ecff30;border-radius:0;background:none;box-shadow:none;color:#fff;font:700 16px/1.3 var(--ui-system-font)
+}
+#scrTown[data-static-village] #townMenu .town-menu-action:last-child{border-bottom:0}
+
+/* 짧은 알림과 구간 결과 띠: 전투 안팎 모두 같은 남색 면. 늘고 줄고는 글자색으로 알린다 */
+body #toast:not(#_){
+  padding:10px 16px;border:1px solid #577695;border-image:none;border-radius:10px;background:#101e34f2;box-shadow:0 5px 16px #0008;filter:none;
+  color:#fffdfa;font:600 14px/1.4 var(--ui-system-font);word-break:keep-all
+}
+body #zoneBanner{padding:8px 18px;border:1px solid #577695;border-radius:10px;background:#101e34e6;box-shadow:0 5px 16px #0008;font-family:var(--ui-system-font)}
+body #zoneBanner.gold{border-color:#ffda7c}
+body #zoneDelta{font-weight:800}
+/* 보상 선택이 열리면 앞 전투의 띠가 버튼을 가리지 않게 */
+body:has(#scrPick:not([hidden])) #zoneBanner{display:none}
+/* 무한모드 정비 보고 · 다시 뽑기도 같은 버튼 그림 */
+#scrPick #pickRest #restOk{
+  min-height:56px;padding:0 4px;border:solid transparent;border-width:0 45px;border-radius:0;border-image:var(--product-assets-ui-buttons-button-primary-gold) 0 64 fill / 0 45px stretch;
+  background:none;box-shadow:none;color:#2a1b08;font:800 18px/1.2 var(--ui-system-font)
+}
+#scrPick.screen:not(#_) .pick .btn.pick-reroll{
+  min-height:48px;padding:4px 6px;border:solid transparent;border-width:10px 12px;border-radius:0;border-image:var(--product-assets-ui-buttons-button-compact-navy) 10 12 fill / 10px 12px stretch;
+  background:none;box-shadow:none;color:#fff4db
+}
+#scrPick.screen:not(#_) .pick .btn.pick-reroll:disabled{border-image-source:var(--product-assets-ui-buttons-button-compact-disabled);color:#c3cde0;opacity:1}
+
+/* 출격 카드: 맵 특성·의뢰·안내는 같은 폭의 글 줄. 버튼과 그림만 면을 가진다 */
+#scrCard #cardMix{border:0;border-block:1px solid #d9ecff30;border-radius:0;background:none}
+#scrCard .card-quest{
+  width:100%;max-width:none;margin:0;padding:6px 0;border:0;border-bottom:1px solid #d9ecff30;border-radius:0;background:none;
+  color:#dceaf8;font:500 13px/1.45 var(--ui-system-font)
+}
+#scrCard .card-quest b{color:#ffdf91;font:700 14px/1.35 var(--ui-system-font)}
+
+/* 2장 완료: 통계는 이름·값 줄, 마을로는 금색 주요 버튼 하나 */
+#scrEnding #endStats{grid-template-columns:1fr;gap:0}
+#scrEnding #endStats>div{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;min-height:0;padding:9px 2px;border-bottom:1px solid #d9ecff30;border-radius:0;background:none}
+#scrEnding #endStats>div:last-child{border-bottom:0}
+#scrEnding #endStats span{font-size:14px}
+#scrEnding #endTitle{color:#ffdf91}
+#scrEnding .ending #endNext{
+  min-height:56px;padding:0 4px;border:solid transparent;border-width:0 45px;border-image:var(--product-assets-ui-buttons-button-primary-gold) 0 64 fill / 0 45px stretch;
+  color:#37200d;font:800 18px/1.2 var(--ui-system-font);text-align:center
+}
+
+/* 영웅 합류: 전신 · 이름 · 한마디. 글은 아래 어두운 면 위에 바로 놓고 버튼은 승인 버튼 그림만 쓴다.
+   버튼·모션 틀 그림은 여기(assets/)에서 다시 지정한다. index.html에서 쓰면 상대 경로가 /squad/join-ui/로 풀려 404가 난다. */
+.join-sheet{font-family:var(--ui-system-font);word-break:keep-all}
+.join-sheet :is(.join-brand,.join-en,#joinTitle,#joinName,#joinSummary,#joinMotionContinue){font-family:var(--ui-system-font)}
+.join-sheet #joinTitle{color:#ffdf91;font-weight:800;font-size:clamp(20px,6.4vw,30px);letter-spacing:-.03em;text-shadow:0 2px 6px #0a152a}
+.join-sheet .join-en{font-size:12px;letter-spacing:.12em}
+.join-sheet .join-art:after{background:linear-gradient(0deg,#071125f7 22%,transparent 84%)}
+.join-sheet .join-art>:not(img){position:absolute;top:18%;left:50%;transform:translateX(-50%)}
+.join-sheet .join-nameplate{padding:0;border:0;border-radius:0;background:none}
+.join-sheet #joinName{font-size:clamp(26px,8vw,36px);font-weight:800}
+.join-sheet #joinSummary{min-height:0;place-items:center start;padding:2px 0 12px;border:0;border-radius:0;background:none;text-align:left;font-size:16px;line-height:1.5}
+.join-sheet footer :is(button,button.primary){min-height:52px;background:transparent var(--product-assets-join-ui-button-navy) center/100% 100% no-repeat;font:800 16px/1.2 var(--ui-system-font)}
+.join-sheet footer button.primary{background-image:var(--product-assets-join-ui-button-gold);filter:none}
+.join-sheet .join-details{border:1px solid #577695;border-radius:15px;background:#0d1d34f2;padding:12px}
+.join-sheet :is(#joinReplay,#joinSkip){border:1px solid #617d9d;border-radius:8px;background:#263e60;box-shadow:none;color:#fff;font:700 14px/1.2 var(--ui-system-font)}
+#scrJoin .join-details .join-detail-title{font-family:inherit}
+#scrJoin .join-details .skill-box{margin:0;padding:12px 0;border:0;border-top:1px solid #d9ecff30;border-radius:0;background:none;font-size:14px}
+#scrJoin .join-details .skill-box small{font-size:13px}
+body:has(#scrJoin:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top))}
+/* 전투 중 안내와 설명 창: 일시정지와 같은 남색 창, 확인은 금색 하나 */
+:is(#infoPop .info-card,#guide .guide-card){border:1px solid #597191;border-radius:16px;background:linear-gradient(#192d48,#0d1b31);box-shadow:none;font-family:var(--ui-system-font)}
+#infoPop .info-card>b{color:#ffdf91;font:750 18px/1.35 var(--ui-system-font)}
+#guide small{color:#ffdf91}
+#guide #guideOk{
+  min-height:56px;padding:0 4px;border:solid transparent;border-width:0 45px;border-radius:0;border-image:var(--product-assets-ui-buttons-button-primary-gold) 0 64 fill / 0 45px stretch;
+  background:none;box-shadow:none;color:#2a1b08;font:800 18px/1.2 var(--ui-system-font)
+}
+#infoPop #infoOk{
+  justify-self:stretch;min-height:48px;padding:4px 6px;border:solid transparent;border-width:10px 12px;border-radius:0;border-image:var(--product-assets-ui-buttons-button-compact-navy) 10 12 fill / 10px 12px stretch;
+  background:none;box-shadow:none;color:#fff4db;font:700 15px/1.25 var(--ui-system-font)
+}
+#joinMotionFrame:after{background:var(--product-assets-join-ui-motion-frame) center/100% 100% no-repeat}
+
+/* 짧은 글 두 줄: 첫 줄은 사실, 다음 줄은 할 일 */
+body :is(#toast,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,.ld-list small){white-space:pre-line}
+#guide .guide-card #guideText{color:#c7d9ed;font:500 15px/1.6 var(--ui-system-font);word-break:keep-all}
+#guide .guide-card #guideText::first-line{color:#fff;font-weight:800;font-size:18px}
+#guide .guide-card small{font:700 14px/1.4 var(--ui-system-font)}
+/* 세이브 관리만 연 화면에는 플레이 기록 · 이야기 줄이 없다 */
+#scrSet[data-save-only].ssd-frame.screen:not(#_#_)>.sheet .ssd-scroll .btn:is(#setLog,#setStory){display:none}
+#scrPet .pet-egg .btn>.lines{display:grid;gap:2px;justify-items:center}
+#scrPet .pet-egg .btn>.lines small{display:flex;align-items:center;gap:6px;color:#c7d9ed}
+#scrSocial .camp-page{min-width:44px}

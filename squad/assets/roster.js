@@ -400,7 +400,7 @@ const apc = (x) => Math.round(x * 100);
 export function ammoText(id) {
   const A = AMMO[id];
   if (!A) return { good: '기본 총알', bad: '' };
-  if (A.b2) return { good: A.chain ? '맞은 좀비에서 옆 좀비로 번개가 튀어요(무한모드 전용)' : A.acid ? '맞은 것에 부식이 쌓여 계속 피해를 줘요 — 벽·보스에 강해요(무한모드 전용)' : '잡은 좀비 일부가 사람으로 돌아와 병력이 늘어요(무한모드 전용)', bad: '' };
+  if (A.b2) return { good: A.chain ? '맞은 좀비에서 옆 좀비로 번개가 튀어요(무한모드 전용)' : A.acid ? '계속 피해를 줘요 · 벽·보스에 강해요(무한모드 전용)' : '잡은 좀비 일부가 사람으로 돌아와 병력이 늘어요(무한모드 전용)', bad: '' };
   const good = A.pierce ? `좀비를 뚫고 뒤의 좀비 하나에 ${apc(A.pierce)}% 더`
     : A.splash ? `좀비에 맞으면 둘레 ${A.r}m에 ${apc(A.splash)}% 더`
       : A.slow ? `맞은 좀비가 ${A.T}초 동안 ${apc(A.slow)}% 느려져요`
@@ -540,20 +540,20 @@ export const RELIC_IDS = Object.keys(RELICS);
    - fog 독안개: 길 가장자리(가운데에서 FOG_X m 밖)에 있으면 병력이 초당 v씩 준다 */
 export const FOG_X = 2.6;
 export const MUTATIONS = {   // 79절(66.7): 숫자 변이 다섯을 보이는 구조로 + 새 여섯. [첫 단계, 둘째 단계]
-  armor: { name: '방패 무리', every: [4, 3], text: (lv) => `졸개 ${MUTATIONS.armor.every[lv - 1]}마리에 하나가 방패 정예 — 관통 · 폭발 · 저격이 잘 뚫어요` },
-  swarm: { name: '떼거리', n: [2, 3], hp: [0.7, 0.6], text: (lv) => `좀비 무리가 ${MUTATIONS.swarm.n[lv - 1]}배, 하나하나의 체력은 ${apc(MUTATIONS.swarm.hp[lv - 1])}% — 작렬·화염병·톱날이 잘 막아요` },
-  rush: { name: '도약 떼', every: [6, 4], v: [1.3, 1.5], text: (lv) => `졸개 ${MUTATIONS.rush.every[lv - 1]}마리에 하나가 도약 좀비, 좀비 ×${MUTATIONS.rush.v[lv - 1]} 빠르기 — 빙결 · 밀기가 잘 막아요` },
-  rage: { name: '분노한 보스', hp: [1, 1], cd: [1, 1], more: [1, 2], text: (lv) => `보스가 패턴을 ${MUTATIONS.rage.more[lv - 1]}개 더 써요 — 속사 · 저격이 잘 막아요` },
-  thick: { name: '겹벽', gap: 4, v: [1, 1], text: () => `벽 · 장갑문 ${MUTATIONS.thick.gap}m 뒤에 한 겹 더 — 관통 · 폭발이 잘 뚫어요` },
-  fog: { name: '독안개', v: [0.055, 0.075], text: (lv) => `길 가장자리(가운데에서 ${FOG_X}m 밖)에서 병력이 초당 ${apc(MUTATIONS.fog.v[lv - 1])}% 줄어요 — 의무병 Lv3 ‘방역’이 한 단계 막아요` },
-  sawroad: { name: '톱날 길', n: [2, 3], text: (lv) => `게이트 앞에 톱날 줄 ${MUTATIONS.sawroad.n[lv - 1]}개 더 — 방패막 · 좀비 끌기가 잘 막아요` },
-  hurry: { name: '급한 길', v: [0.2, 0.35], text: (lv) => `가속 발판 배수 +${MUTATIONS.hurry.v[lv - 1]} — 발판에 오르기 전에 자리를 잡아요` },
-  night: { name: '밤길', text: () => '갈림길의 위험한 쪽과 벽 · 장갑문 숫자가 가까이 가야 보여요 — 게이트 숫자는 그대로 보여요' },
-  thieves: { name: '도둑 떼', n: [2, 3], text: (lv) => `게이트 도둑 ${MUTATIONS.thieves.n[lv - 1]}마리 더 — 저격 · 관통이 잘 막아요` },
-  rollroad: { name: '굴림 길', n: [2, 3], text: (lv) => `굴러오는 드럼통 ${MUTATIONS.rollroad.n[lv - 1]}개 더 — 쏘아 무리 속에서 터뜨려요` },
-  fireroad: { name: '불길', n: [2, 3], text: (lv) => `길의 불 ${MUTATIONS.fireroad.n[lv - 1]}개 더 — 얼음은 녹고 드럼통은 터져요` },
-  minefield: { name: '지뢰밭', n: [2, 3], text: (lv) => `지뢰 줄 ${MUTATIONS.minefield.n[lv - 1]}개 더(틈 하나씩) — 좀비를 먼저 밟게 하거나 폭발로 터뜨려요` },   // 84절(67.2)
-  tunnel: { name: '땅굴', every: [5, 3], text: (lv) => `졸개 ${MUTATIONS.tunnel.every[lv - 1]}마리에 하나가 땅굴 좀비 — 땅속에선 폭발만 들어요` },   // 84절(67.2)
+  armor: { name: '방패 무리', every: [4, 3], text: (lv) => `방패 정예가 ${lv > 1 ? '자주' : '가끔'} 섞여요 — 관통 · 폭발 · 저격이 잘 뚫어요` },
+  swarm: { name: '떼거리', n: [2, 3], hp: [0.7, 0.6], text: (lv) => `좀비가 ${MUTATIONS.swarm.n[lv - 1]}배, 대신 하나하나는 약해요 — 작렬 · 화염병이 좋아요` },
+  rush: { name: '도약 떼', every: [6, 4], v: [1.3, 1.5], text: (lv) => `도약 좀비가 ${lv > 1 ? '자주' : '가끔'} 섞이고 모두 빨라져요 — 빙결 · 밀기가 좋아요` },
+  rage: { name: '분노한 보스', hp: [1, 1], cd: [1, 1], more: [1, 2], text: (lv) => `보스 공격이 ${MUTATIONS.rage.more[lv - 1]}가지 늘어요 — 속사 · 저격이 좋아요` },
+  thick: { name: '겹벽', gap: 4, v: [1, 1], text: () => '벽 · 장갑문이 두 겹이에요 — 관통 · 폭발이 좋아요' },
+  fog: { name: '독안개', v: [0.055, 0.075], text: () => '길 가장자리에서 병력이 줄어요 — 가운데로 달리세요' },
+  sawroad: { name: '톱날 길', n: [2, 3], text: (lv) => `게이트 앞 톱날이 ${MUTATIONS.sawroad.n[lv - 1]}줄 늘어요 — 방패막이 좋아요` },
+  hurry: { name: '급한 길', v: [0.2, 0.35], text: () => '가속 발판이 더 빨라요 — 밟기 전에 자리를 잡아요' },
+  night: { name: '밤길', text: () => '벽과 위험한 길의 숫자가 늦게 보여요 — 게이트 숫자는 그대로 보여요' },
+  thieves: { name: '도둑 떼', n: [2, 3], text: (lv) => `게이트 도둑이 ${MUTATIONS.thieves.n[lv - 1]}마리 늘어요 — 저격 · 관통이 좋아요` },
+  rollroad: { name: '굴림 길', n: [2, 3], text: (lv) => `드럼통이 ${MUTATIONS.rollroad.n[lv - 1]}개 더 굴러와요 — 무리 속에서 터뜨려요` },
+  fireroad: { name: '불길', n: [2, 3], text: (lv) => `길에 불이 ${MUTATIONS.fireroad.n[lv - 1]}곳 늘어요 — 얼음은 녹고 드럼통은 터져요` },
+  minefield: { name: '지뢰밭', n: [2, 3], text: (lv) => `지뢰 줄이 ${MUTATIONS.minefield.n[lv - 1]}개 늘어요 — 빈틈으로 지나거나 폭발로 치워요` },   // 84절(67.2)
+  tunnel: { name: '땅굴', every: [5, 3], text: (lv) => `땅굴 좀비가 ${lv > 1 ? '자주' : '가끔'} 나와요 — 땅속에선 폭발만 통해요` },   // 84절(67.2)
 };
 export const MUT_IDS = Object.keys(MUTATIONS);
 export const MUT_MAX_LV = 2;
@@ -632,7 +632,7 @@ export const BOSS_PAT = {
   volley: { name: '독침 세례', n: 3, gap: 0.7, cd: 6, first: 2.5, hit: 0.12, gap2: 0.5, cd2: 4.5, n2: 5, r2: 1.3, text: () => '독침을 잇달아 던져요 — 계속 움직이세요' },
   line: { name: '좀비 장벽', n: 7, hp: 1.2, gap: 2.8, cd: 7, first: 4, cd2: 5, row2: 4, text: () => '길을 가로지르는 졸개 줄 — 빈틈으로 빠지거나 쏴서 뚫으세요' },
   charge: { name: '돌진', warn: 1.0, dash: 0.35, minD: 4, cd: 6.5, first: 3.5, cd2: 4.5, ext2: 0.6, block: 0.08, blockStun: 0.6, push: 3, n: 6, n2: 9, hp: 0.8, hit: 0.2, miss: 0.4, near: 0.8,
-    text: () => `한 칸을 겨누고(주황 띠) 분대 앞까지 들이받아요 — 겨누는 동안 보스 체력 ${Math.round(BOSS_PAT.charge.block * 100)}%를 깎으면 막아서 뒤로 밀어내요. 못 막으면 보스가 코앞에 남고, 띠 안에 있으면 병력 ${Math.round(BOSS_PAT.charge.hit * 100)}%를 잃어요` },   // 93절: 예전엔 1.5초 서 있다 2m만 뛰어 '공짜로 쏘는 때'였다. warn: 겨누기(분대가 선 칸 — 비키는 데 드는 시간이 길면 공정성 규칙만큼 늘린다) · dash: 들이받는 초(분대 앞까지 다) · minD: 이만큼 떨어져 있어야 시작 · ext2: 범위 확대면 띠가 칸 밖으로 · blockStun: 막으면 비틀(예전 1초) · push: 막으면 뒤로 밀려나는 m · hit: 받히면 병력 몫(바닥 BOSS_FLOOR.charge) · miss: 빗나가면 비틀 · near: 빗나간 뒤 분대 앞 이만큼에 남는다(붙으러 온다)   // stop: 돌진이 분대 앞 이만큼(m)에서 멈춘다(바로 붙지 않게) · 42절: 숨 고르기(warn) 동안 질주 좀비 n마리(범위 확대 n2)가 함께 나오고, 그동안 보스 최대 체력의 block을 깎으면 돌진을 막는다(비틀거림)
+    text: () => `주황 띠를 따라 돌진해요 — 그 전에 체력 ${Math.round(BOSS_PAT.charge.block * 100)}%를 깎으면 막아요 — 못 막겠으면 띠 밖으로` },   // 93절: 예전엔 1.5초 서 있다 2m만 뛰어 '공짜로 쏘는 때'였다. warn: 겨누기(분대가 선 칸 — 비키는 데 드는 시간이 길면 공정성 규칙만큼 늘린다) · dash: 들이받는 초(분대 앞까지 다) · minD: 이만큼 떨어져 있어야 시작 · ext2: 범위 확대면 띠가 칸 밖으로 · blockStun: 막으면 비틀(예전 1초) · push: 막으면 뒤로 밀려나는 m · hit: 받히면 병력 몫(바닥 BOSS_FLOOR.charge) · miss: 빗나가면 비틀 · near: 빗나간 뒤 분대 앞 이만큼에 남는다(붙으러 온다)   // stop: 돌진이 분대 앞 이만큼(m)에서 멈춘다(바로 붙지 않게) · 42절: 숨 고르기(warn) 동안 질주 좀비 n마리(범위 확대 n2)가 함께 나오고, 그동안 보스 최대 체력의 block을 깎으면 돌진을 막는다(비틀거림)
   wide: { name: '넓은 내려찍기', pad: 0.25, then2: 0.6, text: () => '세 칸 중 두 칸을 한꺼번에 내려찍어요 — 남은 가장자리 칸으로' },
   double: { name: '연속 내려찍기', then: 0.3, text: () => '내려찍은 뒤 지금 선 칸을 곧바로 한 번 더' },
   // 83절: 길의 것을 쓰는 보스(개편 판 13 · 18구간부터 — 배정표와 따로 얹는다, core TRAP3.bossRoll · bossFire)
@@ -648,7 +648,7 @@ export const BOSS_FLOOR = { stomp: 0.04, slam: 0.1, spit: 0.04, charge: 0.08 }; 
 export const SUPPLY = {
   men: { name: '증원 부대', cost: 300, v: 1.5, text: () => `시작 병력 ×${SUPPLY.men.v}` },
   legend: { name: '전설 보급', cost: 800, text: () => '첫 보스 뒤 카드 하나가 전설' },
-  revive: { name: '불굴 보급', cost: 1000, v: RT.supply, text: () => `전투 손실로 전멸할 때 출격당 한 번 구간 바닥선의 ${apc(RT.supply)}%까지 회복해요(첫 구간은 시작 병력)` },
+  revive: { name: '불굴 보급', cost: 1000, v: RT.supply, text: () => `전멸할 때 한 번 되살아나요` },
   relic: { name: '시작 유물', cost: 1500, text: () => '열린 유물 하나를 쥐고 출발' },
 };
 export const SUPPLY_IDS = ['men', 'legend', 'revive'];
@@ -669,31 +669,31 @@ export const BOSS_PAT_UPTEXT = {
    72.2 C 표에서 쉼 레벨(L11 · 26 · 31)에 걸린 셋을 보통 레벨로 옮기고 빠져 있던 도약 좀비 · 게이트 도둑을 넣었다(72.5) */
 export const LEARN = {
   drum: { L: 2, name: '폭발 드럼통', text: () => OBSTACLES.drum.text() },
-  fork: { L: 3, name: '갈림길', text: () => '벽 숫자를 보고 골라요 — 위험한 쪽엔 보상 상자, 들어가면 옆으로 못 넘어가요' },
+  fork: { L: 3, name: '갈림길', text: () => '벽 숫자를 보고 골라요 — 위험한 쪽에 보상 상자가 있어요' },
   door: { L: 4, name: '장갑문', text: () => OBSTACLES.door.text() },
-  gaunt: { L: 7, name: '함정 길', text: () => '톱날 사이를 지나면 바로 세 칸 게이트 — 톱날은 좀비도 베어요(끌고 가면 갈려요)' },
-  pad: { L: 8, name: '가속 발판', text: () => '밟으면 한동안 앞으로 빨라져요(옆 빠르기는 그대로) — 오르기 전에 자리를 잡아요' },
-  bomb: { L: 9, name: '자폭 좀비', text: () => '닿으면 터져요. 쏘아 쓰러뜨리면 둘레 좀비를 함께 치지만, 바로 앞이면 병력도 잃어요 — 멀리서 쏴요' },
+  gaunt: { L: 7, name: '함정 길', text: () => '톱날 바로 뒤에 게이트가 있어요 — 톱날은 좀비도 베어요' },
+  pad: { L: 8, name: '가속 발판', text: () => '밟으면 앞으로 빨라져요 — 오르기 전에 자리를 잡아요' },
+  bomb: { L: 9, name: '자폭 좀비', text: () => '닿으면 터져요 — 멀리서 쏘면 좀비만 다쳐요' },
   shield: { L: 12, name: '방패 정예', text: () => OBSTACLES.shield.text() },
-  roll: { L: 13, name: '굴러오는 드럼통', text: () => '드럼통이 분대 쪽으로 굴러와요 — 무리 속에서 쏘아 터뜨려요' },
-  rush: { L: 14, name: '가속 몰이', text: () => '보스 앞 게이트 줄이 가속 발판 위로 촘촘히 몰려와요 — 줄마다 옆 칸까지만 옮겨요' },
-  cart: { L: 17, name: '수레 좀비', text: () => '등에 드럼통을 진 좀비 — 쓰러지거나 닿으면 터져요(둘레 좀비도)' },
-  fire: { L: 18, name: '길의 불', text: () => '밟으면 병력이 타요 — 좀비도 타고, 얼음은 녹고, 드럼통은 터져요' },
-  maze: { L: 19, name: '칸막이 미로', text: () => '칸막이로 세 칸 — 열린 곳(초록)에서만 옆 칸으로, 토막 끝마다 칸마다 게이트' },
-  leap: { L: 22, name: '도약 좀비', text: () => '가까이 오면 웅크렸다가 분대 쪽으로 뛰어들어요 — 웅크릴 때 옆으로' },
+  roll: { L: 13, name: '굴러오는 드럼통', text: () => '드럼통이 굴러와요 — 좀비 무리 속에서 터뜨려요' },
+  rush: { L: 14, name: '가속 몰이', text: () => '게이트가 빠르게 이어져요 — 한 번에 옆 칸까지만 옮겨요' },
+  cart: { L: 17, name: '수레 좀비', text: () => '쓰러지거나 닿으면 터져요 — 멀리서 쏴요' },
+  fire: { L: 18, name: '길의 불', text: () => '밟으면 병력이 줄어요 — 좀비도 타요' },
+  maze: { L: 19, name: '칸막이 미로', text: () => '칸막이가 길을 나눠요 — 초록으로 열린 곳에서만 건너요' },
+  leap: { L: 22, name: '도약 좀비', text: () => '웅크렸다가 뛰어들어요 — 웅크리면 옆으로 비켜요' },
   heal: { L: 23, name: '치유 좀비', text: () => '둘레 좀비의 체력을 채워요 — 먼저 쏴요' },
-  rock: { L: 24, name: '낙석', text: () => '그림자가 생기면 곧 돌이 떨어져요 — 옆 칸으로(거구 · 드럼통도 깔려요)' },
-  hide: { L: 27, name: '늦게 보이는 길', text: () => '갈림길 위험한 쪽 숫자가 가까이 가야 보여요 — 대신 보상이 커요' },
-  luck: { L: 28, name: '행운 길', text: () => '세 칸 끝 ? 상자 셋(꽝 · 중 · 대) — 하나만 열려요' },
-  firez: { L: 29, name: '불 좀비', text: () => '걸어오며 뒤에 불을 남겨요(쓰러진 자리에도) — 불길 옆으로' },
-  thief: { L: 32, name: '게이트 도둑', text: () => '가장 좋은 덧셈 칸 앞에 서서 칸을 빨아 먹어요 — 다가가기 전에 쏴요' },
-  shutter: { L: 33, name: '셔터', text: () => '한 칸을 막은 장갑문이 잠깐씩 열려요 — 열릴 때 지나가거나 부숴요' },
-  mole: { L: 34, name: '땅굴 좀비', text: () => '땅속으로 곧게 기어 와요(땅속에선 폭발만 들어요) — 흙이 들썩이면 비켜요' },
-  mine: { L: 37, name: '지뢰 줄', text: () => '길을 가로지르는 지뢰 줄, 빈틈은 하나 — 좀비가 먼저 밟거나 폭발에 터져요' },
-  wind: { L: 38, name: '옆바람 판', text: () => '길 전체를 옆으로 밀어요 — 바람 반대쪽으로 버텨요' },
+  rock: { L: 24, name: '낙석', text: () => '그림자 자리에 돌이 떨어져요 — 옆 칸으로 비켜요' },
+  hide: { L: 27, name: '늦게 보이는 길', text: () => '위험한 쪽 숫자가 늦게 보여요 — 대신 보상이 커요' },
+  luck: { L: 28, name: '행운 길', text: () => '? 상자 셋 중 하나만 열려요 — 꽝도 있어요' },
+  firez: { L: 29, name: '불 좀비', text: () => '지나간 자리에 불이 남아요 — 불길 옆으로 비켜요' },
+  thief: { L: 32, name: '게이트 도둑', text: () => '좋은 게이트의 숫자를 빼앗아요 — 먼저 쏴요' },
+  shutter: { L: 33, name: '셔터', text: () => '문이 잠깐씩 열려요 — 열릴 때 지나가거나 부숴요' },
+  mole: { L: 34, name: '땅굴 좀비', text: () => '땅속에선 폭발만 통해요 — 흙이 들썩이면 비켜요' },
+  mine: { L: 37, name: '지뢰 줄', text: () => '빈틈은 하나예요 — 좀비나 폭발로 먼저 터뜨려도 돼요' },
+  wind: { L: 38, name: '옆바람 판', text: () => '바람이 옆으로 밀어요 — 반대쪽으로 버텨요' },
   cannon: { L: 39, name: '대포 좀비', text: () => '멀리서 포탄을 쏴요 — 빨간 고리가 생긴 자리에서 비켜요' },
-  overlap: { L: 42, name: '겹침', text: () => '함정 둘이 맞물려 나와요 — 불 + 드럼통 · 지뢰 + 무리 · 바람 + 톱날 · 셔터 + 수레 · 낙석 + 도둑' },
-  ice: { L: 43, name: '얼음 좀비', text: () => '총알이 덜 들고, 쓰러지면 둘레 좀비를 얼려 느리게 해요 — 얼어붙은 좀비는 폭발에 깨져요' },
+  overlap: { L: 42, name: '겹침', text: () => '배운 함정이 둘씩 나와요 — 가까운 것부터 피해요' },
+  ice: { L: 43, name: '얼음 좀비', text: () => '쓰러지면 둘레 좀비가 얼어요 — 언 좀비는 폭발에 깨져요' },
   volley: { L: 5, boss: true, name: BOSS_PAT.volley.name, text: () => BOSS_PAT.volley.text() },
   charge: { L: 10, boss: true, name: BOSS_PAT.charge.name, text: () => BOSS_PAT.charge.text() },
   line: { L: 15, boss: true, name: BOSS_PAT.line.name, text: () => BOSS_PAT.line.text() },

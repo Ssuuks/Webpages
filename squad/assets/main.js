@@ -6,7 +6,7 @@ import {
   progress, radius, newEndless, endlessCoins, segInfo, upgCap, expectAt,
   CARD, WEAPON, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, fxCan, flameOn,
-  nMax, fmtN, trimT, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, LANES, SAW2, segMood, segBk, petsOf,
+  nMax, fmtN, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, LANES, SAW2, segMood, segBk, petsOf,
 } from './core.js';
 import { RELIC_COL, WTIER } from './render.js';
 import {createProductBattleRenderer} from './pix/bg3-source.js';
@@ -238,7 +238,7 @@ const curProg = () => prog(data, data.cycle);
 const topCycle = () => (data.endSeen|0)>=1?Math.min(2,maxCycle(data)):1;
 const cycName = (c) => `${c}장`;
 /* 57.6: 의무병 '방역'으로 안 받는 변이(받는 단계 0)의 글 — 독안개는 깔리지만(화면에 보인다) 병력이 안 준다 */
-const wardText = (id) => (id === 'fog' ? '안개는 깔리지만 의무병 ‘방역’으로 병력이 안 줄어요' : '의무병 ‘방역’으로 안 받아요');
+const wardText = () => '의무병이 막아 줘요';
 /* 레벨 이름: 1회차만 있을 때는 '레벨 12', 회차가 열린 뒤에는 '2회차 레벨 12' */
 const lvName = (L, c = 1) => (c > 1 || topCycle() > 1 ? `${cycName(c)} 레벨 ${L}` : `레벨 ${L}`);
 const upgOf = (id) => upgLv(data, id);
@@ -439,9 +439,9 @@ function vibe(p) {
 
 /* ---------- 알림 ---------- */
 const resourceHelp = {
-  coins: ['코인', '전투 보상으로 얻어요. 부대를 강화하거나 영웅의 레벨을 올릴 때 써요.'],
+  coins: ['코인', '부대 강화와 영웅 성장에 써요.'],
   parts: ['부품', '마을 방어 보상 등으로 얻어요. 방어 시설을 강화할 때 써요.'],
-  stars: ['별', '레벨마다 최대 3개를 모아요. 모은 별로 탄종이 열리고, 별은 줄지 않아요.'],
+  stars: ['별', '별을 모으면 탄종이 열려요. 써도 줄지 않아요.'],
 };
 let resourceButton;
 function closeResourceHint() {
@@ -456,7 +456,7 @@ document.addEventListener('click', (event) => {
   closeResourceHint();
   if (!button || same) return;
   const key = button.dataset.resource;
-  const [name, description] = resourceHelp[key] ?? ['난이도 표시','불꽃 하나는 어려움, 두 개는 매우 어려움이에요. 쉼은 쉬어 가는 판이에요.'];
+  const [name, description] = resourceHelp[key] ?? ['난이도 표시','불꽃 하나: 어려움\n불꽃 둘: 매우 어려움\n쉼: 쉬어 가는 판'];
   const hint = $('resourceHint');
   const title = document.createElement('strong');
   title.textContent = key ? name + ' ' + (key === 'stars' ? totalStars(data) : data[key]).toLocaleString('ko-KR') : name;
@@ -571,7 +571,7 @@ function show(id) {
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
-  const scrollId={scrEnding:'endScroll',scrCard:'briefScroll',scrLevels:'mapScroll',scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll'}[id];
+  const scrollId={scrEnding:'endScroll',scrCard:'briefScroll',scrLevels:'mapScroll',scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll',scrPet:'petScroll',scrQuests:'fieldQuestBody',scrLab:'fieldLabBody',scrDawn:'fieldDawnBody'}[id];
   if(scrollId){
     if(id==='scrBackup'||id==='scrNotes'||id==='scrCard'||id==='scrEnding')$(scrollId).scrollTop=0;
     trainingView.track($(scrollId));
@@ -737,7 +737,7 @@ function renderTitle() {
     $('resumeInfo').textContent = `${runName(r)} · ${fmtN(st.squad.n)}명 · ${where} · ${ago(r.at)} 저장`;
     $('resumeLine').textContent = `${terminalSavedRun(r) ? '결과 대기' : '전투 중단'} · ${runName(r)}`;
     // 첫 게이트를 지난 판만 진 판으로 센다(무한모드는 진 판이 없다 — 모은 코인을 받고 끝난다)
-    $('resumeConfirm').querySelector('.warn').textContent = r.mode === 'endless' ? '이 판을 여기서 끝낼까요? 모은 코인을 받고, 최고 기록·플레이 기록에도 남아요.'
+    $('resumeConfirm').querySelector('.warn').textContent = r.mode === 'endless' ? '이 판을 끝낼까요?\n모은 코인과 기록은 남아요.'
       : savedRestartCounts(r) ? '이 판을 포기할까요? 진 판으로 기록돼요.' : '이 판을 포기할까요?';
   }
   // One resume control and its existing handlers; move it between the two hubs.
@@ -889,13 +889,13 @@ function renderVillageTabs(id,inTown) {
   if(id==='scrFort'&&$('ftBack').dataset.back!=='title')return;
   if(id==='scrUpg'&&$('upgBack').dataset.back!=='title')return;
   const active=currentVillageTab(id);
-  if(active==='daily')return;
   const records=recordTabs.some(t=>t.id===active);
   const group=records?{id:'records',name:'마을 기록',tabs:recordTabs}
     :villageGroups(data,townFlags()).find(g=>g.tabs.some(t=>t.id===active));
   if(!group)return;
   if(!nav){nav=document.createElement('nav');nav.className='village-tabs';sheet.prepend(nav);}
-  nav.hidden=false;nav.setAttribute('aria-label',group.name+' 기능');nav.replaceChildren();
+  nav.hidden=active==='daily';   // 모닥불은 탭이 하나라 화면 제목만 두고 아래 3묶음만 붙인다
+  nav.setAttribute('aria-label',group.name+' 기능');nav.replaceChildren();
   const label=document.createElement('b');label.textContent=group.name;if(!records)nav.append(label);
   const tabs=document.createElement('div');tabs.className='village-tab-list';
   // SSD7 훈련소 틀은 영웅·강화 화면만(연구소는 아직 시안이 없어 기존 모양 + 마을 HOME)
@@ -1453,7 +1453,7 @@ function showStoryNote() {
   markTip('story');
   // 단계 2: 새 플레이어는 프롤로그 장면이 대신한다. 이미 진행한 저장은 지난 장면을 본 것으로 치고 이 안내만 한 번
   if (!((data.plays | 0) > 0 || data.maxL > 1)) return false;
-  notice('마을과 이야기가 생겼어요', '구한 사람이 마을 사람이 되고, 길 위의 이야기가 이어져요. 지난 장면은 본 것으로 쳤어요 — 마을에 정착한 뒤 작전본부의 ‘기록’에서 다시 볼 수 있어요.', [{ label: '알겠어요', primary: true }]);
+  notice('마을과 이야기가 생겼어요', '구한 사람들이 마을에 모여요.\n지난 장면은 정착 뒤 ‘기록’에서 볼 수 있어요.', [{ label: '알겠어요', primary: true }]);
   return true;
 }
 /* 엔드게임이 생긴 것을 기존 플레이어(아직 엔딩 전)에게 한 번 알린다 */
@@ -1493,7 +1493,7 @@ function openJoin(id, {storyReady=false} = {}) {
   joinPresentation?.destroy();
   joinPresentation=null;
   el.querySelector('.join-sheet').style.setProperty('--join-backdrop', `url("${JOIN_BACKDROP}")`);
-  presentJoinArt($('joinFace'), id, () => townFaceEl(id, 4));
+  presentJoinArt($('joinFace'), id, () => joinStandIn(id));
   setJoinDetails(false, false);
   el.hidden = false;
   armHistory();
@@ -1503,6 +1503,16 @@ function openJoin(id, {storyReady=false} = {}) {
   joinPresentation.start();
   sfx.join();
   return true;
+}
+/* 합류 전신이 아직 연결되지 않은 동료: 정산 화면과 같은 제품 연결 포즈를 쓰고, 없을 때만 얼굴 도트 */
+function joinStandIn(id) {
+  const pose = resolvePoseArt('pose:' + id + ':happy');
+  if (!pose) return townFaceEl(id, 4);
+  const image = document.createElement('img');
+  image.alt = ''; image.decoding = 'async';
+  image.onerror = () => image.replaceWith(townFaceEl(id, 4));
+  image.src = pose;
+  return image;
 }
 async function confirmJoin() {
   const el = $('scrJoin'), token = el.dataset.receipt, joinedId=el.dataset.id;
@@ -1580,7 +1590,7 @@ function renderAmmo() {
     card.appendChild(head);
     const eff = document.createElement('p');
     eff.className = 'upg-eff';
-    eff.textContent = A.bad ? `${A.good} · 대신 ${A.bad}` : A.good;
+    eff.textContent = A.bad ? `${A.good}\n대신 ${A.bad}` : A.good;
     card.appendChild(eff);
     const btn = document.createElement('button');
     btn.className = 'buy';
@@ -1668,8 +1678,8 @@ async function openEndingScreen(c) {
   $('endNextInfo').textContent = c===1 ? `다음 작전: 미러월드. 부대와 장비를 그대로 데려가요. ${capLine}` : '마을로 돌아가거나 지난 지역에 다시 출격할 수 있어요.';
   // 2회차 엔딩: 무한모드에 넷째 특수병 화염병이 합류한다(단계 해금 4단계 — store.endlessUnlocks의 flame, 끝낸 회차 2 이상)
   $('endEndlessInfo').textContent = !endlessMapOpen() ? '원정 지도는 준비 중이에요. 무전탑의 이용 가능 기능은 마을에서 확인할 수 있어요.' : c === 2 && endlessUnlocks(data, CARD.stageMax).flame ? `화염병 합류! 무한모드의 특수병 카드·철창에서 만나요 — ${UNITS.flame.line} 뭉치와 함께면 돌격 나팔 동안 불 지대가 넓어져요.`
-    : c > 1 ? '무한모드: 죽을 때까지 이어지는 한 판 — 보스마다 카드 셋 중 하나를 골라요. 강화가 오른 만큼 더 멀리 가요.'
-    : '무한모드가 열렸어요: 지역이 끝없이 이어지는, 죽을 때까지 가는 한 판이에요. 보스를 잡을 때마다 카드 셋 중 하나를 골라 부대를 키워요. 무전탑에서 동료를 호출하고, 지원 칸에 동료를 태울 수 있어요.';
+    : c > 1 ? '무한모드: 보스마다 카드를 골라 더 멀리 가요'
+    : '무한모드가 열렸어요!\n보스를 잡고 카드를 골라 더 멀리 가세요.';
   $('endNext').textContent = c===1?'2장 미러월드 시작':'마을로';
   show('scrEnding');
   armHistory();
@@ -2159,7 +2169,7 @@ let raidRetrying=false;
 function showPendingRaid(){
   const p=pendingRaidResult();
   if(!p)return false;
-  notice('방어전 정산 대기','전투 결과만 보관했어요. 저장을 확인한 뒤 정산하세요. 전투를 다시 할 필요는 없어요.',[
+  notice('방어전 정산 대기','전투 결과는 보관했어요.\n다시 저장해 정산을 마치세요.',[
     {label:'정산 다시 저장',primary:true,fn:async()=>{
       if(raidRetrying)return;raidRetrying=true;
       try{
@@ -2179,7 +2189,7 @@ let settleRetrying=false;
 function showPendingSettlement(){
   const a=app.active();
   if(a?.kind!=='pending-settlement'||app.readOnly)return false;
-  notice('지난 판 정산 대기','판 결과는 보관돼 있어요. 저장을 확인한 뒤 정산을 다시 저장하세요. 같은 판은 한 번만 정산돼요.',[
+  notice('지난 판 정산 대기','전투 결과는 보관했어요.\n다시 저장해 정산을 마치세요.',[
     {label:'정산 다시 저장',primary:true,fn:async()=>{
       if(settleRetrying)return;settleRetrying=true;
       try{
@@ -2742,7 +2752,7 @@ function renderLoad() {
     const open = !id || ammoOpenOf(data, id);
     const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = A.color || '#fff';
     const effect = battleAmmoText(id);
-    const detail = (effect.bad ? `${effect.good} · 대신 ${effect.bad}` : effect.good).replace('(무한모드 전용)', '');
+    const detail = (effect.bad ? `${effect.good}\n대신 ${effect.bad}` : effect.good).replace('(무한모드 전용)', '');
     const label = loadLabel(A.name, open ? detail : ammoLockLabel(id, A));
     if (id === curA) label.querySelector('small').id = 'ldAmmoInfo';
     al.appendChild(ldOpt(id === curA, label, dot, () => setAmmo(endless, id), !open, open ? '' : `${A.name} — ${ammoLockHint(id, A)}`));
@@ -2865,14 +2875,14 @@ function endlessUnlocksNow() {
 const endlessUnl = () => endlessUnlocksNow().unl;
 /* 단계 해금의 이름(결과 화면 '새로 열림')과 그 단계를 처음 여는 판의 한 줄 안내(출발 카드·바로 다시 하기 알림) */
 const STAGE_INFO = {
-  1: { name: '보스 뒤 카드 3택 1', short: '보스 뒤 카드', guide: '보스를 잡으면 카드 셋 중 하나를 골라 다음 지역으로! 병력·무기·특수병은 그대로 들고 가요' },
-  2: { name: '탄 효과·탄종 상자·시너지', short: '탄 효과·시너지', guide: '새로 열림! 카드에 탄 효과가 나와요 — 또 고르면 레벨 업, 짝이 맞으면 시너지' },
-  3: { name: '유물', short: '유물', guide: '새로 열림! 대왕을 잡으면 카드 대신 유물 셋 중 하나를 골라요' },
+  1: { name: '보스 뒤 카드 3택 1', short: '보스 뒤 카드', guide: '보스를 잡으면 카드 하나를 골라요' },
+  2: { name: '탄 효과·탄종 상자·시너지', short: '탄 효과·시너지', guide: '새로 열림! 카드에 탄 효과가 나와요' },
+  3: { name: '유물', short: '유물', guide: '새로 열림! 대왕을 잡으면 유물을 골라요' },
 };
 /* 이 단계를 연 판을 아직 끝내 본 적이 없나(저장 endless.unl = 화면이 알린 가장 높은 단계 — settleEndless가 판을 끝낼 때 올린다) */
 const stageFresh = (unl) => unl >= 2 && unl > ((data.endless && data.endless.unl) | 0);
 /* 화염병 줄(4단계 — 2회차 엔딩)을 연 판을 아직 끝내 본 적이 없나(저장 endless.fl — 단계의 endless.unl과 같은 방식, 시험 주소로 연 판은 안 센다) */
-const FLAME_GUIDE = '새로 열림! 화염병이 특수병 카드·철창에 나와요 — 좀비 떼가 지나갈 자리에 불을 깔아요';
+const FLAME_GUIDE = '새로 열림! 화염병이 합류할 수 있어요';
 const flameFresh = (U) => !!U.flame && U.unl >= 1 && testUnl.flame == null && !testRun() && !((data.endless && data.endless.fl) | 0);
 /* 새로 연 유물(5단계 — 대왕 누적으로 하나씩) 중 출발 카드가 아직 알리지 않은 것. 저장 endless.rel = 알린 유물 수(settleEndless가 판을 끝낼 때
    그 판에 열려 있던 수로 올린다 — 단계의 endless.unl과 같은 방식). 3단계와 함께 열리는 넷은 단계 안내가 알린다.
@@ -2906,7 +2916,7 @@ function nextUnlockText(nx) {
 function segName(k) { const i = segInfo(k); return `${i.k}구간 · ${BIOMES[i.biome].name}`; }
 /* 구간이 시작될 때 알림: '정예 보스 · 3구간 · 무너진 도시' */
 /* 39.6 구간 성격: 개편 판만(시드·구간으로 정해져 미리 안다) */
-const MOOD_TEXT = { rich: '풍요 — 좋은 칸이 크고 보스 뒤 희귀 카드', lean: '기근 — 나쁜 칸이 커요' };
+const MOOD_TEXT = { rich: '풍요: 좋은 칸이 커요', lean: '기근: 나쁜 칸이 커요' };
 /* 80절(66.9): 맞물림 이름 · 처음 한 번 글 · 고른 뒤 '이제 맞물려요' 줄(새로 닿은 규칙 — 판마다 한 번씩) */
 const MESH_NAME = { saw: '톱날에 갈림', chain: '드럼통 연쇄', fuse: '불 → 드럼통', thaw: '녹은 얼음', shatter: '깨진 얼음', push: '밀어 터뜨림' };
 const MESH_FIRST = { saw: '갈림! 톱날은 좀비도 베요', chain: '연쇄! 폭발이 드럼통을 터뜨려요', fuse: '펑 — 불이 드럼통에 붙었어요', thaw: '녹음 — 불은 얼음을 녹여요', shatter: '깨짐! 얼어붙은 좀비는 폭발에 두 배', push: '쾅 — 밀린 좀비가 드럼통에' };
@@ -2921,7 +2931,7 @@ function ruleLine(e) {
 /* 75절(66.6): 개편 판의 탄 효과 · 특수병 · 총 레벨은 접은 레벨로 보인다(표 레벨 1 · 3 · 5 · 7 · 8 · 10 → Lv1~6, 그 위 +1 — roster.lvShow) */
 const LV = (t) => (s && s.endless && bldOf(s) ? lvShow(t) : t);
 function moodOf(k) { return s && s.endless && bldOf(s) ? segMood(s.endless.seed, k) : ''; }
-function segToast(k) { const t = segInfo(k).tag, m = moodOf(k), v = s && s.endless && bldOf(s) ? bldSpeed(k) : 1; return `${t === 'super' ? '대왕이 기다려요 · ' : t === 'hard' ? '정예 보스 · ' : ''}${segName(k)}${m ? ` · ${MOOD_TEXT[m]}` : ''}${v > 1.001 ? ` · ▶ ×${v.toFixed(2).replace(/0$/, '')}` : ''}`; }   // 76절: 배속 칩(글)
+function segToast(k) { const t = segInfo(k).tag, m = moodOf(k); return `${t === 'super' ? '대왕 · ' : t === 'hard' ? '정예 보스 · ' : ''}${segName(k)}${m ? `\n${MOOD_TEXT[m]}` : ''}`; }
 function levelOfSeg() { return { L: s.L, attempt: 0, endless: true, params: s.params, tag: s.params.tag }; }
 function setHudLevel() {
   const e = isEndless() && s && s.endless;
@@ -2944,7 +2954,7 @@ function tryEndless() {
   if (!r) { startEndless(); return; }
   if (terminalSavedRun(r)) { resumeRun(); return; }
   if (r.mode === 'endless') {
-    notice('하던 무한모드 판이 있어요', `${runName(r)}부터 이어서 할까요? 새로 시작하면 하던 판은 끝나고 모은 코인을 받아요.`, [
+    notice('하던 무한모드 판이 있어요', `${runName(r)}부터 이어서 할까요?\n새로 시작해도 모은 코인은 받아요.`, [
       { label: '이어서 하기', primary: true, fn: resumeRun },
       { label: '새로 시작', fn: () => withRunSettlement(async()=>{if(await abandonRun(r))startEndless();}) },
       { label: '취소' },
@@ -3178,7 +3188,7 @@ function relicNow(id) {
     case 'fourth': return `지금 특수병 ${q.sp.length}명`;
     case 'pouch': return `지금 탄 효과 ${fxN}개`;
     case 'dice': return `지금 다시 뽑기 ${rerollsOf(s)}번 → ${rerollsOf(s) + RELICS.dice.n}번`;
-    case 'lucky': return `? 상자: 꽝 → 소(코인 + 병사 10%) · 중 → 대(총 ★ +1 + 병사 ${pct(LANES.big)}%)`;
+    case 'lucky': return '? 상자: 꽝 → 소 · 중 → 대';
     case 'pledge': return q.sp.length ? `지금 특수병 ${q.sp.map((m) => `${UNITS[m.k] ? UNITS[m.k].name : m.k} Lv${LV(m.lv || 1)}`).join(' · ')}` : '';
     case 'manual': return '';
     default: return '';
@@ -3193,8 +3203,8 @@ const fxName = a => AMMO[a]?ammoName(a).replace(/탄$/, ''):'탄';
 /* 시너지 이름들: '연쇄 폭발 · 꿰뚫는 저격' */
 const comboNames = (ids) => (ids || []).filter((id) => COMBOS[id]).map((id) => COMBOS[id].name).join(' · ');
 /* 카드 한 장의 글(cardInfo → 화면): kind 종류, lead·from·to 바뀌는 값(숫자로), det 풀이, col 강조 색, icon */
-const executeText = (lv=1) => '체력이 10% 이하인 일반 적을 처치해요. 보스에는 적용되지 않아요.'
-  + (lv>=5?' 처치하면 주변에도 피해를 줘요.':'');
+const executeText = (lv=1) => '체력 10% 이하인 일반 적을 바로 처치해요'
+  + (lv>=5?' · 주변에도 피해':'');
 const battleAmmoText = id => id==='cure'?{good:executeText()}:ammoText(id);
 const fxT = (a,lv) => a==='cure'?executeText(lv):bldOf(s)?fx2Text(a,lv):fxText(a,lv);
 const pct = (x) => Math.round(x * 100);
@@ -3240,14 +3250,14 @@ function spUp(u, lv) {
   if (u === 'medic' && bldOf(s)) return `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', lv))}%가 돌아와요 · 돌아오는 속도 ×${1 + 0.5 * Math.min(lv, BUILD.evo)}`;   // 55절: 개편 판은 좀비 · 보스 피해만 · 94절: 레벨마다 빨라지는 것도(core specialsUpdate 1 + 0.5 × Lv)
   if (u !== 'rocket' || !bldOf(s)) return UNITS[u].up(lv);
   const L = Math.min(lv, BUILD.evo);
-  return `${Math.round(unitVal('rocket', 'every', L) * BUILD.rocket.cd * 100) / 100}초마다 로켓(폭발 반경 ${unitVal('rocket', 'r', L)}m) — 길을 막은 벽을 먼저 뚫어요(벽 피해 ×${BUILD.rocket.wall} · 상자 ×${BUILD.rocket.crate})`;
+  return `${Math.round(unitVal('rocket', 'every', L) * BUILD.rocket.cd * 100) / 100}초마다 로켓 · 반경 ${unitVal('rocket', 'r', L)}m · 벽 먼저`;
 }
-const spDesc = (u) => (u === 'rocket' && bldOf(s) ? `${spUp('rocket', 1)}. 벽이 없으면 가장 큰 무리, 보스전에서는 보스`
-  : u === 'medic' && bldOf(s) ? `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', 1))}%가 몇 초 만에 다시 일어나 돌아와요 — 돌아올 병사는 분대 숫자 옆 초록 +N(벽·톱날·함정·독안개·웅덩이로 잃은 병사는 못 살려요)` : UNITS[u].desc);   // 55절 · 94절: 어디에 보이나
-const spRole = (u) => (u === 'medic' && bldOf(s) ? '좀비·보스에게 잃은 병사를 몇 초 만에 되살려요(숫자 옆 초록 +N)' : UNITS[u].role);
+const spDesc = (u) => (u === 'rocket' && bldOf(s) ? '벽을 먼저, 없으면 큰 무리를 폭격해요'
+  : u === 'medic' && bldOf(s) ? `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', 1))}%가 돌아와요 — 함정에 잃은 병사는 못 살려요` : UNITS[u].desc);   // 55절 · 94절: 어디에 보이나
+const spRole = (u) => (u === 'medic' && bldOf(s) ? '좀비·보스에게 잃은 병사를 되살려요' : UNITS[u].role);
 function cardText(c) {
-  if(c.k==='growth-body')return {kind:'본대 강화',lead:'기본 화력',from:'',to:'+10%',det:'본대 기본 화력의 10%를 더해요. 같은 카드끼리는 합산해요.',col:'#6CC0FF',icon:'gun'};
-  if(c.k==='growth-hero')return {kind:'대장 강화',lead:'기본 공격',from:'',to:'+10%',det:s.growth?.role==='operations'?'현재 병력의 10%를 기본 공격에 더해요.':'구간 최고 병력의 10%를 기본 공격에 더한 뒤 성장 배율을 적용해요.',col:'#F8DC6B',icon:'star'};
+  if(c.k==='growth-body')return {kind:'본대 강화',lead:'기본 화력',from:'',to:'+10%',det:'본대 총알이 더 세져요.',col:'#6CC0FF',icon:'gun'};
+  if(c.k==='growth-hero')return {kind:'대장 강화',lead:'기본 공격',from:'',to:'+10%',det:s.growth?.role==='operations'?'병력이 많을수록 세져요.':'구간 최고 병력이 많을수록 세져요.',col:'#F8DC6B',icon:'star'};
   if (c.k === 'curse') return { kind: '위험한 계약', lead: '', from: '', to: `카드 ${c.more}장 더`, det: `지금 카드를 ${c.more}장 더 골라요`, cost: `다음 구간 위협 ×${c.mul}`, col: '#FF5E7A', icon: 'star', curse: true };
   if (c.k === 'men') return { kind: '증원', lead: '병력', from: fmtN(c.from), to: fmtN(c.to), det: `병사 ${fmtN(c.to - c.from)}명이 바로 합류해요 (×${CARD.men})`, col: '#6CC0FF', icon: 'men' };
   if (c.k === 'gunlv') {   // 총 Lv(21.9): 그 총의 능력
@@ -3290,7 +3300,7 @@ function cardText(c) {
     const delta = deltaOf('fx', c.a, c.from || 0, c.to);
     if (bldOf(s) && c.full) {   // 44절: 칸이 찼다 — 고르면 가진 효과 하나와 바꾼다
       const E = s.endless, locked = E && E.ammoStar && !E.ammoStar.includes(c.a) && AMMO[c.a] ? `출격 탄: ${ammoLockHint(c.a, AMMO[c.a])}` : '';
-      const L2 = bldCardLines('', fxT(c.a, c.to), c, [`칸이 차 있어요 — 고르면 가진 효과 하나와 바꿔요(버린 효과 Lv의 절반 + 1)`, locked]);
+      const L2 = bldCardLines('', fxT(c.a, c.to), c, ['가진 효과 하나와 바꿔요', locked]);
       const tos = (c.drops || []).map((d) => d.to), hi = tos.length ? Math.max(...tos) : c.to;   // 52절: 레벨은 버리는 효과에 따라 — 'Lv2~4'(글은 가장 낮은 레벨)
       return { kind: '탄 효과 바꾸기', lead: '새 효과:', from: '', to: `${nm} Lv${LV(c.to)}${hi > c.to ? `~${LV(hi)}` : ''}`, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n };
     }
@@ -3394,12 +3404,12 @@ function renderPick() {
   const king = segInfo(s.endless.seg).tag === 'super';
   $('pickTitle').textContent = relic ? `${king ? '대왕' : '정예'} 격파! 유물 하나를 골라요` : B && B.pi > 0 ? '추가 보상 선택' : '보상 한 장 선택';
   $('pickSub').hidden=!relic&&!B?.more;
-  $('pickSub').textContent = relic ? `유물은 이 판 끝까지 규칙을 바꿔요 · 가진\u00a0유물\u00a0${(relicsOf(s) || []).length}/${relicMax(s)}${B ? ' · 이어서 카드도 골라요' : ''}`
+  $('pickSub').textContent = relic ? `이 판 끝까지 이어져요 · 가진\u00a0유물\u00a0${(relicsOf(s) || []).length}/${relicMax(s)}`
     : B && B.more > 0 ? `이 뒤로 ${B.more}장 더 골라요` : '다음 구간에 쓸 카드 한 장을 골라요';
   // 다시 뽑기(개편 판): 남은 횟수가 있을 때만
   const rr = $('pickReroll');
   rr.hidden = !(B && rerollsOf(s) > 0);
-  if (!rr.hidden) rr.textContent = `다시 뽑기 (${rerollsOf(s)}번 · ${rerollNext(s)}번째 보스에 새로)${FINE ? ' · R' : ''}`;   // 56절
+  if (!rr.hidden) rr.textContent = `다시 뽑기 ${rerollsOf(s)}번${FINE ? ' · R' : ''}`;   // 56절
   list.setAttribute('aria-label', relic ? '유물 카드' : '보상 카드');
   offer.forEach((c, i) => {
     const info = cardInfo(s, c);
@@ -3451,7 +3461,7 @@ function renderPick() {
     });
     row.append(help,b);list.append(row);
   });
-  $('pickNext').textContent = `다음: ${segToast(s.endless.seg + 1)}${bldOf(s) ? ` · 적정 ${fmtN(trimT(s.endless.seg))}명` : ''}`;   // 71절: 다음 구간 적정 병력(넘친 병력은 보스를 잡을 때 코인으로)
+  $('pickNext').textContent = `다음 ${segToast(s.endless.seg + 1)}`;   // 적정 병력은 정비 보고에
   const nextBoss = 'bboss:' + BIOMES[segInfo(s.endless.seg+1).biome].id;
   const patterns = document.createElement('span');
   patterns.className = 'boss-pats';
@@ -3844,7 +3854,6 @@ function pauseStats() {
   rows.push(['병력', `${fmtN(q.n)}명`]);
   if (G) {
     rows.push(['총', `${GUNS[G.id].name} Lv${LV(G.lv)} · ★${q.tier + 1}`]);
-    rows.push(['총 기본·진화', gunText(G.id,G.lv)]);
   } else rows.push(['무기', tierName(q.tier)]);
   const med = (q.sp.find((m) => m.k === 'medic') || {}).lv || 0;
   if (Bd && med) rows.push(['좀비·보스에게 잃는 병사', `−${pct(1 - 1 / (1 + BUILD.med * med))}%`]);
@@ -3907,7 +3916,7 @@ function renderPausePanes(box) {
       b.type = 'button';
       if (!l) b.classList.add('off');
       b.append(iconEl('skull', 1), `${MUTATIONS[id].name}${raw > 1 ? ' Ⅱ' : ''}${l < raw ? ' · 방역' : ''}`);
-      const it = { name: `적 변이 ${MUTATIONS[id].name}${raw > 1 ? ' Ⅱ' : ''}`, lines: [l ? MUTATIONS[id].text(l) : '', l < raw ? (l ? '의무병 ‘방역’으로 한 단계 낮게 받아요' : wardText(id)) : ''].filter(Boolean) };
+      const it = { name: `적 변이 ${MUTATIONS[id].name}${raw > 1 ? ' Ⅱ' : ''}`, lines: [l ? MUTATIONS[id].text(l) : '', l < raw ? (l ? '의무병이 한 단계 낮춰요' : wardText(id)) : ''].filter(Boolean) };
       b.addEventListener('click', () => { sfx.click(); show(it); });
       row.appendChild(b);
     }
@@ -3991,7 +4000,7 @@ const TRIBE = RELIC_TRIBE;
 function popInfo(name, lines) {
   $('infoHead').textContent = name;
   const b = $('infoBody'); b.textContent = '';
-  for (const ln of lines) { const p = document.createElement('p'); p.textContent = ln; b.appendChild(p); }
+  for (const ln of lines.flatMap((t) => String(t).split(' — '))) { const p = document.createElement('p'); p.textContent = ln; b.appendChild(p); }
   $('infoPop').hidden = false;
   setTimeout(() => $('infoOk').focus({ preventScroll: true }), 30);
 }
@@ -4246,10 +4255,15 @@ function tip(key, text, first = false, head = '', icon = '') {
 }
 /* 안내 멈춤: 안내가 뜨면 판을 멈추고(frame이 step을 돌리지 않는다) 눌러야 이어진다. 실시간으로 화면을 가리며 지나가던 안내를 읽을 수 있게 */
 let guideHold = false, guideAt = 0;
+const OBSTACLE_GUIDE = {   // 안내창 글 — 자세한 수치는 위키·일시정지에
+  door: '보통 총알은 잘 안 통해요 — 관통 · 작렬 · 로켓으로 뚫어요',
+  drum: '쏘면 터져 주변이 다쳐요 — 닿기 전에 멀리서 터뜨려요',
+  shield: '정면 총알을 막아요 — 관통 · 작렬 · 저격 · 로켓을 써요',
+};
 function showGuide(text, head = '안내', icon = '') {
   $('guideHead').textContent = head;
   if (icon) { const w = document.createElement('span'); w.className = 'guide-ic'; w.appendChild(iconEl(icon, 3)); $('guideHead').prepend(w); }   // 새 보스 패턴: 이름표 아이콘과 같은 그림(23.5)
-  $('guideText').textContent = text;
+  $('guideText').textContent = text.replace(/ — /g, '\n');   // 사실 한 줄 · 할 일 한 줄
   $('guide').hidden = false;
   guideHold = true;
   guideAt = performance.now();
@@ -4291,23 +4305,23 @@ function watchTips() {
     gateTip();
     if (row.cells.some((c) => c.op === 'mul')) tip('mul', '×는 병력이 많을수록 유리해요');
     if (row.cells.some((c) => c.op === 'div')) tip('div', '÷2는 병력이 반으로 줄어요');
-    if (row.cells.some((c) => c.op === 'unit')) tip('unitGate', '금색 게이트: 숫자만큼 병사가 늘고 특수병이 합류해요');
-    if (row.cells.length === 1) tip('shoot', '길을 막은 마이너스 게이트! 쏴서 플러스로 바꾸세요');
+    if (row.cells.some((c) => c.op === 'unit')) tip('unitGate', '금색 게이트: 병사와 특수병이 합류해요');
+    if (row.cells.length === 1) tip('shoot', '마이너스 게이트는 쏴서 플러스로 바꾸세요');
   }
   for (const p of s.props) {
     if (!p.alive || p.passed || p.z - q.z > 32) continue;
     if (p.kind === 'door' || p.kind === 'drum') continue;   // 장애물(무한모드 2단계)은 'obstacle' 이벤트가 45m 앞에서 따로 안내한다 — 상자 안내가 뜨지 않게
-    if (p.key === true) tip('key', '금테 표시 상자: 다음 난관을 넘을 무기 보급이에요. 꼭 쏴서 부수세요!');
-    if (p.reward && p.reward.type === 'fx') tip('fxCrate', `탄종 상자: 무기가 ${tierMax(s)}단계라 무기 대신 위에 뜬 탄 효과가 들었어요. 부수면 그 효과를 얻어요`);
-    if (p.kind === 'wall') tip('wall', '벽의 숫자는 체력이에요. 약한 벽을 쏴서 뚫고 지나가세요');
+    if (p.key === true) tip('key', '금테 상자에는 무기가 있어요 — 꼭 쏴서 부수세요');
+    if (p.reward && p.reward.type === 'fx') tip('fxCrate', '상자를 부수면 위에 뜬 탄 효과를 얻어요');
+    if (p.kind === 'wall') tip('wall', '벽의 숫자는 체력이에요 — 약한 벽을 쏴서 뚫으세요');
     else if (p.kind === 'cage') tip('cage', '철창을 쏴서 부수면 갇힌 특수병이 합류해요');
-    else tip('crate', '상자를 쏴서 부수면 무기·병력 보상! 못 부수고 부딪히면 병사를 잃어요');
+    else tip('crate', '상자를 부수면 보상이 나와요 — 부딪히면 병사를 잃어요');
   }
   for (const w of s.saws) if (w.z - q.z < 26 && w.z > q.z) {
-    if (s.endless && s.endless.bld) tip('saw2', `톱날에 닿으면 그 순간 병력 ${pct(SAW2.bite)}%를 잃고, 닿아 있는 동안 더 잃어요. 움직이는 범위를 피하세요`, false, '톱날');   // 49절(개편 판)
+    if (s.endless && s.endless.bld) tip('saw2', '닿아 있는 동안 병력이 계속 줄어요 — 움직이는 범위를 피하세요', false, '톱날');   // 49절(개편 판)
     else tip('saw', '톱날이 움직이는 범위를 피하세요');
   }
-  for (const f of s.foes) if (f.alive && f.kind === 'brute' && f.z - q.z < 36) tip('brute', '거구 좀비는 단단해요. 옆으로 비켜 가세요');
+  for (const f of s.foes) if (f.alive && f.kind === 'brute' && f.z - q.z < 36) tip('brute', '거구 좀비는 단단해요 — 옆으로 비켜 가세요');
 }
 
 /* ---------- 이벤트 → 소리·진동·안내 ---------- */
@@ -4334,7 +4348,7 @@ function handleEvents(ev) {
         if (e.cause === 'saw') sfx.blade();
         if (e.n >= 10) vibe(25);
         if (e.cause === 'fog' && s.endless) {   // 독안개(적 변이 — 35절): 처음 닿으면 멈추고 알려 주고, 그 뒤로는 가끔 짧게
-          if (!fogTold) { fogTold = true; showGuide(`초록 가장자리는 독안개예요 — 그 위에 서 있으면 병사가 계속 줄어요.\n길 가운데로 오세요.`, '적 변이 · 독안개'); }
+          if (!fogTold) { fogTold = true; showGuide('초록 안개에 서면 병력이 줄어요 — 길 가운데로 오세요', '독안개'); }
           else if (performance.now() - fogToastAt > 6000) { fogToastAt = performance.now(); toast('독안개! 가운데로', 1200); }
         }
         break;
@@ -4355,29 +4369,29 @@ function handleEvents(ev) {
         } else if (e.type === 'coin') sfx.coin(); else sfx.crate();
         break;
       case 'lanes':   // 칸막이 구간(22절): 처음엔 멈추고 설명, 그 뒤로는 짧게
-        if (e.k === 'luck') { if (!data.tips.luckLane2) tip('luckLane2', '행운 길! 세 칸 끝에 가려진 상자가 하나씩 — 꽝·중·대 중 무엇일지는 운이에요. 상자는 셋 중 하나만: 하나를 열면 나머지 둘은 잠겨요. 들어가면 옆 칸으로 못 넘어가요.', true, '행운 길'); else toast('행운 길 — 칸을 골라요', 1400); }
-        else if (!data.tips.mazeLane2) tip('mazeLane2', '칸막이 미로! 칸막이 안에서는 제 칸에만 있어요(좀비도 못 넘어와요). 토막이 바뀌는 곳마다 칸막이 한 곳이 아주 잠깐만 열려요(짧은 초록) — 미리 그쪽 칸막이에 붙어 있다가 열리는 순간 건너요. 들어갈 때 칸을 잘 고르세요.', true, '칸막이 미로');   // 59절: 열린 곳이 4m로 — 예전 글(mazeLane)을 본 사람에게도 한 번 더
-        else toast('칸막이 미로 — 초록은 아주 짧아요, 미리 붙어 있다가 건너요', 1600);
+        if (e.k === 'luck') { if (!data.tips.luckLane2) tip('luckLane2', '세 상자 중 하나만 열려요. 꽝도 있어요 — 들어가면 칸을 못 바꿔요', true, '행운 길'); else toast('행운 길 — 칸을 골라요', 1400); }
+        else if (!data.tips.mazeLane2) tip('mazeLane2', '초록으로 열린 곳에서만 옆 칸으로 가요 — 미리 붙어 있다가 건너세요', true, '칸막이 미로');   // 59절: 열린 곳이 4m로 — 예전 글(mazeLane)을 본 사람에게도 한 번 더
+        else toast('칸막이 미로 — 초록에서 건너요', 1600);
         break;
       case 'zone': if (s && (s.endless || s.cyc >= 2)) showZone(e); break;   // 46.3 · 72절: 2회차부터의 캠페인 판에도(함정 길 · 몰이 · 칸막이 · 행운 길)
       case 'boost':   // 46.1 가속 발판
         sfx.power(1); vibe(15);
-        if (!data.tips.pad) tip('pad', '가속 발판! 밟으면 앞으로 훨씬 빨리 달려요. 옆으로 움직이는 빠르기는 그대로라 톱날을 비키고 게이트를 고를 틈이 짧아요. 노란 점선이 끝나면 원래 속도로 돌아와요.', true, '가속 발판');
+        if (!data.tips.pad) tip('pad', '밟으면 앞으로 빨라져요 — 오르기 전에 자리를 잡아요', true, '가속 발판');
         break;
       case 'gaunt':   // 46.4 함정 길(45m 앞)
-        if (!data.tips.gaunt) tip('gaunt', '함정 길! 반쪽 톱날이 둘씩 오가요 — 틈을 보고 지나가면 바로 뒤에 게이트가 있어요. 톱날을 피하느라 나쁜 칸으로 밀리지 않게 미리 자리를 잡으세요.', true, '함정 길');
+        if (!data.tips.gaunt) tip('gaunt', '톱날 바로 뒤에 게이트가 있어요 — 좋은 칸 쪽 틈으로 지나가요', true, '함정 길');
         else toast(e.pat === 'boost' ? '함정 길 — 가속 발판 뒤 톱날!' : e.pat === 'guard' ? '함정 길 — 좋은 칸 앞 톱날' : '함정 길 — 톱날 뒤 게이트', 1300);
         break;
       case 'bomb':
         sfx.boom(); vibe(e.touch || e.near ? 40 : 15);
-        tip('bomb', '빨간 고리 좀비는 자폭 좀비예요. 닿으면 크게 터지고, 쏴서 쓰러뜨리면 둘레 좀비까지 날려요 — 멀리서, 무리 한가운데 있을 때 쏘세요');
+        tip('bomb', '빨간 고리는 자폭 좀비예요 — 멀리서 쏘면 좀비만 다쳐요');
         break;
-      case 'leapWarn': tip('leap', '노란 고리 좀비가 웅크리면 곧 앞으로 뛰어들어요. 웅크릴 때 잡거나 옆으로 비키세요'); break;
-      case 'drain': tip('thief', '분홍 고리 좀비는 게이트 도둑이에요. 서 있는 동안 뒤 게이트 숫자를 빨아 먹어요(빨강까지) — 먼저 쏴서 잡으세요'); break;
+      case 'leapWarn': tip('leap', '노란 고리 좀비는 웅크렸다 뛰어들어요 — 웅크리면 옆으로 비켜요'); break;
+      case 'drain': tip('thief', '분홍 고리 좀비는 게이트 숫자를 빼앗아요 — 먼저 쏴서 잡으세요'); break;
       case 'fxSwap': toast(`${fxName(e.from)} Lv${LV(e.fromLv)}을 버리고 ${fxName(e.a)}(으)로 바꿨어요`, 2200); break;   // 44절
       case 'fxUp':
         // 탄 효과를 얻었다(카드·탄종 상자 — 소리·알림은 그쪽 이벤트가 낸다)
-        tip('fx', `탄 효과는 좋은 점만 있어요. 같은 효과를 또 얻으면 레벨이 끝없이 오르고, 칸이 차면 가진 효과만 나와요`);
+        tip('fx', '같은 탄 효과를 또 얻으면 레벨이 올라요');
         break;
       case 'combo':
         // 시너지가 켜졌다: 금빛 고리는 renderer가. 규칙 풀이는 시너지마다 처음 한 번 안내로
@@ -4406,21 +4420,21 @@ function handleEvents(ev) {
         vibe([15, 30, 15]);
         const U = UNITS[e.k];
         if (U) toast(`${U.name} Lv${LV(e.lv)}! ${spUp(e.k, e.lv)}`, 2000);
-        tip('spUp', `같은 특수병을 또 구하면 레벨이 올라요(${s && s.endless ? '무한모드는 상한 없이' : `Lv${SP_LV_MAX}까지`}). 대장 짝(나비·저격수, 보리·의무병${flameOn(s) ? ', 뭉치·화염병' : ''})도 함께 세져요`);
+        tip('spUp', '같은 특수병을 또 구하면 레벨이 올라요');
         break;
       }
       case 'flip':
         // 빨간 게이트가 0을 넘어 파랑으로(SIM 9) — '역전!' 글자·불꽃은 renderer가
         sfx.flip();
         vibe(15);
-        tip('flip', '빨간 게이트도 계속 쏘면 뒤집혀요! 유난히 빨리 오르는 빨간 칸은 일찍부터 몰아 쏘면 옆 파란 칸보다 많아져요');
+        tip('flip', '빨간 게이트도 계속 쏘면 파란색이 돼요');
         break;
       case 'capped': sfx.power(); break;
       case 'spLose': {
         sfx.leave();
         const nm = UNITS[e.k] ? UNITS[e.k].name : '특수병';
         if (e.cause === 'escort') { toast(`병사가 너무 적어서 ${nm}${ga(nm)} 떠났어요`, 1400); tip('escort', `특수병 1명마다 병사가 ${spEscort(s)}명은 있어야 함께해요`); }
-        else { toast(`${nm}${ga(nm)} 쓰러졌어요`, 1400); tip('spHit', '크게 맞거나 내려찍기에 맞으면 특수병이 쓰러져요'); }
+        else { toast(`${nm}${ga(nm)} 쓰러졌어요`, 1400); tip('spHit', '크게 맞으면 특수병이 쓰러져요'); }
         break;
       }
       case 'snipe': if (!e.thru) sfx.snipe(); break;   // 꿰뚫는 저격의 둘째 표적은 같은 한 발
@@ -4439,16 +4453,16 @@ function handleEvents(ev) {
         if (tipKey === 'heroReady' && !$('tip').hidden) { $('tip').hidden = true; tipUntil = 0; }
         break;
       case 'spitFire': tip('spit', '땅에 초록 표시가 보이면 옆으로 피하세요'); break;
-      case 'pool': sfx.boom(); tip('pool', '보라 좀비는 쓰러진 자리에 오염 웅덩이를 남겨요. 보라 얼룩이 다 차기 전에 옆으로 피하세요'); break;
+      case 'pool': sfx.boom(); tip('pool', '보라 좀비가 쓰러진 자리는 위험해요 — 웅덩이를 피하세요'); break;
       case 'poolHit': sfx.hurt(); vibe(30); break;
-      case 'split': tip('split', '주황 좀비는 쓰러지면 질주 좀비로 갈라져요. 멀리 있을 때 잡으세요'); break;
+      case 'split': tip('split', '주황 좀비는 쓰러지면 갈라져요 — 멀리서 잡으세요'); break;
       case 'fork': {
         // 나침반(유물 — 3단계): 이벤트에 위험한 쪽 상자 속(reward)이 실려 온다 — 알림 끝에 한 마디(상자 위 보라 표시는 renderer가 forkPeek로)
         const peek = e.reward ? `나침반: 상자에 ${peekText(e.reward)}` : '';
-        if (e.kind === 'horde') { tip('forkHorde', '갈림길! 좀비 떼가 막은 쪽을 뚫으면 보상 상자예요. 들어가면 옆으로 못 넘어가요'); toast(`좀비 떼가 길을 막았어요!${peek ? ' · ' + peek : ''}`, peek ? 2200 : 1400); }
+        if (e.kind === 'horde') { tip('forkHorde', '좀비 떼가 막은 쪽에 보상 상자가 있어요 — 들어가면 못 바꿔요'); toast(`좀비 떼가 길을 막았어요!${peek ? ' · ' + peek : ''}`, peek ? 2200 : 1400); }
         else if (e.kind === 'door') {
           // 장갑문 갈림길(2단계 4구간부터): 문 숫자는 체력이고, 지금 총알이 문에 얼마나 드는지(doorMul — 보통 총알 50%, 관통·작렬이면 더)를 그때그때 한 줄로
-          tip('fork', '갈림길! 문 숫자를 보고 골라요. 들어가면 옆으로 못 넘어가요');
+          tip('fork', '문 숫자를 보고 골라요 — 들어가면 못 바꿔요');
           const k = doorMul(s);
           toast((k < 1 ? `장갑문! 지금 총알은 ${Math.round(k * 100)}%만 들어가요` : k > 1 ? '장갑문! 지금 총알이 잘 뚫어요' : '장갑문이 길을 막았어요!') + (peek ? ' · ' + peek : ''), peek ? 2400 : 1600);
         } else if (e.hidden) {
@@ -4468,7 +4482,7 @@ function handleEvents(ev) {
         if (!Ln || data.tips['learn-' + e.id]) break;
         const rel = LEARN_TIP[e.id] || [];
         if (rel.some((k) => data.tips[k])) { markTip('learn-' + e.id); toast(`새로 배우는 것 · ${Ln.name}`, 1600); break; }
-        tip('learn-' + e.id, `${Ln.name} — ${Ln.text()}`, true, '새로 배우는 것');
+        tip('learn-' + e.id, Ln.text(), true, Ln.name);
         // 같은 것의 무한모드 안내(갈림길 · 함정 길 · 칸막이 …)는 다시 띄우지 않는다 — 같은 틱에 먼저 와서 줄에 선 것도 뺀다
         for (const k of rel) { markTip(k); const i = tipQueue.findIndex((t) => t.key === k); if (i >= 0) tipQueue.splice(i, 1); }
         break;
@@ -4476,18 +4490,18 @@ function handleEvents(ev) {
       case 'obstacle': {
         // 처음 보는 장애물(무한모드 2단계, 4구간부터 — core가 그 판에서 종류마다 한 번 45m 앞에서 알린다): 이름과 규칙을 한 줄로, 저장에 한 번만
         const O = OBSTACLES[e.kind];
-        if (O) tip('obs-' + e.kind, `${O.name}: ${O.text()}`, true);
+        if (O) tip('obs-' + e.kind, OBSTACLE_GUIDE[e.kind] || O.text(), true, O.name);
         break;
       }
       case 'blast': sfx.boom(); vibe(e.by === 'chain' ? 15 : 30); break;
-      case 'drumHit': vibe(60); tip('drumHit', `드럼통에 닿으면 바로 터지면서 남은 체력만큼 병사를 잃어요(이번 −${e.n}) — 멀리서 쏴서 먼저 터뜨려요`); break;   // 60절
+      case 'drumHit': vibe(60); tip('drumHit', `드럼통에 닿아 ${e.n}명을 잃었어요 — 멀리서 먼저 터뜨려요`); break;   // 60절
       case 'luckSeal': if (!data.tips.luckSeal) toast('행운 길은 셋 중 하나 — 나머지 상자는 잠겼어요', 1800); data.tips.luckSeal = 1; break;
       case 'crateLost': {
         // 폭발 드럼통 둘레의 상자·철창이 내용물째 부서졌다(보상 없음) — 왜 못 받았는지
         const w = e.kind === 'cage' ? '철창' : '상자';
         if (!lost) { lost = []; sfx.leave(); }
         if (!lost.includes(w)) lost.push(w);
-        tip('crateLost', `드럼통이 터지면 둘레 ${OBSTACLES.drum.r}m의 상자·철창도 부서져요(보상 없음). 상자를 먼저 부수고 터뜨려요`);
+        tip('crateLost', '드럼통이 터지면 옆 상자의 보상도 사라져요 — 상자를 먼저 부숴요');
         break;
       }
       case 'surge':
@@ -4500,7 +4514,7 @@ function handleEvents(ev) {
       case 'cageMiss':
         if (e.n > 0) {
           sfx.hurt();
-          tip('crateHit', '못 부순 상자·철창에 부딪히면 병사를 잃어요(남은 숫자가 클수록 많이). 다 부수거나 비켜 가세요');
+          tip('crateHit', '상자에 부딪히면 병사를 잃어요 — 다 부수거나 비켜 가세요');
         }
         break;
       case 'spitHit': if (e.hit) { sfx.hurt(); vibe(30); } break;
@@ -4514,7 +4528,7 @@ function handleEvents(ev) {
         if (run) run.arenaN = s.squad.n;
         tip('boss', '빨간 구역을 피하면서 보스를 쏘세요!');
         // 꾹 누르기만 써 온 사람에게(어려운 보스부터): 끌기는 원하는 자리에 딱 선다 — 내려찍기 피하기가 쉬워진다
-        if (!data.tips.dragged && lv && lv.L >= 5) tip('dragBoss', '손가락을 댄 채 옆으로 끌면 그 자리에 딱 서요 — 빨간 구역 피하기가 쉬워요');
+        if (!data.tips.dragged && lv && lv.L >= 5) tip('dragBoss', '손가락을 댄 채 끌면 그 자리에 멈춰요');
         slow(0.45, 700);
         saveRunNow();
         updateMusic();
@@ -4569,7 +4583,7 @@ function handleEvents(ev) {
         setHudLevel();
         const i = segInfo(e.seg);
         toast(segToast(e.seg), 2200);
-        if (e.seg >= 2) tip('endlessSpeed', '구간을 넘길 때마다 조금씩 빨리 달려요. 게이트를 미리 보고 골라요');
+        if (e.seg >= 2) tip('endlessSpeed', '구간마다 조금씩 빨라져요 — 게이트를 미리 골라요');
         seen(data, 'biome', BIOMES[i.biome].id);
         prepBiome(segInfo(e.seg + 1).L);   // 다음 지역 그림은 이 구간을 달리는 동안 쉬는 틈에 굽는다
         saveRunNow();
@@ -4579,8 +4593,8 @@ function handleEvents(ev) {
       case 'offer': openPick(); break;
       // 적 변이(대왕 뒤 — 판 끝까지 쌓인다): 다음 구간이 시작될 때 안내창으로(35절 — 예전엔 이 줄이 없어 안내가 한 번도 안 떴다)
       case 'mutation': if (MUTATIONS[e.id]) {   // 55절: 의무병 '방역'이면 한 단계 낮게(eff — 0이면 안 받는다)
-        const ef = e.eff ?? e.lv, nm = `적 변이 ‘${MUTATIONS[e.id].name}${e.lv > 1 ? ' Ⅱ' : ''}’`;
-        const line = ef <= 0 ? `${nm} — ${wardText(e.id)}` : `${nm}: ${MUTATIONS[e.id].text(ef)}${ef < e.lv ? ' (방역으로 한 단계 낮게)' : ''}`;
+        const ef = e.eff ?? e.lv, nm = `${MUTATIONS[e.id].name}${e.lv > 1 ? ' Ⅱ' : ''}`;
+        const line = `${nm}\n${ef <= 0 ? wardText(e.id) : MUTATIONS[e.id].text(ef)}${ef > 0 && ef < e.lv ? '\n의무병이 한 단계 낮춰요' : ''}`;
         mutNote = `${mutNote ? mutNote + '\n' : ''}${line}`;
       } break;
       case 'segGo': {
@@ -4589,8 +4603,8 @@ function handleEvents(ev) {
         mutNote = '';
         const r = restFull(), unseen = r && restAck !== r.seg && r.seg === s.endless.seg - 1;   // 카드 없이 이어진 구간(드물다): 정비 보고를 여기서
         if (unseen) restAck = r.seg;
-        const head = `${lastCard ? lastCard + ' · ' : ''}${fmtN(e.n)}명 출발 · ${segToast(s.endless.seg)}`;
-        if (mn || unseen) showGuide(`${unseen ? restText(r) + '\n' : ''}${mn ? mn + '\n' : ''}${head}`, unseen ? r.head : '적 변이');   // 대왕 뒤 변이는 멈추고 읽게(판 끝까지 쌓인다)
+        const head = `${segToast(s.endless.seg)}\n${fmtN(e.n)}명 출발`;
+        if (mn || unseen) showGuide([unseen && restText(r), mn].filter(Boolean).join('\n\n'), unseen ? r.head : '적 변이');   // 대왕 뒤 변이는 멈추고 읽게(판 끝까지 쌓인다)
         else toast(head, 2800);
         lastCard = '';
         break;
@@ -4601,15 +4615,15 @@ function handleEvents(ev) {
         break;   // 무한모드 보스 뒤 3택 1: 판이 멈췄다 — 고를 때까지
       case 'relic':
         // 유물을 얻었다(대왕 보스 뒤 — 알림은 같은 틱의 'card'가). 처음 한 번: 유물이 무엇이고 어디서 보는지
-        tip('relic', '유물은 이 판 끝까지 규칙을 바꿔요. 위쪽 보라 칩에 보이고, 일시정지에서 풀이를 볼 수 있어요');
+        tip('relic', '유물은 이 판 끝까지 이어져요 — 일시정지에서 다시 볼 수 있어요');
         break;
       case 'relicUse':
         // 방패막(유물)이 톱날·독침의 피해를 막았다(그림은 renderer): 구간마다 한 번이라 짧게 알린다
         if (e.id === 'ward') {
           sfx.power(1);
           vibe(30);
-          toast(`방패막이 ${e.cause === 'saw' ? '톱날' : '독침'}을 막았어요 · 이번 구간은 한 번뿐이에요`, 2200);
-        } else if (e.id === 'ladder') { sfx.power(1); vibe(25); toast('사다리로 넘었어요 · 이번 구간은 한 번뿐이에요', 1800); }   // 24절
+          toast(`방패막이 ${e.cause === 'saw' ? '톱날' : '독침'}을 막았어요`, 2200);
+        } else if (e.id === 'ladder') { sfx.power(1); vibe(25); toast('사다리로 넘었어요', 1800); }   // 24절
         else if (e.id === 'manual') { sfx.power(2); toast(`훈련 교본 · ${AMMO[e.what] ? fxName(e.what) : UNITS[e.what] ? UNITS[e.what].name : GUNS[e.what] ? GUNS[e.what].name : ''} 한 레벨 더!`, 1800); }
         break;
       case 'card': {
@@ -4652,16 +4666,16 @@ function slow(scale, ms) {
 /* ---------- 결과 ---------- */
 const CAUSE = {
   gate: ['마이너스 게이트에서 병력이 모두 사라졌어요', '숫자가 낮은 게이트도 총알을 맞히면 올라가요'],
-  foe: ['좀비 무리에 휩쓸렸어요', '무리가 적은 쪽으로 비켜 가거나, 멀리 있을 때부터 정면에서 쏘세요'],
+  foe: ['좀비 무리에 휩쓸렸어요', '무리가 적은 쪽으로 비키거나 멀리서 쏘세요'],
   brute: ['거구 좀비에게 짓밟혔어요', '거구는 느려요. 옆으로 비켜 가세요'],
   wall: ['바리케이드에 부딪혀 전멸했어요', '숫자가 작은 벽을 골라 쏘면서 지나가세요'],
   saw: ['톱날에 휘말렸어요', '톱날이 움직이는 범위 밖으로 피하세요'],
   spit: ['독침에 당했어요', '초록 표시가 보이면 바로 옆으로 피하세요'],
-  pool: ['오염 웅덩이를 밟았어요', '보라 좀비를 잡으면 그 자리에 웅덩이가 생겨요. 얼룩이 다 차기 전에 옆으로 비켜 가세요'],
-  boss: ['보스를 막지 못했어요', '빨간 구역을 피하고 보스 정면에 서세요. 병력이 많을수록 빨리 잡혀요'],
-  summon: ['보스가 부른 졸개에게 당했어요', '졸개가 다가오기 전에 쏘세요. 보스 쪽으로 오는 길목에 서 있으면 함께 맞아요'],
-  crate: ['부수지 못한 상자·철창에 부딪혔어요', '상자 숫자는 체력이에요. 다 부수거나 비켜 가세요'],
-  bomb: ['자폭 좀비가 품에서 터졌어요', '빨간 고리 좀비는 멀리서, 무리 한가운데 있을 때 쏘세요 — 둘레 좀비까지 날려요'],
+  pool: ['오염 웅덩이를 밟았어요', '보라 좀비가 쓰러진 자리를 피하세요'],
+  boss: ['보스를 막지 못했어요', '빨간 구역을 피하고 보스 정면에 서세요'],
+  summon: ['보스가 부른 졸개에게 당했어요', '졸개가 다가오기 전에 쏘세요'],
+  crate: ['부수지 못한 상자·철창에 부딪혔어요', '다 부수거나 비켜 가세요'],
+  bomb: ['자폭 좀비가 품에서 터졌어요', '빨간 고리 좀비는 멀리서 쏘세요'],
 };
 
 /* 플레이 기록(32절): 끝난 판 한 줄 — 버전·빌드·출처별 피해·전멸한 곳. 이 기기에만 쌓인다(설정 → 플레이 기록) */
@@ -4861,7 +4875,7 @@ async function finishNow(onWriteFailure) {
   if (gg && gg.below.length && affordable && !presettled()) {
     const tip = document.createElement('span');
     tip.className = 'gear-tip';
-    tip.textContent = `${gg.below.join('·')} 강화가 이 레벨 권장보다 낮아요. 강화하고 다시 하면 훨씬 수월해요.`;
+    tip.textContent = `${gg.below.join('·')} 강화가 권장보다 낮아요`;
     $('resCause').appendChild(tip);
   }
   // The ending route runs only after the actual chapter finale.
