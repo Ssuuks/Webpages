@@ -362,6 +362,7 @@ const ELITE_COL = {
 const PAD_COL = { base: '#7A4A12', chev: '#FFC83D', hot: '#FFF4B0', edge: '#FFB347' };
 const MAX_PARTS = 320;
 const FLAG_X = [0, -0.55, 0.55];
+const FLAG_X_LEAD = [-0.6, 0.55, -1];   // 대장이 앞에 서는 판: 깃발이 대장을 덮지 않게 가운데를 비운다
 
 function hashInt(n) {
   let h = (n | 0) * 2654435761;
@@ -821,9 +822,58 @@ function crowdPositions(arr,g,out) {
    three rows without packing more sprites shoulder-to-shoulder. The battle
    still uses the full troop count, collision footprint and fixed hero/special slots. */
 const BG3_BODY_ROWS = 3;
+/* 차량(트랙터·전차)이 있는 V3 부대: 전차가 앞장서고 트랙터가 뒤따르며, 차량 사이사이와 뒤를 병사가 채운다.
+   실제 그림 폭으로 채워 차량끼리는 겹치지 않는다. 폭은 native actor 8프레임 불투명 영역(논리 px).
+   표시 전용 — 병력·탄 구성·판정 폭은 읽거나 바꾸지 않는다 */
+export const BODY_ART_W = Object.freeze([9.5, 9.5, 15.5, 19.5]);
+const PACK_OVERLAP = 0.12;   // 보병끼리 허용하는 겹침(몸 폭 비율)
+export function packVehicleRows(c, width) {
+  const left = c.slice(), rows = [];
+  const need = t => t >= 2 ? BODY_ART_W[t] : BODY_ART_W[t] * (1 - PACK_OVERLAP);
+  for (let r = 0; r < BG3_BODY_ROWS; r++) {
+    const last = r === BG3_BODY_ROWS - 1, cars = [], foot = [];
+    let room = width;
+    if (!last) for (let t = 3; t >= 2; t--) while (left[t] > 0 && cars.length < 2 && BODY_ART_W[t] <= room) { cars.push(t); left[t]--; room -= BODY_ART_W[t]; }
+    // 차량 둘 사이에는 폭이 조금 모자라도 병사를 세운다(앞줄 1명, 둘째 줄 2명): 차량 안쪽 어깨만 살짝 겹친다
+    const between = cars.length > 1 ? r + 1 : 0;
+    // 앞줄은 기관총병부터. 마지막 줄에는 두 병종을 섞어 둘 다 보이게 한다
+    while (left[0] + left[1] > 0) {
+      const t = left[1] > 0 && (!last || left[0] === 0 || foot.length % 2) ? 1 : left[0] > 0 ? 0 : 1;
+      if (need(t) > room && foot.length >= (last ? 6 : between)) break;
+      foot.push(t); left[t]--; room -= need(t);
+    }
+    // 차량은 바깥 자리: 둘이면 양 끝, 하나면 줄마다 번갈아 — 가운데는 대장·보병 자리
+    const row = cars.length > 1 ? [cars[0], ...foot, cars[1]] : cars.length ? (r & 1 ? [...foot, cars[0]] : [cars[0], ...foot]) : foot;
+    if (row.length) rows.push(row);
+  }
+  return rows;
+}
+/* 줄 사이를 병사로 메워 부대가 한 덩어리로 보이게 한다: 선두 차량 바로 뒤 넷, 둘째 줄 뒤 셋을 가운데부터 고르게.
+   두 줄의 가운데 깊이에 서서 앞 차량은 아래쪽만 살짝 가린다. 줄을 다 채우고 남은 병력 몫 안에서만 */
+const PACK_FILL = [4, 3];
+export function packFillers(rows, c) {
+  const left = c.slice(), fill = [];
+  for (const row of rows) for (const t of row) left[t]--;
+  for (let r = 0; r + 1 < rows.length; r++) for (let j = 0; j < PACK_FILL[r]; j++) {
+    const t = left[1] > 0 && (r === 0 || left[0] <= 0) ? 1 : 0;
+    if (left[t] <= 0) return fill;
+    fill.push({ t, r, j, o: j - (PACK_FILL[r] - 1) / 2 }); left[t]--;
+  }
+  return fill;
+}
 export function bg3LooseArrange(n,g,comp,artScale=1,promotionRanks=false) {
   const crowd=n>12?crowdArrange(n,g,artScale,promotionRanks):null;
   const c=crowd?crowd.comp.split(',').map(Number):comp;
+  if(crowd&&promotionRanks&&c[2]+c[3]>0){
+    // 줄 구성은 기준 폭(320px 화면)으로 한 번만 정한다 — 보스 카메라가 움직여도 자리가 바뀌지 않게.
+    const rows=packVehicleRows(c,2*g.R*14.4+2),kept=[0,0,0,0];
+    const fill=packFillers(rows,c);
+    for(const row of rows)for(const t of row)kept[t]++;
+    for(const f of fill)kept[f.t]++;
+    const ck=kept.join(','),count=compCount(kept);
+    return {crowd:true,loose:true,packed:true,comp:ck,count,cap:count,scale:1,artScale,columns:Math.max(...rows.map(r=>r.length)),rows,fill,
+      sizes:rows.map(r=>r.length),key:'bg3-pack:'+ck+'|'+rows.map(r=>r.join('.')).join('/')+'|'+fill.map(f=>f.t+'@'+f.r+'.'+f.j).join('/'),cost:0};
+  }
   const originalCount=compCount(c),columns=Math.max(1,Math.ceil(Math.sqrt(originalCount))),rows=[];
   const limit=columns*BG3_BODY_ROWS;
   if(crowd&&originalCount>limit){
@@ -874,6 +924,20 @@ function bg3LoosePositions(arr,g,out) {
     const y=m>1?r*stepY:g.D*g.vf;
     const z=y<=g.D*g.vf?(g.D*g.vf-y)/g.vf:(g.D*g.vf-y)/g.vb;
     const pr=bg3PPM(g,z);
+    if(arr.packed){
+      // 양 끝 그림을 몸 폭에 맞추고 그 사이 틈(좁은 화면에서는 겹침)을 고르게 나눈다.
+      let sum=0;
+      for(const t of row)sum+=BODY_ART_W[t];
+      const W=2*g.R*pr,gap=k>1?(W-sum)/(k-1):0;
+      let x=k>1?-W/2:-sum/2;
+      for(let j=0;j<k;j++){
+        const p=out[n]||(out[n]={}),w=BODY_ART_W[row[j]],car=row[j]>=2;
+        p.t=row[j];p.x=(x+w/2)/pr;p.z=z;p.r=r;p.j=j;p.scale=1;
+        p.stepX=w/pr;p.stepY=stepY;p.solo=false;p.artScale=1;p.keep=true;p.half=w/2;p.jx=car?0:.12;p.jy=car?.06:.26;
+        x+=w+gap;n++;
+      }
+      continue;
+    }
     let half=0;
     for(const t of row)half=Math.max(half,TIER[t].halfL,TIER[t].halfR);
     half*= (arr.artScale??1)/pr;
@@ -883,26 +947,33 @@ function bg3LoosePositions(arr,g,out) {
       const p=out[n]||(out[n]={});
       p.t=row[j];p.x=(j-(k-1)/2)*stepX;p.z=z;p.r=r;p.j=j;p.scale=1;
       p.stepX=stepX;p.stepY=stepY;p.solo=arr.count<=1;p.artScale=arr.artScale??1;
+      // 어깨가 닿는 줄은 옆 흔들림을 줄여 둘이 한 몸으로 붙지 않게 한다(앞뒤 흔들림은 그대로).
+      p.keep=false;p.half=0;p.jx=stepX*pr<BODY_ART_W[0]*p.artScale?.16:.46;p.jy=.46;
       n++;
     }
+  }
+  if(arr.packed)for(const f of arr.fill){
+    const y=(f.r+.5)*stepY,d=g.D*g.vf-y,p=out[n]||(out[n]={});
+    p.t=f.t;p.x=f.o*BODY_ART_W[0]*.8/g.ppm;p.z=d>=0?d/g.vf:d/g.vb;p.r=f.r+.5;p.j=f.j;p.scale=1;
+    p.stepX=BODY_ART_W[0]/g.ppm;p.stepY=stepY;p.solo=false;p.artScale=1;p.keep=true;p.half=BODY_ART_W[f.t]/2;p.jx=.12;p.jy=.16;n++;
   }
   out.length=n;return out;
 }
 function bg3PPM(g,z) {
   return g.D>0?1/(1/g.ppm+(z/-g.D)*(1/g.pb-1/g.ppm)):g.ppm;
 }
-/* Fixed per-unit noise: +/- 0.23 of one grid step, independent of depth-sort order.
+/* Fixed per-unit noise: up to +/- 0.23 of one grid step (less where shoulders already touch), independent of depth-sort order.
    Clamp the ground anchor and the sprite side edges to the existing footprint.
    Jitter uses no RNG state, timer, or camera-dependent hash. */
 export function bg3LooseTarget(p,g,id,out={}) {
   if(p.solo){out.x=p.x;out.z=p.z;return out;}
-  const nx=(hashInt(id*2+17)/4294967296-.5)*.46;
-  const ny=(hashInt(id*2+18)/4294967296-.5)*.46;
+  const nx=(hashInt(id*2+17)/4294967296-.5)*(p.jx??.46);
+  const ny=(hashInt(id*2+18)/4294967296-.5)*(p.jy??.46);
   const y0=g.D*g.vf-p.z*(p.z>=0?g.vf:g.vb);
   const y=clamp(y0+ny*p.stepY,0,g.S),d=g.D*g.vf-y;
   const z=d>=0?d/g.vf:d/g.vb,pr=bg3PPM(g,z);
   const artScale=p.artScale??1;
-  const left=-Math.max(0,g.R-TIER[p.t].halfL*artScale/pr),right=Math.max(0,g.R-TIER[p.t].halfR*artScale/pr);
+  const left=-Math.max(0,g.R-(p.half||TIER[p.t].halfL*artScale)/pr),right=Math.max(0,g.R-(p.half||TIER[p.t].halfR*artScale)/pr);
   out.x=clamp(p.x+nx*p.stepX,left,right);out.z=z;return out;
 }
 // Reserve one presentation-only slot directly behind a forward hero in dense formations.
@@ -913,7 +984,7 @@ export function heroClearSlot(positions, n, hero) {
   let best = -1, center = Infinity;
   for (let i = 0; i < positions.length; i++) {
     const p = positions[i];
-    if (p.z < front - 1e-7) continue;
+    if (p.z < front - 1e-7 || p.keep) continue;   // 차량이 있는 부대는 비우지 않는다: 대장은 앞줄보다 앞에 서서 발끝만 겹친다
     const d = Math.abs(p.x);
     if (d < center - 1e-7 || (Math.abs(d-center) <= 1e-7 && best >= 0 && p.t < positions[best].t)) {
       best = i; center = d;
@@ -940,9 +1011,12 @@ export function slotPos(q, i, R, qx) {
 // Stable visual lanes only. L2 still emits from the actual squad source; never
 // use these positions in runtime targeting, attribution or casualties.
 const SPECIAL_ROW = Object.freeze({flame:[.98,.45],rocket:[.66,1.12],medic:[.92,-.29],sniper:[.82,-.96]});
-export function bg3SpecialSlotPos(q, i, R, qx, kind = q.sp?.[i]?.k) {
+// 차량이 줄 바깥에 서는 부대(packed)에서는 특수병을 왼쪽 옆줄로 한 걸음 빼 전차 뒤에 묻히지 않게 한다(표시만).
+const SPECIAL_SIDE_GAP = 0.42;
+export function bg3SpecialSlotPos(q, i, R, qx, kind = q.sp?.[i]?.k, packed = false) {
   const lane = SPECIAL_ROW[kind];
   if (!lane) return slotPos(q, i, R, qx);
+  if (packed) return {x:qx-R-SPECIAL_SIDE_GAP,z:q.z+lane[1]*Math.max(.9,R)};
   const [left, depth] = lane;
   // Stagger both pairs on the left shoulder, not outside the formation.
   return {x:qx-left*R,z:q.z+depth*Math.max(.9,R)};
@@ -1357,6 +1431,7 @@ export function createRenderer(cvs, opt = {}) {
   }
   const badgeBody={left:Infinity,right:-Infinity,front:Infinity,rear:-Infinity};
   const badgePos={x:0,y:0,side:0};
+  const vehicleBox={ax:0,w:0};
   function noteBadgeActor(x, r, foot) {
     const left = x - r.ax;
     badgeBody.left = Math.min(badgeBody.left,left);
@@ -1369,6 +1444,9 @@ export function createRenderer(cvs, opt = {}) {
   function bodyDrawY(y) {
     return bg3FormationFootY(y,depthFrontY,depthRearY,depthScale);
   }
+  // 사이 병사는 줄 간격이 병사 키(17px)에 가깝게 나오는 화면에서만 그린다. 작은 폰에서는 차량이 먼저 보이게 뺀다(경계에서 깜빡이지 않게 여유를 둔다)
+  let tightRows = false, rowGapPx = Infinity;
+  const unitHidden = (u) => u.slot === clearHeroSlot || (tightRows && (fPos[u.slot]?.r ?? 0) % 1 > 0);
   let clearHeroSlot = -1; // visual vacancy only; no battle or formation state changes
   let fComp = null, fArr = null, fGeo = null, fN = -1, formS = null, unitId = 0, pendingLoss = 0, formPlans = 0;
   let firePeriod = 5, hurtMod = 11;
@@ -1836,7 +1914,7 @@ export function createRenderer(cvs, opt = {}) {
   /* ---------- 시뮬레이션 이벤트 → 효과 ---------- */
   // Fixed defense and legacy renderer keep their existing geometry.
   function specialSlot(s, q, i, R, qx, kind) {
-    return nativeHD3 && s.mode !== 'raid' ? bg3SpecialSlotPos(q, i, R, qx, kind) : slotPos(q, i, R, qx);
+    return nativeHD3 && s.mode !== 'raid' ? bg3SpecialSlotPos(q, i, R, qx, kind, !!fArr?.packed) : slotPos(q, i, R, qx);
   }
   const heroDrawX = (s, qx, R, h = s.hero) => nativeHD3 && s.mode !== 'raid' ? bg3HeroDrawX(qx, R, h) : qx;
   const heroDrawZ = (s, q, R, h = s.hero) => nativeHD3 && s.mode !== 'raid' ? bg3HeroDrawZ(q, R, h) : heroZ(q, R, h);
@@ -4481,7 +4559,10 @@ export function createRenderer(cvs, opt = {}) {
     notePixel(nativeRank);
     const r = nativeRank ? atlas.draw(ctx,nativeRank,nf,px,y,0,hurt?'white':'',1,by)
       : atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale, by);
-    if (!gh) noteBadgeActor(px,r,foot);
+    if (!gh) {   // 차량 칸은 투명 여백이 넓다: 숫자판 자리는 실제 몸 폭으로 잰다
+      if (nativeRank && u.t >= 2) { vehicleBox.ax = BODY_ART_W[u.t] / 2; vehicleBox.w = BODY_ART_W[u.t]; noteBadgeActor(px, vehicleBox, foot); }
+      else noteBadgeActor(px, r, foot);
+    }
     if(productVfx&&nativeHD3&&s.mode!=='raid'&&!gh&&!won&&fPos[u.slot]?.r===0){
       const source=nativeRank?hdSrc.get(nativeRank):atlas.isHD(drawSheet)?hdSrc.get(drawSheet):null;
       const m=vfxApi.spriteMuzzleOffset(sheet,nativeRank?nf:fr,r,source,SHEETS[sheet],nativeRank?1:scale);
@@ -4531,7 +4612,7 @@ export function createRenderer(cvs, opt = {}) {
     }
   }
   function drawFlag(s, i, qx, R, z) {
-    const x = qx + FLAG_X[i] * R;
+    const x = qx + (s.hero?.offsetZ > 0 ? FLAG_X_LEAD : FLAG_X)[i] * R;
     if (!project(view, x, 0, z)) return;
     // 맨 앞줄에서 가장 키 큰 그림 위로 천이 보이게
     let hf = 14;
@@ -4864,7 +4945,10 @@ export function createRenderer(cvs, opt = {}) {
     // 먼저 그리는 본대 탄(산탄 등)이 비싼 효과 몫을 다 써서 특수병·영웅 탄이 단순한 탄으로 바뀌지 않게 몫을 남겨 둔다
     bodyVfxCap = 64 - Math.min(32, 2 * (shotLayers[1].length + shotLayers[2].length));
   }
-  function drawBullets(s, alpha, behind = false) {
+  // 갓 나간 탄은 부대보다 멀지만 총구 자리(몸 위)에서 그려진다: 부대·앞 대장보다 먼저 그려 몸을 덮지 않게 한다.
+  // 꼬리가 몸을 벗어나고(2.6m) 총구에서 원래 줄로 모이는(5m) 동안만. 적·게이트 위에 보이는 순서는 그대로다.
+  const LAUNCH_NEAR = 7.8;
+  function drawBullets(s, alpha, behind = false, from = -Infinity, to = Infinity) {
     const ext = BULLET_SPEED * DT * (alpha - 1);   // 카메라와 같은 시간축(R4)
     const gold = s.hero && s.hero.id === 'mungchi' && s.hero.act > 0;
     const tier = s.squad.tier | 0;
@@ -4886,7 +4970,7 @@ export function createRenderer(cvs, opt = {}) {
     const lit = !low && (gold || tier >= 2);
     let nLit = 0;
     for (const layer of shotLayers) for (const b of layer) {
-      if ((b.z + ext > plane) !== behind) continue;
+      if ((b.z + ext > plane) !== behind || b.z + ext < from || b.z + ext >= to) continue;
       const vfxAllowed=bg3Fx&&(!productVfx||productProjectileVfxAllowed(b,{ammo,gold}));
       const ownLaunch=vfxAllowed&&(b.source==='hero'||b.source==='special');
       if (b.source!=='hero' && !ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
@@ -5181,7 +5265,7 @@ export function createRenderer(cvs, opt = {}) {
     // One nonzero fill: touching footprints don't stack opacity into a dark patch.
     ctx.beginPath();
     for (const u of units) {
-      if (u.slot === clearHeroSlot || time < u.pop || (u.hop > 0 && time < u.hop)) continue;
+      if (unitHidden(u) || time < u.pop || (u.hop > 0 && time < u.hop)) continue;
       appendContactShadow(qx, qz, u);
     }
     for (const gh of fading) appendContactShadow(qx, qz, gh);
@@ -6433,7 +6517,7 @@ export function createRenderer(cvs, opt = {}) {
     const rdt = frozen ? 0 : Math.min(0.1, Math.max(0, dt));
     heroOver=null;
     bg3Muzzles=0;productVfxCost=0;bg3Anchors.clear();bossHudAnchor=null;bossDamageAnchor=null;
-    bodyFrontMuzzles.length=0;bodyTracersDrawn=bodyTracersAnchored=0;shotFrame++;
+    bodyTracersDrawn=bodyTracersAnchored=0;shotFrame++;
     selectVfx(s);
     if(productVfx)bg3Fx?.consume(s,[],time);
     prevTime = time;
@@ -6507,6 +6591,8 @@ export function createRenderer(cvs, opt = {}) {
         depthScale = bg3FormationDepthScale(depthFrontY,depthRearY,limit);
       }
     }
+    rowGapPx = fArr?.packed && fArr.rows.length > 1 ? fGeo.S * depthScale / (fArr.rows.length - 1) : Infinity;
+    tightRows = rowGapPx < (tightRows ? 15 : 14);
     drawDecals(s, bio, qx, lag, R);
     drawBattleTelegraphs(s);
     for(const p of s.battleHostileShots??[])if(project(view,p.x,0.55,p.z)){
@@ -6551,7 +6637,7 @@ export function createRenderer(cvs, opt = {}) {
       firePeriod = Math.max(6, Math.round(NU / 2.2));
       hurtMod = clamp(Math.ceil(NU / 3), 1, 11);
       const bias = 0.03 / Math.max(0.5, R);
-      if (q.n > 0) for (const u of units) if (u.slot !== clearHeroSlot) push(sq.z + u.z + Math.abs(u.x) * bias, 6, u);
+      if (q.n > 0) for (const u of units) if (!unitHidden(u)) push(sq.z + u.z + Math.abs(u.x) * bias, 6, u);
       for (const gh of fading) push(sq.z + gh.z + Math.abs(gh.x) * bias, 12, gh);
     }
     const flagsN = q.n >= 1000 ? 3 : q.n >= 500 ? 2 : q.n >= 200 ? 1 : 0;
@@ -6560,6 +6646,9 @@ export function createRenderer(cvs, opt = {}) {
     const sp = sq.sp;
     if (q.n > 0) for (let i = 0; i < sp.length; i++) push(specialSlot(s, sq, i, R, qx).z, 7, sp[i], i);
     if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroDrawZ(s, sq, R), 8, s.hero);
+    const frontZ = sq.z + SQUAD_DEPTH * R;
+    const shotPlane = s.mode !== 'raid' && q.n > 0 ? frontZ + LAUNCH_NEAR : -Infinity;
+    push(Math.max(frontZ + .3, s.hero?.offsetZ > 0 ? heroDrawZ(s, sq, R) + .1 : -Infinity), 16, null);
     layerShots(s);
     const nOrd = sortItems();
     badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity;
@@ -6589,6 +6678,9 @@ export function createRenderer(cvs, opt = {}) {
         case 7: drawSpecial(s, it.o, it.i, qx, R); break;
         case 8: drawHero(s, it.o, qx, R); break;
         case 9: drawFlag(s, it.i, qx, R, it.z); break;
+        case 16:   // 총구 자리는 직전 프레임 것을 쓰고, 이어 그리는 병사가 다시 채운다
+          if (s.phase !== 'won' && s.phase !== 'lost' && Number.isFinite(shotPlane)) drawBullets(s, alpha, false, -Infinity, shotPlane);
+          bodyFrontMuzzles.length = 0; break;
         case 11: if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, true); break;
         default:
       }
@@ -6608,7 +6700,7 @@ export function createRenderer(cvs, opt = {}) {
 
     drawSpits(s, lag);
     drawRockets(s, lag, qx, R);
-    if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha);   // 끝난 판의 총알은 멈춰 있으니 그리지 않는다
+    if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, false, shotPlane);   // 끝난 판의 총알은 멈춰 있으니 그리지 않는다
     for(const [id,o] of bodyTracerOrigins)if(o.frame!==shotFrame)bodyTracerOrigins.delete(id);
     drawTracers(rdt);
     if (s.phase !== 'won' && s.phase !== 'lost') specialFx(s, qx, R);
@@ -6770,7 +6862,7 @@ export function createRenderer(cvs, opt = {}) {
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         fieldScenery: { scenery:[...fieldSceneDrawn], facilities:[...fieldFacilityDrawn] },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
-        squad: { units: units.length, visibleUnits:units.filter(u=>u.slot!==clearHeroSlot).length, heroClearSlot:clearHeroSlot, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:(fArr?.scale ?? 1)*actorArtScale, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
+        squad: { units: units.length, visibleUnits:units.filter(u=>!unitHidden(u)).length, rowGap:Number.isFinite(rowGapPx)?+rowGapPx.toFixed(1):null, heroClearSlot:clearHeroSlot, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:(fArr?.scale ?? 1)*actorArtScale, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },
   };

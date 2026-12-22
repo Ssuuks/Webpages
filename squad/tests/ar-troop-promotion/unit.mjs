@@ -105,7 +105,9 @@ test('same threshold controls actual sprite tier, with stable visual counts and 
         [bg3LooseArrange(n,g,old,art,true),art===1?18:15],
       ]){
         assert.equal(Math.max(...arr.rows.flat()),rank,`${n} at ${art}`);
-        assert.equal(arr.count,expectedCount);
+        // 2026-12-22 사용자 지시: 트랙터·전차가 서는 병력(500+)은 차량이 겹치지 않게 폭으로 줄을 짜고 사이를 병사로 메운다.
+        if(arr.packed)assert.ok(rank>=2&&arr.count<=22);
+        else assert.equal(arr.count,expectedCount);
       }
     }
   }

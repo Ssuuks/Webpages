@@ -54,6 +54,7 @@
 | OPT/LOAD | 공통 엔진 최적화·로딩 엔진 — 측정 기반, 결과 동일 | 엔진 | 2026-12-17 사용자 지시 | 진행 — #498/#499/#502/#504 머지 | [ENGINE-PERF](work/ENGINE-PERF.md) |
 | ARCHIVE-01 | 안 쓰는 제품 코드·옛 마을 이미지·1회성 도구·`squad-next`를 보관 영역으로 분리 | 통합 | 2026-12-22 사용자 지시 | PR 검토 — UI 후속 어셋, 아트 원본, 구 시험 기대값 갱신은 범위 밖 | [보관 목록](archive/README.md) |
 | HIT-FEEL | 전투 타격감 — 피격 위치·병종별 탄·전 대열 사격·손실 연출·끊긴 전투 소리 복구(표시·소리 전용) | UX | 2026-12-22 사용자 지시 | PR 검토. 후속: 배경음악과 음량 맞추기, 회복·화염병·독침·게이트 피격음, 샷건·특수 탄종 전용 명중, 실기기 성능 | `assets/render.js` `squadMarch`·`BODY_SHOT`, [시험](tests/ar-hit-feel/unit.mjs) |
+| ALLY-FORM | 아군 시인성 — 병력 500명부터 전차 선두 대형, 차량 사이 병사 채움, 탄·깃발·특수병 가림 해소(표시 전용) | UX | 2026-12-22~23 사용자 지시·대형 확정 | PR 검토. 후속: 작은 폰(320×568·360×640)에서 둘째 줄 트랙터 가림, 실기기 확인 | `assets/render.js` `packVehicleRows`·`packFillers`, [시험](tests/ar-ally-readability/unit.mjs) |
 | DRAW-HUD | HUD 숫자 서식기 재사용(결과 동일, 프로파일 4.3%) | UX | — | 제안 | [ENGINE-PERF §3](work/ENGINE-PERF.md#3-소유자-제안) |
 | DRAW-VFX | 산탄 투사체 그림 캐시(픽셀 동일 확인 후 채택) | BG3/UX | — | 제안 | [ENGINE-PERF §3](work/ENGINE-PERF.md#3-소유자-제안) |
 
