@@ -44,7 +44,7 @@ import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart
 import { warmImages } from './vn-player.js';
 import { resolvePoseArt } from './vn-pose.js';
 import { isImmediateAuto } from './battle/hero-auto.js';
-import { heroGrowthOf, trainingCombatNotes } from './training-guide.js';
+import { heroGrowthForPlayer, trainingCombatNotes } from './training-guide.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": productImage('product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01'),
@@ -1149,7 +1149,7 @@ function showBondScene(id,lv) {
 
 }
 const matesView = createMatesView({
-  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, growthOf: heroGrowthOf, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, growthOf: heroGrowthForPlayer, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   bondEpisode,
@@ -1161,7 +1161,7 @@ const trainingView = createTrainingView({
   HEROES, MATES, MATE_IDS: TRAIN_MATE_IDS, PET_SLOTS, UPGRADES,
   heroLv: (d, id) => heroLvOf(d, id), heroCost, canLead: mateCanLead, canSup, isAway: mateAway, joined: mateJoined,
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
-  faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthOf,
+  faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthForPlayer,
   combatNotes: (d, id) => trainingCombatNotes(id, heroLvOf(d, id), supLv(d, id)),
   upgInfo, upgCost,
   // 최종 강화(최종 단계를 찍은 칸이 +N으로 이어짐, 무한모드 효과) — 후반에도 같은 줄 모양으로

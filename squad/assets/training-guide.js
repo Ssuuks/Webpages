@@ -34,7 +34,7 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
     const attack = modsById.get(support.passive[0].mod).effects.find(e => e.kind === 'attack.mul');
     return {
       skill: `전방 ${ability.range.value}m 안의 적을 때려 밀쳐 내요. ${counter.duration}초 동안 적과 부딪쳐 잃는 병력이 ${percent(atLevel(contact.value, lv))}% 줄어요. 기본 충전 ${kit.cd}초.`,
-      passive: `모루의 공격이 명중하면 ${percent(critical.chance)}% 확률로 추가 피해를 줘요.`,
+      passive: `모루의 공격이 명중하면 ${percent(critical.chance)}% 확률로 해당 타격 피해의 ${percent(critical.op.factor)}%를 추가로 줘요.`,
       supportName: '대장 화력',
       support: `대장의 공격력이 ${percent(atLevel(attack.value, supportLv) - 1)}% 올라요.`
     };
@@ -84,7 +84,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
         case 'attack.speed': return [`${target} 공격 속도 +${pct(v - 1)}`];
         case 'attack.rider': {
           const a = alliedEffects.get(atLevel(e.ids, lv));
-          if (a?.op.kind === 'hp') return [`명중 시 ${pct(a.chance ?? 1)} 확률로 추가 피해`];
+          if (a?.op.kind === 'hp') return [`명중 시 ${pct(a.chance ?? 1)} 확률로 ${a.op.basis === 'unit' ? '해당 타격 피해의 '+pct(a.op.factor)+' 추가' : '추가 피해'}`];
           if (a?.op.kind === 'displace') return [`${target} 명중 시 ${pct(a.chance ?? 1)} 확률로 적을 밀어내요.`];
           return [];
         }
@@ -137,6 +137,16 @@ export function heroGrowthOf(id) {
     : role === 'attack' ? ['공격형', `새 1장 P01–P02: 적 ${p.kills}마리마다 +${p.pct}% · 새 무한: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
     : role === 'defense' ? ['방어형', `새 1장 P01–P02: ${p.mm / WORLD_UNIT_MM}m마다 +${p.pct}% · 새 무한: ${e.mm / WORLD_UNIT_MM}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
     : null;
+}
+
+// Product screens use the same growth data without internal engine/version jargon.
+// Keep the canonical role labels in heroGrowthOf for the generated design wiki.
+export function heroGrowthForPlayer(id) {
+  const growth=heroGrowthOf(id);
+  if(!growth)return null;
+  const names={'운영형':'병력 비례','공격형':'처치 성장','방어형':'진군 성장'};
+  return [names[growth[0]]??growth[0],growth[1].replace(/^V3에서 /,'')
+    .replace('새 1장 P01–P02','1장 레벨 1~35').replace('새 무한','무한모드')];
 }
 
 // 영웅 이름이나 상세 문구에 의존하지 않고 실제 행동과 효과 종류로 목록 문구를 고른다.

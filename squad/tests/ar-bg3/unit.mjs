@@ -239,7 +239,14 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     assert.equal(root.classList.contains('live-hud-skill-intro'),false);
     update({...s,squad:{pool:31,recoveryRate:0}});
     assert.equal(root.children[0].children[1].textContent,'자동 회복 없음');
-    update({...s,squad:{pool:0,recoveryRate:0}});
+    update({...s,squad:{pool:31,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
+    assert.equal(root.children[0].children[1].textContent,'의무병 회복');
+    assert.equal(root.children[0].children[1].classList.contains('inactive'),false);
+    update({...s,squad:{pool:31,recoveryRate:.3,sp:[{k:'medic',lv:1}]}});
+    assert.equal(root.children[0].children[1].textContent,'+0.3명/s · 의무병');
+    update({...s,squad:{pool:31,recoveryRate:0,sp:[]}});
+    assert.equal(root.children[0].children[1].textContent,'자동 회복 없음');
+    update({...s,squad:{pool:0,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
     assert.equal(root.children[0].children[1].textContent,'회복할 병력 없음');
     update({...s,phase:'won'});assert.equal(root.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
@@ -408,3 +415,52 @@ test('ART-DELIVERY drives the four ID-keyed specialty art roles and Wiki rows', 
 // Regression contracts for specialist positions and actual BR flame presentation.
 import './special-rows.mjs';
 import './special-flame.mjs';
+
+test('L5/L7 distant arithmetic behind the real medic cage remains readable',async()=>{
+ const {lensOpt,pickBuffer,cageOccludesGateLabel}=await import('../../assets/render.js');
+ const {fitView,makeView,project,P}=await import('../../assets/view.js');
+ const {ROAD,prepareLevel}=await import('../../assets/core.js');
+ const {cageHeadBadge}=await import('../../assets/pix/bg3-field-art.js');
+ const {CAGE_HEAD_CELL}=await import('../../assets/pix/bg3-cage-heads.generated.js');
+ const {createFont,opText}=await import('../../assets/pix/font.js');
+ const font=createFont(null);
+ for(const [L,value] of [[5,-7],[7,-25]])for(const dpr of [1,2,3]){
+  const q=145,{VW,VH,cssPer}=pickBuffer(390,844,dpr),v=makeView();
+  fitView(v,VW,VH,ROAD,0,lensOpt(VW,VH));v.camZ=q-v.back;
+  const stage=prepareLevel(L),row=stage.rows.find(r=>r.cells.some(c=>c.v===value)),c=row.cells.find(c=>c.v===value),p=stage.props.find(p=>p.kind==='cage');
+  const at=(x,y,z)=>{assert.ok(project(v,x,y,z));return {...P}};
+  const a=at(c.x0+.15,.12,row.z),b=at(c.x1-.15,.12,row.z),top=at(c.x0+.15,2.7,row.z);
+  const ph=a.y-top.y,pw=b.x-a.x,mx=(a.x+b.x)/2,my=(a.y+top.y)/2;
+  const lw=font.measure(opText(c),'small'),lh=font.height('small');
+  assert.ok(ph>=7&&ph<11&&pw>=lw);
+  assert.equal(stage.rows.filter(r=>r.z>q&&r.z<row.z).length,1);
+  const ca=at(p.x0,0,p.z-.4),cb=at(p.x1,0,p.z-.4),ct=at(p.x0,1.8,p.z+.4),cf=at(p.x0,1.8,p.z-.4);
+  const h=ca.y-cf.y,cx=(ca.x+cb.x)/2,size=h>16?'big':'small',hpY=ct.y-(h>16?6:4),hpHeight=font.height(size);
+  const badge=cageHeadBadge(cx,hpY-Math.ceil(hpHeight/2),CAGE_HEAD_CELL,CAGE_HEAD_CELL,cssPer,30);
+  const box={z:p.z,x0:badge.x-2,x1:badge.x+badge.w+2,y0:badge.y-2,y1:badge.y+badge.h+3};
+  assert.equal(cageOccludesGateLabel(mx,my,lw,lh,row.z,[box]),true,`L${L} DPR${dpr}`);
+  assert.equal(cageOccludesGateLabel(mx,my,lw,lh,row.z,[{...box,z:row.z+1}]),false,'cage behind gate');
+  assert.equal(cageOccludesGateLabel(mx+50,my,lw,lh,row.z,[box]),false,'unobscured cell');
+ }
+});
+
+test('HUD distinguishes real medic healing from periodic hero regeneration',async()=>{
+ const {createProductBattleContent}=await import('../../assets/battle/product.js');
+ const {createBattle}=await import('../../assets/battle/runtime.js');
+ const content=await createProductBattleContent();
+ const b=createBattle({content,config:{
+  runId:'medic-hud-regression',seed:25,squad:'bsquad:main',mode:{win:'none'},
+  initial:{troops:40,cap:500},stage:{rows:[],foes:[{def:'bfoe:brute',x:-.4,z:.55,hp:100},{def:'bfoe:brute',x:.4,z:.55,hp:100}],props:[],speed:0,window:{ahead:120,back:6}},
+  loadout:{specials:[],facilities:[],kitMode:'attack',specialCap:4,referenceTroops:40}
+ }});
+ for(let i=0;i<2;i++)b.step({});
+ assert.ok(b.state().squad.pool>0);
+ assert.equal(b.command({kind:'addSpecial',special:'bspecial:medic'}).ok,true);
+ const p=b.view();
+ assert.equal(p.squad.recoveryRate,0);
+ assert.ok(p.squad.specials.some(x=>x.kind==='bspecial:medic'));
+ const hud=hudStatusModel({phase:p.phase,squad:{pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,sp:p.squad.specials.map(x=>({k:x.kind.split(':')[1]}))},timedMods:[]});
+ assert.equal(hud.medic,true);assert.equal(hud.rate,0);
+ for(let i=0;i<120&&!b.result();i++)b.step({});
+ assert.ok(b.state().squad.ledger.healed>0,'medic actually restores lost troops');
+});
