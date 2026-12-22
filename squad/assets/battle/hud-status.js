@@ -1,5 +1,5 @@
 // Shared read-only HUD presentation; never queries or advances the battle session.
-import {HEROES,UNITS,PETS} from '../roster.js';
+import {BOSS_PAT,HEROES,UNITS,PETS} from '../roster.js';
 import {patName} from '../chronicle.js';
 import {ICONS} from '../pix/art.js';
 import {bossPatternStates} from './campaign-view.js';
@@ -111,21 +111,30 @@ export function mountLiveStatus(root,icon,portrait){
     if(children.length!==effects.children.length||children.some((el,i)=>effects.children[i]!==el))effects.replaceChildren(...children);
   };
 }
+const PAT_SAME={double:'slam',drumroll:'slam',firespray:'slam'};
+/** Pattern role -> 9x9 icon name; roles without their own picture share a sibling's. */
+export const patIcon=k=>'pat_'+(Object.hasOwn(ICONS,'pat_'+k)?k:PAT_SAME[k]??'slam');
 export function bossHudModel(s){
   const b=s?.boss;if(s?.phase!=='arena'||!b||b.dead||b.hp<=0)return [];
   const roles=b.patternRoles??[],states=bossPatternStates(s,roles.length),out=[];
   // Read the authoritative telegraph progress; HP outside its window is irrelevant.
+  // A duel boss names what to do now: the exposed window, the push-back, or the running act.
+  if(b.rest>0)return [{key:'rest',label:'빈틈! '+b.rest.toFixed(1)+'초',icon:'star',state:'stun'}];
   if(b.stun>0)return [{key:'stun',label:s.bossChargeBlockedUntil>s.t?'돌진 저지!':'경직',icon:'star',state:'stun'}];
+  if(b.push)return [{key:'push',label:'밀어내라! '+Math.min(99,Math.floor(100*b.push.damage/Math.max(1e-9,b.push.need)))+'%',icon:'gun',state:'warn'}];
+  const act=b.act&&BOSS_PAT[b.act]?.do;
+  if(act)out.push({key:'act',label:act,icon:patIcon(b.act),state:'warn'});
   for(let i=0;i<roles.length;i++){
+    if(act&&roles[i]===b.act)continue;
     const state=states[i];if(state==='idle')continue;
     const role=roles[i], gauge=state==='warn'&&role==='charge'?b.chargeInterrupt:null;
     const label=gauge?.need>0?patName(s.cyc??1,s.L,role)+' 예고 · 저지 피해 '+number(Math.max(0,Math.ceil(gauge.need-gauge.damage)))+' 남음'
       :patName(s.cyc??1,s.L,role)+(state==='warn'?' 예고':' 발동');
-    out.push({key:String(i),label,icon:'pat_'+(role==='double'?'slam':role),state});
+    out.push({key:String(i),label,icon:patIcon(role),state});
   }
   return out;
 }
-const HUD_EDGE=8;
+const HUD_EDGE=8,HINT_TOP=124,HINT_RISE=64;
 // The skill button is fixed in the same CSS coordinate space as the boss anchor.
 // Include its ready/nope motion and the label below the button in the reserved box.
 const centerIn=(x,width,right)=>Math.min(right-width/2,Math.max(HUD_EDGE+width/2,x));
@@ -175,6 +184,8 @@ export function mountBossStatus(root,icon,skillButton){
       }
     }
     // Anchor is already in renderer CSS coordinates, including camera and shake.
-    root.style.left=x+'px';root.style.top=anchor.y+'px';
+    // A running act keeps the ground in front of the boss clear (walls, soldiers, drums): its hint sits above the damage numbers.
+    const above=list[0].key==='act'&&Number.isFinite(anchor.top);
+    root.style.left=x+'px';root.style.top=(above?Math.max(HINT_TOP,anchor.top-HINT_RISE):anchor.y)+'px';
   };
 }

@@ -33,8 +33,8 @@ test('a boss band is shown up to the squad and its fill arrives with the damage,
 test('in real fights every boss loss lands on the judged moment the fill is drawn to',()=>{
   let hits=0;
   for(const [L,id] of [[5,'desert'],[40,'city'],[60,'forest'],[80,'lava']]){
-    const s=arena(L,'bboss:'+id,{troops:900}),seen=new Map();
-    for(let i=0;i<60*16&&!s.result();i++){
+    const s=arena(L,'bboss:'+id,{troops:900,hp:400000}),seen=new Map();
+    for(let i=0;i<60*30&&!s.result();i++){
       const v=s.view();for(const t of v.telegraphs)if(t.source==='boss'&&t.kind!=='summon')seen.set(t.pat+':'+t.at,t);
       s.step({tx:0});
       const now=s.view().t;
@@ -48,7 +48,7 @@ test('in real fights every boss loss lands on the judged moment the fill is draw
 
 test('every boss attack shape can be left inside the road, and the catalog rejects one that cannot',()=>{
   for(const b of bosses)for(const p of b.data.patterns){
-    if(p.kind==='summon')continue;
+    if(p.kind==='summon')continue; // a combo is checked step by step in ar-boss-duel
     const id=b.data.slots.find(s=>s.role===p.role)?.ability??b.data.phases.flatMap(x=>x.slots).find(s=>s.role===p.role).ability;
     const shape=content.l2.require('l2ability',id).data.shape;
     assert.ok(dodgeDistance(shape)<=EDGE,`${b.id} ${p.role}`);

@@ -130,6 +130,10 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 
 중간보스 5종(설인·철거 작업자·균사 거인·석탄 노동 거인·악단 지휘자)을 밤 행렬의 우두머리로 배치한다. 지역은 기존 행렬 표(`guard.raidInfo`)를 따르고 체력은 행렬 표 값을 그대로 쓴다. 길 잃은 거인은 모래 고개 행렬이 없어 정의만 연결한다. 기존 등록·그림을 재사용하며 신규 패턴·원정 배치는 없다.
 
+### 5.6 보스가 데려오는 몸 — 2026-12-22 사용자 결정
+
+얼어붙은 보초(`bfoe:sentry`, 빙수) · 분신(`bfoe:decoy`, 뽀글이) · 밀려오는 벽 / 금 간 벽(`bfoe:wall`, `bfoe:wall-weak`, 와장창) · 불붙은 드럼통(`bfoe:hot-drum`, 화르륵)은 보스전에서만 나온다. 길 배치에는 쓰지 않는다. 그림은 기존 방패 좀비(실행 중 얼음 색), 보스 자신, 길의 벽, 드럼통을 재사용하며 새 어셋은 없다. 규칙과 결과는 [보스 대결](../combat-design/boss-duel-2026-12-22/README.md).
+
 ## 6. 적 티어·전술 유형·표적 우선순위 (CD-TARGET, 사용자 승인)
 
 정본은 [battle-foes.js](../../assets/catalog/battle-foes.js)의 tier/tags/targetPriority. 아래는 인수용 색인이다. 티어는 T1 일반, T2 특수, T3 정예, T4 중간보스, T5 정식 보스. 방어 상성·실제 HP와 독립. tags 복수 허용, 우선순위는 0~100 정수(높을수록 우선), 티어와 독립. 아래 점수는 초기값이며 CD-BAL 조정 대상이다. 후보의 등장/아트 승격 아님.
@@ -155,12 +159,18 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 | bfoe:officer | T3 | 95 | support |
 | bfoe:mycelium | T2 | 49 | melee, control |
 | bfoe:rolling-drum | T2 | 55 | fast, explosive, obstacle |
-| bboss:desert | T5 | 85 | tank, melee, summon |
+| bfoe:sentry | T1 | 11 | melee |
+| bfoe:decoy | T2 | 16 | melee |
+| bfoe:wall | T2 | 17 | obstacle |
+| bfoe:wall-weak | T2 | 14 | obstacle |
+| bfoe:hot-drum | T2 | 15 | explosive, obstacle |
+| bboss:desert | T5 | 85 | tank, melee |
 | bboss:snow | T5 | 86 | tank, melee, summon |
 | bboss:city | T5 | 87 | tank, melee, area, summon |
 | bboss:forest | T5 | 88 | tank, ranged, summon |
 | bboss:lava | T5 | 91 | tank, area, ranged |
 | bboss:park | T5 | 90 | tank, melee, summon |
+| bboss:grand (무한모드 대왕) | T5 | 75 | tank, melee, summon |
 | bboss:mid-lost-giant | T4 | 77 | tank, melee |
 | bboss:mid-yeti | T4 | 78 | tank, melee |
 | bboss:mid-demolition | T4 | 79 | tank, area, summon |

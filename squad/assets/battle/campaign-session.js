@@ -4,7 +4,7 @@ import {createBattle, restoreBattle} from './runtime.js';
 import {questFactsFromBattle} from './campaign-quest-facts.js';
 import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {nice} from '../kernel/math.js';
-import {c1BossDef, c1GrowthPilotOpening} from '../c1.js';
+import {c1BossDef, c1BossHpMul, c1GrowthPilotOpening} from '../c1.js';
 import {LANES} from './terrain.js';
 import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
@@ -198,7 +198,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     ...(growthV3 ? {growthV3:campaignGrowthReference(level.par)} : {}),
     ...(spitLead && kind==='campaign' ? {spitLead:true} : {}),
     ...(troopPromotion&&kind==='campaign'?{troopPromotion:true}:{}),
-    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1),speed:level.params.bossWalk}};
+    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1)*(selected&&!battleProfile?c1BossHpMul(level.L,level.cycle??1):1),speed:level.params.bossWalk}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([
     ...(hero?[[get(content,'bhero','bhero:'+hero.id).id,hero.lv]]:[]),

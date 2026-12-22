@@ -8,6 +8,7 @@ import { rand } from '../kernel/rng.js';
 import { hitHalf, SQUAD_DEPTH, touches, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
+import { actUpdate, bossStyle, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
 const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
@@ -25,7 +26,7 @@ export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   const id = ctx.newId();
   ctx.link(l2, { role: 'foe:' + d.label, def: defId, kind: 'foe', id });
   // mv: the movement act in progress (charge/leap/burrow); used: the one-shot act already started; ev: next evade time.
-  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null };
+  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null, ...(instance.recoil ? { recoil: instance.recoil } : {}) };
   ctx.st.foes.active.push(rec);
   return rec;
 }
@@ -49,7 +50,7 @@ export function spawnChildren(ctx, p) {
   let n = 0;
   for (let r = 0; r < (p.rows ?? 1); r++) for (let i = 0; i < p.count; i++) {
     if (p.skip?.[r]?.includes(i)) continue;
-    spawnFoe(ctx, p.foe, clampX(p.x + (p.count === 1 ? 0 : p.spread * (2 * i / (p.count - 1) - 1))), p.z - r * (p.dz ?? 0), {}, p.def?.startsWith('bboss:') ? 'summon' : 'split');
+    spawnFoe(ctx, p.foe, clampX(p.x + (p.count === 1 ? 0 : p.spread * (2 * i / (p.count - 1) - 1))), p.z - r * (p.dz ?? 0), p.body ?? {}, p.def?.startsWith('bboss:') ? 'summon' : 'split');
     n++;
   }
   return n;
@@ -187,6 +188,7 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
       const chase = scale > 0 && f.origin !== 'summon';
       const social = chase && d.steer && (d.steer.escort || d.steer.spread) ? snapshot() : null;
       z -= e.moveSpeed * mul * DT * (chase ? walkRate(ctx, e, d, dist, social) : 1);
+      if (d.seek && !chase) x += Math.sign(sq.x - x) * Math.min(Math.abs(sq.x - x), d.seek * DT);
       if (chase) x = steerX(ctx, e, d, z, mul * scale, social, f.id);
     }
     if (d.evade && t + 1e-9 >= f.ev) { f.ev = t + d.evade.every; x += (rand(ctx.st.rng.ai) < 0.5 ? -1 : 1) * d.evade.dx; }
@@ -230,6 +232,7 @@ export function onKill(ctx, ev, killerRole) {
   if (fs.boss && fs.boss.l2 === ev.tgt) {
     const growthEligible = !fs.boss.down;
     fs.boss.down = true; fs.boss.tele = []; fs.boss.rep = null;
+    if (fs.boss.duel) Object.assign(fs.boss.duel, { hop: null, split: null, wave: null, combo: null, back: null });
     return { boss: true, origin:'boss', growthEligible, payloads: [] };
   }
   const f = fs.active.find(x => x.l2 === ev.tgt);
@@ -239,6 +242,8 @@ export function onKill(ctx, ev, killerRole) {
   const payloads = (d.death ?? []).map(x => x.kind === 'spawn'
     ? { kind: 'spawn', ...base, foe: x.foe, count: x.count, spread: x.spread }
     : { kind: 'event', ...base, team: x.team ?? 'enemy', ability: x.ability, attack: x.attack });
+  const back = recoilPayload(ctx, f, ev);
+  if (back) payloads.push({ ...back, creditRole: killerRole });
   return { boss: false, origin:f.origin, growthEligible: f.origin === 'stage', payloads };
 }
 
@@ -250,14 +255,15 @@ const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx,
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
   const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, ...shapeOfBody(d.halfX, d.depth, 4),
-    attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
+    attack: (instance.attack ?? d.attack) * (d.style ? troopScale(ctx.st.squad.n) : 1), attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
-  ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
+  ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + (p.first ?? p.every)),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0,
+    ...(d.style ? { duel: createDuel(ctx) } : {}),
     ...(d.move?.sweep?{sweep:{dir:1,next:ctx.st.clock.t,zones:[]}}:{}) };
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
@@ -278,13 +284,17 @@ export function onBossDamage(ctx, amount) {
   const e = ctx.l2.body(b.l2);
   if (!e || !e.alive) return;
   const d = ctx.def(b.def), t = ctx.st.clock.t;
+  if (splitDamage(ctx, b, amount)) return;
   if (!d.stagger || t + 1e-9 < b.stun) return;
-  if (d.stagger.contactOnly && !chargePending(b) && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
+  const brawl = !!b.duel && inBrawl(d, b, e, bossReach(ctx, d, b), 0.6) && b.duel.swingAt !== null;
+  if (d.stagger.contactOnly && !chargePending(b) && !(b.duel ? brawl : atClash(ctx, d, b, e))) { b.acc = 0; return; }
   b.acc += amount;
-  const need = bossStaggerNeed(d,ctx.stage?.star3Troops,ctx.encounterHpScale ?? 1,chargePending(b));
+  const need = brawl && !chargePending(b) ? b.duel.need : bossStaggerNeed(d,ctx.stage?.star3Troops,ctx.encounterHpScale ?? 1,chargePending(b));
   if (b.acc + 1e-9 < need) return;
   b.acc = 0; b.stun = t + d.stagger.time;
   const cancelled = b.tele.length, charge = chargePending(b); b.tele = []; b.rep = null;
+  // Breaking a warned charge of a duel opens the same exposed window as surviving it.
+  if (b.duel) { const c = b.duel.combo, p = d.patterns[c ? c.pat : d.patterns.findIndex(x => x.kind === 'charge')]; b.duel.combo = null; b.duel.swingAt = null; if (charge) openRest(ctx, b, p?.rest, 'broken'); }
   if (d.stagger.push) ctx.l2.move(b.l2, e.x, e.z + Math.sign(e.z - ctx.st.squad.z || 1) * d.stagger.push);
   ctx.cue({ kind: 'bossStagger', until: b.stun, cancelled, ...(charge ? {charge:true} : {}) });
 }
@@ -329,6 +339,8 @@ export function bossGroundSpeed(ctx){
   const sweep=ctx.def(b.def).move.sweep;
   return activeSweepZones(b,ctx.st.clock.t).some(z=>sq.x>=z.x0&&sq.x<=z.x1&&sq.z>=z.z0&&sq.z<=z.z1)?sweep.slow:1;
 }
+/** Starts that move the boss or open an act wait until no other warning is pending. */
+const alone = p => p.kind === 'charge' || p.kind === 'pounce' || p.kind === 'combo' || p.size !== undefined;
 export function bossUpdate(ctx) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -351,10 +363,19 @@ export function bossUpdate(ctx) {
     b.tele = b.tele.filter(x => live.has(x.ability));
     if (d.stagger?.contactOnly && cancelled.some(x => x.kind === 'charge')) b.acc = 0;
     if (b.rep && b.slots[d.patterns[b.rep.pat].role] === undefined) b.rep = null;
+    if (b.duel?.combo && b.slots[d.patterns[b.duel.combo.pat].role] === undefined) b.duel.combo = null;
+    // Patterns this phase introduces start on their own first delay, not on a clock that ran out long ago.
+    if (b.duel) d.patterns.forEach((p, i) => { if (b.slots[p.role] !== undefined && !current.includes(b.slots[p.role])) b.pats[i] = t + (p.first ?? p.every); });
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
   if (t + 1e-9 < b.stun) return; // staggered: no movement, no pattern start (due patterns start when it ends)
-  if (d.move && !b.tele.length && !b.rep && e.canMove !== false) {
+  let act = null;
+  if (b.duel) {
+    if (exposedNow(ctx, b)) return; // exposed: stands still, starts nothing
+    act = actUpdate(ctx, b, e, d);
+    if (act === 'hold') return;
+    if (!act && !b.tele.length && !b.rep && !b.duel.combo && e.canMove !== false && styleMove(ctx, b, e, d, bossReach(ctx, d, b))) return;
+  } else if (d.move && !b.tele.length && !b.rep && e.canMove !== false) {
     const sq = ctx.st.squad, phase = bossPhase(d, b), rate = phase?.moveRate ?? 1;
     const mul = d.move.approach ? e.moveSpeed / d.move.approach : 1;
     const step = Math.min(Math.abs(sq.x - e.x), d.move.speed * mul * DT);
@@ -375,7 +396,15 @@ export function bossUpdate(ctx) {
     }else if (step > 0 || z !== e.z) ctx.l2.move(b.l2, clampX(e.x + Math.sign(sq.x - e.x) * step), z);
   }
   const ee = ctx.l2.body(b.l2,true);
-  if (atClash(ctx, d, b, ee)) {
+  if (b.duel && inBrawl(d, b, ee, bossReach(ctx, d, b))) {
+    if (chargePending(b)) b.acc = 0;
+    b.tele = []; b.rep = null; b.duel.combo = null;
+    const ability = b.slots[d.clash], slot = ctx.l2.slots(b.l2).find(s => s.ability === ability);
+    if (brawlTick(ctx, b, ee, d) && ee.canAttack && slot && slot.next <= t + 1e-9) return { src: b.l2, ability, owner: 'boss', id: b.id };
+    return;
+  }
+  if (b.duel) b.duel.swingAt = null;
+  if (!b.duel && atClash(ctx, d, b, ee)) {
     // Like legacy clash: stop launching ranged patterns once the boss has reached the squad.
     if (d.stagger?.contactOnly && chargePending(b)) b.acc = 0;
     b.tele = []; b.rep = null;
@@ -385,23 +414,29 @@ export function bossUpdate(ctx) {
   }
   if (d.stagger?.contactOnly && !chargePending(b)) b.acc = 0;
   // A charge moves the boss when it resolves, so it starts alone and nothing starts while it is pending.
+  if (b.duel?.combo) { comboUpdate(ctx, b, ee, d); return; }
   const charging = () => b.tele.some(x => x.kind === 'charge');
   if (b.rep && t + 1e-9 >= b.rep.next && !charging()) {
     if (startTele(ctx, b, ee, b.rep.pat) && --b.rep.left > 0) b.rep.next = t + d.patterns[b.rep.pat].repeat.gap; else b.rep = null;
   }
-  const due = d.patterns.map((p, i) => i).filter(i => b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
+  const join = b.duel ? mixOnly(ctx, b, d) : null; // while an act runs: only basics that may join it
+  if (join === 'none') return;
+  const due = d.patterns.map((p, i) => i).filter(i => (!join || d.patterns[i].mix) && b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
   if (!due.length || charging() || b.rep) return;
   const rate = bossRate(ctx, b);
   const start = i => {
     const p = d.patterns[i];
-    if (b.rep || charging() || (p.kind === 'charge' && b.tele.length) || !startTele(ctx, b, ee, i)) return;
+    if (p.kind === 'combo') { if (!b.rep && !b.tele.length) { startCombo(ctx, b, i, rate); comboUpdate(ctx, b, ee, d); } return; }
+    if (b.rep || charging() || (alone(p) && b.tele.length) || !startTele(ctx, b, ee, i)) return;
+    if (p.kind === 'pounce') startPounce(ctx, b, ee, p);
+    if (b.duel) noteMix(ctx, b);
     b.pats[i] = t + p.every / rate;
     if (p.repeat) b.rep = { pat: i, left: p.repeat.count - 1, next: t + p.repeat.gap };
   };
   if (d.gap === undefined) { for (const i of due) start(i); return; }
   if (t + 1e-9 < b.gapT) return;
   // One start per gap: a weighted draw (ai stream) among the due patterns that can start now (charge: only alone).
-  const ok = due.filter(i => canStart(ctx, b, ee, i) && !(d.patterns[i].kind === 'charge' && b.tele.length));
+  const ok = due.filter(i => canStart(ctx, b, ee, i) && !(alone(d.patterns[i]) && b.tele.length));
   if (!ok.length) return;
   const total = ok.reduce((sum, i) => sum + (d.patterns[i].weight ?? 1), 0);
   let r = rand(ctx.st.rng.ai) * total, pick = ok[ok.length - 1];
@@ -423,6 +458,9 @@ export function resolvePatterns(ctx) {
   if (d.stagger?.contactOnly && due.some(x => x.kind === 'charge')) b.acc = 0;
   for (const x of due) {
     const p = d.patterns[x.pat];
+    if (x.kind === 'light') continue; // the safe lane is only shown
+    if (x.kind === 'lane') { payloads.push(laneStrike(ctx, b, d, x)); results.push({ pat: x.pat, ok: true }); continue; }
+    if (x.kind === 'summon' && p.scene) { payloads.push(...sceneSpawns(ctx, b, e, d, x)); results.push({ pat: x.pat, ok: true }); continue; }
     if (x.kind === 'summon') {
       // A summon line leaves `gaps` distinct empty slots per row, drawn from the ai stream at resolution.
       const line = p.line, count = p.count ?? 1, skip = line ? Array.from({ length: line.rows ?? 1 }, () => {
@@ -431,7 +469,9 @@ export function resolvePatterns(ctx) {
         return out.sort((a, c) => a - c);
       }) : null;
       payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz - d.depth - 1, foe: p.foe, count, spread: p.spread ?? 1,
+        ...(p.size ? { body: { hp: sized(ctx, b, e.maxHp, p.size) / (ctx.encounterHpScale ?? 1), attack: ctx.def(p.foe).attack * b.duel.k } } : {}),
         ...(line ? { rows: line.rows ?? 1, dz: line.dz ?? 1, skip } : {}), role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
+      if (b.duel && p.rest) b.duel.wave = { pat: x.pat, at: ctx.st.clock.t };
       results.push({ pat: x.pat, ok: true });
       continue;
     }
@@ -440,8 +480,9 @@ export function resolvePatterns(ctx) {
     if (x.kind === 'charge' && r.ok) {
       const len = ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
       const z = x.oz + x.dz * len;
-      ctx.l2.move(b.l2, clampX(x.ox + x.dx * len), d.move?.approach ? Math.max(bossReach(ctx, d, b), z) : z);
+      ctx.l2.move(b.l2, clampX(x.ox + x.dx * len), d.move?.approach ? Math.max(bossReach(ctx, d, b) + (b.duel ? BRAWL_GAP : 0), z) : z);
     }
+    if (b.duel && (x.kind === 'charge' || x.kind === 'pounce')) { b.duel.combo = null; b.duel.hop = null; openRest(ctx, b, p.rest, 'miss'); }
   }
   return { results, payloads };
 }

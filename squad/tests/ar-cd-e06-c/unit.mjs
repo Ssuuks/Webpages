@@ -60,8 +60,8 @@ test('C inventory: 47 bound rows, wind is StageSpec-only, 15 added IDs including
   for(const ids of Object.values(bindings)) for(const id of ids) {
     const ns=id.split(':')[0]; assert.ok((ns.startsWith('l2')?C.l2:C.battle).get(ns,id),id);
   }
-  assert.equal(C.battle.list('bboss').length,19);
-  assert.equal(C.battle.list('bfoe').length,19);
+  assert.equal(C.battle.list('bboss').length,20); // + bboss:grand (endless great king)
+  assert.equal(C.battle.list('bfoe').length,24); // + sentry, decoy, wall, wall-weak, hot-drum (boss duels)
   const affinity=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
   assert.equal(affinity.length,5);
   for(const row of affinity) for(const type of ['human','shield','large','building']) assert.ok(Number.isFinite(row[type]));
@@ -241,9 +241,9 @@ test('C production boss stagger is contact-only and pushes away before reapproac
   const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
 });
 
-test('TARGET01 all 38 production enemy types classified, hittable props and enemy scores unique',()=>{
+test('TARGET01 all 44 production enemy types classified, hittable props and enemy scores unique',()=>{
   const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')];
-  assert.equal(ds.length,38);
+  assert.equal(ds.length,44);
   for(const {data:d} of ds){
     assert.ok(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=5);
     assert.ok(Number.isInteger(d.targetPriority)&&d.targetPriority>=0&&d.targetPriority<=100);
@@ -252,7 +252,7 @@ test('TARGET01 all 38 production enemy types classified, hittable props and enem
   const props=C.battle.list('bprop').filter(x=>x.data.hittable!==false);
   assert.equal(props.length,11);
   const scores=[...ds,...props].map(x=>x.data.targetPriority);
-  assert.equal(new Set(scores).size,49);
+  assert.equal(new Set(scores).size,55);
   assert.ok(C.battle.require('bfoe','bfoe:officer').data.targetPriority>C.battle.require('bboss','bboss:lava').data.targetPriority);
 });
 test('TARGET02 catalog rejects invalid tier, fractional priority, unknown/duplicate tag and partial metadata',()=>{
@@ -402,9 +402,9 @@ test('B1 actual production healer excludes rolling drum and boss summon retains 
   const drum=l2.spawn(unitSpec({label:drumLabel,x:1,z:1,hp:10,defense:'building'}));
   const act=l2.activate(src,'l2ability:c-heal');assert.ok(act.ok,JSON.stringify(act));
   assert.ok(l2.entity(t).hp>10);assert.equal(l2.entity(drum).hp,10);
-  const bt=make({});assert.ok(bt.command({kind:'enterArena',boss:'bboss:city',x:0,dz:35}).ok);
-  for(let i=0;i<1200&&!rec(bt,'bfoe:rolling-drum').length&&!bt.result();i++)run(bt,1,{dir:0});
-  const body=rec(bt,'bfoe:rolling-drum')[0];assert.ok(body,'city summon must spawn a rolling drum');
+  const bt=make({});assert.ok(bt.command({kind:'enterArena',boss:'bboss:lava',x:0,dz:35}).ok);
+  for(let i=0;i<1200&&!rec(bt,'bfoe:hot-drum').length&&!bt.result();i++)run(bt,1,{dir:0});
+  const body=rec(bt,'bfoe:hot-drum')[0];assert.ok(body,'lava throw must spawn a burning drum');
   const before=ent(bt,body);assert.equal(before.label,'prop');assert.equal(bt.state().registry[body.l2].kind,'foe');
   const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
   assert.deepEqual(run(copy,12),run(bt,12));assert.equal(copy.digest(),bt.digest());
@@ -438,11 +438,13 @@ test('B4 pad entry and exit preserve fixed lateral speed, including restore',()=
   run(b,5,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX)<1e-8);
 });
 
-test('C1 final forms have independent IDs and preserve the initial named combat kit',()=>{
+test('C1 final forms have independent IDs: the named kit plus one combo, hitting harder',()=>{
   for(const k of ['desert','snow','city','forest','lava','park']){
     const normal=C.battle.require('bboss','bboss:'+k), king=C.battle.require('bboss','bboss:'+k+'-king');
     assert.notEqual(normal.id,king.id);
-    const {targetPriority:n,...a}=normal.data,{targetPriority:f,...b}=king.data;
-    assert.deepEqual(a,b,k);assert.ok(f>n,k);
+    const n=normal.data,f=king.data,roles=d=>d.patterns.map(p=>p.role);
+    assert.deepEqual(roles(f).slice(0,-1),roles(n),k);assert.equal(f.patterns.at(-1).kind,'combo',k);
+    for(const key of ['hp','halfX','depth','defense','style','stagger','gap'])assert.deepEqual(f[key],n[key],k+' '+key);
+    assert.ok(f.targetPriority>n.targetPriority&&f.attack>n.attack,k);
   }
 });

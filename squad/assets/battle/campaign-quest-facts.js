@@ -5,7 +5,9 @@ const numeric=n=>Number.isFinite(n)&&n>=0;
 const map=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const sum=(o,match)=>Object.entries(o).reduce((n,[id,v])=>n+(match(id)?v:0),0);
 const boss=id=>id.startsWith('bboss:');
-const foe=id=>id.startsWith('bfoe:')&&id!=='bfoe:rolling-drum';
+// Obstacles a boss brings (walls, burning drums) and its decoys are not zombies.
+const DRUMS=new Set(['bfoe:rolling-drum','bfoe:hot-drum']),SCENERY=new Set([...DRUMS,'bfoe:wall','bfoe:wall-weak','bfoe:decoy']);
+const foe=id=>id.startsWith('bfoe:')&&!SCENERY.has(id);
 const special=role=>role.startsWith('special:');
 const companion=role=>role.startsWith('hero:')||role.startsWith('support:');
 function rolesTotal(roles,roleMatch,targetMatch){
@@ -46,8 +48,8 @@ export function questFactsFromBattle(result,rewardInfo,{heroUses}={}){
     ...(count(a?.spUp)?{specialUp:a.spUp}:{}),
     ...(count(t?.healed)?{healed:t.healed}:{}),
     ...(count(loss?.gate?.gained)?{gateGain:loss.gate.gained}:map(loss)&&!Object.hasOwn(loss,'gate')?{gateGain:0}:{}),
-    ...(validTargets?{drums:sum(byDef,id=>['bprop:drum','bprop:roll','bfoe:rolling-drum'].includes(id)),
-      walls:sum(byDef,id=>['bprop:wall','bprop:door','bprop:shutter'].includes(id))}:{}),
+    ...(validTargets?{drums:sum(byDef,id=>['bprop:drum','bprop:roll'].includes(id)||DRUMS.has(id)),
+      walls:sum(byDef,id=>['bprop:wall','bprop:door','bprop:shutter','bfoe:wall','bfoe:wall-weak'].includes(id))}:{}),
     ...(count(specialKills)?{specialKills}:{}),
     ...(numeric(specialBossDamage)?{specialBossDamage}:{}),
     ...(numeric(companionBossDamage)?{companionBossDamage}:{}),
