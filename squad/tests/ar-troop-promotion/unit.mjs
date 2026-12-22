@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {crowdArrange,bg3LooseArrange} from '../../assets/render.js';
+import {crowdArrange,bg3LooseArrange,formGeom} from '../../assets/render.js';
 import {DT} from '../../assets/kernel/contracts.js';
 import {createBattle, restoreBattle} from '../../assets/battle/runtime.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
@@ -97,7 +97,8 @@ test('two different gates on one tick report only the highest milestone',()=>{
 });
 
 test('same threshold controls actual sprite tier, with stable visual counts and legacy recipes unchanged',()=>{
-  const g={R:1.2,spaceF:12,spaceB:12}, old=[12,0,0,0];
+  // 실제 렌즈(390px 보스전): 차량 줄은 화면에 투영된 폭으로 짠다
+  const g=formGeom(1.4,15.74,8.29,8.63,16.06), old=[12,0,0,0];
   for(const [n,rank] of [[99,0],[100,1],[499,1],[500,2],[999,2],[1000,3]]){
     for(const art of [1,1.5]){
       for(const [arr,expectedCount] of [
@@ -106,7 +107,8 @@ test('same threshold controls actual sprite tier, with stable visual counts and 
       ]){
         assert.equal(Math.max(...arr.rows.flat()),rank,`${n} at ${art}`);
         // 2026-12-22 사용자 지시: 트랙터·전차가 서는 병력(500+)은 차량이 겹치지 않게 폭으로 줄을 짜고 사이를 병사로 메운다.
-        if(arr.packed)assert.ok(rank>=2&&arr.count<=22);
+        // APPROVED-DIFF ALLY-FORM: 줄마다 실제 투영 폭을 채우므로 넓은 화면은 한 줄에 한 명씩 더 선다(그림 수만, 병력 불변).
+        if(arr.packed)assert.ok(rank>=2&&arr.count<=26);
         else assert.equal(arr.count,expectedCount);
       }
     }
