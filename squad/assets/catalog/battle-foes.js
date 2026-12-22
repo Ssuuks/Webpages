@@ -111,11 +111,11 @@ const ACT = {
   charge: { ...pattern.charge, every: 11, first: 9, rest: EXPOSED(1.6, 1.6) },
   rollcall: { role: 'rollcall', every: 3, first: 1, warn: 0.9, kind: 'summon', foe: F('sentry'), count: 7, spread: 3.9, line: { gaps: 0, rows: 3, dz: 1.5 }, size: { secs: 0.18, share: 0.009 }, rest: EXPOSED(3.4, 1.8) },
   split: { role: 'split', every: 3.5, first: 1.2, warn: 0.9, kind: 'summon', scene: 'split', foe: F('decoy'), size: { secs: 0.9, share: 0.036 }, life: 8, find: { secs: 2.2, share: 0.09 }, rest: EXPOSED(3, 1.8) },
-  wall: { role: 'wall', every: 2.5, first: 1, warn: 0.9, kind: 'summon', scene: 'wall', mix: false, foe: F('wall'), size: { secs: 14, share: 0.6 }, weak: { foe: F('wall-weak'), secs: 1.6, share: 0.075 }, rest: EXPOSED(2.8, 1.6) },
-  throw: { role: 'throw', every: 1.6, first: 1, warn: 0.6, kind: 'summon', scene: 'throw', foe: F('hot-drum'), size: { secs: 0.64, share: 0.0225 }, recoil: { ability: A('recoil'), share: 0.08, within: 9 } },
+  wall: { role: 'wall', every: 2.5, first: 1, warn: 0.9, kind: 'summon', scene: 'wall', mix: false, foe: F('wall'), size: { secs: 14, share: 1 }, weak: { foe: F('wall-weak'), secs: 1.6, share: 0.075 }, rest: EXPOSED(2.8, 1.6) },
+  throw: { role: 'throw', every: 1.6, first: 1, warn: 0.6, kind: 'summon', scene: 'throw', foe: F('hot-drum'), size: { secs: 0.64, share: 0.0225 }, recoil: { ability: A('recoil'), share: 0.08, within: 12 } },
   hug: { role: 'hug', every: 6.5, first: 4.5, warn: 1.6, kind: 'pounce', rest: EXPOSED(2.2, 1.8) },
   // Shipped basics
-  slam: basic('slam', 5.5, 5), double: basic('double', 7, 5), volley: basic('volley', 7.5, 4.5), wide: basic('wide', 8, 5),
+  slam: basic('slam', 5.5, 5, { aimed: true }), double: basic('double', 7, 3.2, { aimed: true }), volley: basic('volley', 7.5, 4.5, { aimed: true }), wide: basic('wide', 8, 5),
   line: basic('line', 9, 7, { mix: false, size: { secs: 0.2, share: 0.01 } }),
   // King combos
   corner: combo('corner', [1, 0, 2].map(i => [{ t: 0, lanes: safe(i), warn: 1.5 }, { t: 1.55, charge: true, warn: 1.7 }]), EXPOSED(1.8, 1.6), { first: 5 }),
@@ -130,7 +130,7 @@ const slotsOf = roles => [...roles.map(role => ({ role, ability: A(role), auto: 
 const duel = (key, classification, label, hp, attack, acts, extra = {}) => {
   const phase = (act, below, rate) => ({ below, slots: slotsOf(act.roles), defense: 'large', depth: 0.8, rate, style: STYLE[act.style] });
   return d('bboss', key, { ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
-    stagger: { damage: 90, time: 1.2, push: 9, contactOnly: true, brawl: { secs: 1.5, share: 0.062 } }, style: STYLE[acts[0].style], slots: slotsOf(acts[0].roles),
+    stagger: { damage: 90, time: 1.2, push: 9, contactOnly: true, brawl: { secs: 1.5, share: 0.062 } }, style: STYLE[acts[0].style], stand: STAND, slots: slotsOf(acts[0].roles),
     phases: acts.length > 1 ? acts.slice(1).map((act, i) => phase(act, 1 - (i + 1) / acts.length, 1)) : [phase(acts[0], 0.5, 1.25)],
     patterns: [...new Set(acts.flatMap(act => act.roles))].map(role => ACT[role]), ...extra });
 };
@@ -139,9 +139,11 @@ const DUELS = [
   ['snow', '빙수', 950, 5.2, 'far', ['rollcall', 'double', 'slam'], 'patrol', ['tank', 'melee', 'summon'], 86, 94],
   ['city', '와장창', 1100, 7, 'far', ['wall', 'slam', 'wide'], 'rewind', ['tank', 'melee', 'area', 'summon'], 87, 96],
   ['forest', '뽀글이', 1000, 6, 'near', ['split', 'volley', 'line'], 'forget', ['tank', 'ranged', 'summon'], 88, 97],
-  ['lava', '화르륵', 1200, 6.5, 'far', ['throw', 'slam', 'wide'], 'overwork', ['tank', 'area', 'ranged'], 91, 99],
+  ['lava', '화르륵', 1200, 5.8, 'far', ['throw', 'slam', 'wide'], 'overwork', ['tank', 'area', 'ranged'], 91, 99],
   ['park', '곰곰이', 1150, 7, 'hop', ['hug', 'slam', 'double'], 'spotlight', ['tank', 'melee', 'summon'], 90, 98],
 ];
+/** Same for every duel boss: 1.6 m is half a lane. */
+const STAND = { radius: 1.6, after: 2.5, grow: 3, max: 27 };
 const NAMED_ATTACK = 1.6, KING_ATTACK = 1.9;
 const policy = (key, lossUnit, threat, cause) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause });
 // CD-BAL AI P0/P1 (CD-BAL-DESIGN §3.2): one shared pursuit table per behaviour class. Lateral caps stay well under the

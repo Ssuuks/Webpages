@@ -7,7 +7,7 @@ const normal = new Set(['grunt','runner','brute','spit']);
 const DUEL_WALLS = new Set(['wall','wall-weak']), DUEL_LOOK = {sentry:{look:'sentry'},'hot-drum':{elite:'rolling-drum'}};
 const DECOY = 'decoy';
 /** Presentation facts of a styled boss (projection `boss.duel`); a boss without a duel keeps its shipped shape. */
-const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
+const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,stand:b.duel.stand,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
 
 export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.mapId}={}){
   const out={

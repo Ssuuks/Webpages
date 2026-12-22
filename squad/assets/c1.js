@@ -61,7 +61,7 @@ export function c1BossDef(L, cycle=1) {
 }
 // Named and final encounters: boss HP multiplier, so an average formation sees the boss's own fight at least once
 // (about 14-20 s, finals 25-35 s). Fitted by bots on the real stages; others keep their generated HP.
-const C1_BOSS_HP = Object.freeze({ 5: 1.8, 10: 6, 15: 6, 20: 1.6, 25: 1.25, 30: 3.2, 40: 0.5, 65: 1.2, 71: 1.3, 75: 2, 80: 2.2, 95: 1.6, 115: 1.3 });
+const C1_BOSS_HP = Object.freeze({ 5: 1.8, 10: 6, 15: 7.5, 20: 1.6, 25: 1.4, 30: 3.2, 40: 0.5, 45: 1.5, 50: 1.2, 65: 1.2, 71: 1.3, 75: 2, 80: 2.5, 91: 1.2, 95: 1.6, 115: 1.3 });
 export const c1BossHpMul = (L, cycle = 1) => (cycle === 1 ? C1_BOSS_HP[L] ?? 1 : 1);
 export const isKingBossDef = def => typeof def === 'string' && C1_BOSS_ROWS.some(([named])=>def==='bboss:'+named+'-king');
 export const isMidBossDef = def => typeof def === 'string' && def.startsWith('bboss:mid-');

@@ -64,7 +64,7 @@ test('product BR: ordinary early loadouts can break each P01 charge, without a s
     bt.command({kind:'enterArena',boss,dz:28,hp:6000});
     let progress=false, blocked=false;
     for(let i=0;i<2400&&!bt.result()&&!blocked;i++){
-      bt.step({tx:0});
+      bt.step({tx:Math.floor(i/80)%2?2:-2}); // side-stepping: standing still loses to a duel boss
       const window=bt.view().boss?.chargeInterrupt;
       if(window){
         assert.equal(window.need,need);

@@ -119,6 +119,8 @@ export function bossHudModel(s){
   const roles=b.patternRoles??[],states=bossPatternStates(s,roles.length),out=[];
   // Read the authoritative telegraph progress; HP outside its window is irrelevant.
   // A duel boss names what to do now: the exposed window, the push-back, or the running act.
+  // Hit on this spot already: the next hit here is multiplied, so moving comes before everything else.
+  if(b.stand>1)return [{key:'move',label:'자리를 옮겨라! 피해 ×'+b.stand,icon:'pat_slam',state:'warn'}];
   if(b.rest>0)return [{key:'rest',label:'빈틈! '+b.rest.toFixed(1)+'초',icon:'star',state:'stun'}];
   if(b.stun>0)return [{key:'stun',label:s.bossChargeBlockedUntil>s.t?'돌진 저지!':'경직',icon:'star',state:'stun'}];
   if(b.push)return [{key:'push',label:'밀어내라! '+Math.min(99,Math.floor(100*b.push.damage/Math.max(1e-9,b.push.need)))+'%',icon:'gun',state:'warn'}];

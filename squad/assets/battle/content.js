@@ -118,6 +118,7 @@ const bool = { type: 'boolean' };
 const sizeRule = obj({ secs: pos(60), share: num({ min: 0.0001, max: 1 }) });
 const restRule = obj({ time: num({ min: 0.1, max: 10 }), exposed: num({ min: 1, max: 4 }) });
 const styleRule = obj({ kind: enm(['brawl', 'hold', 'hop']), speed: pos(30), side: opt(pos(30)), reach: opt(pos(8)), keep: opt(pos(40)), every: opt(pos(30)), air: opt(pos(5)) });
+const standRule = obj({ radius: num({ min: 0.5, max: 4 }), after: num({ min: 0.5, max: 20 }), grow: num({ min: 1, max: 6 }), max: num({ min: 1, max: 50 }) });
 const comboStep = obj({ t: num({ min: 0, max: 20 }), warn: num({ min: 0.5, max: 5 }), lanes: opt(arr(num({ count: true, min: 0, max: 2 }), 1, 2)), aim: opt(bool), charge: opt(bool),
   light: opt(num({ count: true, min: 0, max: 2 })), show: opt(num({ min: 0.1, max: 5 })), feint: opt(num({ min: 0.1, max: 5 })) });
 const perLevel = arr(num({ min: 0, max: 1e6 }), 1, 10);
@@ -251,6 +252,7 @@ function semanticBoss(b, ctx) {
     if (!b.style) fail(at, 'REQUIRED', 'a phase style needs a boss style');
     if (s.kind === 'brawl' ? !(s.side && s.reach && b.clash && b.stagger?.brawl) : s.kind === 'hold' ? !(s.side && s.keep) : !(s.keep && s.every && s.air)) fail(at, 'REQUIRED', 'missing numbers for ' + s.kind);
   }
+  if (!!b.style !== !!b.stand) fail('stand', 'REQUIRED', 'a duel boss (only) names its standing rule');
   for (let i = 1; i < b.phases.length; i++) if (!(b.phases[i].below < b.phases[i - 1].below)) fail('phases.' + i + '.below', 'RANGE', 'phase thresholds strictly decrease');
   b.patterns.forEach((p, i) => {
     if ((p.kind === 'summon') !== (p.foe !== undefined)) fail('patterns.' + i + '.foe', 'REQUIRED', 'summon patterns (only) name a foe');
@@ -314,12 +316,12 @@ export const battleContracts = Object.freeze({
     // activates its target ability on the squad body every `every` s (L2 owns damage/status).
     bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
     bboss: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
-      slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100), approach: opt(pos(100)), sweep: opt(obj({ edge: pos(4.4), halfX: pos(0.6), halfZ: pos(0.9), life: num({min:0.25,max:1.5}), slow: num({min:0.5,max:0.95}) })) })), clash: opt(str), gap: opt(num({ min: 0, max: 60 })), style: opt(styleRule), look: opt(str),
+      slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100), approach: opt(pos(100)), sweep: opt(obj({ edge: pos(4.4), halfX: pos(0.6), halfZ: pos(0.9), life: num({min:0.25,max:1.5}), slow: num({min:0.5,max:0.95}) })) })), clash: opt(str), gap: opt(num({ min: 0, max: 60 })), style: opt(styleRule), stand: opt(standRule), look: opt(str),
       phases: arr(obj({ style: opt(styleRule), below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })), moveRate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
       patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }), kind: opt(enm(PATTERN_KINDS)),
         repeat: opt(obj({ count: num({ count: true, min: 2, max: 8 }), gap: num({ min: 0.05, max: 10 }) })), weight: opt(num({ min: 0.01, max: 100 })),
         // first: delay of the first start; mix: may join a running act; rest: exposed window after the act (combo, pounce, charge, wave).
-        first: opt(num({ min: 0, max: 60 })), mix: opt(bool), rest: opt(restRule), combo: opt(arr(arr(comboStep, 1, 12), 1, 8)), tempo: opt(num({ min: 0.5, max: 1 })),
+        first: opt(num({ min: 0, max: 60 })), mix: opt(bool), aimed: opt(bool), rest: opt(restRule), combo: opt(arr(arr(comboStep, 1, 12), 1, 8)), tempo: opt(num({ min: 0.5, max: 1 })),
         scene: opt(enm(SUMMON_SCENES)), size: opt(sizeRule), weak: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: num({ min: 0.0001, max: 1 }) })), life: opt(num({ min: 1, max: 30 })), find: opt(sizeRule),
         recoil: opt(obj({ ability: str, share: num({ min: 0.0001, max: 1 }), within: pos(40) })),
         foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)),

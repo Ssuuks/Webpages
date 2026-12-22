@@ -126,6 +126,31 @@ test('burning drums count for drum quests, boss walls for wall quests, decoys fo
   assert.equal(f.drums,2);assert.equal(f.walls,1);assert.equal(f.specialKills,2);
 });
 
+test('standing still: the same spot hurts more each time, one step away clears it, scenes open on another lane',()=>{
+  const at=s=>s.checkpoint().battle.foes.boss?.duel.stand;
+  let {s}=arena('snow',{troops:3000,hp:900000});const muls=[];
+  for(let i=0;i<60*30&&!s.result()&&(at(s)?.hits??0)<2;i++){s.step({tx:0});const m=s.view().boss?.duel.stand;if(m&&m!==muls.at(-1))muls.push(m);}
+  assert.deepEqual(muls,[1,3,9]);
+  for(let i=0;i<40&&at(s).hits;i++)s.step({tx:4});
+  assert.equal(at(s).hits,0);assert.equal(s.view().boss.duel.stand,1);
+  const bad=clone(s.checkpoint());bad.battle.foes.boss.duel.stand.hits=-1;assert.throws(()=>restoreCampaignSession({content,checkpoint:bad}));
+  for(const [id,foe] of [['city','wall-weak'],['lava','hot-drum']])for(const spot of [-3.3,0,3.3]){
+    const run=arena(id,{runId:'lane:'+spot}).s;let f;
+    for(let i=0;i<600&&!f;i++){run.step({tx:spot});f=run.view().foes.find(x=>x.def==='bfoe:'+foe);}
+    assert.ok(Math.abs(f.x-run.view().squad.x)>1.6,id+' '+spot);
+  }
+});
+
+test('real stages: a squad that never moves loses to every named boss and final it reaches, wherever it stands',()=>{
+  const wins=[];
+  for(const L of [5,10,15,20,25,30,35,40,45,50,55,60,65,71,75,80,85,91,95,100,106,115])for(const bot of ['still','still-4','still4']){
+    const r=runBossStage(content,L,{bot});assert.ok(r.seconds>0,'L'+L+' reached');if(r.outcome==='won')wins.push(L+':'+bot);
+  }
+  for(const L of [15,25,40,55,70])for(const bot of ['still','still-4','still4']){const r=runBossStage(content,L,{bot,chapter:2});assert.ok(r.seconds>0);if(r.outcome==='won')wins.push('2:'+L+':'+bot);}
+  assert.deepEqual(wins,[]);
+  for(const L of [15,25,40,55,70])assert.equal(runBossStage(content,L,{bot:'person1',chapter:2}).outcome,'won','2:'+L);
+});
+
 test('real stages: an average formation sees the fight and wins it; finals show their combo',()=>{
   for(const L of [5,10,15,40,75,95]){
     const r=runBossStage(content,L);assert.equal(r.outcome,'won','L'+L);assert.ok(r.acts>=2&&r.seconds>=10&&r.seconds<=60,JSON.stringify(r));

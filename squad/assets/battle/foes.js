@@ -8,7 +8,7 @@ import { rand } from '../kernel/rng.js';
 import { hitHalf, SQUAD_DEPTH, touches, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { actUpdate, bossStyle, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { actUpdate, bossStyle, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, standHit, standing, standUpdate, styleMove, troopScale } from './boss-duel.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
 const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
@@ -276,6 +276,7 @@ export const chargeInterruptNeed = (d,star3Troops,hpScale=1) => d.stagger?.conta
   ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) * hpScale : null;
 export const bossStaggerNeed = (d,star3Troops,hpScale,charge) =>
   (charge && chargeInterruptNeed(d,star3Troops,hpScale)) || d.stagger.damage * hpScale;
+export { standHit };
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -368,6 +369,7 @@ export function bossUpdate(ctx) {
     if (b.duel) d.patterns.forEach((p, i) => { if (b.slots[p.role] !== undefined && !current.includes(b.slots[p.role])) b.pats[i] = t + (p.first ?? p.every); });
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
+  if (b.duel) standUpdate(ctx, b);
   if (t + 1e-9 < b.stun) return; // staggered: no movement, no pattern start (due patterns start when it ends)
   let act = null;
   if (b.duel) {
@@ -421,7 +423,9 @@ export function bossUpdate(ctx) {
   }
   const join = b.duel ? mixOnly(ctx, b, d) : null; // while an act runs: only basics that may join it
   if (join === 'none') return;
-  const due = d.patterns.map((p, i) => i).filter(i => (!join || d.patterns[i].mix) && b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
+  const free = d.patterns.map((p, i) => i).filter(i => (!join || d.patterns[i].mix) && b.slots[d.patterns[i].role] !== undefined);
+  let due = free.filter(i => t + 1e-9 >= b.pats[i]);
+  if (!due.length && standing(ctx, b, d)) due = free.filter(i => d.patterns[i].aimed); // a standing squad fills every idle moment
   if (!due.length || charging() || b.rep) return;
   const rate = bossRate(ctx, b);
   const start = i => {

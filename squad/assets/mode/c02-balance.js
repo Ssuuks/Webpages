@@ -1,6 +1,10 @@
 // CD-BAL: targeted corrections for C02's imported routes; keys are stable C02
 // stage IDs. C01 generator/roads and Endless do not read this data.
 const TUNING=Object.freeze({
+  // Boss duels: long enough for the boss's own fight to show, short enough for the wall fight (standing still must lose).
+  'C02-P01:15':{sourceLevel:5,bossHpMul:2.2}, // L15
+  'C02-P04:15':{sourceLevel:80,bossHpMul:2.4}, // L55
+  'C02-P05:15':{sourceLevel:40,bossHpMul:.6}, // L70
   'C02-P02:5':{sourceLevel:21,substitute:{id:4,from:'toxic',to:'ice'}}, // One visible source for Woomteum's frost study; no extra foe.
   'C02-P03:15':{sourceLevel:60,bossHpMul:.68}, // L40: boss failure in both imperfect policies
   'C02-P04:1':{sourceLevel:76,bossHpMul:.73,par:440,gates:[{z:556,from:-190,to:85}]}, // L41: allow recovery after the forest boss
