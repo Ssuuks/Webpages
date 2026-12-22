@@ -38,20 +38,21 @@ function leavable(x, strikes, own) {
       : (x < s.span[0]) === (q < s.span[0]) || need <= s.left + 1e-9 || (!s.stays && need <= (own?.left ?? 0) - s.left + 1e-9)));
   });
 }
-/** Aim point nearest to the squad whose strike it can still leave, together with the warnings already on the road, or
- *  null: the boss waits. The strike always covers the squad's own spot. `pending`: {shape, t, left, stays}; a warning the squad
- *  can no longer leave by itself is its own mistake and does not hold the boss back. */
+/** Aim point nearest to the squad whose strike it can still leave, or null: the boss waits. The strike always covers the
+ *  squad's own spot. The aim moves aside only for the shape itself; when the warnings already on the road close the last
+ *  way out, the boss holds its strike instead. `pending`: {shape, t, left, stays}; a warning the squad can no longer
+ *  leave by itself is its own mistake and does not hold the boss back. */
 export function aimStrike({shape, from, squad, left, pending = []}) {
   if (shape.kind !== 'line' && shape.kind !== 'circle') return {x: squad.x, z: squad.z};
-  const old = pending.map(p => ({span: strikeSpan(p.shape, p.t, squad.z), left: p.left, stays: !!p.stays})).filter(p => p.span && leavable(squad.x, [p]));
-  const held = leavable(squad.x, old) ? old : [];
   for (let i = 0; i <= 2 * Math.ceil(2 * EDGE / STEP); i++) {
     const x = squad.x + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * STEP, dx = x - from.x, dz = squad.z - from.z, l = Math.hypot(dx, dz) || 1;
     if (Math.abs(x) > EDGE + 1e-9) continue;
     const span = strikeSpan(shape, {x, z: squad.z, ox: from.x, oz: from.z, dx: dx / l, dz: dz / l}, squad.z);
     if (!span || squad.x < span[0] || squad.x > span[1]) continue;
     const own = {span, left};
-    if (leavable(squad.x, [...held, own], own)) return {x, z: squad.z};
+    if (!leavable(squad.x, [own], own)) continue;
+    const old = pending.map(p => ({span: strikeSpan(p.shape, p.t, squad.z), left: p.left, stays: !!p.stays})).filter(p => p.span && leavable(squad.x, [p]));
+    return old.length && leavable(squad.x, old) && !leavable(squad.x, [...old, own], own) ? null : {x, z: squad.z};
   }
   return null;
 }
