@@ -569,6 +569,7 @@ function runtime(catalog, plans, state) {
     // Continuous forward projectiles do not depend on an eligible target; collision still resolves normally.
     if (p.autoTrigger === 'continuous') return {};
     const R = p.range, fz = facing(src);
+    const frontOnly = lead?.frontOnly === true && p.mode === 'point' && p.id === lead.ability;
     // Aiming only reads candidates; no nested grid query before iteration ends.
     ensureGrid();
     const ids = grid.query(src.x - R, src.z - R, src.x + R, src.z + R);
@@ -576,7 +577,8 @@ function runtime(catalog, plans, state) {
     for (const ix of ids) {
       const e=gridList[ix];
       if (!eligible(src.team, src.id, p, e) || !inRange(src, p, e)) continue;
-      if (p.mode === 'forward' && (e.z - src.z) * fz < 0) continue;
+      const forward = (e.z - src.z) * fz;
+      if ((p.mode === 'forward' && forward < 0) || (frontOnly && forward <= 0)) continue;
       if (p.select === 'mostInjured' && (e.vitals !== 'hp' || e.hp >= e.maxHp)) continue;
       // Untargeted slots need only proof that an eligible body is present;
       // the selected id/position never becomes part of this activation.
@@ -593,7 +595,12 @@ function runtime(catalog, plans, state) {
       // Optional per-run lead uses the full warning time and is committed once.
       const predicts = best.id === lead?.id && p.id === lead.ability &&
         p.delivery.kind === 'area' && p.delivery.anchor === 'fixed' && lead.vz > 0;
-      return predicts ? {x:best.x,z:best.z+lead.vz*p.delivery.delay,scale:lead.scale} : {x:best.x,z:best.z};
+      if (predicts) {
+        let z = best.z + lead.vz * p.delivery.delay;
+        if (frontOnly && (z - src.z) * fz < 0) z = src.z;
+        return {x:best.x,z,scale:lead.scale};
+      }
+      return {x:best.x,z:best.z};
     }
     return {};
   }

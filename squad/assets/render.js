@@ -3626,8 +3626,9 @@ export function createRenderer(cvs, opt = {}) {
     if (project(view, w.xa - 0.5, 0.02, w.z)) {
       const ax = P.x, ay = P.y;
       project(view, w.xb + 0.5, 0.02, w.z);
-      ctx.fillStyle = 'rgba(43,29,46,.65)';
-      ctx.fillRect(Math.round(ax), Math.round(ay) - 1, Math.max(1, Math.round(P.x - ax)), Math.max(1, Math.round(P.s * 0.12)));
+      const railX=Math.round(ax),railY=Math.round(ay),railW=Math.max(1,Math.round(P.x-ax)),railH=Math.max(2,Math.round(P.s*.14));
+      ctx.fillStyle='#302C38';ctx.fillRect(railX,railY-1,railW,railH);
+      ctx.fillStyle='#827C85';ctx.fillRect(railX,railY-1,railW,1);
     }
     if (!project(view, x, 0, w.z)) return;
     const a = fadeIn(P.d);

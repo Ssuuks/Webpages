@@ -159,6 +159,9 @@ function getModeledSaw() {
       const x=c*(i+.5),y=c/2;
       ctx.save();ctx.translate(x,y);ctx.rotate(i*SAW_TURN/SAW_POSES);
       ctx.drawImage(img,-cx,-cy,src,src);
+      // A small off-centre wear mark makes the beveled blade rotation readable.
+      ctx.fillStyle='#3A3540';ctx.fillRect(c*.23,-c*.045,c*.12,c*.085);
+      ctx.fillStyle='#E8C37F';ctx.fillRect(c*.28,-c*.035,c*.065,c*.055);
       ctx.restore();
       // Fixed hub maintains direction of its bevel lighting throughout a spin.
       ctx.save();ctx.beginPath();ctx.arc(x,y,c*.17,0,SAW_TURN);ctx.clip();

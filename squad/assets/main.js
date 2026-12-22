@@ -56,7 +56,26 @@ const SKILL_FACE_SOURCE = Object.freeze({
   "cat": productImage('product.art-concepts.br-character.cat.cat-vn-serious-v01'),
   "sprite": productImage('product.art-concepts.br-character.sprite.sprite-vn-serious-v01'),
   "newt": productImage('product.art-concepts.br-character.newt.newt-vn-serious-v01'),
-  "puppy": productImage('product.art-concepts.br-character.puppy.puppy-vn-serious-v01')
+  "puppy": productImage('product.art-concepts.br-character.puppy.puppy-vn-serious-v01'),
+  "eutteum": productImage('product.art-concepts.br-character.eutteum.eutteum-vn-pose-serious-v01'),
+  "click": productImage('product.art-concepts.br-character.click.click-vn-pose-serious-v01')
+});
+// Authored HUD face framing: [head center x, crop top y, square side], all normalized to source width.
+// The upper silhouette includes hats, ponytails, raised hands and tools, so its width is
+// not a reliable head measure. Keep the source art and 128px canvas; only framing differs.
+// Main cranial/head scale is kept comparable while retaining recognizable hair and headwear.
+const SKILL_FACE_CROP = Object.freeze({
+  "mungchi": [0.5, 0.115, 0.305],
+  "fox": [0.51, 0.022, 0.285],
+  "bori": [0.49, 0, 0.29],
+  "penguin": [0.495, 0.007, 0.27],
+  "nabi": [0.49, 0.005, 0.27],
+  "cat": [0.5, 0.02, 0.27],
+  "sprite": [0.53, 0.03, 0.275],
+  "newt": [0.53, 0.063, 0.285],
+  "puppy": [0.5, 0.022, 0.28],
+  "eutteum": [0.47, 0.072, 0.31],
+  "click": [0.5, 0.043, 0.27]
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
 import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle } from './townview.js';
@@ -124,7 +143,7 @@ const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('batt
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'));
-const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'));
+const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'),$('skillMode'));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
 
@@ -362,6 +381,8 @@ window.addEventListener('keydown', (e) => {
   unlock();
   if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
   if (mode === 'pick') { pickKey(e); return; }
+  // Focused mode button keeps its native Space/Enter click, never a manual cast.
+  if (e.target===$('skillMode') && (e.key===' '||e.code==='Space'||e.key==='Enter'))return;
   if (LEFT(e)) { keys.left = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
   else if (RIGHT(e)) { keys.right = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
   else if (SKILL(e) && mode === 'play') { pressSkill(); e.preventDefault(); }
@@ -617,6 +638,8 @@ function show(id) {
   if(mode!=='play')clearStageStartNotice();
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
+  $('skillMode').hidden=$('skillBtn').hidden;
+  syncSkillMode();
   syncSkillAvoidRect();
   syncFormationHudTop();
   if (!touch) $('tip').hidden = true;
@@ -5090,41 +5113,19 @@ function setSkillFace() {
     const fallback = faceEl(s.hero.id, 2);
     face.appendChild(fallback);
     const heroId = s.hero.id;
-    const src = SKILL_FACE_SOURCE[heroId];
-    if (src) {
+    const src = SKILL_FACE_SOURCE[heroId], crop = SKILL_FACE_CROP[heroId];
+    if (src && crop) {
       const image = new Image(); image.decoding = 'async';
       image.onload = () => {
         if (!fallback.isConnected || !image.naturalWidth || !image.naturalHeight) return;
         try {
-          // Mungchi's raised scarf is not part of the face bounds. Explicit crop measured
-          // on #436 serious source (1024×1536), normalized for proportional source sizes.
-          if (heroId === 'mungchi') {
-            const c = document.createElement('canvas'); c.width = c.height = 128;
-            const cg = c.getContext('2d'); cg.imageSmoothingQuality = 'high';
-            const k = image.naturalWidth / 1024;
-            if (Math.abs(image.naturalHeight / image.naturalWidth - 1.5) < 0.001) {
-              cg.drawImage(image, 345*k, 120*k, 320*k, 320*k, 0, 0, 128, 128);
-              fallback.replaceWith(c);
-              return;
-            }
-          }
-          // Crop the upper silhouette from the face-edited #436 full-body source; keep fallback on failure.
-          const sample = document.createElement('canvas'); sample.width = 96; sample.height = Math.round(96 * image.naturalHeight / image.naturalWidth);
-          const g = sample.getContext('2d', {willReadFrequently:true}); g.drawImage(image,0,0,sample.width,sample.height);
-          const {data} = g.getImageData(0,0,sample.width,sample.height);
-          let top=sample.height, bottom=0;
-          for(let y=0;y<sample.height;y++) for(let x=0;x<sample.width;x++) if(data[(y*sample.width+x)*4+3]>200){top=Math.min(top,y);bottom=Math.max(bottom,y);}
-          if(bottom<=top)return;
-          const edge=Math.min(sample.height-1, Math.round(top+(bottom-top)*0.24));
-          let left=sample.width,right=0;
-          for(let y=top;y<=edge;y++)for(let x=0;x<sample.width;x++)if(data[(y*sample.width+x)*4+3]>200){left=Math.min(left,x);right=Math.max(right,x);}
-          if(right<=left)return;
-          const span=Math.min(sample.width,Math.max(edge-top+1,(right-left+1)*0.88));
-          const sx=Math.max(0,Math.min(sample.width-span,(left+right-span)/2));
-          const sy=Math.max(0,Math.min(sample.height-span,top-2));
-          const c=document.createElement('canvas'); c.width=c.height=128;
-          const cg=c.getContext('2d'); cg.imageSmoothingQuality='high'; const k=image.naturalWidth/sample.width;
-          cg.drawImage(image,sx*k,sy*k,span*k,span*k,0,0,128,128);
+          const w = image.naturalWidth, h = image.naturalHeight;
+          const side = Math.min(w,h,w*crop[2]);
+          const sx = Math.max(0,Math.min(w-side,w*crop[0]-side/2));
+          const sy = Math.max(0,Math.min(h-side,w*crop[1]));
+          const c = document.createElement('canvas'); c.width = c.height = 128;
+          const cg = c.getContext('2d'); cg.imageSmoothingQuality = 'high';
+          cg.drawImage(image,sx,sy,side,side,0,0,128,128);
           fallback.replaceWith(c);
         } catch { /* old portrait remains */ }
       };
@@ -5134,7 +5135,25 @@ function setSkillFace() {
   }
 }
 let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillHeroId = '', skillGainShown = 0;
-let spKey = 0;
+let spKey = 0,skillModeBusy=false;
+function syncSkillMode(){
+  const toggle=$('skillMode'),auto=!!data.set.autoSkill;
+  $('skillModeText').textContent=auto?'자동':'수동';
+  toggle.setAttribute('aria-pressed',String(auto));
+  toggle.disabled=skillModeBusy;
+}
+async function toggleSkillMode(){
+  if(skillModeBusy||mode!=='play'||!s?.hero||guideHold||modalOpen())return;
+  skillModeBusy=true;syncSkillMode();
+  let result;
+  try {result=await act({type:'app.settings',key:'autoSkill',value:!data.set.autoSkill});}
+  finally {
+    skillModeBusy=false;syncSkillMode();updateHeroUi();
+    const label=$('pauseSkill')?.querySelector?.('strong');if(label)label.textContent=data.set.autoSkill?'자동':'수동';
+    if(mode==='set')renderSet();
+  }
+  if(result?.ok)sfx.click();else if(!result?.storage){sfx.deny();if(result?.why)toast(result.why);}
+}
 function updateHeroUi() {
   const btn = $('skillBtn');
   const h = s && s.hero;
@@ -5161,9 +5180,11 @@ function updateHeroUi() {
     btn.classList.toggle('ready', st === 'ready' && !auto);
     btn.classList.toggle('active', st === 'active');
     btn.classList.toggle('auto',auto);
-    $('skillMode').textContent=`${auto?'자동':'수동'} · ${label}`;
-    $('skillLbl').textContent=name;
-    btn.title = `${name} · ${label} (자동 발동 설정은 일시정지 메뉴)`;
+    syncSkillMode();
+    const skillLabel=$('skillLbl');
+    skillLabel.textContent=gain>0?name+' · +'+fmtN(gain)+'명':name;
+    skillLabel.classList.toggle('has-gain',gain>0);
+    btn.title = name;
     btn.setAttribute('aria-label',`${name} · ${auto?'자동':'수동'} · ${label}`);
   }
 }
@@ -5425,7 +5446,7 @@ function updateHud() {
   const region=s.raid?'':campaignBiome(s.L,s.endless?1:runCycle).name;
   if($('hudRegion').textContent!==region)$('hudRegion').textContent=region;
   updateLiveStatus(s,renderer.skillIntroActive);
-  const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}`:'';
+  const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}:${$('skillLbl').textContent}`:'';
   if(skillKey!==skillAvoidLevelKey){skillAvoidLevelKey=skillKey;syncSkillAvoidRect();}
   updateNearBoss(s,renderer.bossHudAnchor,intro);
   updateBossPatternUi();
@@ -5479,8 +5500,9 @@ function syncSkillAvoidRect() {
   const button=$('skillBtn');
   if(button.hidden){renderer.setSkillAvoidRect(null);return;}
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
-  const labels=[...button.querySelectorAll('.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')].map(el=>el.getBoundingClientRect());
-  renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:r.top-c.top,
+  const toggle=$('skillMode');
+  const labels=[...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])'),...(!toggle.hidden?[toggle]:[])].map(el=>el.getBoundingClientRect());
+  renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:Math.min(r.top,...labels.map(x=>x.top))-c.top,
     right:Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom:Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top});
 }
 function syncFormationHudTop() {
@@ -5596,6 +5618,7 @@ for (const b of document.querySelectorAll('[data-back]')) {
   });
 }
 on('btnPause', () => { sfx.click(); pause(); });   // 3택 1 중에도 눌린다(카드 화면은 카드 밖을 눌러도 가로막지 않는다)
+on('skillMode', e => {e.stopPropagation();toggleSkillMode();});
 on('skillBtn', () => pressSkill());
 function pressSkill() {
   if (mode !== 'play') return;

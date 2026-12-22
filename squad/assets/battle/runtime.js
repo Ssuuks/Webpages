@@ -724,11 +724,10 @@ function runtime(cfg, content, st0, l20, ports) {
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.
     const t0 = S.l2.tick;
-    // Only new forward fights opt in. Keep old active runs and stationary defenses untouched.
-    // Crossing the warning now regularly costs troops; use 30% of the former per-hit damage.
-    S.l2.step(cfg.mode.spitLead
-      ? {id:st.forces.body.l2,ability:'l2ability:c-spit',vz:Math.max(0,(sq.z-prevZ)/DT),scale:0.3}
-      : undefined);
+    // New spit activations aim only forward; committed impacts remain fixed.
+    // Only lead-enabled fights predict movement and use the existing reduced damage.
+    S.l2.step({id:st.forces.body.l2,ability:'l2ability:c-spit',frontOnly:true,
+      vz:cfg.mode.spitLead?Math.max(0,(sq.z-prevZ)/DT):0,scale:0.3});
     if (S.l2.tick !== t0 + 1) fault('l2 tick');
     if (barrier()) return end(); // C2
     // R8 patterns -> C3, then follow-up rounds (<= FOLLOW_MAX), remaining -> deferred.
