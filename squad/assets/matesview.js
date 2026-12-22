@@ -113,7 +113,7 @@ export function createMatesView(ctx) {
       // 지원 설명은 출격 카탈로그에서 읽는다(훈련소와 같은 문구). 옛 펫 설명(P.text)은 쓰지 않는다.
       const supportText = at => trainingCombatNotes(id, 1, at).support;
       sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${notes?.supportName ?? P.fxName}: ${notes?.support ?? supportText(lv)}` + (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<br><em>${st + 1}성: ${supportText(lv + 2)}</em>` : '') +
-        (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}” — 지원 효과가 발동하면 얼굴 아이콘이 반짝여요.</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+        (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}” — 지원 효과가 발동하면 얼굴 아이콘이 반짝여요.</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;
