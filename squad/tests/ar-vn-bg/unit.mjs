@@ -17,7 +17,7 @@ const scenes = scenePresentationList(appCatalog).filter(s=>c01Ids.has(s.id));
 const sw = readFileSync(root+'sw.js','utf8');
 
 test('all C1 catalog frames resolve a cached WebP background and five-state expressions', () => {
-  assert.equal(scenes.length,315);
+  assert.equal(scenes.length,316);
   assert.equal(scenes.length,defs.length);
   const expressions=new Set(['normal','happy','sad','serious','signature']);
   for (const scene of scenes) {
