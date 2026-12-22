@@ -176,9 +176,10 @@ test('product frost rounds hold the walking boss back exactly like the L2 slow s
 
 test('midbosses fight like their region boss, scaled down: same style and act, weaker, slower, no combo',()=>{
   const pairs=[['mid-lost-giant','desert'],['mid-yeti','snow'],['mid-demolition','city'],['mid-mycelium','forest'],['mid-coal','lava'],['mid-conductor','park']];
+  const OWN={'mid-yeti':'snowball','mid-coal':'coal','mid-conductor':'march'}; // acts that belong to the body, not to the region boss
   for(const [mid,named] of pairs){
     const m=content.battle.require('bboss','bboss:'+mid).data,n=content.battle.require('bboss','bboss:'+named).data;
-    assert.deepEqual(m.style,n.style,mid);if(mid==='mid-yeti')assert.equal(m.patterns[0].role,'snowball');else assert.equal(m.patterns[0].role,n.patterns[0].role,mid); // the yeti rolls snow; roll call belongs to 빙수
+    if(mid!=='mid-conductor')assert.deepEqual(m.style,n.style,mid); // the conductor stands back and conductsassert.equal(m.patterns[0].role,OWN[mid]??n.patterns[0].role,mid);
     assert.ok(m.attack<n.attack&&m.gap>n.gap&&m.tier<n.tier,mid);
     assert.ok(m.patterns.length<=n.patterns.length&&!m.patterns.some(p=>p.kind==='combo'),mid);
     const {cues}=play(mid,{seconds:40,hp:9000}),roleOf=i=>m.patterns[i].role;
@@ -186,6 +187,15 @@ test('midbosses fight like their region boss, scaled down: same style and act, w
   }
   const walls=play('mid-demolition',{seconds:6,each:s=>{const w=s.view().foes.filter(f=>f.def==='bfoe:wall');if(w.length)assert.equal(w.length,2);}});assert.ok(walls);
   let decoys=0;play('mid-mycelium',{seconds:6,each:s=>{decoys=Math.max(decoys,s.view().foes.filter(f=>f.def==='bfoe:decoy').length);}});assert.equal(decoys,1);
+});
+
+test('the conductor band steps together on the beat and opens him once it is broken; the coal worker throws coal, not drums',()=>{
+  const {s}=arena('mid-conductor',{hp:60000,troops:200}),steps=new Map();let moving=0,halted=0,mixed=0,rest=0;
+  for(let i=0;i<60*12&&!s.result();i++){const v=s.view(),b=v.foes.filter(f=>f.def==='bfoe:band'),d=b.filter(f=>steps.has(f.id)).map(f=>steps.get(f.id)-f.z>1e-6);
+    if(d.length){if(d.every(Boolean))moving++;else if(!d.some(Boolean))halted++;else mixed++;}
+    steps.clear();for(const f of b)steps.set(f.id,f.z);s.step({tx:0});rest+=s.cues().filter(c=>c.kind==='bossRest').length;}
+  assert.ok(moving>20&&halted>20,JSON.stringify({moving,halted}));assert.equal(mixed,0);assert.ok(rest>=1);
+  const seen=new Set();play('mid-coal',{seconds:10,hp:60000,each:s=>{for(const f of s.view().foes)seen.add(f.def);}});assert.deepEqual([...seen],['bfoe:hot-coal']);
 });
 
 test('the yeti rolls one snowball down the squad column: it grows with distance, breaks into an opening, and can be left behind',()=>{

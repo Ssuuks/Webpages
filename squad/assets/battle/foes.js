@@ -175,6 +175,7 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
       if (x !== e.x || z !== e.z) ctx.l2.move(f.l2, x, z);
       continue;
     }
+    if (d.beat && t % (d.beat.go + d.beat.rest) >= d.beat.go) continue;
     const dist = Math.hypot(sq.x - e.x, sq.z - e.z);
     if (mv && mv.kind !== 'walk' && !f.used && dist <= mv.trigger && canMove) {
       f.used = true;
