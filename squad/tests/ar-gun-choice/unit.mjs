@@ -77,5 +77,5 @@ test('battle content and player text read the same ammo table; 이슬 keeps her 
   }
   assert.equal(l2data('l2effect:ally-acid-vine').op.factor,.1);
   assert.ok(content.l2.require('l2ability','l2ability:ally-basic-sprite').data.effects.includes('l2effect:ally-acid-vine'));
-  assert.match(ammoLiveText('frost'),/2초 동안 70%/); assert.match(ammoLiveText('pierce',2),/3마리까지 80%/); assert.match(ammoLiveText('acid'),/매초 총알 1발/);
+  assert.match(ammoLiveText('frost'),/2초 동안 70%/); assert.match(ammoLiveText('pierce',2),/3마리까지 80%/); assert.match(ammoLiveText('acid'),/매초 총알 10발/);
 });

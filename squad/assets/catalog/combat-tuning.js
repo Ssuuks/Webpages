@@ -55,7 +55,7 @@ export const AMMO_LIVE = {
   rapid: [{ rate: 1.2, power: 1 }, { rate: 1.35, power: 1.05 }, { rate: 1.5, power: 1.12 }],
   frost: [{ slow: 0.7, time: 2 }, { slow: 0.75, time: 2.4 }, { slow: 0.8, time: 2.8 }],   // ordinary foes; bosses keep 25% 0.8s / 31% 1.05s / 38% 1.35s
   shock: [{ share: 0.4, r: 2, arcs: 1 }, { share: 0.46, r: 2.7, arcs: 1 }, { share: 0.38, r: 2.3, arcs: 3 }],
-  acid: [{ dps: 1, time: 3 }, { dps: 1.3, time: 4 }, { dps: 1.6, time: 5 }],   // dps = shots' worth of damage each second
+  acid: [{ dps: 10, time: 3 }, { dps: 13, time: 4 }, { dps: 16, time: 5 }],   // dps = shots' worth of damage each second
 };
 /** Player text of one ammo tier (0 base, 1·2 evolutions). `cure` keeps its own text in main.js. */
 export function ammoLiveText(id, tier = 0) {
