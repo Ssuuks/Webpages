@@ -118,12 +118,12 @@ test('a scene asks for the picture it opens on first; the rest waits for it, but
   const source = readFileSync(new URL('../../assets/storyview.js', import.meta.url), 'utf8');
   const from = source.indexOf('  const wait = ms =>'), body = source.slice(from, source.indexOf('  /* 장면을 열기 직전', from));
   assert.ok(from > 0 && body.includes('function loadScene'));
-  const run = lead => {
+  const run = (lead, signal = new AbortController().signal) => {
     const calls = [];
     const load = vm.runInNewContext('(function(){const FIRST_ART_WAIT=3000,DECODE_AHEAD=2;' + body + ';return loadScene})()', {Promise, setTimeout,
       warmImages: (list, urgent = false) => { calls.push([...list, urgent ? 'urgent' : 'warm'].join()); return urgent ? lead : Promise.resolve([]); },
       fetchAhead: list => { calls.push([...list, 'ahead'].join()); return Promise.resolve([]); }});
-    load({lead: ['a'], stills: ['a', 'b', 'c'], motions: ['m']});
+    load({lead: ['a'], stills: ['a', 'b', 'c'], motions: ['m']}, signal);
     return calls;
   };
   let arrive; const calls = run(new Promise(done => { arrive = done; }));
@@ -132,6 +132,47 @@ test('a scene asks for the picture it opens on first; the rest waits for it, but
   const stuck = run(new Promise(() => {}));
   t.mock.timers.tick(2999); await flush(); assert.equal(stuck.length, 1);
   t.mock.timers.tick(1); await flush(); assert.equal(stuck.length, 4);
+  // The screen that asked was left (a sortie) while the first picture was late: nothing else starts, on arrival or at the cap.
+  const gone = new AbortController(); let late; const left = run(new Promise(done => { late = done; }), gone.signal), capped = run(new Promise(() => {}), gone.signal);
+  gone.abort(); late([true]); await flush(); assert.deepEqual(left, ['a,urgent']);
+  t.mock.timers.tick(3000); await flush(); assert.deepEqual(capped, ['a,urgent']);
+});
+
+test('fetchAhead: leaving drops what is only queued, unless another screen wants it too', async t => {
+  const real = globalThis.fetch, open = [], calls = [];
+  t.after(() => { globalThis.fetch = real; });
+  globalThis.fetch = src => { calls.push(src); return new Promise(done => open.push(() => done({ok: true, blob: async () => ({})}))); };
+  const drain = async () => { while (open.length) { open.shift()(); await new Promise(setImmediate); } };
+  const leaving = new AbortController(), staying = new AbortController();
+  const gone = fetchAhead(['q1', 'q2', 'q3', 'q4', 'q5'], leaving.signal), kept = fetchAhead(['q5'], staying.signal);
+  assert.deepEqual(calls, ['q1', 'q2', 'q3']);
+  leaving.abort(); await drain();
+  assert.deepEqual(calls, ['q1', 'q2', 'q3', 'q5']);
+  assert.deepEqual(await gone, [true, true, true, false, true]); assert.deepEqual(await kept, [true]);
+  assert.deepEqual(await fetchAhead(['q6'], leaving.signal), []);
+  const again = fetchAhead(['q4']); await drain(); await again;   // a dropped one can be asked for later
+  assert.deepEqual(calls, ['q1', 'q2', 'q3', 'q5', 'q4']);
+});
+
+test('a picture already on its way is asked for urgently once when a screen starts waiting for it', async t => {
+  const prior = globalThis.Image, asked = [], arrive = [];
+  t.after(() => { globalThis.Image = prior; });
+  globalThis.Image = class { set src(v) { asked.push([v, this.fetchPriority ?? 'auto']); } decode() { return new Promise(done => arrive.push(done)); } };
+  const slow = warmImage('u1'); void warmImage('u1');
+  void warmImage('u1', true); void warmImage('u1', true);
+  assert.deepEqual(asked, [['u1', 'auto'], ['u1', 'high']]);
+  arrive[0](); assert.equal(await slow, true);
+  await warmImage('u1', true); assert.equal(asked.length, 2);
+});
+
+test('every screen that is not a story-ahead screen stops the preload', () => {
+  const source = readFileSync(new URL('../../assets/main.js', import.meta.url), 'utf8');
+  const from = source.indexOf('const STORY_AHEAD ='), body = source.slice(from, source.indexOf('\n}\n', from) + 3), calls = [];
+  const ctx = vm.createContext({Set, app: {status: 'ready'}, navigator: {}, data: {cycle: 1}, mode: 'title', firstSortie: () => true,
+    story: {stopPreparing() { calls.push('stop'); }, prepare() { calls.push('prepare'); return Promise.resolve(); }}});
+  vm.runInContext(body, ctx);
+  for (const id of ['scrLanding', 'scrTown', 'scrLevels', 'scrResult', 'scrCard', 'scrHero', null]) ctx.prepareStories(id);
+  assert.deepEqual(calls, ['prepare', 'prepare', 'prepare', 'prepare', 'stop', 'stop', 'stop']);
 });
 
 test('leaving while the battle pictures load cancels the sortie before anything is committed', async () => {

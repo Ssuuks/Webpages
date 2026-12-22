@@ -625,11 +625,11 @@ function coverEntry(id) {
 }
 /* 다음 이야기의 그림을 앞 화면에서 미리 받는다(데이터 절약 모드는 제외). 순서는 실제로 열리는 순서: 엔딩 → 깬 뒤 → 합류 → 마을 → 다음 판 카드 */
 const STORY_AHEAD = new Set(['scrLanding', 'scrTown', 'scrLevels', 'scrResult']);
-let storyAhead = 0;
 function prepareStories(id) {
-  if (!STORY_AHEAD.has(id) || app.status !== 'ready' || navigator.connection?.saveData) return;
-  const mine = ++storyAhead, cycle = data.cycle, ending = (data.endSeen | 0) + 1;
-  const live = () => mine === storyAhead && mode !== 'play' && app.status === 'ready';
+  if (!STORY_AHEAD.has(id)) { story.stopPreparing(); return; }   // 카드·전투·다른 메뉴로 떠나면 남은 미리 받기를 멈춘다
+  if (app.status !== 'ready' || navigator.connection?.saveData) return;
+  const cycle = data.cycle, ending = (data.endSeen | 0) + 1;
+  const live = () => mode !== 'play' && app.status === 'ready';
   const idle = () => new Promise((resolve) => {
     const go = () => resolve(live());
     if (typeof requestIdleCallback === 'function') requestIdleCallback(go, { timeout: 500 }); else setTimeout(go, 60);
