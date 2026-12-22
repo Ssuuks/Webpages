@@ -8,11 +8,11 @@ const id=(ns,k)=>ns+':var-'+k;
 const def=(ns,key,data)=>({namespace:ns,id:id(ns,key),source:'CD-E03-CONTENT-INVENTORY / D2#'+key,data});
 const b=(key,effects,extra)=>def('bmod',key,{label:key,maxLv:1,effects,...extra});
 const e=(key,op,extra={})=>def('l2effect',key,{trigger:'hit',to:'target',op,...extra});
-const shot=(key,type,coefficient,radius,effects=['l2effect:direct'],select='self')=>def('l2ability',key,{
+const shot=(key,type,coefficient,radius,effects=['l2effect:direct'],select='self',maxTargets=8)=>def('l2ability',key,{
   attackType:'l2attack:'+type,coefficient,period:S(1),range:M(radius),
   targeting:select==='self'?{mode:'self'}:{mode:'target',select:'nearest'},
   filter:'hostile',volley:{count:1,spreadDeg:0},burst:{count:1,interval:S(0)},
-  shape:select==='self'?{kind:'circle',radius:M(radius),maxTargets:8}:{kind:'single'},
+  shape:select==='self'?{kind:'circle',radius:M(radius),maxTargets}:{kind:'single'},
   delivery:{kind:'instant'},effects,
 });
 const dmg=(basis,factor)=>({kind:'hp',mode:'damage',basis,factor});
@@ -51,8 +51,9 @@ export const l2=[
   ...[1,2].map(t=>l2slow('frost-'+(t===1?'one':'two')+'-deep',1-AMMO_LIVE.frost[t].slow,AMMO_LIVE.frost[t].time,foe)),
   shot('shock-one-pulse','rifle',AMMO_LIVE.shock[1].share,AMMO_LIVE.shock[1].r,['l2effect:direct'],'target'),
   cast('shock-one','shock-one-pulse'),
-  shot('shock-two-pulse','rifle',AMMO_LIVE.shock[2].share,AMMO_LIVE.shock[2].r),
-  cast('shock-two','shock-two-pulse',{limit:{perActivation:AMMO_LIVE.shock[2].arcs}}),
+  // arcs = other foes hit from one struck foe. The cast limit is separate: a round that pierces starts the arc from three foes at most.
+  shot('shock-two-pulse','rifle',AMMO_LIVE.shock[2].share,AMMO_LIVE.shock[2].r,['l2effect:direct'],'self',AMMO_LIVE.shock[2].arcs),
+  cast('shock-two','shock-two-pulse',{limit:{perActivation:3}}),
   l2acid('acid-one',AMMO_LIVE.acid[1].dps,AMMO_LIVE.acid[1].time),l2acid('acid-two',AMMO_LIVE.acid[2].dps,AMMO_LIVE.acid[2].time),
   ...corpse('execute-one',0.22,1.5),...corpse('execute-two',0.30,2),
   e('wall-burst',dmg('unit',0.3),{targetLabels:['prop']}),

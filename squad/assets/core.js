@@ -139,8 +139,8 @@ const BOSS_WALK_DIST = BOSS_GAP - 2.5;
 
 /* 메커닉이 처음 나오는 레벨 */
 export const UNLOCK = {
-  mul: 2, shoot: 2, wall: 3, summon: 3, hero: 2, crate: 4, runner: 4, spit: 5, cage: 5, medic: 5, saw: 6, brute: 7, div: 17,   // BT-C: ÷는 P02 L2(전역 17)
-  recruit: 9, sniper: 9, triple: 10, mul3: 10, rocket: 13,
+  mul: 2, shoot: 2, wall: 3, summon: 3, hero: 2, crate: 4, runner: 4, spit: 5, cage: 10, medic: 10, saw: 6, brute: 7, div: 17,   // BT-C: ÷는 P02 L2(전역 17)
+  recruit: 10, sniper: 25, triple: 10, mul3: 10, rocket: 31,
   toxic: 16, split: 36,   // 정예 좀비(SIM 10): 둘째·셋째 지역의 첫 레벨(BT-C 지역 배치)
 };
 
@@ -192,6 +192,9 @@ const SP_FLAME = [...SP_KINDS, 'flame'];
 
 // 저격수·로켓병·화염병의 레벨 1당(Lv1 위로) 보스전 추가 피해 한도(SIM 9 — 레벨 오른 특수병이 보스전에서도 세게)
 const has = (L, m) => L >= UNLOCK[m];
+/* 1회차의 특수병 등장 시점은 이야기(보리·나비·방울)를 따른다. 2회차·무한모드는 이미 배운 병과라 예전 시점 그대로 */
+const SP_LEARNED = { ...UNLOCK, cage: 5, medic: 5, recruit: 9, sniper: 9, rocket: 13 };
+let SP_DONOR = false;   // 2회차가 빌려 쓰는 1회차 배치를 만드는 동안만 true(prepareDonorLevel)
 
 /* ---------- 난수 ---------- */
 
@@ -1475,11 +1478,12 @@ const GOLD_KINDS = ['plain', 'think', 'stake'];
 /* flame(무한모드 — 화염병 줄(4단계)을 연 판만): 열린 병과 끝에 화염병을 더한다. 철창·금색 칸 하나에 rand 한 번은 그대로라 수·자리는 같고 병과만 넷 중에서
    (화염병 줄을 안 연 판은 예전 그대로 — 앞 단계 지문). 화염병에는 소개 레벨이 없다(intro가 되지 않는다) */
 function placeSpecials(lv, p, bare = false, seed = null, flame = false) {
-  const kinds = SP_KINDS.filter((k) => p.L >= UNLOCK[k]);
+  const U = SP_DONOR || p.endless || p.camp || (lv.cycle || 1) > 1 ? SP_LEARNED : UNLOCK;
+  const kinds = SP_KINDS.filter((k) => p.L >= U[k]);
   if (flame) kinds.push('flame');
-  if (!kinds.length || p.L < UNLOCK.cage) return;
+  if (!kinds.length || p.L < U.cage) return;
   const sg = { rs: seed ?? hash(VERSION, 'sp', p.L, lv.attempt) };
-  const intro = kinds.find((k) => UNLOCK[k] === p.L);
+  const intro = kinds.find((k) => U[k] === p.L);
   let last = '';
   // SIM 9: 같은 병과를 또 구하면 레벨이 오르므로 '바로 앞과 다른 병과' 규칙(SIM 8 — 겹치면 병사로 바뀌어 쓸모없던 때)을 없애고
   // 열린 병과 중 그냥 무작위로 — 같은 rand 한 번이라 철창·금색 칸의 수·자리는 SIM 8과 같다(병과만 다를 수 있다). bare는 SIM 8 그대로
@@ -1496,7 +1500,7 @@ function placeSpecials(lv, p, bare = false, seed = null, flame = false) {
     if (c.kind !== 'rest') continue;
     const force = !introPlaced;
     // 철창이 처음 나온 뒤 금색 칸이 열리기 전까지(L6~8)도 철창 하나는 꼭 둔다
-    const early = p.L < UNLOCK.recruit && !lv.props.some((q) => q.kind === 'cage');
+    const early = p.L < U.recruit && !lv.props.some((q) => q.kind === 'cage');
     if (!force && !early && !chance(sg, 0.5)) continue;
     const k = force ? intro : pickKind();
     if (force) { introPlaced = true; last = k; }
@@ -1511,7 +1515,7 @@ function placeSpecials(lv, p, bare = false, seed = null, flame = false) {
     pr.reward = { type: 'unit', k: pickKind() };
   }
   // 3) 금색 특수병 칸(L9+): 마지막·1칸·'덜 나쁜 쪽' 줄은 빼고, 레벨당 최대 2줄
-  if (p.L >= UNLOCK.recruit) {
+  if (p.L >= U.recruit) {
     let made = 0;
     const gold = [0, 0, 0];   // 고정 위치 무리(HOLD_X)마다 금색 칸을 지난 수 — 한 자리에 서 있기만 해서 금색을 둘 얻지 않게
     for (let i = 0; i < lv.rows.length - 1 && made < 2; i++) {
@@ -3298,8 +3302,13 @@ const prepareCalibrated=createCampaignGenerator({buildLevel,getCal:()=>CALT,getC
    L35 · L75: 지역 끝이 대왕 등급이 되며(levelTag) 보정 때(정예)보다 대왕전이 길어졌다 */
 const BT_BOSS_HP = { 17: 0.46, 35: 0.75, 75: 0.6 };
 const btScaled = new WeakSet();
+/* 2회차(C02)가 바탕으로 쓰는 1회차 레벨: 특수병은 배운 시점 그대로. 보정·보스 체력은 prepareLevel과 같고 캐시는 따로 */
+const prepareDonorCalibrated = createCampaignGenerator({buildLevel: (...a) => { const prev = SP_DONOR; SP_DONOR = true; try { return buildLevel(...a); } finally { SP_DONOR = prev; } }, getCal:()=>CALT, getCycles:()=>CYCT, sim:SIM});
+export const prepareDonorLevel = (L) => scaleBoss(prepareDonorCalibrated(L, 1), 1);
 export function prepareLevel(L, cycle = 1) {
-  const lv = prepareCalibrated(L, cycle);
+  return scaleBoss(prepareCalibrated(L, cycle), cycle);
+}
+function scaleBoss(lv, cycle) {
   const k = (Math.floor(cycle) || 1) <= 1 && BT_BOSS_HP[lv.L];
   if (k && !btScaled.has(lv)) { lv.bossHp = Math.round(lv.bossHp * k); lv.par = Math.max(1, Math.round(lv.par * k)); btScaled.add(lv); }
   return lv;

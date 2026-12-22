@@ -507,8 +507,8 @@ test('E06 review P1-2: frost rare increases real second-hit damage on all three 
 
 // #375: verify production affinity, not just the standalone L2 fixture.
 test('body-role restore: all 20 product affinity cells and evolved body profiles',()=>{
- // APPROVED-DIFF 2026-12-22 (user): rifle shield/large 1.2 -> 1.35, shotgun human 1.5 -> 1.7.
- const expected={light:[1.1,.9,1,1],rifle:[1,1.35,1.35,1],shotgun:[1.7,.7,1,1.5],heavy:[.8,1.2,1.5,1.5],sniper:[1.2,1.5,1.3,.5]};
+ // APPROVED-DIFF 2026-12-22 (user): the squad's own 소총 shield/large 1.2 -> 1.35 and 산탄총 human 1.5 -> 1.7, as separate rows; the shared rows heroes use are unchanged.
+ const expected={light:[1.1,.9,1,1],rifle:[1,1.2,1.2,1],shotgun:[1.5,.7,1,1.5],'body-rifle':[1,1.35,1.35,1],'body-shotgun':[1.7,.7,1,1.5],heavy:[.8,1.2,1.5,1.5],sniper:[1.2,1.5,1.3,.5]};
  const defenses=['human','shield','large','building'];
  const rows=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
  assert.equal(rows.length,5);

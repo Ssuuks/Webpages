@@ -1,6 +1,6 @@
 // CD-E06-AB production allied definitions. All numbers provisional; no runtime imports; ammo numbers come from combat-tuning.js.
 // IDs are stable data references, not character definitions or engine dispatch keys.
-import { AMMO_LIVE } from './combat-tuning.js';
+import { AMMO_LIVE, GUN_ROUND } from './combat-tuning.js';
 const S = value => ({ value, unit: 'Sec' }), M = value => ({ value, unit: 'M' });
 const def = (namespace, key, data, anchor) => ({ namespace, id: namespace + ':' + key,
   source: 'catalog/battle-allies.js; roster.js#' + anchor, data });
@@ -26,10 +26,11 @@ export function bodyWeaponId(rosterKey) {
   if (!Object.hasOwn(BODY_WEAPON_IDS, rosterKey)) throw new TypeError('Unknown roster gun: '+rosterKey);
   return BODY_WEAPON_IDS[rosterKey];
 }
+// The two chosen guns have their own attack types: heroes and arcs of the 'rifle'/'shotgun' types keep their affinity when a gun is tuned.
 const guns = [
-  { key: 'rifle', type: 'light', hz: 10, range: 30, pad: 0.42, speed: 45, coef: 1 },
-  { key: 'shotgun', type: 'shotgun', hz: 4, range: 24, pad: 1.52, speed: 40, coef: 2 },
-  { key: 'marksman', type: 'rifle', hz: 3, range: 40, pad: 0.12, speed: 120, coef: 2.5 },
+  { key: 'rifle', type: 'light', hz: 10, range: 30, pad: 0.42, speed: 45, coef: GUN_ROUND.rifle },
+  { key: 'shotgun', type: 'body-shotgun', hz: 4, range: 24, pad: 1.52, speed: 40, coef: GUN_ROUND.shotgun },
+  { key: 'marksman', type: 'body-rifle', hz: 3, range: 40, pad: 0.12, speed: 120, coef: GUN_ROUND.marksman },
 ];
 const profiles = ['pierce'];
 const gunAbility = (g, profile = '') => ability('gun-' + g.key + (profile ? '-' + profile : ''), {
