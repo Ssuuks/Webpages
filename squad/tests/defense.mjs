@@ -435,7 +435,7 @@ test('글: 안전모(방어 시설)가 명부에 있다 · 새 대사(자동 · 
   assert.ok(WHO.helmet && WHO.helmet.name);
   for (const id of ['auto', 'hire', 'hired', 'scar', 'fixed', 'fort', 'tower']) assert.ok(RAID_LINES[id] && WHO[RAID_LINES[id].who] && RAID_LINES[id].text, id);
   const b = BUILDINGS.find((x) => x.id === 'fort');
-  assert.ok(b && b.opens === 'fort' && b.who === '안전모');
+  assert.ok(b && b.opens === 'fort' && b.who === '쪽지');
   for (const f of D.FACS) assert.ok(G.BP[FACILITY_BP[f.id]||f.id], f.id);
   assert.equal(G.BLUEPRINTS.length,12);
   for (const k of D.KITS) assert.ok(G.BLUEPRINTS.some((x) => x.id === k.id), k.id);

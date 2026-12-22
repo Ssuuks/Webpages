@@ -9,8 +9,8 @@ import { partsEvent } from './playlog.js';
 import { RAID, RAID_SP, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, levelTag, newRaid, bossPats } from './core.js';
 import { townPop, townStage, RESCUE } from './town.js';
 import { maxCycle } from './store.js';
-import { BOSS_PAT } from './roster.js';
-import { isWorldEnd, worldOf, C1_LEVELS, RAID_AT } from './c1.js';
+import { BIOMES, BOSS_PAT } from './roster.js';
+import { isWorldEnd, worldOf, C1_LEVELS, RAID_AT, midBossLabel, midBossOf } from './c1.js';
 export { RAID_AT };
 
 /* ---------- 수치 [초안 — STORY.md 7.3 · 5.3 · 7.6] ---------- */
@@ -25,7 +25,7 @@ export const GUARD = {
   slots: [0, 2, 3, 4, 6],                       // 마을 단계 → 병과 조 칸(STORY.md 6.3)
   hurt: { frac: 0.2, sorties: 2, medic: 1 },    // 진 방어: 병력 20% · 가장 센 조 하나가 출격 2번 쉰다(의무조가 있으면 1번)
   reward: { coin: 2, parts: 8, bpAgain: 0.3 },  // 직접 막으면: 코인 2B · 부품 8 · 설계도(처음 막은 행렬은 반드시, 다시 막으면 30%)
-  woke: (k) => 2 + k,                           // 행렬에서 깨운 사람(주민 — 1 · 2회차만, 구조처럼)
+  woke: (k) => 2 + k,                           // 행렬에 홀려 따라가다 구한 사람(주민 — 1 · 2회차만, 구조처럼)
   coinKeep: 5,                                  // B = 최근 캠페인 정산 다섯의 평균
   close: 0.15, fast: 0.6,                       // 기록: 아슬아슬(남은 병력 ≤ 시작 15%) · 우두머리 빨리(우두머리전 ≤ bossKill × 0.6초)
 };
@@ -49,7 +49,7 @@ export const RAID_KINDS = {
   ambush: { name: '매복', what: '옆에서 늦게 파고드는 질주 · 독침', good: '정찰' },
   horde: { name: '큰 무리', what: '졸개 대군 + 거구', good: '중화기' },
   mix: { name: '겹침', what: '앞의 행렬을 섞는다', good: '고루 · 정찰' },
-  king: { name: '대왕', what: '퍼레이드 차를 앞세운 곰곰이의 행렬 — 마을 문 앞까지', good: '고루' },
+  king: { name: '대왕', what: '가장 큰 행렬 — 마을 문 앞까지', good: '고루' },
 };
 /* 청크 이름(정찰조가 있으면 방어 시트에 행렬 구성으로) */
 export const RAID_CHUNK_NAME = { drill: '졸개 무리', wave: '무리', bruteLine: '거구 줄', rush: '질주 떼', elite: '정예 우두머리', spit: '독침', split: '분열 무리', toxic: '오염 무리', ambush: '옆 매복', horde: '큰 무리' };
@@ -79,6 +79,7 @@ export function raidInfo(c, k0) {
     c, k, L: raidL(k), look: raidLook(k), kind, kinds: mix || [kind],
     name: K.name, what: mix ? `${mix.map((m) => RAID_KINDS[m].name).join(' + ')} 행렬을 섞었어요` : K.what, good: K.good,
     plan: raidPlan(k, c), region: worldOf(raidLook(k)),
+    lead: midBossLabel(midBossOf(BIOMES[worldOf(raidLook(k))].id)),   // 앞장선 지역 수문장(전투 보스와 같다 — battle/raid-session.js)
   };
 }
 /* 행렬이 도는 회차: 열린 가장 높은 회차 — 그 회차에 아직 경보가 없으면(L5 전) 앞 회차(대왕 행렬이 다음 회차 첫 경보까지 남는다) */
@@ -332,7 +333,7 @@ export function formGuard(c, k) {
   const open = CLASSES.filter((x) => c > 1 || x.k < k || units.some((u) => u.cls === x.id)).map((x) => x.id);
   return { n: Math.max(GUARD.form.n, Math.round(row.n) || 0), hurt: 0, heal: 0, gun: Math.max(GUARD.form.gun, row.gun | 0), armor: Math.max(GUARD.form.armor, row.armor | 0), units, kits: {}, bp: {}, open, uid: units.length };
 }
-/* 진행에 맞춘다: 새 회차면 행렬 표가 다시 돈다(done을 비운다 — 기록 · B · 깨운 주민은 그대로), 가장 늦게 온 경보 앞의 안 막은 행렬은 지나감,
+/* 진행에 맞춘다: 새 회차면 행렬 표가 다시 돈다(done을 비운다 — 기록 · B · 구한 주민은 그대로), 가장 늦게 온 경보 앞의 안 막은 행렬은 지나감,
    첫 경보가 오면 수비대 결성. 바뀐 것이 있으면 true */
 export function syncRaid(d) {
   const had = JSON.stringify([d.raid || null, d.guard ? 1 : 0]);
@@ -353,7 +354,7 @@ export function syncRaid(d) {
 /* ---------- 기본 수비대(STORY.md 7.9 — 방어전 표의 바탕) ----------
    '그때까지의 직접 방어 보상을 수비대에 다 쓴' 수비대: 결성(10명 · 1 · 1단계)에서 출발해 행렬을 모두 직접 막고, 다음 행렬 앞에서 받은 코인 · 부품을
    ① 병력 모집(상한 = 기대 주민 ÷ 10) ② 새로 열린 병과 조(저격 → 중화기 → 의무 → 공병 → 정찰, 칸까지) ③ 공용 장비(싼 쪽부터) 차례로 다 쓴다.
-   기대 주민 = 그때까지의 레벨을 모두 별 2로 깬 구조 · 이주민 + 깨운 주민, B = 그 레벨의 기대 정산(expectB). 승급은 넣지 않는다(바닥으로 둔다).
+   기대 주민 = 그때까지의 레벨을 모두 별 2로 깬 구조 · 이주민 + 행렬에서 구한 주민, B = 그 레벨의 기대 정산(expectB). 승급은 넣지 않는다(바닥으로 둔다).
    회차는 이어서 센다(2회차 수비대 = 1회차 끝의 수비대 + 2회차 보상). 마을 단계(조 칸) = 1회차 1 · 2회차 3 · 3회차부터 4 */
 const HIRE_ORDER = ['sniper', 'heavy', 'medic', 'engineer', 'scout'];
 function popExp(c, L) {

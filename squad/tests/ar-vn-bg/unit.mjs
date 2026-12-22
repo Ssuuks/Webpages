@@ -61,3 +61,18 @@ test('standalone product export includes the official emblem and VN backgrounds'
     rmSync(temp, {recursive:true, force:true});
   }
 });
+
+test('join card consumes registered button art from an asset-relative stylesheet', () => {
+  const index = readFileSync(root+'index.html','utf8');
+  const skin = readFileSync(root+'assets/vn-surfaces.css','utf8');
+  const registry = readFileSync(root+'assets/product-image-art.generated.css','utf8');
+  assert.ok(index.includes('href="./assets/vn-surfaces.css"'));
+  for (const style of ['gold','navy']) {
+    const variable = '--product-assets-join-ui-button-'+style;
+    assert.ok(!index.includes('var('+variable+')'), 'inline CSS would resolve from squad/');
+    assert.ok(skin.includes('var('+variable+')'));
+    const path = registry.match(new RegExp(variable+':url\\("([^"]+)"\\)'))?.[1];
+    assert.ok(path && existsSync(join(root,'assets',path)), style+' registered asset');
+    assert.ok(sw.includes("'./assets/"+path+"'"), style+' offline asset');
+  }
+});

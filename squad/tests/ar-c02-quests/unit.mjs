@@ -50,6 +50,7 @@ test('the board groups quests and their givers by C02 region',()=>{
 test('a direct night raid resolves its biome from the raid, not from an undeclared cycle',()=>{
   const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
   const body=main.slice(main.indexOf('function startRaid('),main.indexOf('\n}\n',main.indexOf('function startRaid(')));
-  assert.match(body,/campaignBiome\(level\.L,meta\.c\)/);
+  // 행렬의 지역은 장과 상관없이 행렬 표(guard.raidInfo)를 따른다 — 2장 지역 순서를 쓰면 화면의 지역과 전투가 어긋난다
+  assert.match(body,/campaignBiome\(level\.L\)\.id/);
   assert.doesNotMatch(body,/[^.\w]cycle\)/);
 });

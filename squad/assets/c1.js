@@ -64,7 +64,9 @@ export const isMidBossDef = def => typeof def === 'string' && def.startsWith('bb
 export function midBossLabel(def) {
   return C1_BOSS_ROWS.find(row => 'bboss:'+row[1] === def)?.[2] ?? null;
 }
- /* 1회차 P01을 깼다(정착 · 최초 마을) — 1회차 진행 maxL로 */
+ /* 지역 수문장(중간보스) — 밤 행렬은 지역 보스가 아니라 이들이 이끈다(2026-12-22 사용자 결정) */
+export const midBossOf = (biome) => { const row = C1_BOSS_ROWS.find(([named]) => named === biome); return row ? 'bboss:' + row[1] : null; };
+/* 1회차 P01을 깼다(정착 · 최초 마을) — 1회차 진행 maxL로 */
 export const P01_END = C1_WORLDS[0];
 export const settledBy = (maxL) => (maxL | 0) > P01_END;
 /* 전투 성장 V3를 쓰는 1회차 캠페인 끝 레벨(P01~P02, L1~35 — CD-BAL 6, 2026-12-20). 이후 지역은 기존 전투 규칙 */

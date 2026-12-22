@@ -192,8 +192,10 @@ export function createTrainingView(ctx) {
     if (sortieSlot > ctx.slots()) sortieSlot = 0;
     if (!leadOpen) sortieSlot = Math.max(1, sortieSlot);
     const slot = sortieSlot, current = memberAt(ctx.data(), slot);
+    let detail = null;
     const select = async id => {
-      if (id === current || busy) return;
+      if (busy) return;
+      if (id === current) { if (detail) detail.open = !detail.open; return; }
       busy = true;
       try {
         const result = await ctx.roster(change(slot, id, current));
@@ -219,6 +221,17 @@ export function createTrainingView(ctx) {
       line.append(remove);
     }
     head.append(line);
+    if (current && notes) {
+      detail = el('details','ssd-sortie-detail');
+      detail.open = choices.querySelectorAll('button[data-mate]').length === 1;
+      detail.append(el('summary','',slot?'지원 효과 상세':`${notes.skillName || '대장 기술'} · 충전 ${notes.cd}초`));
+      if (slot) detail.append(el('p','',notes.support));
+      else {
+        if(notes.skill) detail.append(el('p','',notes.skill));
+        if(notes.passive) { detail.append(el('b','',notes.passiveName || '지속 효과'),el('p','',notes.passive)); }
+      }
+      choices.append(detail);
+    }
   }
   function formation(box) {
     const d = ctx.data(), M = ctx.MATES;

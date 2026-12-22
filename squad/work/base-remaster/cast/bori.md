@@ -1513,13 +1513,13 @@ requiredSeen: []
 cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "잠든 사람에게 이름 불러 주기; 조기 미합류 충돌 방지"
-conflictActionDecision: ["실제 패배 이후 침식/잠든 주민 상황","이름을 불러 달라고 안내","다음 대응 준비"]
-lines: [{"who":"bori","text":"잠든 사람 이름 불러 줘요. 크게."}]
+purpose: "홀린 주민에게 이름 불러 주기; 조기 미합류 충돌 방지"
+conflictActionDecision: ["실제 패배 이후 침식/홀린 주민 상황","이름을 불러 달라고 안내","다음 대응 준비"]
+lines: [{"who":"bori","text":"홀린 분들 이름을 불러 주세요. 대답할 때까지요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "보리 미합류/부재 시 기존 주민 또는 sys의 중립 안내 후보: '잠든 주민의 이름을 불러 주세요.' 실제 주민 상태 조건 확인, 없으면 생략. 직접/자동/위임 실제 출격 단정 없음."
+variants: "보리 미합류/부재 시 기존 주민 또는 sys의 중립 안내 후보: '홀린 주민의 이름을 불러 주세요.' 실제 주민 상태 조건 확인, 없으면 생략. 직접/자동/위임 실제 출격 단정 없음."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js RAID_LINES.lost 417","SCENARIO 방어 결과","TIMELINE L4 보리 미합류"]
 originalLine: "잠든 사람 이름 불러 줘요. 크게."
