@@ -6,11 +6,49 @@ import {createApp} from './app.js';
 import {createCommands} from './commands.js';
 import {appCatalog} from './catalog.js';
 import {createMemoryAdapter} from './memory.js';
-import {createWriterLock} from './writer.js';
+import {createWriterLock, WRITER_LOCK} from './writer.js';
 import {createIndexedDbAdapter} from '../persistence/idb.js';
+import {SAVE_NAMESPACE} from '../persistence/envelope.js';
 import {createTelemetry} from '../domain/telemetry.js';
 
 export const APP_CHANNEL='numbers-squad.ar.app';
+export const FRESH_SAVE_SLOT='fresh';
+const slotSuffix=slot=>slot===FRESH_SAVE_SLOT?'.fresh':'';
+const selectionKey='numbers-squad.save-slot', initializedKey='numbers-squad.fresh-created';
+
+// Preference only: game data, backups and receipt history stay in the app service.
+export function createSaveSlotSelection(query, getStorage){
+  const get=key=>{try{return getStorage().getItem(key);}catch{return null;}};
+  const set=(key,value)=>{try{getStorage().setItem(key,value);}catch{/* URL selection still works */}};
+  const fresh=(query.get('saveSlot')??get(selectionKey))===FRESH_SAVE_SLOT;
+  return {
+    fresh,
+    hasFresh:()=>get(initializedKey)==='yes',
+    openUrl:(href,name)=>{
+      if(name==='original')set(selectionKey,'original');
+      const url=new URL(href);
+      url.searchParams.set('saveSlot',name);
+      return url;
+    },
+    rememberFresh(){
+      set(initializedKey,'yes');
+      set(selectionKey,FRESH_SAVE_SLOT);
+    },
+  };
+}
+
+
+// The alternate slot is a separate game, not a recovery or rewrite of
+// the original save. It also owns its own pending raid and diagnostic data.
+export function saveSlotStorage(slot, getStorage) {
+  const suffix=slotSuffix(slot);
+  const key=k=>suffix?`numbers-squad${suffix}.${k}`:k;
+  return {
+    getItem:k=>getStorage().getItem(key(k)),
+    setItem:(k,v)=>getStorage().setItem(key(k),v),
+    removeItem:k=>getStorage().removeItem(key(k)),
+  };
+}
 // This port writes the player's real save (IndexedDB). Test Lab ports that boot a memory app export true instead;
 // test-only sorties (?v3=1) open only there, so their settlement never reaches the product save.
 export const ISOLATED_PROFILE=false;
@@ -20,15 +58,17 @@ export const STORAGE_CODES=Object.freeze(['read-only','stale-writer','quota','pe
 
 /** Boot the product app on IndexedDB; fall back to an explicit non-durable memory slot. */
 export async function bootProductApp({indexedDB=globalThis.indexedDB,locks=globalThis.navigator?.locks,
-  Channel=globalThis.BroadcastChannel,storage,log=globalThis.console}={}){
+  Channel=globalThis.BroadcastChannel,storage,slot,log=globalThis.console}={}){
+  const suffix=slotSuffix(slot);
   const {handlers,settlers}=createCommands({catalog:appCatalog});
   let telemetry=null;
-  try{telemetry=createTelemetry(storage??globalThis.localStorage);}catch{telemetry=null;}
+  try{telemetry=createTelemetry(storage??saveSlotStorage(slot,()=>globalThis.localStorage));}catch{telemetry=null;}
   let channel=null;
-  try{if(Channel)channel=new Channel(APP_CHANNEL);}catch{channel=null;}
+  try{if(Channel)channel=new Channel(APP_CHANNEL+suffix);}catch{channel=null;}
   if(indexedDB){
     try{
-      const app=await createApp({adapter:createIndexedDbAdapter({indexedDB}),lock:createWriterLock({locks}),
+      const app=await createApp({adapter:createIndexedDbAdapter({indexedDB,name:SAVE_NAMESPACE+suffix}),
+        lock:createWriterLock({locks,name:WRITER_LOCK+suffix}),
         channel,telemetry,handlers,settlers,log});
       if(app.status!=='unavailable')return app;
       log?.warn?.('IndexedDB unavailable; progress is kept in memory only',app.code);
