@@ -997,3 +997,13 @@ test('damaged landing reopens the recovery choice without modifying the original
     assert.deepEqual(deserialize(readFileSync(file)).idb[ns].current,raw);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('first-sortie drag guidance is informational and the pause icon has its own non-image fallback',()=>{
+  const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../../assets/ux-r.css',import.meta.url),'utf8');
+  assert.match(html,/<div id="tut" hidden><span class="drag-guide" aria-hidden="true">/);
+  assert.match(html,/#tut\s*\{[^}]*pointer-events:\s*none/);
+  assert.match(html,/@media\(prefers-reduced-motion:reduce\)\s*\{\s*#tut \.drag-track::after\s*\{\s*animation:none/);
+  assert.match(css,/#hud #btnPause::before\{display:block;[^}]*border-left:[^}]*border-right:/);
+  assert.match(css,/#hud #btnPause::after\{[^}]*pointer-events:none;[^}]*--product-assets-ux-r-art-ux-r-pause-v01/);
+});
