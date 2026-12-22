@@ -616,7 +616,8 @@ function goLanding() {
   show('scrLanding');
 }
 function enterGame() {
-  if (modalOpen() || app.status === 'damaged' || app.status === 'incompatible') return;
+  if (modalOpen() || app.status === 'incompatible') return;
+  if (app.status === 'damaged') { offerDamagedSaveOptions(); return; }
   const stale = !app.readOnly && app.active();
   // A clean first launch goes straight to L1 through the existing story and save gates.
   // A saved route, read-only session, or in-progress battle still belongs to the hub.
@@ -5642,11 +5643,11 @@ on('resetYes', () => {
 });
 
 function offerDamagedSaveOptions() {
-  const buttons = [{ label: '데이터 설정 열기', primary: true, fn: () => openLandingSettings(true) }];
+  const buttons = [{ label: '데이터 설정 열기', primary: freshSave, fn: () => openLandingSettings(true) }];
   if (!freshSave) {
     const resuming = hasFreshSlot();
     const label = resuming ? '새 게임 이어하기' : '새 게임 시작';
-    buttons.push({ label, fn: () => notice(
+    buttons.unshift({ label, primary: true, fn: () => notice(
       resuming ? '새 게임을 이어갈까요?' : '새 게임을 시작할까요?',
       resuming ? '기존 저장은 그대로 두고, 새로 시작했던 진행을 이어가요.' : '기존 저장은 그대로 두고, 별도의 저장으로 처음부터 시작해요.',
       [
@@ -5669,6 +5670,7 @@ function start() {
   resize();
   prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
   goLanding();
+  $('bootStatus').hidden = true;
   if (!presettled() && !navigator.connection?.saveData) {
     const warmVillage = () => { if (mode === 'landing') void warmImages(VILLAGE_ART); };
     if (typeof requestIdleCallback === 'function') requestIdleCallback(warmVillage, {timeout:1500});

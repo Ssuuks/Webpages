@@ -2,6 +2,12 @@
 // settlement, notices and post-commit telemetry over the real P01 repository.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {serialize,deserialize} from 'node:v8';
+import {fileURLToPath} from 'node:url';
 import {boot,lockHub,channelHub,storage,campaignFacts,campaignCtx,battleActive,createMemoryAdapter} from './fixtures.mjs';
 import {createTelemetry} from '../../assets/domain/telemetry.js';
 import {UI_OWNER_COMMANDS} from '../../assets/app/commands.js';
@@ -954,5 +960,40 @@ test('product: first sortie waits for prologue completion, skip and resumed curs
   }catch(error){
     if(error.code==='EPERM')t.skip('sandbox blocks child-process spawning; CI runner executes this check');
     else throw error;
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+
+test('damaged landing reopens the recovery choice without modifying the original save',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'a01-damaged-landing-'));
+  const file=join(dir,'storage.bin');
+  const raw={corrupt:true};
+  const ns='numbers-squad.ar.save.v1';
+  writeFileSync(file,serialize({idb:{[ns]:{current:raw}},ls:{}}));
+  try{
+    const code=`
+      import assert from 'node:assert/strict';
+      import {install} from './dom-stub.mjs';
+      import {installPersistentStorage} from './idb-stub.mjs';
+      install();installPersistentStorage(process.argv[1]);
+      const el=id=>document.getElementById(id);
+      const buttons=[];
+      el('noticeBtns').appendChild=b=>{buttons.push(b);return b;};
+      await import('../../assets/main.js');
+      for(let n=0;n<80&&el('scrNotice').hidden;n++)await new Promise(r=>setTimeout(r,20));
+      assert.equal(globalThis.__squad.app.status,'damaged');
+      assert.equal(el('scrNotice').hidden,false);
+      assert.equal(el('bootStatus').hidden,true);
+      assert.equal(buttons[0].textContent,'새 게임 시작');
+      assert.match(buttons[0].className,/primary/);
+      buttons.find(b=>b.textContent==='닫기').__fire('click');
+      assert.equal(el('scrNotice').hidden,true);
+      el('landingPlay').__fire('click');
+      assert.equal(el('scrNotice').hidden,false);
+      assert.equal(buttons.at(-3).textContent,'새 게임 시작');
+      process.exit(0);
+    `;
+    execFileSync(process.execPath,['--input-type=module','-e',code,file],{cwd:fileURLToPath(new URL('.',import.meta.url)),timeout:20000});
+    assert.deepEqual(deserialize(readFileSync(file)).idb[ns].current,raw);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
