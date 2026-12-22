@@ -154,6 +154,31 @@ test('fetchAhead: leaving drops what is only queued, unless another screen wants
   assert.deepEqual(calls, ['q1', 'q2', 'q3', 'q5', 'q4']);
 });
 
+test('fetchAhead: in-flight and completed entries retain no screen cancellation signals', async () => {
+  const source = readFileSync(new URL('../../assets/vn-player.js', import.meta.url), 'utf8');
+  const prefix = source.slice(0, source.indexOf('/* 기다려도 ms')).replaceAll('export ', '');
+  const requests = []; let complete;
+  const ctx = vm.createContext({Promise, AbortController, fetch: src => {
+    requests.push(src); return new Promise(done => { complete = done; });
+  }});
+  vm.runInContext(prefix + ';this.prefetch=fetchAhead;this.cache=ahead;', ctx);
+  const first = new AbortController(), loaded = ctx.prefetch(['same'], first.signal);
+  assert.equal(ctx.cache.get('same').signals, null);
+  const next = new AbortController(), alsoLoaded = ctx.prefetch(['same'], next.signal);
+  first.abort(); next.abort();
+  assert.equal(ctx.cache.get('same').signals, null);
+  complete({ok: true, blob: async () => ({})});
+  assert.deepEqual(Array.from(await loaded), [true]);
+  assert.deepEqual(Array.from(await alsoLoaded), [true]);
+  for (let i=0; i<300; i++) {
+    const screen = new AbortController();
+    assert.deepEqual(Array.from(await ctx.prefetch(['same'], screen.signal)), [true]);
+    screen.abort();
+  }
+  assert.equal(ctx.cache.get('same').signals, null);
+  assert.deepEqual(requests, ['same']);
+});
+
 test('a picture already on its way is asked for urgently once when a screen starts waiting for it', async t => {
   const prior = globalThis.Image, asked = [], arrive = [];
   t.after(() => { globalThis.Image = prior; });

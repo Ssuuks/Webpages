@@ -41,8 +41,11 @@ const ahead = new Map(), aheadQueue = [];
 let aheadBusy = 0;
 function pumpAhead() {
   while (aheadBusy < AHEAD_LANES && aheadQueue.length) {
-    const { src, done, signals } = aheadQueue.shift();
+    const entry = aheadQueue.shift(), { src, done, signals } = entry;
     if (signals.every((s) => s?.aborted)) { ahead.delete(src); done(false); continue; }
+    // Once started, the fetch finishes regardless of navigation. Drop all requesters
+    // now so a cached result never retains a screen's AbortSignal.
+    entry.signals = null;
     aheadBusy++;
     fetch(src, { priority: 'low' }).then((r) => (r.ok ? r.blob().then(() => true) : false)).catch(() => false)
       .then((ok) => { aheadBusy--; if (!ok) ahead.delete(src); done(ok); pumpAhead(); });
@@ -53,7 +56,7 @@ export function fetchAhead(srcs, signal = null) {
   const all = [...new Set((srcs || []).filter(Boolean))].map((src) => {
     if (held.has(src)) return held.get(src).ready;
     const hit = ahead.get(src);
-    if (hit) { hit.signals.push(signal); return hit.ready; }
+    if (hit) { hit.signals?.push(signal); return hit.ready; }
     const entry = { src, signals: [signal] };
     entry.ready = new Promise((done) => { entry.done = done; });
     ahead.set(src, entry); aheadQueue.push(entry);
