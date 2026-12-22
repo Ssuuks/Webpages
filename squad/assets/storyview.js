@@ -419,7 +419,7 @@ export function createStoryView(ctx) {
   /* N02 already validated access. A replay here has no scene/save/points command. */
   // JSON replay never invokes progression, ownership or reward commands.
   function playJSON(source, {id='vn-preview',title='',offset=0,onEnd}={}) {
-    const {frames,camp}=parseVNJSON(source);
+    const {frames,camp,bgm}=parseVNJSON(source);
     if(camp){
       if(!Array.isArray(camp.choices)||camp.choices.length!==2)return false;
       const options=camp.choices.map((x,i)=>({id:String(i),text:x.choice||((i+1)+'번째 답변')}));
@@ -428,7 +428,11 @@ export function createStoryView(ctx) {
       }),onEnd);
     }
     if(!Number.isInteger(offset)||offset<0||offset>=frames.length)return false;
-    return play([{id,title,catalogVisual:true,lines:frames.slice(offset)}],onEnd,{replay:true});
+    const lines=frames.slice(offset);
+    // 중간 컷부터 재생해도 앞 컷에서 바꾼 곡을 이어 간다
+    const carried=frames.slice(0,offset+1).findLast(f=>f.bgm)?.bgm;
+    if(carried)lines[0]={...lines[0],bgm:carried};
+    return play([{id,title,catalogVisual:true,lines,...(bgm?{bgm}:{})}],onEnd,{replay:true});
   }
   function playExcerpt(title, lines, background = 'town-plaza') {
     if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;

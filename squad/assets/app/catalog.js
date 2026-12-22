@@ -40,9 +40,10 @@ export function localVNProduct(base,record){
   if(!edits.size)return base;
   const definitions=base.definitions.map(def=>{
     if(def.namespace!=='narrative-scene'||!edits.has(def.id))return def;
-    const data=def.data,{frames,camp}=edits.get(def.id);
+    const data=def.data,{frames,camp,bgm}=edits.get(def.id);
     if(!Array.isArray(frames)||!frames.length||frames.some(f=>f.options))throw Error('잘못된 컷 · '+def.id);
     const next={...data,frames};
+    if(bgm)next.bgm=bgm;else delete next.bgm;
     if(data.camp){
       if(frames.length!==data.frames.length||camp?.choices?.length!==data.camp.choices.length)throw Error('모닥불 형식 오류');
       next.camp={choices:data.camp.choices.map((choice,i)=>{

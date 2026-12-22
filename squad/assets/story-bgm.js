@@ -2,7 +2,8 @@
    우선순위: 대사의 bgm → 장면의 bgm → 아래 PICK(사람이 읽고 정한 곳) → 표정 · 대사로 자동 판정.
    대사 한 줄짜리(일상 · 야영)와 발췌는 곡을 바꾸지 않는다(null = 지금 곡 그대로). */
 
-export const CUES = ['day', 'tense', 'sad', 'resolve'];
+import { BGM_CUES as CUES } from './catalog/narrative-data.js';
+export { CUES };
 
 /* 자동 판정: 표정은 크게, 대사 낱말은 작게 센다. 뚜렷하지 않으면 일상 */
 const WORDS = {
@@ -75,11 +76,13 @@ export const PICK = {
 
 export const sceneKey = (id) => String(id || '').replace(/^narrative-scene:/, '');
 
-/* lines의 i번째 대사에서 틀 곡. null이면 바꾸지 않는다 */
+/* lines의 i번째 대사에서 틀 곡. 원본에 지정한 bgm(컷 → 장면)이 먼저고, 없으면 위 표 → 자동.
+ * null이면 바꾸지 않는다 */
 export function cueAt(scene, lines, i = 0) {
-  if (!scene || scene.excerpt || !Array.isArray(lines) || lines.length < 2) return null;
+  if (!scene || scene.excerpt || !Array.isArray(lines) || !lines.length) return null;
   for (let k = Math.min(i, lines.length - 1); k >= 0; k--) if (CUES.includes(lines[k].bgm)) return lines[k].bgm;
   if (CUES.includes(scene.bgm)) return scene.bgm;
+  if (lines.length < 2) return null;
   const pick = PICK[sceneKey(scene.id)];
   if (typeof pick === 'string') return pick;
   if (pick) {

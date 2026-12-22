@@ -155,3 +155,26 @@ test('서사곡: 지정한 장면과 대사 지점이 실제로 있고, 곡이 �
   assert.equal(cueAt({ id: 'x', excerpt: true }, [{ text: 'a' }, { text: 'b' }], 0), null);
   assert.equal(cueAt({ id: 'x', bgm: 'sad' }, [{ text: 'a' }, { text: 'b', bgm: 'tense' }], 1), 'tense');
 });
+
+test('서사곡: 원본에 지정한 bgm이 편집 JSON·초안·로컬 반영·재생까지 이어지고, 모르는 곡은 거절한다', async () => {
+  const { parseVNJSON, vnSceneJSON } = await import('../assets/catalog/narrative-data.js');
+  const { publishedCatalog, localVNProduct } = await import('../assets/app/catalog.js');
+  const { catalogScenePresentation } = await import('../assets/domain/scene.js');
+  const { cueAt } = await import('../assets/story-bgm.js');
+  const M = await import('../testlab/vn-editor-model.js');
+  const def = publishedCatalog.definitions.find((d) => d.namespace === 'narrative-scene' && !d.data.camp && d.data.frames.length > 2);
+  const doc = JSON.parse(vnSceneJSON(M.preview(def)));
+  doc.bgm = 'sad';
+  doc.frames[1].bgm = 'resolve';
+  const entry = M.replaceVNContent(M.newEntry(def, {}), parseVNJSON(JSON.stringify(doc)), null, () => 'x');
+  M.validateDraft({ ...M.emptyDraft(), entries: [entry] });
+  assert.ok(M.changed(entry));
+  const product = localVNProduct(publishedCatalog, { catalog: publishedCatalog.contentHash, history: [{ changes: [{ id: def.id, after: M.preview(def, entry) }] }] });
+  const scene = catalogScenePresentation(def.id, product);
+  assert.deepEqual([0, 1, 2].map((i) => cueAt(scene, scene.lines, i)), ['sad', 'resolve', 'resolve']);
+  // ""로 지우면 지정 해제(자동)
+  const cleared = M.replaceVNContent(entry, parseVNJSON(JSON.stringify({ ...doc, bgm: '' })), null, () => 'y');
+  assert.equal(M.preview(def, cleared).bgm, undefined);
+  assert.throws(() => parseVNJSON(JSON.stringify({ ...doc, bgm: 'x' })), /bgm/);
+  assert.throws(() => parseVNJSON(JSON.stringify({ frames: [{ who: 'narr', text: 'a', bgm: 'x' }] })), /bgm/);
+});
