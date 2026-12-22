@@ -6,7 +6,7 @@ import {strikeSpan} from './strike-aim.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 // Bodies a boss brings into its own fight: walls draw as the shipped road wall, decoys as the boss itself.
-const DUEL_WALLS = new Set(['wall','wall-weak']), DUEL_LOOK = {sentry:{look:'sentry'},'hot-drum':{elite:'rolling-drum'}};
+const DUEL_WALLS = new Set(['wall','wall-weak']), DUEL_LOOK = {sentry:{look:'sentry'},snowball:{look:'snowball'},'hot-drum':{elite:'rolling-drum'}};
 const DECOY = 'decoy';
 /** Presentation facts of a styled boss (projection `boss.duel`); a boss without a duel keeps its shipped shape. */
 const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
@@ -233,7 +233,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         if(cell)ev.push({t:'flip',row:row.id,v:c.value,cap:c.cap,x:(cell.x0+cell.x1)/2,x0:cell.x0,x1:cell.x1,z:c.z});
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
         const id=tail(c.def);
-        if(id==='hot-drum'||id===DECOY||DUEL_WALLS.has(id)){ev.push({t:'duelBreak',what:id,x:c.x,z:c.z});continue;}
+        if(id==='hot-drum'||id==='snowball'||id===DECOY||DUEL_WALLS.has(id)){ev.push({t:'duelBreak',what:id,x:c.x,z:c.z});continue;}
         ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z});
       } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
         ev.push({t:'propBreak',def:tail(c.def)});

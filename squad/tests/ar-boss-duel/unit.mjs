@@ -178,7 +178,7 @@ test('midbosses fight like their region boss, scaled down: same style and act, w
   const pairs=[['mid-lost-giant','desert'],['mid-yeti','snow'],['mid-demolition','city'],['mid-mycelium','forest'],['mid-coal','lava'],['mid-conductor','park']];
   for(const [mid,named] of pairs){
     const m=content.battle.require('bboss','bboss:'+mid).data,n=content.battle.require('bboss','bboss:'+named).data;
-    assert.deepEqual(m.style,n.style,mid);assert.equal(m.patterns[0].role,n.patterns[0].role,mid);
+    assert.deepEqual(m.style,n.style,mid);if(mid==='mid-yeti')assert.equal(m.patterns[0].role,'snowball');else assert.equal(m.patterns[0].role,n.patterns[0].role,mid); // the yeti rolls snow; roll call belongs to 빙수
     assert.ok(m.attack<n.attack&&m.gap>n.gap&&m.tier<n.tier,mid);
     assert.ok(m.patterns.length<=n.patterns.length&&!m.patterns.some(p=>p.kind==='combo'),mid);
     const {cues}=play(mid,{seconds:40,hp:9000}),roleOf=i=>m.patterns[i].role;
@@ -186,6 +186,18 @@ test('midbosses fight like their region boss, scaled down: same style and act, w
   }
   const walls=play('mid-demolition',{seconds:6,each:s=>{const w=s.view().foes.filter(f=>f.def==='bfoe:wall');if(w.length)assert.equal(w.length,2);}});assert.ok(walls);
   let decoys=0;play('mid-mycelium',{seconds:6,each:s=>{decoys=Math.max(decoys,s.view().foes.filter(f=>f.def==='bfoe:decoy').length);}});assert.equal(decoys,1);
+});
+
+test('the yeti rolls one snowball down the squad column: it grows with distance, breaks into an opening, and can be left behind',()=>{
+  const track=(o,steer)=>{const {s}=arena('mid-yeti',o),seen=[],out={seen,rest:0,lost:0,sentry:0};
+    for(let i=0;i<60*9&&!s.result();i++){const v=s.view(),b=v.foes.find(f=>f.def==='bfoe:snowball');out.sentry+=v.foes.some(f=>f.def==='bfoe:sentry');if(b)seen.push({r:b.r,x:b.x,z:b.z,sx:v.squad.x});
+      s.step({tx:steer(b,v)});for(const c of s.cues()){if(c.kind==='bossRest')out.rest++;if(c.kind==='loss'&&c.cause==='foe')out.lost+=c.amount;}}
+    return out;};
+  const hold=track({hp:20000},()=>0),leave=track({hp:900000,troops:10},(b,v)=>b?(b.x>0?-4:4):v.squad.x);
+  assert.equal(hold.sentry,0);assert.ok(hold.seen.length>30);assert.ok(Math.abs(hold.seen[0].x-hold.seen[0].sx)<.6,'aimed at the squad');
+  assert.ok(hold.seen[0].r<.7&&hold.seen.every((b,i,a)=>!i||b.z>a[i-1].z||b.r>=a[i-1].r-1e-9),'grows while it rolls');
+  assert.ok(hold.rest>=1,'broken ball opens the boss');
+  assert.ok(Math.max(...leave.seen.map(b=>b.r))>1.35,'full size when it is not broken');assert.equal(leave.lost,0,'the other lane is safe');assert.ok(leave.rest>=1);
 });
 
 test('real stages: a midboss shows its act and an average squad clears it',()=>{

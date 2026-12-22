@@ -1917,6 +1917,7 @@ export function createRenderer(cvs, opt = {}) {
         }
         case 'duelBreak':   // 보스가 데려온 큰 몸이 부서졌다: 불통은 폭발, 분신은 연기, 벽은 돌가루
           if (e.what === 'hot-drum') { fx('boom', e.x, 0.9, e.z, 0.5); burst(e.x, 0.8, e.z, 12, FX_COL.boom, 4, 5, 0.6); ring(e.x, e.z, 0.5, 6, 0.4, '#FFB347', { thick: 2 }); shake(0.3); }
+          else if (e.what === 'snowball') { burst(e.x, 0.9, e.z, 22, ['#FFFFFF', '#DCEBFA', '#A9C6E8'], 5, 5, 0.7); fx('puff', e.x, 0.9, e.z, 0.7); ring(e.x, e.z, 0.4, 3, 0.3, '#DCEBFA', { thick: 2 }); shake(0.22); }
           else if (e.what === 'decoy') { fx('puff', e.x, 2, e.z, 0.7); fx('puff', e.x, 0.8, e.z, 0.6); burst(e.x, 1.5, e.z, 14, FX_COL.purple, 3, 3); }
           else { burst(e.x, 1, e.z, 20, FX_COL.dust, 5, 5, 0.8); fx('puff', e.x, 0.8, e.z, 0.6); shake(0.3); }
           break;
@@ -3647,6 +3648,45 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   /* ---------- 좀비 ---------- */
+  /* 설인의 눈덩이: 구를수록 커지는 몸(f.r)을 화면 도트 크기 그대로 굽는다. 움푹한 자국은 공 표면의 점이라 앞으로 구르는 것이 보인다 */
+  const snowCache = new Map(), SNOW_TURNS = 12, SNOW_TONES = ['#FFFFFF', '#DCEBFA', '#A9C6E8', '#7C9FCC'];
+  const SNOW_DENTS = [[0.1, 0.2], [0.55, 1.5], [-0.5, 2.4], [0.25, 3.4], [-0.3, 4.3], [0.6, 5.0], [-0.65, 5.6]];
+  function snowballSprite(R, turn) {
+    const key = R + ':' + turn, hit = snowCache.get(key);
+    if (hit) return hit;
+    const cv = document.createElement('canvas'), w = cv.width = cv.height = R * 2 + 3, g = cv.getContext('2d'), c = R + 1, spin = turn / SNOW_TURNS * Math.PI * 2;
+    const dents = SNOW_DENTS.map(([x, a]) => { const k = Math.sqrt(1 - x * x); return [x, -Math.cos(a + spin) * k, Math.sin(a + spin) * k]; }).filter(p => p[2] > 0);
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+      const nx = (x - c) / R, ny = (y - c) / R, d = nx * nx + ny * ny;
+      if (d > (1 + 1.2 / R) ** 2) continue;
+      if (d > 1) { g.fillStyle = OUT; g.fillRect(x, y, 1, 1); continue; }
+      const nz = Math.sqrt(1 - d), lit = -0.45 * nx - 0.65 * ny + 0.61 * nz;
+      let tone = lit > 0.62 ? 0 : lit > 0.18 ? 1 : lit > -0.25 ? 2 : 3;
+      const near = Math.max(...dents.map(p => p[0] * nx + p[1] * ny + p[2] * nz), -1);
+      if (near > 0.955) tone = Math.min(3, tone + 1); else if (near > 0.925 && tone) tone--;
+      g.fillStyle = SNOW_TONES[tone]; g.fillRect(x, y, 1, 1);
+    }
+    if (snowCache.size > 400) snowCache.clear();
+    snowCache.set(key, cv);
+    return cv;
+  }
+  function drawSnowball(s, f, bio) {
+    if (!project(view, f.x, 0, f.z)) return;
+    const a = fadeIn(P.d);
+    if (!a) return;
+    const R = Math.max(3, Math.round(f.r * P.s)), turn = ((Math.floor(-f.z / Math.max(0.3, f.r) / (Math.PI * 2) * SNOW_TURNS) % SNOW_TURNS) + SNOW_TURNS) % SNOW_TURNS;
+    const cv = snowballSprite(R, turn), x = Math.round(P.x) - R - 1, y = Math.round(P.y) - R * 2;
+    if (a < 1) ctx.globalAlpha = a;
+    ctx.fillStyle = bio.shadow; ellipse(P.x, P.y, R * 1.1, Math.max(2, R * 0.36));
+    // 지나온 자리의 눌린 눈
+    ctx.fillStyle = 'rgba(255,255,255,.7)';
+    for (let i = 0; i < 4; i++) { const k = ((s.t * 5 + i * 0.27) % 1); ctx.fillRect(Math.round(P.x + (i % 2 ? 1 : -1) * R * (0.7 + k * 0.6)), Math.round(P.y - k * R * 0.6), 2, 2); }
+    const white = flashFoe.on(f.id, f.hitT, s.t, time, reduce);
+    if (white) { ctx.save(); ctx.filter = 'brightness(1.25)'; }
+    ctx.drawImage(cv, x, y);
+    if (white) ctx.restore();
+    ctx.globalAlpha = 1;
+  }
   function drawFoe(s, f, lag, bio) {
     if (f.elite === 'mole' && !f.up) {   // 83절 땅굴 좀비: 땅속 흙더미(들썩이면 흔들린다)
       if (!project(view, f.x, 0, f.z)) return;
@@ -3656,6 +3696,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle = '#A07A50'; ctx.fillRect(Math.round(P.x + sh - rx * 0.3), Math.round(P.y - ry), 2, 1);
       return;
     }
+    if (f.look === 'snowball') { drawSnowball(s, f, bio); return; }
     const moving = f.kind !== 'spit' && f.awake && f.lp !== 1 && f.lp !== 2;   // 도약 좀비(46.6)는 웅크리기·뛰기 동안 걸음을 앞질러 그리지 않는다
     const approachingSpit = !!s.raid?.front && f.kind === 'spit' && f.spd > 0;
     const z = moving || approachingSpit ? f.z + f.spd * lag : f.z;

@@ -65,7 +65,7 @@ test('C inventory: 47 bound rows, wind is StageSpec-only, 15 added IDs including
     const ns=id.split(':')[0]; assert.ok((ns.startsWith('l2')?C.l2:C.battle).get(ns,id),id);
   }
   assert.equal(C.battle.list('bboss').filter(x=>!x.id.includes('c-test')).length,20); // + bboss:grand (endless great king)
-  assert.equal(C.battle.list('bfoe').length,24); // + sentry, decoy, wall, wall-weak, hot-drum (boss duels)
+  assert.equal(C.battle.list('bfoe').length,25); // + sentry, decoy, wall, wall-weak, hot-drum, snowball (boss duels)
   const affinity=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
   assert.equal(affinity.length,7); // APPROVED-DIFF 2026-12-23: the squad's 소총 and 산탄총 have their own affinity rows
   for(const row of affinity) for(const type of ['human','shield','large','building']) assert.ok(Number.isFinite(row[type]));
@@ -245,9 +245,9 @@ test('C production boss stagger is contact-only and pushes away before reapproac
   const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
 });
 
-test('TARGET01 all 44 production enemy types classified, hittable props and enemy scores unique',()=>{
+test('TARGET01 all 45 production enemy types classified, hittable props and enemy scores unique',()=>{
   const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')].filter(x=>!x.id.includes('c-test'));
-  assert.equal(ds.length,44);
+  assert.equal(ds.length,45);
   for(const {data:d} of ds){
     assert.ok(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=5);
     assert.ok(Number.isInteger(d.targetPriority)&&d.targetPriority>=0&&d.targetPriority<=100);
@@ -256,7 +256,7 @@ test('TARGET01 all 44 production enemy types classified, hittable props and enem
   const props=C.battle.list('bprop').filter(x=>x.data.hittable!==false);
   assert.equal(props.length,11);
   const scores=[...ds,...props].map(x=>x.data.targetPriority);
-  assert.equal(new Set(scores).size,55);
+  assert.equal(new Set(scores).size,56);
   assert.ok(C.battle.require('bfoe','bfoe:officer').data.targetPriority>C.battle.require('bboss','bboss:lava').data.targetPriority);
 });
 test('TARGET02 catalog rejects invalid tier, fractional priority, unknown/duplicate tag and partial metadata',()=>{

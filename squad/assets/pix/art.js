@@ -794,6 +794,7 @@ export const ICONS = {
   pat_split: ['...RRR...', '...RRR...', '...RRR...', '.........', 'gg.RRR.gg', 'gg.RRR.gg', 'gg.RRR.gg', 'gg.....gg', 'gg.....gg'],
   pat_wall: ['ddd1.1ddd', 'ddd.11ddd', 'ddd1.1ddd', 'ddd11.ddd', '.........', '.R..R..R.', '.R..R..R.', 'RRRRRRRRR', '.R..R..R.'],
   pat_throw: ['......R..', '.....RRR.', '....RRRRR', '.....RRR.', '......R..', '...RR....', '..RR.....', '.RR......', 'RR.......'],
+  pat_snowball: ['...JJJ...', '.JWWJJJ..', '.WWJJJJj.', 'JWJJJJJjj', 'JJJJJjJjj', 'JJJJJJjjj', '.JJjJjjj.', '..jjjjj..', '...jjj...'],
   pat_hug: ['..RRRRR..', '.R.....R.', 'R.......R', '.....R...', '....RRR..', '...R.R.R.', '.....R...', '.DDDDDDD.', 'DDDDDDDDD'],
   pat_corner: ['RRR......', 'RRR...R..', 'RRR..RR..', 'RRR.RRRRR', 'RRR.RRRRR', 'RRR..RR..', 'RRR...R..', 'RRR......', 'DDD......'],
   pat_patrol: ['..1......', '.111.....', '..1......', '.........', 'RR.RR.1..', 'RR.RR.11.', 'RR.RR.111', 'RR.RR.11.', 'DD.DD.1..'],

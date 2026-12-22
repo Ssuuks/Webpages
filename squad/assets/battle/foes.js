@@ -27,7 +27,7 @@ export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   const id = ctx.newId();
   ctx.link(l2, { role: 'foe:' + d.label, def: defId, kind: 'foe', id });
   // mv: the movement act in progress (charge/leap/burrow); used: the one-shot act already started; ev: next evade time.
-  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null, ...(instance.recoil ? { recoil: instance.recoil } : {}) };
+  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null, ...(instance.recoil ? { recoil: instance.recoil } : {}), ...(d.grow ? { grow: { z, attack: instance.attack ?? d.attack } } : {}) };
   ctx.st.foes.active.push(rec);
   return rec;
 }
@@ -195,6 +195,11 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
     if (d.evade && t + 1e-9 >= f.ev) { f.ev = t + d.evade.every; x += (rand(ctx.st.rng.ai) < 0.5 ? -1 : 1) * d.evade.dx; }
     x = clampX(x + windAt(z) * DT);
     if (x !== e.x || z !== e.z) ctx.l2.move(f.l2, x, z);
+    if (d.grow) { // size and weight follow the distance rolled, so a held ball stops growing
+      const k = Math.max(0, Math.min(1, (f.grow.z - z) / d.grow.over));
+      ctx.l2.setShape(f.l2, { r: d.r + (d.grow.r - d.r) * k });
+      ctx.l2.setBase(f.l2, { attack: f.grow.attack * (1 + (d.grow.attack - 1) * k) });
+    }
   }
   return out;
 }

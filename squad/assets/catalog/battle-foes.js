@@ -59,7 +59,7 @@ export const l2 = [
   ab('drumroll', { ...point(1), coefficient: 0 }),
   // Boss duels (boss-duel.js). Lane strikes of a combo, melee swing, jump, and the blast of a broken thrown drum.
   ...COMBO_ROLES.map(key => ab(key, { targeting: near('point'), range: M(40), shape: line(27, 2.8) })),
-  ...['rollcall', 'split', 'wall', 'throw'].map(key => ab(key, { ...point(1), coefficient: 0 })),
+  ...['rollcall', 'split', 'wall', 'throw', 'snowball'].map(key => ab(key, { ...point(1), coefficient: 0 })),
   ab('club', { range: M(10), period: S(1.3), coefficient: 1.4 }),
   ab('hug', { ...point(2.1), coefficient: 1.6 }),
   ab('recoil', { attackType: 'l2attack:light', ...event(2), targetLabels: ['boss'] }),
@@ -113,6 +113,8 @@ const ACT = {
   split: { role: 'split', weight: 6, every: 3.5, first: 1.2, warn: 0.9, kind: 'summon', scene: 'split', foe: F('decoy'), size: { secs: 0.9, share: 0.036 }, life: 8, find: { secs: 2.2, share: 0.09 }, rest: EXPOSED(3, 1.8) },
   wall: { role: 'wall', weight: 6, every: 3.4, first: 1, warn: 0.9, kind: 'summon', scene: 'wall', mix: false, foe: F('wall'), size: { secs: 14, share: 1 }, weak: { foe: F('wall-weak'), secs: 1.6, share: 0.075 }, rest: EXPOSED(2.8, 1.6) },
   throw: { role: 'throw', weight: 6, every: 3.2, first: 1, warn: 0.6, kind: 'summon', scene: 'throw', foe: F('hot-drum'), size: { secs: 0.64, share: 0.0225 }, recoil: { ability: A('recoil'), share: 0.08, within: 12 } },
+  // One ball down the squad's own lane: break it while small, or leave the lane.
+  snowball: { role: 'snowball', weight: 6, every: 3.2, first: 1, warn: 0.9, kind: 'summon', scene: 'roll', foe: F('snowball'), size: { secs: 3, share: 0.18 }, rest: EXPOSED(2, 1.5) },
   hug: { role: 'hug', weight: 6, every: 6.5, first: 4.5, warn: 1.6, kind: 'pounce', rest: EXPOSED(2.2, 1.8) },
   // Shipped basics
   slam: basic('slam', 3, 3), double: basic('double', 4.5, 3), volley: basic('volley', 4, 3), wide: basic('wide', 6, 5),
@@ -146,7 +148,7 @@ const DUELS = [
 const MID_BASICS = { slam: { every: 5, first: 4 }, double: { every: 7, first: 4 }, volley: { every: 6.5, first: 4 } };
 const MIDS = [
   ['mid-lost-giant', '길 잃은 거인', 400, 4, 'brawl', ['charge', 'slam'], {}, ['tank', 'melee'], 77],
-  ['mid-yeti', '설인', 460, 4, 'far', ['rollcall', 'slam'], { rollcall: { every: 7, count: 5, line: { gaps: 0, rows: 2, dz: 1.5 } } }, ['tank', 'melee', 'summon'], 78],
+  ['mid-yeti', '설인', 460, 4, 'far', ['snowball', 'slam'], {}, ['tank', 'area', 'summon'], 78],
   // Two walls and an open lane instead of a weak wall to break.
   ['mid-demolition', '철거 작업자', 480, 5, 'far', ['wall', 'slam'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 } } }, ['tank', 'area', 'summon'], 79],
   ['mid-mycelium', '균사 거인', 430, 4, 'near', ['split', 'volley'], { split: { every: 9, count: 1, life: 5 } }, ['tank', 'ranged', 'summon'], 80],
@@ -208,6 +210,8 @@ export const battle = [
   foe('wall', { tier: 2, targetPriority: 17, tags: ['obstacle'], label: '밀려오는 벽', defense: 'building', hp: 2400, r: 1.6, speed: 3.4, moveScale: 1, attack: 36 }),
   foe('wall-weak', { tier: 2, targetPriority: 14, tags: ['obstacle'], label: '금 간 벽', defense: 'building', hp: 280, r: 1.6, speed: 3.4, moveScale: 1, attack: 26 }),
   foe('hot-drum', { targetLabel: 'prop', tier: 2, targetPriority: 15, tags: ['explosive', 'obstacle'], label: '불붙은 드럼통', defense: 'building', hp: 108, r: 0.9, speed: 5.2, moveScale: 1, attack: 22, seek: 1.5 }),
+  // Grows as it rolls: r and attack go from the values here to `grow` over the first `over` metres.
+  foe('snowball', { targetLabel: 'prop', tier: 2, targetPriority: 19, tags: ['obstacle'], label: '눈덩이', defense: 'building', hp: 100, r: 0.6, speed: 5, moveScale: 1, attack: 10, grow: { over: 12, r: 1.4, attack: 2.4 } }),
   ...DUELS.map(([key, label, hp, attack, style, roles, , tags, priority]) => duel(key, { tier: 5, targetPriority: priority, tags }, label, hp, attack * NAMED_ATTACK, [{ style, roles }])),
   // C02 finale uses a single positional mechanic and ordinary contact.
   boss('last-parade', { tier:5, targetPriority:100, tags:['tank','melee'] }, '마지막 퍼레이드 차', 1350, 5, [],

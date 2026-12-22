@@ -101,7 +101,7 @@ export const FACILITY_KINDS = Object.freeze(['attack', 'barricade', 'supply', 'r
  *  summon = telegraphed spawn of foes (event path). */
 export const PATTERN_KINDS = Object.freeze(['strike', 'charge', 'summon', 'pounce', 'combo']);
 /** Summon scenes of a styled boss (boss-duel.js): wall = three moving walls, one weak; split = decoys; throw = one body. */
-export const SUMMON_SCENES = Object.freeze(['wall', 'split', 'throw']);
+export const SUMMON_SCENES = Object.freeze(['wall', 'split', 'throw', 'roll']);
 
 const num = (extra = {}) => ({ type: 'number', ...extra });
 const opt = s => ({ ...s, optional: true });
@@ -266,6 +266,7 @@ function semanticBoss(b, ctx) {
     if (p.scene && p.kind !== 'summon') fail('patterns.' + i + '.scene', 'RANGE', 'only a summon pattern has a scene');
     if ((p.scene || p.size) && !p.size) fail('patterns.' + i + '.size', 'REQUIRED', 'a scene sizes its bodies');
     if (p.scene === 'wall' && !p.rest) fail('patterns.' + i + '.rest', 'REQUIRED', 'a wall ends in a rest');
+    if (p.scene === 'roll' && !p.rest) fail('patterns.' + i + '.rest', 'REQUIRED', 'a rolled body ends in a rest');
     if (p.scene === 'split' && !(p.life && p.find && p.rest)) fail('patterns.' + i + '.find', 'REQUIRED', 'a split has life, find and rest');
     if (p.line && p.line.gaps >= (p.count ?? 1)) fail('patterns.' + i + '.line.gaps', 'RANGE', 'gaps leave at least one foe per row');
   });
@@ -295,6 +296,8 @@ export const battleContracts = Object.freeze({
       // CD-BAL AI P0/P1 pursuit profile (BE R4): lateral cap, activation range, reaction lag, flank approach, close-range
       // rush, escort-behind-a-lead and light spread. Shared enemy data only; no per-stage enemy overrides.
       // seek: lateral drift (m/s) toward the squad for summoned bodies, which otherwise keep their line.
+      // grow: a rolling body reaches radius `r` and `attack` x its spawn attack after `over` metres.
+      grow: opt(obj({ over: pos(60), r: pos(8), attack: num({ min: 1, max: 10 }) })),
       seek: opt(pos(10)), steer: opt(obj({ speed: pos(100), distance: pos(60), react: opt(num({ min: 0, max: 3 })),
         flank: opt(obj({ dx: pos(4), until: pos(60) })), rush: opt(obj({ within: pos(30), mul: num({ min: 1, max: 3 }) })),
         escort: opt(obj({ reach: pos(30), gap: pos(20) })), spread: opt(pos(4)) })),
