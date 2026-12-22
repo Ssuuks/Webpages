@@ -57,3 +57,22 @@ test('formation informational toast never carries onto a sortie card or battle H
  g.mode='card';g.show('scrCard');assert.equal($('toast').hidden,true);
  g.mode='play';g.toast('전투 알림');g.show(null);assert.equal($('toast').hidden,false);
 });
+
+
+test('skill charge indicator is graphical, no numeric percent; other states remain readable',()=>{
+ const nodes=new Map(), progress=[];
+ const $=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',style:{setProperty:(k,v)=>progress.push(v)},classList:{toggle(){}},setAttribute(k,v){this[k]=v;}});return nodes.get(id)};
+ const h={id:'fox',charge:.12,act:0,cd:0};
+ const g=vm.createContext({$,s:{hero:h},mode:'play',brFor:()=>null,data:{set:{autoSkill:false}},HEROES:{fox:{skill:{name:'Counter'}}}});
+ vm.runInContext(slice("let skillState = ''","function updateSpChips()"),g);
+ const update=()=>g.updateHeroUi();
+ update();assert.equal($('skillMode').textContent,'\uC218\uB3D9 \u00B7 \uCDA9\uC804 \uC911');
+ assert.equal(progress.at(-1),'0.120');h.charge=.78;update();
+ assert.equal(progress.at(-1),'0.780');assert.equal($('skillMode').textContent,'\uC218\uB3D9 \u00B7 \uCDA9\uC804 \uC911');
+ assert.doesNotMatch($('skillBtn')['aria-label'],/%/);
+ h.charge=1;update();assert.match($('skillMode').textContent,/\uC900\uBE44!/);
+ g.data.set.autoSkill=true;update();assert.match($('skillMode').textContent,/\uC790\uB3D9 \uB300\uAE30/);
+ h.act=3;update();assert.match($('skillMode').textContent,/\uBC1C\uB3D9 3\uCD08/);
+ h.act=0;h.cd=7;update();assert.match($('skillMode').textContent,/\uB300\uAE30 7\uCD08/);
+ assert.equal($('skillLbl').textContent,'Counter');
+});

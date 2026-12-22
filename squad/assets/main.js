@@ -5110,7 +5110,7 @@ function setSkillFace() {
     $('skillLbl').textContent = HEROES[s.hero.id].skill.name;
   }
 }
-let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillPercent = -1, skillHeroId = '';
+let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillHeroId = '';
 let spKey = 0;
 function updateHeroUi() {
   const btn = $('skillBtn');
@@ -5125,16 +5125,14 @@ function updateHeroUi() {
   if(st==='active' && (skillState!=='active' || h.act>skillDuration))skillDuration=h.act;
   const p=st==='active' ? h.act/skillDuration : h.charge;
   btn.style.setProperty('--p', Math.min(1,Math.max(0,p)).toFixed(3));
-  const percent = Math.round(Math.min(1,Math.max(0,h.charge))*100);
-  if (st !== skillState || seconds !== skillSeconds || auto !== skillAuto || (st==='charge' && percent!==skillPercent) || skillHeroId!==h.id) {
+  if (st !== skillState || seconds !== skillSeconds || auto !== skillAuto || skillHeroId!==h.id) {
     skillState=st;
     skillSeconds=seconds;
     skillAuto=auto;
-    skillPercent=percent;
     skillHeroId=h.id;
     const name=HEROES[h.id].skill.name;
     const label=st==='ready' ? (auto?'자동 대기':'준비!') : st==='active' ? `발동 ${seconds}초` :
-      st==='cooldown' ? `대기 ${seconds}초` : `충전 ${percent}%`;
+      st==='cooldown' ? `대기 ${seconds}초` : '충전 중';
     btn.classList.toggle('ready', st === 'ready' && !auto);
     btn.classList.toggle('active', st === 'active');
     btn.classList.toggle('auto',auto);
