@@ -77,7 +77,7 @@ test('batch follows standard order, unions inside filters and intersects dimensi
   const selected=selectBatch(items,{groups:['main','conditional'],characters:['bori','mungchi'],
     from:{C:1,P:1,L:1},to:{C:1,P:1,L:15}});
   assert.equal(selected.length,10);
-  assert.equal(selected.reduce((sum,r)=>sum+r.content.frames.length,0),92);
+  assert.equal(selected.reduce((sum,r)=>sum+r.content.frames.length,0),104);
   const c02=selectBatch(items,{from:{C:2}});
   assert.equal(c02.length,27);
   for(const [id,region] of [

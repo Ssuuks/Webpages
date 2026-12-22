@@ -1172,7 +1172,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum","mungchi"]
 purpose: "가설의 수정"
 conflictActionDecision: ["가설의 수정","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"귀환한 뭉치 앞에 으뜸이 새 탄약 상자를 내려놓는다."},{"who":"eutteum","text":"다음엔 더 강한 놈들이 나올 거잖아. 너희가 터무니없이 약해서 속사탄도 준비했어."},{"who":"mungchi","text":"그럼 이것도 공짜지? 우리가 약해서 주는 거니까."},{"who":"eutteum","text":"……한 상자만 가져가."}]
+lines: [{"who":"narr","text":"발명가 으뜸이 뭉치 앞에 탄약 상자를 내려놓았다."},{"who":"eutteum","text":"다음엔 더 강한 놈들이 나올 거잖아. 너희가 터무니없이 약해서 속사탄도 준비했어."},{"who":"mungchi","text":"그럼 이것도 공짜지? 우리가 약해서 주는 거니까."},{"who":"eutteum","text":"……한 상자만 가져가."}]
 cue: "귀환 정비에서 한 번만. 관통탄 선물 컷 반복 금지; 보상 제어 없음."
 estimatedReadingSeconds: 34
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -1224,7 +1224,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum","mungchi","moru"]
 purpose: "관측의 경계"
 conflictActionDecision: ["관측의 경계","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"도시에서 옆으로 전기를 튀기던 괴물 있지? 그 녀석을 연구해서 만든 게 전격탄이야. ……손대면 안 돼!"},{"who":"mungchi","text":"어? 이미 잡았는ㄷ— 으악!"},{"who":"moru","text":"이리 줘. 내가— 으악!"},{"who":"narr","text":"불이 꺼졌다. 다시 켜지자 둘 다 바닥에 누워 있다."},{"who":"eutteum","text":"둘 다 괜찮아?"},{"who":"mungchi","text":"……적한테도 이만큼 세?"}]
+lines: [{"who":"eutteum","text":"도시에서 옆으로 전기를 튀기던 괴물 있지? 그 녀석을 연구해서 만든 게 전격탄이야. ……손대면 안 돼!"},{"who":"mungchi","text":"어? 이미 잡았는ㄷ— 으악!"},{"who":"moru","text":"이리 줘. 내가— 으악!"},{"who":"narr","text":"불이 꺼졌다. 다시 켜지자 둘 다 바닥에 누워 있었다."},{"who":"eutteum","text":"둘 다 괜찮아?"},{"who":"mungchi","text":"……적한테도 이만큼 세?"}]
 cue: "짧은 암전 후 둘 다 바닥에 누운 상태를 지문으로 전달. 실제 아군 피해·효과 변화 없음; 새 에셋은 요구하지 않음."
 estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."

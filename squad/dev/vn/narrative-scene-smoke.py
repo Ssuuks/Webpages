@@ -29,7 +29,7 @@ boss_links = [
     ("boss-p02-l10", "boss_p02_l10", "bingsu", "p02-watchtower"),
     ("boss-p02-l15", "boss_p02_l15", "bingsu", "p02-comms"),
     ("boss-p03-l05", "boss_p03_l05", "jangchang", "p03-street"),
-    ("boss-p03-l10", "boss_p03_l10", "jangchang", "p03-home"),
+    ("boss-p03-l10", "boss_p03_l10", "jangchang", "p03-street"),
     ("boss-p03-l15", "boss_p03_l15", "jangchang", "p03-street"),
     ("boss-p04-l05", "boss_p04_l05", "bogeul", "p04-forest"),
     ("boss-p04-l10", "boss_p04_l10", "bogeul", "p04-forest"),
@@ -43,11 +43,11 @@ boss_links = [
 ]
 finals = [
     ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "표지판에 뭉치가 그은 금이 남아 있었다."),
-    ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 길을 비키고"),
+    ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 길을 비켰다"),
     ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "원래 벽이 있던 자리"),
-    ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-memorial", "뽀글이가 주저앉자"),
+    ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-memorial", "뽀글이가 주저앉았다"),
     ("king-p05", "narrative-scene:c1p05_ep5", "hareuruk", "p05-plant", "저기 멈춘 거"),
-    ("king-p06", "br_p06_empty_costume", "gomgom", "p06-entrance", "곰곰이가 허리를"),
+    ("king-p06", "br_p06_empty_costume", "gomgom", "p06-plaza", "곰곰이가 허리를"),
 ]
 cases = [
     {"name": "prologue", "scene": "prologue", "sizes": all_sizes, "steps": [
@@ -59,7 +59,7 @@ cases = [
         {"text": "함성이 터졌다", "background": "p01-dawn", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
-        {"text": "부상자를 옮기고 장비를 손보는데", "background": "town-night", "actor": "resident", "first": True},
+        {"text": "부상자를 옮기던 참이었다", "background": "town-night", "actor": "resident", "first": True},
         {"text": "원정대는 지금 싸울 여력도 없잖아요", "background": "town-night", "actor": "resident"},
         {"text": "마을은 저희가 지킬게요", "background": "town-plaza", "actor": "resident"},
     ]},
@@ -67,7 +67,7 @@ cases = [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
     ]},
     {"name": "city-map", "scene": "narrative-scene:br_p03_city_entry", "sizes": wide, "steps": [
-        {"text": "기지 지도 펼침", "background": "town-plaza", "actor": "penguin"},
+        {"text": "기지에서 가져온 지도를 펼쳤다", "background": "town-plaza", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
         {"text": "불이 하나씩 켜졌다", "background": "town-lit", "actor": None},
@@ -89,7 +89,7 @@ for name, scene, who, background, text in finals:
         ]
     if name == "king-p05":
         steps = [
-            {"text": "화르륵이 넘쳐흐르는", "background": background, "actor": who,
+            {"text": "화르륵이 저장고에", "background": background, "actor": who,
              "form": "king", "count": 1},
             *steps,
             {"text": "뭘 만들려고 돌리는 겐가?", "background": background, "actor": "newt", "count": 2},
@@ -100,7 +100,7 @@ for name, scene, who, background, text in finals:
 
 cases.extend([
     {"name": "p01-moru-closed-door", "scene": "br_fox_discover", "sizes": all_sizes, "steps": [
-        {"text": "닫힌 문 안쪽", "background": "p01-rest-stop", "count": 0},
+        {"text": "닫힌 문이 안쪽에서", "background": "p01-rest-stop", "count": 0},
         {"text": "거기 사람 있어요", "background": "p01-rest-stop", "count": 0},
     ]},
     {"name": "p01-bori-care", "scene": "br_bori_discover", "sizes": all_sizes, "steps": [
@@ -145,10 +145,10 @@ cases.extend([
         {"text": "오늘부터 너희는 우리 마을 수비대야", "background": "town-night", "actor": "mungchi", "count": 1},
     ]},
     {"name": "p04-drying-cloth", "scene": "narrative-scene:c1p04_ep8", "sizes": all_sizes, "steps": [
-        {"text": "빨아 널어 둔 것을 발견한다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},
+        {"text": "이슬의 천이 깨끗하게 널려 있었다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},
     ]},
     {"name": "p05-same-village-lights", "scene": "narrative-scene:dawn1_5", "sizes": all_sizes, "steps": [
-        {"text": "마을에 돌아오자 불이 하나씩 켜졌다.", "background": "town-lit", "count": 0, "first": True},
+        {"text": "마을에 돌아오자 불이 하나씩 켜졌다.", "background": "town-lit", "count": 0},
         {"text": "저 집도 켜졌어!", "background": "town-lit", "actor": "sprite", "count": 2},
     ]},
     {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [

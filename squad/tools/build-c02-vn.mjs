@@ -18,6 +18,7 @@ const validPhase=new Set(['entry','preBoss','postClear','safeReturn','ending']);
 const knownBg=new Set(['black',...productNarrativeDefinitions().flatMap(s=>s.data.frames.map(f=>f.visual?.background).filter(Boolean))]);
 const noPortrait=new Set(['cmd','haru','bcast','urak','bingsu','jangchang']);
 const sourceLines=readFileSync(new URL(SOURCE,ROOT),'utf8').split(/\r?\n/);
+const cueKeys=new Set(['type','framing','emphasis','blackout','effects']);
 const quoteText=/“([^”]+)”|'([^']+)'/g;
 
 function readCast(owner,id) {
@@ -43,6 +44,28 @@ function select(scope, f) {
   const text=Number.isInteger(f.quote)?pieces[f.quote]:row.line.includes(f.quote)?f.quote:null;
   if(!text||!Object.hasOwn(WHO,f.who))throw Error('Invalid C02 preview excerpt: '+f.line);
   return {text,at:row.at};
+}
+
+// Explicit staging: 'mungchi:happy' picks a pose, 'urak!king' an approved boss form.
+function stagedActors(list) {
+  return list.map((entry,i)=>{
+    const [person,expression]=entry.split(':'), [who,form]=person.split('!');
+    const art=form?'fullbody.'+who+'.vn.'+form:who;
+    if((!form&&noPortrait.has(who))||!resolvePoseArt(art))throw Error('Unshipped C02 portrait: '+entry);
+    return {who,art,slot:list.length===1?'center':i?'right':'left',...(expression?{expression}:{})};
+  });
+}
+
+// Keep short sentences of one utterance on one beat; narration stays one sight or sound per beat.
+const BEAT=34; // under two lines on a phone
+export function beatsOf(who,text) {
+  const parts=text.split(/(?<=[.!?])\s+/u);
+  if(['narr','bcast','haru'].includes(who))return parts;
+  return parts.reduce((out,part)=>{
+    const last=out.at(-1);
+    if(last&&(last+' '+part).length<=BEAT)out[out.length-1]=last+' '+part;else out.push(part);
+    return out;
+  },[]);
 }
 
 export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
@@ -81,9 +104,20 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
         const background=f.background??s.background;
         if(!knownBg.has(background))throw Error('Unshipped preview background: '+background);
         const who=f.who, art=noPortrait.has(who)?null:resolvePoseArt(who);
-        const visual=art?{background,actors:[{who,art:who,slot:'center'}]}:{background};
+        const visualFor=beat=>{
+          const bg=beat.background??background, list=beat.actors??f.actors;
+          if(!knownBg.has(bg))throw Error('Unshipped preview background: '+bg);
+          if(list)return list.length?{background:bg,actors:stagedActors(list)}:{background:bg};
+          return art?{background:bg,actors:[{who,art:who,slot:'center'}]}:{background:bg};
+        };
         // Wrap only at authored sentence boundaries so selectable captions are still source text.
-        return x.text.split(/(?<=[.!?])\s+/u).map(text=>({who,text,visual}));
+        const texts=beatsOf(who,x.text), beats=f.beats??{};
+        if(Object.keys(beats).some(k=>!(Number(k)<texts.length)))throw Error('Unknown C02 beat: '+s.id+' '+x.text);
+        return texts.map((text,i)=>{
+          const cue=i===0||!f.cue?{...f.cue,...beats[i]?.cue}:{...beats[i]?.cue};
+          if(Object.keys(cue).some(k=>!cueKeys.has(k)))throw Error('Invalid C02 cue: '+s.id);
+          return {who,text,...cue,visual:visualFor(beats[i]??{})};
+        });
       });
       if(!frames.length)throw Error('Empty C02 preview scene: '+s.id);
       const source={path,lines:[...new Set(sourceLineNumbers)]};

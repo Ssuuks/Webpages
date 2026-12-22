@@ -827,7 +827,7 @@ test('C1 forest and volcano entry use their own first-card anchor with no effect
   for(const L of [56,76]) assert.equal(sceneUpcoming(a.catalog,a.game(),{kind:'card',cycle:1,L}),false);
   for(let L=1;L<=75;L++){
     ok(await earn(a,'vn-region-pre-'+L,{L}));
-    const entry=L===55?[56,FOREST_ENTRY,'푸른 숲']:L===75?[76,VOLCANO_ENTRY,'희미한 전등']:null;
+    const entry=L===55?[56,FOREST_ENTRY,'도시를 벗어나자 숲']:L===75?[76,VOLCANO_ENTRY,'전등이 깜빡이다']:null;
     if(!entry)continue;
     const [next,id,line]=entry, card={kind:'card',cycle:1,L:next};
     assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,L:next-1}),false);
