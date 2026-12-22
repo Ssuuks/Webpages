@@ -1,6 +1,8 @@
 // Temporary presentation boundary for the reused renderer and progression screens.
 // BR is the only battle writer. These presentation/record fields never travel back to it.
 import {DT} from '../kernel/contracts.js';
+import {EDGE} from './geometry.js';
+import {strikeSpan} from './strike-aim.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 
@@ -29,8 +31,11 @@ export function campaignBotInput(screen) {
   const good=c=>c.op==='mul'?q.n*c.v:c.op==='div'?q.n/c.v:c.op==='unit'?q.n+8:q.n+c.v;
   const cell=row?.cells.reduce((a,b)=>good(a)>=good(b)?a:b);
   let tx=cell?(cell.x0+cell.x1)/2:screen.phase==='arena'?(screen.boss?.x??0):0;
-  const warn=screen.newTelegraphs?.find(t=>t.kind!=='summon'&&t.at>screen.t&&Math.abs((t.x??0)-tx)<2);
-  if(warn) tx=(warn.x??0)>=0?-3.6:3.6;
+  // Leave the drawn shapes: the spot nearest to where the bot wants to be, all warnings first, else the one judged next.
+  const live=(screen.newTelegraphs??[]).filter(t=>!['summon','light'].includes(t.kind)&&t.judgeAt>=screen.t&&(t.shape==='line'||t.shape==='circle'));
+  const spot=list=>{const spans=list.map(t=>strikeSpan({kind:t.shape,width:{value:t.width},radius:{value:t.radius}},t,q.z)).filter(Boolean);
+    return [tx,...spans.flatMap(s=>[s[0]-.1,s[1]+.1])].filter(x=>Math.abs(x)<=EDGE&&spans.every(s=>x<s[0]||x>s[1])).sort((a,b)=>Math.abs(a-tx)-Math.abs(b-tx))[0];};
+  if(live.length){const next=Math.min(...live.map(t=>t.judgeAt));tx=spot(live)??spot(live.filter(t=>t.judgeAt<=next+.05))??tx;}
   // The movement engine itself applies the original capped target-following speed.
   return {tx,skill:true};
 }

@@ -585,7 +585,7 @@ test('Generated supply width is shared by actual collision bodies, screen and re
 test('Boss warning and judgement use widened catalog attack geometry',async()=>{
   const {telegraphShape}=await import('../../assets/battle/projection.js');
   const {telegraphOutline}=await import('../../assets/battle/telegraph-view.js');
-  for(const [role,width] of [['slam',3.3],['charge',3.3],['double',3.3],['wide',6.6]]){
+  for(const [role,width] of [['slam',3.3],['charge',3.3],['double',3.3],['wide',5.2]]){
     const ability='l2ability:c-'+role;
     const t=telegraphShape(content,{ability,x:0,z:0,ox:0,oz:20,dx:0,dz:-1});
     assert.equal(t.width,width);

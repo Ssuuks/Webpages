@@ -466,6 +466,8 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
           fail('bboss', x.id, 'patterns', 'pattern ability must be point / one shot / instant or fixed area / circle|line|cone: ' + id);
         if (p.kind === 'charge' && a.shape.kind !== 'line') fail('bboss', x.id, 'patterns', 'charge pattern needs a line ability: ' + id);
         const warn = p.warn + (d.kind === 'area' ? d.delay.value : 0), need = fairWarn(dodgeDistance(a.shape), LANE_W);
+        // A cone's dodge distance is its far-end width, so only constant-width shapes are checked against the road.
+        if (a.shape.kind !== 'cone' && !dodgeable(a.shape)) fail('bboss', x.id, 'patterns', 'undodgeable shape for ' + id + ': leaving it takes ' + dodgeDistance(a.shape).toFixed(2) + ' m, the road gives ' + EDGE);
         if (warn + 1e-9 < need) fail('bboss', x.id, 'patterns', 'unfair telegraph for ' + id + ': warn ' + warn + ' < ' + need.toFixed(3));
       }
     }
