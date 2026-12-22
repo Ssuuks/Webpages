@@ -6,7 +6,7 @@ import {LANE_W, SQUAD_R_CAP} from './content.js';
 import {shapeOf} from './squad.js';
 
 const cap = shapeOf(SQUAD_R_CAP), BODY = cap.circles ?? [{x: 0, z: 0, r: cap.r}];
-const STEP = 0.1, MARGIN = 0.05, ROOM = 0.15, FLAT = 0.2;
+const STEP = 0.1, CLEAR = 0.1, MARGIN = 0.15, ROOM = 0.15, FLAT = 0.2;
 /** Squad-centre positions [from, to] a judged shape hits at row `z` (full formation); null = none. A line counts as
  *  endless; one that runs almost sideways covers the whole road. */
 export function strikeSpan(shape, t, z) {
@@ -27,15 +27,15 @@ export function strikeSpan(shape, t, z) {
   return from < to ? [from, to] : null;
 }
 /** Can a squad standing at `x` leave every strike? strikes: {span, left}. The new strike (`own`) gets the full warning
- *  rule with reaction time; for older ones the squad is already moving. A band between the squad and its way out must
- *  have struck before the squad runs across it; ground that keeps burning (`stays`) is never crossed. */
+ *  rule with reaction time; for older ones the squad is already moving. A band between the squad and its way out is
+ *  crossed before it strikes or after; ground that keeps burning (`stays`) only before. */
 function leavable(x, strikes, own) {
   const inside = (q, s) => q >= s.span[0] && q <= s.span[1];
   const spots = [x, ...strikes.flatMap(s => [s.span[0] - MARGIN, s.span[1] + MARGIN])].filter(q => q === x || Math.abs(q) <= EDGE - ROOM); // a hair's width at the road edge is no way out
   return spots.some(q => {
     const need = own ? fairWarn(Math.abs(q - x), LANE_W) : moveTime(q - x);
-    return strikes.every(s => !inside(q, s) && (inside(x, s) ? s.stays || (s === own ? need : moveTime(q - x)) <= s.left + 1e-9
-      : (x < s.span[0]) === (q < s.span[0]) || (!s.stays && need <= (own?.left ?? 0) - s.left + 1e-9)));
+    return strikes.every(s => (q < s.span[0] - CLEAR || q > s.span[1] + CLEAR) && (inside(x, s) ? s.stays || (s === own ? need : moveTime(q - x)) <= s.left + 1e-9
+      : (x < s.span[0]) === (q < s.span[0]) || need <= s.left + 1e-9 || (!s.stays && need <= (own?.left ?? 0) - s.left + 1e-9)));
   });
 }
 /** Aim point nearest to the squad whose strike it can still leave, together with the warnings already on the road, or
