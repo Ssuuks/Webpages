@@ -58,6 +58,7 @@ export function villageGroups(d, flags = {}) {
   const [ops,training]=groups;
   if(boardOpen(d))ops.tabs.push(tab('quests','의뢰','scrQuests'));
   if(flags.endlessMapOpen)ops.tabs.push(tab('dawn','원정','scrDawn'));
+  if(flags.ammoOpen===false)training.tabs=training.tabs.filter(t=>t.id!=='ammo');
   if(labOpen(d))training.tabs.push(tab('lab','연구','scrLab'));
   if(flags.guardOpen)ops.tabs.push(tab('guard','수비대','scrGuard'),tab('fort','방어 시설','scrFort'));
   if(flags.petOpen)ops.tabs.push(tab('pet','호출·파견','scrPet'));

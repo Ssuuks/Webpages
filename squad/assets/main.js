@@ -31,7 +31,7 @@ import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition} from './mode/campaign-stage-definition.js';
-import {c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
+import {c02AmmoRegion,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
@@ -421,6 +421,7 @@ window.addEventListener('popstate', () => {
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { if (joinPresentation?.playing) joinPresentation.skip(); else if (!$('joinDetails').hidden) setJoinDetails(false); else confirmJoin(); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
+  if (!$('scrNotice').hidden && noticeDismiss) { const done = noticeDismiss; noticeDismiss = null; $('scrNotice').hidden = true; done(); armHistory(); return; }
   if (!$('scrNotice').hidden) { if(!terminalRetry&&!pendingRaidResult()&&!sceneRouteRetryId)$('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
   if (mode === 'card' && !$('cardQuestBack').hidden) {
@@ -452,7 +453,7 @@ function vibe(p) {
 const resourceHelp = {
   coins: ['코인', '부대 강화와 영웅 성장에 써요.'],
   parts: ['부품', '마을 방어 보상 등으로 얻어요. 방어 시설을 강화할 때 써요.'],
-  stars: ['별', '별을 모으면 탄종이 열려요. 써도 줄지 않아요.'],
+  stars: ['별', '병력을 많이 남기면 더 받아요. 써도 줄지 않아요.'],
 };
 let resourceButton;
 function closeResourceHint() {
@@ -543,7 +544,12 @@ function showBossClear(e) {
   else popBanner(`보스전 ${e.secs.toFixed(1)}초`, `−${fmtN(e.lost)}`, from, 'down', 1900);
 }
 /* 확인 창: buttons = [{ label, primary, fn }] */
-function notice(title, text, buttons) {
+let noticeDismiss = null;   // 뒤로 가기로 닫아도 이어 갈 일(주요 알림)
+function notice(title, text, buttons, { rows = [], dismiss = null } = {}) {
+  noticeDismiss = dismiss;
+  $('noticeRows').replaceChildren(...rows);
+  $('noticeRows').hidden = !rows.length;
+  $('noticeText').hidden = !text;
   $('noticeTitle').textContent = title;
   $('noticeText').textContent = text;
   const box = $('noticeBtns');
@@ -650,7 +656,10 @@ function goTitle(deferStory = false, deferOptionalOnBoot = false) {
   renderTitle();
   show(presettled() ? 'scrLevels' : 'scrTown');
   if (!presettled()) startAttract(); else attract = false;
-  if(!showPendingRaid()&&!showPendingSettlement()&&deferStory!==true)setTimeout(() => nextJoinNotice(deferOptionalOnBoot), 600);
+  if(!showPendingRaid()&&!showPendingSettlement())setTimeout(() => {
+    if(deferStory!==true)nextJoinNotice(deferOptionalOnBoot);
+    else if(mode==='title')offerMajorNotices();
+  }, 600);
 }
 
 /* 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) */
@@ -786,7 +795,7 @@ function startAttract() {
 }
 
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
-const townFlags = () => ({ settled: !presettled(), endlessMapOpen: endlessMapOpen(), petOpen: endlessOpen(), newHero: newlyEarned().length > 0,
+const townFlags = () => ({ settled: !presettled(), ammoOpen: campaignAmmoIds().some(id => ammoOpenOf(data, id)), endlessMapOpen: endlessMapOpen(), petOpen: endlessOpen(), newHero: newlyEarned().length > 0,
   guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
@@ -1159,6 +1168,7 @@ const trainingView = createTrainingView({
   short: (n) => (n >= 100000 ? fmtN(n) : Number(n).toLocaleString('ko')),
   buyUpgrade: (u) => { const lv = upgInfo(u).lv; buyUpgrade('raise-upgrade', u.id, () => { const cur = upgInfo(u); return cur.lv === lv && cur.canBuy; }); },
   ammoName: () => ammoName(ammoForRun(false)), gunName: () => GUNS[gunForRun()]?.name ?? '', stars: () => totalStars(data),
+  ammoOpen: () => townFlags().ammoOpen,
   openTab: (tab, id, details, slot) => tab === 'hero' ? openHero('hero', id || data.deck.lead, details, slot) : openUpg(tab === 'ammo' ? 'ammo' : ''),
   goHome: () => goTitle(true),
   refresh: () => { if (mode === 'hero') renderHero(); else if (mode === 'upg') renderUpg(); renderTitle(); },
@@ -1408,6 +1418,38 @@ function continueSceneRoute(fallback) {
     .finally(()=>{renderingSceneRoute=false;});
   return true;
 }
+/* 주요 알림 자동 팝업: 새로 열린 것 · 밤 행렬 경보. 소개 장면과 합류 화면 뒤, 다음 화면 앞에 한 번.
+   바로가기는 마을 알림과 같은 화면 이동을 쓴다. */
+const MAJOR_ICON = { crew: 'crew', gear: 'gear', map: 'map', lab: 'lab', alarm: 'alarm' };
+function openMajor(row) {
+  goTitle(true);
+  if (row.opens === 'alarm') raidView.openSheet();
+  else openBuilding(row);
+}
+function offerMajorNotices(after = null) {
+  if (modalOpen() || presettled() || app.readOnly) return false;
+  const list = BR.majorNotices(data);
+  if (!list.length) return false;
+  const seen = () => { noticeDismiss = null; for (const x of list) markTip(x.tip); };
+  const confirm = () => { seen(); after?.(); };
+  const rows = list.map(x => {
+    const row = document.createElement('div'), icon = document.createElement('span'), name = document.createElement('b'),
+      text = document.createElement('small'), go = document.createElement('button');
+    row.className = 'notice-row';
+    icon.className = 'notice-icon'; icon.setAttribute('aria-hidden', 'true');
+    if (MAJOR_ICON[x.icon]) icon.classList.add('ssd-icon-' + MAJOR_ICON[x.icon]); else icon.append(iconEl(x.icon, 3));
+    name.textContent = x.name; text.textContent = x.text;
+    go.type = 'button'; go.className = 'btn'; go.textContent = x.label;
+    go.addEventListener('click', () => { sfx.click(); $('scrNotice').hidden = true; seen(); openMajor(x); });
+    row.append(icon, name, text, go);
+    return row;
+  });
+  const alarmOnly = list.every(x => x.id === 'alarm');
+  notice(alarmOnly ? '비상!' : '새로 열렸어요!', '', [{ label: '확인', fn: confirm }], { rows, dismiss: confirm });
+  armHistory();
+  if (alarmOnly) sfx.drum(); else sfx.levelUp();
+  return true;
+}
 function nextJoinNotice(deferOptional = false) {
   if (mode !== 'title' || modalOpen() || renderingSceneRoute) return;
   if(continueSceneRoute())return;
@@ -1432,6 +1474,7 @@ function nextJoinNotice(deferOptional = false) {
     if (resumeSortie) joinAfter = null;
   }
   const id = deferOptional ? null : newlyEarned()[0];
+  if (!id && offerMajorNotices(again)) return;
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
 }
@@ -1572,8 +1615,9 @@ const setAmmo = (endless, id) => ownerAct('M02', { type: 'set-ammo', mode: endle
 const setGun = (id) => ownerAct('M02', { type: 'set-gun', id: 'roster-gun:' + id });
 /* 탄종(ARSENAL.md 3절): 고른 탄종이 지금 모은 별로 열려 있으면 그 id, 아니면 ''(보통탄) */
 /* 캠페인(data.ammo.sel)과 무한모드(data.ammo.selE)는 따로 고른다 — 무한모드 전용 탄(24절)은 무한모드 준비 화면에만 나온다 */
-const ammoLockLabel = (id, A) => ammoUnlockRegion(id) ? `이후 진행에서 해금` : `★ ${A.stars}개`;
-const ammoLockHint = (id, A, stars) => ammoUnlockRegion(id) ? `이후 진행에서 열려요` : `별 ${A.stars}개를 모으면 열려요${stars === undefined ? '' : `(지금 ${stars}개)`}`;
+const ammoStoryUnlock = id => !!ammoUnlockRegion(id) || !!c02AmmoRegion(id);   // 2장 이야기에서 열리는 탄
+const ammoLockLabel = (id, A) => ammoStoryUnlock(id) ? `이후 진행에서 해금` : `★ ${A.stars}개`;
+const ammoLockHint = (id, A, stars) => ammoStoryUnlock(id) ? `이후 진행에서 열려요` : `별 ${A.stars}개를 모으면 열려요${stars === undefined ? '' : `(지금 ${stars}개)`}`;
 const campaignAmmoEligible=id=>!AMMO[id]?.b2||(['shock','acid'].includes(id)&&c02AmmoUnlocked(id,data.cyc?.[2]?.maxL??1));
 const campaignAmmoIds=()=>AMMO_IDS2.filter(campaignAmmoEligible);
 function ammoForRun(endless = false) {
@@ -1583,7 +1627,7 @@ function ammoForRun(endless = false) {
 function renderAmmo() {
   const endless = false;   // 강화 화면은 캠페인 탄 넷 — 무한모드 탄은 무한모드 출격 카드의 '전투 정비'에서
   const stars = totalStars(data);
-  $('ammoStars').textContent = `★ ${stars}`;
+  $('ammoStars').textContent = '';
   const list = $('ammoList');
   list.textContent = '';
   const cur = ammoForRun(endless);
@@ -2145,6 +2189,7 @@ function tryStart(L, opts = {}) {
     const id = newlyEarned()[0];
     if (id && openJoin(id)) { joinAfter = () => tryStart(L, {...opts, afterStoryDone:true}); return; }
   }
+  if (!opts.sceneRoute && offerMajorNotices(() => tryStart(L, opts))) return;
   const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true,fromVN:true}),{sceneCard:{cycle:cyc,L,direct:!!opts.direct}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
@@ -2766,7 +2811,7 @@ function renderLoad() {
     trainingView.sortie($('ldFormation'), $('ldHero'), canPickLead, renderLoad);
   }
   // 탄종(캠페인 넷 · 무한모드 일곱)
-  $('ldStars').textContent = `★ ${stars}`;
+  $('ldStars').textContent = endless ? `★ ${stars}` : '';   // 캠페인 탄은 이야기에서 열린다
   const al = $('ldAmmo'); al.textContent = '';
   const curA = ammoForRun(endless);
   const anyA = (endless ? AMMO_IDS2 : campaignAmmoIds()).some((id) => ammoOpenOf(data, id));

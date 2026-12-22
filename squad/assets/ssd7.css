@@ -1304,3 +1304,22 @@ body :is(#toast,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo 
 #scrPet .pet-egg .btn>.lines{display:grid;gap:2px;justify-items:center}
 #scrPet .pet-egg .btn>.lines small{display:flex;align-items:center;gap:6px;color:#c7d9ed}
 #scrSocial .camp-page{min-width:44px}
+
+/* 주요 알림 팝업(새로 열림 · 경보): 공통 안내 창 안의 줄 묶음 */
+.notice-rows{display:grid;gap:8px;max-height:min(58dvh,420px);overflow-y:auto}
+.notice-rows[hidden],#noticeText[hidden]{display:none}
+.notice-row{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;padding:12px;background:#0b1527a6;border:1px solid #a9b6cd38;border-radius:8px;animation:noticeReveal .42s cubic-bezier(.2,1.5,.4,1) backwards}
+.notice-row:nth-child(2){animation-delay:.12s}.notice-row:nth-child(n+3){animation-delay:.24s}
+.notice-row>b{align-self:end;font:800 18px/1.3 var(--ui-system-font);color:#ffe5b0}
+.notice-row>small{grid-column:2;align-self:start;font:500 14px/1.4 var(--ui-system-font);color:#c3cde0;word-break:keep-all}
+.notice-row>.btn{grid-column:1/-1;margin-top:8px!important}
+.notice-icon{grid-row:1/3;width:44px;height:44px;display:grid;place-items:center;background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 0 8px #ffd98a80)}
+.notice-icon canvas{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
+.ssd-icon-map{background-image:var(--product-assets-ui-icons-icon-menu-map)}
+.ssd-icon-lab{background-image:var(--product-assets-ui-icons-icon-site-training-v01)}
+.ssd-icon-alarm{background-image:var(--product-assets-ui-icons-icon-site-headquarters-v01)}
+/* 이 팝업의 주인공은 바로가기다: 확인은 틀 없는 글자 버튼 */
+#scrNotice .notice-rows:not([hidden])+#noticeBtns .btn.btn{min-height:48px;border:0;border-image:none;background:none;color:#edcd91;font:700 16px/1.25 var(--ui-system-font)}
+body:has(#noticeRows:not([hidden])):has(#scrNotice:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top))}
+@keyframes noticeReveal{from{opacity:0;transform:scale(.82)}}
+@media(prefers-reduced-motion:reduce){.notice-row{animation:none}}

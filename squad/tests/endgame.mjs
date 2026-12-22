@@ -3143,12 +3143,12 @@ test('펫의 세기(합격 기준): 만렙 펫의 승률 오름폭은 화력 강
 
 /* ---------- 탄종(ARSENAL.md 3절 '별 무기고') ---------- */
 test('탄종: 관통탄은 C2-P01, 그 외는 별 문턱, 보통탄 상태·해시 유지', () => {
-  assert.deepEqual(R.AMMO_IDS.filter(id=>id!=='pierce').map(id=>R.AMMO[id].stars), [40, 70, 100]);
+  assert.deepEqual(R.AMMO_IDS.filter(id=>id!=='pierce').map(id=>R.AMMO[id].stars), [510, 390, 420]);   // 2장 소개 판까지의 만점
   assert.ok(!R.ammoOpen('pierce', 999) && !R.ammoOpen('burst', 39) && R.ammoOpen('burst', 40) && !R.ammoOpen('nope', 999));
   const beforeC2=S.defaults();beforeC2.maxL=116;
   assert.equal(S.ammoOpenOf(beforeC2,'pierce'),false);
   assert.equal(S.ammoOpenOf({...beforeC2,cycle:2},'pierce'),true);
-  assert.ok(Math.max(...R.AMMO_IDS2.map((id) => R.AMMO[id].stars), ...R.GUN_IDS.map((g) => R.GUNS[g].stars)) <= 200, '42절: 2회차 중반(한 회차 별 180개)이면 다 열린다');
+  assert.ok(Math.max(R.AMMO.cure.stars, ...R.GUN_IDS.map((g) => R.GUNS[g].stars)) <= 200, '42절: 2회차 중반(한 회차 별 180개)이면 다 열린다');
   const lv = C.prepareLevel(22);
   const co = C.expectLoadout(22);
   const a = C.newGame(lv, co), b = C.newGame(lv, { ...co, ammo: '' }), c = C.newGame(lv, { ...co, ammo: 'nope' });

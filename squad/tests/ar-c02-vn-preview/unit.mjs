@@ -187,3 +187,23 @@ test('Eutteum introduces applicable research after the matching region, without 
   assert.equal(byId('c02p03_approach').after,'dawn2_2');
   assert.equal(byId('c02p05_hq_approach').after,'c02p04_evidence');
 });
+
+test('special ammo cannot open by stars before its scene, and major unlocks pop up once after it',async()=>{
+  const {AMMO}=await import('../../assets/roster.js');
+  const {c02RewardLevel}=await import('../../assets/c02.js');
+  const {C1_LEVELS}=await import('../../assets/c1.js');
+  const {MAJOR_UNLOCKS,majorNotices}=await import('../../assets/br.js');
+  const {defaults,normalize}=await import('../../assets/store.js');
+  for(const id of ['rapid','frost','burst','shock'])
+    assert.ok(AMMO[id].stars>=3*(C1_LEVELS+c02RewardLevel(id)),id);
+  const scenes=new Set(regions.flatMap(r=>r.scenes.map(s=>s.id)));
+  for(const x of MAJOR_UNLOCKS){assert.ok(Number.isInteger(x.L),x.id);if(x.scene)assert.ok(scenes.has(x.scene),x.id);}
+  const save=(maxL,seen=[],tips={})=>{const d=normalize({...defaults(),maxL:C1_LEVELS+1,endSeen:1,cycle:2,cyc:{2:{maxL,cur:maxL,stars:{}}},tips});d.story={...d.story,seen};return d;};
+  const ids=d=>majorNotices(d).filter(x=>x.id!=='alarm').map(x=>x.id);
+  assert.deepEqual(ids(save(1)),['pierce','slot1']);
+  assert.deepEqual(ids(save(74)),[]);
+  assert.deepEqual(ids(save(74,['narrative-scene:br_eutteum_progress_c2_03'])),['shock']);
+  assert.deepEqual(ids(save(74,['narrative-scene:br_eutteum_progress_c2_03'],{'open:shock':1})),[]);
+  assert.deepEqual(ids(save(75,['narrative-scene:br_eutteum_progress_c2_03'])),[]);
+  assert.deepEqual(ids(save(56,['narrative-scene:br_eutteum_progress_c2_05'])),['burst','slot3']);
+});
