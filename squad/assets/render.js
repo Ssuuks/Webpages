@@ -3254,14 +3254,23 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillStyle = '#FFD84A'; ctx.fillRect(Math.round(cx) - 1, y + ic.h + 2, 3, 1); ctx.fillRect(Math.round(cx), y + ic.h + 3, 1, 1);
     return y - 2;
   }
-  function drawCageHead(kind, cx, hpTop) {
+  function drawCageHead(kind, cx, hpTop, z) {
     const rec = specialArt(kind)?.head;
     if (!rec || !roleHeadsReady) return hpTop;
-    const {x, y, w, h} = cageHeadBadge(cx, hpTop, CAGE_HEAD_CELL, CAGE_HEAD_CELL, cssPer, 30);
-    const middle = Math.round(cx);
+    // The role badge sits beside the road, so it never covers the gate numbers behind the cage.
+    const {y, w, h} = cageHeadBadge(cx, hpTop, CAGE_HEAD_CELL, CAGE_HEAD_CELL, cssPer, 30);
+    const side = cx < BW / 2 ? -1 : 1;
+    project(view, side * ROAD, 0, z);
+    const x = Math.round(Math.max(3, Math.min(BW - w - 3, side < 0 ? P.x - w - 4 : P.x + 4)));
+    // Speech-bubble tail toward the cage, drawn first so the frame covers its base.
+    const mx = x + w / 2, my = y + h / 2, dx = cx - mx, dy = hpTop - my, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+    const edge = (w / 2 + 1) / Math.max(Math.abs(ux), Math.abs(uy)), bx = mx + ux * (edge - 1), by = my + uy * (edge - 1);
+    const tail = (l, hw) => { ctx.beginPath(); ctx.moveTo(bx - uy * hw, by + ux * hw); ctx.lineTo(bx + ux * l, by + uy * l); ctx.lineTo(bx + uy * hw, by - ux * hw); ctx.closePath(); ctx.fill(); };
+    const tl = Math.max(5, Math.round(w * 0.3)), th = Math.max(2.5, w * 0.16);
+    ctx.fillStyle = OUT; tail(tl + 2, th + 1.5);
+    ctx.fillStyle = '#8BD7E2'; tail(tl, th);
     ctx.fillStyle = OUT;
     ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
-    ctx.fillRect(middle - 2, y + h + 2, 5, 1);
     ctx.fillStyle = '#8BD7E2';
     ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
     ctx.fillStyle = '#20263B';
@@ -3270,7 +3279,7 @@ export function createRenderer(cvs, opt = {}) {
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(cageHeadArt, rec.x, 0, CAGE_HEAD_CELL, CAGE_HEAD_CELL, x, y, w, h);
     ctx.restore();
-    return y - 2;
+    return hpTop;
   }
   function drawCage(s, p) {
     const top = boxFaces(p, 1.8, 0.4);
@@ -3336,7 +3345,7 @@ export function createRenderer(cvs, opt = {}) {
       const hpY = top.ty - (h > 16 ? 6 : 4);
       font.draw(ctx, String(Math.max(1, Math.ceil(p.hp))), cx, hpY, {size, fill: '#FFF09A'});
       let above = hpY - Math.ceil(font.height(size) / 2);
-      if (kind) above = drawCageHead(kind, cx, above);
+      if (kind) above = drawCageHead(kind, cx, above, p.z);
       if (p.key === true) keyMark(cx, above, w, 'key');
     }
     ctx.globalAlpha = 1;

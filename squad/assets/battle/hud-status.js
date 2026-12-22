@@ -23,7 +23,13 @@ const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
 // 서식기는 한 번만 만든다(toLocaleString은 부를 때마다 새로 만든다 — 같은 ECMA-402 서식이라 글자는 같다)
 const NUM0=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0}), NUM1=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1,minimumFractionDigits:1});
 const number=n=>NUM0.format(Math.max(0,n));
-const rateText=(n,pool)=>n>0?(n<.1?'+0.1 미만 명/s':'+'+NUM1.format(n)+'명/s'):pool>0?'자동 회복 없음':'회복할 병력 없음';
+// Periodic hero regeneration and an active medic's separate L2 heal pulse are
+// different paths. Don't present the latter as a made-up per-second rate.
+const rateText=(n,pool,medic)=>{
+  if(pool<=0)return '회복할 병력 없음';
+  const regen=n>0?(n<.1?'+0.1 미만 명/s':'+'+NUM1.format(n)+'명/s'):'자동 회복 없음';
+  return medic?(n>0?regen+' · 의무병':'의무병 회복'):regen;
+};
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
 export function growthStatusModel(s){
   const g=live(s)&&s.growth;
@@ -49,6 +55,7 @@ export function leaderStatusModel(s){
 export function hudStatusModel(s){
   const active=live(s),pool=active&&Number.isFinite(s.squad?.pool)?s.squad.pool:0;
   const rate=pool>0&&Number.isFinite(s.squad.recoveryRate)?Math.max(0,s.squad.recoveryRate):0;
+  const medic=pool>0&&(s.squad.sp??[]).some(u=>u.k==='medic');
   const effects=[];
   if(active)for(const m of s.timedMods??[]){
     if(!(m.left>0)||!Number.isFinite(m.left))continue;
@@ -59,7 +66,7 @@ export function hudStatusModel(s){
       effects.push({key:JSON.stringify([m.mod,m.owner,m.src,i]),label:m.promotion?`${m.promotion.name} 등장! · 본대 화력 +${m.promotion.pct}%`:(target?target+' ':'')+def[0],icon:def[1],left:Math.ceil(m.left*10-(m.promotion?1e-8:0))/10});
     }
   }
-  return {active,pool,rate,effects};
+  return {active,pool,rate,medic,effects};
 }
 function dot(name,icon){if(!Object.hasOwn(ICONS,name))return null;try{const el=icon?.(name,3);if(el){el.classList.add('live-hud-dot');el.setAttribute('aria-hidden','true');return el;}}catch{}return null;}
 export function mountLiveStatus(root,icon,portrait){
@@ -84,7 +91,7 @@ export function mountLiveStatus(root,icon,portrait){
     // Hide only this row while the renderer actually displays a skill cut-in.
     // Keep updating the model so the latest values reappear on the first frame after it.
     root.classList.toggle('live-hud-skill-intro',!!skillIntro);
-    setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate,v.pool));rate.classList.toggle('inactive',!(v.rate>0));
+    setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate,v.pool,v.medic));rate.classList.toggle('inactive',!(v.rate>0||v.medic));
     const g=growthStatusModel(s);
     const leader=leaderStatusModel(s);
     growth.hidden=!leader;
