@@ -3648,15 +3648,15 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   /* ---------- 좀비 ---------- */
-  /* 행진 악대: 졸개 몸에 깃털 모자와 배에 멘 북. 북채는 박자(걸음과 같은 전투 시계)에 맞춰 오르내린다 */
-  function drawBandGear(x, y, rr, f, t) {
-    const u = Math.max(1, Math.round(rr.h / 26)), cx = Math.round(x), top = Math.round(y - rr.h) + 3 * u, dy = Math.round(y - rr.h * 0.46), hit = t % 0.6 < 0.3;
+  /* 행진 악대: 졸개 몸에 깃털 모자와 배에 멘 북. 북채는 걷는 동안 들고, 멈추는 박자에 내려친다 */
+  function drawBandGear(x, y, rr, f) {
+    const u = Math.max(1, Math.round(rr.h / 26)), cx = Math.round(x), top = Math.round(y - rr.h) + 3 * u, dy = Math.round(y - rr.h * 0.54), hit = !!f.march?.halt;
     const box = (c, a, b, w, h) => { ctx.fillStyle = c; ctx.fillRect(cx + a * u, b, w * u, h * u); };
     box(OUT, -4, top - 3 * u, 8, 6); box('#C8323F', -3, top - 2 * u, 6, 4); box('#FFD84A', -3, top + u, 6, 1);   // 모자
     box('#FFFFFF', 0, top - 6 * u, 2, 4); box('#F2C9D6', 1, top - 7 * u, 2, 2);                                       // 깃털
-    box(OUT, -6, dy - u, 12, 9); box('#C8323F', -5, dy, 10, 7); box('#FFFFFF', -5, dy, 10, 2); box('#FFD84A', -5, dy + 6 * u, 10, 1);   // 북
-    for (const i of [-3, 0, 3]) box('#FFD84A', i, dy + 2 * u, 1, 4);
-    const k = hit ? 0 : 3; box('#F0C27E', -7, dy - (1 + k) * u, 4, 1); box('#F0C27E', 3, dy - (4 - k) * u, 4, 1);         // 북채
+    box(OUT, -5, dy - u, 10, 7); box('#C8323F', -4, dy, 8, 5); box('#FFFFFF', -4, dy, 8, 1); box('#FFD84A', -4, dy + 4 * u, 8, 1);   // 북(다리는 가리지 않는다)
+    for (const i of [-3, 0, 2]) box('#FFD84A', i, dy + u, 1, 3);
+    const k = hit ? 0 : 3; box('#F0C27E', -6, dy - (1 + k) * u, 4, 1); box('#F0C27E', 2, dy - (1 + k) * u, 4, 1);         // 북채: 멈추는 박자에 둘 다 내려친다
   }
   /* 설인의 눈덩이: 구를수록 커지는 몸(f.r)을 화면 도트 크기 그대로 굽는다. 움푹한 자국은 공 표면의 점이라 앞으로 구르는 것이 보인다 */
   const snowCache = new Map(), SNOW_TURNS = 12, SNOW_TONES = ['#FFFFFF', '#DCEBFA', '#A9C6E8', '#7C9FCC'];
@@ -3720,6 +3720,9 @@ export function createRenderer(cvs, opt = {}) {
     if (white) { ctx.save(); ctx.filter = 'brightness(1.25)'; }
     ctx.drawImage(cv, x, y);
     if (white) ctx.restore();
+    // 부수는 목표라 맞기 전부터 체력바를 보인다(불통과 같은 막대)
+    const bw = Math.max(12, Math.round(R * 1.5));
+    foeBars.push(Math.round(P.x - bw / 2), y - 5, bw, Math.max(1, Math.round(bw * clamp(f.hp / f.max, 0, 1))), a);
     ctx.globalAlpha = 1;
   }
   function drawFoe(s, f, lag, bio) {
@@ -3802,7 +3805,7 @@ export function createRenderer(cvs, opt = {}) {
       :null;
     const basePxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
     // Only forward gait uses the walk sheet; lunge effects keep their original action cells.
-    const nativeWalkPose = !f.elite && !f.lp && !tell && f.spd>0 && (s.phase==='run'||s.phase==='arena');
+    const nativeWalkPose = !f.elite && !f.lp && !tell && (f.spd>0 || f.march) && (s.phase==='run'||s.phase==='arena');
     const pxFoe = foeLook(f.look) || (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
     notePixel(pxFoe);
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
@@ -3811,6 +3814,7 @@ export function createRenderer(cvs, opt = {}) {
     const idleSpit = pxFoe && f.kind==='spit' && !f.spd && !tell && !reduce && (s.phase==='run'||s.phase==='arena');
     const idleStep = ((s.t*4+f.seed)|0)&3;
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
+      : f.march ? (2 + Math.floor(f.march.stride * 4 + 1e-6)) & 7   // 행진: 한 박자에 반 걸음, 멈춘 박자에는 두 발을 디딘 칸(2·6)에 선다
       : idleSpit ? (idleStep===3?1:idleStep) : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
     // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
     const spitRecoil = Number.isFinite(f.spitAge) && f.spitAge < .27 ? 1-f.spitAge/.27 : 0;
@@ -3827,7 +3831,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle='#B9F25B';ellipse(pxs,y,r,r);
       ctx.fillStyle='#F4FFB0';ctx.fillRect(Math.round(pxs),Math.round(y),1,1);
     }
-    if (f.look === 'band') drawBandGear(pxs, pys, rr, f, s.t);
+    if (f.look === 'band') drawBandGear(pxs, pys, rr, f);
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
       const ph = ((time * 8 + f.seed) | 0) & 1, hh = Math.round(rr.h * 0.35);
