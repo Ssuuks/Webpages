@@ -55,7 +55,9 @@ const SKILL_FACE_SOURCE = Object.freeze({
   "cat": productImage('product.art-concepts.br-character.cat.cat-vn-serious-v01'),
   "sprite": productImage('product.art-concepts.br-character.sprite.sprite-vn-serious-v01'),
   "newt": productImage('product.art-concepts.br-character.newt.newt-vn-serious-v01'),
-  "puppy": productImage('product.art-concepts.br-character.puppy.puppy-vn-serious-v01')
+  "puppy": productImage('product.art-concepts.br-character.puppy.puppy-vn-serious-v01'),
+  "eutteum": productImage('product.art-concepts.br-character.eutteum.eutteum-vn-pose-serious-v01'),
+  "click": productImage('product.art-concepts.br-character.click.click-vn-pose-serious-v01')
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
 import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle } from './townview.js';
