@@ -33,7 +33,7 @@ function whereValid(w,d){
     case 'first':case 'after':return true;
     case 'card':return (w.cycle!==2||d.endSeen>=1)&&positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=cycLevels(w.cycle)&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
     case 'ending':return positive(w.cycle)&&w.cycle<=endedCycles(d);
-    case 'event':return token(w.event);
+    case 'event':return token(w.event)&&(w.limit===undefined||positive(w.limit));
     default:return false;
   }
 }
@@ -141,7 +141,7 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       const head=s.queue.find(e=>runnable(queuePolicy(e,d,catalog,cmd.where)));
       if(head&&pendingRoute(s)&&!sameWhere(head.where,cmd.where))return reject('QUEUE_BUSY');
       const queued=new Set(s.queue.map(x=>x.id));
-      const next=pending(d,s,cmd.where,catalog).filter(e=>!queued.has(e.id)&&!state.seen.includes(e.id));
+      const next=pending(d,s,cmd.where,catalog).filter(e=>!queued.has(e.id)&&!state.seen.includes(e.id)).slice(0,cmd.where.limit??Infinity);
       const c=cmd.where.kind==='ending'?{kind:'ending-ack',cycle:cmd.where.cycle}:cmd.continuation??null;
       // Respect the caller's continuation; a recall does not override the requested destination.
       const follow=c;

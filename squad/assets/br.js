@@ -3,8 +3,8 @@ import { MATES, MATE_IDS, HEROES, PETS } from './roster.js';
 import { heroLvOf, endedCycles, maxCycle } from './store.js';
 import { joined, canLead, canSup, isAway } from './mates.js';
 import { townStageInfo, dayPhase, BUILDINGS } from './town.js';
-import { raidDue, guardOn } from './guard.js';
-import { scarred } from './defense.js';
+import { raidDue, guardOn, classOpen } from './guard.js';
+import { scarred, facLv } from './defense.js';
 import { QUEST, questInfo } from './quest.js';
 import { labOpen } from './lab.js';
 import { c02RewardLevel, c02AmmoEvent } from './c02.js';
@@ -114,7 +114,14 @@ export function newsAction(d) {
 /* 주요 알림: 새로 열린 것과 밤 행렬 경보만 한 번 자동으로 띄운다. 나머지 소식은 마을 알림 띠(newsAction)가 맡는다.
    그 판을 이긴 직후에만 나오므로 이미 지나온 저장에는 몰려 나오지 않는다. 별로 여는 탄종(event)은 판과 상관없이 소개 장면 뒤에 나온다. scene이 있으면 소개 장면을 본 뒤에 나온다. */
 const ammoRow = (id,name,text,scene) => ({id,cycle:2,L:c02RewardLevel(id),event:c02AmmoEvent(id)!==null,icon:'fx_'+id,name,text,scene,label:'탄종 고르기',opens:'upg',only:'ammo'});
+/* 1장 마을 장면 뒤에 이어지는 안내. 병과는 실제로 열렸고 아직 모집하지 않았을 때, 시설은 지을 수 있고 아직 짓지 않았을 때만 나온다. */
+const classRow = (id,name,text,scene) => ({id:'class-'+id,cycle:1,L:0,event:true,guard:true,cls:id,icon:'crew',name,text,scene,label:'수비대 보기',opens:'guard'});
+const facilityRow = (id,name,text,scene) => ({id:'fac-'+id,cycle:1,L:0,event:true,guard:true,facility:id,icon:'gear',name,text,scene,label:'방어 시설 보기',opens:'fort'});
 export const MAJOR_UNLOCKS = Object.freeze([
+  classRow('sniper','저격조','밤 행렬을 막을 때 저격수가 함께 나가요','c1p02_nabi_training'),
+  facilityRow('bell','종탑','행렬을 막다 위험해지면 예비 병력이 돌아와요','c1p02_town_bell'),
+  classRow('heavy','중화기조','밤 행렬을 막을 때 로켓병이 함께 나가요','c1p02_town_crater'),
+  facilityRow('lamp','조명등','불빛 안으로 들어온 적이 느려져요','c1p02_town_lamp'),
   {id:'mg_tower',cycle:1,L:FACILITY_UNLOCK.mg_tower-1,icon:'gear',name:'기관총탑',text:'마을 방어 시설로 지을 수 있어요',label:'방어 시설 보기',opens:'fort',guard:true},
   {id:'mortar',cycle:1,L:FACILITY_UNLOCK.mortar-1,icon:'gear',name:'박격포',text:'마을 방어 시설로 지을 수 있어요',label:'방어 시설 보기',opens:'fort',guard:true},
   {id:'pierce',cycle:2,L:0,icon:'fx_pierce',name:'관통탄',text:'좀비를 뚫고 뒤까지 맞혀요',label:'탄종 고르기',opens:'upg',only:'ammo'},
@@ -133,7 +140,7 @@ export const MAJOR_UNLOCKS = Object.freeze([
 export function majorNotices(d) {
   const cleared=c=>((c===1?d.maxL:d.cyc?.[2]?.maxL)??1)-1;
   const rows=MAJOR_UNLOCKS.filter(x=>!d.tips?.['open:'+x.id]&&(x.event||cleared(x.cycle)===x.L)&&(x.cycle===1||(d.endSeen|0)>=1)
-    &&(!x.guard||guardOn(d))&&(!x.scene||isSeen(d,'narrative-scene:'+x.scene))).map(x=>({...x,tip:'open:'+x.id}));
+    &&(!x.guard||guardOn(d))&&(!x.cls||classOpen(d,x.cls)&&!d.guard.units.some(u=>u.cls===x.cls))&&(!x.facility||!facLv(d,x.facility))&&(!x.scene||isSeen(d,'narrative-scene:'+x.scene))).map(x=>({...x,tip:'open:'+x.id}));
   const a=guardOn(d)?raidDue(d):null, tip=a&&'alarm:'+a.c+':'+a.k;
   if(a&&!d.tips?.[tip])rows.push({id:'alarm',tip,icon:'alarm',name:'밤 행렬 경보',text:'좀비 무리가 마을로 오고 있어요',label:'막을 준비하기',opens:'alarm'});
   return rows;

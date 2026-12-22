@@ -58,6 +58,7 @@ export const narrativeContracts={
       'member-present':{fields:{id:ref('mate')}},
       'no-alarm':{fields:{}},
       'guard-formed':{fields:{}},
+      'guard-class-open':{fields:{id:enumOf(['sniper','heavy','engineer','medic','scout'])}},
       'first-raid-safe-return':{fields:{}},
     },
     metric:{

@@ -1,0 +1,131 @@
+"""Village talk in the real product (390x844): L15 settlement, L16 morning, return, one scene per return, notice right after.
+Env: VN_PRODUCT_URL, CHROMIUM_EXECUTABLE, SHOTS (folder)."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+base=os.getenv('VN_PRODUCT_URL','http://127.0.0.1:8024/squad/')
+shots=Path(os.getenv('SHOTS','/tmp/village-talk'));shots.mkdir(parents=True,exist_ok=True)
+PRIME="""async ({clear,raids})=>{
+  const {bootProductApp}=await import('/squad/assets/app/product.js');
+  const {sceneNow}=await import('/squad/assets/app/commands.js');
+  const {pendingAcquisitions}=await import('/squad/assets/br.js');
+  const {raidDue}=await import('/squad/assets/guard.js');
+  const {campaignFacts,campaignCtx,battleActive}=await import('/squad/tests/ar-a01/fixtures.mjs');
+  const app=await bootProductApp({locks:null,Channel:null});
+  const ok=r=>{if(!r.ok)throw Error(JSON.stringify(r));return r;};
+  let n=0;
+  const drain=async where=>{
+    ok(await app.dispatch({type:'scene.enqueue',where}));
+    for(;;){
+      const route=app.game().app.sceneRoute;if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
+      const id=sceneNow(app.catalog,app.game()).nextId;if(!id)break;
+      const sessionId='talk-prime-'+(++n);
+      ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+      ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
+    }
+  };
+  for(let L=1;L<=clear;L++){
+    const runId='talk-'+L;
+    ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
+    ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L}),ctx:campaignCtx}}));
+    await drain({kind:'after'});
+    for(const {token} of pendingAcquisitions(app.view()))ok(await app.dispatch({type:'owner',owner:'N03',command:{type:'ack-acquisition',token,chooseLead:false}}));
+    const due=raids&&raidDue(app.view());
+    if(due){
+      const k=due.k;
+      ok(await app.dispatch({type:'defense.terminal',cmdId:'talk-raid-'+k,lineage:app.lineage,facts:{runId:'talk-raid-'+k,kind:'defense',fix:false,cycle:1,k,facilities:[],outcome:'won'},rec:{},rolls:[0.9],result:{won:true}}));
+      await drain({kind:'after',safeVillage:true});
+    }
+    // Every earlier return was taken; the last stage leaves its scene for the screen.
+    if(raids&&L>=15&&L<clear)await drain({kind:'event',event:'town-talk',limit:1});
+  }
+  ok(await app.dispatch({type:'owner',owner:'M02',command:{type:'set-lead',id:'mate:mungchi'}}));
+  ok(await app.dispatch({type:'app.settings',key:'autoSkill',value:true}));
+}"""
+def open_game(browser,clear,raids):
+    ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,service_workers='block')
+    page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base.split('/squad/')[0]) else r.abort())
+    page.route(base+'dev/vn/test-prime',lambda r:r.fulfill(body='<html></html>',content_type='text/html'))
+    page.goto(base+'dev/vn/test-prime');page.evaluate(PRIME,{'clear':clear,'raids':raids})
+    page.goto(base,wait_until='domcontentloaded');page.wait_for_function("window.__squad?.mode==='landing'",timeout=30000)
+    return page,errors
+scene=lambda p:p.evaluate("window.__squad.app.game().app.sceneSession?.occurrenceId??null")
+def tap(p,sel):p.locator(sel).first.tap();p.wait_for_timeout(120)
+def until(p,want,limit=90):
+    """Close ordinary prompts until the wanted scene or selector shows."""
+    for _ in range(limit*5):
+        if want.startswith('#'):
+            if p.locator(want).is_visible() and not p.locator('#storyVN .vn-panel').is_visible():return
+        elif scene(p) in (want,'narrative-scene:'+want):return
+        if p.locator('#storyVN [data-vn=skip]').is_visible():tap(p,'#storyVN [data-vn=skip]')
+        elif p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap()
+        elif p.locator('#guideOk').is_visible():tap(p,'#guideOk')
+        elif p.locator('#joinConfirm').is_visible():tap(p,'#joinConfirm')
+        p.wait_for_timeout(200)
+    raise AssertionError((want,scene(p),p.evaluate('window.__squad.mode'),p.locator('body').inner_text()[-300:]))
+def sortie(p,button):
+    p.wait_for_timeout(1500)
+    for _ in range(40):
+        if p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap();p.wait_for_timeout(500);continue
+        if p.locator(button).is_visible():tap(p,button);return
+        p.wait_for_timeout(250)
+    raise AssertionError(button)
+def read(p,name,keep=None):
+    """Read every beat with real taps; return the spoken lines and keep a few screenshots."""
+    here=scene(p);total=p.evaluate("window.__squad.app.game().app.sceneSession.frames.length");lines=[]
+    for i in range(total):
+        p.wait_for_function("i=>window.__squad.app.game().app.sceneSession?.cursor===i",arg=i,timeout=8000)
+        p.wait_for_timeout(900)
+        f=p.evaluate("window.__squad.app.game().app.sceneSession.frames[window.__squad.app.game().app.sceneSession.cursor]")
+        lines.append(f['who']+': '+f['text'])
+        if keep is None or i in keep:p.screenshot(path=shots/f'{name}-{i:02d}.png')
+        for _ in range(6):
+            p.locator('#storyVN .vn-panel').tap();p.wait_for_timeout(260)
+            cur=p.evaluate("(()=>{const a=window.__squad.app.game().app.sceneSession;return a?[a.occurrenceId,a.cursor]:null})()")
+            if cur!=[here,i]:break
+    return lines
+def battle(p):
+    until(p,'#cardGo') if p.evaluate("window.__squad.mode")!='play' else None
+    if p.evaluate("window.__squad.mode")!='play':tap(p,'#cardGo')
+    p.wait_for_function("window.__squad.mode==='play'");p.evaluate('window.__squad.auto=true')
+    for _ in range(300):
+        p.wait_for_timeout(700)
+        if p.locator('#guideOk').is_visible():tap(p,'#guideOk')
+        if p.evaluate('window.__squad.mode')=='result':break
+    return p.evaluate('window.__squad.state.phase')
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox'])
+    parts=os.getenv('PARTS','ab')
+    # A. settlement → first village → L16 morning → real battle → return
+    if 'a' in parts:
+        p,errors=open_game(browser,14,False)
+        tap(p,'#landingPlay');sortie(p,'#levelGrid .cur');until(p,'p01_boss');read(p,'a0-boss',[1])
+        assert battle(p)=='won';tap(p,'#resPrimary');until(p,'dawn1_1');read(p,'a1-dawn',[4])
+        until(p,'p01_settlement');print('\n'.join(read(p,'a2-settle')))
+        p.wait_for_function("window.__squad.mode==='title'");p.wait_for_timeout(1800)
+        assert scene(p) is None,'the first village entry belongs to the guide';p.screenshot(path=shots/'a3-first-village.png')
+        sortie(p,'#btnPlay');until(p,'c1p02_ep0');print('\n'.join(read(p,'a4-morning')))
+        outcome=battle(p);p.wait_for_timeout(2500);p.screenshot(path=shots/'a5-result.png')
+        print('L16',outcome,p.locator('#scrResult').inner_text().replace('\n',' | ')[:500])
+        tap(p,'#resMenu')
+        p.wait_for_function("window.__squad.mode==='title'",timeout=9000)
+        until(p,'c1p01_town_soup');print('\n'.join(read(p,'a6-soup')))
+        p.wait_for_timeout(2500);assert scene(p) is None,'one scene per return'
+        p.screenshot(path=shots/'a7-after.png');assert not errors,errors
+    # B. later saves: scene, then the matching notice in the same visit
+    for clear,want,title in () if 'b' not in parts else ((25,'c1p02_nabi_training','저격조'),(30,'c1p02_town_bell','종탑'),(35,'c1p02_town_lamp','조명등')):
+        p,errors=open_game(browser,clear,True)
+        g=p.evaluate("({due:window.__squad.data.guard?.open,seen:window.__squad.data.story.seen.filter(x=>/town|training|chief|familiar/.test(x))})");print(clear,g)
+        tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
+        for _ in range(60):
+            if scene(p):break
+            if p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap()
+            p.wait_for_timeout(250)
+        assert scene(p)=='narrative-scene:'+want,scene(p)
+        print('\n'.join(read(p,f'b{clear}')))
+        p.wait_for_timeout(1500);rows=p.locator('#scrNotice .notice-row').all_inner_texts()
+        assert any(title in x for x in rows),(want,rows);print('->',p.locator('#noticeTitle').inner_text(),rows)
+        p.screenshot(path=shots/f'b{clear}-notice.png');assert not errors,errors
+    browser.close()
