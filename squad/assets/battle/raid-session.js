@@ -4,6 +4,7 @@ import {createBattle} from './runtime.js';
 import {productRequiredAhead,bossGrade} from './product.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {DT} from '../kernel/contracts.js';
+import {midBossOf} from '../c1.js';
 import {MAX_N} from './geometry.js';
 import {PURSUIT_MODE_SCALE} from '../catalog/battle-foes.js';
 
@@ -40,7 +41,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const {stage,rewards}=projectCampaignStage(content,source);
   if(front)delete stage.arenaZ;
   stage.window.ahead=productRequiredAhead(content,stage,{facilityMaxZ:Math.max(0,...facilities.map(f=>f.z))});
-  const boss='bboss:'+biome, arena={kind:'enterArena',boss,dz:bossGap,hp:screen.bossHp,speed:level.params.bossWalk};
+  const boss=midBossOf(biome)??'bboss:'+biome, arena={kind:'enterArena',boss,dz:bossGap,hp:screen.bossHp,speed:level.params.bossWalk};
   content.battle.require('bboss',boss);
   const start=screen.squad.n, hero=screen.hero?'bhero:'+screen.hero.id:undefined;
   const specials=screen.squad.sp.map(f=>'bspecial:'+f.k);

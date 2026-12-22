@@ -120,7 +120,7 @@ step(input):
 | guard.js L86 raidDue, L95 claimDirectRaidSettlement, L253 winRaid, L288 loseRaid, L317 formGuard | R(경보 상태기계·정산으로) |
 | facilities.js L2~37 시설 스펙·피해 ledger | P/R(§5 facility.ts) |
 | core.js L3285 raidRow~L3504 newRaid, raidtable.js | P/R(DefenseEncounter 데이터와 웨이브 루프) |
-| 소모품(임시 경비/탄약/조명탄), 침식 흔적·잠든 주민 | H(요구 목록에 없음 — 승인 시 FailureEffect/명령 확장) |
+| 소모품(임시 경비/탄약/조명탄), 침식 흔적·홀린 주민 | H(요구 목록에 없음 — 승인 시 FailureEffect/명령 확장) |
 
 ## 7. 테스트 명세
 

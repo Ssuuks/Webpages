@@ -5,7 +5,7 @@ import { partsEvent } from './playlog.js';
 /* 세 가지 방어 · 방어 시설 · 소모품 · 지면 · 복구 · 훈련 · 전술 장비(STORY.md 5.3 · 7.4~7.5 · 7.8~7.9, PLAN.md 3.6) — DOM 없는 셈.
    - 자동 방어의 확률: P = 병력(다친 사람 빼고) × 총 배율 × 방탄 배율 × (1 + 병과 조 몫의 합), R = P × (1 + F) ÷ T + S, R → 확률(다섯 점을 곧게 잇는다).
      T(행렬의 위협) = 그 행렬 기본 수비대(raidtable.js — 방어전 표와 같은 수비대)의 P ÷ DEF.r0 — 기본 수비대는 시설 · 소모품 없이 R = r0.
-   - 지면 생기는 것(잠시의 상태 — 7.8): R ≥ 0.9면 잠든 주민만, 아래면 침식 흔적 하나 · 잠든 주민 · 부상. 복구(값 또는 복구 의뢰 판)로 돌아온다.
+   - 지면 생기는 것(잠시의 상태 — 7.8): R ≥ 0.9면 홀린 주민만, 아래면 침식 흔적 하나 · 홀린 주민 · 부상. 복구(값 또는 복구 의뢰 판)로 돌아온다.
    - 지나간 행렬(guard.syncRaid의 pend)은 수수료 · 보상 없는 자동 방어로 정리한다(syncDefense — 불러온 뒤 · 판 끝, 멱등).
    - 저장: fort { fac: { 시설id: 단계 }, scar: [시설id], mark: [방어 시설 밖 id — 선택], sleep, fixed: { 시설id: 1 }, gift }, guard.train(훈련한 날), raid.pend · raid.news.
    판 규칙(core.js)은 읽기만 한다(행렬 표 · 섞인 종류). */
@@ -26,15 +26,15 @@ export const DEF = {
   fac: 0.05, lampRush: 0.05,    // 시설 몫 F: 바리케이드 · 감시탑 · 조명등 단계마다 +0.05, 조명등은 질주 행렬에 단계마다 +0.05 더
   auto: 1.5, hire: [2.5, 3],    // 자동 1.5B · 위임 2.5~3B(행렬이 셀수록 3B 쪽)
   cons: {                       // 소모품(한 번의 방어에 3개까지): 값 · R +
-    guard: { name: '임시 경비', b: 0.5, r: 0.1, what: 'R +0.10 · 방어전 시작 병력 +10%' },
-    ammo: { name: '탄약', b: 0.3, r: 0.05, what: 'R +0.05 · 방어전 화력 +1' },
-    flare: { name: '조명탄', parts: 2, r: 0.1, what: '정예 · 대왕 행렬 R +0.10 · 우두머리 체력 −15%', only: ['elite', 'king'] },
+    guard: { name: '임시 경비', b: 0.5, r: 0.1, what: '시작 병력 +10%' },
+    ammo: { name: '탄약', b: 0.3, r: 0.05, what: '화력 +1' },
+    flare: { name: '조명탄', parts: 2, r: 0.1, what: '우두머리 체력 −15%', only: ['elite', 'king'] },
   },
   consMax: 3, magazine: { ammo: 2, cut: 0.2 },   // 탄약고: 탄약 2개까지 · 값 −20%
   reward: { auto: { coin: 0.7, parts: 3, xp: 0.7, woke: 0.7 }, hire: { coin: 0.5, parts: 0, xp: 0.5, woke: 0 } },
   deep: 0.9,                    // 지는 정도: R이 이것 아래면 침식 흔적 · 부상까지
-  sleep: (k) => 3 + k,          // 잠든 주민(행렬 k)
-  repair: { b: 1, parts: 5 },   // 복구 1B + 부품 5 — 흔적 하나를 걷고 잠든 주민을 깨운다
+  sleep: (k) => 3 + k,          // 홀린 주민(행렬 k)
+  repair: { b: 1, parts: 5 },   // 복구 1B + 부품 5 — 흔적 하나를 걷고 홀린 주민을 데려온다
   facCost: [{ b: 1, parts: 0, bp: false }, { b: 2, parts: 10, bp: true }, { b: 3, parts: 20, bp: true }],   // 시설 1 · 2 · 3단계
   train: { b: 1, step: 0.25, xp: 10 },   // 훈련: 출격 1번(마을의 하루)마다 조 하나 — B × (1 + 0.25 × (등급 − 1)) = 1~2B, 경험치 +10
   trainDeco: { cut: 0.05, max: 4 },   // 수비대 막사 꾸미기 하나마다 훈련 값 −5%(4개까지 — 7-E1) [초안]
@@ -46,7 +46,7 @@ export const FACS = [
   { id: 'barricade', name: '바리케이드', f: true, auto: '독립 시설 전력 · 지면 침식 흔적을 먼저 받아요', direct: '충돌 손실 흡수 · 파손되면 멈춰요' },
   { id: 'tower', name: '감시탑', f: true, auto: '독립 시설 전력 · 자동 방어가 열려요', direct: '정찰 표식과 지원 사격' },
   { id: 'lamp', name: '조명등', f: true, auto: '독립 시설 전력 · 질주 행렬에 유리', direct: '범위 내 적 접근 지연' },
-  { id: 'bell', name: '종탑', f: false, auto: '지면 잠든 주민이 바로 깨요', direct: '위기 시 예비 병력이 돌아와요' },
+  { id: 'bell', name: '종탑', f: false, auto: '지면 홀린 주민이 바로 정신을 차려요', direct: '위기 시 예비 병력이 돌아와요' },
   { id: 'magazine', name: '탄약고', f: false, auto: '탄약 소모품 2개까지 · 값 −20%', direct: '주기적으로 사격을 지원해요' },
   { id: 'infirmary', name: '의무실', f: false, auto: '부상이 출격 1번 빨리 나아요', direct: '부상 병력 일부를 회복해요' },
   { id:'mg_tower',name:'기관총탑',f:false,auto:'독립 시설 전력',direct:'근거리 연속 사격',dedicated:true },
@@ -55,12 +55,12 @@ export const FACS = [
 export const FAC = Object.fromEntries(FACS.map((f) => [f.id, f]));
 /* 전술 장비(STORY.md 7.3) — 설계도 id와 같다. bonus = 자동 방어에서 그 조 몫에 더한다 */
 export const KITS = [
-  { id: 'sandbag', name: '모래주머니', what: '조 몫 +0.05 · 방어전 방탄 +1', bonus: () => 0.05 },
-  { id: 'scope', name: '망원경', what: '저격 · 정찰조 몫 +0.05 · 방어전 저격수 +1레벨', bonus: (u) => (u.cls === 'sniper' || u.cls === 'scout' ? 0.05 : 0) },
-  { id: 'flare', name: '조명탄', what: '정예 · 대왕 행렬에 조 몫 +0.08 · 방어전 우두머리 체력 −15%', bonus: (u, kinds) => (kinds.some((k) => k === 'elite' || k === 'king') ? 0.08 : 0) },
-  { id: 'ammo', name: '예비 탄통', what: '중화기조 몫 +0.05 · 방어전 로켓병 +1레벨', bonus: (u) => (u.cls === 'heavy' ? 0.05 : 0) },
+  { id: 'sandbag', name: '모래주머니', what: '자동 방어 전력 상승 · 직접 방어 방탄 +1', bonus: () => 0.05 },
+  { id: 'scope', name: '망원경', what: '저격 · 정찰조에 달면 자동 방어 전력 상승 · 직접 방어 저격수 +1레벨', bonus: (u) => (u.cls === 'sniper' || u.cls === 'scout' ? 0.05 : 0) },
+  { id: 'flare', name: '조명탄', what: '정예 · 대왕 행렬에서 자동 방어 전력 상승 · 직접 방어 우두머리 체력 −15%', bonus: (u, kinds) => (kinds.some((k) => k === 'elite' || k === 'king') ? 0.08 : 0) },
+  { id: 'ammo', name: '예비 탄통', what: '중화기조에 달면 자동 방어 전력 상승 · 직접 방어 로켓병 +1레벨', bonus: (u) => (u.cls === 'heavy' ? 0.05 : 0) },
   { id: 'kit', name: '구급 상자', what: '부상이 출격 1번 빨리 나아요', bonus: () => 0 },
-  { id: 'megaphone', name: '확성기', what: '지면 잠든 주민을 바로 깨워요', bonus: () => 0 },
+  { id: 'megaphone', name: '확성기', what: '지면 홀린 주민이 바로 정신을 차려요', bonus: () => 0 },
 ];
 export const KIT = Object.fromEntries(KITS.map((k) => [k.id, k]));
 export const KING_KINDS = ['horde', 'ambush', 'toxic', 'elite'];
@@ -183,8 +183,20 @@ export function autoCalc(d, c, k, pick = {}, facilityConfig = FACILITY_TRIAL) {
   let line = `${facilityConfig?'('+parts.join(' × ')+' + 시설 '+f2(Q)+')':parts.join(' × ')} ÷ 위협 ${Math.round(T)} = ${f2(R0)}`;
   const cs = Object.keys(cons).map((id) => `${DEF.cons[id].name}${cons[id] > 1 ? ` ×${cons[id]}` : ''} +${f2(DEF.cons[id].r * cons[id])}`);
   if (cs.length) line += ` · ${cs.join(' · ')}`;
-  line += ` → R ${f2(R)} → 막을 확률 ${Math.round(100 * p)}%`;
-  return { P: pw.P, F:facilityConfig?0:F, ...(facilityConfig?{Q}:{}), S, T, R0, R, p, cons, line, kinds: pw.kinds };
+  line += ` → R ${f2(R)} → 막을 확률 ${Math.round(100 * p)}%`;   // 셈 검증용(시험 · 도구) — 화면에는 summary만
+  const summary = powerSummary(d, pw.n, g, cons);
+  return { P: pw.P, F:facilityConfig?0:F, ...(facilityConfig?{Q}:{}), S, T, R0, R, p, cons, line, edge: raidEdge(p), summary, kinds: pw.kinds };
+}
+/* 방어 시트에 보이는 전력 비교 — 내부 셈(R · 몫 · 배율 · 위협)은 쓰지 않는다 */
+/* 전세 — 막을 확률로 정해 화면의 %와 늘 같은 말을 한다 */
+export const RAID_EDGE = [[0.95, '아군 압도적 우세'], [0.8, '아군 우세'], [0.6, '아군 소폭 우세'], [0.4, '백중세'], [0.25, '아군 소폭 열세'], [0, '아군 열세']];
+export const raidEdge = (p) => (RAID_EDGE.find(([min]) => Math.round(100 * p) >= Math.round(100 * min)) || RAID_EDGE[RAID_EDGE.length - 1])[1];
+function powerSummary(d, n, g, cons) {
+  const units = d.guard ? d.guard.units.filter((u) => !(u.hurt > 0)).length : 0;
+  const facs = getDefenseLayout(d).filter((f) => f.active).length;
+  const used = Object.values(cons).reduce((a, x) => a + x, 0);
+  const from = [`병력 ${n}명`, `총 ${g.gun}단계`, `방탄 ${g.armor}단계`, units ? `병과 조 ${units}개` : '', facs ? `방어 시설 ${facs}곳` : '', used ? `소모품 ${used}개` : ''].filter(Boolean);
+  return `합친 전력: ${from.join(' · ')}`;
 }
 
 /* ---------- 무엇이 열렸나 · 값 ---------- */
@@ -207,7 +219,7 @@ export function sideReward(d, c, k, how, B = baseB(d)) {
 export const hurtLess = (d) => (facOn(d, 'infirmary') ? 1 : 0) + (d.guard && d.guard.units.some((u) => u.kit === 'kit' && !(u.hurt > 0)) ? 1 : 0);
 
 /* ---------- 지면 생기는 것(STORY.md 7.8) ---------- */
-/* R에 따라: 잠든 주민(종탑 · 확성기면 바로 깬다), R < 0.9면 침식 흔적 하나(공병조가 막는다 → 바리케이드가 먼저 → 다른 시설, 감시탑은 마지막) · 부상 */
+/* R에 따라: 홀린 주민(종탑 · 확성기면 바로 정신을 차린다), R < 0.9면 침식 흔적 하나(공병조가 막는다 → 바리케이드가 먼저 → 다른 시설, 감시탑은 마지막) · 부상 */
 export function applyLoss(d, c, k, R, rnd = Math.random) {
   const fort = ensureFort(d);
   const out = { sleep: 0, scar: '', mark: '', blocked: '', hurt: 0, unit: '', woke: false };
@@ -240,7 +252,7 @@ const giveXp = (d, xp) => { for (const u of d.guard.units) if (!(u.hurt > 0)) { 
 const news = (d, n) => { const R = d.raid; if (!Array.isArray(R.news)) R.news = []; R.news.push(n); while (R.news.length > 6) R.news.shift(); };
 
 /* ---------- 자동 · 위임(저장을 바꾼다 — { ok, ... } | { ok: false, why }) ---------- */
-/* 자동 방어: 1.5B + 소모품을 내고 확률대로. 막으면 코인 70% · 부품 3 · 경험치 70% · 깨운 사람 70%, 지면 보상 없음 · 잠시의 상태. 비상은 막든 지든 끝난다 */
+/* 자동 방어: 1.5B + 소모품을 내고 확률대로. 막으면 코인 70% · 부품 3 · 경험치 70% · 구한 사람 70%, 지면 보상 없음 · 잠시의 상태. 비상은 막든 지든 끝난다 */
 export function autoDefend(d, pick = {}, rnd = Math.random, facilityConfig) {
   syncRaid(d);
   const r = raidDue(d);
@@ -269,7 +281,7 @@ export function autoDefend(d, pick = {}, rnd = Math.random, facilityConfig) {
   }
   return res;
 }
-/* 완전 위임: 2.5~3B, 반드시 막는다. 코인 50% · 경험치 50%, 부품 · 설계도 · 깨운 사람 없음 */
+/* 완전 위임: 2.5~3B, 반드시 막는다. 코인 50% · 경험치 50%, 부품 · 설계도 · 구한 사람 없음 */
 export function hireDefend(d) {
   syncRaid(d);
   const r = raidDue(d);
@@ -348,7 +360,7 @@ export function buildFac(d, id, expectedLv) {
 /* ---------- 복구(STORY.md 7.8) ---------- */
 export const needRepair = (d) => !!(d.fort && ((d.fort.scar && d.fort.scar.length) || d.fort.sleep > 0));
 export const repairCost = (d, B = baseB(d)) => ({ coin: up(B * DEF.repair.b), parts: DEF.repair.parts });
-/* 고친다: 흔적 하나(먼저 생긴 것)를 걷고 잠든 주민을 모두 깨운다. how = 'pay'(값) | 'run'(복구 의뢰 판을 이겼다 — 무료) */
+/* 고친다: 흔적 하나(먼저 생긴 것)를 걷고 홀린 주민을 모두 데려온다. how = 'pay'(값) | 'run'(복구 의뢰 판을 이겼다 — 무료) */
 export function repair(d, how = 'pay') {
   if (!needRepair(d)) return { ok: false, why: '고칠 곳이 없어요' };
   if (how === 'pay') { const c = repairCost(d); const why = pay(d, c.coin, c.parts, 'repair'); if (why) return { ok: false, why }; }

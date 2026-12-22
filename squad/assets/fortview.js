@@ -1,10 +1,10 @@
-/* 방어 시설 건물 화면(STORY.md 7.4 · 7.8 — PLAN.md 단계 6): 시설 칸(마을 단계 2 · 3 · 4 · 6) · 짓기 · 단계 올리기 · 침식 흔적 · 잠든 주민 · 복구(값 / 복구 의뢰 판).
-   셈은 defense.js(DOM 없음), 판은 core.newRaid({ fix: 1 }), 대사는 story.js RAID_LINES. main.js는 건물(openFort) · 판 끝(finish)에서 부른다. */
+/* 방어 시설 건물 화면(STORY.md 7.4 · 7.8 — PLAN.md 단계 6): 시설 칸(마을 단계 2 · 3 · 4 · 6) · 짓기 · 단계 올리기 · 침식 흔적 · 홀린 주민 · 복구(값 / 복구 의뢰 판).
+   셈은 defense.js(DOM 없음), 판은 core.newRaid({ fix: 1 }), 대사는 story.js raidLine. main.js는 건물(openFort) · 판 끝(finish)에서 부른다. */
 import { buildRaid, newRaid } from './core.js';
-import { WHO, RAID_LINES } from './story.js';
+import { WHO, raidLine } from './story.js';
 import { RAID_AT, GUARD, BLUEPRINTS, guardOn, guardReady, baseB, raidDue } from './guard.js';
 import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repairRun, syncDefense } from './defense.js';
-import { defenseBadge } from './settlementart.js';
+import { dashText, defenseBadge, speakerLine } from './settlementart.js';
 import { FACILITY_UNLOCK, FACILITY_BP } from './facilities.js';
 import { facilityRaster } from './pix/townprops.js';
 import { rasterCanvas } from './pix/atlas.js';
@@ -14,14 +14,7 @@ const $ = (id) => document.getElementById(id);
 export function createFortView(ctx) {
   /* ctx: { data(), defense(command) → M03 명령, purchaseFacility(id, lv), sfx, toast(t, ms), open(mode, screenId), goTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();
-  const line = (el, L) => {
-    el.textContent = '';
-    if (!L) { el.hidden = true; return; }
-    el.hidden = false;
-    const b = document.createElement('b');
-    b.textContent = (WHO[L.who] && WHO[L.who].name) || '';
-    el.append(b, L.text);
-  };
+  const line = (el, L) => speakerLine(el, L, (L && WHO[L.who] && WHO[L.who].name) || '');
   const sec = (body, title) => {
     const s = document.createElement('div');
     s.className = 'gd-sec';
@@ -48,7 +41,7 @@ export function createFortView(ctx) {
     head.appendChild(b);
     const p = document.createElement('p');
     p.className = 'upg-eff';
-    p.textContent = eff;
+    dashText(p, eff);
     c.append(head, p);
     if (btn) {
       const bt = document.createElement('button');
@@ -116,7 +109,7 @@ export function createFortView(ctx) {
     const body = $('ftBody');
     body.textContent = '';
     const fort = d.fort || { scar: [], sleep: 0 };
-    line($('ftLine'), needRepair(d) && fort.scar.length ? RAID_LINES.scar : RAID_LINES.fort);
+    line($('ftLine'), needRepair(d) && fort.scar.length ? raidLine('scar', d) : raidLine('fort', d));
     if (!guardOn(d)) { note(body, `레벨 ${RAID_AT[0]}을 클리어하고 첫 밤 행렬이 끝나면 시설을 지을 수 있어요.`); return; }
     const B = baseB(d);
     // 고칠 곳
@@ -126,7 +119,7 @@ export function createFortView(ctx) {
       const states = document.createElement('div');
       states.className = 'defense-status-row';
       for (const id of fort.scar) states.append(defenseBadge('scar', `${FAC[id].name} 침식 · 가동 중단`));
-      if (fort.sleep > 0) states.append(defenseBadge('sleep', `잠든 주민 ${n(fort.sleep)}명`));
+      if (fort.sleep > 0) states.append(defenseBadge('sleep', `홀린 주민 ${n(fort.sleep)}명`));
       s0.append(states);
       const rc = repairCost(d, B);
       const row = document.createElement('div');
@@ -150,7 +143,7 @@ export function createFortView(ctx) {
       row.append(pay, run);
       s0.appendChild(row);
       if (short) note(s0, `${short} 부족 · 복구 의뢰는 무료예요.`);
-      note(s0, `한 번에 시설 하나를 고치고 주민을 모두 깨워요.`);
+      note(s0, `한 번에 시설 하나를 고치고 홀린 주민을 모두 데려와요.`);
     }
     // 시설
     const slots = facSlots(d);
@@ -206,7 +199,7 @@ export function createFortView(ctx) {
     if (slots < GUARD.slots[GUARD.slots.length - 1]) note(s1, '마을이 커지면 시설 칸이 늘어요.');
     ctx.panels?.();
   }
-  const fixedText = (r) => (r.fixed ? `${FAC[r.fixed].name}의 덩굴을 걷었어요` : '잠든 주민이 깼어요') + (r.woke ? ` · ${r.woke}명이 깨어났어요` : '');
+  const fixedText = (r) => (r.fixed ? `${FAC[r.fixed].name}의 덩굴을 걷었어요` : '홀린 주민을 데려왔어요') + (r.woke ? ` · ${r.woke}명이 정신을 차렸어요` : '');
 
   /* 복구 의뢰 판 */
   function runFix() {
@@ -228,16 +221,16 @@ export function createFortView(ctx) {
     h.textContent = won ? '고친 것' : '복구 의뢰';
     const ul = document.createElement('ul');
     el.append(h, ul);
-    const li = (t) => { const x = document.createElement('li'); x.textContent = t; ul.appendChild(x); };
+    const li = (t) => { ul.appendChild(dashText(document.createElement('li'), t)); };
     if (won) {
       $('rrTitle').textContent = '고쳤어요!';
-      line($('rrLine'), RAID_LINES.fixed);
+      line($('rrLine'), raidLine('fixed', d));
       li(r.ok ? fixedText(r) : '고칠 곳이 없었어요');
       if (needRepair(d)) li('아직 고칠 곳이 있어요 — 방어 시설에서 또 해요');
     } else {
       $('rrTitle').textContent = '밀렸어요';
-      line($('rrLine'), RAID_LINES.scar);
-      li('복구 의뢰는 무료예요 — 방어 시설에서 다시 해요. 수비대는 다치지 않아요');
+      line($('rrLine'), raidLine('scar', d));
+      li('복구 의뢰는 무료예요 — 방어 시설에서 다시 해요 — 수비대는 다치지 않아요');
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
     $('rrAgain').hidden = true;
