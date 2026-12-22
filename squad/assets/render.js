@@ -840,7 +840,8 @@ export function packVehicleRows(c, widths) {
     // 전차는 앞줄에만: 좁아서 못 선 전차가 트랙터 뒤로 밀려나지 않게 한다
     if (!last) for (let t = r ? 2 : 3; t >= 2; t--) while (left[t] > 0 && cars.length < 2) {
       const w = BODY_ART_W[t];
-      if (sum + w > width || (cars.length && (sum + w + foot0 - width) / 2 > PACK_SHOULDER)) break;
+      // 둘째 차량은 1px 더 남을 때만: 직전 줄 구성을 1px까지 지켜도(bg3LooseArrange) 두 차량이 겹치지 않는다
+      if (sum + w + cars.length > width || (cars.length && (sum + w + foot0 - width) / 2 > PACK_SHOULDER)) break;
       cars.push(t); left[t]--; sum += w;
     }
     // 차량 둘 사이에는 병사를 세운다(앞줄 1명, 둘째 줄은 들어가면 2명). 마지막 줄은 여섯까지 어깨를 맞댄다
