@@ -27,7 +27,7 @@ import {createProductBattleContent,productCombos,productContentDescriptions} fro
 import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
-import {mountLiveStatus,mountBossStatus} from './battle/hud-status.js';
+import {mountLiveStatus,mountBossStatus,patIcon} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition} from './mode/campaign-stage-definition.js';
@@ -39,7 +39,7 @@ const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)
 const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
-import {makeEndlessProduct} from './battle/endless-product.js';
+import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
 import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
 import { warmImages } from './vn-player.js';
 import { resolvePoseArt } from './vn-pose.js';
@@ -2462,7 +2462,6 @@ function startRaid(level, st, meta) {
 
 /* 보스 체력 막대는 보스 이름 띠(렌더러가 등장 0.2~1.6초에 HUD 바로 아래 그린다)가 지나간 뒤에 — 띠 글자와 겹치지 않게 */
 /* 보스 이름 옆 패턴 아이콘(23.5): 일반 보스 1개, 대왕은 다섯 — 켜짐(on)·지나감(past)·아직(next). 강화판은 + · ++ */
-const PAT_ICON = (k) => 'pat_' + (k === 'double' ? 'slam' : k);
 function patIcons(box, list, b) {
   box.textContent = '';
   const live = b && b.king ? b.pat || [] : null;
@@ -2475,7 +2474,7 @@ function patIcons(box, list, b) {
     let st = 'on';
     if (live && p.k !== 'slam') { const i = sp.indexOf(p.k); st = live.includes(p.k) ? 'on' : i < first ? 'past' : 'next'; }
     c.className = st;
-    c.appendChild(iconEl(PAT_ICON(p.k), 2));
+    c.appendChild(iconEl(patIcon(p.k), 2));
     if (p.up) { const u = document.createElement('sup'); u.textContent = p.up === 3 ? '++' : '+'; c.appendChild(u); }
     const nm = patName(cyc, L, p.k);
     c.title = nm;
@@ -3548,7 +3547,7 @@ function renderPick() {
     row.append(help,b);list.append(row);
   });
   $('pickNext').textContent = `다음 ${segToast(s.endless.seg + 1)}`;   // 적정 병력은 정비 보고에
-  const nextBoss = 'bboss:' + BIOMES[segInfo(s.endless.seg+1).biome].id;
+  const nextBoss = endlessBossDef(s.endless.seg+1);
   const patterns = document.createElement('span');
   patterns.className = 'boss-pats';
   patIcons(patterns,productBossPatList(nextBoss),null);

@@ -4,7 +4,7 @@ battle_id: "bboss:desert"
 display_name: "우락이"
 combat_group: "네임드 보스"
 combat_tier: 5
-combat_tags: ["tank","melee","summon"]
+combat_tags: ["tank","melee"]
 native_hd3_status: "HD3 등록"
 ---
 

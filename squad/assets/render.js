@@ -1,7 +1,7 @@
 import {productImage, productImageByPath} from './product-image-art.generated.js';
 import {bossChargePose} from './battle/campaign-view.js';
 import {TROOP_PROMOTION_TRIAL,troopPromotionTier} from './battle/growth.js';
-import {telegraphOutline} from './battle/telegraph-view.js';
+import {telegraphOutline,visibleTelegraph,telegraphFill,judgedAt} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
    가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
@@ -1020,6 +1020,7 @@ export function createRenderer(cvs, opt = {}) {
   const specialPixel = (kind) => pixelReady(pixelGrid?.army[
     specialArt(kind)?.world.id ?? (kind === 'mg' ? 'machine-gunner' : '')]);
   const foePixel = (kind) => pixelReady(pixelGrid?.foes[kind]);
+  const foeLook = (look) => look ? pixelReady(pixelGrid?.foeLooks?.[look]) : null;
   const notePixel = (name) => { if (name) pixelShown.add(name); };
   const previewAliases = Object.fromEntries(Object.values(previewBoss).map(({sheet,base})=>[sheet,base]));
   if((bg3Fx||productVfx)&&hdSrc.get('bg3_shotgun_soldier'))previewAliases.bg3_shotgun_soldier='soldier';
@@ -1207,7 +1208,7 @@ export function createRenderer(cvs, opt = {}) {
   let nativeCommon=null;
   const prepBiome = (bid) => {
     wantEnv(BIOME[bid]);
-    if(pixelGrid?.lazy&&!nativeCommon)nativeCommon=Promise.all([ready,hdSrc.load([...pixelGrid.common(),...(pixelGrid.walks?.()??[])])])
+    if(pixelGrid?.lazy&&!nativeCommon)nativeCommon=Promise.all([ready,hdSrc.load([...pixelGrid.common(),...(pixelGrid.walks?.()??[]),...(pixelGrid.looks?.()??[])])])
       .then(([,names])=>{if(names.length)atlas.bakeIdle(names,()=>{dirty=true;},true);});
     const prepared=biomeCache.prep(bid);
     // A slow first request may pass the biome deadline. Once its scoped atlas
@@ -1889,6 +1890,12 @@ export function createRenderer(cvs, opt = {}) {
           pendingLoss += e.n;
           break;
         }
+        case 'duelBreak':   // 보스가 데려온 큰 몸이 부서졌다: 불통은 폭발, 분신은 연기, 벽은 돌가루
+          if (e.what === 'hot-drum') { fx('boom', e.x, 0.9, e.z, 0.5); burst(e.x, 0.8, e.z, 12, FX_COL.boom, 4, 5, 0.6); ring(e.x, e.z, 0.5, 6, 0.4, '#FFB347', { thick: 2 }); shake(0.3); }
+          else if (e.what === 'decoy') { fx('puff', e.x, 2, e.z, 0.7); fx('puff', e.x, 0.8, e.z, 0.6); burst(e.x, 1.5, e.z, 14, FX_COL.purple, 3, 3); }
+          else { burst(e.x, 1, e.z, 20, FX_COL.dust, 5, 5, 0.8); fx('puff', e.x, 0.8, e.z, 0.6); shake(0.3); }
+          break;
+        case 'duelRecoil': fx('boom', e.x, 2.4, e.z - 0.5, 0.6); shake(0.35); break;   // 되받은 불통이 보스를 때렸다
         case 'kill': {
           const big = e.kind === 'brute';
           if ((big || e.elite) && !reduce && !lowFx()) {
@@ -3678,7 +3685,7 @@ export function createRenderer(cvs, opt = {}) {
     const basePxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
     // Only forward gait uses the walk sheet; lunge effects keep their original action cells.
     const nativeWalkPose = !f.elite && !f.lp && !tell && f.spd>0 && (s.phase==='run'||s.phase==='arena');
-    const pxFoe = (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
+    const pxFoe = foeLook(f.look) || (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
     notePixel(pxFoe);
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
     // Cycle only the still poses while the stationary spitter waits; firing keeps its own sheet cells.
@@ -3878,6 +3885,17 @@ export function createRenderer(cvs, opt = {}) {
     if (b.stun > 0) return P.walk[0];
     return P.walk[(s.t*4|0)&3];
   }
+  /* 보스 대결 자세(엔진 boss.duel 사실만 읽는다): 드러누움(빈틈) · 뛰어오름 · 휘두르기 예비/타격. 대결이 없는 보스는 null = 기존 자세 */
+  function duelFrame(s, b) {
+    if (b.rest === undefined) return null;
+    if (b.hp <= 0) return null;
+    if (b.rest > 0) return 6;
+    if (b.air !== null) return 3;
+    if (b.swing !== null) return b.swing > 0.95 ? 4 : b.swing < 0.5 ? 3 : 0;
+    if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss')) return 3;
+    if (!b.decoy && (s.bossPatternFired ?? []).some((t) => t > s.t)) return 4;
+    return [0, 1, 2, 7][((s.t * 8) | 0) & 3];
+  }
   function drawBoss(s, b, lag, bio, chargePose) {
     const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !b.dash;   // 넉백으로 비틀거리는 동안 · 돌진(겨누기 · 들이받기 — 93절) 중에는 걸음으로 앞당겨 그리지 않는다
     let z = walking ? b.z + b.walk * (b.enraged ? 1.25 : 1) * lag : b.z;
@@ -3908,7 +3926,7 @@ export function createRenderer(cvs, opt = {}) {
       if (t < 0.8 && (f60 & 2)) x += 0.12;
     }
     if (!project(view, x, 0, z)) return;
-    const interrupt = b.chargeInterrupt ?? (b.dash && !b.dash.go ? {need:b.dash.need,damage:b.dash.hp0-b.hp} : null);
+    const interrupt = b.chargeInterrupt ?? b.push ?? (b.dash && !b.dash.go ? {need:b.dash.need,damage:b.dash.hp0-b.hp} : null);
     if (interrupt?.need > 0) {   // Draw only the available charge interrupt window.
       const u = clamp(interrupt.damage / interrupt.need,0,1);
       const N = 28, d = Math.max(2, Math.round(P.s * 0.22)), cx = P.x, cy = P.y, rx = P.s * 2.4, ry = P.s * 0.8;   // 도트 고리(그림 결에 맞게 사각 점)
@@ -3931,7 +3949,8 @@ export function createRenderer(cvs, opt = {}) {
     const px = P.x;
     let py = P.y;
     if (chargePose) py -= Math.round(chargePose.lift * P.s);
-    const it = time - bossIntroT;
+    if (b.air != null) py -= Math.round(Math.sin(Math.PI * clamp(b.air, 0, 1)) * 2.6 * P.s);
+    const it = b.decoy ? -1 : time - bossIntroT;
     if (it >= 0 && it < 0.35) py -= Math.round((1 - it / 0.35) ** 2 * 60);
     else if (it >= 0.35 && it < 0.4 && bossIntroT > 0) {
       burst(b.x, 0.2, b.z, 18, bfx().dust, 6, 3); bossIntroT = -9; shake(0.35);
@@ -3943,7 +3962,7 @@ export function createRenderer(cvs, opt = {}) {
     ctx.fillStyle = bio.shadow;
     ellipse(px, P.y, 2.6 * P.s, 2.6 * P.s * 0.34);
     // 기운: 보스 뒤로 지역 색 빛이 숨 쉰다. 분노하면 붉고 크게, 발밑도 달아오르고 불티가 오른다(초당 10번)
-    if (b.hp > 0) {
+    if (b.hp > 0 && !b.decoy) {
       const rg = b.enraged, ac = rg ? '#FF5A3C' : fxAura(), pu = 0.5 + 0.5 * Math.sin(time * (rg ? 7 : 3));
       glow(px, py - 3.1 * P.s, (rg ? 4.2 : 3.6) * P.s, (rg ? 4.4 : 3.8) * P.s, ac, (rg ? 0.5 : 0.34) + 0.12 * pu);
       if (rg) {
@@ -3962,19 +3981,21 @@ export function createRenderer(cvs, opt = {}) {
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
     const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
     if (opt.bg3Pilot && candidate) previewBossFrame = {def:b.def,sheet:body,frame:spriteFrame};
-    const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
+    const white = b.hp > 0 ? flashBoss.on(b.decoy ? -1000 - b.id : -1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
     // A loaded HD3 boss keeps its identity in every state. Until authored
     // action poses arrive, use planted/held frames and collapse the same
     // body around its foot anchor; all telegraphs and combat events stay intact.
-    const pxBoss=!candidate&&pixelReady(pixelGrid?.bosses[b.def]);
+    const pxBoss=!candidate&&pixelReady(pixelGrid?.bosses[b.look?'bboss:'+b.look:b.def]);
     notePixel(pxBoss);
     const heldBoss = fr>=4 || !walking || b.slam;
-    const nativeBossFrame = b.hp<=0 ? 0 : chargePose?.travelling ? ((s.t*20)|0)&7 : chargePose ? 0 : b.dash?.go ? ((s.t*16)|0)&7
+    const duelPose = duelFrame(s, b);
+    const nativeBossFrame = b.hp<=0 ? 0 : duelPose !== null && !chargePose ? duelPose : chargePose?.travelling ? ((s.t*20)|0)&7 : chargePose ? 0 : b.dash?.go ? ((s.t*16)|0)&7
       : heldBoss ? (fr===5?4:fr===4?2:0) : ((s.t*8)|0)&7;
     const bossSource=pxBoss?hdSrc.get(pxBoss):null;
     // Do not normalize native art against legacy sheets or ink height. Preserve pose and planted feet.
-    const nativeBossScale = 1;
+    // A boss that walks up to the squad must look close: duel bosses grow with the projection past their arena size.
+    const nativeBossScale = b.rest === undefined ? 1 : clamp(P.s / 17, 1, 1.9);
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
     const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
@@ -3987,12 +4008,12 @@ export function createRenderer(cvs, opt = {}) {
     if(pxBoss) {
       paintNativeBoss('');
       const crown=bossSource?.inkTop?.[nativeBossFrame];
-      if(Number.isFinite(crown))bossDamageAnchor={x:px,y:py+(nativeBossY+crown*nativeBossScale-py)*collapse};
+      if(Number.isFinite(crown)&&!b.decoy)bossDamageAnchor={x:px,y:py+(nativeBossY+crown*nativeBossScale-py)*collapse};
     }
     else atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
     // Read-only screen anchor from the exact interpolated boss draw (including shake).
-    if(liveHud&&b.hp>0&&!b.dead){const x=px*cssPer,y=py*cssPer;
-      if(x>=0&&x<=cssW&&y>=0&&y<=cssH)bossHudAnchor={x:Math.round(clamp(x,Math.min(90,cssW/2),Math.max(cssW-90,cssW/2))),y:Math.round(clamp(y+8,0,Math.max(0,cssH-54)))};
+    if(liveHud&&b.hp>0&&!b.dead&&!b.decoy){const x=px*cssPer,y=py*cssPer;
+      if(x>=0&&x<=cssW&&y>=0&&y<=cssH)bossHudAnchor={x:Math.round(clamp(x,Math.min(90,cssW/2),Math.max(cssW-90,cssW/2))),y:Math.round(clamp(y+8,0,Math.max(0,cssH-54))),...(pxBoss&&bossDamageAnchor?{top:Math.round(bossDamageAnchor.y*cssPer)}:{})};
     }
     if (white) {
       const ga = ctx.globalAlpha;
@@ -4010,7 +4031,7 @@ export function createRenderer(cvs, opt = {}) {
       }
     }
     // 넉백으로 비틀거리는 동안: 머리 위에 별 셋이 돈다
-    if (b.stun > 0 && b.hp > 0) {
+    if ((b.stun > 0 || b.rest > 0) && b.hp > 0) {
       const hy = py - 6.6 * P.s, rx = 1.6 * P.s, ry = 0.5 * P.s;
       for (let i = 0; i < 3; i++) {
         const an = time * 7 + (i * 6.283) / 3, sx = Math.round(px + Math.cos(an) * rx), sy = Math.round(hy + Math.sin(an) * ry);
@@ -5430,7 +5451,7 @@ export function createRenderer(cvs, opt = {}) {
     const now = s.t;
     if (now < teleT) { teleSeen.clear(); teleHits.length = 0; }   // 새 판·되돌린 판
     teleT = now;
-    const live = new Set();
+    const live = new Set(), held = [], squadZ = s.squad.z;
     for (const t of s.newTelegraphs ?? []) {
       const k = teleKey(t);
       live.add(k);
@@ -5438,27 +5459,39 @@ export function createRenderer(cvs, opt = {}) {
       if (!rec) { rec = { t0: now, tele: t }; teleSeen.set(k, rec); }
       rec.tele = t;
     }
+    // 늦게 닿는 보스 장판(독침·불)은 엔진 목록에서 빠진 뒤에도 피해가 들어오는 순간까지 예고를 이어 채운다
+    for (const [k, rec] of teleSeen) {
+      const t = rec.tele;
+      if (live.has(k) || t.source !== 'boss' || t.shape !== 'circle' || !(s.boss?.hp > 0) || s.phase === 'won' || s.phase === 'lost') continue;
+      if (now >= t.at - 2 * DT && now < judgedAt(t)) { live.add(k); held.push(t); }
+    }
     // 목록에서 빠진 예고: 제때(at) 빠졌으면 맞는 순간, 일찍 빠졌으면 취소
     for (const [k, rec] of teleSeen) {
       if (live.has(k)) continue;
       teleSeen.delete(k);
       const t = rec.tele;
-      const mark = t.kind === 'summon' || t.shape === 'marker' || t.shape === 'single';
+      const mark = t.kind === 'summon' || t.kind === 'light' || t.shape === 'marker' || t.shape === 'single';
       if (mark || now < t.at - 2 * DT) continue;
       // For a boss charge only the actual engine success cue may flash the warning as a hit.
       if (t.source==='boss' && t.kind==='charge' && !(s.bossPatternFired?.[t.pat]>now)) continue;
-      const poly = telegraphOutline(t);
+      const poly = telegraphOutline(visibleTelegraph(t, squadZ));
       if (poly.length < 3) continue;
-      teleHits.push({ poly, at: Math.max(t.at, t.judgeAt ?? t.at), done: false });
+      teleHits.push({ poly, at: judgedAt(t), done: false });
     }
-    for (const t of s.newTelegraphs ?? []) {
-      if (t.judgeAt < now) continue;
-      const poly = telegraphOutline(t);
+    for (const t of [...(s.newTelegraphs ?? []), ...held]) {
+      if (t.judgeAt < now || (t.hideAt && now >= t.hideAt)) continue;   // 지우기: 표시만 사라지고 판정은 남는다
+      const poly = telegraphOutline(visibleTelegraph(t, squadZ));
       if (poly.length < 3) continue;
       const mark = t.kind === 'summon' || t.shape === 'marker' || t.shape === 'single';
       const rec = teleSeen.get(teleKey(t));
-      const span = Math.max(DT, t.at - rec.t0), u = clamp((now - rec.t0) / span, 0, 1), left = t.at - now;
+      const due = judgedAt(t), span = Math.max(DT, due - rec.t0), u = clamp((now - rec.t0) / span, 0, 1), left = due - now;
       ctx.save();
+      if (t.kind === 'light') {   // 조명: 여기가 안전한 칸
+        ctx.fillStyle = '#FFE9A0'; ctx.globalAlpha = 0.34 + (reduce ? 0 : 0.1 * Math.sin(now * 9));
+        if (telePath(poly, 0.02)) ctx.fill();
+        ctx.restore(); ctx.fillStyle = '#FFF6D0'; teleEdge(poly);
+        continue;
+      }
       if (mark) {
         ctx.fillStyle = '#FFDA68'; ctx.globalAlpha = 0.28;
         if (telePath(poly, 0.02)) ctx.fill();
@@ -5471,9 +5504,9 @@ export function createRenderer(cvs, opt = {}) {
       const warnColor = charge ? BAND_COL.charge.fill : '#FF4659';
       ctx.fillStyle = warnColor; ctx.globalAlpha = 0.14;
       if (telePath(poly, 0.02)) ctx.fill();
-      // 차오르는 채움: 원은 가운데에서, 선·부채꼴은 보스 쪽에서 바깥으로
+      // 차오르는 채움: 원은 가운데에서, 선·부채꼴은 보스 쪽에서 바깥으로. 선은 피해가 들어오는 순간 부대에 닿는다
       if (u > 0.02) {
-        const grow = telegraphOutline({ ...t, radius: (t.radius ?? 0) * u, length: (t.length ?? 0) * u });
+        const grow = telegraphOutline(telegraphFill(t, squadZ, u));
         if (grow.length >= 3) { ctx.fillStyle = charge ? warnColor : '#FF2E48'; ctx.globalAlpha = 0.2 + 0.25 * u; if (telePath(grow, 0.025)) ctx.fill(); }
       }
       ctx.restore();
@@ -6279,6 +6312,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
     for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
     const chargePose=reduce?null:bossChargePose(s.bossCharge,s.boss,s.t-lag);
+    if (s.boss?.hp > 0) for (const o of s.bossClones ?? []) push(o.z, 15, o);
     if (s.boss && (s.boss.hp > 0 || bossDeath)) { const z=chargePose?.z??s.boss.z; push(z, 5, s.boss); push(z + 0.05, 11, null); }
     {
       // 총알 모양 몫(합친 병사 구성) · 물결의 맨 앞줄
@@ -6327,6 +6361,7 @@ export function createRenderer(cvs, opt = {}) {
         case 3: drawSaw(s, it.o, lag); break;
         case 4: drawFoe(s, it.o, lag, bio); break;
         case 5: drawBoss(s, it.o, lag, bio, chargePose); break;
+        case 15: drawBoss(s, { ...s.boss, ...it.o, walk: 0, stun: 0, decoy: true, rest: 0, air: null, swing: null, push: null, chargeInterrupt: null }, 0, bio, null); break;   // 분신: 보스와 같은 그림
         case 6: drawMember(s, it.o, qx, false); break;
         case 12: drawMember(s, it.o, qx, true); break;
         case 7: drawSpecial(s, it.o, it.i, qx, R); break;
