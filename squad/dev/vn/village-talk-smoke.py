@@ -47,6 +47,9 @@ def open_game(browser,clear,raids):
     ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,service_workers='block')
     page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base.split('/squad/')[0]) else r.abort())
+    # Later saves start in the village, so stand in for a finished sortie there.
+    src=(Path(__file__).resolve().parents[2]/'assets/main.js').read_text(encoding='utf8')+'\nwindow.talkTest=()=>{townTalked=false;};'
+    page.route('**/assets/main.js*',lambda r:r.fulfill(body=src,content_type='text/javascript'))
     page.route(base+'dev/vn/test-prime',lambda r:r.fulfill(body='<html></html>',content_type='text/html'))
     page.goto(base+'dev/vn/test-prime');page.evaluate(PRIME,{'clear':clear,'raids':raids})
     page.goto(base,wait_until='domcontentloaded');page.wait_for_function("window.__squad?.mode==='landing'",timeout=30000)
@@ -114,11 +117,14 @@ with sync_playwright() as pw:
         until(p,'c1p01_town_soup');print('\n'.join(read(p,'a6-soup')))
         p.wait_for_timeout(2500);assert scene(p) is None,'one scene per return'
         p.screenshot(path=shots/'a7-after.png');assert not errors,errors
+    # Opening the app in the village leaves the menu alone.
+    p,errors=open_game(browser,16,False);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
+    p.wait_for_timeout(2500);assert scene(p) is None,scene(p)
     # B. later saves: scene, then the matching notice in the same visit
     for clear,want,title in () if 'b' not in parts else ((25,'c1p02_nabi_training','저격조'),(30,'c1p02_town_bell','종탑'),(35,'c1p02_town_lamp','조명등')):
         p,errors=open_game(browser,clear,True)
         g=p.evaluate("({due:window.__squad.data.guard?.open,seen:window.__squad.data.story.seen.filter(x=>/town|training|chief|familiar/.test(x))})");print(clear,g)
-        tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
+        p.evaluate('talkTest()');tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
         for _ in range(60):
             if scene(p):break
             if p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap()

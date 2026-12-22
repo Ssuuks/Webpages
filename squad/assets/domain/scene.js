@@ -103,10 +103,12 @@ function activeValid(a){
     a.frames.every((f,i)=>record(f)&&(!f.options?.length||i>=a.cursor||own(a.choices,String(i))))&&
     Object.entries(a.choices).every(([i,id])=>String(Number(i))===i&&a.frames[Number(i)]?.options?.some(o=>o.id===id));
 }
-export function sceneHasUpcoming(s,ctx,catalog,where){
+/** Read-only: the scenes this trigger would open now, in play order. Nothing is queued or marked seen. */
+export function sceneUpcomingIds(s,ctx,catalog,where){
   const d=narrativeProjection({...ctx,scene:s});
-  return whereValid(where,d) && pending(d,s,where,catalog).length>0;
+  return whereValid(where,d) ? pending(d,s,where,catalog).map(e=>e.id) : [];
 }
+export const sceneHasUpcoming=(s,ctx,catalog,where)=>sceneUpcomingIds(s,ctx,catalog,where).length>0;
 
 export function sceneQuery(s,ctx,catalog=null){
   const d=narrativeProjection({...ctx,scene:s}),a=ctx.active;

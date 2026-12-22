@@ -20,7 +20,7 @@ import { loadRaidOutbox, stageRaidOutbox as saveRaidOutbox, clearRaidOutbox } fr
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE, FRESH_SAVE_SLOT, saveSlotStorage, createSaveSlotSelection } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
-import { sceneNow, sceneUpcoming } from './app/commands.js';
+import { sceneNow, scenesAhead, sceneUpcoming } from './app/commands.js';
 import {catalogScenePresentation,narrativeSceneId} from './domain/scene.js';
 import { PATCH } from './patch.js';
 import {AMMO_LIVE,ammoLiveText} from './catalog/combat-tuning.js';
@@ -42,7 +42,8 @@ const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
 import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
-import { warmImages } from './vn-player.js';
+import { imagesWarm, warmImages } from './vn-player.js';
+import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
 import { isImmediateAuto } from './battle/hero-auto.js';
 import { heroGrowthForPlayer, trainingCombatNotes } from './training-guide.js';
@@ -607,6 +608,56 @@ const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrDeco', 'scrLevels', '
 const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
 let townSceneVisible = false;
 let vnBattleReveal;
+/* 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 */
+const stillScreen = () => !!data?.set?.low || autoLow || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const cover = createSceneCover($('sceneCover'), { still: stillScreen });
+const ENTRY_WAIT = 3000, BATTLE_WAIT = 5000, COVER_AFTER = 180;
+/* 큰 그림이 있는 첫 화면은 처음 들어갈 때 한 번, 실제로 쓰는 그림이 올 때까지 덮어 둔다 */
+const ENTRY_LABEL = { scrLanding: '게임을 불러오는 중…', scrTown: '마을로 이동 중…', scrLevels: '지역을 불러오는 중…' };
+const entered = new Set();
+function coverEntry(id) {
+  if (!Object.hasOwn(ENTRY_LABEL, id)) return;
+  const key = id === 'scrTown' ? `${id}:${$(id).dataset.tier}` : id;
+  if (entered.has(key)) return;
+  entered.add(key);
+  const art = screenImages($(id));
+  if (!imagesWarm(art)) void cover.during(warmImages(art, true), { label: ENTRY_LABEL[id], cap: ENTRY_WAIT });
+}
+/* 다음 이야기의 그림을 앞 화면에서 미리 받는다(데이터 절약 모드는 제외). 순서는 실제로 열리는 순서: 엔딩 → 깬 뒤 → 합류 → 마을 → 다음 판 카드 */
+const STORY_AHEAD = new Set(['scrLanding', 'scrTown', 'scrLevels', 'scrResult']);
+function prepareStories(id) {
+  if (!STORY_AHEAD.has(id)) { story.stopPreparing(); return; }   // 카드·전투·다른 메뉴로 떠나면 남은 미리 받기를 멈춘다
+  if (app.status !== 'ready' || navigator.connection?.saveData) return;
+  const cycle = data.cycle, ending = (data.endSeen | 0) + 1;
+  const live = () => mode !== 'play' && app.status === 'ready';
+  const idle = () => new Promise((resolve) => {
+    const go = () => resolve(live());
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(go, { timeout: 500 }); else setTimeout(go, 60);
+  });
+  void story.prepare(firstSortie(data) ? [{ kind: 'first' }] : [
+    ...(endedCycles(data) >= ending ? [{ kind: 'ending', cycle: ending }] : []),
+    { kind: 'after', ...(id === 'scrTown' ? { safeVillage: true } : {}) },
+    ...newlyEarned().map((who) => ({ kind: 'event', event: 'join:' + who })),
+    ...(id === 'scrTown' ? [{ kind: 'event', event: TOWN_VISIT }] : []),
+    { kind: 'card', cycle, L: curProg().cur },
+  ], idle);
+}
+/* 출격 카드 뒤의 전투 화면: 이번 판의 지역 그림이 준비될 때까지 숨긴다(직전 판·다른 지역이 비치지 않게) */
+let fieldWait = null, screenId = null;
+function syncField() {
+  // display:none은 렌더러의 캔버스 크기 계약에 영향을 줄 수 있으므로 visibility만 바꾼다.
+  $('cv').style.visibility = townSceneVisible || screenId === 'scrLanding' || (screenId === 'scrLevels' && mode === 'title') || (mode === 'card' && fieldWait) ? 'hidden' : '';
+}
+function revealField() {
+  const mine = fieldWait;
+  if (!mine) return;
+  Promise.race([renderer.prepareEntryArt(s), new Promise((r) => setTimeout(r, BATTLE_WAIT))]).then(() => {
+    if (fieldWait !== mine) return;
+    fieldWait = null;
+    syncField();
+    if (mode === 'card' && !stillScreen()) $('cv').animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+  });
+}
 function show(id) {
   if(id!=='scrTown' && $('toast').classList.contains('town-only'))$('toast').hidden=true;
   if(id!=='scrHero' && $('toast').classList.contains('hero-only'))$('toast').hidden=true;
@@ -620,8 +671,10 @@ function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id && !(k === 'scrTown' && townUnderlay);
   town.inert = townUnderlay;   // 아래 마을의 터치·키보드 포커스·접근성 탐색을 차단
   town.style.zIndex = townUnderlay ? '19' : '';
-  // display:none은 렌더러의 캔버스 크기 계약에 영향을 줄 수 있으므로 visibility만 바꾼다.
-  $('cv').style.visibility = townSceneVisible || id === 'scrLanding' || (id === 'scrLevels' && mode === 'title') ? 'hidden' : '';
+  screenId = id;
+  syncField();
+  coverEntry(id);
+  prepareStories(id);
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
@@ -1227,6 +1280,7 @@ const story = createStoryView({
   scene: {
     enqueue: (where) => act({ type: 'scene.enqueue', where }),
     upcoming: where => sceneUpcoming(app.catalog, app.game(), where),
+    ahead: where => scenesAhead(app.catalog, app.game(), where),
     definition: id => catalogScenePresentation(id,app.catalog),
     recordTitle,
     catalogPast: () => sceneNow(app.catalog,app.game()).past.filter(s=>s.catalog),
@@ -1237,7 +1291,7 @@ const story = createStoryView({
     advance: (id, sessionId, cursor) => act({ type: 'scene.advance', id, sessionId, cursor }),
     continue: continueSceneRoute,
     active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay, frames: a.frames } : null; },
-  }, sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
+  }, cover: () => cover.hold(), sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   onFirstRecall: () => { if (mode === 'title' && firstVillageUnlocked()) townView.showFirstReturn(); },
   onStale: () => goTitle(),
@@ -1428,6 +1482,7 @@ function continueSceneRoute(fallback) {
   const directCard = route.kind === 'card' && fallback?.sceneCard?.direct &&
     fallback.sceneCard.cycle === route.cycle && fallback.sceneCard.L === route.L;
   renderingSceneRoute=true;
+  const uncover=cover.hold({after:COVER_AFTER});
   (async()=>{
     // An ack retry only clears the persisted marker; it never presents the
     // card again or runs ending settlement again. A reload can present it anew.
@@ -1458,7 +1513,7 @@ function continueSceneRoute(fallback) {
       else {renderTitle();setTimeout(nextJoinNotice,300);}
     }
   })().catch(error=>{console.warn('Scene continuation',error);offerSceneRouteRetry(id,fallback);})
-    .finally(()=>{renderingSceneRoute=false;});
+    .finally(()=>{renderingSceneRoute=false;uncover();});
   return true;
 }
 /* 주요 알림 자동 팝업: 새로 열린 것 · 밤 행렬 경보. 소개 장면과 합류 화면 뒤, 다음 화면 앞에 한 번.
@@ -1473,7 +1528,7 @@ function openMajor(row) {
 const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ kind: 'event', event: TOWN_VISIT });
 /* 1장 마을 장면: 출격하고 돌아올 때마다 하나만. 이어지는 안내(offerMajorNotices)는 새 탄 소개와 같은 길을 쓴다. */
 const TALK = Object.freeze({ kind: 'event', event: TOWN_TALK, limit: 1 });
-let townTalked = false;   // 이번 귀환에서 마을 장면을 봤는지 — 다음 출격이 시작되면 다시 연다
+let townTalked = true;   // 출격을 마친 귀환에서만 한 번 연다(finishNow). 앱을 켜서 들어온 마을에서는 메뉴를 막지 않는다
 const townTalkDue = () => !townTalked && !story.hasDue({ kind: 'after' }) && story.hasDue(TALK);
 function playTownEvent(after) {
   if (modalOpen() || presettled() || app.readOnly) return false;
@@ -2447,6 +2502,7 @@ function startLevel(L, opts = {}) {
   }
   renderStageType($('cardMix'),L);
   $('cardMix').hidden=false;
+  fieldWait = {};
   show('scrCard');
   armHistory();
   sfx.click();
@@ -2454,6 +2510,7 @@ function startLevel(L, opts = {}) {
   setTimeout(() => {
     if (token !== startToken || mode !== 'card') return;
     prepareRun(L);
+    revealField();
     if (opts.openMaintenance && !$('cardHero').hidden) {
       $('cardGo').classList.remove('off');
       $('cardQuestBack').hidden=false;
@@ -3165,6 +3222,7 @@ function startEndless(opts = {}) {
     else toast(`무한모드 · ${segName(1)}`, 1600);
     return;
   }
+  fieldWait = {};
   show('scrCard');
   armHistory();
   sfx.click();
@@ -3172,6 +3230,7 @@ function startEndless(opts = {}) {
   setTimeout(() => {
     if (token !== startToken || mode !== 'card') return;
     prepareEndless();
+    revealField();
     const wait = Math.max(0, 2200 - (performance.now() - t0));
     setTimeout(() => { if (token === startToken && mode === 'card') begin(0); }, wait);
   }, 30);
@@ -3853,7 +3912,9 @@ function begin(L, {fromVN=false,stageNotice=''}={}) {
   if(continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
-  withRunSettlement(async()=>{
+  const uncover=cover.hold({label:'출격 준비 중…',after:COVER_AFTER,cap:BATTLE_WAIT*2});
+  let owned=false;
+  const launch=async()=>{
     if(record!==run||screen!==s||!record||!screen)return;
     if(record.mode!=='raid'){
       await discardUnusable();
@@ -3874,14 +3935,21 @@ function begin(L, {fromVN=false,stageNotice=''}={}) {
     }
     if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
     await beginOwned(L, {fromVN,stageNotice});
-  });
+  };
+  withRunSettlement(()=>{owned=true;launch().finally(uncover);});
+  if(!owned)uncover();
 }
 /* 출격 승인(A01): 보급품 값 · 마을 하루 · 첫 체크포인트를 run.launch 한 번으로 확정한 뒤에만 판을 움직인다.
    방어전 · 복구전은 이어하기가 없는 기존 정책 그대로(종료 사실만 defense.terminal로) */
 let launching=false;
 async function beginOwned(L, {fromVN,stageNotice}) {
   if(launching)return;
-  const raid=isRaid(), record=run;
+  const raid=isRaid(), record=run, screen=s, from=mode;
+  // 첫 장면의 지역 그림을 기다린 뒤에 출격을 확정한다. 그사이 화면을 떠났으면 출격하지 않는다(하루·보급품을 쓰기 전).
+  launching=true;
+  try{await cover.during(renderer.prepareEntryArt(screen),{label:'출격 준비 중…',after:COVER_AFTER,cap:BATTLE_WAIT});}
+  finally{launching=false;}
+  if(record!==run||screen!==s||mode!==from)return;
   if(!raid){
     const rec=runRecord();
     if(!rec){rejectLaunch();return;}
@@ -3898,7 +3966,6 @@ async function beginOwned(L, {fromVN,stageNotice}) {
     if(record!==run)return;
     if(!r.ok){rejectLaunch(r);return;}
     ownedRunId=run.id;
-    townTalked=false;
     if(sup){run.supPaid=true;toast([sup.cost?`보급품 −${sup.cost.toLocaleString()}코인`:'',sup.relicFree?`시작 유물 무료(남은 ${relicTix()}번)`:''].filter(Boolean).join(' · '),1800);}
   }else ownedRunId=run.id;
   acc = 0;
@@ -4375,6 +4442,7 @@ async function resumeOwned() {
   $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : '처음부터 다시';
   renderPauseUnits();
   renderPauseRestart();
+  void cover.during(renderer.prepareEntryArt(s),{label:'전투를 불러오는 중…',cap:BATTLE_WAIT});
   show('scrPause');
   pSpMore();
   toast(READY_TOAST);
@@ -4949,6 +5017,7 @@ async function finishNow(onWriteFailure) {
   if (st !== s) return;
   if (!got.ok) { onWriteFailure(false, got.pending === true); return; }
   const paid = !got.already && !!got.value;
+  if (paid) townTalked = false;
   const v = got.value || {};
   const stars = paid ? v.stars : won ? (support ? 1 : starsFor(par, n, true, lv)) : 0;
   const P = prog(data, cyc);
@@ -5865,6 +5934,9 @@ function start() {
 
 const hot = window.claude && window.claude.hot;
 // 개발용 핫 리로드: 진행은 IndexedDB 앱 저장이 정본이라 스냅숏에 싣지 않는다
+void warmImages(screenImages($('scrLanding'), { all: true }), true);   // 타이틀 그림은 부팅 안내가 떠 있는 동안 글꼴과 함께 받는다
+// 이어볼(또는 첫) 이야기의 그림도 도트 시트보다 먼저 줄 세운다. 그 뒤 이야기는 타이틀이 뜬 뒤 prepareStories가 이어 받는다
+if (app.status === 'ready' && !navigator.connection?.saveData) void story.prepare(firstSortie(data) ? [{ kind: 'first' }] : []);
 const fontsReady = document.fonts && document.fonts.load ? Promise.race([
   Promise.all([document.fonts.load('40px "Jua"'), document.fonts.ready, renderer.ready || Promise.resolve()]),
   new Promise((r) => setTimeout(r, 1500)),

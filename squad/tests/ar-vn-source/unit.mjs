@@ -110,7 +110,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1535);
+ assert.equal(frames.length,1544);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -370,16 +370,17 @@ test('P01 opening uses the witnessed clues and resolves the loop before settleme
  assert.match(frame('p01_ep3',0).text,/뭉치가 그은 금/);
  assert.match(frame('p01_boss',0).text,/표지판에 뭉치가 그은 금/);
  assert.match(text('dawn1_1'),/길옆으로 물러섰다[\s\S]*표지판은 다시 나오지 않았다[\s\S]*놀이공원 앞[\s\S]*흩어진 주민들부터 모았다/);
- assert.ok(frame('p01_settlement',12).visual.actors.some(a=>a.who==='p01Elder'));
- // Why they settle is said out loud: the road is open, but nobody has a home to go to.
- assert.match(text('p01_settlement'),/집에 갈 수 있잖아[\s\S]*집이 남아 있을까요[\s\S]*보따리를 내려놓았다[\s\S]*여기가 집이지/);
- assert.doesNotMatch(text('p01_settlement'),/국밥집|보건소|훈련|우물/);
+ assert.ok(frame('p01_settlement',15).visual.actors.some(a=>a.who==='p01Elder'));
+ // Nobody decides to settle: they walk on past Urak, stop at the meadow for one meal, and stay until the leeks grow.
+ assert.match(text('p01_settlement'),/풀밭이 나왔다[\s\S]*밥만 먹고 출발[\s\S]*보따리를 내려놓고[\s\S]*내일 하자[\s\S]*파 심었다[\s\S]*파 클 때까지만/);
+ assert.doesNotMatch(text('p01_settlement'),/우리 마을|우리 집|여기서 살/);
+ assert.match(text('c1p02_ep0'),/파 클 때까지 있는다면서요/);
 });
 
 test('P01 settlement, optional dialogue and combat joining communicate distinct states',()=>{
  const defs=Object.fromEntries(productNarrativeDefinitions().map(x=>[x.id.slice('narrative-scene:'.length),x.data]));
  const says=(id,who,pattern)=>assert.ok(defs[id].frames.some(f=>f.who===who&&pattern.test(f.text)),id);
- says('p01_settlement','narr',/구조된 사람들 사이에서 할머니/);
+ says('p01_settlement','p01Elder',/파 심었다/);
  assert.ok(defs.p01_settlement.frames.every(f=>f.who!=='chief'));
  says('br_fox_bond_05','fox',/한 대 맞히면 소원 하나.*내기/);
  assert.doesNotMatch(JSON.stringify(defs.br_fox_bond_05.condition),/br_fox_bond_03/);
@@ -429,7 +430,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 7, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓았다"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 4, "bori-bond02-record", "p01-infirmary", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
+ const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-plaza", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-hq", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 4, "bori-bond02-record", "p01-infirmary", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);

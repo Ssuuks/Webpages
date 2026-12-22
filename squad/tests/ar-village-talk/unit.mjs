@@ -68,11 +68,12 @@ test('the notice follows its scene only while the thing is really available and 
   assert.deepEqual(save({seen:['c1p02_town_bell'],tips:{'open:fac-bell':1}}),[],'shown once');
 });
 
-test('the return flow runs talk before the notice and reopens it on the next sortie',()=>{
+test('the return flow runs talk before the notice, only after a finished sortie',()=>{
   const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
   assert.match(main,/playTownEvent\(\(\)=>\{renderTitle\(\);offerMajorNotices\(\);\}\)/);
   assert.match(main,/const where = townEventDue\(\) \? \{ kind: 'event', event: TOWN_VISIT \} : townTalkDue\(\) \? TALK : null;/);
   assert.match(main,/const finishSettlement = \(\) => \{\s*townTalked = true;/);
-  assert.match(main,/ownedRunId=run\.id;\s*townTalked=false;/);
+  assert.match(main,/let townTalked = true;/,'opening the app never covers the village menu');
+  assert.match(main,/if \(paid\) townTalked = false;/);
   assert.equal(conditionValue({kind:'fact',fact:{kind:'guard-class-open',id:'heavy'}},()=>undefined),undefined);
 });
