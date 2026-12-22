@@ -244,6 +244,15 @@ test('review: P01 CAS retry reuses draws; committed summon rejected after replen
   assert.equal((await repo.read()).envelope.game.wallet.balances[parts],100);
 });
 
+test('guns open by stars alone, before the first ending too, and one choice serves both modes',()=>{
+  const s=createRoster();
+  for(const [id,stars] of [['shotgun',50],['marksman',90]]){
+    assert.equal(doIt(s,facts({maxLevel:40,stars:stars-1}),mk('set-gun','roster-gun:'+id)).code,'LOCKED');
+    const r=must(doIt(s,facts({maxLevel:40,stars}),mk('set-gun','roster-gun:'+id)));
+    assert.equal(r.roster.gear.gun,'roster-gun:'+id);
+  }
+});
+
 test('acid ignores C1 stars and opens in both modes after C02 L45',()=>{
   const id='roster-ammo:acid', d=defaults(), s=structuredClone(createRoster());
   s.gear.endless=id; d.ammo.selE='acid';

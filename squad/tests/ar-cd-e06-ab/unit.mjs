@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { l2 as common, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
 import { l2, battle, bindings, bodyWeaponId } from '../../assets/catalog/battle-allies.js';
 import { assembleBattleContent, shotAttackOf, shotTierOf, variantId } from '../../assets/battle/content.js';
+import { bodyWeaponTuning } from '../../assets/battle/growth.js';
 import { radiusOf } from '../../assets/battle/squad.js';
 import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
 import { createL2Session, restoreL2Session } from '../../assets/battle/l2/engine.js';
@@ -100,7 +101,7 @@ for(const w of weapons) test('AB02 ' + w + ' ten tier boundaries, attack indepen
     assert.equal(d.shotTable[shotTierOf(d,n)].shots,shots);
     assert.equal(slot(bt,body(bt).l2).ability,variantId(d.template,shots));
     const atk=shotAttackOf(d,n);
-    assert.ok(atk>=prev); assert.equal(body(bt).atk,atk); prev=atk;
+    assert.ok(atk>=prev); assert.equal(body(bt).atk,atk*bodyWeaponTuning(bodyWeaponId(w)).power); prev=atk; // APPROVED-DIFF 2026-12-22: gun trade-off table
     assert.ok(radiusOf(n)<=1.4);
   }
   for(const a of [d.template,...d.profiles.map(p=>p.template)]){

@@ -4328,7 +4328,7 @@ export function createRenderer(cvs, opt = {}) {
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
     const scale = (u.scale ?? 1) * actorArtScale;
-    const nativeRank=pxRank&&!(shotgun&&u.t===0)?pxRank:null;
+    const nativeRank=pxRank;   // 산탄총 보병도 같은 원본 도트(총구 불꽃만 산탄용으로 따로 얹는다) — 예전 작은 그림으로 바뀌지 않게
     const walker = walkingRank;
     const nf=moving?(walker?advanceFireFrame(BODY_WALK,runStride,u.id,true):((runStride*10+ph)|0)&7):0;
     const by = walker && moving && !gh ? bobY(walkBobDots(nativeRank ? nf : loop ? fr : (((runStride * T.fps + ph) | 0) & 3) * 2)) : 0;

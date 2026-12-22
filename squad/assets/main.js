@@ -115,7 +115,7 @@ function endlessScreen({screen,runId,checkpoint}){
   brByScreen.set(bridge.screen,bridge);
   return bridge.screen;
 }
-const campaignOpts = (r,pets=r.pets??[]) => ({start:r.start,fire:r.fire,hero:r.hero,pets,ammo:r.ammo});
+const campaignOpts = (r,pets=r.pets??[]) => ({start:r.start,fire:r.fire,hero:r.hero,pets,ammo:r.ammo,gun:r.gun});
 const $ = (id) => document.getElementById(id);
 const cvs = $('cv');
 const graphicsQuery = new URLSearchParams(location.search);
@@ -1665,8 +1665,9 @@ function renderAmmo() {
     list.appendChild(card);
   }
 }
-/* 총 종류(ENDGAME.md 21절 — 무한모드 개편 판): 고른 총이 모은 별로 열려 있으면 그 id, 아니면 소총 */
+/* 총 종류(캠페인 · 무한모드 공통): 고른 총이 모은 별로 열려 있으면 그 id, 아니면 기관단총 */
 const gunOpen = (id, stars) => !!GUNS[id] && stars >= GUNS[id].stars;
+const gunChoice = (stars = totalStars(data)) => GUN_IDS.some((id) => id !== 'rifle' && gunOpen(id, stars));   // 고를 총이 있나
 function gunForRun() {
   const id = data.gun && data.gun.sel;
   return id && gunOpen(id, totalStars(data)) ? id : 'rifle';
@@ -2525,7 +2526,7 @@ function prepareRun(L) {
   // worst: 가장 아까운 게이트 { k(몇 번째 줄), m(가장 좋은 다른 칸보다 덜 얻은 병사) }, arenaN: 경기장에 들어설 때 병력(근소한 패배 계산용)
   const pet = petForRun();
   const ammo = ammoForRun();
-  run = { id: Math.random().toString(36).slice(2, 10), L, cycle: runCycle, start: base + support, fire, support, hero, pet, ammo, worst: null, arenaN: 0 };
+  run = { id: Math.random().toString(36).slice(2, 10), L, cycle: runCycle, start: base + support, fire, support, hero, pet, ammo, gun: gunForRun(), worst: null, arenaN: 0 };
   par = parFor(lv, base, fire, hero, pet, ammo);   // 별 기준에는 펫의 기대 효과도 넣는다(펫 때문에 별이 쉬워지지 않게)
   run.pets = petsForRun();
   s = campaignScreen(lv,campaignOpts(run),{id:run.id,cycle:run.cycle});
@@ -2843,17 +2844,18 @@ function renderLoad() {
     if (id === curA) label.querySelector('small').id = 'ldAmmoInfo';
     al.appendChild(ldOpt(id === curA, label, dot, () => setAmmo(endless, id), !open, open ? '' : `${A.name} — ${ammoLockHint(id, A)}`));
   }
-  // 총(무한모드)
-  $('ldGunWrap').hidden = !endless;
+  // 총(캠페인 · 무한모드 공통): 캠페인은 기관단총 말고 열린 총이 생기면 보인다
+  const anyG = endless || gunChoice(stars);
+  $('ldGunWrap').hidden = !anyG;
   const gl = $('ldGun'); gl.textContent = '';
-  if (endless) {
+  if (anyG) {
     const curG = gunForRun();
     for (const id of GUN_IDS) {
       const G = GUNS[id], open = gunOpen(id, stars);
       gl.appendChild(ldOpt(id === curG, loadLabel(G.name, open ? G.line : `★ ${G.stars}개`), null, () => setGun(id), !open, open ? '' : `${G.name} — 별 ${G.stars}개를 모으면 열려요`));
     }
     const G = GUNS[curG];
-    $('ldGunInfo').textContent = G ? `${G.line} · ${G.text()} · Lv3: ${GUN_EVO_TEXT[curG]}` : '';
+    $('ldGunInfo').textContent = G ? `${G.text()}${endless ? ` · Lv3: ${GUN_EVO_TEXT[curG]}` : ''}` : '';
   }
   // 보급품·시작 유물(무한모드 개편 판 — 27절): 고르면 출격할 때 코인을 낸다. 합계가 가진 코인을 넘는 것은 못 고른다
   const U = endless ? endlessUnlocksNow() : null;
@@ -2894,9 +2896,9 @@ function cardChip(hero, pet, heroOk) {
   const endless = run.mode === 'endless';
   const supN = endless && run.sup ? SUPPLY_IDS.filter((k) => run.sup[k]).length + (run.sup.relic ? 1 : 0) : 0;
   const supportNames = petsForRun().map(({ id }) => PETS[id]?.name).filter(Boolean);
-  const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', supportNames.length ? `지원 ${supportNames.join('·')}` : '', run.ammo ? ammoName(run.ammo) : '', endless && run.gun && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
   const stars = totalStars(data);
-  const any = (heroOk && LEAD_IDS.some((id) => ownedHero(id))) || (petOpen() && SUP_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : campaignAmmoIds()).some((id) => ammoOpenOf(data, id)) || endless;
+  const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', supportNames.length ? `지원 ${supportNames.join('·')}` : '', run.ammo ? ammoName(run.ammo) : '', (endless || gunChoice(stars)) && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
+  const any = (heroOk && LEAD_IDS.some((id) => ownedHero(id))) || (petOpen() && SUP_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : campaignAmmoIds()).some((id) => ammoOpenOf(data, id)) || gunChoice(stars) || endless;
   chip.hidden = !any;
   if (!any) return;
   if (hero) chip.appendChild(formationFaceEl(hero.id, 1));
@@ -4286,7 +4288,7 @@ async function resumeOwned() {
   } else {
     lv = level;
     runCycle = r.cycle || 1;
-    run = { id: r.id, L: r.L, cycle: runCycle, start: r.start, fire: r.fire, support: r.support | 0, hero: r.hero || null, pets:r.pets??[], ammo:r.ammo??'', worst: r.worst && r.worst.k ? r.worst : null, arenaN: r.arenaN | 0 };
+    run = { id: r.id, L: r.L, cycle: runCycle, start: r.start, fire: r.fire, support: r.support | 0, hero: r.hero || null, pets:r.pets??[], ammo:r.ammo??'', gun:r.gun??'rifle', worst: r.worst && r.worst.k ? r.worst : null, arenaN: r.arenaN | 0 };
   }
   support = run.support;
   par = endless ? 0 : r.par || lv.par;
@@ -4935,7 +4937,7 @@ async function finishNow(onWriteFailure) {
   if (paid && !presettled() && townEventDue()) lines.push(['마을 소식', '으뜸이 새 탄을 완성했어요']);
   if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' · 캠페인 정비']);
   if (newExpeditionAmmo.length) lines.push(['새 탄종 열림', newExpeditionAmmo.map(ammoName).join(', ') + ' — 무한모드 편성에서 골라요']);
-  if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
+  if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' · 출격 정비에서 골라요']);
   const leadId = s.hero && s.hero.id;
   if (leadId && MATES[leadId]) {
     const oldShout = HEROES[leadId]?.skill?.shout || HEROES[leadId]?.line || PETS[leadId]?.line || MATE_LINES[leadId]?.call || '';

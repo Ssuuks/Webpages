@@ -36,7 +36,7 @@ test('E07 A: actual starting quantity, weapon, fire bonus, specials, charge and 
   assert.equal(b.squad.n,55);
   assert.equal(b.squad.ledger.gained,0);
   assert.equal(b.forces.body.weapon,'bweapon:shotgun');
-  assert.equal(b.forces.body.atk/a.forces.body.atk,1.2);
+  assert.ok(Math.abs(b.forces.body.atk/a.forces.body.atk-1.2)<1e-12);
   assert.equal(b.forces.hero.charge,35);
   assert.equal(b.squad.sp[0].lv,2);
   const resumed=restore(boosted);

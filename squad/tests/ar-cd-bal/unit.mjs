@@ -111,7 +111,7 @@ test('CD-BAL endless attack growth: elite/king segments divide out their HP/coun
   assert.ok(Math.abs(endlessAttackMul(6,1000,G,endlessAttackGrade(6))-G.share*1000/G.base*endlessAttackGrade(6))<1e-9);
 });
 test('CD-BAL hero presets: per-captain coefficients sit on top of the CG-01 role budget (heroDps unchanged)',()=>{
-  assert.deepEqual({...HERO_DAMAGE_COEFFICIENTS},{'bhero:fox':1.5,'bhero:nabi':1.5,'bhero:newt':2,'bhero:puppy':1.5});
+  assert.deepEqual({...HERO_DAMAGE_COEFFICIENTS},{'bhero:fox':1.5,'bhero:nabi':1.5,'bhero:newt':2,'bhero:puppy':0.4}); // APPROVED-DIFF 2026-12-22: 짤랑 1.5 -> 0.4 (user decision, every V3 mode)
   assert.equal(heroDamageCoefficient('bhero:mungchi'),1);
   assert.ok(Math.abs(heroDps({n:500,peak:1000,captain:'bhero:nabi',kills:400,cards:2})-402)<1e-9,'CG-01 formula untouched');
 });

@@ -364,7 +364,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
     next.gear[command.mode]=id;break;
   }
   case 'set-gun':
-    if(!supportsOpen(f)||!gunUnlocked(c,id,f))return err('LOCKED');
+    if(!gunUnlocked(c,id,f))return err('LOCKED');
     next.gear.gun=id;break;
   default:return err('UNKNOWN_COMMAND');
   }
