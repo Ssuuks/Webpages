@@ -13,6 +13,7 @@ E06 D2: tier replacement and independent modifiers
 | `M` |  |  |  |
 | `S` |  |  |  |
 | `add` |  |  |  |
+| `around` |  |  | 화면 글(무한모드 카드 · 일시정지) |
 | `b` |  |  |  |
 | `blast` |  |  |  |
 | `burn` |  |  |  |
@@ -24,6 +25,7 @@ E06 D2: tier replacement and independent modifiers
 | `frozenTarget` | 공개 |  | All allied freeze states; excludes generic speed debuffs and unrelated control |
 | `hasAnyEffect` |  |  |  |
 | `id` |  |  |  |
+| `ignite` |  |  |  |
 | `l2acid` |  |  |  |
 | `l2slow` |  |  |  |
 | `pct` |  |  |  |
@@ -33,6 +35,7 @@ E06 D2: tier replacement and independent modifiers
 | `special` |  |  |  |
 | `speed` |  |  |  |
 | `status` |  |  |  |
+| `stopText` |  |  |  |
 | `val` |  |  |  |
 | `varRider` |  |  |  |
 | `weapon` |  |  |  |
