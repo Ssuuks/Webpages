@@ -163,7 +163,8 @@ const effectSupport = (id,name,mods,defense) => {
   const shared={label:name+' 지원',...gauge(600)};
   return def('bsupport',id,{...shared,...passives(mods),...(defense?{defense:{...shared,...passives(defense)}}:{})},'CD-HR');
 };
-const grant = {kind:'grantTroops',nByLevel:[5,6,7,8,9,10,11,12,13,14]};
+// Troop effects scale with the squad (2026-12-23): a share of the troops now, of a gate's gain, or of the lost troops.
+const grant = {kind:'grantTroops',fractionByLevel:curve(0.08,0.013),of:'current'};
 export const battle = [
   ...guns.map(g => def('bweapon', bodyWeaponId(g.key).slice('bweapon:'.length), { template: A('gun-' + g.key), role: 'gun',
     profiles: profiles.map(key => ({ key, template: A('gun-' + g.key + '-' + key) })), shotTable, shotAttack }, 'GUNS')),
@@ -184,7 +185,7 @@ export const battle = [
   special('flame', '화염병', 'flame', 'densest'),
   hmod('mungchi-passive', [linear('loss.contact',0.1,0.01)]),
   hmod('mungchi-horn', [linear('attack.mul',1.12,0.02,{src:['body','special']})]),
-  hmod('bori-passive', [linear('heal.periodic',0.3,0.08), linear('attack.mul',1.15,0.035,targetSpecial('medic'))]),
+  hmod('bori-passive', [linear('heal.periodic',0.02,0.0035,{of:'lost'}), linear('attack.mul',1.15,0.035,targetSpecial('medic'))]),
   hmod('bori-guard', [linear('loss.reduce',0.35,0.025)]),
   hmod('nabi-passive', [linear('attack.mul',1.15,0.045,targetSpecial('sniper'))]),
   hmod('fox-passive', [{kind:'attack.rider',ids:[E('crit')],src:['hero'],targetIds:['bhero:fox']}]),
@@ -209,9 +210,9 @@ export const battle = [
   hmod('support-fox', [linear('attack.mul',1.1,0.035,{src:['hero']})]),
   hmod('support-sprite', [linear('loss.reduce',0.07,0.02)]),
   hmod('support-newt', [linear('kit.duration',1.12,0.035,{src:['hero']}),linear('attack.speed',1.07125,0.00875,{src:['body']})]),
-  hmod('support-mungchi', [linear('gate.bonus',1.5,0.5)]),
+  hmod('support-mungchi', [linear('gate.bonus',0.04375,0.00625,{of:'gain'})]),
   hmod('support-mungchi-defense', [linear('attack.mul',1.08,0.027,{src:['body']})]),
-  hmod('support-bori', [linear('heal.periodic',0.2,0.08)]),
+  hmod('support-bori', [linear('heal.periodic',0.012,0.003,{of:'lost'})]),
   hmod('support-nabi', [linear('attack.mul',1.1,0.03,targetSpecial('sniper')),linear('attack.speed',1.12,0.035,targetSpecial('sniper')),linear('attack.mul',1.07125,0.00875,{src:['body']})]),
   hmod('support-penguin', [linear('kit.charge',1.15,0.045,{src:['hero']})]),
   hmod('support-cat', [linear('support.amp',1.12,0.035),linear('loss.contact',0.13125,0.01875)]),
@@ -230,11 +231,11 @@ export const battle = [
   captain('newt','영차',18,1.3,0.48,[scaled('newt-work',4)],['newt-passive'],{duration:4,
     defense:{mods:['newt-passive'],actions:[scaled('newt-work',4),scaled('newt-facility',4)],duration:4},
   }),
-  captain('puppy','짤랑',18,0.95,0.44,[grant],['puppy-passive'],{
+  captain('puppy','짤랑',14,0.95,0.44,[grant],['puppy-passive'],{
     defense:{mods:['puppy-defense'],actions:[grant]},
   }),
   captain('eutteum','으뜸',17,1.5,0.42,[scaled('eutteum-haste',5),scaled('eutteum-knockback-specials',5)],['eutteum-knockback'],{duration:5}),
-  captain('click','딸깍',22,1.18,0.9,[{kind:'grantTroops',fractionByLevel:curve(0.12,0.018)}],[],{crowd:{bonusPct:50,fullRatio:4}}),
+  captain('click','딸깍',22,1.18,0.9,[grant],[],{crowd:{bonusPct:50,fullRatio:4}}),
   effectSupport('mungchi','뭉치',['support-mungchi'],['support-mungchi-defense']),
   effectSupport('fox','모루',['support-fox']),
   effectSupport('bori','보리',['support-bori']),

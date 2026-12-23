@@ -158,7 +158,7 @@ test('AB06 timed power, field skip and reinforcement',()=>{
   run(cat,1500);run(cat,1,{skill:true});assert.equal(cat.state().forces.hero.uses,1);
   const puppy=make({loadout:{hero:'bhero:puppy'}});
   run(puppy,1500);run(puppy,1,{skill:true});
-  assert.equal(puppy.state().squad.n,15);assert.equal(puppy.state().squad.pool,0);
+  assert.equal(puppy.state().squad.n,11);   // 8% of 10 troops, at least oneassert.equal(puppy.state().squad.pool,0);
 });
 test('AB07 medic, Bori and support share one loss pool; no heal-generated reinforcement',()=>{
   const foe={z:1.5,x:0,def:'bfoe:ab-contact'};
@@ -330,8 +330,7 @@ for (const h of heroes) test('HR production '+h+' basic damages a live target, l
  const before=b.state().squad.n, cues=run(b,1,{skill:true});
  assert.equal(b.state().forces.hero.uses,1);
  assert.ok(cues.some(c=>c.kind==='allied'&&c.what==='skill'&&c.ok));
- if(h==='click') assert.equal(b.state().squad.n,before+5);
- if(h==='puppy') assert.equal(b.state().squad.n,before+14);
+ if(h==='click'||h==='puppy') assert.equal(b.state().squad.n,before+Math.max(1,Math.floor(before*0.197)));
  const copy=restoreBattle({content:C,checkpoint:structuredClone(b.checkpoint())});
  run(copy,60);run(b,60);assert.equal(copy.digest(),b.digest());
 });
@@ -346,14 +345,14 @@ test('HR production targeted support: only sniper grows; Medic power scales; no 
  assert.ok(q['bspecial:medic'].atk>a['bspecial:medic'].atk);
  for(const x of b.state().forces.supports) assert.deepEqual(b.l2view().slots(x.l2),[]);
 });
-test('HR fixed reference, not current N; defense substitutions and allowed amplification stay deterministic',()=>{
+test('HR grant follows the troops now, not the launch reference; defense substitutions and allowed amplification stay deterministic',()=>{
  const b=make({loadout:{hero:'bhero:click',referenceTroops:100,supports:['bsupport:puppy','bsupport:penguin','bsupport:cat']}});
  const b2=make({loadout:{hero:'bhero:click',referenceTroops:100,supports:['bsupport:puppy','bsupport:penguin','bsupport:cat']}});
  assert.equal(b2.command({kind:'grantTroops',n:100}).ok,true);
  for(const x of [b,b2])run(x,1400);
  const before=[b.state().squad.n,b2.state().squad.n];
  for(const x of [b,b2])run(x,1,{skill:true});
- assert.equal(b.state().squad.n-before[0],b2.state().squad.n-before[1]);
+ assert.ok(before[1]>before[0]);assert.ok(b2.state().squad.n-before[1]>b.state().squad.n-before[0]);
  const d=make({loadout:{hero:'bhero:cat',supports:['bsupport:mungchi'],kitMode:'defense'}});
  assert.ok(d.state().forces.body.atk>body(make()).atk);
  run(d,1020);
@@ -522,8 +521,8 @@ test('Iseul and Jjallang join notes match their current sortie skills', async ()
   const iseul = joinCombatNotes('sprite', 1);
   assert.equal(iseul.skill, '적이 몰린 곳을 공격 · 일반 적 2초 발 묶임 (공격 가능) · 스킬 충전 16초');
   assert.match(iseul.passive, /잃는 병력 −26%/);
-  assert.match(joinCombatNotes('puppy', 1).skill, /병력 5명 즉시/);
-  assert.match(joinCombatNotes('puppy', 10).skill, /병력 14명 즉시/);
+  assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*14초/);
+  assert.match(joinCombatNotes('puppy', 10).skill, /지금 병력의 19.7% 즉시/);
   assert.match(joinCombatNotes('puppy', 1).passive, /병력 \+20%/);
   assert.equal(joinCombatNotes('bori', 1), null);
 });

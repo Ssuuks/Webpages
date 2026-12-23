@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newEndless,trimT,ENDLESS} from '../../assets/core.js';
 import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
+import {createSquad,periodicHealRate} from '../../assets/battle/squad.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {campaignBotInput} from '../../assets/battle/campaign-view.js';
 import {ENDLESS_ATTACK_GROWTH as G,endlessAttackMul,PURSUIT_MODE_SCALE} from '../../assets/catalog/battle-foes.js';
@@ -171,7 +172,6 @@ test('CD-BAL 6 P02: a V3 campaign sortie launches on P02 (L27) with the capped r
 
 // ---------- 2026-12-22: chapter 2 on V3, 으뜸 · 딸깍 growth, grant reference and support ----------
 import {prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
-import {segBk} from '../../assets/core.js';
 import {PETS,starPetLv} from '../../assets/roster.js';
 import {crowdBonusPct} from '../../assets/battle/growth.js';
 import {restoreCampaignSession} from '../../assets/battle/campaign-session.js';
@@ -195,20 +195,22 @@ const endless=(hero,pets,seed=1001)=>makeEndlessProduct({content,runId:'heroes-'
 const play=(p,until)=>{const rests=[];for(let i=0;i<60*420&&!p.result()&&!until(p);i++){
   if(p.facts().phase==='offer'){const e=p.screen.endless;if(rests.at(-1)?.seg!==e.seg)rests.push({seg:e.seg,...e.trim});p.choose(0);continue;}
   p.step(campaignBotInput(p.screen));}return rests;};
-test('딸깍 skill: the grant follows the segment reference B(k) in endless, equals the shown number, and stays on the launch count in a campaign',()=>{
-  const p=endless('click');
-  assert.equal(p.view().hero.skillGain,Math.floor(64*0.192),'segment 1 keeps the launch count (B(1) is smaller)');
-  for(const seg of [3,6]){
-    play(p,x=>x.screen.endless.seg===seg&&x.facts().phase==='run');
-    assert.equal(p.screen.endless.seg,seg);
-    assert.equal(p.view().hero.skillGain,Math.floor(Math.round(segBk(seg))*0.192));
+test('짤랑·딸깍 skill: the grant is a share of the troops now in every mode and equals the shown number',()=>{
+  const share=id=>{const a=content.battle.require('bhero','bhero:'+id).data.actions[0];assert.equal(a.of,'current');return a.fractionByLevel;};
+  assert.deepEqual(share('puppy'),share('click'));assert.deepEqual([share('click')[0],share('click')[9]],[0.08,0.197]);
+  for(const id of ['puppy','click']){
+    const p=endless(id);let grown=0;
+    for(const seg of [1,3]){
+      play(p,x=>x.screen.endless.seg===seg&&x.facts().phase==='run');
+      assert.equal(p.view().hero.skillGain,Math.floor(p.view().n*share(id)[4]),id+' segment '+seg);
+      assert.ok(p.view().hero.skillGain>grown);grown=p.view().hero.skillGain;
+    }
+    while(!p.facts().hero.ready)p.step({tx:0});
+    const gained=p.view().ledger.gained,shown=p.view().hero.skillGain;p.step({tx:0,skill:true});
+    assert.ok(p.view().ledger.gained-gained>=shown);
   }
-  assert.equal(p.view().hero.skillGain,96);
-  while(!p.facts().hero.ready)p.step({tx:0});
-  const gained=p.view().ledger.gained,shown=p.view().hero.skillGain;p.step({tx:0,skill:true});
-  assert.ok(p.view().ledger.gained-gained>=shown);
   const level=prepareLevel(40),c=createCampaignSession({content,level,runId:'click-c',biome:'city',bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start:50,hero:{id:'click',lv:1},growthV3:true});
-  assert.equal(c.view().hero.skillGain,6);
+  assert.equal(c.view().hero.skillGain,4);
   assert.equal(endless('nabi').view().hero.skillGain,undefined);
 });
 test('딸깍 crowd bonus: whole percent, 0 at the reference, full at four times, none for other captains',()=>{
@@ -247,7 +249,7 @@ test('으뜸 knockback: captain passive, skill and support raise the chance with
 test('supports: ★1/★5 values, eutteum support shares the captain riders, click keeps its rest-only support',()=>{
   const fx=id=>content.battle.require('bsupport','bsupport:'+id).data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects);
   const at=(id,kind,src)=>{const e=fx(id).find(x=>x.kind===kind&&(!src||x.src?.includes(src)));return [e.value[1],e.value[9]].map(v=>Math.round(v*1000)/1000);};
-  assert.deepEqual(at('mungchi','gate.bonus'),[2,6]);
+  assert.deepEqual(at('mungchi','gate.bonus'),[0.05,0.1]);
   assert.deepEqual(at('nabi','attack.mul','body'),[1.08,1.15]);
   assert.deepEqual(at('newt','attack.speed','body'),[1.08,1.15]);
   assert.deepEqual(at('puppy','gate.reduce'),[0.18,0.35]);
@@ -256,6 +258,24 @@ test('supports: ★1/★5 values, eutteum support shares the captain riders, cli
   assert.deepEqual(fx('eutteum').map(e=>e.src[0]),['body','special']);
   for(const e of fx('eutteum'))assert.deepEqual(e.ids,lead);
   assert.equal(content.battle.list('bsupport').some(x=>x.id==='bsupport:click'),false);
+});
+
+// 2026-12-23: troop effects are shares, so they keep their worth in a large squad; a support stays below the captain's passive.
+test('보리: periodic recovery is a share of the lost troops, and the support stays below the captain passive at every level',()=>{
+  const heal=key=>content.battle.require('bmod','bmod:ally-'+key).data.effects.find(e=>e.kind==='heal.periodic');
+  const lead=heal('bori-passive'),support=heal('support-bori');
+  assert.equal(lead.of,'lost');assert.equal(support.of,'lost');
+  for(let i=0;i<10;i++)assert.ok(support.value[i]<lead.value[i]);
+  const def={start:900,nMax:9999},rate=pool=>periodicHealRate({...createSquad(def),recoveryByCause:{contact:pool},pool},def,{at:k=>k==='heal.periodic'?[{v:0.05,e:lead}]:[]});
+  assert.equal(rate(100),5);assert.equal(rate(1000),50);assert.equal(rate(0),0);
+});
+test('뭉치 support: +share of what a positive gate gives, whole troops rounded up; a loss gate gives nothing',()=>{
+  const cross=(cell,sup)=>{const level=prepareLevel(2);
+    level.rows=[{...level.rows[0],z:6,cells:[{...level.rows[0].cells[0],x0:-5,x1:5,...cell}]}];level.foes=[];
+    const s=createCampaignSession({content,level,runId:'gate-share',biome:'city',bossGap:BOSS_GAP,star3Troops:99,start:100,hero:{id:'fox',lv:1},supports:sup?[{id:'mungchi',lv:10}]:[],growthV3:true});
+    for(let i=0;i<600&&s.view().squad.z<8;i++)s.step({tx:0});return s.view().ledger.gained;};
+  for(const cell of [{op:'add',v:31},{op:'mul',v:2}]){const plain=cross(cell,false),more=cross(cell,true);assert.ok(plain>0);assert.equal(more-plain,Math.ceil(plain*0.1-1e-9),cell.op);}
+  assert.equal(cross({op:'add',v:-20},true),0);
 });
 
 // 2026-12-22: V3 firepower and the #643 boss HP table meet in one place (C1_BOSS_HP / C02_BOSS_HP). Played, not computed:

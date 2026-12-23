@@ -92,11 +92,11 @@ test('short effect copy keeps the reference troops, the mode, the gate kind and 
     if(role==='운영형')assert.match(text,/본편·무한모드 모두 병력이 많을수록/,id);
   }
   for(const text of [HEROES.click.skill.text(1),trainingCombatNotes('click',1).skill]){
-    assert.match(text,/기준 병력의 12% 합류/);assert.match(text,/출격 병력/);assert.match(text,/무한모드/);
+    assert.match(text,/지금 병력의 8% 즉시 합류/);   // v2.133.0: 모든 모드가 지금 병력 기준
   }
   for(const text of [HEROES.cat.skill.text(1),trainingCombatNotes('cat',1).skill])assert.match(text,/다음 사격 게이트 최대로/);
   // × 게이트에서도 붙으므로 색이나 '더하기'로 좁혀 쓰지 않는다
-  assert.match(trainingCombatNotes('mungchi',1).support,/증원 게이트마다 병력/);
+  assert.match(trainingCombatNotes('mungchi',1).support,/증원 게이트로 얻는 병력/);
   const {readFile}=await import('node:fs/promises');
   const raid=await readFile(new URL('../../assets/raidview.js',import.meta.url),'utf8');
   assert.match(raid,/BROKEN'\?' · 파손 \(다음 방어전 자동 복구\)':f\.state==='INACTIVE'\?' · 고장 \(수리 필요\)'/);

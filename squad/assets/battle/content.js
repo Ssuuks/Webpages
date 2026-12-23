@@ -34,7 +34,7 @@ export const MOD_OWNERS = Object.freeze(['kit', 'cmd', 'skill']);
  *  loss.reduce  BS stage 1: amount *= 1 - v            loss.contact BS stage 2 (contact units only): amount *= 1 - v
  *  loss.evade   BS stage 3: each soldier blocked w.p. v  loss.revive  BS stage 6: fixed or reference-relative recovery after a loss unit
  *  death.guard  BS stage 7 (before the special death roll): the special is kept w.p. v
- *  heal.periodic BS R5: v soldiers/s back from the pool  heal.mul BS: pool returns (port + periodic) *= v
+ *  heal.periodic BS R5: v soldiers/s back from the pool (of:'lost' = v of the pool per second)  heal.mul BS: pool returns (port + periodic) *= v
  *  gain.mul     BS gain pipeline (not gates): amount *= v gate.reduce BS gate path: a gate loss is cut by v (separate)
  *  attack.mul / attack.speed  BA base attack / attackSpeed *= v (per source kind)
  *  attack.rider BA S3 rider ids[lv-1] on hostile damage slots   attack.profile BA body profile axis key
@@ -53,7 +53,7 @@ export const MOD_POINTS = Object.freeze({
   'support.amp': { owner: 'BA', min: 1, max: 2 },
   // CD-E05-B/C rows (same instance/composition rules; each point has one reader at one fixed stage):
   // foe.move      BE R4: foe walking/charge speed *= v (multiplies)      boss.rate  BE R4: boss pattern interval /= v (multiplies)
-  // gate.bonus    BF R3: a positive add/mul gate adds v soldiers (adds; BS gain path, cause 'rally')
+  // gate.bonus    BF R3: a positive add/mul gate adds v soldiers (adds; BS gain path, cause 'rally'); of:'gain' = v of what the gate just gave, rounded up
   // field.cross   BF R2: v extra divider crossings per divider (adds, whole)
   // facility.attack BD R5: facility attack *= v (multiplies)          facility.dur BD spawn: durability *= v (multiplies)
   'foe.move': { owner: 'BE', min: 0, max: 10 }, 'boss.rate': { owner: 'BE', min: 0.1, max: 10 },
@@ -132,7 +132,7 @@ const battleRules = {
       basis: opt(enm(RECOVERY_BASES)), method: opt(enm(['target','add','deficit'])),
       threshold: opt(obj({basis:enm(RECOVERY_BASES),ratio:num({min:0,max:10}),comparison:enm(['lt','lte'])})),
       minTroops: opt(num({count:true,min:0})), allowReinforcement:opt(bool) }, 'death.guard': { value: perLevel, ...filters },
-    'heal.periodic': { value: perLevel }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
+    'heal.periodic': { value: perLevel, of: opt(enm(['lost'])) }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
     'gate.reduce': { value: perLevel },
     'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
     'attack.speed': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
@@ -141,13 +141,13 @@ const battleRules = {
     'kit.duration': { value: perLevel, src: arr(enm(['hero', 'support']), 1, 2), targetIds: opt(arr(str, 1, 32)) },
     'support.amp': { value: perLevel },
     // E05-B/C points (value per level; ranges in MOD_POINTS).
-    'foe.move': { value: perLevel }, 'boss.rate': { value: perLevel }, 'gate.bonus': { value: perLevel }, 'field.cross': { value: perLevel },
+    'foe.move': { value: perLevel }, 'boss.rate': { value: perLevel }, 'gate.bonus': { value: perLevel, of: opt(enm(['gain'])) }, 'field.cross': { value: perLevel },
     'facility.attack': { value: perLevel }, 'facility.dur': { value: perLevel },
   },
   bkitAction: {
     l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)) },
     timedModifier: { mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), scaleWithLevel: opt(bool), duration: opt(num({ min: 0.05, max: 600 })) },
-    grantTroops: { n: opt(num({ count: true, min: 1 })), fraction: opt(num({ min: 0.000001, max: 1 })), nByLevel: opt(arr(num({ count: true, min: 1 }), 1, 10)), fractionByLevel: opt(arr(num({ min: 0.000001, max: 1 }), 1, 10)) },
+    grantTroops: { n: opt(num({ count: true, min: 1 })), fraction: opt(num({ min: 0.000001, max: 1 })), nByLevel: opt(arr(num({ count: true, min: 1 }), 1, 10)), fractionByLevel: opt(arr(num({ min: 0.000001, max: 1 }), 1, 10)), of: opt(enm(['current'])) },
     recruitSpecial: { special: ref('bspecial') },
     fieldAction: { field: enm(FIELD_ACTIONS), dist: opt(pos(60)) },
   },
@@ -197,6 +197,7 @@ function semanticKit(k, { fail }) {
   const l2 = kitActions(d).filter(a => a.kind === 'l2Activate');
   for (const a of kitActions(d)) {
     if (a.kind === 'grantTroops' && ['n','fraction','nByLevel','fractionByLevel'].filter(k => a[k] !== undefined).length !== 1) fail('actions', 'COMBINATION', 'grantTroops needs exactly one fixed or level-scaled amount');
+    if (a.kind === 'grantTroops' && a.of !== undefined && a.fraction === undefined && a.fractionByLevel === undefined) fail('actions', 'COMBINATION', 'grantTroops.of needs a fraction');
     if (a.kind === 'timedModifier' && a.scaleWithLevel && a.lv !== undefined) fail('actions', 'COMBINATION', 'choose fixed lv or scaleWithLevel');
   }
   for (const p of d.passive ?? []) if (p.scaleWithLevel && p.lv !== undefined) fail('passive', 'COMBINATION', 'choose fixed lv or scaleWithLevel');
@@ -393,10 +394,11 @@ export const kitActions = d => d.actions ?? (d.ability === undefined ? [] : [{ k
 export const kitAbilities = d => [...new Set([d.ability, d.basic?.ability, ...kitActions(d).filter(a => a.kind === 'l2Activate').map(a => a.ability)].filter(x => x !== undefined))];
 export const kitForMode = (d, mode) => mode === 'defense' && d.defense ? d.defense : d;
 export const kitModLevel = (action, lv, maxLv) => action.scaleWithLevel ? Math.min(lv, maxLv) : action.lv ?? 1;
-export const usesReferenceTroops = a => a.kind === 'grantTroops' && (a.fraction !== undefined || a.fractionByLevel !== undefined);
-export function kitTroopGrant(a, lv, reference) {
+export const usesReferenceTroops = a => a.kind === 'grantTroops' && a.of === undefined && (a.fraction !== undefined || a.fractionByLevel !== undefined);
+/** Troops one grant adds: a fixed count, or a share of the reference troops (of:'current' = of the troops now). */
+export function kitTroopGrant(a, lv, reference, current) {
   const at = xs => xs[Math.min(lv, xs.length) - 1];
-  return a.n ?? (a.nByLevel ? at(a.nByLevel) : Math.max(1, Math.floor(reference * (a.fraction ?? at(a.fractionByLevel)))));
+  return a.n ?? (a.nByLevel ? at(a.nByLevel) : Math.max(1, Math.floor((a.of === 'current' ? current : reference) * (a.fraction ?? at(a.fractionByLevel)))));
 }
 const kitVariants = d => [d, ...(d.defense ? [d.defense] : [])];
 /** S3 rider applicability (BA): only on hostile damage slots with an attack type, never repeating an own effect. */
