@@ -8,7 +8,8 @@ import {
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, fxCan, flameOn,
   nMax, fmtN, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, LANES, SAW2, segMood, segBk, petsOf,
 } from './core.js';
-import { RELIC_COL, WTIER } from './render.js';
+import { RELIC_COL, WTIER, troopBoost } from './render.js';
+import { troopPromotionTier } from './battle/growth.js';
 import {createProductBattleRenderer} from './pix/bg3-source.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
@@ -4550,7 +4551,13 @@ function handleEvents(ev) {
   for (const e of ev) {
     const cyc = (run && run.cycle) || runCycle;
     switch (e.t) {
-      case 'shot': sfx.shot(s.squad.tier | 0); break;
+      case 'shot': {
+        sfx.shot(s.squad.tier | 0);
+        const boost = troopBoost(s);
+        if (boost) sfx.boostShot(troopPromotionTier(boost.promotion.threshold).rank);
+        break;
+      }
+      case 'troopPromotion': { const rank = troopPromotionTier(e.threshold)?.rank ?? 1; sfx.promote(rank); vibe(rank > 1 ? [25, 30, 45] : 30); break; }
       case 'tick': sfx.gateTick(); gateTip(); break;
       case 'gate':
         if (e.after >= e.before) { sfx.gateGood(e.op === 'mul'); vibe(12); } else { sfx.gateBad(); vibe(35); }

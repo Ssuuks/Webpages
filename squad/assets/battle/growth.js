@@ -52,9 +52,9 @@ export const crowdBonusPct = (crowd, n, reference) => !crowd || !(reference > 0)
 export const heroGrowthRole = id => Object.hasOwn(HERO_GROWTH_ROLES, id) ? HERO_GROWTH_ROLES[id] : null;
 // First lifetime Peak crossings only. Percentages and seconds are trial tuning.
 export const TROOP_PROMOTION_TRIAL = Object.freeze([
-  Object.freeze({rank:1, threshold:100, name:'기관총병', pct:20, seconds:2}),
-  Object.freeze({rank:2, threshold:500, name:'트랙터', pct:30, seconds:3}),
-  Object.freeze({rank:3, threshold:1000, name:'전차', pct:50, seconds:4}),
+  Object.freeze({rank:1, threshold:100, name:'기관총병', pct:20, seconds:4}),
+  Object.freeze({rank:2, threshold:500, name:'트랙터', pct:30, seconds:5}),
+  Object.freeze({rank:3, threshold:1000, name:'전차', pct:50, seconds:6}),
 ]);
 export function crossedTroopPromotion(previousPeak, peak){
   for(let i=TROOP_PROMOTION_TRIAL.length-1;i>=0;i--){

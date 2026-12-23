@@ -189,6 +189,30 @@ export const sfx = {
     [523, 659, 784].forEach((f) => tone(f * k * 2, 0.5, { type: 'triangle', vol: 0.06, delay: 0.32, rev: 0.5 }));
     tone(1047 * k * 2, 0.6, { type: 'sine', vol: 0.05, delay: 0.32, rev: 0.6 });
   },
+  /* 병종 등장(100·500·1000명): 땅을 치는 '쿵' → 나팔 네 음 → 길게 울리는 화음. 게이트 소리(0.2초) 뒤에 나팔이 온다. 단계가 높을수록 낮고 크게 */
+  promote(rank = 1) {
+    if (!ready('promote', 300)) return;
+    const r = Math.min(3, Math.max(1, rank)), v = 0.85 + r * 0.15;
+    tone(105 - r * 10, 0.42, { type: 'sine', vol: 0.34 * v, slide: 0.4, attack: 0.002 });
+    tone(330, 0.16, { type: 'triangle', vol: 0.24 * v, slide: 0.35, attack: 0.002 });   // 폰 스피커에서 들리는 중음
+    noise(0.22, { vol: 0.3 * v, freq: 800, q: 0.5, slide: 0.3, rev: 0.3 });
+    noise(0.45, { vol: 0.12, freq: 600, q: 0.8, slide: 6, rev: 0.4 });
+    [392, 523, 659, 784].forEach((f, i) => {
+      const last = i === 3, d = 0.2 + i * 0.085, len = last ? 0.55 + r * 0.1 : 0.12;
+      tone(f, len, { type: 'sawtooth', vol: 0.075 * v, delay: d, rev: last ? 0.6 : 0.2 });
+      tone(f, len, { type: 'triangle', vol: 0.15 * v, delay: d });
+      if (r > 1) tone(f * 0.75, len, { type: 'triangle', vol: 0.08 * v, delay: d });
+      if (r > 2) tone(f * 1.5, len, { type: 'triangle', vol: 0.06 * v, delay: d });
+    });
+  },
+  /* 병종 등장 강화 중의 일제 사격: 기본 총성 위에 묵직한 '텅'을 얹는다(끝나면 바로 사라져 강화가 끝난 것이 들린다) */
+  boostShot(rank = 1) {
+    if (!ready('boostShot', 110)) return;
+    const j = 0.94 + Math.random() * 0.12, v = 0.9 + 0.12 * Math.min(3, rank);
+    tone(290 * j, 0.075, { type: 'triangle', vol: 0.13 * v, slide: 0.4, attack: 0.002 });
+    tone(118 * j, 0.1, { type: 'sine', vol: 0.12 * v, slide: 0.5, attack: 0.002 });
+    noise(0.05, { vol: 0.12 * v, freq: 1500 * j, q: 0.7, slide: 0.5 });
+  },
   hurt() {
     if (!ready('hurt', 70)) return;
     tone(150, 0.14, { type: 'square', vol: 0.1, slide: 0.5 });

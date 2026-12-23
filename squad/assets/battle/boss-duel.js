@@ -1,7 +1,8 @@
 // BE — boss duels: a boss whose definition has a `style` fights in its own way (closes in, holds, hops) and runs acts.
 // Pure rules on `state.foes.boss.duel`; no content-ID branches. Every number is boss data (bboss.style / patterns).
 //   wave   summon pattern with `rest`: the boss is exposed once every summoned body is dead or behind the squad.
-//   wall   three moving walls, one weak (or one lane open); split  one or two decoys walk beside the real boss; throw  one body rolls from a lane.
+//   wall   three moving walls, one weak (or one lane open); split  one or two decoys walk beside the real boss; throw  one body rolls from a lane;
+//          roll  one growing body down the squad's own column (a wave: broken or passed, the boss is exposed).
 //   pounce the boss jumps at a warned point and lies exposed; combo  an ordered list of lane warnings (kings).
 // Summoned bodies are sized by the time this squad needs to break them (`secs` of its measured fire), never more than
 // `share` of the boss HP: a weak squad is not walled off, a strong one tears through. Attacks follow the troops that
@@ -181,6 +182,10 @@ export function sceneSpawns(ctx, b, e, d, x) {
     ctx.l2.move(b.l2, LANES[pick], e.z);
     u.split = { pat: x.pat, until: t + p.life, acc: 0, find: sized(ctx, b, e.maxHp, p.find), z: e.z };
     return [0, 1, 2].filter(i => i !== pick).slice(0, p.count ?? 2).map(i => one(p.foe, i, 0, body(p.foe, p.size)));
+  }
+  if (p.scene === 'roll') {
+    u.wave = { pat: x.pat, at: t };
+    return [{ ...one(p.foe, 1, 2, body(p.foe, p.size)), x: clampX(ctx.st.squad.x) }];
   }
   return [one(p.foe, pick, 1.5, { ...body(p.foe, p.size), ...(p.recoil ? { recoil: { pat: x.pat, damage: p.recoil.share * e.maxHp, within: p.recoil.within } } : {}) })];
 }

@@ -526,6 +526,9 @@ function runtime(cfg, content, st0, l20, ports) {
           cues.push({kind:'heroBasicVfx', visualKey:basic.visualKey, phase:ev.phase??'hit',
             source:'hero', sourceDef:st.forces.hero.def, ability:ev.ab, act:ev.act,
             x:ev.x, z:ev.z, dx:ev.dx, dz:ev.dz, pulse:ev.pulse});
+        // Presentation cue for the hero's own activated ability (same read-only contract as the basic cue).
+        if (ctx.kit(st.forces.hero.def).actions?.some(a => a.kind === 'l2Activate' && a.ability === ev.ab))
+          cues.push({kind:'heroSkillVfx', phase:ev.phase??'hit', ability:ev.ab, act:ev.act, x:ev.x, z:ev.z, pulse:ev.pulse});
       }
       // Presentation cue: which ally projectile really touched which foe/boss, and where. Read-only; no rule consumes it.
       if (ev.type === 'hit' && ev.proj !== undefined) {
@@ -1306,6 +1309,7 @@ function runtime(cfg, content, st0, l20, ports) {
       need(typeof f.used === 'boolean' && (f.ev === null) === !d.evade, 'foes.active', 'movement record');
       need(m === null || (f.used && ['charge', 'leap', 'burrow'].includes(m.k) && m.k === d.move?.kind && Number.isFinite(m.at)), 'foes.active.mv', 'movement act');
       if (m?.k === 'burrow') need(l2.entity(f.l2).defense === 'building', 'foes.active.mv', 'burrowed foe is S8 building');
+      BE.verifyFoeExtras(need, ctx, f, l2.entity(f.l2), d);
     }
     for (const p of st.field.props) {
       known('bprop', p.def, 'field.props'); linked(p, 'prop', 'field.props');

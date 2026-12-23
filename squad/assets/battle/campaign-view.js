@@ -6,7 +6,7 @@ import {strikeSpan} from './strike-aim.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 // Bodies a boss brings into its own fight: walls draw as the shipped road wall, decoys as the boss itself.
-const DUEL_WALLS = new Set(['wall','wall-weak']), DUEL_LOOK = {sentry:{look:'sentry'},'hot-drum':{elite:'rolling-drum'}};
+const DUEL_WALLS = new Set(['wall','wall-weak']), DUEL_LOOK = {sentry:{look:'sentry'},snowball:{look:'snowball'},'hot-coal':{look:'coal'},band:{look:'band'},'hot-drum':{elite:'rolling-drum'}};
 const DECOY = 'decoy';
 /** Presentation facts of a styled boss (projection `boss.duel`); a boss without a duel keeps its shipped shape. */
 const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
@@ -117,7 +117,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   const hitOf=new Map(screen.duelBodies);
   screen.bossClones=scene.filter(o=>tail(o.def)===DECOY).map(o=>({id:o.id,x:o.x,z:o.z,hp:o.hp,max:o.maxHp,hitT:hitOf.get(o.id).hitT}));
   screen.foes=p.foes.filter(o=>!hitOf.has(o.id)).map(o=>{const id=tail(o.def),was=oldFoes.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return {id:o.id,kind:normal.has(id)?id:'grunt',
-    ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
+    ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),...(o.march?{march:o.march}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
   screen.saws=[];screen.props=[];
   for(const o of p.field.props){
     if(o.def==='bprop:saw'){screen.saws.push({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.sway?.xa??o.x,xb:o.sway?.xb??o.x});continue;}
@@ -233,7 +233,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         if(cell)ev.push({t:'flip',row:row.id,v:c.value,cap:c.cap,x:(cell.x0+cell.x1)/2,x0:cell.x0,x1:cell.x1,z:c.z});
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
         const id=tail(c.def);
-        if(id==='hot-drum'||id===DECOY||DUEL_WALLS.has(id)){ev.push({t:'duelBreak',what:id,x:c.x,z:c.z});continue;}
+        if(id==='hot-drum'||id==='hot-coal'||id==='snowball'||id===DECOY||DUEL_WALLS.has(id)){ev.push({t:'duelBreak',what:id,x:c.x,z:c.z});continue;}
         ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z});
       } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
         ev.push({t:'propBreak',def:tail(c.def)});
@@ -242,6 +242,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         if(!q.n)screen.cause=c.cause;
       } else if(c.kind==='shotHit')ev.push({...c,t:'shotHit'});
       else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
+      else if(c.kind==='heroSkillVfx')ev.push({...c,t:'heroSkillVfx'});
       else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:screen.hero.x??q.x,z:screen.hero.z??q.z});
       else if(c.kind==='allied'&&c.ok&&c.source&&(c.what==='basic'||c.what==='targeted'))ev.push({t:'vfxCast',source:c.source,sourceId:c.sourceId,sourceDef:c.sourceDef,sourceOrder:c.sourceOrder,ability:c.ability});
     }
