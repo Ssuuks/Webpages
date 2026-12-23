@@ -117,11 +117,11 @@ export const mapHpScale = troops => MAP_HP_SCALE[Math.min(150, troops)];
 const EMPTY = ['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones','flames','plan','golden','chunks'];
 /**
  * Recipe -> campaign level. `base` lends only the stage shell (number, speed, identity).
- * start = troops at departure, bossSecs = boss HP as seconds of the expected troops' fire, units = first-gate choices (one unit is
+ * start = troops at departure, bossSecs = boss HP as seconds of the expected troops' fire, bossAttack = its attack instead of the definition's, units = first-gate choices (one unit is
  * offered against a few troops, none makes it an ordinary row). ramp = every gate multiplies the squad by about the same share, so a
  * small squad grows into a large one step by step; without it every gate brings the same number.
  */
-export function buildMap(r, base, {start = 32, bossSecs = 4.2, units = ['sniper','rocket','medic'], ramp = false} = {}) {
+export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, units = ['sniper','rocket','medic'], ramp = false} = {}) {
   const g = seeded(r.seed ^ 0x9e37), v = r.vars, beats = mapPlan(r), lv = structuredClone(base), hpScale = mapHpScale(v.troops);
   for (const k of EMPTY) if (k in lv) lv[k] = [];
   for (const k of ['rows','foes','props','saws','rocks','mines', ...(r.pieces ? ['fires','winds','divs'] : [])]) lv[k] = [];
@@ -216,7 +216,7 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, units = ['sniper'
     }
   }
   lv.foes.sort((a, b) => a.z - b.z); lv.props.sort((a, b) => a.z - b.z);
-  Object.assign(lv, {arenaZ: v.length, nextId: id, seed: r.seed, bossHp: hp(n * bossSecs), par: v.troops, mapType: r.preset,
+  Object.assign(lv, {arenaZ: v.length, nextId: id, seed: r.seed, bossHp: hp(n * bossSecs), ...(bossAttack ? {bossAttack} : {}), par: v.troops, mapType: r.preset,
     attempt: r.seed * 1000 + v.tough});   // identity of this drawing: a saved run of another drawing restarts
   delete lv.stopZ;
   return lv;
