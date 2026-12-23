@@ -8,6 +8,7 @@ import { labOpen } from './lab.js';
 import { boardOpen } from './fieldview.js';
 import { biomeOf, MATES } from './roster.js';
 import { P01_END } from './c1.js';
+import { fillBottomNav } from './bottomnav.js';
 
 /* '다음 단계' 한 줄 */
 export function nextText(d) {
@@ -118,16 +119,9 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     $('townNext').textContent=settled?'마을에서 이용할 장소를 선택하세요':'';
     const key=groups.map(g=>g.id+':'+groupDot(g)).join('|');
     if(key!==menuKey){
-      menuKey=key;list.replaceChildren();
-      for(const group of [HOME,...groups]){
-        const b=document.createElement('button');b.type='button';b.className='btn small town-service-button';
-        b.dataset.group=group.id;
-        const icon=document.createElement('i');icon.className='town-nav-icon';icon.setAttribute('aria-hidden','true');
-        b.append(icon,group.name);
-        if(group===HOME)b.setAttribute('aria-current','page');   // 지금 있는 곳
-        else{b.classList.toggle('novel',groupDot(group));b.addEventListener('click',()=>onOpen({group:group.id}));}
-        list.append(b);
-      }
+      menuKey=key;
+      fillBottomNav(list,[HOME,...groups],HOME.id,group=>onOpen({group:group.id}),groupDot);
+      for(const b of list.children)b.dataset.group=b.dataset.navGroup;
     }
     $('btnFacilities').hidden=true;$('btnTownGuard').hidden=true;$('btnTownCamp').hidden=true;
     $('btnTownMates').hidden=settled;
