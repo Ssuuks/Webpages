@@ -106,7 +106,7 @@ test('winning the defence that opens a class makes its scene due, whatever the s
   g.progress.maxL=90;g.defense.guard.units=[{id:1,cls:'engineer'}];g.defense.fort.fac.mortar=1;
   assert.equal(sceneUpcoming(app.catalog,g,UNLOCK),false,'nothing new is left');
 });
-// The review case (2026-12-23): Sniper opens at L20 and Scout at L60, before Nabi (L25) and Iseul (L65) join. Settle every stage and
+// User decision: Sniper now opens after Nabi (L25), at the third raid (L30). Scout is unchanged. Settle every stage and
 // defence in order, and look at each feature in the very moment it opens: its scene must be playable then, both on the way back
 // and for a player who hires or builds first.
 for(const mode of ['read on return','hire or build at once'])test('sequential settlement: no unlock scene is late or lost, '+mode,async()=>{
@@ -145,8 +145,11 @@ for(const mode of ['read on return','hire or build at once'])test('sequential se
       ok(await app.dispatch({type:'defense.terminal',cmdId:'seq-raid-'+due.k,lineage:app.lineage,facts:{runId:'seq-raid-'+due.k,kind:'defense',fix:false,cycle:1,k:due.k,facilities:[],outcome:'won'},rec:{},rolls:[0.9],result:{won:true}}));
       await drain({kind:'after',safeVillage:true});await visit(L);
     }
+    if(L<30)assert.ok(!app.view().guard?.open?.includes('sniper'),'sniper not open before third defence');
+    if(L<40)assert.ok(!app.view().guard?.open?.includes('heavy'),'heavy not open before fourth defence');
+    if(L===25)assert.ok(app.view().mates?.nabi,'Nabi acquired before sniper unlock');
   }
-  assert.equal(opened.get('sniper'),20);assert.equal(opened.get('scout'),60);
+  assert.equal(opened.get('sniper'),30);assert.equal(opened.get('heavy'),40);assert.equal(opened.get('scout'),60);
   assert.deepEqual([...opened.keys()].sort(),[...FEATURES].sort());
   for(const x of MAJOR_UNLOCKS.filter(x=>x.feature))assert.equal(seen.filter(id=>id==='narrative-scene:'+x.scene).length,1,x.scene);
 });
@@ -176,4 +179,24 @@ test('the return flow runs talk before the notice, only after a finished sortie'
   assert.match(main,/story\.hasDue\(TOWN_NEW\) \? TOWN_NEW : story\.hasDue\(TALK\)/,'unlock scenes come first');
   assert.match(main,/clearRaidSettlement\(p\.id\);townTalked=false;/,'a defence win counts as a return');
   assert.equal(conditionValue({kind:'fact',fact:{kind:'feature-new',id:'heavy'}},()=>undefined),undefined);
+});
+
+test('new guard formation cannot grant sniper before third raid is won; old unlocked soldiers remain',async()=>{
+ const {formGuard,CLASS,syncRaid}=await import('../../assets/guard.js');
+ assert.equal(CLASS.sniper.k,3);assert.equal(CLASS.heavy.k,4);
+ for(const k of [1,2,3]){const g=formGuard(1,k);assert.ok(!g.open.includes('sniper'));assert.ok(!g.units.some(u=>u.cls==='sniper'));}
+ assert.ok(formGuard(1,4).open.includes('sniper'));for(const k of [1,2,3,4])assert.ok(!formGuard(1,k).open.includes('heavy'));assert.ok(formGuard(1,5).open.includes('heavy'));
+ const existing=village({L:26,open:['sniper'],units:[{id:'u1',cls:'sniper',grade:1,lv:1,xp:10,hurt:0,kit:''}]});
+ syncRaid(existing);assert.ok(existing.guard.open.includes('sniper'));assert.equal(existing.guard.units[0].cls,'sniper');
+});
+
+test('C01 sniper and rocket cages follow their hero and precede the village squad',async()=>{
+  const {prepareCampaignStageDefinition}=await import('../../assets/mode/campaign-stage-definition.js');
+  const first={};
+  for(let L=1;L<=31;L++){
+    const d=prepareCampaignStageDefinition(L,1);
+    for(const p of d.props??[])if(p.kind==='cage'&&p.reward?.type==='unit')first[p.reward.k]??=L;
+  }
+  assert.equal(first.sniper,26);
+  assert.equal(first.rocket,31);
 });

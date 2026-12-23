@@ -21,6 +21,11 @@ def check(page):
         }"""), (label, sheet.inner_text()[:80])
         if os.getenv("RECORD_SHOTS"):
             page.screenshot(path=f"{os.environ['RECORD_SHOTS']}/{label}-{page.viewport_size['width']}.png")
+    page.locator('#townFacilityList [data-group="operations"]').tap()
+    expect(page.locator('#scrLevels [data-village-tab="levels"]')).to_be_visible()
+    expect(page.locator('#scrLevels [data-village-tab="past"], #scrLevels [data-village-tab="log"]')).to_have_count(0)
+    page.locator('#levelsBack').tap()
+    expect(page.locator('#scrTown')).to_be_visible()
     page.locator("#btnTownLog").tap()
     view("scrPast", "past")
     expect(page.locator('#scrPast .record-tab')).to_have_count(2)

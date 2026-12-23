@@ -1015,6 +1015,10 @@ function renderVillageTabs(id,inTown) {
   const scroll=sheet.querySelector(':scope > .ld-list > .ssd-scroll');
   if(scroll&&id==='scrLog')scroll.scrollTop=0;
   if(scroll&&['scrSocial','scrPast','scrLog'].includes(id))trainingView.track(scroll);
+  // 출격 전 강화도 훈련소 SSD 목록을 사용하고 출격 준비로 되돌아간다.
+  if(id==='scrUpg'&&!presettled()&&$('upgBack').dataset.back==='card'&&upgOnly===''){
+    screen.dataset.villageGroup='training';renderTraining(id);return;
+  }
   if(!inTown||presettled()||(id==='scrHero'&&heroPickFromCard))return;
   if(id==='scrLog'&&$('scrLog').querySelector('[data-back]').dataset.back==='set')return;
   if(id==='scrGuard'&&$('gdBack').dataset.back!=='title')return;
@@ -2537,7 +2541,7 @@ function startLevel(L, opts = {}) {
   $('cardQuestBack').dataset.back = opts.back || 'title';
   $('cardQuestBack').textContent = hasQuest ? '돌아가기' : '지역 선택으로';
   $('cardGoal').textContent = '준비 중…';
-  $('cardHero').hidden = true;
+  $('cardHero').hidden = $('cardUpg').hidden = true;
   $('cardGo').classList.add('off');
   $('hudL').textContent = L;
   $('hudRegion').textContent = campaignBiome(L,runCycle).name;
@@ -2572,14 +2576,7 @@ function startLevel(L, opts = {}) {
     if (token !== startToken || mode !== 'card') return;
     prepareRun(L);
     revealField();
-    if (opts.openMaintenance && !$('cardHero').hidden) {
-      $('cardGo').classList.remove('off');
-      $('cardQuestBack').hidden=false;
-      $('cardQuestBack').textContent='돌아가기';
-      openLoad();
-      return;
-    }
-    if (hasQuest || opts.holdCard || !$('cardHero').hidden) {
+    if (hasQuest || opts.holdCard || !$('cardHero').hidden || !$('cardUpg').hidden) {
       $('cardQuestBack').hidden=false;
       $('cardQuestBack').textContent=opts.back==='levels'?'지역 선택으로':'돌아가기';
       $('cardGo').classList.remove('off');
@@ -3081,6 +3078,8 @@ function cardChip(hero, pet, heroOk) {
   const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', supportNames.length ? `지원 ${supportNames.join('·')}` : '', run.ammo ? ammoName(run.ammo) : '', (endless || gunChoice(stars)) && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
   const any = (heroOk && LEAD_IDS.some((id) => ownedHero(id))) || (petOpen() && SUP_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : campaignAmmoIds()).some((id) => ammoOpenOf(data, id)) || gunChoice(stars) || endless;
   chip.hidden = !any;
+  $('cardUpg').hidden = presettled();
+  $('cardUpg').classList.toggle('glow', !presettled() && canAffordUpg());
   if (!any) return;
   if (hero) chip.appendChild(formationFaceEl(hero.id, 1));
   const summary=document.createElement('span');
@@ -3095,6 +3094,7 @@ function cardChip(hero, pet, heroOk) {
   chip.append(summary);
 }
 function backToCard() {
+  $('upgBack').dataset.back='title';
   mode = 'card';
   show('scrCard');
   if (run && run.mode === 'endless') prepareEndless();
@@ -3267,7 +3267,7 @@ function startEndless(opts = {}) {
   $('cardUnit').hidden = !nx;
   $('cardUnit').textContent = nx;
   $('cardGoal').textContent = '준비 중…';
-  $('cardHero').hidden = true;
+  $('cardHero').hidden = $('cardUpg').hidden = true;
   $('cardGo').classList.add('off');
   $('bossBar').hidden = true;
   $('bossBar').classList.remove('rage');
@@ -3425,11 +3425,8 @@ async function finishEndless(onWriteFailure) {
   $('resReplay').hidden = true;
   $('resHelp').hidden = true;
   $('resMenu').hidden = false;
-  $('resUpg').hidden = false;
-  $('resLoad').hidden = true;
   $('resMenu').firstChild.textContent = '마을로';
   $('resBackup').hidden = storageMode() === 'ok';
-  $('resUpg').classList.toggle('glow', canAffordUpg());
   $('hudCoins').textContent = compact(data.coins);
   hudCache = '';
   markTownDot();
@@ -5190,9 +5187,6 @@ async function finishNow(onWriteFailure) {
   $('resHelp').textContent = `지원 +${helpN}명 받고 다시 (별 1개까지)`;
   $('resHelp').dataset.n = helpN;
   $('resBackup').hidden = storageMode() === 'ok';
-  $('resUpg').classList.toggle('glow', affordable);
-  $('resUpg').hidden = beforeVillage;
-  $('resLoad').hidden = firstSettle || lastWin || (!heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)));
   // 정착 전 승리는 바로 다음 판으로. 패배에는 다시 도전 외에 타이틀 출구를 남긴다.
   $('resMenu').hidden = beforeVillage && won;
   $('resMenu').firstChild.textContent = beforeVillage ? '타이틀로' : '마을로';
@@ -5866,7 +5860,7 @@ function continueResultLevel(L, opts) {
   });
 }
 on('resPrimary', () => {
-  if (isEndless()) { startEndless({ quick: true }); return; }
+  if (isEndless()) { startEndless(); return; }
   const won = s.phase === 'won';
   if (won && lv.L >= cycLevels(lv.cycle || 1)) {
     // 회차의 끝: 엔딩을 아직 안 봤으면 엔딩, 봤으면 다음 회차의 이어 할 레벨
@@ -5875,26 +5869,24 @@ on('resPrimary', () => {
     return;
   }
   const next = won ? lv.L + 1 : lv.L;
-  // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
-  const opts = won ? { cycle: runCycle, direct: presettled() && !heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)) } : { quick: true, cycle: runCycle };
+  // 정착 이후에는 재도전도 출격 준비를 거쳐 정비·강화를 고를 수 있다.
+  const opts = won ? { cycle: runCycle, direct: presettled() && !heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)) } : { quick: presettled(), holdCard: !presettled(), cycle: runCycle };
   continueResultLevel(next, opts);
 });
-on('resLoad', () => {
-  if ($('resLoad').hidden || mode !== 'result' || isEndless()) return;
-  const L = s.phase === 'won' ? lv.L + 1 : lv.L;
-  continueResultLevel(L,{cycle:runCycle,holdCard:true,openMaintenance:true});
-});
 on('resReplay', () => {
-  // 별 채우기: 같은 레벨을 카드 없이 바로(새 영웅이 합류했으면 소개부터)
+  // 별 채우기: 같은 레벨의 출격 준비로(새 영웅이 합류했으면 소개부터)
   const L = lv.L;
   afterStory(() => {
     const id = newlyEarned()[0];
-    if (id) { sfx.click(); joinAfter = () => tryStart(L, { quick: true, cycle: runCycle }); openJoin(id); return; }
-    tryStart(L, { quick: true, cycle: runCycle });
+    if (id) { sfx.click(); joinAfter = () => tryStart(L, { holdCard: true, cycle: runCycle }); openJoin(id); return; }
+    tryStart(L, { holdCard: true, cycle: runCycle });
   });
 });
-on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
-on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
+on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, holdCard: true, cycle: runCycle })));
+on('cardUpg', () => {
+  if(mode!=='card'||$('cardUpg').hidden||presettled()||!run) return;
+  sfx.click();startToken++;mode='upg';upgOnly='';$('upgBack').dataset.back='card';renderUpg();show('scrUpg');armHistory();
+});
 on('resMenu', () => {
   if ($('resMenu').hidden) return;
   sfx.click();

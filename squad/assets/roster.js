@@ -24,7 +24,7 @@ export const UNITS = {
     up: (lv) => `잃은 병사의 ${pc(unitVal('medic', 'share', lv))}%를 되살려요`,
   },
   sniper: {
-    name: '저격수', unlock: 25, color: '#4FD1C5',
+    name: '저격수', unlock: 26, color: '#4FD1C5',
     line: '서 있는 칸과 상관없이 멀리 있는 강적부터',
     desc: '1.2초마다 독침 좀비·거구를 먼저 저격해요. 보스전에서는 보스를 쏴요',
     tip: '저격수 합류! 독침 좀비와 거구를 먼저 노려요',
