@@ -57,8 +57,8 @@ function definitionSet() {
     const pristine=lookup(l2,w.template);
     const source=copy(pristine);source.id=p.template;source.source='battle-variants.js#'+p.key;
     const a=source.data;
-    if(p.padScale!==undefined)a.volley.lane.pad*=p.padScale;
-    a.delivery.pierce.maxTargets=p.hits;
+    if(p.padScale!==undefined){a.volley.lane.pad*=p.padScale;a.volley.spreadDeg*=p.padScale;}
+    a.delivery.pierce.maxTargets=p.hits+pristine.data.delivery.pierce.maxTargets-1; // a gun's own pierce is kept
     if(p.hits>1){a.delivery.pierce.retain=p.retain??0.6;a.coefficient*=0.96;}
     if(l2.has(source.id)||w.profiles.some(q=>q.key===p.key))throw new Error('Duplicate E06 profile: '+p.key);
     l2.set(source.id,source);w.profiles.push({key:p.key,template:source.id});

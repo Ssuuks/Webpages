@@ -462,7 +462,8 @@ test('E04-33 lane: parallel origins within ±(bodyHalfX + pad), deterministic, r
   assert.doesNotThrow(comp(bad[0]));
   assert.throws(comp(bad[0], { targeting: { mode: 'point', select: 'nearest' } }), /forward or target/);
   assert.throws(comp(bad[0], { delivery: instant, shape: { kind: 'line', length: M(5), width: M(1), maxTargets: 3 } }), /projectile/);
-  assert.throws(comp({ count: 3, spreadDeg: 5, lane: { from: 'body', pad: 0.4, jitter: 0.5 } }), /exclusive/);
+  // 2026-12-23 user decision (산탄총): a lane may fan out, outward from the shooter's centre line.
+  assert.doesNotThrow(comp({ count: 3, spreadDeg: 5, lane: { from: 'body', pad: 0.4, jitter: 0.5 } }));
 });
 
 test('E04-38 lane data range: jitter, pad/half by source, unknown key, point, spread rejected at compile, session create and restore', () => {

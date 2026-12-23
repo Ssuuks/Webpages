@@ -23,7 +23,7 @@ export const MAX_SHAPE_OFFSET = 16;
  * Keep 24 as a bounded technical limit; no changes to queued-work, recursion or shape budgets. */
 export const MAX_RIDERS = 24;
 /** S9 parallel lane origins (CD-E03 §6.15-2): fixed keys per lane source. */
-export const LANE_KEYS = Object.freeze({ body: Object.freeze(['from', 'pad', 'jitter']), fixed: Object.freeze(['from', 'half', 'jitter']) });
+export const LANE_KEYS = Object.freeze({ body: Object.freeze(['from', 'pad', 'jitter', 'sweep']), fixed: Object.freeze(['from', 'half', 'jitter']) });
 /** Time quantum: every repeating interval/period must be >= one fixed step (no sub-tick loops). */
 export const MIN_INTERVAL = DT;
 /** Upper bound for data coefficients/factors; keeps every derived value finite (E02-07). */
@@ -139,9 +139,11 @@ export function laneProblem(a) {
   if (l.from === 'body' && !(n(l.pad) && l.pad >= 0 && l.pad <= MAX_LENGTH)) return ['RANGE', 'lane.pad 0..' + MAX_LENGTH + ' required'];
   if (l.from === 'fixed' && !(n(l.half) && l.half > 0 && l.half <= MAX_LENGTH)) return ['RANGE', 'lane.half (0,' + MAX_LENGTH + '] required'];
   if (!(n(l.jitter) && l.jitter >= 0 && l.jitter <= 1)) return ['RANGE', 'lane.jitter 0..1 required'];
+  // sweep: the width is cut into equal sectors and each activation fires from the next one (left, right, ...).
+  if (l.sweep !== undefined && !(Number.isSafeInteger(l.sweep) && l.sweep >= 2 && l.sweep <= 8)) return ['RANGE', 'lane.sweep 2..8'];
+  if (l.sweep !== undefined && a.burst.count !== 1) return ['COMBINATION', 'lane.sweep turns per activation: burst.count 1 only'];
   if (a.delivery.kind !== 'projectile') return ['COMBINATION', 'lane needs projectile delivery'];
   if (a.targeting.mode !== 'forward' && a.targeting.mode !== 'target') return ['COMBINATION', 'lane needs forward or target mode'];
-  if (a.volley.spreadDeg !== 0) return ['COMBINATION', 'lane and spreadDeg are exclusive'];
   return null;
 }
 
@@ -156,7 +158,8 @@ function semanticAbility(a, { get, fail }) {
   if (a.autoTrigger === 'continuous' && (mode !== 'forward' || d !== 'projectile'))
     fail('autoTrigger', 'COMBINATION', 'continuous fire requires a forward projectile');
   if (a.filter === 'self' && mode !== 'self') fail('filter', 'COMBINATION', 'self filter requires self targeting');
-  if (a.volley.count === 1 && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'single volley has no spread');
+  // A body lane template carries its fan before the shot table sets the count.
+  if (a.volley.count === 1 && a.volley.spreadDeg !== 0 && !a.volley.lane) fail('volley.spreadDeg', 'COMBINATION', 'single volley has no spread');
   if (Object.hasOwn(a.volley, 'lane')) { const why = laneProblem(a); if (why) fail('volley.lane', why[0], why[1]); }
   // Point mode commits one ground point; every shot of every burst goes to that point (E02-V3-03), so no fan spread.
   if (mode === 'point' && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'point targeting has no spread (all shots land on the committed point)');
@@ -238,7 +241,7 @@ export const l2Contracts = Object.freeze({
         targetLabels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
         // S9 (rules 6): lane is checked by laneProblem (fixed keys/ranges) so the same rule serves compile and restore.
         volley: obj({ count: countMax(64), spreadDeg: num({ min: 0, max: 180 }), lane: opt({ type: 'object', fields: {
-          from: enm(['body', 'fixed']), pad: opt(num({ min: -1e9, max: 1e9 })), half: opt(num({ min: -1e9, max: 1e9 })), jitter: num({ min: -1e9, max: 1e9 }) } }) }),
+          from: enm(['body', 'fixed']), pad: opt(num({ min: -1e9, max: 1e9 })), half: opt(num({ min: -1e9, max: 1e9 })), jitter: num({ min: -1e9, max: 1e9 }), sweep: opt(num({ min: -1e9, max: 1e9 })) } }) }),
         burst: obj({ count: countMax(64), interval: q('Sec') }),
         delivery: rule('l2delivery'), shape: rule('l2shape'),
         effects: { type: 'array', min: 1, max: 16, items: { type: 'ref', namespace: 'l2effect' } },
