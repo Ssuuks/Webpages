@@ -28,13 +28,16 @@ with sync_playwright() as p:
   check_image('.vn-bg')
   page.get_by_role('button',name='다음',exact=True).press('Enter')
   check_image('.vn-center')
-  solo_width=page.locator('.vn-center').bounding_box()['width']
+  solo_box=page.locator('.vn-center').bounding_box()
   if w==390 and ARTIFACT_DIR:page.screenshot(path=str(Path(ARTIFACT_DIR)/'vn01.png'),full_page=True)
   page.get_by_role('button',name='다음',exact=True).tap()
   static=fault and not local_file
   if static: check_image('img.vn-right')
   else: expect(page.locator('canvas.vn-right')).to_be_visible()
-  if w<h: assert .84<=page.locator('.vn-left').bounding_box()['width']/solo_width<=1.01
+  # The same portrait must keep both dimensions when another actor joins.
+  pair_box=page.locator('.vn-left').bounding_box()
+  for dim in ('width','height'):
+   assert abs(pair_box[dim]-solo_box[dim])<=1, (w,h,dim,solo_box,pair_box)
   assert page.locator('.vn[data-cast="2"]').is_visible()
   assert page.locator('.vn-speaking').get_attribute('data-actor')=='fixture'
   assert page.locator('[data-vn=motion], #low').count()==0
