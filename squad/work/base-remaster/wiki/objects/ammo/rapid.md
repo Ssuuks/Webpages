@@ -11,7 +11,7 @@ aliases: ["ammo:rapid","roster-ammo:rapid","rapid"]
 
 현행 제품 정의 · 실제 출격/보유/화면은 조건별로 확인
 
-- 제품 표시 키 `rapid` → 전투 `bmod:ally-ammo-rapid`. 본대 공격 속도 ×1.20.
+- 제품 표시 키 `rapid` → 전투 `bmod:ally-ammo-rapid`. 기본 단계 효과: 연사 속도 +20%.
 - 누적 ★350 및 C02 L20 승리, 마을 소개 장면 열람/스킵 후 선택 가능.
 - [AMMO 이름/설명](../../../../../assets/roster.js) · [ammoUnlocked/선택 승인](../../../../../assets/domain/roster.js) · [ammoOpenOf / 이벤트 대기](../../../../../assets/store.js) · [보상과 소개 시점](../../../../../assets/c02.js) · [실제 효과/변형](../../../../../assets/catalog/battle-allies.js) · [전투 조합](../../../../../assets/battle/product.js).
 

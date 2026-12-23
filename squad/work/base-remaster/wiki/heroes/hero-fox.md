@@ -48,20 +48,20 @@ hd3_status: "제품 HD3 등록"
 
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.
 
-- C1-P01 (26장면) · join_fox · [원고](../../cast/fox.md)
-- C1-P02 (3장면) · br_p02_roof · [원고](../../../../lore/SCENARIO.md)
-- C1-P03 (4장면) · br_p03_city_entry · [원고](../../../../lore/SCENARIO.md)
-- C1-P04 (6장면) · br_fox_daily_15 · [원고](../../cast/fox.md)
-- C1-P05 (3장면) · br_p05_volcano_entry · [원고](../../../../lore/SCENARIO.md)
-- C1-P06 (6장면) · br_p06_empty_costume · [원고](../../../../lore/SCENARIO.md)
+- C1-P01 (26장면) · `join_fox` · [원고](../../cast/fox.md)
+- C1-P02 (3장면) · `br_p02_roof` · [원고](../../../../lore/SCENARIO.md)
+- C1-P03 (4장면) · `br_p03_city_entry` · [원고](../../../../lore/SCENARIO.md)
+- C1-P04 (6장면) · `br_fox_daily_15` · [원고](../../cast/fox.md)
+- C1-P05 (3장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
+- C1-P06 (6장면) · `br_p06_empty_costume` · [원고](../../../../lore/SCENARIO.md)
 
 ## C02 제품 서사 근거
 
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
-- [C02-P01](../objects/phases/c02-p01.md) (2장면) · dawn2_1 · [원고](../../../../lore/SCENARIO.md#L1426)
-- [C02-P04](../objects/phases/c02-p04.md) (1장면) · c02p04_evidence · [원고](../../../../lore/SCENARIO.md#L1565)
-- [C02-P05](../objects/phases/c02-p05.md) (1장면) · c02p05_records · [원고](../../../../lore/SCENARIO.md#L1615)
-- [C02-P06](../objects/phases/c02-p06.md) (3장면) · br_eutteum_progress_c2_03 · [원고](../../cast/eutteum.md#L1227)
+- [C02-P01](../objects/phases/c02-p01.md) (2장면) · `dawn2_1` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P04](../objects/phases/c02-p04.md) (1장면) · `c02p04_evidence` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P05](../objects/phases/c02-p05.md) (1장면) · `c02p05_records` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P06](../objects/phases/c02-p06.md) (3장면) · `br_eutteum_progress_c2_03` · [원고](../../cast/eutteum.md)
 
 [동료·편성·지원](../objects/systems/formation-roster.md) · [자동 발동](../objects/systems/hero-automation.md)
 

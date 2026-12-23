@@ -11,7 +11,7 @@ aliases: ["ammo:shock","roster-ammo:shock","shock"]
 
 현행 제품 정의 · 실제 출격/보유/화면은 조건별로 확인
 
-- 제품 표시 키 `shock` → 전투 `bmod:ally-ammo-shock`. 가장 가까운 다른 적으로 독립 연쇄 공격(2차 진화 최대 3기).
+- 제품 표시 키 `shock` → 전투 `bmod:ally-ammo-shock`. 기본 단계 효과: 맞은 좀비에서 2m 안 한 마리에 기관단총 한 발의 40%가 튀어요.
 - 누적 ★500 및 C02 L75 승리, 마을 소개 장면 열람/스킵 후 선택 가능. roster의 b2 플래그만 보면 안 된다. C02 진도에 따른 캠페인 예외는 M02가 읽는다.
 - [AMMO 이름/설명](../../../../../assets/roster.js) · [ammoUnlocked/선택 승인](../../../../../assets/domain/roster.js) · [ammoOpenOf / 이벤트 대기](../../../../../assets/store.js) · [보상과 소개 시점](../../../../../assets/c02.js) · [실제 효과/변형](../../../../../assets/catalog/battle-allies.js) · [전투 조합](../../../../../assets/battle/product.js).
 - 으뜸의 넉백 충격탄과 전격탄은 별도 효과 ID다.

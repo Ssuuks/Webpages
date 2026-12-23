@@ -6,12 +6,12 @@
 
 ## 무기
 
-- **본대가 캠페인·무한 출격 전에 고르는 총:** [총기 해금과 선택 원본](../engine.md#본대-총기와-특수병-출현) · [승인 무기 계약](../../../combat-design/CD-BODY-WEAPON-RESTORE.md). 기관단총 기본, 산탄총 누적 ★50, 소총 누적 ★90. 캠페인 병과 출현과 무관하다.
+- **본대가 캠페인·무한 출격 전에 고르는 총:** [총기 해금과 선택 원본](../engine.md#본대-총기와-특수병-출현) · [승인 무기 계약](../../../combat-design/CD-BODY-WEAPON-RESTORE.md). <!--fact:gun.unlock-->기관단총 기본, 산탄총 누적 ★50, 소총 누적 ★90<!--/fact-->. 캠페인 병과 출현과 무관하다.
 - **영웅·특수병 전용 무장:** 나비와 저격수의 저격총처럼 개별 능력에 묶인다. [개별 영웅 노트](../heroes-index.md), [전투 능력 카탈로그](../../../../assets/catalog/battle-allies.js), [무기·공구 원화](../../../../art-concepts/bg3-sd-roster-v2/weapons/README.md)에서 해당 객체만 읽는다. 디자인 원화는 전투 적용 여부의 증거가 아니다.
 
 ## 탄종
 
-- [현재 제품 로스터](../../../../assets/roster.js#L363-L404)에서 이름·해금·기존 출격 가능 여부를 확인하고 [전투 데이터](../../../../assets/catalog/battle-allies.js)에서 실제 효과 ID를 읽는다. 총기와 별개다.
+- [현재 제품 로스터 · `AMMO`](../../../../assets/roster.js)에서 이름·해금·기존 출격 가능 여부를 확인하고 [전투 데이터](../../../../assets/catalog/battle-allies.js)에서 실제 효과 ID를 읽는다. 총기와 별개다.
 - **소멸탄 ↔ 기존 치료탄**, **충격탄 ↔ 전격탄**이 혼동되면 [대체 결정과 현행 제품 구분](../engine.md#소멸탄치료탄-전투-카탈로그와-해금-상태)만 먼저 본다. C02 서사의 소개 시점은 [챕터 지도](../canon.md#c02--누가-돌아오고-누구를-배웅하는가)에 있다.
 
 ## 특수병
@@ -20,12 +20,12 @@
 
 | 병과 | 전투 ID 및 능력 | 현행 출현 문턱 |
 | --- | --- | --- |
-| 의무병 | [`bspecial:medic`](../../../../assets/catalog/battle-allies.js#L170) · 회복 | 1회차 캠페인 L10 |
-| 저격수 | [`bspecial:sniper`](../../../../assets/catalog/battle-allies.js#L171) · 저격 | 1회차 캠페인 L25 |
-| 로켓병 | [`bspecial:rocket`](../../../../assets/catalog/battle-allies.js#L172) · 범위 공격 | 1회차 캠페인 L31 |
-| 화염병 | [`bspecial:flame`](../../../../assets/catalog/battle-allies.js#L173) · 화염 지대 | 무한 4단계(2회차 엔딩); 일반 캠페인 출현 없음 |
+| 의무병 | [`bspecial:medic` · `battle`](../../../../assets/catalog/battle-allies.js) · 회복 | 1회차 캠페인 <!--fact:special.medic-->L10<!--/fact--> |
+| 저격수 | [`bspecial:sniper`](../../../../assets/catalog/battle-allies.js) · 저격 | 1회차 캠페인 <!--fact:special.sniper-->L25<!--/fact--> |
+| 로켓병 | [`bspecial:rocket`](../../../../assets/catalog/battle-allies.js) · 범위 공격 | 1회차 캠페인 <!--fact:special.rocket-->L31<!--/fact--> |
+| 화염병 | [`bspecial:flame`](../../../../assets/catalog/battle-allies.js) · 화염 지대 | 무한 4단계(2회차 엔딩); 일반 캠페인 출현 없음 |
 
-[출현 문턱 코드](../../../../assets/core.js#L139-L146) · [철창·게이트 → 판 안 합류](../hd3-product-links.md#특수병과-철창보급-상자) · [ID별 원화·후면 시트·공용 머리](../art.md#전장-특수병-도트-소비처--실제-소스-지도). 기관총병은 본대 승격 표현이고 다섯 번째 특수병이 아니다.
+[출현 문턱 코드 · `UNLOCK`](../../../../assets/core.js) · [철창·게이트 → 판 안 합류](../hd3-product-links.md#특수병과-철창보급-상자) · [ID별 원화·후면 시트·공용 머리](../art.md#전장-특수병-도트-소비처--실제-소스-지도). 기관총병은 본대 승격 표현이고 다섯 번째 특수병이 아니다.
 
 ## 성장
 
@@ -34,4 +34,4 @@
 
 ## 개별 객체
 
-[본대 무기·탄종·특수병 객체](../objects-index.md) · [병력 등장·강화](../objects/systems/troop-promotion.md) · [무한 모드](../objects/systems/endless.md). [#647](https://github.com/Ssuuks/Webpages/pull/647) 이후 본대 총기 선택은 캠페인·무한에 공통 적용된다. 총기별 탄종 설명은 장착 총의 실제 수치로 투영한다. [맵 유형 객체](../objects-index.md#맵-유형)에서 유리한 조합의 근거를 확인한다.
+[본대 무기·탄종·특수병 객체](../objects-index.md) · [병력 등장·강화](../objects/systems/troop-promotion.md) · [무한 모드](../objects/systems/endless.md). 본대 총기 선택은 캠페인·무한에 공통이고, 탄종 설명은 장착한 총의 실제 수치로 나온다. [맵 유형 객체](../objects-index.md#맵-유형)에서 유리한 조합의 근거를 확인한다.

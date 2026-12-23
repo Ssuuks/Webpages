@@ -2,7 +2,7 @@
 wiki_kind: "squad-object"
 object_id: "system:progress-settlement"
 object_kind: "systems"
-aliases: ["보상", "별", "진행"]
+aliases: ["보상", "별", "진행", "정산", "해금"]
 ---
 
 # 출격 해금·전투 정산

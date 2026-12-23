@@ -48,20 +48,20 @@ hd3_status: "제품 HD3 등록"
 
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.
 
-- C1-P02 (25장면) · join_nabi · [원고](../../cast/nabi.md)
-- C1-P03 (2장면) · c1p03_ep3 · [원고](../../../../lore/SCENARIO.md)
-- C1-P04 (2장면) · br_nabi_daily_06 · [원고](../../cast/nabi.md)
-- C1-P05 (1장면) · br_p05_volcano_entry · [원고](../../../../lore/SCENARIO.md)
-- C1-P06 (4장면) · br_p06_empty_costume · [원고](../../../../lore/SCENARIO.md)
+- C1-P02 (25장면) · `join_nabi` · [원고](../../cast/nabi.md)
+- C1-P03 (2장면) · `c1p03_ep3` · [원고](../../../../lore/SCENARIO.md)
+- C1-P04 (2장면) · `br_nabi_daily_06` · [원고](../../cast/nabi.md)
+- C1-P05 (1장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
+- C1-P06 (4장면) · `br_p06_empty_costume` · [원고](../../../../lore/SCENARIO.md)
 
 ## C02 제품 서사 근거
 
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
-- [C02-P01](../objects/phases/c02-p01.md) (1장면) · prologue2 · [원고](../../../../lore/SCENARIO.md#L1420)
-- [C02-P02](../objects/phases/c02-p02.md) (2장면) · c02p02_relay · [원고](../../../../lore/SCENARIO.md#L1477)
-- [C02-P03](../objects/phases/c02-p03.md) (1장면) · br_eutteum_progress_c2_02 · [원고](../../cast/eutteum.md#L1201)
-- [C02-P05](../objects/phases/c02-p05.md) (1장면) · c02p05_hq_approach · [원고](../../../../lore/SCENARIO.md#L1605)
-- [C02-P06](../objects/phases/c02-p06.md) (2장면) · parade · [원고](../../../../lore/SCENARIO.md#L1661)
+- [C02-P01](../objects/phases/c02-p01.md) (1장면) · `prologue2` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P02](../objects/phases/c02-p02.md) (2장면) · `c02p02_relay` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P03](../objects/phases/c02-p03.md) (1장면) · `br_eutteum_progress_c2_02` · [원고](../../cast/eutteum.md)
+- [C02-P05](../objects/phases/c02-p05.md) (1장면) · `c02p05_hq_approach` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P06](../objects/phases/c02-p06.md) (2장면) · `parade` · [원고](../../../../lore/SCENARIO.md)
 
 [동료·편성·지원](../objects/systems/formation-roster.md) · [자동 발동](../objects/systems/hero-automation.md)
 

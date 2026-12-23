@@ -11,7 +11,7 @@ aliases: ["ammo:burst","roster-ammo:burst","burst"]
 
 현행 제품 정의 · 실제 출격/보유/화면은 조건별로 확인
 
-- 제품 표시 키 `burst` → 전투 `bmod:ally-ammo-burst`. 명중 지점 주변 후속 범위 피해.
+- 제품 표시 키 `burst` → 전투 `bmod:ally-ammo-burst`. 기본 단계 효과: 맞은 좀비 둘레 1m에 기관단총 한 발의 35%.
 - 누적 ★450 및 C02 L60 승리, 마을 소개 장면 열람/스킵 후 선택 가능.
 - [AMMO 이름/설명](../../../../../assets/roster.js) · [ammoUnlocked/선택 승인](../../../../../assets/domain/roster.js) · [ammoOpenOf / 이벤트 대기](../../../../../assets/store.js) · [보상과 소개 시점](../../../../../assets/c02.js) · [실제 효과/변형](../../../../../assets/catalog/battle-allies.js) · [전투 조합](../../../../../assets/battle/product.js).
 

@@ -2,7 +2,7 @@
 wiki_kind: "squad-object"
 object_id: "system:village-home"
 object_kind: "systems"
-aliases: ["정착지", "SSD7", "HOME"]
+aliases: ["정착지", "SSD7", "HOME", "마을"]
 ---
 
 # 마을 홈

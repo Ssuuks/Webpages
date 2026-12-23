@@ -13,7 +13,7 @@ aliases: ["shotgun","roster-gun:shotgun"]
 
 - 저장/편성 키 `shotgun` → 전투 `bweapon:shotgun` → 능력 `l2ability:ally-gun-shotgun`.
 - 카탈로그 기본 사거리 24m, 기본 발사 주기 0.25초. 실제 화력·연사는 판 상태, 능력·변형·정본 배율을 따른다.
-- 캠페인·무한 출격 정비에서 공통 선택. 기본 총 이외에는 누적 ★50 필요(별 소비 없음). C01 엔딩 전에도 별만 모으면 고를 수 있다. [#647](https://github.com/Ssuuks/Webpages/pull/647) 통합.
+- 캠페인·무한 출격 정비에서 공통 선택. 누적 ★50부터 고를 수 있다(별 소비 없음, C01 엔딩 전에도 가능).
 - [GUNS 표시/별 문턱](../../../../../assets/roster.js) · [M02 set-gun 승인](../../../../../assets/domain/roster.js) · [BODY_WEAPON_IDS/능력](../../../../../assets/catalog/battle-allies.js) · [총/탄종 조립](../../../../../assets/battle/product.js) · [무한 출격 연결](../../../../../assets/battle/endless-loadout.js) · [캠페인 출격 연결](../../../../../assets/mode/campaign.js).
 - 저격수/나비의 무장 이름 및 본대 기관총병·트랙터·전차 표현은 이 총의 선택 조건이 아니다.
 

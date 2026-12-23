@@ -2,7 +2,7 @@
 wiki_kind: "squad-object"
 object_id: "system:endless"
 object_kind: "systems"
-aliases: ["원정", "Endless"]
+aliases: ["원정", "Endless", "무한", "무한모드"]
 ---
 
 # 무한 모드

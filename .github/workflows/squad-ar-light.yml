@@ -16,7 +16,17 @@ on:
       - 'squad/RULES.md'
       - 'squad/sw.js'
       - 'squad/index.html'
+      - 'squad/**/*.md'
+      - 'squad/tools/**'
+      - 'squad/art-concepts/ART-DELIVERY.json'
+      - 'AGENTS.md'
       - '.github/workflows/squad-ar-light.yml'
+  # PR끼리는 초록이어도 합쳐지면 위키가 어긋날 수 있어 main에서도 wiki만 확인한다.
+  push:
+    branches: [main]
+    paths:
+      - 'squad/**'
+      - 'AGENTS.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +34,24 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # PR 단독이 아니라 최신 main과 합친 결과(기본 checkout = merge ref)를 본다. 몇 초면 끝난다.
+  wiki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Hand-written wiki pages citing the changed files
+        run: node --experimental-default-type=module squad/tools/wiki.mjs impact HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Wiki matches the product after merging with main
+        run: node --experimental-default-type=module squad/tools/wiki.mjs check
   light:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

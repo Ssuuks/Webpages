@@ -116,7 +116,7 @@ test('Wiki narrative index covers every published intake scene once', () => {
   const intake = JSON.parse(readFileSync(new URL('../narrative-intake.json',root),'utf8'));
   const expected = intake.entries.filter(x=>x.publish).map(x=>x.id).sort();
   const actual = ['narrative-links.md','narrative-optional.md','narrative-daily.md'].flatMap(name =>
-    [...readFileSync(new URL(name,root),'utf8').matchAll(/^\|\s*\[\x60([^\x60]+)\x60\]\([^)]*narrative-product\.js#L\d+\)/gm)].map(m=>m[1]));
+    [...readFileSync(new URL(name,root),'utf8').matchAll(/^\|\s*\[\x60([^\x60]+)\x60\]\([^)]*narrative-product\.js\)/gm)].map(m=>m[1]));
   assert.equal(actual.length,new Set(actual).size,'duplicate scene ID');
   assert.deepEqual(actual.sort(),expected);
 });
@@ -268,4 +268,56 @@ test('All 205 new story sorties and the five shipped map types are represented b
     assert.ok(doc.includes('object_id: "map-type:'+conf.type+'"')&&doc.includes(id));
     assert.ok(phase.includes(id+' '+MAP_TYPES[conf.type].name));
   }
+});
+
+test('One command verifies every generated page, in-text value, link and wording rule',()=>{
+  const out=execFileSync(process.execPath,['--experimental-default-type=module','tools/wiki.mjs','check'],{cwd:squad,encoding:'utf8'});
+  assert.match(out,/WIKI OK/);
+});
+
+test('A question reaches the right page, and that page states the value the product uses now',async()=>{
+  const {find}=await import('../../tools/wiki.mjs');
+  const {TROOP_PROMOTION_TRIAL}=await import('../../assets/battle/growth.js');
+  const {AMMO_LIVE}=await import('../../assets/catalog/combat-tuning.js');
+  const {UNLOCK}=await import('../../assets/core.js');
+  const {c02RewardLevel,C02_LEVELS}=await import('../../assets/c02.js');
+  const {GUNS,AMMO}=await import('../../assets/roster.js');
+  const {MATES_DATA}=await import('../../assets/catalog/roster-legacy-data.js');
+  const {battle}=await import('../../assets/catalog/battle-foes.js');
+  const yeti=battle.find(x=>x.id==='bboss:mid-yeti').data.patterns[0];
+  const cases=[
+    ['등장 강화','objects/systems/troop-promotion.md',TROOP_PROMOTION_TRIAL.map(x=>'+'+x.pct+'%/'+x.seconds+'초')],
+    ['속사탄','objects/ammo/rapid.md',['+'+Math.round((AMMO_LIVE.rapid[0].rate-1)*100)+'%','★'+AMMO.rapid.stars,'L'+c02RewardLevel('rapid')]],
+    ['치료탄(폐기 이름)','objects/ammo/cure.md',['★'+AMMO.cure.stars]],
+    ['의무병 언제 나와','objects/specials/medic.md',['L'+UNLOCK.medic]],
+    ['산탄총','objects/weapons/shotgun.md',['★'+GUNS.shotgun.stars]],
+    ['파견','objects/systems/dispatch-research.md',['C02 L'+c02RewardLevel('dispatch')]],
+    ['연구소','objects/systems/dispatch-research.md',['C02 L'+c02RewardLevel('research')]],
+    ['지원 칸','objects/systems/formation-roster.md',['C02 L'+c02RewardLevel('slot2'),'C02 L'+c02RewardLevel('slot3')]],
+    ['짤랑','heroes/hero-puppy.md',['C02 L'+MATES_DATA.find(x=>x.key==='puppy').joinAt]],
+    ['설인 패턴','encounters/bboss-mid-yeti.md',[yeti.kind??yeti.role]],
+    ['V3 적용 범위','objects/systems/battle-runtime.md',['1장 L1–'+C1_LEVELS,'2장 L1–'+C02_LEVELS]],
+    ['맵 유형','objects/systems/map-briefing.md',[]],['보스 예고 시점','objects/systems/boss-duel.md',[]],
+    ['hero-auto.js','objects/systems/hero-automation.md',[]],['prologue','narrative-links.md',[]],
+  ];
+  for(const [question,page,values] of cases){
+    const [top]=find(question,1);
+    assert.equal(top?.file.split('/wiki/')[1],page,question);
+    for(const v of values)assert.ok(top.text.includes(v),question+': '+page+'에 '+v+' 없음');
+  }
+});
+
+test('Wording rules reject what goes stale by itself, and impact names hand-written pages by source',async()=>{
+  const {lint,impact}=await import('../../tools/wiki.mjs');
+  const page='squad/work/base-remaster/wiki/objects/systems/audio.md', bad=t=>lint(page,t).length;
+  const js='../../../../../assets/music.js';
+  assert.equal(bad('[`createMusic`]('+js+')'),0);
+  assert.equal(bad('[음악]('+js+'#L10)'),1);
+  assert.equal(bad('[`noSuchFunctionHere`]('+js+')'),1);
+  assert.equal(bad('[없음](../../nope.md)'),1);
+  assert.equal(bad('[제목](../../index.md#없는-제목)'),1);
+  assert.equal(bad('#653은 아직 후보'),2);
+  const hit=impact(['squad/assets/music.js']).map(x=>x.file);
+  assert.ok(hit.includes(page));
+  assert.ok(!hit.some(f=>f.includes('/objects/weapons/')),'generated pages are rebuilt, not reviewed');
 });

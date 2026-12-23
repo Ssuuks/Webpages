@@ -48,15 +48,15 @@ hd3_status: "제품 HD3 등록"
 
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.
 
-- C1-P05 (35장면) · join_newt · [원고](../../cast/newt.md)
-- C1-P06 (1장면) · ending1 · [원고](../../../../lore/SCENARIO.md)
+- C1-P05 (35장면) · `join_newt` · [원고](../../cast/newt.md)
+- C1-P06 (1장면) · `ending1` · [원고](../../../../lore/SCENARIO.md)
 
 ## C02 제품 서사 근거
 
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
-- [C02-P04](../objects/phases/c02-p04.md) (3장면) · c02p04_depart · [원고](../../../../lore/SCENARIO.md#L1534)
-- [C02-P05](../objects/phases/c02-p05.md) (2장면) · br_eutteum_progress_c2_05 · [원고](../../cast/eutteum.md#L1279)
-- [C02-P06](../objects/phases/c02-p06.md) (1장면) · parade · [원고](../../../../lore/SCENARIO.md#L1661)
+- [C02-P04](../objects/phases/c02-p04.md) (3장면) · `c02p04_depart` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P05](../objects/phases/c02-p05.md) (2장면) · `br_eutteum_progress_c2_05` · [원고](../../cast/eutteum.md)
+- [C02-P06](../objects/phases/c02-p06.md) (1장면) · `parade` · [원고](../../../../lore/SCENARIO.md)
 
 [동료·편성·지원](../objects/systems/formation-roster.md) · [자동 발동](../objects/systems/hero-automation.md)
 

@@ -11,7 +11,7 @@ aliases: ["ammo:execute","roster-ammo:cure","cure","ammo:cure","치료탄(폐기
 
 현행 제품 정의 · 실제 출격/보유/화면은 조건별로 확인
 
-- 제품 표시 키 `cure` → 전투 `bmod:ally-ammo-execute`. 피격 뒤 체력 10% 이하 일반 적 즉시 처치.
+- 제품 표시 키 `cure` → 전투 `bmod:ally-ammo-execute`. 기본 단계 효과: 체력 10% 이하인 일반 적을 바로 처치해요.
 - 누적 ★190 · 무한 전용. C02 엔딩 소개 후보는 현행 캠페인 지급이 아니다.
 - [AMMO 이름/설명](../../../../../assets/roster.js) · [ammoUnlocked/선택 승인](../../../../../assets/domain/roster.js) · [ammoOpenOf / 이벤트 대기](../../../../../assets/store.js) · [보상과 소개 시점](../../../../../assets/c02.js) · [실제 효과/변형](../../../../../assets/catalog/battle-allies.js) · [전투 조합](../../../../../assets/battle/product.js).
 - 치료 효과는 제거됐고 저장 키만 호환 이름으로 남는다. 의무병 회복, 보리 회복, 으뜸 충격탄과 다르다.

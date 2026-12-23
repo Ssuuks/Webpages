@@ -17,7 +17,7 @@
 | P05 용암 협곡 | 석탄 노동 거인 | [화르륵](../bosses/hareuruk.md) · L80/85/91 | 대왕 화르륵 · L95 |
 | P06 한밤 놀이공원 | 악단 지휘자 | [곰곰이](../bosses/gomgom.md) · L100/106/110 | 대왕 곰곰이 · L115 |
 
-[시나리오의 조우·결착](../../../lore/SCENARIO.md) · [기존 전투 형태 승인](../../product-design/BT-COMBAT-PRODUCT-PLAN.md) · [화면 명판](../../../assets/chronicle.js#L96) · [보스 배치 원본](../../../assets/c1.js#L57) · [난이도 원본](../../../assets/core.js#L244). 카탈로그 기본 라벨, 대사 속 호칭, 화면의 진보스 명판은 각각 용도가 다르다. 미공개 인간형·정체나 신규 이름은 이 목록에서 확정하지 않는다.
+[시나리오의 조우·결착](../../../lore/SCENARIO.md) · [기존 전투 형태 승인](../../product-design/BT-COMBAT-PRODUCT-PLAN.md) · [화면 명판 · `bossBand`](../../../assets/chronicle.js) · [보스 배치 원본 · `c1BossDef`](../../../assets/c1.js) · [난이도 원본 · `levelTag`](../../../assets/core.js). 카탈로그 기본 라벨, 대사 속 호칭, 화면의 진보스 명판은 각각 용도가 다르다. 미공개 인간형·정체나 신규 이름은 이 목록에서 확정하지 않는다.
 
 ## C01 115판: 보스 배치 → 파일
 
@@ -25,7 +25,7 @@
 
 - **균사 거인:** HD3 디코딩에서 8포즈의 팔·다리 안쪽에 남은 배경 픽셀을 투명하게 제거하고 실루엣에 붙은 밝은 잔여만 안쪽 색으로 보정한다. 원본 PNG, 밝은 균사, 발 접지, 화면 크기 및 판정은 그대로다. 8포즈에서 작은 외곽 잔여를 정리한 후 기존 픽셀 안에서만 외곽선과 주요 내부 경계를 보강한다. 투명 틈을 다시 메우지 않는다.
 
-[제품 설계](../../product-design/BT-COMBAT-PRODUCT-PLAN.md) → [실제 C01 보스 결정 `c1BossDef`](../../../assets/c1.js#L57) → [캠페인 세션](../../../assets/battle/campaign-session.js#L122) → [HD3 네이티브 레지스트리](../../../assets/pix/bg3-native-roster.js#L102) → [렌더러 보스 상태 분기](../../../assets/render.js#L3682). 표의 레벨은 **C01 전역 레벨**이다.
+[제품 설계](../../product-design/BT-COMBAT-PRODUCT-PLAN.md) → [실제 C01 보스 결정 `c1BossDef`](../../../assets/c1.js) → [캠페인 세션 · `createCampaignSession`](../../../assets/battle/campaign-session.js) → [HD3 네이티브 레지스트리 · `createNativePixelGrid`](../../../assets/pix/bg3-native-roster.js) → [렌더러 보스 상태 분기](../../../assets/render.js). 표의 레벨은 **C01 전역 레벨**이다.
 
 | 지역 | 실제 배치 레벨 | 보스 ID | 기본 HD3가 요청하는 파일 | [별도 ART-DELIVERY 바인딩](../../../art-concepts/ART-DELIVERY.json) |
 | --- | --- | --- | --- | --- |
@@ -54,11 +54,11 @@
 
 | 찾는 것 | 배치와 선택 근거 | 실제 표시·검수에서 볼 점 |
 | --- | --- | --- |
-| 본대 4단계 | [본대 렌더 분기](../../../assets/render.js#L4037)의 4단계 키: 보병·기관총병·트랙터·전차. `walker`는 네이티브 원본 행이 있어도 [레지스트리](../../../assets/pix/bg3-native-roster.js#L27)에서 `no-battle-slot`으로 제외된다. | 편성 표시와 전투 배치 규칙은 구분. 도트 등록 여부와 티어 승격, 총구 효과·들썩임을 따로 본다. |
-| 특수병 | [레벨 생성 및 해금](../../../assets/core.js#L140)·[포로 보상→`bspecial:` 매핑](../../../assets/battle/campaign-session.js#L46) → [네 병과 ID 기반 렌더](../../../assets/render.js): 저격·의무·화염·로켓. 기관총은 본대 승격. | 캠페인·실험실의 제품 HD3 전열은 화염병·로켓병, 후열은 의무병·저격수. 행동 중에도 동일 네이티브 시트를 사용한다. 회복 효과·투사체·실제 공격 위치와 판정은 별개이며 고정 방어·레거시 배치는 유지한다. |
-| 영웅 | [승인 SD부터 11인 등록 표](heroes-index.md) → [기본 HD3 11인 등록](../../../assets/pix/bg3-source.js). 으뜸·딸깍도 등록되었지만 실제 보유·출격 조건과 분리한다. | [영웅 렌더](../../../assets/render.js#L4187)가 이동·정지·승리·전멸·발사 상태를 처리. 대장 표시, 지원 동료 얼굴, 스킬 컷인은 다른 경로다. |
-| 적 | [적 생성과 해금](../../../assets/core.js#L618) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js#L44) → [기본/정예 렌더](../../../assets/render.js#L3413). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
-| 장애물·배경 | [판의 장애물·상자/포로상자](../../../assets/battle/campaign-session.js#L46) → [필드 표시](../../../assets/pix/bg3-field-art.js), 배경은 [HD3 지역 레이어](../../../assets/pix/bg3-source.js)와 [길·안개](../../../assets/pix/ground.js), [노변 아트](../../../assets/pix/bg3-field-scenery.js). | [상자 알파 합성·피격](../../../assets/render.js#L2299)은 충돌/보상 로직과 분리. [#554](https://github.com/Ssuuks/Webpages/pull/554)의 L4 화면 근거와 달리 피격 번쩍임은 별도 실화면 확인 대상. |
+| 본대 4단계 | [본대 렌더 분기](../../../assets/render.js)의 4단계 키: 보병·기관총병·트랙터·전차. `walker`는 네이티브 원본 행이 있어도 [레지스트리 · `buildActorCatalog`](../../../assets/pix/bg3-native-roster.js)에서 `no-battle-slot`으로 제외된다. | 편성 표시와 전투 배치 규칙은 구분. 도트 등록 여부와 티어 승격, 총구 효과·들썩임을 따로 본다. |
+| 특수병 | [레벨 생성 및 해금 · `UNLOCK`](../../../assets/core.js)·[포로 보상→`bspecial:` 매핑](../../../assets/battle/campaign-session.js) → [네 병과 ID 기반 렌더](../../../assets/render.js): 저격·의무·화염·로켓. 기관총은 본대 승격. | 캠페인·실험실의 제품 HD3 전열은 화염병·로켓병, 후열은 의무병·저격수. 행동 중에도 동일 네이티브 시트를 사용한다. 회복 효과·투사체·실제 공격 위치와 판정은 별개이며 고정 방어·레거시 배치는 유지한다. |
+| 영웅 | [승인 SD부터 11인 등록 표](heroes-index.md) → [기본 HD3 11인 등록](../../../assets/pix/bg3-source.js). 으뜸·딸깍도 등록되었지만 실제 보유·출격 조건과 분리한다. | [영웅 렌더](../../../assets/render.js)가 이동·정지·승리·전멸·발사 상태를 처리. 대장 표시, 지원 동료 얼굴, 스킬 컷인은 다른 경로다. |
+| 적 | [적 생성과 해금 · `addFoe`](../../../assets/core.js) → [`bfoe:` 세션 투영](../../../assets/battle/campaign-session.js) → [기본/정예 렌더](../../../assets/render.js). 일반·회복형 좀비의 교체 근거는 [#550](https://github.com/Ssuuks/Webpages/pull/550). | 기본·정예 모두 로딩된 도트가 있으면 평상시와 공격 예고·도약·피격에 같은 시트를 사용한다. 굴러가는 드럼은 별도 오브젝트 렌더 경로. 카탈로그 18종이 C01 115판에 모두 자연 출현한다는 뜻은 아니다. |
+| 장애물·배경 | [판의 장애물·상자/포로상자 · `projectCampaignStage`](../../../assets/battle/campaign-session.js) → [필드 표시](../../../assets/pix/bg3-field-art.js), 배경은 [HD3 지역 레이어](../../../assets/pix/bg3-source.js)와 [길·안개](../../../assets/pix/ground.js), [노변 아트](../../../assets/pix/bg3-field-scenery.js). | [상자 알파 합성·피격](../../../assets/render.js)은 충돌/보상 로직과 분리. [#554](https://github.com/Ssuuks/Webpages/pull/554)의 L4 화면 근거와 달리 피격 번쩍임은 별도 실화면 확인 대상. |
 
 
 ## 편성·합류·VN·전투: 같은 영웅 키가 불러오는 다른 아트
@@ -67,12 +67,12 @@
 
 | 화면 | 실제 연결·대체 경로 |
 | --- | --- |
-| 훈련소 **영웅·편성**, 출격 카드 **전투 정비** | [숙소의 슬롯·목록·상세](../../../assets/matesview.js#L230-L327)와 [출격 정비 선택](../../../assets/main.js#L2346-L2360)은 같은 [`formationFaceEl`](../../../assets/main.js#L889-L903)을 쓴다. [출격 요약 칩](../../../assets/main.js#L2422-L2431)도 같은 경로다. 작은 슬롯·목록은 [`VN_STILLS`](../../../assets/vn-pose.js#L1-L10) 정본을 `FORMATION_HEAD_INSETS`로 머리 중심 크롭하고, 상세는 크롭하지 않는다. [브라우저의 크롭 지원 스타일](../../../assets/settlement.css#L1163-L1185), [로딩 중/실패 시 대체 얼굴](../../../assets/settlementart.js#L122-L140)은 별도다. |
-| 대장 선택과 실제 출격 | 두 메뉴는 화면이 달라도 [M02 `set-lead`/`toggle-support`](../../../assets/domain/roster.js#L291-L305)로 같은 덱을 바꾼다. 미보유·파견·지원 잠금/정원 제약이 있고 대장과 지원엔 중복 넣을 수 없다. [`heroForRun`](../../../assets/main.js#L881-L887)이 해금·레벨·성급을 확인한 뒤 [세션](../../../assets/battle/campaign-session.js#L193-L202)에 `bhero:`와 `bsupport:`로 전달한다. 이미지 크롭은 저장 또는 전투 능력에 영향이 없다. |
-| 편성 **상세의 합류 영상** | [`formationClip` 및 재생 버튼](../../../assets/settlementart.js#L113-L185)은 [`JOIN_SCENE_MOTION`](../../../assets/join-art.js#L15-L34)을 먼저, 없으면 `JOIN_ART.motion`을 쓴다. 실제 등록은 뭉치·모루·이슬·영차 4명. 모루는 640px 기준 아래 120px을 제외한다. 저사양·동작 줄이기·영상 없음에서는 정지 초상. 상세에서 눌러야 한 번 재생되며 화면을 닫거나 탭을 숨기거나 로딩이 실패하면 정지 상태로 돌아간다. |
-| **합류 알림 카드** | [`openJoin`/확인 경로](../../../assets/main.js#L1267-L1325): 합류 VN을 먼저 처리하고, [`presentJoinArt`](../../../assets/join-art.js#L36-L44)는 `JOIN_ART.still`을 읽는다. 카드 자체 자동 클립은 [`createJoinPresentation`](../../../assets/join-art.js#L47-L65)가 `JOIN_ART.motion`만 읽는다(이슬·영차). 뭉치·모루의 VN 영상 및 상세 재생과 같은 동작이 아니다. 모루의 소유는 전투 정산에서 부여되며, 카드 확인은 N03 수령 알림 확인이다. |
-| **VN의 정지 포즈·CG·화자** | [`poseVisual`](../../../assets/vn-pose.js#L24-L36)이 해당 장면의 표현을 적용하고, 명시 CG·모션·별도 배역은 보존한다. [제품 렌더러](../../../assets/vn-player.js#L241-L273)는 배경·CG/좌우 인물을 구분한다. [현재 2인 배치](../../../assets/vn-player.css#L29-L44)는 좌우 20/80%, 너비 상한 85%, 뭉치 1.09배. 발화자만 [앞 레이어·밝기 강조](../../../assets/vn-player.js#L367-L375), [이름 옆 색](../../../assets/vn-player.js#L416-L421)으로 구분한다. 색은 [이름 옆 3px 표식](../../../assets/vn-player.css#L58-L60)이며, 전용 통신창이나 카메라 이동 규칙을 뜻하지 않는다. |
-| **전투의 대장·지원 얼굴** | [11인 SD 입력 manifest](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json)와 실제 [제품 도트 11인 등록](../../../assets/pix/bg3-source.js)은 별개. [모루 도트](../../../assets/pix/hero64/fox.js)는 `hero_fox`로 등록돼 [`HERO_ART.fox.back`](../../../assets/pix/art.js#L796-L810) → [`drawHero`](../../../assets/render.js#L4354-L4394)가 이동/스킬/패배 등 프레임을 고른다. [지원 발동 얼굴](../../../assets/render.js#L4328-L4350)은 별개 아틀라스 얼굴로, 이미 준비됐을 때만 그린다. 으뜸·딸깍은 HD3 기본 등록에 포함되며, 얼굴·합류 카드·스킬 컷인 등록은 별도 확인한다. [Lab 이전 비교 `heroDot=0`](../../../testlab/combat.js#L23-L24)은 [본편 `battleArt=legacy`/`hd=0`](../../../assets/main.js#L101)과 범위가 다르다. |
+| 훈련소 **영웅·편성**, 출격 카드 **전투 정비** | [숙소의 슬롯·목록·상세 · `createMatesView`](../../../assets/matesview.js)와 [출격 정비 선택 · `renderLoad`](../../../assets/main.js)은 같은 [`formationFaceEl`](../../../assets/main.js)을 쓴다. [출격 요약 칩 · `cardChip`](../../../assets/main.js)도 같은 경로다. 작은 슬롯·목록은 [`VN_STILLS`](../../../assets/vn-pose.js) 정본을 `FORMATION_HEAD_INSETS`로 머리 중심 크롭하고, 상세는 크롭하지 않는다. [브라우저의 크롭 지원 스타일](../../../assets/settlement.css), [로딩 중/실패 시 대체 얼굴 · `formationPortrait`](../../../assets/settlementart.js)은 별도다. |
+| 대장 선택과 실제 출격 | 두 메뉴는 화면이 달라도 [M02 `set-lead`/`toggle-support`](../../../assets/domain/roster.js)로 같은 덱을 바꾼다. 미보유·파견·지원 잠금/정원 제약이 있고 대장과 지원엔 중복 넣을 수 없다. [`heroForRun`](../../../assets/main.js)이 해금·레벨·성급을 확인한 뒤 [세션 · `createCampaignSession`](../../../assets/battle/campaign-session.js)에 `bhero:`와 `bsupport:`로 전달한다. 이미지 크롭은 저장 또는 전투 능력에 영향이 없다. |
+| 편성 **상세의 합류 영상** | [`formationClip` 및 재생 버튼](../../../assets/settlementart.js)은 [`JOIN_SCENE_MOTION`](../../../assets/join-art.js)을 먼저, 없으면 `JOIN_ART.motion`을 쓴다. 실제 등록은 뭉치·모루·이슬·영차 4명. 모루는 640px 기준 아래 120px을 제외한다. 저사양·동작 줄이기·영상 없음에서는 정지 초상. 상세에서 눌러야 한 번 재생되며 화면을 닫거나 탭을 숨기거나 로딩이 실패하면 정지 상태로 돌아간다. |
+| **합류 알림 카드** | [`openJoin`/확인 경로](../../../assets/main.js): 합류 VN을 먼저 처리하고, [`presentJoinArt`](../../../assets/join-art.js)는 `JOIN_ART.still`을 읽는다. 카드 자체 자동 클립은 [`createJoinPresentation`](../../../assets/join-art.js)가 `JOIN_ART.motion`만 읽는다(이슬·영차). 뭉치·모루의 VN 영상 및 상세 재생과 같은 동작이 아니다. 모루의 소유는 전투 정산에서 부여되며, 카드 확인은 N03 수령 알림 확인이다. |
+| **VN의 정지 포즈·CG·화자** | [`poseVisual`](../../../assets/vn-pose.js)이 해당 장면의 표현을 적용하고, 명시 CG·모션·별도 배역은 보존한다. [제품 렌더러 · `mountVN`](../../../assets/vn-player.js)는 배경·CG/좌우 인물을 구분한다. [현재 2인 배치](../../../assets/vn-player.css)는 좌우 20/80%, 너비 상한 85%, 뭉치 1.09배. 발화자만 [앞 레이어·밝기 강조 · `mountVN`](../../../assets/vn-player.js), [이름 옆 색 · `mountVN`](../../../assets/vn-player.js)으로 구분한다. 색은 [이름 옆 3px 표식](../../../assets/vn-player.css)이며, 전용 통신창이나 카메라 이동 규칙을 뜻하지 않는다. |
+| **전투의 대장·지원 얼굴** | [11인 SD 입력 manifest](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json)와 실제 [제품 도트 11인 등록](../../../assets/pix/bg3-source.js)은 별개. [모루 도트](../../../assets/pix/hero64/fox.js)는 `hero_fox`로 등록돼 [`HERO_ART.fox.back` · `HERO_ART`](../../../assets/pix/art.js) → [`drawHero`](../../../assets/render.js)가 이동/스킬/패배 등 프레임을 고른다. [지원 발동 얼굴](../../../assets/render.js)은 별개 아틀라스 얼굴로, 이미 준비됐을 때만 그린다. 으뜸·딸깍은 HD3 기본 등록에 포함되며, 얼굴·합류 카드·스킬 컷인 등록은 별도 확인한다. [Lab 이전 비교 `heroDot=0` · `heroDotOff`](../../../testlab/combat.js)은 [본편 `battleArt=legacy`/`hd=0`](../../../assets/main.js)과 범위가 다르다. |
 
 검증 경계: 과거 검수에서는 정지 초상 11인, 합류 카드 정지 9인, 상세 영상 4인이 확인됐다. 기준 main의 전투 도트는 [생성된 영웅 조회](heroes-index.md)에서 11인 등록을 확인한다. [편성 초상 단위 시험](../../../tests/ar-formation-art/unit.mjs)은 공통 정본·크롭·정지/재생 분기를 확인한다. 새 정본을 적용할 때 VN 정지/표정·합류 정지와 모션·후면 도트/지원 얼굴은 각각 어느 경로를 갱신할지 위 표에서 확인한다. 한 장을 교체해서 네 경로가 자동 갱신되는 구조는 아니다.
 
@@ -82,7 +82,7 @@
 
 ## 화염병 투척과 실제 불 지대
 
-특수병의 [능력 정의](../../../assets/catalog/battle-allies.js#L67-L76) → [L2 고정 펄스 영역](../../../assets/battle/l2/engine.js) → [BR 표시 투영](../../../assets/battle/projection.js) → [전투 화면 연결](../../../assets/battle/campaign-view.js) → [병·불바닥](../../../assets/render.js). 병은 새 지대가 확정된 순간에만 보이고, 활성 지대가 저장에서 돌아올 때는 바닥만 복원한다. 지대 반경과 마지막 펄스는 L2가 소유하며 렌더러가 피해나 지속시간을 예약하지 않는다. 맵의 기존 불 구역과는 별개다. [재현 단위 시험](../../../tests/ar-bg3/special-flame.mjs) · [전후열 시험](../../../tests/ar-bg3/special-rows.mjs). 특수병은 본대 왼쪽 폭 안의 전열(화염병·로켓병)과 후열(의무병·저격수)에 엇갈려 선다. 후열 영웅은 실제 표시된 본대 마지막 줄을 기준으로 왼쪽 뒤에 붙으며 하단 HUD 위에 머문다. 둘 다 표시 위치이며 공격 원점이나 고정 방어 대열은 바뀌지 않는다.
+특수병의 [능력 정의](../../../assets/catalog/battle-allies.js) → [L2 고정 펄스 영역](../../../assets/battle/l2/engine.js) → [BR 표시 투영](../../../assets/battle/projection.js) → [전투 화면 연결](../../../assets/battle/campaign-view.js) → [병·불바닥](../../../assets/render.js). 병은 새 지대가 확정된 순간에만 보이고, 활성 지대가 저장에서 돌아올 때는 바닥만 복원한다. 지대 반경과 마지막 펄스는 L2가 소유하며 렌더러가 피해나 지속시간을 예약하지 않는다. 맵의 기존 불 구역과는 별개다. [재현 단위 시험](../../../tests/ar-bg3/special-flame.mjs) · [전후열 시험](../../../tests/ar-bg3/special-rows.mjs). 특수병은 본대 왼쪽 폭 안의 전열(화염병·로켓병)과 후열(의무병·저격수)에 엇갈려 선다. 후열 영웅은 실제 표시된 본대 마지막 줄을 기준으로 왼쪽 뒤에 붙으며 하단 HUD 위에 머문다. 둘 다 표시 위치이며 공격 원점이나 고정 방어 대열은 바뀌지 않는다.
 
 ## 특수병과 철창·보급 상자
 
@@ -90,8 +90,8 @@
 
 | 관계 | 따라갈 원본 | 화면에서 구분할 것 |
 | --- | --- | --- |
-| **보급 상자 → 보급 보상** | [스테이지 생성](../../../assets/core.js) → [보상 데이터와 지급](../../../assets/battle/campaign-session.js) → [필드 아트](../../../assets/pix/bg3-field-art.js)·[상자 그리기](../../../assets/render.js#L2943) | 보급 상자의 상자 그림을 철창 또는 특수병 그림과 동일시하지 않는다. 전투 엔진의 공용 `bprop:reward-crate`는 공통 보상 오브젝트이며, 화면에서는 [보상 종류에 따라 상자와 철창을 구분](../../../assets/battle/campaign-view.js#L98)한다. |
-| **포로 철창 → 특수병 구조** | [철창 배치](../../../assets/core.js#L1502) → [`reward.type: unit` → `addSpecial`](../../../assets/battle/campaign-session.js#L105-L118) | 철창을 부숴 얻는 병과는 `reward.k`가 정한다. 철창 이미지나 머리 아이콘이 보상을 정하지 않는다. |
+| **보급 상자 → 보급 보상** | [스테이지 생성](../../../assets/core.js) → [보상 데이터와 지급](../../../assets/battle/campaign-session.js) → [필드 아트](../../../assets/pix/bg3-field-art.js)·[상자 그리기](../../../assets/render.js) | 보급 상자의 상자 그림을 철창 또는 특수병 그림과 동일시하지 않는다. 전투 엔진의 공용 `bprop:reward-crate`는 공통 보상 오브젝트이며, 화면에서는 [보상 종류에 따라 상자와 철창을 구분 · `syncCampaignView`](../../../assets/battle/campaign-view.js)한다. |
+| **포로 철창 → 특수병 구조** | [철창 배치 · `placeSpecials`](../../../assets/core.js) → [`reward.type: unit` → `addSpecial`](../../../assets/battle/campaign-session.js) | 철창을 부숴 얻는 병과는 `reward.k`가 정한다. 철창 이미지나 머리 아이콘이 보상을 정하지 않는다. |
 | **구조 전 특수병 → 철창 위 머리 아이콘** | [승인 정면 SD](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) → [병과별 정본·자르기](../../../assets/pix/bg3-cage-heads.generated.js) → [철창 표시](../../../assets/render.js) | `reward.type: unit`의 `reward.k`로 의무병·저격수·로켓병·화염병을 고른다. 얼굴·모자만 체력 위에 표시한다. 철창 안에는 같은 병과의 [기존 정면 파생 시트](../../../assets/battle-art/env/bg3-captive-specials.png)를 창살 뒤에 그린다. HUD·게이트·보상은 같은 머리 원본을 작은 아이콘으로 쓴다. 보급 상자·전투 시트·보상 로직은 그대로다. |
 | **구조 후 의무병 → 전투 시트** | [네이티브 HD3 병사 레지스트리](../../../assets/pix/bg3-native-roster.js) → [특수병 전투 렌더](../../../assets/render.js) | `soldier-medic-8x1.png`의 전투 동작은 철창 안 포즈와 별도다. 구조 전 그림만 고쳐도 전투 이동·회복·보상은 바뀌지 않는다. |
 
@@ -100,12 +100,12 @@
 
 ### 같은 병과 ID, 서로 다른 세 화면
 
-[본편 `de8759c`](https://github.com/Ssuuks/Webpages/commit/de8759c2a3121390b9c20934fc268f303e722fc4)의 보상 `reward.type=unit`·`reward.k` → [캠페인 세션의 보상 변환](../../../assets/battle/campaign-session.js#L96-L115) → [`bspecial:medic/sniper/rocket/flame`](../../../assets/catalog/battle-allies.js#L124-L130) 순으로 찾는다. 저격수의 보상·스킬 키는 `sniper`, 승인 입력·전투 도트 이름은 `marksman`이다.
+[본편 `de8759c`](https://github.com/Ssuuks/Webpages/commit/de8759c2a3121390b9c20934fc268f303e722fc4)의 보상 `reward.type=unit`·`reward.k` → [캠페인 세션의 보상 변환 · `projectCampaignStage`](../../../assets/battle/campaign-session.js) → [`bspecial:medic/sniper/rocket/flame`](../../../assets/catalog/battle-allies.js) 순으로 찾는다. 저격수의 보상·스킬 키는 `sniper`, 승인 입력·전투 도트 이름은 `marksman`이다.
 
 | 사용처 | ID를 따라 찾을 실제 입력 | 변경이 전파되는 범위 |
 | --- | --- | --- |
-| **철창 위 머리와 안쪽 인물** · Canvas | [승인 정면 manifest](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) → [자르기와 출처 해시](../../../assets/pix/bg3-cage-heads.generated.js) → [머리 뱃지·안쪽 인물 분기](../../../assets/render.js#L3139-L3197). 머리는 40px 셀이 원본이고 화면에서는 위치·크기를 계산한다. 안쪽은 별도 160×64 합성본을 조회한다. | [생성 검사](../../../tools/build-cage-heads.py#L28-L74)는 승인 원본 해시가 달라지면 자르기 재검토 없이 진행하지 않는다. 머리 이미지 로딩 실패 시 체력은 유지하고 머리 표시를 생략한다. 안쪽 그림도 정확 규격이 아니면 생략. **실사용과 ART-DELIVERY 승인 상태는 별개**다. |
-| **구조 뒤 특수병** · Canvas | [전투의 정식 병과/공격 키](../../../assets/catalog/battle-allies.js#L167-L173) → [보기의 병과와 레벨](../../../assets/battle/campaign-view.js#L81-L89) → [렌더러 병과 별칭](../../../assets/render.js#L961-L968) → [네이티브 시트 목록](../../../assets/pix/bg3-native-roster.js#L25-L40). | 네이티브 후면 전투 도트는 앞면 머리 합성본과 다른 납품 경로다. 전투 도트 변경만으로 철창이나 HUD 얼굴이 다시 생성되지 않는다. |
+| **철창 위 머리와 안쪽 인물** · Canvas | [승인 정면 manifest](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/manifest.json) → [자르기와 출처 해시](../../../assets/pix/bg3-cage-heads.generated.js) → [머리 뱃지·안쪽 인물 분기](../../../assets/render.js). 머리는 40px 셀이 원본이고 화면에서는 위치·크기를 계산한다. 안쪽은 별도 160×64 합성본을 조회한다. | [생성 검사](../../../tools/build-cage-heads.py)는 승인 원본 해시가 달라지면 자르기 재검토 없이 진행하지 않는다. 머리 이미지 로딩 실패 시 체력은 유지하고 머리 표시를 생략한다. 안쪽 그림도 정확 규격이 아니면 생략. **실사용과 ART-DELIVERY 승인 상태는 별개**다. |
+| **구조 뒤 특수병** · Canvas | [전투의 정식 병과/공격 키 · `battle`](../../../assets/catalog/battle-allies.js) → [보기의 병과와 레벨 · `syncCampaignView`](../../../assets/battle/campaign-view.js) → [렌더러 병과 별칭](../../../assets/render.js) → [네이티브 시트 목록 · `NATIVE_ACTORS`](../../../assets/pix/bg3-native-roster.js). | 네이티브 후면 전투 도트는 앞면 머리 합성본과 다른 납품 경로다. 전투 도트 변경만으로 철창이나 HUD 얼굴이 다시 생성되지 않는다. |
 | **하단 병과·회복 줄 아이콘** · DOM에 붙인 소형 Canvas | [병과 칩](../../../assets/main.js)·[회복 HUD](../../../assets/battle/hud-status.js) → [공용 렌더러](../../../assets/render.js) → [병과 ID별 생성 등록부](../../../assets/pix/bg3-cage-heads.generated.js). | 철창 위와 같은 머리 셀에서 9×9 도트를 한 번 만들고, 일시정지·HUD·게이트·보상에 재사용한다. 로딩/실패 시 동일 병과 구형 도트를 쓴다. [등록표와 해시 갱신](art.md#전장-특수병-도트-소비처--실제-소스-지도). |
 
 의무병의 회복 효과나 특수병 해금은 그림으로 바뀌지 않는다. 승인 정면을 바꾸면 머리와 공용 HUD가 같이 바뀐다. 철창 안 전신과 후면 전투 시트는 같은 병과로 묶이지만 각각의 파생·규격을 검토해야 한다.
@@ -113,7 +113,7 @@
 
 ## 상태 전환 검수 경로
 
-- **보스 정지·이동·돌진·피격·죽음:** [돌진 큐를 화면 경로로 변환](../../../assets/battle/campaign-view.js#L52) → [네이티브 프레임과 접지·사망 눌림](../../../assets/render.js#L3682). 현재 여러 자세는 준비된 시트 프레임의 재사용·변형이며, 전용 동작 그림을 모두 납품했다는 뜻이 아니다. [저지 계약 테스트](../../../tests/ar-cd-e04/charge-interrupt.mjs)는 판정 검증이고, 실제 연출은 [#563 통합 검수](https://github.com/Ssuuks/Webpages/pull/563)에서 확인된 범위만 인정한다.
+- **보스 정지·이동·돌진·피격·죽음:** [돌진 큐를 화면 경로로 변환 · `bossPatternStates`](../../../assets/battle/campaign-view.js) → [네이티브 프레임과 접지·사망 눌림](../../../assets/render.js). 현재 여러 자세는 준비된 시트 프레임의 재사용·변형이며, 전용 동작 그림을 모두 납품했다는 뜻이 아니다. [저지 계약 테스트](../../../tests/ar-cd-e04/charge-interrupt.mjs)는 판정 검증이고, 실제 연출은 [#563 통합 검수](https://github.com/Ssuuks/Webpages/pull/563)에서 확인된 범위만 인정한다.
 - **구형 도트가 보일 때:** 실제 전투 ID → 레지스트리 키 → 디코딩·atlas 준비 여부 → 행동 분기 순으로 본다. 로딩 실패 또는 레거시 경로를 택하면 대체 그림을 쓸 수 있다. [Test Lab](../../../testlab/README.md) 결과와 본편 재생은 따로 기록한다.
 - **이 단계에서 확인한 것:** C01 보스 115판 배치 및 18개 키·파일 연결, 다른 종류의 대표 실제 코드 경로. **미확인:** 적·장애물·특수병의 판별 전수 출현, 모든 행동의 실화면, Galaxy 실기기. 이미지 승인 또는 매니페스트 수정은 하지 않았다.
 

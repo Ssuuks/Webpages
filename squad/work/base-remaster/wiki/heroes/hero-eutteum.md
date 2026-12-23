@@ -53,12 +53,12 @@ hd3_status: "제품 HD3 등록"
 ## C02 제품 서사 근거
 
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
-- [C02-P01](../objects/phases/c02-p01.md) (1장면) · br_eutteum_pair_mungchi_01 · [원고](../../cast/eutteum.md#L896)
-- [C02-P02](../objects/phases/c02-p02.md) (1장면) · br_eutteum_progress_c2_01 · [원고](../../cast/eutteum.md#L1175)
-- [C02-P03](../objects/phases/c02-p03.md) (1장면) · br_eutteum_progress_c2_02 · [원고](../../cast/eutteum.md#L1201)
-- [C02-P04](../objects/phases/c02-p04.md) (1장면) · br_eutteum_progress_c2_04 · [원고](../../cast/eutteum.md#L1253)
-- [C02-P05](../objects/phases/c02-p05.md) (1장면) · br_eutteum_progress_c2_05 · [원고](../../cast/eutteum.md#L1279)
-- [C02-P06](../objects/phases/c02-p06.md) (3장면) · br_eutteum_progress_c2_03 · [원고](../../cast/eutteum.md#L1227)
+- [C02-P01](../objects/phases/c02-p01.md) (1장면) · `br_eutteum_pair_mungchi_01` · [원고](../../cast/eutteum.md)
+- [C02-P02](../objects/phases/c02-p02.md) (1장면) · `br_eutteum_progress_c2_01` · [원고](../../cast/eutteum.md)
+- [C02-P03](../objects/phases/c02-p03.md) (1장면) · `br_eutteum_progress_c2_02` · [원고](../../cast/eutteum.md)
+- [C02-P04](../objects/phases/c02-p04.md) (1장면) · `br_eutteum_progress_c2_04` · [원고](../../cast/eutteum.md)
+- [C02-P05](../objects/phases/c02-p05.md) (1장면) · `br_eutteum_progress_c2_05` · [원고](../../cast/eutteum.md)
+- [C02-P06](../objects/phases/c02-p06.md) (3장면) · `br_eutteum_progress_c2_03` · [원고](../../cast/eutteum.md)
 
 [동료·편성·지원](../objects/systems/formation-roster.md) · [자동 발동](../objects/systems/hero-automation.md)
 

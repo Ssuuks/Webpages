@@ -104,7 +104,7 @@ for (const region of C02_PREVIEW_REGIONS) for (const scene of region.scenes) {
   assert(def, 'Unregistered C02 scene: ' + scene.id);
   const cast = new Set(def.data.frames.flatMap(f => [f.who, ...(f.visual?.actors ?? []).map(a => a.who)]));
   for (const hero of cast) if (appearances2.has(hero))
-    appearances2.get(hero).push({id: scene.id, region: region.id, source: 'squad/' + scene.source.path + '#L' + scene.source.lines[0]});
+    appearances2.get(hero).push({id: scene.id, region: region.id, source: 'squad/' + scene.source.path});
 }
 const joins = indexUnique(MATES_DATA, x => x.key, 'Roster progression');
 const joinLabel = j => ({clear:'C01 L'+j.joinAt+' 승리',stars:'누적 ★'+j.joinAt,'c02-clear':'C02 L'+j.joinAt+' 승리','c02-ending':'C02 L'+j.joinAt+' 승리 후 엔딩 확인','c01-c02-perfect':'C01 115판·C02 90판 모두 ★3'}[j.joinKind] ?? j.joinKind);
@@ -184,14 +184,14 @@ for (const [id, hero] of [...heroes].sort(([a], [b]) => a < b ? -1 : a > b ? 1 :
     '', ...regions.map(region => {
       const matching = sceneRows.filter(x => x.region === region);
       const x = matching.find(x => /^join_|_(discover|deploy)$/.test(x.id)) ?? matching[0];
-      return '- ' + region + ' (' + matching.length + '장면) · ' + x.id + ' · ' + link(out, x.source, '원고');
+      return '- ' + region + ' (' + matching.length + '장면) · `' + x.id + '` · ' + link(out, x.source, '원고');
     }),
     ...(sceneRows.length ? [] : ['일치 자료 없음. 캐릭터가 없다는 판정은 아니다.']), '',
     '## C02 제품 서사 근거', '',
     '실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.',
     ...regions2.map(region => {
       const matching=scenes2.filter(x=>x.region===region), x=matching[0];
-      return '- ' + link(out,WIKI+'/objects/phases/'+region.toLowerCase()+'.md',region) + ' ('+matching.length+'장면) · '+x.id+' · '+link(out,x.source,'원고');
+      return '- ' + link(out,WIKI+'/objects/phases/'+region.toLowerCase()+'.md',region) + ' ('+matching.length+'장면) · `'+x.id+'` · '+link(out,x.source,'원고');
     }),
     ...(regions2.length ? [] : ['일치 자료 없음. 출연하지 않는다는 확정은 아니다.']),
     '', link(out,WIKI+'/objects/systems/formation-roster.md','동료·편성·지원') + ' · ' + link(out,WIKI+'/objects/systems/hero-automation.md','자동 발동'), '',

@@ -1,5 +1,5 @@
-// Refresh only the lookup rows of existing narrative guides, retaining authored QA notes.
-// No narrative, rendering, or runtime assets are changed.
+// C01 서사 조회표 생성. 표와 집계만 소유하고, 표 밖의 손글(검수 기록·설명)은 그대로 둔다.
+// 줄 번호는 적지 않는다. 장면 ID와 원고 제목으로 찾는다(다른 장면이 바뀌어도 행이 변하지 않게).
 import {readFileSync,writeFileSync} from 'node:fs';
 import {dirname,basename,posix as path} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -8,20 +8,15 @@ import {c02NarrativeDefinitions} from '../assets/c02-scenes.js';
 const root=fileURLToPath(new URL('../../',import.meta.url)), wiki='squad/work/base-remaster/wiki';
 const catalog='squad/assets/catalog/narrative-product.js';
 const read=p=>readFileSync(root+p,'utf8');
+const required=(x,m)=>{if(!x)throw Error(m)};
 const defs=productNarrativeDefinitions().filter(d=>d.namespace==='narrative-scene');
 const c02=c02NarrativeDefinitions();
 const byId=new Map(defs.map(d=>[d.id.slice('narrative-scene:'.length),d]));
 const intake=JSON.parse(read('squad/work/base-remaster/narrative-intake.json')).entries.filter(e=>e.publish);
-const required=(x,m)=>{if(!x)throw Error(m)};
-required(byId.size===defs.length && intake.length===defs.length && intake.every(e=>byId.has(e.id)),'C01 intake/product mismatch');
+required(byId.size===defs.length && intake.length===defs.length && intake.every(e=>byId.has(e.id)),'C01 intake/product mismatch: node squad/tools/build-narrative.mjs를 먼저 실행하세요.');
 const code=x=>String.fromCharCode(96)+String(x).replaceAll('|','&#124;')+String.fromCharCode(96);
 const uniq=a=>[...new Set(a.filter(Boolean))];
 const inline=a=>a.length?a.map(code).join(' · '):'—';
-const sourceRows=new Map();
-for(const [i,line] of read(catalog).split('\n').entries()){
- const m=line.match(/^\s*"id": "narrative-scene:([^"]+)",$/);
- if(m){required(!sourceRows.has(m[1]),'Duplicate catalog row '+m[1]);sourceRows.set(m[1],i+1);}
-}
 const cmp={eq:'=',ne:'≠',gte:'≥',gt:'>',lte:'≤',lt:'<'};
 const metric={ 'trigger-cycle':'회차','trigger-level':'진입','max-cleared-level':'클리어','total-stars':'별','trigger-event':'이벤트','member-owned':'소유'};
 function conditionText(c){
@@ -29,56 +24,57 @@ function conditionText(c){
  if(c.children)return '('+c.children.map(conditionText).join(c.kind==='any'?' 또는 ':' 그리고 ')+')';
  if(c.kind==='not')return 'NOT '+conditionText(c.child);
  if(c.kind==='compare')return (metric[c.metric.kind]??c.metric.kind)+(c.metric.id?':'+c.metric.id:'')+(c.metric.cycle?'['+c.metric.cycle+'장]':'')+' '+(cmp[c.op]??c.op)+' '+c.value;
- if(c.kind==='fact')return c.fact.kind+':'+(c.fact.id??JSON.stringify(c.fact));
+ if(c.kind==='fact'){const {kind,id,...rest}=c.fact;return kind+(id?':'+id:'')+(Object.keys(rest).length?' '+JSON.stringify(rest):'');}
  return JSON.stringify(c);
 }
-const files=['narrative-links.md','narrative-optional.md','narrative-daily.md'];
-const seen=new Set(), outputs=new Map(), counts=[];
-for(const name of files){
- const file=wiki+'/'+name, raw=read(file), lines=raw.split('\n');
- const sections=[];
- let active=null;
- for(const line of lines){
-   const heading=line.match(/^## (C1-P0[1-6]|합류|인연|모닥불|일상) · \d+개$/);
-   if(heading){active={name:heading[1],count:0};sections.push(active);}
-   else if(/^## /.test(line)) active=null;
-   const m=line.match(/^\| \[\x60([^\x60]+)\x60\]\([^)]*narrative-product\.js#L\d+\)/);
-   if(m){required(active,'No section: '+m[1]);active.count++;}
+// 장면이 속할 표는 발동 이벤트로 정한다. 새 이벤트 종류도 자기 표가 자동으로 생긴다.
+const eventGroup={join:'합류','town-talk':'마을 귀환',bond:'인연',camp:'모닥불',daily:'일상'};
+const files={'narrative-links.md':null,'narrative-optional.md':['인연','모닥불'],'narrative-daily.md':['일상']};
+const eventOf=c=>c?.kind==='compare'&&c.metric.kind==='trigger-event'?String(c.value):(c?.children??[]).map(eventOf).find(Boolean);
+function groupOf(e,d){
+ const event=eventOf(d.data.condition);
+ if(d.data.trigger==='event'){const kind=(event??'기타').split(':')[0];return eventGroup[kind]??'이벤트 '+kind;}
+ required(e.source.regionId,'지역 없는 장면: '+e.id);return e.source.regionId;
+}
+const groups=new Map();
+for(const e of intake){const g=groupOf(e,byId.get(e.id));if(!groups.has(g))groups.set(g,[]);groups.get(g).push(e);}
+const fileOf=g=>Object.entries(files).find(([,own])=>own?.includes(g))?.[0]??'narrative-links.md';
+const head=['| 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |','| --- | --- | --- | ---: | --- | --- |'];
+// 원고 제목이 본문까지 이어지는 굵은 글이면 앞부분만 적는다. 본문을 위키로 복제하지 않는다.
+const anchorText=e=>{const h=e.source.heading;if(!h)return '### '+e.id;const cut=h.length>48?h.slice(0,48).replace(/\s+\S*$/,''):h;return cut.replace(/`/g,'');};
+function row(file,e){
+ const d=byId.get(e.id), rel=p=>path.relative(dirname(file),p);
+ const bg=uniq(d.data.frames.map(f=>f.visual?.background)), actors=uniq(d.data.frames.flatMap(f=>(f.visual?.actors??[]).map(a=>a.art)));
+ return '| ['+code(e.id)+']('+rel(catalog)+') | ['+basename(e.source.path)+']('+rel('squad/'+e.source.path)+') · '+code(anchorText(e))+' | '+code(d.data.trigger)+' '+code(conditionText(d.data.condition))+' | '+d.data.frames.length+' | '+inline(bg)+' | '+inline(actors)+' |';
+}
+const outputs=new Map(), order=[];
+for(const name of Object.keys(files)){
+ const file=wiki+'/'+name, lines=read(file).split('\n'), out=[], done=new Set();
+ for(let i=0;i<lines.length;i++){
+  const m=lines[i].match(/^## (.+?) · \d+개$/);
+  if(!m||!(/^C1-P\d+$|^이벤트 /.test(m[1])||Object.values(eventGroup).includes(m[1]))){out.push(lines[i]);continue;}
+  // 기존 표를 지나 다음 제목 또는 표 뒤의 손글까지 건너뛴다.
+  let j=i+1;while(j<lines.length&&(lines[j].trim()===''||lines[j].startsWith('|')))j++;
+  const g=m[1], list=groups.get(g);
+  required(!done.has(g),name+': 같은 표가 두 번 있습니다: '+g);
+  required(!list||fileOf(g)===name,g+' 표는 '+fileOf(g)+'에 있어야 합니다.');
+  done.add(g);
+  if(list){out.push('## '+g+' · '+list.length+'개','',...head,...list.map(e=>row(file,e)),'');order.push(g);}
+  i=j-1;
  }
- const sectionMap=new Map(sections.map(x=>[x.name,x.count]));
- counts.push(...sections);
- const next=lines.map(line=>{
-   const heading=line.match(/^## (C1-P0[1-6]|합류|인연|모닥불|일상) · \d+개$/);
-   if(heading)return '## '+heading[1]+' · '+sectionMap.get(heading[1])+'개';
-   const m=line.match(/^\| \[\x60([^\x60]+)\x60\]\([^)]*narrative-product\.js#L\d+\)/);
-   if(!m)return line;
-   const id=m[1], d=byId.get(id);required(d&&!seen.has(id),'Unknown/duplicate row '+id);seen.add(id);
-   const source=d.source.match(/^(.+):(\d+) #[a-f0-9]+$/);
-   required(source&&sourceRows.get(id),'Source missing: '+id);
-   const bg=uniq(d.data.frames.map(f=>f.visual?.background));
-   const actors=uniq(d.data.frames.flatMap(f=>(f.visual?.actors??[]).map(a=>a.art)));
-   const src=path.relative(dirname(file),'squad/'+source[1])+'#L'+source[2];
-   const row=path.relative(dirname(file),catalog)+'#L'+sourceRows.get(id);
-   return '| ['+code(id)+']('+row+') | ['+basename(source[1])+':'+source[2]+']('+src+') | '+code(d.data.trigger)+' '+code(conditionText(d.data.condition))+' | '+d.data.frames.length+' | '+inline(bg)+' | '+inline(actors)+' |';
- });
- outputs.set(file,next.join('\n'));
+ for(const [g,list] of groups)if(fileOf(g)===name&&!done.has(g)){
+  while(out.at(-1)==='')out.pop();
+  out.push('','## '+g+' · '+list.length+'개','',...head,...list.map(e=>row(file,e)),'');order.push(g);
+ }
+ outputs.set(file,out.join('\n').replace(/\n+$/,'\n'));
 }
-required(seen.size===byId.size,'Narrative guide row missing: '+[...byId.keys()].filter(k=>!seen.has(k)).join(', ')+'. Add row in the appropriate group and regenerate.');
+required(order.length===groups.size,'표에 들어가지 않은 장면 묶음이 있습니다.');
 const frames=defs.flatMap(d=>d.data.frames);
-const summary='현재 C01 제품 등록: **'+defs.length+'개 장면 · '+frames.length+'프레임 · 배경 키 '+uniq(frames.map(f=>f.visual?.background)).length+'개 · 배우 아트 키 '+uniq(frames.flatMap(f=>(f.visual?.actors??[]).map(a=>a.art))).length+'개.** C02 별도 실제 등록: **'+c02.length+'개 장면** ([C02 P별 조회](objects/chapters/c02.md)). 대장·카탈로그 누락·중복 없음. 집필 원고의 조건과 제품 조건은 실제 카탈로그에서 별도 확인.';
-const summaryLine=counts.map(x=>x.name+' '+x.count).join(' · ');
-const primary=wiki+'/narrative-links.md';
-let main=outputs.get(primary);
-main=main.replace(/^기준: .+$/m,'<!-- Lookup rows regenerated by squad/tools/build-obsidian-narrative-links.mjs; historical QA prose retained. -->\n\n'+summary);
-main=main.replace(/^C1-P01 \d+ · C1-P02 \d+.*$/m,summaryLine);
-main=main.replace(/314개를 재생하거나/,'전체 장면을 재생하거나');
-outputs.set(primary,main);
-for(const name of files.slice(1)){
- const f=wiki+'/'+name;
- outputs.set(f,outputs.get(f).replace(/^기준: .+$/m,'<!-- Lookup rows regenerated by squad/tools/build-obsidian-narrative-links.mjs; historical QA prose retained. -->\n\n[현재 등록 수·인덱스 사용법](narrative-links.md). 아래 설명의 과거 검증 이력과 장면 행의 현재 카탈로그 값을 구분한다. 조건에 따라 열리는 자료이며 이 표의 행 순서는 플레이 순서가 아니다.'));
-}
+const summary='현재 C01 제품 등록: **'+defs.length+'개 장면 · '+frames.length+'프레임 · 배경 키 '+uniq(frames.map(f=>f.visual?.background)).length+'개 · 배우 아트 키 '+uniq(frames.flatMap(f=>(f.visual?.actors??[]).map(a=>a.art))).length+'개.** C02 별도 실제 등록: **'+c02.length+'개 장면** ([C02 P별 조회](objects/chapters/c02.md)).';
+const primary=wiki+'/narrative-links.md', begin='<!-- narrative-summary:begin -->', end='<!-- narrative-summary:end -->';
+const main=outputs.get(primary), a=main.indexOf(begin), b=main.indexOf(end);
+required(a>=0&&b>a,'narrative-links.md의 집계 자리(narrative-summary)가 없습니다.');
+outputs.set(primary,main.slice(0,a)+begin+'\n'+summary+'\n\n'+order.map(g=>g+' '+groups.get(g).length).join(' · ')+'\n'+main.slice(b));
 const check=process.argv.includes('--check');
-for(const [f,value] of outputs){
- if(check)required(read(f)===value,'Stale narrative lookup '+f);else writeFileSync(root+f,value);
-}
+for(const [f,value] of outputs){if(check)required(read(f)===value,'Stale narrative lookup '+f);else writeFileSync(root+f,value);}
 console.log((check?'CHECKED':'GENERATED')+': '+defs.length+' C01 scene rows, '+c02.length+' separate C02 scene definitions, '+frames.length+' C01 frames.');

@@ -2,7 +2,7 @@
 wiki_kind: "squad-object"
 object_id: "system:vn-engine"
 object_kind: "systems"
-aliases: ["대사", "장면", "N01"]
+aliases: ["대사", "장면", "N01", "VN", "이야기", "대화"]
 ---
 
 # VN 서사 실행

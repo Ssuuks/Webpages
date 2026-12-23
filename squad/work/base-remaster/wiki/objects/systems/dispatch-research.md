@@ -2,14 +2,14 @@
 wiki_kind: "squad-object"
 object_id: "system:dispatch-research"
 object_kind: "systems"
-aliases: ["원정 성장", "파견", "연구소"]
+aliases: ["원정 성장", "파견", "연구소", "연구", "유물"]
 ---
 
 # 파견·연구·유물
 
 제품 조회 — 실제 구현의 소유권은 아래 파일에 있다.
 
-파견 C02 L28 승리 및 밝힌 원정 지역·미편성 동료 조건, 원정 유물 C02 L35. 연구소 C02 L80와 현장 노트 조건. 원정 전용 효과 및 소개 대사와 실제 개방은 구분.
+파견은 <!--fact:unlock.dispatch-->C02 L28<!--/fact--> 승리, 원정 유물은 <!--fact:unlock.relics-->C02 L35<!--/fact-->, 연구소는 <!--fact:unlock.research-->C02 L80<!--/fact--> 승리 뒤 열린다. 파견은 밝힌 원정 지역과 편성하지 않은 동료가, 연구는 현장 노트가 더 필요하다. 연구 효과는 원정에만 적용된다. 소개 대사를 본 것과 실제 개방은 다르다.
 
 ## 원본
 

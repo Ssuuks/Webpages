@@ -11,7 +11,7 @@ aliases: ["ammo:pierce","roster-ammo:pierce","pierce"]
 
 현행 제품 정의 · 실제 출격/보유/화면은 조건별로 확인
 
-- 제품 표시 키 `pierce` → 전투 `bmod:ally-ammo-pierce`. 뒤 적 피해 80% · 이후 관통마다 0.8배(64%, 51% 등).
+- 제품 표시 키 `pierce` → 전투 `bmod:ally-ammo-pierce`. 기본 단계 효과: 좀비를 뚫고 뒤의 한 마리에 80%.
 - C01 엔딩 확인 또는 C02 진입 후(저장 조건은 regionAmmoUnlocked).
 - [AMMO 이름/설명](../../../../../assets/roster.js) · [ammoUnlocked/선택 승인](../../../../../assets/domain/roster.js) · [ammoOpenOf / 이벤트 대기](../../../../../assets/store.js) · [보상과 소개 시점](../../../../../assets/c02.js) · [실제 효과/변형](../../../../../assets/catalog/battle-allies.js) · [전투 조합](../../../../../assets/battle/product.js).
 
