@@ -37,3 +37,6 @@ test('new graphics stay centered on original contact and fit height and width', 
   assert.deepEqual(calls[0],[img,2,1,20,40,48,90,5,10]);
   assert.equal(drawFieldArt(ctx,null,50,100,21,10),false);
 });
+
+// These ran only by hand before; each takes well under a second or guards the approved route data.
+import './crate-hit.mjs';

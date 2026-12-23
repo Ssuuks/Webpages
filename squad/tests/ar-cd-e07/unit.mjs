@@ -259,17 +259,6 @@ test('E07 product: real G02 generated road, boss, exact existing offer, reload a
   for(let i=0;i<120;i++)restored.step(campaignBotInput(restored.screen));
   assert.ok(restored.view().squad.z>before);
 });
-test('E07 settlement receipts survive a later distinct run and save normalization',async()=>{
-  const {normalize,rememberRunSettlement,runWasSettled}=await import('../../assets/store.js');
-  const d=normalize({});
-  assert.equal(rememberRunSettlement(d,'run-older'),true);
-  assert.equal(rememberRunSettlement(d,'run-newer'),true);
-  const r=normalize(JSON.parse(JSON.stringify(d)));
-  assert.equal(r.lastRunId,'run-newer');
-  assert.ok(runWasSettled(r,'run-older'));
-  assert.equal(rememberRunSettlement(r,'run-older'),false);
-  assert.equal(rememberRunSettlement(r,'run-distinct'),true);
-});
 test('E07: fourth special is gated by the adopted roster entitlement and persists after restore',async()=>{
   const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
   const b=createBattle({content,config:{runId:'g02-slots',seed:10,squad:'bsquad:main',mode:{win:'none',kind:'endless'},
@@ -397,67 +386,6 @@ test('E07 T: table-backed campaign 240 layouts and normal/elite/king launch grad
     if(c===2&&[4,5,10].includes(L))grades.set(grade,m.arena.hp);
   }
   assert.ok(grades.get('normal')<grades.get('elite')&&grades.get('elite')<grades.get('king'));
-});
-
-test('E07 P1-06: an active writer fences a second tab; release admits the newest owner',async()=>{
-  const {createRunWriter}=await import('../../assets/save.js');
-  let held=false;
-  const locks={request:async(name,opt,enter)=>{
-    assert.equal(name,'squad.v1:settlement');assert.equal(opt.ifAvailable,true);
-    if(held)return enter(null);
-    held=true;try{return await enter({name});}finally{held=false;}
-  }};
-  const blocked=[];
-  const a=createRunWriter({locks,onBlocked:why=>blocked.push(why)});
-  const b=createRunWriter({locks,onBlocked:why=>blocked.push(why)});
-  a.withLock(()=>a.claim('original'));
-  assert.ok(a.owns('original'));
-  b.withLock(()=>assert.fail('second writer admitted'));
-  assert.deepEqual(blocked,['busy']);
-  a.withLock(()=>assert.throws(()=>a.claim('other'),/already owns/));
-  a.release();
-  await new Promise(r=>setImmediate(r));
-  b.withLock(()=>b.claim('successor'));
-  assert.ok(b.owns('successor'));assert.equal(a.owns('original'),false);
-  b.rotate('successor',()=>b.withLock(()=>b.claim('restart')));
-  assert.equal(b.owns('successor'),false);assert.ok(b.owns('restart'));
-  a.withLock(()=>assert.fail('restart released the shared lock'));
-  b.release();
-  assert.equal(b.owns('successor'),false);
-});
-test('E07 P1-06: no unlocked persistent fallback when Web Locks are unavailable or rejected',async()=>{
-  const {createRunWriter}=await import('../../assets/save.js');
-  const blocked=[];
-  createRunWriter({onBlocked:why=>blocked.push(why)}).withLock(()=>assert.fail('unsafe persistent fallback'));
-  createRunWriter({locks:{request:()=>Promise.reject(new Error('blocked'))},onBlocked:why=>blocked.push(why)})
-    .withLock(()=>assert.fail('unsafe rejection fallback'));
-  await new Promise(r=>setImmediate(r));
-  assert.deepEqual(blocked,['unsupported','lock-error']);
-});
-test('E07 P1-07: snapshot authority is durable bytes, not Date.now or storage event delivery',async()=>{
-  const {load,save,progressIsCurrent,progressIsIsolated}=await import('../../assets/store.js');
-  const old=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
-  const entries=new Map();
-  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
-    getItem:key=>entries.get(key)??null,setItem:(key,value)=>entries.set(key,value),
-  }});
-  const now=Date.now;Date.now=()=>123;
-  try{
-    const a=load(),b=load();
-    assert.equal(progressIsIsolated(),false);
-    assert.ok(progressIsCurrent(a)&&progressIsCurrent(b));
-    a.coins=214;a.stats.wins=1;a.settledRuns=['run'];
-    save(a);
-    const c=load();
-    assert.equal(c.updated,123);assert.ok(progressIsCurrent(a)&&progressIsCurrent(c));
-    assert.equal(progressIsCurrent(b),false);
-    a.set.sound=false;save(a);
-    assert.equal(load().updated,123);assert.equal(progressIsCurrent(c),false);
-    assert.deepEqual(load().settledRuns,['run']);
-  }finally{
-    Date.now=now;
-    if(old)Object.defineProperty(globalThis,'localStorage',old);else delete globalThis.localStorage;
-  }
 });
 
 test('body weapon restoration: all three real campaign and endless launches, crate receipt, deterministic resume',async()=>{

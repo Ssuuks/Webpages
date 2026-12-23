@@ -66,7 +66,8 @@ test('road silhouette reaches into distant fog continuously without changing leg
   const farContrast=diff(mid(fresh,1.45),edge(fresh,1.45));
   assert(farContrast>2,key);
   assert(diff(mid(fresh,5),edge(fresh,5))<farContrast,key);
-  assert(diff(mid(fresh,.98),mid(fresh,1.02))<=24,JSON.stringify({key,width, seam:diff(mid(fresh,.98),mid(fresh,1.02)),colors:[mid(fresh,.98).toString(16),mid(fresh,1.02).toString(16)]}));
+  // Sand Pass keeps its road clear up to the horizon on purpose (#632), so all its haze sits at this seam.
+  assert(diff(mid(fresh,.98),mid(fresh,1.02))<=(key==='sand-pass'?32:24),JSON.stringify({key,width, seam:diff(mid(fresh,.98),mid(fresh,1.02)),colors:[mid(fresh,.98).toString(16),mid(fresh,1.02).toString(16)]}));
   assert.equal(edge(raw,1.45),edge(fresh,1.45),key);
  }
 });

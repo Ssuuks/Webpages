@@ -1,8 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareLevel,raidRow,raidPlan,buildRaid,newRaid,RAID,BOSS_GAP} from '../../assets/core.js';
-import {createCampaignGenerator,campaignLaunchOptions,campaignOptionsFromRoster} from '../../assets/mode/campaign.js';
-import {raidOptionsFromRoster} from '../../assets/mode/defense.js';
+import {createCampaignGenerator,campaignLaunchOptions} from '../../assets/mode/campaign.js';
 import {biomeOf} from '../../assets/roster.js';
 import {createProductBattleContent,bossGrade} from '../../assets/battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from '../../assets/battle/campaign-session.js';
@@ -24,8 +23,8 @@ test('G01 real 240 layouts and fifth-cycle table reuse',()=>{
   const late=prepareLevel(60,5);assert.equal(late.cycle,5);
   assert.equal(campaignLaunchOptions({start:12,fire:0},{kind:'attract'}).kind,'attract');
 });
-test('G01 roster port and real campaign terminal after JSON restore',()=>{
-  const opt=campaignOptionsFromRoster({mode:'campaign',start:50,fire:3,hero:{id:'mate:mungchi',level:11,star:3},supports:[{id:'mate:click',level:8},{id:'mate:bori',level:6}],ammo:'roster-ammo:cure'},{support:10});
+test('G01 launch options and real campaign terminal after JSON restore',()=>{
+  const opt={start:60,fire:3,hero:{id:'mungchi',lv:11,star:3},pets:[{id:'click',lv:8},{id:'bori',lv:6}],ammo:'cure'};
   const launch=campaignLaunchOptions(opt,{cycle:2});assert.equal(launch.start,60);assert.equal(launch.hero.lv,10);assert.equal(launch.hero.charge,50);assert.deepEqual(launch.supports,[{id:'bori',lv:6}]);assert.equal(launch.coinSupports.length,2);assert.deepEqual(launch.ammo,[{id:'execute'}]);
   const lv=prepareLevel(1),level={...lv,rows:[{z:0,cells:[{x0:-5,x1:5,op:'add',v:-500}]}],props:[],foes:[]};
   const a=createCampaignSession({content,level,runId:'s1-loss',biome:'desert',bossGap:BOSS_GAP,start:12});
@@ -43,7 +42,6 @@ test('G03 36 D8 rows, front, repair, leader and layout',()=>{
   }
   const base={k:1,c:1,n:120,gun:3,armor:3,facilities:layout};assert.ok(newRaid(base).rows.length>0);
   const repair=newRaid({...base,fix:true,fixedFront:true});assert.equal(repair.raid.front,undefined);assert.ok(repair.rows.length>0);
-  const opt=raidOptionsFromRoster({mode:'defense',leaderRef:{id:'mate:mungchi'},ammo:'x'},{...base,lead:{id:'fox'}});assert.deepEqual(opt.lead,{id:'mungchi'});assert.equal(opt.ammo,undefined);
 });
 test('G03 duplicate barricade scopes, inactive vs broken',()=>{
   const fac=(state,lv)=>({def:'bfacility:barricade',lv,state,dur:state==='BROKEN'?0:10,durMax:10,broke:state==='BROKEN'?{t:1,why:'breach'}:null});

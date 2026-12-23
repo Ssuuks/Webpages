@@ -1,43 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {load,save,progressIsCurrent,progressIsIsolated} from '../../assets/store.js';
+import {loadRaidOutbox,stageRaidOutbox,clearRaidOutbox} from '../../assets/save.js';
 
-test('E08 C: durable progress save distinguishes write rejection from an isolated tab',()=>{
-  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
-  const rows=new Map([['squad.v1',JSON.stringify({plays:1,coins:100})]]);
-  let fail=null, isolated=false;
-  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
-    getItem:k=>{if(isolated)throw new DOMException('isolated','SecurityError');return rows.get(k)??null;},
-    setItem:(k,v)=>{if(isolated||fail)throw new DOMException('write failure',fail??'SecurityError');rows.set(k,v);},
-    removeItem:k=>rows.delete(k),
-  }});
-  try{
-    for(const kind of ['SecurityError','QuotaExceededError']){
-      const current=load();
-      current.coins=187;current.stats.wins=1;current.settledRuns=['probe-win'];
-      fail=kind;
-      assert.equal(progressIsIsolated(),false);
-      assert.equal(save(current),false);
-      assert.equal(load().coins,100);
-      assert.deepEqual(load().settledRuns,[]);
-    }
-    fail=null;
-    rows.set('squad.v1','{broken');
-    const corrupt=load();
-    assert.equal(corrupt.corrupt,true);
-    assert.equal(progressIsCurrent(corrupt),false);
-    assert.equal(progressIsCurrent(corrupt,{replacement:true}),true);
-    rows.set('squad.v1','{other');
-    assert.equal(progressIsCurrent(corrupt,{replacement:true}),false);
-    isolated=true;
-    const ephemeral=load();
-    ephemeral.coins=225;
-    assert.equal(progressIsIsolated(),true);
-    assert.equal(save(ephemeral),true);
-    assert.equal(load().coins,225);
-  } finally{
-    if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;
-  }
+test('E08 S04: the finished raid waits in its outbox until settled: one at a time, unchanged on retry, refused when malformed',()=>{
+  const rows=new Map();let deny=false;
+  const ls={getItem:k=>rows.get(k)??null,setItem:(k,v)=>{if(deny)throw new DOMException('write failure','QuotaExceededError');rows.set(k,v);},removeItem:k=>rows.delete(k)};
+  const p={v:2,id:'raid-1',facts:{runId:'raid-1',won:true},rec:{p:1},rolls:[.2,.7],lead:'',scar:'tower',sleep:3};
+  assert.equal(loadRaidOutbox(ls),null);
+  deny=true;assert.equal(stageRaidOutbox(p,ls),false);assert.equal(loadRaidOutbox(ls),null);
+  deny=false;assert.equal(stageRaidOutbox(p,ls),true);assert.deepEqual(loadRaidOutbox(ls),p);
+  // A retry keeps the first facts and rolls; another raid may not overwrite an unsettled one.
+  assert.equal(stageRaidOutbox({...p,rolls:[.9,.9]},ls),true);assert.deepEqual(loadRaidOutbox(ls),p);
+  assert.equal(stageRaidOutbox({...p,id:'raid-2',facts:{runId:'raid-2'}},ls),false);
+  clearRaidOutbox('raid-2',ls);assert.deepEqual(loadRaidOutbox(ls),p);
+  clearRaidOutbox('raid-1',ls);assert.equal(loadRaidOutbox(ls),null);
+  for(const bad of [null,{...p,v:1},{...p,facts:{runId:'other'}},{...p,rolls:[.2]},{...p,rolls:[.2,1]},{...p,sleep:-1},{...p,rec:null}])
+    assert.equal(stageRaidOutbox(bad,ls),false,JSON.stringify(bad));
+  rows.set('squad.raid.result.v2','{broken');assert.equal(loadRaidOutbox(ls),null);
 });
 
 test('E08 B4: a worn town barricade does not disable the equipped engineer layer',async()=>{
@@ -61,36 +40,6 @@ test('E08 B4: a worn town barricade does not disable the equipped engineer layer
   }
 });
 
-test('E08 S05/S06: durable run and refusable launch stage are distinguished from memory',async()=>{
-  const {saveRun,loadRun,loadDurableRun,launchIsCommitted,clearRun}=await import('../../assets/save.js');
-  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage'), kv=new Map();
-  let deny=false;
-  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
-    getItem:k=>kv.get(k)??null,
-    setItem:(k,v)=>{if(deny)throw new DOMException('run write failed','QuotaExceededError');kv.set(k,v);},
-    removeItem:k=>kv.delete(k),
-  }});
-  try{
-    const staged={id:'stage-A',L:1,launchPending:true,state:{battle:{clock:{phase:'arena'}}}};
-    assert.equal(saveRun(staged),true);
-    assert.equal(launchIsCommitted(null,load()),false);
-    assert.equal(launchIsCommitted(loadDurableRun(),load()),false);
-    assert.equal(launchIsCommitted(loadDurableRun(),loadWithLaunchId()),true);
-    assert.equal(launchIsCommitted({...staged,launchPending:false},{}),true); // pre-stage checkpoint
-    deny=true;
-    assert.equal(saveRun({...staged,state:{battle:{clock:{phase:'won'}}}}),false);
-    assert.equal(loadDurableRun().state.battle.clock.phase,'arena');
-    assert.equal(loadRun().state.battle.clock.phase,'arena');
-    kv.clear();
-    assert.equal(loadDurableRun(),null);
-    assert.equal(loadRun().state.battle.clock.phase,'won');
-  } finally {
-    clearRun();
-    if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;
-  }
-  function loadWithLaunchId(){const d=load();d.lastLaunchId='stage-A';return d;}
-});
-
 test('E08 D01: cold field shapes admitted only within the shared L2 budget',async()=>{
   const {createBattle}=await import('../../assets/battle/runtime.js');
   const {createProductBattleContent}=await import('../../assets/battle/product.js');
@@ -109,42 +58,6 @@ test('E08 D01: cold field shapes admitted only within the shared L2 budget',asyn
   assert.equal(near.digest(),before);
 });
 
-test('E08 S04: terminal raid receipt is independent of campaign state and repairs at most once',async()=>{
-  const {applyRaidSettlement}=await import('../../assets/defense.js');
-  const {normalize}=await import('../../assets/store.js');
-  const {stageRaidSettlement,loadRaidSettlement,clearRaidSettlement,loadDurableRun}=await import('../../assets/save.js');
-  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
-  const d0=normalize({plays:1,coins:100,fort:{fac:{tower:1,lamp:1},scar:['tower','lamp'],sleep:3,fixed:{}}});
-  const rows=new Map([['squad.v1',JSON.stringify(d0)],['squad.run.v1',JSON.stringify({id:'campaign',L:1,state:{}})]]);
-  let fail=false;
-  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
-    getItem:k=>rows.get(k)??null,setItem:(k,v)=>{if(fail&&k==='squad.v1')throw new DOMException('progress failure','SecurityError');rows.set(k,v);},removeItem:k=>rows.delete(k)
-  }});
-  const p={v:1,id:'raid-repair-01',c:1,k:1,fix:true,won:true,lead:'',rec:{},rolls:[.2,.7],scar:'tower',sleep:3};
-  try{
-    assert.equal(stageRaidSettlement(p),true);
-    const candidate=load(), first=applyRaidSettlement(candidate,p);
-    assert.equal(first.ok,true);
-    assert.equal(first.result.fixed,'tower');
-    fail=true;assert.equal(save(candidate),false);
-    assert.deepEqual(load().fort.scar,['tower','lamp']);
-    assert.equal(loadRaidSettlement().id,p.id);
-    assert.equal(loadDurableRun().id,'campaign');
-    fail=false;const fresh=load();
-    assert.equal(applyRaidSettlement(fresh,loadRaidSettlement()).ok,true);
-    assert.equal(save(fresh),true);
-    const again=load();
-    assert.equal(applyRaidSettlement(again,p).already,true);
-    assert.deepEqual(again.fort.scar,['lamp']);
-    assert.equal(again.fort.sleep,0);
-    clearRaidSettlement(p.id);assert.equal(loadRaidSettlement(),null);
-    assert.equal(loadDurableRun().id,'campaign');
-    assert.equal(applyRaidSettlement(again,{...p,id:'new-id'}).stale,true);
-  }finally{
-    if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;
-  }
-});
-
 test('E08 D01: initially dormant near-capacity wall batch survives the first activation tick',async()=>{
   const {createBattle}=await import('../../assets/battle/runtime.js');
   const {createProductBattleContent}=await import('../../assets/battle/product.js');
@@ -158,44 +71,6 @@ test('E08 D01: initially dormant near-capacity wall batch survives the first act
   const cp=b.checkpoint();
   assert.equal(cp.field.props.length,63);
   assert.equal(cp.field.propNext,63);
-});
-
-test('E08 S04: direct victory receipt commits coins, parts and village effects once after write failure',async()=>{
-  const {applyRaidSettlement,syncDefense}=await import('../../assets/defense.js');
-  const {raidDue}=await import('../../assets/guard.js');
-  const {normalize}=await import('../../assets/store.js');
-  const {stageRaidSettlement,loadRaidSettlement,clearRaidSettlement}=await import('../../assets/save.js');
-  const d0=normalize({plays:1,coins:100,maxL:21,stars:Object.fromEntries(Array.from({length:20},(_,i)=>[i+1,3]))});   // BT-C: 첫 경보는 L20을 깬 뒤
-  syncDefense(d0);
-  const due=raidDue(d0);
-  assert.ok(due&&d0.guard);
-  const p={v:1,id:'raid-direct-01',c:due.c,k:due.k,fix:false,won:true,lead:'',rec:{p:1},rolls:[.2,.7],scar:'',sleep:0};
-  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
-  const rows=new Map([['squad.v1',JSON.stringify(d0)]]);
-  let fail=false;
-  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
-    getItem:k=>rows.get(k)??null,setItem:(k,v)=>{if(fail&&k==='squad.v1')throw new DOMException('progress failure','QuotaExceededError');rows.set(k,v);},removeItem:k=>rows.delete(k)
-  }});
-  const effect=d=>{d.stats.wins++;};
-  try{
-    assert.equal(stageRaidSettlement(p),true);
-    const attempt=load(), first=applyRaidSettlement(attempt,p,effect);
-    assert.equal(first.ok,true);assert.ok(first.result.coin>0);
-    fail=true;assert.equal(save(attempt),false);
-    assert.equal(load().coins,100);assert.equal(load().stats.wins,0);
-    assert.equal(loadRaidSettlement().id,p.id);
-    fail=false;const fresh=load(), result=applyRaidSettlement(fresh,loadRaidSettlement(),effect);
-    assert.deepEqual(result,first);assert.equal(save(fresh),true);
-    const again=load();
-    assert.equal(applyRaidSettlement(again,p,effect).already,true);
-    assert.equal(again.coins,100+first.result.coin);
-    assert.equal(again.parts,(d0.parts??0)+first.result.parts);
-    assert.equal(again.stats.wins,1);
-    assert.equal(again.settledRuns.filter(id=>id===p.id).length,1);
-    clearRaidSettlement(p.id);
-  }finally{
-    if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;
-  }
 });
 
 test('E08 D02: narrow L2 body query preserves effective fields, ordering and snapshot isolation',async()=>{

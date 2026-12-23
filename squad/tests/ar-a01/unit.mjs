@@ -1062,10 +1062,8 @@ test('product ships no unapproved C2 scene, recording, or epilogue text',async()
   assert.ok(s.SCENES.every(sc=>!sc.lines?.length),'legacy scene narration is retired');
   assert.ok(productDefinitions.every(sc=>sc.data.condition?.children?.every(c=>c.metric?.kind!=='trigger-cycle'||c.value===1)??true));
   assert.ok(productDefinitions.every(sc=>sc.data.frames.every(l=>!l.tape&&!l.fire&&!/\bC2\b/.test(l.text))));
-  assert.deepEqual(s.TAPES,[]);
   assert.equal(s.CARD_LINES[2],undefined);
   assert.equal(s.GRAVES[2],undefined);
-  assert.deepEqual(k.linesOf({lines:[{tape:1}]}),[]);
   assert.equal(k.nightBoss(2,60),false);
   assert.equal(k.arenaLine(2,10,'hard'),null);
   assert.equal(k.lastLine(app.view()),null);

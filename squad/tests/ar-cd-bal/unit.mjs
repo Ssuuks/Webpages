@@ -138,14 +138,14 @@ test('CD-BAL test sortie isolation: ?v3=1 opens only in the Test Lab memory prof
   assert.equal((main.match(/endlessV3Test\(\)/g)??[]).length,2,'every 64/10 test-sortie use goes through the guarded check');
 });
 test('CD-BAL 6 growth pace: campaign grows +10% per 5 eligible kills / 100 m; endless and every other mode keep the CG-01 +5% per 100 kills / 10 m; both cap at +100%',async()=>{
-  const {GROWTH_PACE,growthPace,growthStep,growthMultiplier,growthFacts,maxGrowthStep,KILLS_PER_STEP,DISTANCE_MM_PER_STEP,MAX_GROWTH_STEP,MAX_GROWTH_BONUS_PCT}=await import('../../assets/battle/growth.js');
+  const {GROWTH_PACE,growthPace,growthStep,growthMultiplier,growthFacts,maxGrowthStep,KILLS_PER_STEP,DISTANCE_MM_PER_STEP,MAX_GROWTH_BONUS_PCT}=await import('../../assets/battle/growth.js');
   assert.deepEqual({...GROWTH_PACE.default},{kills:KILLS_PER_STEP,mm:DISTANCE_MM_PER_STEP,pct:5});
   assert.deepEqual({...GROWTH_PACE.campaign},{kills:5,mm:100000,pct:10});
   for (const pace of Object.values(GROWTH_PACE)) {
     assert.ok(Number.isInteger(pace.kills)&&Number.isInteger(pace.mm)&&Number.isInteger(pace.pct),'whole numbers only');
     assert.equal(maxGrowthStep(pace)*pace.pct,MAX_GROWTH_BONUS_PCT);
   }
-  assert.equal(MAX_GROWTH_STEP,20);assert.equal(maxGrowthStep(),20);
+  assert.equal(maxGrowthStep(),20);
   for (const kind of ['endless','raid','defense',undefined,'toString']) assert.equal(growthPace(kind),GROWTH_PACE.default,String(kind));
   assert.equal(growthPace('campaign'),GROWTH_PACE.campaign);
   const c=GROWTH_PACE.campaign;

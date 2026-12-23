@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {BG3_FIELD_FILENAMES,FIELD_SAW_ART,fieldSawPose,createFieldArt,fieldAlphaBounds,cageHeadBadge,cageCaptiveRect} from '../../assets/pix/bg3-field-art.js';
+import {fieldSawPose,createFieldArt,fieldAlphaBounds,cageHeadBadge,cageCaptiveRect} from '../../assets/pix/bg3-field-art.js';
 
 const make = (w,h,rect) => {
   const data=new Uint8ClampedArray(w*h*4);
@@ -19,7 +19,6 @@ test('keeps alphas inside the owned grid cell; no opaque backgrounds or edge-cro
 });
 
 test('clean visual fallback with no browser Image or with HD3 disabled', async ()=>{
-  assert.equal(BG3_FIELD_FILENAMES.length,4);
   const art=createFieldArt(false,()=>assert.fail('disabled should not load'));
   assert.deepEqual(art.info,{loaded:[],drawn:[]});
   assert.equal(art.fill({},'wall',0,0,20,10),false);
@@ -51,11 +50,11 @@ test('full captive cell fits the front of the cage without crossing the right wa
 });
 
 test('beveled saw: 128px transparent sprite, offline entry and reduced-motion frame',()=>{
-  const asset=readFileSync(new URL('../../assets/battle-art/env/'+FIELD_SAW_ART,import.meta.url));
+  const asset=readFileSync(new URL('../../assets/battle-art/env/bg3-saw-beveled.png',import.meta.url));
   assert.equal(asset.toString('ascii',1,4),'PNG');
   assert.deepEqual([asset.readUInt32BE(16),asset.readUInt32BE(20),asset[25]],[128,128,6]);
   const shell=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
-  assert.ok(shell.includes("'./assets/battle-art/env/"+FIELD_SAW_ART+"'"));
+  assert.ok(shell.includes("'./assets/battle-art/env/bg3-saw-beveled.png'"));
   assert.equal(new Set(Array.from({length:16},(_,i)=>fieldSawPose((i+.2)/22))).size,16);
   assert.equal(fieldSawPose(.5,true),0);
 });
