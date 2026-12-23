@@ -14,7 +14,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
-import { verifyDuel } from './boss-duel.js';
+import { verifyDuel, bodySize } from './boss-duel.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -92,6 +92,7 @@ const bounded = (value, min, max, field) => {
 function admitEncounter(row, field, speed = false) {
   if (row.hp !== undefined) bounded(row.hp, Number.MIN_VALUE, MAX_MAGNITUDE, field + '.hp');
   if (row.attack !== undefined) bounded(row.attack, 0, MAX_MAGNITUDE, field + '.attack');
+  if (speed && row.bodies !== undefined && !bodySize(row.bodies)) bad(field + '.bodies', 'body size outside bounds');
   if (speed && row.speed !== undefined) bounded(row.speed, 0, MAX_RATE, field + '.speed');
 }
 // Only multi-circle bodies consume L2's shape budget. Foes (including wave/child
@@ -499,9 +500,10 @@ function runtime(cfg, content, st0, l20, ports) {
         if (fp && fp.lossUnit === 'own') { key = 'a:' + ev.act; pol = fp; polAb = ev.ab; }
         else { pol = rp; polAb = rootAb; key = (rp?.lossUnit === 'activation') ? 'r:' + ev.root : ev.hitId !== null ? 'h:' + ev.hitId : 'a:' + ev.act; }
       }
+      if (pol?.share) key = 'p:' + polAb;
       const u = units.get(key);
-      if (u) u.amount += ev.amount;
-      else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
+      if (u) u.amount = pol?.share ? Math.max(u.amount, ev.amount) : u.amount + ev.amount;
+      else units.set(key, { ...(pol?.share ? { share: pol.share } : {}), unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.body(ev.src)?.x ?? sq.x });
     });
     const before = new Map(sq.sp.map(x=>[x.order,x]));
@@ -513,6 +515,7 @@ function runtime(cfg, content, st0, l20, ports) {
     };
     for (const u of units.values()) {
       if (sq.wiped) break;
+      if (u.share) u.amount = Math.max(u.amount, u.share * sq.n);
       const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
       cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
       for (const o of r.deaths) drop(o,'specialLost');

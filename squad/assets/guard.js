@@ -31,8 +31,8 @@ export const GUARD = {
 };
 /* 병과 조(STORY.md 7.3): 열림 = 그 행렬(k)을 막으면, good = 자동 방어 상성(단계 6에서 쓴다) */
 export const CLASSES = [
-  { id: 'sniper', name: '저격조', sp: '저격수', k: 1, good: ['brute', 'elite'], what: '방어전에 저격수로 나가요' },
-  { id: 'heavy', name: '중화기조', sp: '로켓병', k: 2, good: ['rush', 'split', 'horde'], what: '방어전에 로켓병으로 나가요' },
+  { id: 'sniper', name: '저격조', sp: '저격수', k: 3, good: ['brute', 'elite'], what: '방어전에 저격수로 나가요' },
+  { id: 'heavy', name: '중화기조', sp: '로켓병', k: 4, good: ['rush', 'split', 'horde'], what: '방어전에 로켓병으로 나가요' },
   { id: 'engineer', name: '공병조', sp: '', k: 3, good: [], what: '길에 아군 바리케이드 — 앞의 손실을 먼저 받아요' },
   { id: 'medic', name: '의무조', sp: '의무병', k: 5, good: ['toxic'], what: '방어전에 의무병으로 나가요 · 부상이 빨리 나아요' },
   { id: 'scout', name: '정찰조', sp: '', k: 6, good: ['ambush'], what: '행렬 구성을 미리 보여요' },
@@ -328,7 +328,7 @@ function ensureRaid(d) {
    앞의 행렬로 열리는 병과는 열어 둔다(옛 저장 — 그 행렬들을 막은 것으로) */
 export function formGuard(c, k) {
   const row = c <= 1 && k <= 1 ? { ...GUARD.form, units: [] } : raidRow(c, k);
-  const units = (Array.isArray(row.units) ? row.units : []).filter((u) => CLASS[u.cls]).map((u, i) => ({ id: 'u' + (i + 1), cls: u.cls, grade: Math.max(1, Math.min(5, u.grade | 0 || 1)), lv: 1, xp: 0, kit: '', hurt: 0 }));
+  const units = (Array.isArray(row.units) ? row.units : []).filter((u) => CLASS[u.cls] && (!['sniper','heavy'].includes(u.cls) || c > 1 || CLASS[u.cls].k < k)).map((u, i) => ({ id: 'u' + (i + 1), cls: u.cls, grade: Math.max(1, Math.min(5, u.grade | 0 || 1)), lv: 1, xp: 0, kit: '', hurt: 0 }));
   for (const u of units) { u.xp = (2 * u.grade - 1) * GUARD.lvXp; u.lv = unitLv(u); }
   const open = CLASSES.filter((x) => c > 1 || x.k < k || units.some((u) => u.cls === x.id)).map((x) => x.id);
   return { n: Math.max(GUARD.form.n, Math.round(row.n) || 0), hurt: 0, heal: 0, gun: Math.max(GUARD.form.gun, row.gun | 0), armor: Math.max(GUARD.form.armor, row.armor | 0), units, kits: {}, bp: {}, open, uid: units.length };

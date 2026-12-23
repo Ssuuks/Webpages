@@ -36,7 +36,8 @@ import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stag
 import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
-const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):prepareLevel(L,cycle);
+import {c01News,prepareC01CampaignLevel} from './mode/c01-campaign.js';
+const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):cycle===1&&L<=C1_LEVELS?prepareC01CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
 const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
@@ -105,7 +106,7 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
-import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
+import { C1_LEVELS, levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, LEARN } from './roster.js';
@@ -120,7 +121,7 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
   const launch=campaignLaunchOptions(opt,{cycle,kind:cycle===2?'campaign':kind,L:level.L});
   // A restored sortie keeps the growth rules it was launched with (CD-BAL scope: in-progress saves keep their battle rules).
   if(checkpoint)launch.growthV3=checkpoint.battle?.config?.mode?.growthV3!==undefined;
-  // Display and battle read the same approved main-story route (stage-routes.js), when this sortie reads one.
+  // Display and battle read the same main-story road.
   const routed=mainStoryLevel(level,{kind:launch.kind,growthV3:launch.growthV3});
   const screen=newCampaignDisplay(routed,opt);
   if(screen.battleTag!==undefined&&typeof checkpoint?.battle?.config?.mode?.tag==='string')screen.battleTag=checkpoint.battle.config.mode.tag;
@@ -896,7 +897,7 @@ function startAttract() {
   const L = Math.min(cycLevels(data.cycle), curProg().cur);
   setTimeout(() => {
     if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending', 'past', 'roll', 'raid', 'guard', 'fort'].includes(mode)) return;
-    lv = prepareLevel(L);
+    lv = campaignLevel(L);
     s = campaignScreen(lv, {start: START_N + 2 * upgOf('start'), fire: upgOf('fire'), hero: heroForRun(L, data.cycle)}, {id:'attract',kind:'attract'});
     prevZ = s.squad.z;
     renderer.reset();
@@ -1014,6 +1015,10 @@ function renderVillageTabs(id,inTown) {
   const scroll=sheet.querySelector(':scope > .ld-list > .ssd-scroll');
   if(scroll&&id==='scrLog')scroll.scrollTop=0;
   if(scroll&&['scrSocial','scrPast','scrLog'].includes(id))trainingView.track(scroll);
+  // 출격 전 강화도 훈련소 SSD 목록을 사용하고 출격 준비로 되돌아간다.
+  if(id==='scrUpg'&&!presettled()&&$('upgBack').dataset.back==='card'&&upgOnly===''){
+    screen.dataset.villageGroup='training';renderTraining(id);return;
+  }
   if(!inTown||presettled()||(id==='scrHero'&&heroPickFromCard))return;
   if(id==='scrLog'&&$('scrLog').querySelector('[data-back]').dataset.back==='set')return;
   if(id==='scrGuard'&&$('gdBack').dataset.back!=='title')return;
@@ -2338,21 +2343,6 @@ async function markBackedUp() {
 }
 
 /* ---------- 레벨 시작 ---------- */
-const NEW_THING = {
-  1: '화면을 누른 채 옆으로 끌어 큰 숫자 게이트로!',
-  2: '새로 나와요: ×2 게이트, 쏴서 올리는 마이너스 게이트, 뭉치 대장과 함께 출격',
-  3: '새로 나와요: 바리케이드',
-  4: '새로 나와요: 보급 상자, 질주 좀비',
-  5: '새로 나와요: 독침 좀비, 보스 앞 몰이(양옆에서도 와요)',
-  6: '새로 나와요: 톱날',
-  7: '새로 나와요: 거구 좀비',
-  10: '새로 나와요: 세 갈래 게이트, ×3, 철창 속 의무병, 금색 특수병 게이트',
-  17: '새로 나와요: ÷2 게이트',
-  16: '새로 나와요: 오염 좀비 — 쓰러진 자리의 보라 웅덩이를 피하세요',
-  25: '새로 나와요: 저격수',
-  31: '새로 나와요: 로켓병',
-  36: '새로 나와요: 분열 좀비 — 쓰러지면 둘로 갈라져요',
-};
 let startToken = 0;     // 카드가 떠 있는 동안 다른 레벨을 누르면 앞의 예약은 버린다
 let runCycle = 1;       // 이번 판의 회차
 let support = 0;        // 연패 지원 병력
@@ -2518,7 +2508,7 @@ function fillCard(L) {
   $('cardStory').textContent = cl;
   $('cardRescue').hidden = true;
   $('cardRescue').textContent = '';
-  $('cardNew').textContent = (runCycle===1?NEW_THING[L]:'') || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
+  $('cardNew').textContent = (runCycle===1?c01News(L):'') || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = runCycle===1?UNIT_IDS.find((k) => UNITS[k].unlock === L):null;
   const bb = b.boss;
   { const band = bb ? bossBand(runCycle, L, tg.tag, runCycle===2 ? c02StageAt(L).bossId : null) : null; $('cardBoss').textContent = band ? band.title === '지역 수문장' ? `보스: ${band.name}` : `보스: ${band.name} — ${band.title}` : ''; }
@@ -2528,7 +2518,7 @@ function fillCard(L) {
 }
 /* 카드가 떠 있는 시간: 새 메커닉 소개 3초, 어려움·매우 어려움 2.2초, 나머지 1.3초 */
 function cardWait(L) {
-  const intro = runCycle===1&&(NEW_THING[L]||UNIT_IDS.some(k=>UNITS[k].unlock===L));
+  const intro = runCycle===1&&(c01News(L)||UNIT_IDS.some(k=>UNITS[k].unlock===L));
   if (intro) return 3000;
   if (runCycle===1&&story.cardLine(runCycle, L)) return 2600;   // 장의 첫 레벨: 카드 한 줄을 읽을 시간
   const t = campaignTag(L,runCycle).tag;
@@ -2552,7 +2542,7 @@ function startLevel(L, opts = {}) {
   $('cardQuestBack').dataset.back = opts.back || 'title';
   $('cardQuestBack').textContent = hasQuest ? '돌아가기' : '지역 선택으로';
   $('cardGoal').textContent = '준비 중…';
-  $('cardHero').hidden = true;
+  $('cardHero').hidden = $('cardUpg').hidden = true;
   $('cardGo').classList.add('off');
   $('hudL').textContent = L;
   $('hudRegion').textContent = campaignBiome(L,runCycle).name;
@@ -2587,14 +2577,7 @@ function startLevel(L, opts = {}) {
     if (token !== startToken || mode !== 'card') return;
     prepareRun(L);
     revealField();
-    if (opts.openMaintenance && !$('cardHero').hidden) {
-      $('cardGo').classList.remove('off');
-      $('cardQuestBack').hidden=false;
-      $('cardQuestBack').textContent='돌아가기';
-      openLoad();
-      return;
-    }
-    if (hasQuest || opts.holdCard || !$('cardHero').hidden) {
+    if (hasQuest || opts.holdCard || !$('cardHero').hidden || !$('cardUpg').hidden) {
       $('cardQuestBack').hidden=false;
       $('cardQuestBack').textContent=opts.back==='levels'?'지역 선택으로':'돌아가기';
       $('cardGo').classList.remove('off');
@@ -3096,6 +3079,8 @@ function cardChip(hero, pet, heroOk) {
   const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', supportNames.length ? `지원 ${supportNames.join('·')}` : '', run.ammo ? ammoName(run.ammo) : '', (endless || gunChoice(stars)) && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
   const any = (heroOk && LEAD_IDS.some((id) => ownedHero(id))) || (petOpen() && SUP_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : campaignAmmoIds()).some((id) => ammoOpenOf(data, id)) || gunChoice(stars) || endless;
   chip.hidden = !any;
+  $('cardUpg').hidden = presettled();
+  $('cardUpg').classList.toggle('glow', !presettled() && canAffordUpg());
   if (!any) return;
   if (hero) chip.appendChild(formationFaceEl(hero.id, 1));
   const summary=document.createElement('span');
@@ -3110,6 +3095,7 @@ function cardChip(hero, pet, heroOk) {
   chip.append(summary);
 }
 function backToCard() {
+  $('upgBack').dataset.back='title';
   mode = 'card';
   show('scrCard');
   if (run && run.mode === 'endless') prepareEndless();
@@ -3282,7 +3268,7 @@ function startEndless(opts = {}) {
   $('cardUnit').hidden = !nx;
   $('cardUnit').textContent = nx;
   $('cardGoal').textContent = '준비 중…';
-  $('cardHero').hidden = true;
+  $('cardHero').hidden = $('cardUpg').hidden = true;
   $('cardGo').classList.add('off');
   $('bossBar').hidden = true;
   $('bossBar').classList.remove('rage');
@@ -3440,11 +3426,8 @@ async function finishEndless(onWriteFailure) {
   $('resReplay').hidden = true;
   $('resHelp').hidden = true;
   $('resMenu').hidden = false;
-  $('resUpg').hidden = false;
-  $('resLoad').hidden = true;
   $('resMenu').firstChild.textContent = '마을로';
   $('resBackup').hidden = storageMode() === 'ok';
-  $('resUpg').classList.toggle('glow', canAffordUpg());
   $('hudCoins').textContent = compact(data.coins);
   hudCache = '';
   markTownDot();
@@ -5205,9 +5188,6 @@ async function finishNow(onWriteFailure) {
   $('resHelp').textContent = `지원 +${helpN}명 받고 다시 (별 1개까지)`;
   $('resHelp').dataset.n = helpN;
   $('resBackup').hidden = storageMode() === 'ok';
-  $('resUpg').classList.toggle('glow', affordable);
-  $('resUpg').hidden = beforeVillage;
-  $('resLoad').hidden = firstSettle || lastWin || (!heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)));
   // 정착 전 승리는 바로 다음 판으로. 패배에는 다시 도전 외에 타이틀 출구를 남긴다.
   $('resMenu').hidden = beforeVillage && won;
   $('resMenu').firstChild.textContent = beforeVillage ? '타이틀로' : '마을로';
@@ -5881,7 +5861,7 @@ function continueResultLevel(L, opts) {
   });
 }
 on('resPrimary', () => {
-  if (isEndless()) { startEndless({ quick: true }); return; }
+  if (isEndless()) { startEndless(); return; }
   const won = s.phase === 'won';
   if (won && lv.L >= cycLevels(lv.cycle || 1)) {
     // 회차의 끝: 엔딩을 아직 안 봤으면 엔딩, 봤으면 다음 회차의 이어 할 레벨
@@ -5890,26 +5870,24 @@ on('resPrimary', () => {
     return;
   }
   const next = won ? lv.L + 1 : lv.L;
-  // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
-  const opts = won ? { cycle: runCycle, direct: presettled() && !heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)) } : { quick: true, cycle: runCycle };
+  // 정착 이후에는 재도전도 출격 준비를 거쳐 정비·강화를 고를 수 있다.
+  const opts = won ? { cycle: runCycle, direct: presettled() && !heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)) } : { quick: presettled(), holdCard: !presettled(), cycle: runCycle };
   continueResultLevel(next, opts);
 });
-on('resLoad', () => {
-  if ($('resLoad').hidden || mode !== 'result' || isEndless()) return;
-  const L = s.phase === 'won' ? lv.L + 1 : lv.L;
-  continueResultLevel(L,{cycle:runCycle,holdCard:true,openMaintenance:true});
-});
 on('resReplay', () => {
-  // 별 채우기: 같은 레벨을 카드 없이 바로(새 영웅이 합류했으면 소개부터)
+  // 별 채우기: 같은 레벨의 출격 준비로(새 영웅이 합류했으면 소개부터)
   const L = lv.L;
   afterStory(() => {
     const id = newlyEarned()[0];
-    if (id) { sfx.click(); joinAfter = () => tryStart(L, { quick: true, cycle: runCycle }); openJoin(id); return; }
-    tryStart(L, { quick: true, cycle: runCycle });
+    if (id) { sfx.click(); joinAfter = () => tryStart(L, { holdCard: true, cycle: runCycle }); openJoin(id); return; }
+    tryStart(L, { holdCard: true, cycle: runCycle });
   });
 });
-on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
-on('resUpg', () => { if (presettled()) return; sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
+on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, holdCard: true, cycle: runCycle })));
+on('cardUpg', () => {
+  if(mode!=='card'||$('cardUpg').hidden||presettled()||!run) return;
+  sfx.click();startToken++;mode='upg';upgOnly='';$('upgBack').dataset.back='card';renderUpg();show('scrUpg');armHistory();
+});
 on('resMenu', () => {
   if ($('resMenu').hidden) return;
   sfx.click();

@@ -46,7 +46,6 @@
 | [brstate.js](code/brstate.md) | `normalizeAcquisitions` | 시험·도구만 |
 | [brstate.js](code/brstate.md) | `normalizeNews` | 시험·도구만 |
 | [brstate.js](code/brstate.md) | `takeNews` | 시험·도구만 |
-| [c1.js](code/c1.md) | `isC1NamedEncounter` | 시험·도구만 |
 | [catalog/battle-allies.js](code/catalog/battle-allies.md) | `power` | 시험·도구만 |
 | [catalog/narrative-data.js](code/catalog/narrative-data.md) | `vnSceneJSON` | 시험·도구만 |
 | [chronicle.js](code/chronicle.md) | `beginFirstSortie` | 시험·도구만 |

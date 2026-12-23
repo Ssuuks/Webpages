@@ -224,6 +224,7 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `spLvMax` | 공개 |  | 각성·숙련이 열렸나(첫 대왕 뒤부터 — BUILD.awakeFrom) |
 | `spMax` | 공개 |  | 특수병 자리·호위 병사 수(넷째 자리면 RELICS.fourth) |
 | `spawnWave` |  |  |  |
+| `stageTag` | 공개 |  | 화면·정산·전투가 쓰는 1장 등급: 지역 대장(정예)이 5의 배수가 아닌 판(L71 · 91 · 106)에 나와도 '어려움'이고, 쉬어 가는 판은 그다음이다 |
 | `starGoals` | 공개 |  |  |
 | `starsFor` | 공개 |  |  |
 | `startSegmentB` |  |  | 개편 판의 다음 구간: 계약의 위협 배수로 만들고, 게이트 방패를 채운다(자동 보급은 보스를 잡은 정비에서 — trimB) |

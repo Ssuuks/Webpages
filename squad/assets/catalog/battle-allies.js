@@ -198,7 +198,8 @@ export const battle = [
   hmod('cat-passive', [linear('gate.reduce',0.2,0.03)]),
   hmod('cat-defense', [linear('facility.attack',1.12,0.04)]),
   hmod('cat-siege', [linear('facility.attack',1.45,0.065)]),
-  hmod('sprite-passive', [linear('loss.reduce',0.26,0.028,{causes:road})]),
+  // 이슬 = 길의 위험물 하나만 확실히(2026-12-23, CD-BAL §3.14). 지원은 같은 특성의 패시브보다 살짝 아래.
+  hmod('sprite-passive', [linear('loss.reduce',0.5,0.035,{causes:road})]),
   hmod('sprite-defense', [linear('loss.contact',0.12,0.025)]),
   hmod('newt-passive', [linear('attack.mul',1.2,0.045,{src:['special']}),linear('death.guard',0.28,0.055)]),
   // CD-HR2 2026-12-21: 영차 skill targets include the captain himself ('hero' source) as well as 특수병.
@@ -211,7 +212,8 @@ export const battle = [
   hmod('eutteum-knockback-sniper', [{ kind: 'attack.rider', ids: knockbackIds, src: ['special'], targetIds: ['bspecial:sniper'] }]),
   hmod('eutteum-haste', [linear('attack.speed',1.25,0.045,{src:['body']})]),
   hmod('support-fox', [linear('attack.mul',1.1,0.035,{src:['hero']})]),
-  hmod('support-sprite', [linear('loss.reduce',0.07,0.02)]),
+  hmod('support-sprite-defense', [linear('loss.reduce',0.07,0.02)]),   // no road in a defence: the plain guard stays there
+  hmod('support-sprite', [linear('loss.reduce',0.3625,0.0375,{causes:road})]),
   hmod('support-newt', [linear('attack.mul',1.1625,0.0375,{src:['special']})]),
   hmod('support-mungchi', [linear('gate.bonus',0.025,0.0025,{of:'gain'})]),
   hmod('support-mungchi-defense', [linear('attack.mul',1.08,0.027,{src:['body']})]),
@@ -247,7 +249,7 @@ export const battle = [
   effectSupport('nabi','나비',['support-nabi']),
   effectSupport('penguin','방울',['support-penguin']),
   effectSupport('cat','쪽지',['support-cat']),
-  effectSupport('sprite','이슬',['support-sprite']),
+  effectSupport('sprite','이슬',['support-sprite'],['support-sprite-defense']),
   effectSupport('newt','영차',['support-newt']),
   effectSupport('puppy','짤랑',['support-puppy']),
   // 대장 으뜸과 지원 으뜸은 함께 편성되지 않는다. 같은 충격탄 id를 써서 본대 탑승 효과 한도(MAX_RIDERS)를 더 쓰지 않는다.

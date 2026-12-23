@@ -23,7 +23,7 @@ import { hash } from './kernel/hash.js';
 import { rand, randomBetween as U, chance } from './kernel/rng.js';
 
 import { clamp, nice } from "./kernel/math.js";
-import { localOf, isWorldEnd, worldOf, worldStart, C1_LEVELS, RAID_AT } from "./c1.js";
+import { localOf, isWorldEnd, isC1NamedEncounter, worldOf, worldStart, C1_LEVELS, RAID_AT } from "./c1.js";
 
 import { DT } from './kernel/contracts.js';
 
@@ -140,7 +140,7 @@ const BOSS_WALK_DIST = BOSS_GAP - 2.5;
 /* 메커닉이 처음 나오는 레벨 */
 export const UNLOCK = {
   mul: 2, shoot: 2, wall: 3, summon: 3, hero: 2, crate: 4, runner: 4, spit: 5, cage: 10, medic: 10, saw: 6, brute: 7, div: 17,   // BT-C: ÷는 P02 L2(전역 17)
-  recruit: 10, sniper: 25, triple: 10, mul3: 10, rocket: 31,
+  recruit: 10, sniper: 26, triple: 10, mul3: 10, rocket: 31,
   toxic: 16, split: 36,   // 정예 좀비(SIM 10): 둘째·셋째 지역의 첫 레벨(BT-C 지역 배치)
 };
 
@@ -255,6 +255,15 @@ export function levelTag(L, cycle = 1) {
     else if (l % 5 === 1) t = 'rest';
   }
   return { ...TAG_INFO[t] };
+}
+
+/* 화면·정산·전투가 쓰는 1장 등급: 지역 대장(정예)이 5의 배수가 아닌 판(L71 · 91 · 106)에 나와도 '어려움'이고, 쉬어 가는 판은 그다음이다.
+   levelTag는 옛 길 생성(2장이 빌려 쓰는 원본 길 포함)의 등급이라 그대로 둔다. */
+export function stageTag(L, cycle = 1) {
+  if ((Math.floor(cycle) || 1) > 1) return levelTag(L, cycle);
+  if (isC1NamedEncounter(L)) return { ...TAG_INFO.hard };
+  if (isC1NamedEncounter(L - 1)) return { ...TAG_INFO.rest };
+  return levelTag(L, 1);
 }
 
 /* 태그 전체 효과(청크 ×0.5, 모든 청크의 위협 배수, 열쇠 상자, 상자 접촉 50%)는 L15부터. L5·L10은 소개 레벨이라 보스만 어렵다(2단계 — 1단계는 마지막 두 청크도) */
@@ -3351,10 +3360,10 @@ export function starsFor(par, n, won, lv) {
   return 1;
 }
 
-/* 판이 끝났을 때 받는 코인. 기본 몫에 레벨 태그 배수(levelTag(L).coinMul)를 곱한다 */
+/* 판이 끝났을 때 받는 코인. 기본 몫에 레벨 태그 배수(stageTag(L).coinMul)를 곱한다 */
 export function coinsFor(lv, s, won, stars, bonusPct = 0) {
   const mul = lv.cycle===2 && Object.hasOwn(TAG_INFO,lv.tag)
-    ? levelTagInfo(lv.tag).coinMul : levelTag(lv.L, lv.cycle || 1).coinMul;
+    ? levelTagInfo(lv.tag).coinMul : stageTag(lv.L, lv.cycle || 1).coinMul;
   const base = (won ? 10 + 2 * lv.L + 5 * stars : Math.floor((10 + 2 * lv.L) * 0.25)) * mul;
   const kills = Math.floor(s.stats.kills / 10);
   const sp = won ? 3 * s.squad.sp.length : 0;   // 살아남은 특수병 1명당 3코인

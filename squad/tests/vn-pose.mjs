@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
-import {VN_POSE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART} from '../assets/vn-pose-registry.js';
+import {VN_POSE_ART,VN_DIALOGUE_BASE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART} from '../assets/vn-pose-registry.js';
 import {poseVisual,resolvePoseArt,VN_STILLS} from '../assets/vn-pose.js';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const read=p=>readFileSync(resolve(root,p));
@@ -59,7 +59,8 @@ test('poses follow the speaker and preserve explicit art, motion and CG',()=>{
 test('every normal and emotional art key resolves through the product resolver',()=>{
   assert.ok(Object.keys(VN_STILLS).length>11);
   assert.ok(!Object.hasOwn(VN_STILLS,'cmd'));
-  for(const [who,still] of Object.entries(VN_STILLS)){
+  for(const [who,sourceStill] of Object.entries(VN_STILLS)){
+    const still=VN_DIALOGUE_BASE_ART[who]??sourceStill;
     assert.equal(resolvePoseArt('clean:'+who),still);
     assert.equal(resolvePoseArt('fullbody.'+who+'.vn.normal'),still);
     assert.ok(read('squad/'+still.slice(2)).length);
@@ -121,4 +122,25 @@ test('Moru V07 is the join and VN neutral, mood fallback, and combat face family
   assert.ok(read('squad/tools/bt-cutins.py').toString('utf8').includes(still.split('/').pop()));
   const cutin=delivery.assets.find(x=>x.assetId.startsWith('product.battle.cutin.fox.'));
   assert.equal(sha(read(cutin.file.path)),cutin.file.sha256);
+});
+
+test('Mungchi VN has a normalized neutral and four poses, while join and portrait crop keep the original',async()=>{
+ const {JOIN_ART}=await import('../assets/join-art.js');
+ const m=JSON.parse(read('squad/art-concepts/br-character/mungchi/vn-pose-manifest.json'));
+ const d=m.normal.vnDerived;
+ assert.equal(VN_STILLS.mungchi,JOIN_ART.mungchi.still);
+ assert.equal(sha(read(m.normal.path)),m.normal.sha256);
+ assert.equal(resolvePoseArt('mungchi'),VN_DIALOGUE_BASE_ART.mungchi);
+ assert.equal(resolvePoseArt('fullbody.mungchi.vn.base'),VN_DIALOGUE_BASE_ART.mungchi);
+ assert.equal(sha(read(d.path)),d.sha256);
+ const ship=read('squad/sw.js').toString();
+ for(const s of [d,...Object.values(m.slots)]){
+  assert.deepEqual(s.dimensions,[1024,1536]);
+  assert.ok(ship.includes("'./"+s.path.slice(6)+"'"));
+ }
+ for(const s of Object.values(m.slots)){
+  assert.equal(s.normalizedFrom.scale,d.scale);
+  assert.deepEqual(s.normalizedFrom.offset,d.offset);
+  assert.equal(sha(read(s.normalizedFrom.path)),s.normalizedFrom.sha256);
+ }
 });

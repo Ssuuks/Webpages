@@ -9,6 +9,7 @@ import {C1_LEVELS,RAID_AT,worldEnd,growthV3Stage} from '../assets/c1.js';
 import {C02_LEVELS,c02RewardLevel,c02AmmoEvent} from '../assets/c02.js';
 import {C02_MAP_TYPES,c02BalanceIds} from '../assets/mode/c02-balance.js';
 import {MAP_TYPES} from '../assets/mode/map-types.js';
+import {C01_SCENES,C01_TROOPS} from '../assets/mode/c01-campaign.js';
 import {STAGE_ROUTES} from '../assets/battle/stage-routes.js';
 import {TROOP_PROMOTION_TRIAL,HERO_DAMAGE_COEFFICIENTS,GROWTH_PACE,MAX_GROWTH_BONUS_PCT} from '../assets/battle/growth.js';
 import {FACILITY_UNLOCK} from '../assets/facilities.js';
@@ -52,6 +53,8 @@ export const FACTS={
   'c02.balance':c02BalanceIds.join(' · '),
   'maptype.names':Object.values(MAP_TYPES).map(x=>x.name).join('·'),
   'maptype.levels':byGroup(Object.keys(C02_MAP_TYPES).map(id=>id.replace('-',' ').split(':'))),
+  'maptype.c01':Object.keys(MAP_TYPES).map(k=>[MAP_TYPES[k].name,Object.keys(C01_SCENES).filter(L=>C01_SCENES[L].type===k)]).filter(([,l])=>l.length).map(([n,l])=>n+' L'+l.join('·')).join(', '),
+  'c01.troops':C01_TROOPS.first+'명 → '+C01_TROOPS.last+'명',
   'promotion.steps':TROOP_PROMOTION_TRIAL.map(x=>x.threshold+'명 '+x.name+' +'+x.pct+'%/'+x.seconds+'초').join(', '),
   'hero.coefs':[...coefs].sort((a,b)=>b[0]-a[0]).map(([v,n])=>n.join('·')+' ×'+v).join(', '),
   'growth.kills':'캠페인 '+pace(GROWTH_PACE.campaign).kill+', 무한 '+pace(GROWTH_PACE.default).kill,

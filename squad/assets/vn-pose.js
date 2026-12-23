@@ -1,6 +1,6 @@
 import {productImage} from './product-image-art.generated.js';
 // Full-body pose variants are optional. Explicit CG, motion and authored art stay intact.
-import {VN_POSE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART,VN_HUMAN_ART} from './vn-pose-registry.js';
+import {VN_POSE_ART,VN_DIALOGUE_BASE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART,VN_HUMAN_ART} from './vn-pose-registry.js';
 import {JOIN_ART} from './join-art.js';
 export const VN_STANDALONE_CG_ART=Object.freeze({
   'moru-p01-rescue':productImage('product.art-concepts.br-character.moru-sol.p01-rescue-cg-v01'),
@@ -22,10 +22,11 @@ export function resolvePoseArt(key){
   const human=/^fullbody\.([A-Za-z0-9]+)\.vn\.human$/.exec(key);
   if(human)return VN_HUMAN_ART[human[1]]??null;
   const base=/^fullbody\.([A-Za-z0-9]+)\.vn\.(?:base|normal)$/.exec(key);
-  if(base)return VN_FULLBODY_ART[base[1]]??VN_STILLS[base[1]]??null;
+  if(base)return VN_DIALOGUE_BASE_ART[base[1]]??VN_FULLBODY_ART[base[1]]??VN_STILLS[base[1]]??null;
   const full=/^fullbody\.([A-Za-z0-9]+)\.vn\.(?:pose\.)?(happy|sad|serious|signature)$/.exec(key);
-  if(full)return full[2]==='normal'?VN_STILLS[full[1]]??null:VN_POSE_ART[full[1]]?.[full[2]]??VN_STILLS[full[1]]??null;
-  return VN_STILLS[key.startsWith('clean:')?key.slice(6):key]??null;
+  if(full)return VN_POSE_ART[full[1]]?.[full[2]]??VN_DIALOGUE_BASE_ART[full[1]]??VN_STILLS[full[1]]??null;
+  const actor=key.startsWith('clean:')?key.slice(6):key;
+  return VN_DIALOGUE_BASE_ART[actor]??VN_STILLS[actor]??null;
 }
 const keys=new Set(['happy','sad','serious','signature']);
 export function poseVisual(visual,frame,registry=VN_POSE_ART){

@@ -82,16 +82,19 @@ with sync_playwright() as w:
  assert not errors, errors
  print('PASS stale pagehide / restart preserve terminal and successor; terminal win credited once; owned restart proceeds',flush=True)
  # P1-07: same origin, delay delivery of progress notifications to B/C only.
+ # Legacy race fixture starts after settlement so training is accessible; use the product screen route, not a removed result button.
+ # This LocalStorage fixture is historical; current app ownership races are covered by ar-a01/unit.mjs.
  # Do not modify the durable save in the race: A settles through the product's resume UI.
  browser.close()
  browser=w.chromium.launch(executable_path=os.getenv('SQUAD_CHROMIUM'),headless=True,args=['--no-sandbox','--single-process','--disable-gpu','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'])
  c=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
- c.add_init_script("""if(location.protocol==='http:'&&!localStorage.getItem('squad.v1'))localStorage.setItem('squad.v1',JSON.stringify({plays:1,coins:100,maxL:8,stars:{1:3,2:3,3:3,4:3,5:3,6:3,7:3},seenSim:11,tips:{story:1,endgame:1,townStory:1}}));""")
+ c.add_init_script("""if(location.protocol==='http:'&&!localStorage.getItem('squad.v1'))localStorage.setItem('squad.v1',JSON.stringify({plays:1,coins:100,maxL:16,stars:Object.fromEntries(Array.from({length:15},(_,i)=>[i+1,3])),story:{seen:['dawn1_1']},seenSim:11,tips:{story:1,endgame:1,townStory:1}}));""")
  def stored(p): return p.evaluate('JSON.parse(localStorage.getItem("squad.v1"))')
  c.add_init_script("window.addEventListener('storage', e=>{if(window.holdProgressEvent&&e.key==='squad.v1')e.stopImmediatePropagation();},true)")
  def stale(p): p.evaluate("window.holdProgressEvent=true")
  a=page(); b=page(); d=page(); stale(b); stale(d)
- click(b,'#btnSet');click(d,'#resUpg')
+ click(b,'#btnSet');d.evaluate("__squad.screen('upg','ammo')")
+ d.wait_for_function('__squad.mode==="upg"')
  setrun(a,rows['terminal']);title(a);click(a,'#resumeGo')
  a.wait_for_function('__squad.mode==="result"')
  won=stored(a)
@@ -110,7 +113,8 @@ with sync_playwright() as w:
  # Re-open the purchase using a fourth stale view that missed settlement and setting.
  g=page()
  # Force this viewport's read to go stale with a real save from A under the run lock next.
- stale(g);click(g,'#resUpg')
+ stale(g);g.evaluate("__squad.screen('upg')")
+ g.wait_for_function('__squad.mode==="upg"')
  a.evaluate('__squad.startLevel(1,{quick:true,cycle:1})');a.wait_for_function('__squad.mode==="play"')
  click(a,'#btnPause');a.wait_for_function('__squad.mode==="pause"')
  b.wait_for_function('__squad.mode==="set"')
@@ -124,7 +128,7 @@ with sync_playwright() as w:
  a.wait_for_function('__squad.mode==="title"')
  before=stored(a)
  assert g.evaluate('__squad.data.set.music') is True
- g.locator('#upgList .buy:not([disabled])').first.evaluate('e=>e.click()')
+ g.locator('#scrUpg .ssd-train button.ssd-item:enabled').filter(has_text='시작 병력').evaluate('e=>e.click()')
  g.wait_for_function("JSON.parse(localStorage.getItem('squad.v1')).upg.start===1")
  final=stored(a)
  assert final['coins']==before['coins']-40 and final['set']['music'] is False
