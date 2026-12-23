@@ -112,7 +112,7 @@ const RAID_FRONT_TUNE = Object.freeze({
 
 function raidFrontTuning(c,k,{raidRow,raidK}) {
   const key = Math.max(1, Math.floor(c) || 1) + ':' + raidK(k);
-  // Offline raidtable.mjs can supply a candidate via the existing useRaid hook.
+  // A table row may carry its own wave and boss tuning.
   const override = raidRow(c, k).front;
   if (override && Number.isFinite(override.wave) && override.wave > 0 &&
       Number.isFinite(override.boss) && override.boss > 0) return { wave: override.wave, boss: override.boss };
@@ -149,9 +149,3 @@ function initRaidFront(s,lamp,lv,{raidRow,raidK,dps}) {
 }
 
 
-export function raidOptionsFromRoster(snapshot,garrison) {
-  if(snapshot?.mode!=='defense'||!garrison||typeof garrison!=='object')throw new TypeError('Invalid defense roster projection');
-  const id=snapshot.leaderRef?.id;
-  if(id!==undefined&&(typeof id!=='string'||!id.startsWith('mate:')||id.length===5))throw new TypeError('Invalid defense leader ID');
-  return {...garrison,lead:id?{id:id.slice(5)}:null};
-}

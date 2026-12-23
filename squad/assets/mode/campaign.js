@@ -73,15 +73,3 @@ export function campaignLaunchOptions(opt,{cycle=1,kind,L}={}) {
     supports:(opt.pets??[]).filter(x=>x.id!=='click').map(x=>({...x,lv:Math.min(10,x.lv)})),
     ammo:opt.ammo?[{id:opt.ammo==='cure'?'execute':opt.ammo}]:[]};
 }
-function localId(id,prefix) {
-  if(typeof id!=='string'||!id.startsWith(prefix)||id.length===prefix.length)throw new TypeError('Invalid M02 ID');
-  return id.slice(prefix.length);
-}
-// A01 port: M02 owns permanent growth, E06 owns combat scaling.
-export function campaignOptionsFromRoster(snapshot,{support=0}={}) {
-  if(snapshot?.mode!=='campaign'||!Array.isArray(snapshot.supports)||!Number.isSafeInteger(support)||support<0)throw new TypeError('Invalid campaign roster projection');
-  const h=snapshot.hero;
-  return {start:snapshot.start+support,fire:snapshot.fire,
-    hero:h?{id:localId(h.id,'mate:'),lv:h.level,...(h.star?{star:h.star}:{})}:null,
-    pets:snapshot.supports.map(p=>({id:localId(p.id,'mate:'),lv:p.level})),ammo:snapshot.ammo?localId(snapshot.ammo,'roster-ammo:'):''};
-}

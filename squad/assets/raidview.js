@@ -8,11 +8,11 @@ import { townStageInfo } from './town.js';
 import { RAID_GATES, dashText, defenseBadge, raidGateTile, speakerLine } from './settlementart.js';
 import {
   RAID_AT, GUARD, CLASSES, CLASS, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
-  bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, raidReward, raidRecord, winRaid, loseRaid, syncRaid,
+  bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, raidReward,
 } from './guard.js';
 import {
   DEF, KITS, KIT, autoCalc, raidEdge, autoOpen, autoWhy, hireOpen, autoCost, hireCost, sideReward, consFix, consCost, raidOpts,
-  raidTwistInfo, hurtLess, raidBellReturned, facOn, FAC, getDefenseLayout, getFacilityResultStats, trainCost, trainedToday, kitCost, syncDefense,
+  raidTwistInfo, raidBellReturned, facOn, FAC, getDefenseLayout, getFacilityResultStats, trainCost, trainedToday, kitCost, syncDefense,
 } from './defense.js';
 
 const $ = (id) => document.getElementById(id);

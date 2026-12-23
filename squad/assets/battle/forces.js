@@ -19,7 +19,6 @@ import { bossExposed } from './boss-duel.js';
 const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity: 'none', attackSpeed: 1, moveSpeed: 0,
   killable: false, displaceable: false, guidance: 'none', reactions: [] };
 
-export const shotsOf = (weapon, n) => weapon.shotTable[shotTierOf(weapon, n)].shots;
 /** Installed body ability for (weapon, profile key, N). */
 export function bodyAbility(weapon, n, key = null) { return variantId(profileTemplate(weapon, key), weapon.shotTable[shotTierOf(weapon, n)].shots); }
 /** Troop reference of this stage: the launch count, or the segment's own reference once it is larger (endless). Fraction
@@ -210,7 +209,6 @@ export function sync(ctx) {
   kitsOf(f).forEach(([k], i) => write(ctx, k, d.kits[i]));
   if(rev!==undefined)syncedAssembly.set(ctx,{exposed,st,rev,n,peak,step,reference,bodyCards,heroCards,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
 }
-export const refreshPower = sync;
 
 // ---------- queues (R5) and allied activation (R6b) ----------
 function resolve(ctx, srcId) {

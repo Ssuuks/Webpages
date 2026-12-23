@@ -10,7 +10,7 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, bossStyle, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
 const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };

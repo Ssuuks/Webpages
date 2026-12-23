@@ -12,7 +12,6 @@ import { frameRaster } from './pix/raster.js';
 import { fitView, makeView } from './view.js';
 
 export const boardOpen = (d) => maxCycle(d) >= QUEST.cycle;
-export const BOARD_LOCK = '1장 엔딩 필요';
 const PAUSE = '밤 행렬을 막은 뒤 이용 가능';
 const LANDMARKS = ['cactus', 'pine', 'rubble', 'shroom', 'vent', 'booth'];
 const artCache = new Map();

@@ -8,7 +8,6 @@ const MID_BIOME={
   'mid-mycelium':'forest','mid-coal':'lava','mid-conductor':'park',
 };
 export const BIOMES=Object.freeze(['desert','snow','city','forest','lava','park']);
-export const BATTLE_ACTOR_SCALE=1;
 export const BOOT_ARMY=new Set(['infantry','machine-gunner','marksman','flame','medic','rocket','tank','tractor']);
 export const actorKey=({group,id})=>'bg3_px_'+group.replaceAll('-','_')+'_'+id.replaceAll('-','_');
 export function actorRegion({group,id}){

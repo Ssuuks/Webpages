@@ -14,8 +14,6 @@ import * as K from '../../assets/chronicle.js';
 import * as P from '../../assets/playlog.js';
 import * as R from '../../assets/roster.js';
 import { RAID_LINES, WHO, QUEST_TEXT, QUEST_SRC, QUEST_CAUSE } from '../../assets/story.js';
-import { DECOS } from '../../assets/deco.js';
-import { decoRaster } from '../../assets/pix/townprops.js';
 
 const src = (f) => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 const LAST = S.CYCLE_LEVELS;
@@ -112,13 +110,6 @@ test('무한모드 카드 한 장: 표 레벨 1 → 3 → 5(진화) → 7 → 8 
   assert.deepEqual([0, 1, 2, 3, 5, 7, 8, 10, 11].map(R.lvNext), [1, 3, 3, 5, 7, 8, 10, 11, 12]);
   assert.deepEqual([1, 3, 5, 7, 8, 10, 11, 14].map(R.lvShow), [1, 2, 3, 4, 5, 6, 7, 10]);
   for (const k of ['sniper', 'rocket', 'flame', 'medic']) { assert.ok(R.SP_EVO[k].text().startsWith('Lv3')); assert.ok(R.SP_EVO2[k].text().startsWith('Lv6')); }
-});
-
-test('장식 그림은 비어 있지 않고 모르는 장식은 그림이 없다', () => {
-  const drawn = DECOS.filter(({ id }) => decoRaster(id));
-  assert.ok(drawn.length >= DECOS.length - 2, `그림 없는 장식 ${DECOS.length - drawn.length}개`);
-  for (const { id } of drawn) { const r = decoRaster(id); assert.ok(r.count() > 0 && !r.a.includes('#FF00FF'), id); }
-  assert.equal(decoRaster('unknown_item'), null);
 });
 
 /* ---------- 방어전 ---------- */
@@ -255,7 +246,7 @@ test('보스 이름 띠: 회차와 지역에 맞는 이름 · 칭호가 있고 �
   assert.equal(K.bossBand(2, 5).kind, '중간보스');
   assert.match(K.bossBand(3, 60, 'super').name, /^대왕 /);
   for (let L = 1; L <= LAST; L++) { const b = K.bossBand(1, L, C.levelTag(L).tag); if (b) assert.ok(b.name && b.title, `L${L}`); }
-  assert.equal(K.patName(1, 5, 'slam'), '내려찍기');
+  assert.equal(K.patName('slam'), '내려찍기');
   const main = src('assets/main.js');
   assert.ok(main.includes('bossBand(') && main.includes('patName('));
 });

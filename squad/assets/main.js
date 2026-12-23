@@ -2,11 +2,11 @@ import {productImage} from './product-image-art.generated.js';
 import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP} from './join-art.js';
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
-  DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, levelTagInfo, starsFor, starGoals, parFor, coinsFor,
-  progress, radius, newEndless, endlessCoins, segInfo, upgCap, expectAt,
-  CARD, WEAPON, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
-  RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, fxCan, flameOn,
-  nMax, fmtN, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, LANES, SAW2, segMood, segBk, petsOf,
+  DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, levelTagInfo, starsFor, starGoals, parFor,
+  progress, radius, newEndless, segInfo, expectAt,
+  CARD, WEAPON, offerOf, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
+  relicsOf, mutLv, mutRaw, enhN, tierMax, spMax, spEscort, fxCan,
+  fmtN, bldSpeed, MILESTONE, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, comboParts, comboList, LANES, segMood, petsOf,
 } from './core.js';
 import { RELIC_COL, WTIER, troopBoost } from './render.js';
 import { troopPromotionTier } from './battle/growth.js';
@@ -14,8 +14,8 @@ import {createProductBattleRenderer} from './pix/bg3-source.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
-  defaults, UPGRADES, upgCost, totalStars,
-  prog, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoEventReady, ammoOpenOf, ammoChapter, chapterEnds,
+  UPGRADES, upgCost, totalStars,
+  prog, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, ammoEventReady, ammoOpenOf,
 } from './store.js';
 import { loadRaidOutbox, stageRaidOutbox as saveRaidOutbox, clearRaidOutbox } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE, FRESH_SAVE_SLOT, saveSlotStorage, createSaveSlotSelection } from './app/product.js';
@@ -82,8 +82,7 @@ const SKILL_FACE_CROP = Object.freeze({
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
 import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, HOME } from './townview.js';
-import { createDecoView } from './decoview.js';
-import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
+import { canSup, supLv, deckIds, resForRun, runSig, lapPick, sigLine, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView, joinCardQuote } from './matesview.js';
 import { createTrainingView } from './trainingview.js';
 import { fillBottomNav } from './bottomnav.js';
@@ -92,10 +91,10 @@ import { MATE_IDS as TRAIN_MATE_IDS } from './roster.js';
 import { canLead as mateCanLead, isAway as mateAway } from './mates.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
-import { firstSortie, recallDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
+import { firstSortie, recallDue, chiefSceneDue, bossBand, patName } from './chronicle.js';
 import { raidRecord, raidDue } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
-import { newsLeft, newsBand, labOpt, bonusCoins } from './village.js';
+import { newsBand, labOpt } from './village.js';
 import { newsFeed, newsSeenAt, renderNewsList } from './newsview.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
 import * as BR from './br.js';
@@ -108,10 +107,10 @@ import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
 import { keepTogether, effectLines, packLines, fillLines, summaryLines } from './text-lines.js';
-import { C1_LEVELS, levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
+import { C1_LEVELS, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
-import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, LEARN } from './roster.js';
+import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoText, AMMO_IDS2,
+  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, LEARN } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -544,26 +543,6 @@ function showStageStartNotice(text){
   notice.textContent=text;notice.hidden=false;
   stageStartNoticeT=setTimeout(clearStageStartNotice,1600);
 }
-let arenaSpeechT = 0;
-/* 보스 등장 띠(0.2초 뒤부터 1.4초)가 지나간 뒤에 띄운다 — 띠의 이름·칭호·대사를 덮지 않게(보스 체력 막대와 같은 1.6초) */
-function showArenaSpeech(line) {
-  const box = $('arenaSpeech');
-  const speaker = $('arenaSpeaker');
-  const owner = s;
-  clearTimeout(arenaSpeechT);
-  box.hidden = true;
-  const later = () => { arenaSpeechT = setTimeout(show, 1600); };
-  const show = () => {
-    if (s !== owner || mode !== 'play') return;
-    if (guideHold) { later(); return; }   // 안내가 판을 멈춘 동안은 띠도 멈춰 있다 — 닫히고 띠가 지나간 뒤에
-    speaker.textContent = line.name || '';
-    speaker.hidden = !line.name;
-    $('arenaWords').textContent = line.text;
-    box.hidden = false;
-    arenaSpeechT = setTimeout(() => { box.hidden = true; }, 3800);
-  };
-  later();
-}
 /* 46.3 특별 구간 끝 병력 증감 띠(가속 몰이·함정 길·미로·행운 길 끝, 보스 앞 '이번 구간 달리기') */
 let zoneT = 0;
 const ZONE_NAME = { rush: '가속 몰이', gaunt: '함정 길', maze: '칸막이 미로', luck: '행운 길', run: '이번 구간 달리기' };
@@ -614,9 +593,9 @@ function notice(title, text, buttons, { rows = [], dismiss = null } = {}) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
+const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
 // 시설과 하위 화면은 진입한 장소를 유지한다. 실제 출격/전투/정산은 마을 배경을 끊는다.
-const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
+const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
 const TOPBAR_SCREENS = new Set(['scrSocial', 'scrLevels', 'scrPast', 'scrLog', 'scrHero', 'scrUpg', 'scrLoad', 'scrSet', 'scrBackup', 'scrNotes', 'scrPet', 'scrRaid', 'scrGuard', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
 let townSceneVisible = false;
 let vnBattleReveal;
@@ -687,7 +666,6 @@ function show(id) {
   syncField();
   coverEntry(id);
   prepareStories(id);
-  if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   const groupName = renderVillageTabs(id, townSceneVisible);
   if (TOPBAR_SCREENS.has(id)) topbar.mount($(id), groupName); else topbar.leave();
@@ -963,10 +941,6 @@ const fieldView = createFieldView({
   open: (name, id) => { mode = name; show(id); armHistory(); },
   startQuest: (L, cycle) => tryStart(L, { cycle, back: 'quests' }),
   startExpedition: tryEndless,
-});
-const decoView = createDecoView({
-  data: () => data, village: (c) => ownerAct('M05', c), sfx, toast,
-  open: (name, id) => { mode = name; show(id); armHistory(); },
 });
 /* 광장 손님 말 걸기: N02가 확정. 거절 이유는 지금 광장 표에서 읽는다(N02 거절에는 글이 없다) */
 let plazaBusy = false;
@@ -2639,7 +2613,7 @@ function patIcons(box, list, b) {
     c.className = st;
     c.appendChild(iconEl(patIcon(p.k), 2));
     if (p.up) { const u = document.createElement('sup'); u.textContent = p.up === 3 ? '++' : '+'; c.appendChild(u); }
-    const nm = patName(cyc, L, p.k);
+    const nm = patName(p.k);
     c.title = nm;
     c.setAttribute('aria-label', `${nm}${p.up ? ' 강화' : ''}${st === 'past' ? ' (지나감)' : st === 'next' ? ' (아직)' : ''}`);
     box.appendChild(c);
@@ -3139,7 +3113,6 @@ function endlessUnlocksNow() {
     next: forced ? null : u.next,
   };
 }
-const endlessUnl = () => endlessUnlocksNow().unl;
 /* 단계 해금의 이름(결과 화면 '새로 열림')과 그 단계를 처음 여는 판의 한 줄 안내(출발 카드·바로 다시 하기 알림) */
 const STAGE_INFO = {
   1: { name: '보스 뒤 카드 3택 1', short: '보스 뒤 카드', guide: '보스를 잡으면 카드 하나를 골라요' },
@@ -4510,9 +4483,6 @@ const tipQueue = [];
 let tipUntil = 0;
 let tipKey = '';
 let tipFirst = false;   // 지금 떠 있는 안내가 first(다가오는 것) 안내인가
-/* first: 다가오는 것을 알리는 안내(처음 보는 장애물 — 45m 앞에서 와서, 밀린 안내 뒤에 서면 지나간 뒤에 뜬다). 줄에서 다른 first 안내 뒤·보통 안내 앞에 서고(같은 틱에 둘이 와도 온 차례대로),
-   떠 있는 안내가 TIP_CUT ms(그것도 first 안내면 TIP_CUT_FIRST ms — 한 줄을 읽을 만큼) 넘게 보였으면 그것을 일찍 내리고 뜬다(장애물 둘이 한꺼번에 와도 둘째가 닿기 전에) */
-const TIP_SHOW = 3200, TIP_CUT = 1200, TIP_CUT_FIRST = 2000;
 /* 72절: 2회차가 가르치는 것마다, 같은 것을 무한모드에서 따로 알리는 안내 키(그것을 이미 봤으면 'learn' 안내는 짧게 — 봤다면 다시 안 띄운다) */
 const LEARN_TIP = { drum: ['obs-drum'], door: ['obs-door'], shield: ['obs-shield'], fork: ['fork'], gaunt: ['gaunt'], pad: ['pad'], bomb: ['bomb'], maze: ['mazeLane2'], luck: ['luckLane2'], hide: ['forkHidden'], leap: ['leap'], thief: ['thief'] };
 function tip(key, text, first = false, head = '', icon = '') {
@@ -4807,7 +4777,6 @@ function handleEvents(ev) {
         bossQ = 4;
         { const band = bossBand(cyc, lv.L, s.battleTag??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
         setBossPats();
-        if (!s.endless) { const al = arenaLine(cyc, lv.L, tagOf(lv.L).tag); if (al) showArenaSpeech(al); }   // 9-U2: 2회차 경기장 — 작은 터줏대감 말풍선
         showBossBarLater();
         if (run) run.arenaN = s.squad.n;
         tip('boss', '빨간 구역을 피하면서 보스를 쏘세요!');
@@ -4832,7 +4801,7 @@ function handleEvents(ev) {
       case 'revive': if (e.id === 'supply') { sfx.heal(); vibe([40, 60, 40]); toast(`불굴 보급! ${fmtN(e.n)}명으로 되살아났어요`, 2200); } break;
       case 'stomp': sfx.stomp(); vibe(30); break;
       case 'field': sfx.power(1); vibe(25); toast('야전 병원 · 치료된 병사가 손실을 막았어요 (구간마다 한 번)', 1800); break;   // 24절 치료 + 의무병
-      case 'bossPhase': setBossPats(); toast(`대왕이 ${e.fresh.map((k) => patName(cyc, lv.L, k)).join(' · ')}을(를) 꺼내요`, 1400); break;   // 대왕 문턱(23.4): 새 패턴 아이콘이 밝아진다
+      case 'bossPhase': setBossPats(); toast(`대왕이 ${e.fresh.map((k) => patName(k)).join(' · ')}을(를) 꺼내요`, 1400); break;   // 대왕 문턱(23.4): 새 패턴 아이콘이 밝아진다
       case 'enrage': $('bossBar').classList.add('rage'); sfx.enrage(); vibe([30, 40, 30, 40, 60]); if (music) music.setMood(1, true); break;
       case 'bossDead':
         // 격파: 연쇄 폭발 → 큰 폭발 → 팡파르(sfx.bossDead, 3초 남짓). 보스 곡은 그동안 낮췄다가, 무한모드는 다음 구간 곡으로·캠페인은 결과 화면 곡으로 넘어간다

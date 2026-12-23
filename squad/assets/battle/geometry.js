@@ -35,14 +35,6 @@ export function moveTime(d) {
 }
 /* 지금 vx m/s로 움직이는 분대가 x를 d m(부호 있음) 옮기는 데 걸리는 초 — 반대로 가고 있으면 먼저 멈춘다(방향 전환 가속 ACCEL+60) */
 export const TURN = ACCEL + 60;
-export function moveTimeFrom(d, vx = 0) {
-  if (!vx || Math.sign(vx) === Math.sign(d) || d === 0) {
-    // 같은 쪽으로 이미 움직이는 중: 서 있을 때보다 빠르거나 같다(보수적으로 서 있을 때 값)
-    return moveTime(d);
-  }
-  const v = Math.abs(vx);
-  return v / TURN + moveTime(Math.abs(d) + (v * v) / (2 * TURN));
-}
 /* 공정한 예고 시간: 안전한 곳까지 d m를 움직여야 하고 칸 너비가 laneW m일 때 — 옆 칸이면 WARN_MIN, 한 칸 넘게면 moveTime(d) + REACT_FAR.
    turn = 반대쪽으로 움직이던 분대가 멈추고 돌아서는 데 더 드는 초(fairWarnFrom이 더한다) */
 export function fairWarn(d, laneW) {
@@ -52,33 +44,6 @@ export function fairWarn(d, laneW) {
 /* 내려찍기 구역이 맞히는 범위: 분대 중심이 [x0 − SLAM_EDGE·R, x1 + SLAM_EDGE·R] 안이면 맞는다. 화면도 이 범위를 빨갛게 그린다(길 밖은 자른다) */
 export function slamZone(slam, R) {
   return { x0: Math.max(-ROAD, slam.x0 - SLAM_EDGE * R), x1: Math.min(ROAD, slam.x1 + SLAM_EDGE * R) };
-}
-/* 예고 중인 내려찍기의 맞는 범위 밖에 있던 분대가 멈추는 자리(가장자리에서 이만큼 밖) */
-export const SLAM_STOP = 0.02;
-/* 내려찍기 구역 [x0, x1]을 피하려면 분대 중심이 움직여야 하는 거리(맞는 자리가 아니면 0). 길 끝을 넘는 쪽으로는 못 간다 */
-export function slamDodgeDist(x, R, x0, x1) {
-  const a = x0 - SLAM_EDGE * R;
-  const b = x1 + SLAM_EDGE * R;
-  if (x < a || x > b) return 0;
-  const left = a - 0.01 >= -EDGE ? x - (a - 0.01) : Infinity;
-  const right = b + 0.01 <= EDGE ? b + 0.01 - x : Infinity;
-  return Math.min(left, right);
-}
-/* 움직이는 분대의 공정한 내려찍기 예고(P14, 3단계): 양쪽 출구마다 '반대로 가던 속도를 멈추는 시간 + 그 사이 밀린 거리'를 더해 가장 짧은 쪽 */
-export function slamFairWarn(x, vx, R, x0, x1, laneW) {
-  const a = x0 - SLAM_EDGE * R;
-  const b = x1 + SLAM_EDGE * R;
-  if (x < a || x > b) return 0;
-  let best = Infinity;
-  for (const [ok, d] of [[a - 0.01 >= -EDGE, -(x - (a - 0.01))], [b + 0.01 <= EDGE, b + 0.01 - x]]) {
-    if (!ok) continue;
-    const away = vx && Math.sign(vx) !== Math.sign(d);
-    const v = Math.abs(vx);
-    const turn = away ? v / TURN : 0;
-    const extra = away ? (v * v) / (2 * TURN) : 0;
-    best = Math.min(best, fairWarn(Math.abs(d) + extra, laneW) + turn);
-  }
-  return best === Infinity ? WARN_MIN : best;
 }
 export const R_MAX = 2.4;
 export function radiusWithCap(n, cap) { return Math.min(cap, 0.35 + 0.18 * Math.sqrt(Math.max(1, n))); }

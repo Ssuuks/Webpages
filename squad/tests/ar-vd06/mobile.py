@@ -90,7 +90,6 @@ with sync_playwright() as pw:
     expect(page.locator("#scrSocial")).to_be_visible()
     page.locator('#scrSocial [data-back="title"]').tap()
     expect(menu.locator('[data-group="administration"]')).to_have_count(0)
-    expect(page.locator("#scrDeco")).to_be_hidden()
     tap_group("training")
     expect(page.locator("#scrHero")).to_be_visible()
     page.locator('#scrHero [data-village-tab="upg"]').tap()

@@ -4,7 +4,7 @@
    판 규칙(core.js)은 건드리지 않는다 — 여기서 core에서 가져오는 것은 레벨 태그와 상한 식을 읽기만 한다. */
 import { levelTag, upgCap } from './core.js';
 import { heroCapC, heroCost, finCost, LEAD_IDS, CALL, STAR_MAX, STAR_SIG, resCost } from './roster.js';
-import { capStage, endedCycles, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
+import { capStage, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
 import { isWorldEnd, worldOf } from './c1.js';
 
 /* 새벽 지도(STORY.md 8.2 — 7-E1): 원정 최고 기록에서 셈한다 — 저장하지 않는다. */
@@ -25,8 +25,6 @@ const starsIn = (n) => Math.max(0, Math.min(3, n | 0));
 export const rescueOf = (L, stars) => Math.round(rescueTarget(L) * RESCUE.star[starsIn(stars)]);
 /* 대왕(10의 배수)을 깨서 이주해 오는 사람 수 — 별과 상관없이 깨기만 하면 */
 export const migrantsOf = (L, stars) => (starsIn(stars) > 0 && L <= CYCLE_LEVELS && isWorldEnd(L) ? RESCUE.migrant * (worldOf(L) + 1) : 0);   // BT-C: 지역 끝 대왕
-/* 레벨 하나를 별 n개로 깼을 때 마을에 느는 사람(구조 + 이주민) */
-export const popOf = (L, stars) => rescueOf(L, stars) + migrantsOf(L, stars);
 
 /* 회차 c의 레벨별 별(그 회차의 진행으로 이미 깬 레벨은 적어도 별 1로 친다 — 별을 못 적던 옛 저장도 마을이 선다) */
 function starsOf(d, c, L) {
@@ -114,39 +112,6 @@ export function heroLimitOf(d) {
   let at = 0;
   if (cap < max) for (let k = m + 1; k <= CYCLE_LEVELS + 1; k++) if (heroCapC(1, k) > cap) { at = k - 1; break; }
   return { cap, max, at, stage };
-}
-
-/* ---------- 다음 단계까지 ---------- */
-/* 1회차 안: 상한(강화 단계 · 영웅 레벨)이 더 오르는 가장 가까운 레벨 — { kind: 'level', at(깨야 하는 레벨), left(남은 레벨 수), ending(그게 1회차 엔딩이면) }.
-   그 뒤: { kind: 'end2' } 2회차 엔딩 · { kind: 'stars', have, need } 한 회차 올 별3 · 최종이면 null */
-export function nextStage(d) {
-  const stage = townStage(d);
-  if (stage === 1) {
-    const m = d.maxL;
-    const max = upgMaxAt(1);
-    const u0 = Math.min(max, upgCap(m, 1));
-    const h0 = heroCapC(1, m);
-    for (let k = m + 1; k <= CYCLE_LEVELS + 1; k++) {
-      if (k === CYCLE_LEVELS + 1 || Math.min(max, upgCap(k, 1)) > u0 || heroCapC(1, k) > h0) return { kind: 'level', at: k - 1, left: k - m, ending: k === CYCLE_LEVELS + 1 };
-    }
-    return { kind: 'level', at: CYCLE_LEVELS, left: 1, ending: true };
-  }
-  if (stage >= 4) return null;
-  const out = [];
-  if (endedCycles(d) < 2) out.push({ kind: 'end2' });
-  if (!(allStarsHave(d) >= CYCLE_LEVELS * 3)) out.push({ kind: 'stars', have: allStarsHave(d), need: CYCLE_LEVELS * 3 });
-  return out[0] || null;
-}
-/* 어느 회차든 가장 많이 모은 회차의 별(올 별3 = L1~60 모두 ★3 = 180) */
-function allStarsHave(d) {
-  let best = 0;
-  for (let c = 1; c <= maxCycle(d); c++) {
-    const st = (c === 1 ? d.stars : d.cyc && d.cyc[c] ? d.cyc[c].stars : null) || {};
-    let n = 0;
-    for (let L = 1; L <= CYCLE_LEVELS; L++) n += st[L] | 0;
-    best = Math.max(best, n);
-  }
-  return best;
 }
 
 /* ---------- 건물(6.2) — 1단계는 지금 화면을 그대로 연다 ---------- */

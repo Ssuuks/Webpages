@@ -1,8 +1,6 @@
 // N02 owns scores, released stages, daily talks and camp cadence.
 import * as B from '../bond.js';
-import {bondEpisode,lifeSnapshot} from '../br.js';
 import {QUEST} from '../quest.js';
-import {MATE_IDS} from '../roster.js';
 import {count,reject} from './progress.js';
 import {accepted,frozen,legacyMate,narrativeProjection,own,stableMate,token,record} from './narrative-context.js';
 import { C1_LEVELS } from '../c1.js';
@@ -15,18 +13,6 @@ function snapshot(d){
 }
 function valid(state){return record(state)&&record(state.members)&&Number.isSafeInteger(state.campDay)&&state.campDay>=-1&&Object.entries(state.members).every(([id,b])=>
   legacyMate(id)&&record(b)&&count(b.p)&&count(b.s)&&b.s<=5&&Number.isSafeInteger(b.t)&&b.t>=-1&&count(b.q));}
-export function relationshipQuery(state,ctx){
-  const d=projection(state,ctx),camp=B.campInfo(d);
-  return frozen({bond:bondProjection(state),members:Object.fromEntries(MATE_IDS.filter(id=>own(d.mates,id)).map(id=>[stableMate(id),B.bondInfo(d,id)])),
-    plaza:B.plazaInfo(d),camp,campToken:camp.due?{day:d.town.day,id:stableMate(camp.id),index:B.peekBond(d,camp.id).q}:null,life:lifeSnapshot(d)});
-}
-export function relationshipLines(state,ctx,ids=[]){
-  const d=projection(state,ctx),keys=ids.map(legacyMate).filter(Boolean);
-  return frozen({pair:B.pairLine(d,keys),wins:Object.fromEntries(keys.map(id=>[stableMate(id),B.winLine(d,id)])),shouts:Object.fromEntries(keys.map(id=>[stableMate(id),B.shoutOf(d,id)]))});
-}
-export function relationshipEpisode(state,ctx,id,lv,episode=null){
-  return frozen(bondEpisode(projection(state,ctx),legacyMate(id),lv,episode));
-}
 /** Receipt is resolved by A01, not UI. Internal substeps have distinct admitted
  * identities (runId + type or top-level cmdId + index) and run once in order. */
 export function reduceRelationship(state,ctx,cmd){

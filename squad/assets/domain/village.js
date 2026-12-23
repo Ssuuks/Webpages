@@ -55,15 +55,6 @@ function snapshot(d){
   const town=clone(d.town);delete town.buy;
   return {town,send:d.send.map(x=>({...x,id:stable(x.id)})),quest:d.quest,lab:d.lab};
 }
-export function villageQuery(state,ctx,wallet,{cycle=1,level=1,dots={}}={}){
-  const d=projection(state,ctx,wallet);
-  return deepFreeze(clone({facts:villageFacts(state),
-    population:T.townPopInfo(d),stage:T.townStageInfo(d),nextStage:T.nextStage(d),
-    day:T.townDay(d),phase:T.dayPhase(d),buildings:T.BUILDINGS,dots:T.townDots(d,dots),
-    decor:D.decoInfo(d),decoDot:D.decoDot(d),joy:D.joyInfo(d),dawn:D.dawnMap(d),
-    dispatch:S.sendInfo(d),quest:Q.questInfo(d,cycle,level),notes:Q.notesInfo(d),
-    research:L.labInfo(d),labOpt:L.labOpt(d),joyPct:D.coinPct(d),scars:D.scarList(d)}));
-}
 
 /** Active quest predicates use only terminal metrics; absent facts are not zero. */
 function questState(q,f){
@@ -98,13 +89,6 @@ function questState(q,f){
     default:return null;
   }
   return st;
-}
-/** Adapter for a complete legacy/oracle end view. Requires actual metrics,
- * does not fabricate zeros. */
-export function questFactsFromLegacy(s){
-  return deepFreeze(clone({end:s?.squad?.n,peak:s?.squad?.peak,specials:s?.squad?.sp?.length,
-    flips:s?.stats?.flips,crates:s?.stats?.crates,treasure:s?.stats?.treasure,luck:s?.stats?.luck,
-    kills:s?.stats?.kills,...(s?.questFacts??{})}));
 }
 export function questDecision(state,ctx,cmd,wallet){
   const q=own(Q.QUESTS,cmd.L)?Q.QUESTS[cmd.L]:null;

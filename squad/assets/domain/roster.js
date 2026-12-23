@@ -49,7 +49,6 @@ const supportsOpen=f=>f.endedCycles>=1;
 const stage=f=>f.endedCycles<1?1:f.endedCycles>=2?4:f.perfectCycle?3:2;
 const heroCap=l=>Math.min(5,2+worldOf(l));   // BT-C: 지역마다 +1(roster.heroCap과 같다)
 const score=(r,l)=>r.upgCapByLevel[Math.min(r.upgCapByLevel.length,Math.max(1,l))-1];
-export const UPG_CYCLE_K=BASIC_UPGRADE_PRICE.bandGain;
 export const upgradePrice=(l,{base,grow,levelsPerBand,bandGain}=BASIC_UPGRADE_PRICE)=>
   Math.round(base*Math.pow(grow,l%levelsPerBand)*(1+bandGain*Math.floor(l/levelsPerBand)));
 export const leaderPrice=(c,l)=>{
@@ -81,10 +80,6 @@ export const pityLimit=(c,f)=>{
   return pity-(supportsOpen(f)&&f.radioDecor>=r.decorRequired?r.discount:0);
 };
 export const packLeft=(c,s,f)=>rulesOf(c).packLimit-(s.call.packDay===f.day?s.call.packCount:0);
-export function summonOdds(c,s) {
-  const defs=callMembers(c,s),total=defs.reduce((n,d)=>n+d.data.weight,0);
-  return freeze(Object.fromEntries(defs.map(d=>[d.id,d.data.weight/total])));
-}
 export function ammoUnlocked(c,id,f,endless=false) {
   const a=stable(id,'roster-ammo')?c.get('roster-ammo',id)?.data:null;
   if (!a) return false;
@@ -104,10 +99,6 @@ function factCheck(f) {
     f.away.some(x=>!stable(x,'mate'))) return false;
   if(!['maxLevel','cycle2MaxLevel','endedCycles','stars','day','radioDecor'].every(k=>isCount(f[k])))return false;
   return f.maxLevel>=1;
-}
-export function rosterFacts(c,s) {
-  return freeze(Object.fromEntries(ordered(c).map(({id})=>[id,s.members[id]
-    ?{owned:true,...s.members[id]}:{owned:false}])));
 }
 export function validateRoster(c,s) {
   try { return validRoster(c,s); }
@@ -141,7 +132,6 @@ function validRoster(c,s) {
   return true;
 }
 
-export const summonTarget=(c,v,s)=>draw(callMembers(c,s),v);
 function draw(defs, v) {
   const sum=defs.reduce((n,d)=>n+d.data.weight,0);
   if(!Number.isSafeInteger(sum)||sum<=0||typeof v!=='number'||v<0||v>=1||!Number.isFinite(v))

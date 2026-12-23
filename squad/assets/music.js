@@ -7,7 +7,7 @@
    · 지역마다 다른 달리기 곡·조·음색(play('run:지역번호')), 대왕 보스는 더 낮고 무겁게
    · 지역 편곡(ARR): 같은 가락이라도 지역마다 악기 · 타악 · 저음 · 박자 느낌이 다르다(보스곡에도 그 지역 악기가 얹힌다)
    · 서사곡(play('story:분위기')): day 일상 · tense 긴장 · sad 회상 · resolve 결의
-   곡 자료(SONGS)와 읽기(parseBar·chordOf)는 순수 자료·함수라 tests/sound.mjs가 검사한다. */
+   곡 자료(SONGS)와 읽기(parseBar·chordOf)는 순수 자료·함수라 tests/ar-product-rules/sound.mjs가 검사한다. */
 
 /* 가락 표기: 마디 = 16분음표 16칸, 칸은 띄어 쓴다. 'e5' 음 · '.' 쉼 · '-' 앞 음을 이어 끈다 */
 const NOTE = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };

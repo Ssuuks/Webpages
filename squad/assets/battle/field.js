@@ -23,7 +23,6 @@ export function padsAt(ctx) {
   const { x, z } = ctx.st.squad;
   return inRange(ctx.stage.pads, z).filter(p => p.x0 === undefined || (x >= p.x0 && x <= p.x1));
 }
-export function onPad(ctx) { return padsAt(ctx).length > 0; }
 /** Forward speed factor of the pads under the squad (multiply). */
 export function forwardMul(ctx) { return padsAt(ctx).reduce((m, p) => m * p.mul, 1); }
 /** Lateral wind speed at z (adds). BE reads it for foes; BF applies it to the squad. */
@@ -137,11 +136,6 @@ export function drainNear(ctx, x, z, reach, frac) {
   const [ri, ci] = best.split(':').map(Number);
   fd.drain[best] = (fd.drain[best] ?? 0) + frac * Math.abs(rows[ri].cells[ci].value) * DT;
   return true;
-}
-/** Live value of an add/mul cell as it would apply now (projection). */
-export function cellValue(ctx, ri, ci) {
-  const fd = ctx.st.field, c = ctx.stage.rows[ri].cells[ci], g = fd.gates.find(x => x.row === ri && x.cell === ci), dr = fd.drain[ri + ':' + ci];
-  return dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
 }
 
 // ---------------- props ----------------

@@ -1,7 +1,6 @@
 /* Static village illustration + unlocked functional menus. No map engine,
    object placement, camera, geometry or new progress state. */
-import { prog } from './store.js';
-import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, nextStage, townStageInfo, rescueOf, rescueTarget, dayPhase } from './town.js';
+import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, townStageInfo, dayPhase } from './town.js';
 import { campInfo } from './bond.js';
 import { sendDot } from './send.js';
 import { labOpen } from './lab.js';
@@ -9,24 +8,6 @@ import { boardOpen } from './fieldview.js';
 import { biomeOf, MATES } from './roster.js';
 import { P01_END } from './c1.js';
 import { fillBottomNav } from './bottomnav.js';
-
-/* '다음 단계' 한 줄 */
-export function nextText(d) {
-  const n = nextStage(d);
-  if (!n) return '마을이 가장 커졌어요';
-  if (n.kind === 'level') return n.ending ? `다음 단계: 레벨 ${n.at}(대왕)을 깨면 — 고갯마을` : `다음 단계: 레벨 ${n.at}에서 (${n.left}판 남음)`;
-  if (n.kind === 'end2') return '다음 단계: 2장을 끝내면';
-  return `다음 단계: 한 장을 모두 ★3으로 (★ ${n.have}/${n.need})`;
-}
-/* 레벨 카드의 '구조 n/m' 한 줄(회차의 레벨 L — 구조는 1 · 2회차 이야기의 몫) */
-export function rescueLine(d, cycle, L) {
-  if (cycle > 2) return '';
-  const st = (prog(d, cycle).stars[L] | 0);
-  const R = rescueTarget(L);
-  const got = rescueOf(L, st);
-  const more = st < 3 ? ` · ${st ? '★'.repeat(st + 1) : '이기면'} ${rescueOf(L, st + 1)}명` : '';
-  return `구조 ${got}/${R}${more}`;
-}
 
 
 // 제목이 원고 키인 장면에만 마을 기록용 이름을 붙인다.

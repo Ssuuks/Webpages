@@ -8,7 +8,7 @@ import { ValidationError } from '../kernel/contracts.js';
 import { productIdentity } from '../persistence/envelope.js';
 import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
-import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH, heroDepthOffset } from './geometry.js';
+import { ROAD, EDGE, fairWarn, hitHalf, heroDepthOffset } from './geometry.js';
 
 export const BATTLE_RULES_VERSION = 12;
 export const BATTLE_SCHEMA_VERSION = 7;
@@ -19,8 +19,6 @@ export const MAX_SHOTS = 12;
  *  It also satisfies the R <= ROAD/3 ceiling; bsquad has no cap field, so any other value is refused as an unknown key. */
 export const SQUAD_R_CAP = 1.4;
 if (!(SQUAD_R_CAP <= ROAD / 3)) throw new Error('SQUAD_R_CAP exceeds ROAD/3');
-/** Product admission shape caps (§6.12-11, provisional): squad 3, boss 4, obstacle 4, normal foe 1. */
-export const SHAPE_CAPS = Object.freeze({ squad: 3, boss: 4, prop: 4, foe: 1 });
 export const LOSS_UNITS = Object.freeze(['hit', 'activation', 'own', 'inherit']);
 export const THREATS = Object.freeze(['normal', 'heavy']);
 export const TARGET_POLICIES = Object.freeze(['nearest', 'frontmost', 'highestHp', 'densest', 'highestTier', 'valueTarget']);
@@ -89,14 +87,9 @@ const SOURCE_NAMESPACE = Object.freeze({ body: 'bweapon', special: 'bspecial', h
 export function attackSourceMatches(effect, kind, defId) {
   return effect.src.includes(kind) && (effect.targetIds === undefined || effect.targetIds.includes(defId));
 }
-/** Closed typed kit actions (CD-E03 §7.2). fieldAction is the BF contract (E05-B): BR delegates it to BF. */
-export const KIT_ACTIONS = Object.freeze(['l2Activate', 'timedModifier', 'grantTroops', 'recruitSpecial', 'fieldAction']);
 /** fieldAction kinds (BF): gatePull = the next gate row ahead has its shot-changed cells raised to their cap;
  *  pathGuard = untriggered hazards (trigger/contact props) within dist ahead are removed without effect. */
 export const FIELD_ACTIONS = Object.freeze(['gatePull', 'pathGuard']);
-/** Facility behaviour kinds (BD, E05-C). attack covers tower/mg_tower/mortar/lamp by data; barricade absorbs contact;
- *  supply re-applies a friendly status to the squad body; restore returns eligible losses (bell once / infirmary period). */
-export const FACILITY_KINDS = Object.freeze(['attack', 'barricade', 'supply', 'restore']);
 /** Boss pattern kinds (BE, E05-B): strike = telegraphed judgement; charge = strike then the boss moves to the line end;
  *  summon = telegraphed spawn of foes (event path). */
 export const PATTERN_KINDS = Object.freeze(['strike', 'charge', 'summon', 'pounce', 'combo']);

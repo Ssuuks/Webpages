@@ -71,7 +71,3 @@ export function project(v, x, y, z) {
   return true;
 }
 
-/* 화면 가로 이동(px) → 분대 깊이에서의 월드 거리 */
-export function pxToWorld(v, px) {
-  return (px * v.squadD) / v.F;
-}

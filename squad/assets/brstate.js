@@ -16,17 +16,6 @@ function originOf(source, origin) {
   }
   return x;
 }
-/* Loading/migrating ownership is not a new acquisition. Keep valid receipts only. */
-export function normalizeAcquisitions(raw, d) {
-  const out = [], ids = new Set(), tokens = new Set();
-  for (const x of Array.isArray(raw) ? raw : []) {
-    if (!x || !owns(d, x.id) || ids.has(x.id) || !validToken(x.token) || tokens.has(x.token) || !SOURCES.has(x.source)) continue;
-    ids.add(x.id); tokens.add(x.token);
-    const acknowledged = x.acknowledged === true;
-    out.push({ id: x.id, token: x.token, ...originOf(x.source, x), acknowledged, settled: acknowledged && x.settled === true });
-  }
-  return out;
-}
 /* Called only at a real new ownership mutation, in the same save transaction. */
 export function recordAcquisition(d, id, source, origin = {}) {
   if (!owns(d, id) || !SOURCES.has(source)) return null;
@@ -84,19 +73,11 @@ function install(t, state) {
   if (state.ids.length) t.newsIds = state.ids; else delete t.newsIds;
   if (state.seq) t.newsSerial = state.seq; else delete t.newsSerial;
 }
-export function normalizeNews(t) { install(t, normalizedNews(t)); return t; }
 export function appendNews(t, list) {
   const state = normalizedNews(t);
   for (const n of list) { state.news.push(n); state.ids.push(++state.seq); }
   state.news = state.news.slice(-NEWS_MAX); state.ids = state.ids.slice(-NEWS_MAX);
   install(t, state);
-}
-export function takeNews(t, max) {
-  const state = normalizedNews(t);
-  const out = state.news.slice(0, max);
-  state.news = state.news.slice(max); state.ids = state.ids.slice(max);
-  install(t, state);
-  return out;
 }
 /* Drop rows by position; the remaining rows keep their IDs and order. */
 export function dropNews(t, positions) {

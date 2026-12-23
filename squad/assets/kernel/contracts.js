@@ -28,15 +28,3 @@ export function stableId(namespace, key) {
   if (typeof key !== 'string' || !key.length) throw new ValidationError('key', 'nonempty opaque string required');
   return namespace + ':' + key;
 }
-/** ClockPort: () => number, milliseconds. Only applications/domain owners call this, not simulation. */
-export function readClockMs(clock) {
-  if (typeof clock !== 'function') throw new ValidationError('clock', 'clock function required');
-  return requireFinite(clock(), 'clockMs');
-}
-/** EntropyPort: () => number in [0,1). No default or hidden draw. */
-export function readEntropy(entropy) {
-  if (typeof entropy !== 'function') throw new ValidationError('entropy', 'entropy function required');
-  const value = requireFinite(entropy(), 'entropy');
-  if (value < 0 || value >= 1) throw new ValidationError('entropy', 'expected [0,1)');
-  return value;
-}

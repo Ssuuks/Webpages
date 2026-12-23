@@ -1,7 +1,7 @@
 /* 지역 보스 6 + 정예·대왕 왕관 — 그래픽 업그레이드 2. DOM 없음, art.js를 가져오지 않는다(가져오면 순환).
    형식은 art.js 그대로: SHEETS 항목 { pal, frames, lod, flash, alts, detail }, 프레임 = 문자 격자(줄마다 108글자, '.' 투명).
    그림은 아래 작은 붓(canvas)으로 도형(타원·다각형·굵은 선)을 겹쳐 그려 격자로 뽑는다(raster.js와 같은 픽셀 규칙).
-   약속(tests/bosses.mjs):
+   약속(tests/ar-product-rules/boss-art.mjs):
    - 모든 보스: 108×104 격자, 11자세(BOSS_POSE_NAMES 순서 = art.js BOSS_POSES), 발바닥 = 101줄(지금 보스와 같은 닻·그림자 자리),
      몸통(팔 빼고) 반폭 32~36px(y 45~75), 허리띠 줄(74~78)에서 ±26 이상, 60~74줄의 |x−54| ≤ 29는 꽉 차 있다(총알 받는 띠 ±29.25px).
      팔·무기는 거의 ±30 밖. windup = 치는 것(주먹·무기)이 y ≤ 20까지 올라간다(예고). slam = 치는 것이 y ≥ 85.
@@ -1044,7 +1044,6 @@ const POSES = [
   { name: 'stomp1', arms: 'slam', mouth: 'roar', bob: 2, f: 1 },
   { name: 'dead', arms: 'spread', mouth: 'open', eyes: 'dead', bob: 2, f: 0 },
 ];
-export const BOSS_POSE_NAMES = POSES.map((p) => p.name);
 
 /* 시트: 프레임은 한 장씩 처음 읽을 때 만든다(시작이 느려지지 않게 — 그 지역에 갈 때 아틀라스가 굽는다).
    한 번에 11장을 다 그리지 않는다: 아틀라스는 쉬는 틈에 한 장씩 굽으므로, 판 중에 다음 지역을 구워도 긴 멈춤이 없다 */
@@ -1324,23 +1323,10 @@ export function paradeFrame(pose, hpRatio = 1, fallTime = 0) {
   return stage * PARADE_POSES.length + PARADE_FRAME[pose];
 }
 
-/* 이름·칭호·등장 대사(roster.js BIOMES[].boss) */
-export const BOSS_TEXT = {
-  desert: { name: '우락이', kind: '모래 도깨비', title: '모래 고개의 골목대장', line: '내 방망이 맛 좀 볼래?' },
-  snow: { name: '빙수', kind: '설인', title: '교대를 기다리는 수문장', line: '으슬으슬~ 꽁꽁 얼려 주마!' },
-  city: { name: '와장창', kind: '철거반장', title: '무너진 도시의 공사왕', line: '공사 중! 싹 다 밀어 버린다!' },
-  forest: { name: '뽀글이', kind: '왕버섯', title: '버섯 숲의 포자 군주', line: '포자 한 아름 받아라~!' },
-  lava: { name: '화르륵', kind: '용암 거인', title: '용암 협곡의 심장', line: '뜨거운 맛 좀 봐라!' },
-  park: { name: '곰곰이', kind: '인형탈', title: '한밤 놀이공원의 인기 스타', line: '같이 놀자~ 안 놔줄 거야!' },
-};
 /* 등급(core.js levelTag: hard = 5의 배수, super = 10의 배수) */
 export const BOSS_TIER = {
   hard: { prefix: '정예', crown: 'crown_elite', sparks: 4, sparkCol: null, band: null },
   super: { prefix: '대왕', crown: 'crown_king', sparks: 8, sparkCol: ['#FFF09A', '#FFD84A', '#FFFFFF'], band: '#FFD84A', line: '이 지역의 왕은 나다!' },
-};
-export const bossName = (bid, tag) => {
-  const t = BOSS_TEXT[bid] || BOSS_TEXT.desert, tier = BOSS_TIER[tag];
-  return tier ? `${tier.prefix} ${t.name}` : t.name;
 };
 
 /* 효과 색(render.js): dust = 내려찍기·짓밟기·등장 먼지, ring = 내려찍기 고리, roar = 부르기 고리, enrage = 분노 터짐,

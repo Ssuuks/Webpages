@@ -1,6 +1,5 @@
 // P02: non-authoritative, post-commit diagnostic projection. No combat or wallet writes.
 import {entryOf,loadLog,loadPartsLog,summarize,summarizeParts,LOG_MAX,LOG_DETAIL_KEEP,PARTS_LOG_MAX,LOG_KEY,PARTS_LOG_KEY} from '../playlog.js';
-import * as I from '../insight.js';
 export const TELEMETRY_KEY='squad-telemetry.v1';
 const validId=x=>typeof x==='string'&&x.length>0;
 const count=x=>Number.isSafeInteger(x)&&x>=0;
@@ -250,34 +249,3 @@ export function summarizeTelemetry(runs,parts=[],ver=''){
     parts:summarizeParts(parts)};
 }
 
-// Existing advice policies are reused, but distinguish rule lookup, observed
-// facts and counterfactual estimates. Never call RNG, step or command.
-export function sortieAdvice({level,data,upgrades=[],screen,row,gate,arenaN,own,core,store,allowLegacyEstimate=false}={}){
-  const out={};
-  if(data&&Array.isArray(upgrades)){
-    out.upgrades=upgrades.map(u=>({id:u.id,...I.upgState(data,u,core,store)}));
-    if(level?.L!==undefined)out.gearGap=I.gearGap(data,level.L,upgrades,core);
-  }
-  if(level){
-    out.tag=I.tagOf(level.L,core);
-    // Reuse the support policy; if the explicit port cannot establish a rule,
-    // the legacy fallback is only advisory. Never label it an awarded benefit.
-    out.support={kind:'estimate',n:I.supportSize(level,own,core)};
-  }
-  if(screen){
-    try{const eta=I.bossEtaOf(screen,core);if(num(eta))out.bossEta={kind:'estimate',seconds:eta};}catch{/* insufficient screen facts */}
-    const b=screen.boss;
-    if(num(b?.hp)&&num(b?.max)&&b.max>0){
-      const nm=I.nearMiss(screen,allowLegacyEstimate?arenaN:undefined,core);
-      if(nm)out.nearMiss={kind:'observed',left:nm.left,pct:nm.pct,
-        ...(allowLegacyEstimate&&num(nm.more)?{extraTroops:{kind:'legacy-estimate',n:nm.more}}:{})};
-    }
-    if(count(screen.stats?.gates))out.restartCounts=I.restartCounts(screen);
-  }
-  if(row&&gate&&num(gate.before)&&num(gate.after)&&Array.isArray(row.cells)&&
-    (Array.isArray(gate.alt)&&row.cells.every((_,i)=>num(gate.alt[i]))||allowLegacyEstimate)){
-    const alts=I.gateAlts(row,gate,core);
-    if(alts)out.gate={kind:Array.isArray(gate.alt)&&row.cells.every((_,i)=>num(gate.alt[i]))?'observed-alternatives':'legacy-estimate',...alts};
-  }
-  return out;
-}

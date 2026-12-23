@@ -4,7 +4,6 @@ export const KILLS_PER_STEP = 100;
 export const DISTANCE_MM_PER_STEP = 10000;
 export const GROWTH_STEP_PCT = 5;
 export const MAX_GROWTH_BONUS_PCT = 100;
-export const MAX_GROWTH_STEP = MAX_GROWTH_BONUS_PCT / GROWTH_STEP_PCT; // 20 at the CG-01 step
 // CD-BAL 6: growth pace per mode kind (config.mode.kind): kills or mm per step and the bonus per step (pct), same
 // +100% ceiling. Endless keeps the CG-01 pace (its hero presets are balanced on it). A V3 campaign stage holds 10–57
 // growth-eligible kills (set by its foe count) and 336–616 m to the boss, so the CG-01 pace left attack captains at +0%

@@ -153,12 +153,6 @@ export function silhouette(R, color = '#FFFFFF') {
   return out;
 }
 
-/* 색 바꾸기(팔레트 교체 대신 완성된 래스터에) */
-export function recolor(R, map) {
-  const out = R.clone();
-  for (let i = 0; i < out.a.length; i++) { const c = out.a[i]; if (c && map[c]) out.a[i] = map[c]; }
-  return out;
-}
 
 /* RGBA 바이트로 */
 const hexCache = new Map();
@@ -178,18 +172,3 @@ export function toRGBA(R) {
   return d;
 }
 
-/* CIE76 색차(팔레트 의미 규칙 테스트용) */
-export function lab(h) {
-  const [r8, g8, b8] = rgb(h);
-  const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
-  const r = lin(r8), g = lin(g8), b = lin(b8);
-  const X = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
-  const Y = r * 0.2126 + g * 0.7152 + b * 0.0722;
-  const Z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
-  const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
-  return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))];
-}
-export function deltaE(a, b) {
-  const A = lab(a), B = lab(b);
-  return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]);
-}

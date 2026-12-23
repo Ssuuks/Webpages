@@ -23,13 +23,13 @@ import { hash } from './kernel/hash.js';
 import { rand, randomBetween as U, chance } from './kernel/rng.js';
 
 import { clamp, nice } from "./kernel/math.js";
-import { localOf, isWorldEnd, isC1NamedEncounter, worldOf, worldStart, C1_LEVELS, RAID_AT } from "./c1.js";
+import { isWorldEnd, isC1NamedEncounter, worldOf, worldStart, C1_LEVELS, RAID_AT } from "./c1.js";
 
 import { DT } from './kernel/contracts.js';
 
 export { hash, DT };
 
-import { HEROES, unitVal, SP_LV_MAX, heroCapC, HERO_LV_HARD, CAPS, finFireLv, PETS, PET_MAX_LV, AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, ENH, COMBO_IDS2, GUNS, gunVal, lvNext, RELIC_CUT, RELIC_REGION, LAB, LAB_RUN, LEARN, LEARN_IDS, MUT_NEED, learnAtLevel, STAR_TRAIT } from "./roster.js";
+import { HEROES, unitVal, SP_LV_MAX, heroCapC, HERO_LV_HARD, CAPS, finFireLv, PETS, PET_MAX_LV, AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, ENH, COMBO_IDS2, GUNS, gunVal, lvNext, RELIC_CUT, RELIC_REGION, LAB, LAB_RUN, LEARN, LEARN_IDS, MUT_NEED, STAR_TRAIT } from "./roster.js";
 
 import { CAL } from './caltable.js';
 
@@ -302,7 +302,7 @@ const FOE_CAP = 34;
 
 const FOE_WIN = 40;
 
-/* 보스 정하는 법(레벨 태그·구간별). 상수는 tools/bench.mjs로 difficulty_targets 구간에 맞췄다.
+/* 보스 정하는 법(레벨 태그·구간별). 상수는 봇 측정으로 난이도 목표에 맞췄다.
    mode 'ref': 체력 = dps(m × 기준 병력, 기대 화력) × bossKill — 상자·특수병 없이 기준 병력으로 깰 수 있는지 보정에서 확인한다.
    mode 'pop'(어려움·매우 어려움): 사람 흉내 봇 무리(POP)를 경기장까지 돌려 각자 이길 수 있는 가장 큰 체력을 잰 뒤, 무리의 승률이
    band에 가장 가깝게 되는 체력. 단 H*(기준 봇이 기대 강화·영웅, 스킬 자동, 상자·특수병을 다 써서 도착 병력의 10%를 남기고 이기는
@@ -376,12 +376,12 @@ function levelParams(L, cycle = 1) {
 
 /* ---------- 기대 강화(EXPECT) ----------
    EXPECT(L) = sloppy0.1 봇이 L1부터 코인으로 가장 싼 강화·영웅 레벨을 사며(재도전·지원 포함) 돈 캠페인에서, L 첫 시도 때 강화의
-   중앙값(tools/caltable.mjs가 두 번 되풀이해 굳힌 뒤 caltable.js에 적는다). 표 밖 레벨은 마지막 값에서 늘려 잡는다.
+   중앙값(caltable.js에 굳혀 둔 값). 표 밖 레벨은 마지막 값에서 늘려 잡는다.
    start·fire·coin은 강화 단계(시작 병력 = 12 + 2·start, 화력 +5%·fire). hero는 그때 가장 많이 데려가는 영웅과 레벨. */
-let CALT = CAL;
+const CALT = CAL;
 
-/* 회차 표(cyctable.js — 2회차부터의 L1~60 보정 결과). 도구용: 통째로 바꾼다({ sim, cycles: { 2: { levels } } }) */
-let CYCT = CYC;
+/* 회차 표(cyctable.js — 2회차부터의 L1~60 보정 결과) */
+const CYCT = CYC;
 
 const heroCapAt = (L, c = 1) => (c > 1 ? heroCapC(c, L) : Math.min(5, 2 + worldOf(L)));
 
@@ -554,7 +554,7 @@ function lanes(count) {
 /* 덧셈 칸: 쏘면 오른다. rise = 기대 화력으로 PUMP_T초 쏘면 오르는 몫(그 줄 병력 ng의 비율), cap = 오를 수 있는 끝.
    파랑(+) 칸은 v + 0.35·ng까지(P07: 덧셈이 차이를 메우지 않게), 빨강(−) 칸은 v + 0.6·ng까지.
    SIM 9(파고들기): 같은 줄에 파랑 덧셈 칸이 있으면 빨강 칸의 끝은 그 줄 파랑 칸 끝의 최댓값 + RED_OVER·ng(최소 RED_OVER_MIN) 이상 —
-   오르는 빠르기(step)는 그대로라 끝까지 가려면 오래 쏴야 한다(기대 강화로 다가오는 동안에는 못 닿는다 — tests/run.mjs).
+   오르는 빠르기(step)는 그대로라 끝까지 가려면 오래 쏴야 한다(기대 강화로 다가오는 동안에는 못 닿는다).
    끝을 직접 정한 칸(o.cap: 잭팟·생각·위기·보스 직전·지킨 줄의 쏴서 키우는 +)과 파랑 덧셈 칸이 없는 줄(× 대 −a 판돈 줄, 통짜 마이너스)은 그대로.
    골든 패스·고정 위치 할당량은 다가오는 동안 오르는 만큼만 보고(goldenValue·holdVal — 새 끝에 닿지 않는다) 레벨 배치는 SIM 8과 같다.
    o = { rise, cap, jack } — jack: 빨강 잭팟(몰아 쏘면 빨리 올라 그 줄의 최선이 된다) */
@@ -1719,7 +1719,7 @@ function buildLevel0(L, attempt, bare, cycle, C) {
       else lv.marks.push({ t: 'learn', id: C.teach, z: tz });
     }
   }
-  // 높인 끝은 레벨 생성(골든 패스·고정 위치 할당량)에 쓰이지 않으므로(tests/run.mjs) 되돌리면 SIM 8의 칸과 같다
+  // 높인 끝은 레벨 생성(골든 패스·고정 위치 할당량)에 쓰이지 않으므로 되돌리면 SIM 8의 칸과 같다
   if (bare) for (const r of lv.rows) for (const c of r.cells) if (c.cap0 != null) { c.cap = c.cap0; delete c.cap0; }
   lv.foes.sort((a, b) => a.z - b.z || a.id - b.id);
   lv.missing = [...force];   // 끝까지 못 넣은 소개 항목(테스트에서 비어 있어야 함)
@@ -2951,8 +2951,8 @@ export const raidL = (k) => 5 * raidK(k);
 /* 우두머리 그림의 레벨: 경보 레벨이 속한 지역의 정예(L10i+5), 마지막 행렬은 L60 대왕 */
 export const raidLook = (k) => (raidK(k) >= RAID.n ? C1_LEVELS : worldStart(worldOf(RAID_AT[raidK(k) - 1])) + 4);   // BT-C: 행렬이 오는 지역의 정예(L5) · 마지막은 1회차 끝 대왕
 
-/* 방어전 표(raidtable.js — tools/raidtable.mjs가 만든다). 도구용: 통째로 바꾼다({ sim, rows: { 회차: { 행렬: { n, gun, armor, units, mul } } } }) */
-let RAIDT = RAID_TABLE;
+/* 방어전 표(raidtable.js) */
+const RAIDT = RAID_TABLE;
 
 /* 행렬 (c, k)의 기본 수비대와 보정 배수. 표에 없는 회차는 표의 마지막 회차 줄 × cycStep^넘친 수, 표가 비면 초안 식 */
 export function raidRow(c0,k0){return selectRaidRow(c0,k0,{table:RAIDT,sim:SIM,raid:RAID,raidK});}
@@ -3157,7 +3157,7 @@ function buildRaid0(k0, c0, opt) {
   delete lv.gh;
   const Gn = lv.golden[lv.golden.length - 1] || n0;
   lv.arrive = Gn;
-  lv.bossHp = Math.max(30, Math.round(dps(Gn * RAID.bossM, 0, FE) * p.bossKill * bossHitFrac(Gn) * Math.pow(mul, RAID.bossPow) * (fix ? 1 : row.boss || 1)));   // row.boss: 45초를 넘던 칸만(raidtable.mjs)
+  lv.bossHp = Math.max(30, Math.round(dps(Gn * RAID.bossM, 0, FE) * p.bossKill * bossHitFrac(Gn) * Math.pow(mul, RAID.bossPow) * (fix ? 1 : row.boss || 1)));   // row.boss: 45초를 넘던 칸만
   lv.missing = [];
   return lv;
 }
@@ -3308,7 +3308,7 @@ function foeLeftover(foes, x, R, span, D, vz, qz, sk = 1) {
    L1~120은 미리 계산한 표(caltable.js)를 쓰고, 그 뒤는 처음 열 때 계산한다. */
 // G01 owns calibrated selection/cache; the public facade preserves shared callers.
 const prepareCalibrated=createCampaignGenerator({buildLevel,getCal:()=>CALT,getCycles:()=>CYCT,sim:SIM});
-/* BT-C(2026-12-14): 보정 도구(tools/caltable.mjs)는 보관된 옛 엔진을 써서 다시 돌릴 수 없다. 보정 행(배치 · 대왕 체력)은 그대로 쓰고,
+/* BT-C(2026-12-14): 표(caltable.js)는 옛 엔진으로 잰 값이라 다시 만들 수 없다. 보정 행(배치 · 대왕 체력)은 그대로 쓰고,
    제품 엔진 봇(기대 강화)으로 졌던 판만 대왕 체력을 줄인다 — L17: ÷ 첫 판이 L8에서 옮겨 와 적게 모인 채 닿는다.
    L35 · L75: 지역 끝이 대왕 등급이 되며(levelTag) 보정 때(정예)보다 대왕전이 길어졌다 */
 const BT_BOSS_HP = { 17: 0.46, 35: 0.75, 75: 0.6 };

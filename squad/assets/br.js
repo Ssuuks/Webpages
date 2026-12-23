@@ -9,14 +9,12 @@ import { scarred } from './defense.js';
 import { QUEST, questInfo } from './quest.js';
 import { labOpen } from './lab.js';
 import { c02RewardLevel, c02AmmoEvent } from './c02.js';
-import { decoOwned } from './deco.js';
 import { peekBond, lineOpen, plazaInfo } from './bond.js';
 import { BOND_LINES } from './story.js';
 import { isSeen } from './chronicle.js';
 import { sendOpen } from './send.js';
 import { acquisitions, pendingAcquisitions, pendingSettlements, acknowledgeAcquisition, acknowledgeSettlement, newsHead, newsRows, dropNews } from './brstate.js';
 export { acquisitions, pendingAcquisitions, acknowledgeAcquisition, newsHead, newsRows };
-export const DESTINATIONS = Object.freeze(['mate','radio','quests','lab','town','guard']);
 const knownMate = id => MATE_IDS.includes(id);
 export function mateDetail(d, id) {
   if (!knownMate(id) || !joined(d,id)) return null;

@@ -10,7 +10,7 @@ import { worldStart, worldEnd, settledBy } from './c1.js';
 import { townStage, townDay, BUILDINGS, dawnLoops, dawnPop, DAWN } from './town.js';
 import { guardOn, raidDue } from './guard.js';
 import { pityOf } from './mates.js';
-import { DEF, FAC, scarred } from './defense.js';
+import { DEF, scarred } from './defense.js';
 import { bondLv } from './bond.js';
 import { JOY_LINES } from './story.js';
 
@@ -182,7 +182,6 @@ export function joyStage(d, owned = decoOwned(d)) {
 export function coinPct(d, owned = decoOwned(d)) {
   return DECO.joyCoin[joyStage(d, owned) - 1] + DECO.depot * placedN(d, 'depot');
 }
-export const decoCoins = (d, base) => Math.max(0, Math.round(base * coinPct(d) / 100));
 export function joyInfo(d) {
   const owned = decoOwned(d), score = joyScore(d, owned), stage = joyStage(d, owned);
   return { score, stage, name: JOY_NAMES[stage], next: stage >= 3 ? null : DECO.joy[stage], shops: lifeInfo(d, owned), coin: coinPct(d, owned), mig: DECO.joyMig[stage - 1], fest: stage === 3 && endedCycles(d) >= 1 };
@@ -202,19 +201,6 @@ export function decoInfo(d) {
     shop: { open: shopOpen(d), why: shopWhy, items: DECOS.filter((x) => x.kind === 'shop').map((x) => ({ id: x.id, name: x.name, price: x.price, n: (t.buy && t.buy[x.id]) | 0, max: DECO.shopMax })) },
     fx: { coin: coinPct(d, owned), pity: pityOf(d), train: DEF.trainDeco.cut * Math.min(DEF.trainDeco.max, placedN(d, 'guard')) * 100, lodge: placedN(d, 'lodge') },
   };
-}
-export const SCAR_NAMES = { shop: '꾸미기 상점', quests: '의뢰 게시판' };
-/* 지금 난 침식 흔적 전부(방어 시설 먼저) — 화면이 이름만 그린다 */
-export function scarList(d) {
-  const f = d.fort || {};
-  const name = (id) => (FAC[id] ? FAC[id].name : SCAR_NAMES[id] || (LIFE.find((x) => x.id === id) || {}).name || id);
-  return (Array.isArray(f.scar) ? f.scar : []).map((id) => ({ id, name: name(id), fac: !!FAC[id] }));
-}
-/* 놓지 않은 꾸미기가 있고 놓을 칸이 남았다 */
-export function decoDot(d) {
-  const owned = decoOwned(d);
-  const free = DECOS.some((x) => freeOf(d, x.id, owned) > 0);
-  return free && PLACES.some((bid) => slotsOf(d, bid) > placedOf(d, bid).length);
 }
 const townOf = (d) => {
   if (!d.town || typeof d.town !== 'object' || Array.isArray(d.town)) d.town = { day: 0 };

@@ -1,7 +1,6 @@
 /* 현장 의뢰 · 현장 노트(STORY.md 10.1 — 8-E1) — DOM 없는 셈.
    2장 L1~60마다 의뢰 하나(QUESTS). 조건은 실제 C02 배치(mode/c02-campaign.js)에서 이룰 수 있는 것만 — tools/c02-quest-check.mjs로 확인. 이긴 판의 끝 상태로 판정하고(questDone — 판 규칙은 읽기만), 이루면 quest[L] = 1 · 현장 노트 = 이룬 수.
    보상: 현장 노트 1 · 구조 +RESCUE.quest명(town.js가 셈) · 그 판 대장의 인연 +QUEST.bond. 비상 동안에는 게시판이 멈춘다(판정하지 않는다). */
-import { addBond } from './bond.js';
 import { raidDue } from './guard.js';
 import { MATES, BIOMES } from './roster.js';
 import { QUEST_WHO, QUEST_TEXT, QUEST_DONE_TEXT } from './story.js';
@@ -114,15 +113,6 @@ export function questInfo(d, c, L) {
 }
 export function notesInfo(d) {
   return { n: notes(d), of: 60, list: Array.from({ length: 60 }, (_, i) => ({ L: i + 1, done: !!(d.quest || {})[i + 1] })) };
-}
-export function judgeQuest(d, res, news = []) {
-  const q = res && QUESTS[res.L];
-  if (!res || res.mode !== 'campaign' || !res.paid || !res.won || res.cycle !== QUEST.cycle || !q || (d.quest || {})[res.L] || boardShut(d, res) || !questDone(q, res.s)) return false;
-  if (!d.quest || typeof d.quest !== 'object' || Array.isArray(d.quest)) d.quest = {};
-  d.quest[res.L] = 1;
-  if (res.lead && MATES[res.lead]) addBond(d, res.lead, QUEST.bond);
-  news.push({ k: 'quest', L: res.L });
-  return true;
 }
 export function newsText(n) {
   const q = n && QUESTS[n.L];

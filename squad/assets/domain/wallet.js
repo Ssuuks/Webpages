@@ -62,10 +62,6 @@ export function walletBalance(catalog,state,id) {
   const defs=definitions(catalog); definition(defs,id);
   return checkedBalances(defs,state)[id];
 }
-export function blueprintCount(catalog,state) {
-  const defs=definitions(catalog), b=checkedBalances(defs,state);
-  return [...defs].filter(([id,d])=>d.walletKind==='knowledge'&&b[id]===1).length;
-}
 function failure(e) {
   if (!(e instanceof WalletError)) throw e;
   return Object.freeze({ok:false,error:Object.freeze({code:e.code,id:e.id,message:e.message})});
@@ -104,28 +100,4 @@ export function planWalletChange(catalog,state,changes) {
     return Object.freeze({ok:true,state:freezeState(next),changes:entries,
       events:Object.freeze(entries.map(x=>Object.freeze({type:'CurrencyChanged',...x})))});
   } catch(e) { return failure(e); }
-}
-/** Costs are positive magnitudes, not signed deltas; no implicit conversion or reward netting. */
-export function canPay(catalog,state,costs) {
-  try {
-    if (!Array.isArray(costs)) fail('INVALID_DELTA',null,'costs array required');
-    const changes=[];
-    for (let i=0;i<costs.length;i++) {
-      const x=arrayEntry(costs,i);
-      if (!record(x) || Reflect.ownKeys(x).length!==2 || !own(x,'id') || !own(x,'amount') ||
-          !own(Object.getOwnPropertyDescriptor(x,'id'),'value') || !own(Object.getOwnPropertyDescriptor(x,'amount'),'value'))
-        fail('INVALID_DELTA',null,'expected {id,amount}');
-      const amount=count(x.amount,x.id);
-      changes.push({id:x.id,delta:-amount});
-    }
-    const result=planWalletChange(catalog,state,changes);
-    return result.ok?Object.freeze({ok:true}):result;
-  } catch(e) { return failure(e); }
-}
-/** Reducer result is provisional until A01/P01 commit. Never persist or track receipts here. */
-export function reduceWallet(catalog,state,command) {
-  if (!record(command) || Reflect.ownKeys(command).length!==2 || !own(command,'type') || !own(command,'changes') ||
-      !own(Object.getOwnPropertyDescriptor(command,'type'),'value') || !own(Object.getOwnPropertyDescriptor(command,'changes'),'value') || command.type!=='wallet.change')
-    return failure(new WalletError('INVALID_COMMAND',null,'wallet.change required'));
-  return planWalletChange(catalog,state,command.changes);
 }

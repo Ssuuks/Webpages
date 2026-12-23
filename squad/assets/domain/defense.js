@@ -1,11 +1,11 @@
 // AR-I-M03: permanent defense owner. Legacy policy queries are reused over a
 // detached read projection; Wallet owns ALL balances, knowledge and kit stock.
 // No writer, no receipt journal, no battle simulation, no implicit RNG.
-import {GUARD,CLASS,CLASSES,BLUEPRINTS,raidDue,raidNext,guardOn,guardReady,guardCap,unitSlots,unitLv,unitMax,
-  classOpen,raidInfo,raidScout,RAID_CHUNK_NAME,baseB,recruitCost,gearCost,unitCost,promoteCost,raidReward,loseRaid,healSortie,syncRaid,recordSettle} from '../guard.js';
-import {FAC,FACS,KIT,KITS,DEF,facLv,facOn,facCount,facSlots,facCost,facUnlocked,scarred,autoOpen,hireOpen,autoCalc,autoCost,
+import {GUARD,CLASS,CLASSES,BLUEPRINTS,raidDue,guardOn,unitSlots,unitLv,unitMax,
+  classOpen,baseB,recruitCost,gearCost,unitCost,promoteCost,raidReward,loseRaid,healSortie,syncRaid,recordSettle} from '../guard.js';
+import {FAC,KIT,KITS,facLv,facCount,facSlots,facCost,facUnlocked,scarred,autoOpen,hireOpen,autoCalc,autoCost,
   hireCost,consFix,consCost,sideReward,applyLoss,hurtLess,syncDefense,needRepair,repairCost,repair,trainCost,trainedToday,
-  kitCost,raidOpts,raidTwistInfo,repairRun,getDefenseLayout} from '../defense.js';
+  kitCost} from '../defense.js';
 import {raidL} from '../core.js';
 import {WALLET_IDS as W,blueprintId,kitId} from '../catalog/wallet-data.js';
 import {deepFreeze} from './roster.js';
@@ -57,41 +57,6 @@ function opens(d,k){
 const validAlert=(d,cmd)=>{const a=raidDue(d);return a&&a.c===cmd.c&&a.k===cmd.k;};
 const blocked=()=>reject('BLOCKED');
 function payPlan(wallet,changes){return wallet.plan(changes.map(({id,delta})=>({id,delta})));}
-// Current UI selection is transient: use the same consFix/autoCalc path as
-// auto execution and direct admission. Clone legacy table/cache data before freezing.
-export function defenseFacts(state,ctx,wallet,pick={}){
-  const d=projection(state,ctx,wallet),due=raidDue(d),B=baseB(d);
-  const odds=due?autoCalc(d,due.c,due.k,pick):null;
-  let briefing=null;
-  if(due){
-    const {c,k}=due,info=raidInfo(c,k),scout=raidScout(d,c,k);
-    const showPlan=scout.on||facOn(d,'tower')>0;
-    const cc=consCost(d,odds.cons,B);
-    briefing={info,twist:raidTwistInfo(c,k),scout,showPlan,
-      plan:showPlan?info.plan.map(id=>({id,name:RAID_CHUNK_NAME[id]||id})):null,
-      cons:odds.cons,consCost:cc,
-      autoCost:{coin:autoCost(d,B)+cc.coin,parts:cc.parts},
-      hireCost:{coin:hireCost(d,k,B),parts:0}};
-  }
-  return deepFreeze(copy({due,next:raidNext(d),base:B,guardReady:guardReady(d),guardCap:guardCap(d),unitSlots:unitSlots(d),
-    guard:copy(state.guard),auto: autoOpen(d),hire:hireOpen(d),facilitySlots:facSlots(d),facilityCount:facCount(d),
-    facilities:FACS.map(f=>({id:f.id,level:facLv(d,f.id),unlocked:facUnlocked(d,f.id),scarred:scarred(d,f.id),cost:facCost(d,f.id)})),
-    layout:getDefenseLayout(d),repair:needRepair(d)?{cost:repairCost(d),scar:d.fort.scar[0]??'',sleep:d.fort.sleep}:null,
-    blueprintCount:BLUEPRINTS.filter(b=>wallet.balance(blueprintId(b.id))===1).length,
-    odds,briefing}));
-}
-export function defenseLaunchFacts(state,ctx,wallet,{c,k,pick={},fix=false}){
-  const d=projection(state,ctx,wallet);
-  if(!positive(c)||!positive(k)||k>12||!guardOn(d)||(!fix&&!validAlert(d,{c,k}))||(fix&&!needRepair(d)))return reject('STALE');
-  if(fix){
-    const target=repairRun(d);
-    if(c!==target.c||k!==target.k)return reject('STALE');
-    return deepFreeze({ok:true,garrison:{...guardReady(d),c,k,fix:1},cons:{},cost:{coin:0,parts:0},
-      repairTarget:{scar:d.fort.scar[0]??'',sleep:d.fort.sleep}});
-  }
-  const ro=raidOpts(d,c,k,pick);
-  return deepFreeze({ok:true,garrison:{...guardReady(d),...ro.opt,c,k},cons:ro.cons,cost:consCost(d,ro.cons),repairTarget:null});
-}
 /** Expected version/receipt, draw tape and alarm target belong to A01 admission.
  * Calls with stale target are rejected before producing candidate state.
  * All changes (including fee before possible reward) are applied by M04 as

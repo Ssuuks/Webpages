@@ -12,9 +12,9 @@ import { partsEvent } from './playlog.js';
 import { RAID, raidK, raidL, raidRow, raidMix, raidTwist, hash, VERSION } from './core.js';
 import { MUTATIONS } from './roster.js';
 import { townStage } from './town.js';
-import { endedCycles, placedN, runWasSettled, rememberRunSettlement } from './store.js';
+import { endedCycles, placedN } from './store.js';
 import {
-  GUARD, CLASS, CLASSES, BP, guardOn, guardReady, hurtN, unitLv, unitMax, baseB, raidCycle, raidTop, raidDue, raidInfo, syncRaid, loseRaid, winRaid, claimDirectRaidSettlement,
+  GUARD, CLASS, BP, guardOn, guardReady, hurtN, unitLv, baseB, raidCycle, raidTop, raidInfo, syncRaid, loseRaid,
 } from './guard.js';
 
 /* ---------- 수치 [초안 — STORY.md 7.4 · 7.5 · 7.8 · 5.3] ---------- */
@@ -22,7 +22,7 @@ export const DEF = {
   odds: [[0.6, 0.2], [0.8, 0.45], [1.0, 0.7], [1.2, 0.9], [1.3, 0.98]],   // R → 막을 확률(점 사이는 곧게, 0.6 아래는 R에 비례해 0까지)
   gear: 0.05,                   // 총 · 방탄 한 단계: 배율 +0.05
   unit: 0.05, unitLv: 0.05, good: 1.25,   // 조 몫 = 0.05 × 등급 × (1 + 0.05 × 레벨), 상성이 맞으면 ×1.25
-  r0: 1.2,                      // 기본 수비대의 R(시설 · 소모품 없이) — T를 정한다. 1.2 = 90%: 직접 길의 수비대는 거의 막고, L35부터 자동만 한 수비대(보상 70% · 지면 부상)가 70% 남짓(tools/coinflow.mjs)
+  r0: 1.2,                      // 기본 수비대의 R(시설 · 소모품 없이) — T를 정한다. 1.2 = 90%: 직접 길의 수비대는 거의 막고, L35부터 자동만 한 수비대(보상 70% · 지면 부상)가 70% 남짓
   fac: 0.05, lampRush: 0.05,    // 시설 몫 F: 바리케이드 · 감시탑 · 조명등 단계마다 +0.05, 조명등은 질주 행렬에 단계마다 +0.05 더
   auto: 1.5, hire: [2.5, 3],    // 자동 1.5B · 위임 2.5~3B(행렬이 셀수록 3B 쪽)
   cons: {                       // 소모품(한 번의 방어에 3개까지): 값 · R +
@@ -79,8 +79,6 @@ export function ensureFort(d) {
   return d.fort;
 }
 export const facLv = (d, id) => (d.fort && d.fort.fac ? d.fort.fac[id] | 0 : 0);
-/* 10-E1: fort.mark는 옛 저장 이력만 보존한다. 확대 침식은 등록해도 활성화하지 않는다. */
-export function setScarMore(fn) { void fn; }
 export const scarred = (d, id) => !!(d.fort && Array.isArray(d.fort.scar) && d.fort.scar.includes(id));
 /* 쓸 수 있는 시설 단계(침식되면 0) */
 export const facOn = (d, id) => (scarred(d, id) ? 0 : facLv(d, id));
@@ -242,60 +240,8 @@ export function applyLoss(d, c, k, R, rnd = Math.random) {
   }
   return out;
 }
-const opens = (d, k) => {
-  const g = d.guard;
-  const open = CLASSES.filter((x) => x.k === raidK(k) && !g.open.includes(x.id)).map((x) => x.id);
-  for (const id of open) g.open.push(id);
-  return open;
-};
-const giveXp = (d, xp) => { for (const u of d.guard.units) if (!(u.hurt > 0)) { u.xp = (u.xp | 0) + xp; u.lv = unitLv(u); } };
 const news = (d, n) => { const R = d.raid; if (!Array.isArray(R.news)) R.news = []; R.news.push(n); while (R.news.length > 6) R.news.shift(); };
 
-/* ---------- 자동 · 위임(저장을 바꾼다 — { ok, ... } | { ok: false, why }) ---------- */
-/* 자동 방어: 1.5B + 소모품을 내고 확률대로. 막으면 코인 70% · 부품 3 · 경험치 70% · 구한 사람 70%, 지면 보상 없음 · 잠시의 상태. 비상은 막든 지든 끝난다 */
-export function autoDefend(d, pick = {}, rnd = Math.random, facilityConfig) {
-  syncRaid(d);
-  const r = raidDue(d);
-  if (!r) return { ok: false, why: '막을 행렬이 없어요' };
-  if (!autoOpen(d)) return { ok: false, why: autoWhy(d) };
-  const B = baseB(d);
-  const calc = autoCalc(d, r.c, r.k, pick, facilityConfig);
-  const cc = consCost(d, calc.cons, B);
-  const why = pay(d, autoCost(d, B) + cc.coin, cc.parts, 'raid-auto-cons');
-  if (why) return { ok: false, why };
-  const won = rnd() < calc.p;
-  const L = raidL(r.k);
-  const res = { ok: true, won, R: calc.R, p: calc.p, c: r.c, k: r.k, cons: calc.cons };
-  if (won) {
-    const rw = sideReward(d, r.c, r.k, 'auto', B);
-    d.coins += rw.coin;
-    d.parts = (d.parts | 0) + rw.parts;
-    partsEvent(d, 'raid-auto', rw.parts, { cycle: r.c, k: r.k });
-    giveXp(d, rw.xp);
-    d.raid.woke = (d.raid.woke | 0) + rw.woke;
-    Object.assign(res, rw, { open: opens(d, r.k) });
-    d.raid.done[L] = 'auto';
-  } else {
-    res.loss = applyLoss(d, r.c, r.k, calc.R, rnd);
-    d.raid.done[L] = 'lost';
-  }
-  return res;
-}
-/* 완전 위임: 2.5~3B, 반드시 막는다. 코인 50% · 경험치 50%, 부품 · 설계도 · 구한 사람 없음 */
-export function hireDefend(d) {
-  syncRaid(d);
-  const r = raidDue(d);
-  if (!r) return { ok: false, why: '막을 행렬이 없어요' };
-  if (!hireOpen(d)) return { ok: false, why: '1장 엔딩 필요' };
-  const B = baseB(d);
-  const why = pay(d, hireCost(d, r.k, B));
-  if (why) return { ok: false, why };
-  const rw = sideReward(d, r.c, r.k, 'hire', B);
-  d.coins += rw.coin;
-  giveXp(d, rw.xp);
-  d.raid.done[raidL(r.k)] = 'hire';
-  return { ok: true, won: true, c: r.c, k: r.k, ...rw, open: opens(d, r.k) };
-}
 /* 지나간 행렬의 정리 굴림 — 행렬마다 정해진 값(같은 저장을 다시 열어도 같다) */
 export const passRoll = (c, k) => (hash(VERSION, 'raidpass', c, raidK(k)) >>> 0) / 4294967296;
 
@@ -327,8 +273,6 @@ export function syncDefense(d, facilityConfig) {
   }
   return ch;
 }
-/* 아직 안 본 정리 소식(화면이 보여 주고 지운다) */
-export const takeNews = (d) => { const R = d.raid; const n = R && Array.isArray(R.news) ? R.news.slice() : []; if (R) R.news = []; return n; };
 
 /* ---------- 방어 시설(STORY.md 7.4) ---------- */
 /* 다음 단계 값: { lv(다음), coin, parts, bp(설계도가 있어야 하나), bpOk } | null(3단계) */
@@ -341,22 +285,6 @@ export function facCost(d, id, B = baseB(d)) {
 }
 // 이야기에 맞춰 여는 시설(종탑·조명등·의무실)은 그 전에 지었으면 그대로 쓰고 강화한다.
 export const facUnlocked=(d,id)=>!FACILITY_UNLOCK[id]||(d.maxL|0)>=FACILITY_UNLOCK[id]||(NEW_FACILITY_IDS.includes(id)?c02RewardUnlocked(id==='mg_tower'?'mg-tower':id,d.cyc?.[2]?.maxL??1):facLv(d,id)>0);
-export function buildFac(d, id, expectedLv) {
-  if (!FAC[id]) return { ok: false, why: '' };
-  if(!facUnlocked(d,id))return {ok:false,why:'아직 건설할 수 없어요'};
-  if(expectedLv!==undefined&&expectedLv!==facLv(d,id))return {ok:false,why:'시설 단계가 바뀌었어요'};
-  if (!guardOn(d)) return { ok: false, why: '첫 밤 행렬 뒤에 지을 수 있어요' };
-  if (raidDue(d)) return { ok: false, why: '비상이에요 — 행렬을 막은 뒤에 지어요' };
-  if (scarred(d, id)) return { ok: false, why: '먼저 수리 필요' };
-  const c = facCost(d, id);
-  if (!c) return { ok: false, why: '가장 높은 단계예요' };
-  if (c.lv === 1 && !FAC[id].dedicated && facCount(d) >= facSlots(d)) return { ok: false, why: '시설 칸이 다 찼어요 — 마을이 커지면 늘어요' };
-  if (!c.bpOk) return { ok: false, why: `${FAC[id].name} 설계도가 있어야 해요` };
-  const why = pay(d, c.coin, c.parts, 'facility');
-  if (why) return { ok: false, why };
-  ensureFort(d).fac[id] = c.lv;
-  return { ok: true, lv: c.lv };
-}
 
 /* ---------- 복구(STORY.md 7.8) ---------- */
 export const needRepair = (d) => !!(d.fort && ((d.fort.scar && d.fort.scar.length) || d.fort.sleep > 0));
@@ -371,26 +299,6 @@ export function repair(d, how = 'pay') {
   const woke = fort.sleep | 0;
   fort.sleep = 0;
   return { ok: true, fixed: id, woke };
-}
-/** Terminal-only receipt: direct reward/injury, village effects and the run
- * id belong in one caller-owned progress commit. No active raid resume. */
-export function applyRaidSettlement(d,p,onDirect=()=>{}) {
-  if(runWasSettled(d,p.id))return {ok:true,already:true};
-  let result=null;
-  if(p.fix){
-    if(p.won){
-      // A delayed result must never repair the NEXT scar instead.
-      if((d.fort?.scar?.[0]??'')!==p.scar || (d.fort?.sleep??0)!==p.sleep)return {ok:false,stale:true};
-      result=repair(d,'run');
-    }
-  }else{
-    if(!claimDirectRaidSettlement(d,p.c,p.k,p.id))return {ok:false,stale:true};
-    let roll=0;
-    result=p.won?winRaid(d,p.c,p.k,p.rec,()=>p.rolls[roll++]??0):loseRaid(d,hurtLess(d));
-    onDirect(d,{won:p.won,lead:p.lead});
-  }
-  rememberRunSettlement(d,p.id);
-  return {ok:true,result};
 }
 /* 복구 의뢰 판의 행렬(그 회차에서 경보가 온 가장 늦은 행렬 — 없으면 첫 행렬) */
 export function repairRun(d) {
@@ -420,12 +328,6 @@ export function raidOpts(d, c, k, pick = {}) {
   o.facilityAmmo=cons.ammo|0;
   return { opt: o, cons };
 }
-/* 직접 방어전을 시작할 때 소모품 값을 낸다(지면 다시 할 때도 그 판의 몫을 낸다) */
-export function payCons(d, cons) {
-  const cc = consCost(d, cons);
-  const why = pay(d, cc.coin, cc.parts, 'raid-direct-cons');
-  return why ? { ok: false, why } : { ok: true, ...cc };
-}
 /* 종탑: 방어전에서 잃은 병사 일부가 판 끝에 돌아온다(단계마다 10% — 결과 화면의 남은 병력) */
 export const bellBack = (d, lost) => Math.floor(Math.max(0, lost) * 0.1 * facOn(d, 'bell'));
 
@@ -436,44 +338,7 @@ export function trainCost(d, u, B = baseB(d)) {
   if (!u) return null;
   return { coin: up(B * DEF.train.b * (1 + DEF.train.step * (u.grade - 1)) * (1 - DEF.trainDeco.cut * Math.min(DEF.trainDeco.max, placedN(d, 'guard')))), xp: DEF.train.xp };
 }
-export function trainUnit(d, uid) {
-  const g = d.guard;
-  const u = g && g.units.find((x) => x.id === uid);
-  if (!u) return { ok: false, why: '' };
-  if (trainedToday(d)) return { ok: false, why: '오늘은 훈련했어요 — 출격 한 번 뒤에 또 해요' };
-  if (u.hurt > 0) return { ok: false, why: '다친 분대는 쉬어야 해요' };
-  if (unitMax(u)) return { ok: false, why: '최대 레벨이에요 — 승급하면 더 올라요' };
-  const c = trainCost(d, u);
-  const why = pay(d, c.coin);
-  if (why) return { ok: false, why };
-  u.xp = (u.xp | 0) + c.xp;
-  u.lv = unitLv(u);
-  g.train = today(d);
-  return { ok: true, lv: u.lv };
-}
 export const kitCost = (d, B = baseB(d)) => ({ coin: up(B * DEF.kit.b), parts: DEF.kit.parts });
-export function craftKit(d, id) {
-  const g = d.guard;
-  if (!g || !KIT[id]) return { ok: false, why: '' };
-  if (!g.bp[id]) return { ok: false, why: `${KIT[id].name} 설계도가 있어야 해요` };
-  const c = kitCost(d);
-  const why = pay(d, c.coin, c.parts, 'guard-kit');
-  if (why) return { ok: false, why };
-  g.kits[id] = (g.kits[id] | 0) + 1;
-  return { ok: true };
-}
-/* 조에 장비를 단다(id '' = 뗀다 — 떼면 창고로 돌아온다). 조 하나에 한 칸 */
-export function equipKit(d, uid, id) {
-  const g = d.guard;
-  const u = g && g.units.find((x) => x.id === uid);
-  if (!u) return { ok: false, why: '' };
-  if (id && !KIT[id]) return { ok: false, why: '' };
-  if (id && !(g.kits[id] > 0)) return { ok: false, why: '창고에 없어요 — 막사에서 만들어요' };
-  if (u.kit && KIT[u.kit]) g.kits[u.kit] = (g.kits[u.kit] | 0) + 1;
-  u.kit = '';
-  if (id) { g.kits[id]--; if (!g.kits[id]) delete g.kits[id]; u.kit = id; }
-  return { ok: true };
-}
 
 /* ---------- 방어 시트에 보이는 것 ---------- */
 /* 행렬의 꾀(2회차부터 — 배운 적 · 변이): { foes: [이름], muts: [{ name, text }] } | null */
@@ -484,10 +349,6 @@ export function raidTwistInfo(c, k) {
   return { foes: t.foes.map((id) => FOE_NAME[id] || id), muts: t.muts.map((id) => ({ id, name: MUTATIONS[id].name, text: MUTATIONS[id].text(1) })) };
 }
 export { raidInfo, BP };
-/* 수비대 막사 · 방어 시설 건물의 점: 고칠 곳이 있다 */
-export const fortDot = (d) => needRepair(d);
-/* 자동 방어 기대값(도구 · 시험): 1.5B를 내고 확률 p로 1.4B */
-export const autoExpect = (d, c, k) => { const B = baseB(d), a = autoCalc(d, c, k, {}); return { p: a.p, net: a.p * sideReward(d, c, k, 'auto', B).coin - autoCost(d, B) }; };
 export { guardReady };
 
 // DR results must report actual returned troops, never recalculate from the current save.

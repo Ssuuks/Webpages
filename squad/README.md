@@ -249,7 +249,6 @@ node squad/tools/caltable.mjs --iters 0 --keep old-caltable.js --expect old-expe
 - `assets/raidview.js` — 방어전 화면
 - `assets/fortview.js` — 수비대 막사 · 시설 · 복구 화면
 - `assets/fieldview.js` — 의뢰 게시판 · 연구소 · 새벽 지도
-- `assets/decoview.js` — 꾸미기 · 생활 시설 · 상점 화면
 - `assets/matesview.js` — 숙소 · 무전탑 · 파견
 - `archive/assets/townscene.js`(보관) — 마을 장면의 건물 · 자리 · 보행 경로
 - `assets/audio.js`, `music.js` — WebAudio 합성 효과음(울림 포함), 구간이 흘러가고 판에 반응하는 8비트 배경 음악(위 '소리와 빛')

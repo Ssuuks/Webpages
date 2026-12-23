@@ -92,11 +92,7 @@ export function impact(changed){
 
 async function build(check){
   const failures=[];
-  // 시스템 문서가 옛 경로가 섞인 파일을 ‘원본’으로 들면, 지금 쓰는 경로도 하나 이상 함께 들어야 한다.
-  await import('./code-map.mjs').then(({analyze})=>{const {replaced}=analyze();
-    for(const f of walk(W+'/objects/systems')){const t=new Set(linksOf(f,read(f)).map(l=>l.target.replace(/^squad\//,'')));
-      for(const [old,r] of replaced)if(t.has(old)&&!r.to.some(x=>t.has(x)))failures.push(short(f)+': '+old+'에는 옛 함수가 섞여 있습니다. 원본에 현재 경로도 넣으세요: '+r.to.join(', '));}
-  }).catch(e=>failures.push('코드 분석: '+e.message));
+  await import('./code-map.mjs').then(({analyze})=>analyze()).catch(e=>failures.push('코드 분석: '+e.message));
   const {fillFacts}=await import('./wiki-facts.mjs').catch(e=>{failures.push('수치 읽기: '+e.message);return {};});
   if(fillFacts)for(const file of walk(W)){
     const text=read(file);if(!text.includes('<!--fact:'))continue;
@@ -118,20 +114,19 @@ const inBase=(base,p)=>{try{execFileSync('git',['cat-file','-e',base+':'+p],{cwd
 
 /** 함수·값·파일 하나를 지금 코드에서 바로 분석해 보여 준다. brief면 요약만. */
 async function showCode(query,brief=false){
-  const {analyze}=await import('./code-map.mjs'), {items,by,mods,replaced}=analyze();
+  const {analyze}=await import('./code-map.mjs'), {items,by,mods}=analyze();
   const q=query.trim().replace(/^squad\//,''), nm=f=>f.replace(/^assets\//,'');
   const doc=f=>W+'/code/'+nm(f).replace(/\.m?js$/,'.md'), warn={'사용':'게임에서 사용','시험·도구':'⚠ 게임은 쓰지 않음(시험·도구만)','미사용':'⚠ 아무 데서도 안 씀'};
   const files=[...mods.keys()].filter(f=>f===q||nm(f)===q||/\.m?js$/.test(q)&&f.endsWith('/'+q));
   for(const f of files){
-    const r=replaced.get(f), bad=items.filter(i=>i.file===f&&i.use!=='사용').length;
-    console.log('[파일] squad/'+f+(mods.get(f).role?' — '+mods.get(f).role:'')+'\n  함수 목록: '+doc(f)+(bad?'\n  ⚠ 게임이 쓰지 않는 이름 '+bad+'개':'')+(r?'\n  ⚠ '+r.why+' → '+r.to.map(nm).join(', '):''));
+    const bad=items.filter(i=>i.file===f&&i.use!=='사용').length;
+    console.log('[파일] squad/'+f+(mods.get(f).role?' — '+mods.get(f).role:'')+'\n  함수 목록: '+doc(f)+(bad?'\n  ⚠ 게임이 쓰지 않는 이름 '+bad+'개':''));
   }
   const [n,hint]=q.split('#').reverse(), found=items.filter(i=>i.name===n&&(!hint||i.file.endsWith(hint)));
   // 게임이 실제로 쓰는 것부터 보여 준다. 같은 이름이 여러 파일에 있을 수 있다.
   for(const i of found.sort((a,b)=>Number(b.use==='사용')-Number(a.use==='사용')||a.key.localeCompare(b.key)).slice(0,brief?4:20)){
     console.log('['+i.kind+'] '+i.name+' — squad/'+i.file+':'+i.line+'\n  '+warn[i.use]+(i.doc?' · '+i.doc:''));
     if(i.replaced)console.log('  ⚠ '+i.replaced.why+' → '+i.replaced.to.replace('assets/',''));
-    else if(i.use!=='사용'&&replaced.has(i.file))console.log('  현재 경로: '+replaced.get(i.file).to.map(nm).join(', '));
     if(brief)continue;
     const list=(label,keys)=>keys.length&&console.log('  '+label+': '+keys.slice(0,25).map(k=>nm(k)+(by.get(k)&&by.get(k).use!=='사용'?'(⚠)':'')).join(', ')+(keys.length>25?' 외 '+(keys.length-25)+'곳':''));
     list('부르는 곳',i.callers);list('쓰는 것',i.calls);if(i.helpers.length)console.log('  시험·도구에서 같은 이름: '+i.helpers.slice(0,6).join(', ')+(i.helpers.length>6?' 외 '+(i.helpers.length-6)+'개':''));

@@ -6,7 +6,6 @@ const SPECS = [
   ['bg3-gates.png', 3, 2, ['gate-good','gate-bad','gate-zero','gate-unit','gate-pumped','gate-flipped']],
   ['bg3-hazards.png', 2, 1, ['zone-fire','zone-poison']],
 ];
-export const BG3_FIELD_FILENAMES = SPECS.map(([file])=>file);
 // Round badge coordinates to canvas pixels; keep the role head above the outlined HP.
 export function cageHeadBadge(cx, hpTop, iconW, iconH, cssPer, cssSize = 25) {
   const scale = cssSize / (Math.max(iconW, iconH) * cssPer);
@@ -136,9 +135,6 @@ function fieldSawStrip(){
   return sawStrip=cv;
 }
 
-// One authored beveled blade. Bake its rotations once, keep the raised axle
-// stationary, and paint one cached cell using the existing timing and anchor.
-export const FIELD_SAW_ART = 'bg3-saw-beveled.png';
 const MODEL_CELL = 64;
 let modeledSaw;
 function getModeledSaw() {
