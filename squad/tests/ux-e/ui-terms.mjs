@@ -16,13 +16,15 @@ const pattern=bad=>/^L\d+$/.test(bad)?/(?<![A-Za-z0-9_$.'"-])L(?:\d+|\$\{)(?=[^'
 // 주석은 화면에 나오지 않는다. 줄 수는 지킨다
 const code=s=>s.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/<!--[\s\S]*?-->/g,m=>m.replace(/[^\n]/g,' ')).replace(/(^|[^:'"`\\])\/\/[^\n]*/g,'$1');
 // 대사 · 이야기 원고와 지난 패치 노트는 용어집이 따로 다룬다
-const STORY=/(^|\/)(patch|story)\.js$|^assets\/catalog\/|\.generated\.js$|^assets\/pix\//;
+const STORY=/(^|\/)(patch|story)\.js$|^assets\/catalog\/(narrative-|c02-)|\.generated\.js$|^assets\/pix\//;
 function files(dir='assets/'){
   return fs.readdirSync(new URL(dir,ROOT),{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(dir+e.name+'/'):/\.js$/.test(e.name)&&!STORY.test(dir+e.name)?[dir+e.name]:[]);
 }
 export function findOldTerms(name,source,terms){
   return code(source).split('\n').flatMap((line,i)=>/[가-힣]/.test(line)?terms.filter(t=>pattern(t.bad).test(line)).map(t=>`${name}:${i+1} '${t.bad}' → '${t.use}'`):[]);
 }
+// 무한모드 카드 · 유물 · 보급 설명은 카탈로그가 정본이다
+import {productContentDescriptions} from '../../assets/battle/product.js';
 const terms=bannedTerms(read('lore/GLOSSARY.md'));
 
 test('the glossary table supplies the banned terms',()=>{
@@ -37,4 +39,22 @@ test('an old term on screen is caught, comments and dialogue names are not',()=>
 test('screens use only the standard terms',()=>{
   const found=[...files(),'index.html'].flatMap(f=>findOldTerms(f,read(f),terms));
   assert.deepEqual(found,[],'용어집의 화면 표준 용어로 바꿔 주세요:\n'+found.join('\n'));
+});
+test('endless card texts are short, plain and read from the live combat values',()=>{
+  for(const [id,text] of Object.entries(productContentDescriptions)){
+    assert.doesNotMatch(text,/니다|합니다|해당 공격|표적|피격/,id);
+    assert.ok(text.length<=62,`${id} ${text.length}자`);
+    assert.doesNotMatch(text,/NaN|undefined/,id);
+  }
+  for(const id of ['enh:rapid.legend','enh:sniper.legend','enh:flame.legend','spevo1:sniper','combo:shockRocket','relic:guard','supply:revive'])assert.ok(productContentDescriptions[id],id);
+  const main=read('assets/main.js');
+  // 카드 · 일시정지 · 안내가 옛 규칙의 글을 바로 쓰지 않는다
+  assert.equal([...main.matchAll(/comboText\(/g)].length,1);
+  assert.equal([...main.matchAll(/SP_EVO2?\[[^\]]+\]\.text\(/g)].length,2);
+  assert.equal([...main.matchAll(/ENH\[[^\]]+\]\[[^\]]+\]\.text\(/g)].length,1);
+});
+test('recovery texts name combat losses, not every lost soldier',()=>{
+  const guide=read('assets/training-guide.js'),roster=read('assets/roster.js');
+  assert.equal([...guide.matchAll(/전투 손실 초당 \$\{pct\(v\)\} 회복/g)].length,2);
+  assert.doesNotMatch(guide+roster,/`잃은 병력 초당/);
 });

@@ -75,14 +75,14 @@ export const bindings = {
   'guardclass:medic':['bspecial:medic'],
 };
 
-// Future E07 presentation reads these, not the legacy roster descriptions.
+// 화면 글: 무한모드 카드 · 유물 · 보급 · 일시정지가 읽는다(main.js liveText). 말은 lore/GLOSSARY.md, 값은 위 정의에서 가져온다.
 export const descriptions = {
-  'relic:guard': '구간당 3회, 중피해로 인한 특수병 사망을 막습니다.',
-  'relic:resonator': `본대·공격 특수병이 적이나 보스를 맞히면 ${pct(resonance.chance)} 확률로 주변에 공격력 ${pct(resonance.power)} 피해. 공격당 발동 판정 1회, 같은 표적 재발동 간격 ${resonance.cooldown}초.`,
-  'relic:cryo': `본대·공격 특수병이 빙결 상태의 적이나 보스에 적중하면 해당 공격 피해 ${pct(cryoPower)} 추가.`,
-  'relic:powder': `본대·공격 특수병이 벽이나 장갑문을 파괴하면 주변에 공격력 ${pct(powder.power)} 피해.`,
-  'relic:ap': `본대가 방패형 적·보스 또는 장갑문에 적중하면 해당 공격 피해 ${pct(armorPower)} 추가. 기존 상성은 유지됩니다.`,
-  'spevo2:medic': `구간당 1회, 전투 손실로 전멸 시 구간 바닥선의 ${pct(RT.medic)}까지 회복합니다(첫 구간은 시작 병력 기준).`,
-  'supply:revive': `출격당 1회, 전투 손실로 전멸 시 구간 바닥선의 ${pct(RT.supply)}까지 회복합니다(첫 구간은 시작 병력 기준).`,
-  'enh:medic.legend': `구간당 1회, 전투 손실 후 병력이 구간 시작의 ${pct(RT.transfusionThreshold)} 미만이고 1명 이상이면 부족분의 ${pct(RT.transfusion)}를 회복합니다(회복 명부 한도).`,
+  'relic:guard': '큰 피해에도 특수병 사망 방지 (구간마다 3번)',
+  'relic:resonator': `본대·특수병이 맞히면 ${pct(resonance.chance)} 확률로 주변에 공격력 ${pct(resonance.power)} 피해 (공격당 1번, 같은 적은 ${resonance.cooldown}초마다)`,
+  'relic:cryo': `빙결된 적·보스에게 본대·특수병 피해 +${pct(cryoPower)}`,
+  'relic:powder': `본대·특수병이 벽·장갑문을 부수면 주변에 공격력 ${pct(powder.power)} 피해`,
+  'relic:ap': `방패형 적·보스와 장갑문에 본대 피해 +${pct(armorPower)}`,
+  'spevo2:medic': `전투 손실로 전멸하면 구간 기준 병력의 ${pct(RT.medic)}로 부활 (구간마다 1번)`,
+  'supply:revive': `전투 손실로 전멸하면 구간 기준 병력의 ${pct(RT.supply)}로 부활 (출격당 1번)`,
+  'enh:medic.legend': `전투 손실로 구간 시작 병력의 ${pct(RT.transfusionThreshold)} 밑이 되면 부족한 병력의 ${pct(RT.transfusion)} 회복 (구간마다 1번)`,
 };

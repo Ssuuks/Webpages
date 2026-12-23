@@ -2907,7 +2907,13 @@ function renderNotes() {
   }
 }
 const relicTix = () => (data.endless && data.endless.rtix) | 0;
-const supplyText = id => productContentDescriptions['supply:'+id]??SUPPLY[id].text();
+/* 지금 전투가 실제로 쓰는 효과의 글이 있으면 그 글, 없으면 옛 글(카드 · 일시정지가 같이 쓴다) */
+const liveText = (key, old) => productContentDescriptions[key] ?? old();
+const supplyText = id => liveText('supply:'+id, SUPPLY[id].text);
+const comboLine = id => liveText('combo:'+(id==='cureMedic'?'executeMedic':id), () => comboText(id, !!bldOf(s)));
+const enhLine1 = (id, kind, n, n0) => id==='cure' ? '소멸한 적 주변에 추가 피해' : liveText('enh:'+id+'.'+kind, () => ENH[id][kind].text(enhStr(n), n0 ? enhStr(n0) : undefined) + (kind==='legend' && n0 ? ` · 세기 ×${enhStr(n0)} → ×${enhStr(n)}` : ''));
+const evoText = id => liveText('spevo1:'+id, () => SP_EVO[id].text().replace(/^Lv\d+: /, ''));
+const evo2Text = id => liveText('spevo2:'+id, () => SP_EVO2[id].text().replace(/^Lv\d+: /, ''));
 /* 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost }. 유물은 열린 것만, 합계가 가진 코인보다 많으면 아무것도 안 산다 */
 function supplyNow(U = endlessUnlocksNow()) {
   const P = data.supply || {};
@@ -3550,7 +3556,7 @@ function cardText(c) {
     const pair = U.pair && s && s.hero && HEROES[s.hero.id] && HEROES[s.hero.id].match === c.u ? ` · ${U.pair(c.to || 1)}` : '';
     if (c.n) {
       // 개편 판: 등급만큼 한 번에 오른다(합류도 Lv n으로). 위력 배수·전문화 안내
-      const hint = SP_EVO[c.u] && c.to < BUILD.evo ? ` · Lv${LV(BUILD.evo)}부터 ${SP_EVO[c.u].text().replace(/^Lv\d+: /, '')}` : '';
+      const hint = SP_EVO[c.u] && c.to < BUILD.evo ? ` · Lv${LV(BUILD.evo)}부터 ${evoText(c.u)}` : '';
       const delta = deltaOf('unit', c.u, c.from || 0, c.to);
       if (bldOf(s)) {   // 39.2
         const L2 = c.from ? bldCardLines(spUp(c.u, c.from) + spPowText(c.u, c.from), spUp(c.u, c.to) + spPowText(c.u, c.to), c, [pair.replace(/^ · /, ''), hint.replace(/^ · /, '')])
@@ -3599,7 +3605,7 @@ function enhText(c) {
   const E = c.enh && ENH[c.enhId] ? ENH[c.enhId][c.enh] : null;
   if (!E) return '';
   const n = enhN(s, c.enhId, c.enh === 'rare' ? 'r' : 'l');   // 이미 가진 수 — 있으면 '전 → 후'로(무엇이 얼마나 세지는지)
-  const body = c.enhId==='cure'?'소멸한 적 주변에 추가 피해':c.enh === 'rare' ? E.text(enhStr(n + 1), n ? enhStr(n) : undefined) : E.text() + (n ? ` · 세기 ×${enhStr(n)} → ×${enhStr(n + 1)}` : '');
+  const body = enhLine1(c.enhId, c.enh, n + 1, n);
   return ` · ${c.enh === 'rare' ? '희귀' : '전설'} 강화${enhRoman(n + 1)}: ${body}`;   // 36절: 강화 이름 대신 효과만(이름은 일시정지 칸에)
 }
 /* 고른 뒤 알림의 앞부분: '병력 +43' · '무기 2단계' · '저격수 합류' · '관통탄 장전' */
@@ -3646,7 +3652,7 @@ function pickSummary(picks) {
 function pickSummaryText(info,t,syn){
   const gun=info.k==='gun'&&bldOf(s);
   const combos=(info.combos||[]).filter(id=>COMBOS[id]);
-  const synergy=combos.map(id=>COMBOS[id].name+': '+comboText(id,!!bldOf(s))).join(' · ');
+  const synergy=combos.map(id=>COMBOS[id].name+': '+comboLine(id)).join(' · ');
   const rank=t.n>=2?RARITY[Math.min(3,t.n)]+(bldOf(s)?'':' +'+t.n):'';
   const kind=gun?'총 강화':t.kind;
   const change=[!gun&&t.lead,t.from&&t.from+' →',t.to].filter(Boolean).join(' ');
@@ -4153,7 +4159,7 @@ const partName = (x) => (AMMO[x] ? fxName(x) : UNITS[x] ? UNITS[x].name : HEROES
 function enhLines(id) {
   const out = [];
   if (!ENH[id]) return out;
-  for (const [kind, key, nm] of [['legend', 'l', '전설'], ['rare', 'r', '희귀']]) { const n = enhN(s, id, key); if (n) out.push(`${nm} 강화${enhRoman(n)}: ${id==='cure'?'소멸한 적 주변에 추가 피해':ENH[id][kind].text(enhStr(n))}`); }
+  for (const [kind, key, nm] of [['legend', 'l', '전설'], ['rare', 'r', '희귀']]) { const n = enhN(s, id, key); if (n) out.push(`${nm} 강화${enhRoman(n)}: ${enhLine1(id, kind, n)}`); }
   return out;
 }
 /* 개편 판 일시정지: 수치 표 → 적 변이 칩 줄 → 칸 셋(① 탄종 · ② 시너지 · ③ 유물) → 누른 칸의 설명(23.7) */
@@ -4233,8 +4239,8 @@ function renderPausePanes(box) {
     if (!U) continue;
     const lv = m.lv || 1;
     const lines = [lv > 1 ? `${spRole(m.k)}. 지금 ${spUp(m.k, lv)}` : spDesc(m.k)];
-    if (SP_EVO[m.k] && lv >= BUILD.evo) lines.push(`진화 ‘${SP_EVO[m.k].name}’: ${SP_EVO[m.k].text()}`);
-    if (SP_EVO2[m.k] && lv >= 10) lines.push(`2차 진화 ‘${SP_EVO2[m.k].name}’: ${SP_EVO2[m.k].text()}`);
+    if (SP_EVO[m.k] && lv >= BUILD.evo) lines.push(`진화 ‘${SP_EVO[m.k].name}’: ${evoText(m.k)}`);
+    if (SP_EVO2[m.k] && lv >= 10) lines.push(`2차 진화 ‘${SP_EVO2[m.k].name}’: ${evo2Text(m.k)}`);
     if (lv > BUILD.evo) lines.push(`레벨 보너스 +${Math.round((awk(lv) - 1) * 100)}%`);
     lines.push(...enhLines(m.k));
     if (U.pair && s.hero && HEROES[s.hero.id] && HEROES[s.hero.id].match === m.k) lines.push(`짝 효과: ${U.pair(lv)}`);
@@ -4253,7 +4259,7 @@ function renderPausePanes(box) {
     const on = !miss.length;
     if (!on && miss.length > 1) continue;
     syn.push({ icon: C.need.find((x) => AMMO[x]) ? 'fx_' + C.need.find((x) => AMMO[x]) : C.need[0], short: C.name, syn: true, name: `시너지 ${C.name}${on ? '' : ' (꺼짐)'}`,
-      lines: [productContentDescriptions['combo:'+actual]??comboText(id,true), `재료: ${C.need.map(partName).join(' + ')}`, ...(on ? [] : [`${partName(miss[0])}이(가) 있으면 켜져요`])], need: on ? '' : `${partName(miss[0])} 필요`, cls: on ? '' : 'dim' });
+      lines: [comboLine(id), `재료: ${C.need.map(partName).join(' + ')}`, ...(on ? [] : [`${partName(miss[0])}이(가) 있으면 켜져요`])], need: on ? '' : `${partName(miss[0])} 필요`, cls: on ? '' : 'dim' });
   }
   const g2 = pane('② 시너지');
   if (syn.length) for (const it of syn) cell(g2, it);
@@ -4350,10 +4356,10 @@ function renderPauseUnits() {
   if (Bd) {
     for (const id of Object.keys(ENH)) for (const [kind, key] of [['rare', 'r'], ['legend', 'l']]) {   // 카드 강화(희귀·전설)
       const n = enhN(s, id, key);
-      if (n) addRow(UNITS[id] ? id : GUNS[id] ? 'gun' : 'fx_' + id, `${kind === 'rare' ? '희귀' : '전설'} 강화 ‘${ENH[id][kind].name}${enhRoman(n)}’`, id==='cure'?'소멸한 적 주변에 추가 피해':ENH[id][kind].text(enhStr(n)), kind === 'rare' ? '희귀' : '전설');
+      if (n) addRow(UNITS[id] ? id : GUNS[id] ? 'gun' : 'fx_' + id, `${kind === 'rare' ? '희귀' : '전설'} 강화 ‘${ENH[id][kind].name}${enhRoman(n)}’`, enhLine1(id, kind, n), kind === 'rare' ? '희귀' : '전설');
     }
     if (Bd.gun) addRow('gun', `무기 개조 Lv${Bd.gun}`, `총알 화력 +${pct(BUILD.gun * Bd.gun)}%`);
-    for (const m of sp) if (SP_EVO[m.k] && (m.lv || 1) >= BUILD.evo) addRow(m.k, `${UNITS[m.k].name} ‘${SP_EVO[m.k].name}’${(m.lv || 1) >= 10 ? ` · ‘${SP_EVO2[m.k].name}’` : ''}${(m.lv || 1) > BUILD.evo ? ` · 각성 +${Math.round((awk(m.lv || 1) - 1) * 100)}%` : ''}`, SP_EVO[m.k].text() + ((m.lv || 1) >= 10 ? ' · ' + SP_EVO2[m.k].text() : ''), '진화');   // Lv5 고유 능력·Lv10 2차 진화·각성
+    for (const m of sp) if (SP_EVO[m.k] && (m.lv || 1) >= BUILD.evo) addRow(m.k, `${UNITS[m.k].name} ‘${SP_EVO[m.k].name}’${(m.lv || 1) >= 10 ? ` · ‘${SP_EVO2[m.k].name}’` : ''}${(m.lv || 1) > BUILD.evo ? ` · 각성 +${Math.round((awk(m.lv || 1) - 1) * 100)}%` : ''}`, evoText(m.k) + ((m.lv || 1) >= 10 ? ' · ' + evo2Text(m.k) : ''), '진화');   // Lv5 고유 능력·Lv10 2차 진화·각성
     for (const d of Bd.down) addRow(d.k, `${UNITS[d.k].name} 쓰러짐`, `보스를 잡으면 Lv${LV(Math.max(1, Math.floor(d.lv * (rl && rl.includes('pledge') ? 1 : BUILD.spBack))))}로 돌아와요`, '쓰러짐');
   }
   // 최종 강화(57.7 — 산 판에만): 화력 · 방호
@@ -4363,7 +4369,7 @@ function renderPauseUnits() {
     const l = mutLv(s, id), raw = mutRaw(s, id);
     if (raw) addRow('skull', `변이 ${MUTATIONS[id].name}${raw > 1 ? ' Ⅱ' : ''}${l < raw ? ' · 방역' : ''}`, l ? MUTATIONS[id].text(l) + (l < raw ? ' · 방역으로 한 단계 낮게' : '') : wardText(id), '변이');
   }
-  if (fx) for (const id of combosOn(s)) addRow('star', `시너지 ${COMBOS[id].name}`, comboText(id, !!bldOf(s)), '시너지');
+  if (fx) for (const id of combosOn(s)) addRow('star', `시너지 ${COMBOS[id].name}`, comboLine(id), '시너지');
   if (rl) for (const id of rl) {
     const Rl = RELICS[id];
     if (!Rl) continue;
@@ -4694,7 +4700,7 @@ function handleEvents(ev) {
       case 'combo':
         // 시너지가 켜졌다: 금빛 고리는 renderer가. 규칙 풀이는 시너지마다 처음 한 번 안내로
         (combos || (combos = [])).push(e.id);
-        if (COMBOS[e.id]) tip('combo-' + e.id, `시너지 ${COMBOS[e.id].name}: ${comboText(e.id, !!bldOf(s))}`);
+        if (COMBOS[e.id]) tip('combo-' + e.id, `시너지 ${COMBOS[e.id].name}: ${comboLine(e.id)}`);
         break;
       case 'cageOpen': sfx.crate(); break;
       case 'spGet':

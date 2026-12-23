@@ -115,7 +115,7 @@ export const HEROES = {
     line: '다치면 혼나요! …그래도 다치면 바로 와요.',
     unlock: { type: 'stars', n: 50, text: '모래 고개를 되찾고 별 50개를 모으면 합류' },
     num: { share: [0.08, 0.18], heal: [0.4, 0.55], guard: 0.5, shareB: [0.25, 0.4] },   // shareB: 56절 개편 판 응급 간호(봇 32판 — 0.35~0.55 23.1 · 0.2~0.35 19.2 · 0.1~0.2 22.1, 뭉치 17.0 — 흔들림이 커 가운데로)
-    passive: { name: '응급처치', text: (lv) => `잃은 병력 초당 ${(kitMod('bori-passive', 'heal.periodic', lv) * 100).toFixed(1)}% 회복\n의무병 회복 +${pctOf(kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')) - 1)}%` },
+    passive: { name: '응급처치', text: (lv) => `전투 손실 초당 ${(kitMod('bori-passive', 'heal.periodic', lv) * 100).toFixed(1)}% 회복\n의무병 회복 +${pctOf(kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')) - 1)}%` },
     skill: { name: '괜찮아 주사', cd: 20, dur: 2.5, text: (lv) => `전투 손실 일부 즉시 회복\n3초간 잃는 병력 −${pctOf(kitMod('bori-guard', 'loss.reduce', lv))}%` },
     passiveB: { name: '응급 간호', text: (lv) => `게이트 외에 잃은 병력 ${pc(hv('bori', 'shareB', lv))}% 회복` },
     skillB: { name: '괜찮아 주사', text: (lv) => `방금 잃은 병사(무엇에 잃었든)의 ${pc(hv('bori', 'heal', lv))}%를 바로 되살리고, ${HEROES.bori.skill.dur}초 동안 잃는 병사를 절반으로 줄여요` },
@@ -951,7 +951,7 @@ export const ENH = {
   },
   medic: {
     rare: { name: '숨 돌리기', v: 0.3, text: (k, k0) => `회복할 때마다 특수병의 다음 차례가 ${ka((x) => `${r2(ENH.medic.rare.v * x)}초`, k, k0)} 앞당겨져요` },
-    legend: { name: '응급 수혈', v: RT.transfusion, text: () => `구간마다 한 번, 전투 손실 후 병력이 구간 시작의 ${apc(RT.transfusionThreshold)}% 미만이고 1명 이상이면 시작 병력까지 부족분의 ${apc(ENH.medic.legend.v)}%를 회복해요(회복 명부 한도)` },
+    legend: { name: '응급 수혈', v: RT.transfusion, text: () => `전투 손실로 구간 시작 병력의 ${apc(RT.transfusionThreshold)}% 밑이 되면 부족한 병력의 ${apc(RT.transfusion)}% 회복 (구간마다 1번)` },
   },
 };
 /* 특수병 Lv5 고유 능력(개편 판 — ENDGAME.md 18.3: 전문화 카드(둘 중 고르기)는 없어졌다). Lv1 합류, Lv2~4는 간격·피해, Lv5에 아래 능력 — Lv5가 상한(각성은 4단계) [수치는 초안]
@@ -966,7 +966,7 @@ export const SP_EVO2 = {
   sniper: { name: '터지는 저격', v: 0.5, text: () => `Lv6: 저격에 죽은 좀비가 터져 둘레 1.6m에 제 체력의 ${apc(SP_EVO2.sniper.v)}%` },
   rocket: { name: '불씨 로켓', text: () => 'Lv6: 로켓이 떨어진 자리에 불 지대가 남아요' },
   flame: { name: '따라오는 불', text: () => 'Lv6: 불 지대가 분대를 따라와요' },
-  medic: { name: '마지막 응급', v: RT.medic, text: () => `Lv10: 구간마다 한 번, 전투 손실로 전멸할 때 그 구간 바닥선의 ${apc(SP_EVO2.medic.v)}%로 돌아와요` },
+  medic: { name: '마지막 응급', v: RT.medic, text: () => `Lv6: 전투 손실로 전멸하면 구간 기준 병력의 ${apc(SP_EVO2.medic.v)}%로 부활 (구간마다 1번)` },
 };
 export const SP_EVO = {
   sniper: { name: '거물 사냥', v: 3, cap: 1, text: () => `Lv3: 보스·정예·거구·독침 좀비에게 저격 위력 ×${SP_EVO.sniper.v}, 보스전 추가 피해 한도 +${apc(SP_EVO.sniper.cap)}%` },
