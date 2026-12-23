@@ -40,7 +40,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 - **L10 구조:** L5 표지판에 뭉치가 그은 금을 다시 보면서 길이 반복됐음을 확인한다. 출격 전에는 일반 의료 인력의 요청, 승리 뒤에는 보리가 다친 주민을 치료하고 동행을 요청하는 순서다.
 - **L15 → 첫 정착:** 셔틀 정류장에서도 같은 표지를 보고, 우락이가 물러난 뒤에는 같은 고개로 돌아오지 않는다. 불 꺼진 놀이공원이 보이지만 주민들을 먼저 모은다. 그 길을 계속 걷다가 풀밭과 우물을 만나 밥만 먹고 가려던 것이 하룻밤이 되고, 파가 클 때까지 머물기로 하면서 첫 마을이 된다. 우락이가 누구를 기다렸는지와 생사는 이 구간에서 확정하지 않는다.
 
-## C1-P01 · 10개
+## C1-P01
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
@@ -59,7 +59,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 
 [시나리오](../../../lore/SCENARIO.md#ep1--raid_form--l5-승리-뒤-첫-밤-행렬)는 첫 방어가 정산된 안전 복귀 뒤 촌장 취임을, 그 뒤 안전 방문에서 ‘낯익은 얼굴’을 둔다. 제품도 같은 순서다. [촌장 취임 · `br_p02_chief`](../../../assets/catalog/narrative-product.js)은 첫 방어 뒤 안전하게 돌아왔는지 확인하고, [낯익은 얼굴 · `br_p02_familiar_face`](../../../assets/catalog/narrative-product.js)은 취임 장면을 본 뒤 경보가 없는 마을 귀환에서만 나온다. 그래서 취임 전에 촌장 호칭이 나오지 않는다.
 
-## C1-P02 · 12개
+## C1-P02
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
@@ -91,7 +91,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 | L95 결과 이후 | 발전소가 조용해졌다 → 오늘은 불을 켜고 밥을 먹자 |
 | L115 엔딩 진입 | 빈 탈 승리 뒤 → 우리가 해냈다 → 이제는 맡길 수 있다 |
 
-## C1-P03 · 14개
+## C1-P03
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
@@ -115,7 +115,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 - [쪽지](heroes/hero-cat.md) → [인물 정본의 마을 업무](../cast/cat.md#br4-쪽지cat--독립-시나리오-원고-사용자-승인-리워크) → [`c1p03_ep3`](../../../assets/catalog/narrative-product.js): C1 전역 L50(P03 내부 L15) **승리 후** 쪽지가 겹치는 저녁 식사와 수비대 교대 시간을 주민들과 정리하고 운영 모임을 ‘마을 행정부’라 부른다. [승인 장면](../../../lore/SCENARIO.md#ep3--l15-마을-행정부).
 - 정착지 주민으로 등장, 전투 동료로 획득, 마을에서 맡는 일, 실제 메뉴 해금은 서로 다르다. 이 장면은 메뉴·직책 슬롯·재화 등 새 시스템의 권한이 아니다. [마을 기능·해금·현재 분류](engine.md#마을-기능해금현재-분류).
 
-## C1-P04 · 11개
+## C1-P04
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
@@ -131,7 +131,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 | [`c1p04_ep8`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP8 — 내일 또 오자 / 종료 및 귀환` | `after` `(회차 = 1 그리고 클리어 = 75)` | 13 | `p04-memorial` · `p04-memorial-clean` | `clean:sprite` · `clean:fox` |
 | [`br_sprite_discover`](../../../assets/catalog/narrative-product.js) | [sprite.md](../cast/sprite.md) · `### br_sprite_discover` | `after` `(회차 = 1 그리고 클리어 = 60)` | 8 | `p04-forest` | `clean:mungchi` · `clean:sprite` |
 
-## C1-P05 · 11개
+## C1-P05
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
@@ -147,7 +147,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 | [`c1p05_ep6`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP6 — 발전소가 조용해졌다 / dawn1_5 전반` | `after` `(회차 = 1 그리고 클리어 = 95)` | 8 | `p05-plant` · `p05-control` | `fullbody.hareuruk.vn.king` · `clean:mungchi` · `clean:newt` · `clean:cat` |
 | [`dawn1_5`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 — 오늘은 불을 켜고 밥을 먹자 / dawn1_5 후반·귀환` | `after` `(회차 = 1 그리고 클리어 = 95)` | 34 | `town-lit` | `clean:newt` · `clean:fox` · `clean:penguin` · `clean:sprite` · `clean:cat` · `fullbody.resident.vn.base` · `clean:mungchi` |
 
-## C1-P06 · 14개
+## C1-P06
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
@@ -166,7 +166,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 | [`c1p06_ep9`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP9 — 이제는 맡길 수 있다 / C1 종료 해금` | `ending` `(회차 = 1)` | 10 | `town-lit` | `clean:penguin` · `clean:mungchi` · `fullbody.resident.vn.base` · `fullbody.chief.vn.base` |
 | [`br_puppy_discover`](../../../assets/catalog/narrative-product.js) | [puppy.md](../cast/puppy.md) · `### br_puppy_discover` | `after` `(회차 = 1 그리고 클리어 = 100)` | 16 | `p06-entrance` | `clean:puppy` · `clean:mungchi` |
 
-## 대장과 동료 · 9개
+## 대장과 동료
 
 지역 대장이 왜 나타났고 어느 동료와 엮이는지 보여 주는 장면이다(2026-12-23). 짝: 빙수↔나비·방울, 와장창↔쪽지, 뽀글이↔이슬, 화르륵↔영차, 곰곰이↔뭉치. 결전과 전투 뒤 대화는 각 지역 표에 있다. 인간 정체는 C2에서만 밝힌다.
 
@@ -182,7 +182,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 | [`c1p06_gomgom_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P06-L05` | `card` `(회차 = 1 그리고 진입 = 100 그리고 클리어 = 99)` | 8 | `p06-entrance` | `fullbody.gomgom.vn.general` · `clean:sprite` · `clean:mungchi` · `clean:fox` · `clean:nabi` |
 | [`c1p03_jangchang_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P03-L05` | `card` `(회차 = 1 그리고 진입 = 40 그리고 클리어 = 39)` | 9 | `p03-office` | `clean:cat` · `clean:mungchi` · `fullbody.jangchang.vn.general` |
 
-## 해금 장면 · 10개
+## 해금 장면
 
 기능이 실제로 열렸고 아직 쓰지 않았을 때, 출격이나 방어를 마치고 돌아온 마을에서 하나씩 나온다. 레벨 조건은 없다. 판정은 [unlocks.js](../../../assets/unlocks.js) 하나이며 장면이 끝나면 같은 판정으로 안내가 이어진다. 경보 중과 1장 엔딩 뒤에는 나오지 않는다.
 
@@ -199,7 +199,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 | [`c1p04_infirmary_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 후반 — 보건소 앞 / 귀환` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:infirmary 그리고 feature-open:medic)` | 8 | `town-plaza` | `fullbody.resident.vn.base` · `clean:bori` · `fullbody.medic.vn.base` |
 | [`c1p04_scout_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 후반 — 숲길 지도 / 귀환` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:scout 그리고 member-owned:mate:sprite 그리고 member-owned:mate:cat)` | 8 | `town-plaza` | `clean:sprite` · `fullbody.resident.vn.base` · `clean:cat` |
 
-## 마을 귀환 · 5개
+## 마을 귀환
 
 출격에서 마을로 돌아올 때 하나씩 나오는 선택 장면이다. 밤 행렬 경보 중에는 나오지 않고, 놓쳐도 본편 조건에 영향이 없다. 장면이 끝나면 실제로 열려 있고 아직 쓰지 않은 기능만 기존 해금 안내로 이어진다([`MAJOR_UNLOCKS`](../../../assets/br.js)).
 
@@ -211,7 +211,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 | [`c1p01_town_clinic`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P01-CLINIC` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 15 그리고 클리어 < 20 그리고 no-alarm 그리고 scene-seen:dawn1_1)` | 10 | `town-plaza` | `fullbody.resident.vn.base` · `clean:bori` |
 | [`c1p02_town_high_place`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-HIGH-PLACE` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 35 그리고 클리어 < 56 그리고 no-alarm 그리고 member-owned:mate:penguin 그리고 member-owned:mate:nabi)` | 10 | `town-lit` | `clean:penguin` · `clean:nabi` |
 
-## 합류 · 11개
+## 합류
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |

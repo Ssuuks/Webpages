@@ -21,7 +21,7 @@ P01 인물 뭉치·모루·보리의 공개 인연·일상·모닥불 72개는 [
 - [마을 콘텐츠 첫 노출 표](../../../lore/SCENARIO.md#마을-콘텐츠-리밸런싱--p01-이월-및-p02-첫-노출-우선순위-사용자-방향-승인-세부-후보)는 순서 후보이며 실제 공개 대장과 구분한다. 모루 일상 05는 현행 03(나비)·04(보리)를 거친다. 보리 NPC 생활 대사는 정본상 전투 소유와 별개지만 현재 광장 기능은 전투 소유 이후만 제공하며, 일상 12는 09의 전역 L56 조건을 상속한다. 이 편차는 문구 수정으로 해결된 것으로 보지 않는다.
 - P02의 `br_p02_familiar_face`는 `br_p02_chief` 취임을 본 뒤 전역 L21–35의 마을 귀환에서 나온다(2026-12-23).
 
-## 인연 · 43개
+## 인연
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
@@ -69,7 +69,7 @@ P01 인물 뭉치·모루·보리의 공개 인연·일상·모닥불 72개는 [
 | [`br_puppy_bond_04`](../../../assets/catalog/narrative-product.js) | [puppy.md](../cast/puppy.md) · `### br_puppy_bond_04` | `event` `(이벤트 = bond:puppy:4 그리고 member-owned:mate:puppy 그리고 bond-stage:mate:puppy ≥ 4 그리고 scene-seen:ending1)` | 8 | `p06-entrance` | `clean:puppy` |
 | [`br_puppy_bond_05`](../../../assets/catalog/narrative-product.js) | [puppy.md](../cast/puppy.md) · `### br_puppy_bond_05` | `event` `(이벤트 = bond:puppy:5 그리고 member-owned:mate:puppy 그리고 bond-stage:mate:puppy ≥ 5 그리고 scene-seen:ending1)` | 9 | `p06-entrance` | `clean:puppy` |
 
-## 모닥불 · 26개
+## 모닥불
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |

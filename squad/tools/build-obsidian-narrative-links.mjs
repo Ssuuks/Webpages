@@ -1,5 +1,5 @@
 // C01 서사 조회표 생성. 표와 집계만 소유하고, 표 밖의 손글(검수 기록·설명)은 그대로 둔다.
-// 줄 번호는 적지 않는다. 장면 ID와 원고 제목으로 찾는다(다른 장면이 바뀌어도 행이 변하지 않게).
+// 줄 번호와 제목 속 개수는 적지 않는다(개수가 바뀌면 제목 링크가 끊긴다. 집계는 narrative-links.md 위쪽). 장면 ID와 원고 제목으로 찾는다(다른 장면이 바뀌어도 행이 변하지 않게).
 import {readFileSync,writeFileSync} from 'node:fs';
 import {dirname,basename,posix as path} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -54,7 +54,7 @@ const outputs=new Map(), order=[];
 for(const name of Object.keys(files)){
  const file=wiki+'/'+name, lines=read(file).split('\n'), out=[], done=new Set();
  for(let i=0;i<lines.length;i++){
-  const m=lines[i].match(/^## (.+?) · \d+개$/);
+  const m=lines[i].match(/^## (.+?)(?: · \d+개)?$/);
   if(!m||!(/^C1-P\d+$|^이벤트 /.test(m[1])||m[1]===MEET||Object.values(eventGroup).includes(m[1]))){out.push(lines[i]);continue;}
   // 이 제목 아래에서 장면 표만 새로 만든다. 표 앞뒤의 손글은 그 자리에 둔다.
   let end=i+1;while(end<lines.length&&!/^#{1,2} /.test(lines[end]))end++;
@@ -68,12 +68,12 @@ for(const name of Object.keys(files)){
   done.add(g);
   // 장면이 모두 사라진 묶음은 제목과 표를 지우되, 손글이 남아 있으면 조용히 버리지 않고 알린다.
   required(list||!(before+after),name+': 장면이 없는 ‘'+g+'’ 아래에 설명글이 남아 있습니다. 옮기거나 지우세요.');
-  if(list){out.push('## '+g+' · '+list.length+'개','',...(before?[before,'']:[]),...head,...list.map(e=>row(file,e)),'',...(after?[after,'']:[]));order.push(g);}
+  if(list){out.push('## '+g,'',...(before?[before,'']:[]),...head,...list.map(e=>row(file,e)),'',...(after?[after,'']:[]));order.push(g);}
   i=end-1;
  }
  for(const [g,list] of groups)if(fileOf(g)===name&&!done.has(g)){
   while(out.at(-1)==='')out.pop();
-  out.push('','## '+g+' · '+list.length+'개','',...head,...list.map(e=>row(file,e)),'');order.push(g);
+  out.push('','## '+g,'',...head,...list.map(e=>row(file,e)),'');order.push(g);
  }
  outputs.set(file,out.join('\n').replace(/\n+$/,'\n'));
 }
