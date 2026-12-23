@@ -165,7 +165,7 @@ export function createFortView(ctx) {
         if (short) why = `${short} 부족`;
       }
       const btn = { label: c ? (lv ? `${c.lv}단계로` : '짓기') : '최고 단계', sub: c ? cost(c.coin, c.parts) : '', disabled: purchasing || alarm || !!why };
-      const effects={barricade:'충돌 손실을 대신 받음 · 파손되면 멈춤',tower:'정찰 표식과 지원 사격',lamp:'범위 안의 적을 느리게',bell:'위기 때 잃은 병력 일부 복귀 (1번)',magazine:'잠깐씩 사격 지원',infirmary:'잃은 병력을 조금씩 회복 (한도 있음)',mg_tower:'가까운 적에 연속 사격',mortar:'잠시 뒤 넓게 포격'};
+      const effects={barricade:'충돌 손실을 대신 받음 (파손되면 멈춤)',tower:'정찰 표식과 지원 사격',lamp:'범위 안의 적을 느리게',bell:'위기 때 잃은 병력 일부 복귀 (1번)',magazine:'잠깐씩 사격 지원',infirmary:'잃은 병력을 조금씩 회복 (한도 있음)',mg_tower:'가까운 적에 연속 사격',mortar:'잠시 뒤 넓게 포격'};
       const eff = effects[F.id];
       const facility = card(F.dedicated ? dedicated : s1, title, eff, btn, () => purchase(F.id,lv,F.name), false, sc ? 'scar' : '');
       facility.dataset.facility = F.id;

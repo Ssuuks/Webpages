@@ -187,7 +187,7 @@ export const descriptions = {
   'enh:burst.rare': `본대가 맞힌 적 ${ignite(T.seed)}`,
   'enh:burst.legend': `본대가 맞힌 적 ${around(T.pressure.power,T.pressure.r)}`,
   'enh:rapid.rare': `본대가 처치하면 ${T.haste.t}초간 공격 속도 +${pct(T.haste.speed-1)}`,
-  'enh:rapid.legend': `본대 공격 속도 +${pct(T.storm.speed-1)} · 공격력 +${pct(T.storm.power-1)}`,
+  'enh:rapid.legend': `본대 공격 속도 +${pct(T.storm.speed-1)}, 공격력 +${pct(T.storm.power-1)}`,
   'enh:frost.rare': `빙결된 적·보스에게 본대 피해 +${pct(T.crack)}`,
   'enh:frost.legend': stopText(T.freeze),
   'enh:sniper.rare': `대장 스킬 충전 속도 +${pct(T.charge-1)}`,
