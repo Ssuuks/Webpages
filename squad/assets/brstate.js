@@ -63,12 +63,14 @@ export function acknowledgeSettlement(d, token) {
    this save timeline; deterministic migration of legacy FIFO, never consume on read.
    Restore intentionally restores the FIFO identity at the backup point. */
 export const NEWS_MAX = 16;
+/* 없앤 기능의 소식(꾸미기)은 이미 쌓인 저장에서도 읽는 순간 빠진다. */
+const RETIRED_NEWS = new Set(['deco']);
 export function normalizedNews(t) {
   const raw = Array.isArray(t.news) ? t.news : [];
   const old = Array.isArray(t.newsIds) && t.newsIds.length === raw.length ? t.newsIds : [];
   let seq = integer(t.newsSerial);
   for (const id of old) seq = Math.max(seq, integer(id));
-  const pairs = raw.map((n, i) => ({ n, id: integer(old[i]) })).filter(x => x.n && typeof x.n === 'object' && typeof x.n.k === 'string').slice(-NEWS_MAX);
+  const pairs = raw.map((n, i) => ({ n, id: integer(old[i]) })).filter(x => x.n && typeof x.n === 'object' && typeof x.n.k === 'string' && !RETIRED_NEWS.has(x.n.k)).slice(-NEWS_MAX);
   const used = new Set();
   // Recover invalid sidecar deterministically, without reusing live IDs.
   for (const x of pairs) {
@@ -96,10 +98,10 @@ export function takeNews(t, max) {
   install(t, state);
   return out;
 }
-/* Drop a run of rows by position; the remaining rows keep their IDs and order. */
-export function dropNews(t, from, count) {
-  const state = normalizedNews(t);
-  state.news.splice(from, count); state.ids.splice(from, count);
+/* Drop rows by position; the remaining rows keep their IDs and order. */
+export function dropNews(t, positions) {
+  const state = normalizedNews(t), gone = new Set(positions), stay = (_, i) => !gone.has(i);
+  state.news = state.news.filter(stay); state.ids = state.ids.filter(stay);
   install(t, state);
 }
 /* Every unread row, oldest first. Read-only. */

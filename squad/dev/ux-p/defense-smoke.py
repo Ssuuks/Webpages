@@ -53,10 +53,11 @@ def check(page):
             shot(screen,panel)
             expect(loc(f'#{prefix}Body [data-section="{panel}"]').first).to_be_visible()
             expect(loc('#'+prefix+'Back')).to_be_in_viewport(ratio=1)
-        for name in ['Coins','Parts']:
-            tap('#'+prefix+name)
+        for name in ['coins','parts','stars']:
+            button=f'{screen} [data-resource="{name}"]'
+            tap(button)
             expect(loc('#resourceHint')).to_be_visible()
-            tap('#'+prefix+name)
+            tap(button)
         tap('#'+prefix+'Back')
         expect(loc('#scrRaid')).to_be_visible()
         expect(loc('#rdConsN')).to_have_text('1/3 선택')

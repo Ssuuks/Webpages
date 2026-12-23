@@ -220,12 +220,12 @@ const townOf = (d) => {
   if (!d.town || typeof d.town !== 'object' || Array.isArray(d.town)) d.town = { day: 0 };
   return d.town;
 };
+/* 꾸미기 화면과 알림은 없앴다. 얻은 것의 효과(정산 코인 · 이주민)와 기록만 남아 조용히 맞춘다. */
 export function syncDeco(d, news = []) {
   const t = townOf(d), owned = decoOwned(d);
   let changed = false;
-  const progress = progressOwned(d);
   if (!t.got || typeof t.got !== 'object' || Array.isArray(t.got)) { t.got = Object.fromEntries(Object.keys(owned).map((id) => [id, 1])); changed = true; }
-  else for (const x of DECOS) if (owned[x.id] && !t.got[x.id]) { if (x.kind !== 'shop') news.push({ k: 'deco', id: x.id, from: t.found && t.found[x.id] && !progress[x.id] ? FROM.found : FROM[x.kind] }); t.got[x.id] = 1; changed = true; }
+  else for (const x of DECOS) if (owned[x.id] && !t.got[x.id]) { t.got[x.id] = 1; changed = true; }
   const stage = joyStage(d, owned);
   if (t.joy == null) { t.joy = stage; changed = true; }
   else if (stage > t.joy) { for (let lv = t.joy + 1; lv <= stage; lv++) news.push({ k: 'joy', lv }); t.joy = stage; changed = true; }
@@ -242,7 +242,6 @@ export function dayDeco(d, news = [], grantParts = (n) => { d.parts = (d.parts |
 }
 export function newsText(n) {
   if (!n) return '';
-  if (n.k === 'deco') { const x = DECO_BY_ID[n.id]; return x ? `새 꾸미기: ${x.name} — ${n.from || FROM[x.kind]}` : ''; }
   if (n.k === 'joy') { const ln = JOY_LINES[n.lv]; return ln ? `마을이 ${JOY_NAMES[n.lv]}! ${ln.who}: ${ln.text}` : ''; }
   if (n.k === 'mig') return `이주민 ${n.n}명이 한꺼번에 왔어요`;
   if (n.k === 'fest') return `축제! 부품 +${n.parts}`;
