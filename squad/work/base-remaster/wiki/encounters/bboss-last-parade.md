@@ -15,5 +15,8 @@ native_hd3_status: "기존 코드 도트"
 - [제품 전투 카탈로그](../../../../assets/catalog/battle-foes.js): bboss:last-parade · 연결 키 kingboss:last-parade
 - [기존 적 작업판](../../FOE-BOARD.md)은 탐색용. 실제 수치·등급·행동은 카탈로그에서 확인.
 - [HD3 등록](../../../../assets/pix/bg3-native-roster.js): 기존 코드 도트 · [퍼레이드 차 코드 도트](../../../../assets/pix/bosses.js) · [표시 코드](../../../../assets/render.js). 등록은 해당 판 출현·로딩 성공·전용 동작까지 보장하지 않는다.
+- [보스 전투/경고](../objects/systems/boss-duel.md) · 실제 패턴 종류: 카탈로그 목록 없음; 별도 전투 연결 확인
+- 본편 출현 P: [C02-P06](../objects/phases/c02-p06.md)
+- [인물/보스 정본](../../bosses/parade.md)
 
 [엔진 상태 지도](../engine.md)

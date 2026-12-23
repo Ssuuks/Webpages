@@ -1,0 +1,28 @@
+---
+wiki_kind: "squad-object"
+object_id: "system:map-briefing"
+object_kind: "systems"
+aliases: ["T0~T5", "맵 정의", "전투편성", "맵 유형", "상성", "유불리", "출격 브리핑"]
+---
+
+# 맵 유형·출격 브리핑
+
+제품 조회 — 실제 구현의 소유권은 아래 파일에 있다.
+
+출격 전에 맵의 특성과 비중을 실제 배치에서 뽑아 보여 준다. 화면의 맵 유형은 <!--fact:maptype.names-->기본·대량발생·정예 등장·험난한 길·변칙 공격<!--/fact-->이고, 내부 T0~T5는 측정 축이다. 생성기로 만든 맵은 <!--fact:maptype.levels-->C02 P01 L3·4·7·8·13<!--/fact-->이며 이 판들만 유리한 편성을 표시한다. 나머지 맵의 유불리는 재지 않았으므로 추정해서 권하지 않는다.
+
+## 원본
+
+- [assets/battle/stage-routes.js](../../../../../assets/battle/stage-routes.js)
+- [assets/battle/campaign-view.js](../../../../../assets/battle/campaign-view.js)
+- [assets/c1.js](../../../../../assets/c1.js)
+- [assets/c02.js](../../../../../assets/c02.js)
+- [assets/mode/campaign-stage-definition.js](../../../../../assets/mode/campaign-stage-definition.js)
+- [assets/mode/map-types.js](../../../../../assets/mode/map-types.js)
+- [assets/mode/c02-balance.js](../../../../../assets/mode/c02-balance.js)
+
+## 관련 객체
+
+[캠페인 출격](campaign.md) · [regions/desert](../regions/desert.md) · [regions/snow](../regions/snow.md) · [regions/city](../regions/city.md) · [regions/forest](../regions/forest.md) · [regions/lava](../regions/lava.md) · [regions/park](../regions/park.md) · [guide/map-briefing.md](../../guide/map-briefing.md) · [기본](../map-types/basic.md) · [대량발생](../map-types/swarm.md) · [정예 등장](../map-types/elite.md) · [험난한 길](../map-types/rough.md) · [변칙 공격](../map-types/trick.md)
+
+[시스템 조회](index.md) · [객체 조회](../../objects-index.md)

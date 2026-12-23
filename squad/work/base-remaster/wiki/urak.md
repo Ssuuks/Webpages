@@ -19,4 +19,4 @@ actor_id: "urak"
 
 **최신 서사와 남은 옛 문구를 구분한다.** [#566](https://github.com/Ssuuks/Webpages/pull/566)은 C01 본편의 금관 문구를 제거하고 진보스 아트 키를 유지했다. [#567](https://github.com/Ssuuks/Webpages/pull/567)은 SCENARIO 참고 문구를 정리했다. 둘 다 main에 반영됐다. 이 위키는 소유 원고를 변경하지 않는다.
 
-[우락이 소유 원고](../bosses/urak.md)와 [성장·해금](../BR4-CONTENT-PROGRESSION.md#L49), [전장 설명](../../../lore/FIELD.md#L132), [기존 제품 계약](../../../STORY.md#L73), [레거시 렌더 경로](../../../assets/pix/bosses.js#L1058)에는 옛 금관 표현이 남아 있다. 이 목록은 대표 예시이며 전수 목록이 아니다. C01 서사의 최신 판단은 SCENARIO와 실제 장면 연결을 따르고, 잔존 문구 정리는 [서사 검토 보드 #562](https://github.com/Ssuuks/Webpages/pull/562)에서 별개로 추적한다. 내부 `king` 키·전투 등록·별도 납품 상태는 각각 다른 원본에서 확인한다.
+[우락이 소유 원고](../bosses/urak.md)와 [성장·해금](../BR4-CONTENT-PROGRESSION.md#2-획득-구조와-단계-계약), [전장 설명](../../../lore/FIELD.md#3-보스-패턴--터줏대감의-버릇), [기존 제품 계약](../../../STORY.md#31-장-하나의-틀), [레거시 렌더 경로 · `bossSheet`](../../../assets/pix/bosses.js)에는 옛 금관 표현이 남아 있다. 이 목록은 대표 예시이며 전수 목록이 아니다. C01 서사의 최신 판단은 SCENARIO와 실제 장면 연결을 따르고, 잔존 문구 정리는 [서사 검토 보드 #562](https://github.com/Ssuuks/Webpages/pull/562)에서 별개로 추적한다. 내부 `king` 키·전투 등록·별도 납품 상태는 각각 다른 원본에서 확인한다.
