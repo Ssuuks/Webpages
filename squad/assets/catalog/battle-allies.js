@@ -1,6 +1,6 @@
 // CD-E06-AB production allied definitions. All numbers provisional; no runtime imports; ammo numbers come from combat-tuning.js.
 // IDs are stable data references, not character definitions or engine dispatch keys.
-import { AMMO_LIVE, GUN_ROUND } from './combat-tuning.js';
+import { AMMO_LIVE, GUN_PIERCE, GUN_ROUND } from './combat-tuning.js';
 const S = value => ({ value, unit: 'Sec' }), M = value => ({ value, unit: 'M' });
 const def = (namespace, key, data, anchor) => ({ namespace, id: namespace + ':' + key,
   source: 'catalog/battle-allies.js; roster.js#' + anchor, data });
@@ -29,7 +29,7 @@ export function bodyWeaponId(rosterKey) {
 // The two chosen guns have their own attack types: heroes and arcs of the 'rifle'/'shotgun' types keep their affinity when a gun is tuned.
 const guns = [
   { key: 'rifle', type: 'light', hz: 10, range: 30, pad: 0.42, speed: 45, coef: GUN_ROUND.rifle },
-  { key: 'shotgun', type: 'body-shotgun', hz: 4, range: 24, pad: 1.52, speed: 40, coef: GUN_ROUND.shotgun },
+  { key: 'shotgun', type: 'body-shotgun', hz: 4, range: 16, pad: 0, spread: 12, speed: 40, sweep: 2, coef: GUN_ROUND.shotgun, pierce: GUN_PIERCE.shotgun },
   { key: 'marksman', type: 'body-rifle', hz: 3, range: 40, pad: 0.12, speed: 120, coef: GUN_ROUND.marksman },
 ];
 const profiles = ['pierce'];
@@ -37,8 +37,9 @@ const gunAbility = (g, profile = '') => ability('gun-' + g.key + (profile ? '-' 
   ...atk(g.type), coefficient: g.coef * (profile === 'pierce' ? 0.96 : 1), period: S(1 / g.hz), range: M(g.range),
   targeting: { mode: 'forward' },
   autoTrigger: 'continuous',
-  volley: { count: 1, spreadDeg: 0, lane: { from: 'body', pad: g.pad, jitter: 0.8 } },
-  delivery: projectile(g.speed, g.range, profile === 'pierce' ? AMMO_LIVE.pierce[0].hits : 1, profile === 'pierce' ? AMMO_LIVE.pierce[0].retain : 1)
+  volley: { count: 1, spreadDeg: g.spread ?? 0, lane: { from: 'body', pad: g.pad, jitter: 0.8, ...(g.sweep ? { sweep: g.sweep } : {}) } },
+  delivery: projectile(g.speed, g.range, (g.pierce?.hits ?? 1) + (profile === 'pierce' ? AMMO_LIVE.pierce[0].hits - 1 : 0),
+    profile === 'pierce' ? AMMO_LIVE.pierce[0].retain : (g.pierce?.retain ?? 1))
 }, 'GUNS/AMMO');
 const healing = (key, coefficient, period, anchor) => ability(key, { coefficient, period: S(period), range: M(2),
   targeting: { mode: 'self' }, filter: 'friendly', shape: circle(2, 4), effects: ['l2effect:mend'] }, anchor);

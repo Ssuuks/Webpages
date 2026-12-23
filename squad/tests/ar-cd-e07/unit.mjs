@@ -520,7 +520,9 @@ test('body continuous fire: every product body profile shoots without targets; o
       assert.equal(v.foes.length,0);
       for(const p of v.projectiles) {
         assert.equal(p.source,'body','specials must not shoot into empty space');
-        assert.ok(Math.abs(p.dx)<1e-9&&p.dz>0,'forward only');
+        // 산탄총은 부대 앞에서 바깥으로 퍼지는 부채꼴(12°), 나머지는 정면. 모였다 퍼지는 탄은 없다.
+        if(weapon==='shotgun') assert.ok(Math.abs(p.dx)<=Math.sin(6*Math.PI/180)+1e-9&&p.dz>0&&p.dx*p.x>=-1e-9,'outward fan');
+        else assert.ok(Math.abs(p.dx)<1e-9&&p.dz>0,'forward only');
         seen.add(p.act);
       }
     };
