@@ -5188,15 +5188,31 @@ export function createRenderer(cvs, opt = {}) {
   // 꼬리가 몸을 벗어나고(2.6m) 총구에서 원래 줄로 모이는(5m) 동안만. 적·게이트 위에 보이는 순서는 그대로다(shotPass).
   const LAUNCH_NEAR = 7.8;
   /* 산탄총 본대(표시 전용): 좌우는 엔진이 번갈아 쏜다(lane.sweep). 사격마다 그쪽 총구에서 짧고 굵은 불꽃이 "빵" 터졌다
-     바로 사라지고, 탄알은 짧은 꼬리를 단 채 실제 탄 자리로 날아간다. 이어지는 화염 줄기는 만들지 않는다. 판정은 탄 그대로 */
-  const BLAST_LIFE=.16, BLAST_LEN=7, BLAST_TAIL=2.2, BLAST_SCATTER=1.8;
+     바로 사라지고, 탄알은 짧은 꼬리를 단 채 실제 탄 자리로 날아간다. 이어지는 화염 줄기는 만들지 않는다. 판정은 탄 그대로.
+     뚫고 지나가는 범위 공격이라 병사·좀비·게이트보다 아래 층에 그린다: 불꽃은 닿는 끝 깊이에, 탄알은 제 깊이보다 조금 먼 곳에 끼워 정렬한다 */
+  const BLAST_LIFE=.16, BLAST_LEN=7, BLAST_TAIL=2.2, BLAST_SCATTER=1.8, TRACER_UNDER=1.5;
   const blasts=[];
   let blastActs=new Set();
+  // 탄알 하나: 밝은 머리 + 주황 꼬리
+  function drawShotgunTracer(s, b, alpha) {
+    const muzzleZ = s.squad.z + SQUAD_DEPTH * (s.battleRadius ?? radius(s.squad.n)) + 0.15;
+    // 한 사격의 탄알이 빗살처럼 한 줄로 서지 않게 앞뒤로 흩어 그린다(그림만)
+    const z=b.z+BULLET_SPEED*DT*(alpha-1)+((b.id*0.618034)%1-.5)*BLAST_SCATTER;
+    if(z<muzzleZ+.2||!project(view,b.x,.75,z))return;
+    const hx=P.x, hy=P.y, k=P.s, back=Math.min(BLAST_TAIL,z-muzzleZ);
+    if(!project(view,b.x-(b.dx||0)*back,.75,z-back))return;
+    const ammo=shotAmmo(s);
+    ctx.save(); ctx.lineCap='round';
+    ctx.strokeStyle=(ammo?AMMO_COL[ammo]:null)??'#f59a37'; ctx.lineWidth=Math.max(3,k*.27);
+    ctx.beginPath(); ctx.moveTo(P.x,P.y); ctx.lineTo(hx,hy); ctx.stroke();
+    ctx.strokeStyle='#fff9d5'; ctx.lineWidth=Math.max(1.5,k*.13);
+    ctx.beginPath(); ctx.moveTo((P.x+hx)/2,(P.y+hy)/2); ctx.lineTo(hx,hy); ctx.stroke();
+    ctx.restore();
+  }
   function drawShotgunBlasts(s, alpha) {
     if(!bg3Fx){blasts.length=0;return;}
     const half = s.battleRadius ?? radius(s.squad.n);
     const muzzleZ = s.squad.z + SQUAD_DEPTH * half + 0.15;
-    const ext = BULLET_SPEED * DT * (alpha - 1);
     const ammo=shotAmmo(s), color=ammo?AMMO_COL[ammo]:undefined;
     const now=new Map();   // 사격(act) → 탄알의 분대 중심 기준 좌우 자리
     for(const b of s.bullets)if(b.source==='body'&&b.g==='s'){
@@ -5205,21 +5221,6 @@ export function createRenderer(cvs, opt = {}) {
     }
     for(const [act,row] of now)if(!blastActs.has(act)&&s.squad.n>0)blasts.push({at:time,off:Math.max(-half,Math.min(half,row.sum/row.n)),seed:act,color});
     blastActs=new Set(now.keys());
-    // 탄알: 밝은 머리 + 주황 꼬리
-    ctx.save(); ctx.lineCap='round';
-    for(const b of s.bullets){
-      if(b.source!=='body'||b.g!=='s')continue;
-      // 한 사격의 탄알이 빗살처럼 한 줄로 서지 않게 앞뒤로 흩어 그린다(그림만)
-      const z=b.z+ext+((b.id*0.618034)%1-.5)*BLAST_SCATTER;
-      if(z<muzzleZ+.2||!project(view,b.x,.75,z))continue;
-      const hx=P.x, hy=P.y, k=P.s, back=Math.min(BLAST_TAIL,z-muzzleZ);
-      if(!project(view,b.x-(b.dx||0)*back,.75,z-back))continue;
-      ctx.strokeStyle=color??'#f59a37'; ctx.lineWidth=Math.max(3,k*.27);
-      ctx.beginPath(); ctx.moveTo(P.x,P.y); ctx.lineTo(hx,hy); ctx.stroke();
-      ctx.strokeStyle='#fff9d5'; ctx.lineWidth=Math.max(1.5,k*.13);
-      ctx.beginPath(); ctx.moveTo((P.x+hx)/2,(P.y+hy)/2); ctx.lineTo(hx,hy); ctx.stroke();
-    }
-    ctx.restore();
     // 총구 불꽃: 처음부터 크게 터지고 짧게 흩어진다
     for(let i=blasts.length-1;i>=0;i--){
       const o=blasts[i], age=time-o.at;
@@ -6948,6 +6949,10 @@ export function createRenderer(cvs, opt = {}) {
       }
     }
     for (const p of s.props) if (p.alive && p.z < zMax && p.z > view.camZ + 1.5) push(p.z - 0.35, 2, p);
+    if (bg3Fx && s.phase !== 'won' && s.phase !== 'lost') {   // 산탄 사격: 아래 층(drawShotgunBlasts 주석)
+      push(q.z + SQUAD_DEPTH * R + BLAST_LEN + 1, 17, null);
+      for (const b of s.bullets) if (b.source === 'body' && b.g === 's' && b.z < zMax) push(b.z + TRACER_UNDER, 18, b);
+    }
     for (const w of wrecks) if (w.on) { if (w.z < view.camZ + 1.5) w.on = false; else if (w.z < zMax) push(w.z - 0.3, 14, w); }
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
     for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
@@ -7016,6 +7021,8 @@ export function createRenderer(cvs, opt = {}) {
           if (s.phase !== 'won' && s.phase !== 'lost' && Number.isFinite(shotPlane)) drawBullets(s, alpha, 'launch', shotPlane);
           break;
         case 11: if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, 'behind'); break;
+        case 17: drawShotgunBlasts(s, alpha); break;
+        case 18: drawShotgunTracer(s, it.o, alpha); break;
         default:
       }
     }
@@ -7035,7 +7042,6 @@ export function createRenderer(cvs, opt = {}) {
     drawSpits(s, lag);
     drawRockets(s, lag, qx, R);
     if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, 'air', shotPlane);   // 끝난 판의 총알은 멈춰 있으니 그리지 않는다
-    if (s.phase !== 'won' && s.phase !== 'lost') drawShotgunBlasts(s, alpha);
     for(const m of [bodyTracerOrigins,launchOrigins])for(const [id,o] of m)if(o.frame!==shotFrame)m.delete(id);
     drawTracers(rdt);
     if (s.phase !== 'won' && s.phase !== 'lost') specialFx(s, qx, R);

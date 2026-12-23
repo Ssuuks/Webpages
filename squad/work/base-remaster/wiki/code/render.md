@@ -179,6 +179,7 @@
 - `drawSaw`
 - `drawScenery`
 - `drawShotgunBlasts`
+- `drawShotgunTracer`
 - `drawSnowball`
 - `drawSpecial`
 - `drawSpits`
