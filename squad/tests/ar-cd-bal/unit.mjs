@@ -273,7 +273,9 @@ test('V3 region bosses and kings past L35 stay a fight: the act shows, moving wi
 test('V3 midbosses last long enough to act, and average formations reach the ones that V3 had cut off',()=>{
   for(const [chapter,L] of [[1,47],[1,63],[1,69],[1,81],[2,12],[2,38],[2,45],[2,60]]){
     const at=(chapter===2?'C02 L':'L')+L,r=runBossStage(content,L,{chapter,bot:'person1'});
-    assert.equal(r.outcome,'won',at);assert.ok(r.acts>=1&&r.seconds>=8&&r.seconds<=24,at+' '+r.seconds+' s, acts '+r.acts);
+    assert.equal(r.outcome,'won',at);
+    // APPROVED-DIFF 2026-12-23: chapter one gate-keepers outlast a squad that stands still (BOSS_FIT), so their fights run longer.
+    assert.ok(r.acts>=1&&r.seconds>=8&&r.seconds<=(chapter===1?40:24),at+' '+r.seconds+' s, acts '+r.acts);
   }
 });
 

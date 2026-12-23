@@ -153,8 +153,8 @@ const MID_BASICS = { slam: { every: 5, first: 4 }, double: { every: 7, first: 4 
 const MIDS = [
   ['mid-lost-giant', '길 잃은 거인', 400, 4, 'brawl', ['charge', 'slam'], {}, ['tank', 'melee'], 77],
   ['mid-yeti', '설인', 460, 4, 'far', ['snowball', 'slam'], {}, ['tank', 'area', 'summon'], 78],
-  // Two walls and an open lane instead of a weak wall to break.
-  ['mid-demolition', '철거 작업자', 480, 5, 'far', ['wall', 'slam'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 } } }, ['tank', 'area', 'summon'], 79],
+  // Two walls and an open lane instead of a weak wall to break: too thick to shoot down in time, so the answer is the open lane.
+  ['mid-demolition', '철거 작업자', 480, 5, 'far', ['wall', 'slam'], { wall: { every: 9, weak: undefined, size: { secs: 14, share: 1 } } }, ['tank', 'area', 'summon'], 79],
   ['mid-mycelium', '균사 거인', 430, 4, 'near', ['split', 'volley'], { split: { every: 9, count: 1, life: 5 } }, ['tank', 'ranged', 'summon'], 80],
   ['mid-coal', '석탄 노동 거인', 500, 5, 'far', ['coal', 'slam'], { coal: { every: 4 } }, ['tank', 'ranged', 'melee'], 82],
   ['mid-conductor', '악단 지휘자', 450, 4, 'far', ['march', 'slam'], { march: { every: 5 } }, ['tank', 'melee', 'summon'], 84],
