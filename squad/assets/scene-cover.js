@@ -8,6 +8,7 @@ export const COVER_HINT = 350, COVER_CAP = 8000, COVER_FADE = 160;
 
 const twoFrames = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
 
+/** 화면이 바뀌는 동안 그림이 준비될 때까지 덮는 가림막을 만든다. */
 export function createSceneCover(el, { frame = twoFrames, still = () => false } = {}) {
   const note = el.querySelector('[role="status"]');
   const shown = new Set();

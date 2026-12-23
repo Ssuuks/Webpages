@@ -22,6 +22,7 @@ const damage = (basis, factor) => ({ kind: 'hp', mode: 'damage', basis, factor }
 // Save/roster keys predate the #297 body-weapon roles. Never reinterpret an old
 // 'rifle' unlock as the new long-range rifle: translate at the battle boundary.
 export const BODY_WEAPON_IDS = Object.freeze({rifle:'bweapon:smg',shotgun:'bweapon:shotgun',marksman:'bweapon:rifle'});
+/** 영웅 명부의 총 이름을 전투용 총 ID로 바꾼다. */
 export function bodyWeaponId(rosterKey) {
   if (!Object.hasOwn(BODY_WEAPON_IDS, rosterKey)) throw new TypeError('Unknown roster gun: '+rosterKey);
   return BODY_WEAPON_IDS[rosterKey];

@@ -4,7 +4,9 @@ import {QUEST} from '../quest.js';
 import {count,reject} from './progress.js';
 import {accepted,frozen,legacyMate,narrativeProjection,own,stableMate,token,record} from './narrative-context.js';
 import { C1_LEVELS } from '../c1.js';
+/** 인연 기록의 처음 값을 만든다. */
 export const createRelationship=()=>frozen({members:{},campDay:-1});
+/** 인연 기록을 화면과 옛 규칙이 읽는 동료 이름 기준으로 바꾼다. */
 export const bondProjection=state=>frozen(Object.fromEntries(Object.entries(state.members).map(([id,b])=>[legacyMate(id),b])));
 function projection(state,ctx){return narrativeProjection({...ctx,relationship:state});}
 function owned(d,id){const key=legacyMate(id);return key&&own(d.mates,key)?key:null;}

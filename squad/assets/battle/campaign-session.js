@@ -184,6 +184,7 @@ export const GROWTH_CAMPAIGN_REFERENCE = 0.7;
 // foes converted for the troops that actually fight them. Stages at or below the cap keep par × 0.7.
 export const GROWTH_CAMPAIGN_PAR_CAP = 150;
 export const campaignGrowthReference = par => Math.max(1,Math.round(Math.min(par,GROWTH_CAMPAIGN_PAR_CAP)*GROWTH_CAMPAIGN_REFERENCE));
+/** 레벨과 출격 편성으로 캠페인 전투 한 판을 만든다. */
 export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,star3Troops,growthV3=false,spitLead=true,troopPromotion=false,
   start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N,traceFoes=false,stageRoutes=STAGE_ROUTES,battleProfile=level.battleProfile}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
@@ -239,6 +240,7 @@ function sessionOf(battle,rewards,supports) {
   });
 }
 
+/** 저장해 둔 캠페인 전투를 검사한 뒤 이어서 연다. */
 export function restoreCampaignSession({content,checkpoint,traceFoes=false}) {
   const mode=checkpoint?.battle?.config?.mode;
   if (checkpoint?.v!==CAMPAIGN_SESSION_VERSION||!kinds.has(mode?.kind)||mode.win!=='boss'||

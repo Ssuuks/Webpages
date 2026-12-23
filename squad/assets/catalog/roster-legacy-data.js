@@ -1,5 +1,6 @@
 // Numeric/ID-only extraction. See AR-M02-HANDOFF.md for source symbols.
 export const PROGRESS_ONLY_JOIN_KINDS = Object.freeze(['c02-clear','c02-ending','c01-c02-perfect']);
+/** 호출이 아니라 이야기 진행으로만 합류하는 방식인지 본다. */
 export const progressOnlyJoin = kind => PROGRESS_ONLY_JOIN_KINDS.includes(kind);
 export const MATES_DATA = [
   {"key":"mungchi","name":"뭉치","order":0,"joinKind":"clear","joinAt":1,"lead":true,"support":true,"weight":1,"stats":[{"key":"pump","atOne":1.2,"atFive":1.4,"scaled":true},{"key":"dmg","atOne":1.12,"atFive":1.25,"scaled":true},{"key":"guard","atOne":0.1,"atFive":0.2,"scaled":true}],"skillCd":16,"skillDuration":5,"match":"flame","variantPassive":true,"variantSkill":true,"supportEffect":"rally","supportChance":[0.12,0.6],"supportParams":[{"key":"mul","value":1.3}]},

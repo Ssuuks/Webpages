@@ -1,3 +1,4 @@
+// 방어전 셈: 위협과 막을 확률, 방어 시설 · 소모품 · 장비, 졌을 때 생기는 피해와 복구 값.
 import {c02RewardUnlocked} from './c02.js';
 import { NEW_FACILITY_IDS, FACILITY_UNLOCK, FACILITY_BP, FACILITY_TRIAL, getDefenseLayout, getFacilityAutoScore } from './facilities.js';
 export { getDefenseLayout, getFacilityResultStats } from './facilities.js';
@@ -78,11 +79,15 @@ export function ensureFort(d) {
   if (!d.fort || typeof d.fort !== 'object') d.fort = { fac: {}, scar: [], sleep: 0, fixed: {} };
   return d.fort;
 }
+/** 방어 시설의 단계(없으면 0). */
 export const facLv = (d, id) => (d.fort && d.fort.fac ? d.fort.fac[id] | 0 : 0);
+/** 그 시설이 고장 났는지 본다. */
 export const scarred = (d, id) => !!(d.fort && Array.isArray(d.fort.scar) && d.fort.scar.includes(id));
 /* 쓸 수 있는 시설 단계(침식되면 0) */
 export const facOn = (d, id) => (scarred(d, id) ? 0 : facLv(d, id));
+/** 마을 단계로 정해지는 방어 시설 칸 수. */
 export const facSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, townStage(d)))];
+/** 칸을 차지하는 방어 시설 수. */
 export const facCount = (d) => FACS.filter((f) => !f.dedicated && facLv(d, f.id) > 0).length;
 
 /* ---------- 확률(STORY.md 7.5) ---------- */
@@ -151,6 +156,7 @@ export function consFix(d, c, k, pick = {}) {
   }
   return out;
 }
+/** 고른 소모품의 값(코인 · 부품). */
 export function consCost(d, cons, B = baseB(d)) {
   let coin = 0, parts = 0;
   for (const id of Object.keys(cons)) {
@@ -188,6 +194,7 @@ export function autoCalc(d, c, k, pick = {}, facilityConfig = FACILITY_TRIAL) {
 /* 방어 시트에 보이는 전력 비교 — 내부 셈(R · 몫 · 배율 · 위협)은 쓰지 않는다 */
 /* 전세 — 막을 확률로 정해 화면의 %와 늘 같은 말을 한다 */
 export const RAID_EDGE = [[0.95, '아군 압도적 우세'], [0.8, '아군 우세'], [0.6, '아군 소폭 우세'], [0.4, '백중세'], [0.25, '아군 소폭 열세'], [0, '아군 열세']];
+/** 막을 확률을 유리 · 불리 같은 말로 바꾼다. */
 export const raidEdge = (p) => (RAID_EDGE.find(([min]) => Math.round(100 * p) >= Math.round(100 * min)) || RAID_EDGE[RAID_EDGE.length - 1])[1];
 function powerSummary(d, n, g, cons) {
   const units = d.guard ? d.guard.units.filter((u) => !(u.hurt > 0)).length : 0;
@@ -199,9 +206,13 @@ function powerSummary(d, n, g, cons) {
 
 /* ---------- 무엇이 열렸나 · 값 ---------- */
 export const autoOpen = (d) => facOn(d, 'tower') > 0;
+/** 자동 방어를 못 쓰는 이유. */
 export const autoWhy = (d) => (facLv(d, 'tower') ? '감시탑 수리 필요' : '1장 3지역 클리어 필요 (감시탑)');
+/** 경비 고용(반드시 막는 방어)이 열렸는지 본다. */
 export const hireOpen = (d) => endedCycles(d) >= 1;
+/** 자동 방어 값(코인). */
 export const autoCost = (d, B = baseB(d)) => up(B * DEF.auto);
+/** 경비 고용 값(코인). 뒤 행렬일수록 비싸다. */
 export function hireCost(d, k0, B = baseB(d)) {
   const k = raidK(k0);
   return up(B * (DEF.hire[0] + ((DEF.hire[1] - DEF.hire[0]) * (k - 1)) / (RAID.n - 1)));
@@ -288,6 +299,7 @@ export const facUnlocked=(d,id)=>!FACILITY_UNLOCK[id]||(d.maxL|0)>=FACILITY_UNLO
 
 /* ---------- 복구(STORY.md 7.8) ---------- */
 export const needRepair = (d) => !!(d.fort && ((d.fort.scar && d.fort.scar.length) || d.fort.sleep > 0));
+/** 시설 하나를 고치는 값. */
 export const repairCost = (d, B = baseB(d)) => ({ coin: up(B * DEF.repair.b), parts: DEF.repair.parts });
 /* 고친다: 흔적 하나(먼저 생긴 것)를 걷고 홀린 주민을 모두 데려온다. how = 'pay'(값) | 'run'(복구 의뢰 판을 이겼다 — 무료) */
 export function repair(d, how = 'pay') {
@@ -333,16 +345,20 @@ export const bellBack = (d, lost) => Math.floor(Math.max(0, lost) * 0.1 * facOn(
 
 /* ---------- 막사: 훈련 · 전술 장비(STORY.md 7.3) ---------- */
 const today = (d) => (d.town && d.town.day) | 0;
+/** 오늘 이미 훈련했는지 본다. */
 export const trainedToday = (d) => !!(d.guard && d.guard.train != null && d.guard.train === today(d));
+/** 병과 조 훈련의 값과 얻는 경험치. */
 export function trainCost(d, u, B = baseB(d)) {
   if (!u) return null;
   return { coin: up(B * DEF.train.b * (1 + DEF.train.step * (u.grade - 1)) * (1 - DEF.trainDeco.cut * Math.min(DEF.trainDeco.max, placedN(d, 'guard')))), xp: DEF.train.xp };
 }
+/** 전술 장비 하나를 만드는 값. */
 export const kitCost = (d, B = baseB(d)) => ({ coin: up(B * DEF.kit.b), parts: DEF.kit.parts });
 
 /* ---------- 방어 시트에 보이는 것 ---------- */
 /* 행렬의 꾀(2회차부터 — 배운 적 · 변이): { foes: [이름], muts: [{ name, text }] } | null */
 const FOE_NAME = { bomb: '자폭 좀비', shield: '방패 정예', cart: '수레 좀비', leap: '도약 좀비', heal: '치유 좀비', firez: '불 좀비', mole: '땅굴 좀비', ice: '얼음 좀비' };
+/** 2회차부터 밤 행렬에 섞이는 적과 변이의 이름 · 설명. */
 export function raidTwistInfo(c, k) {
   const t = raidTwist(k, c);
   if (!t) return null;

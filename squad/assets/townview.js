@@ -26,6 +26,7 @@ const recordNamesById={
   boss_p06_l05:'매표소 앞의 인사',boss_p06_l11:'빈 객석의 인사',boss_p06_l15:'또 그 인사',
   c1p03_ep3:'첫 번째 안건',c1p03_ep2:'새로 올라간 지붕',c1p03_ep4:'다시 만난 와장창',
 };
+/** 지난 이야기 목록에 보일 장면 제목을 만든다. */
 export function recordTitle(title,id=''){
   const named=recordNamesById[String(id).replace(/^narrative-scene:/,'')];
   if(named)return named;
@@ -41,6 +42,7 @@ export const recordTabs = [
   {id:'past',name:'지난 이야기',opens:'past',screen:'scrPast'},
   {id:'log',name:'전투 기록',opens:'log',screen:'scrLog'},
 ];
+/** 마을 메뉴 세 묶음(작전본부 · 훈련소 · 모닥불)과 열린 탭을 정한다. */
 export function villageGroups(d, flags = {}) {
   if (!flags.settled) return [];
   const tab=(id,name,screen)=>({id,name,opens:id,screen});
@@ -62,6 +64,7 @@ export function villageGroups(d, flags = {}) {
 export const HOME = {id:'home',name:'홈'};
 // Records are a home shortcut, not an operations-center tab. Keep both routes in the unlock inventory.
 export const villageMenus=(d,flags)=>flags?.settled?[...villageGroups(d,flags).flatMap(g=>g.tabs),...recordTabs]:[];
+/** 마을 첫 화면(배경 · 소식 · 메뉴)을 만든다. */
 export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) {
   const $=id=>root.querySelector('#'+id);
   const firstReturn=$('townFirstReturn'), news=$('townNews'), newsText=$('townNewsText'), newsClose=$('townNewsClose');

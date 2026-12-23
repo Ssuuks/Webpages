@@ -73,6 +73,7 @@ const DECODE_AHEAD = 6;    // 미리 펼쳐 둘 앞쪽 그림 수. 나머지는 
 const SCENES_AHEAD = 3;    // 앞 화면에서 미리 볼 장면 수: 첫 장면은 전부, 뒤 장면은 첫 컷만
 const hasVNShell = () => typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement;
 
+/** 이야기 장면을 재생하고 지난 이야기를 보여 주는 화면을 만든다. */
 export function createStoryView(ctx) {
   /* ctx: { data, scene, faceEl(id, scale), petFaceEl(id, scale), sfx, open(modeName, screenId), pop() 마을 주민 수 }
      scene(AR-I-A01 · N01 포트): enqueue(where) · next() · start(id) · finish(id, sessionId, read) · active().

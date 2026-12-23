@@ -11,6 +11,7 @@ import { firstRaidSafeReturn } from './guard.js';
 import { levelAt, worldOf, worldEnd, isWorldStart, C1_LEVELS, c1BossDef, isKingBossDef, midBossLabel } from './c1.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
+/** ID로 이야기 장면을 찾는다. */
 export const sceneById = (id) => BY_ID.get(id) || null;
 export const STORY_CYCLES = 2;   // 이야기가 있는 회차(3회차부터는 순찰 — 이야기 없음)
 
@@ -77,6 +78,7 @@ export function gravesListed(d, cycle) {
   }
   return out;
 }
+/** 그 회차에서 찾을 수 있는 이름 있는 묘비 수. */
 export const gravesTotal = (cycle) => { let n = 0; for (let ch = 1; ch <= 6; ch++) n += gravesOf(cycle, ch).filter((g) => g.name).length; return n; };
 /* 마흔두 번째 줄 — 2회차 4장 끝에 보이고(찾지 못한 사람), 2회차 엔딩에 줄이 그어진다 */
 export function lastLine(d) {

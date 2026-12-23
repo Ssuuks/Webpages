@@ -71,6 +71,7 @@ export function entryOf(s, o = {}) {
   };
 }
 
+/** 저장된 플레이 기록을 읽는다(망가졌으면 빈 목록). */
 export function loadLog(ls = globalThis.localStorage) {
   try { const a = JSON.parse(ls.getItem(LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
 }
@@ -129,6 +130,7 @@ export function summarize(log, ver = '') {
 export const PARTS_LOG_KEY = 'squad-partslog';
 export const PARTS_LOG_MAX = 600;
 let partsObserver = null;
+/** 부품이 늘거나 준 이유를 기록 쪽에 알린다. */
 export function partsEvent(d, reason, delta, meta = {}) {
   if (!partsObserver || !Number.isInteger(delta) || !delta) return;
   try { partsObserver({ reason, delta, balance: d.parts | 0, cycle: d.cycle | 0, day: d.town?.day | 0, ...meta }); } catch { /* 진단 실패는 놀이를 막지 않는다 */ }
@@ -151,9 +153,11 @@ function uniqueParts(events) {
     seen.add(key); return true;
   });
 }
+/** 저장된 부품 기록을 겹치지 않게 읽는다. */
 export function loadPartsLog(ls) {
   try { const a = JSON.parse((ls ?? globalThis.localStorage).getItem(PARTS_LOG_KEY) || '[]'); return Array.isArray(a) ? uniqueParts(a) : []; } catch { return []; }
 }
+/** 부품 기록을 이유별로 얻은 수 · 쓴 수로 모은다. */
 export function summarizeParts(events) {
   const out = new Map();
   for (const e of uniqueParts(events)) {

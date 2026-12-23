@@ -72,6 +72,7 @@ export const QUESTS = {
   60: { t: 'flip', n: 2 }, // C02 실제 배치에 맞춤
 };
 const lostOf = (st, c) => Object.entries(st.lostBy || {}).reduce((n, [k, v]) => n + (k === c || k.startsWith(`${c}:`) || k.endsWith(`:${c}`) ? v : 0), 0);
+/** 판 결과가 의뢰 조건을 채웠는지 본다. */
 export function questDone(q, s) {
   if (!q || !s) return false;
   const st = s.stats || {};
@@ -98,22 +99,27 @@ const QUEST_MAPS = BIOMES.map((b) => b.id);   // QUEST_WHO와 같은 순서
 /* 게시판 묶음: 의뢰가 있는 2장 지역만 */
 export const QUEST_REGIONS = C02_REGIONS.map((r) => ({ biome: QUEST_MAPS.indexOf(r.mapId),
   levels: Object.keys(QUESTS).map(Number).filter((L) => L >= r.start && L <= r.end) })).filter((r) => r.levels.length);
+/** 모은 현장 노트 수. */
 export const notes = (d) => Object.keys(d.quest || {}).length;
+/** 밤 행렬 경보나 고장 때문에 의뢰 판정을 멈춰야 하는지 본다. */
 export function boardShut(d, res) {
   if (scarred(d, 'quests')) return true;
   const due = raidDue(d);
   if (!due) return false;
   return !(due.c === res.cycle && due.L === res.L + 1 && !res.prevStars);
 }
+/** 레벨의 의뢰 내용 · 맡긴 동료 · 완료 여부를 모은다. */
 export function questInfo(d, c, L) {
   const q = QUESTS[L];
   if (c !== QUEST.cycle || !q) return { on: false };
   const who = QUEST_WHO[QUEST_MAPS.indexOf(c02RegionAt(L).mapId)];
   return { on: true, shut: !!raidDue(d) || scarred(d, 'quests'), scar: scarred(d, 'quests'), done: !!(d.quest || {})[L], who, name: MATES[who].name, text: QUEST_TEXT[q.t](q) };
 }
+/** 의뢰별 완료 여부와 노트 수를 모은다. */
 export function notesInfo(d) {
   return { n: notes(d), of: 60, list: Array.from({ length: 60 }, (_, i) => ({ L: i + 1, done: !!(d.quest || {})[i + 1] })) };
 }
+/** 의뢰 완료 알림 한 줄의 글. */
 export function newsText(n) {
   const q = n && QUESTS[n.L];
   return n && n.k === 'quest' && q ? `의뢰 완료 — ${(QUEST_DONE_TEXT[q.t] ?? QUEST_TEXT[q.t])(q)} · 노트 +1 · 구조 +${RESCUE.quest}명` : '';

@@ -12,10 +12,10 @@
 | --- | --- | --- | --- |
 | `clipCrop` | 공개 |  |  |
 | `clipSrc` |  |  |  |
-| `fetchAhead` | 공개 |  |  |
+| `fetchAhead` | 공개 |  | 앞으로 나올 그림들을 급하지 않게 차례로 받아 둔다 |
 | `imagesWarm` | 공개 |  | 이미 받아 디코딩까지 끝난 그림들인가 — 그렇다면 기다리는 화면을 띄우지 않는다 |
 | `isVNBoss` |  |  | Shared VN presentation |
-| `mountVN` | 공개 |  |  |
+| `mountVN` | 공개 |  | 이야기 화면(대사 · 인물 · 자동 · 기록 · 건너뛰기)을 만들어 붙인다 |
 | `pumpAhead` |  |  |  |
 | `selectVNVisual` | 공개 |  |  |
 | `visualClip` | 공개 |  | The one-shot clip a visual plays over its CG, if any (a path, or {clip, cut}) |
@@ -23,7 +23,7 @@
 | `visualMotions` | 공개 |  | Animated renditions a visual may play: the one-shot CG motion and actor motions (animated WebP or sheet) |
 | `warmClip` | 공개 |  |  |
 | `warmImage` | 공개 |  | urgent: 지금 화면이 기다리는 그림 |
-| `warmImages` | 공개 |  |  |
+| `warmImages` | 공개 |  | 이야기에 쓸 그림들을 미리 받아 펼쳐 둔다 |
 | `within` |  |  | 기다려도 ms를 넘기지 않는다 — 느린 망에서도 화면은 멈추지 않는다 |
 
 ### `mountVN` 안의 함수

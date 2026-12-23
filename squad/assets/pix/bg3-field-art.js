@@ -1,3 +1,4 @@
+// 벽 · 상자 · 게이트 · 위험 지대의 도트 그림을 불러와 그린다(판정은 맡지 않음).
 import {productImage} from '../product-image-art.generated.js';
 // HD3 field skins: presentation only. Collision positions, HP, gate arithmetic and warnings remain render.js responsibilities.
 const SPECS = [
@@ -167,6 +168,7 @@ function getModeledSaw() {
   })().catch(()=>null);
 }
 
+/** 벽 · 상자 · 게이트 같은 길 위 물건의 그림을 불러와 그리는 도구를 만든다. */
 export function createFieldArt(enabled,onLoad) {
   const skins=new Map(), drawn=new Set();
   let on=enabled, sawModel=null;

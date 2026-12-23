@@ -4,6 +4,7 @@
 import {worldStart,worldEnd,c1BossDef,isMidBossDef} from '../c1.js';
 import {BIOMES} from '../roster.js';
 
+/** 2회차 지역의 각 판이 빌려 쓸 1회차 길과 보스를 정한다. */
 export function chapterStageCandidates(region,chapterOffset=0,{finaleBossId}={}){
   const world=BIOMES.findIndex(b=>b.id===region.mapId);
   const n=region.provisionalStageCount;

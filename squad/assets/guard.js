@@ -107,9 +107,13 @@ export function firstRaidSafeReturn(d) {
 export const guardOn = (d) => !!(d.guard && d.guard.n > 0);
 /* 병력 상한 = 주민 ÷ 10(결성 10명 아래로는 보지 않는다 — 이미 더 많으면 줄지 않고 모집만 멈춘다) */
 export const guardCap = (d) => Math.max(GUARD.form.n, Math.floor(townPop(d) / GUARD.capDiv));
+/** 마을 단계로 정해지는 병과 조 칸 수. */
 export const unitSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, townStage(d)))];
+/** 경험치로 셈한 병과 조 레벨. 등급의 두 배까지 오른다. */
 export const unitLv = (u) => Math.min(2 * u.grade, 1 + Math.floor((u.xp | 0) / GUARD.lvXp));
+/** 그 등급에서 레벨이 끝까지 올랐는지 본다. */
 export const unitMax = (u) => unitLv(u) >= 2 * u.grade;
+/** 지금 다쳐서 못 나가는 수비대 병력. */
 export const hurtN = (d) => (d.guard ? Math.min(d.guard.n - 1, d.guard.hurt | 0) : 0);
 /* 방어전에 나가는 수비대(newRaid 옵션 — 다친 사람 · 다친 조 빼고) */
 export function guardReady(d) {
@@ -117,8 +121,11 @@ export function guardReady(d) {
   if (!g) return { n: GUARD.form.n, gun: GUARD.form.gun, armor: GUARD.form.armor, units: [] };
   return { n: Math.max(1, g.n - hurtN(d)), gun: g.gun, armor: g.armor, units: g.units.filter((u) => !(u.hurt > 0)).map((u) => ({ cls: u.cls, grade: u.grade })) };
 }
+/** 그 병과를 모집할 수 있는지 본다. */
 export const classOpen = (d, cls) => !!(d.guard && d.guard.open.includes(cls));
+/** 다치지 않은 정찰조가 있는지 본다. */
 export const hasScout = (d) => !!(d.guard && d.guard.units.some((u) => u.cls === 'scout' && !(u.hurt > 0)));
+/** 가진 설계도 종류 수. */
 export const bpCount = (d) => (d.guard ? Object.keys(d.guard.bp).filter((id) => BP[id]).length : 0);
 
 /* ---------- 값 — B(STORY.md 5.3) ---------- */
@@ -158,6 +165,7 @@ export function gearCost(d, id, B = baseB(d)) {
   if (t > GUARD.gear.max) return null;
   return { t, coin: up(B * GUARD.gear.b * t), parts: t >= GUARD.gear.partsFrom ? GUARD.gear.parts * (t - GUARD.gear.partsFrom + 1) : 0 };
 }
+/** 병과 조 하나를 모집하는 값. */
 export const unitCost = (d, B = baseB(d)) => ({ coin: up(B * GUARD.unit.b), parts: GUARD.unit.parts });
 /* 승급: { to, coin, parts, bp(가져야 하는 설계도 수), ready(레벨이 상한), bpOk } | null(5등급) */
 export function promoteCost(d, u, B = baseB(d)) {

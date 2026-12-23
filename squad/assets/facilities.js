@@ -7,6 +7,7 @@ export const FACILITY_BP=Object.freeze({mg_tower:'tower',mortar:'magazine'});
 export const FACILITY_TRIAL=Object.freeze(Object.fromEntries(Object.entries({"barricade":{"hp":0.18,"auto":0.045},"tower":{"cd":420,"range":22,"damage":0.12,"mark":240,"auto":0.035,"hp":0.1},"lamp":{"range":12,"slow":0.2,"auto":0.035,"hp":0.1},"bell":{"threshold":0.55,"reserve":0.12,"auto":0.025,"hp":0.1},"magazine":{"cd":720,"duration":180,"rate":0.2,"auto":0.03,"hp":0.1},"infirmary":{"cd":180,"heal":0.035,"budget":0.16,"auto":0.03,"hp":0.1},"mg_tower":{"cd":24,"range":16,"damage":0.065,"auto":0.055,"hp":0.1,"burst":3,"burstGap":6},"mortar":{"cd":240,"min":8,"range":32,"radius":3.5,"delay":75,"damage":0.36,"auto":0.055,"hp":0.1}}).map(([id,v])=>[id,Object.freeze(v)])));
 const ANCHORS={barricade:[0,-2,[[-3.3,0],[3.3,0]]],tower:[-3.9,15],lamp:[0,8,[[-4.75,0],[4.75,0]]],bell:[-3.8,-4],magazine:[3.9,15],infirmary:[3.8,-4],mg_tower:[-4.1,3],mortar:[4.1,3]};
 const level=v=>Math.max(0,Math.min(3,Math.floor(Number(v)||0)));
+/** 시설 목록을 방어전에 세울 자리와 상태로 바꾼다. */
 export function resolveFacilityLayout(layout){
  const rows=new Map(layout.filter(Boolean).map(f=>[f.id,f]));
  return FACILITY_IDS.flatMap(id=>{const f=rows.get(id),lv=level(f?.level);if(!lv)return [];
@@ -15,9 +16,12 @@ export function resolveFacilityLayout(layout){
     slot:NEW_FACILITY_IDS.includes(id)?id:'legacy',state:active?'READY':'INACTIVE',contribution:{damage:0,absorbed:0,returned:0,activations:0}}];
  });
 }
+/** 저장된 방어시설을 마을과 전장에서의 자리와 함께 늘어놓는다(부서진 것은 꺼짐). */
 export function getDefenseLayout(data){
  const fort=data?.fort||{},scar=Array.isArray(fort.scar)?fort.scar:[];
  return FACILITY_IDS.flatMap(id=>{const lv=level(fort.fac?.[id]);if(!lv)return [];const [x,z,parts]=ANCHORS[id],active=!scar.includes(id);return [{id,level:lv,active,slot:NEW_FACILITY_IDS.includes(id)?id:'legacy',townAnchorKey:'town:fort:'+id,battleAnchorKey:'battle:fort:'+id,x,z,parts:(parts||[[0,0]]).map(p=>p.slice()),state:active?'READY':'INACTIVE'}];});
 }
+/** 자동 방어 계산에 더할 시설들의 점수. */
 export function getFacilityAutoScore(layout,T,kinds=[],config=FACILITY_TRIAL){return T*layout.reduce((a,f)=>a+(f.active?(config[f.id]?.auto||0)*f.level*(f.id==='lamp'&&kinds.includes('rush')?1.25:1):0),0);}
+/** 방어전이 끝난 뒤 시설별 피해 · 흡수 · 회복 기록. */
 export function getFacilityResultStats(s){return (s.raid?.facilities||[]).map(f=>({id:f.id,level:f.level,state:f.state,...f.contribution}));}

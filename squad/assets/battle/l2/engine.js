@@ -216,6 +216,7 @@ export function createL2Session({ catalog, affinity, seed }) {
   };
   return runtime(catalog, plans, state);
 }
+/** 저장한 전투 엔진 상태를 카탈로그와 맞는지 검사한 뒤 되살린다. */
 export function restoreL2Session({ catalog, snapshot }) {
   if (!snapshot || snapshot.v !== L2_STATE_VERSION) bad('snapshot.v', 'unsupported L2 state version');
   if (snapshot.catalogHash !== catalog.contentHash || snapshot.rulesVersion !== catalog.rulesVersion || snapshot.schemaVersion !== catalog.schemaVersion)

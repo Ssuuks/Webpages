@@ -810,6 +810,7 @@ export const HERO64 = Object.freeze({
   "canon":{"frontNeutral":"0c3fa6c6f5440cc40dea70017ae23179b9937ffa8e3b6ca0200fe8441e1df16f","frontAction":"9037e4302fd92d2c12f4c02a8e28fddf669b7b7a305117f8d531b0f4f5ff7953","rearAdvance":"bc3cd68fdaec6f55401ac7cf34158023a8f0d6d3d495654f03e37be299622fd5"},
 });
 
+/** 이 영웅의 64칸 도트 프레임과 총구 자리를 렌더러가 읽는 꼴로 돌려준다. */
 export function hero64Source(){
   const frames=HERO64.slots.map(name=>HERO64.art[name]);
   return {...hero64MatrixSource({frames,palette:HERO64.palette}),walkFPS:HERO64.walkFPS,

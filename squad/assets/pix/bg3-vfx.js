@@ -32,6 +32,7 @@ function tintRamp(base,opt){
   const core=coreColor??base.at(-1);
   return base.map((c,i)=>{const t=i/(base.length-1);return t<=.6?mix(dark,main,t/.6):mix(main,core,(t-.6)/.4);});
 }
+/** 효과가 이어지는 시간(초). */
 function effectDuration(key,opt={}){return Number.isFinite(opt.duration)&&opt.duration>0?opt.duration:defs[key]?.[2]??0;}
 /* Muzzle-flash shape cache (performance only). The non-tank flash body and embers depend only on
  * (key, phase, seed, palette), not on continuous age, so the per-pixel lobe search runs once per shape and
@@ -50,6 +51,7 @@ function flashShape(id,pal,build){
   return e;
 }
 function replayShape(g,e,pal){const {xy,ci}=e;let last=-1;for(let i=0,j=0;j<ci.length;i+=4,j++){const c=ci[j];if(c!==last){g.fillStyle=pal[c];last=c;}g.fillRect(xy[i],xy[i+1],xy[i+2],xy[i+3]);}}
+/** 이름으로 고른 효과의 한 순간(p는 0~1)을 그린다. */
 function draw(g,key,x,y,p=0,opt={}){if(!defs[key]||p<0||p>1)return;const C=semanticColors(opt);let k=opt.scale??1,seed=opt.seed??0;g.save();g.translate(Math.round(x+(opt.offsetX??0)),Math.round(y+(opt.offsetY??0)));g.rotate(opt.angle??0);g.scale(k,k);g.globalAlpha*=opt.alpha??1;
 let sink=null;
 const rect=(x,y,w,h,c)=>{if(sink){sink(x,y,w,h,c);return;}g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
@@ -309,6 +311,7 @@ function tankMuzzle(g,x,y,age,opt={}){
   g.restore();
   function puffDust(x,y,r,s){draw(g,'smoke',x,y,.25,{scale:r/10,seed:s});}
 }
+/** 총구의 불꽃 · 연기 · 탄피를 그린다. */
 function gunMuzzle(g,key,x,y,age,opt={}){let [flash,smoke,size]=gunProfiles[key]??gunProfiles.rifle;let seed=opt.seed??0,k=opt.scale??1,rot=opt.angle??0;
   x+=opt.offsetX??0;y+=opt.offsetY??0;
   if(Number.isFinite(opt.duration)&&opt.duration>0){

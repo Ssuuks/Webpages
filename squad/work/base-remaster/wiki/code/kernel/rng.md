@@ -4,16 +4,16 @@
 
 [코드 지도](../../code-index.md) · [코드 열기](../../../../../assets/kernel/rng.js)
 
-파일 설명 주석 없음.
+씨앗이 같으면 늘 같은 차례가 나오는 난수
 
 ## 함수
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `chance` | 공개 |  |  |
+| `chance` | 공개 |  | 확률 p로 참이 되는 난수 판정 |
 | `createRng` | 공개 |  | New callers allocate one cursor per session AND per independent RNG stream |
-| `keyedRng` | 공개 |  |  |
+| `keyedRng` | 공개 |  | 열쇠 값들로 늘 같은 차례가 나오는 난수를 만든다 |
 | `rand` | 공개 |  | Existing callers pass their own cursor-bearing object; preserve exact mutation and consumption |
-| `randomBetween` | 공개 |  |  |
-| `restoreRng` | 공개 |  |  |
-| `snapshotRng` | 공개 |  |  |
+| `randomBetween` | 공개 |  | a와 b 사이의 난수 |
+| `restoreRng` | 공개 |  | 저장한 위치에서 난수를 이어 간다 |
+| `snapshotRng` | 공개 |  | 난수의 현재 위치를 저장용으로 뽑는다 |

@@ -10,9 +10,9 @@ C02 progress is never indexed by the donor stage's C01 L
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `c02StageAt` | 공개 |  |  |
+| `c02StageAt` | 공개 |  | 2회차 레벨 번호의 배치 정보 |
 | `c02StageTag` | 공개 |  | Named regional climaxes are elite; a reused king road never makes its C02 midboss a king |
-| `prepareC02CampaignLevel` | 공개 |  |  |
+| `prepareC02CampaignLevel` | 공개 |  | 1회차 길이나 맵 유형으로 2회차 레벨을 준비한다 |
 
 ## 값
 

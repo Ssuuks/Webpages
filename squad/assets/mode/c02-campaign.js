@@ -8,6 +8,7 @@ import {tuneC02Stage,C02_MAP_TYPES} from './c02-balance.js';
 import {mapRecipe,buildMap} from './map-types.js';
 
 export const C02_STAGES=Object.freeze(C02_REGIONS.flatMap(region=>chapterStageCandidates(region,region.start-1,{finaleBossId:C02_FINAL_BOSS})));
+/** 2회차 레벨 번호의 배치 정보. */
 export const c02StageAt=L=>Number.isSafeInteger(L)&&L>=1?C02_STAGES[L-1]:undefined;
 
 // Named regional climaxes are elite; a reused king road never makes its C02 midboss a king.
@@ -19,6 +20,7 @@ export function c02StageTag(L){
   return levelTagInfo(p.bossId==='bboss:'+p.mapId||donor==='super'?'hard':donor);
 }
 
+/** 1회차 길이나 맵 유형으로 2회차 레벨을 준비한다. */
 export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   const profile=c02StageAt(L);
   if(!profile)throw new RangeError('Unknown C02 stage: '+L);

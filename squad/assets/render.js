@@ -781,6 +781,7 @@ export const shotgunTracerLook = ({ammo, gold, boost}) => ({
   trail: boost || gold ? GOLD_BULLET : (ammo ? AMMO_COL[ammo] : null) ?? '#f59a37',
   head: boost ? '#FFFFFF' : '#fff9d5', rim: boost?.rim ?? null, len: boost?.len ?? 1,
 });
+/** 지금 켜져 있는 병사 강화 효과(없으면 null). */
 export const troopBoost = (s) => ((s.phase === 'run' || s.phase === 'arena') && s.timedMods?.find((m) => m.promotion && m.left > 0)) || null;
 export function crowdArrange(n, g, artScale = 1, promotionRanks = false) {
   n = Math.max(0, Math.floor(n));
@@ -1130,6 +1131,7 @@ export function muzzleOn(f60, ph, period, low) {
   return ((f60 + ph) % period) === 0;
 }
 
+/** 전투 화면 전체를 캔버스에 그리는 도구를 만든다. */
 export function createRenderer(cvs, opt = {}) {
   const ctx = cvs.getContext('2d', { alpha: false });
   const nativeHD3=opt.bg3Native===true||opt.bg3Pilot===true;

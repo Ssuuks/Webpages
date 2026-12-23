@@ -10,12 +10,12 @@ AR-I-A01: ordered owner-step executor over ONE provisional game candidate
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `StepError` | 공개 |  |  |
+| `StepError` | 공개 |  | 거래 안의 한 단계가 거절되었음을 어느 소유자의 어떤 명령인지와 함께 알리는 오류 |
 | `execute` | 공개 |  | Execute a root owner command plus all nested steps depth-first |
 | `executePlan` | 공개 |  | Execute an already planned ordered list (settlement plans) |
 | `fail` |  |  |  |
-| `freezeGame` | 공개 |  |  |
-| `narrativeCtx` | 공개 |  |  |
+| `freezeGame` | 공개 |  | 게임 상태를 복사해 바꿀 수 없게 얼린다 |
+| `narrativeCtx` | 공개 |  | 장면 · 인연 판정에 넘길 읽기 전용 문맥을 게임 상태에서 모은다 |
 | `projectNotices` | 공개 |  | N03 projection of one admitted batch; last step before CAS |
 | `rosterFactsOf` | 공개 |  | M02 progress/village facts derived from the provisional candidate |
 | `runOne` |  |  | Run one owner command against 'g' (mutable working copy of frozen parts) |

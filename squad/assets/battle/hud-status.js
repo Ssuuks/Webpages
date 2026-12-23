@@ -233,6 +233,7 @@ const HUD_EDGE=8,HINT_TOP=124,HINT_RISE=64;
 // Include its ready/nope motion and the label below the button in the reserved box.
 const centerIn=(x,width,right)=>Math.min(right-width/2,Math.max(HUD_EDGE+width/2,x));
 
+/** 보스 머리 위 예고 · 남은 저지 피해 표시를 화면에 붙이고, 매 프레임 부를 갱신 함수를 돌려준다. */
 export function mountBossStatus(root,icon,skillButton,skillModeButton){
   root.classList.add('live-hud-boss-near');
   let key='', sizing=null;

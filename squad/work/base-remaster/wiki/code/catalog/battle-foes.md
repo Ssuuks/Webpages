@@ -31,7 +31,7 @@ CD-E06-C production enemy definitions
 | `deathEvent` |  |  |  |
 | `duel` |  |  | acts: one per phase; a single act repeats faster below half HP |
 | `effect` |  |  |  |
-| `endlessAttackMul` | 공개 |  |  |
+| `endlessAttackMul` | 공개 |  | 무한모드 구간의 기준 병력에 맞춘 적 공격 배수 |
 | `event` |  |  |  |
 | `foe` |  |  |  |
 | `line` |  |  |  |

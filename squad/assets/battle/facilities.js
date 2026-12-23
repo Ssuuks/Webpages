@@ -11,10 +11,12 @@ import { recoverable } from './squad.js';
 
 /** Level scales (legacy facilities.js): durability 1 + 0.3(lv - 1); attack / heal amount 1 + 0.25(lv - 1). */
 export const durScale = lv => 1 + 0.3 * (lv - 1);
+/** 방어시설 레벨에 따른 위력 배수(레벨마다 +25%). */
 export const powerScale = lv => 1 + 0.25 * (lv - 1);
 export const MAX_FAC_LEVEL = 10;
 const kindOf = d => d.behavior?.kind ?? 'attack';
 
+/** 방어전 시설 목록과 표적 표시의 빈 상태를 만든다. */
 export function createRaidFac() { return { list: [], marks: {} }; }
 function spawnBody(ctx, f) {
   const d = ctx.def(f.def);
@@ -68,6 +70,7 @@ export function pruneMarks(ctx) {
   const rf = ctx.st.raidFac, t = ctx.st.clock.t;
   for (const [id, until] of Object.entries(rf.marks)) { const e = ctx.l2.body(Number(id)); if (until <= t + 1e-9 || !e || !e.alive) delete rf.marks[id]; }
 }
+/** 이번 틱에 쏘거나 보급할 방어시설과 그 표적을 정한다. */
 export function queueFacilities(ctx) {
   const rf = ctx.st.raidFac, t = ctx.st.clock.t, q = [];
   // Campaign/repair and support-only layouts do not need a complete hostile
@@ -169,6 +172,7 @@ export function credit(ctx, rec, amount) {
   const f = ctx.st.raidFac.list.find(x => x.id === rec.id);
   if (f) f.c.damage += amount;
 }
+/** 전투가 끝난 뒤 시설별 레벨 · 내구도 · 활동 기록을 돌려준다. */
 export function resultOf(ctx) {
   return ctx.st.raidFac.list.map(f => ({ def: f.def, lv: f.lv, state: f.state, dur: f.dur, durMax: f.durMax, broke: f.broke, ...f.c }));
 }

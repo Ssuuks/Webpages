@@ -31,6 +31,7 @@ export const PAD = {
   vMax: 35,   // 64절: 발판 위 달리는 속도의 끝(m/s — 뒤 구간 속도가 1.4배를 넘어도 몰이 줄 사이 0.2초)
   early: { to: 6, mul: 1.3 },   // 64절: to구간까지는 독침 · 갈림길 · 무리 · 게이트 앞 발판의 배수를 mul까지(손이 익기 전)
 };
+/** 이 거리(z)에 걸린 칸막이 길을 찾는다(없으면 null). */
 export function laneAt(s, z) { if (!s.lanes) return null; for (const l of s.lanes) if (z >= l.z0 && z <= l.z1) return l; return null; }
 export const FORK_TAPER = 8;
 export const FORK = { nose: 22, wall: 26, after: 14, men: 0.15, safe: 0.3, tail: 16 };

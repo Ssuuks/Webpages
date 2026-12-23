@@ -183,6 +183,7 @@ function woodTower() {
 
 /* DR7: shared, bounded pixel-art facility tiles. UI only; no simulation values. */
 export const FACILITY_ART_IDS = ['barricade','tower','lamp','bell','magazine','infirmary','mg_tower','mortar'];
+/** 방어시설의 레벨별 도트 그림을 만든다. */
 export function facilityRaster(id, level=1) {
   const lv=Math.max(1,Math.min(3,level|0)), R=new Raster(32,48);
   const m=[WOOD,STONE,METAL][lv-1], dark='#241A2C', gold='#F5CC75', white='#F1E8D6', red='#C65350';

@@ -11,8 +11,8 @@ N03 only: acquisition/settlement confirmations and ordered notice projection
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `cardFor` |  |  |  |
-| `createNotice` | 공개 |  |  |
+| `createNotice` | 공개 |  | 합류 · 결과 · 소식 알림의 빈 상태를 만든다 |
 | `projection` |  |  |  |
-| `reduceNotice` | 공개 |  |  |
+| `reduceNotice` | 공개 |  | 알림 명령(사건 반영 · 확인 등)을 처리해 새 상태를 돌려준다 |
 | `snapshot` |  |  |  |
 | `valid` |  |  |  |

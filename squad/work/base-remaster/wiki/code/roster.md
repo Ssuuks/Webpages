@@ -12,20 +12,20 @@
 | --- | --- | --- | --- |
 | `ammoText` | 공개 | ⚠ 옛 값 | **옛 수치로 만드는 설명. 화면에는 현재 수치 설명이 나온다.** 현재: `ammoLiveText` (catalog/combat-tuning.js) |
 | `apc` |  |  | 소개 글(좋은 점 · 대신 잃는 점)은 수치에서 만든다 — 수치를 고치면 글도 따라간다 |
-| `awk` | 공개 |  |  |
+| `awk` | 공개 |  | 각성 레벨의 피해 배율 |
 | `biomeOf` | 공개 |  | BT-C: c1.js 지역 배치(15 · 20 · 20 · 20 · 20 · 20) |
-| `bossNameOf` | 공개 |  |  |
-| `comboText` | 공개 |  |  |
+| `bossNameOf` | 공개 |  | 레벨의 지역 보스 이름 |
+| `comboText` | 공개 |  | 조합 효과의 설명 글 |
 | `enhStr` | 공개 |  | 카드 등급 = 강화(개편 판 — ENDGAME.md 18.8): 일반은 레벨 +1, 희귀는 레벨 +1 + 그 대상(탄 효과·특수병)의 부가 능력, 전설은 레벨 +1 + 규칙을 바꾸는 능력(판… |
-| `finCost` | 공개 |  |  |
+| `finCost` | 공개 |  | 최종 강화 n단계의 값(코인) |
 | `finFireLv` | 공개 |  | 최종 화력 N이면 판의 화력 단계(dps의 1 + 0.05·단계)를 이만큼으로 — (1 + 0.05·F) × fire^N = 1 + 0.05·F' |
 | `finPc` |  |  |  |
-| `fx2Val` | 공개 |  |  |
-| `fxK` | 공개 |  |  |
+| `fx2Val` | 공개 |  | 무한모드 탄 효과의 레벨별 수치 |
+| `fxK` | 공개 |  | 탄 효과 레벨을 배율로 바꾼다 |
 | `grantPct` |  |  |  |
 | `gunCurve` | 공개 |  |  |
 | `gunText` | 공개 |  | Product-facing text: legacy gunCurve is retained for compatibility, not used as BR combat truth |
-| `gunVal` | 공개 |  |  |
+| `gunVal` | 공개 |  | 무기 능력치의 레벨별 값 |
 | `heroCap` | 공개 |  | BT-C: 지역마다 +1 |
 | `heroCapC` | 공개 |  | 57절: 보정(core.expectAt · capLoadout)이 보는 상한 — CAPS.heroFinal(Lv9) 위로는 안 오른다(2·3회차는 그대로, 4회차부터 Lv9) |
 | `heroCost` | 공개 |  | Lv5부터(2회차에서 풀리는 레벨)는 200·lv + 200: Lv5→6 1200, Lv6→7 1400 … |
@@ -43,8 +43,8 @@
 | `legK` | 공개 |  |  |
 | `legX` |  |  |  |
 | `lerp` |  |  |  |
-| `lvNext` | 공개 |  |  |
-| `lvShow` | 공개 |  |  |
+| `lvNext` | 공개 |  | 무한모드 카드 한 장을 먹었을 때의 다음 표 레벨 |
+| `lvShow` | 공개 |  | 표 레벨을 화면에 보일 Lv 숫자로 바꾼다 |
 | `pc` |  |  |  |
 | `pctOf` |  |  |  |
 | `petP` | 공개 |  | 그 레벨의 발동 확률(0~1) |
@@ -52,9 +52,9 @@
 | `r2` |  |  | 희귀 강화 글: k = 지금 세기(enhStr), k0가 있으면 '전 → 후'로(이미 가진 강화를 또 뽑는 카드) |
 | `r3` |  |  | 특수병 수치 lv(k)의 그 레벨 값 |
 | `resCost` | 공개 |  | 공명(STORY.md 4.5 — 5성 너머, 원정 판에만): n → n+1에 신호 resCost(n) |
-| `starPetLv` | 공개 |  |  |
+| `starPetLv` | 공개 |  | 동료의 별을 지원 레벨로 바꾼다 |
 | `synergyOf` | 공개 |  |  |
-| `unitVal` | 공개 |  |  |
+| `unitVal` | 공개 |  | 특수병의 레벨별 수치. 표를 넘는 레벨은 식으로 늘린다 |
 
 ## 값
 

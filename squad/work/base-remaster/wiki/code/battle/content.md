@@ -22,11 +22,11 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `eventShape` | 공개 |  | Event payload abilities (§6.13): one burst and no source-bound pulse, so the temporary source can go at once |
 | `expandVariants` |  |  |  |
 | `fail` |  |  |  |
-| `finiteProduct` | 공개 |  |  |
-| `kitAbilities` | 공개 |  |  |
+| `finiteProduct` | 공개 |  | 배수들을 넘침 없이 곱하고 마지막에 한도(limit)로 자른다 |
+| `kitAbilities` | 공개 |  | 영웅 · 지원 구성이 쓰는 능력 ID를 겹치지 않게 모은다 |
 | `kitActions` | 공개 |  | Kit actions (no actions = one l2Activate of the kit ability, E04 behaviour) and the slot abilities of a kit… |
-| `kitForMode` | 공개 |  |  |
-| `kitModLevel` | 공개 |  |  |
+| `kitForMode` | 공개 |  | 방어전이면 방어전용 구성을, 아니면 원래 구성을 고른다 |
+| `kitModLevel` | 공개 |  | 스킬이 거는 효과의 레벨(구성 레벨을 따르거나 고정값)을 정한다 |
 | `kitTroopGrant` | 공개 |  | Troops one grant adds: a fixed count, or a share of the reference troops (of:'current' = of the troops now) |
 | `kitVariants` |  |  |  |
 | `num` |  |  |  |
@@ -49,9 +49,9 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `shotTierOf` | 공개 |  | Shot-count tier index for N (old volleySize table by data) |
 | `specialAbilities` | 공개 |  |  |
 | `specialLevel` | 공개 |  | Ability and attack scale of a special at level lv (levels override from lv 2; ability inherits) |
-| `specialMaxLv` | 공개 |  |  |
+| `specialMaxLv` | 공개 |  | 특수병 정의가 허용하는 최고 레벨 |
 | `stageBodyReach` |  |  | Largest enemy body half-extent a StageSpec can place (spawn compares the center z with the window edge) |
-| `usesReferenceTroops` | 공개 |  |  |
+| `usesReferenceTroops` | 공개 |  | 병력 지원량을 기준 병력의 비율로 정하는 스킬인지 본다 |
 | `variantId` | 공개 |  | Deterministic variant id of a template for a shot count (generated, never hand-authored) |
 | `weaponAbilities` | 공개 |  | Every L2 ability a body weapon can install (all profiles x shot tiers) |
 | `weaponTemplates` | 공개 |  | Profile-axis templates of a body weapon: the base template first, then each profile (§6.4) |

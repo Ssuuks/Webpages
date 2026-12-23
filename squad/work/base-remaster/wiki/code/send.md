@@ -11,14 +11,14 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `daySend` | 공개 |  | The optional grant port is used by M05 to plan ordered owner commands, not to mutate wallet/roster or call… |
-| `dispatch` | 공개 |  |  |
+| `dispatch` | 공개 |  | 동료를 지역으로 파견한다 |
 | `lands` | 공개 |  |  |
 | `loopOf` |  |  |  |
-| `newsText` | 공개 |  |  |
+| `newsText` | 공개 |  | 파견 귀환 알림 한 줄의 글 |
 | `ownedDecosIn` |  |  |  |
 | `roll` | 공개 |  |  |
 | `sendDot` | 공개 |  | 마을 알림에 아직 안 본 파견 귀환이 있다 |
-| `sendInfo` | 공개 |  |  |
+| `sendInfo` | 공개 |  | 파견 칸 · 나가 있는 동료 · 보낼 수 있는 동료와 지역을 모은다 |
 | `sendOpen` | 공개 |  | 2장 보상 데이터가 여는 판을 정한다 |
 | `slotsOf` | 공개 |  |  |
 

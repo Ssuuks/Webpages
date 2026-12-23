@@ -12,9 +12,9 @@ B01 collision/motion primitives, extracted from pinned main core.js
 | --- | --- | --- | --- |
 | `fairWarn` | 공개 |  | 공정한 예고 시간: 안전한 곳까지 d m를 움직여야 하고 칸 너비가 laneW m일 때 — 옆 칸이면 WARN_MIN, 한 칸 넘게면 moveTime(d) + REACT_FAR |
 | `heroDepthOffset` | 공개 |  | Main hero follows the squad center, just outside its front/rear edge |
-| `hitHalf` | 공개 |  |  |
-| `moveTime` | 공개 |  |  |
-| `radiusWithCap` | 공개 |  |  |
+| `hitHalf` | 공개 |  | 부대 반지름을 실제로 맞는 가로 반폭으로 바꾼다(가장자리는 봐준다) |
+| `moveTime` | 공개 |  | 부대가 옆으로 d만큼 가는 데 걸리는 시간 |
+| `radiusWithCap` | 공개 |  | 병력 수에 따른 부대 반지름(cap이 상한) |
 | `slamZone` | 공개 |  | 내려찍기 구역이 맞히는 범위: 분대 중심이 (x0 − SLAM_EDGE·R, x1 + SLAM_EDGE·R) 안이면 맞는다 |
 | `touches` | 공개 |  | 분대 몸(옆 ±hx, 앞뒤 ±hz 네모)과 땅 위 타원(가운데에서 dx·dz 떨어진, 반지름 a·b — 좀비·톱날의 발밑, 그림자 크기)이 겹치나 |
 

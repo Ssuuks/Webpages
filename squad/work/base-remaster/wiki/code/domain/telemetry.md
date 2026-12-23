@@ -26,7 +26,7 @@ P02: non-authoritative, post-commit diagnostic projection
 | `positiveId` |  |  |  |
 | `readState` |  |  |  |
 | `round` |  |  |  |
-| `summarizeTelemetry` | 공개 |  |  |
+| `summarizeTelemetry` | 공개 |  | 플레이 기록을 판 · 결과 · 피해 · 손실별로 요약한다 |
 | `terminalEntry` | 공개 |  | f is G01/G02/G03 terminal facts; result is the corresponding immutable BR result |
 | `total` |  |  |  |
 | `trim` |  |  |  |

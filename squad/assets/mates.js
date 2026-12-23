@@ -12,11 +12,15 @@ import { recordAcquisition } from './brstate.js';
 export const campaignParts = ({ paid, won, cycle, L, prevStars }) =>
   paid && won && cycle >= 2 && (cycle===2?c02RegionAt(L)?.end===L:L%10===0) && !prevStars ? CALL.egg : 0;   // 2회차부터는 10판 장 그대로
 
+/** 합류한 동료의 기록(없으면 null). */
 export const mateOf = (d, id) => (d.mates && d.mates[id]) || null;
+/** 동료가 합류했는지 본다. */
 export const joined = (d, id) => !!mateOf(d, id);
+/** 무전 호출에 나오는 동료(이야기로만 합류하는 동료는 합류한 뒤에만). */
 export const radioMemberIds=d=>MATE_IDS.filter(id=>!progressOnlyJoin(MATES[id].join.type)||!!(d&&joined(d,id)));
 /* 지금 그 자리에 나갈 수 있나(키트가 있고 합류했다) — 대장은 레벨도 있어야 한다 */
 export const canLead = (d, id) => !!(MATES[id] && MATES[id].lead && HEROES[id] && joined(d, id) && heroLvOf(d, id) > 0);
+/** 합류했고 지원으로 데려갈 수 있는 동료인지 본다. */
 export const canSup = (d, id) => !!(MATES[id] && MATES[id].sup && PETS[id] && joined(d, id));
 /* 대장의 성 특성(단계 4 — core.heroStar와 같은 문턱): 3성 이상이면 그 성, 아니면 0(판에 필드가 안 생긴다) */
 export const leadStar = (d, id) => { const n = (mateOf(d, id) || {}).star | 0; return n >= STAR_TRAIT.first.star ? Math.min(STAR_MAX, n) : 0; };
@@ -25,6 +29,7 @@ export const supLv = (d, id) => starPetLv((mateOf(d, id) || {}).star || 1);
 
 /* 무전탑 꾸미기(STORY.md 6.6 — 7-E1): radio에 n개 이상 놓으면 호출 천장이 cut만큼 짧아진다 [초안] */
 export const RADIO_DECO = { n: 2, cut: 1 };
+/** 확정 호출까지의 횟수(무전기 꾸미기가 있으면 줄어든다). */
 export const pityOf = (d) => CALL.pity - (endedCycles(d) >= 1 && placedN(d, 'radio') >= RADIO_DECO.n ? RADIO_DECO.cut : 0);
 
 /* 성 · 공명: 다음 걸음에 드는 신호(5성 전 = 성 올리기, 5성 = 공명 올리기) */
@@ -68,6 +73,7 @@ export const resPct = (n) => ({ sup: Math.round(RES.sup * n * 100), lead: Math.r
    보스 b(1부터)를 잡으면 덱 동료 하나(대장 → 지원 1 → 2 → 3 차례로 돈다)에게 1, 대왕(6구간째 — b가 6의 배수)이면 덱 전원에게 1 더.
    처음 닿는 바퀴(지금까지의 최고 기록 best를 넘겨 b가 6의 배수가 될 때)는 고르는 신호 CALL.pick */
 export const KING_EVERY = 6;
+/** 무한모드에서 보스를 잡고 편성 동료가 받는 신호 수. */
 export function bossSig(deck, b) {
   const out = {};
   if (!deck.length || b < 1) return out;

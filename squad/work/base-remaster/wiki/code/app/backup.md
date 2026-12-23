@@ -10,7 +10,7 @@ AR-I-A01 backup code: a P01 backup (canonical JSON with its own checksum) carrie
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `BackupCodeError` | 공개 |  |  |
+| `BackupCodeError` | 공개 |  | 백업 코드를 읽지 못했을 때의 오류 |
 | `check` |  |  |  |
 | `decodeBackupCode` | 공개 |  | copyable code → P01 backup text (unverified; P01 verifies on restore) |
 | `encodeBackupCode` | 공개 |  | P01 backup text → copyable code |

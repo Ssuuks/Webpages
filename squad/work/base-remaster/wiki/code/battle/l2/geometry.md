@@ -20,7 +20,7 @@ CD-E01 L2 geometry
 | `inLine` | 공개 |  | Line = rectangle from o along d with length L and width W; exact circle–rectangle test (CD-E03 §6.12-5,… |
 | `near` | 공개 |  | Near = distance from p to the nearest sub-circle center (sort key) |
 | `reach` | 공개 |  | Reach = distance from point p to the nearest sub-circle boundary: min_i(/p - c_i/ - r_i) |
-| `rotate` | 공개 |  |  |
+| `rotate` | 공개 |  | 방향을 deg도만큼 돌린다 |
 | `rowCircles` | 공개 |  | Common row-of-circles layout for a body with half extents hx (lateral) x hz (depth) |
 | `sweepCircle` | 공개 |  | Swept segment p0→p1 vs circle (center c, radius R) |
-| `unit` | 공개 |  |  |
+| `unit` | 공개 |  | 방향을 길이 1로 맞춘다(길이가 0이면 기본 방향) |

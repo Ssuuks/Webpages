@@ -11,7 +11,7 @@ B01 terrain geometry/runtime constraints
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `hideDistOf` | 공개 |  | 늦게 보이는 길의 숫자가 보이는 거리(64절): hideDist m는 hideRef m/s에서의 거리 — 더 빠르면 그만큼 멀리(보이는 시간 1.14초 그대로) |
-| `laneAt` | 공개 |  |  |
+| `laneAt` | 공개 |  | 이 거리(z)에 걸린 칸막이 길을 찾는다(없으면 null) |
 | `laneC` | 공개 |  | 84절: 칸 i(0 · 1 · 2)의 가운데(LANE_X는 칸 경계) |
 
 ## 값

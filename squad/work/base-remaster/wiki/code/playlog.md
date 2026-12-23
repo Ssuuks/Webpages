@@ -13,15 +13,15 @@
 | `band` |  |  |  |
 | `detailOf` |  |  | 73절(기록 v3): core stats.x의 자세한 몫을 기록 칸으로 — 자리별(at) · 출처 × 과녁(dmgT) · 흐름(tl) |
 | `entryOf` | 공개 |  | 끝난 판 s(core 상태)에서 기록 한 줄 |
-| `loadLog` | 공개 |  |  |
-| `loadPartsLog` | 공개 |  |  |
-| `partsEvent` | 공개 |  |  |
+| `loadLog` | 공개 |  | 저장된 플레이 기록을 읽는다(망가졌으면 빈 목록) |
+| `loadPartsLog` | 공개 |  | 저장된 부품 기록을 겹치지 않게 읽는다 |
+| `partsEvent` | 공개 |  | 부품이 늘거나 준 이유를 기록 쪽에 알린다 |
 | `partsIdentity` |  |  | The same resumed campaign run may finish in two tabs from stale snapshots |
 | `r1` |  |  |  |
 | `recentDamageShares` | 공개 |  | Integer display only: group the remaining sources without reassigning their damage |
 | `rmap` |  |  |  |
 | `summarize` | 공개 |  | 요약: 버전 ver(없으면 전부)의 무한모드 판으로 — 출처별 피해 몫(판마다 몫의 평균), 총·주력 출처별 평균 보스, 전멸 까닭·구간대, 잃은 병사 까닭 |
-| `summarizeParts` | 공개 |  |  |
+| `summarizeParts` | 공개 |  | 부품 기록을 이유별로 얻은 수 · 쓴 수로 모은다 |
 | `uniqueParts` |  |  |  |
 
 ## 값

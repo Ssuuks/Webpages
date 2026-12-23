@@ -14,6 +14,7 @@ function rolesTotal(roles,roleMatch,targetMatch){
   if(!map(roles)||!Object.values(roles).every(x=>map(x)&&Object.values(x).every(numeric)))return undefined;
   return Object.entries(roles).reduce((n,[role,targets])=>n+(roleMatch(role)?sum(targets,targetMatch):0),0);
 }
+/** 끝난 전투 결과에서 의뢰 판정에 쓰는 수치(상자 · 처치 · 보스 피해 · 손실)를 뽑는다. */
 export function questFactsFromBattle(result,rewardInfo,{heroUses}={}){
   if(!result||!['won','lost','aborted'].includes(result.outcome))throw new TypeError('Terminal result required');
   const receipts=result.stats?.rewards??[],luck=[0,0,0,0];

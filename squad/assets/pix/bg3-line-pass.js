@@ -192,6 +192,7 @@ export function inkPreviousFrame(data, stride, frame, group) {
 export const linePassFor=(group,id)=>group==='boss-mid'&&id==='mid-mycelium'?'hand-retouched'
   : group==='enemy'&&REFINED.has(id)?'refined':'previous';
 
+/** 도트 한 장에 그 그림에 맞는 외곽선 다듬기를 적용한다. */
 export function inkNativeFrame(data,stride,frame,group,id) {
   const style=linePassFor(group,id);
   if(style==='hand-retouched')return {inside:0,outside:0}; // Never double-ink Mycelium.

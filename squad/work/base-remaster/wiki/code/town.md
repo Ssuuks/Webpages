@@ -10,25 +10,25 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `anyDot` | 공개 |  |  |
-| `bumpDay` | 공개 |  |  |
+| `anyDot` | 공개 |  | 새 소식 점이 하나라도 있는지 본다 |
+| `bumpDay` | 공개 |  | 마을 날짜를 하루 넘기고 새 날짜를 돌려준다 |
 | `cyclePop` | 공개 |  | 회차 c에서 구한 사람 { rescued, migrants } |
-| `dawnLoops` | 공개 |  |  |
-| `dawnPop` | 공개 |  |  |
-| `dayPhase` | 공개 |  |  |
+| `dawnLoops` | 공개 |  | 무한모드 최고 기록이 이 지역(0~5)을 지난 횟수 |
+| `dawnPop` | 공개 |  | 무한모드 기록으로 늘어난 주민 수 |
+| `dayPhase` | 공개 |  | 지금 마을의 시간대 |
 | `heroLimitOf` | 공개 |  | 영웅 레벨 상한: 지금 살 수 있는 끝(cap)과 이 단계의 끝(max), 더 올리려면 깨야 하는 레벨(at — 1회차만) |
 | `migrantsOf` | 공개 |  | 대왕(10의 배수)을 깨서 이주해 오는 사람 수 — 별과 상관없이 깨기만 하면 |
 | `rescueOf` | 공개 |  | 별 n개로 구한 사람 수 |
-| `rescueTarget` | 공개 |  |  |
+| `rescueTarget` | 공개 |  | 이 레벨에서 별을 다 받으면 구하는 주민 수 |
 | `resultTownDot` | 공개 |  | 정착 전 정산의 보조 버튼은 마을이 아니라 출격 준비로 간다 |
 | `starsIn` |  |  |  |
 | `starsOf` |  |  | 회차 c의 레벨별 별(그 회차의 진행으로 이미 깬 레벨은 적어도 별 1로 친다 — 별을 못 적던 옛 저장도 마을이 선다) |
 | `townDay` | 공개 |  | 출격 날짜(출격 1번 = 하루) |
 | `townDots` | 공개 |  | 새 일이 있는 건물(점) — 살 수 있는 강화 · 새로 합류한 영웅 · 호출할 부품 · 올릴 성 |
-| `townPop` | 공개 |  |  |
+| `townPop` | 공개 |  | 마을 주민 수 |
 | `townPopInfo` | 공개 |  | 주민 수 { total, rescued, migrants } |
-| `townStage` | 공개 |  |  |
-| `townStageInfo` | 공개 |  |  |
+| `townStage` | 공개 |  | 마을 성장 단계(1~4) |
+| `townStageInfo` | 공개 |  | 지금 마을 단계의 이름과 모습 |
 | `upgState` | 공개 |  | 강화 하나 { lv, cap(지금 살 수 있는 끝), max(이 단계의 끝), canBuy, locked, maxed, at(더 올리려면 깨야 하는 레벨 — 1회차만), stage } |
 
 ## 값

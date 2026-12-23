@@ -706,6 +706,7 @@ for (const k of Object.keys(BIOME_PATCH)) Object.assign(BIOME[k], BIOME_PATCH[k]
 Object.assign(BIOME, BIOME_EXTRA);
 /* 지역 → 종류 → 시트(보스는 아래에서 SKIN[bid].boss를 더한다). 시트가 없으면 기본 종류 이름 */
 export const SKIN = FOE_SKIN;
+/** 지역 전용 그림이 있으면 그 이름을, 없으면 원래 이름을 돌려준다. */
 export const skinOf = (kind, bid) => (SKIN[bid] && SKIN[bid][kind]) || kind;
 /* 지역 기본 그림과 별도 페이지를 쓰는 회차 보스 — renderer.prepBiome이 쉬는 틈에 굽는다 */
 export function biomeSheets(bid) {

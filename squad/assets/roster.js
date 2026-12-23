@@ -63,6 +63,7 @@ export const UNITS = {
 export const UNIT_IDS = Object.keys(UNITS);
 /* 특수병 수치 lv[k]의 그 레벨 값. Lv1..SP_LV_MAX는 표 그대로, 그 위(무한모드)는 over의 규칙으로 Lv3 값에서 이어 간다(소수 셋째 자리까지) */
 const r3 = (x) => Math.round(x * 1000) / 1000;
+/** 특수병의 레벨별 수치. 표를 넘는 레벨은 식으로 늘린다. */
 export function unitVal(k, key, lv) {
   const t = UNITS[k].lv[key];
   const l = Math.max(1, Math.floor(lv) || 1);
@@ -221,6 +222,7 @@ export const CAPS = { upgOpen: 20, upgStep: 5, upgFinal: 30, heroOpen: HERO_MAX_
    coin: 무한모드 정산 코인 +coin·N %p(보급 강화의 % 에 더한다 — 판에는 안 든다)
    값 +N → +N+1 = base × grow^N(+1 5,000 · +10 3.1만 · +20 19만). 강화 id(start · fire · coin)마다 하나 — 시작 병력 칸이 방호(무한모드는 시작 병력이 거의 안 든다) */
 export const FIN = { fire: 1.02, def: 0.03, coin: 5, base: 5000, grow: 1.2 };
+/** 최종 강화 n단계의 값(코인). */
 export const finCost = (n) => Math.round(FIN.base * Math.pow(FIN.grow, Math.max(0, n | 0)));
 const finPc = (x) => Math.round(x * 100);
 /* what: 무엇이 · v(n): 그 +N의 값(짧게) · text(n): 한 줄 */
@@ -356,6 +358,7 @@ export const AMMO = {
 };
 /* 소개 글(좋은 점 · 대신 잃는 점)은 수치에서 만든다 — 수치를 고치면 글도 따라간다 */
 const apc = (x) => Math.round(x * 100);
+/** 옛 수치로 만든 탄종 설명. 화면에는 ammoLiveText를 쓴다. */
 export function ammoText(id) {
   const A = AMMO[id];
   if (!A) return { good: '기본 총알', bad: '' };
@@ -378,6 +381,7 @@ export const FX_LV = [0.5, 1, 1.5];
 export const FX_LV_SOFT = FX_LV.length;   // 표(FX_LV)가 있는 끝 레벨 — 상한이 아니다(화면이 Lv3부터 칩을 금빛으로 칠할 때·빙결의 꺾이는 자리)
 export const FX_SLOTS = 2;
 export const FX_BASE_LV = 2;   // 출격 탄종이 차지하는 레벨
+/** 탄 효과 레벨을 배율로 바꾼다. */
 export const fxK = (lv) => 0.5 * Math.max(1, Math.floor(lv) || 1);
 
 /* 시너지(탄 효과 × 탄 효과 · 특수병 · 영웅 — 둘이 함께 있을 때만 켜지는 추가 규칙, 단계 해금 2단계) [수치는 초안].
@@ -661,8 +665,11 @@ export const learnAtLevel = (L) => LEARN_IDS.find((id) => LEARN[id].L === L) || 
 /* 75절(66.6) 레벨 접기 — 개편 판: 카드 한 장이 표의 레벨을 FOLD 차례로 올린다(새 Lv1 · 2 · 3(진화) · 4 · 5 · 6(2차 진화) = 표 Lv1 · 3 · 5 · 7 · 8 · 10, 그 위는 +1).
    표 · 식은 그대로라 능력의 순서와 Lv5 · Lv10의 값이 안 바뀌고, 한 장의 몫만 커진다(Lv1 → 2차 진화가 카드 아홉 장 → 다섯 장). 화면은 lvShow로 새 레벨을 보인다 */
 export const FOLD = [1, 3, 5, 7, 8, 10];
+/** 무한모드 카드 한 장을 먹었을 때의 다음 표 레벨. */
 export const lvNext = (t) => { const x = Math.floor(t) || 0; for (const f of FOLD) if (f > x) return f; return x + 1; };
+/** 표 레벨을 화면에 보일 Lv 숫자로 바꾼다. */
 export const lvShow = (t) => { const x = Math.floor(t) || 0; if (x > FOLD[FOLD.length - 1]) return FOLD.length + (x - FOLD[FOLD.length - 1]); let n = 0; for (const f of FOLD) if (f <= x) n++; return Math.max(x > 0 ? 1 : 0, n); };
+/** 각성 레벨의 피해 배율. */
 export const awk = (l) => 1 + BUILD.awk * (Math.min(Math.max(l, 5), 10) - 5) + BUILD.mastery * Math.max(0, l - 10);
 /* 탄 효과의 값(개편 판 — ENDGAME.md 18.3~18.4): 레벨마다 정해진 능력(숫자만 오르는 레벨은 없다), Lv5가 진화, Lv6~10 각성(그 역할의 값 +15%씩, 구간 13부터),
    Lv10 2차 진화(evo2), 그 위는 숙련(+10%씩 — 21.10). 상한에 닿는 값은 넘친 몫을 다음 효과로(OVER). 수치는 모두 [초안].
@@ -688,6 +695,7 @@ export const OVER = {
    부식 — 지속 T초 · 보스 겹당 받는 총알 피해 +boss(겹 15까지) · 녹아내림 문턱 melt(체력 몫) · 산성 웅덩이 poolT초·반경 poolR m /
    치료 — 구간 상한 = B(k) × cap · 보스 뒤 몫 boss · 거구 brute배 */
 export const FX_NEW = { shock: { r: 3, r3: 4.5, boltCd: 2, boltR: 2 }, acid: { T: 4, boss: 0.01, melt: 0.2, poolT: 2, poolR: 1.6 }, cure: { cap: 0.75, boss: 0.5, brute: 3, unit: 0.025 } };   // unit: 치료 한 번에 합류하는 병력 = B(k) × unit(최소 1). 58절: unit 0.005 → 0.025 · cap 0.25 → 0.75(봇 판 구간마다 병력의 0.5% 안팎 — 의미가 없었다)
+/** 무한모드 탄 효과의 레벨별 수치. */
 export function fx2Val(id, lv) {
   const A = AMMO[id];
   const L = Math.max(1, Math.floor(lv) || 1);
@@ -752,6 +760,7 @@ export const GUNK = {
   marksman: { hz: 3, range: 40, aim: 1.5, dmg: 0.5, lv: 0.08, awk: 0.6, head: 3, thru: 5, boss: 1.6, obst: 0.4, slope: 0.15 },   // 63절: slope — 총알은 쏠 때 표적이 있던 자리로 곧게(앞으로 1m에 옆 slope m까지, 따라가지 않는다 — 예전 43절 0.6으로 휘며 따라감), 그 기울기로 닿는 적만 노린다   // 58절: 저격류 — 장애물(벽·장갑문·상자·철창)에는 같은 화력의 소총 총알 × obst(총 Lv로 오른 피해 배수는 안 든다 — 좀비·보스 피해는 그대로)   // 48절 후반형: 피해 0.6 → 0.5 × (1 + lv·(Lv−1), Lv5까지) × (1 + awk·(각성 − 1)), 헤드샷 Lv head(3), 넘침 관통 Lv thru(5 — 진화)   // 21.12: 조준 ±2.5m·피해 ×1이면 37.5구간(너무 셌다) — ±1.5m·×0.6·보스 ×1.6으로 29.6
 };
 const gunCurves = Object.freeze({rifle:'uniform',shotgun:'pellets',marksman:'aimed'});
+/** 무기 능력치의 레벨별 값. */
 export function gunVal(id, lv) { return gunCurve(gunCurves[id] || 'uniform', lv); }
 
 export function gunCurve(curve, lv) {
@@ -893,6 +902,7 @@ const COMBO_TEXT_V2 = {
   rapidMungchi: (v) => `돌격 나팔 ${HEROES.mungchi.skill.dur} → ${v}초`,
   frostFlame: (v) => `언 적이 불 지대에서 받는 피해 +${apc(v)}%`,
 };
+/** 조합 효과의 설명 글. */
 export function comboText(id, g2) {
   if (!g2 && id === 'pierceSniper') return '저격이 일직선 뒤 표적 하나를 더 뚫어요';   // 앞 단계 판은 뚫린 표적에도 제 위력(core: bldOf일 때만 ×0.5)
   if (!g2 || COMBO_V2[id] == null || !COMBO_TEXT_V2[id]) return COMBOS[id].text();
@@ -930,6 +940,7 @@ for (const {key,joinKind,joinAt} of MATES_DATA) MATES[key].joinText =
 /* 성(1~5 ◆): 성 s의 지원 세기 = 펫 Lv 2s. 성 올리기는 신호만 — STAR_SIG[s−1]이 s → s+1(모두 44) */
 export const STAR_MAX = 5;
 export const STAR_SIG = [5, 9, 13, 17];
+/** 동료의 별을 지원 레벨로 바꾼다. */
 export const starPetLv = (star) => Math.max(1, Math.min(PET_MAX_LV, 2 * (star | 0)));
 /* 공명(STORY.md 4.5 — 5성 너머, 원정 판에만): n → n+1에 신호 resCost(n). sup: 지원 솜씨 확률 배율 몫 · lead: 대장 수치 배율 몫(공명 하나마다) · cut: 줄이는 몫의 끝 */
 export const resCost = (n) => 10 + 2 * Math.max(0, n | 0);
@@ -969,5 +980,6 @@ export const LORE = {
 };
 /* 보스 이름(정예 = 지역 안 5의 배수, 대왕 = 지역 끝 — core.js levelTag의 tag) */
 export const BOSS_PREFIX = { hard: '정예', super: '대왕' };
+/** 레벨의 지역 보스 이름. 등급이 있으면 앞에 붙인다. */
 export function bossNameOf(L, tag = '') { const b = biomeOf(L).boss; return (BOSS_PREFIX[tag] ? BOSS_PREFIX[tag] + ' ' : '') + (b ? b.name : '보스'); }
 export function biomeOf(L) { return BIOMES[worldOf(L) % BIOMES.length]; }   // BT-C: c1.js 지역 배치(15 · 20 · 20 · 20 · 20 · 20)

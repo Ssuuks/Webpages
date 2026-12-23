@@ -39,6 +39,7 @@ export function lands(d) {
   }).filter(Boolean);
 }
 
+/** 파견 칸 · 나가 있는 동료 · 보낼 수 있는 동료와 지역을 모은다. */
 export function sendInfo(d) {
   const open = sendOpen(d), landList = lands(d);
   const why = !open ? SEND_LOCK : !landList.length ? '원정 준비 중' : '';
@@ -52,6 +53,7 @@ export function sendInfo(d) {
   };
 }
 
+/** 동료를 지역으로 파견한다. 못 보내면 이유를 돌려준다. */
 export function dispatch(d, id, to) {
   if (!sendOpen(d)) return { ok: false, why: SEND_LOCK };
   if (!joined(d, id)) return { ok: false, why: '' };
@@ -99,6 +101,7 @@ export function daySend(d, news = [], grant = (x, coin, sig, parts) => {
   return news;
 }
 
+/** 파견 귀환 알림 한 줄의 글. */
 export function newsText(n) {
   if (!n || n.k !== 'send' || !MATES[n.id] || !BIOMES[n.to]) return '';
   return `${MATES[n.id].name} 귀환 — ${BIOMES[n.to].name}: 코인 +${n.coin} · 신호 +${n.sig}${n.parts ? ` · 부품 +${n.parts}` : ''}`;

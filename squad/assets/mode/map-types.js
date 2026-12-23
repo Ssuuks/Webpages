@@ -59,6 +59,7 @@ export const MAP_TYPES = Object.freeze({
     {length:480, crowd:7,  waves:6, walls:0, traps:1, boxes:6, supply:3, tough:200}, {grunt:7, runner:2, brute:1}, {wide:1, deep:1}, {heroes:['puppy']}), crates:true}),
 });
 
+/** 시드 하나로 늘 같은 순서의 0~1 난수를 내는 함수를 만든다. */
 export function seeded(seed) {
   let a = seed >>> 0;
   return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

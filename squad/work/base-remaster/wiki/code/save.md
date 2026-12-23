@@ -10,8 +10,8 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `clearRaidOutbox` | 공개 |  |  |
-| `loadRaidOutbox` | 공개 |  |  |
+| `clearRaidOutbox` | 공개 |  | 정산이 끝난 방어전 결과를 보관함에서 지운다 |
+| `loadRaidOutbox` | 공개 |  | 보관해 둔 방어전 결과를 읽는다 |
 | `stageRaidOutbox` | 공개 |  | Keep one pending terminal |
 | `unitRoll` |  |  |  |
 | `validRaidOutbox` | 공개 |  |  |

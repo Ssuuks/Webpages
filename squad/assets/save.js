@@ -9,6 +9,7 @@ export function validRaidOutbox(p){
     !!p.rec&&typeof p.rec==='object'&&typeof p.lead==='string'&&typeof p.scar==='string'&&
     Number.isSafeInteger(p.sleep)&&p.sleep>=0&&Array.isArray(p.rolls)&&p.rolls.length===2&&p.rolls.every(unitRoll);
 }
+/** 보관해 둔 방어전 결과를 읽는다. 없거나 망가졌으면 null. */
 export function loadRaidOutbox(ls=globalThis.localStorage){
   try{const p=JSON.parse(ls.getItem(RAID_OUTBOX_KEY));return validRaidOutbox(p)?p:null;}catch{return null;}
 }
@@ -20,6 +21,7 @@ export function stageRaidOutbox(p,ls=globalThis.localStorage){
   if(old)return true;
   try{ls.setItem(RAID_OUTBOX_KEY,JSON.stringify(p));return true;}catch{return false;}
 }
+/** 정산이 끝난 방어전 결과를 보관함에서 지운다. */
 export function clearRaidOutbox(id,ls=globalThis.localStorage){
   if(loadRaidOutbox(ls)?.id!==id)return;
   try{ls.removeItem(RAID_OUTBOX_KEY);}catch{/* receipt prevents replay */}

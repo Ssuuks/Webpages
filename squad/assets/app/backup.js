@@ -24,6 +24,7 @@ function check(text){
   for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
   return h.toString(36).padStart(7,'0').slice(-6);
 }
+/** 백업 코드를 읽지 못했을 때의 오류. code로 이유를 구분한다. */
 export class BackupCodeError extends Error{constructor(message,code){super(message);this.name='BackupCodeError';this.code=code;}}
 /** P01 backup text → copyable code. */
 export async function encodeBackupCode(backup){

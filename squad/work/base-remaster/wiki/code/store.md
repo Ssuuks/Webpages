@@ -14,20 +14,20 @@
 | `ammoEventReady` | 공개 |  | 별과 진행을 모두 채워 마을에서 소개 장면을 기다리는 탄종 |
 | `ammoOpenOf` | 공개 |  | 탄종이 열렸나: 관통·부식은 지역 진행, 속사·빙결·작렬·전격은 마을의 소개 장면을 본 뒤, 나머지는 별 문턱 |
 | `campaignReach` | 공개 |  | Keep the completion marker (last stage + 1) distinguishable from arriving at the last stage |
-| `capStage` | 공개 |  |  |
+| `capStage` | 공개 |  | 강화 상한 단계(1~4, 회차와 별로 오른다) |
 | `chapterEnds` | 공개 |  | A region clears only after its last C02 stage |
-| `chapterUnlocks` | 공개 |  |  |
-| `cycLevels` | 공개 |  |  |
+| `chapterUnlocks` | 공개 |  | 2회차 진행으로 열린 것(지원 칸 · 무한모드 단계 · 탄종) |
+| `cycLevels` | 공개 |  | 그 회차의 레벨 수 |
 | `cycleStars` | 공개 |  | 회차 c에서 받은 별(L1~60) |
-| `defaults` | 공개 |  |  |
+| `defaults` | 공개 |  | 옛 한 덩어리 저장 모양의 처음 값을 만든다 |
 | `end2Done` | 공개 |  |  |
 | `endedCycles` | 공개 |  | 끝낸(엔딩을 본 것으로 치는) 가장 높은 회차 |
 | `endlessUnlocks` | 공개 |  | 무한모드 빌드의 해금(단계 해금 기획서 1절) |
 | `finLv` | 공개 |  | 최종 강화(57.7): 그 강화가 최종 상한(CAPS.upgFinal)이면 열린다 |
-| `finOpenFor` | 공개 |  |  |
+| `finOpenFor` | 공개 |  | 기본 강화를 끝까지 올려 최종 강화가 열렸는지 본다 |
 | `finalOpen` | 공개 |  | 단계 2(STORY.md 9절): 최종 상한(30단계 · Lv9)은 2회차 엔딩 하나로 연다 |
 | `heroLvOf` | 공개 |  | 단계 4: 대장 키트가 있는 동료 아홉 모두 — 옛 칸(heroes.lv)은 옛 영웅 셋(HERO_IDS)만 |
-| `heroMaxAt` | 공개 |  |  |
+| `heroMaxAt` | 공개 |  | 강화 상한 단계에서의 영웅 최고 레벨 |
 | `learnedOf` | 공개 |  | 72절: 무한모드가 아는 것(B1 — 2회차의 그 레벨을 깨야 무한모드에도 나온다) |
 | `legacyHeroLv` |  |  | 대장 레벨: 단계 3부터는 mates(id).lv가 정본 |
 | `maxCycle` | 공개 |  | 열린 가장 높은 회차 |

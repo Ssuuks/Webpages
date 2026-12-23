@@ -1,6 +1,7 @@
 // AR-I-A01: in-memory P01 adapter. Used by tests and as the explicit
 // non-durable fallback when IndexedDB is unavailable (the UI must say so).
 import {sameRaw} from '../persistence/envelope.js';
+/** 메모리에만 저장하는 저장소를 만든다(시험용, IndexedDB를 못 쓸 때의 대체). */
 export function createMemoryAdapter({fault=null}={}){
   let data,previous,quarantine;
   const take=()=>{const f=fault?.();if(f)throw new DOMException(f,f);};

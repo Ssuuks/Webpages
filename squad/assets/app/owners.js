@@ -15,6 +15,7 @@ import {firstSettlementComplete} from '../c1.js';
 
 const copy=structuredClone;
 const MAX_STEPS=512;
+/** 거래 안의 한 단계가 거절되었음을 어느 소유자의 어떤 명령인지와 함께 알리는 오류. */
 export class StepError extends Error{
   constructor(code,owner,command,why){super(code);this.name='StepError';this.code=code;this.owner=owner;this.command=command;if(why)this.why=why;}
 }
@@ -24,6 +25,7 @@ export function rosterFactsOf(game){
   return {maxLevel:pf.maxLevel,cycle2MaxLevel:pf.cycle2MaxLevel,currentCycle:game.progress.cycle,endSeen:game.progress.endSeen,endedCycles:pf.endedCycles,stars:pf.stars,
     perfectCycle:pf.perfectCycle,bothStoryCampaignsPerfect:pf.bothStoryCampaignsPerfect,firstSettlementComplete:firstSettlementComplete(pf.maxLevel,game.scene),scenesSeen:game.scene?.seen??[],day:vf.day,radioDecor:vf.radioDecor,away:[...vf.away]};
 }
+/** 장면 · 인연 판정에 넘길 읽기 전용 문맥을 게임 상태에서 모은다. */
 export const narrativeCtx=(catalog,g,extra={})=>({progress:g.progress,roster:g.roster,defense:g.defense,village:g.village,
   relationship:g.relationship,scene:g.scene,wallet:walletPort(catalog,g.wallet),receipt:false,...extra});
 const fail=(r,owner,command)=>{const why=r?.why??r?.error?.why;throw new StepError(r?.code??r?.error?.code??'REJECTED',owner,command,typeof why==='string'?why:undefined);};
@@ -125,4 +127,5 @@ export function projectNotices(catalog,game,receiptId,events,opts={}){
   const r=execute(catalog,game,'N03',{type:'project-events',receiptId,events:rows},{...opts,internal:true});
   return {game:r.game,events:r.events};
 }
+/** 게임 상태를 복사해 바꿀 수 없게 얼린다. */
 export const freezeGame=g=>deepFreeze(copy(g));

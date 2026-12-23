@@ -19,7 +19,7 @@ Shared read-only HUD presentation; never queries or advances the battle session
 | `leaderLevelEffect` | 공개 |  | Only the permanent level's base-attack increase: no in-run growth or temporary modifiers |
 | `leaderStatusModel` | 공개 |  |  |
 | `live` |  |  |  |
-| `mountBossStatus` | 공개 |  |  |
+| `mountBossStatus` | 공개 |  | 보스 머리 위 예고 · 남은 저지 피해 표시를 화면에 붙이고, 매 프레임 부를 갱신 함수를 돌려준다 |
 | `mountLiveStatus` | 공개 |  | slots(제품 전투 화면): 구간 최고는 root(왼쪽), 효과·영웅·처치·거리는 각자 자리로 보낸다 |
 | `mountRecovery` | 공개 |  | 되살릴 병력: 부대 숫자 칸 바로 밑, 부대 반대쪽 끝에 맞춘다(부대를 덮지 않게) |
 | `number` |  |  |  |

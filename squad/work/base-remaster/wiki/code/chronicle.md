@@ -17,7 +17,7 @@
 | `firstSortie` | 공개 |  | 첫 출격(PLAN.md 3.6a · STORY.md 2절) ---------- 새 진행 = 한 번도 출격하지 않았고(plays 0) 깬 레벨 · 별 · 지난 회차가 없다 |
 | `gravesListed` | 공개 |  | 이 저장에서 회차 c의 명부에 적힌 이름 — ({ ch, cycle, name, note }) (장 순서) |
 | `gravesOf` | 공개 |  | 기억할 이름 |
-| `gravesTotal` | 공개 |  |  |
+| `gravesTotal` | 공개 |  | 그 회차에서 찾을 수 있는 이름 있는 묘비 수 |
 | `hash` |  |  | 시드 |
 | `isSeen` | 공개 |  | 본 장면 |
 | `lastLine` | 공개 |  | 마흔두 번째 줄 — 2회차 4장 끝에 보이고(찾지 못한 사람), 2회차 엔딩에 줄이 그어진다 |
@@ -28,7 +28,7 @@
 | `rng` |  |  |  |
 | `rollList` | 공개 |  | 회차 c의 이름 있는 주민 모두(레벨 순서) |
 | `rollOf` | 공개 |  | 회차 c의 레벨 L에서 깨운 이름 있는 주민(깬 적이 없으면 null) |
-| `sceneById` | 공개 |  |  |
+| `sceneById` | 공개 |  | ID로 이야기 장면을 찾는다 |
 
 ## 값
 

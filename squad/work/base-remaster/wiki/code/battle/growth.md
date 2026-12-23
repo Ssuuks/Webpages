@@ -10,25 +10,25 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `activeTroopPromotion` | 공개 |  |  |
+| `activeTroopPromotion` | 공개 |  | 지금 효과가 남아 있는 병력 진급 단계 |
 | `attackForDps` | 공개 |  | Base single-target throughput excludes attack-speed buffs and bonus/rider effects |
-| `bodyDps` | 공개 |  |  |
-| `bodyWeaponTuning` | 공개 |  |  |
-| `createGrowth` | 공개 |  |  |
-| `crossedTroopPromotion` | 공개 |  |  |
+| `bodyDps` | 공개 |  | 병력 수와 보너스로 정하는 본대의 기준 초당 피해 |
+| `bodyWeaponTuning` | 공개 |  | 본대 총별 전투 성장 보정값 |
+| `createGrowth` | 공개 |  | 전투 성장 기록(처치 · 진군 거리)의 처음 값을 만든다 |
+| `crossedTroopPromotion` | 공개 |  | 최고 병력이 방금 넘은 병력 진급 단계를 찾는다 |
 | `crowdBonusPct` | 공개 |  | Crowd bonus of a kit's basic attack (kit data 'crowd', V3 only), whole percent: 0 at the reference troops,… |
 | `distanceMm` | 공개 |  | Use a segment's net forward record, not per-tick rounded movement |
 | `growthFacts` | 공개 |  | 'crowd' = {pct, max} of the live crowd bonus, for a captain whose kit has one |
 | `growthMultiplier` | 공개 |  |  |
-| `growthPace` | 공개 |  |  |
-| `growthStep` | 공개 |  |  |
-| `heroDamageCoefficient` | 공개 |  |  |
+| `growthPace` | 공개 |  | 모드별 전투 성장 속도표를 고른다 |
+| `growthStep` | 공개 |  | 역할별 영웅 성장 단계(공격형은 처치 수, 방어형은 진군 거리) |
+| `heroDamageCoefficient` | 공개 |  | 영웅별 피해 계수(표에 없으면 1) |
 | `heroDps` | 공개 |  | Basic slot only |
 | `heroGrowthRole` | 공개 |  | Unassigned captains have the temporary 0.20N budget, without a formal role |
 | `maxGrowthStep` | 공개 |  |  |
 | `nextGrowthSegment` | 공개 |  | Rebase at the record even if the squad has retreated across the boundary |
-| `specialDps` | 공개 |  |  |
-| `troopPromotionTier` | 공개 |  |  |
+| `specialDps` | 공개 |  | 특수병의 기준 초당 피해(최고 병력 · 레벨 · 종류별 계수) |
+| `troopPromotionTier` | 공개 |  | 문턱 병력 수로 진급 단계를 찾는다 |
 
 ## 값
 

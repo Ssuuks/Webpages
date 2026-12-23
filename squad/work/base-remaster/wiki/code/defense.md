@@ -4,7 +4,7 @@
 
 [코드 지도](../code-index.md) · [코드 열기](../../../../assets/defense.js)
 
-파일 설명 주석 없음.
+방어전 셈: 위협과 막을 확률, 방어 시설 · 소모품 · 장비, 졌을 때 생기는 피해와 복구 값
 
 ## 함수
 
@@ -12,27 +12,27 @@
 | --- | --- | --- | --- |
 | `applyLoss` | 공개 |  | R에 따라: 홀린 주민(종탑 · 확성기면 바로 정신을 차린다), R ‹ 0.9면 침식 흔적 하나(공병조가 막는다 → 바리케이드가 먼저 → 다른 시설, 감시탑은 마지막) · 부상 |
 | `autoCalc` | 공개 |  | 자동 방어 DR: R=(P+Q)/T+S |
-| `autoCost` | 공개 |  |  |
+| `autoCost` | 공개 |  | 자동 방어 값(코인) |
 | `autoOpen` | 공개 |  | 무엇이 열렸나 · 값 |
-| `autoWhy` | 공개 |  |  |
+| `autoWhy` | 공개 |  | 자동 방어를 못 쓰는 이유 |
 | `bellBack` | 공개 |  | 종탑: 방어전에서 잃은 병사 일부가 판 끝에 돌아온다(단계마다 10% — 결과 화면의 남은 병력) |
-| `consCost` | 공개 |  |  |
+| `consCost` | 공개 |  | 고른 소모품의 값(코인 · 부품) |
 | `consFix` | 공개 |  | 소모품: 고른 것 { guard: 0/1, ammo: 0~2, flare: 0/1 } → 쓸 수 있게 고친 것 · 값 · S |
 | `consShare` | 공개 |  |  |
 | `ensureFort` | 공개 |  |  |
 | `f2` |  |  |  |
 | `facCost` | 공개 |  | 다음 단계 값: { lv(다음), coin, parts, bp(설계도가 있어야 하나), bpOk } / null(3단계) |
-| `facCount` | 공개 |  |  |
-| `facLv` | 공개 |  |  |
+| `facCount` | 공개 |  | 칸을 차지하는 방어 시설 수 |
+| `facLv` | 공개 |  | 방어 시설의 단계(없으면 0) |
 | `facOn` | 공개 |  | 쓸 수 있는 시설 단계(침식되면 0) |
 | `facShare` | 공개 |  | 시설 몫 F(침식된 시설은 빠진다) |
-| `facSlots` | 공개 |  |  |
+| `facSlots` | 공개 |  | 마을 단계로 정해지는 방어 시설 칸 수 |
 | `facUnlocked` | 공개 |  | 이야기에 맞춰 여는 시설(종탑·조명등·의무실)은 그 전에 지었으면 그대로 쓰고 강화한다 |
 | `guardPower` | 공개 |  | 지금 수비대의 P(다친 사람 · 쉬는 조 빼고) |
-| `hireCost` | 공개 |  |  |
-| `hireOpen` | 공개 |  |  |
+| `hireCost` | 공개 |  | 경비 고용 값(코인). 뒤 행렬일수록 비싸다 |
+| `hireOpen` | 공개 |  | 경비 고용(반드시 막는 방어)이 열렸는지 본다 |
 | `hurtLess` | 공개 |  | 부상 낫는 속도: 의무실 · 구급 상자(다치지 않은 조가 들고 있으면) — 한 번 빨리 |
-| `kitCost` | 공개 |  |  |
+| `kitCost` | 공개 |  | 전술 장비 하나를 만드는 값 |
 | `needRepair` | 공개 |  | 복구(STORY.md 7.8) |
 | `news` |  |  |  |
 | `passRoll` | 공개 |  | 지나간 행렬의 정리 굴림 — 행렬마다 정해진 값(같은 저장을 다시 열어도 같다) |
@@ -40,21 +40,21 @@
 | `powerOf` | 공개 |  | 수비대 g({ n, gun, armor, units: ({ cls, grade, lv?, kit? }) })의 P와 조 몫 합 |
 | `powerSummary` |  |  |  |
 | `raidBellReturned` | 공개 |  | DR results must report actual returned troops, never recalculate from the current save |
-| `raidEdge` | 공개 |  |  |
+| `raidEdge` | 공개 |  | 막을 확률을 유리 · 불리 같은 말로 바꾼다 |
 | `raidKinds` | 공개 |  | 행렬의 종류들: 상성을 세는 것(겹침 · 대왕은 첫 하나 — 정찰조가 있으면 하나 더)과 섞인 것 전부 |
 | `raidOdds` | 공개 |  | 확률(STORY.md 7.5) |
 | `raidOpts` | 공개 |  | 방어전에 드는 시설 · 소모품 · 장비(core.newRaid 옵션 — 단계 6, 없으면 판 그대로) |
-| `raidTwistInfo` | 공개 |  |  |
+| `raidTwistInfo` | 공개 |  | 2회차부터 밤 행렬에 섞이는 적과 변이의 이름 · 설명 |
 | `repair` | 공개 |  | 고친다: 흔적 하나(먼저 생긴 것)를 걷고 홀린 주민을 모두 데려온다 |
-| `repairCost` | 공개 |  |  |
+| `repairCost` | 공개 |  | 시설 하나를 고치는 값 |
 | `repairRun` | 공개 |  | 복구 의뢰 판의 행렬(그 회차에서 경보가 온 가장 늦은 행렬 — 없으면 첫 행렬) |
-| `scarred` | 공개 |  |  |
+| `scarred` | 공개 |  | 그 시설이 고장 났는지 본다 |
 | `sideReward` | 공개 |  | 막았을 때 받는 것(자동 · 위임) — 직접 보상(guard.raidReward)의 몫 |
 | `syncDefense` | 공개 |  | guard.syncRaid(결성 · 지나감) + 감시탑 선물(1회차 L30 새벽) + 지나간 행렬 정리(수수료 · 보상 없는 자동 방어 — 지면 잠시의 상태) |
 | `threatOf` | 공개 |  | 행렬 (c, k)의 위협 T = 기본 수비대(표의 줄 — 조는 Lv1 · 장비 없음)의 P ÷ r0 |
 | `today` |  |  | 막사: 훈련 · 전술 장비(STORY.md 7.3) |
-| `trainCost` | 공개 |  |  |
-| `trainedToday` | 공개 |  |  |
+| `trainCost` | 공개 |  | 병과 조 훈련의 값과 얻는 경험치 |
+| `trainedToday` | 공개 |  | 오늘 이미 훈련했는지 본다 |
 | `unitShare` |  |  |  |
 | `up` |  |  |  |
 

@@ -25,6 +25,7 @@ export function tagOf(L, core = C) {
   }
   return { tag: '', label: '', coinMul: 1 };
 }
+/** 엔진이 레벨 난이도 표시를 제공하는지 본다. */
 export const hasTags = (core = C) => !!fn(core, 'levelTag');
 /* 코인 배수 글자: 1.5 → '×1.5', 2 → '×2' */
 export const mulText = (m) => '×' + (Math.round(m * 100) / 100);
@@ -140,6 +141,7 @@ export function nearMiss(s, arenaN, core = C) {
 const NUM_RE = /[+\-−×]?\d+(?:\.\d+)?/g;
 const partKey = (t) => t.replace(/\(최대\)/g, '').replace(NUM_RE, '#').trim();
 const partsOf = (txt) => String(txt || '').split(' · ').map((x) => x.trim()).filter(Boolean);
+/** 효과 글 두 개를 견줘 바뀐 부분(hi)과 그대로인 부분(lo)으로 나눈다. */
 export function diffParts(fromTxt, toTxt) {
   const A = partsOf(fromTxt), B = partsOf(toTxt), hi = [], lo = [];
   const byKey = new Map(A.map((t) => [partKey(t), t]));

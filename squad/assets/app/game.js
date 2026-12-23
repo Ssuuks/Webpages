@@ -24,6 +24,7 @@ export function createAppSlice(){
   return deepFreeze({set:{...SETTINGS},tips:{},codex:{foe:[],unit:[],hero:[],biome:[]},seenHeroes:[],
     seenSim:0,nagged:0,backupAt:0,supply:{...SUPPLY_EMPTY},sceneSession:null,sceneRoute:null});
 }
+/** 새 게임의 저장 상태를 소유자별 처음 값으로 만든다. */
 export function createGame(catalog){
   return deepFreeze({progress:copy(createProgress()),roster:copy(createRoster()),wallet:copy(createWallet(catalog)),
     defense:copy(createDefense()),village:copy(createVillage()),relationship:copy(createRelationship()),

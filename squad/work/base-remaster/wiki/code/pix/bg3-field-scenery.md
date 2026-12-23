@@ -11,8 +11,8 @@ Visual-only atlases for the HD3 backdrop props and owned raid buildings
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `artCellBoxes` | 공개 |  |  |
-| `createFieldScenery` | 공개 |  |  |
-| `drawFieldArt` | 공개 |  |  |
+| `createFieldScenery` | 공개 |  | 지역 배경 소품 그림을 필요할 때 불러오는 도구를 만든다 |
+| `drawFieldArt` | 공개 |  | 그림을 비율 그대로 칸 안에 맞춰 바닥 기준으로 그린다 |
 | `facilitySlot` | 공개 |  |  |
 | `sceneSlot` | 공개 |  |  |
 

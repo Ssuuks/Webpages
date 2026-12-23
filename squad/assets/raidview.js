@@ -26,6 +26,7 @@ const shortfall = (d, coin, parts = 0) => price(Math.max(0, coin - d.coins), Mat
 const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt(rw.parts)}` : '',
   rw.woke ? `새 주민 +${fmt(rw.woke)}명` : ''].filter(Boolean).map(t => t.replaceAll(' ', '\u00a0')).join('\u00a0· ');
 
+/** 밤 행렬 경보 · 수비대 막사 · 방어 결과 화면을 만든다. */
 export function createRaidView(ctx) {
   /* ctx: { data(), defense(command) → M03, notice(command) → N03, sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();

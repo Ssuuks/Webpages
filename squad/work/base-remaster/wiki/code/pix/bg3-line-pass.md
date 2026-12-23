@@ -11,7 +11,7 @@ Line art candidate for admitted HD3 sprites
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `edge` |  |  |  |
-| `inkNativeFrame` | 공개 |  |  |
+| `inkNativeFrame` | 공개 |  | 도트 한 장에 그 그림에 맞는 외곽선 다듬기를 적용한다 |
 | `inkPreviousFrame` | 공개 |  | Pixel coordinates are isolated to the current frame, never sample another pose |
 | `inkRefinedFrame` | 공개 |  | Pixel coordinates are isolated to the current frame, never sample another pose |
 | `linePassFor` | 공개 |  |  |

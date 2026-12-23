@@ -286,6 +286,7 @@ export function createBattle({ config, content, ports = {} }) {
   rt.init();
   return rt.api;
 }
+/** 저장한 전투를 규칙 · 콘텐츠 판과 맞는지 검사한 뒤 되살린다. */
 export function restoreBattle({ checkpoint: cp, content, ports = {} }) {
   admitContent(content);
   if (!cp || (cp.v !== PRE_GROWTH_STATE_VERSION && cp.v !== BATTLE_STATE_VERSION) || cp.battleRules !== BATTLE_RULES_VERSION) bad('checkpoint.v', 'unsupported battle checkpoint/rules version');

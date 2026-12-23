@@ -27,8 +27,10 @@ const POLICY = Object.freeze({
 // gauge as soon as it is ready even without a target. 방울 keeps it: a target-gated auto cast wiped the squad at L32
 // average (independent review of PR #622 at 95d313f0). Only the ids listed here use it.
 const IMMEDIATE = new Set(['bhero:penguin']);
+/** 표적이 없어도 차는 대로 바로 쓰는 영웅 스킬인지 본다. */
 export const isImmediateAuto = id => IMMEDIATE.has(id);
 
+/** 지금 상황에서 이 영웅의 스킬을 자동으로 쓸지 정한다. */
 export function shouldAutoActivateHero(id, situation) {
   return Object.hasOwn(POLICY, id) && POLICY[id](situation);
 }

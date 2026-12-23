@@ -4,4 +4,5 @@ import { CLASS, guardOn, classOpen } from './guard.js';
 import { FAC, facLv, facUnlocked } from './defense.js';
 export const VILLAGE_FEATURES = Object.freeze(['sniper', 'heavy', 'engineer', 'medic', 'scout', 'bell', 'lamp', 'infirmary', 'mg_tower', 'mortar']);
 export const featureOpen = (d, id) => guardOn(d) && (CLASS[id] ? classOpen(d, id) : !!FAC[id] && facUnlocked(d, id));
+/** 열렸지만 아직 써 보지 않은 병과 · 시설인지 본다. */
 export const featureNew = (d, id) => featureOpen(d, id) && (CLASS[id] ? !d.guard.units.some((u) => u.cls === id) : !facLv(d, id));

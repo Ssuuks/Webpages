@@ -18,6 +18,7 @@ export function keepTogether(text) {
 }
 /* 효과 하나에 한 줄. 빈 값은 뺀다 */
 const split = (text, by) => String(text || '').split(by).map((t) => t.trim()).filter(Boolean);
+/** 효과 글을 ' · '와 줄바꿈에서 나눠 한 줄에 하나씩 돌려준다. */
 export const effectLines = (...texts) => texts.flatMap((t) => split(t, / · |\n/));
 /* 글자 폭 어림(한글 1): 320px 팝업 한 줄이 15쯤이다 */
 const LINE = 15;

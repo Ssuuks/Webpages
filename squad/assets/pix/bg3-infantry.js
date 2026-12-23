@@ -460,6 +460,7 @@ export const INFANTRY_MATRIX = {
   ])
 };
 
+/** 보병 도트 그림 원본을 돌려준다. */
 export function infantrySource(){return matrixHDSource(INFANTRY_MATRIX);}
 
 // BG3-08 shotgun-only presentation derivative. Keep all eight gait frames and the

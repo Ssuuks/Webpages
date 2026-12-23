@@ -39,7 +39,7 @@
 | `composeSquad` | 공개 |  | 구성(순수 함수): 10명 미만은 병사 그대로 |
 | `costPrep` |  |  | 줄 비용 표 준비(O(1)로 재게): 폭 누적합, 단계가 바뀌는 자리 |
 | `createFlashLimiter` | 공개 |  | 피격 번쩍임 제한: 같은 대상은 gap초에 한 번, dur초 동안(초당 1/gap회 이하 — 보스 0.5초, 좀비 0.34초) |
-| `createRenderer` | 공개 |  |  |
+| `createRenderer` | 공개 |  | 전투 화면 전체를 캔버스에 그리는 도구를 만든다 |
 | `crowdArrange` | 공개 |  |  |
 | `crowdPositions` |  |  |  |
 | `drawCrateHit` | 공개 |  | Some canvas engines have no drawing filter |
@@ -95,7 +95,7 @@
 | `squadMarch` | 공개 |  | 표시 전용(사용자 결정 2026-12-22): 살아 있는 부대는 서 있어도 언제나 걷는다 |
 | `steady` |  |  | k명 잃어도 나누기가 일어나지 않는가(병사가 k명 넘게 있고, 장 수·채우기가 버틴다) — 합친 직후 몇 명 잃었다고 바로 되돌지 않게 (잃는 흐름에 한 명 아물었다고 합쳤다가 곧 다시 나누지… |
 | `towards` |  |  | 구성 a → b가 한쪽으로만 바뀌는가: dir 0이면 합치기·더하기만 |
-| `troopBoost` | 공개 |  |  |
+| `troopBoost` | 공개 |  | 지금 켜져 있는 병사 강화 효과(없으면 null) |
 | `walkBobDots` | 공개 |  |  |
 
 ### `createRenderer` 안의 함수
