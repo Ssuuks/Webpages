@@ -178,6 +178,7 @@
 - `drawRow`
 - `drawSaw`
 - `drawScenery`
+- `drawShotgunBlasts`
 - `drawSnowball`
 - `drawSpecial`
 - `drawSpits`

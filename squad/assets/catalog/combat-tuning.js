@@ -60,13 +60,16 @@ export const AMMO_LIVE = {
 /** Damage of one round of each body gun, in units of the soldier's base attack (roster keys). On-hit ammo effects (burst, shock, acid)
  *  read the base attack, not the round, so with a heavier round the same effect is a smaller part of that round. */
 export const GUN_ROUND = Object.freeze({ rifle: 1, shotgun: 2, marksman: 2.5 });
+/** Guns that pierce without pierce ammo: `hits` bodies per round, each next one taking `retain`. Pierce ammo adds on top.
+ *  산탄총 is the area gun: strong through a crowd, weak on one body (growth.js BODY_WEAPON_TUNING). 2026-12-23 user decision. */
+export const GUN_PIERCE = Object.freeze({ shotgun: Object.freeze({ hits: 3, retain: 0.8 }) });
 /** Player text of one ammo tier (0 base, 1·2 evolutions) for the gun in use. `cure` keeps its own text in main.js. */
 export function ammoLiveText(id, tier = 0, gun = 'rifle') {
   const v = AMMO_LIVE[id]?.[tier], pc = x => Math.round(x * 100);
   if (!v) return '';
   const key = Object.hasOwn(GUN_ROUND, gun) ? gun : 'rifle', round = GUN_ROUND[key];
   if (id === 'pierce') {
-    const n = v.hits - 1, each = Array.from({ length: n }, (_, i) => pc(v.retain ** (i + 1)) + '%');
+    const n = v.hits - 1 + (GUN_PIERCE[key]?.hits ?? 1) - 1, each = Array.from({ length: n }, (_, i) => pc(v.retain ** (i + 1)) + '%');
     return n > 1 ? `뒤의 좀비 ${n}마리까지 관통 (관통 피해 ${each.join(' → ')})` : `뒤의 좀비 1마리까지 관통 (관통 피해 ${each[0]})`;
   }
   if (id === 'burst') return `맞은 자리 주변 ${v.r}m에 ${pc(v.share / round)}% 피해`;

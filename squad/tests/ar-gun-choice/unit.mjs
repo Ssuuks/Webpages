@@ -1,5 +1,6 @@
 // 2026-12-22 user decisions: a gun opened by stars is selectable in the campaign too, and the gun trade-off is one rule
-// for every mode (range unchanged: 소총 fires 8% slower, 산탄총 hits 20% harder).
+// for every mode (소총 fires 8% slower, 산탄총 hits 20% harder). 2026-12-23: 산탄총 is the short area gun — 16 m, pierces
+// 3 bodies and fires left and right in turn, so it is strong through a crowd and reaches a boss only when it closes in.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareLevel,BOSS_GAP} from '../../assets/core.js';
@@ -27,12 +28,24 @@ test('trade-off table: only 소총 and 산탄총 are tuned, range data untouched
   assert.deepEqual(JSON.parse(JSON.stringify(BODY_WEAPON_TUNING)),{'bweapon:rifle':{rate:.92,power:1},'bweapon:shotgun':{rate:1,power:1.2}});
   assert.deepEqual({...bodyWeaponTuning('bweapon:smg')},{rate:1,power:1});
   const range=id=>content.l2.require('l2ability',content.battle.require('bweapon',id).data.template).data.range.value;
-  assert.deepEqual(['bweapon:shotgun','bweapon:smg','bweapon:rifle'].map(range),[24,30,40]);
+  assert.deepEqual(['bweapon:shotgun','bweapon:smg','bweapon:rifle'].map(range),[16,30,40]);
 });
 test('산탄총 hits 20% harder per shot; the smg stays the plain reference',()=>{
   const plain=(gun,L)=>{const b=launch(gun,L).checkpoint().battle;return b.forces.body.atk/bodyWeaponTuning(b.forces.body.weapon).power;};
   for(const L of [12,60])assert.ok(Math.abs(launch('shotgun',L).checkpoint().battle.forces.body.atk/plain('shotgun',L)-1.2)<1e-12);
   assert.equal(launch('rifle').checkpoint().battle.forces.body.atk,plain('rifle',12));
+});
+test('산탄총 fires from the left and the right half in turn, four times a second; a restored run keeps the beat',()=>{
+  const fire=(s,sec)=>{const acts=new Map();for(let i=0;i<sec*60;i++){s.step({tx:0});
+    for(const p of s.view().projectiles)if(p.source==='body'&&!acts.has(p.act))acts.set(p.act,s.view().projectiles.filter(q=>q.act===p.act));}return [...acts.values()];};
+  const s=launch('shotgun'),volley=fire(s,3);
+  assert.ok(volley.length===12||volley.length===13,volley.length+' volleys in 3 s');
+  const sides=volley.map(v=>{const left=v.every(p=>p.x<=1e-9),right=v.every(p=>p.x>=-1e-9);assert.ok(left!==right,'one half only');
+    assert.ok(v.every(p=>p.dx*p.x>=-1e-9),'leans outward');return left?-1:1;});
+  assert.equal(sides[0],-1);sides.forEach((side,i)=>assert.equal(side,i%2?1:-1,'volley '+i));
+  const r=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});
+  for(let i=0;i<240;i++){s.step({tx:0});r.step({tx:0});}
+  assert.deepEqual(r.checkpoint(),s.checkpoint());
 });
 test('소총 really fires 8% slower, in V3 (L12) and in the older rules (L60) alike; a restored run keeps gun and rate',()=>{
   for(const L of [12,60]){
@@ -120,8 +133,18 @@ test('관통탄 loses 20% at every foe it passes, as the text lists',()=>{
     hit.forEach((v,i)=>{near(v,.8**i,key+' '+i);if(i)assert.ok(ammoLiveText('pierce',t).includes(Math.round(v*100)+'%'));});
   }
 });
+test('산탄총 pierces 3 bodies by itself; pierce ammo and gun evolutions add to it, and the text says the same',()=>{
+  const w=content.battle.require('bweapon','bweapon:shotgun').data,plan=t=>content.l2.require('l2ability',t).data.delivery.pierce;
+  assert.deepEqual([plan(w.template).maxTargets,plan(w.template).retain],[3,.8]);
+  for(const [key,hits] of [['pierce',4],['pierce-one',5],['pierce-two',6],['shotgun-evo1',3],['shotgun-evo2',3],['shotgun-evo-pierce0',4],['shotgun-evo-pierce2',6]]){
+    const p=plan(w.profiles.find(x=>x.key===key).template);assert.deepEqual([p.maxTargets,p.retain],[hits,.8],key);
+  }
+  const {lost,round}=oneRound('shotgun',[],[3,8,12,16].map(z=>[0,z]),{sec:1,wide:true});
+  assert.equal(lost.filter(v=>v>0).length,3);lost.slice(0,3).forEach((v,i)=>near(v/round,.8**i,'body '+i));
+  assert.match(ammoLiveText('pierce',0,'shotgun'),/3마리까지.*80% → 64% → 51%/);assert.match(ammoLiveText('pierce',0,'rifle'),/1마리까지 관통/);
+});
 test('전격탄 second evolution reaches at most three other foes from the struck one, nearest first',()=>{
-  const ring=Array.from({length:8},(_,i)=>[Math.cos(i*.4+.1)*(.9+i*.15),3+Math.sin(i*.4+.1)*(.9+i*.15)]);   // eight foes in reach, all behind the struck one
+  const ring=Array.from({length:8},(_,i)=>[(i%2?-1:1)*(.9+i*.15),3.05]);   // eight foes in reach beside the struck one, off the path a piercing round takes
   for(const gun of ['rifle','shotgun','marksman']){
     const {lost}=oneRound(gun,['l2effect:var-shock-two'],[[0,3],...ring]),arcs=lost.slice(1).map((v,i)=>[v,Math.hypot(ring[i][0],ring[i][1]-3)]);
     assert.equal(arcs.filter(([v])=>v>0).length,AMMO_LIVE.shock[2].arcs,gun);
