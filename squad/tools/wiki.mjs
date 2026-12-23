@@ -2,7 +2,7 @@
 //   node squad/tools/wiki.mjs                만들기: 모든 생성물과 문서 속 수치를 제품 코드에서 다시 채운다
 //   node squad/tools/wiki.mjs check          검사: 어긋난 곳을 한 번에 모두 보고한다(쓰지 않음)
 //   node squad/tools/wiki.mjs find <말…>     찾기: 이름·별칭·ID·코드 파일로 읽을 문서를 고른다
-//   node squad/tools/wiki.mjs impact [기준]  영향: 기준(기본 origin/main) 이후 바뀐 파일을 근거로 삼는, 사람이 쓴 문서
+//   node squad/tools/wiki.mjs impact [기준]  영향: 기준(기본 origin/main) 이후 바뀐 파일을 근거로 삼는 손글 문서와, 위키에 없는 새 코드 파일
 import {execFileSync} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {posix as path} from 'node:path';
@@ -101,9 +101,14 @@ async function build(check){
     const out=execFileSync(process.execPath,['--experimental-default-type=module','squad/tools/'+g+'.mjs',...(check?['--check']:[])],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']});
     if(!check)console.log(out.trim().split('\n').at(-1));
   }catch(e){failures.push(g+': '+(String(e.stderr).match(/^\w*Error: (.+)$/m)?.[1]??e.message.split('\n')[0]));}
-  for(const file of walk(W))for(const b of lint(file,read(file)))failures.push(short(file)+': '+b);
+  for(const file of walk(W)){
+    const bad=lint(file,read(file)).map(b=>short(file)+': '+b);
+    failures.push(...bad.slice(0,5),...(bad.length>5?[short(file)+': 외 '+(bad.length-5)+'건']:[]));
+  }
   return failures;
 }
+
+const inBase=(base,p)=>{try{execFileSync('git',['cat-file','-e',base+':'+p],{cwd:root,stdio:'ignore'});return true;}catch{return false;}};
 
 async function main([cmd='build',...args]){
   if(cmd==='build'||cmd==='check'){
@@ -121,6 +126,9 @@ async function main([cmd='build',...args]){
     const rows=impact(changed);
     console.log(rows.length?'이 변경의 파일을 근거로 드는 손글 위키 '+rows.length+'개. 설명이 여전히 맞는지 읽고, 틀리면 같은 PR에서 고친다.':'영향받는 손글 위키 없음.');
     for(const r of rows)console.log('- '+short(r.file)+' ← '+r.hit.map(p=>p.replace(/^squad\/(?:assets\/)?/,'')).join(', '));
+    const cited=new Set(walk(W).flatMap(f=>linksOf(f,read(f)).map(l=>l.target)));
+    const fresh=changed.filter(p=>/^squad\/assets\/(?!pix\/).+\.js$/.test(p)&&!/generated/.test(p)&&existsSync(root+p)&&!cited.has(p)&&!inBase(base,p));
+    if(fresh.length)console.log('\n새 코드 파일인데 위키에 없음. 해당 시스템 문서의 ‘원본’에 추가한다.\n'+fresh.map(p=>'- '+p).join('\n'));
   }else{console.error('사용법: node squad/tools/wiki.mjs [build|check|find <말>|impact [기준]]');process.exitCode=2;}
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===(await import('node:fs')).realpathSync(process.argv[1]))await main(process.argv.slice(2));
