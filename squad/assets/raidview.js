@@ -592,7 +592,7 @@ export function createRaidView(ctx) {
         if(f.absorbed>0)items.push('흡수 '+f.absorbed+'명');
         if(f.returned>0)items.push('복귀 '+f.returned+'명');
         if(f.activations>0)items.push('작동 '+f.activations+'회');
-        li(list,FAC[f.id].name+' Lv'+f.level+' · '+(items.join(' · ')||'작동 기록 없음')+(f.state==='BROKEN'?' · 파손 (다음 전투 전 수리)':f.state==='INACTIVE'?' · 고장':''));
+        li(list,FAC[f.id].name+' Lv'+f.level+' · '+(items.join(' · ')||'작동 기록 없음')+(f.state==='BROKEN'?' · 파손 (다음 방어전 자동 복구)':f.state==='INACTIVE'?' · 고장 (수리 필요)':''));
       }
     }
     $('rrAgain').hidden = won || !due();

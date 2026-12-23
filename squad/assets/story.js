@@ -661,10 +661,12 @@ const NATIVE_QUEST_METRIC = {
   teamBossShare: n=>`대장·지원·특수병 보스 피해 ${Math.round(n*100)}% 이상`,
 };
 const NATIVE_QUEST_CAUSE={saw:'톱날',prop:'장애물',bomb:'폭발 좀비',drum:'드럼통 폭발',fire:'불',mole:'땅굴 공격',mine:'지뢰'};
+/* 끝난 의뢰의 소식(좁은 두 줄)에 쓰는 짧은 글. 정확한 조건은 게시판의 QUEST_TEXT가 보인다 */
+export const QUEST_DONE_TEXT = { keep: (q) => `최고 병력 ${Math.round(q.pct * 100)}% 지킴`, bossLoss: (q) => `보스 손실 ${Math.round(q.pct * 100)}% 이하` };
 export const QUEST_TEXT = {
   metric: q=>NATIVE_QUEST_METRIC[q.key](q.n),
   loss: q=>`${q.causes.map(c=>NATIVE_QUEST_CAUSE[c]).join(' · ')} 피해 없이 승리`,
-  bossLoss: q=>`보스전 병력 손실 ${Math.round(q.pct*100)}% 이하`,
+  bossLoss: q=>`보스 손실: 최고 병력의 ${Math.round(q.pct*100)}% 이하`,
   kills: (q) => `좀비 ${q.n}마리 이상 처치하고 이기기`,
   kill: (q) => `${QUEST_SRC[q.key]}로 좀비 ${q.n}마리`,
   safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')} 피해 없이 승리`,
@@ -673,7 +675,7 @@ export const QUEST_TEXT = {
   treasure: (q) => (q.n > 1 ? `미로 끝 보물 상자 ${q.n}개 열기` : '미로 끝 보물 상자 열기'),
   luck: () => '행운 길에서 중간 이상 상자',
   sp: (q) => `특수병 ${q.n}명과 끝까지`,
-  keep: (q) => `최고 병력 ${Math.round(q.pct * 100)}% 지키기`,
+  keep: (q) => `최고 병력 ${Math.round(q.pct * 100)}% 이상으로 승리`,
 };
 
 

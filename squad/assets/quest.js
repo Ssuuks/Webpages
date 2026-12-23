@@ -4,7 +4,7 @@
 import { addBond } from './bond.js';
 import { raidDue } from './guard.js';
 import { MATES, BIOMES } from './roster.js';
-import { QUEST_WHO, QUEST_TEXT } from './story.js';
+import { QUEST_WHO, QUEST_TEXT, QUEST_DONE_TEXT } from './story.js';
 import { RESCUE } from './town.js';
 import { scarred } from './defense.js';
 import { C02_REGIONS, c02RegionAt } from './c02.js';
@@ -126,5 +126,5 @@ export function judgeQuest(d, res, news = []) {
 }
 export function newsText(n) {
   const q = n && QUESTS[n.L];
-  return n && n.k === 'quest' && q ? `의뢰 완료 — ${QUEST_TEXT[q.t](q)} · 노트 +1 · 구조 +${RESCUE.quest}명` : '';
+  return n && n.k === 'quest' && q ? `의뢰 완료 — ${(QUEST_DONE_TEXT[q.t] ?? QUEST_TEXT[q.t])(q)} · 노트 +1 · 구조 +${RESCUE.quest}명` : '';
 }

@@ -102,7 +102,7 @@ export const HEROES = {
     unlock: { type: 'clear', L: 1, text: '레벨 1을 깨면 합류' },
     num: { pump: [1.2, 1.4], dmg: [1.12, 1.25], guard: [0.1, 0.2] },
     passive: { name: '돌격 대형', text: (lv) => `충돌로 잃는 병력 −${pctOf(kitMod('mungchi-passive', 'loss.contact', lv))}%` },
-    skill: { name: '돌격 나팔', cd: 16, dur: 5, text: (lv) => `5초간 본대 · 특수병 공격력 +${pctOf(kitMod('mungchi-horn', 'attack.mul', lv) - 1)}%\n앞의 적을 밀치고 잠깐 멈춤` },
+    skill: { name: '돌격 나팔', cd: 16, dur: 5, text: (lv) => `5초간 본대·특수병 공격력 +${pctOf(kitMod('mungchi-horn', 'attack.mul', lv) - 1)}%\n앞의 적을 밀치고 잠깐 멈춤` },
     /* 무한모드 개편 판(ENDGAME.md 46.7 — 게이트 대신 돌격): 패시브는 좀비에게 잃는 병사를 줄이고, 스킬은 게이트에 안 들고 불 때 충격파(HORN).
        캠페인·앞 단계 판은 위 그대로(보정표 caltable·cyctable과 지문이 그 규칙으로 잰 값) */
     passiveB: { name: '돌격 대형', text: (lv) => `좀비에게 닿아 잃는 병사 −${pc(hv('mungchi', 'guard', lv))}%` },
@@ -114,8 +114,8 @@ export const HEROES = {
     line: '다치면 혼나요! …그래도 다치면 바로 와요.',
     unlock: { type: 'stars', n: 50, text: '모래 고개를 되찾고 별 50개를 모으면 합류' },
     num: { share: [0.08, 0.18], heal: [0.4, 0.55], guard: 0.5, shareB: [0.25, 0.4] },   // shareB: 56절 개편 판 응급 간호(봇 32판 — 0.35~0.55 23.1 · 0.2~0.35 19.2 · 0.1~0.2 22.1, 뭉치 17.0 — 흔들림이 커 가운데로)
-    passive: { name: '응급처치', text: (lv) => `10초에 병력 약 ${Math.round(kitMod('bori-passive', 'heal.periodic', lv) * 10)}명 회복\n의무병 회복 +${pctOf(kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')) - 1)}%` },
-    skill: { name: '괜찮아 주사', cd: 20, dur: 2.5, text: (lv) => `주변 병력 즉시 회복\n3초간 잃는 병력 −${pctOf(kitMod('bori-guard', 'loss.reduce', lv))}%` },
+    passive: { name: '응급처치', text: (lv) => `전투 손실 10초에 약 ${Math.round(kitMod('bori-passive', 'heal.periodic', lv) * 10)}명 회복\n의무병 회복 +${pctOf(kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')) - 1)}%` },
+    skill: { name: '괜찮아 주사', cd: 20, dur: 2.5, text: (lv) => `전투 손실 일부 즉시 회복\n3초간 잃는 병력 −${pctOf(kitMod('bori-guard', 'loss.reduce', lv))}%` },
     passiveB: { name: '응급 간호', text: (lv) => `게이트 외에 잃은 병력 ${pc(hv('bori', 'shareB', lv))}% 회복` },
     skillB: { name: '괜찮아 주사', text: (lv) => `방금 잃은 병사(무엇에 잃었든)의 ${pc(hv('bori', 'heal', lv))}%를 바로 되살리고, ${HEROES.bori.skill.dur}초 동안 잃는 병사를 절반으로 줄여요` },
   },
@@ -155,7 +155,7 @@ export const HEROES = {
     unlock: { type: 'clear', L: 45, text: '레벨 45를 깨면 합류' },
     num: { paper: [0.2, 0.35] },
     passive: { name: '결재 서류', text: (lv) => `빼기 · 나누기 게이트 손실 ${pctOf(kitMod('cat-passive', 'gate.reduce', lv))}% 감소` },
-    skill: { name: '일정 당기기', cd: 16, dur: 0.5, text: () => `다음 게이트 숫자 최대로 올림\n앞 ${kitHero('cat').actions[1].dist}m 함정 제거` },
+    skill: { name: '일정 당기기', cd: 16, dur: 0.5, text: () => `다음 사격 게이트 최대로\n앞 ${kitHero('cat').actions[1].dist}m 함정 제거` },
   },
   sprite: {
     name: '이슬', role: '방어', color: '#FF7A8A',
@@ -164,7 +164,7 @@ export const HEROES = {
     unlock: { type: 'clear', L: 65, text: '레벨 65를 깨면 합류' },
     num: { rope: [0.42, 0.5], pull: [0.5, 0.6] },
     passive: { name: '밧줄', text: (lv) => `길의 위험물에 잃는 병력 −${pctOf(kitMod('sprite-passive', 'loss.reduce', lv))}%` },
-    skill: { name: '끌어올려', shout: '저기다. 뿌리야, 솟아라!', cd: 16, dur: 2, text: () => `적이 몰린 곳을 공격\n일반 적 ${kitEffect('root-snare-captain').duration.value}초간 발 묶임 (공격은 가능)` },
+    skill: { name: '끌어올려', shout: '저기다. 뿌리야, 솟아라!', cd: 16, dur: 2, text: () => `적이 몰린 곳을 공격\n일반 적 ${kitEffect('root-snare-captain').duration.value}초 발 묶임 (공격 가능)` },
   },
   newt: {
     name: '영차', role: '방어', color: '#FF8A3C',
@@ -195,8 +195,8 @@ export const HEROES = {
     name: '딸깍', role: '병력', color: '#B8C4D6',
     line: '나도 갈래. 이거 챙겼어!',
     unlock: { type: 'c01-c02-perfect', text: '1장·2장 모든 스테이지에서 별 3개를 얻으면 합류' }, num: {},
-    passive: { name: '다 같이 놀자!', text: () => `병력이 많을수록 공격 최대 +${kitHero('click').crowd.bonusPct}%\n앞의 일반 적 밀치기` },
-    skill: { name: '여기 여기 붙어라!', cd: kitHero('click').cd, dur: kitHero('click').duration ?? 0, text: lv => `병력 약 ${pctOf(kitHero('click').actions[0].fractionByLevel[kitLv(lv)-1])}% 즉시 합류\n(무한모드는 더 많이)` },
+    passive: { name: '다 같이 놀자!', text: () => `병력 비례 기본 공격 최대 +${kitHero('click').crowd.bonusPct}%\n기본 공격으로 일반 적 밀치기` },
+    skill: { name: '여기 여기 붙어라!', cd: kitHero('click').cd, dur: kitHero('click').duration ?? 0, text: lv => `기준 병력의 ${pctOf(kitHero('click').actions[0].fractionByLevel[kitLv(lv)-1])}% 합류\n출격 병력 기준, 무한모드는 증가` },
   },
 };
 /* 성 특성(STORY.md 4.4 — 대장일 때, 아홉 모두 같다): 3성 '첫 나팔' = 판 시작에 스킬 게이지 charge, 5성 '손발' = 스킬 대기 ×cd.

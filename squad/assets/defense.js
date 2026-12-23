@@ -56,9 +56,9 @@ export const FAC = Object.fromEntries(FACS.map((f) => [f.id, f]));
 /* 전술 장비(STORY.md 7.3) — 설계도 id와 같다. bonus = 자동 방어에서 그 조 몫에 더한다 */
 export const KITS = [
   { id: 'sandbag', name: '모래주머니', what: '자동 방어 강화, 직접 방어 방탄 +1', bonus: () => 0.05 },
-  { id: 'scope', name: '망원경', what: '저격 · 정찰조용 — 자동 방어 강화, 저격수 +1레벨', bonus: (u) => (u.cls === 'sniper' || u.cls === 'scout' ? 0.05 : 0) },
-  { id: 'flare', name: '조명탄', what: '정예 · 대왕 행렬용 — 자동 방어 강화, 보스 체력 −15%', bonus: (u, kinds) => (kinds.some((k) => k === 'elite' || k === 'king') ? 0.08 : 0) },
-  { id: 'ammo', name: '예비 탄통', what: '중화기조용 — 자동 방어 강화, 로켓병 +1레벨', bonus: (u) => (u.cls === 'heavy' ? 0.05 : 0) },
+  { id: 'scope', name: '망원경', what: '저격 · 정찰조용 — 자동 강화, 직접 방어 저격수 +1레벨', bonus: (u) => (u.cls === 'sniper' || u.cls === 'scout' ? 0.05 : 0) },
+  { id: 'flare', name: '조명탄', what: '정예 · 대왕 행렬용 — 자동 강화, 직접 방어 보스 체력 −15%', bonus: (u, kinds) => (kinds.some((k) => k === 'elite' || k === 'king') ? 0.08 : 0) },
+  { id: 'ammo', name: '예비 탄통', what: '중화기조용 — 자동 강화, 직접 방어 로켓병 +1레벨', bonus: (u) => (u.cls === 'heavy' ? 0.05 : 0) },
   { id: 'kit', name: '구급 상자', what: '부상이 출격 1번 빨리 나아요', bonus: () => 0 },
   { id: 'megaphone', name: '확성기', what: '지면 홀린 주민이 바로 정신을 차려요', bonus: () => 0 },
 ];

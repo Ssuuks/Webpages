@@ -30,7 +30,7 @@ export function createMatesView(ctx) {
   const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : el('span', 'fallback', '?'));   // 단계 4: 아홉 모두 30×30 얼굴
   const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
   const slotHelp=i=>i===0?'지원 1칸: 1장 엔딩 필요':
-    `지원 ${i+1}칸: 코인 ${ko(PET_SLOTS[i])} 또는 2장 레벨 ${c02RewardLevel('slot'+(i+1))}`;
+    `지원 ${i+1}칸: 코인 ${ko(PET_SLOTS[i])}${i>1?'(앞 칸 먼저)':''} 또는 2장 레벨 ${c02RewardLevel('slot'+(i+1))}`;
   const done = () => { ctx.renderTitle(); };
   const mate = (id) => 'mate:' + id;
   const legacyId = (x) => (typeof x === 'string' && x.startsWith('mate:') ? x.slice(5) : x);

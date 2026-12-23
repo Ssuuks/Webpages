@@ -82,7 +82,7 @@ export function createTrainingView(ctx) {
     const notes = ctx.combatNotes(d, id);
     box.append(el('small', 'ssd-hint', '마을 방어에서는 효과가 일부 다름'));
     const growth = ctx.growthOf(id);
-    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', '대장 기본 공격 성장'), el('p', '', growth[1])); box.append(g); }
+    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', growth[3] ? '기본 공격 · ' + growth[3] : '대장 기본 공격 성장'), el('p', '', growth[1])); box.append(g); }
     for (const [name, j] of [[notes?.passiveName, 0], [notes?.skillName, 1]]) {
       const desc = j ? notes?.skill : notes?.passive;
       if (!desc) continue;

@@ -82,7 +82,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
       if (compact) {
         switch (e.kind) {
           case 'heal.periodic': return [`10초에 ${per10(v)}명 회복`];
-          case 'gate.bonus': return [`더하기 게이트 +${Math.floor(v)}명`];
+          case 'gate.bonus': return [`파란 게이트 +${Math.floor(v)}명`];
           case 'kit.charge': return [`스킬 충전 +${pct(v - 1)}`];
           case 'kit.duration': return [`스킬 지속 +${pct(v - 1)}`];
           case 'support.amp': return [`다른 지원 +${pct(v - 1)}`];
@@ -104,8 +104,8 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
         case 'loss.contact': return [`충돌로 잃는 병력 −${pct(v)}`];
         case 'loss.reduce': return [`${e.causes ? '길의 위험물에 ' : ''}잃는 병력 −${pct(v)}`];
         case 'death.guard': return [`특수병 손실을 ${pct(v)} 확률로 방지`];
-        case 'heal.periodic': return [`10초에 병력 ${per10(v)}명 회복`];
-        case 'gate.bonus': return [`더하기 게이트마다 병력 +${Math.floor(v)}명`];
+        case 'heal.periodic': return [`전투 손실 10초에 ${per10(v)}명 회복`];
+        case 'gate.bonus': return [`파란 게이트마다 병력 +${Math.floor(v)}명`];
         case 'gate.reduce': return [`게이트 손실 −${pct(v)}`];
         case 'gain.mul': return [`${e.causes?.includes('skill') ? '상자·스킬' : '상자'} 병력 +${pct(v - 1)}`];
         case 'kit.duration': return [`대장 스킬 지속 시간 +${pct(v - 1)}`];
@@ -115,14 +115,18 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
       }
     }));
   }
-  const active = kit.actions.flatMap(a => {
+  const active = kit.actions.flatMap((a, i) => {
+    // 같은 시간 동안 함께 걸리는 효과는 시간을 한 번만 쓰고 한 문장으로 잇는다
+    const prev = kit.actions[i - 1], next = kit.actions[i + 1], same = x => x?.kind === 'timedModifier' && x.duration === a.duration;
+    if (a.kind === 'timedModifier' && same(prev)) return [];
+    if (a.kind === 'timedModifier' && same(next)) return [`${a.duration}초간 ${lines([a, next], leadLevel).join(', ')}`];
     if (a.kind === 'timedModifier') return [`${a.duration}초간 ${lines([a], leadLevel).join(' 및 ')}`];
-    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `병력 약 ${pct(atLevel(a.fractionByLevel, leadLevel))} 즉시 합류 (무한모드는 더 많이)`];
-    if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '가까운 게이트 숫자 최대로' : `앞 ${a.dist}m 함정 제거`];
+    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `기준 병력의 ${pct(atLevel(a.fractionByLevel, leadLevel))} 합류 · 출격 병력 기준, 무한모드는 구간마다 증가`];
+    if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '다음 사격 게이트 최대로' : `앞 ${a.dist}m 함정 제거`];
     if (a.kind !== 'l2Activate') return [];
     const b = alliedAbilities.get(a.ability);
     if (!b) return [];
-    if (b.filter === 'friendly') return ['잃은 병력 즉시 회복'];
+    if (b.filter === 'friendly') return ['전투 손실 일부 즉시 회복'];
     if (b.delivery.kind === 'area') return [`앞쪽에 범위 공격 ${b.delivery.pulses}회`];
     if (b.shape.kind === 'circle') return [oneLine(HEROES[id].skill.text(leadLevel))];
     if (b.shape.kind === 'cone') {
@@ -157,12 +161,14 @@ export function heroGrowthOf(id) {
 export function heroGrowthForPlayer(id) {
   const growth=heroGrowthOf(id);
   if(!growth)return null;
-  // 무한모드 수치는 위키(heroGrowthOf)에만 둔다 — 지금 이용자가 가는 곳의 값만 짧게
-  const p=GROWTH_PACE.campaign, max=`(최대\u00a0+${MAX_GROWTH_BONUS_PCT}%)`, crowd=heroKits.get('bhero:'+id)?.crowd;
+  // 본편과 무한모드는 기준이 다르므로 한 줄씩 따로 쓴다
+  const p=GROWTH_PACE.campaign, e=GROWTH_PACE.default, crowd=heroKits.get('bhero:'+id)?.crowd;
+  const max=`최대 +${MAX_GROWTH_BONUS_PCT}%`;
+  const both=step=>[['본편',p],['무한모드',e]].map(([mode,x])=>`${mode} ${step(x)}마다 +${x.pct}%`).join('\n');
   return {
-    '운영형':['병력 비례','병력이 많을수록 공격 강화'+(crowd?` (추가로 최대 +${crowd.bonusPct}%)`:''),'병력만큼 강해짐'],
-    '공격형':['처치 성장',`적 ${p.kills}마리 처치마다 공격 +${p.pct}% ${max}`,'처치할수록 강해짐'],
-    '방어형':['진군 성장',`${p.mm/WORLD_UNIT_MM}m 전진마다 공격 +${p.pct}% ${max}`,'전진할수록 강해짐'],
+    '운영형':['병력 비례','본편·무한모드 모두 병력이 많을수록 강화'+(crowd?`\n기준 병력의 ${crowd.fullRatio}배에서 추가로 최대 +${crowd.bonusPct}%`:''),'병력만큼 강해짐'],
+    '공격형':['처치 성장',both(x=>x.kills+'처치'),'처치할수록 강해짐',max],
+    '방어형':['진군 성장',both(x=>x.mm/WORLD_UNIT_MM+'m 전진'),'전진할수록 강해짐',max],
   }[growth[0]]??[growth[0],growth[1],growth[1]];
 }
 

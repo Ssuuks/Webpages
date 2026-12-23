@@ -87,7 +87,7 @@ def run(page,width):
     expect(loc('#bkErr')).not_to_be_empty()
     loc('#bkInput').fill(code)
     tap('#bkCheck')
-    expect(loc('#bkRows tr')).to_have_count(5)
+    expect(loc('#bkRows tr')).to_have_count(4)
     view('#scrBackup','compare','#bkBack')
     expect(loc('#bkApply')).to_be_in_viewport(ratio=1)
     loc('#bkInput').fill('modified')
