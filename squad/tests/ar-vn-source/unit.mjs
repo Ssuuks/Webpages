@@ -375,6 +375,8 @@ test('P01 opening uses the witnessed clues and resolves the loop before settleme
  assert.match(text('p01_settlement'),/풀밭이 나왔다[\s\S]*밥만 먹고 출발[\s\S]*보따리를 내려놓고[\s\S]*내일 하자[\s\S]*파 심었다[\s\S]*파 클 때까지만/);
  assert.doesNotMatch(text('p01_settlement'),/우리 마을|우리 집|여기서 살/);
  assert.match(text('c1p02_ep0'),/파 클 때까지 있는다면서요/);
+ // The campfire backdrop shows the park lit up, which only happens at the end of P05.
+ for(const id of ['p01_settlement','c1p02_ep0'])assert.ok(productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.every(f=>f.visual.background!=='town-campfire'),id);
 });
 
 test('P01 settlement, optional dialogue and combat joining communicate distinct states',()=>{

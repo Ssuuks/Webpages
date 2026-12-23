@@ -2337,7 +2337,7 @@ export const productNarrativeDefinitions=()=>([
             }
           ],
           "visual": {
-            "background": "town-campfire",
+            "background": "town-night",
             "actors": []
           }
         },
@@ -2345,7 +2345,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“출발은요?”",
           "visual": {
-            "background": "town-campfire",
+            "background": "town-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -2366,7 +2366,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“쉿. 내일 하자. 다들 저렇게 잘 자는데.”",
           "visual": {
-            "background": "town-campfire",
+            "background": "town-night",
             "actors": [
               {
                 "who": "mungchi",

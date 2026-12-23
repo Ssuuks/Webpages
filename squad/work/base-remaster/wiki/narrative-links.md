@@ -47,7 +47,7 @@ C1-P01 10 · C1-P02 13 · C1-P03 14 · C1-P04 13 · C1-P05 11 · C1-P06 13 · �
 | [`p01_ep3`](../../../assets/catalog/narrative-product.js#L1495) | [SCENARIO.md:129](../../../lore/SCENARIO.md#L129) | `card` `진입 10` · `클리어 9` | 4 | `p01-pass` · `p01-infirmary` | `clean:mungchi` · `fullbody.medic.vn.base` |
 | [`p01_boss`](../../../assets/catalog/narrative-product.js#L1608) | [SCENARIO.md:140](../../../lore/SCENARIO.md#L140) | `card` `진입 15` · `클리어 14` | 8 | `p01-shuttle` | `clean:mungchi` · `fullbody.urak.vn.king` |
 | [`dawn1_1`](../../../assets/catalog/narrative-product.js#L1802) | [SCENARIO.md:153](../../../lore/SCENARIO.md#L153) | `after` `클리어 15` | 5 | `p01-shuttle` · `p01-dawn` | `fullbody.urak.vn.king` · `clean:mungchi` |
-| [`p01_settlement`](../../../assets/catalog/narrative-product.js#L2137) | [SCENARIO.md:166](../../../lore/SCENARIO.md#L166) | `after` `클리어 15` | 23 | `town-plaza` · `town-campfire` | `clean:mungchi` · `fullbody.resident.vn.base` · `clean:fox` · `fullbody.p01Elder.vn.base` |
+| [`p01_settlement`](../../../assets/catalog/narrative-product.js#L2137) | [SCENARIO.md:166](../../../lore/SCENARIO.md#L166) | `after` `클리어 15` | 23 | `town-plaza` · `town-night` | `clean:mungchi` · `fullbody.resident.vn.base` · `clean:fox` · `fullbody.p01Elder.vn.base` |
 | [`br_fox_discover`](../../../assets/catalog/narrative-product.js#L15973) | [fox.md:44](../cast/fox.md#L44) | `card` `진입 5` · `클리어 4` | 4 | `p01-rest-stop` | — |
 | [`br_bori_discover`](../../../assets/catalog/narrative-product.js#L18691) | [bori.md:51](../cast/bori.md#L51) | `after` `클리어 10` | 15 | `p01-infirmary` | `clean:mungchi` · `clean:bori` · `fullbody.bori.vn.base` |
 

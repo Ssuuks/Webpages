@@ -2138,11 +2138,11 @@
           ]
         },
         {
-          "background": "town-campfire",
+          "background": "town-night",
           "actors": []
         },
         {
-          "background": "town-campfire",
+          "background": "town-night",
           "actors": [
             {
               "who": "mungchi",
@@ -2159,7 +2159,7 @@
           ]
         },
         {
-          "background": "town-campfire",
+          "background": "town-night",
           "actors": [
             {
               "who": "mungchi",
