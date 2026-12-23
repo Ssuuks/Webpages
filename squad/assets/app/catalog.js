@@ -86,3 +86,9 @@ export const PRE_PUPPY_RETIMING_IDENTITY=Object.freeze({
   rulesVersion:1,catalogHash:'72b00271',
   catalogDigest:'71803a50e0b36f1a3c9cc1f696f3b92cae9ccc0596ace8c9ad94daa8c2541a14',
 });
+
+// Exact v2.122.0~v2.128.0 predecessor before #645 changed two heroes' support values.
+export const PRE_SUPPORT_V3_IDENTITY=Object.freeze({
+  rulesVersion:1,catalogHash:'b06e61be',
+  catalogDigest:'5c69e00ac0ad41879c8bc52b0b824a651bdc53443c61acdf7c47f2480f881a91',
+});
