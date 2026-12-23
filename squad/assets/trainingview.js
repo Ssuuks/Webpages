@@ -107,6 +107,17 @@ export function createTrainingView(ctx) {
     const cost = ctx.heroCost(lv);
     return { lv, cost, ready: d.coins >= cost };
   }
+  function preview(lv, changes) {
+    const box = el('div', 'ssd-next');
+    box.append(el('b', '', `Lv.${lv}에서 바뀌는 것`));
+    for (const c of changes) {
+      const line = el('div');
+      const what = el('span'); what.append(el('small', '', c.name), document.createTextNode(c.text));
+      const value = el('em'); value.append(el('s', '', c.from), document.createTextNode(' → '), el('strong', '', c.to));
+      line.append(what, value); box.append(line);
+    }
+    return box;
+  }
   function growth(id) {
     const up = levelUp(id), list = el('div', 'ssd-list'), notes = abilities(id), out = [];
     if (up) {
@@ -114,6 +125,8 @@ export function createTrainingView(ctx) {
         ? row({ lead: icon('up'), title: '레벨업', desc: `Lv.${up.lv} · 지금 단계 최대`, right: '' })
         : row({ lead: icon('up'), title: '레벨업', desc: `Lv.${up.lv} → ${up.lv + 1}`, right: price(up.cost), disabled: !up.ready, onClick: () => act({ type: 'raise-lead', id: 'mate:' + id }) }));
       out.push(list);
+      const changes = up.cost == null ? [] : ctx.levelChanges(id, up.lv);
+      if (changes.length) out.push(preview(up.lv + 1, changes));
     }
     if (notes.childElementCount) out.push(notes);
     return out;

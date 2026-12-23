@@ -147,6 +147,32 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   };
 }
 
+/* 레벨업 미리보기: 다음 레벨에서 달라지는 수치만 '지금 → 다음'으로. 같은 문장 틀에서 숫자만 비교한다. */
+export function levelUpChanges(id, level) {
+  const out = [], a = heroBasicStats(id, level), b = heroBasicStats(id, level + 1);
+  if (a && b && statFormat.format(a.power) !== statFormat.format(b.power))
+    out.push({ name: '기본 공격', text: '공격력', from: statFormat.format(a.power), to: statFormat.format(b.power) });
+  const now = trainingCombatNotes(id, level), next = trainingCombatNotes(id, level + 1);
+  if (!now || !next) return out;
+  const NUM = /\d+(?:,\d{3})*(?:\.\d+)?(?:%|명)?/g;
+  for (const [key, name] of [['passive', now.passiveName ?? '지속 효과'], ['skill', now.skillName ?? '대장 스킬']]) {
+    const parts = text => String(text || '').split(/ · |, | 및 |\n/);
+    const before = parts(now[key]), after = parts(next[key]);
+    before.forEach((part, i) => {
+      const other = after[i];
+      if (!other || part === other || part.replace(NUM, '#') !== other.replace(NUM, '#')) return;
+      const x = part.match(NUM), y = other.match(NUM);
+      x.forEach((from, j) => {
+        if (from === y[j]) return;
+        const text = part.replace(NUM, (n, at) => n === from ? '' : n).replace(/\s*[+−]\s*(?=\s|$)/, '').replace(/\s{2,}/g, ' ').trim();
+        const sign = part.slice(0, part.indexOf(from)).match(/[+−]$/)?.[0] ?? '';
+        out.push({ name, text, from: sign + from, to: sign + y[j] });
+      });
+    });
+  }
+  return out;
+}
+
 export function heroGrowthOf(id) {
   const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign, e = GROWTH_PACE.default;
   const crowd = heroKits.get('bhero:' + id)?.crowd;

@@ -16,6 +16,7 @@
 | `heroGrowthOf` | 공개 |  |  |
 | `hitBonus` |  |  | 해당 타격 피해의 100% 추가 = 피해 2배 |
 | `joinCombatNotes` | 공개 |  | These join cards describe the current sortie kit, not its retired legacy skill |
+| `levelUpChanges` | 공개 |  | 레벨업 미리보기: 다음 레벨에서 달라지는 수치만 '지금 → 다음'으로 |
 | `oneLine` |  |  |  |
 | `per10` |  |  | 레벨 · 성마다 달라지는 값이 보이게 소수 한 자리까지 |
 | `sameTarget` |  |  | 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%' |
