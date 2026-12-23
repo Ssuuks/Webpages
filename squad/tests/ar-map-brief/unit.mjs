@@ -2,9 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {encounterMix,prepareCampaignStageDefinition} from '../../assets/mode/campaign-stage-definition.js';
 import {C02_STAGES,prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
-import {prepareLevel} from '../../assets/core.js';
-import {campaignGrowthV3} from '../../assets/mode/campaign.js';
-import {mainStoryLevel,stageRouteFingerprint} from '../../assets/battle/campaign-session.js';
+import {prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
+import {stageRouteFingerprint} from '../../assets/battle/campaign-session.js';
 
 test('same-route scout data covers every product C01/C02 encounter; never changes playable routes',()=>{
   const levels=[...Array.from({length:115},(_,i)=>[i+1,1]),
@@ -12,8 +11,7 @@ test('same-route scout data covers every product C01/C02 encounter; never change
   assert.equal(levels.length,205);
   const labels=new Set();
   for(const [L,cycle] of levels){
-    const original=cycle===2?prepareC02CampaignLevel(L):
-      mainStoryLevel(prepareLevel(L,1),{growthV3:campaignGrowthV3({cycle:1,L})});
+    const original=cycle===2?prepareC02CampaignLevel(L):prepareC01CampaignLevel(L);
     const withScout=prepareCampaignStageDefinition(L,cycle);
     const {encounterMix:mix,...same}=withScout;
     assert.deepEqual(same,original);

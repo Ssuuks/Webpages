@@ -1,10 +1,8 @@
 // Campaign scouting is a read-only view of the exact routed map definition.
 // Trait scores have independent scales. They never select or alter a route.
-import {prepareLevel} from '../core.js';
 import {C1_LEVELS} from '../c1.js';
-import {mainStoryLevel} from '../battle/campaign-session.js';
+import {prepareC01CampaignLevel} from './c01-campaign.js';
 import {prepareC02CampaignLevel} from './c02-campaign.js';
-import {campaignGrowthV3} from './campaign.js';
 import {MAP_TYPES} from './map-types.js';
 
 const TRAITS=Object.freeze([
@@ -22,10 +20,11 @@ const lengthOf=n=>Number.isFinite(n)&&n>0?n:0;
 // The player sees one vocabulary for every stage: the five map types. A generated stage names its own type; an older road is
 // named after its strongest trait. Supply has no type of its own and stays a plain note.
 const TRAIT_TYPE=Object.freeze({T0:'basic',T1:'swarm',T5:'elite',T2:'rough',T3:'rough'});
-/** Sortie text of a prepared stage: {name, line, fits}. `line`/`fits` exist only where the map was built for the type. */
+/** Sortie text of a prepared stage: {name, line, fits}. `line`/`fits` exist only where the map was built for the type;
+ *  a stage with its own scene or without walls and traps brings its own line. */
 export function stageTypeText(definition){
   const own=MAP_TYPES[definition.mapType];
-  if(own)return {name:own.name,line:own.line,fits:own.fits};
+  if(own)return {name:own.name,line:definition.mapLine??own.line,fits:definition.mapFits??own.fits};
   const {primary,secondary}=definition.encounterMix;
   const names=[primary,secondary].filter(Boolean).map(t=>MAP_TYPES[TRAIT_TYPE[t.id]]?.name??t.label);
   return {name:[...new Set(names)].join(' · '),line:'',fits:null};
@@ -98,7 +97,6 @@ export function encounterMix(level) {
 export function prepareCampaignStageDefinition(L,cycle=1) {
   if(cycle!==1&&cycle!==2)throw new RangeError('Scouting supports C01/C02 only');
   if(!Number.isSafeInteger(L)||L<1||(cycle===1&&L>C1_LEVELS))throw new RangeError('Unknown campaign stage: '+L);
-  const level=cycle===2?prepareC02CampaignLevel(L):
-    mainStoryLevel(prepareLevel(L,1),{growthV3:campaignGrowthV3({cycle:1,L})});
+  const level=cycle===2?prepareC02CampaignLevel(L):prepareC01CampaignLevel(L);
   return Object.freeze({...level,encounterMix:encounterMix(level)});
 }

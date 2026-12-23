@@ -287,7 +287,7 @@ test('stage roads and approvals do not depend on the last bits of the platform m
   const child=fileURLToPath(new URL('./platform-math.mjs',import.meta.url));
   const run=(...a)=>JSON.parse(execFileSync(process.execPath,[child,...a.map(String)],{encoding:'utf8'}));
   const plain=run(0);
-  assert.equal(plain.stages,205);assert.deepEqual(plain.unread,[]);
+  assert.equal(plain.stages,320);assert.deepEqual(plain.unread,[]);
   for(const seed of [1,2,3])assert.deepEqual(run(seed),plain,'noise seed '+seed);
 });
 test('the approval check still refuses a real change of the generated road',()=>{

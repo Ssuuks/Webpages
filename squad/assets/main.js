@@ -36,7 +36,8 @@ import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stag
 import {TOWN_VISIT} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
-const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):prepareLevel(L,cycle);
+import {prepareC01CampaignLevel} from './mode/c01-campaign.js';
+const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):cycle===1&&L<=C1_LEVELS?prepareC01CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
 const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
@@ -104,7 +105,7 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
-import { levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
+import { C1_LEVELS, levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, LEARN } from './roster.js';
@@ -119,7 +120,7 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
   const launch=campaignLaunchOptions(opt,{cycle,kind:cycle===2?'campaign':kind,L:level.L});
   // A restored sortie keeps the growth rules it was launched with (CD-BAL scope: in-progress saves keep their battle rules).
   if(checkpoint)launch.growthV3=checkpoint.battle?.config?.mode?.growthV3!==undefined;
-  // Display and battle read the same approved main-story route (stage-routes.js), when this sortie reads one.
+  // Display and battle read the same main-story road.
   const routed=mainStoryLevel(level,{kind:launch.kind,growthV3:launch.growthV3});
   const screen=newCampaignDisplay(routed,opt);
   if(screen.battleTag!==undefined&&typeof checkpoint?.battle?.config?.mode?.tag==='string')screen.battleTag=checkpoint.battle.config.mode.tag;
@@ -885,7 +886,7 @@ function startAttract() {
   const L = Math.min(cycLevels(data.cycle), curProg().cur);
   setTimeout(() => {
     if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending', 'past', 'roll', 'raid', 'guard', 'fort'].includes(mode)) return;
-    lv = prepareLevel(L);
+    lv = campaignLevel(L);
     s = campaignScreen(lv, {start: START_N + 2 * upgOf('start'), fire: upgOf('fire'), hero: heroForRun(L, data.cycle)}, {id:'attract',kind:'attract'});
     prevZ = s.squad.z;
     renderer.reset();

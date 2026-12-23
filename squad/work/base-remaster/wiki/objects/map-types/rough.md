@@ -13,6 +13,7 @@ aliases: ["rough","험난한 길"]
 
 - 멀고, 막히고, 함정이 많아요 · 생성기 기본 변수 `boxes`=0 · `troops`=130 · `length`=600 · `crowd`=6 · `waves`=5 · `walls`=3 · `traps`=5 · `supply`=3 · `tough`=190.
 - 현행 생성기 배치: `C02-P01:4` (seed 101) · [실제 판별 보정](../../../../../assets/mode/c02-balance.js).
+- 1장 배치: L5·20·30·40·55·70·71·80·91·110 · [C01_SCENES](../../../../../assets/mode/c01-campaign.js).
 - 유리한 편성(봇 측정, 보유한 것만 표시): [이슬](../../heroes/hero-sprite.md) · [짤랑](../../heroes/hero-puppy.md). 기존 맵에 이 유불리를 추정해서 표시하지 않는다.
 - [MAP_TYPES / mapRecipe / buildMap](../../../../../assets/mode/map-types.js) · [기존 배치 특성 측정과 출격 표시](../../../../../assets/mode/campaign-stage-definition.js) · [실제 C02 연결](../../../../../assets/mode/c02-campaign.js).
 

@@ -11,6 +11,7 @@ import {C02_REGIONS,c02RewardLevel,C02_LEVELS} from '../assets/c02.js';
 import {C02_STAGES} from '../assets/mode/c02-campaign.js';
 import {MAP_TYPES} from '../assets/mode/map-types.js';
 import {C02_MAP_TYPES} from '../assets/mode/c02-balance.js';
+import {C01_SCENES} from '../assets/mode/c01-campaign.js';
 import {C02_PREVIEW_REGIONS} from '../assets/catalog/c02-vn.generated.js';
 import {c02NarrativeDefinitions} from '../assets/c02-scenes.js';
 import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.js';
@@ -122,10 +123,12 @@ for(const chapter of ['c01','c02']){
 for(const [key,type] of Object.entries(MAP_TYPES)){
  const assignments=Object.entries(C02_MAP_TYPES).filter(([,v])=>v.type===key);
  check(assignments.length>0,'Map type has no actual assignment '+key);
+ const story=Object.keys(C01_SCENES).filter(L=>C01_SCENES[L].type===key);
  const relevant=[...type.fits.guns.map(id=>[objectFile('weapons',id),GUNS[id].name]),...type.fits.ammo.map(id=>[objectFile('ammo',id),AMMO[id].name]),...type.fits.heroes.map(id=>[WIKI('heroes/hero-'+id+'.md'),MATES_DATA.find(x=>x.key===id).name])];
  object('map-types',key,'map-type:'+key,type.name,[key,type.name],L=>[
    '- '+type.line+' · 생성기 기본 변수 '+Object.entries(type.vars).map(([k,v])=>code(k)+'='+v).join(' · ')+'.',
    '- 현행 생성기 배치: '+assignments.map(([id,conf])=>code(id)+' (seed '+conf.seed+')').join(' · ')+' · '+L(asset('mode/c02-balance.js'),'실제 판별 보정')+'.',
+   '- 1장 배치: '+(key==='basic'?'이야기 판을 뺀 모든 판':'L'+story.join('·'))+' · '+L(asset('mode/c01-campaign.js'),'C01_SCENES')+'.',
    '- 유리한 편성(봇 측정, 보유한 것만 표시): '+(relevant.length?relevant.map(([p,n])=>L(p,n)).join(' · '):'특정 추천 없음')+'. 기존 맵에 이 유불리를 추정해서 표시하지 않는다.',
    '- '+L(asset('mode/map-types.js'),'MAP_TYPES / mapRecipe / buildMap')+' · '+L(asset('mode/campaign-stage-definition.js'),'기존 배치 특성 측정과 출격 표시')+' · '+L(asset('mode/c02-campaign.js'),'실제 C02 연결')+'.'
  ],[[objectFile('phases','c02-p01'),'C02 P01'],[objectFile('systems','map-briefing'),'출격 브리핑'],[maps,'기존 T0~T5 측정 축'],...relevant]);

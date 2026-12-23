@@ -28,5 +28,6 @@ Map types: variables -› placement plan -› campaign level
 | `MAP_FOES` | 공개 |  | Road foes a type may mix |
 | `MAP_FORMS` | 공개 |  |  |
 | `MAP_HP_SCALE` | 공개 |  | Combat growth V3 multiplies road, wall and boss HP by a number that depends on the stage's par |
+| `MAP_PIECES` | 공개 |  | Set pieces a stage may name instead of the default ones: what a wall is made of, which traps lie on the… |
 | `MAP_TYPES` | 공개 |  | The five presets |
 | `MAP_VARS` | 공개 |  | One variable = one lever |

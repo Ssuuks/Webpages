@@ -9,8 +9,8 @@ if(r){
     Math[name]=(...a)=>{const v=real(...a);if(!Number.isFinite(v)||Number.isInteger(v))return v;f[0]=v;bits[0]+=BigInt(Math.floor(next()*9)-4);return f[0];};
   }
 }
-const {prepareLevel}=await import('../../assets/core.js'),{prepareC02CampaignLevel}=await import('../../assets/mode/c02-campaign.js');
+const {prepareLevel}=await import('../../assets/core.js'),{prepareC01CampaignLevel}=await import('../../assets/mode/c01-campaign.js'),{prepareC02CampaignLevel}=await import('../../assets/mode/c02-campaign.js');
 const {mainStoryLevel}=await import('../../assets/battle/campaign-session.js'),{STAGE_ROUTES}=await import('../../assets/battle/stage-routes.js');
-const levels=[...Array.from({length:115},(_,i)=>mainStoryLevel(prepareLevel(i+1),{growthV3:true})),...Array.from({length:90},(_,i)=>prepareC02CampaignLevel(i+1))];
+const levels=[...Array.from({length:115},(_,i)=>mainStoryLevel(prepareLevel(i+1),{growthV3:true})),...Array.from({length:115},(_,i)=>prepareC01CampaignLevel(i+1)),...Array.from({length:90},(_,i)=>prepareC02CampaignLevel(i+1))];
 const unread=Object.keys(STAGE_ROUTES).filter(k=>{const base=prepareLevel(+k.split(':')[1]);return mainStoryLevel(base,{growthV3:true})===base;});
 console.log(JSON.stringify({stages:levels.length,unread,digest:createHash('sha256').update(JSON.stringify(levels)).digest('hex')}));

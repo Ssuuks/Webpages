@@ -11,6 +11,21 @@ export const MAP_FOES = Object.freeze({
   spit:   {name:'독침병', toughness:1.3, r:.5,  spd:0},
   bomb:   {name:'자폭병', toughness:1.2, r:.55, spd:4.4, elite:true},
   cannon: {name:'대포병', toughness:1.7, r:.5,  spd:1.5, elite:true},
+  ice:    {name:'얼음 좀비', toughness:1.9, r:.42, spd:2.2, elite:true},
+  cart:   {name:'수레 좀비', toughness:1.7, r:.55, spd:2.8, elite:true},
+  toxic:  {name:'오염 좀비', toughness:1.4, r:.42, spd:3.2, elite:true},
+  mycelium:{name:'균사 좀비', toughness:1.4, r:.42, spd:3, elite:true},
+  split:  {name:'분열 좀비', toughness:1.6, r:.42, spd:3.2, elite:true},
+  firez:  {name:'불 좀비', toughness:1.7, r:.42, spd:2.8, elite:true},
+  leap:   {name:'도약 좀비', toughness:1.5, r:.42, spd:3.2, elite:true},
+});
+/** Set pieces a stage may name instead of the default ones: what a wall is made of, which traps lie on the road, what a box holds,
+ *  how a gate row is offered. All are shipped road objects; a stage only lists them. */
+export const MAP_PIECES = Object.freeze({
+  walls: Object.freeze({wall:'벽', door:'장갑문', shutter:'셔터'}),
+  traps: Object.freeze({saw:'톱날', mine:'지뢰', rock:'낙석', fire:'길의 불', drum:'폭발 드럼통', roll:'굴러오는 드럼통', wind:'옆바람', fork:'갈림길'}),
+  boxes: Object.freeze({men:'증원 상자', medic:'의무병 철창', sniper:'저격수 철창', rocket:'로켓병 철창', gun:'총 상자', coin:'코인 상자', lucky:'행운 상자'}),
+  gates: Object.freeze({add:'둘 다 증원', minus:'증원과 빨간 칸', mul:'×2와 증원', div:'증원과 ÷2', trio:'세 칸', shoot:'쏘아 올리는 빨간 줄'}),
 });
 export const MAP_FORMS = Object.freeze({wide:'횡대', deep:'종대', ball:'뭉침'});
 /** One variable = one lever. `troops` = troops at the boss after taking the better gate each time; every HP follows it.
@@ -23,7 +38,7 @@ export const MAP_VARS = Object.freeze({
   traps:  {name:'함정',    min:0,   max:6,   step:1,  unit:'곳'},
   boxes:  {name:'증원 상자', min:0, max:3,   step:1,  unit:'개'},
   supply: {name:'증원',    min:2,   max:6,   step:1,  unit:'번'},
-  troops: {name:'기준 병력', min:110, max:900, step:10, unit:'명'},
+  troops: {name:'기준 병력', min:40, max:900, step:5, unit:'명'},
   tough:  {name:'적 체력', min:30,  max:600, step:5,  unit:'%'},
 });
 const type = (name, line, vars, mix, form, fits) => Object.freeze({name, line, vars:Object.freeze({boxes:0, troops:130, ...vars}), mix, form, fits:Object.freeze({guns:[], ammo:[], heroes:[], ...fits})});
@@ -53,10 +68,11 @@ function shares(o, all) {
   return Object.fromEntries(rows.filter(([, v]) => v > 0).map(([k, v]) => [k, v / sum]));
 }
 /** Type + overrides -> full input. `jitter` (0-1) shakes the variables inside the same type. */
-export function mapRecipe({preset = 'basic', vars = {}, mix, form, seed = 1, jitter = 0} = {}) {
+export function mapRecipe({preset = 'basic', vars = {}, mix, form, pieces, seed = 1, jitter = 0} = {}) {
   const p = Object.hasOwn(MAP_TYPES, preset) ? MAP_TYPES[preset] : null;
   if (!p) throw new RangeError('Unknown map type: ' + preset);
   for (const k of Object.keys(vars)) if (!Object.hasOwn(MAP_VARS, k)) throw new RangeError('Unknown map variable: ' + k);
+  for (const [k, list] of Object.entries(pieces ?? {})) if (!Object.hasOwn(MAP_PIECES, k) || !Array.isArray(list) || !list.length || list.some(x => !Object.hasOwn(MAP_PIECES[k], x))) throw new RangeError('Unknown map piece: ' + k + ' ' + list);
   const g = seeded(seed ^ 0x51ed), out = {};
   for (const [k, d] of Object.entries(MAP_VARS)) {
     const shake = k === 'boxes' || k === 'troops' ? 0 : (g() * 2 - 1) * jitter * .25;
@@ -64,7 +80,7 @@ export function mapRecipe({preset = 'basic', vars = {}, mix, form, seed = 1, jit
     if (!Number.isFinite(v)) throw new RangeError('Map variable needs a number: ' + k);
     out[k] = clamp(Math.round(v / d.step) * d.step, d.min, d.max);
   }
-  return {preset, seed: seed >>> 0, vars: out, mix: shares(mix ?? p.mix, MAP_FOES), form: shares(form ?? p.form, MAP_FORMS)};
+  return {preset, seed: seed >>> 0, vars: out, mix: shares(mix ?? p.mix, MAP_FOES), form: shares(form ?? p.form, MAP_FORMS), ...(pieces ? {pieces} : {})};
 }
 /** Splits n by share without drawing lots, so a map always keeps its mix. */
 function apportion(weights, n) {
@@ -75,6 +91,8 @@ function apportion(weights, n) {
 }
 /** Share of a better gate's gain a normal run really brings to the next wave. */
 const GATE_AIM = .92;
+/** On a ramped map a crate holds this share of the squad, and this many of ten are opened. */
+const CRATE_GAIN = .2, CRATE_AIM = .7;
 /** Thin wall segment in seconds of the expected troops' fire. Not tied to `tough`: a squad that picks it must get through unhurt. */
 const WALL_SECS = 2.2;
 const NEED = {supply:20, wave:26, wall:24, trap:22};
@@ -92,34 +110,59 @@ export function mapPlan(r) {
 }
 /** Combat growth V3 multiplies road, wall and boss HP by a number that depends on the stage's par. Map HP is divided by it,
  *  so the road keeps the HP the generator meant. A test compares every row with the engine. */
-export const MAP_HP_SCALE = Object.freeze({110: 0.435600, 120: 0.415385, 130: 0.433333, 140: 0.450000, 150: 0.435083});
+export const MAP_HP_SCALE = Object.freeze({40: 0.314286, 45: 0.339867, 50: 0.372180, 55: 0.352281, 60: 0.371250, 65: 0.395313, 70: 0.366667, 75: 0.386093,
+  80: 0.400000, 85: 0.413376, 90: 0.430435, 95: 0.402000, 100: 0.412500, 105: 0.425930, 110: 0.435600, 115: 0.407263, 120: 0.415385, 125: 0.425806,
+  130: 0.433333, 135: 0.443005, 140: 0.450000, 145: 0.424058, 150: 0.435083});
 export const mapHpScale = troops => MAP_HP_SCALE[Math.min(150, troops)];
 const EMPTY = ['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones','flames','plan','golden','chunks'];
 /**
  * Recipe -> campaign level. `base` lends only the stage shell (number, speed, identity).
- * start = troops at departure, bossSecs = boss HP as seconds of the expected troops' fire, units = first-gate choices.
+ * start = troops at departure, bossSecs = boss HP as seconds of the expected troops' fire, units = first-gate choices (one unit is
+ * offered against a few troops, none makes it an ordinary row). ramp = every gate multiplies the squad by about the same share, so a
+ * small squad grows into a large one step by step; without it every gate brings the same number.
  */
-export function buildMap(r, base, {start = 32, bossSecs = 4.2, units = ['sniper','rocket','medic']} = {}) {
+export function buildMap(r, base, {start = 32, bossSecs = 4.2, units = ['sniper','rocket','medic'], ramp = false} = {}) {
   const g = seeded(r.seed ^ 0x9e37), v = r.vars, beats = mapPlan(r), lv = structuredClone(base), hpScale = mapHpScale(v.troops);
   for (const k of EMPTY) if (k in lv) lv[k] = [];
-  for (const k of ['rows','foes','props','saws','rocks','mines']) lv[k] = [];
+  for (const k of ['rows','foes','props','saws','rocks','mines', ...(r.pieces ? ['fires','winds','divs'] : [])]) lv[k] = [];
   let id = 1, n = start;
   const nid = () => id++, hp = x => Math.max(1, q(x / hpScale));
   const waves = beats.filter(b => b.kind === 'wave');
-  const counts = waves.map((b, i) => Math.max(1, Math.round(v.crowd * (.75 + .5 * (i + .5) / waves.length))));
+  const counts = waves.map((b, i) => Math.max(1, Math.round(v.crowd * (ramp ? .4 + 1.2 * (i + .5) / waves.length : .75 + .5 * (i + .5) / waves.length))));
+  // A ramped map meets few bodies while the squad is small and many at the end.
   // The mix is met over the whole map, then dealt to the waves.
   const bag = apportion(r.mix, counts.reduce((a, b) => a + b, 0));
   for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(g() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
   const forms = apportion(r.form, waves.length).map(f => [g(), f]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const gain = (v.troops - start) / (v.supply - 1) / GATE_AIM, boxAt = new Set(Array.from({length: v.boxes}, (_, i) => Math.floor((i + .5) * waves.length / v.boxes)));
-  let w = 0, sup = 0, trap = 0;
+  const P = r.pieces ?? {}, pick = (list, i, d) => list ? list[i % list.length] : d;
+  // Row kinds are dealt over the rows after the unit choice; red rows that must be shot up do not count as growth.
+  const kinds = Array.from({length: v.supply - (units.length ? 1 : 0)}, (_, i) => pick(P.gates, i, 'add')), grows = kinds.filter(k => k !== 'shoot'), doubles = grows.filter(k => k === 'mul').length;
+  // Reinforcement crates count as growth too: `troops` is what gates and crates bring together.
+  const men = Array.from({length: v.boxes}, (_, i) => pick(P.boxes, i, 'men')).filter(k => k === 'men').length + Array.from({length: v.traps}, (_, i) => pick(P.traps, i, '')).filter(k => k === 'fork').length;
+  const DOUBLE = 1 + GATE_AIM, CRATE = 1 + CRATE_GAIN * CRATE_AIM, rate = Math.max(1.12, (v.troops / start / DOUBLE ** doubles / CRATE ** men) ** (1 / Math.max(1, grows.length - doubles)));
+  let w = 0, sup = 0, trap = 0, wall = 0, box = 0;
   for (const b of beats) {
     if (b.kind === 'supply') {
       const cell = (x0, x1, op, val, extra = {}) => ({op, v: val, v0: val, x0, x1, step: 0, acc: 0, cap: val, hitT: -9, ...extra});
       const row = {id: nid(), z: b.z, done: false, chosen: -1, ng: n, src: 'gate', kind: 'plain', cells: []};
-      if (sup++ === 0) {
-        const t = 2 * ROAD / units.length;
-        row.cells = units.map((k, i) => cell(q(-ROAD + i * t), q(-ROAD + (i + 1) * t), 'unit', 1, {k}));
+      const first = sup++ === 0 && units.length > 0, kind = first ? 'unit' : kinds[sup - 1 - (units.length ? 1 : 0)];
+      if (first) {
+        const list = units.length > 1 ? units : [units[0], null], t = 2 * ROAD / list.length;
+        row.cells = list.map((k, i) => k ? cell(q(-ROAD + i * t), q(-ROAD + (i + 1) * t), 'unit', 1, {k}) : cell(q(-ROAD + i * t), q(-ROAD + (i + 1) * t), 'add', Math.max(2, Math.round(n * .15))));
+      } else if (ramp || P.gates) {
+        // `up` = what the good side brings to a squad of the expected size.
+        const up = Math.max(3, Math.round((ramp ? n * (rate - 1) / GATE_AIM : gain) * (.92 + g() * .16))), side = g() < .5;
+        const pair = (a, b) => { row.cells = side ? [cell(-ROAD, 0, ...a), cell(0, ROAD, ...b)] : [cell(-ROAD, 0, ...b), cell(0, ROAD, ...a)]; };
+        // A red cell rises while it is shot: the expected squad brings it to zero in about a second and a half of fire.
+        const red = x => ['add', -x, {step: hp(n * 1.5 / x), cap: Math.round(x * .5)}];
+        if (kind === 'shoot') { row.kind = row.src = 'shoot'; row.cells = [cell(-ROAD, ROAD, ...red(Math.max(3, Math.round(n * .22))))]; }
+        else if (kind === 'mul') { pair(['mul', 2], ['add', Math.max(2, Math.round(n * .4))]); n *= DOUBLE; }
+        else if (kind === 'trio') {
+          const t = 2 * ROAD / 3, turn = Math.floor(g() * 3), three = [['add', up], ['add', Math.max(2, Math.round(up * .35))], red(Math.max(3, Math.round(up * .6)))];
+          row.cells = [0, 1, 2].map(i => cell(q(-ROAD + i * t), q(-ROAD + (i + 1) * t), ...three[(i + turn) % 3])); n += up * GATE_AIM;
+        }
+        else { pair(['add', up], kind === 'div' ? ['div', 2] : kind === 'minus' ? red(Math.max(3, Math.round(up * .6))) : ['add', Math.max(2, Math.round(up * .35))]); n += up * GATE_AIM; }
       } else {
         const good = Math.round(gain * (.85 + g() * .3)), poor = Math.round(good * .35), left = g() < .5;
         row.cells = [cell(-ROAD, 0, 'add', left ? good : poor), cell(0, ROAD, 'add', left ? poor : good)];
@@ -142,17 +185,34 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, units = ['sniper'
       });
       if (boxAt.has(w)) {
         const side = w % 2 ? 1 : -1, h = hp(n * .7);
-        lv.props.push({id: nid(), kind: 'crate', x0: side < 0 ? -3.6 : 1.4, x1: side < 0 ? -1.4 : 3.6, z: q(b.z + b.len * .3), hp: h, max: h, alive: true, hitT: -9, reward: {type: 'men', v: Math.round(gain * .4)}});
+        const what = pick(P.boxes, box++, 'men'), z = q(b.z + b.len * .3), put = (x0, x1, hp0, reward, extra) => lv.props.push({id: nid(), kind: reward.type === 'unit' ? 'cage' : 'crate', x0, x1, z, hp: hp0, max: hp0, alive: true, hitT: -9, reward, ...extra});
+        const x0 = side < 0 ? -3.6 : 1.4;
+        if (what === 'lucky') { const lg = nid(), sizes = [0, 1, 2], turn = Math.floor(g() * 3); for (let i = 0; i < 3; i++) put(q(i * 10 / 3 - 4.333), q(i * 10 / 3 - 2.333), hp(n * .35), {type: 'lucky', size: sizes[(i + turn) % 3]}, {luck: true, lg}); }
+        else {
+          put(x0, x0 + 2.2 === 3.6 ? 3.6 : q(x0 + 2.2), h, what === 'men' ? {type: 'men', v: Math.max(1, Math.round((ramp ? n * CRATE_GAIN : gain * .4)))} : what === 'gun' ? {type: 'gun'} : what === 'coin' ? {type: 'coin', v: 8} : {type: 'unit', k: what});
+          if (ramp && what === 'men') n *= CRATE;
+        }
       }
       w++;
     } else if (b.kind === 'wall') {   // three segments across the road, one of them thin
-      const weak = Math.floor(g() * 3), t = 2 * ROAD / 3, h = n * WALL_SECS;
-      for (let i = 0; i < 3; i++) { const x = hp(h * (i === weak ? 1 : 1.8)); lv.props.push({id: nid(), kind: 'wall', x0: q(-ROAD + i * t + .12), x1: q(-ROAD + (i + 1) * t - .12), z: q(b.z + b.len * .6), hp: x, max: x, alive: true, hitT: -9}); }
+      const weak = Math.floor(g() * 3), t = 2 * ROAD / 3, h = n * WALL_SECS, kind = pick(P.walls, wall++, 'wall');
+      for (let i = 0; i < 3; i++) { const x = hp(h * (i === weak ? 1 : 1.8)); lv.props.push({id: nid(), kind, x0: q(-ROAD + i * t + .12), x1: q(-ROAD + (i + 1) * t - .12), z: q(b.z + b.len * .6), hp: x, max: x, alive: true, hitT: -9}); }
     } else {
-      const kind = ['saw','mine','rock'][(trap++ + r.seed) % 3], z = b.z + b.len * .5;
+      const kind = pick(P.traps, trap, null) ?? ['saw','mine','rock'][(trap + r.seed) % 3], z = b.z + b.len * .5; trap++;
       if (kind === 'saw') for (const [d, x] of [[0, -2.4], [6, 2.4], [12, 0]]) lv.saws.push({id: nid(), z: q(z + d), x, xa: x - 2, xb: x + 2, spd: 4.5, dir: 1, w: 1.1});
       if (kind === 'mine') { const gap = (g() - .5) * 5; for (let x = -4.6; x <= 4.6; x += .9) if (Math.abs(x - gap) > 1.7) lv.mines.push({x: q(x), z: q(z)}); }
       if (kind === 'rock') for (let i = 0; i < 4; i++) lv.rocks.push({x: q((Math.floor(g() * 3) - 1) * 3.3), z: q(z + i * 4)});
+      // One side burns, then the other: cross over between the two.
+      if (kind === 'fire') { const s = g() < .5 ? -1 : 1; for (const i of [0, 1]) lv.fires.push({x: q((i ? -s : s) * 2.6), z: q(b.z + b.len * .3 + i * 11), w: 4.4, len: 5}); }
+      if (kind === 'drum') for (let i = 0; i < 3; i++) { const x = (i - 1) * 2.9 + (g() - .5), h = hp(n * .15); lv.props.push({id: nid(), kind, x0: q(x - .45), x1: q(x + .45), z: q(z + (i % 2) * 5), hp: h, max: h, alive: true, hitT: -9}); }
+      if (kind === 'roll') for (let i = 0; i < 3; i++) { const x = (Math.floor(g() * 3) - 1) * 3.1, h = hp(n * .15); lv.props.push({id: nid(), kind, x0: q(x - .45), x1: q(x + .45), z: q(z + i * 7), hp: h, max: h, alive: true, hitT: -9}); }
+      // A divider splits the road: the tougher crate on one side, the lighter one on the other.
+      if (kind === 'fork') {
+        const big = g() < .5 ? -1 : 1; lv.divs.push({z0: q(b.z + 1), z1: q(b.z + Math.min(b.len, 24))});
+        for (const side of [-1, 1]) { const h = hp(n * (side === big ? 1 : .4)); lv.props.push({id: nid(), kind: 'crate', x0: q(side * 2.5 - 1.1), x1: q(side * 2.5 + 1.1), z: q(b.z + Math.min(b.len, 24) - 4), hp: h, max: h, alive: true, hitT: -9, reward: {type: 'men', v: Math.max(1, Math.round(n * (side === big ? CRATE_GAIN : .08)))}}); }
+        if (ramp) n *= CRATE;
+      }
+      if (kind === 'wind') lv.winds.push({z: q(b.z), len: Math.round(Math.min(b.len, 26)), v: g() < .5 ? -3 : 3});
     }
   }
   lv.foes.sort((a, b) => a.z - b.z); lv.props.sort((a, b) => a.z - b.z);

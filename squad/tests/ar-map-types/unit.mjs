@@ -56,7 +56,7 @@ test('the HP conversion table is the engine\'s own number for each allowed par',
     const real=growthEncounterScale(content,campaignGrowthReference(t),'bweapon:smg');
     assert.ok(Math.abs(mapHpScale(t)-real)<1e-6,`${t}: ${mapHpScale(t)} / ${real}`);
   }
-  assert.equal(Object.keys(MAP_HP_SCALE).length,5);
+  assert.equal(Object.keys(MAP_HP_SCALE).length,(150-d.min)/d.step+1); // one row per allowed par up to the reference cap
 });
 test('types name only real guns, ammo, captains and road foes; 기본 favours nothing',()=>{
   for(const t of Object.values(MAP_TYPES)){

@@ -1,0 +1,115 @@
+// Chapter one roads. Every stage is drawn by the map-type generator (map-types.js): the plain type by default, and a type with
+// named set pieces where the story has a scene. This file is data plus one lookup: no battle rule, no state.
+// Order of first appearance and the story scenes follow lore/SCENARIO.md (C1-P01 ~ P06, "첫 적·기믹 안내").
+import {C1_LEVELS,worldOf,isWorldEnd,isC1NamedEncounter} from '../c1.js';
+import {expectAt,levelTag,prepareLevel} from '../core.js';
+import {buildMap,mapRecipe,seeded} from './map-types.js';
+
+/** Troops at the boss for a run that takes the better gates: rises on every stage and stays under a thousand. */
+export const C01_TROOPS=Object.freeze({first:40,last:800});
+export const c01Troops=L=>Math.round((C01_TROOPS.first+(C01_TROOPS.last-C01_TROOPS.first)*(L-1)/(C1_LEVELS-1))/5)*5;
+
+// First stage of each foe, trap, wall, box and gate row. Nothing appears earlier, plain stage or story stage.
+export const C01_FIRST=Object.freeze({
+  foes:Object.freeze({grunt:1,runner:5,brute:10,shield:21,ice:26,bomb:40,cart:41,spit:56,mycelium:60,toxic:65,split:71,firez:76,leap:101}),
+  traps:Object.freeze({wind:20,fork:32,drum:45,roll:46,saw:51,rock:71,fire:80}),
+  walls:Object.freeze({wall:3,door:30,shutter:85}),
+  boxes:Object.freeze({men:4,medic:10,gun:15,coin:19,sniper:25,rocket:31,lucky:101}),
+  gates:Object.freeze({add:1,mul:2,minus:2,shoot:2,div:17,trio:27}),
+});
+// What the plain stages of a region mix, on top of the order above.
+const REGION=Object.freeze([
+  {mix:{grunt:8,runner:2,brute:1},                              traps:[],              walls:['wall'],           boxes:['men','medic']},
+  {mix:{grunt:7,runner:2,brute:1,shield:2,ice:2},               traps:['wind','fork'], walls:['wall','door'],    boxes:['men','medic','coin','sniper','gun']},
+  {mix:{grunt:6,runner:1,brute:2,bomb:2,cart:1,shield:1},       traps:['roll','saw','drum'], walls:['wall'],     boxes:['men','rocket','gun','medic']},
+  {mix:{grunt:6,runner:1,spit:2,mycelium:2,toxic:2,split:2},    traps:['saw','rock','fork'], walls:['wall'],     boxes:['men','medic','sniper','coin']},
+  {mix:{grunt:6,brute:1,shield:1,spit:1,firez:3,cart:1},        traps:['fire','saw','drum'], walls:['wall','shutter'], boxes:['men','rocket','gun','sniper']},
+  {mix:{grunt:6,runner:2,shield:1,brute:1,bomb:1,leap:2},       traps:['saw','roll','fork','rock'], walls:['wall','shutter'], boxes:['lucky','medic','gun','men']},
+]);
+const GATES=Object.freeze(['add','mul','minus','shoot','trio','add','div']);
+// How a type bends the plain stage of the same level.
+const SHAPE=Object.freeze({
+  basic:{},
+  swarm:{crowd:1.6,waves:1,walls:0,traps:0},
+  elite:{crowd:.65,walls:0,traps:0},
+  rough:{crowd:.75,waves:-1,length:80,walls:3,traps:3},
+  trick:{crowd:.9,waves:1,walls:0,traps:0},
+});
+const scene=(type,line,o={})=>Object.freeze({type,line,...o});
+/** Story stages: the type and what stands on the road. `line` is the sortie text; it names the road, never a person or an outcome. */
+export const C01_SCENES=Object.freeze({
+  5:scene('rough','휴게소로 가는 길을 벽이 겹겹이 막고 있어요',{mix:{grunt:7,runner:3},walls:['wall'],n:{traps:0},boxes:['men']}),
+  10:scene('elite','거구가 앞을 막고, 길가 철창에 사람이 갇혀 있어요',{mix:{grunt:7,brute:2,runner:1},boxes:['medic','men'],n:{boxes:2}}),
+  15:scene('swarm','정류장 앞 넓은 길을 적이 가득 채웠어요',{mix:{grunt:7,runner:3}}),
+  20:scene('rough','눈보라 옆바람에 떠밀리며 초소의 벽을 뚫어요',{mix:{grunt:7,brute:1,runner:1},traps:['wind'],walls:['wall'],n:{walls:2}}),
+  25:scene('elite','경계탑 앞을 방패와 거구가 지키고, 철창에 저격수가 있어요',{mix:{shield:5,brute:2,grunt:4},boxes:['sniper','men'],n:{boxes:2}}),
+  30:scene('rough','통신실까지 두꺼운 장갑문이 이어져요',{mix:{grunt:6,ice:3,shield:1},traps:['wind'],walls:['door'],n:{traps:1}}),
+  35:scene('elite','얼어붙은 보초들이 방패를 들고 줄지어 서 있어요',{mix:{shield:4,ice:4,brute:1,grunt:2},boxes:['rocket']}),
+  40:scene('rough','골목마다 새로 쌓은 벽이 있고, 자폭 좀비가 달려와요',{mix:{grunt:6,bomb:4},walls:['wall'],n:{walls:4,traps:0}}),
+  45:scene('trick','자재를 나르는 길에 수레와 폭발 드럼통이 널려 있어요',{mix:{grunt:3,cart:3,bomb:2},traps:['drum'],boxes:['gun','men'],n:{traps:3}}),
+  50:scene('swarm','몰려오는 적 사이로 드럼통이 굴러와요',{mix:{grunt:7,runner:2,bomb:1},traps:['roll'],boxes:['gun'],n:{traps:2}}),
+  55:scene('rough','회전 톱날과 벽이 번갈아 나오는 공사장 길이에요',{mix:{grunt:6,brute:1,bomb:2,cart:1},traps:['saw'],walls:['wall'],n:{walls:4,traps:3}}),
+  60:scene('trick','균사에 덮인 숲길, 멀리서 독침이 날아와요',{mix:{spit:4,mycelium:4,grunt:2}}),
+  65:scene('swarm','독 웅덩이를 남기는 적이 떼로 몰려와요',{mix:{grunt:6,toxic:3,mycelium:1}}),
+  70:scene('rough','버섯이 뒤덮은 집들이 길을 막고 있어요',{mix:{grunt:4,toxic:3,mycelium:3},walls:['wall'],traps:['fork'],n:{walls:4,traps:1}}),
+  71:scene('rough','비탈길 위에서 돌이 쉬지 않고 떨어져요',{mix:{grunt:6,split:3,mycelium:1},traps:['rock'],walls:['wall'],n:{walls:1,traps:5}}),
+  75:scene('swarm','쓰러뜨려도 둘로 나뉘는 적이 숲을 메웠어요',{mix:{grunt:5,split:3,mycelium:2}}),
+  80:scene('rough','작업장 바닥 곳곳이 불타고 있어요',{mix:{grunt:6,firez:4},traps:['fire'],walls:['wall'],n:{walls:2,traps:4}}),
+  85:scene('trick','오르내리는 셔터 사이로 빈 수레가 달려와요',{mix:{cart:4,grunt:4,firez:1},walls:['shutter'],n:{walls:2}}),
+  90:scene('elite','발전소 안쪽을 불붙은 정예들이 지켜요',{mix:{firez:4,shield:3,brute:2,grunt:2},boxes:['gun']}),
+  91:scene('rough','불길 사이에 갇힌 사람들을 구하며 지나가요',{mix:{grunt:6,firez:3},traps:['fire'],walls:['wall'],boxes:['men','medic','men'],n:{walls:1,traps:4,boxes:3}}),
+  95:scene('swarm','넘친 불이 길을 덮고, 불붙은 적이 몰려와요',{mix:{grunt:6,firez:4},traps:['fire'],n:{traps:2}}),
+  100:scene('swarm','매표소 앞을 구경꾼처럼 모여든 적이 메웠어요',{mix:{grunt:7,runner:3}}),
+  105:scene('trick','놀이시설 사이에서 뛰어들고, 행운 상자가 놓여 있어요',{mix:{leap:4,bomb:2,runner:2,grunt:2},boxes:['lucky'],n:{boxes:2}}),
+  106:scene('elite','빈 객석 사이를 방패와 거구가 지켜요',{mix:{shield:4,brute:3,runner:2,grunt:1}}),
+  110:scene('rough','오르내리는 막과 무대 장치를 지나 공연장으로 가요',{mix:{grunt:6,shield:1,leap:2},walls:['shutter'],traps:['saw','roll'],n:{walls:4,traps:3}}),
+  115:scene('swarm','광장을 메운 마지막 행렬에 온갖 적이 뒤섞여 있어요',{mix:{grunt:6,runner:1,bomb:1,split:1,firez:1,leap:1,shield:1}}),
+});
+/** Boss HP in seconds of the expected squad's fire, by region: gate-keeper, the region's named boss, its last fight. Fitted by bots
+ *  (tools/map-type-check.mjs): about 10 s, 15-30 s and 25-45 s. Later regions need more because captains and specials add fire. */
+const BOSS_SECS=Object.freeze({mid:[13,15,10,26,20,15],named:[26,22,19,36,54,40],king:[36,30,32,46,46,46]});
+/** Road HP in per cent (100 = about 1.8 s a wave), straight lines between these stages. */
+const TOUGH=Object.freeze([[1,70],[10,150],[55,270],[75,280],[115,390]]);
+/** Stages whose drawing came out harder than their neighbours for the bots. */
+const EASE=Object.freeze({21:.85,51:.9,64:.85,67:.75,75:.9,80:.8,87:.9,95:.85,115:.6});
+const toughAt=L=>{const i=Math.max(1,TOUGH.findIndex(([l])=>L<=l)),[a,x]=TOUGH[i-1],[b,y]=TOUGH[i];return Math.round((x+(y-x)*(L-a)/(b-a))*(EASE[L]??1));};
+/** What bots did clearly better with on these roads. The other types showed no steady difference here, so their card advises nothing. */
+const FITS=Object.freeze({elite:Object.freeze({guns:['marksman'],ammo:[],heroes:[]})});
+const NO_FITS=Object.freeze({guns:[],ammo:[],heroes:[]});
+/** Help after three defeats, as a share of the usual departure; core supportFor adds what the player's own formation lacks. */
+const HELP=.5;
+const known=(kind,list,L)=>list.filter(k=>C01_FIRST[kind][k]<=L);
+const turned=(list,n)=>list.length?list.map((_,i)=>list[(i+n)%list.length]):list;
+
+/** Recipe of a stage: {recipe, options, line}. Pure. */
+export function c01Map(L){
+  if(!Number.isSafeInteger(L)||L<1||L>C1_LEVELS)throw new RangeError('Unknown C01 stage: '+L);
+  const story=C01_SCENES[L],type=story?.type??'basic',region=REGION[worldOf(L)],up=(L-1)/(C1_LEVELS-1),g=seeded(L*7919),wave=k=>1+(g()*2-1)*k;
+  const rest=!story&&levelTag(L,1).tag==='rest',shape=SHAPE[type],own=story?.n??{};
+  const count=(k,plain)=>own[k]??shape[k]??plain;
+  const vars={
+    length:Math.round(360+140*up)+(shape.length??0),
+    crowd:(5.5+7.5*up)*(shape.crowd??1)*(story?1:wave(.2))*(rest?.8:1),
+    waves:Math.round(4.2+2.4*up)+(shape.waves??0),
+    walls:count('walls',L<3?0:L<40?1:1+L%2),
+    traps:count('traps',known('traps',region.traps,L).length?(L<56?1:2):0),
+    boxes:own.boxes??(L<4?0:L<40?1:2),
+    supply:L<10?4:L<35?5:6,
+    troops:c01Troops(L),
+    tough:toughAt(L),
+  };
+  const gates=turned(known('gates',GATES,L),L),mix=story?.mix??Object.fromEntries(Object.entries(region.mix).filter(([k])=>C01_FIRST.foes[k]<=L));
+  const pieces={gates};
+  for(const k of ['walls','traps','boxes']){const list=story?.[k]??turned(known(k,region[k],L),L);if(list.length)pieces[k]=list;}
+  // Every other plain stage opens with a choice of special units; the rest open with an ordinary row and keep them in cages.
+  const units=story||L%2?[]:known('boxes',['medic','sniper','rocket'],L);
+  const kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid';
+  const line=story?.line??(vars.traps?'':vars.walls?'여러 적과 벽이 섞인 보통 길':'적을 헤치고 달리는 보통 길');
+  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*expectAt(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)],units,ramp:true},line};
+}
+/** The campaign level of a chapter one stage. The older generator still lends the shell (number, speed, tag, boss walk). */
+export function prepareC01CampaignLevel(L,{prepareShell=prepareLevel}={}){
+  const {recipe,options,line}=c01Map(L);
+  // The shell's troop notes describe the older road: arrival and the help offered after three defeats follow this one.
+  return {...buildMap(recipe,prepareShell(L,1),options),arrive:recipe.vars.troops,helpStart:Math.round(options.start*HELP),mapFits:FITS[recipe.preset]??NO_FITS,...(line?{mapLine:line}:{})};
+}

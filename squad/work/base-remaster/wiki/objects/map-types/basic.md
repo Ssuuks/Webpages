@@ -13,6 +13,7 @@ aliases: ["basic","기본"]
 
 - 여러 적과 벽, 함정이 고루 섞인 보통 길 · 생성기 기본 변수 `boxes`=0 · `troops`=130 · `length`=440 · `crowd`=8 · `waves`=6 · `walls`=1 · `traps`=1 · `supply`=4 · `tough`=170.
 - 현행 생성기 배치: `C02-P01:3` (seed 101) · [실제 판별 보정](../../../../../assets/mode/c02-balance.js).
+- 1장 배치: 이야기 판을 뺀 모든 판 · [C01_SCENES](../../../../../assets/mode/c01-campaign.js).
 - 유리한 편성(봇 측정, 보유한 것만 표시): 특정 추천 없음. 기존 맵에 이 유불리를 추정해서 표시하지 않는다.
 - [MAP_TYPES / mapRecipe / buildMap](../../../../../assets/mode/map-types.js) · [기존 배치 특성 측정과 출격 표시](../../../../../assets/mode/campaign-stage-definition.js) · [실제 C02 연결](../../../../../assets/mode/c02-campaign.js).
 

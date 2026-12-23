@@ -31,7 +31,7 @@ export const stageRouteApprovalId = (routedFingerprint, scope) => hash(routedFin
 /** Main-story level for a sortie: the approved route when this sortie reads it, otherwise the level unchanged.
  *  The simulator passes its own `routes` table through this same function. */
 export function mainStoryLevel(level,{kind='campaign',growthV3=false,routes=STAGE_ROUTES}={}) {
-  if (kind!=='campaign'||level.battleProfile) return level;
+  if (kind!=='campaign'||level.battleProfile||level.mapType) return level; // generated maps are never re-routed
   const route=routes[stageRouteKey(level.L,level.cycle)];
   if (!route||typeof route!=='object'||!STAGE_ROUTE_SCOPES.includes(route.scope)||(route.scope==='growthV3'&&!growthV3)) return level;
   if (!route.patch||typeof route.patch!=='object'||Array.isArray(route.patch)) return level; // damaged data is never read
@@ -188,7 +188,9 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
   if(battleProfile && (typeof battleProfile.bossId!=='string'||!battleProfile.bossId))throw new TypeError('Invalid campaign battle profile');
   level=mainStoryLevel(level,{kind,growthV3,routes:stageRoutes});
   const {stage,rewards}=projectCampaignStage(content,level);
-  const pilot = !battleProfile && growthV3 && kind==='campaign' ? c1GrowthPilotOpening(level.L,level.cycle??1) : undefined;
+  // A generated map (level.mapType) already carries its opening and boss HP; the per-stage tables belong to the older roads.
+  const authored = !level.mapType;
+  const pilot = authored && !battleProfile && growthV3 && kind==='campaign' ? c1GrowthPilotOpening(level.L,level.cycle??1) : undefined;
   paceGrowthOpening(stage,pilot);
   // Fixed stage reference from the campaign's star target at launch, not live troops.
   if(kind==='campaign'&&star3Troops!==undefined) stage.star3Troops=star3Troops;
@@ -198,7 +200,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     ...(growthV3 ? {growthV3:campaignGrowthReference(level.par)} : {}),
     ...(spitLead && kind==='campaign' ? {spitLead:true} : {}),
     ...(troopPromotion&&kind==='campaign'?{troopPromotion:true}:{}),
-    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1)*(selected&&!battleProfile?c1BossHpMul(level.L,level.cycle??1):1),speed:level.params.bossWalk}};
+    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1)*(authored&&selected&&!battleProfile?c1BossHpMul(level.L,level.cycle??1):1),speed:level.params.bossWalk}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([
     ...(hero?[[get(content,'bhero','bhero:'+hero.id).id,hero.lv]]:[]),
