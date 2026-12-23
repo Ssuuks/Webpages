@@ -20,9 +20,9 @@ const FOLD = {
 };
 
 /* 그 화면을 열면 이미 본 셈인 소식의 token. 인연은 그 동료의 모닥불을 열었을 때만. */
-const SEEN_AT = { quest: 'quests', send: 'pet', lab: 'lab', bond: 'daily' };
-export const newsSeenAt = (rows, opens, mate = null) => rows
-  .filter(({ news }) => SEEN_AT[news.k] === opens && (news.k !== 'bond' || news.id === mate)).map((x) => x.token);
+const SEEN_AT = { quest: 'scrQuests', send: 'scrPet', lab: 'scrLab', bond: 'scrSocial' };
+export const newsSeenAt = (rows, screen, mate = null) => rows
+  .filter(({ news }) => SEEN_AT[news.k] === screen && (news.k !== 'bond' || news.id === mate)).map((x) => x.token);
 
 /* 새 소식부터. 글이 없는 옛 소식은 뺀다(목록을 열면 함께 지워진다). */
 export function newsFeed(rows, actionOf, canOpen) {

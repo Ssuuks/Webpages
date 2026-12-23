@@ -685,6 +685,7 @@ function show(id) {
   townView.setActive(id === 'scrTown');
   const groupName = renderVillageTabs(id, townSceneVisible);
   if (TOPBAR_SCREENS.has(id)) topbar.mount($(id), groupName); else topbar.leave();
+  readNewsAt(id);
   const scrollId={scrEnding:'endScroll',scrCard:'briefScroll',scrLevels:'mapScroll',scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll',scrPet:'petScroll',scrQuests:'fieldQuestBody',scrLab:'fieldLabBody',scrDawn:'fieldDawnBody'}[id];
   if(scrollId){
     if(id==='scrBackup'||id==='scrNotes'||id==='scrCard'||id==='scrEnding')$(scrollId).scrollTop=0;
@@ -1075,7 +1076,7 @@ function renderSocial(){
   const size=4,first=Math.floor(ids.indexOf(id)/size)*size;
   const select=next=>{
     campMate=next;list.parentElement.scrollTop=0;
-    renderSocial();readNewsAt('daily',campMate);
+    renderSocial();readNewsAt('scrSocial');
     roster.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   };
   const page=(delta,label)=>{
@@ -1123,7 +1124,6 @@ function renderSocial(){
 function openSocial(id=''){
   campMate=id;$('socialBody').parentElement.scrollTop=0;
   mode='social';renderSocial();show('scrSocial');armHistory();
-  readNewsAt('daily',campMate);
 }
 function openBuilding(b) {
   if(modalOpen())return;
@@ -1137,11 +1137,11 @@ function openBuilding(b) {
   if (b.opens === 'levels') openLevels();
   else if (b.opens === 'hero') openHero('hero', b.mate || data.deck.lead);
   else if (b.opens === 'status') openHero('status');
-  else if (b.opens === 'pet') { openPet(); readNewsAt('pet'); }
+  else if (b.opens === 'pet') openPet();
   else if (b.opens === 'guard') raidView.openBarracks();
   else if (b.opens === 'fort') fortView.open();
-  else if (b.opens === 'quests') { fieldView.openBoard(); readNewsAt('quests'); }
-  else if (b.opens === 'lab') { fieldView.openLab(); readNewsAt('lab'); }
+  else if (b.opens === 'quests') fieldView.openBoard();
+  else if (b.opens === 'lab') fieldView.openLab();
   else if (b.opens==='daily') openSocial(b.mate);
   else if (b.opens === 'past') openVillagePast('title');
   else if (b.opens === 'dawn') fieldView.openDawn();
@@ -1494,10 +1494,11 @@ function followNews(item) {
   $('scrNotice').hidden = true;
   openBuilding({ opens: item.route.opens, mate: item.mate ?? undefined });
 }
-/* 알림을 거치지 않고 그 화면에 직접 들어가도 관련 소식은 확인한 것으로 지운다. 실패하면 다음에 열 때 다시 한다. */
-function readNewsAt(opens, mate) {
+/* 알림을 거치지 않고 그 화면에 들어가도 관련 소식은 확인한 것으로 지운다. 어느 단추로 열든 지나는 show()가 부른다
+   (모닥불에서 동료만 바꿀 때는 화면이 그대로라 따로 부른다). 실패하면 다음에 열 때 다시 한다. */
+function readNewsAt(screen) {
   if (app.readOnly || newsWritePending) return;
-  const tokens = newsSeenAt(BR.newsRows(data), opens, mate);
+  const tokens = newsSeenAt(BR.newsRows(data), screen, screen === 'scrSocial' ? campMate : null);
   if (tokens.length) void brActions.confirmNewsRows(tokens);
 }
 /* 확인 저장 하나. 다른 탭이 먼저 읽었으면(stale) 지금 목록으로 다시 그린다. */

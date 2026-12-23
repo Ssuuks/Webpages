@@ -19,6 +19,11 @@ test('menu screens carry no wallet of their own; the village and the shared bar 
   for(const {id,text} of sections)if(mounted.has(id))assert.doesNotMatch(text,/data-resource|coinchip|partchip/,id);
   assert.equal((html.match(/data-resource="stars"/g)||[]).length,1);
 });
+test('news is read in the one place every screen change passes, not per button',()=>{
+  const show=main.slice(main.indexOf('function show(id) {'),main.indexOf('// Legacy internal'));
+  assert.match(show,/\n  readNewsAt\(id\);/);
+  assert.doesNotMatch(main.slice(main.indexOf('function openBuilding(b)'),main.indexOf('const markTownDot')),/readNewsAt/);
+});
 test('the village home has its own way to the title, outside the settings menu',()=>{
   const town=sections.find(s=>s.id==='scrTown').text;
   assert.match(town,/<header class="town-head">\s*<button id="btnLanding"[^>]*aria-label="타이틀로"/);

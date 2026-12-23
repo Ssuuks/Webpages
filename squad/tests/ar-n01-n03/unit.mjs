@@ -163,12 +163,12 @@ test('news of the removed decoration feature disappears from a save that already
 });
 test('opening a screen reads its own news only; bond news needs that companion',()=>{
   const rows=[{k:'quest',L:4},{k:'bond',id:'fox',lv:1},{k:'bond',id:'bori',lv:1},{k:'send',id:'fox',to:0},{k:'lab',coin:3},{k:'mig',n:1}].map((news,i)=>({token:'t'+i,news}));
-  assert.deepEqual(newsSeenAt(rows,'quests'),['t0']);
-  assert.deepEqual(newsSeenAt(rows,'daily','fox'),['t1']);
-  assert.deepEqual(newsSeenAt(rows,'daily'),[]);
-  assert.deepEqual(newsSeenAt(rows,'pet'),['t3']);
-  assert.deepEqual(newsSeenAt(rows,'lab'),['t4']);
-  assert.deepEqual(newsSeenAt(rows,'hero'),[]);
+  assert.deepEqual(newsSeenAt(rows,'scrQuests'),['t0']);
+  assert.deepEqual(newsSeenAt(rows,'scrSocial','fox'),['t1']);
+  assert.deepEqual(newsSeenAt(rows,'scrSocial'),[]);
+  assert.deepEqual(newsSeenAt(rows,'scrPet'),['t3']);
+  assert.deepEqual(newsSeenAt(rows,'scrLab'),['t4']);
+  assert.deepEqual(newsSeenAt(rows,'scrHero'),[]);
 });
 test('news list rows: newest first, repeats folded with totals, only open screens are buttons',()=>{
   const rows=[{k:'quest',L:4},{k:'fest',parts:10},{k:'mig',n:2},{k:'bond',id:'fox',lv:1},{k:'gone'},
