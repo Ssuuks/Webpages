@@ -155,7 +155,7 @@ export function createMatesView(ctx) {
     const box = el('div', 'mate-bond');
     const row = el('div');
     row.append(el('b', '', `인연 ${bond.lv}단계 · ${bond.name}`));
-    row.append(el('span', '', bond.next === null ? '최고 단계' : bond.ready ? '본편을 더 보면 다음 단계가 열려요' : `다음 단계까지 ${ko(Math.max(0, bond.next - bond.p))}점`));
+    row.append(el('span', '', bond.next === null ? '최고 단계' : bond.ready ? '시나리오 진행 필요' : `다음 단계까지 ${ko(Math.max(0, bond.next - bond.p))}점`));
     box.append(row);
     if (bond.next !== null) {
       const progress = el('progress');
