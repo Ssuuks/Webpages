@@ -1,5 +1,5 @@
 import {c02RegionAt} from '../assets/c02.js';
-import {TOWN_VISIT} from '../assets/c02-scenes.js';
+import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK} from '../assets/c02-scenes.js';
 // Test Lab only. Product definitions are immutable; drafts are review payloads.
 export const DRAFT_KEY='numbers-squad:testlab:vn-review:v1';
 export const clone=x=>JSON.parse(JSON.stringify(x));
@@ -42,6 +42,10 @@ export function timeline(defs,mates,{lastLevel,raidAt,worldOf}){
         group=type;label=(mate?.name||who||'')+' · '+({bond:'인연 '+step,daily:'일상',camp:'모닥불 '+(Number(step)+1)}[type]);
       }else if(event===TOWN_VISIT){
         group='conditional';L=min??null;label='별 '+metric('total-stars','gte')+'개 · L'+L+' 이후 마을 방문';
+      }else if(event===TOWN_UNLOCK){
+        group='conditional';label='해금 뒤 마을 귀환 · '+cs.find(x=>x.fact?.kind==='feature-new')?.fact.id;
+      }else if(event===TOWN_TALK){
+        group='conditional';L=min??null;label='L'+L+' 이후 마을 귀환 · 하나씩';
       }else{group='conditional';label='이벤트 · '+event;}
     }else if(d.trigger==='after'||d.trigger==='card'||d.trigger==='first'||d.trigger==='ending'){
       group='conditional';L=chief?raidAt[0]:level??clear??min??null;

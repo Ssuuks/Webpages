@@ -16,7 +16,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(productNarrativeDefinitions().length,316);
+  assert.equal(productNarrativeDefinitions().length,337);
   for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
@@ -240,7 +240,7 @@ test('star ammo opens with its village scene once stars and progress are both me
     assert.equal(publishedCatalog.require('narrative-scene',c02AmmoEvent(id)).data.trigger,'event');
   }
   assert.equal(c02AmmoEvent('acid'),null);
-  const known=new Set(scenes.map(s=>s.id));
+  const known=new Set([...scenes.map(s=>s.id),...productNarrativeDefinitions().map(d=>d.id.slice('narrative-scene:'.length))]);
   for(const x of MAJOR_UNLOCKS){assert.ok(Number.isInteger(x.L),x.id);if(x.scene)assert.ok(known.has(x.scene),x.id);}
   const fill=(n,per)=>Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,per]));
   const save=(maxL,{seen=[],tips={},per=3}={})=>{const d=normalize({...defaults(),maxL:C1_LEVELS+1,endSeen:1,cycle:2,stars:fill(C1_LEVELS,per),cyc:{2:{maxL,cur:maxL,stars:fill(maxL-1,per)}},tips});d.story={...d.story,seen};return d;};

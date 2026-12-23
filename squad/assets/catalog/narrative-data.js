@@ -8,6 +8,7 @@ const choice={type:'object',fields:{id:str,text:str,
   next:optional(ref('narrative-scene'))}};
 const condition={type:'condition'};
 const enumOf=values=>({type:'enum',values});
+const villageFeature=enumOf(['sniper','heavy','engineer','medic','scout','bell','lamp','infirmary','mg_tower','mortar']);
 const assetKey={type:'string',minLength:1,maxLength:160};
 /* 장면·컷의 배경음악(music.js 서사곡). 없으면 story-bgm.js가 고른다 */
 export const BGM_CUES=['day','tense','sad','resolve'];
@@ -58,6 +59,8 @@ export const narrativeContracts={
       'member-present':{fields:{id:ref('mate')}},
       'no-alarm':{fields:{}},
       'guard-formed':{fields:{}},
+      // Village features (assets/unlocks.js). new = usable but not hired/built yet.
+      'feature-new':{fields:{id:villageFeature}},
       'first-raid-safe-return':{fields:{}},
     },
     metric:{
