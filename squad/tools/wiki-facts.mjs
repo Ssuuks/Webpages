@@ -66,6 +66,7 @@ export const FACTS={
   'ammo.cure.stars':'★'+AMMO.cure.stars,
   'unlock.slot2':'C02 L'+level('slot2'),'unlock.slot3':'C02 L'+level('slot3'),'unlock.dispatch':'C02 L'+level('dispatch'),
   'unlock.relics':'C02 L'+level('relics'),'unlock.research':'C02 L'+level('research'),
+  'facility.story':'종탑 C01 L'+FACILITY_UNLOCK.bell+', 조명등 C01 L'+FACILITY_UNLOCK.lamp+', 의무실 C01 L'+FACILITY_UNLOCK.infirmary,
   'facility.special':'기관총탑 C01 L'+FACILITY_UNLOCK.mg_tower+', 박격포 C01 L'+FACILITY_UNLOCK.mortar,
 };
 for(const [k,v] of Object.entries(FACTS))need(typeof v==='string'&&v&&!/undefined|NaN|Infinity/.test(v),'위키 사실값 오류: '+k+' = '+v);
