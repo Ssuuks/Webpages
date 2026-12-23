@@ -297,8 +297,8 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 .ssd-slot .ssd-empty{font-size:22px}
 .ssd-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:4px 0}
 .ssd-pick{
-  flex-direction:row;justify-content:flex-start;gap:8px;text-align:left;
-  height:48px;padding:5px 8px;background:#14233b;border-color:#bacde633;font-size:14px
+  flex-direction:row;justify-content:flex-start;gap:6px;text-align:left;
+  height:auto;min-height:48px;padding:5px 6px;background:#14233b;border-color:#bacde633;font-size:14px
 }
 .ssd-pick .formation-face{--formation-size:32px !important;flex:none}
 .ssd-candidate{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0;flex:1}
@@ -309,7 +309,7 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 .ssd-pick-state{margin-left:auto;flex:none;color:#abdfff;font-weight:700;font-size:12px}
 .ssd-pick[aria-pressed=true] .ssd-pick-state{color:var(--ssd-gold)}
 .ssd-pick:disabled .ssd-pick-state{color:#cbd6e6}
-@media(max-height:720px){.ssd-choices{gap:4px}.ssd-pick{height:44px;padding-block:4px}}
+@media(max-height:720px){.ssd-choices{gap:4px}.ssd-pick{min-height:44px;padding-block:4px}}
 .ssd-choices .ssd-hint{grid-column:1/-1}
 .ssd-choice-info{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.4 var(--ui-system-font);color:#cbd6e6;padding:0 2px;min-height:28px}
 .ssd-choice-info button{flex:none;min-width:44px}

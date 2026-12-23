@@ -23,8 +23,8 @@ const atLevel = (values, lv) => values[Math.min(Math.max(1, Math.trunc(lv) || 1)
 const hitBonus = factor => factor === 1 ? '피해 2배' : `피해 +${statFormat.format(factor * 100)}%`;
 // 레벨 · 성마다 달라지는 값이 보이게 소수 한 자리까지
 const per10 = perSecond => Math.round(perSecond * 100) / 10;
-// 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 공격 속도 +15%'
-const sameTarget = texts => texts.map((t, i) => { const who = t.match(/^(\S+) 공격/)?.[1]; return who && texts[i - 1]?.startsWith(who + ' 공격') ? t.slice(who.length + 1) : t; });
+// 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%'
+const sameTarget = texts => texts.map((t, i) => { const who = t.match(/^(\S+) 공격/)?.[1]; return who && texts[i - 1]?.startsWith(who + ' 공격') ? t.slice(who.length + 1).replace(/^공격 속도/, '속도') : t; });
 const oneLine = text => text.replaceAll('\n', ' · ');
 // These join cards describe the current sortie kit, not its retired legacy skill.
 export function joinCombatNotes(id, lv, supportLv = 1) {
