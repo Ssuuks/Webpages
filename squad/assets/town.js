@@ -175,7 +175,8 @@ export function townDots(d, opt = {}) {
   dots.forge = buy('fire');
   dots.depot = buy('coin');
   const lim = heroLimitOf(d);
-  dots.lodge = !!opt.newHero || LEAD_IDS.some((id) => { const l = heroLvOf(d, id); return l > 0 && l < lim.cap && d.coins >= heroCost(l); });
+  dots.lodge = !!opt.newHero;
+  dots.grow = LEAD_IDS.some((id) => { const l = heroLvOf(d, id); return l > 0 && l < lim.cap && d.coins >= heroCost(l); });
   // 단계 3: 호출할 부품 · 줄 고르는 신호 · 올릴 수 있는 성/공명(신호가 다음 걸음만큼)
   dots.radio = !!opt.petOpen && ((d.parts | 0) >= CALL.parts || (d.call && d.call.pick > 0) || Object.values(d.mates || {}).some((m) => (m.sig | 0) >= (m.star < STAR_MAX ? STAR_SIG[m.star - 1] : resCost(m.res | 0))));
   dots.guard = !!opt.guardDot;

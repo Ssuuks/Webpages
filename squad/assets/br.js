@@ -16,7 +16,7 @@ import { isSeen } from './chronicle.js';
 import { sendOpen } from './send.js';
 import { acquisitions, pendingAcquisitions, pendingSettlements, acknowledgeAcquisition, acknowledgeSettlement, newsHead, newsRows, dropNews } from './brstate.js';
 export { acquisitions, pendingAcquisitions, acknowledgeAcquisition, newsHead, newsRows };
-export const DESTINATIONS = Object.freeze(['mate','radio','quests','lab','deco','town','guard']);
+export const DESTINATIONS = Object.freeze(['mate','radio','quests','lab','town','guard']);
 const knownMate = id => MATE_IDS.includes(id);
 export function mateDetail(d, id) {
   if (!knownMate(id) || !joined(d,id)) return null;
@@ -102,11 +102,6 @@ export function newsAction(d,token=null) {
     case 'lab':
       if(!labOpen(d)||scarred(d,'lab'))return fallback(!labOpen(d)?'locked':'scar');
       return route(n.k,t,'lab',null,'연구소 보기');
-    case 'deco': {
-      const owned=decoOwned(d);
-      if(typeof n.id!=='string'||!Object.hasOwn(owned,n.id)||!owned[n.id])return info(n.k,t,'missing');
-      return route(n.k,t,'deco',n.id,'수집 보상 보기');
-    }
     case 'joy': return route(n.k,t,'town',null,'마을 보기');
     case 'mig': case 'fest': return info(n.k,t);
     default: return info('unknown',t,'unknown');
@@ -156,16 +151,23 @@ export function alarmAction(d) {
 }
 /* Recompute immediately at click/commit, never route from stale payload.
    Caller owns screen success; move requires exact current destination and target.
-   confirm/move take the named row only. confirm-through also takes every row before it,
-   so news that arrived after the list was drawn stays unread. */
+   confirm/move take the named row only. confirm-rows takes exactly the rows the player was shown
+   (action.tokens), so news that arrived later stays unread. */
 export function acknowledgeNews(d,token,action={kind:'confirm'}) {
+  if(action.kind==='confirm-rows') {
+    if(!Array.isArray(action.tokens))return {ok:false,changed:false,why:'action'};
+    const read=new Set(action.tokens), rows=newsRows(d).flatMap((x,i)=>read.has(x.token)?[i]:[]);
+    if(!rows.length)return {ok:false,changed:false,why:'stale'};
+    dropNews(d.town,rows);
+    return {ok:true,changed:true};
+  }
   const at=newsRows(d).findIndex(x=>x.token===token);
   if(at<0)return {ok:false,changed:false,why:'stale'};
   const desc=newsAction(d,token);
   if(action.kind==='later')return {ok:true,changed:false};
   if(action.kind==='move') {
     if(action.opened!==true||!desc.destination||desc.destination!==action.destination||desc.targetId!==action.targetId)return {ok:false,changed:false,why:'route'};
-  } else if(!['confirm','confirm-through'].includes(action.kind))return {ok:false,changed:false,why:'action'};
-  if(action.kind==='confirm-through')dropNews(d.town,0,at+1);else dropNews(d.town,at,1);
+  } else if(action.kind!=='confirm')return {ok:false,changed:false,why:'action'};
+  dropNews(d.town,[at]);
   return {ok:true,changed:true};
 }

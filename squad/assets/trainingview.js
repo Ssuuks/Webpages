@@ -4,7 +4,7 @@
 export function createTrainingView(ctx) {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const icon = k => { const i = el('i', 'ssd-icon ssd-icon-' + k); i.setAttribute('aria-hidden', 'true'); return i; };
-  let busy = false, view = '', showAbilities = false;
+  let busy = false, view = '';
 
   // 공통 세로 목록. 자식 크기 변화와 화면 회전에도 스크롤 위치를 다시 계산한다.
   const watchers = new WeakMap();
@@ -96,20 +96,41 @@ export function createTrainingView(ctx) {
     return box;
   }
 
+  /* 모닥불의 성장: 레벨업과 상세 효과. 편성은 여기서 바꾸지 않는다. */
+  function levelUp(id) {
+    const d = ctx.data();
+    if (!ctx.HEROES[id] || !ctx.canLead(d, id)) return null;
+    const lv = ctx.heroLv(d, id), lim = ctx.heroLimit();
+    if (lv >= lim.cap) return { lv };
+    const cost = ctx.heroCost(lv);
+    return { lv, cost, ready: d.coins >= cost };
+  }
+  function growth(id) {
+    const up = levelUp(id), list = el('div', 'ssd-list'), notes = abilities(id), out = [];
+    if (up) {
+      list.append(up.cost == null
+        ? row({ lead: icon('up'), title: '레벨업', desc: `Lv.${up.lv} · 지금 단계 최대`, right: '' })
+        : row({ lead: icon('up'), title: '레벨업', desc: `Lv.${up.lv} → ${up.lv + 1}`, right: price(up.cost), disabled: !up.ready, onClick: () => act({ type: 'raise-lead', id: 'mate:' + id }) }));
+      out.push(list);
+    }
+    if (notes.childElementCount) out.push(notes);
+    return out;
+  }
+
   /* 부대 현황: 대장 · 지원 · 탄종, 강화로 정해진 출발 조건, 대장 효과 */
   function status(box) {
     const d = ctx.data(), lead = memberAt(d, 0), M = ctx.MATES;
     const list = el('div', 'ssd-list');
     if (lead && M[lead]) {
       const growth = ctx.growthOf(lead);
-      list.append(row({ lead: face(lead), title: `${M[lead].name}　Lv.${ctx.heroLv(d, lead)}`, desc: '대장 · ' + (growth ? growth[0] : M[lead].kind), right: '상세', onClick: () => ctx.openTab('hero', lead, true) }));
+      list.append(row({ lead: face(lead), title: `${M[lead].name}　Lv.${ctx.heroLv(d, lead)}`, desc: '대장 · ' + (growth ? growth[0] : M[lead].kind), right: '상세', onClick: () => ctx.openGrowth(lead) }));
     }
     const n = ctx.slots();
     if (n) {
       const supports = el('div', 'ssd-slots ssd-supports');
       for (let i = 1; i <= n; i++) {
         const member = memberAt(d, i);
-        supports.append(slotButton(i, member, () => ctx.openTab('hero', member || lead, false, i)));
+        supports.append(slotButton(i, member, () => ctx.openTab('hero', member || lead, i)));
       }
       list.append(supports);
     }
@@ -251,13 +272,13 @@ export function createTrainingView(ctx) {
     const growth = ctx.HEROES[id] && ctx.growthOf(id);
     text.append(el('div', 'ssd-kicker', `${isLead ? '대장' : inSup ? '지원' : '동료'} · ${growth ? growth[0] : M[id].kind}`));
     text.append(el('h2', '', M[id].name));
-    // 시안처럼 이름 아래에는 대표 스킬 이름만, 성장 유형 설명은 상세 보기에서
+    // 시안처럼 이름 아래에는 대표 스킬 이름만, 성장 유형 설명과 레벨업은 모닥불의 성장에서
     const skillName = ctx.combatNotes(d, id)?.skillName;
     if (skillName) text.append(el('p', 'ssd-hint', skillName));
     {
-      const more = el('button', 'ssd-link', showAbilities ? '상세 닫기 ‹' : '상세 · 강화 ›');
+      const more = el('button', 'ssd-link', '상세 · 레벨업 ›');
       more.type = 'button';
-      more.addEventListener('click', () => { ctx.sfx.click(); showAbilities = !showAbilities; box.querySelector('.ssd-scroll').scrollTop = 0; render('scrHero', 'hero'); });
+      more.addEventListener('click', () => ctx.openGrowth(id));
       text.append(more);
     }
     gallery.append(text);
@@ -268,7 +289,6 @@ export function createTrainingView(ctx) {
       box.querySelector('.ssd-scroll').scrollTop = 0;
       trainingSlot = i;
       view = memberAt(d, i) || available.find(x => x !== d.deck.lead && ctx.canSup(d, x) && !d.deck.sup.includes(x) && !ctx.isAway(d, x));
-      showAbilities = false;
       refresh();
     }, x => { ctx.sfx.click(); view = x; refresh(); });
     if (id !== current) {
@@ -292,24 +312,13 @@ export function createTrainingView(ctx) {
     gallery.append(main);
     box.append(fixed);
     const lower = scrollBody(box);
-    if (!showAbilities) lower.append(choices);
-    else lower.append(abilities(id));
-    const list = el('div', 'ssd-list');
-    if (ctx.canLead(d, id)) {
-      const lv = ctx.heroLv(d, id), lim = ctx.heroLimit(), cap = lim.cap;
-      if (lv >= cap) list.append(row({ lead: icon('up'), title: '대장 강화', desc: `Lv.${lv} · ` + (lim.settlementLocked ? '첫 정착 뒤에 강화' : '지금 단계 최대'), right: '' }));
-      else {
-        const cost = ctx.heroCost(lv);
-        list.append(row({ lead: icon('up'), title: '대장 강화', desc: `Lv.${lv} → ${lv + 1}`, right: price(cost), disabled: d.coins < cost,
-          onClick: () => { if (d.coins < cost) { ctx.sfx.deny(); return; } act({ type: 'raise-lead', id: 'mate:' + id }); } }));
-      }
-    }
+    lower.append(choices);
     const nextSlot = ctx.petOpen() && n < ctx.PET_SLOTS.length ? ctx.PET_SLOTS[n] : 0;
-    if (nextSlot) list.append(row({ lead: icon('crew'), title: '지원 칸 열기', desc: `지원 칸 ${n} → ${n + 1}`, right: price(nextSlot), disabled: d.coins < nextSlot,
+    if (nextSlot) {
+      const list = el('div', 'ssd-list');
+      list.append(row({ lead: icon('crew'), title: '지원 칸 열기', desc: `지원 칸 ${n} → ${n + 1}`, right: price(nextSlot), disabled: d.coins < nextSlot,
       onClick: () => { if (d.coins < nextSlot) { ctx.sfx.deny(); return; } act({ type: 'buy-slot' }); } }));
-    if (list.childElementCount) {
-      if (showAbilities) lower.prepend(list);
-      else if (nextSlot) lower.append(list.lastElementChild);
+      lower.append(list);
     }
   }
 
@@ -335,26 +344,6 @@ export function createTrainingView(ctx) {
     box.append(list);
   }
 
-  /* 위 오른쪽 자원: 코인 · 부품 · 별(마을 홈과 같은 그림) */
-  function wallet(screen, on) {
-    const sheet = screen?.querySelector('.sheet');
-    if (!sheet) return;
-    let w = sheet.querySelector(':scope > .ssd-wallet');
-    if (!on) { if (w) w.hidden = true; return; }
-    if (!w) { w = el('div', 'ssd-wallet'); sheet.prepend(w); }
-    w.hidden = false;
-    const d = ctx.data();
-    w.replaceChildren(...[['coins', d.coins, '코인'], ['parts', d.parts, '부품'], ['stars', ctx.stars(), '별']].map(([k, n, name]) => {
-      const s = el('button');
-      s.type = 'button';
-      s.dataset.resource = k;
-      s.setAttribute('aria-label', name + ' ' + n + ' 설명');
-      s.setAttribute('aria-controls', 'resourceHint');
-      s.setAttribute('aria-expanded', 'false');
-      s.append(el('i', 'hud-art hud-' + k), el('b', '', (ctx.short || ctx.ko)(n)));
-      return s;
-    }));
-  }
   function render(screenId, tab) {
     const box = host(screenId);
     if (!box) return;
@@ -363,7 +352,6 @@ export function createTrainingView(ctx) {
     const top = box.dataset.tab === tab ? old?.scrollTop || 0 : 0;
     box.replaceChildren();
     const screen = document.getElementById(screenId);
-    wallet(screen, screen?.dataset.villageGroup === 'training');
     const on = screen?.dataset.villageGroup === 'training' && ['status', 'hero', 'upg'].includes(tab);
     box.hidden = !on;
     screen?.toggleAttribute('data-ssd-train', on);
@@ -375,10 +363,9 @@ export function createTrainingView(ctx) {
     const scroll = box.querySelector('.ssd-scroll');
     if (scroll) scroll.scrollTop = top;
   }
-  return { render, sortie, track, resetSortie() { sortieSlot = 0; },
-    setView(id, details = false, slot) {
+  return { render, sortie, track, growth, canGrow: (id) => !!levelUp(id)?.ready, resetSortie() { sortieSlot = 0; },
+    setView(id, slot) {
       trainingSlot = slot ?? supportNumber(ctx.data(), id);
       view = id;
-      showAbilities = details;
     } };
 }

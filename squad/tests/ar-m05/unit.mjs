@@ -244,11 +244,11 @@ test('M05 research unlock/notes/choice, free switch, rounding, M02 signals and d
  assert.equal(port(out.w).balance(signalId('bori')),2);
  assert.equal(port(out.w).balance(C),0);
 });
-test('M05 relation and notice ownership, new bond decor sync once',()=>{
+test('M05 relation and notice ownership, new bond decor sync once without a notice',()=>{
  const ctx=context({late:false}),w=wallet();
  const a=apply(createVillage(),ctx,w,{type:'boot-village'});
  const b=apply(a.state,{...ctx,bond:{mungchi:{p:40}}},w,{type:'after-talk'});
- assert.ok(b.events.some(e=>e.type==='VillageNotice'&&e.item.id==='mate_mungchi'));
+ assert.equal(b.state.town.got.mate_mungchi,1);assert.equal(b.events.some(e=>e.type==='VillageNotice'),false);
  const c=apply(b.state,{...ctx,bond:{mungchi:{p:40}}},w,{type:'after-talk'});
  assert.equal(c.events.length,0);
  assert.equal(c.state.town.news,undefined);assert.equal(c.state.bond,undefined);
