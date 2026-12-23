@@ -112,8 +112,9 @@ export function crossGates(ctx, prevZ) {
     // A drained add cell (thief) applies its live value minus the drained amount, rounded down (gate arithmetic is whole).
     const c = row.cells[best], g = fd.gates.find(x => x.row === ri && x.cell === best), dr = fd.drain[ri + ':' + best];
     const value = dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
+    const bonusOf = share => ctx.at('gate.bonus').reduce((n, c) => n + ((c.e.of === 'gain') === share ? c.v : 0), 0);
     const positive = (c.op === 'add' && value > 0) || (c.op === 'mul' && value > 1);
-    out.push({ op: c.op, special:c.special,row:ri,cell:best,value, z: row.z, bonus: positive ? Math.floor(sumAt(ctx, 'gate.bonus') + 1e-9) : 0 });
+    out.push({ op: c.op, special:c.special,row:ri,cell:best,value, z: row.z, bonus: positive ? Math.floor(bonusOf(false) + 1e-9) : 0, share: positive ? bonusOf(true) : 0 });
   }
   dropGates(ctx, g => g.row >= fd.row);
   for (const k of Object.keys(fd.drain)) if (+k.slice(0, k.indexOf(':')) < fd.row) delete fd.drain[k];

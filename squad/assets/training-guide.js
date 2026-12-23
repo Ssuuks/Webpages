@@ -48,7 +48,7 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
   }
   const grant = kit.actions.find(x => x.kind === 'grantTroops');
   return {
-    skill: `병력 ${atLevel(grant.nByLevel, lv)}명이 즉시 합류해요. 기본 충전 ${kit.cd}초.`,
+    skill: `지금 병력의 ${percent(atLevel(grant.fractionByLevel, lv))}%만큼 즉시 합류해요. 기본 충전 ${kit.cd}초.`,
     passive: `보급 상자로 얻는 병력 ${percent(atLevel(passive.value, lv) - 1)}% 증가.`,
     support: '보급 상자·스킬 병력이 늘고, 감산 게이트 손실이 줄어요.'
   };
@@ -75,8 +75,8 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
         ?? (e.src?.includes('special') ? (e.src.includes('body') ? '본대·특수병' : e.src.includes('hero') ? '대장·특수병' : '특수병') : e.src?.includes('body') ? '본대' : '대장');
       if (compact) {
         switch (e.kind) {
-          case 'heal.periodic': return [`초당 ${n(v)}명 회복`];
-          case 'gate.bonus': return [`증원 게이트 +${Math.floor(v)}명`];
+          case 'heal.periodic': return [e.of === 'lost' ? `잃은 병력 초당 ${pct(v)} 회복` : `초당 ${n(v)}명 회복`];
+          case 'gate.bonus': return [e.of === 'gain' ? `증원 게이트 병력 +${pct(v)}` : `증원 게이트 +${Math.floor(v)}명`];
           case 'kit.charge': return [`스킬 충전 +${pct(v - 1)}`];
           case 'kit.duration': return [`스킬 지속 +${pct(v - 1)}`];
           case 'support.amp': return [`타 지원 강화 +${pct(v - 1)}`];
@@ -98,8 +98,8 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
         case 'loss.contact': return [`적과 부딪쳐 잃는 병력 ${pct(v)} 감소`];
         case 'loss.reduce': return [`${e.causes ? '길의 위험물로 ' : ''}잃는 병력 ${pct(v)} 감소`];
         case 'death.guard': return [`특수병 손실을 ${pct(v)} 확률로 방지`];
-        case 'heal.periodic': return [`회복 가능 병력 초당 ${n(v)}명 회복`];
-        case 'gate.bonus': return [`증원 게이트마다 병력 +${Math.floor(v)}명`];
+        case 'heal.periodic': return [e.of === 'lost' ? `잃은 병력이 초당 ${pct(v)}씩 돌아옴` : `회복 가능 병력 초당 ${n(v)}명 회복`];
+        case 'gate.bonus': return [e.of === 'gain' ? `증원 게이트로 얻는 병력 +${pct(v)}` : `증원 게이트마다 병력 +${Math.floor(v)}명`];
         case 'gate.reduce': return [`감산 게이트 병력 손실 ${pct(v)} 감소`];
         case 'gain.mul': return [`${e.causes?.includes('skill') ? '보급 상자·스킬' : '보급 상자'} 증원 +${pct(v - 1)}`];
         case 'kit.duration': return [`대장 스킬 지속 시간 +${pct(v - 1)}`];
@@ -111,7 +111,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   }
   const active = kit.actions.flatMap(a => {
     if (a.kind === 'timedModifier') return [`${a.duration}초간 ${lines([a], leadLevel).join(' 및 ')}`];
-    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `전투 기준 병력의 ${pct(atLevel(a.fractionByLevel, leadLevel))}만큼 합류(무한모드는 구간이 오를수록 더 많이)`];
+    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `${a.of === 'current' ? '지금 병력' : '전투 기준 병력'}의 ${pct(atLevel(a.fractionByLevel, leadLevel))}만큼 즉시 합류`];
     if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '가장 가까운 사격 게이트를 최대치로 변경' : `전방 ${a.dist}m의 미발동 위험물 제거`];
     if (a.kind !== 'l2Activate') return [];
     const b = alliedAbilities.get(a.ability);

@@ -27,7 +27,7 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `kitActions` | 공개 |  | Kit actions (no actions = one l2Activate of the kit ability, E04 behaviour) and the slot abilities of a kit… |
 | `kitForMode` | 공개 |  |  |
 | `kitModLevel` | 공개 |  |  |
-| `kitTroopGrant` | 공개 |  |  |
+| `kitTroopGrant` | 공개 |  | Troops one grant adds: a fixed count, or a share of the reference troops (of:'current' = of the troops now) |
 | `kitVariants` |  |  |  |
 | `num` |  |  |  |
 | `obj` |  |  |  |

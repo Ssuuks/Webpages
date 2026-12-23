@@ -127,12 +127,12 @@ test('T toxic: Iseul DOT plus flame and acid are not a separate elemental system
  assert.ok(attacks(b,unit(b,'flame'))>0);assert.ok(log.statusDamage>0);
  t.diagnostic(JSON.stringify({heroDot:log.statusDamage,flame:attacks(b,unit(b,'flame'))}));
 });
-test('T large troop build: party boosts reinforcement on fixed baseline; restore does not reapply',(t)=>{
+test('T large troop build: party boosts reinforcement, a share of the troops now; restore does not reapply',(t)=>{
  const x={hero:'click',supports:['puppy','penguin','cat'],referenceTroops:100,stage:{foes:[]}};
  const a=make({...x,start:0}),b=make({...x,start:350});const before=[a.state().squad.n,b.state().squad.n];
  run(a,1280,false);run(b,1280,false);
  run(a,1);run(b,1);const delta=[a.state().squad.n-before[0],b.state().squad.n-before[1]];
- assert.equal(delta[0],delta[1]);assert.ok(delta[0]>12);
+ assert.equal(delta[0],1,'at least one');assert.ok(delta[1]>Math.floor(before[1]*0.08),'support raises the 8%');
  const r=restoreBattle({content:C,checkpoint:structuredClone(b.checkpoint())});
  run(b,90);run(r,90);assert.equal(r.digest(),b.digest());t.diagnostic(JSON.stringify({delta}));
 });

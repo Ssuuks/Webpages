@@ -93,6 +93,7 @@ const kitAbility = key => kitData('l2ability:ally-' + key);
 const kitEffect = key => kitData('l2effect:ally-' + key);
 const knockbackP = lv => kitData(kitData('bmod:ally-eutteum-knockback').effects[0].ids[kitLv(lv) - 1]).chance;
 const pctOf = v => Math.round(v * 100);
+const grantPct = (id, lv) => (kitHero(id).actions[0].fractionByLevel[kitLv(lv) - 1] * 100).toFixed(1);
 
 export const HEROES = {
   mungchi: {
@@ -114,7 +115,7 @@ export const HEROES = {
     line: '다치면 혼나요! …그래도 다치면 바로 와요.',
     unlock: { type: 'stars', n: 50, text: '모래 고개를 되찾고 별 50개를 모으면 합류' },
     num: { share: [0.08, 0.18], heal: [0.4, 0.55], guard: 0.5, shareB: [0.25, 0.4] },   // shareB: 56절 개편 판 응급 간호(봇 32판 — 0.35~0.55 23.1 · 0.2~0.35 19.2 · 0.1~0.2 22.1, 뭉치 17.0 — 흔들림이 커 가운데로)
-    passive: { name: '응급처치', text: (lv) => `잃은 병사가 초당 ${kitMod('bori-passive', 'heal.periodic', lv).toFixed(2)}명 돌아와요. 의무병 위력 ×${kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')).toFixed(2)}` },
+    passive: { name: '응급처치', text: (lv) => `잃은 병사가 초당 ${(kitMod('bori-passive', 'heal.periodic', lv) * 100).toFixed(1)}%씩 돌아와요. 의무병 위력 ×${kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')).toFixed(2)}` },
     skill: { name: '괜찮아 주사', cd: 20, dur: 2.5, text: (lv) => `2m 안의 아군을 1초마다 치유(회복)해요(최대 4명). 3초 동안 잃는 병사 −${pctOf(kitMod('bori-guard', 'loss.reduce', lv))}%` },
     passiveB: { name: '응급 간호', text: (lv) => `게이트 말고 무엇에 잃었든(톱날 · 벽 · 상자 · 독안개 · 웅덩이도) ${pc(hv('bori', 'shareB', lv))}%가 천천히 돌아와요 — 의무병이 못 살리는 손실까지` },
     skillB: { name: '괜찮아 주사', text: (lv) => `방금 잃은 병사(무엇에 잃었든)의 ${pc(hv('bori', 'heal', lv))}%를 바로 되살리고, ${HEROES.bori.skill.dur}초 동안 잃는 병사를 절반으로 줄여요` },
@@ -182,7 +183,7 @@ export const HEROES = {
     unlock: { type: 'c02-clear', text: '2장 레벨 15를 깨면 합류' },
     num: { deal: [0.2, 0.3], sale: [0.08, 0.12], ahead: 22 },
     passive: { name: '흥정', text: (lv) => `보급 상자에서 얻는 병사 +${pctOf(kitMod('puppy-passive', 'gain.mul', lv) - 1)}%` },
-    skill: { name: '떨이 세일', cd: 18, dur: 0.5, text: (lv) => `병사 ${kitHero('puppy').actions[0].nByLevel[kitLv(lv) - 1]}명이 즉시 합류해요` },
+    skill: { name: '떨이 세일', cd: kitHero('puppy').cd, dur: 0.5, text: (lv) => `지금 병력의 ${grantPct('puppy', lv)}%만큼 즉시 합류해요` },
   },
   eutteum: {
     name: '으뜸', role: '제어', color: '#B8A4E6',
@@ -196,7 +197,7 @@ export const HEROES = {
     line: '나도 갈래. 이거 챙겼어!',
     unlock: { type: 'c01-c02-perfect', text: '1장·2장 모든 스테이지에서 별 3개를 얻으면 합류' }, num: {},
     passive: { name: '다 같이 놀자!', text: () => `함께하는 병사가 많을수록 기본 공격이 최대 ${kitHero('click').crowd.bonusPct}% 강해져요. 기본 공격은 전방의 일반 적을 ${kitEffect('sonic-push').op.distance.value}m 밀쳐 내요.` },
-    skill: { name: '여기 여기 붙어라!', cd: kitHero('click').cd, dur: kitHero('click').duration ?? 0, text: lv => `전투 기준 병력의 ${pctOf(kitHero('click').actions[0].fractionByLevel[kitLv(lv)-1])}%만큼 의용군을 모아요. 무한모드에서는 멀리 갈수록 더 많이 와요.` },
+    skill: { name: '여기 여기 붙어라!', cd: kitHero('click').cd, dur: kitHero('click').duration ?? 0, text: lv => `지금 병력의 ${grantPct('click', lv)}%만큼 의용군을 모아요. 부대가 클수록 더 많이 와요.` },
   },
 };
 /* 성 특성(STORY.md 4.4 — 대장일 때, 아홉 모두 같다): 3성 '첫 나팔' = 판 시작에 스킬 게이지 charge, 5성 '손발' = 스킬 대기 ×cd.

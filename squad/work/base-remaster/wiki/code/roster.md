@@ -29,6 +29,7 @@
 | `fxK` | 공개 |  |  |
 | `fxText` | 공개 | ⚠ 시험·도구만 |  |
 | `fxVal` | 공개 | ⚠ 시험·도구만 | 그 레벨의 좋은 점: { pierce } / { splash, r } / { dmg }(화력 배수) / { slow, T } |
+| `grantPct` |  |  |  |
 | `gunCurve` | 공개 |  |  |
 | `gunText` | 공개 |  | Product-facing text: legacy gunCurve is retained for compatibility, not used as BR combat truth |
 | `gunVal` | 공개 |  |  |
