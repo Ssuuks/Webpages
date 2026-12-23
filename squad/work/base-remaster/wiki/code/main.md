@@ -54,6 +54,7 @@
 | `cardText` |  |  |  |
 | `cardWait` |  |  | 카드가 떠 있는 시간: 새 메커닉 소개 3초, 어려움·매우 어려움 2.2초, 나머지 1.3초 |
 | `checkImport` |  |  |  |
+| `chipName` |  |  |  |
 | `choosePick` |  |  |  |
 | `clearRaidSettlement` |  |  |  |
 | `clearStageStartNotice` |  |  |  |
@@ -361,6 +362,7 @@
 | `storyPage` |  |  | 긴 이야기는 한 문단씩 넘겨 본다 |
 | `supplyNow` |  |  | 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost } |
 | `supplyText` |  |  |  |
+| `syncCoinTarget` |  |  | 코인이 날아갈 자리 = 오른쪽 위 코인 표시 |
 | `syncField` |  |  |  |
 | `syncFormationHudTop` |  |  |  |
 | `syncSkillAvoidRect` |  |  | 화면 크기 |

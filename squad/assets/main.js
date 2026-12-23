@@ -29,7 +29,7 @@ import {createProductBattleContent,productCombos,productContentDescriptions} fro
 import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
-import {mountLiveStatus,mountBossStatus,patIcon} from './battle/hud-status.js';
+import {mountLiveStatus,mountRecovery,mountBossStatus,patIcon} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stage-definition.js';
@@ -146,7 +146,9 @@ const graphicsQuery = new URLSearchParams(location.search);
 const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('battleArt')==='legacy'||graphicsQuery.get('hd')==='0',pixelGrid:graphicsQuery.get('pixelGrid')==='0'?null:undefined});
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
-const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'));
+const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'),
+  {kills:$('hudKills'),distance:$('hudDistance'),effects:$('hudEffects'),hero:$('hudHero')});
+const updateRecovery=mountRecovery($('hudRecovery'));
 const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'),$('skillMode'));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
@@ -2557,7 +2559,7 @@ function startLevel(L, opts = {}) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = '';
+  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -2617,7 +2619,7 @@ function startRaid(level, st, meta) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = '';
+  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -3285,7 +3287,7 @@ function startEndless(opts = {}) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = '';
+  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -5343,6 +5345,13 @@ function updateHeroUi() {
     btn.setAttribute('aria-label',`${name} · ${auto?'자동':'수동'} · ${label}`);
   }
 }
+function chipName(chip, name) {
+  if (!name) return;
+  const el = document.createElement('span');
+  el.className = 'sp-name';
+  el.textContent = name;
+  chip.appendChild(el);
+}
 function updateSpChips() {
   const sp = (s && s.squad.sp) || [];
   const fx = fxOf(s);
@@ -5367,8 +5376,8 @@ function updateSpChips() {
   for (const id of muts) mix((MUT_IDS.indexOf(id) + 1) * 5 + mutLv(s, id));
   if (key === spKey) return;
   spKey = key;
-  const box = $('spChips');
-  box.textContent = '';
+  const box = $('spChips'), side = $('fxChips'), foe = $('foeChips');   // 진행 막대 아래 한 줄: 무기·특수병 → 탄 효과·유물 → 적 변이
+  box.textContent = side.textContent = foe.textContent = '';
   // 무기 단계(상자·카드로 얻은 총알 파워업): 1단계부터 칩으로 — 테두리·숫자는 그 단계의 총알 색
   if (tier > 0 || (Bg && Bg.gt)) {
     const chip = document.createElement('span');
@@ -5376,7 +5385,7 @@ function updateSpChips() {
     chip.style.setProperty('--acc', WTIER[Math.min(WTIER.length - 1, tier)]);
     chip.appendChild(iconEl('gun', 2));
     const gl = Bg && Bg.gt ? (Bg.gl && Bg.gl[Bg.gt]) || 1 : 0;
-    // 39.9: 글자 없이 — 총 아이콘 · 총 Lv 숫자 · ★
+    chipName(chip, Bg && Bg.gt && GUNS[Bg.gt] ? GUNS[Bg.gt].name : '무기');
     if (gl > 1) chip.append(`${gl}`);
     chip.setAttribute('aria-label', Bg && Bg.gt && GUNS[Bg.gt] ? `${GUNS[Bg.gt].name} Lv${LV(gl)} ★${tier + 1}` : '무기');
     const b = document.createElement('b');
@@ -5400,6 +5409,7 @@ function updateSpChips() {
     chip.className = 'sp-chip fx-chip';
     chip.style.setProperty('--acc', AMMO[ammoChip].color);
     chip.appendChild(iconEl('fx_' + ammoChip, 2));
+    chipName(chip, ammoName(ammoChip));
     chip.setAttribute('aria-label', ammoName(ammoChip));
     box.appendChild(chip);
   }
@@ -5407,6 +5417,7 @@ function updateSpChips() {
     const chip = document.createElement('span');
     chip.className = 'sp-chip' + ((m.lv || 1) > 1 ? ' up lv' + Math.min(3, m.lv) : '');
     chip.appendChild(iconEl(m.k, 2));
+    chipName(chip, UNITS[m.k]?.name);
     const b = document.createElement('b');
     b.textContent = `${m.lv || 1}`;
     chip.appendChild(b);
@@ -5418,6 +5429,7 @@ function updateSpChips() {
     const chip = document.createElement('span');
     chip.className = 'sp-chip off';
     chip.appendChild(iconEl(d.k, 2));
+    chipName(chip, UNITS[d.k]?.name);
     const b = document.createElement('b');
     b.textContent = `${d.lv || 1}`;
     chip.appendChild(b);
@@ -5425,11 +5437,9 @@ function updateSpChips() {
     box.appendChild(chip);
   }
   // 탄 효과(무한모드 2단계): 특수병 칩과 같은 모양 — 탄종 색 테두리, 레벨은 늘(효과는 Lv1부터 센다), Lv3은 금빛
-  let nfx = 0;
   if (fx) for (const a of AMMO_IDS2) {
     const lv = fx[a] | 0;
     if (!lv) continue;
-    nfx++;
     const chip = document.createElement('span');
     chip.className = 'sp-chip fx-chip' + (lv >= FX_LV_SOFT ? ' lv3' : '');
     chip.style.setProperty('--acc', AMMO[a].color);
@@ -5438,7 +5448,7 @@ function updateSpChips() {
     const b = document.createElement('b');
     b.textContent = `${lv}`;
     chip.appendChild(b);
-    box.appendChild(chip);
+    side.appendChild(chip);
   }
   // 유물(무한모드 3·5단계): 아이콘만 든 칩 하나(보라 테두리) — 얻은 순서대로, 쓴 것은 흐리게. 풀이는 일시정지 목록에
   if (rl && rl.length) {
@@ -5455,24 +5465,20 @@ function updateSpChips() {
     }
     chip.setAttribute('aria-label', `유물: ${names.join(', ')}`);
     chip.setAttribute('role', 'img');
-    box.appendChild(chip);
+    side.appendChild(chip);
   }
   // 적 변이(35절): 해골 칩 하나에 이름들 — 판 안에서도 무엇이 걸렸는지 보인다(풀이는 일시정지)
   if (muts.length) {
     const chip = document.createElement('span');
     chip.className = 'sp-chip mut-chip';
     chip.appendChild(iconEl('skull', 2));
+    chipName(chip, '적 변이');
     const b = document.createElement('b');   // 39.9: 이름 대신 걸린 변이 수(이름·풀이는 일시정지)
     b.textContent = `${muts.length}`;
     chip.appendChild(b);
     chip.setAttribute('aria-label', `적 변이: ${muts.map((id) => MUTATIONS[id].name).join(', ')}`);
-    box.appendChild(chip);
+    foe.appendChild(chip);
   }
-  document.body.classList.toggle('has-sp', sp.length + downSp.length + nfx + (rl ? rl.length : 0) + (tier > 0 ? 1 : 0) + (ammoChip ? 1 : 0) + muts.length > 0);
-  // 칩이 두 줄로 넘치면(특수병 셋 + 효과 둘) 위에 뜨는 알림을 한 줄만큼 더 내린다 — 세 줄(넷째 자리·넓은 탄낭·유물 칩)이면 한 줄 더
-  const hh = box.offsetHeight;
-  document.body.classList.toggle('sp-wrap', hh > 40);
-  document.body.classList.toggle('sp-wrap3', hh > 76);
 }
 
 /* ---------- 배경 음악 ---------- */
@@ -5604,6 +5610,11 @@ function updateHud() {
   const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}:${$('skillLbl').textContent}`:'';
   if(skillKey!==skillAvoidLevelKey){skillAvoidLevelKey=skillKey;syncSkillAvoidRect();}
   updateNearBoss(s,renderer.bossHudAnchor,intro);
+  updateRecovery(s,renderer.countHudAnchor);
+  // 캠페인 별 셋 기준 병력: 시작 알림이 사라진 뒤에도 남기고, 넘기면 금색
+  const goal=!s.endless&&!s.raid&&!support&&lv?starGoals(par,lv).three:0,goalEl=$('hudGoal');
+  if(goalEl.hidden!==!goal)goalEl.hidden=!goal;
+  if(goal){const text=`★★★ ${goal}명`;if(goalEl.textContent!==text)goalEl.textContent=text;goalEl.classList.toggle('met',s.squad.n>=goal);}
   updateBossPatternUi();
   const p = s.boss ? 1 : progress(s);
   $('hudBar').style.transform = `scaleX(${p})`;
@@ -5673,14 +5684,21 @@ function resize() {
   syncFormationHudTop();
   // '세로로 돌려 주세요'가 떠 있는 동안 판은 멈춘다
   if (mode === 'play' && getComputedStyle($('rotate')).display !== 'none') pause();
-  if (renderer.setHudTarget) {
-    const r = $('hudCoins').getBoundingClientRect();
-    renderer.setHudTarget(r.width ? r.left + 10 : w - 90, r.height ? r.top + r.height / 2 : 26);
-  }
+  syncCoinTarget();
+}
+/* 코인이 날아갈 자리 = 오른쪽 위 코인 표시. HUD가 가려져 있으면 보일 때 다시 잰다 */
+function syncCoinTarget() {
+  const r = $('hudCoins').getBoundingClientRect();
+  if (r.width) renderer.setHudTarget(r.left + 10, r.top + r.height / 2);
 }
 window.addEventListener('resize', resize);
 if (typeof ResizeObserver !== 'undefined')
+{
   new ResizeObserver(syncFormationHudTop).observe(document.querySelector('#hud .hud-bottom'));
+  new ResizeObserver(syncCoinTarget).observe($('hudCoins'));   // HUD가 처음 보일 때와 금액 폭이 바뀔 때
+  // 지원 동료 얼굴은 왼쪽 정보 묶음 바로 아래에 뜬다(칩이 늘면 따라 내려간다)
+  new ResizeObserver(() => { const r = $('hudSideL').getBoundingClientRect(); renderer.setSupportFaceTop(r.height ? r.bottom + 6 : null); }).observe($('hudSideL'));
+}
 (function watchDpr() {
   if (typeof matchMedia !== 'function') return;
   try {
