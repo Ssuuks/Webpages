@@ -6,7 +6,7 @@ battle_row: "후열"
 v3_growth_role: "방어형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 36
+c01_scene_count: 37
 exclusive_gear_reference: true
 sd_status: "도트화 입력 승인"
 hd3_status: "제품 HD3 등록"
@@ -45,7 +45,7 @@ hd3_status: "제품 HD3 등록"
 - C1-P01 (25장면) · br_bori_discover · [원고](../../cast/bori.md)
 - C1-P02 (1장면) · raid_form · [원고](../../../../lore/SCENARIO.md)
 - C1-P03 (2장면) · c1p03_ep3 · [원고](../../../../lore/SCENARIO.md)
-- C1-P04 (5장면) · br_bori_daily_09 · [원고](../../cast/bori.md)
+- C1-P04 (6장면) · br_bori_daily_09 · [원고](../../cast/bori.md)
 - C1-P05 (1장면) · c1p05_ep4 · [원고](../../../../lore/SCENARIO.md)
 - C1-P06 (2장면) · c1p06_ep1 · [원고](../../../../lore/SCENARIO.md)
 

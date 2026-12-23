@@ -14,8 +14,8 @@ import { peekBond, lineOpen, plazaInfo } from './bond.js';
 import { BOND_LINES } from './story.js';
 import { isSeen } from './chronicle.js';
 import { sendOpen } from './send.js';
-import { acquisitions, pendingAcquisitions, pendingSettlements, acknowledgeAcquisition, acknowledgeSettlement, newsHead, takeNews } from './brstate.js';
-export { acquisitions, pendingAcquisitions, acknowledgeAcquisition, newsHead };
+import { acquisitions, pendingAcquisitions, pendingSettlements, acknowledgeAcquisition, acknowledgeSettlement, newsHead, newsRows, dropNews } from './brstate.js';
+export { acquisitions, pendingAcquisitions, acknowledgeAcquisition, newsHead, newsRows };
 export const DESTINATIONS = Object.freeze(['mate','radio','quests','lab','deco','town','guard']);
 const knownMate = id => MATE_IDS.includes(id);
 export function mateDetail(d, id) {
@@ -80,9 +80,10 @@ export function bondEpisode(d,id,lv,episode=null) {
 }
 const info = (kind, token, reason='') => ({kind,token,destination:null,targetId:null,availability:'info',reason,fallback:null,label:'확인'});
 const route = (kind, token, destination, targetId=null, label='보기', reason='', fallback=null) => ({kind,token,destination,targetId,availability:reason?'fallback':'ready',reason,fallback,label});
-export function newsAction(d) {
-  const head=newsHead(d); if(!head)return null;
-  const n=head.news, t=head.token;
+/* token을 주면 목록의 그 소식, 없으면 맨 앞 소식 */
+export function newsAction(d,token=null) {
+  const row=token==null?newsHead(d):newsRows(d).find(x=>x.token===token); if(!row)return null;
+  const n=row.news, t=row.token;
   const fallback=(reason)=>route(n.k,t,'town',null,'마을 보기',reason,'town');
   switch(n.k) {
     case 'bond':
@@ -150,14 +151,17 @@ export function alarmAction(d) {
   return a&&guardOn(d)?route('alarm','alarm:'+a.c+':'+a.k,'guard',null,'수비대 보기'):null;
 }
 /* Recompute immediately at click/commit, never route from stale payload.
-   Caller owns screen success; move requires exact current destination and target. */
+   Caller owns screen success; move requires exact current destination and target.
+   confirm/move take the named row only. confirm-through also takes every row before it,
+   so news that arrived after the list was drawn stays unread. */
 export function acknowledgeNews(d,token,action={kind:'confirm'}) {
-  const desc=newsAction(d);
-  if(!desc||desc.token!==token)return {ok:false,changed:false,why:'stale'};
+  const at=newsRows(d).findIndex(x=>x.token===token);
+  if(at<0)return {ok:false,changed:false,why:'stale'};
+  const desc=newsAction(d,token);
   if(action.kind==='later')return {ok:true,changed:false};
   if(action.kind==='move') {
     if(action.opened!==true||!desc.destination||desc.destination!==action.destination||desc.targetId!==action.targetId)return {ok:false,changed:false,why:'route'};
-  } else if(action.kind!=='confirm')return {ok:false,changed:false,why:'action'};
-  takeNews(d.town,1);
+  } else if(!['confirm','confirm-through'].includes(action.kind))return {ok:false,changed:false,why:'action'};
+  if(action.kind==='confirm-through')dropNews(d.town,0,at+1);else dropNews(d.town,at,1);
   return {ok:true,changed:true};
 }

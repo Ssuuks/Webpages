@@ -1,4 +1,5 @@
 """Village talk in the real product (390x844): L15 settlement, L16 morning, return, one scene per return, notice right after.
+PARTS=c walks every C1 region boss: the first meeting, the companion scene and the last fight.
 Env: VN_PRODUCT_URL, CHROMIUM_EXECUTABLE, SHOTS (folder)."""
 import os
 from pathlib import Path
@@ -134,4 +135,16 @@ with sync_playwright() as pw:
         p.wait_for_timeout(1500);rows=p.locator('#scrNotice .notice-row').all_inner_texts()
         assert any(title in x for x in rows),(want,rows);print('->',p.locator('#noticeTitle').inner_text(),rows)
         p.screenshot(path=shots/f'b{clear}-notice.png');assert not errors,errors
+    # C. region bosses: enter the stage from the village and read the scene with real taps.
+    for clear,want in () if 'c' not in parts else ((19,'c1p02_bingsu_first'),(34,'c1p02_bingsu_before'),(39,'c1p03_jangchang_first'),(59,'c1p04_bogeul_first'),
+            (64,'c1p04_bogeul_basket'),(74,'c1p04_bogeul_last'),(79,'c1p05_hareuruk_first'),(99,'c1p06_gomgom_first')):
+        p,errors=open_game(browser,clear,True);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
+        sortie(p,'#btnPlay');until(p,want);print('##',clear+1,want);print('\n'.join(read(p,f'c{clear+1}')))
+        until(p,'#cardGo');assert not errors,errors;p.context.close()
+    # The two companions talk about Bingsu right after they join.
+    for clear,want in () if 'c' not in parts else ((24,'c1p02_nabi_bingsu'),(29,'c1p02_penguin_bingsu')):
+        p,errors=open_game(browser,clear,True);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
+        sortie(p,'#btnPlay');outcome=battle(p);print('##',clear+1,outcome)
+        assert outcome=='won',outcome
+        tap(p,'#resPrimary');until(p,want);print('\n'.join(read(p,f'c{clear+1}-join')));assert not errors,errors;p.context.close()
     browser.close()

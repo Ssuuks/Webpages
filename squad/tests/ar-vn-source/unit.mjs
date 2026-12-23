@@ -13,7 +13,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,322);
+ assert.equal(defs.length,331);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -41,9 +41,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 322 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 331 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,322);
+ assert.equal(manifest.entries.length,331);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -110,7 +110,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1544);
+ assert.equal(frames.length,1649);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -214,11 +214,9 @@ test('P03 L15 stages the approved encounter before the battle and outcome before
  const condition=(...children)=>({kind:'all',children});
  assert.equal(encounter.trigger,'card');
  assert.deepEqual(encounter.condition,condition(eq('trigger-cycle',1),eq('trigger-level',50),eq('max-cleared-level',49)));
- assert.deepEqual(encounter.frames.map(f=>f.text),[
-  '방어 장비를 실으려는데 와장창이 또 나타났다.',
-  '새 표지판은 쳐다보지도 않았다.',
-  '공사 중! 싹 다 밀어 버린다!',
- ]);
+ assert.equal(encounter.frames[0].text,'방어 장비를 실으려는데 와장창이 또 나타났다.');
+ assert.equal(encounter.frames.at(-1).text,'공사 중! 싹 다 밀어 버린다!');
+ assert.ok(encounter.frames.some(f=>f.who==='cat'),'the quarrel is with Jjokji');
  assert.ok(encounter.frames.every(f=>f.visual.actors.some(a=>a.art==='fullbody.jangchang.vn.general')));
  for(const post of [outcome,returnScene]){
   assert.equal(post.trigger,'after');
@@ -270,7 +268,9 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  assert.ok(s('dawn1_1').frames[1].visual.actors.some(a=>a.who==='urak'));
  assert.deepEqual(s('dawn1_1').frames[2].visual.actors,[]);
  for(const [mate,join,follow] of [
+  ['nabi','join_nabi','c1p02_nabi_bingsu'],
   ['penguin','br_penguin_join','c1p02_ep3'],
+  ['penguin','br_penguin_join','c1p02_penguin_bingsu'],
   ['sprite','join_sprite','c1p04_ep3'],
  ]){
   assert.equal(value(follow,'trigger-event'),'join:'+mate);

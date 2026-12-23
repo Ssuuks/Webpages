@@ -126,5 +126,5 @@ export function judgeQuest(d, res, news = []) {
 }
 export function newsText(n) {
   const q = n && QUESTS[n.L];
-  return n && n.k === 'quest' && q ? `현장 의뢰 완료 — L${n.L} ${QUEST_TEXT[q.t](q)} · 현장 노트 +1 · 구조 +${RESCUE.quest}명` : '';
+  return n && n.k === 'quest' && q ? `현장 의뢰 완료 — 레벨 ${n.L} · ${QUEST_TEXT[q.t](q)} · 현장 노트 +1 · 구조 +${RESCUE.quest}명` : '';
 }

@@ -919,8 +919,8 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="town-next" id="townNext"></p>
     <div class="town-alerts">
       <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
-      <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
-        <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
+      <aside id="townNews" class="town-news" aria-label="마을 소식" aria-live="polite" hidden>
+        <button id="townNewsOpen" class="town-news-open" type="button" aria-haspopup="dialog"><span><span class="town-news-head"><b>마을 소식</b></span><span id="townNewsText"></span></span><i aria-hidden="true">›</i></button>
         <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
       </aside>
     </div>
