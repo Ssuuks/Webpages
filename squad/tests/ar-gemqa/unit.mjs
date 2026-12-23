@@ -16,7 +16,7 @@ test('charge warning explicitly identifies the action and the remaining interrup
     newTelegraphs:[{source:'boss',pat:0},{source:'boss',pat:1}]};
   const labels=bossHudModel(s).map(x=>x.label);
   assert.match(labels[0],/내려찍기 예고/);
-  assert.match(labels[1],/돌진 예고.*25 남음/);
+  assert.match(labels[1],/돌진 예고.*쏴서 막기 25$/);
 });
 
 
@@ -49,7 +49,7 @@ test('boss HUD reserves skill space only at collision and keeps the Lab anchor',
     available=false;update(s,at); // initial draw beneath a hidden parent may measure zero
     available=true;update(s,at);
     assert.equal(root.children.length,3);
-    assert.match(root.children[1].lastElementChild.textContent,/48 남음/);
+    assert.match(root.children[1].lastElementChild.textContent,/쏴서 막기 48$/);
     const protectedRight=skill.offsetLeft-12;
     assert.equal(root.style.maxWidth,`${protectedRight-8}px`);
     assert.ok(parseFloat(root.style.left)+parseFloat(root.style.maxWidth)/2<=protectedRight);

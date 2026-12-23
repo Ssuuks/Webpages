@@ -1016,7 +1016,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   <div class="sheet">
     <h2><span>지역 선택</span> <button id="levelsBack" class="back" data-back="title" data-focus>닫기</button></h2>
     <button id="mapSettlement" class="btn primary" hidden>이야기 계속</button>
-    <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 회차">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 회차">▶</button></div>
+    <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 장">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 장">▶</button></div>
     <div class="map-jumps" id="mapJumps">
       <select id="mapChapter" aria-label="지역 바로가기"></select>
       <button id="mapCurrent" type="button">현재 위치</button>
@@ -1064,7 +1064,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <button class="btn camp-roster" type="button">영웅 성장 · 편성</button><div id="upgList" class="stack"></div>
     <div id="upgAmmoBox">
     <h3>탄종 <small id="ammoStars" class="muted"></small></h3>
-    <p class="muted" style="font-size:13px;margin:0 0 8px">이야기를 진행하면 새 탄종이 열려요.</p>
+    <p class="muted" style="font-size:13px;margin:0 0 8px">새 탄종: 시나리오 진행 필요</p>
     <div id="ammoList" class="stack"></div>
     </div>
     <button id="upgBack" class="btn" data-back="title" data-focus>돌아가기</button>
@@ -1137,7 +1137,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <progress id="fieldQuestProgress"></progress>
         <p>2장의 선택 목표예요. 완료하면 현장 노트 1개를 얻어요.</p>
       </div>
-      <p id="fieldQuestAlert" class="field-notice" role="status" hidden>비상 — 게시판이 멈췄어요</p>
+      <p id="fieldQuestAlert" class="field-notice" role="status" hidden>밤 행렬을 막은 뒤 이용 가능</p>
       <div id="fieldQuestRegions" class="field-regions" role="group" aria-label="의뢰 지역"></div>
       <h3 id="fieldQuestChapter"></h3>
       <ol class="field-list" id="fieldQuestList" aria-labelledby="fieldQuestChapter"></ol>
@@ -1155,7 +1155,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="ld-window ld-list"><div id="fieldLabBody" class="field-body ssd-scroll">
       <div class="field-summary">
         <b id="fieldLabNotes"></b>
-        <p>단계마다 하나를 골라요. 원정에만 적용돼요.</p>
+        <p>단계별 1개 선택 · 원정 전용 (준비 중)</p>
       </div>
       <ol class="field-list" id="fieldLabRows" aria-label="연구 단계"></ol>
     </div></div>
@@ -1335,18 +1335,18 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="muted" id="logEmpty" hidden>이 버전에는 아직 플레이 기록이 없어요.</p>
     <h3 id="logRecent">최근 판</h3><ul id="logList" class="notes-list"></ul>
     <button id="logMore" class="btn small" aria-expanded="false" aria-controls="logList" hidden></button>
-    <h3>피해 몫 <small class="muted">무한모드 · 판마다 몫의 평균</small></h3><div id="logDmg" class="log-bars"></div>
-    <h3>총별 평균 보스</h3><div id="logGun" class="log-bars"></div>
-    <h3>주력(피해 1위)별 평균 보스</h3><div id="logMain" class="log-bars"></div>
-    <h3>총 + 가장 높은 탄 효과별 평균 보스</h3><div id="logBuild" class="log-bars"></div>
-    <h3>걸린 적 변이별 평균 보스</h3><div id="logMut" class="log-bars"></div>
-    <h3>전멸한 까닭</h3><div id="logDeath" class="log-bars"></div>
-    <h3>전멸한 구간</h3><div id="logBand" class="log-bars"></div>
-    <h3>병사를 잃은 까닭 <small class="muted">판마다 몫의 평균</small></h3><div id="logLost" class="log-bars"></div>
+    <h3>피해 순위 <small class="muted">무한모드 평균</small></h3><div id="logDmg" class="log-bars"></div>
+    <h3>총별 기록 <small class="muted">잡은 보스 평균</small></h3><div id="logGun" class="log-bars"></div>
+    <h3>주력 무기별 기록</h3><div id="logMain" class="log-bars"></div>
+    <h3>총 · 탄 조합별 기록</h3><div id="logBuild" class="log-bars"></div>
+    <h3>적 특성별 기록</h3><div id="logMut" class="log-bars"></div>
+    <h3>패배 원인</h3><div id="logDeath" class="log-bars"></div>
+    <h3>패배한 구간</h3><div id="logBand" class="log-bars"></div>
+    <h3>병력 손실 원인</h3><div id="logLost" class="log-bars"></div>
     <details id="logActions">
       <summary>기록 관리</summary>
       <p class="muted">최근 300판을 이 기기에 저장해요. 복사와 삭제는 모든 버전에 적용돼요.</p>
-      <div class="row"><button id="logCopy" class="btn small">JSON 복사</button><button id="logClear" class="btn small">전체 기록 삭제</button></div>
+      <div class="row"><button id="logCopy" class="btn small">기록 복사</button><button id="logClear" class="btn small">전체 기록 삭제</button></div>
       <textarea id="logRaw" aria-label="전체 기록 JSON" hidden readonly></textarea>
     </details>
     </div></div></div>
@@ -1399,7 +1399,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <span class="raid-odds" aria-hidden="true" hidden><i></i></span>
       </button>
       <button id="rdHire" class="raid-action">
-        <b>완전 위임</b><strong id="rdHireOdds"></strong>
+        <b>경비 고용</b><strong id="rdHireOdds"></strong>
         <small id="rdHireS"></small>
         <small id="rdHireReward" class="raid-payout"></small>
       </button>
@@ -1410,7 +1410,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     </details>
     <details class="raid-detail" id="rdConsBox">
       <summary>소모품 <span id="rdConsN"></span></summary>
-      <p>확률은 자동 방어에, 나머지 효과는 직접 방어에 들어요.</p>
+      <p>확률: 자동 방어용<br>나머지: 직접 방어용</p>
       <div class="rd-cons" id="rdCons"></div>
     </details>
     <details class="raid-detail" id="rdIntel">
@@ -1440,7 +1440,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <h2 id="gdTitle">수비대 막사</h2>
       <button id="gdBack" class="btn small" data-back="title" data-focus>마을로</button>
     </header>
-    <div class="defense-tabs" id="gdTabs" role="group" aria-label="막사 항목"><button type="button" data-panel="team" aria-controls="gdBody">병력</button><button type="button" data-panel="units" aria-controls="gdBody">병과</button><button type="button" data-panel="kits" aria-controls="gdBody">장비</button><button type="button" data-panel="plans" aria-controls="gdBody">설계도</button></div>
+    <div class="defense-tabs" id="gdTabs" role="group" aria-label="막사 항목"><button type="button" data-panel="team" aria-controls="gdBody">병력</button><button type="button" data-panel="units" aria-controls="gdBody">분대</button><button type="button" data-panel="kits" aria-controls="gdBody">장비</button><button type="button" data-panel="plans" aria-controls="gdBody">설계도</button></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="gdScroll"><div>
     <p class="raid-line" id="gdLine"></p>
     <div id="gdBody"></div>
@@ -1454,7 +1454,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <h2 id="ftTitle">방어 시설</h2>
       <button id="ftBack" class="btn small" data-back="title" data-focus>마을로</button>
     </header>
-    <div class="defense-tabs" id="ftTabs" role="group" aria-label="시설 항목"><button type="button" data-panel="repair" aria-controls="ftBody">복구</button><button type="button" data-panel="base" aria-controls="ftBody">일반 시설</button><button type="button" data-panel="attack" aria-controls="ftBody">공격 시설</button></div>
+    <div class="defense-tabs" id="ftTabs" role="group" aria-label="시설 항목"><button type="button" data-panel="repair" aria-controls="ftBody">수리</button><button type="button" data-panel="base" aria-controls="ftBody">일반 시설</button><button type="button" data-panel="attack" aria-controls="ftBody">공격 시설</button></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="ftScroll"><div>
     <p class="raid-line" id="ftLine"></p>
     <div id="ftBody"></div>

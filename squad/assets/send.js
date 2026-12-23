@@ -19,7 +19,7 @@ export const SEND = {
   pDeco: [0.2, 0.25, 0.3, 0.35, 0.4],            // 그 땅의 꾸미기(아직 없는 별3 · 특산 — 없으면 부품 5) [초안]
 };
 
-const SEND_LOCK = `2장 레벨 ${c02RewardLevel('dispatch')}을 이기면 열려요`;
+const SEND_LOCK = `2장 레벨 ${c02RewardLevel('dispatch')} 클리어 필요`;
 export const slotsOf = (d) => SEND.slots + (placedN(d, 'radio') >= SEND.radioN ? 1 : 0);
 export const sendOpen = (d) => c02RewardUnlocked('dispatch', d.cyc?.[2]?.maxL ?? 1);   // 2장 보상 데이터가 여는 판을 정한다
 const loopOf = (d, to) => Math.min(5, dawnLoops(d, to));
@@ -41,7 +41,7 @@ export function lands(d) {
 
 export function sendInfo(d) {
   const open = sendOpen(d), landList = lands(d);
-  const why = !open ? SEND_LOCK : !landList.length ? '원정에서 빛을 되찾은 땅이 없어요' : '';
+  const why = !open ? SEND_LOCK : !landList.length ? '원정 준비 중' : '';
   const day = townDay(d), out = Array.isArray(d.send) ? d.send : [];
   const deck = deckIds(d);
   return {
