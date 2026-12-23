@@ -2,9 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { upgCost, defaults, ammoOpenOf, cycLevels } from '../../assets/store.js';
-import { createRoster, validateRoster, reduceRoster, prepareSummon, rosterFacts, summonTarget, summonOdds,
+import { createRoster, validateRoster, reduceRoster, prepareSummon,
   pityLimit, packLeft, growthQuery, growthLimit, supportSlotCount, upgradePrice } from '../../assets/domain/roster.js';
-import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../archive/assets/domain/loadout.js';
 import { createRepository } from '../../assets/persistence/repository.js';
 import { identity } from '../ar-p01/fixtures.mjs';
 import { rosterDefinitions } from '../../assets/catalog/roster-data.js';
@@ -20,6 +19,15 @@ const mk=(type,id,extra={})=>({type,id,...extra});
 const doIt=(s,f,c,w=wallet(),revision=0)=>reduceRoster(catalog,s,f,c,port(w),{revision});
 const owned=(f=late)=>doIt(createRoster(),f,{type:'join-progress'}).roster;
 const value=(w,id)=>w.balances[id];
+// Who the radio can really call: forty ten-call batches through the shipped plan and reducer, seeds fixed.
+const called=(roster,f=late,c=catalog)=>{
+  const n={};
+  for(let seed=1;seed<=40;seed++){
+    const w=wallet({[parts]:100},c),plan=prepareSummon(c,roster,f,port(w,c),{cmdId:'pool-'+seed,count:10,seed,revision:0});
+    for(const id of must(reduceRoster(c,roster,f,plan,port(w,c),{revision:0})).outcome.drawn)n[id]=(n[id]??0)+1;
+  }
+  return n;
+};
 const must=(r)=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
 
 test('C01 schemas cover legacy definitions; source mutation cannot leak; progression joins in source order exactly once',()=>{
@@ -32,8 +40,8 @@ test('C01 schemas cover legacy definitions; source mutation cannot leak; progres
   assert.deepEqual(a.outcome,[m,fox,'mate:nabi']);
   assert.equal(a.roster.deck.lead,m);
   assert.deepEqual(must(doIt(a.roster,facts({maxLevel:26,stars:30}),{type:'join-progress'})).outcome,[]);
-  assert.deepEqual(rosterFacts(catalog,a.roster)[m],{owned:true,level:1,star:1,resonance:0});
-  assert.equal(rosterFacts(catalog,a.roster)[b].owned,false);
+  assert.deepEqual(a.roster.members[m],{level:1,star:1,resonance:0});
+  assert.equal(a.roster.members[b],undefined);
 });
 test('base upgrades, hero costs and caps; Wallet rejection cannot give a candidate',()=>{
   const s=owned(), w=wallet({[coin]:189}), before=structuredClone(s);
@@ -64,7 +72,8 @@ test('five-star boundary opens resonance, exact signal costs stay in Wallet',()=
 });
 test('summon buckets, batch truncation, radio threshold, no reroll on failed-commit replay',()=>{
   const defs=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt'].map(k=>'mate:'+k); // Puppy enters the pool once she has joined in C02.
-  defs.forEach((x,i)=>{assert.equal(summonTarget(catalog,i/8),x);assert.equal(summonOdds(catalog)[x],1/8);});
+  const n=called(owned());assert.deepEqual(Object.keys(n).sort(),[...defs].sort());
+  for(const x of defs)assert.ok(n[x]>=30&&n[x]<=70,x+' '+n[x]);   // 400 even draws over eight: 50 each
   const s=structuredClone(owned());s.call.pity=8;
   const f={...late,radioDecor:2},w=wallet({[parts]:25});
   assert.equal(pityLimit(catalog,f),9);
@@ -119,47 +128,16 @@ test('deck ownership, dispatch, capacity, removal, switching leader, free unlock
   assert.deepEqual(s.deck.support,[]);
   assert.equal(doIt(s,f,mk('set-lead','mate:missing')).code,'UNOWNED');
 });
-test('loadout projection with level stats, thresholds, arsenal, and endless-only modifiers',()=>{
-  const s=structuredClone(owned());s.deck={lead:m,support:[fox]};s.members[m]={level:7,star:5,resonance:2};s.members[fox].star=3;
-  s.upgrades.start=2;s.upgrades.fire=5;s.upgrades.coin=1;s.finals.coin=2;
-  const f={...late,stars:0,cycle2MaxLevel:21};
-  // Star ammo opens with its village scene; stars alone do not.
-  const open={...f,stars:600,scenesSeen:['narrative-scene:br_eutteum_progress_c2_03']};
-  assert.equal(projectLoadout(catalog,s,f,{mode:'campaign',level:2}).hero,null);
-  const a=must(doIt(s,open,mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
-  assert.equal(doIt(s,{...f,stars:600},mk('set-ammo','roster-ammo:shock',{mode:'endless'})).code,'LOCKED');
-  assert.equal(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'campaign'})).code,'LOCKED');
-  const e=projectLoadout(catalog,a.roster,open,{mode:'endless'});
-  assert.deepEqual(e.deck,[m,fox]);assert.equal(e.hero.kitId,'lead-kit:mungchi');
-  assert.equal(e.hero.startingChargeFloor,0.5);assert.equal(e.hero.cooldownMultiplier,0.85);
-  assert.equal(e.supports[0].level,6);assert.equal(e.start,16);assert.equal(e.fire,5);
-  assert.equal(e.ammo,'roster-ammo:shock');assert.equal(e.gun,'roster-gun:rifle');
-  assert.deepEqual(e.resonance,{[m]:2});assert.equal(e.coinPct,20);assert.ok(Object.isFrozen(e.hero.stat));
-  const camp=projectLoadout(catalog,a.roster,f,{mode:'campaign',level:3});
-  assert.equal(camp.coinPct,10);assert.equal(camp.final,null);assert.deepEqual(camp.resonance,{});
-});
-test('ammo slots/existing cap and immutable synergy preview; no battle mutation',()=>{
-  const p='roster-ammo:pierce', r='roster-ammo:rapid', q='roster-ammo:shock',effects={[p]:5,[r]:2};
-  assert.equal(ammoSlotDecision(catalog,{effects,advanced:true,segment:6},p).canAdd,false);
-  assert.equal(ammoSlotDecision(catalog,{effects,advanced:true,segment:7},p).canAdd,true);
-  assert.deepEqual(ammoSlotDecision(catalog,{effects,advanced:true,segment:6},q),
-    {slots:2,canAdd:false,canSwap:true,drop:r,baseLevel:0});
-  assert.equal(ammoSlotDecision(catalog,{effects,advanced:false,segment:6},q).canSwap,false);
-  assert.equal(ammoSlotDecision(catalog,{effects,advanced:true,segment:6,pouch:true},q).canAdd,true);
-  const result=previewAmmoSwap(catalog,{effects,advanced:true,lead:m,special:['special:rocket']},r,q);
-  assert.deepEqual(result,{off:['roster-combo:rapidRocket','roster-combo:rapidMungchi'],on:['roster-combo:shockRocket']});
-  assert.deepEqual(effects,{[p]:5,[r]:2});
-});
-test('new Catalog member uses same growth, draw and projection paths; no ID dispatch',()=>{
+test('new Catalog member uses same growth and draw paths; no ID dispatch',()=>{
   const id='mate:example', balance='currency:signal:example';
   const original=rosterDefinitions().find(d=>d.id===m);
   const c=catalogWith([{namespace:'mate',id,source:'test',data:{...original.data,leadKit:'lead-kit:example',signal:balance,order:9}},
     {namespace:'currency',id:balance,source:'test',data:{walletKind:'currency',initial:0,max:100,unit:'Count'}}]);
   const w=wallet({},c);
   const {roster}=must(reduceRoster(c,createRoster(),late,{type:'join-progress'},port(w,c)));
-  assert.equal(summonTarget(c,0.999),id);
+  assert.ok(called(roster,late,c)[id]>0);
   const p=must(reduceRoster(c,roster,late,mk('set-lead',id),port(w,c)));
-  assert.equal(projectLoadout(c,p.roster,late,{mode:'endless'}).hero.id,id);
+  assert.equal(p.roster.deck.lead,id);
   assert.equal(validateRoster(c,p.roster),true);
 });
 test('A01/P01 fixture commits both candidates or neither; no writes by domain',()=>{
@@ -177,7 +155,7 @@ test('A01/P01 fixture commits both candidates or neither; no writes by domain',(
 });
 test('M02 product modules have no Wallet/Battle/legacy/persistence imports and are registered',()=>{
   assert.equal(upgCost,upgradePrice,'live store pricing routes through M02');
-  for(const name of ['assets/domain/roster','archive/assets/domain/loadout']) {
+  for(const name of ['assets/domain/roster']) {
     const s=readFileSync(new URL('../../'+name+'.js',import.meta.url),'utf8');
     assert.doesNotMatch(s,/from\s+['"][^'"]*(?:wallet|core|\/battle|\/persistence|\.\.\/roster|\.\.\/store|\.\.\/mates)\.js/);
   }
@@ -260,9 +238,6 @@ test('acid ignores C1 stars and opens in both modes after C02 L45',()=>{
   function check(want) {
     const f=facts({maxLevel:d.maxL, stars:345, endedCycles:d.maxL>115?1:0, currentCycle:d.cycle, cycle2MaxLevel:d.cyc?.[2]?.maxL??0});
     assert.equal(ammoOpenOf(d,'acid'),want);
-    const p=projectLoadout(catalog,s,f,{mode:'endless'});
-    assert.equal(p.ammo,want?id:null);
-    assert.equal(p.ammoAvailable.includes(id),want);
     assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'endless'})).ok,want);
     assert.equal(doIt(s,f,mk('set-ammo',id,{mode:'campaign'})).ok,want);
   }
@@ -273,7 +248,7 @@ test('acid ignores C1 stars and opens in both modes after C02 L45',()=>{
   d.cycle=1; check(true);
 });
 
-test('pierce unlocks at the C01 ending acknowledgement in store, roster commands and stale loadout selections',()=>{
+test('pierce unlocks at the C01 ending acknowledgement in store and roster commands',()=>{
   const id='roster-ammo:pierce', d=defaults(), s=structuredClone(createRoster());
   s.gear.campaign=id;s.gear.endless=id;
   d.ammo.sel='pierce';d.ammo.selE='pierce';
@@ -282,9 +257,6 @@ test('pierce unlocks at the C01 ending acknowledgement in store, roster commands
     assert.equal(ammoOpenOf(d,'pierce'),want);
     assert.equal(ammoOpenOf(d,'burst'),false);   // 1장 별 만점이어도 2장 소개 전에는 안 열린다
     for(const mode of ['campaign','endless']){
-      const p=projectLoadout(catalog,s,f,{mode});
-      assert.equal(p.ammo,want?id:null);
-      assert.equal(p.ammoAvailable.includes(id),want);
       assert.equal(doIt(s,f,mk('set-ammo',id,{mode})).ok,want);
     }
   }
@@ -327,11 +299,11 @@ test('Jjallang joins at the C02 L15 clear, the scene she joins in, and never ear
   const c1=facts({maxLevel:116,endedCycles:1,stars:345,cycle2MaxLevel:15});
   const before=join(createRoster(),c1).roster;
   assert.equal(before.members[id],undefined);
-  assert.equal(Object.hasOwn(summonOdds(catalog,before),id),false);
+  assert.equal(called(before,c1)[id],undefined);
   assert.equal(doIt(before,c1,{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
   const after=join(before,{...c1,cycle2MaxLevel:16});
   assert.deepEqual(after.outcome,[id]);
-  assert.equal(Object.hasOwn(summonOdds(catalog,after.roster),id),true);
+  assert.ok(called(after.roster,c1)[id]>0);
   // A save that already owns her keeps her.
   assert.deepEqual(join(after.roster,c1).roster.members[id],after.roster.members[id]);
 });
@@ -347,7 +319,7 @@ test('C02 ownership gates: ending acknowledgement for Eutteum; every C01/C02 boa
   let s=reward(createRoster()).roster;
   assert.equal(s.members[e],undefined);
   assert.equal(s.members[c],undefined);
-  assert.equal(Object.keys(summonOdds(catalog,s)).length,9); // puppy joined at C02 L15
+  assert.equal(Object.keys(called(s,f())).length,9); // puppy joined at C02 L15
   for(const id of [e,c]) {
     assert.equal(doIt(s,f(),{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
     assert.equal(doIt(s,f(),mk('give-pick',id),wallet({[pick]:25})).code,'UNOWNED');
@@ -364,7 +336,7 @@ test('C02 ownership gates: ending acknowledgement for Eutteum; every C01/C02 boa
   const both=reward(s);
   assert.deepEqual(both.outcome,[e,c]);
   assert.deepEqual(reward(both.roster).outcome,[]);
-  assert.equal(Object.keys(summonOdds(catalog,both.roster)).length,11);
+  assert.equal(Object.keys(called(both.roster,f())).length,11);
   const deck=must(doIt(both.roster,f(),mk('set-lead',c))).roster;
   assert.equal(deck.deck.lead,c);
   assert.equal(must(doIt(deck,f(),{type:'set-support',slot:0,previous:null,id:e})).roster.deck.support[0],e);

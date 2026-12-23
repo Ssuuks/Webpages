@@ -8,7 +8,7 @@ import { ValidationError } from '../kernel/contracts.js';
 import { productIdentity } from '../persistence/envelope.js';
 import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
-import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH, heroDepthOffset } from './geometry.js';
+import { ROAD, EDGE, fairWarn, hitHalf, heroDepthOffset } from './geometry.js';
 
 export const BATTLE_RULES_VERSION = 12;
 export const BATTLE_SCHEMA_VERSION = 7;
@@ -19,8 +19,6 @@ export const MAX_SHOTS = 12;
  *  It also satisfies the R <= ROAD/3 ceiling; bsquad has no cap field, so any other value is refused as an unknown key. */
 export const SQUAD_R_CAP = 1.4;
 if (!(SQUAD_R_CAP <= ROAD / 3)) throw new Error('SQUAD_R_CAP exceeds ROAD/3');
-/** Product admission shape caps (§6.12-11, provisional): squad 3, boss 4, obstacle 4, normal foe 1. */
-export const SHAPE_CAPS = Object.freeze({ squad: 3, boss: 4, prop: 4, foe: 1 });
 export const LOSS_UNITS = Object.freeze(['hit', 'activation', 'own', 'inherit']);
 export const THREATS = Object.freeze(['normal', 'heavy']);
 export const TARGET_POLICIES = Object.freeze(['nearest', 'frontmost', 'highestHp', 'densest', 'highestTier', 'valueTarget']);
@@ -66,6 +64,7 @@ export const MOD_POINTS = Object.freeze({
  *  0 (so does a non-positive input, which the callers already treat as nothing). The result is saturated once, at the end, to `limit` (the destination's technical bound). Factors are finite >= 0
  *  (catalog admission); no per-source cap, no source-count cap. */
 const P = 2 ** 500, Q = 2 ** -500;
+/** 배수들을 넘침 없이 곱하고 마지막에 한도(limit)로 자른다. */
 export function finiteProduct(values, limit = Number.MAX_VALUE) {
   let m = 1, e = 0;
   for (let v of values) {
@@ -89,14 +88,9 @@ const SOURCE_NAMESPACE = Object.freeze({ body: 'bweapon', special: 'bspecial', h
 export function attackSourceMatches(effect, kind, defId) {
   return effect.src.includes(kind) && (effect.targetIds === undefined || effect.targetIds.includes(defId));
 }
-/** Closed typed kit actions (CD-E03 §7.2). fieldAction is the BF contract (E05-B): BR delegates it to BF. */
-export const KIT_ACTIONS = Object.freeze(['l2Activate', 'timedModifier', 'grantTroops', 'recruitSpecial', 'fieldAction']);
 /** fieldAction kinds (BF): gatePull = the next gate row ahead has its shot-changed cells raised to their cap;
  *  pathGuard = untriggered hazards (trigger/contact props) within dist ahead are removed without effect. */
 export const FIELD_ACTIONS = Object.freeze(['gatePull', 'pathGuard']);
-/** Facility behaviour kinds (BD, E05-C). attack covers tower/mg_tower/mortar/lamp by data; barricade absorbs contact;
- *  supply re-applies a friendly status to the squad body; restore returns eligible losses (bell once / infirmary period). */
-export const FACILITY_KINDS = Object.freeze(['attack', 'barricade', 'supply', 'restore']);
 /** Boss pattern kinds (BE, E05-B): strike = telegraphed judgement; charge = strike then the boss moves to the line end;
  *  summon = telegraphed spawn of foes (event path). */
 export const PATTERN_KINDS = Object.freeze(['strike', 'charge', 'summon', 'pounce', 'combo']);
@@ -396,13 +390,18 @@ export function specialLevel(d, lv) {
   for (let i = 0; i < lv - 1 && d.levels; i++) { ability = d.levels[i].ability ?? ability; attackScale = d.levels[i].attackScale; }
   return { ability, attackScale };
 }
+/** 특수병 정의가 허용하는 최고 레벨. */
 export const specialMaxLv = d => 1 + (d.levels?.length ?? 0);
 export const specialAbilities = d => [...new Set([1, ...(d.levels ?? []).map((_, i) => i + 2)].map(lv => specialLevel(d, lv).ability))];
 /** Kit actions (no actions = one l2Activate of the kit ability, E04 behaviour) and the slot abilities of a kit body. */
 export const kitActions = d => d.actions ?? (d.ability === undefined ? [] : [{ kind: 'l2Activate', ability: d.ability }]);
+/** 영웅 · 지원 구성이 쓰는 능력 ID를 겹치지 않게 모은다. */
 export const kitAbilities = d => [...new Set([d.ability, d.basic?.ability, ...kitActions(d).filter(a => a.kind === 'l2Activate').map(a => a.ability)].filter(x => x !== undefined))];
+/** 방어전이면 방어전용 구성을, 아니면 원래 구성을 고른다. */
 export const kitForMode = (d, mode) => mode === 'defense' && d.defense ? d.defense : d;
+/** 스킬이 거는 효과의 레벨(구성 레벨을 따르거나 고정값)을 정한다. */
 export const kitModLevel = (action, lv, maxLv) => action.scaleWithLevel ? Math.min(lv, maxLv) : action.lv ?? 1;
+/** 병력 지원량을 기준 병력의 비율로 정하는 스킬인지 본다. */
 export const usesReferenceTroops = a => a.kind === 'grantTroops' && a.of === undefined && (a.fraction !== undefined || a.fractionByLevel !== undefined);
 /** Troops one grant adds: a fixed count, or a share of the reference troops (of:'current' = of the troops now). */
 export function kitTroopGrant(a, lv, reference, current) {

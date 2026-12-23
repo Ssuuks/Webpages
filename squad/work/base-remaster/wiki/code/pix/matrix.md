@@ -10,7 +10,7 @@ Decode a fixed-size, preoutlined palette matrix once into the existing HD atlas 
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `hero64MatrixSource` | 공개 |  |  |
+| `hero64MatrixSource` | 공개 |  | 64칸 영웅 도트를 전투 화면이 쓰는 원본 모양으로 바꾼다 |
 | `matrixHDSource` | 공개 |  | Decode a fixed-size, preoutlined palette matrix once into the existing HD atlas source |
 
 ## 값

@@ -1,6 +1,7 @@
 // G01 owns calibrated selection and launch policy; no battle or permanent writes.
 import {LEARN,LEARN_IDS,learnAtLevel} from '../roster.js';
 import {growthV3Stage} from '../c1.js';
+/** 보정표에 맞춰 캠페인 레벨을 만들고 한 번 만든 것은 기억하는 준비기를 만든다. */
 export function createCampaignGenerator({buildLevel,getCal,getCycles,sim:SIM}) {
   const cache = new Map();
 
@@ -47,6 +48,7 @@ export function createCampaignGenerator({buildLevel,getCal,getCycles,sim:SIM}) {
   return prepareLevel;
 }
 
+/** 2회차부터 이 레벨에서 이미 배운 것과 새로 가르칠 것. */
 export function campaignLearning(L,cycle,{first,kMin}) {
   const c = Math.max(1, Math.floor(cycle) || 1);
   if (c < 2) return null;
@@ -64,6 +66,7 @@ export function campaignLearning(L,cycle,{first,kMin}) {
 // CD-BAL product scope (2026-12-22): a NEW main-story sortie of chapter 1 or 2 launches with combat growth V3 (c1.js growthV3Stage,
 // the same table the runtime validates). Restored checkpoints keep their own config; learning/patrol, attract and raid stay legacy.
 export const campaignGrowthV3=({cycle=1,kind,L})=>(kind??(cycle===1?'campaign':''))==='campaign'&&growthV3Stage(L,cycle);
+/** 출격 편성을 캠페인 전투 시작값으로 바꾼다. */
 export function campaignLaunchOptions(opt,{cycle=1,kind,L}={}) {
   return {kind:kind??(cycle===1?'campaign':cycle===2?'learning':'patrol'),growthV3:campaignGrowthV3({cycle,kind,L}),
     start:opt.start,fire:opt.fire,weapon:opt.gun??'rifle',
@@ -72,16 +75,4 @@ export function campaignLaunchOptions(opt,{cycle=1,kind,L}={}) {
     coinSupports:opt.pets??[],
     supports:(opt.pets??[]).filter(x=>x.id!=='click').map(x=>({...x,lv:Math.min(10,x.lv)})),
     ammo:opt.ammo?[{id:opt.ammo==='cure'?'execute':opt.ammo}]:[]};
-}
-function localId(id,prefix) {
-  if(typeof id!=='string'||!id.startsWith(prefix)||id.length===prefix.length)throw new TypeError('Invalid M02 ID');
-  return id.slice(prefix.length);
-}
-// A01 port: M02 owns permanent growth, E06 owns combat scaling.
-export function campaignOptionsFromRoster(snapshot,{support=0}={}) {
-  if(snapshot?.mode!=='campaign'||!Array.isArray(snapshot.supports)||!Number.isSafeInteger(support)||support<0)throw new TypeError('Invalid campaign roster projection');
-  const h=snapshot.hero;
-  return {start:snapshot.start+support,fire:snapshot.fire,
-    hero:h?{id:localId(h.id,'mate:'),lv:h.level,...(h.star?{star:h.star}:{})}:null,
-    pets:snapshot.supports.map(p=>({id:localId(p.id,'mate:'),lv:p.level})),ammo:snapshot.ammo?localId(snapshot.ammo,'roster-ammo:'):''};
 }

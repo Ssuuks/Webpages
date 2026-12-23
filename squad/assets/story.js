@@ -1,4 +1,3 @@
-import { levelAt } from './c1.js';
 /* 이야기 · 대사 한곳(PLAN.md 1절 — 한국어는 DOM에서만, 판 안(캔버스)에는 글이 없다). 글의 정본은 lore/(CHARACTERS.md · SCENARIO.md). 글과 조건만 — 셈은 chronicle.js, 화면은 storyview.js.
    단계 3: 동료의 '호출' 한 줄(그 동료의 신호를 처음 받을 때)과 5성 한 줄(공명이 열릴 때).
    단계 2: 장면(SCENES) · 말하는 사람(WHO) · 녹음 조각(TAPES) · 기억할 이름(GRAVES) · 주민 명부 풀(ROLL) · 레벨 카드 한 줄(CARD_LINES) · 장 끝 보상 띠 글(UNLOCK_ITEMS) · 원정 새벽 띠(DAWN_BAND) */
@@ -56,8 +55,6 @@ export const WHO = {
   folk: { name: '주민', color: '#E0D6C2' },
 };
 
-// C2 녹음 조각은 제품 승인 전에는 배포하지 않는다.
-export const TAPES = [];
 
 /* ---------- 장 끝 보상 띠(STORY.md 9절): 열린 것 · 처음 써 볼 곳. soon: 아직 없는 것(단계 7 · 8) — 띠에 오르지 않는다 ---------- */
 export const UNLOCK_ITEMS = {
@@ -353,7 +350,6 @@ export const SCENES = [
     }
   }
 ];
-export const SCENE_IDS = SCENES.map((s) => s.id);
 
 /* ---------- 기억할 이름(STORY.md 6.4 — 장의 대왕을 깰 때 명부에 적힌다) ----------
    1회차: 장마다 돌아오지 못한 사람(6장은 빈 탈이라 없다) · 2회차: 그날 밤의 41명이 대왕마다 일곱씩(6장은 여섯). 이름은 이야기로 정한 것이다.
@@ -678,14 +674,6 @@ export const QUEST_TEXT = {
   keep: (q) => `최고 병력의 ${Math.round(q.pct * 100)}% 이상 남기고 승리`,
 };
 
-
-/* ---------- 2회차 엔딩 · 진보스(STORY.md 10.5 · lore/CHARACTERS.md 9절 — 9-E1) ---------- */
-/* 2회차 L60의 대왕 — 그림 · 판 규칙은 그대로, 이름과 띠 글만 */
-export const NIGHT_BOSS = {};
-/* 엔딩 불꽃: 인연이 가장 높은 동료(3단계 이상)와 본다 — 없으면 ending2의 줄 그대로(뭉치와 부대 모두) */
-// C2 엔딩·경기장 대사는 제품 승인 전에는 배포하지 않는다.
-export const FIRE_LINES = {};
-export const ARENA_LINES = [];
 
 export const JOY_LINES = [
   null,
@@ -1131,8 +1119,4 @@ export const SHOUT_LINES = {
   newt: '자, 다 같이— 쉬는 날까지 영차!',
   puppy: '떨이예요 떨이~ 단골님 몫은 평생 공짜!',
 };
-/* 주민 명부 '수비대' 장(6-E2): 특별 전투 기록 이름(STORY.md 7.6 — lore/GLOSSARY.md '특별 전투 기록') */
-export const GUARD_REC = { p: '완벽 방어 — 한 명도 흩어지지 않은 밤', a: '아슬아슬 — 마지막 몇 명이 지킨 밤', f: '보스 빨리 잡기 — 일찍 끝난 밤' };
 
-/* 원정 보스 처치 띠(STORY.md 8장 머리 — 8-E6): 구간의 지역(BIOMES 차례)마다 한 줄 */
-export const DAWN_BAND = ['모래 고개를 닮은 땅에 여명을!', '눈보라 기지를 닮은 땅에 여명을!', '무너진 도시를 닮은 땅에 여명을!', '버섯 숲을 닮은 땅에 여명을!', '용암 협곡을 닮은 땅에 여명을!', '한밤 놀이공원을 닮은 땅에 여명을!'];

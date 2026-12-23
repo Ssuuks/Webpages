@@ -12,7 +12,7 @@ BR transaction coordinator for G02
 | --- | --- | --- | --- |
 | `choices` |  |  |  |
 | `copy` |  |  |  |
-| `createEndlessSession` | 공개 |  |  |
+| `createEndlessSession` | 공개 |  | 구간 · 카드 · 상자 규칙을 얹은 무한모드 전투를 새로 만들거나 이어서 연다 |
 | `valid` |  |  |  |
 | `validOffer` |  |  |  |
 

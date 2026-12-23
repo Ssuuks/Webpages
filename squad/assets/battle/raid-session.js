@@ -22,6 +22,7 @@ export function raidSettlementFacts(result,sources,raid) {
     townFacilities:Object.freeze(facilities.filter(f=>f.scope==='town')),runOnlyFacilities:Object.freeze(facilities.filter(f=>f.scope==='run-only'))});
 }
 
+/** 몰려오는 적과 마을 방어시설로 방어전 한 판을 만든다. */
 export function createRaidSession({content,level,screen,runId,biome,bossGap,armorPerLevel}) {
   const front=screen.raid.front;
   const layout=screen.raid.facilities??[];

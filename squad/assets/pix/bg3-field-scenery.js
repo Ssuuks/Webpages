@@ -51,6 +51,7 @@ export function artCellBoxes(data, width, height, columns, rows) {
   return cells;
 }
 
+/** 지역 배경 소품 그림을 필요할 때 불러오는 도구를 만든다. */
 export function createFieldScenery(onChange) {
   const sheets = new Map(), loads = new Map();
   function load(name) {
@@ -94,6 +95,7 @@ export function createFieldScenery(onChange) {
   };
 }
 
+/** 그림을 비율 그대로 칸 안에 맞춰 바닥 기준으로 그린다. */
 export function drawFieldArt(ctx, art, x, foot, maxW, maxH) {
   if (!art || maxW < 1 || maxH < 1) return false;
   const scale = Math.min(maxW / art.w, maxH / art.h);

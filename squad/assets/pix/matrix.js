@@ -31,6 +31,7 @@ export function matrixHDSource({size,height=size,scale,anchor,palette,frames,ani
 export const BG3_HERO_FORMAT = Object.freeze({
   id:'bg3-hero64', art:64, cell:66, scale:3, anchor:Object.freeze([33,63]),
 });
+/** 64칸 영웅 도트를 전투 화면이 쓰는 원본 모양으로 바꾼다. */
 export function hero64MatrixSource({frames,palette}){
   if(!Array.isArray(frames)||!frames.length||!frames.every(rows=>Array.isArray(rows)&&rows.length===64&&rows.every(row=>typeof row==='string'&&row.length===64)))throw new Error('hero64 art dimensions');
   const empty='.'.repeat(66);

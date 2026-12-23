@@ -10,11 +10,9 @@ Static village illustration + unlocked functional menus
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `createTownView` | 공개 |  |  |
-| `nextText` | 공개 | ⚠ 미사용 | '다음 단계' 한 줄 |
-| `recordTitle` | 공개 |  |  |
-| `rescueLine` | 공개 | ⚠ 미사용 | 레벨 카드의 '구조 n/m' 한 줄(회차의 레벨 L — 구조는 1 · 2회차 이야기의 몫) |
-| `villageGroups` | 공개 |  |  |
+| `createTownView` | 공개 |  | 마을 첫 화면(배경 · 소식 · 메뉴)을 만든다 |
+| `recordTitle` | 공개 |  | 지난 이야기 목록에 보일 장면 제목을 만든다 |
+| `villageGroups` | 공개 |  | 마을 메뉴 세 묶음(작전본부 · 훈련소 · 모닥불)과 열린 탭을 정한다 |
 | `villageMenus` | 공개 |  | Records are a home shortcut, not an operations-center tab |
 
 ## 값

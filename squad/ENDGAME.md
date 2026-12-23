@@ -258,7 +258,7 @@ node --test squad/tests/art.mjs
 node --test squad/tests/heroines.mjs squad/tests/skins.mjs squad/tests/bosses.mjs
 ```
 
-CI(`.github/workflows/squad-tests.yml`)가 같은 것을 돌린다. 기존 테스트는 모두 그대로 통과해야 한다(보정 표가 최신인지, 결정성, 저장 이전, 오프라인 캐시 목록 포함 — 새 파일을 더하면 `sw.js` 목록도).
+(아래는 당시 기록이다. 지금 시험은 `AGENTS.md` 6절.) 기존 테스트는 모두 그대로 통과해야 한다(보정 표가 최신인지, 결정성, 저장 이전, 오프라인 캐시 목록 포함 — 새 파일을 더하면 `sw.js` 목록도).
 
 더할 테스트:
 - 무한모드: 결정성(같은 입력 → 같은 해시), 이어하기 왕복(구간을 넘긴 뒤 저장·복원), 구간을 넘겨도 상태 크기가 한계 안, 5절의 봇 합격 기준, 구간이 올라가도 예고 공정성(`fairWarn`·`slamFairWarn`)이 지켜지는지.

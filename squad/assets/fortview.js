@@ -3,7 +3,7 @@
 import { buildRaid, newRaid } from './core.js';
 import { WHO, raidLine } from './story.js';
 import { RAID_AT, GUARD, BLUEPRINTS, guardOn, guardReady, baseB, raidDue } from './guard.js';
-import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repairRun, syncDefense } from './defense.js';
+import { FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repairRun, syncDefense } from './defense.js';
 import { dashText, defenseBadge, speakerLine } from './settlementart.js';
 import { FACILITY_UNLOCK, FACILITY_BP } from './facilities.js';
 import { facilityRaster } from './pix/townprops.js';
@@ -11,6 +11,7 @@ import { rasterCanvas } from './pix/atlas.js';
 
 const $ = (id) => document.getElementById(id);
 
+/** 방어 시설 화면(건설 · 배치 · 수리 · 소모품)을 만든다. */
 export function createFortView(ctx) {
   /* ctx: { data(), defense(command) → M03 명령, purchaseFacility(id, lv), sfx, toast(t, ms), open(mode, screenId), goTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();

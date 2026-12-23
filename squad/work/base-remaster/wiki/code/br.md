@@ -11,25 +11,24 @@ BR5/6/7 public read and acknowledgement contract
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `acknowledgeNews` | 공개 |  | Recompute immediately at click/commit, never route from stale payload |
-| `acquisitionCards` | 공개 |  |  |
-| `alarmAction` | 공개 |  |  |
+| `acquisitionCards` | 공개 |  | 아직 확인하지 않은 합류 알림에 동료 상세를 붙인다 |
+| `alarmAction` | 공개 |  | 밤 행렬이 왔을 때 수비대로 가는 바로가기(없으면 null) |
 | `ammoRow` |  |  | 주요 알림: 새로 열린 것과 밤 행렬 경보만 한 번 자동으로 띄운다 |
-| `bondEpisode` | 공개 |  |  |
-| `confirmSettlement` | 공개 |  |  |
+| `bondEpisode` | 공개 |  | 열린 인연 이야기의 대사를 고른다(긴 이야기, 짧은 이야기, 원래 대사 순) |
+| `confirmSettlement` | 공개 |  | 동료의 마을 정착을 확인 처리한다(경보 중이거나 파견 중이면 미룬다) |
 | `featureRow` |  |  | 1장 마을 기능: 열리면(featureNew) 해금 장면이 나오고 바로 뒤에 이 안내가 이어진다 |
 | `info` |  |  |  |
 | `knownMate` |  |  |  |
-| `lifeSnapshot` | 공개 |  |  |
-| `majorNotices` | 공개 |  |  |
-| `mateDetail` | 공개 |  |  |
+| `lifeSnapshot` | 공개 |  | 마을의 지금 모습(단계 · 시간대 · 경보 · 동료 · 시설)을 한 번에 모은다 |
+| `majorNotices` | 공개 |  | 한 번만 띄우는 큰 알림(새 기능 해금 · 밤 행렬 경보) 가운데 지금 보여 줄 것 |
+| `mateDetail` | 공개 |  | 합류한 동료 한 명의 상세 정보(레벨 · 스킬 · 편성 가능 여부 · 인연)를 모은다 |
 | `newsAction` | 공개 |  | token을 주면 목록의 그 소식, 없으면 맨 앞 소식 |
 | `route` |  |  |  |
-| `settlementCards` | 공개 |  |  |
+| `settlementCards` | 공개 |  | 마을 정착 확인이 남은 동료와 지금 확인할 수 있는지를 모은다 |
 | `storyGuard` | 공개 |  | Only existing public gates; no author manuscript imported into runtime |
 
 ## 값
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `DESTINATIONS` | 공개 | ⚠ 시험·도구만 |  |
 | `MAJOR_UNLOCKS` | 공개 |  |  |

@@ -16,13 +16,13 @@ CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 execute
 | `campaignGrowthReference` | 공개 |  |  |
 | `campaignSettlementFacts` | 공개 |  | Immutable projection for the application's existing settlement writer |
 | `clampRoad` |  |  |  |
-| `createCampaignSession` | 공개 |  |  |
+| `createCampaignSession` | 공개 |  | 레벨과 출격 편성으로 캠페인 전투 한 판을 만든다 |
 | `get` |  |  |  |
 | `mainStoryLevel` | 공개 |  | Main-story level for a sortie: the approved route when this sortie reads it, otherwise the level unchanged |
 | `paceGrowthOpening` |  |  |  |
 | `portsFor` |  |  |  |
 | `projectCampaignStage` | 공개 |  | Give generated objects their own HP/placement and keep rule/content IDs from E06 |
-| `restoreCampaignSession` | 공개 |  |  |
+| `restoreCampaignSession` | 공개 |  | 저장해 둔 캠페인 전투를 검사한 뒤 이어서 연다 |
 | `sessionOf` |  |  |  |
 | `stageRouteApprovalId` | 공개 |  | Approval id: the routed level and the scope it is approved for |
 | `stageRouteFingerprint` | 공개 |  |  |

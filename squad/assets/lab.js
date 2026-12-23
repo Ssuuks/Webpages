@@ -17,16 +17,19 @@ export const LAB_ROWS = [
 ];
 export const LAB_META = { coin: 0.2, sig: 2 };   // [초안]
 
+/** 연구소가 열렸는지 본다(2회차 진행). */
 export const labOpen = (d) => (d.cyc?.[2]?.maxL ?? 1) > LAB_OPEN;
 export function labPicks(d) {
   const have = Array.isArray(d.lab) ? d.lab : [];
   const n = notes(d);
   return LAB_ROWS.map((r, i) => n >= r.need && [r.a.id, r.b.id].includes(have[i]) ? have[i] : '');
 }
+/** 연구 단계마다 필요한 노트 · 두 갈래 · 고른 것을 모은다. */
 export function labInfo(d) {
   const open = labOpen(d), n = notes(d), picks = labPicks(d);
   return { open, notes: n, rows: LAB_ROWS.map((r, i) => ({ n: i, need: r.need, a: r.a, b: r.b, pick: picks[i], can: open && n >= r.need })) };
 }
+/** 연구 갈래를 고른다. 못 고르면 이유를 돌려준다. */
 export function choose(d, n, id) {
   if (!labOpen(d)) return LAB_LOCK;
   if (!Number.isInteger(n) || n < 0 || n >= LAB_ROWS.length) return '';
@@ -37,6 +40,7 @@ export function choose(d, n, id) {
   d.lab[n] = id;
   return { ok: true };
 }
+/** 무한모드 판에 적용할 연구 갈래 목록. */
 export function labOpt(d) {
   if (!labOpen(d)) return [];
   return labPicks(d).filter((id) => id && LAB_RUN.includes(id));
@@ -59,6 +63,7 @@ export function labMeta(d, res, news = [], grant = {
   }
   if (coin || sig) news.push({ k: 'lab', coin, sig });
 }
+/** 연구소 보상 알림 한 줄의 글. */
 export function newsText(n) {
   return n && n.k === 'lab' ? `연구소 — ${n.coin ? `원정 코인 +${n.coin}` : `동료 신호 +${n.sig}`}` : '';
 }

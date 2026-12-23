@@ -4,11 +4,13 @@ const DEG = Math.PI / 180;
 
 /** Signed angle (deg) from direction a to direction b, in (-180, 180]. */
 export function angleTo(ax, az, bx, bz) { return Math.atan2(ax * bz - az * bx, ax * bx + az * bz) / DEG; }
+/** 방향을 deg도만큼 돌린다. */
 export function rotate(dx, dz, deg) {
   if (deg === 0) return [dx, dz];
   const c = Math.cos(deg * DEG), s = Math.sin(deg * DEG);
   return [dx * c - dz * s, dx * s + dz * c];
 }
+/** 방향을 길이 1로 맞춘다(길이가 0이면 기본 방향). */
 export function unit(dx, dz, fx, fz) {
   const l = Math.hypot(dx, dz);
   return l > 0 ? [dx / l, dz / l] : [fx, fz];

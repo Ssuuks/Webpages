@@ -34,6 +34,7 @@ export const MAX_LENGTH = 1e4;
 export const FULL_TURN_DEG_PER_SEC = 180 / DT;
 /** Guidance level of an ability, derived from data only: none < limited < full. */
 export const GUIDANCE = Object.freeze(['none', 'limited', 'full']);
+/** 능력의 유도 세기(없음 · 약함 · 완전). */
 export function guidanceOf(ability) {
   const h = ability?.delivery?.kind === 'projectile' ? ability.delivery.homing : undefined;
   return !h ? 'none' : h.turnRateDeg >= FULL_TURN_DEG_PER_SEC ? 'full' : 'limited';
@@ -288,6 +289,7 @@ export function compileL2Catalog({ profile, definitions }) {
   assertAffinityCoverage(c);
   return c;
 }
+/** 상성표가 모든 공격 종류를 빠짐없이 다루는지 검사한다. */
 export function assertAffinityCoverage(c) {
   const classes = c.list('l2attack').map(d => d.id);
   for (const t of c.list('l2affinity')) {

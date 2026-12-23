@@ -138,14 +138,14 @@ test('CD-BAL test sortie isolation: ?v3=1 opens only in the Test Lab memory prof
   assert.equal((main.match(/endlessV3Test\(\)/g)??[]).length,2,'every 64/10 test-sortie use goes through the guarded check');
 });
 test('CD-BAL 6 growth pace: campaign grows +10% per 5 eligible kills / 100 m; endless and every other mode keep the CG-01 +5% per 100 kills / 10 m; both cap at +100%',async()=>{
-  const {GROWTH_PACE,growthPace,growthStep,growthMultiplier,growthFacts,maxGrowthStep,KILLS_PER_STEP,DISTANCE_MM_PER_STEP,MAX_GROWTH_STEP,MAX_GROWTH_BONUS_PCT}=await import('../../assets/battle/growth.js');
+  const {GROWTH_PACE,growthPace,growthStep,growthMultiplier,growthFacts,maxGrowthStep,KILLS_PER_STEP,DISTANCE_MM_PER_STEP,MAX_GROWTH_BONUS_PCT}=await import('../../assets/battle/growth.js');
   assert.deepEqual({...GROWTH_PACE.default},{kills:KILLS_PER_STEP,mm:DISTANCE_MM_PER_STEP,pct:5});
   assert.deepEqual({...GROWTH_PACE.campaign},{kills:5,mm:100000,pct:10});
   for (const pace of Object.values(GROWTH_PACE)) {
     assert.ok(Number.isInteger(pace.kills)&&Number.isInteger(pace.mm)&&Number.isInteger(pace.pct),'whole numbers only');
     assert.equal(maxGrowthStep(pace)*pace.pct,MAX_GROWTH_BONUS_PCT);
   }
-  assert.equal(MAX_GROWTH_STEP,20);assert.equal(maxGrowthStep(),20);
+  assert.equal(maxGrowthStep(),20);
   for (const kind of ['endless','raid','defense',undefined,'toString']) assert.equal(growthPace(kind),GROWTH_PACE.default,String(kind));
   assert.equal(growthPace('campaign'),GROWTH_PACE.campaign);
   const c=GROWTH_PACE.campaign;
@@ -304,13 +304,13 @@ test('뭉치 support: +share of what a positive gate gives, whole troops rounded
 // 2026-12-22: V3 firepower and the #643 boss HP table meet in one place (C1_BOSS_HP / C02_BOSS_HP). Played, not computed:
 // the boss shows its own fight, a player who moves wins, and a formation that never moves loses.
 import {runBossStage} from '../../tools/boss-duel-check.mjs';
-test('V3 region bosses and kings past L35 stay a fight: the act shows, moving wins, standing still loses',()=>{
+// That a squad standing still loses to these same bosses is checked in ar-boss-duel, from three places on the road.
+test('V3 region bosses and kings past L35 stay a fight: the act shows and moving wins',()=>{
   for(const [chapter,L,min,max] of [[1,40,20,50],[1,55,25,50],[1,60,15,40],[1,75,22,45],[1,80,15,36],[2,15,15,36],[2,55,18,42],[2,70,20,50]]){
-    const at=(chapter===2?'C02 L':'L')+L,moving=runBossStage(content,L,{chapter,bot:'person1'}),still=runBossStage(content,L,{chapter,bot:'still'});
+    const at=(chapter===2?'C02 L':'L')+L,moving=runBossStage(content,L,{chapter,bot:'person1'});
     assert.equal(moving.outcome,'won',at);assert.ok(moving.seconds>=min&&moving.seconds<=max,at+' '+moving.seconds+' s');
     assert.ok(moving.acts>=3,at+' acts '+moving.acts);
     if(!moving.boss.startsWith('lava'))assert.ok(moving.exposed>=1,at+' opening'); // the lava boss opens only when a thrown drum bursts next to it
-    assert.equal(still.outcome,'lost',at+' standing still');
   }
 });
 test('V3 midbosses last long enough to act, and average formations reach the ones that V3 had cut off',()=>{

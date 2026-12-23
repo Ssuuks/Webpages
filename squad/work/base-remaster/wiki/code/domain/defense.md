@@ -12,10 +12,8 @@ AR-I-M03: permanent defense owner
 | --- | --- | --- | --- |
 | `blocked` |  |  |  |
 | `cost` |  |  |  |
-| `createDefense` | 공개 |  |  |
+| `createDefense` | 공개 |  | 방어전 · 수비대 · 방어시설 기록의 처음 값을 만든다 |
 | `credit` |  |  |  |
-| `defenseFacts` | 공개 | ⚠ 시험·도구만 | Current UI selection is transient: use the same consFix/autoCalc path as auto execution and direct admission |
-| `defenseLaunchFacts` | 공개 | ⚠ 시험·도구만 |  |
 | `findUnit` |  |  |  |
 | `guardStock` | 공개 |  | Legacy guard.bp / guard.kits read fields, derived from M04 balances (never stored in M03) |
 | `opens` |  |  |  |

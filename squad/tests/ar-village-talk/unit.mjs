@@ -9,7 +9,7 @@ import {productNarrativeDefinitions} from '../../assets/catalog/narrative-produc
 import {MAJOR_UNLOCKS,majorNotices} from '../../assets/br.js';
 import {facUnlocked} from '../../assets/defense.js';
 import {VILLAGE_FEATURES,featureNew} from '../../assets/unlocks.js';
-import {defaults,normalize} from '../../assets/store.js';
+import {defaults} from '../../assets/store.js';
 import {conditionValue} from '../../assets/domain/narrative-condition.js';
 
 const defs=productNarrativeDefinitions(), bare=d=>d.id.slice('narrative-scene:'.length);
@@ -53,7 +53,7 @@ test('one return plays one scene; the next one waits for the next return',async(
 
 const FEATURES=['sniper','heavy','engineer','medic','scout','bell','lamp','infirmary','mg_tower','mortar'];
 const village=({L=36,seen=[],open=[],units=[],fac={},tips={}}={})=>{
-  const d=normalize({...defaults(),maxL:L,tips});
+  const d={...defaults(),maxL:L,tips};
   d.story={...d.story,seen:seen.map(id=>'narrative-scene:'+id)};
   d.guard={n:10,gun:1,armor:1,units,coins:0,parts:0,open,woke:0};
   d.fort={...d.fort,fac};

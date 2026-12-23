@@ -220,7 +220,7 @@ def scenario(browser, base, width, height, css=None):
 
     def result():
         # Finish the saved L2 run with the existing verification bot (window.__squad.auto,
-        # already used by tests/town-flow.mjs) to reach the real result screen.
+        # used by the browser checks) to reach the real result screen.
         clear_notices()
         if visible("#scrHero"):
             tap("#heroBack")

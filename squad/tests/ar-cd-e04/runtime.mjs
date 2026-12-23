@@ -11,7 +11,9 @@ import { CatalogError } from '../../assets/catalog/compile.js';
 import { createBattle, restoreBattle, FOLLOW_MAX } from '../../assets/battle/runtime.js';
 import { shotAttackOf, variantId } from '../../assets/battle/content.js';
 import { radiusOf, shapeOf } from '../../assets/battle/squad.js';
-import { shotsOf } from '../../assets/battle/forces.js';
+import { shotTierOf } from '../../assets/battle/content.js';
+// the shots a squad of n fires at once with this weapon
+const shotsOf = (weapon, n) => weapon.shotTable[shotTierOf(weapon, n)].shots;
 import { createL2Session } from '../../assets/battle/l2/engine.js';
 import { rowCircles } from '../../assets/battle/l2/geometry.js';
 import { ability } from '../ar-cd-e01/fixtures.mjs';

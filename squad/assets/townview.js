@@ -1,7 +1,6 @@
 /* Static village illustration + unlocked functional menus. No map engine,
    object placement, camera, geometry or new progress state. */
-import { prog } from './store.js';
-import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, nextStage, townStageInfo, rescueOf, rescueTarget, dayPhase } from './town.js';
+import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, townStageInfo, dayPhase } from './town.js';
 import { campInfo } from './bond.js';
 import { sendDot } from './send.js';
 import { labOpen } from './lab.js';
@@ -9,24 +8,6 @@ import { boardOpen } from './fieldview.js';
 import { biomeOf, MATES } from './roster.js';
 import { P01_END } from './c1.js';
 import { fillBottomNav } from './bottomnav.js';
-
-/* '다음 단계' 한 줄 */
-export function nextText(d) {
-  const n = nextStage(d);
-  if (!n) return '마을이 가장 커졌어요';
-  if (n.kind === 'level') return n.ending ? `다음 단계: 레벨 ${n.at}(대왕)을 깨면 — 고갯마을` : `다음 단계: 레벨 ${n.at}에서 (${n.left}판 남음)`;
-  if (n.kind === 'end2') return '다음 단계: 2장을 끝내면';
-  return `다음 단계: 한 장을 모두 ★3으로 (★ ${n.have}/${n.need})`;
-}
-/* 레벨 카드의 '구조 n/m' 한 줄(회차의 레벨 L — 구조는 1 · 2회차 이야기의 몫) */
-export function rescueLine(d, cycle, L) {
-  if (cycle > 2) return '';
-  const st = (prog(d, cycle).stars[L] | 0);
-  const R = rescueTarget(L);
-  const got = rescueOf(L, st);
-  const more = st < 3 ? ` · ${st ? '★'.repeat(st + 1) : '이기면'} ${rescueOf(L, st + 1)}명` : '';
-  return `구조 ${got}/${R}${more}`;
-}
 
 
 // 제목이 원고 키인 장면에만 마을 기록용 이름을 붙인다.
@@ -45,6 +26,7 @@ const recordNamesById={
   boss_p06_l05:'매표소 앞의 인사',boss_p06_l11:'빈 객석의 인사',boss_p06_l15:'또 그 인사',
   c1p03_ep3:'첫 번째 안건',c1p03_ep2:'새로 올라간 지붕',c1p03_ep4:'다시 만난 와장창',
 };
+/** 지난 이야기 목록에 보일 장면 제목을 만든다. */
 export function recordTitle(title,id=''){
   const named=recordNamesById[String(id).replace(/^narrative-scene:/,'')];
   if(named)return named;
@@ -60,6 +42,7 @@ export const recordTabs = [
   {id:'past',name:'지난 이야기',opens:'past',screen:'scrPast'},
   {id:'log',name:'전투 기록',opens:'log',screen:'scrLog'},
 ];
+/** 마을 메뉴 세 묶음(작전본부 · 훈련소 · 모닥불)과 열린 탭을 정한다. */
 export function villageGroups(d, flags = {}) {
   if (!flags.settled) return [];
   const tab=(id,name,screen)=>({id,name,opens:id,screen});
@@ -81,6 +64,7 @@ export function villageGroups(d, flags = {}) {
 export const HOME = {id:'home',name:'홈'};
 // Records are a home shortcut, not an operations-center tab. Keep both routes in the unlock inventory.
 export const villageMenus=(d,flags)=>flags?.settled?[...villageGroups(d,flags).flatMap(g=>g.tabs),...recordTabs]:[];
+/** 마을 첫 화면(배경 · 소식 · 메뉴)을 만든다. */
 export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) {
   const $=id=>root.querySelector('#'+id);
   const firstReturn=$('townFirstReturn'), news=$('townNews'), newsText=$('townNewsText'), newsClose=$('townNewsClose');

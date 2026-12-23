@@ -21,12 +21,12 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | `dropSpecial` | 공개 |  | Special died/left: remove its source in the same barrier (tombstone keeps attribution, §6.5) |
 | `followSquad` | 공개 |  | R2: companions follow the squad (BS is the position owner; one-way move) |
 | `forKind` |  |  | modifier reads (BA contribution points; BR supplies ctx.at(point) in declaration order) |
-| `growthEncounterScale` | 공개 |  |  |
+| `growthEncounterScale` | 공개 |  | 전투 성장 화력에 맞춰 적 체력 기준을 옮기는 배수 |
 | `hostiles` |  |  |  |
-| `kitDuration` | 공개 |  |  |
+| `kitDuration` | 공개 |  | 스킬 지속 시간에 배수를 곱하고 상한으로 자른다 |
 | `kitPower` |  |  |  |
 | `kitZ` |  |  | Hero (kind 'hero') or support (kind 'support') kit body: one slot per kit ability, all domain-driven (grade… |
-| `kitsOf` | 공개 |  |  |
+| `kitsOf` | 공개 |  | 영웅과 지원 동료를 역할과 함께 한 줄로 늘어놓는다 |
 | `mul` |  |  | Composed multiplier of one point for a source kind, times 'base' last (finite, V2-01; saturated by base()) |
 | `profileKey` | 공개 |  | attack.profile: the first contribution in declaration order whose key the weapon has (else the base template) |
 | `queueAllied` | 공개 |  | R5: kit timers (act, cd, charge), skill items (manual input for the hero, auto conditions for any kit),… |
@@ -38,14 +38,13 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | `runAllied` | 공개 |  | R6b (kit skills in loadout order, then targeted in source id order) |
 | `sameRiders` |  |  |  |
 | `sameSlots` | 공개 |  | Installed slots equal the desired ones (ability, auto policy and riders) |
-| `shotsOf` | 공개 | ⚠ 시험·도구만 |  |
 | `slot` |  |  |  |
 | `spawnBody` | 공개 |  | Body source. shape = BS squad shape for the current R |
-| `spawnHero` | 공개 |  |  |
+| `spawnHero` | 공개 |  | 출격 영웅을 전장에 세운다 |
 | `spawnKit` |  |  |  |
 | `spawnSpecial` | 공개 |  | Special source at its roster level (§6.3: attack = levelScale x shotAttack(N), re-injected by sync) |
-| `spawnSupport` | 공개 |  |  |
-| `sync` | 공개 |  |  |
+| `spawnSupport` | 공개 |  | 지원 동료를 전장에 세운다 |
+| `sync` | 공개 |  | 병력 · 총 · 효과가 달라졌을 때만 아군 전투력을 다시 계산해 적용한다 |
 | `team` |  |  |  |
 | `troopReference` | 공개 |  | Troop reference of this stage: the launch count, or the segment's own reference once it is larger (endless) |
 | `wantsAuto` |  |  |  |
@@ -59,4 +58,3 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `GROWTH_ENCOUNTER_MAX` | 공개 |  | CD-BAL: upper bound of the V3 encounter conversion (runtime applies min(this, growthEncounterScale)) |
-| `refreshPower` | 공개 | ⚠ 미사용 |  |

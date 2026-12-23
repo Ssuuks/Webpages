@@ -22,8 +22,6 @@ function poly(R, pts, c) {
     for (let k = 0; k + 1 < xs.length; k += 2) for (let x = Math.ceil(xs[k] - 0.5); x <= Math.floor(xs[k + 1] - 0.5); x++) R.px(x, y, c);
   }
 }
-/* 이미 칠한 곳에만(음영) */
-const shade = (R, x, y, w, h, c) => R.rect(x, y, w, h, c, true);
 /* 작은 결정적 난수 */
 function rng(seed) { let a = seed >>> 0; return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; }
 
@@ -31,14 +29,10 @@ function rng(seed) { let a = seed >>> 0; return () => { a = (a * 1664525 + 10139
 const WOOD = { hi: '#B58556', mid: '#8E6440', lo: '#6A4630', dk: '#4A3024' };
 const WOOD2 = { hi: '#9C8A6A', mid: '#7C6A50', lo: '#5E4E3A', dk: '#40342A' };   // 바랜 나무
 const STONE = { hi: '#B6B0A8', mid: '#948E88', lo: '#726C6A', dk: '#54504E' };
-const SLATE = { hi: '#6E7A92', mid: '#56607A', lo: '#424A60', dk: '#30364A' };
 const THATCH = { hi: '#C8A860', mid: '#A88848', lo: '#866A36', dk: '#5E4A26' };
 const CANVAS = { hi: '#E2D4AE', mid: '#C4B28A', lo: '#9E8C68', dk: '#74664C' };
-const OLIVE = { hi: '#8C9460', mid: '#6E7648', lo: '#545A36', dk: '#3C4028' };
 const METAL = { hi: '#8E98A6', mid: '#6A7482', lo: '#4E5664', dk: '#363C48' };
-const RUST = { hi: '#B0704A', mid: '#8A5236', lo: '#663A28', dk: '#46281E' };
 const WIN = '#FFD88A', WIN2 = '#E8A850';
-const LEAF = { hi: '#7FA05A', mid: '#5E8044', lo: '#466234' };
 
 /* ---------- 집(세 면: 앞 박공 · 오른쪽 벽 · 지붕 옆면) ---------- */
 /* fw 앞 너비 · sw 옆 깊이(위로 sw/2) · wh 벽 높이 · rh 박공 높이 · W 벽 재질 · F 지붕 재질 · o: { plank, stone, chimney, door, win, lamp, sign } */
@@ -143,169 +137,8 @@ function tent(len, C = CANVAS, stripe = null) {
   R.line(ax, ay - 1, ax - 6, by - 2, '#5A4A3A');
   return R;
 }
-/* 큰 지휘 천막(본부 1단계 옆 · 텃밭 창고) */
-const tentBig = () => tent(22, OLIVE, null);
 
 /* ---------- 작은 소품 ---------- */
-function woodpile() {
-  const R = new Raster(20, 12);
-  R.rect(1, 9, 18, 2, WOOD.dk);
-  const rows = [[2, 8, 6], [5, 5, 5], [8, 2, 3]];
-  for (const [x0, y, n] of rows) for (let i = 0; i < n; i++) {
-    const x = x0 + i * 3 - (n - rows[0][2] ? 0 : 0);
-    R.ell(x + 1, y + 1, 1.6, 1.6, WOOD.lo); R.px(x + 1, y + 1, WOOD.hi); R.px(x, y, '#C89A68');
-  }
-  R.rect(15, 4, 3, 7, WOOD.mid); R.rect(15, 4, 1, 7, WOOD.hi);   // 세운 통나무
-  return R;
-}
-function cart(load = 'crate') {
-  const R = new Raster(28, 18);
-  // 바닥 · 옆판
-  R.rect(3, 7, 20, 6, WOOD.mid); R.rect(3, 7, 20, 1, WOOD.hi); R.rect(3, 12, 20, 1, WOOD.dk);
-  for (let x = 7; x < 23; x += 5) R.rect(x, 8, 1, 4, WOOD.lo);
-  R.line(23, 9, 27, 7, WOOD.dk);   // 손잡이
-  R.line(23, 10, 27, 8, WOOD.lo);
-  // 짐
-  if (load === 'crate') { R.rect(5, 2, 7, 5, '#B07A44'); R.rect(5, 2, 7, 1, '#D8A468'); R.line(5, 2, 11, 6, '#8E5E3A'); R.rect(12, 3, 6, 4, '#9A6A3A'); R.rect(12, 3, 6, 1, '#C08850'); }
-  else if (load === 'sack') { R.ell(8, 5, 4, 3, CANVAS.mid); R.ell(14, 5, 4, 3, CANVAS.lo); R.px(7, 3, CANVAS.hi); R.px(13, 3, CANVAS.mid); }
-  else if (load === 'wood') { for (let i = 0; i < 5; i++) { R.rect(4, 3 + i % 2, 15, 2, i % 2 ? WOOD.lo : WOOD.mid); R.px(4, 3 + i % 2, '#C89A68'); } }
-  // 바퀴
-  for (const wx of [7, 18]) { R.ell(wx, 13, 3.6, 3.6, WOOD.dk); R.ell(wx, 13, 2.4, 2.4, WOOD.mid); R.px(wx, 13, WOOD.dk); R.px(wx - 1, 11, WOOD.hi); }
-  return R;
-}
-function laundry(frame = 0) {
-  const R = new Raster(40, 24);
-  R.rect(1, 4, 2, 20, WOOD.lo); R.rect(1, 4, 1, 20, WOOD.hi);
-  R.rect(37, 2, 2, 22, WOOD.lo); R.rect(37, 2, 1, 22, WOOD.hi);
-  const sag = (x) => 5 + Math.round(Math.sin(((x - 2) / 36) * Math.PI) * 3) - Math.round((x - 2) / 18);
-  for (let x = 2; x <= 37; x++) R.px(x, sag(x), '#D8D0C0');
-  const cloth = [[6, '#D86A6A', 7, 8, '#A84A4A'], [15, '#E8E0D0', 6, 10, '#B8B0A0'], [23, '#6A8ED8', 7, 7, '#4A6AA8'], [31, '#E8C060', 4, 6, '#B89040']];
-  for (const [x, c, w, hh, cd] of cloth) {
-    const y = sag(x + Math.floor(w / 2)) + 1;
-    const sw = frame ? 1 : 0;
-    poly(R, [[x, y], [x + w, y], [x + w + sw, y + hh], [x + sw, y + hh]], c);
-    R.rect(x, y, w, 1, '#FFFFFF', true);
-    R.line(x + sw, y + hh - 1, x + w + sw, y + hh - 1, cd, true);
-    R.rect(x + w - 1 + sw, y + 1, 1, hh - 1, cd, true);
-  }
-  return R;
-}
-function well(roof = true) {
-  const R = new Raster(24, 28);
-  // 돌 원통
-  R.ell(12, 18, 10, 4, STONE.lo); R.rect(2, 18, 21, 7, STONE.mid); R.ell(12, 25, 10, 3, STONE.mid);
-  for (let x = 3; x < 22; x += 4) R.rect(x, 19, 1, 6, STONE.lo, true);
-  R.rect(2, 21, 21, 1, STONE.lo, true);
-  R.ell(12, 18, 10, 3.6, STONE.hi); R.ell(12, 18, 8, 2.6, '#2A3040'); R.ell(11, 18, 5, 1.4, '#3E5A7A');
-  if (roof) {
-    R.rect(3, 5, 2, 14, WOOD.lo); R.rect(19, 5, 2, 14, WOOD.lo); R.rect(3, 5, 1, 14, WOOD.hi);
-    poly(R, [[12, 0], [0, 7], [24, 7]], WOOD.mid); R.line(12, 0, 0, 7, WOOD.hi); R.rect(0, 7, 24, 1, WOOD.dk);
-    for (let x = 3; x < 22; x += 3) R.line(x, 7, 12, 1, WOOD.lo, true);
-    R.rect(5, 10, 14, 1, WOOD.dk); R.rect(11, 11, 1, 4, '#C8B898'); R.rect(10, 14, 3, 3, WOOD.lo);
-  }
-  return R;
-}
-function board() {
-  const R = new Raster(22, 24);
-  R.rect(3, 8, 2, 16, WOOD.lo); R.rect(17, 8, 2, 16, WOOD.lo);
-  R.rect(1, 6, 20, 12, WOOD.dk); R.rect(2, 7, 18, 10, WOOD.mid);
-  for (let y = 9; y < 17; y += 3) R.rect(2, y, 18, 1, WOOD.lo);
-  const notes = [[3, 8, '#F0E8D8', 5, 6], [9, 9, '#F4D88A', 4, 5], [14, 8, '#F0E8D8', 5, 7], [10, 13, '#E89A8A', 3, 3]];
-  for (const [x, y, c, w, h] of notes) { R.rect(x, y, w, h, c); R.rect(x + 1, y + 2, w - 2, 1, '#9A8A7A'); R.px(x + Math.floor(w / 2), y, '#C83A3A'); }
-  poly(R, [[11, 0], [-0.5, 6.5], [22.5, 6.5]], RUST.mid); R.line(11, 0, 0, 6, RUST.hi); R.rect(0, 6, 22, 1, RUST.dk);
-  return R;
-}
-function dummy(frame = 0) {
-  const R = new Raster(14, 24);
-  const lean = frame ? 2 : 0;
-  R.rect(6, 12, 2, 12, WOOD.lo); R.rect(2, 22, 10, 2, WOOD.dk);
-  R.line(2 + lean, 10, 12 + lean, 10, WOOD.mid);
-  R.ell(7 + lean, 13, 4, 5, THATCH.mid); R.rect(4 + lean, 12, 7, 1, THATCH.lo); R.px(5 + lean, 11, THATCH.hi); R.px(6 + lean, 10, THATCH.hi);
-  R.ell(7 + lean, 5, 3.2, 3.4, CANVAS.mid); R.px(6 + lean, 4, CANVAS.hi); R.px(8 + lean, 5, '#3A2C30'); R.px(6 + lean, 5, '#3A2C30');
-  R.rect(5 + lean, 13, 5, 1, '#C83A3A');   // 과녁 띠
-  return R;
-}
-function target() {
-  const R = new Raster(16, 22);
-  R.line(4, 21, 7, 8, WOOD.lo); R.line(12, 21, 9, 8, WOOD.lo); R.line(8, 21, 8, 12, WOOD.dk);
-  R.ell(8, 8, 7, 7, '#E8E0D0'); R.ell(8, 8, 5.2, 5.2, '#C83A3A'); R.ell(8, 8, 3.4, 3.4, '#E8E0D0'); R.ell(8, 8, 1.6, 1.6, '#C83A3A');
-  R.px(10, 6, '#3A2C30'); R.line(10, 6, 13, 4, WOOD.hi);
-  return R;
-}
-function bench() {
-  const R = new Raster(20, 9);
-  R.rect(0, 2, 20, 2, WOOD.mid); R.rect(0, 2, 20, 1, WOOD.hi); R.rect(0, 4, 20, 1, WOOD.dk);
-  R.rect(2, 5, 2, 4, WOOD.lo); R.rect(16, 5, 2, 4, WOOD.lo);
-  return R;
-}
-function barrel() {
-  const R = new Raster(10, 12);
-  R.rect(1, 2, 8, 9, WOOD.mid); R.rect(0, 4, 10, 5, WOOD.mid); R.rect(1, 2, 2, 9, WOOD.hi); R.rect(7, 2, 2, 9, WOOD.lo);
-  R.rect(0, 3, 10, 1, METAL.lo); R.rect(0, 8, 10, 1, METAL.lo);
-  R.ell(5, 2, 4, 1.4, WOOD.lo); R.rect(3, 1, 4, 1, WOOD.dk);
-  return R;
-}
-function pot(c = '#D86A8A') {
-  const R = new Raster(9, 10);
-  R.rect(2, 6, 5, 4, RUST.mid); R.rect(1, 5, 7, 2, RUST.hi); R.rect(6, 6, 1, 4, RUST.lo);
-  R.ell(4, 3, 3.6, 2.6, LEAF.mid); R.px(3, 2, LEAF.hi); R.px(2, 3, c); R.px(5, 1, c); R.px(6, 3, c); R.px(4, 3, '#FFF0B0');
-  return R;
-}
-function sacks() {
-  const R = new Raster(16, 10);
-  R.ell(4, 6, 4, 3.5, CANVAS.lo); R.ell(11, 6, 4.2, 3.5, CANVAS.mid); R.ell(8, 3, 3.6, 2.8, CANVAS.mid);
-  R.px(7, 1, CANVAS.hi); R.px(10, 4, CANVAS.hi); R.px(3, 4, CANVAS.mid); R.rect(8, 1, 1, 1, '#8A6A4A');
-  return R;
-}
-function workbench() {
-  const R = new Raster(22, 14);
-  R.rect(1, 4, 20, 3, WOOD.mid); R.rect(1, 4, 20, 1, WOOD.hi); R.rect(1, 6, 20, 1, WOOD.dk);
-  R.rect(2, 7, 2, 7, WOOD.lo); R.rect(18, 7, 2, 7, WOOD.lo); R.rect(2, 11, 18, 1, WOOD.lo);
-  R.rect(4, 2, 6, 2, METAL.mid); R.rect(4, 2, 6, 1, METAL.hi);   // 쇠막대
-  R.line(13, 3, 17, 1, WOOD.dk); R.rect(16, 0, 3, 2, METAL.lo);  // 망치
-  return R;
-}
-function hay() {
-  const R = new Raster(18, 13);
-  R.ell(9, 8, 8.5, 5, THATCH.mid); R.ell(8, 6, 6, 3.5, THATCH.hi);
-  for (let x = 2; x < 17; x += 3) R.line(x, 9, x + 1, 12, THATCH.lo, true);
-  R.rect(2, 8, 15, 1, THATCH.dk, true);
-  return R;
-}
-function signpost() {
-  const R = new Raster(16, 20);
-  R.rect(7, 4, 2, 16, WOOD.lo); R.rect(7, 4, 1, 16, WOOD.hi);
-  poly(R, [[1, 4], [12, 4], [15, 6.5], [12, 9], [1, 9]], WOOD.mid); R.rect(1, 4, 11, 1, WOOD.hi);
-  R.rect(3, 6, 7, 1, '#3A2C30');
-  poly(R, [[3, 11], [14, 11], [14, 15], [3, 15], [0, 13]], WOOD2.mid); R.rect(5, 13, 7, 1, '#3A2C30');
-  return R;
-}
-function tires() {
-  const R = new Raster(14, 9);
-  for (const [x, y] of [[4, 6], [10, 6], [7, 3]]) { R.ell(x, y, 3.6, 2.6, '#2E2A30'); R.ell(x, y, 1.6, 1, '#4A4450'); R.px(x - 2, y - 1, '#5A5460'); }
-  return R;
-}
-function fireRing() {
-  const R = new Raster(16, 8);
-  for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; R.ell(8 + Math.cos(a) * 6, 4 + Math.sin(a) * 2.6, 1.3, 1.1, i % 3 ? STONE.mid : STONE.lo); }
-  R.line(4, 4, 11, 3, WOOD.lo); R.line(5, 2, 11, 5, WOOD.dk); R.ell(8, 4, 2, 1, '#5A2A1E');
-  return R;
-}
-function pole(c = '#3E62A8') {
-  const R = new Raster(12, 30);
-  R.rect(1, 2, 2, 28, METAL.lo); R.rect(1, 2, 1, 28, METAL.hi); R.rect(0, 0, 4, 2, '#E8C060');
-  R.rect(3, 3, 8, 6, c); R.rect(3, 8, 8, 1, SLATE.dk); R.px(6, 5, '#FFD84A'); R.px(7, 5, '#FFD84A'); R.px(6, 6, '#FFD84A');
-  return R;
-}
-function crops(n = 3) {
-  const R = new Raster(30, 10 + n * 4);
-  for (let r = 0; r < n; r++) {
-    const y = 4 + r * 5;
-    R.rect(0, y + 2, 30, 2, '#5E4632'); R.rect(0, y + 4, 30, 1, '#4A3626');
-    for (let x = 2; x < 29; x += 4) { R.rect(x, y, 2, 3, LEAF.mid); R.px(x, y, LEAF.hi); R.px(x + 1, y + 2, LEAF.lo); if ((x + r) % 3 === 0) R.px(x + 1, y - 1, '#E8A040'); }
-  }
-  return R;
-}
 
 /* ---------- 울타리 · 벽(길이를 따라 이어 붙이는 한 칸) ---------- */
 function palisade() {
@@ -346,155 +179,11 @@ function woodTower() {
   poly(R, [[13, 0], [0, 6], [26, 6]], THATCH.mid); R.line(13, 0, 0, 6, THATCH.hi); R.rect(0, 6, 26, 1, THATCH.dk);
   return R;
 }
-function searchlight() {
-  const R = new Raster(14, 22);
-  R.rect(6, 10, 2, 12, METAL.lo); R.rect(2, 20, 10, 2, METAL.dk);
-  R.ell(7, 7, 5, 4, METAL.mid); R.ell(6, 6, 3, 2, METAL.hi); R.ell(9, 8, 2.4, 2.4, '#FFF4C8'); R.px(9, 8, '#FFFFFF');
-  return R;
-}
-function wreck() {
-  const R = new Raster(38, 20);
-  poly(R, [[2, 10], [8, 4], [24, 3], [32, 8], [36, 10], [36, 16], [2, 16]], RUST.mid);
-  R.rect(2, 10, 34, 2, RUST.hi); R.rect(2, 15, 34, 1, RUST.dk);
-  poly(R, [[10, 5], [22, 4.5], [27, 9], [9, 9.5]], '#2E3440'); R.line(15, 5, 13, 9, '#5A6470');   // 깨진 창
-  for (const x of [9, 29]) { R.ell(x, 16, 3.4, 3.2, '#2A2628'); R.px(x, 16, '#4A4448'); }
-  R.px(18, 12, RUST.dk); R.px(24, 13, RUST.dk); R.rect(31, 11, 4, 2, '#D8C060');   // 녹 · 전조등
-  R.rect(26, 2, 3, 2, '#5A5A5A');   // 연기 자국
-  return R;
-}
-function wire() {
-  const R = new Raster(26, 9);
-  for (const x of [1, 24]) R.rect(x, 1, 1, 8, WOOD.lo);
-  for (let x = 1; x < 25; x++) { const y = 4 + Math.round(Math.sin(x * 1.3) * 2.4); R.px(x, y, METAL.hi); if (x % 3 === 0) { R.px(x, y - 1, METAL.mid); R.px(x, y + 1, METAL.mid); } }
-  return R;
-}
-function hedgehog() {
-  const R = new Raster(16, 12);
-  R.line(1, 11, 14, 1, METAL.lo); R.line(2, 11, 15, 1, METAL.mid);
-  R.line(1, 1, 14, 11, METAL.lo); R.line(2, 1, 15, 11, METAL.hi);
-  R.line(8, 0, 8, 11, METAL.dk);
-  return R;
-}
-function crater() {
-  const R = new Raster(26, 10);
-  R.ell(13, 5, 12.5, 4.5, '#4A3E36'); R.ell(13, 5.4, 9.5, 3.2, '#2E2622'); R.ell(11, 4, 5, 1.4, '#3A302A');
-  for (const [x, y] of [[2, 3], [23, 6], [6, 8], [19, 1]]) R.px(x, y, '#6A5A4A');
-  return R;
-}
-function deadBush() {
-  const R = new Raster(12, 10);
-  R.line(6, 9, 6, 3, WOOD.dk); R.line(6, 6, 2, 2, WOOD.dk); R.line(6, 5, 10, 1, WOOD.dk); R.line(4, 4, 3, 0, WOOD.lo); R.line(8, 3, 11, 4, WOOD.lo);
-  return R;
-}
-function bush(c = LEAF) {
-  const R = new Raster(16, 11);
-  R.ell(8, 7, 7.5, 4, c.lo); R.ell(6, 5, 5, 3.4, c.mid); R.ell(10, 5, 4.4, 3, c.mid); R.ell(6, 4, 2.6, 1.8, c.hi); R.px(11, 4, c.hi);
-  return R;
-}
-function stairs(w = 26, steps = 4, M = STONE) {
-  const R = new Raster(w, steps * 3 + 1);
-  for (let i = 0; i < steps; i++) { R.rect(0, i * 3, w, 3, i % 2 ? M.mid : M.mid); R.rect(0, i * 3, w, 1, M.hi); R.rect(0, i * 3 + 2, w, 1, M.lo); }
-  R.rect(0, 0, 2, steps * 3, M.lo); R.rect(w - 2, 0, 2, steps * 3, M.dk);
-  return R;
-}
 
-/* 한 장으로 굽는 표: 이름 → () => Raster (외곽선은 OUTLINE에 든 것만) */
-export const PROPS = {
-  hut: () => house(20, 14, 13, 9, WOOD, THATCH, { chimney: false }),
-  hut2: () => house(22, 16, 14, 10, WOOD2, THATCH, { chimney: true, lamp: true }),
-  cottage: () => house(24, 16, 15, 11, STONE, SLATE, { stone: true, chimney: true }),
-  cottage2: () => house(26, 18, 17, 12, STONE, SLATE, { stone: true, chimney: true, lamp: true }),
-  shop: () => house(26, 16, 15, 10, WOOD, RUST, { chimney: false, sign: '#E8C060', lamp: true }),
-  tent: () => tent(16, CANVAS),
-  tentG: () => tent(18, OLIVE),
-  tentS: () => tent(16, CANVAS, '#B85A4A'),
-  tentBig,
-  woodpile, cart: () => cart('crate'), cartS: () => cart('sack'), cartW: () => cart('wood'),
-  laundry0: () => laundry(0), laundry1: () => laundry(1),
-  well: () => well(true), board, dummy0: () => dummy(0), dummy1: () => dummy(1), target, bench, barrel, pot: () => pot(), pot2: () => pot('#E8C060'),
-  sacks, workbench, hay, signpost, tires, fireRing, pole: () => pole(), crops: () => crops(3), crops4: () => crops(4),
-  palisade, wallS: () => stoneWall(false), wallX: () => stoneWall(true), towerS: () => wallTower(false), towerX: () => wallTower(true), towerW: woodTower,
-  searchlight, wreck, wire, hedgehog, crater, deadBush, bush: () => bush(), bushD: () => bush({ hi: '#8A8A5A', mid: '#6A6A44', lo: '#4E4E34' }),
-  stairsS: () => stairs(30, 4, STONE), stairsW: () => stairs(26, 3, WOOD),
-};
-/* 외곽선을 두르지 않는 것(땅에 붙은 무늬) */
-export const FLAT = new Set(['crater', 'crops', 'crops4', 'fireRing', 'stairsS', 'stairsW']);
-export function propRaster(name) {
-  const f = PROPS[name];
-  if (!f) return null;
-  const R = f();
-  return FLAT.has(name) ? R : outline(R, OUT);
-}
-
-
-// A58: small placed keepsakes. Existing props are reused where the named object
-// matches; the remaining items have deliberately small, distinct code-dot motifs.
-// No asset fetch or new atlas page is required.
-const DECO_FORMS = {
-  desert: ['signpost','cactus','chime','fountain','gem'],
-  snow: ['pole','snowman','lantern','laundry0','bottle'],
-  city: ['signpost','signal','cone','bench','clock'],
-  forest: ['signpost','mushroom','bottle','swing','lantern'],
-  lava: ['fireRing','gem','cairn','fountain','gem'],
-  park: ['ticket','horse','balloon','wheel','garland'],
-  mate: { mungchi:'horn', bori:'pot', nabi:'cushion', fox:'cauldron', penguin:'antenna', cat:'board', sprite:'tea', newt:'drum', puppy:'shelf' },
-  rec: { p:'shield', a:'pole', f:'trophy' },
-  gold: { statue:'statue', gate:'gate', lamp:'lantern' },
-  shop: { bench:'bench', flower:'pot2', fence:'palisade', flag:'garland', lamp:'lantern', well:'well' },
-};
-const DECO_TINT = { desert:'#D7AC67', snow:'#A7D7EA', city:'#E89B65', forest:'#8CBF80', lava:'#D47B5D', park:'#C3A3DD', mate:'#D8AE86', rec:'#C4B6DA', gold:'#F2CE70', shop:'#E0C38F' };
-export function decoRaster(id) {
-  const split = typeof id === 'string' ? id.indexOf('_') : -1;
-  if (split < 0) return null;
-  const group = id.slice(0, split), part = id.slice(split + 1), table = DECO_FORMS[group];
-  if (!table) return null;
-  const idx = ['base','s1','s2','s3','sp'].indexOf(part);
-  const form = Array.isArray(table) ? table[idx] : table[part];
-  if (!form) return null;
-  if (PROPS[form]) return propRaster(form);
-  const R = new Raster(16, 19), a = DECO_TINT[group], d = '#735748', l = '#F8E4BE', m = '#A68B6D', g = '#729B75', b = '#6C9CB5';
-  const q = (x,y,w,h,c=a) => R.rect(x,y,w,h,c);
-  const e = (x,y,rx,ry,c=a) => R.ell(x,y,rx,ry,c);
-  const line = (x,y,X,Y,c=d) => R.line(x,y,X,Y,c);
-  const base = () => { q(3,16,10,2,d); q(4,15,8,1,m); };
-  switch (form) {
-    case 'cactus': q(5,12,6,5,d); q(6,3,4,10,g); q(3,6,3,4,g); q(10,8,3,3,g); q(7,3,1,9,l); break;
-    case 'chime': q(3,3,10,2,d); q(4,5,1,7,l); q(7,5,1,9,a); q(10,5,1,6,l); q(5,14,6,2,a); break;
-    case 'fountain': e(8,15,7,3,d); e(8,14,6,2,b); q(7,6,2,8,m); e(8,7,4,2,b); q(7,3,2,4,l); break;
-    case 'gem': poly(R,[[3,13],[5,5],[10,3],[14,10],[11,16],[5,16]],a); poly(R,[[5,5],[10,3],[9,10],[3,13]],l); base(); break;
-    case 'snowman': e(8,13,5,4,l); e(8,7,3.5,3,l); q(5,3,6,2,d); q(6,1,4,3,d); q(7,6,1,1,d); q(9,7,3,1,a); q(4,10,8,1,b); break;
-    case 'lantern': q(7,3,2,13,d); q(4,5,8,2,d); q(5,7,6,5,a); q(6,8,3,3,l); q(4,12,8,1,d); base(); break;
-    case 'bottle': q(6,3,4,3,d); q(5,6,6,3,b); e(8,12,5,5,a); q(5,9,1,5,l); base(); break;
-    case 'signal': q(7,4,2,12,d); q(5,3,6,9,d); q(6,4,4,2,'#D88572'); q(6,7,4,2,l); q(6,10,4,1,g); base(); break;
-    case 'cone': poly(R,[[8,3],[13,16],[3,16]],a); q(5,11,6,2,l); base(); break;
-    case 'clock': q(7,8,2,8,d); e(8,6,5,5,d); e(8,6,4,4,l); line(8,6,8,3); line(8,6,10,7); base(); break;
-    case 'mushroom': q(7,9,3,7,l); e(8,7,6,4,a); q(5,5,2,1,l); q(10,7,1,1,l); base(); break;
-    case 'swing': line(3,16,5,3); line(13,16,11,3); q(4,3,8,2,d); q(6,5,1,8,m); q(10,5,1,8,m); q(6,13,5,2,a); break;
-    case 'cairn': e(8,15,6,2,d); e(8,11,4.5,3,m); e(8,6,3,2.5,a); q(7,4,2,1,l); break;
-    case 'ticket': q(3,4,10,11,a); q(4,5,8,2,l); q(5,9,6,1,d); q(5,12,4,1,d); base(); break;
-    case 'horse': q(7,3,2,13,d); q(4,9,7,4,a); q(10,5,3,5,a); q(12,4,1,2,l); q(4,13,2,3,a); q(9,12,2,4,a); base(); break;
-    case 'balloon': e(5,5,3,4,a); e(11,6,3,4,l); line(5,9,8,16); line(11,10,8,16); base(); break;
-    case 'wheel': e(8,8,7,7,d); e(8,8,6,6,a); e(8,8,4,4,null); line(2,8,14,8); line(8,2,8,14); line(8,9,4,16); line(8,9,12,16); base(); break;
-    case 'garland': q(2,4,1,13,d); q(13,4,1,13,d); line(2,5,8,8); line(8,8,13,5); q(4,6,2,3,a); q(7,8,2,3,l); q(10,6,2,3,b); break;
-    case 'horn': q(6,9,3,7,d); poly(R,[[4,6],[13,3],[13,12],[4,9]],a); q(12,4,1,7,l); base(); break;
-    case 'cushion': e(8,14,7,3,d); e(8,12,6,4,a); q(5,10,5,1,l); break;
-    case 'cauldron': e(8,12,6,4,d); e(8,9,5,2,m); q(2,9,2,2,d); q(12,9,2,2,d); q(5,16,6,1,d); break;
-    case 'antenna': q(7,5,2,11,d); line(2,6,13,6,m); line(4,3,11,9,m); line(4,9,11,3,m); q(7,4,2,2,a); base(); break;
-    case 'tea': q(2,10,12,3,m); q(3,13,2,4,d); q(11,13,2,4,d); q(5,6,4,4,a); q(9,7,2,2,l); q(6,5,2,1,l); break;
-    case 'drum': e(8,7,6,3,l); q(2,7,12,8,a); e(8,15,6,2,d); line(3,8,6,14,l); line(9,8,12,14,l); break;
-    case 'shelf': q(2,3,12,14,d); q(3,4,10,5,m); q(3,11,10,4,m); q(4,5,3,4,a); q(9,6,3,3,l); q(5,12,5,2,b); break;
-    case 'shield': poly(R,[[3,4],[13,4],[12,11],[8,15],[4,11]],a); q(7,5,2,8,l); q(5,8,6,2,l); base(); break;
-    case 'trophy': e(8,6,4,5,a); q(2,3,2,5,l); q(12,3,2,5,l); q(7,10,2,6,a); base(); break;
-    case 'statue': e(8,5,4,4,a); q(4,8,8,6,a); q(3,9,2,4,l); q(7,2,2,3,l); q(4,14,8,2,d); base(); break;
-    case 'gate': q(2,5,3,12,a); q(11,5,3,12,a); q(2,3,12,3,l); q(5,6,6,2,a); break;
-    default: return null;
-  }
-  return outline(R, OUT);
-}
 
 /* DR7: shared, bounded pixel-art facility tiles. UI only; no simulation values. */
 export const FACILITY_ART_IDS = ['barricade','tower','lamp','bell','magazine','infirmary','mg_tower','mortar'];
-export const FACILITY_ART_LABEL = {barricade:'벽',tower:'감시',lamp:'조명',bell:'종',magazine:'탄약',infirmary:'의무',mg_tower:'기관총',mortar:'박격포'};
+/** 방어시설의 레벨별 도트 그림을 만든다. */
 export function facilityRaster(id, level=1) {
   const lv=Math.max(1,Math.min(3,level|0)), R=new Raster(32,48);
   const m=[WOOD,STONE,METAL][lv-1], dark='#241A2C', gold='#F5CC75', white='#F1E8D6', red='#C65350';

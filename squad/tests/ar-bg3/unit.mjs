@@ -481,3 +481,14 @@ test('a long effect name wraps instead of pushing its remaining time out of the 
   assert.match(css,/\.hud-side \.live-hud-effect>span\{[^}]*min-width:0;[^}]*white-space:normal/);
   assert.match(css,/\.hud-side \.live-hud-effect>b\{flex:none;/);
 });
+
+// These ran only by hand before; each takes well under a second or guards the approved route data.
+import './field-art.mjs';
+import './field-facilities.mjs';
+import './field-facility-quartet.mjs';
+import './field-saw.mjs';
+import './field-terrain.mjs';
+import './field.mjs';
+import './formation-depth.mjs';
+import './native-mole.mjs';
+import './squad-count-badge.mjs';

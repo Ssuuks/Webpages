@@ -11,7 +11,7 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `atLevel` |  |  |  |
-| `heroBasicStats` | 공개 |  |  |
+| `heroBasicStats` | 공개 |  | 대장의 레벨별 기본 공격 수치(피해 · 간격 · 사거리)를 셈한다 |
 | `heroGrowthForPlayer` | 공개 |  | Product screens use the same growth data without internal engine/version jargon |
 | `heroGrowthOf` | 공개 |  |  |
 | `hitBonus` |  |  | 해당 타격 피해의 100% 추가 = 피해 2배 |

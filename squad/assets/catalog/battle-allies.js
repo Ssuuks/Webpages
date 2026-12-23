@@ -22,6 +22,7 @@ const damage = (basis, factor) => ({ kind: 'hp', mode: 'damage', basis, factor }
 // Save/roster keys predate the #297 body-weapon roles. Never reinterpret an old
 // 'rifle' unlock as the new long-range rifle: translate at the battle boundary.
 export const BODY_WEAPON_IDS = Object.freeze({rifle:'bweapon:smg',shotgun:'bweapon:shotgun',marksman:'bweapon:rifle'});
+/** 영웅 명부의 총 이름을 전투용 총 ID로 바꾼다. */
 export function bodyWeaponId(rosterKey) {
   if (!Object.hasOwn(BODY_WEAPON_IDS, rosterKey)) throw new TypeError('Unknown roster gun: '+rosterKey);
   return BODY_WEAPON_IDS[rosterKey];
@@ -126,7 +127,6 @@ const shotTable = [1,4,9,16,25,36,49,64,81,100].map((from, i) => ({ from, shots:
 const shotAttack = [{ n: 1, value: 1 }, { n: 100, value: 2 }, { n: 1000, value: 4 }, { n: 9999, value: 8 }];
 const mod = (key, effects, anchor, extra = {}) => def('bmod', 'ally-' + key, { label: key, maxLv: 1, effects, ...extra }, anchor);
 const val = (kind, value, extra = {}) => ({ kind, value: [value], ...extra });
-const power = (v, src = ['body']) => val('attack.mul', v, { src });
 const rider = key => ({ kind: 'attack.rider', ids: [E(key)], src: ['body'] });
 const profile = key => ({ kind: 'attack.profile', key });
 // C #328 uses loss causes (not prop names): prop covers wall/door/shutter.

@@ -32,7 +32,7 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `bossEta` | 공개 |  | 보스가 분대에 닿기까지 남은 초(지금 걸음으로) |
 | `bossHitFrac` |  |  | 정면에 선 분대의 총알 중 보스에 맞는 몫(퍼짐 ±(반지름+0.3) 중 ±BOSS_HIT 안) |
 | `bossPats` | 공개 |  | 개편 판 보스가 이 구간에 쓰는 패턴(23절 — 시드·구간으로 정해진다, 숨은 난수 없음): ({ k, up }) |
-| `bossPatsAt` | 공개 |  |  |
+| `bossPatsAt` | 공개 |  | 무한모드 k번째 보스가 쓰는 패턴과 강화(배운 패턴만) |
 | `bossSpecFor` |  |  |  |
 | `buildLevel` |  |  |  |
 | `buildLevel0` |  |  |  |
@@ -57,8 +57,8 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `comboEmit` |  |  |  |
 | `comboHalf` |  |  |  |
 | `comboIds` |  |  |  |
-| `comboList` | 공개 |  |  |
-| `comboOn` | 공개 |  |  |
+| `comboList` | 공개 |  | 이 판에서 나올 수 있는 조합 효과 ID |
+| `comboOn` | 공개 |  | 이 판에서 조합 효과가 켜졌는지 본다 |
 | `comboParts` | 공개 |  | 일시정지 '시너지' 칸(ENDGAME.md 23.7): 이 판의 짝마다 가진 재료·모자란 재료 |
 | `combosBy` |  |  | 재료 id를 얻으면 새로 켜지는 시너지들(이미 가졌으면 없다) |
 | `combosOn` | 공개 |  | 개편 판은 짝 넷 + 영웅 짝, 앞 단계 판은 여섯 |
@@ -73,14 +73,14 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `draftExpect` |  |  | roster.heroCap(C)과 같다 |
 | `eggP` | 공개 |  | 대왕이 아닌 무한모드 보스를 잡을 때 펫 알이 나올 확률(뽑기는 화면 쪽 — 시뮬레이션 밖의 난수) |
 | `emit` |  |  |  |
-| `endlessCoins` | 공개 |  |  |
+| `endlessCoins` | 공개 |  | 무한모드 판에서 받을 코인(보스 · 처치 · 상자 · 보너스) |
 | `enhAdd` |  |  | 카드 등급 n(2 희귀·3 전설)이면 대상 id의 강화 하나를 더 쌓는다 |
 | `enhN` | 공개 |  | 카드 강화(roster.ENH): 대상 id의 희귀('r')·전설('l') 강화를 몇 번 뽑았나 |
 | `escort` |  |  | 병사가 너무 적으면 특수병이 떠난다 |
-| `expectAt` | 공개 |  |  |
+| `expectAt` | 공개 |  | 이 레벨까지 왔을 때 기대하는 강화 · 영웅 레벨 |
 | `expectLoadout` |  |  | EXPECT(L)을 newGame 옵션으로 { start, fire, hero } |
 | `finishEndlessBoss` |  |  |  |
-| `finishEndlessModePolicy` | 공개 |  |  |
+| `finishEndlessModePolicy` | 공개 |  | 무한모드 보스를 잡은 뒤의 보상 · 정비 규칙을 쉬는 시간 없이 한 번에 처리한다 |
 | `flameOn` | 공개 |  | 화염병 줄(4단계 — 2회차 엔딩)을 연 무한모드 판인가 |
 | `fmtN` | 공개 |  | 큰 수를 짧게: 9999까지는 그대로, 그 위는 만·억·조(세 자리 유효숫자 — 1.23만, 45.6만, 789만, 1.23억) |
 | `foeLeftover` |  |  | qz = 분대 z(판 중), null이면 레벨 생성용 — 적마다 34m 앞에서 처음 본다고 친다 |
@@ -88,12 +88,12 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `forkCrate` |  |  | 갈림길 d의 보상 상자(위험한 쪽 — 철창이 됐을 수도) |
 | `forkPeek` | 공개 |  | 나침반: 지금 속이 보이는 갈림길 보상 상자(갈림길 알림 'fork'가 뜬 틱부터 — 코 MARK_AHEAD(= RELICS.compass.ahead, 테스트가 본다) m 앞, 아직… |
 | `fxAdd` |  |  | 탄 효과 a를 얻는다(레벨 +1) — 부르는 쪽이 fxCan을 확인한다 |
-| `fxCan` | 공개 |  |  |
+| `fxCan` | 공개 |  | 탄 효과 a를 새로 얻거나 더 올릴 수 있는지 본다 |
 | `fxCount` |  |  |  |
 | `fxCrates` |  |  | 탄종 상자: 무기 단계가 이미 3이면 이번 구간의 무기 강화 상자(갈림길 보상 상자·열쇠 상자 포함)가 탄종 상자로 — 내용물(탄 효과 하나)은 지금 시드로 정해 상자에 싣는다(reward.a… |
 | `fxDropOf` |  |  | 바꿀 때 버릴 효과: 고른 것(drop)이 가진 효과면 그것, 아니면 가장 낮은 레벨(같으면 탄 순서) |
 | `fxFull` |  |  | 44절(개편 판): 칸이 다 찼어도 새 탄 효과 카드는 나온다 — 고르면 가진 효과 하나와 바꾼다(fxReplace) |
-| `fxLv` | 공개 |  |  |
+| `fxLv` | 공개 |  | 이 판에서 탄 효과 a의 레벨(없으면 0) |
 | `fxOf` | 공개 |  | 봇이 보는 탄종 상자 하나 = 병력의 이만큼(특수병 한 명쯤) |
 | `fxReplace` |  |  | 탄 효과 바꾸기: drop을 버리고 a를 Lv(drop) × keep(내림)으로 — 이어서 카드 몫 +1(fxAdd) |
 | `fxSlots` | 공개 |  | 슬롯 수 — 넓은 탄낭(유물)이면 RELICS.pouch.slots |
@@ -121,7 +121,7 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `learnZ` |  |  | 레벨 · 구간에서 길의 것 id가 처음 나오는 자리(z — 없으면 null) |
 | `levelParams` |  |  | 레벨 기준값 |
 | `levelTag` | 공개 |  | BT-C(2026-12-14): 1회차는 지역 끝(c1.js — L15 · 35 · 55 · 75 · 95 · 115)이 대왕(매우 어려움)이고, 지역 안 5의 배수가 정예(어려움)다 |
-| `levelTagInfo` | 공개 |  |  |
+| `levelTagInfo` | 공개 |  | 난이도 표시(어려움 · 매우 어려움 등)의 이름과 보상 배수 |
 | `logX` |  |  |  |
 | `lxAdd` |  |  |  |
 | `lxAt` |  |  |  |
@@ -142,7 +142,7 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `mutRoll` |  |  | 대왕을 잡았다: 다음 바퀴의 변이를 시드·구간으로 정한다(직전과 같은 것은 빼고) — 'mutation' { id, lv(쌓인 단계), eff(받는 단계 — 방역) } |
 | `mutSeg` |  |  | 새 구간에 거는 변이: 장갑(일반 좀비 절반에 arm), 두꺼운 벽(벽·장갑문 체력) |
 | `mutWard` | 공개 |  | 55절: 의무병 Lv5 진화 '방역'(개편 판) — 분대에 Lv5 이상 의무병이 있는 동안 |
-| `nMax` | 공개 |  |  |
+| `nMax` | 공개 |  | 이 판의 최대 병력(무한모드는 상한이 다르다) |
 | `newBld` |  |  | 71절: 기준 BUILD.fireRef(20) |
 | `newEndless` | 공개 |  | pre: 이 보스 뒤 카드 앞에 고른 장 수(유물·총 바꾸기) |
 | `newGame` |  |  |  |
@@ -162,21 +162,21 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `placeElites` |  |  |  |
 | `placeSpecials` |  |  | flame(무한모드 — 화염병 줄(4단계)을 연 판만): 열린 병과 끝에 화염병을 더한다 |
 | `planChunks` |  |  | 청크 순서. 정해진 자리(먼저 정한 것이 이긴다): 첫·마지막 = gate, 소개 청크 = 1번, 새 적 소개 무리 = 3번, 5번째마다 rest, 마지막 바로 앞 = crisis(L3·L4)… |
-| `prepareDonorLevel` | 공개 |  |  |
-| `prepareLevel` | 공개 |  |  |
+| `prepareDonorLevel` | 공개 |  | 2회차가 길을 빌려 쓰는 1회차 레벨을 준비한다 |
+| `prepareLevel` | 공개 |  | 캠페인 레벨을 보스 체력까지 맞춰 준비한다 |
 | `progress` | 공개 |  | 진행률(0~1) — 보스전이면 보스 체력으로 |
 | `radius` | 공개 |  | 72절: 2회차부터도(칸막이 · 세 칸 길) |
-| `radiusCap` | 공개 |  |  |
+| `radiusCap` | 공개 |  | 부대 반지름 상한 |
 | `radiusFor` |  |  |  |
 | `raidBruteHp` |  |  |  |
 | `raidElite` |  |  |  |
-| `raidK` | 공개 |  |  |
+| `raidK` | 공개 |  | 방어전 단계를 1부터 마지막 단계 사이로 맞춘다 |
 | `raidL` | 공개 |  | 행렬 k의 경보 레벨(그 레벨이 처음 열리는 밤 — L5k−1 첫 클리어) |
 | `raidLearn` |  |  | 배운 적: 졸개 learnEvery마리에 하나를 차례로 그 적으로(자폭 = 달려오는 몸, 도약 = 체력 ×) |
 | `raidLook` | 공개 |  | 우두머리 그림의 레벨: 경보 레벨이 속한 지역의 정예(L10i+5), 마지막 행렬은 L60 대왕 |
 | `raidMix` | 공개 |  | 행렬 k(회차 c)의 위협 청크 순서 |
 | `raidMutate` |  |  | 변이(1단계) — 무한모드 mutSeg와 같은 모양을 판을 만들 때 건다 |
-| `raidPlan` | 공개 |  |  |
+| `raidPlan` | 공개 |  | 방어전 단계에서 적 물결이 어떤 차례로 오는지 정한다 |
 | `raidRow` | 공개 |  | 행렬 (c, k)의 기본 수비대와 보정 배수 |
 | `raidTwist` | 공개 |  | 2회차부터의 행렬(STORY.md 7.2): 그 장까지 배운 적(2회차 — 경보 레벨 앞에서 배운 것, 3회차부터 다) 가운데 둘, 변이 mutN개 |
 | `raidWave` |  |  |  |
@@ -191,11 +191,11 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `relicOfferB` |  |  |  |
 | `relicOn` | 공개 |  | 유물 id가 이 판에 켜져 있나(얻었고 아직 쓰지 않았다) |
 | `relicSeg` |  |  | 구간이 시작될 때 유물이 구간에 거는 규칙(한 구간에 한 번 — 고른 카드·유물이 든 뒤): 확성기 — 덧셈 칸의 오르는 빠르기(−로 시작한 빨간 칸은 red배 빨리, 파란 칸은 blue배 —… |
-| `relicsOf` | 공개 |  |  |
+| `relicsOf` | 공개 |  | 무한모드에서 가진 유물 ID(없으면 null) |
 | `rerollBase` |  |  | 56절: 다시 뽑기를 새로 채울 때의 수(판의 기본 + 재굴림 주사위) · 다음에 새로 채우는 보스 수 |
 | `rerollCards` | 공개 |  | 다시 뽑기: 떠 있는 카드(유물 카드도)를 다른 것으로 |
-| `rerollNext` | 공개 |  |  |
-| `rerollsOf` | 공개 |  |  |
+| `rerollNext` | 공개 |  | 다시 뽑기가 새로 채워지는 다음 보스 처치 수 |
+| `rerollsOf` | 공개 |  | 남은 카드 다시 뽑기 횟수 |
 | `resOf` |  |  |  |
 | `rowKind` |  |  |  |
 | `scaleBoss` |  |  |  |
@@ -218,15 +218,15 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `shuffle` |  |  |  |
 | `shutOpen` | 공개 |  | 83절 셔터: 열린 동안(per초마다 open초 — 위상 p.shut × per) 지나가고 총알도 지나간다 |
 | `spBack` |  |  | 쓰러진 특수병이 돌아온다(보스를 잡은 뒤 — 카드가 뜨기 전): 레벨은 BUILD.spBack 몫(최소 Lv1), 자리·호위 병사가 되면 |
-| `spEscort` | 공개 |  |  |
+| `spEscort` | 공개 |  | 특수병 한 명을 데리고 다니는 데 필요한 병력 수 |
 | `spKindsOf` |  |  | 이 판에서 나올 수 있는 병과(특수병 카드·이어하기가 보고, 넷째 자리 유물이 이 수를 본다) |
 | `spLv` |  |  | 그 병과 특수병의 레벨(없으면 0) |
 | `spLvMax` | 공개 |  | 각성·숙련이 열렸나(첫 대왕 뒤부터 — BUILD.awakeFrom) |
 | `spMax` | 공개 |  | 특수병 자리·호위 병사 수(넷째 자리면 RELICS.fourth) |
 | `spawnWave` |  |  |  |
 | `stageTag` | 공개 |  | 화면·정산·전투가 쓰는 1장 등급: 지역 대장(정예)이 5의 배수가 아닌 판(L71 · 91 · 106)에 나와도 '어려움'이고, 쉬어 가는 판은 그다음이다 |
-| `starGoals` | 공개 |  |  |
-| `starsFor` | 공개 |  |  |
+| `starGoals` | 공개 |  | 별 2개 · 3개에 필요한 남은 병력 수 |
+| `starsFor` | 공개 |  | 남은 병력으로 별 개수를 정한다(지면 0) |
 | `startSegmentB` |  |  | 개편 판의 다음 구간: 계약의 위협 배수로 만들고, 게이트 방패를 채운다(자동 보급은 보스를 잡은 정비에서 — trimB) |
 | `supportFor` | 공개 |  | 3패 지원 병력(시작 병력에 더한다): 보정 표의 helpStart(산만한 사람도 대부분 이기지만 늘 이기지는 않게 태그별 HELP_GAIN으로 맞춘 수) |
 | `swapCombos` | 공개 |  | 52절(바꿀 탄 효과 고르기 화면): drop을 버리고 a를 Lv to로 들이면 꺼지는 시너지 · 켜지는 시너지 { off, on } |

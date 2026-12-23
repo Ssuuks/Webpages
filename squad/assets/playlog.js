@@ -1,6 +1,5 @@
 /* 플레이 기록(ENDGAME.md 32절): 판이 끝날 때마다 한 줄 — 버전, 무엇으로 싸웠나(총·탄 효과·특수병·강화·유물), 출처별 피해·처치,
-   무엇에 병사를 잃었나, 어디서 전멸했나. 이 기기(localStorage)에만 쌓인다 — 설정 → '플레이 기록'에서 요약을 보고 JSON으로 복사한다.
-   화면 밖 순수 함수(entryOf·summarize)는 tests/endgame.mjs가 본다 */
+   무엇에 병사를 잃었나, 어디서 전멸했나. 이 기기(localStorage)에만 쌓인다 — 설정 → '플레이 기록'에서 요약을 보고 JSON으로 복사한다. */
 export const LOG_KEY = 'squad-playlog';
 export const LOG_MAX = 300;
 
@@ -72,20 +71,10 @@ export function entryOf(s, o = {}) {
   };
 }
 
+/** 저장된 플레이 기록을 읽는다(망가졌으면 빈 목록). */
 export function loadLog(ls = globalThis.localStorage) {
   try { const a = JSON.parse(ls.getItem(LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
 }
-export function addLog(entry, ls = globalThis.localStorage) {
-  const a = loadLog(ls);
-  a.push(entry);
-  while (a.length > LOG_MAX) a.shift();
-  for (let i = 0; i < a.length - LOG_DETAIL_KEEP; i++) if (a[i] && a[i].x) delete a[i].x;
-  for (let tries = 0; tries < 4; tries++) {
-    try { ls.setItem(LOG_KEY, JSON.stringify(a)); return a.length; } catch { a.splice(0, Math.ceil(a.length / 3)); }   // 저장 공간이 모자라면 오래된 것부터 덜어 낸다
-  }
-  return 0;
-}
-export function clearLog(ls = globalThis.localStorage) { try { ls.removeItem(LOG_KEY); } catch { /* 무시 */ } }
 
 const band = (seg) => { const a = Math.floor((Math.max(1, seg) - 1) / 6) * 6 + 1; return `${a}~${a + 5}`; };
 
@@ -141,7 +130,7 @@ export function summarize(log, ver = '') {
 export const PARTS_LOG_KEY = 'squad-partslog';
 export const PARTS_LOG_MAX = 600;
 let partsObserver = null;
-export function setPartsObserver(fn) { partsObserver = typeof fn === 'function' ? fn : null; }
+/** 부품이 늘거나 준 이유를 기록 쪽에 알린다. */
 export function partsEvent(d, reason, delta, meta = {}) {
   if (!partsObserver || !Number.isInteger(delta) || !delta) return;
   try { partsObserver({ reason, delta, balance: d.parts | 0, cycle: d.cycle | 0, day: d.town?.day | 0, ...meta }); } catch { /* 진단 실패는 놀이를 막지 않는다 */ }
@@ -164,17 +153,11 @@ function uniqueParts(events) {
     seen.add(key); return true;
   });
 }
+/** 저장된 부품 기록을 겹치지 않게 읽는다. */
 export function loadPartsLog(ls) {
   try { const a = JSON.parse((ls ?? globalThis.localStorage).getItem(PARTS_LOG_KEY) || '[]'); return Array.isArray(a) ? uniqueParts(a) : []; } catch { return []; }
 }
-export function addPartsLog(event, ls) {
-  try {
-    ls ??= globalThis.localStorage;
-    const a = loadPartsLog(ls);
-    a.push({ ...event, at: Date.now() });
-    ls.setItem(PARTS_LOG_KEY, JSON.stringify(uniqueParts(a).slice(-PARTS_LOG_MAX)));
-  } catch { /* 저장 공간 부족/차단: 진단만 생략 */ }
-}
+/** 부품 기록을 이유별로 얻은 수 · 쓴 수로 모은다. */
 export function summarizeParts(events) {
   const out = new Map();
   for (const e of uniqueParts(events)) {

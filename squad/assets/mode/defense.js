@@ -5,6 +5,7 @@ import {FOE_BASE} from '../catalog/combat-tuning.js';
 import {HEROES} from '../roster.js';
 import {resolveFacilityLayout} from '../facilities.js';
 
+/** 회차 · 단계에 맞는 방어전 기준 병력과 장비(표에 없으면 가까운 회차에서 늘려 잡는다). */
 export function selectRaidRow(c0,k0,{table:RAIDT,sim:SIM,raid:RAID,raidK}) {
   const c = Math.max(1, Math.floor(c0) || 1), k = raidK(k0);
   const T = RAIDT && RAIDT.sim === SIM && RAIDT.rows ? RAIDT.rows : {};
@@ -15,6 +16,7 @@ export function selectRaidRow(c0,k0,{table:RAIDT,sim:SIM,raid:RAID,raidK}) {
   return { n: 10 + 4 * (k - 1) + 30 * (c - 1), gun: Math.min(RAID.gunMax, 1 + Math.floor((k - 1) / 2) + 4 * (c - 1)), armor: Math.min(RAID.gunMax, 1 + Math.floor((k - 1) / 2) + 4 * (c - 1)), units: [], mul: 1 };
 }
 
+/** 방어전 단계에 섞여 나오는 적 무리 종류. */
 export function selectRaidMix(k0,c,{raid:RAID,raidK,shuffle,hash,version:VERSION}) {
   const k = raidK(k0);
   const kind = RAID.kinds[k - 1];
@@ -22,6 +24,7 @@ export function selectRaidMix(k0,c,{raid:RAID,raidK,shuffle,hash,version:VERSION
   return shuffle({ rs: hash(VERSION, 'raidmix', Math.max(1, c | 0), k) }, RAID.kinds.slice(1, 8)).slice(0, RAID.mixOf[k]);
 }
 
+/** 무리 종류에 맞춰 적 물결의 차례를 정한다. */
 export function selectRaidPlan(k0,c,{raid:RAID,raidK,raidMix}) {
   const k = raidK(k0);
   const kinds = raidMix(k, c);
@@ -31,6 +34,7 @@ export function selectRaidPlan(k0,c,{raid:RAID,raidK,raidMix}) {
   return out;
 }
 
+/** 수비대 · 장비 · 시설을 반영한 방어전 시작 상태를 만든다. */
 export function prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_SP,spMax:SP_MAX,spLvMax,raidRow,raidK,dps}) {
   const dr=opt.fixedFront===true&&!opt.fix&&Array.isArray(opt.facilities)&&opt.facilities.some(f=>f&&f.level>0);
   if(dr)opt={...opt,fire:opt.facilityAmmo??0,wall:0,lamp:0,medic:0};
@@ -112,7 +116,7 @@ const RAID_FRONT_TUNE = Object.freeze({
 
 function raidFrontTuning(c,k,{raidRow,raidK}) {
   const key = Math.max(1, Math.floor(c) || 1) + ':' + raidK(k);
-  // Offline raidtable.mjs can supply a candidate via the existing useRaid hook.
+  // A table row may carry its own wave and boss tuning.
   const override = raidRow(c, k).front;
   if (override && Number.isFinite(override.wave) && override.wave > 0 &&
       Number.isFinite(override.boss) && override.boss > 0) return { wave: override.wave, boss: override.boss };
@@ -149,9 +153,3 @@ function initRaidFront(s,lamp,lv,{raidRow,raidK,dps}) {
 }
 
 
-export function raidOptionsFromRoster(snapshot,garrison) {
-  if(snapshot?.mode!=='defense'||!garrison||typeof garrison!=='object')throw new TypeError('Invalid defense roster projection');
-  const id=snapshot.leaderRef?.id;
-  if(id!==undefined&&(typeof id!=='string'||!id.startsWith('mate:')||id.length===5))throw new TypeError('Invalid defense leader ID');
-  return {...garrison,lead:id?{id:id.slice(5)}:null};
-}

@@ -10,13 +10,13 @@ Source-backed M04 catalog slice, not a product catalog assembly or price table
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `blueprintId` | 공개 |  |  |
+| `blueprintId` | 공개 |  | 방어 도면의 지갑 ID |
 | `def` |  |  |  |
-| `kitId` | 공개 |  |  |
+| `kitId` | 공개 |  | 방어 도구의 지갑 ID |
 | `schema` |  |  |  |
-| `shopItemId` | 공개 |  |  |
-| `signalId` | 공개 |  |  |
-| `walletDefinitions` | 공개 |  |  |
+| `shopItemId` | 공개 |  | 상점 꾸미기 물건의 지갑 ID |
+| `signalId` | 공개 |  | 동료 신호(호출 조각)의 지갑 ID |
+| `walletDefinitions` | 공개 |  | 지갑이 다루는 모든 재화 · 도면 · 물건의 정의를 만든다 |
 
 ## 값
 

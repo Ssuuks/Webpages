@@ -11,8 +11,8 @@ import { createGround } from './pix/ground.js';
 import { frameRaster } from './pix/raster.js';
 import { fitView, makeView } from './view.js';
 
+/** 현장 의뢰 게시판이 열렸는지 본다. */
 export const boardOpen = (d) => maxCycle(d) >= QUEST.cycle;
-export const BOARD_LOCK = '1장 엔딩 필요';
 const PAUSE = '밤 행렬을 막은 뒤 이용 가능';
 const LANDMARKS = ['cactus', 'pine', 'rubble', 'shroom', 'vent', 'booth'];
 const artCache = new Map();
@@ -68,6 +68,7 @@ function regionTile(i) {
   return tile;
 }
 
+/** 현장 의뢰 · 연구소 · 여명의 지도 화면을 만든다. */
 export function createFieldView({ data, village, open, startQuest, startExpedition, sfx, toast }) {
   const $ = (id) => document.getElementById(id);
   const boardRegions = $('fieldQuestRegions');

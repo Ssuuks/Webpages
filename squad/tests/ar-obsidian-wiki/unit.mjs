@@ -328,8 +328,11 @@ test('Code map separates what the game runs from what only remains in the source
   assert.ok(loaded.has('assets/battle/runtime.js')&&loaded.size>100);
   // 게임이 실제로 지나가는 길
   for(const k of ['main.js#pauseStats','domain/defense.js#reduceDefense','domain/roster.js#reduceRoster','persistence/repository.js#createRepository','battle/growth.js#createGrowth','store.js#capStage'])assert.equal(use(k),'사용',k);
-  // 이름만 남은 옛 길
-  for(const k of ['save.js#saveRun','store.js#save','defense.js#buildFac','mates.js#callMany'])assert.equal(use(k),'시험·도구',k);
+  // 아무도 안 쓰는 이름은 남기지 않는다. 시험·도구만 쓰는 것은 쓰는 쪽으로 옮기고, 못 옮긴 것(생성물의 지문, Test Lab이 부르는 것)만 둔다.
+  assert.deepEqual(items.filter(i=>i.use==='미사용').map(i=>i.key),[],'지우세요');
+  const kept=items.filter(i=>i.use==='시험·도구').map(i=>i.key);
+  assert.ok(kept.length<=20,'게임이 안 쓰는 이름이 늘었습니다. 시험 폴더로 옮기거나 지우세요: '+kept.join(', '));
+  assert.equal(use('pix/art.js#ANIM'),'시험·도구');
   assert.equal(by.get('assets/roster.js#AMMO').replaced.to,'assets/catalog/combat-tuning.js#AMMO_LIVE');
   // 모든 함수가 자기 파일 문서에 한 번씩 있고, 게임이 안 쓰는 함수에는 경고가 있다.
   for(const f of mods.keys()){

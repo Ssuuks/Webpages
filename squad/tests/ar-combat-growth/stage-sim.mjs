@@ -95,55 +95,18 @@ test('CG-07 CLI covers the V3 campaign range: --recipes prints a P02 stage (L18)
   assert.deepEqual(makeCandidate(prepareLevel(18)),prepareLevel(18));
 });
 
-test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from the product (sampled rows) and its summary matches',async()=>{
+test('the committed balance matrix is what the product plays now (sampled stages), and its summary matches',async()=>{
+  // Earlier matrices under work/combat-design are records of older rules and are not checked here.
   const {readFileSync}=await import('node:fs');
   const {runMatrix,summarize,parseArgs,line}=await import('../../tools/combat-balance-matrix.mjs');
-  const dir=new URL('../../work/combat-design/cd-bal-cd-hr2-2026-12-21/',import.meta.url);
-  const lines=readFileSync(new URL('matrix.jsonl',dir),'utf8').trim().split('\n'), rows=lines.map(x=>JSON.parse(x));
-  assert.equal(rows.length,2*2*9*34*2);
-  assert.equal(summarize(rows)+'\n',readFileSync(new URL('summary.md',dir),'utf8'));
-  // The historical matrix predates predictive spit and the boss duels (v2.123.0: every stage boss fights its own way), so
-  // its exact stored evidence stays intact as history. What must still hold: the tool is deterministic, writes the same
-  // row shape, and no sampled stage it recorded as won is lost now. Boss evidence: work/combat-design/boss-duel-2026-12-22.
-  const o=parseArgs(['--stages','14-14','--heroes','fox,nabi','--policy','greedy']);
-  const content=await createProductBattleContent();
-  for(const L of [14,18]){
-    const once=async()=>(await runMatrix({...o,stages:[L,L],spitLead:false},content)).map(line);
-    const fresh=await once(),saved=rows.filter(r=>r.L===L&&r.policy==='greedy'&&(r.hero==='fox'||r.hero==='nabi'));
-    assert.deepEqual(await once(),fresh,'L'+L);assert.equal(fresh.length,saved.length);
-    fresh.map(x=>JSON.parse(x)).forEach((r,i)=>{
-      assert.deepEqual(Object.keys(r),Object.keys(saved[i]));
-      for(const k of ['rules','hero','L','profile','start','fire','heroLv'])assert.deepEqual(r[k],saved[i][k],k);
-      if(saved[i].outcome==='won')assert.equal(r.outcome,'won',JSON.stringify(r));
-    });
-  }
-  // Current evidence: every chapter 1 stage under the product rule, four captains. The comparison rows (main before V3 past L35,
-  // with main's own boss HP table) are a frozen record: this product no longer holds that table.
-  const now=new URL('../../work/combat-design/cd-bal-v3-all-2026-12-22/',import.meta.url);
-  const priorLines=readFileSync(new URL('matrix.jsonl',now),'utf8').trim().split('\n');
-  assert.equal(priorLines.length,2*4*114*2);
-  assert.equal(summarize(priorLines.map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',now),'utf8'));
-  // The approved rear-spit guard changes the road outcome. Keep prior full evidence as history.
-  const spit=new URL('../../work/combat-design/cd-bal-v3-spit-2026-12-23/',import.meta.url);
-  assert.equal(summarize(readFileSync(new URL('matrix.jsonl',spit),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',spit),'utf8'));
-  // Three midbosses fight in their own way (v2.130.0): the yeti, the coal worker and the conductor.
-  const midboss=new URL('../../work/combat-design/cd-bal-midboss-2026-12-23/',import.meta.url);
-  assert.equal(summarize(readFileSync(new URL('matrix.jsonl',midboss),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',midboss),'utf8'));
-  // Hero traits (v2.134.0) and the percent recovery (v2.133.0) change 나비 and 보리.
-  const traits=new URL('../../work/combat-design/cd-bal-hero-traits-2026-12-23/',import.meta.url);
-  assert.equal(summarize(readFileSync(new URL('matrix.jsonl',traits),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',traits),'utf8'));
-  // Bosses walk up to the squad (v2.135.0).
-  const advance=new URL('../../work/combat-design/cd-bal-boss-advance-2026-12-23/',import.meta.url);
-  assert.equal(summarize(readFileSync(new URL('matrix.jsonl',advance),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',advance),'utf8'));
-  // Road hazards cost a share of the squad and boulders and mines land in time (v2.136.0, user decision 2026-12-23).
   const current=new URL('../../work/combat-design/cd-bal-traps-2026-12-23/',import.meta.url);
-  const nowLines=readFileSync(new URL('matrix.jsonl',current),'utf8').trim().split('\n');
-  assert.equal(nowLines.length,2*4*114*2);
-  assert.equal(readFileSync(new URL('matrix-before-main.jsonl',now),'utf8').trim().split('\n').length,2*4*80*2);
-  assert.equal(summarize(nowLines.map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',current),'utf8'));
+  const lines=readFileSync(new URL('matrix.jsonl',current),'utf8').trim().split('\n');
+  assert.equal(lines.length,2*4*114*2);
+  assert.equal(summarize(lines.map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',current),'utf8'));
+  const content=await createProductBattleContent(),o=parseArgs(['--stages','14-14','--heroes','nabi','--policy','greedy']);
   for(const L of [18,57,79,99]){
-    const fresh=(await runMatrix({...o,rules:['v3'],heroes:['nabi'],stages:[L,L]},content)).map(line);
-    assert.deepEqual(fresh,nowLines.filter(x=>{const r=JSON.parse(x);return r.L===L&&r.policy==='greedy'&&r.hero==='nabi';}),'L'+L);
+    const fresh=(await runMatrix({...o,rules:['v3'],stages:[L,L]},content)).map(line);
+    assert.deepEqual(fresh,lines.filter(x=>{const r=JSON.parse(x);return r.L===L&&r.policy==='greedy'&&r.hero==='nabi';}),'L'+L);
   }
   assert.throws(()=>parseArgs(['--stages','2-116']),/--stages/);
   assert.throws(()=>parseArgs(['--heroes','nobody']),/--heroes/);

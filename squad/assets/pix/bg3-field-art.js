@@ -1,3 +1,4 @@
+// 벽 · 상자 · 게이트 · 위험 지대의 도트 그림을 불러와 그린다(판정은 맡지 않음).
 import {productImage} from '../product-image-art.generated.js';
 // HD3 field skins: presentation only. Collision positions, HP, gate arithmetic and warnings remain render.js responsibilities.
 const SPECS = [
@@ -6,7 +7,6 @@ const SPECS = [
   ['bg3-gates.png', 3, 2, ['gate-good','gate-bad','gate-zero','gate-unit','gate-pumped','gate-flipped']],
   ['bg3-hazards.png', 2, 1, ['zone-fire','zone-poison']],
 ];
-export const BG3_FIELD_FILENAMES = SPECS.map(([file])=>file);
 // Round badge coordinates to canvas pixels; keep the role head above the outlined HP.
 export function cageHeadBadge(cx, hpTop, iconW, iconH, cssPer, cssSize = 25) {
   const scale = cssSize / (Math.max(iconW, iconH) * cssPer);
@@ -136,9 +136,6 @@ function fieldSawStrip(){
   return sawStrip=cv;
 }
 
-// One authored beveled blade. Bake its rotations once, keep the raised axle
-// stationary, and paint one cached cell using the existing timing and anchor.
-export const FIELD_SAW_ART = 'bg3-saw-beveled.png';
 const MODEL_CELL = 64;
 let modeledSaw;
 function getModeledSaw() {
@@ -171,6 +168,7 @@ function getModeledSaw() {
   })().catch(()=>null);
 }
 
+/** 벽 · 상자 · 게이트 같은 길 위 물건의 그림을 불러와 그리는 도구를 만든다. */
 export function createFieldArt(enabled,onLoad) {
   const skins=new Map(), drawn=new Set();
   let on=enabled, sawModel=null;

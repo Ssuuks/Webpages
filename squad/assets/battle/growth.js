@@ -4,7 +4,6 @@ export const KILLS_PER_STEP = 100;
 export const DISTANCE_MM_PER_STEP = 10000;
 export const GROWTH_STEP_PCT = 5;
 export const MAX_GROWTH_BONUS_PCT = 100;
-export const MAX_GROWTH_STEP = MAX_GROWTH_BONUS_PCT / GROWTH_STEP_PCT; // 20 at the CG-01 step
 // CD-BAL 6: growth pace per mode kind (config.mode.kind): kills or mm per step and the bonus per step (pct), same
 // +100% ceiling. Endless keeps the CG-01 pace (its hero presets are balanced on it). A V3 campaign stage holds 10–57
 // growth-eligible kills (set by its foe count) and 336–616 m to the boss, so the CG-01 pace left attack captains at +0%
@@ -14,6 +13,7 @@ export const GROWTH_PACE = Object.freeze({
   default: Object.freeze({kills: KILLS_PER_STEP, mm: DISTANCE_MM_PER_STEP, pct: GROWTH_STEP_PCT}),
   campaign: Object.freeze({kills: 5, mm: 100000, pct: 10}),
 });
+/** 모드별 전투 성장 속도표를 고른다. */
 export const growthPace = kind => Object.hasOwn(GROWTH_PACE, kind) ? GROWTH_PACE[kind] : GROWTH_PACE.default;
 export const maxGrowthStep = (pace = GROWTH_PACE.default) => MAX_GROWTH_BONUS_PCT / pace.pct;
 
@@ -32,6 +32,7 @@ export const SPECIAL_DAMAGE_COEFFICIENTS = Object.freeze({
 // eight foes three times per cast, each at the single-target budget, so its area basic is cut (2026-12-22, was 1.5).
 // Applied by forces.desired.
 export const HERO_DAMAGE_COEFFICIENTS = Object.freeze({ 'bhero:fox': 1.5, 'bhero:nabi': 1.5, 'bhero:newt': 2, 'bhero:puppy': 0.4 });
+/** 영웅별 피해 계수(표에 없으면 1). */
 export const heroDamageCoefficient = id => HERO_DAMAGE_COEFFICIENTS[id] ?? 1;
 
 // Body gun trade-off, one table for every mode (2026-12-22): range stays with the gun, so the long rifle really fires
@@ -42,6 +43,7 @@ export const BODY_WEAPON_TUNING = Object.freeze({
   'bweapon:shotgun': Object.freeze({rate: 1, power: 1.2}),
 });
 const PLAIN_WEAPON = Object.freeze({rate: 1, power: 1});
+/** 본대 총별 전투 성장 보정값. */
 export const bodyWeaponTuning = id => Object.hasOwn(BODY_WEAPON_TUNING, id) ? BODY_WEAPON_TUNING[id] : PLAIN_WEAPON;
 /** Crowd bonus of a kit's basic attack (kit data `crowd`, V3 only), whole percent: 0 at the reference troops, `bonusPct` at
  *  `fullRatio` times them. It follows the live count, so losses lower it. Kits without `crowd` have none. */
@@ -56,23 +58,29 @@ export const TROOP_PROMOTION_TRIAL = Object.freeze([
   Object.freeze({rank:2, threshold:500, name:'트랙터', pct:30, seconds:5}),
   Object.freeze({rank:3, threshold:1000, name:'전차', pct:50, seconds:6}),
 ]);
+/** 최고 병력이 방금 넘은 병력 진급 단계를 찾는다. */
 export function crossedTroopPromotion(previousPeak, peak){
   for(let i=TROOP_PROMOTION_TRIAL.length-1;i>=0;i--){
     const x=TROOP_PROMOTION_TRIAL[i];
     if(previousPeak<x.threshold&&peak>=x.threshold)return x;
   }
 }
+/** 문턱 병력 수로 진급 단계를 찾는다. */
 export const troopPromotionTier = threshold => TROOP_PROMOTION_TRIAL.find(x=>x.threshold===threshold);
+/** 지금 효과가 남아 있는 병력 진급 단계. */
 export function activeTroopPromotion(growth,tick){
   const p=growth?.promotion;
   return p&&p.untilTick>tick?troopPromotionTier(p.threshold):null;
 }
+/** 병력 수와 보너스로 정하는 본대의 기준 초당 피해. */
 export const bodyDps = (n, bonus = 0) => n * (1 + bonus);
+/** 역할별 영웅 성장 단계(공격형은 처치 수, 방어형은 진군 거리). */
 export const growthStep = (role, kills, mm, pace = GROWTH_PACE.default) => role === 'attack'
   ? Math.min(maxGrowthStep(pace), Math.floor(kills / pace.kills))
   : role === 'defense' ? Math.min(maxGrowthStep(pace), Math.floor(mm / pace.mm)) : 0;
 export const growthMultiplier = (step, pace = GROWTH_PACE.default) => (100 + pace.pct * step) / 100;
 
+/** 특수병의 기준 초당 피해(최고 병력 · 레벨 · 종류별 계수). */
 export function specialDps({n, peak, level, id, bonus = 0}) {
   const coefficient = SPECIAL_DAMAGE_COEFFICIENTS[id] ?? 0;
   return n === 0 || level === 0 ? 0 : peak * (20 + 10 * level) / 100 * coefficient * (1 + bonus);
@@ -89,6 +97,7 @@ export function heroDps({n, peak, captain, kills = 0, mm = 0, cards = 0, bonus =
   return (base + (role === null ? 0 : basis * cards / 10)) * growthMultiplier(growthStep(role, kills, mm, pace), pace) * (1 + bonus);
 }
 
+/** 전투 성장 기록(처치 · 진군 거리)의 처음 값을 만든다. */
 export function createGrowth(z = 0) {
   return {eligibleKills: 0, priorMm: 0, originZ: z, highZ: z};
 }

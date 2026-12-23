@@ -11,7 +11,7 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `$` |  |  |  |
-| `createStoryView` | 공개 |  |  |
+| `createStoryView` | 공개 |  | 이야기 장면을 재생하고 지난 이야기를 보여 주는 화면을 만든다 |
 | `defaultVisual` |  |  | Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain their dedicated legacy views |
 | `hasVNShell` |  |  |  |
 | `lineVisual` |  |  |  |

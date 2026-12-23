@@ -10,13 +10,13 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `choose` | 공개 |  |  |
-| `labInfo` | 공개 |  |  |
+| `choose` | 공개 |  | 연구 갈래를 고른다. 못 고르면 이유를 돌려준다 |
+| `labInfo` | 공개 |  | 연구 단계마다 필요한 노트 · 두 갈래 · 고른 것을 모은다 |
 | `labMeta` | 공개 |  | A single reward formula; M05 supplies exact safe-integer coin base and plans grants instead of mutating… |
-| `labOpen` | 공개 |  |  |
-| `labOpt` | 공개 |  |  |
+| `labOpen` | 공개 |  | 연구소가 열렸는지 본다(2회차 진행) |
+| `labOpt` | 공개 |  | 무한모드 판에 적용할 연구 갈래 목록 |
 | `labPicks` | 공개 |  |  |
-| `newsText` | 공개 |  |  |
+| `newsText` | 공개 |  | 연구소 보상 알림 한 줄의 글 |
 
 ## 값
 

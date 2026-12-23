@@ -10,13 +10,10 @@ N02 owns scores, released stages, daily talks and camp cadence
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `bondProjection` | 공개 |  |  |
-| `createRelationship` | 공개 |  |  |
+| `bondProjection` | 공개 |  | 인연 기록을 화면과 옛 규칙이 읽는 동료 이름 기준으로 바꾼다 |
+| `createRelationship` | 공개 |  | 인연 기록의 처음 값을 만든다 |
 | `owned` |  |  |  |
 | `projection` |  |  |  |
 | `reduceRelationship` | 공개 |  | Receipt is resolved by A01, not UI |
-| `relationshipEpisode` | 공개 | ⚠ 미사용 |  |
-| `relationshipLines` | 공개 | ⚠ 시험·도구만 |  |
-| `relationshipQuery` | 공개 | ⚠ 시험·도구만 |  |
 | `snapshot` |  |  |  |
 | `valid` |  |  |  |

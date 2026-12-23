@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 base = os.getenv("SQUAD_URL", "http://127.0.0.1:8060/squad/").rstrip("/")
-groups = ["operations", "training", "social"]
+groups = ["home", "operations", "training", "social"]
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE") or shutil.which("chromium"))
     page = browser.new_page(is_mobile=True, has_touch=True, device_scale_factor=2,
@@ -90,7 +90,6 @@ with sync_playwright() as pw:
     expect(page.locator("#scrSocial")).to_be_visible()
     page.locator('#scrSocial [data-back="title"]').tap()
     expect(menu.locator('[data-group="administration"]')).to_have_count(0)
-    expect(page.locator("#scrDeco")).to_be_hidden()
     tap_group("training")
     expect(page.locator("#scrHero")).to_be_visible()
     page.locator('#scrHero [data-village-tab="upg"]').tap()

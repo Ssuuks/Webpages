@@ -4,10 +4,10 @@
 
 [코드 지도](../code-index.md) · [코드 열기](../../../../assets/raidtable.js)
 
-방어전 표 — node squad/tools/raidtable.mjs 로 만든다(손으로 고치지 않는다)
+방어전 표 — 옛 엔진의 봇으로 재서 굳힌 값이다
 
 ## 값
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `RAID_TABLE` | 공개 |  | 방어전 표 — node squad/tools/raidtable.mjs 로 만든다(손으로 고치지 않는다) |
+| `RAID_TABLE` | 공개 |  | 방어전 표 — 옛 엔진의 봇으로 재서 굳힌 값이다 |

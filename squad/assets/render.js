@@ -8,11 +8,11 @@ import {createHeroVfx,isSniperHit} from './pix/hero-vfx.js';
    가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
 import { makeView, fitView, project, P } from './view.js';
-import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
+import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
 import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
-import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
+import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createHDSource } from './pix/hd.js';
@@ -22,7 +22,7 @@ import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
 import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-art.js';
 import { SPECIAL_ART, SPECIAL_CAPTIVE_SHEET, specialArt, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { Raster, frameRaster, outline } from './pix/raster.js';
-import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
+import { facilityRaster, FACILITY_ART_IDS } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
@@ -93,7 +93,7 @@ const STEPS4 = [1, 0.75, 0.5, 0.33];
 // Render-only continuous scale. Keep the old contact/full-size cap, not the LOD steps.
 export function projectedScale(want, min = 0.33) { return Math.max(min, Math.min(1, want)); }
 const biomeGroup = (n) => BIOME_GROUP.get(n) || '';   // 지역 시트 → 그 지역(아틀라스 묶음), 나머지는 ''(늘 남는 공용 페이지)
-/* 무기 단계 색. 다섯째(4단계)는 과부하 코일(무한모드 유물)로만 닿는다 — 전기 보라(총알 옆에 튀는 불꽃, drawBullets). core WEAPON과 같은 길이(tests/art.mjs) */
+/* 무기 단계 색. 다섯째(4단계)는 과부하 코일(무한모드 유물)로만 닿는다 — 전기 보라(총알 옆에 튀는 불꽃, drawBullets). core WEAPON과 같은 길이(tests/ar-product-rules/art.mjs) */
 export const WTIER = ['#FFE38A', '#FFB347', '#7FE8FF', '#FF7AD9', '#B98CFF', '#7CFF8A', '#FF5A5A', '#FFFFFF', '#3F7BFF', '#2BE8B0'];   // 총 ★1~10(개편 판)
 const SPARK4 = '#F2E8FF';   // 4단계 총알 옆 전기 불꽃
 /* 유물(무한모드 3·5단계)의 색: 보라 테두리 + 금빛 — 카드(index.html .pick-card.relic)·HUD 줄·나침반 표시가 같은 짝 */
@@ -114,7 +114,7 @@ export function shotAmmo(s) {
   return best;
 }
 const SKILL_LINE = { mungchi: '#FFD84A', bori: '#FF8FB8', nabi: '#7FF0E2', fox: '#FFB070', penguin: '#BFE8FF', cat: '#E6E0F4', sprite: '#F0A8C8', newt: '#FFC040', puppy: '#FFC8E8' };   // 스킬 중 화면 가장자리 속도선
-/* 충돌 크기 보기(?hitbox=1)의 색 — core.hitShapes가 돌려주는 모양 종류(k)마다 하나(tests/art.mjs가 장애물이 있는 판의 모든 k를 본다).
+/* 충돌 크기 보기(?hitbox=1)의 색 — core.hitShapes가 돌려주는 모양 종류(k)마다 하나(tests/ar-product-rules/art.mjs가 장애물이 있는 판의 모든 k를 본다).
    분대(하늘색) · 적·톱날(분홍 타원) · 벽·장갑문·상자·철창(주황 선 — 분대 앞 끝이 닿는 순간 옆으로 겹치면) · 드럼통(빨간 선 — 닿으면 터진다, 분대는 안 다친다) ·
    폭발 반경(주황 원 — 가운데가 이 안인 좀비가 맞고, 이 원에 닿는 상자·철창이 부서진다) · 독침(연두) · 웅덩이(연보라) · 보스 몸통(노랑)·맞붙는 선(빨강) ·
    불 지대(진주황 네모 — 화염병, 가운데가 이 안인 좀비가 탄다) */
@@ -122,7 +122,7 @@ export const HB_COL = {
   squad: '#4FF3FF', foe: '#FF4FD8', saw: '#FF4FD8', wall: '#FFB347', door: '#FFB347', crate: '#FFB347', cage: '#FFB347', drum: '#FF6B5B', blast: '#FF9A3D',
   spit: '#C8FF5A', pool: '#D9A6FF', bossHit: '#FFE34F', bossReach: '#FF5D5D', div: '#FFFFFF', fire: '#FF7A3C',
 };
-/* 불 지대(화염병 — 무한모드 4단계)의 바닥 타일: 한 변 FIRE_TILE m의 바둑판(그린 네모 = core hitShapes 'fire' = 타는 네모, tests/art.mjs).
+/* 불 지대(화염병 — 무한모드 4단계)의 바닥 타일: 한 변 FIRE_TILE m의 바둑판(그린 네모 = core hitShapes 'fire' = 타는 네모, tests/ar-product-rules/art.mjs).
    타일은 두 주황이 번갈아 일렁이고, 테두리는 밝은 선(뭉치 돌격 나팔로 넓어진 지대는 금빛 — 짝 효과가 보이게). 놓인 뒤 FIRE_IGNITE초 동안 던진 병이 날아가며 불이 차오른다 */
 export const FIRE_TILE = 0.5, FIRE_IGNITE = 0.3;
 const GLASS_COL = ['#8FD9A0', '#3F8A5A'];   // 깨진 병 조각(art.js 화염병의 초록 유리)
@@ -150,7 +150,7 @@ export function blastRing(p, n = 24, out = []) {
   return out;
 }
 /* 방패 정예의 방패 자리(원래 크기 픽셀, 좀비 발끝 닻에서): 졸개 프레임마다 — 걷기 1·3, 달려듦 5는 몸이 1px 위(5는 왼쪽으로도 1px).
-   아래로 1px(dy 1) = 방패가 몸보다 카메라 쪽(앞)이라 땅에 닿는 자리가 조금 아래 — 턱까지만 가려 눈·볼이 방패 위로 보인다(tests/art.mjs) */
+   아래로 1px(dy 1) = 방패가 몸보다 카메라 쪽(앞)이라 땅에 닿는 자리가 조금 아래 — 턱까지만 가려 눈·볼이 방패 위로 보인다(tests/ar-product-rules/art.mjs) */
 const SHIELD_DX = [-1, -1, -1, -1, -1, -2], SHIELD_DY = [1, 0, 1, 0, 1, 0];
 export function shieldAt(fr, k = 1) {
   const i = fr >= 0 && fr < SHIELD_DX.length ? fr : 0;
@@ -170,7 +170,7 @@ export function peekOf(s, p, out = {}) {
   else { out.icon = 'men'; if (t === 'men' && r.v) out.text = '+' + r.v; }
   return out;
 }
-/* 벽·장갑문의 그린 높이·두께(m — 폭은 둘 다 x0~x1 그대로). 장갑문은 벽보다 높고 두껍다(같은 자리의 셋째 패턴이 더 단단해 보이게, tests/art.mjs) */
+/* 벽·장갑문의 그린 높이·두께(m — 폭은 둘 다 x0~x1 그대로). 장갑문은 벽보다 높고 두껍다(같은 자리의 셋째 패턴이 더 단단해 보이게, tests/ar-product-rules/art.mjs) */
 export const WALL_H = 1.45, DOOR_H = 1.75, DOOR_D = 0.5;
 const PANEL = {
   good: { hex: '#3E8BEA', line: '#BFE2FF', out: '#1D3F8A', arrow: '#DDF3FF' },
@@ -329,7 +329,7 @@ export const sceneryHash = (z, side) => hashInt(z * 7 + (side > 0 ? 3 : 11));
 export const sceneryX = (h, side) => side * (6.4 + ((h >>> 3) % 34) / 10);
 export const sceneryZ = (h, z) => z + ((h >>> 8) % 50) / 10;
 
-/* 렌더러가 쓰는 프레임 번호(시트 길이와 맞는지 tests/art.mjs가 검사한다) */
+/* 렌더러가 쓰는 프레임 번호(시트 길이와 맞는지 tests/ar-product-rules/art.mjs가 검사한다) */
 const SKINS = (kind) => ['snow', 'city', 'forest', 'lava', 'park'].map((b) => skinOf(kind, b)).filter((n) => n !== kind);
 const ALT3 = ['', 'a', 'b'];   // 무리 변형(f.seed % 3, 그림만)
 export const FRAMES = {
@@ -396,12 +396,11 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
    맨 앞줄 발이 +(SQUAD_DEPTH·R − FORM_IN), 맨 뒷줄 발이 −(SQUAD_DEPTH·R − FORM_IN). 옆 끝 그림들은 위아래로 이어져(틈 없이) 몸 옆을 덮는다.
    병력이 많으면 10·100·1000명을 한 장으로 합쳐 그린다(TIER) — 205명 = 100 한 장 + 10 열 장 + 병사 다섯(셀 수 있게).
    큰 단계가 앞줄(먼 쪽, 화면 위)에, 작은 단계가 뒷줄(영웅 쪽)에 — 단체 사진처럼 큰 그림이 작은 그림 뒤에 가리지 않는다.
-   모두 순수 함수(병력·화면 배율만으로 정해진다 — tests/art.mjs가 검사한다). 그리기 상태(합치기·나누기 움직임)는 렌더러 안에 있다. */
+   모두 순수 함수(병력·화면 배율만으로 정해진다 — tests/ar-product-rules/art.mjs가 검사한다). 그리기 상태(합치기·나누기 움직임)는 렌더러 안에 있다. */
 // BG3 user-approved visual scale; never feed this into battleRadius or squad counts.
 export const TROOP_ART_SCALE = 1.5;
-export const FORM_P = 8;            // 그림자(둥근 네모) 지수
 export const FORM_IN = 0.08;
-/* 합친 병사 단계 — 그림 크기(외곽선 포함 px)는 art.js 시트와의 약속(tests/art.mjs가 spriteBox로 검사한다). 닻은 아래 가운데 */
+/* 합친 병사 단계 — 그림 크기(외곽선 포함 px)는 art.js 시트와의 약속(tests/ar-product-rules/art.mjs가 spriteBox로 검사한다). 닻은 아래 가운데 */
 export const TIER = [
   { worth: 1, sheet: 'soldier', w: 14, h: 14, halfL: 7, halfR: 7, fps: 10, idleFps: 2 },
   { worth: 10, sheet: 'sq10', w: 18, h: 18, halfL: 9, halfR: 9, fps: 10, idleFps: 2 },
@@ -734,7 +733,7 @@ const ppmAt = (g, z) => (g.D > 0 && z < 0 ? 1 / (1 / g.ppm + (z / -g.D) * (1 / g
 const edgeAt = (g, z, t) => g.R * ppmAt(g, Math.min(0, z + TIER[t].h / (4 * g.vb)));
 /* 자리(m, 분대 가운데 기준) — 정확한 배율로 매 프레임 다시 잰다. 줄은 화면에서 고르게(원근: 앞쪽 vf, 뒤쪽 vb). out[i] = { t, x, z, r, j }.
    가운데보다 뒤(가까운 쪽) 줄은 원근으로 화면에서 넓어지는데, 키 큰 그림(중장갑·전차)은 머리가 가운데 깊이까지 솟는다 — 그 줄의 옆 끝은 그림 키 1/4 높이의
-   깊이에서 잰 몸 끝(R·그 깊이의 배율)에 맞춘다: 옆 한가운데서 무는 좀비가 그림 머리에 너무 깊이 파묻히지 않고(5px 안), 뒤 모서리도 비지 않게(tests/art.mjs) */
+   깊이에서 잰 몸 끝(R·그 깊이의 배율)에 맞춘다: 옆 한가운데서 무는 좀비가 그림 머리에 너무 깊이 파묻히지 않고(5px 안), 뒤 모서리도 비지 않게(tests/ar-product-rules/art.mjs) */
 export function formPositions(arr, g, out = []) {
   if (arr.loose) return bg3LoosePositions(arr, g, out);
   if (arr.crowd) return crowdPositions(arr, g, out);
@@ -782,6 +781,7 @@ export const shotgunTracerLook = ({ammo, gold, boost}) => ({
   trail: boost || gold ? GOLD_BULLET : (ammo ? AMMO_COL[ammo] : null) ?? '#f59a37',
   head: boost ? '#FFFFFF' : '#fff9d5', rim: boost?.rim ?? null, len: boost?.len ?? 1,
 });
+/** 지금 켜져 있는 병사 강화 효과(없으면 null). */
 export const troopBoost = (s) => ((s.phase === 'run' || s.phase === 'arena') && s.timedMods?.find((m) => m.promotion && m.left > 0)) || null;
 export function crowdArrange(n, g, artScale = 1, promotionRanks = false) {
   n = Math.max(0, Math.floor(n));
@@ -1055,13 +1055,6 @@ export function heroClearSlot(positions, n, hero) {
   }
   return best;
 }
-/* 한 번에: 병력 n, 분대 반지름 R, 배율 → { comp, arr, g, units: [{ t, x, z, r, j }] } (테스트·처음 그릴 때) */
-export function formationPlan(n, R, ppm, vf, vb, pb) {
-  const g = formGeom(R, ppm, vf, vb, pb);
-  const comp = composeSquad(n, g);
-  const arr = formArrange(comp, g);
-  return { comp, arr, g, units: formPositions(arr, g) };
-}
 /* 특수병 자리: 무리 맨 뒤 바로 뒤 양쪽(분대 폭 안), 셋째는 왼쪽 자리 한 줄 뒤(영웅과 안 겹치게). 영웅은 그 뒤 가운데 */
 export function slotPos(q, i, R, qx) {
   const back = q.z - SQUAD_DEPTH * R - 0.35;
@@ -1138,6 +1131,7 @@ export function muzzleOn(f60, ph, period, low) {
   return ((f60 + ph) % period) === 0;
 }
 
+/** 전투 화면 전체를 캔버스에 그리는 도구를 만든다. */
 export function createRenderer(cvs, opt = {}) {
   const ctx = cvs.getContext('2d', { alpha: false });
   const nativeHD3=opt.bg3Native===true||opt.bg3Pilot===true;

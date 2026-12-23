@@ -20,6 +20,7 @@ import { Raster, frameRaster, outline, downscale, silhouette, toRGBA, rgb } from
 const PAGE = 1024;
 const GPAGE = 256;
 
+/** 크기가 1 이상인 캔버스를 만든다. */
 export function mkCanvas(w, h) {
   const c = document.createElement('canvas');
   c.width = Math.max(1, w);
@@ -432,6 +433,7 @@ export function directBossRaster(name, i, variant = '') {
   return R;
 }
 
+/** 직접 그린 원본이 있으면 그것을, 없으면 기본 그림을 돌려준다. */
 export function sourceRaster(name, i, base, pal, variantPal, variant = '') {
   const boss = directBossRaster(name, i, variant);
   if (boss) {
@@ -560,6 +562,7 @@ export function hdSheetSource(name, src, sh = SHEETS[name]) {
   return src;
 }
 
+/** 도트 그림을 구워 큰 캔버스에 모아 두는 그림판을 만든다. */
 export function createAtlas(opt = {}) {
   const pages = [];
   let buffered = true;   // 준비가 끝나면(release) 바로 쓰기로 바꾼다
@@ -896,7 +899,7 @@ export function createAtlas(opt = {}) {
 }
 
 /* 지역 그림 캐시(오래 안 간 지역 비우기 — 무한모드 30구간 판에서도 아틀라스 페이지가 상한 안): 지역(묶음)을 많아야 keep개 들고 있다.
-   지역 그림은 묶음만의 페이지에 있으니 비우면 페이지가 통째로 빠진다 — 페이지 수 ≤ 공용 페이지 + keep × (지역 하나의 페이지, 지금 1장, tests/art.mjs).
+   지역 그림은 묶음만의 페이지에 있으니 비우면 페이지가 통째로 빠진다 — 페이지 수 ≤ 공용 페이지 + keep × (지역 하나의 페이지, 지금 1장, tests/ar-product-rules/art.mjs).
    - touch(지역): 그 지역을 쓴다(그리는 지역이 바뀔 때·prep을 부를 때 — 최근 쓴 차례).
    - room(지역, 지금 그리는 지역): 그 지역을 굽기 직전에 불러, 묶음이 keep개를 넘게 되면 가장 오래 안 쓴 것부터 비운다(굽을 지역·지금 그리는 지역은 남긴다).
      비운 지역 목록을 돌려준다.

@@ -232,7 +232,7 @@ test('star ammo opens with its village scene once stars and progress are both me
   const {c02RewardLevel,c02AmmoEvent}=await import('../../assets/c02.js');
   const {C1_LEVELS}=await import('../../assets/c1.js');
   const {MAJOR_UNLOCKS,majorNotices}=await import('../../assets/br.js');
-  const {defaults,normalize,ammoOpenOf,ammoEventReady,totalStars}=await import('../../assets/store.js');
+  const {defaults,ammoOpenOf,ammoEventReady,totalStars}=await import('../../assets/store.js');
   const four=['rapid','frost','burst','shock'];
   for(const id of four){
     assert.ok(AMMO[id].stars>3*C1_LEVELS&&AMMO[id].stars%10===0,id+' opens in C02 only');
@@ -243,7 +243,7 @@ test('star ammo opens with its village scene once stars and progress are both me
   const known=new Set([...scenes.map(s=>s.id),...productNarrativeDefinitions().map(d=>d.id.slice('narrative-scene:'.length))]);
   for(const x of MAJOR_UNLOCKS){assert.ok(Number.isInteger(x.L),x.id);if(x.scene)assert.ok(known.has(x.scene),x.id);}
   const fill=(n,per)=>Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,per]));
-  const save=(maxL,{seen=[],tips={},per=3}={})=>{const d=normalize({...defaults(),maxL:C1_LEVELS+1,endSeen:1,cycle:2,stars:fill(C1_LEVELS,per),cyc:{2:{maxL,cur:maxL,stars:fill(maxL-1,per)}},tips});d.story={...d.story,seen};return d;};
+  const save=(maxL,{seen=[],tips={},per=3}={})=>{const d=({...defaults(),maxL:C1_LEVELS+1,endSeen:1,cycle:2,stars:fill(C1_LEVELS,per),cyc:{2:{maxL,cur:maxL,stars:fill(maxL-1,per)}},tips});d.story={...d.story,seen};return d;};
   const ids=d=>majorNotices(d).filter(x=>x.id!=='alarm').map(x=>x.id), saw=id=>[c02AmmoEvent(id)];
   // Stars early, progress late; and progress early, stars late.
   assert.ok(totalStars(save(11))>=AMMO.rapid.stars);assert.deepEqual(ammoEventReady(save(11)),[]);
@@ -265,7 +265,7 @@ test('the removed healing ammo never comes back in product text',async()=>{
   const R=await import('../../assets/roster.js'),{UNLOCK_ITEMS}=await import('../../assets/story.js');
   assert.equal(R.AMMO.cure.name,'소멸탄');
   assert.equal(UNLOCK_ITEMS.cure.name,'소멸탄');
-  const shown=[R.AMMO.cure.name,R.ammoText('cure').good,R.comboText('cureMedic',true),R.FX_EVO.cure,R.FX_EVO2.cure,R.ENH.cure.rare.name,R.ENH.cure.legend.name].join(' ');
+  const shown=[R.AMMO.cure.name,R.ammoText('cure').good,R.comboText('cureMedic',true),R.ENH.cure.rare.name,R.ENH.cure.legend.name].join(' ');
   assert.doesNotMatch(shown,/치료|회복|백신|돌아와|구조대/);
   for(const f of ['roster.js','story.js','main.js','patch.js'])
     assert.doesNotMatch(readFileSync(new URL('../../assets/'+f,import.meta.url),'utf8'),/'치료탄'/,f);

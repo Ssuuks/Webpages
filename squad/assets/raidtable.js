@@ -1,5 +1,5 @@
-/* 방어전 표 — node squad/tools/raidtable.mjs 로 만든다(손으로 고치지 않는다).
-   rows[회차][행렬 k] = 기본 수비대(n 병력 · gun 총 · armor 방탄 · units 병과 조 — guard.baseGuards)와 보정 배수 mul(적 · 벽 · 우두머리 체력), boss(45초를 넘던 칸만 — 우두머리 체력 배수),
+/* 방어전 표 — 옛 엔진의 봇으로 재서 굳힌 값이다. 다시 만드는 도구는 없다(손으로 고치지 않는다).
+   rows[회차][행렬 k] = 기본 수비대(n 병력 · gun 총 · armor 방탄 · units 병과 조)와 보정 배수 mul(적 · 벽 · 우두머리 체력), boss(45초를 넘던 칸만 — 우두머리 체력 배수),
    win = 그 값으로 sloppy0.1 봇(대장 뭉치 Lv3)이 이긴 몫(목표 0.78 — 0.7~0.85). SIM이 다르면 쓰지 않고 초안 식(core.raidRow)으로 만든다. */
 export const RAID_TABLE = {
   sim: 11,

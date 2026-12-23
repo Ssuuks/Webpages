@@ -241,7 +241,6 @@ with sync_playwright() as pw:
     expect(page.locator('#campScene .mate-bond')).to_be_visible()
     tap('#scrSocial [data-back="title"]')
     expect(page.locator('#townFacilityList [data-group="administration"]')).to_have_count(0)
-    expect(page.locator("#scrDeco")).to_be_hidden()
     expect(page.locator("#decoSlots")).to_have_count(0)
     # Returning to town replays the skipped after-scene from the fixture.
     # The open VN is expected over the town screen; finish it with the real

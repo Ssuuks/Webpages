@@ -3,12 +3,10 @@ import assert from 'node:assert/strict';
 import {nativeFoeIdleFrame,bossIdleBreath} from '../../assets/render.js';
 import {bossBand} from '../../assets/chronicle.js';
 import {BIOMES} from '../../assets/roster.js';
-import {BOSS_TEXT} from '../../assets/pix/bosses.js';
 
 test('Bingsu introduction follows the sentries story in both chapters, not the retired furry look',()=>{
  const title='교대를 기다리는 수문장';
  assert.equal(BIOMES.find(v=>v.id==='snow').boss.title,title);
- assert.equal(BOSS_TEXT.snow.title,title);
  assert.equal(bossBand(1,20,'hard','bboss:snow').title,title);
  assert.equal(bossBand(2,25,'hard','bboss:snow').title,title);
 });

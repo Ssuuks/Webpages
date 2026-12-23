@@ -17,7 +17,7 @@ Map types: variables -› placement plan -› campaign level
 | `mapPlan` | 공개 |  | Spreads supplies, waves, walls and traps evenly, merges them into one line and gives each its stretch of road |
 | `mapRecipe` | 공개 |  | Type + overrides -› full input |
 | `q` |  |  |  |
-| `seeded` | 공개 |  |  |
+| `seeded` | 공개 |  | 시드 하나로 늘 같은 순서의 0~1 난수를 내는 함수를 만든다 |
 | `shares` |  |  |  |
 | `type` |  |  |  |
 

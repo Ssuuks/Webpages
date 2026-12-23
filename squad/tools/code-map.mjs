@@ -6,14 +6,6 @@ import {fileURLToPath} from 'node:url';
 import {parse} from './vendor/acorn.mjs';
 
 /** 이름은 남아 있지만 게임은 다른 곳을 쓰는 것. 대상이 사라지거나 게임이 안 쓰게 되면 분석이 멈춘다. */
-const REPLACED_FILES={
-  'assets/save.js':['진행 중인 판과 백업 코드의 옛 저장 경로. 지금 쓰는 함수는 방어전 결과 재전달용뿐이다','assets/app/app.js','assets/app/backup.js','assets/persistence/repository.js'],
-  'assets/store.js':['진행 상태를 읽는 계산은 지금도 쓰지만, 저장·불러오기·구매 함수는 옛 경로다','assets/app/product.js','assets/app/commands.js','assets/persistence/repository.js','assets/domain/roster.js'],
-  'assets/guard.js':['수비대 계산은 지금도 쓰지만, 모집·승급·결과 확정 함수는 옛 경로다','assets/domain/defense.js','assets/domain/settlement.js'],
-  'assets/defense.js':['시설 정의와 계산은 지금도 쓰지만, 건설·훈련·장비·자동 방어를 확정하는 함수는 옛 경로다','assets/domain/defense.js'],
-  'assets/mates.js':['동료 조회는 지금도 쓰지만, 호출·구매·편성을 바꾸는 함수는 옛 경로다','assets/domain/roster.js'],
-  'assets/village.js':['소식 글은 지금도 쓰지만, 대화·보상을 확정하는 함수는 옛 경로다','assets/domain/relationship.js','assets/domain/village.js'],
-};
 const REPLACED_NAMES={
   'assets/catalog/combat-tuning.js#AMMO_NUM':['옛 규칙의 탄종 수치라 고쳐도 전투가 바뀌지 않는다','assets/catalog/combat-tuning.js#AMMO_LIVE'],
   'assets/roster.js#AMMO':['이름·별 조건·색만 현재 값이다. 함께 들어 있는 피해·사거리·감속 수치는 옛 규칙이라 고쳐도 전투가 바뀌지 않는다','assets/catalog/combat-tuning.js#AMMO_LIVE'],
@@ -144,11 +136,8 @@ export function analyze(){
   const by=new Map(items.map(i=>[i.key,i])), q=items.filter(i=>i.use==='시험·도구');
   while(q.length)for(const t of q.pop().calls){const x=by.get(t);if(x?.use==='미사용'){x.use='시험·도구';q.push(x);}}
   const must=(ok,m)=>{if(!ok)throw Error('code-map.mjs 대체 경로 표를 고치세요: '+m);};
-  const unusedOf=f=>items.filter(i=>i.file===f&&i.kind==='함수'&&i.use!=='사용');
-  const replaced=new Map();
-  for(const [f,[why,...to]] of Object.entries(REPLACED_FILES)){must(mods.has(f)&&unusedOf(f).length,f+'에 안 쓰는 함수가 더 이상 없습니다');for(const t of to)must(loaded.has(t),t+'를 게임이 불러오지 않습니다');replaced.set(f,{why,to});}
   for(const [k,[why,t]] of Object.entries(REPLACED_NAMES)){must(by.has(k),k+'가 없습니다');must(by.get(t)?.use==='사용',t+'를 게임이 쓰지 않습니다');by.get(k).replaced={why,to:t};}
-  return {mods,items,by,loaded,replaced,unusedOf,entries:[...new Set(entries)]};
+  return {mods,items,by,loaded,entries:[...new Set(entries)]};
 }
 /** 공장 함수(createRenderer처럼 긴 함수) 안에 이름을 가진 함수. */
 export function innerFunctions(item,text){

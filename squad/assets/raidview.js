@@ -8,11 +8,11 @@ import { townStageInfo } from './town.js';
 import { RAID_GATES, dashText, defenseBadge, raidGateTile, speakerLine } from './settlementart.js';
 import {
   RAID_AT, GUARD, CLASSES, CLASS, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
-  bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, raidReward, raidRecord, winRaid, loseRaid, syncRaid,
+  bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, raidReward,
 } from './guard.js';
 import {
   DEF, KITS, KIT, autoCalc, raidEdge, autoOpen, autoWhy, hireOpen, autoCost, hireCost, sideReward, consFix, consCost, raidOpts,
-  raidTwistInfo, hurtLess, raidBellReturned, facOn, FAC, getDefenseLayout, getFacilityResultStats, trainCost, trainedToday, kitCost, syncDefense,
+  raidTwistInfo, raidBellReturned, facOn, FAC, getDefenseLayout, getFacilityResultStats, trainCost, trainedToday, kitCost, syncDefense,
 } from './defense.js';
 
 const $ = (id) => document.getElementById(id);
@@ -26,6 +26,7 @@ const shortfall = (d, coin, parts = 0) => price(Math.max(0, coin - d.coins), Mat
 const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt(rw.parts)}` : '',
   rw.woke ? `새 주민 +${fmt(rw.woke)}명` : ''].filter(Boolean).map(t => t.replaceAll(' ', '\u00a0')).join('\u00a0· ');
 
+/** 밤 행렬 경보 · 수비대 막사 · 방어 결과 화면을 만든다. */
 export function createRaidView(ctx) {
   /* ctx: { data(), defense(command) → M03, notice(command) → N03, sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();

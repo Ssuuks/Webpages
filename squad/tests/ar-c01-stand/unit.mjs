@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {Worker,isMainThread,parentPort} from 'node:worker_threads';
 import {availableParallelism} from 'node:os';
 import {createProductBattleContent} from '../../assets/battle/product.js';
-import {C1_LEVELS,P01_END} from '../../assets/c1.js';
+import {C1_LEVELS,P01_END,c1BossDef,isMidBossDef} from '../../assets/c1.js';
 import {standardFormations} from '../../tools/combat-stage-recipes.mjs';
 import {playStage} from '../../tools/map-type-check.mjs';
 
@@ -28,8 +28,11 @@ if(!isMainThread){
   });
   const stages=Array.from({length:C1_LEVELS-P01_END},(_,i)=>P01_END+1+i);
   test('standing still in front of the boss loses on every stage after the first settlement; moving wins',async()=>{
-    const runs=await play(stages.flatMap(L=>[{L,hold:[0,-3,3][L%3]},...(L%3===0?[{L,hold:null}]:[])]));
-    assert.equal(runs.length,stages.length+stages.filter(L=>L%3===0).length);
+    // Named bosses and finals are checked standing still from three places in ar-boss-duel.
+    const jobs=stages.flatMap(L=>[...(isMidBossDef(c1BossDef(L))?[{L,hold:[0,-3,3][L%3]}]:[]),...(L%3===0?[{L,hold:null}]:[])]);
+    assert.ok(jobs.filter(j=>j.hold!==null).length>=80);
+    const runs=await play(jobs);
+    assert.equal(runs.length,jobs.length);
     assert.deepEqual(runs.filter(r=>r.hold!==null&&(!r.troops||r.won)).map(r=>`L${r.L}@${r.hold} ${r.left}/${r.troops}`),[]);
     const moving=runs.filter(r=>r.hold===null);
     assert.deepEqual(moving.filter(r=>!r.won||r.left<r.troops*.35||r.seconds>60).map(r=>`L${r.L} ${r.left}/${r.troops} ${r.seconds}`),[]);

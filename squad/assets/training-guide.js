@@ -9,6 +9,7 @@ const heroKits = new Map(alliedBattle.filter(row => row.namespace === 'bhero').m
 const alliedEffects = new Map(alliedL2.filter(row => row.namespace === 'l2effect').map(row => [row.id, row.data]));
 const alliedSupports = new Map(alliedBattle.filter(row => row.namespace === 'bsupport').map(row => [row.id, row.data]));
 const alliedAbilities = new Map(alliedL2.filter(row => row.namespace === 'l2ability').map(row => [row.id, row.data]));
+/** 대장의 레벨별 기본 공격 수치(피해 · 간격 · 사거리)를 셈한다. */
 export function heroBasicStats(id, level) {
   const kit = heroKits.get('bhero:' + id), attack = alliedAbilities.get(kit?.basic?.ability);
   if (!attack || attack.filter !== 'hostile' || !attack.attackType || !(attack.period.value > 0)) return null;

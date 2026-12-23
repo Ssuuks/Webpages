@@ -7,7 +7,7 @@ const html=read('index.html'),main=read('assets/main.js');
 const mounted=new Set(main.match(/const TOPBAR_SCREENS = new Set\(\[([^\]]+)\]/)[1].match(/scr\w+/g));
 const sections=html.split(/(?=<section id="scr\w+")/).slice(1).map(text=>({id:text.match(/scr\w+/)[0],text}));
 // 출격 카드는 전투 직전 카드라 상단이 없고, 생활 시설·주민 명부는 제품 메뉴에서 뺀 화면이다.
-const EXEMPT=new Set(['scrCard','scrDeco','scrRoll']);
+const EXEMPT=new Set(['scrCard','scrRoll']);
 test('every menu screen with a way back uses the shared top bar',()=>{
   for(const {id,text} of sections)if(text.includes('data-back')&&!EXEMPT.has(id)){
     assert.ok(mounted.has(id),id);

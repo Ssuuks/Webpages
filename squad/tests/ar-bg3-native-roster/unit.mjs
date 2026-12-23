@@ -66,3 +66,10 @@ test('Lab preserves its distinct walker and original HOLD policy after de-duplic
  assert.ok(existsSync(pixelGridAssetUrl(rows.find(x=>x.id==='walker'))));
  assert.throws(()=>pixelGridAssetUrl({id:'bad',file:'../a-8x1.png',source:'product'}),/Invalid/);
 });
+
+// These ran only by hand before; each takes well under a second or guards the approved route data.
+import './enemy-size.mjs';
+import './king-crest.mjs';
+import './lines.mjs';
+import './matte.mjs';
+import './product-lines.mjs';

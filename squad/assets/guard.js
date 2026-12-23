@@ -1,16 +1,15 @@
-import { partsEvent } from './playlog.js';
 /* 밤 행렬 · 수비대(STORY.md 7.1~7.3 · 7.6~7.7, PLAN.md 3.5) — DOM 없는 셈.
    - 정예 · 대왕 레벨(L5k)이 회차에서 처음 열리는 밤(L5k−1 첫 클리어) 그 지역 터줏대감의 행렬이 온다. 회차마다 12번(행렬 k = 1~12).
    - 막는 법은 셋 — 직접(방어전 한 판 — core.newRaid) · 자동 · 위임(defense.js). 막지 않은 채 다음 경보가 오면 앞의 행렬은 '지나감'('pass') —
      defense.syncDefense가 수수료 · 보상 없는 자동 방어로 정리한다(지면 'lost' · 잠시의 상태).
    - 수비대(guard)는 줄지 않는다 — 진 방어의 부상은 '잠시 못 나가는' 상태(출격 몇 번 뒤 낫는다)다.
-   - 저장: guard { n, hurt, heal, gun, armor, units, kits, bp, open, uid }, raid { c, done, rec, coin, woke } — store.normalize가 모양을, 여기 syncRaid가 결성 · 지나감을 맞춘다.
+   - 저장: guard { n, hurt, heal, gun, armor, units, kits, bp, open, uid }, raid { c, done, rec, coin, woke } — 여기 syncRaid가 결성 · 지나감을 맞춘다.
    판 규칙(core.js)은 읽기만 한다(행렬 판 · 표 · 경보 레벨). */
-import { RAID, RAID_SP, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, levelTag, newRaid, bossPats } from './core.js';
+import { RAID, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, levelTag } from './core.js';
 import { townPop, townStage, RESCUE } from './town.js';
 import { maxCycle } from './store.js';
-import { BIOMES, BOSS_PAT } from './roster.js';
-import { isWorldEnd, worldOf, C1_LEVELS, RAID_AT, midBossLabel, midBossOf } from './c1.js';
+import { BIOMES } from './roster.js';
+import { worldOf, RAID_AT, midBossLabel, midBossOf } from './c1.js';
 export { RAID_AT };
 
 /* ---------- 수치 [초안 — STORY.md 7.3 · 5.3 · 7.6] ---------- */
@@ -96,9 +95,6 @@ export function raidDue(d) {
   const done = R && R.c === c && R.done ? R.done[raidL(k)] : '';
   return done ? null : { c, k, L: raidL(k) };
 }
-// Fixed-front settlement claim: current alert and unique attempt, including failed retries.
-export function claimDirectRaidSettlement(d,c,k,id){const r=raidDue(d);if(!r||r.c!==c||r.k!==k||typeof id!=='string'||!id||!d.raid)return false;const seen=Array.isArray(d.raid.drSettled)?d.raid.drSettled:[];if(seen.includes(id))return false;d.raid.drSettled=[...seen,id].slice(-64);return true;}
-export const raidDone = (d, c, k) => !!(d.raid && d.raid.c === c && d.raid.done && d.raid.done[raidL(k)]);
 /* A real settlement (including an auto loss) can be a safe return.
    Direct loss leaves the alert live; a skipped alert is not a defense. */
 export function firstRaidSafeReturn(d) {
@@ -106,23 +102,18 @@ export function firstRaidSafeReturn(d) {
   return r?.c===1 && ['direct','auto','hire','lost'].includes(r.done?.[raidL(1)]) && !raidDue(d);
 }
 
-/* 다음 밤 행렬(레벨 카드 · 마을): 진행 중인 회차에서 아직 경보가 오지 않은 첫 행렬과, 그 경보까지 깨야 할 레벨 수. 열둘을 다 맞았으면 null */
-export function raidNext(d) {
-  const c = maxCycle(d);
-  const k = raidTop(d, c) + 1;
-  if (k > RAID.n) return null;
-  const L = raidL(k);
-  const kind = RAID.kinds[k - 1];
-  return { c, k, L, left: Math.max(1, L - cycMaxL(d, c)), name: RAID_KINDS[kind].name };
-}
 
 /* ---------- 수비대 ---------- */
 export const guardOn = (d) => !!(d.guard && d.guard.n > 0);
 /* 병력 상한 = 주민 ÷ 10(결성 10명 아래로는 보지 않는다 — 이미 더 많으면 줄지 않고 모집만 멈춘다) */
 export const guardCap = (d) => Math.max(GUARD.form.n, Math.floor(townPop(d) / GUARD.capDiv));
+/** 마을 단계로 정해지는 병과 조 칸 수. */
 export const unitSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, townStage(d)))];
+/** 경험치로 셈한 병과 조 레벨. 등급의 두 배까지 오른다. */
 export const unitLv = (u) => Math.min(2 * u.grade, 1 + Math.floor((u.xp | 0) / GUARD.lvXp));
+/** 그 등급에서 레벨이 끝까지 올랐는지 본다. */
 export const unitMax = (u) => unitLv(u) >= 2 * u.grade;
+/** 지금 다쳐서 못 나가는 수비대 병력. */
 export const hurtN = (d) => (d.guard ? Math.min(d.guard.n - 1, d.guard.hurt | 0) : 0);
 /* 방어전에 나가는 수비대(newRaid 옵션 — 다친 사람 · 다친 조 빼고) */
 export function guardReady(d) {
@@ -130,16 +121,11 @@ export function guardReady(d) {
   if (!g) return { n: GUARD.form.n, gun: GUARD.form.gun, armor: GUARD.form.armor, units: [] };
   return { n: Math.max(1, g.n - hurtN(d)), gun: g.gun, armor: g.armor, units: g.units.filter((u) => !(u.hurt > 0)).map((u) => ({ cls: u.cls, grade: u.grade })) };
 }
+/** 그 병과를 모집할 수 있는지 본다. */
 export const classOpen = (d, cls) => !!(d.guard && d.guard.open.includes(cls));
+/** 다치지 않은 정찰조가 있는지 본다. */
 export const hasScout = (d) => !!(d.guard && d.guard.units.some((u) => u.cls === 'scout' && !(u.hurt > 0)));
-/* 정찰 보고(방어 시트): 정찰조(다치지 않은)가 있으면 그 행렬 우두머리의 패턴 이름. 판을 하나 만들어 읽는다(같은 c · k면 늘 같다 — 캐시) */
-const scoutCache = new Map();
-export function raidScout(d, c, k0) {
-  if (!hasScout(d)) return { on: false, pats: [] };
-  const k = raidK(k0), key = `${c}:${k}`;
-  if (!scoutCache.has(key)) scoutCache.set(key, bossPats(newRaid({ c, k })).map((p) => ({ k: p.k, name: BOSS_PAT[p.k].name, up: p.up | 0 })));
-  return { on: true, pats: scoutCache.get(key) };
-}
+/** 가진 설계도 종류 수. */
 export const bpCount = (d) => (d.guard ? Object.keys(d.guard.bp).filter((id) => BP[id]).length : 0);
 
 /* ---------- 값 — B(STORY.md 5.3) ---------- */
@@ -179,64 +165,13 @@ export function gearCost(d, id, B = baseB(d)) {
   if (t > GUARD.gear.max) return null;
   return { t, coin: up(B * GUARD.gear.b * t), parts: t >= GUARD.gear.partsFrom ? GUARD.gear.parts * (t - GUARD.gear.partsFrom + 1) : 0 };
 }
+/** 병과 조 하나를 모집하는 값. */
 export const unitCost = (d, B = baseB(d)) => ({ coin: up(B * GUARD.unit.b), parts: GUARD.unit.parts });
 /* 승급: { to, coin, parts, bp(가져야 하는 설계도 수), ready(레벨이 상한), bpOk } | null(5등급) */
 export function promoteCost(d, u, B = baseB(d)) {
   if (!u || u.grade >= 5) return null;
   const i = u.grade - 1;
   return { to: u.grade + 1, coin: up(B * GUARD.promote.b[i]), parts: GUARD.promote.parts[i], bp: GUARD.promote.bp[i], ready: unitMax(u), bpOk: bpCount(d) >= GUARD.promote.bp[i] };
-}
-
-/* ---------- 막사에서 하는 일(저장을 바꾼다 — 성공하면 { ok: true }, 아니면 { ok: false, why }) ---------- */
-const pay = (d, coin, parts = 0, reason = '') => {
-  if (d.coins < coin) return '코인이 모자라요';
-  if ((d.parts | 0) < parts) return '부품이 모자라요';
-  d.coins -= coin;
-  d.parts = (d.parts | 0) - parts;
-  partsEvent(d, reason, -parts);
-  return '';
-};
-export function buyRecruit(d) {
-  const c = recruitCost(d);
-  if (!c) return { ok: false, why: '최대 병력이에요 — 주민이 늘면 더 모집할 수 있어요' };
-  const why = pay(d, c.coin);
-  if (why) return { ok: false, why };
-  d.guard.n += c.n;
-  return { ok: true, n: c.n };
-}
-export function buyGear(d, id) {
-  if (id !== 'gun' && id !== 'armor') return { ok: false, why: '' };
-  const c = gearCost(d, id);
-  if (!c) return { ok: false, why: '가장 높은 단계예요' };
-  const why = pay(d, c.coin, c.parts, 'guard-gear');
-  if (why) return { ok: false, why };
-  d.guard[id] = c.t;
-  return { ok: true, t: c.t };
-}
-export function hireUnit(d, cls) {
-  const g = d.guard;
-  if (!g || !CLASS[cls]) return { ok: false, why: '' };
-  if (!classOpen(d, cls)) return { ok: false, why: `${CLASS[cls].k}번째 밤 행렬 방어 성공 필요` };
-  if (g.units.length >= unitSlots(d)) return { ok: false, why: '분대 칸이 다 찼어요 — 마을이 커지면 늘어요' };
-  const c = unitCost(d);
-  const why = pay(d, c.coin, c.parts, 'guard-unit');
-  if (why) return { ok: false, why };
-  g.uid = (g.uid | 0) + 1;
-  g.units.push({ id: 'u' + g.uid, cls, grade: 1, lv: 1, xp: 0, kit: '', hurt: 0 });
-  return { ok: true };
-}
-export function promoteUnit(d, uid) {
-  const g = d.guard;
-  const u = g && g.units.find((x) => x.id === uid);
-  const c = promoteCost(d, u);
-  if (!c) return { ok: false, why: '가장 높은 등급이에요' };
-  if (!c.ready) return { ok: false, why: `레벨 ${2 * u.grade} 필요 (방어 성공 · 훈련으로 상승)` };
-  if (!c.bpOk) return { ok: false, why: `설계도 ${c.bp}장이 있어야 해요` };
-  const why = pay(d, c.coin, c.parts, 'guard-promote');
-  if (why) return { ok: false, why };
-  u.grade = c.to;
-  u.lv = unitLv(u);
-  return { ok: true, grade: u.grade };
 }
 
 /* ---------- 방어전 결과 ---------- */
@@ -259,41 +194,6 @@ export function raidRecord(s, n0) {
   if (s.squad.n <= Math.max(1, GUARD.close * n0)) r.a = 1;
   if (s.boss && s.boss.t <= GUARD.fast * (s.params && s.params.bossKill || RAID.bossKill)) r.f = 1;
   return r;
-}
-/* 직접 막았다: 보상 · 경험치 · 병과 조 열림 · 기록 · 비상 끝. rnd = 0~1 난수(설계도 30% — 화면은 Math.random, 시험은 고정값).
-   돌려주는 것: { coin, parts, bp, xp, woke, open(새로 열린 병과), rec(새로 든 기록) } */
-export function winRaid(d, c, k0, rec = {}, rnd = Math.random) {
-  const k = raidK(k0);
-  syncRaid(d);
-  const g = d.guard, R = d.raid;
-  const rw = raidReward(d, c, k);
-  d.coins += rw.coin;
-  d.parts = (d.parts | 0) + rw.parts;
-  partsEvent(d, 'raid-direct', rw.parts, { cycle: c, k });
-  let bp = '';
-  if (rw.bp === 'chance') {
-    if (rnd() < GUARD.reward.bpAgain) { const left = BLUEPRINTS.filter((b) => !g.bp[b.id]); bp = left[Math.min(left.length - 1, Math.floor(rnd() * left.length))].id; }
-  } else if (rw.bp) bp = rw.bp;
-  if (bp) g.bp[bp] = 1;
-  for (const u of g.units) if (!(u.hurt > 0)) { u.xp = (u.xp | 0) + rw.xp; u.lv = unitLv(u); }
-  R.woke = (R.woke | 0) + rw.woke;
-  const open = CLASSES.filter((x) => x.k === k && !g.open.includes(x.id)).map((x) => x.id);
-  for (const id of open) g.open.push(id);
-  const L = raidL(k);
-  const was = R.rec[L] || {};
-  const got = {};
-  for (const key of ['p', 'a', 'f']) if (rec[key] && !was[key]) got[key] = 1;
-  if (Object.keys(got).length) R.rec[L] = { ...was, ...got };
-  if (R.c === c) R.done[L] = 'direct';
-  return { coin: rw.coin, parts: rw.parts, bp, xp: rw.xp, woke: rw.woke, open, rec: got };
-}
-/* 주민 명부 '수비대' 장(STORY.md 6.4 · 7.6): 특별 전투 기록이 든 행렬 — 레벨 차례. 기록 글은 GUARD_REC(story.js) */
-export function recList(d) {
-  const rec = (d.raid && d.raid.rec) || {};
-  return Object.keys(rec).map(Number).filter((L) => L > 0).sort((a, b) => a - b).map((L) => {
-    const r = rec[L] || {}, k = Math.round(L / 5);
-    return { L, k, name: RAID_KINDS[RAID.kinds[k - 1]] ? RAID_KINDS[RAID.kinds[k - 1]].name : '', got: ['p', 'a', 'f'].filter((x) => r[x]) };
-  });
 }
 /* 직접 막다 졌다: 병력 20%(다친 사람이 이미 그만큼이면 그대로)와 가장 센 다치지 않은 조 하나가 출격 2번(의무조가 있으면 1번) 쉰다.
    수비대는 줄지 않는다. 다시 하기는 무료 — 비상은 그대로 */
@@ -351,61 +251,3 @@ export function syncRaid(d) {
   if (top && !d.guard) d.guard = formGuard(c, top);
   return had !== JSON.stringify([d.raid, d.guard ? 1 : 0]);
 }
-/* ---------- 기본 수비대(STORY.md 7.9 — 방어전 표의 바탕) ----------
-   '그때까지의 직접 방어 보상을 수비대에 다 쓴' 수비대: 결성(10명 · 1 · 1단계)에서 출발해 행렬을 모두 직접 막고, 다음 행렬 앞에서 받은 코인 · 부품을
-   ① 병력 모집(상한 = 기대 주민 ÷ 10) ② 새로 열린 병과 조(저격 → 중화기 → 의무 → 공병 → 정찰, 칸까지) ③ 공용 장비(싼 쪽부터) 차례로 다 쓴다.
-   기대 주민 = 그때까지의 레벨을 모두 별 2로 깬 구조 · 이주민 + 행렬에서 구한 주민, B = 그 레벨의 기대 정산(expectB). 승급은 넣지 않는다(바닥으로 둔다).
-   회차는 이어서 센다(2회차 수비대 = 1회차 끝의 수비대 + 2회차 보상). 마을 단계(조 칸) = 1회차 1 · 2회차 3 · 3회차부터 4 */
-const HIRE_ORDER = ['sniper', 'heavy', 'medic', 'engineer', 'scout'];
-function popExp(c, L) {
-  let pop = 0;
-  for (let cc = 1; cc <= Math.min(c, RESCUE.cycles); cc++) {
-    const top = cc < c ? 60 : L - 1;
-    for (let l = 1; l <= top; l++) pop += popOfStars(l, 2);
-  }
-  return pop;
-}
-const popOfStars = (L, st) => {   // town.popOf(그대로 — 순환 import를 피해 여기서 같은 식)
-  const t = levelTag(L).tag;
-  const R = t === 'super' ? RESCUE.super : t === 'hard' ? RESCUE.hard : RESCUE.normal;
-  return Math.round(R * RESCUE.star[st]) + (L <= C1_LEVELS && isWorldEnd(L) ? RESCUE.migrant * (worldOf(L) + 1) : 0);
-};
-export function baseGuards(cMax = 3) {
-  const out = {};
-  const g = { n: GUARD.form.n, gun: GUARD.form.gun, armor: GUARD.form.armor, units: [], coins: 0, parts: 0, open: [], woke: 0 };
-  for (let c = 1; c <= cMax; c++) {
-    out[c] = {};
-    const stage = c === 1 ? 1 : c === 2 ? 3 : 4;
-    for (let k = 1; k <= RAID.n; k++) {
-      const L = raidL(k);
-      const B = expectB(L - 1, c);
-      if (!(c === 1 && k === 1)) {
-        const cap = Math.max(GUARD.form.n, Math.floor((popExp(c, L) + g.woke) / GUARD.capDiv));
-        while (g.n < cap) { const n = Math.min(GUARD.recruit.n, cap - g.n), cost = up((B * GUARD.recruit.b * n) / GUARD.recruit.n); if (g.coins < cost) break; g.coins -= cost; g.n += n; }
-        for (const cls of HIRE_ORDER) {
-          if (!g.open.includes(cls) || g.units.length >= GUARD.slots[stage] || g.units.some((u) => u.cls === cls)) continue;
-          const cost = up(B * GUARD.unit.b);
-          if (g.coins < cost || g.parts < GUARD.unit.parts) continue;
-          g.coins -= cost; g.parts -= GUARD.unit.parts; g.units.push({ cls, grade: 1 });
-        }
-        for (;;) {
-          const id = g.gun <= g.armor ? 'gun' : 'armor';
-          const t = g[id] + 1;
-          if (t > GUARD.gear.max) break;
-          const cost = up(B * GUARD.gear.b * t), parts = t >= GUARD.gear.partsFrom ? GUARD.gear.parts * (t - GUARD.gear.partsFrom + 1) : 0;
-          if (g.coins < cost || g.parts < parts) break;
-          g.coins -= cost; g.parts -= parts; g[id] = t;
-        }
-      }
-      out[c][k] = { n: g.n, gun: g.gun, armor: g.armor, units: g.units.map((u) => ({ ...u })) };
-      g.coins += Math.round(GUARD.reward.coin * B);
-      g.parts += GUARD.reward.parts;
-      if (c <= RESCUE.cycles) g.woke += GUARD.woke(k);
-      for (const x of CLASSES) if (x.k === k && !g.open.includes(x.id)) g.open.push(x.id);
-    }
-  }
-  return out;
-}
-
-/* 결성 장면을 볼 차례인가(수비대가 생겼다) — store.sceneReached의 when.guard */
-export const guardFormed = (d) => guardOn(d);

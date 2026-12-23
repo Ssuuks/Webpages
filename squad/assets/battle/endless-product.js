@@ -93,6 +93,7 @@ function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
 
 // Opt-in calibrated pilot; this is a fixed reference, never current/run-start N.
 const ENDLESS_PILOT_REFERENCE=100;
+/** 무한모드 전투를 화면 · 카드 · 정산과 이어 게임에서 쓰는 한 판으로 만든다. */
 export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,growthV3=false,troopPromotion=false}) {
   let initial=screen;
   if(!checkpoint){

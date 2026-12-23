@@ -121,6 +121,7 @@ def cmd_build(hero_id):
           f"// slots follow FRAMES.hero: walk 0-7, idle 8-9, ko 10, cast 11-12, look 13, blink 14.\n"
           "import {hero64MatrixSource} from '../matrix.js';\n\n"
           f"export const HERO64 = Object.freeze({js_object(module)});\n\n"
+          "/** 이 영웅의 64칸 도트 프레임과 총구 자리를 렌더러가 읽는 꼴로 돌려준다. */\n"
           "export function hero64Source(){\n"
           "  const frames=HERO64.slots.map(name=>HERO64.art[name]);\n"
           "  return {...hero64MatrixSource({frames,palette:HERO64.palette}),walkFPS:HERO64.walkFPS,\n"

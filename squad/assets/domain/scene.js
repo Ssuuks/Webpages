@@ -5,11 +5,13 @@ import {endedCycles,maxCycle,cycLevels} from '../store.js';
 import {reject,count,positive} from './progress.js';
 import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
 import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
+/** 장면 기록(본 장면 · 대기 줄 · 이력)의 빈 상태를 만든다. */
 export const createScene=()=>frozen({seen:[],queue:[],history:{}});
 // Catalog replacements retain the existing semantic scene ID (progress/guards).
 // A new catalog-only scene keeps its namespaced ID. A replacement owns both
 // its trigger and frames; the old entry is never a second candidate or fallback.
 const catalogEntries=catalog=>catalog?.list('narrative-scene')??[];
+/** 카탈로그 장면이 옛 장면을 대신하면 옛 ID를, 새 장면이면 자기 ID를 쓴다. */
 export function narrativeSceneId(def){
   const key=def.id.slice('narrative-scene:'.length);
   return C.sceneById(key)?key:def.id;
@@ -19,6 +21,7 @@ function definition(id,catalog){
   const current=catalogEntry(id,catalog);
   return current?.data??null;
 }
+/** 장면을 재생할 제목 · 대사 · 배경음악을 꺼낸다(없으면 null). */
 export function catalogScenePresentation(id,catalog){
   const def=catalogEntry(id,catalog);
   if(!def)return null;
@@ -109,8 +112,10 @@ export function sceneUpcomingIds(s,ctx,catalog,where){
   const d=narrativeProjection({...ctx,scene:s});
   return whereValid(where,d) ? pending(d,s,where,catalog).map(e=>e.id) : [];
 }
+/** 이 계기(where)로 지금 열릴 장면이 하나라도 있는지 본다. */
 export const sceneHasUpcoming=(s,ctx,catalog,where)=>sceneUpcomingIds(s,ctx,catalog,where).length>0;
 
+/** 화면이 읽는 장면 현황(대기 줄 · 다시보기 · 재생 중인 장면 · 기록)을 만든다. */
 export function sceneQuery(s,ctx,catalog=null){
   const d=narrativeProjection({...ctx,scene:s}),a=ctx.active;
   const others=catalogEntries(catalog), owned=new Set(others.map(narrativeSceneId));
@@ -129,6 +134,7 @@ export function sceneQuery(s,ctx,catalog=null){
     records:[1,2].filter(c=>c<=maxCycle(d)).map(c=>({cycle:c,roll:C.rollList(d,c),graves:C.gravesListed(d,c),total:C.gravesTotal(c)})),
     lastLine:C.lastLine(d)});
 }
+/** 장면 명령(대기 · 시작 · 넘기기 · 끝내기 등)을 처리해 새 상태를 돌려준다. */
 export function reduceScene(state,ctx,cmd,catalog=null){
   if(!accepted(ctx,cmd)||!record(state)||!Array.isArray(state.seen)||!Array.isArray(state.queue)||!record(state.history))return reject('INVALID_COMMAND');
   const s=copy(state),d=narrativeProjection({...ctx,scene:s}),events=[],steps=[];

@@ -10,8 +10,9 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, bossStyle, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
+/** 적과 보스가 없는 처음 상태를 만든다. */
 export function createFoes() { return { next: 0, active: [], boss: null }; }
 const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
@@ -279,6 +280,7 @@ const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
 // Legacy front contact distance: squad depth plus the current boss body's front extent.
 const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ctx.st.squad.n, SQUAD_R_CAP) + (bossPhase(d, b)?.depth ?? d.depth) * 0.6;
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
+/** 보스를 전장에 세우고 패턴 시계와 고유 싸움을 준비한다. */
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
   const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, ...shapeOfBody(d.halfX, d.depth, 4),
@@ -301,8 +303,10 @@ const chargePending = b => b.tele.some(x => x.kind === 'charge');
 // Early minimum plus a sublinear rise from the stage's fixed three-star target.
 export const chargeInterruptNeed = (d,star3Troops,hpScale=1) => d.stagger?.contactOnly
   ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) * hpScale : null;
+/** 보스를 비틀거리게 하는 데 필요한 누적 피해(돌진을 막을 때는 따로 정한 값). */
 export const bossStaggerNeed = (d,star3Troops,hpScale,charge) =>
   (charge && chargeInterruptNeed(d,star3Troops,hpScale)) || d.stagger.damage * hpScale;
+/** 보스가 받은 피해를 쌓아 비틀거림 · 돌진 저지를 처리한다. */
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -368,6 +372,7 @@ function startTele(ctx, b, e, i) {
  *  no telegraph is pending), repeats and pattern starts. Without `gap` every due pattern starts (E04 behaviour); with
  *  `gap` one due pattern per start is drawn from the ai stream by weight and the next start waits `gap`. */
 export const activeSweepZones=(boss,t)=>boss?.sweep?.zones?.filter(zone=>zone.until>t)??[];
+/** 보스가 쓸고 지나간 자리에 부대가 있으면 걸리는 이동 속도 배수. */
 export function bossGroundSpeed(ctx){
   const b=ctx.st.foes.boss,sq=ctx.st.squad;
   if(!b||b.down||!b.sweep)return 1;
@@ -376,6 +381,7 @@ export function bossGroundSpeed(ctx){
 }
 /** Starts that move the boss or open an act wait until no other warning is pending. */
 const alone = p => p.kind === 'charge' || p.kind === 'pounce' || p.kind === 'combo' || p.close || p.size !== undefined;
+/** 보스의 단계 전환 · 이동 · 예고 · 공격을 한 틱 진행한다. */
 export function bossUpdate(ctx) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;

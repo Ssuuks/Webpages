@@ -14,15 +14,17 @@
 | `assets/townworld.js` · `townscene.js` | 둘러보는 마을 지도. 2026-12-21 마을 범위 결정으로 제외 | `archive/tests/townworld.mjs` |
 | `assets/vd04map.js` · `vd04/`, `vd04-preview.html`, `testlab/town-vd04.js` | 이동·확대 지도 시범. 같은 결정으로 제외 | `archive/tests/ar-vd04/unit.mjs` |
 | `assets/town/` 14개 | 위 화면들만 쓰던 배경과 메뉴 그림 | Test Lab의 `ssd6` · `ssd7` · `ux-reference` 시안(`vd07` · `v1`) |
-| `assets/battle/motion.js` | 전투 런타임으로 대체된 옛 이동 계산 | `tests/ar-b01`, `tests/archived-pre-e07` |
-| `assets/domain/loadout.js` | 제품에 연결되지 않은 편성 계산 | `tests/ar-m02`, `tests/ar-combat/projection.mjs` |
+| `assets/battle/motion.js` | 전투 런타임으로 대체된 옛 이동 계산 | 없음 |
+| `assets/domain/loadout.js` | 제품에 연결되지 않은 편성 계산 | 없음 |
 | `assets/catalog/sample-*.js` | 카탈로그 검증용 예제 자료 | `tests/ar-c01` |
-| `tools/` 15개 | 끝난 측정·이관에 쓴 1회성 도구와 결과 | `ENDGAME.md` 등 측정 기록의 출처. 문서에 `tools/이름`으로 적힌 것은 여기서 찾는다 |
+| `tools/` 11개 | 끝난 측정·이관에 쓴 1회성 도구와 결과 | `ENDGAME.md` 등 측정 기록의 출처. 여기 없는 도구는 아래 커밋에서 찾는다 |
 | `squad-next/` | 2026-12-11 개발 중단·동결 | `tools/battle-hd.mjs`(어셋 컴파일러), `inspect-legacy-code.mjs`, 수동 CI 2개. 과거 문서의 `squad-next/` 경로는 여기를 가리킨다 |
 
-보관 시험은 자동 CI 대상이 아니다. 필요할 때 직접 돌린다.
+## 옛 시험과 도구를 다시 돌리려면
+
+2026-12-24에 옛 엔진 복사본, 그것을 검사하던 시험, 측정 도구(`bench` · `caltable` · `cyctable` · `raidtable` · `endless` · `curve` · `coinflow` 등)를 지웠다. 지금 게임이 쓰지 않는 코드에 매달려 있어 결과가 제품과 맞지 않았다. 과거 문서에 적힌 수치를 다시 확인하려면 지우기 직전 커밋을 따로 꺼내 돌린다. 이 폴더의 보관 시험과 도구도 마찬가지다.
 
 ```
-node --test squad/archive/tests/townworld.mjs   # 9개 중 2개는 이동 전부터 실패(새 동료·꾸미기 수 미반영)
-node squad/archive/tests/ar-vd04/unit.mjs
+git worktree add ../squad-old fa2ba31e
+node --test ../squad-old/squad/tests/run.mjs
 ```

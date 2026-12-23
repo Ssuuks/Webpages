@@ -4,13 +4,13 @@
 
 [코드 지도](../../code-index.md) · [코드 열기](../../../../../assets/persistence/repository.js)
 
-파일 설명 주석 없음.
+저장본 읽기 · 쓰기 · 복구를 맡는다(쓰는 탭 하나, 지급 영수증 보존)
 
 ## 함수
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `createRepository` | 공개 |  |  |
+| `createRepository` | 공개 |  | 저장본을 읽고 쓰고 고치는 저장소를 만든다(쓰는 탭 하나, 영수증 보존) |
 | `errorResult` |  |  |  |
 | `fail` |  |  |  |
 | `keyOf` |  |  |  |

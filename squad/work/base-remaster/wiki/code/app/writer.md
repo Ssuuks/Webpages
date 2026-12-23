@@ -10,7 +10,7 @@ AR-I-A01: advisory single-writer lock
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `createWriterLock` | 공개 |  |  |
+| `createWriterLock` | 공개 |  | 저장을 쓰는 탭을 하나로 정하는 잠금(얻기 · 빼앗기 · 놓기 · 잃음 알림)을 만든다 |
 
 ## 값
 

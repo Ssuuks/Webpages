@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import { DT } from '../../assets/kernel/contracts.js';
 import { VMAX } from '../../assets/battle/geometry.js';
-import { onPad, forwardMul } from '../../assets/battle/field.js';
+import { padsAt, forwardMul } from '../../assets/battle/field.js';
 import { createL2Session } from '../../assets/battle/l2/engine.js';
 import { unitSpec, slot } from '../ar-cd-e01/fixtures.mjs';
 import assert from 'node:assert/strict';
@@ -374,11 +374,11 @@ test('B1 rolling drum uses prop label, retains foe registry, moves and excludes 
 });
 test('B4 pad x/z centre boundaries, legacy full-width and malformed range admission',()=>{
   const ctx={stage:{pads:[{x0:-2,x1:0,z0:1,z1:3,mul:2}]},st:{squad:{x:-2,z:1}}};
-  assert.ok(onPad(ctx));assert.equal(forwardMul(ctx),2);
-  ctx.st.squad.x=0;ctx.st.squad.z=3;assert.ok(onPad(ctx));
-  ctx.st.squad.x=0.001;assert.ok(!onPad(ctx));assert.equal(forwardMul(ctx),1);
-  ctx.st.squad.x=-1;ctx.st.squad.z=3.001;assert.ok(!onPad(ctx));
-  ctx.stage.pads=[{z0:0,z1:5,mul:2}];ctx.st.squad.x=4;assert.ok(onPad(ctx));
+  assert.ok(padsAt(ctx).length);assert.equal(forwardMul(ctx),2);
+  ctx.st.squad.x=0;ctx.st.squad.z=3;assert.ok(padsAt(ctx).length);
+  ctx.st.squad.x=0.001;assert.ok(!padsAt(ctx).length);assert.equal(forwardMul(ctx),1);
+  ctx.st.squad.x=-1;ctx.st.squad.z=3.001;assert.ok(!padsAt(ctx).length);
+  ctx.stage.pads=[{z0:0,z1:5,mul:2}];ctx.st.squad.x=4;assert.ok(padsAt(ctx).length);
   for(const pad of [{x0:1},{x1:1},{x0:2,x1:1},{x0:-6,x1:1},{x0:-1,x1:6},{x0:NaN,x1:1}])
     assert.throws(()=>make({pads:[{z0:0,z1:3,mul:2,...pad}]}),/pads/);
 });

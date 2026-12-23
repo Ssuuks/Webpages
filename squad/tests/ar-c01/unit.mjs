@@ -2,12 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { compileCatalog, CatalogError } from '../../assets/catalog/compile.js';
-import { representativeDefinitions, createRepresentativeCatalog } from '../../archive/assets/catalog/sample-data.js';
+import { representativeDefinitions } from '../../archive/assets/catalog/sample-data.js';
 import { sampleContracts } from '../../archive/assets/catalog/sample-schema.js';
 import { stableId, ValidationError } from '../../assets/kernel/contracts.js';
-import { HEROES, HERO_MAX_LV, heroesEarned, heroVal } from '../../assets/roster.js';
-import { FOE_BASE, UNLOCK, levelParams, applyOp } from '../archived-pre-e07/core.js';
-import { FACILITY_TRIAL, facilityMoveRate, getDefenseLayout } from '../archived-pre-e07/facilities.js';
 
 const d=(namespace,key,data)=>({namespace,id:stableId(namespace,key),source:'unit fixture',data});
 const n=(extra={})=>({type:'number',...extra});
@@ -125,41 +122,6 @@ test('AR-03 typed compare accepts numeric, string, boolean and enum values witho
   assert.throws(()=>run('constructor','eq','x'),{code:'CONDITION_KIND'});
   const defs=fixture();defs[1].data.condition={kind:'compare',metric:{kind:'seen'},op:'eq'};
   assert.throws(()=>compileCatalog({schemaVersion:1,rulesVersion:1,profile:'fixture',definitions:defs},typed),{code:'REQUIRED',field:'data.condition.value'});
-});
-test('legacy source-backed actor, skill, effects and enemy behavior parameters',()=>{
-  const c=createRepresentativeCatalog(),a=c.require('actor','actor:mungchi').data;
-  const s=c.require('skill',a.kitIds[0]).data,e=c.require('effect',s.effects[0]).data;
-  assert.equal(c.profile,'fixture');
-  assert.equal(a.unlock.value,HEROES.mungchi.unlock.L);
-  for(const maxL of [1,2,3,4]) assert.equal(maxL-1>=a.unlock.value,heroesEarned(maxL,0).includes('mungchi'));
-  assert.equal(a.unlock.metric.kind,'max-cleared-level');assert.equal(a.unlock.op,'gte');
-  assert.equal(s.cooldown.value,HEROES.mungchi.skill.cd);assert.equal(s.duration.value,HEROES.mungchi.skill.dur);
-  assert.deepEqual(e.rule.levelEndpoints,HEROES.mungchi.num.dmg);
-  assert.deepEqual(e.rule.endpointLevels,[1,HERO_MAX_LV]);
-  e.rule.endpointLevels.forEach((lv,i)=>assert.equal(e.rule.levelEndpoints[i],heroVal('mungchi','dmg',lv)));
-  const f=c.require('enemy','enemy:grunt').data;
-  assert.equal(f.radius.value,FOE_BASE.grunt.r);assert.equal(f.speed.value,FOE_BASE.grunt.spd);
-  assert.equal(f.home.value,FOE_BASE.grunt.home);assert.equal(f.homeDist.value,FOE_BASE.grunt.homeDist);
-  assert.equal(f.behavior.kind,'walk-home');
-});
-test('legacy stage availability and facility growth/effect equivalence',()=>{
-  const c=createRepresentativeCatalog(),s=c.require('stage','stage:campaign-3').data;
-  assert.equal(levelParams(s.level).L,s.level);
-  const g=c.require('gate',s.gateIds[0]).data,w=c.require('obstacle',s.obstacleIds[0]).data;
-  assert.equal(g.introducedAt,UNLOCK.mul);assert.ok(levelParams(s.level).maxMul>0);assert.equal(applyOp(3,'mul',2,100),6);
-  assert.equal(w.introducedAt,UNLOCK.wall);assert.equal(s.level,UNLOCK.wall);
-  assert.equal(c.require('enemy',s.enemyIds[0]).id,'enemy:grunt');
-  const f=c.require('facility','facility:lamp').data,e=c.require('effect',f.effects[0]).data.rule,b=c.require('growth',f.growthId).data;
-  const legacy=FACILITY_TRIAL.lamp;
-  assert.equal(f.hp,legacy.hp);assert.equal(f.auto,legacy.auto);assert.equal(e.range.value,legacy.range);assert.equal(e.fraction,legacy.slow);
-  assert.equal(getDefenseLayout({fort:{fac:{lamp:99}}})[0].level,b.maxLevel);
-  for(let level=1;level<=b.maxLevel;level++){
-    const state={raid:{facilities:[{id:'lamp',state:'READY',z:8,level,spec:legacy}]}};
-    for(const x of [0,-5,5,-5.01,5.01]) for(const dz of [0,-12,12,-12.01,12.01]){
-      const expected=Math.abs(x)>e.maxAbsX.value||Math.abs(dz)>e.range.value?1:1-Math.min(e.max,e.fraction*(1+b.perLevelMultiplier*(level-1)));
-      assert.equal(facilityMoveRate(state,{x,z:8+dz}),expected);
-    }
-  }
 });
 test('new content ID reuses existing definition and rule; no content ID dispatch',()=>{
   const defs=representativeDefinitions();

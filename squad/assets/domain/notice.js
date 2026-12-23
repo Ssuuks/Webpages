@@ -2,11 +2,11 @@
 // All events are supplied by A01's admitted transaction; never grant rewards.
 import * as BR from '../br.js';
 import {appendNews,NEWS_MAX,normalizedNews} from '../brstate.js';
-import {newsText} from '../village.js';
 import {count,reject} from './progress.js';
 import {accepted,copy,frozen,legacyMate,narrativeProjection,own,record,stableMate,token} from './narrative-context.js';
 const sources=new Set(['progress','call','pick','signal','boss']);
 const kinds=new Set(['bond','quest','send','lab','deco','joy','mig','fest']);
+/** 합류 · 결과 · 소식 알림의 빈 상태를 만든다. */
 export const createNotice=()=>frozen({acquisitions:[],news:[],newsIds:[],newsSerial:0,projectedReceipts:[],results:[]});
 function projection(state,ctx){
   const d=narrativeProjection(ctx);
@@ -30,15 +30,10 @@ function cardFor(e,key){
     default:return null;
   }
 }
-export function noticeQuery(state,ctx){
-  const d=projection(state,ctx),head=BR.newsHead(d);
-  return frozen({acquisitions:BR.acquisitionCards(d),settlements:BR.settlementCards(d),
-    head:head?{...head,text:newsText(head.news),action:BR.newsAction(d)}:null,
-    news:state.news,alarm:BR.alarmAction(d),defenseNews:d.raid?.news??[],results:state.results});
-}
 const valid=state=>record(state)&&Array.isArray(state.acquisitions)&&Array.isArray(state.news)&&Array.isArray(state.newsIds)&&
   state.newsIds.length===state.news.length&&state.news.length<=NEWS_MAX&&count(state.newsSerial)&&
   Array.isArray(state.projectedReceipts)&&Array.isArray(state.results);
+/** 알림 명령(사건 반영 · 확인 등)을 처리해 새 상태를 돌려준다. */
 export function reduceNotice(state,ctx,cmd){
   if(!accepted(ctx,cmd)||!valid(state))return reject('INVALID_INPUT');
   const steps=[],events=[];

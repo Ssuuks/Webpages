@@ -1,3 +1,9 @@
+// Manual check, not run by CI: the current save store on a real browser's IndexedDB. Two tabs saving at once,
+// a save aborted just before a settlement commits, no second payment, damaged-save repair.
+// Run it when persistence/ or the settlement path changes:
+//   npm install --prefix /tmp/p01 playwright-core
+//   P01_BROWSER_DEPS=/tmp/p01 CHROMIUM_PATH=<Chrome or Chromium binary> node squad/tests/ar-p01/browser.mjs
+// Success prints two PASS lines and exits 0.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';

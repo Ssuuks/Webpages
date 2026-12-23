@@ -1,5 +1,5 @@
 import {AMMO_NUM,RECOVERY_TUNING as RT} from './catalog/combat-tuning.js';
-import { worldOf, ammoUnlockRegion } from './c1.js';
+import { worldOf } from './c1.js';
 import { MATES_DATA, progressOnlyJoin } from './catalog/roster-legacy-data.js';
 /* 영웅·특수병과 명단 — 이름·소개·수치를 한곳에 둔다(시뮬레이션·화면·테스트가 함께 읽는다). DOM 없음. */
 
@@ -63,6 +63,7 @@ export const UNITS = {
 export const UNIT_IDS = Object.keys(UNITS);
 /* 특수병 수치 lv[k]의 그 레벨 값. Lv1..SP_LV_MAX는 표 그대로, 그 위(무한모드)는 over의 규칙으로 Lv3 값에서 이어 간다(소수 셋째 자리까지) */
 const r3 = (x) => Math.round(x * 1000) / 1000;
+/** 특수병의 레벨별 수치. 표를 넘는 레벨은 식으로 늘린다. */
 export function unitVal(k, key, lv) {
   const t = UNITS[k].lv[key];
   const l = Math.max(1, Math.floor(lv) || 1);
@@ -81,7 +82,7 @@ export const synergyOf = (lv) => { const l = Math.max(1, Math.floor(lv) || 1); r
 
 /* 영웅: 한 판에 한 명 출격. 합류는 진행 조건으로 무료, 레벨(1~5)은 코인으로 올린다.
    스킬은 게이지가 차면 버튼(또는 자동)으로 쓴다. 수치는 Lv1→Lv5 선형 — num의 [Lv1, Lv5]를 시뮬레이션(core.js)과 소개 글이 함께 읽는다.
-   세 영웅은 같은 레벨이면 집중한 사람(sloppy0.1)의 승률이 ±5%p 안이 되게 맞췄다(tools/bench.mjs --hero). */
+   세 영웅은 같은 레벨이면 집중한 사람(sloppy0.1)의 승률이 ±5%p 안이 되게 맞췄다. */
 // CD-HR2 설명 정비(2026-12-21): 기본 skill·passive 문구는 카탈로그(battle-allies.js)의 실행값을 읽는다.
 // 개편 판 skillB·passiveB와 수치 필드(num·cd·dur)는 그대로 둔다.
 import { battle as ALLY_BATTLE, l2 as ALLY_L2 } from './catalog/battle-allies.js';
@@ -129,7 +130,7 @@ export const HEROES = {
     passive: { name: '나비 눈', text: (lv) => `${kitAbility('basic-nabi').period.value}초마다 가장 강한 적 저격\n저격수 공격력 +${pctOf(kitMod('nabi-passive', 'attack.mul', lv) - 1)}%` },
     skill: { name: '벌처럼 쏜다', cd: 15, dur: 3, text: () => { const b = kitAbility('hero-nabi').burst; return `가장 강한 적을 ${b.count}발 연속 저격`; } },
   },
-  /* ---- 고개 길 여섯의 대장 키트(STORY.md 4.2 · PLAN.md 단계 4) — 짝 특수병은 없다(그 몫까지 키트 수치에 넣어 쟀다: tools/herobench.mjs).
+  /* ---- 고개 길 여섯의 대장 키트(STORY.md 4.2 · PLAN.md 단계 4) — 짝 특수병은 없다(그 몫까지 키트 수치에 넣어 쟀다).
      판 규칙은 core.js의 그 id 길에서만 돈다(옛 판 해시 그대로). id는 옛 펫 id 그대로 ---- */
   fox: {
     name: '모루', role: '공격', color: '#E8B86A',
@@ -221,6 +222,7 @@ export const CAPS = { upgOpen: 20, upgStep: 5, upgFinal: 30, heroOpen: HERO_MAX_
    coin: 무한모드 정산 코인 +coin·N %p(보급 강화의 % 에 더한다 — 판에는 안 든다)
    값 +N → +N+1 = base × grow^N(+1 5,000 · +10 3.1만 · +20 19만). 강화 id(start · fire · coin)마다 하나 — 시작 병력 칸이 방호(무한모드는 시작 병력이 거의 안 든다) */
 export const FIN = { fire: 1.02, def: 0.03, coin: 5, base: 5000, grow: 1.2 };
+/** 최종 강화 n단계의 값(코인). */
 export const finCost = (n) => Math.round(FIN.base * Math.pow(FIN.grow, Math.max(0, n | 0)));
 const finPc = (x) => Math.round(x * 100);
 /* what: 무엇이 · v(n): 그 +N의 값(짧게) · text(n): 한 줄 */
@@ -240,7 +242,6 @@ export function heroEff(lv) {
 }
 
 function lerp(a, b, lv) { return a + ((b - a) * (heroEff(lv) - 1)) / (HERO_MAX_LV - 1); }
-export const heroLerp = lerp;
 /* 영웅 수치 num[k]의 그 레벨 값([Lv1, Lv5]면 사이를 선형으로, 숫자 하나면 그대로) */
 export function heroVal(id, k, lv) { const v = HEROES[id].num[k]; return Array.isArray(v) ? lerp(v[0], v[1], lv) : v; }
 const hv = heroVal;
@@ -262,21 +263,11 @@ export function heroCapC(cycle, maxL) {
   return Math.min(CAPS.heroFinal, Math.max(HERO_MAX_LV + up - HERO_LV_PER_CYCLE, Math.min(HERO_MAX_LV + up, up + heroCap(maxL))));
 }
 
-/* 진행으로 합류한 영웅 목록(지난 진행에도 소급) */
-export function heroesEarned(maxL, stars) {
-  const out = [];
-  for (const id of HERO_IDS) {
-    const u = HEROES[id].unlock;
-    if (u.type === 'clear' && maxL > u.L) out.push(id);
-    else if (u.type === 'stars' && stars >= u.n) out.push(id);
-  }
-  return out;
-}
 
 /* 펫(ENDGAME.md 6절): 영웅과 별개로 분대를 따라다니는 작은 동료. 한 판에 한 마리. 스스로 공격하지 않는다 —
    한 마리에 효과 하나, 효과는 '확률로 터지고' 터졌을 때의 크기는 고정, 레벨(1~10)이 올리는 것은 확률이다.
    p: [Lv1, Lv10] 확률(선형). fx: 시뮬레이션(core.js)이 보는 효과 이름.
-   만렙 한 마리 = 화력 강화 두세 단계(화력 +5~10%) 상당을 목표로 식으로 어림한 수치(봇 확인은 tools/petbench.mjs) */
+   만렙 한 마리 = 화력 강화 두세 단계(화력 +5~10%) 상당을 목표로 식으로 어림한 수치 */
 export const PET_MAX_LV = 10;
 export const PETS = {
   fox: {
@@ -337,8 +328,6 @@ export const PETS = {
     fxName: '먼 저격', text: (lv) => `${PETS.nabi.every}초마다 ${pp('nabi', lv)}% 확률로 가장 강한 적에게 한 발(분대 화력의 ${Math.round(PETS.nabi.dmg * 100)}%)`,
   },
 };
-/* 옛 펫 여섯(지역마다 한 마리 — 옛 알 · 옛 저장 pets.own). 지원으로 나갈 수 있는 동료 아홉은 SUP_IDS */
-export const PET_IDS = Object.keys(PETS).filter((id) => PETS[id].biome);
 /* 그 레벨의 발동 확률(0~1) */
 export function petP(id, lv) {
   const P = PETS[id];
@@ -347,49 +336,11 @@ export function petP(id, lv) {
   return P.p[0] + ((P.p[1] - P.p[0]) * (l - 1)) / (PET_MAX_LV - 1);
 }
 const pp = (id, lv) => Math.round(petP(id, lv) * 1000) / 10;
-/* 펫 키우기: Lv → Lv+1에 드는 코인과 조각(같은 펫이 알에서 또 나오면 조각이 된다) */
-export const petCost = (lv) => ({ coins: 200 * lv, shards: lv });
 /* 알: 값(코인), 안 가진 펫이 남아 있을 때 새 펫이 나올 확률, 천장(이 수의 알 안에 새 펫 하나), 중복일 때 받는 조각 */
 export const EGG = { price: 600, pNew: 0.4, pity: 5, shards: 3, pEndless: 0.15 };
-/* 남는 펫 조각 → 코인(ENDGAME.md 31절): 최고 레벨까지 올리는 데 드는 조각보다 많은 몫만, 조각 하나에 SHARD_COIN코인(알 값 600 ÷ 조각 3 = 200의 절반) */
-export const SHARD_COIN = 100;
-/* 이 레벨에서 최고 레벨까지 올리는 데 드는 조각 합 */
-export const petShardsToMax = (lv) => { let n = 0; for (let l = Math.max(1, lv | 0); l < PET_MAX_LV; l++) n += petCost(l).shards; return n; };
-/* 팔 수 있는(남는) 조각: 가진 조각 − 최고 레벨까지 드는 조각 */
-export const petSpareShards = (own) => (own ? Math.max(0, (own.sh | 0) - petShardsToMax(own.lv)) : 0);
-/* 알 하나 열기(뽑기 난수는 시뮬레이션 밖 — rnd: 0~1 난수 함수). pets = { own: { id: { lv, sh } }, pity } 를 고친다.
-   안 가진 펫이 있으면 pNew 확률(가진 펫이 없으면 반드시, 천장에 닿으면 반드시)로 새 펫, 아니면 가진 펫 하나의 조각 +EGG.shards — 꽝이 없다.
-   돌려주는 것: { id, fresh(새 펫인가), shards } */
-export function openEgg(pets, rnd = Math.random) {
-  const own = Object.keys(pets.own).filter((id) => PETS[id]);
-  const missing = PET_IDS.filter((id) => !pets.own[id]);
-  const pick = (list) => list[Math.min(list.length - 1, Math.floor(rnd() * list.length))];
-  if (missing.length && (!own.length || (pets.pity | 0) >= EGG.pity - 1 || rnd() < EGG.pNew)) {
-    const id = pick(missing);
-    pets.own[id] = { lv: 1, sh: 0 };
-    pets.pity = 0;
-    return { id, fresh: true, shards: 0 };
-  }
-  const id = pick(own);
-  pets.own[id].sh = (pets.own[id].sh | 0) + EGG.shards;
-  pets.pity = missing.length ? (pets.pity | 0) + 1 : 0;
-  return { id, fresh: false, shards: EGG.shards };
-}
-/* 알 n개를 한꺼번에 열기 — openEgg를 n번 차례로 부른 것과 같다(천장·확률 그대로, 같은 난수 순서면 결과도 같다).
-   돌려주는 것: { n, fresh: [새 펫 id를 나온 순서대로], shards: { id: 조각 합 }(조각이 나온 펫만, 나온 순서) } */
-export function openEggs(pets, n, rnd = Math.random) {
-  const out = { n: 0, fresh: [], shards: {} };
-  for (let i = 0; i < n; i++) {
-    const r = openEgg(pets, rnd);
-    out.n++;
-    if (r.fresh) out.fresh.push(r.id);
-    else out.shards[r.id] = (out.shards[r.id] | 0) + r.shards;
-  }
-  return out;
-}
 
 /* 탄종(ARSENAL.md 3절 '별 무기고'): 모은 별(모든 회차 합)이 stars를 넘으면 열리고, 출격 전에 하나를 고른다. 별은 쓰지 않는다.
-   강화가 아니라 맞바꿈이다 — 어느 탄종이든 전체 승률은 보통탄과 비슷하고 잘 맞는 상황이 다르다(tools/ammobench.mjs).
+   강화가 아니라 맞바꿈이다 — 어느 탄종이든 전체 승률은 보통탄과 비슷하고 잘 맞는 상황이 다르다.
    dmg: 한 발 피해 배수, range: 사거리(m, 없으면 기본 30), pierce: 좀비를 맞힌 뒤 바로 뒤 좀비 하나에 주는 몫,
    splash·r: 좀비에 맞으면 둘레 r(m)의 다른 좀비에 주는 몫, slow·T: 맞은 좀비가 T초 동안 느려지는 몫(보스는 안 느려진다) */
 /* 특수 탄종은 2장 이야기에서 으뜸이 만들며 열린다(2026-12-22 사용자 결정). 1·2장에서 모은 별이 문턱을 넘고 그 판(속사 L20 · 빙결 L30 ·
@@ -407,6 +358,7 @@ export const AMMO = {
 };
 /* 소개 글(좋은 점 · 대신 잃는 점)은 수치에서 만든다 — 수치를 고치면 글도 따라간다 */
 const apc = (x) => Math.round(x * 100);
+/** 옛 수치로 만든 탄종 설명. 화면에는 ammoLiveText를 쓴다. */
 export function ammoText(id) {
   const A = AMMO[id];
   if (!A) return { good: '기본 총알', bad: '' };
@@ -420,8 +372,6 @@ export function ammoText(id) {
 }
 export const AMMO_IDS = Object.keys(AMMO).filter((a) => !AMMO[a].b2);   // 캠페인·앞 단계 판의 탄종 넷(해시·지문 그대로)
 export const AMMO_IDS2 = Object.keys(AMMO);   // 개편 판(build: 2)의 탄 일곱(24절)
-/* 그 별 수로 열린 탄종 */
-export const ammoOpen = (id, stars) => !ammoUnlockRegion(id) && !!AMMO[id] && stars >= AMMO[id].stars;
 
 /* 탄 효과(무한모드 빌드 단계 해금 2단계 — 무한모드에서만): 탄종의 '좋은 점'만 떼어 낸 것. 보스 뒤 카드·탄종 상자로 얻고, 같은 효과를 또 얻으면 레벨 +1(상한 없음).
    LvN = 그 탄종 값의 fxK(N) = 0.5·N배(Lv1·2·3 = 50·100·150% — FX_LV, 그 위로도 레벨마다 +50%p) [초안].
@@ -429,30 +379,10 @@ export const ammoOpen = (id, stars) => !ammoUnlockRegion(id) && !!AMMO[id] && st
    슬롯 FX_SLOTS칸(같은 효과는 한 칸). 수치는 AMMO에서 — 탄종 수치를 고치면 효과도 따라간다 */
 export const FX_LV = [0.5, 1, 1.5];
 export const FX_LV_SOFT = FX_LV.length;   // 표(FX_LV)가 있는 끝 레벨 — 상한이 아니다(화면이 Lv3부터 칩을 금빛으로 칠할 때·빙결의 꺾이는 자리)
-export const FROST_OVER = 0.85;
 export const FX_SLOTS = 2;
 export const FX_BASE_LV = 2;   // 출격 탄종이 차지하는 레벨
+/** 탄 효과 레벨을 배율로 바꾼다. */
 export const fxK = (lv) => 0.5 * Math.max(1, Math.floor(lv) || 1);
-/* 그 레벨의 좋은 점: { pierce } | { splash, r } | { dmg }(화력 배수) | { slow, T } */
-export function fxVal(id, lv) {
-  const A = AMMO[id];
-  const k = fxK(lv);
-  if (!A) return {};
-  if (A.pierce) return { pierce: A.pierce * k };
-  if (A.splash) return { splash: A.splash * k, r: A.r };
-  if (A.slow) {
-    const top = A.slow * fxK(FX_LV_SOFT);
-    return { slow: k <= fxK(FX_LV_SOFT) ? A.slow * k : 1 - (1 - top) * Math.pow(FROST_OVER, Math.max(1, Math.floor(lv)) - FX_LV_SOFT), T: A.T };
-  }
-  return { dmg: 1 + (A.dmg - 1) * k };
-}
-/* 소개 글(카드·일시정지 판) — '뒤의 좀비 하나에 30%'처럼 수치에서. 반올림은 소수 넷째 자리에서 먼저 끊는다
-   (0.15 × 0.5 = 0.0749999…라 그냥 반올림하면 +8%가 아니라 +7%가 된다 — 기획서 표의 값과 맞게) */
-const fpc = (x) => Math.round(Math.round(x * 1e6) / 1e4);
-export function fxText(id, lv) {
-  const v = fxVal(id, lv);
-  return v.pierce ? `뒤의 좀비 하나에 ${fpc(v.pierce)}%` : v.splash ? `둘레 ${v.r}m에 ${fpc(v.splash)}%` : v.slow ? `${v.T}초 동안 ${fpc(v.slow)}% 느리게` : v.dmg ? `화력 +${fpc(v.dmg - 1)}%` : '';
-}
 
 /* 시너지(탄 효과 × 탄 효과 · 특수병 · 영웅 — 둘이 함께 있을 때만 켜지는 추가 규칙, 단계 해금 2단계) [수치는 초안].
    need: 함께 있어야 하는 것(탄종 id = 그 탄 효과(출격 탄종이든 카드든), 병과 id = 그 특수병(레벨 상관없이), 영웅 id = 출격 영웅).
@@ -503,7 +433,7 @@ export const OBSTACLE_IDS = Object.keys(OBSTACLES);
    - drum 진격 북: 보스전에 들어가면 영웅 게이지 가득, 보스전 동안 특수병 쿨다운 ×cd · charge 폭약 배낭: 벽·장갑문이 무너지면 둘레 r m 좀비에게 그 벽 최대 체력 × v
    - ladder 사다리: 구간마다 한 번 칸막이·갈림길 분리대를 넘는다 · lucky 행운의 동전: 행운 길 p로 잦아지고 상자가 한 단계 위로(대는 병력 +big 더)
    - manual 훈련 교본: 같은 대상(탄·특수병·총 Lv)을 every번 고를 때마다 한 레벨 더 */
-const LANES_LUCK_P = 0.2;   // 74절: 0.35 → 0.2   // core LANES.luckP(행운 길 기본 확률 — 행운의 동전 글에만, tests/endgame.mjs가 같은지 본다)
+const LANES_LUCK_P = 0.2;   // 74절: 0.35 → 0.2   // core LANES.luckP(행운 길 기본 확률 — 행운의 동전 글에만)
 export const RELICS = {
   compass: { name: '나침반', kings: 0, tribe: 'luck', ahead: 45, v: 1.5, v2: 2.5, text: () => `갈림길 상자 미리 보기\n위험한 쪽 병력 ${RELICS.compass.v2}배`, cost: () => '' },
   dice: { name: '재굴림 주사위', kings: 0, tribe: 'build', n: 3, king: 1, text: () => `다시 뽑기를 지금 ${RELICS.dice.n}번, 대왕마다 ${1 + RELICS.dice.king}번 더(10구간마다 채울 때도 ${RELICS.dice.n}번 더)`, cost: () => '' },
@@ -534,7 +464,7 @@ export const RELIC_TRIBE = { build: '빌드', grow: '성장', boss: '보스', la
 export const RELIC_CUT = ['ladder', 'loot', 'dice', 'compass', 'megaphone', 'scope', 'lucky', 'coil', 'drum', 'manual', 'pledge', 'charge'];
 /* 8-E2(STORY.md 8.1): 원정 유물의 지역(BIOMES 차례) — 그 지역에 새벽을 가져온 바퀴에 먼저 나온다 */
 export const RELIC_REGION = { hoard: 0, cryo: 1, ward: 1, powder: 2, ap: 2, resonator: 3, pouch: 3, guard: 4, fourth: 5 };
-/* 8-E3 연구소(STORY.md 10.1): 원정 판에 드는 갈래와 수치 [초안 — 같은 단계의 두 갈래를 같은 세기로 잰다(tools/endless.mjs --pair lab:n)].
+/* 8-E3 연구소(STORY.md 10.1): 원정 판에 드는 갈래와 수치 [초안 — 같은 단계의 두 갈래를 같은 세기로 맞춘다].
    판 안의 것(LAB_RUN)만 core.newEndless opt.lab으로 들어간다. coin · sig는 판 밖(원정 정산 — lab.labMeta) */
 export const LAB = { card: 1, rr: 1, rr2: 2, crate: 1.2, trap: 0.8, trapBy: ['saw', 'fire', 'rock', 'mine'], sp: 3, spN: 1, men: 0.1 };
 export const LAB_RUN = ['card4', 'rr', 'crate', 'trap', 'sp2', 'fx1', 'men', 'gun2', 'tier', 'rr2'];
@@ -672,9 +602,6 @@ export const BOSS_PAT = {
 /* 출격 보급품(무한모드 개편 판 — ENDGAME.md 27절): 출격 카드의 '함께 출격'에서 코인으로 사서 그 판에만 쓴다(출격하는 순간 코인이 빠지고 고른 것은 비워진다).
    men: 시작 병력 ×v · legend: 보스 뒤 첫 카드에서 강화가 있는 장 하나가 전설 · revive: 병력이 0이 되는 순간 한 번, 그 구간 바닥선의 v배로 되살아난다
    relic: 열린 유물 하나를 처음부터 쥐고 출발 [값은 초안 — 보스 30마리 판의 벌이가 4,800코인쯤] */
-/* 보스 피해의 바닥(무한모드 개편 판 — ENDGAME.md 30절): 보스 공격은 지금 병력의 몫(밟기 12% · 내려찍기 25% · 독침 세례)이라 병력이 줄수록 덜 아파,
-   이미 밀린 판이 한참 끌렸다. 그 구간 기준 병력(s.bossRef — 보스 앞에 도착할 것으로 본 병력)의 이 몫보다는 덜 잃지 않는다(병력이 기준의 절반쯤 넘으면 그대로) */
-export const BOSS_FLOOR = { stomp: 0.04, slam: 0.1, spit: 0.04, charge: 0.08 };   // 0.06·0.15·0.06에서는 약한 빌드(정밀)가 빌드 균형 띠 밖으로 밀려 낮췄다
 export const SUPPLY = {
   men: { name: '증원 부대', cost: 300, v: 1.5, text: () => `시작 병력 ×${SUPPLY.men.v}` },
   legend: { name: '전설 보급', cost: 800, text: () => '첫 보스 뒤 카드 하나가 전설' },
@@ -682,10 +609,6 @@ export const SUPPLY = {
   relic: { name: '시작 유물', cost: 1500, text: () => '열린 유물 하나를 쥐고 출발' },
 };
 export const SUPPLY_IDS = ['men', 'legend', 'revive'];
-/* 넉백(개편 판 보스): 붙은(clash) 동안 보스 최대 체력의 hp 몫을 깎으면 dist m 뒤로 튕겨 stun초 비틀거린다(걷기·내려찍기·패턴 멈춤) — 붙어도 쏘아서 떼어낼 수 있게 */
-export const BOSS_KNOCK = { hp: 0.035, dist: 3, stun: 1 };
-export const BOSS_PAT_IDS = ['slam', 'volley', 'line', 'charge', 'wide'];
-export const BOSS_PAT_UP = { 1: '간격 단축', 2: '범위 확대', 3: '간격 단축 · 범위 확대' };
 export const BOSS_PAT_UPTEXT = {
   slam: { 1: '내려찍은 뒤 지금 선 칸을 곧바로 한 번 더', 2: '빨간 띠가 칸 경계를 넘어 넓어요' },
   volley: { 1: '더 빨리, 더 자주 던져요', 2: '독침이 더 많고 넓게 떨어져요' },
@@ -742,8 +665,11 @@ export const learnAtLevel = (L) => LEARN_IDS.find((id) => LEARN[id].L === L) || 
 /* 75절(66.6) 레벨 접기 — 개편 판: 카드 한 장이 표의 레벨을 FOLD 차례로 올린다(새 Lv1 · 2 · 3(진화) · 4 · 5 · 6(2차 진화) = 표 Lv1 · 3 · 5 · 7 · 8 · 10, 그 위는 +1).
    표 · 식은 그대로라 능력의 순서와 Lv5 · Lv10의 값이 안 바뀌고, 한 장의 몫만 커진다(Lv1 → 2차 진화가 카드 아홉 장 → 다섯 장). 화면은 lvShow로 새 레벨을 보인다 */
 export const FOLD = [1, 3, 5, 7, 8, 10];
+/** 무한모드 카드 한 장을 먹었을 때의 다음 표 레벨. */
 export const lvNext = (t) => { const x = Math.floor(t) || 0; for (const f of FOLD) if (f > x) return f; return x + 1; };
+/** 표 레벨을 화면에 보일 Lv 숫자로 바꾼다. */
 export const lvShow = (t) => { const x = Math.floor(t) || 0; if (x > FOLD[FOLD.length - 1]) return FOLD.length + (x - FOLD[FOLD.length - 1]); let n = 0; for (const f of FOLD) if (f <= x) n++; return Math.max(x > 0 ? 1 : 0, n); };
+/** 각성 레벨의 피해 배율. */
 export const awk = (l) => 1 + BUILD.awk * (Math.min(Math.max(l, 5), 10) - 5) + BUILD.mastery * Math.max(0, l - 10);
 /* 탄 효과의 값(개편 판 — ENDGAME.md 18.3~18.4): 레벨마다 정해진 능력(숫자만 오르는 레벨은 없다), Lv5가 진화, Lv6~10 각성(그 역할의 값 +15%씩, 구간 13부터),
    Lv10 2차 진화(evo2), 그 위는 숙련(+10%씩 — 21.10). 상한에 닿는 값은 넘친 몫을 다음 효과로(OVER). 수치는 모두 [초안].
@@ -753,12 +679,6 @@ export const awk = (l) => 1 + BUILD.awk * (Math.min(Math.max(l, 5), 10) - 5) + B
    빙결 — Lv1 0.8초 동안 25% 느리게 · Lv2 35% · Lv3 느려진 좀비에게 잃는 병사 −20% · Lv4 1.5초 · Lv5 느려진 좀비가 죽으면 둘레도 느려진다 · Lv10 느려진 채 3초가 지나면 1초 얼어붙는다(보스 제외)
    (빙결의 '언 적이 받는 총알 피해 증폭'은 없앴다 — 한 방의 주범). pow: 화력으로 어림한 값(think 점수용 — 위협 식에는 안 든다) */
 export const FX_CHAIN = 0.5;      // 작렬 Lv5: 터지는 좀비가 둘레에 주는 몫(그 좀비 체력의 이만큼) — 측정으로 0.3 → 0.5
-export const FX_HEAT = 3;         // 속사 Lv5: 이 초 동안 계속 쏘면 과열
-export const FX_FREEZE = { after: 3, T: 1 };   // 빙결 Lv10: 느려진 채 after초가 지나면 T초 얼어붙는다
-/* 91절: 빙결탄에 맞은 보스(개편 판) — 걸음과 공격 간격(내려찍기 · 특수 패턴 다시 쓰기)이 느려지는 몫의 k배만큼 느려진다(예고 길이는 그대로) */
-export const FROST_BOSS = { k: 0.5 };
-/* 91절: 관통 · 빙결 Lv3+의 보스 피해 몫(× 각성 배수 a) — 둘은 보스전에 더하는 것이 없어 속사(보스 ×1.3a) · 작렬보다 1~3구간 짧았다 */
-export const FX_BOSS = { pierce: 0.3, frost: 0.6 };
 /* 넘침 전환(ENDGAME.md 21.10) [초안]: 상한에 닿은 넘친 몫(over — 그 값의 단위)을 다음 효과로 바꾸는 비율.
    관통: 뒤 몫 100% 넘친 1당 뚫을수록 +ramp·벽 ×+wall / 작렬: 반경이 각성으로 (1 + grow·(a−1))배 커지다 rMax m에서 멈추고 넘친 1m당 둘레 +splash·유폭 +chain /
    속사: 쏘는 속도가 각성으로 커지다 rMax배에서 멈추고 넘친 1당 피해 +dmg·과열 +heat / 빙결: 느려짐·잃는 병사 감소가 넘친 1당 느려지는 시간 +T초(tMax까지), 그 위 1초당 얼음 폭탄(제 체력의 shatter) */
@@ -775,6 +695,7 @@ export const OVER = {
    부식 — 지속 T초 · 보스 겹당 받는 총알 피해 +boss(겹 15까지) · 녹아내림 문턱 melt(체력 몫) · 산성 웅덩이 poolT초·반경 poolR m /
    치료 — 구간 상한 = B(k) × cap · 보스 뒤 몫 boss · 거구 brute배 */
 export const FX_NEW = { shock: { r: 3, r3: 4.5, boltCd: 2, boltR: 2 }, acid: { T: 4, boss: 0.01, melt: 0.2, poolT: 2, poolR: 1.6 }, cure: { cap: 0.75, boss: 0.5, brute: 3, unit: 0.025 } };   // unit: 치료 한 번에 합류하는 병력 = B(k) × unit(최소 1). 58절: unit 0.005 → 0.025 · cap 0.25 → 0.75(봇 판 구간마다 병력의 0.5% 안팎 — 의미가 없었다)
+/** 무한모드 탄 효과의 레벨별 수치. */
 export function fx2Val(id, lv) {
   const A = AMMO[id];
   const L = Math.max(1, Math.floor(lv) || 1);
@@ -817,25 +738,6 @@ export function fx2Val(id, lv) {
   const boss = l >= 3 ? r3(1 + 0.3 * a) : 1, heat = evo ? r3(1 + 0.5 * a + OVER.rapid.heat * over) : 1;
   return { dmg, rate: r3(rate), boss, heat, over: r3(over), pow: r3(dmg * rate * (1 + (boss - 1) * 0.2) * (1 + (heat - 1) * 0.4)), evo, evo2, a };
 }
-export const FX_EVO = { pierce: '가속 관통', burst: '유폭', rapid: '과열', frost: '번지는 얼음', shock: '전도', acid: '녹아내림', cure: '연쇄 소멸' };
-export const FX_EVO2 = { pierce: '벽 너머 관통', burst: '큰 유폭', rapid: '쌍갈래 과열', frost: '얼어붙는 얼음', shock: '뇌운', acid: '산성 웅덩이', cure: '큰 소멸' };
-const FX_EVO2_TEXT = { pierce: '벽을 뚫고 벽 뒤 좀비도 맞아요', burst: `거구 · 정예가 죽으면 드럼통처럼 터져요(${OBSTACLES.drum.r}m)`, rapid: '과열 중 총알이 둘로 갈라져요', frost: `느려진 채 ${FX_FREEZE.after}초가 지나면 ${FX_FREEZE.T}초 얼어붙어요(보스 제외)`,
-  shock: `${FX_NEW.shock.boltCd}초마다 가장 촘촘한 무리에 벼락(총알 1초 피해만큼)`, acid: `무너진 벽·죽은 거구 자리에 ${FX_NEW.acid.poolT}초 동안 부식 지대`, cure: '치료 몫 ×1.5 · 구간 상한 ×1.5' };
-export function fx2Text(id, lv) { return fx2Base(id, lv) + (fx2Val(id, lv).evo2 ? ` · ${FX_EVO2_TEXT[id]}` : ''); }
-function fx2Base(id, lv) {
-  const v = fx2Val(id, lv);
-  const l = Math.min(BUILD.evo, Math.max(1, lv | 0));
-  const e = v.a > 1 ? `레벨 보너스 +${apc(v.a - 1)}% · ` : '';   // 36절: 진화 이름을 빼고 효과만(아래 글이 진화가 하는 일을 쓴다)
-  const mx = v.over > 0 ? '(최대)' : '';   // 넘침 전환(21.10): 상한에 닿은 값에 '(최대)' — 넘친 몫은 다음 효과로 간다
-  if (v.pierce) return e + `뒤의 좀비 ${v.n > 2 ? '일직선 전부' : v.n === 2 ? '둘' : '하나'}에 ${apc(v.pierce)}%${mx}${v.wall > 1 ? ` · 벽·장갑문 +${apc(v.wall - 1)}%` : ''}${v.ramp ? ` · 뚫을 때마다 다음 +${apc(v.ramp)}%` : ''}${l >= 3 ? ` · 보스 피해 +${apc(FX_BOSS.pierce * v.a)}%` : ''}`;
-  if (v.splash) return e + `둘레 ${v.r}m${v.r >= OVER.burst.rMax ? '(최대)' : ''}에 ${apc(v.splash)}%${v.chain ? ` · 처치된 좀비도 터져요(${apc(v.chain)}%)` : ''}`;
-  if (v.chain) return e + `맞은 좀비에서 ${v.r}m 안 ${v.n}마리까지 ${apc(v.chain)}%${mx} 튀어요${v.conduct ? ' · 사슬이 덧셈 칸에도 튀어 올려요' : ''}`;
-  if (v.dot) return e + `맞을 때마다 부식 1겹(${v.T}초 · 최대 ${v.max}겹${v.over > 0 ? '(최대)' : ''}) — 겹마다 초당 총알 피해의 ${apc(v.dot * 10) / 10}%${v.wall > 1 ? ' · 벽·장갑문 부식 ×2' : ''}${v.arm ? ' · 장갑·방패도 제 피해' : ''}${v.melt ? ` · 15겹 쌓인 벽은 체력 ${apc(FX_NEW.acid.melt)}% 아래면 무너져요 · 보스는 겹마다 총알 피해 +${apc(FX_NEW.acid.boss)}%` : ''}`;
-  if (v.p) return e + `좀비를 ${Number.isInteger(Math.round(10 / v.p) / 10) ? '' : '평균 '}${Math.round(10 / v.p) / 10}마리 잡을 때마다(${Math.round(v.p * 1000) / 10}%${mx}) 하나가 사람으로 돌아와 분대로 달려와요 — 한 번에 구간 기준 병력의 ${FX_NEW.cure.unit * 100}%만큼 병사가 늘어요(분홍 숫자) · 구간마다 기준 병력의 ${apc(v.cap)}%까지`   // 94절: 몇 마리마다 · 한 번에 얼마 · 어디에 보이나
-    + `${v.gate > 1 ? ` · 덧셈 칸 쏘아 올리는 폭 +${apc(v.gate - 1)}%` : ''}${v.brute > 1 ? ` · 거구는 ×${v.brute}` : ''}${v.mass ? ' · 보스 졸개도 · 보스를 잡으면 그 구간 치료의 50% 더' : ''}`;
-  if (v.slow) return e + `${v.T}초${v.T >= OVER.frost.tMax ? '(최대)' : ''} 동안 ${apc(v.slow)}%${v.slow >= 0.85 ? '(최대)' : ''} 느리게${v.loss < 1 ? ` · 느려진 좀비에게 잃는 병사 −${apc(1 - v.loss)}%` : ''}${v.spread ? ' · 느려진 좀비가 죽으면 둘레도 느려져요' : ''}${v.shatter ? ` · 느려진 좀비가 닿으면 터져요(제 체력의 ${apc(v.shatter)}%)` : ''} · 보스도 걸음과 공격이 ${apc(FROST_BOSS.k * v.slow)}% 느려져요${l >= 3 ? ` · 느려진 보스는 피해 +${apc(FX_BOSS.frost * v.a)}%` : ''}`;
-  return e + `총알 피해 +${apc(v.dmg - 1)}%${l >= 2 ? ` · 쏘는 속도 +${apc(v.rate - 1)}%${mx}` : ''}${v.boss > 1 ? ` · 보스 +${apc(v.boss - 1)}%` : ''}${v.heat > 1 ? ` · ${FX_HEAT}초 계속 쏘면 과열 ×${v.heat}` : ''}`;
-}
 /* 본대 총 종류(#297): 기관단총(기존 저장 키 rifle) · 산탄총(shotgun) · 소총(기존 저장 키 marksman). 저격총은 특수병·영웅 전용. 출격 선택과 기존 해금·레벨 키는 유지한다.
    ★(총 카드·상자)은 셋이 같은 피해 배수(core WEAPON). 총 Lv(총마다 따로)은 탄과 같은 틀 — Lv1~5 정해진 능력, Lv6~10 각성(그 총의 값 +15%씩), Lv10 2차 진화, 그 위 숙련.
    gunVal(id, lv)가 그 레벨의 사격 규칙을 낸다(core fire·bulletsUpdate가 읽는다). 수치는 모두 [초안].
@@ -850,17 +752,15 @@ export const GUNS = {
   marksman: { name: '소총', stars: 90, color: '#7FE3FF', line: '멀리 · 느리게 · 묵직하게', text: () => '긴 사거리(40m) · 느린 연사\n방패병·거구에 유리' },
 };
 export const GUN_IDS = Object.keys(GUNS);
-export const GUN_EVO = { rifle: '연사 강화', shotgun: '집중 산탄', marksman: '관통' };
 /* 36절: 화면 글에는 이름 대신 무엇을 하는지(이름은 일시정지 칸 이름에만) */
 export const GUN_EVO_TEXT = { rifle: '발사 위력과 연사 속도가 올라요', shotgun: '발사 위력 증가, 탄 분포 폭 축소', marksman: '발사 위력 증가, 관통' };
-export const GUN_EVO2 = { rifle: '관통 연사', shotgun: '강화 산탄', marksman: '강화 관통' };
-const GUN_EVO2_TEXT = { rifle: '발사 위력과 연사 속도 추가 증가 · 관통', shotgun: '발사 위력 추가 증가 · 집중 산탄', marksman: '발사 위력 추가 증가 · 관통 유지' };
 /* 총의 바탕 수치(Lv1) — 봇으로 맞춘다(21.12). 산탄: 피해·퍼짐·사거리·감쇠(near m부터 range에서 fall까지)·벽 / 저격: 초당 발·조준 폭·피해·보스 */
 export const GUNK = {
   shotgun: { dmg: 2, grow: 0.08, spread: 1.4, range: 24, near: 8, fall: 0.6, wall: 2.5, crate: 1.5 },   // 58절: 산탄/로켓류 — 벽·장갑문 ×2 → 2.5(Lv3 ×1.25), 상자·철창 ×1 → crate   // 48절 초반형: 바탕 1.5 → 2, 각성 몫 0.2 → grow(0.08)·(a−1) — 봇 16판 1~6구간 보스전 7.6 → 6.4초(소총 6.5), 31구간~ 11.4초(소총 9.9)   // 21.12: 1.4·22m·40%·×1.6이면 20.9구간(소총 29.4) — 1.6·24m·60%·×2로 28.4, 총 Lv 카드가 들어간 뒤 32.3(소총 27.5)이라 1.5·Lv4 감쇠 +2m로 28.3
   marksman: { hz: 3, range: 40, aim: 1.5, dmg: 0.5, lv: 0.08, awk: 0.6, head: 3, thru: 5, boss: 1.6, obst: 0.4, slope: 0.15 },   // 63절: slope — 총알은 쏠 때 표적이 있던 자리로 곧게(앞으로 1m에 옆 slope m까지, 따라가지 않는다 — 예전 43절 0.6으로 휘며 따라감), 그 기울기로 닿는 적만 노린다   // 58절: 저격류 — 장애물(벽·장갑문·상자·철창)에는 같은 화력의 소총 총알 × obst(총 Lv로 오른 피해 배수는 안 든다 — 좀비·보스 피해는 그대로)   // 48절 후반형: 피해 0.6 → 0.5 × (1 + lv·(Lv−1), Lv5까지) × (1 + awk·(각성 − 1)), 헤드샷 Lv head(3), 넘침 관통 Lv thru(5 — 진화)   // 21.12: 조준 ±2.5m·피해 ×1이면 37.5구간(너무 셌다) — ±1.5m·×0.6·보스 ×1.6으로 29.6
 };
 const gunCurves = Object.freeze({rifle:'uniform',shotgun:'pellets',marksman:'aimed'});
+/** 무기 능력치의 레벨별 값. */
 export function gunVal(id, lv) { return gunCurve(gunCurves[id] || 'uniform', lv); }
 
 export function gunCurve(curve, lv) {
@@ -993,7 +893,6 @@ Object.assign(COMBOS, {
 export const COMBO_IDS2 = ['pierceSniper', 'rapidRocket', 'burstFlame', 'frostMedic', 'rapidMungchi', 'shockRocket', 'acidSniper', 'cureMedic'];
 /* 개편 판에서 더 세진 짝 시너지 수치(v2 — 없는 것은 v 그대로) */
 export const COMBO_V2 = { frostSniper: 1.5, burstRocket: 1, rapidMungchi: 7, frostFlame: 0.75, pierceSniper: 0.5, rapidRocket: 0.85, burstFlame: 0.25, frostMedic: 0.5, shockRocket: 3, acidSniper: 0.5, cureMedic: 0.25 };   // 74절(66.5): 짝 여덟은 그대로 두고 약하게 — 물리 규칙이 그 몫을 맡는다
-export const comboV = (id, g2) => (g2 && COMBO_V2[id] != null ? COMBO_V2[id] : COMBOS[id].v);
 /* 짝 시너지의 글(개편 판은 v2 수치로) */
 /* 93절: 예전엔 넷 밖의 짝이 모두 끝의 '언 적이 불 지대에서…'(얼음불) 글로 떨어졌다 — 개편 판 짝 여덟 중 일곱이 엉뚱한 글이었다.
    이제 v1 수치를 글에 박은 넷(얼음 조준 · 대폭발 · 긴 나팔 · 얼음불)만 v2 수치로 다시 쓰고, 나머지는 제 글(이미 COMBO_V2를 읽는다) */
@@ -1003,6 +902,7 @@ const COMBO_TEXT_V2 = {
   rapidMungchi: (v) => `돌격 나팔 ${HEROES.mungchi.skill.dur} → ${v}초`,
   frostFlame: (v) => `언 적이 불 지대에서 받는 피해 +${apc(v)}%`,
 };
+/** 조합 효과의 설명 글. */
 export function comboText(id, g2) {
   if (!g2 && id === 'pierceSniper') return '저격이 일직선 뒤 표적 하나를 더 뚫어요';   // 앞 단계 판은 뚫린 표적에도 제 위력(core: bldOf일 때만 ×0.5)
   if (!g2 || COMBO_V2[id] == null || !COMBO_TEXT_V2[id]) return COMBOS[id].text();
@@ -1031,8 +931,6 @@ export const MATE_IDS = Object.keys(MATES);
 /* 대장 키트(HEROES) · 지원 솜씨(PETS)가 있는 동료(합류 차례) — 단계 4부터 아홉 모두 */
 export const LEAD_IDS = MATE_IDS.filter((id) => HEROES[id]);
 export const SUP_IDS = MATE_IDS.filter((id) => PETS[id]);
-/* 진행으로 합류한 동료(1회차 그 레벨을 깼거나 별을 모았다 — 지난 진행에도 소급). maxL = 1회차의 열린 가장 높은 레벨 */
-export const matesEarned = (maxL, stars) => MATE_IDS.filter((id) => { const j = MATES[id].join; return j.type === 'stars' ? stars >= j.n : j.type === 'clear' && maxL > j.L; });
 /* Player-facing requirements come from the same progression data as M02.
    MATES.join is the legacy save/import schedule, not a UI unlock source. */
 for (const {key,joinKind,joinAt} of MATES_DATA) MATES[key].joinText =
@@ -1042,25 +940,15 @@ for (const {key,joinKind,joinAt} of MATES_DATA) MATES[key].joinText =
 /* 성(1~5 ◆): 성 s의 지원 세기 = 펫 Lv 2s. 성 올리기는 신호만 — STAR_SIG[s−1]이 s → s+1(모두 44) */
 export const STAR_MAX = 5;
 export const STAR_SIG = [5, 9, 13, 17];
+/** 동료의 별을 지원 레벨로 바꾼다. */
 export const starPetLv = (star) => Math.max(1, Math.min(PET_MAX_LV, 2 * (star | 0)));
 /* 공명(STORY.md 4.5 — 5성 너머, 원정 판에만): n → n+1에 신호 resCost(n). sup: 지원 솜씨 확률 배율 몫 · lead: 대장 수치 배율 몫(공명 하나마다) · cut: 줄이는 몫의 끝 */
 export const resCost = (n) => 10 + 2 * Math.max(0, n | 0);
-export const RES = { sup: 0.1, lead: 0.1, cut: 0.9 };   // 잰 값(STORY.md 4.5 표 — tools/endless.mjs --res, 128판): 초안 0.03 · 0.02는 공명 20에서도 도달 구간이 잡음 안이었다
+export const RES = { sup: 0.1, lead: 0.1, cut: 0.9 };   // 잰 값(STORY.md 4.5 표 — 128판): 초안 0.03 · 0.02는 공명 20에서도 도달 구간이 잡음 안이었다
 /* 무전탑 호출(STORY.md 4.6): 부품 parts → 동료 하나(아홉 가운데 고르게)의 신호 sig. pity번째 호출마다 '고르는 신호' pick을 더. 원정의 처음 닿는 바퀴도 고르는 신호 pick.
    pack: 부품 꾸러미(코인 → 부품, 출격 1번마다 per번까지 — 알 사기 자리). egg: 옛 알 하나 = 부품 몇 */
 export const CALL = { parts: 10, sig: 3, pity: 10, pick: 5, pack: { coins: 600, parts: 10, per: 2 }, egg: 10 };
 
-/* 2회차 장 끝 해금 시간표(STORY.md 9절 — 단계 2): 장 c(1~5)의 대왕을 2회차에서 깨면 열리는 것. 지금 조건(별 · 무한모드 기록 · 코인)도 그대로 두고 '먼저 닿는 쪽'으로 열린다.
-   unl: 무한모드 단계 해금(2 = 탄 효과 · 3 = 유물) · ammo: 탄종(별 문턱 대신) · slots: 지원 칸 수 · soon: 아직 없는 것(단계 7 · 8) — 장 끝 보상 띠가 '열렸어요'라고 말하지 않는다.
-   6장 끝 = 2회차 엔딩은 '전부'(최종 상한 · 화염병 · 유물 전부 · 최종 강화) — store.js가 따로 센다 */
-export const CHAPTER_UNLOCKS = [
-  null,
-  { unl: 2, slots: 2 },
-  { ammo: 'shock', soon: ['send'] },
-  { unl: 3, soon: ['lab'] },
-  { ammo: 'acid' },
-  { ammo: 'cure', slots: 3 },
-];
 
 /* 지역 */
 export const BIOMES = [
@@ -1092,5 +980,6 @@ export const LORE = {
 };
 /* 보스 이름(정예 = 지역 안 5의 배수, 대왕 = 지역 끝 — core.js levelTag의 tag) */
 export const BOSS_PREFIX = { hard: '정예', super: '대왕' };
+/** 레벨의 지역 보스 이름. 등급이 있으면 앞에 붙인다. */
 export function bossNameOf(L, tag = '') { const b = biomeOf(L).boss; return (BOSS_PREFIX[tag] ? BOSS_PREFIX[tag] + ' ' : '') + (b ? b.name : '보스'); }
 export function biomeOf(L) { return BIOMES[worldOf(L) % BIOMES.length]; }   // BT-C: c1.js 지역 배치(15 · 20 · 20 · 20 · 20 · 20)

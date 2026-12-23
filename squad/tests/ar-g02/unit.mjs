@@ -4,7 +4,10 @@ import {newEndless,buildSegment,segCoins,segInfo,segFloor,relicFits,finishEndles
 import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {campaignBotInput} from '../../assets/battle/campaign-view.js';
-import {endlessOptionsFromRoster} from '../../assets/mode/endless.js';
+import {readFileSync} from 'node:fs';
+import {defaults,ammoOpenOf} from '../../assets/store.js';
+import {ammoUnlockRegion} from '../../assets/c1.js';
+import {AMMO_IDS2} from '../../assets/roster.js';
 import {recordEndlessBoss,creditEndlessBoss,endlessSettlementFacts} from '../../assets/battle/endless-ledger.js';
 const content=await createProductBattleContent();
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -22,11 +25,6 @@ test('G02 multi-seed deterministic generation and deferred relic rights',()=>{
   const s=newEndless({seed:12,build:2,unl:3,relicsOpen:['drum','charge','ladder']});
   assert.deepEqual(s.endless.relicsOpen,['drum','charge','ladder']);
   for(const id of s.endless.relicsOpen)assert.equal(relicFits(s,id),false);
-});
-test('G02 M02 admission options preserve roster, selected cure ownership and supply',()=>{
-  const opt=endlessOptionsFromRoster({mode:'endless',start:30,fire:4,hero:{id:'mate:dog',level:8,star:3},supports:[{id:'mate:click',level:4}],ammo:'roster-ammo:cure',ammoAvailable:['roster-ammo:cure'],gun:'roster-gun:rifle',resonance:{'mate:dog':2},final:{fire:1,def:2,startDefenseLevel:5}},
-    {start:40,unl:3,ammoOpen:['cure','rapid'],supply:{revive:true}});
-  assert.deepEqual(opt,{unl:3,supply:{revive:true},start:40,fire:4,hero:{id:'dog',lv:8,star:3},pets:[{id:'click',lv:4}],ammo:'cure',ammoStar:['cure'],ammoOpen:['cure','rapid'],gun:'rifle',fin:{fire:1,def:2},sdef:5,res:{dog:2},build:2});
 });
 test('G02 kill-time credit ledger: base, bonus, trim, parts and immutable terminal result',()=>{
   const row=recordEndlessBoss([],{runId:'ledger',seed:1,segment:1,def:'bboss:desert',grade:'',coin:segCoins(1),parts:4,eggChance:1});
@@ -113,30 +111,19 @@ test('G02 typed recovery basis, threshold, target/add/deficit, cap and ledger',a
   applyGate(sq,'add',-1000,def,pipe);assert.equal(sq.wiped,true);
 });
 
-test('acid is absent from new expedition offers and slots until C2-P04',()=>{
-  const id='roster-ammo:acid';
-  const snapshot={mode:'endless',start:100,fire:10,supports:[],ammo:id,ammoAvailable:['roster-ammo:burst']};
-  const start=s=>newEndless(endlessOptionsFromRoster(s,{seed:17,unl:3,ammoOpen:['acid','rapid','burst']}));
-  const locked=start(snapshot);
-  assert.deepEqual(locked.endless.ammo,['rapid','burst']);
-  assert.equal(locked.ammo??'','');
-  assert.ok(!Object.hasOwn(locked.endless.fx,'acid'));
-  const unlocked=start({...snapshot,ammoAvailable:[...snapshot.ammoAvailable,id]});
-  assert.ok(unlocked.endless.ammo.includes('acid'));
-  assert.equal(unlocked.ammo,'acid');
-  assert.ok(unlocked.endless.fx.acid>0);
-});
-
-test('expedition admission excludes locked pierce from new runs even when requested',()=>{
-  const base={mode:'endless',start:100,fire:10,supports:[],ammo:'roster-ammo:pierce',ammoAvailable:['roster-ammo:burst']};
-  const admitted={seed:17,unl:3,ammoOpen:['pierce','rapid','burst']};
-  const start=s=>newEndless(endlessOptionsFromRoster(s,admitted));
-  const locked=start(base);
-  assert.deepEqual(locked.endless.ammo,['rapid','burst']);
-  assert.equal(locked.ammo??'','');
-  assert.ok(!Object.hasOwn(locked.endless.fx,'pierce'));
-  const unlocked=start({...base,ammoAvailable:[...base.ammoAvailable,'roster-ammo:pierce']});
-  assert.ok(unlocked.endless.ammo.includes('pierce'));
-  assert.equal(unlocked.ammo,'pierce');
-  assert.ok(unlocked.endless.fx.pierce>0);
+// The expedition launch in main.js: a region ammo stays out of the sortie, the crates and the cards until its region is reached.
+const launch=(d,want)=>{
+  const list=AMMO_IDS2.filter(id=>ammoOpenOf(d,id));
+  return newEndless({seed:17,start:100,fire:10,unl:3,build:2,gun:'rifle',ammo:ammoOpenOf(d,want)?want:'',ammoStar:list,ammoOpen:AMMO_IDS2.filter(id=>!ammoUnlockRegion(id)||list.includes(id))});
+};
+test('a region ammo is absent from new expeditions until its story opens it, then it can be taken along',()=>{
+  const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  assert.ok(main.includes('ammoOpen: AMMO_IDS2.filter((id) => !ammoUnlockRegion(id) || ammoList.includes(id))'),'the launch filters the same way');
+  const early=defaults();early.stars=Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]));
+  const ended={...structuredClone(early),maxL:116,endSeen:1},late=structuredClone(ended);late.cycle=2;late.cyc[2]={maxL:46,stars:{}};
+  for(const [id,locked,open] of [['pierce',early,ended],['acid',ended,late]]){
+    const a=launch(locked,id),b=launch(open,id);
+    assert.ok(!a.endless.ammo.includes(id)&&!Object.hasOwn(a.endless.fx,id),id);assert.equal(a.ammo??'','');
+    assert.ok(b.endless.ammo.includes(id),id);assert.equal(b.ammo,id);assert.ok(b.endless.fx[id]>0);
+  }
 });

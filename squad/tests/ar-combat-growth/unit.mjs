@@ -201,3 +201,6 @@ test('CG-07 tracing distinguishes contact, passed foes and arena cleanup without
   assert.deepEqual(kinds(arena.cues(),'foeTrace').map(c=>[c.def,c.reason]),[['bfoe:walker','arenaClear']]);
   assert.equal(arena.growth().eligibleKills,0);
 });
+
+// These ran only by hand before; each takes well under a second or guards the approved route data.
+import './recipe-input.mjs';
