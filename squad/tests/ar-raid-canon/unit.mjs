@@ -65,3 +65,11 @@ test('막사는 뭉치, 시설은 쪽지 — 쪽지가 합류하기 전에는 �
   }
   for (const line of Object.values(RAID_LINES).flat()) assert.ok(WHO[line.who] && !['goblin', 'helmet'].includes(line.who), line.text);
 });
+
+test('rescheduled third C01 alarm follows the city; C02 keeps its original snow encounter',async()=>{
+ const {raidLook}=await import('../../assets/core.js');
+ const {raidInfo}=await import('../../assets/guard.js');
+ assert.equal(raidLook(3,1),40);
+ assert.equal(raidLook(3,2),20);
+ assert.notEqual(raidInfo(1,3).region,raidInfo(2,3).region);
+});

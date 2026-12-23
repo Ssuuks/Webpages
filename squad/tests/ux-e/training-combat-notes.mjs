@@ -101,6 +101,6 @@ test('short effect copy keeps the reference troops, the mode, the gate kind and 
   const raid=await readFile(new URL('../../assets/raidview.js',import.meta.url),'utf8');
   assert.match(raid,/BROKEN'\?' · 파손 \(다음 방어전 자동 복구\)':f\.state==='INACTIVE'\?' · 고장 \(수리 필요\)'/);
   // 분대는 자동 방어 · 경비 고용으로 막아도 열린다(domain/defense.js opens)
-  assert.match(raid,/번째 밤 행렬 방어 성공 필요/);
+  assert.match(raid,/번째 밤 행렬 방어 후/);
   for(const f of ['raidview.js','guard.js','domain/defense.js'])assert.doesNotMatch(await readFile(new URL('../../assets/'+f,import.meta.url),'utf8'),/직접 막기 필요/,f);
 });

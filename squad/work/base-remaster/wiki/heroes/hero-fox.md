@@ -49,10 +49,10 @@ hd3_status: "제품 HD3 등록"
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.
 
 - C1-P01 (27장면) · `join_fox` · [원고](../../cast/fox.md)
-- C1-P02 (9장면) · `br_p02_roof` · [원고](../../../../lore/SCENARIO.md)
+- C1-P02 (8장면) · `br_p02_roof` · [원고](../../../../lore/SCENARIO.md)
 - C1-P03 (4장면) · `br_p03_city_entry` · [원고](../../../../lore/SCENARIO.md)
 - C1-P04 (9장면) · `br_fox_daily_15` · [원고](../../cast/fox.md)
-- C1-P05 (5장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
+- C1-P05 (6장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
 - C1-P06 (8장면) · `br_p06_empty_costume` · [원고](../../../../lore/SCENARIO.md)
 
 ## C02 제품 서사 근거

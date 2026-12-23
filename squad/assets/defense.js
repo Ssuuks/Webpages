@@ -1,6 +1,6 @@
 // 방어전 셈: 위협과 막을 확률, 방어 시설 · 소모품 · 장비, 졌을 때 생기는 피해와 복구 값.
 import {c02RewardUnlocked} from './c02.js';
-import { NEW_FACILITY_IDS, FACILITY_UNLOCK, FACILITY_BP, FACILITY_TRIAL, getDefenseLayout, getFacilityAutoScore } from './facilities.js';
+import { FACILITY_C02_REWARD, FACILITY_UNLOCK, FACILITY_BP, FACILITY_TRIAL, getDefenseLayout, getFacilityAutoScore } from './facilities.js';
 export { getDefenseLayout, getFacilityResultStats } from './facilities.js';
 import { partsEvent } from './playlog.js';
 /* 세 가지 방어 · 방어 시설 · 소모품 · 지면 · 복구 · 훈련 · 전술 장비(STORY.md 5.3 · 7.4~7.5 · 7.8~7.9, PLAN.md 3.6) — DOM 없는 셈.
@@ -40,7 +40,7 @@ export const DEF = {
   train: { b: 1, step: 0.25, xp: 10 },   // 훈련: 출격 1번(마을의 하루)마다 조 하나 — B × (1 + 0.25 × (등급 − 1)) = 1~2B, 경험치 +10
   trainDeco: { cut: 0.05, max: 4 },   // 수비대 막사 꾸미기 하나마다 훈련 값 −5%(4개까지 — 7-E1) [초안]
   kit: { b: 1, parts: 5 },      // 전술 장비 만들기: 설계도가 있으면 1B + 부품 5
-  towerAt: 30,                  // 1회차 3장 끝(L30 새벽)에 감시탑 1단계를 받는다 — 자동 방어가 열린다
+  towerAt: FACILITY_UNLOCK.tower-1, // L24 승리 뒤 감시탑 1단계 — 자동 방어가 열린다
 };
 /* 방어 시설(STORY.md 7.4) — 설계도 id와 같다 */
 export const FACS = [
@@ -257,7 +257,7 @@ const news = (d, n) => { const R = d.raid; if (!Array.isArray(R.news)) R.news = 
 export const passRoll = (c, k) => (hash(VERSION, 'raidpass', c, raidK(k)) >>> 0) / 4294967296;
 
 /* ---------- 진행에 맞추기(불러온 뒤 · 판 끝 — 멱등) ---------- */
-/* guard.syncRaid(결성 · 지나감) + 감시탑 선물(1회차 L30 새벽) + 지나간 행렬 정리(수수료 · 보상 없는 자동 방어 — 지면 잠시의 상태). 바뀐 것이 있으면 true */
+/* guard.syncRaid(결성 · 지나감) + 감시탑 선물(1회차 L24 승리 뒤) + 지나간 행렬 정리(수수료 · 보상 없는 자동 방어 — 지면 잠시의 상태). 바뀐 것이 있으면 true */
 export function syncDefense(d, facilityConfig) {
   let ch = syncRaid(d);
   const fort = ensureFort(d);
@@ -295,7 +295,9 @@ export function facCost(d, id, B = baseB(d)) {
   return { lv, coin: up(B * C.b), parts: C.parts, bp: C.bp, bpOk: !C.bp || have };
 }
 // 이야기에 맞춰 여는 시설(종탑·조명등·의무실)은 그 전에 지었으면 그대로 쓰고 강화한다.
-export const facUnlocked=(d,id)=>!FACILITY_UNLOCK[id]||(d.maxL|0)>=FACILITY_UNLOCK[id]||(NEW_FACILITY_IDS.includes(id)?c02RewardUnlocked(id==='mg_tower'?'mg-tower':id,d.cyc?.[2]?.maxL??1):facLv(d,id)>0);
+export const facUnlocked=(d,id)=>facLv(d,id)>0||(FACILITY_C02_REWARD[id]
+  ? c02RewardUnlocked(FACILITY_C02_REWARD[id],d.cyc?.[2]?.maxL??1)
+  : !FACILITY_UNLOCK[id]||(d.maxL|0)>=FACILITY_UNLOCK[id]);
 
 /* ---------- 복구(STORY.md 7.8) ---------- */
 export const needRepair = (d) => !!(d.fort && ((d.fort.scar && d.fort.scar.length) || d.fort.sleep > 0));

@@ -59,7 +59,7 @@
 - [townview.js](code/townview.md) — Static village illustration + unlocked functional menus
 - [training-guide.js](code/training-guide.md) — 훈련소·출격 정비와 LLM 위키가 함께 사용하는 표시 원본
 - [trainingview.js](code/trainingview.md) — SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · 영웅 편성 · 부대 강화)의 표시 계층
-- [unlocks.js](code/unlocks.md) — 1장 마을에서 열리는 기능
+- [unlocks.js](code/unlocks.md) — 1·2장 마을에서 열리는 기능
 - [view.js](code/view.md) — 원근 카메라 — 분대 뒤 위쪽에서 앞쪽 한 점을 내려다본다(망원 느낌이라 먼 게이트도 읽힌다)
 - [village.js](code/village.md) — 마을 소식의 글 — 인연 · 의뢰 · 파견 · 연구 · 만족도 알림을 화면 글로 바꾼다
 - [vn-player.js](code/vn-player.md) — 그림 미리 받기 · 디코딩: 화면에 붙이기 전에 준비해 두면 이야기 배경·마을 원화가 늦게 뜨지 않는다

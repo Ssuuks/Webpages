@@ -16,7 +16,7 @@ import {C02_PREVIEW_REGIONS} from '../assets/catalog/c02-vn.generated.js';
 import {c02NarrativeDefinitions} from '../assets/c02-scenes.js';
 import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.js';
 import {FACS} from '../assets/defense.js';
-import {FACILITY_UNLOCK} from '../assets/facilities.js';
+import {FACILITY_UNLOCK,FACILITY_C02_REWARD} from '../assets/facilities.js';
 import {TOWN_STAGES} from '../assets/town.js';
 import {FACTS,ammoEffect} from './wiki-facts.mjs';
 
@@ -102,8 +102,8 @@ for(const chapter of ['c01','c02']){
   check(v3Count===r.end-r.start+1,'Unexpected V3 scope '+r.id);
   const scenes=is2?C02_PREVIEW_REGIONS.find(x=>x.id===r.id).scenes:[], bosses=[...new Set(is2?C02_STAGES.filter(x=>x.id.startsWith(r.id+':')).map(x=>x.bossId):Array.from({length:r.end-r.start+1},(_,i)=>c1BossDef(r.start+i)))];
   check(bosses.every(Boolean),'Missing encounter '+r.id);
-  const c1Scenes=is2?[]:c01Intake.filter(e=>e.source.regionId===r.id.replace('C01','C1'));
-  const frameSets=is2?scenes.map(s=>s.frames):c1Scenes.map(e=>c01Defs.get(e.id).data.frames);
+  const c1Scenes=c01Intake.filter(e=>e.source.regionId===r.id.replace('C01','C1').replace('C02','C2'));
+  const frameSets=[...(is2?scenes.map(s=>s.frames):[]),...c1Scenes.map(e=>c01Defs.get(e.id).data.frames)];
   const cast=[...new Set(frameSets.flatMap(frames=>frames.flatMap(f=>[f.who,...(f.visual?.actors??[]).map(a=>a.who)])))].filter(id=>MATES_DATA.some(x=>x.key===id));
   for(const scene of scenes)check(c02Actual.has('narrative-scene:'+scene.id),'C02 scene not wired '+scene.id);
   object('phases',r.slug,'phase:'+r.id,r.id+' '+regionMap[r.mapId],[r.id,chapter==='c01'?r.id.replace('C01','C1'):r.id.replace('C02','C2')],L=>[
@@ -113,7 +113,7 @@ for(const chapter of ['c01','c02']){
     '- 캠페인 보스 ID: '+bosses.map(id=>L(bossFile(id),id)).join(' · ')+'. 카탈로그 등록과 실제 출현/공개는 구분.',
     '- '+L(asset(is2?'mode/c02-campaign.js':'c1.js'),'전투 배치')+' · '+L(WIKI('canon.md#c01c02-챕터-지도'),'메시지·공개 금기')+' · '+L('squad/lore/SCENARIO.md','승인 원고')+'.',
     ...(is2?['','## 제품 씬 등록 (발동은 N01 조건 읽기)','',...scenes.map(s=>'- '+code(s.id)+' · '+s.phase+' / '+c02Defs.get('narrative-scene:'+s.id).data.trigger+' / '+s.frames.length+'컷'+(s.optional?' / 선택 조건':'')+' · '+(s.afterStage?'지역 '+s.afterStage+'판':'구간 경계')+(s.opens?' · 탄종 소개 '+s.opens:s.joins?' · 소유 영수증 '+s.joins:'')+' · '+L('squad/'+s.source.path,'원고')+(c02Defs.get('narrative-scene:'+s.id).data.title?' “'+c02Defs.get('narrative-scene:'+s.id).data.title+'”':'')),'',
-    '## 보상 설계 키 · 실제 소비처는 별도 확인','',...r.rewardCandidates.map(x=>'- '+code(x.id)+' · '+x.label+' · L'+c02RewardLevel(x.id)+' 기준'+(x.scene?' + 소개 장면 '+code(x.scene):'')+' (원본 status: '+x.status+')')]:['- '+L(WIKI('narrative-links.md'),'C01 발행 장면과 원고')+' · '+L(WIKI('hd3-product-links.md#c01-115판-보스-배치--파일'),'C01 전수 보스 배치')+'.','','## 이 지역으로 등록된 C01 씬','',...c1Scenes.map(e=>'- '+code(e.id)+' · '+c01Defs.get(e.id).data.trigger+' · '+c01Defs.get(e.id).data.frames.length+'컷 · '+L('squad/'+e.source.path,'원고'))])
+    ...(c1Scenes.length?['## 마을 해금 장면 (공통 카탈로그)','',...c1Scenes.map(e=>'- '+code(e.id)+' · '+c01Defs.get(e.id).data.title+' · '+L('squad/'+e.source.path,'원고')+' · '+L(WIKI('narrative-links.md#해금-장면'),'조건')),'']:[]), '## 보상 설계 키 · 실제 소비처는 별도 확인','',...r.rewardCandidates.map(x=>'- '+code(x.id)+' · '+x.label+' · L'+c02RewardLevel(x.id)+' 기준'+(x.scene?' + 소개 장면 '+code(x.scene):'')+' (원본 status: '+x.status+')')]:['- '+L(WIKI('narrative-links.md'),'C01 발행 장면과 원고')+' · '+L(WIKI('hd3-product-links.md#c01-115판-보스-배치--파일'),'C01 전수 보스 배치')+'.','','## 이 지역으로 등록된 C01 씬','',...c1Scenes.map(e=>'- '+code(e.id)+' · '+c01Defs.get(e.id).data.trigger+' · '+c01Defs.get(e.id).data.frames.length+'컷 · '+L('squad/'+e.source.path,'원고'))])
   ],[[objectFile('chapters',chapter),chapter.toUpperCase()+' 장'],[maps,'출격 브리핑'],[WIKI('narrative-continuity.md'),'서사 정합'],...bosses.map(id=>[bossFile(id),id]),
     ...cast.map(id=>[WIKI('heroes/hero-'+id+'.md'),MATES_DATA.find(x=>x.key===id).name]),
     [objectFile('systems','campaign'),'캠페인 실행'],
@@ -145,7 +145,7 @@ for(const [i,key] of regionIds.entries()){
 for(const f of FACS){
  object('facilities',f.id,'facility:'+f.id,f.name,[f.id,'bfacility:'+f.id],L=>[
    '- 직접 방어: '+f.direct+' · 자동 방어: '+f.auto,
-   '- '+(FACILITY_UNLOCK[f.id]&&!f.dedicated?'C01 maxL ≥ '+FACILITY_UNLOCK[f.id]+'부터 지을 수 있다. 그 전에 지은 저장은 그대로 쓴다. 비용·설계도·시설 칸은 별도로 확인.':FACILITY_UNLOCK[f.id]?'특수 시설: C01 maxL ≥ '+FACILITY_UNLOCK[f.id]+' 또는 C02 보상 조건을 확인(최초 보유/배치·수리와 별개).':'수비대/방어 시설 메뉴 개방 이후 비용·설계도·시설 칸과 실제 건설 조건 확인.')+' 침식된 시설은 작동 단계 0; 그림만 존재한다고 소유·활성 상태가 아니다.',
+   '- '+(FACILITY_C02_REWARD[f.id]?'C02 L'+c02RewardLevel(FACILITY_C02_REWARD[f.id])+' 승리 뒤 지을 수 있다. 이전에 지은 저장은 그대로 쓴다.':FACILITY_UNLOCK[f.id]?'C01 L'+(FACILITY_UNLOCK[f.id]-1)+' 승리 뒤 지을 수 있다. 그 전에 지은 저장은 그대로 쓴다. 비용·설계도·시설 칸은 별도로 확인.':'수비대/방어 시설 메뉴 개방 이후 비용·설계도·시설 칸과 실제 건설 조건 확인.')+' 침식된 시설은 작동 단계 0; 그림만 존재한다고 소유·활성 상태가 아니다.',
    '- '+L(asset('defense.js'),'FACS/비용/해금/침식/자동 방어')+' · '+L(asset('facilities.js'),'시설 배치·정의')+' · '+L(asset('catalog/battle-facilities.js'),'직접 방어 효과')+' · '+L(asset('domain/defense.js'),'M03 상태·명령')+' · '+L(asset('fortview.js'),'시설 UI')+'.'
  ],[[objectFile('systems','defense-raid'),'밤 행렬·수비대'],[WIKI('engine.md#마을'),'마을 엔진']]);
 }

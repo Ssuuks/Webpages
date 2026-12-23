@@ -5,7 +5,8 @@ import { WHO, raidLine } from './story.js';
 import { RAID_AT, GUARD, BLUEPRINTS, guardOn, guardReady, baseB, raidDue } from './guard.js';
 import { FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repairRun, syncDefense } from './defense.js';
 import { dashText, defenseBadge, speakerLine } from './settlementart.js';
-import { FACILITY_UNLOCK, FACILITY_BP } from './facilities.js';
+import { FACILITY_UNLOCK, FACILITY_C02_REWARD, FACILITY_BP } from './facilities.js';
+import { c02RewardLevel } from './c02.js';
 import { facilityRaster } from './pix/townprops.js';
 import { rasterCanvas } from './pix/atlas.js';
 
@@ -156,7 +157,7 @@ export function createFortView(ctx) {
       const sc = scarred(d, F.id);
       const title = `${F.name}${lv ? ` ${lv}단계` : ''}`;
       let why = '';
-      if (!facUnlocked(d,F.id)) why = `레벨 ${FACILITY_UNLOCK[F.id]} 도달 필요`;
+      if (!facUnlocked(d,F.id)) why = FACILITY_C02_REWARD[F.id] ? `2장 레벨 ${c02RewardLevel(FACILITY_C02_REWARD[F.id])} 승리 후` : `1장 레벨 ${FACILITY_UNLOCK[F.id]-1} 승리 후`;
       else if (sc) why = '먼저 수리 필요';
       else if (!c) why = '최고 단계';
       else if (c.lv === 1 && !F.dedicated && facCount(d) >= slots) why = '시설 칸이 찼어요';

@@ -14,7 +14,7 @@ export const C02_REGION_DESIGN = [
       },
       {
         "id": "mg-tower",
-        "label": "기관총탑 (실제 가용 시)",
+        "label": "기관총탑",
         "status": "pending"
       }
     ]
@@ -106,7 +106,7 @@ export const C02_REGION_DESIGN = [
       },
       {
         "id": "mortar",
-        "label": "박격포 (기존 방어시설 · 신규 해금 아님)",
+        "label": "박격포",
         "status": "pending"
       }
     ]
