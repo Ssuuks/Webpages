@@ -53,7 +53,7 @@
 | 출격 시작 | `begin(L)`(방어전 판은 빼고) | `bumpDay` · `healSortie` · `village.onBegin(d, run)` — `dayDeco` · `daySend` 뒤 인연 단계, 꾸미기 순서로 맞춘다 |
 | 캠페인 판 끝 | `finish()` — 정산 · 별 · `recordRoll` · `joinByProgress` 뒤, `save` 앞 | `recordSettle` · `village.bonusCoins` · `syncDefense` · `village.onFinish(d, res)` — 인연(함께 출격) · 현장 의뢰 판정 · 꾸미기 · 만족도. 돌려준 `news`를 결과 화면 · 마을이 쓴다 |
 | 원정 판 끝 | `settleEndless`의 `paid` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 · `village.onEndless(d, res)` — 인연 · 여명의 지도 꾸미기 · 연구소 판 밖 몫 |
-| 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(복구 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
+| 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(수리 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
 | 마을을 열 때 | 알림 사슬의 `showTownNews`(장면 · 합류 · 엔딩 · 안내 다음) | `village.townNews(d, 1)` — 쌓인 알림을 하나 꺼내 지운다. `village.newsLeft(d)`가 남은 수를 낸다 |
 | 마을 소식을 확인할 때 | 띠의 × · 소식 목록을 열 때 · 그 소식의 화면(의뢰 · 파견 · 연구 · 그 동료의 모닥불)을 열 때 | N03 `ack-news` — `br.newsRows(d)`의 token 하나를 확인(`confirm` · `move`)하거나 보여 준 token들만 한 번에 확인(`confirm-rows`)한다. 그 뒤에 온 소식은 남는다. 화면별 대응은 `newsview.newsSeenAt` |
 | 광장 · 모닥불 | `talkToVisitor` · `openCamp` | `village.tapPlaza` · `village.answerCamp` — 오른 인연 단계를 바로 알리고 `gain` · `news`를 돌려준다 |
@@ -128,7 +128,7 @@
 | ★ 알린 것 | `town.got { 꾸미기id: 1 }`(알린 꾸미기) · `town.joy`(알린 만족도 단계) — **없을 수 있다**: 없으면 처음 한 번 지금 것으로 조용히 채운다(옛 저장에서 알림이 쏟아지지 않게) | 없음 | `fixTown` · `deco.syncDeco` | deco |
 | ★ 모닥불 | `town.camp`(첫 해금 기준일, 이후 마지막 답한 날) | −1 | `fixTown` · `bond.initCamp` | bond · village |
 | 수비대 | `guard`(첫 경보 전 `null`) · `raid` · `fort` | — | `fixGuard` · `fixRaid` · `fixFort` | guard · defense |
-| 침식 흔적(방어 시설 밖) | `fort.mark: [id]` — `shop` · `quests` · 생활 시설 id. **없을 수 있다**(비면 지운다) · `fort.fixed`가 `SCAR_MORE` id도 받는다 | 없음 | `fixFort` | defense — 7-E3 |
+| 고장(방어 시설 밖) | `fort.mark: [id]` — `shop` · `quests` · 생활 시설 id. **없을 수 있다**(비면 지운다) · `fort.fixed`가 `SCAR_MORE` id도 받는다 | 없음 | `fixFort` | defense — 7-E3 |
 | ★ 인연 | `bond { 동료id: { p 점수, s 본 단계, t 광장을 누른 날, q 들은 모닥불 수 } }` | `{}` | `fixBond` | bond |
 | ★ 파견 | `send: [{ id 동료, to 지역 0~5, back 돌아오는 날, at 보낸 날 }]` | `[]` | `fixSend` | send |
 | ★ 현장 의뢰 | `quest { L: 1 }`(2회차에서 이룬 레벨) | `{}` | `fixQuest` | quest |
@@ -169,7 +169,7 @@
 | 엔딩 불꽃 · 경기장 한 줄 | `chronicle.linesOf(sc, d)`(불꽃 줄을 바꿔 넣는다 — `fireLine(d)`) · `chronicle.arenaLine(cycle, L, tag)` → `{ name, text }` | — | 9-E1 |
 | 마을 알림 남은 수 · 건물 점 | `village.newsLeft(d)` · `deco.decoDot(d)` · `send.sendDot(d)` | — | 7-E4 |
 | 꾸미기 칸이 열렸나 | `deco.placeOpen(d, bid)`(잠긴 건물은 칸 0) | — | 7-E4 |
-| 침식 흔적 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
+| 고장 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
 | 다음 밤 행렬 · 정찰 · 수비대 장 | `guard.raidNext(d)` → `{ c, k, L, left, name } \| null` · `guard.raidScout(d, c, k)` → `{ on, pats: [{ k, name, up }] }` · `guard.recList(d)` → `[{ L, k, name, got }]` + `story.GUARD_REC` | — | 6-E2 |
 | 구 원정·연구용 여명 몫 · 여명 띠 | `core.dawnPick(s, offer)` → id 또는 `''` (신규 원정 미주입) · `chronicle.dawnBand(seg)` → `{ biome, text }` | — | 8-E6 |
 
@@ -186,7 +186,7 @@
 | ★ `quest.mjs` | 현장 의뢰(봇 표본 셋) | 8-E1 · ☆ 8-E5(표 전체 기준 · 의도 봇 표본) |
 | ★ `lab.mjs` | 원정 유물 풀 한 칸 보장 · 연구소(옵션 없음 = 지문 그대로 포함) | 8-E2 · 8-E2b · 8-E3 · ☆ 8-E4 · 8-E6 |
 | ★ `finale.mjs` | 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 9-E1 |
-| `scar.mjs` | 방어 시설 밖 침식 흔적 · 복구 · 멈춘 서비스 | 7-E3 |
+| `scar.mjs` | 방어 시설 밖 고장 · 수리 · 멈춘 서비스 | 7-E3 |
 | `guard2.mjs` | 다음 행렬 · 정찰 패턴 · 수비대 장 | 6-E2 |
 
 - 새 기능의 시험은 **새 파일**에 넣는다(`AGENTS.md` 2절 — 있는 시험 파일은 테스트 역할의 것이다). 있는 시험의 기대값은 엔진이 바꾼 셈 때문에 달라질 때만 고친다(지시서가 그 줄을 말한 것만).
@@ -215,7 +215,7 @@
 | 차례 | 지시서 | 무엇 | 선행 | 판 규칙 | 저장 |
 |---|---|---|---|---|---|
 | 1 | [`work/7-E4.md`](work/7-E4.md) | 인연 · 알림 이음새 · 잠긴 건물 칸 · 장 끝 띠 · 건물 점 | — | 그대로 | 그대로(알림 길이만 16) |
-| 2 | [`work/7-E3.md`](work/7-E3.md) | 침식 흔적을 생활 시설 · 상점 · 게시판으로 | 7-E4 | 그대로 | ☆ `fort.mark` |
+| 2 | [`work/7-E3.md`](work/7-E3.md) | 고장을 생활 시설 · 상점 · 게시판으로 | 7-E4 | 그대로 | ☆ `fort.mark` |
 | 3 | [`work/6-E2.md`](work/6-E2.md) | 다음 행렬 · 정찰 패턴 · 명부 수비대 장 | 7-E3 | 그대로(판을 만들어 읽기만) | 그대로 |
 | 4 | [`work/8-E4.md`](work/8-E4.md) | 연구소 버그 · 128시드 다시 재기 · 갈래 사다리 | 6-E2 | `opt.lab` 수치만 | 그대로 |
 | 5 | [`work/8-E6.md`](work/8-E6.md) | 새벽 몫 표시 · 보스 처치 새벽 띠(D2) | 8-E4 | 그대로(읽기만) | 그대로 |
@@ -226,7 +226,7 @@
 
 ### D8 고정 전선 (10-E6, opt-in)
 
-`newRaid({ ...opt, fixedFront: true })`는 복구 의뢰를 제외한 직접 방어에서 `s.raid.front`를 만든다. `s.squad.z = 0`, `vz = 0`을 유지하고 기존 적 배치를 시간별 대기열로 전환하여 고정 상단에서 등장·진격한다. `lineZ`를 통과한 적도 기존 병력 손실/바리케이드/방탄으로 처리한다. 전진 게이트·길 함정은 후보에서 제외했고 기존 배치의 적 구성·판 길이는 유지하되 체력은 기본 수비대 DPS 기준 별도 후보 예산(웨이브 12~30초, 우두머리 6~8초)으로 재산정한다. 플레이어의 실제 강화 수준에 따라 적 체력이 증가하지 않는다. Test B 독립 검증에서 36/36 후보(31 Node, 5 기존 V8)와 36/36 legacy 비교를 확보했다. N400 시드 777777..778176, sloppy0.1, 승률 70~85%·승리 시간 중앙값 30~45초. 최종 통합 후보를 `RAID_FRONT_TUNE`에 그대로 적용하며, 증거는 [#117 최종 댓글](https://github.com/Ssuuks/Webpages/pull/117#issuecomment-7506558825) 및 `tools/raidfront-verified-36.json`에 보존한다. 1~3회차 12행렬만 검증됐으며 그 밖의 회차는 기존 fallback을 유지한다. 실제 런타임 일치 및 필수 독립 회귀 확인 전 기본 활성화하지 않는다. 기존 표 덮어쓰기 금지. 저장 스키마·캠페인/원정/복구는 변경하지 않는다.
+`newRaid({ ...opt, fixedFront: true })`는 수리 의뢰를 제외한 직접 방어에서 `s.raid.front`를 만든다. `s.squad.z = 0`, `vz = 0`을 유지하고 기존 적 배치를 시간별 대기열로 전환하여 고정 상단에서 등장·진격한다. `lineZ`를 통과한 적도 기존 병력 손실/바리케이드/방탄으로 처리한다. 전진 게이트·길 함정은 후보에서 제외했고 기존 배치의 적 구성·판 길이는 유지하되 체력은 기본 수비대 DPS 기준 별도 후보 예산(웨이브 12~30초, 우두머리 6~8초)으로 재산정한다. 플레이어의 실제 강화 수준에 따라 적 체력이 증가하지 않는다. Test B 독립 검증에서 36/36 후보(31 Node, 5 기존 V8)와 36/36 legacy 비교를 확보했다. N400 시드 777777..778176, sloppy0.1, 승률 70~85%·승리 시간 중앙값 30~45초. 최종 통합 후보를 `RAID_FRONT_TUNE`에 그대로 적용하며, 증거는 [#117 최종 댓글](https://github.com/Ssuuks/Webpages/pull/117#issuecomment-7506558825) 및 `tools/raidfront-verified-36.json`에 보존한다. 1~3회차 12행렬만 검증됐으며 그 밖의 회차는 기존 fallback을 유지한다. 실제 런타임 일치 및 필수 독립 회귀 확인 전 기본 활성화하지 않는다. 기존 표 덮어쓰기 금지. 저장 스키마·캠페인/원정/수리는 변경하지 않는다.
 
 ## 전투 성장 V3: CG-01·02 집계 기반
 

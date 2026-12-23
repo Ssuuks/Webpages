@@ -23,24 +23,16 @@
 #hud.live-hud-product{padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
 #hud.live-hud-product .hud-top{gap:10px;align-items:center}
 #hud.live-hud-product .hud-goal{flex:1;min-width:0}
-#hud.live-hud-product .hud-goal>.prog{height:12px}
 #hud.live-hud-product #btnPause{width:48px;height:48px;flex:0 0 48px}
 #hud.live-hud-product #bossBar{width:100%;margin:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 6px;font-size:18px}
 #hud.live-hud-product #bossBar[hidden]{display:none!important}
-#hud.live-hud-product #bossName{grid-column:1/-1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #hud.live-hud-product #bossPats{display:none!important}
 #hudBossNear>span{min-width:0;max-width:100%;box-sizing:border-box;white-space:normal}
 #hudBossNear>span>b{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 #hud.live-hud-product #bossBar .bar{grid-column:1;height:16px}
 #hud.live-hud-product #bossBar #bossEta{grid-column:2;font-size:12px;padding:1px 5px}
 #hud.live-hud-product.live-hud-boss-active .hud-goal>.prog{display:none}
-#hud.live-hud-product.boss-intro .hud-goal,#hud.live-hud-product.boss-intro #hudLiveStatus,#hud.live-hud-product.boss-intro #hudBossNear{visibility:hidden}
-#hud.live-hud-product.boss-intro #spChips{visibility:visible}
-#hud.live-hud-product .hud-bottom{position:fixed;left:0;right:0;bottom:0;padding:10px max(10px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(transparent,#0e0a1ab3);pointer-events:none}
-#hud.live-hud-product .hud-basic{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:14px}
-#hud.live-hud-product .hud-lvl{font-size:18px}
-#hud.live-hud-product #hudCoins{margin-left:auto}
-#hud.live-hud-product #spChips{margin-top:5px;gap:5px}
+#hud.live-hud-product.boss-intro .hud-goal,#hud.live-hud-product.boss-intro .hud-sides,#hud.live-hud-product.boss-intro #hudBossNear{visibility:hidden}
 #skillBtn,#skillMode{--skill-size:80px;--skill-top:63%;--skill-right:max(10px,env(safe-area-inset-right))}
 #skillBtn{left:auto;right:var(--skill-right);bottom:auto;top:var(--skill-top);transform:translateY(-50%);width:var(--skill-size);height:var(--skill-size);grid-template:minmax(0,1fr)/minmax(0,1fr)}
 /* Independent 48px touch area above the skill portrait; only the compact mode pill is painted. */
@@ -65,10 +57,6 @@
 #skillBtn #skillLbl.has-gain{max-width:min(180px,calc(100vw - 24px));white-space:nowrap}
 body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMode{visibility:hidden}
 @media(min-width:800px){
-  #hud.live-hud-product .live-hud-recovery,#hud.live-hud-product .live-hud-growth,#hud.live-hud-product .live-hud-effects{justify-content:center}
-  #hud.live-hud-product .live-hud-recovery strong{font-size:16px}
-  #hud.live-hud-product .live-hud-recovery [data-live-hud=rate]{font-size:15px}
-  #hud.live-hud-product .live-hud-growth{font-size:15px}
   #skillBtn,#skillMode{--skill-right:max(10px,calc((100vw - 760px)/2),env(safe-area-inset-right))}
 }
 
@@ -88,11 +76,6 @@ body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMo
 
 .live-hud-growth>span{white-space:nowrap}
 
-/* Quick launch notice follows the entire live HUD, not a fixed screen y that
-   covers recovery, kills or distance on shorter phones. */
-#stageStartNotice{display:table;margin:6px auto 0;max-width:100%;box-sizing:border-box;
-  padding:5px 10px;border-radius:8px;background:var(--amber);color:var(--amber-ink);
-  font:700 13px/1.35 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
 #stageStartNotice[hidden],#hud.boss-intro #stageStartNotice{display:none}
 
 /* Permanent level effect above Lv, distinct from the in-run growth on top. */
@@ -101,3 +84,78 @@ body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMo
   padding:2px 4px;border-radius:5px;background:#0c1626e6;pointer-events:none}
 #skillBtn .live-hud-level-effect[hidden]{display:none}
 #skillBtn .live-hud-level-effect:not([hidden])~.live-hud-leader-lv{top:calc(100% + 28px)}
+
+/* 전투 화면 배치(2026-12-23): 멀리 보이는 길은 가운데로 좁아지고 그 양옆은 빈 땅이다.
+   위 = 주요 정보(구간·시간·진행·보스 체력)와 판 내내 가는 성장(총·탄종·특수병·탄 효과·유물).
+   왼쪽 = 잠깐 가는 성장(구간 최고·효과와 줄어드는 막대), 오른쪽 = 영웅(레벨·기본 공격·성장)과 성장의 밑천(처치·거리).
+   아래 = 안 봐도 되는 것만 작은 글자 한 줄(지역·코인). 되살릴 병력은 부대 숫자 바로 밑. */
+#hud.live-hud-product{--hud-ol:0 -1px 0 #120e24,0 2px 0 #120e24,1px 0 0 #120e24,-1px 0 0 #120e24,1px 1px 0 #120e24,-1px 1px 0 #120e24}
+#hud.live-hud-product .hud-goal{position:relative}
+.hud-stage{display:flex;align-items:baseline;gap:7px;height:22px;line-height:22px;color:#fff5dc;text-shadow:var(--hud-ol);white-space:nowrap}
+#hud.live-hud-product .hud-stage .hud-lvl{font-size:17px;text-shadow:inherit}
+#hud.live-hud-product #hudTime{font-size:15px}
+#hudRegion{margin-right:auto}
+#hudGoal{margin-left:auto;font:700 13px/22px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#hudGoal[hidden]{display:none}
+#hudGoal.met{color:#ffd84a}
+.live-hud-boss-active .hud-stage:has(#hudGoal:not([hidden])) .hud-lvl{display:none}   /* 보스전에는 레벨 번호보다 별 기준 */
+#hud.live-hud-product .hud-goal>.prog{height:12px;margin-top:3px}
+#hud.live-hud-product #bossBar{gap:2px 6px}
+#hud.live-hud-product #bossName{grid-column:1/-1;height:22px;line-height:22px;padding:0;background:none;text-shadow:var(--hud-ol);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:calc(100% - 112px)}
+.live-hud-boss-active .hud-stage{position:absolute;top:0;right:0}
+.live-hud-boss-active .hud-stage .hud-lvl{font-size:14px!important}
+.hud-sides{display:flex;justify-content:space-between;align-items:flex-start;margin:8px calc(-1*max(10px,env(safe-area-inset-right))) 0 calc(-1*max(10px,env(safe-area-inset-left)))}
+#hud:has(.live-hud-skill-intro) :is(.hud-perm,.hud-sides),#hud.live-hud-product.boss-intro .hud-perm{visibility:hidden}
+.hud-side{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:max-content;max-width:45vw}
+.hud-side-r{align-items:flex-end}
+.hud-side :is(.live-hud-growth>span,.live-hud-effect,#hudHero,.hud-tally){
+  box-sizing:border-box;max-width:100%;padding:3px 9px;color:#fff5dc;background:#120e24c7;border:0;border-radius:0 7px 7px 0;
+  font:700 13px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}
+.hud-side :is(#hudHero,.hud-tally){border-radius:7px 0 0 7px}
+.hud-tally{display:flex;gap:9px;white-space:nowrap}
+.hud-tally:not(:has(#hudKills:not([hidden]))){display:none!important}
+.hud-tally :empty{display:none}
+.hud-tally b{font:inherit!important}
+.hud-side [hidden],.hud-bottom [hidden]{display:none!important}
+.hud-side :is(span,div)>b{font:400 18px/1 var(--display)}
+.hud-side #hudLiveStatus,.hud-side .live-hud-growth:not([hidden]){display:contents}
+.live-hud-product .growth-linked{color:#ffe29a;text-decoration:none}
+.hud-side .live-hud-effects{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;max-width:100%}
+.hud-side .live-hud-effect{position:relative;align-items:flex-start;gap:5px;padding-bottom:6px;color:#ffe29a;overflow:hidden}
+/* 긴 이름은 두 줄로 접고, 남은 시간은 줄이거나 자르지 않는다 */
+.hud-side .live-hud-effect>span{min-width:0;white-space:normal;word-break:keep-all}
+.hud-side .live-hud-effect>b{flex:none;margin-left:auto;font-size:15px!important;line-height:1.2!important;color:#fff5dc;white-space:nowrap}
+.hud-side .live-hud-effect::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffc93c;transform:scaleX(var(--left,1));transform-origin:left}
+.hud-perm{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.hud-perm:not(:has(.sp-chip)){display:none}
+#hud.live-hud-product .hud-perm>div{display:contents}
+.hud-perm .sp-chip{padding:1px 8px 1px 3px;background:#120e24c7;font-size:14px}
+.hud-perm .sp-name{font:600 12px/1.3 system-ui,sans-serif}
+.hud-perm .sp-chip b{margin-left:0;font-size:15px}
+/* 총과 특수병이 넷이거나 탄 효과·유물·변이까지 붙으면 그림과 숫자만: 한 줄을 지킨다 */
+:is(.hud-perm:has(#spChips>:nth-child(4)),.hud-perm:has(#spChips>:nth-child(2)):has(#fxChips>*,#foeChips>*)) .sp-name{display:none}
+/* 아래 한 줄: 판도 테두리도 없이 작게 */
+#hud.live-hud-product .hud-bottom{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;white-space:nowrap;
+  padding:0 10px max(6px,env(safe-area-inset-bottom));pointer-events:none;color:#efe6cf;text-shadow:var(--hud-ol);
+  font:600 12px/18px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.hud-bottom b{font:inherit}
+#hud.live-hud-product .hud-bottom .hud-coins{padding:0;min-height:0;background:none;border:0;box-shadow:none;font:inherit!important;color:inherit;text-shadow:inherit}
+#hudHero{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right;white-space:nowrap}
+#hudHero .live-hud-leader-lv{font:400 15px/1.2 var(--display)}
+#hudHero .live-hud-level-effect{font-size:12px;color:#e6dcc4}
+#hudHero>span:last-child{color:#ffe29a}
+#hudHero.growth-highlight{background:#8a6414}
+#hudHero .growth-max::after{content:" 최대";font-size:12px}
+#hudRecovery{position:fixed;left:0;top:0;display:grid;grid-template-columns:auto auto;align-items:center;gap:0 4px;white-space:nowrap;pointer-events:none;
+  color:#b9f2bd;text-shadow:var(--hud-ol);font:700 13px/16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#hudRecovery[hidden]{display:none}
+#hudRecovery b{font:inherit;color:#fff}
+#hudRecovery span{grid-column:2;font-size:12px;line-height:14px}
+#hudRecovery span:empty{display:none}
+#hudRecovery i{width:13px;height:13px;border-radius:2px;box-shadow:0 0 0 1px #120e24;   /* 녹색 의료 십자 */
+  background:linear-gradient(#fff,#fff) center/9px 3px no-repeat,linear-gradient(#fff,#fff) center/3px 9px no-repeat,#2e8a48}
+/* 짧은 알림은 비운 아래쪽에 띄운다: 길 앞과 양옆 정보를 가리지 않는다 */
+#stageStartNotice{position:fixed;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px);width:max-content;max-width:90vw;box-sizing:border-box;
+  padding:5px 10px;border-radius:8px;background:var(--amber);color:var(--amber-ink);
+  font:700 13px/1.35 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
+@media(max-width:340px){.hud-side{max-width:41vw;gap:3px}.hud-side .live-hud-effects{gap:3px}.hud-side .live-hud-effect{padding-block:1px 4px!important}.hud-side .live-hud-effect .live-hud-dot{display:none!important}.hud-side :is(.live-hud-growth>span,.live-hud-effect,#hudHero,.hud-tally){font-size:12px;padding-inline:7px}.hud-bottom{gap:9px!important}}

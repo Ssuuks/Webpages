@@ -697,7 +697,7 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
   #scrPause.screen:not(.field-screen)>.sheet.stack{gap:6px;padding:12px}
 }
 /* 멈춰 있는 전투 정보는 선택 화면과 겹치지 않게 한다. */
-body:has(#scrPick:not([hidden])) #hud :is(.hud-goal,.hud-bottom,#hudLiveStatus,#hudBossNear),
+body:has(#scrPick:not([hidden])) #hud :is(.hud-goal,.hud-bottom,.hud-perm,.hud-sides,#hudRecovery,#hudBossNear),
 body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrPause #pSp .st-grid{grid-template-columns:34% minmax(0,1fr);gap:6px 8px;word-break:keep-all}
 #scrPause #pSp .st-grid b{overflow-wrap:anywhere}

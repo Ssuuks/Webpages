@@ -503,9 +503,6 @@
   #bossBar:has(.boss-pats:not(:empty)) .bar { grid-column: 1; min-width: 80px; }
   #bossBar .boss-pats { grid-area: 2 / 2; justify-content: end; }
   body:has(#bossBar:not([hidden])) #toast { top: calc(max(12px, env(safe-area-inset-top)) + 102px); }
-  body.has-sp:has(#bossBar:not([hidden])) #toast { top: calc(max(12px, env(safe-area-inset-top)) + 137px); }
-  body.sp-wrap:has(#bossBar:not([hidden])) #toast { top: calc(max(12px, env(safe-area-inset-top)) + 173px); }
-  body.sp-wrap3:has(#bossBar:not([hidden])) #toast { top: calc(max(12px, env(safe-area-inset-top)) + 209px); }
 }
 
 .tw-people { position: absolute; inset: 0; pointer-events: none; }
@@ -905,9 +902,6 @@
 }
 @media (max-width: 520px) {
   body:has(#bossBar:not([hidden])) .arena-speech { top: calc(max(12px, env(safe-area-inset-top)) + 150px); }
-  body.has-sp:has(#bossBar:not([hidden])) .arena-speech { top: calc(max(12px, env(safe-area-inset-top)) + 185px); }
-  body.sp-wrap:has(#bossBar:not([hidden])) .arena-speech { top: calc(max(12px, env(safe-area-inset-top)) + 221px); }
-  body.sp-wrap3:has(#bossBar:not([hidden])) .arena-speech { top: calc(max(12px, env(safe-area-inset-top)) + 257px); }
 }
 .story-box.story-fire {
   border-color: #FFB347;

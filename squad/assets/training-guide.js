@@ -81,7 +81,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
         ?? (e.src?.includes('special') ? (e.src.includes('body') ? '본대·특수병' : e.src.includes('hero') ? '대장·특수병' : '특수병') : e.src?.includes('body') ? '본대' : '대장');
       if (compact) {
         switch (e.kind) {
-          case 'heal.periodic': return [e.of === 'lost' ? `잃은 병력 초당 ${pct(v)} 회복` : `10초에 ${per10(v)}명 회복`];
+          case 'heal.periodic': return [e.of === 'lost' ? `전투 손실 초당 ${pct(v)} 회복` : `10초에 ${per10(v)}명 회복`];
           case 'gate.bonus': return [e.of === 'gain' ? `증원 게이트 병력 +${pct(v)}` : `증원 게이트 +${Math.floor(v)}명`];
           case 'kit.charge': return [`스킬 충전 +${pct(v - 1)}`];
           case 'kit.duration': return [`스킬 지속 +${pct(v - 1)}`];
@@ -104,7 +104,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
         case 'loss.contact': return [`충돌로 잃는 병력 −${pct(v)}`];
         case 'loss.reduce': return [`${e.causes ? '길의 위험물에 ' : ''}잃는 병력 −${pct(v)}`];
         case 'death.guard': return [`특수병 손실을 ${pct(v)} 확률로 방지`];
-        case 'heal.periodic': return [e.of === 'lost' ? `잃은 병력 초당 ${pct(v)} 회복` : `전투 손실 10초에 ${per10(v)}명 회복`];
+        case 'heal.periodic': return [e.of === 'lost' ? `전투 손실 초당 ${pct(v)} 회복` : `전투 손실 10초에 ${per10(v)}명 회복`];
         case 'gate.bonus': return [e.of === 'gain' ? `증원 게이트로 얻는 병력 +${pct(v)}` : `증원 게이트마다 병력 +${Math.floor(v)}명`];
         case 'gate.reduce': return [`게이트 손실 −${pct(v)}`];
         case 'gain.mul': return [`${e.causes?.includes('skill') ? '상자·스킬' : '상자'} 병력 +${pct(v - 1)}`];
