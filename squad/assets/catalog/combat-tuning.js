@@ -60,21 +60,20 @@ export const AMMO_LIVE = {
 /** Damage of one round of each body gun, in units of the soldier's base attack (roster keys). On-hit ammo effects (burst, shock, acid)
  *  read the base attack, not the round, so with a heavier round the same effect is a smaller part of that round. */
 export const GUN_ROUND = Object.freeze({ rifle: 1, shotgun: 2, marksman: 2.5 });
-const GUN_WORD = { rifle: '기관단총', shotgun: '산탄총', marksman: '소총' };
 /** Player text of one ammo tier (0 base, 1·2 evolutions) for the gun in use. `cure` keeps its own text in main.js. */
 export function ammoLiveText(id, tier = 0, gun = 'rifle') {
   const v = AMMO_LIVE[id]?.[tier], pc = x => Math.round(x * 100);
   if (!v) return '';
-  const key = Object.hasOwn(GUN_ROUND, gun) ? gun : 'rifle', round = GUN_ROUND[key], word = GUN_WORD[key];
+  const key = Object.hasOwn(GUN_ROUND, gun) ? gun : 'rifle', round = GUN_ROUND[key];
   if (id === 'pierce') {
     const n = v.hits - 1, each = Array.from({ length: n }, (_, i) => pc(v.retain ** (i + 1)) + '%');
-    return n > 1 ? `좀비를 뚫고 뒤의 ${n}마리까지, 뚫을 때마다 약해져요(${each.join(' → ')})` : `좀비를 뚫고 뒤의 한 마리에 ${each[0]}`;
+    return n > 1 ? `뒤의 좀비 ${n}마리까지 관통 (관통 피해 ${each.join(' → ')})` : `뒤의 좀비 1마리까지 관통 (관통 피해 ${each[0]})`;
   }
-  if (id === 'burst') return `맞은 좀비 둘레 ${v.r}m에 ${word} 한 발의 ${pc(v.share / round)}%`;
+  if (id === 'burst') return `맞은 자리 주변 ${v.r}m에 ${pc(v.share / round)}% 피해`;
   if (id === 'rapid') return `연사 속도 +${pc(v.rate - 1)}%${v.power > 1 ? ` · 총알 피해 +${pc(v.power - 1)}%` : ''}`;
   if (id === 'frost') return `맞은 좀비가 ${v.time}초 동안 ${pc(v.slow)}% 느려져요 · 보스는 조금만`;
-  if (id === 'shock') return `맞은 좀비에서 ${v.r}m 안 ${v.arcs > 1 ? `${v.arcs}마리까지` : '한 마리에'} ${word} 한 발의 ${pc(v.share / round)}%가 튀어요`;
-  return `맞은 좀비가 ${v.time}초 동안 매초 ${word} ${Math.round(v.dps / round * 10) / 10}발만큼 다쳐요`;
+  if (id === 'shock') return `가까운 좀비 ${v.arcs}마리${v.arcs > 1 ? '까지' : '에'} ${pc(v.share / round)}% 피해 전이`;
+  return `${v.time}초간 지속 피해 (초당 ${Math.round(v.dps / round * 10) / 10}발분)`;
 }
 
 // G02-FUT-REVIVE: provisional balance inputs shared by catalog and roster descriptions.

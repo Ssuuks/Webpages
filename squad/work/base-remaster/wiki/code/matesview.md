@@ -24,6 +24,7 @@
 - `afterStep`
 - `bondProgress`
 - `card`
+- `changedValues`
 - `doCall`
 - `done`
 - `face`
@@ -37,6 +38,7 @@
 - `renderRadio`
 - `renderSend`
 - `roleBoxes`
+- `roleRow`
 - `send`
 - `slotHelp`
 - `slots`

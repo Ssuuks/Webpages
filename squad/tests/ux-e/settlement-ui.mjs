@@ -44,7 +44,7 @@ test('settlement return waits for durable scene completion and does not start th
 test('no false village success if story is unavailable or not committed',()=>{
  const f=fixture(P01_END+1);f.disableStory();
  f.api.afterStory(()=>f.calls.push(['nextBattle']));
- assert.deepEqual(f.calls,[['story'],['title',true],['toast','정착 이야기를 먼저 마쳐 주세요.']]);
+ assert.deepEqual(f.calls,[['story'],['title',true],['toast','정착 시나리오 완료 필요']]);
  const g=fixture(P01_END+1);g.api.afterStory(()=>g.calls.push(['nextBattle']));g.finish();
  assert.deepEqual(g.calls,f.calls);
 });

@@ -51,7 +51,7 @@ test('수비대 장: 기록 레벨 차례와 세 특별 기록 글', () => {
   assert.deepEqual(GUARD_REC, {
     p: '완벽 방어 — 한 명도 흩어지지 않은 밤',
     a: '아슬아슬 — 마지막 몇 명이 지킨 밤',
-    f: '우두머리 빨리 잡기 — 일찍 끝난 밤',
+    f: '보스 빨리 잡기 — 일찍 끝난 밤',
   });
   assert.ok(Object.values(GUARD_REC).every((line) => line.length <= 30));
 });

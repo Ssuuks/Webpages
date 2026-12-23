@@ -251,7 +251,7 @@ test('DR mobile: sparse and all-inactive ownership are not fake active facilitie
     await session(browser,server,fixture({levels,scar,alarm:true}),'all-inactive',async({page,rec})=>{
       await captureTown(page,rec,levels,scar);await fort(page);
       for(const id of IDS.filter(id=>!levels[id])){
-        assert.equal(await card(page,id).getAttribute('data-level'),'0');assert.match(await card(page,id).innerText(),/미보유/);
+        assert.equal(await card(page,id).getAttribute('data-level'),'0');assert.match(await card(page,id).innerText(),/건설 전/);
       }
       await page.locator('#ftBack').tap();await beginRaid(page);
       await page.waitForFunction(ids=>ids.every(id=>window.__squad.info.raidFacilities.ownedDrawn.includes(id)),scar);
