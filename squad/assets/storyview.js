@@ -13,7 +13,7 @@ import { worldOf } from './c1.js';
 import { parseVNJSON } from './catalog/narrative-data.js';
 import { fetchAhead, imagesWarm, mountVN, visualClip, visualImages, visualMotions, warmImages } from './vn-player.js';
 import { cueAt } from './story-bgm.js';
-import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
+import {JOIN_SCENE_MOTION} from './join-art.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -35,7 +35,6 @@ const VN_ART = {
     'bori-bond05-doodles', 'mungchi-bond02-pose', 'bori-bond02-record',
     'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
   ])].map(key => [key, productImage(`product.assets.town.story-${key}`)])),
-  mungchi: JOIN_ART.mungchi.still,
   'mungchi-join-motion': JOIN_SCENE_MOTION.mungchi.clip,
   'scene.c1-p01.join.fox.cg.motion': JOIN_SCENE_MOTION.fox,
   'scene.c1-p01.join.fox.cg.motion-backdrop': productImage('product.art-concepts.br-character.moru-sol.p01-rescue-cg-v01'),

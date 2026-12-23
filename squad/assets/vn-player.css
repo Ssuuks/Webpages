@@ -114,7 +114,4 @@
   top:max(var(--vn-actor-top),10cqh);bottom:auto;left:50%;
   width:auto;height:192cqh;max-height:none;max-width:none;object-position:center top;
 }
-/* The megaphone portrait includes headroom above the cap. */
-.vn[data-cast="1"] .vn-stage .vn-upper[data-actor="mungchi"]{top:0;height:202cqh}
 .vn[data-cast="1"] .vn-stage .vn-actor.vn-thigh{height:130cqh}
-.vn[data-cast="1"] .vn-stage .vn-thigh[data-actor="mungchi"]{top:5cqh;height:139cqh}

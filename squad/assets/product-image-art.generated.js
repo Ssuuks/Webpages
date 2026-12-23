@@ -42,10 +42,10 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.art-concepts.br-character.moru-sol.moru-sol-vn-pose-signature-v01": "./art-concepts/br-character/moru-sol/moru-sol-vn-pose-signature-v01.webp",
   "product.art-concepts.br-character.moru-sol.p01-rescue-cg-v01": "./art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp",
   "product.art-concepts.br-character.mungchi.mungchi-hero-v07-transparent": "./art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
-  "product.art-concepts.br-character.mungchi.mungchi-vn-pose-happy-v01": "./art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v01.webp",
-  "product.art-concepts.br-character.mungchi.mungchi-vn-pose-sad-v01": "./art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v01.webp",
-  "product.art-concepts.br-character.mungchi.mungchi-vn-pose-serious-v01": "./art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v01.webp",
-  "product.art-concepts.br-character.mungchi.mungchi-vn-pose-signature-v01": "./art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp",
+  "product.art-concepts.br-character.mungchi.mungchi-vn-pose-happy-v01": "./art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v02-standard.webp",
+  "product.art-concepts.br-character.mungchi.mungchi-vn-pose-sad-v01": "./art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v02-standard.webp",
+  "product.art-concepts.br-character.mungchi.mungchi-vn-pose-serious-v01": "./art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v02-standard.webp",
+  "product.art-concepts.br-character.mungchi.mungchi-vn-pose-signature-v01": "./art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v02-standard.webp",
   "product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01": "./art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp",
   "product.art-concepts.br-character.nabi.nabi-fullbody-v23-transparent": "./art-concepts/br-character/nabi/nabi-fullbody-v23-transparent-standard.png",
   "product.art-concepts.br-character.nabi.nabi-vn-pose-happy-v01": "./art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
@@ -382,7 +382,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.town.story-c02-p06-last-parade": "./assets/town/story-c02-p06-last-parade.webp",
   "product.assets.town.story-c02-p06-farewell": "./assets/town/story-c02-p06-farewell.webp",
   "product.assets.town.story-c02-p06-exit-morning": "./assets/town/story-c02-p06-exit-morning.webp",
-  "product.art-concepts.br-character.urak.urak-fullbody-human-v01-transparent": "./art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png"
+  "product.art-concepts.br-character.urak.urak-fullbody-human-v01-transparent": "./art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png",
+  "product.art-concepts.br-character.mungchi.mungchi-vn-base-v02-standard": "./art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {
