@@ -23,7 +23,7 @@
 
 | 영역 | 자동 발견 원본 | 현재 범위 / 완료 조건 |
 |---|---|---|
-| 전투 레벨 | c1.js C1_LEVELS, core.prepareLevel | 새 C1 레벨은 제품 생성기에서 실제 실행 |
+| 전투 레벨 | c1.js C1_LEVELS, mode/c01-campaign.js | 1장 레벨은 본편과 같은 생성기 길로 실제 실행 |
 | 적·영웅·지원·특수병 | createProductBattleContent().battle.list(namespace) | 전체 등록 ID 표시. 제품 로스터 미연결 항목은 이유 표시 및 선택 금지; 제품 연결이 완료되면 자동 활성화 |
 | 무기·탄 효과 | productBindings의 weapon:/ammo: | 모든 binding을 제품 projectWeaponModifiers 및 실제 세션 admission으로 자동 시험. 진화 등 아직 미지원 입력 축은 TL02 |
 | 스킬 | 실제 영웅/특수병 키트 | 기존 키트에 연결된 새 스킬은 같은 제품 런타임을 통해 실행. 개별 스킬 강제 발동 UI는 별도 |

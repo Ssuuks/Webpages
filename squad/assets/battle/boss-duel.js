@@ -29,13 +29,16 @@ function dealt(st) {
   for (const byDef of Object.values(st.stats.damage)) for (const [def, v] of Object.entries(byDef)) if (def.startsWith('bfoe:') || def.startsWith('bboss:')) sum += v;
   return sum;
 }
-export const createDuel = (ctx, walk, style) => ({ walk, k: troopScale(ctx.st.squad.n), t0: ctx.st.clock.t, dealt0: dealt(ctx.st), rest: 0, exposed: 1, back: null, swingAt: null, need: 0,
+/** bodies: the size of the bodies this fight's scenes bring, instead of the definition's (an encounter option like its HP and attack). */
+export const createDuel = (ctx, walk, style, bodies) => ({ ...(bodies ? { bodies: { secs: bodies.secs, share: bodies.share } } : {}), walk, k: troopScale(ctx.st.squad.n), t0: ctx.st.clock.t, dealt0: dealt(ctx.st), rest: 0, exposed: 1, back: null, swingAt: null, need: 0,
   hop: null, nextHop: ctx.st.clock.t + 1.2, adv: null, nextAdv: ctx.st.clock.t + (style?.advance?.first ?? 0), split: null, wave: null, combo: null, mixAt: 0 });
 /** This squad's fire (HP per second) since the arena opened; a floor keeps a run that has not hit yet sane. */
 export function firepower(ctx, b, maxHp) {
   const t = Math.max(1, ctx.st.clock.t - b.duel.t0);
   return Math.max(maxHp / SLOWEST_KILL, (dealt(ctx.st) - b.duel.dealt0) / t);
 }
+/** Same limits as a pattern's own size (content.js sizeRule). */
+export const bodySize = s => !!s && Number.isFinite(s.secs) && s.secs > 0 && s.secs <= 60 && Number.isFinite(s.share) && s.share >= 0.0001 && s.share <= 1;
 export const sized = (ctx, b, maxHp, { secs, share }) => Math.max(1, Math.min(share * maxHp, secs * firepower(ctx, b, maxHp)));
 
 /** How much of its own pace the boss keeps now: L2 slows (frost, spores...) and holds act on moveSpeed, whatever the style. */
@@ -215,7 +218,7 @@ function awayLane(ctx) {
 export function sceneSpawns(ctx, b, e, d, x) {
   const p = d.patterns[x.pat], u = b.duel, t = ctx.st.clock.t, hpOf = size => sized(ctx, b, e.maxHp, size) / (ctx.encounterHpScale ?? 1), pick = awayLane(ctx);
   const one = (foe, lane, dz, body) => ({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: LANES[lane], z: e.z - dz, foe, count: 1, spread: 0, role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label, body });
-  const body = (foe, size) => ({ hp: hpOf(size), attack: ctx.def(foe).attack * u.k });
+  const body = (foe, size) => ({ hp: hpOf(u.bodies ?? size), attack: ctx.def(foe).attack * u.k });
   if (p.scene === 'wall') {
     u.wave = { pat: x.pat, at: t };
     return LANES.flatMap((_, i) => (i !== pick ? [one(p.foe, i, 2.5, body(p.foe, p.size))] : p.weak ? [one(p.weak.foe, i, 2.5, body(p.weak.foe, p.weak))] : []));
@@ -246,6 +249,7 @@ export function verifyDuel(need, d, boss, now) {
   const u = boss.duel, fin = Number.isFinite, at = 'foes.boss.duel', pat = (i, ok) => Number.isInteger(i) && !!d.patterns[i] && ok(d.patterns[i]);
   if (!d.style) { need(u === undefined, at, 'boss has no duel style'); return; }
   need(!!u && fin(u.walk) && u.walk >= 0 && [u.k, u.t0, u.dealt0, u.rest, u.exposed, u.need, u.nextHop, u.mixAt].every(fin), at, 'duel clocks');
+  need(u.bodies === undefined || (Object.keys(u.bodies).sort().join() === 'secs,share' && bodySize(u.bodies)), at + '.bodies', 'body size');
   need(u.k >= TROOP_MIN && u.k <= TROOP_MAX && u.t0 <= now + 1e-9 && u.exposed >= 1 && u.exposed <= 4 && (u.back === null || fin(u.back)) && (u.swingAt === null || fin(u.swingAt)), at, 'duel range');
   need(u.hop === null || (['r', 'air', 'x0', 'x1', 'z0', 'z1'].every(k => fin(u.hop[k])) && u.hop.air > 0 && u.hop.r >= 0 && u.hop.r <= 1 && (u.hop.strike === undefined || u.hop.strike === true)), at + '.hop', 'jump');
   need(Number.isFinite(u.nextAdv) && (u.adv === null || (!!(boss.phase ? d.phases[boss.phase - 1]?.style ?? d.style : d.style).advance && fin(u.adv.from) && (u.adv.at === null || fin(u.adv.at)) && Number.isInteger(u.adv.left) && u.adv.left >= 0)), at + '.adv', 'advance');

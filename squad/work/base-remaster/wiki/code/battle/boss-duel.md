@@ -16,6 +16,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `advanceTick` | 공개 |  | Start, arrival and end of an advance; called while no act, warning or repeat is running |
 | `ahead` |  |  |  |
 | `awayLane` |  |  |  |
+| `bodySize` | 공개 |  | Same limits as a pattern's own size (content.js sizeRule) |
 | `bodyZ` |  |  |  |
 | `bossExposed` | 공개 |  | Damage multiplier on an exposed boss (BA reads it as a base-attack multiplier of every allied source) |
 | `bossStyle` | 공개 |  |  |
@@ -24,7 +25,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `closeMissed` | 공개 |  | A close strike opens the boss only when it hits nothing: the squad (at its real width) left the drawn shape |
 | `comboStep` |  |  |  |
 | `comboUpdate` | 공개 |  |  |
-| `createDuel` | 공개 |  |  |
+| `createDuel` | 공개 |  | bodies: the size of the bodies this fight's scenes bring, instead of the definition's (an encounter option… |
 | `dealt` |  |  | Damage dealt so far to foes and bosses, from the run's own ledger |
 | `duelView` | 공개 |  | Read-only facts for the screen: what the boss is doing and what the player can do about it |
 | `endSplit` | 공개 |  | The decoys vanish; 'found' = the squad kept its fire on the real one long enough |

@@ -167,10 +167,10 @@ export function propWindow(ctx) {
 /** Shutter cycle (bprop.cycle): open during the first `open` s of every `period` (shifted by `offset`), from the
  *  absolute clock, so it needs no state. Open = shots and the squad pass (not hittable, no contact). */
 export const isOpen = (d, t) => !!d.cycle && ((t + (d.cycle.offset ?? 0)) % d.cycle.period + d.cycle.period) % d.cycle.period < d.cycle.open - 1e-9;
-/** R3: prop motion (sway / roll), shutter cycles and triggers. A trigger fixes its point at the telegraph start (the prop stops) and,
+/** R3: prop motion (sway / roll), shutter cycles and triggers. A trigger fixes its point at the telegraph start (the prop stops) at `dist`, or `warn` s before a faster squad gets there, so it is never late; and,
  *  after `warn`, returns its event payload (BR runs it in the follow-up rounds) and the prop is removed (no kill). */
 export function moveProps(ctx) {
-  const fd = ctx.st.field, sq = ctx.st.squad, t = ctx.st.clock.t, payloads = [];
+  const fd = ctx.st.field, sq = ctx.st.squad, t = ctx.st.clock.t, speed = ctx.stage.speed * forwardMul(ctx), payloads = [];
   for (const p of [...fd.props]) {
     const d = ctx.def(p.def), e = ctx.l2.body(p.l2);
     if (!e || !e.alive) continue;
@@ -186,7 +186,7 @@ export function moveProps(ctx) {
     else if (d.move?.kind === 'roll') p.z -= d.move.speed * DT;
     if (d.move) ctx.l2.move(p.l2, p.x, p.z);
     if (d.cycle) { const h = (d.hittable ?? true) && !isOpen(d, t); if (e.hittable !== h) { ctx.l2.setHittable(p.l2, h); ctx.cue({ kind: 'shutter', id: p.id, open: !h }); } }
-    if (d.trigger && Math.hypot(sq.x - p.x, sq.z - p.z) <= d.trigger.dist) p.trig = { at: t + d.trigger.warn, x: p.x, z: p.z };
+    if (d.trigger && (Math.hypot(sq.x - p.x, sq.z - p.z) <= d.trigger.dist || (p.z > sq.z && p.z - sq.z <= speed * d.trigger.warn))) p.trig = { at: t + d.trigger.warn, x: p.x, z: p.z };
   }
   return payloads;
 }

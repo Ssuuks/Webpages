@@ -11,6 +11,7 @@ import {C02_REGIONS,c02RewardLevel,C02_LEVELS} from '../assets/c02.js';
 import {C02_STAGES} from '../assets/mode/c02-campaign.js';
 import {MAP_TYPES} from '../assets/mode/map-types.js';
 import {C02_MAP_TYPES} from '../assets/mode/c02-balance.js';
+import {C01_SCENES} from '../assets/mode/c01-campaign.js';
 import {C02_PREVIEW_REGIONS} from '../assets/catalog/c02-vn.generated.js';
 import {c02NarrativeDefinitions} from '../assets/c02-scenes.js';
 import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.js';
@@ -107,7 +108,7 @@ for(const chapter of ['c01','c02']){
   for(const scene of scenes)check(c02Actual.has('narrative-scene:'+scene.id),'C02 scene not wired '+scene.id);
   object('phases',r.slug,'phase:'+r.id,r.id+' '+regionMap[r.mapId],[r.id,chapter==='c01'?r.id.replace('C01','C1'):r.id.replace('C02','C2')],L=>[
     '- 실제 본편 L'+r.start+'–'+r.end+' · '+L(objectFile('regions',r.mapId),'지역 '+regionMap[r.mapId])+'. 지역 ID와 장·P 번호는 다른 키다.',
-    ...(r.id==='C02-P01'?['- 생성 맵 유형: '+Object.entries(C02_MAP_TYPES).map(([id,v])=>L(objectFile('map-types',v.type),id+' '+MAP_TYPES[v.type].name)).join(' · ')+'.']:[]),
+    ...(Object.keys(C02_MAP_TYPES).some(id=>id.startsWith(r.id+':'))?['- 생성 맵 유형: '+Object.entries(C02_MAP_TYPES).filter(([id])=>id.startsWith(r.id+':')).map(([id,v])=>L(objectFile('map-types',v.type),id+' '+MAP_TYPES[v.type].name)).join(' · ')+'.']:[]),
     '- V3 기본 성장: 이 P의 새 본편 '+v3Count+'판 전체. '+L(asset('c1.js'),'growthV3Stage')+' · '+L(engine,'역할·성장 정의')+'.',
     '- 캠페인 보스 ID: '+bosses.map(id=>L(bossFile(id),id)).join(' · ')+'. 카탈로그 등록과 실제 출현/공개는 구분.',
     '- '+L(asset(is2?'mode/c02-campaign.js':'c1.js'),'전투 배치')+' · '+L(WIKI('canon.md#c01c02-챕터-지도'),'메시지·공개 금기')+' · '+L('squad/lore/SCENARIO.md','승인 원고')+'.',
@@ -122,13 +123,15 @@ for(const chapter of ['c01','c02']){
 for(const [key,type] of Object.entries(MAP_TYPES)){
  const assignments=Object.entries(C02_MAP_TYPES).filter(([,v])=>v.type===key);
  check(assignments.length>0,'Map type has no actual assignment '+key);
+ const story=Object.keys(C01_SCENES).filter(L=>C01_SCENES[L].type===key);
  const relevant=[...type.fits.guns.map(id=>[objectFile('weapons',id),GUNS[id].name]),...type.fits.ammo.map(id=>[objectFile('ammo',id),AMMO[id].name]),...type.fits.heroes.map(id=>[WIKI('heroes/hero-'+id+'.md'),MATES_DATA.find(x=>x.key===id).name])];
  object('map-types',key,'map-type:'+key,type.name,[key,type.name],L=>[
    '- '+type.line+' · 생성기 기본 변수 '+Object.entries(type.vars).map(([k,v])=>code(k)+'='+v).join(' · ')+'.',
    '- 현행 생성기 배치: '+assignments.map(([id,conf])=>code(id)+' (seed '+conf.seed+')').join(' · ')+' · '+L(asset('mode/c02-balance.js'),'실제 판별 보정')+'.',
+   '- 1장 배치: '+(key==='basic'?'이야기 판을 뺀 모든 판':story.length?'L'+story.join('·'):'없음')+' · '+L(asset('mode/c01-campaign.js'),'C01_SCENES')+'.',
    '- 유리한 편성(봇 측정, 보유한 것만 표시): '+(relevant.length?relevant.map(([p,n])=>L(p,n)).join(' · '):'특정 추천 없음')+'. 기존 맵에 이 유불리를 추정해서 표시하지 않는다.',
    '- '+L(asset('mode/map-types.js'),'MAP_TYPES / mapRecipe / buildMap')+' · '+L(asset('mode/campaign-stage-definition.js'),'기존 배치 특성 측정과 출격 표시')+' · '+L(asset('mode/c02-campaign.js'),'실제 C02 연결')+'.'
- ],[[objectFile('phases','c02-p01'),'C02 P01'],[objectFile('systems','map-briefing'),'출격 브리핑'],[maps,'기존 T0~T5 측정 축'],...relevant]);
+ ],[...[...new Set(assignments.map(([id])=>id.split(':')[0]))].map(id=>[objectFile('phases',id.toLowerCase()),id.replace('-',' ')]),[objectFile('systems','map-briefing'),'출격 브리핑'],[maps,'기존 T0~T5 측정 축'],...relevant]);
 }
 for(const [i,key] of regionIds.entries()){
  const b=BIOMES.find(x=>x.id===key),c2=C02_REGIONS.find(x=>x.mapId===key),c1='c01-p0'+(i+1);

@@ -520,7 +520,7 @@ test('Iseul and Jjallang join notes match their current sortie skills', async ()
   const {joinCombatNotes} = await import('../../assets/matesview.js');
   const iseul = joinCombatNotes('sprite', 1);
   assert.equal(iseul.skill, '적이 몰린 곳을 공격 · 일반 적 2초 발 묶임 (공격 가능) · 스킬 충전 16초');
-  assert.match(iseul.passive, /잃는 병력 −26%/);
+  assert.match(iseul.passive, /길의 위험물에 잃는 병력 −50%/);
   assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*14초/);
   assert.match(joinCombatNotes('puppy', 10).skill, /지금 병력의 19.7% 즉시/);
   assert.match(joinCombatNotes('puppy', 1).passive, /병력 \+65%/);

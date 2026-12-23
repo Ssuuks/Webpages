@@ -158,7 +158,8 @@ test('C drum, roll, cart and boss drum share blast contract; near shot collatera
   assert.deepEqual(drum.death,roll.death);
   for(const id of ['cart','rolling-drum']){
     const d=C.battle.require('bfoe','bfoe:'+id).data;
-    assert.equal(d.contact.ability,drum.contact.ability);
+    // A drum rolling on the road touches like a standing one; a cart is a foe and hits with its own attack (2026-12-23).
+    assert.equal(d.contact.ability===drum.contact.ability,id==='rolling-drum',id);
     assert.equal(d.death[0].ability,drum.death.ability);
     assert.equal(d.death[0].attack,drum.death.attack);
     assert.equal(d.death[0].team,'ally');

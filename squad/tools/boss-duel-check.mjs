@@ -4,12 +4,13 @@
 // Bots: careful = reacts in 0.35 s; person<seed> = reacts in 0.5 s and misses a quarter of the warnings; still = never moves; still-4 / still4 = never moves at that x.
 // Fourth argument: captains to compare (default = the formation's own), e.g. mungchi,fox,click.
 // One JSON row per run: troops at the arena, boss HP, seconds, acts, combos, exposed windows, losses by cause, outcome.
-import {BOSS_GAP,parFor,prepareLevel,starGoals,starsFor} from '../assets/core.js';
+import {BOSS_GAP,parFor,starGoals,starsFor} from '../assets/core.js';
 import {biomeOf} from '../assets/roster.js';
 import {growthV3Stage,c1BossDef} from '../assets/c1.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
-import {createCampaignSession,mainStoryLevel,restoreCampaignSession} from '../assets/battle/campaign-session.js';
+import {createCampaignSession,restoreCampaignSession} from '../assets/battle/campaign-session.js';
 import {LANES} from '../assets/battle/boss-duel.js';
+import {prepareC01CampaignLevel} from '../assets/mode/c01-campaign.js';
 import {prepareC02CampaignLevel} from '../assets/mode/c02-campaign.js';
 import {standardFormations} from './combat-stage-recipes.mjs';
 import {pathToFileURL} from 'node:url';
@@ -41,11 +42,11 @@ export function arenaBot({react,miss=0,seed=1}){
 }
 export function runBossStage(content,L,{profile='average',bot='careful',restoreEvery=0,chapter=1,captain=null,hpMul=1}={}){
   const second=chapter===2,growthV3=growthV3Stage(L,chapter);
-  const {start,fire,hero:standard}=second?{start:32,fire:10,hero:{id:'mungchi',lv:5,charge:35}}:standardFormations(L).find(x=>x.profile===profile).loadout;
+  const {start,fire,hero:standard}=second?{start:32,fire:10,hero:{id:'mungchi',lv:5,charge:35}}:standardFormations(L,{locked:true}).find(x=>x.profile===profile).loadout;
   const hero=captain&&standard?{...standard,id:captain}:standard;
-  const level=second?prepareC02CampaignLevel(L):mainStoryLevel(structuredClone(prepareLevel(L)),{growthV3});
+  const level=second?prepareC02CampaignLevel(L):prepareC01CampaignLevel(L);
   if(hpMul!==1)level.bossHp*=hpMul; // trial multiplier on top of the product tables, for fitting only
-  let s=createCampaignSession({content,level,runId:'boss-duel:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon:'rifle',growthV3,spitLead:true,...(hero?{hero}:{})});
+  let s=createCampaignSession({content,level,runId:'boss-duel:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon:'rifle',growthV3,spitLead:true,troopPromotion:true,...(hero?{hero}:{})});
   const steer=bot.startsWith('still')?null:arenaBot(bot.startsWith('person')?{react:.5,miss:.25,seed:+bot.slice(6)||1}:{react:.35});
   const o={...(second?{chapter}:{}),L,boss:(second?level.bossId:c1BossDef(L)).slice(6),profile,bot,...(captain?{captain}:{}),troops:0,bossHp:0,seconds:null,left:0,outcome:null,stars:0,acts:0,combos:0,exposed:0,lost:{}};let from=null,stand=0;
   for(let t=0;t<HZ*MAX_S&&!s.result();t++){
