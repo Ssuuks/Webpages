@@ -36,14 +36,18 @@ export function recordAcquisition(d, id, source, origin = {}) {
   d.acquisitions.push(receipt);
   return { ...receipt };
 }
+/** 가지고 있는 동료의 합류 기록을 복사해 돌려준다. */
 export function acquisitions(d) {
   return (Array.isArray(d.acquisitions) ? d.acquisitions : []).filter(x => owns(d, x.id)).map(x => ({ ...x }));
 }
+/** 아직 확인하지 않은 합류 기록. */
 export const pendingAcquisitions = d => acquisitions(d).filter(x => !x.acknowledged);
+/** 합류는 확인했고 마을 정착 확인이 남은 기록. */
 export const pendingSettlements = d => acquisitions(d).filter(x => x.acknowledged && !x.settled);
 function exact(d, token) {
   return validToken(token) && Array.isArray(d.acquisitions) ? d.acquisitions.find(x => x.token === token && owns(d, x.id)) : null;
 }
+/** 합류 기록을 확인한 것으로 표시한다. */
 export function acknowledgeAcquisition(d, token) {
   const x = exact(d, token);
   if (!x) return { ok: false, changed: false, why: 'stale' };
@@ -51,6 +55,7 @@ export function acknowledgeAcquisition(d, token) {
   x.acknowledged = true;
   return { ok: true, changed: true, id: x.id };
 }
+/** 마을 정착을 확인한 것으로 표시한다(합류 확인이 먼저). */
 export function acknowledgeSettlement(d, token) {
   const x = exact(d, token);
   if (!x || !x.acknowledged) return { ok: false, changed: false, why: 'stale' };
@@ -65,6 +70,7 @@ export function acknowledgeSettlement(d, token) {
 export const NEWS_MAX = 16;
 /* 없앤 기능의 소식(꾸미기)은 이미 쌓인 저장에서도 읽는 순간 빠진다. */
 const RETIRED_NEWS = new Set(['deco']);
+/** 마을 소식 목록을 정리한다(잘못된 것과 없앤 종류는 빼고 번호를 맞춘다). */
 export function normalizedNews(t) {
   const raw = Array.isArray(t.news) ? t.news : [];
   const old = Array.isArray(t.newsIds) && t.newsIds.length === raw.length ? t.newsIds : [];
@@ -85,6 +91,7 @@ function install(t, state) {
   if (state.seq) t.newsSerial = state.seq; else delete t.newsSerial;
 }
 export function normalizeNews(t) { install(t, normalizedNews(t)); return t; }
+/** 마을 소식을 더하고 오래된 것부터 한도에 맞춰 버린다. */
 export function appendNews(t, list) {
   const state = normalizedNews(t);
   for (const n of list) { state.news.push(n); state.ids.push(++state.seq); }
@@ -110,6 +117,7 @@ export function newsRows(d) {
   // Include the actual payload in the opaque identity, not just the ordinal.
   return news.map((n, i) => ({ token: 'news:' + ids[i] + ':' + JSON.stringify(n), news: structuredClone(n) }));
 }
+/** 맨 앞 소식 하나와 남은 소식 수(없으면 null). */
 export function newsHead(d) {
   const rows = newsRows(d);
   return rows.length ? { ...rows[0], remaining: rows.length - 1 } : null;

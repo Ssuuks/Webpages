@@ -7,6 +7,7 @@ import {isAway} from '../mates.js';
 import {townStage} from '../town.js';
 import {legacyMate,own} from './narrative-context.js';
 const scalar=x=>typeof x==='string'||typeof x==='boolean'||typeof x==='number'&&Number.isFinite(x);
+/** 장면 조건을 참 · 거짓으로 계산한다(판단할 수 없으면 undefined). */
 export function conditionValue(c,read,depth=0){
   if(!c||depth>=32)return undefined;
   if(c.kind==='always')return true;
@@ -28,7 +29,9 @@ export function conditionValue(c,read,depth=0){
   }
   return undefined;
 }
+/** 조건이 확실히 참인지 본다. */
 export const eligible=(c,read)=>conditionValue(c,read)===true;
+/** 장면 조건이 묻는 사실과 수치를 저장 상태에서 찾아 주는 함수를 만든다. */
 export function narrativeFacts(d,extra={}){
   return (type,f)=>{
     if(!f)return undefined;

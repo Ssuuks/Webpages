@@ -18,6 +18,7 @@ import { acquisitions, pendingAcquisitions, pendingSettlements, acknowledgeAcqui
 export { acquisitions, pendingAcquisitions, acknowledgeAcquisition, newsHead, newsRows };
 export const DESTINATIONS = Object.freeze(['mate','radio','quests','lab','town','guard']);
 const knownMate = id => MATE_IDS.includes(id);
+/** 합류한 동료 한 명의 상세 정보(레벨 · 스킬 · 편성 가능 여부 · 인연)를 모은다. */
 export function mateDetail(d, id) {
   if (!knownMate(id) || !joined(d,id)) return null;
   const m = d.mates[id], away = isAway(d,id), supportOpen = endedCycles(d) >= 1;
@@ -26,13 +27,16 @@ export function mateDetail(d, id) {
     canLead: !away && canLead(d,id), canSupport: supportOpen && !away && canSup(d,id) && id !== d.deck.lead && (d.deck.sup.includes(id) || d.deck.sup.length < d.pets.slots),
     supportOpen, bond: { ...peekBond(d,id) } };
 }
+/** 아직 확인하지 않은 합류 알림에 동료 상세를 붙인다. */
 export function acquisitionCards(d) {
   return pendingAcquisitions(d).map(x => ({ ...x, mate: mateDetail(d,x.id) }));
 }
+/** 마을 정착 확인이 남은 동료와 지금 확인할 수 있는지를 모은다. */
 export function settlementCards(d) {
   const alarm = !!raidDue(d);
   return pendingSettlements(d).map(x => ({ ...x, eligible: !alarm && !isAway(d,x.id) }));
 }
+/** 동료의 마을 정착을 확인 처리한다(경보 중이거나 파견 중이면 미룬다). */
 export function confirmSettlement(d, token) {
   const x = acquisitions(d).find(x => x.token === token);
   if (!x || !x.acknowledged) return {ok:false,changed:false,why:'stale'};
@@ -40,6 +44,7 @@ export function confirmSettlement(d, token) {
   if (raidDue(d) || isAway(d,x.id)) return {ok:false,changed:false,why:'unavailable'};
   return acknowledgeSettlement(d,token);
 }
+/** 마을의 지금 모습(단계 · 시간대 · 경보 · 동료 · 시설)을 한 번에 모은다. */
 export function lifeSnapshot(d) {
   const visits = plazaInfo(d).who;
   const ids = [...new Set([...BUILDINGS.map(b => b.id),'quests','lab','shop'])];
@@ -66,6 +71,7 @@ export function storyGuard(d, gate = {}) {
   }
   return true;
 }
+/** 열린 인연 이야기의 대사를 고른다(긴 이야기, 짧은 이야기, 원래 대사 순). */
 export function bondEpisode(d,id,lv,episode=null) {
   if (!knownMate(id)||!Number.isInteger(lv)||lv<1||lv>5||!joined(d,id)||(peekBond(d,id)?.s||0)<lv) return null;
   const original=BOND_LINES[id]?.[lv-1];
@@ -137,6 +143,7 @@ export const MAJOR_UNLOCKS = Object.freeze([
   ammoRow('shock','전격탄','옆 좀비에게 번개가 튀어요','br_eutteum_progress_c2_03'),
   {id:'research',cycle:2,L:c02RewardLevel('research'),icon:'lab',name:'연구소',text:'현장 노트로 원정 능력을 골라요',label:'연구소 가기',opens:'lab',scene:'c02p05_research'},
 ].map(Object.freeze));
+/** 한 번만 띄우는 큰 알림(새 기능 해금 · 밤 행렬 경보) 가운데 지금 보여 줄 것. */
 export function majorNotices(d) {
   const cleared=c=>((c===1?d.maxL:d.cyc?.[2]?.maxL)??1)-1;
   const rows=MAJOR_UNLOCKS.filter(x=>!d.tips?.['open:'+x.id]&&(x.event||cleared(x.cycle)===x.L)&&(x.cycle===1||(d.endSeen|0)>=1)
@@ -145,6 +152,7 @@ export function majorNotices(d) {
   if(a&&!d.tips?.[tip])rows.push({id:'alarm',tip,icon:'alarm',name:'밤 행렬 경보',text:'좀비 무리가 마을로 오고 있어요',label:'막을 준비하기',opens:'alarm'});
   return rows;
 }
+/** 밤 행렬이 왔을 때 수비대로 가는 바로가기(없으면 null). */
 export function alarmAction(d) {
   const a=raidDue(d);
   return a&&guardOn(d)?route('alarm','alarm:'+a.c+':'+a.k,'guard',null,'수비대 보기'):null;
