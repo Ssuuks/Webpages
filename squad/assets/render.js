@@ -8,7 +8,7 @@ import {createHeroVfx,isSniperHit} from './pix/hero-vfx.js';
    가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
 import { makeView, fitView, project, P } from './view.js';
-import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
+import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, liveBossTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
 import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
@@ -66,6 +66,10 @@ export function nativeFoeIdleFrame(t, seed=0, walkOnly=false, reduced=false) {
   const i=(Math.floor(t*(walkOnly?6:4)+seed)) & (walkOnly?7:3);
   return walkOnly?i:(i===3?1:i);
 }
+/** 보스가 쓰는 도트 그림의 보스 ID(다른 보스의 모습을 빌리면 그 보스). */
+export const bossArtId = (b) => (b?.look ? 'bboss:' + b.look : b?.def);
+/** 보스 도트에서 치려고 드는 칸과 내려친 칸. 중간보스는 4·5번, 지역 보스는 3·4번이다. */
+export const bossActFrames = (def) => (isMidBossDef(def) ? { windup: 4, blow: 5 } : { windup: 3, blow: 4 });
 /** How much a duel boss grows as it walks up: 1 at its own line, 1.55 in the squad's face. Camera distances in metres. */
 export function bossNearScale(squadDist, bossDist) {
   return squadDist > 0 && bossDist > 0 ? Math.max(1, Math.min(1.55, squadDist / bossDist / 0.56)) : 1;
@@ -1427,7 +1431,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     return r.ok ? r.img : null;
   }
-  let bossCut = null;    // 보스 등장 띠 { t }
+  let bossCut = null;    // 보스 등장 띠 { t, boss: { def, look } }
   let tagL = -1, tagCycle = 1, tagOutsideCampaign = false, bossTag = '', shownBossDef = null, bossBandOf = null, bossTitle = null, bossTitleKey = '';   // 이 레벨의 보스 등급과 미리 그린 이름 띠
   let lookNext = 3;
   const SPAWN_CAP = 160;
@@ -2306,7 +2310,7 @@ export function createRenderer(cvs, opt = {}) {
           bossDeath = null;   // 무한모드: 앞 구간 보스의 쓰러지는 연출이 남아 새 보스를 가리지 않게
           bossIntroT = time;
           warnT = time;
-          if (!cut) bossCut = { t: 0 };
+          if (!cut) bossCut = { t: 0, boss: { def: s.boss?.def, look: s.boss?.look } };
           shake(0.4);
           break;
         case 'summon':
@@ -4188,6 +4192,15 @@ export function createRenderer(cvs, opt = {}) {
     const cand = Object.hasOwn(previewBoss,def) ? previewBoss[def] : null;
     return cand && atlas.isHD(cand.sheet) ? cand : null;
   }
+  /* 보스 몸 그림: 길에 선 보스와 등장 띠가 이 하나로 고른다(따로 고르면 띠에만 옛 그림이 남는다).
+     px = 지금 도트 시트(있으면 이것만 그린다), body = 도트를 아직 못 받았을 때의 예전 시트 */
+  function bossArt(s, b) {
+    const mid = isMidBossDef(b?.def), base = mid ? 'brute' : 'boss';
+    const skin = skinOf(base, curBid), bs = atlas.has(skin) ? skin : base;
+    const candidate = previewBodyOf(b?.def);
+    const body = candidate?.sheet || (mid ? bs : bossBody(s, bs));
+    return { mid, bs, candidate, body, parade: body === PARADE_BOSS, px: candidate ? null : pixelReady(pixelGrid?.bosses[bossArtId(b)]) };
+  }
   function previewBossPose(s,b,roles) {
     const P = FR.boss;
     if (b.hp <= 0) return P.dead[0];
@@ -4207,8 +4220,7 @@ export function createRenderer(cvs, opt = {}) {
     if (b.hp <= 0) return null;
     if (b.rest > 0) return 6;
     if (b.air !== null) return 3;
-    // Midboss sheets raise the arm on frame 4 and land the blow on frame 5; named bosses use 3 and 4.
-    const mid = isMidBossDef(b.def), windup = mid ? 4 : 3, blow = mid ? 5 : 4;
+    const { windup, blow } = bossActFrames(b.def);
     if (b.swing !== null) return b.swing > 0.95 ? blow : b.swing < 0.5 ? windup : 0;
     if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss')) return windup;
     if (!b.decoy && (s.bossPatternFired ?? []).some((t) => t > s.t)) return blow;
@@ -4254,12 +4266,7 @@ export function createRenderer(cvs, opt = {}) {
         ctx.fillRect(Math.round(cx + Math.cos(a) * rx - d / 2), Math.round(cy + Math.sin(a) * ry - d / 2), d, d);
       }
     }
-    // Interim distinct animated body; final six midboss sheets belong to BT-S.
-    const mid = isMidBossDef(b.def);
-    const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
-    const candidate = previewBodyOf(b.def);
-    const body = candidate?.sheet || (mid ? bs : bossBody(s, bs));
-    const parade = body === PARADE_BOSS;
+    const { mid, bs, candidate, body, parade, px: pxBoss } = bossArt(s, b);
     const sh = atlas.sheet(body);
     const want = (P.s * (mid?5.2:6.4)) / (sh.frames[0][0].h - 2);
     const st = pickStep(Math.min(1, want), lodBoss, STEPS4);
@@ -4304,7 +4311,6 @@ export function createRenderer(cvs, opt = {}) {
     // A loaded HD3 boss keeps its identity in every state. Until authored
     // action poses arrive, use planted/held frames and collapse the same
     // body around its foot anchor; all telegraphs and combat events stay intact.
-    const pxBoss=!candidate&&pixelReady(pixelGrid?.bosses[b.look?'bboss:'+b.look:b.def]);
     notePixel(pxBoss);
     const heldBoss = fr>=4 || !walking || b.slam;
     const duelPose = duelFrame(s, b);
@@ -6526,9 +6532,7 @@ export function createRenderer(cvs, opt = {}) {
     if (typeof document === 'undefined' || !cssW || tagL < 1) return;
     const fromStory = bossBandOf ? bossBandOf(tagCycle, tagL, bossTag, shownBossDef, tagOutsideCampaign) : null;
     const bio = biomeOf(tagL).boss;
-    const band = fromStory
-      ? { ...fromStory, line: (BOSS_TIER[bossTag]?.line || fromStory.line) }
-      : bio ? { name: bossNameOf(tagL, bossTag), title: bio.title, line: BOSS_TIER[bossTag]?.line || bio.line } : null;
+    const band = fromStory || (bio ? { name: bossNameOf(tagL, bossTag), title: bio.title, line: bio.line } : null);
     if (!band) return;
     const { big, small } = titleFont();
     const key = tagCycle + '|' + tagL + '|' + tagOutsideCampaign + '|' + shownBossDef + '|' + bossTag + '|' + big + '|' + dpr;
@@ -6585,7 +6589,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     bossTitle = { c, ox: pad, oy };
   }
-  /* 보스 등장 띠: 등장 0.2초 뒤부터 1.4초, 오른쪽에서 밀려 들어온다. 띠 색 = 보스 색, 대왕은 금 테두리. 작은 보스(lod .33) + 이름·대사 */
+  /* 보스 등장 띠: 등장 0.2초 뒤부터 1.4초, 오른쪽에서 밀려 들어온다. 띠 색 = 보스 색, 대왕은 금 테두리. 길에 선 보스와 같은 그림(bossArt) + 이름·칭호·대사 */
   function drawBossCut(s, dt) {
     if (!bossCut) return;
     bossCut.t += dt;
@@ -6608,17 +6612,23 @@ export function createRenderer(cvs, opt = {}) {
       const xx = BW + 30 - (((i * 53 + time * 420) % (BW + 60)));
       ctx.fillRect(Math.round(xx) + slide, yy, 14 + (i % 3) * 8, 1);
     }
-    const mid = isMidBossDef(s.boss?.def);
-    const bs0 = skinOf(mid?'brute':'boss', curBid), bs = atlas.has(bs0) ? bs0 : (mid?'brute':'boss');
-    const body = previewBodyOf(s.boss?.def)?.sheet || (mid ? bs : bossBody(s, bs));
-    const pose = mid ? 1 : FR.boss.roar[((time * 8) | 0) & 1];
-    const fr = atlas.get(body, body === PARADE_BOSS ? paradeFrame(pose) : pose, 3);
-    const bx = slide + BW - 8 - fr.w, by = y0 + hh - 3 - fr.h;
-    ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, bx, Math.max(y0 + 1, by), fr.w, fr.h);
+    const art = bossArt(s, bossCut.boss), right = slide + BW - 6 - Math.round(50 / (cssPer || 1));   // 일시정지 버튼(오른쪽 위, 띠에 걸친다)의 왼쪽
+    if (!art.px) {
+      const pose = art.mid ? 1 : FR.boss.roar[((time * 8) | 0) & 1];
+      const fr = atlas.get(art.body, art.parade ? paradeFrame(pose) : pose, 3);
+      const bx = right - fr.w, by = y0 + hh - 3 - fr.h;
+      ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, bx, Math.max(y0 + 1, by), fr.w, fr.h);
+    }
     const o = overlay();
     if (!o) return;
     if (!ovShown) { ov.style.display = 'block'; ovShown = true; }
     octx.clearRect(0, 0, ov.width, ov.height);
+    if (art.px) {   // 도트 보스는 화면 화소로 그리는 덧캔버스에 띠 높이로 맞춘다(논리 화소에 줄이면 뭉개진다)
+      const src = hdSrc.get(art.px), frame = bossActFrames(bossCut.boss.def).windup, cell = atlas.get(art.px, frame);
+      const k = (hh - 8) * K / src.inkHeight;
+      octx.imageSmoothingEnabled = false;
+      atlas.draw(octx, art.px, frame, right * K - cell.w * k / 2, (hh - 4) * K - src.inkBottom[frame] * k, 0, '', k);
+    }
     if (bossTitle) octx.drawImage(bossTitle.c, Math.round((slide + 8) * K - bossTitle.ox), Math.round(hh * 0.42 * K - bossTitle.oy));
   }
   function drawCut(dt) {
@@ -6870,7 +6880,7 @@ export function createRenderer(cvs, opt = {}) {
     if (curBid !== touchedBid) { touchedBid = curBid; biomeCache.touch(curBid); }   // 그리는 지역 = 가장 최근에 쓴 지역(비우기 차례)
     const cycle = s.cyc || 1;
     const liveBossDef=s.boss?.def??null, outsideCampaign=!!s.endless||s.mode==='raid';
-    const liveTag=!outsideCampaign&&s.battleTag!==undefined?s.battleTag:levelTag(s.L||1,cycle).tag;
+    const liveTag=liveBossTag(s)??levelTag(s.L||1,cycle).tag;
     if ((s.L || 1) !== tagL || cycle !== tagCycle || outsideCampaign !== tagOutsideCampaign || liveBossDef !== shownBossDef || bossTag !== liveTag) {
       tagL = s.L || 1; tagCycle = cycle; tagOutsideCampaign = outsideCampaign; shownBossDef=liveBossDef; bossTag = liveTag;
       if(liveBossDef) renderBossTitle(); else idle(renderBossTitle);

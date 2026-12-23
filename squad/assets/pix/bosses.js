@@ -1328,7 +1328,7 @@ export function paradeFrame(pose, hpRatio = 1, fallTime = 0) {
 /* 등급(core.js levelTag: hard = 5의 배수, super = 10의 배수) */
 export const BOSS_TIER = {
   hard: { prefix: '정예', crown: 'crown_elite', sparks: 4, sparkCol: null, band: null },
-  super: { prefix: '대왕', crown: 'crown_king', sparks: 8, sparkCol: ['#FFF09A', '#FFD84A', '#FFFFFF'], band: '#FFD84A', line: '이 지역의 왕은 나다!' },
+  super: { prefix: '대왕', crown: 'crown_king', sparks: 8, sparkCol: ['#FFF09A', '#FFD84A', '#FFFFFF'], band: '#FFD84A' },
 };
 
 /* 효과 색(render.js): dust = 내려찍기·짓밟기·등장 먼지, ring = 내려찍기 고리, roar = 부르기 고리, enrage = 분노 터짐,

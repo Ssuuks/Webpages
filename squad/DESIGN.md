@@ -221,6 +221,7 @@ bullet.c(크리티컬) · bullet.r(사거리) · bullet.w(넓게 쏘기로 더�
 | `s.endless.lab` | 원정 · 연구소 갈래 | (그림 없음) |
 | 키트 사건(`emit` `t:` `counter` · `shells` · `paper` · `sale` · `rope` · `song`) | 고개 길 여섯의 대장 | `render.js` 키트 그림 |
 | `bossPat` 사건 · `chronicle.bossBand` | 보스 패턴 · 2회차 L60 밤 방송 | 이름 띠 · 패턴 띠 |
+| `boss` 사건 · `render.js bossArt` · `core.liveBossTag` | 나온 보스의 ID와 모습 · 등급 | 등장 띠의 그림은 길에 선 보스와 같은 함수로 고른다. 대사는 그 보스의 말(SCENARIO)이고 대왕도 같다 |
 
 ### D8 고정 전선 후보 화면 계약
 
