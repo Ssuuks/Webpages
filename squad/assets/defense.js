@@ -339,7 +339,8 @@ export function facCost(d, id, B = baseB(d)) {
   const have = !!(d.guard && d.guard.bp && d.guard.bp[FACILITY_BP[id]||id]);
   return { lv, coin: up(B * C.b), parts: C.parts, bp: C.bp, bpOk: !C.bp || have };
 }
-export const facUnlocked=(d,id)=>!NEW_FACILITY_IDS.includes(id)||(d.maxL|0)>=FACILITY_UNLOCK[id]||c02RewardUnlocked(id==='mg_tower'?'mg-tower':id,d.cyc?.[2]?.maxL??1);
+// 이야기에 맞춰 여는 시설(종탑·조명등·의무실)은 그 전에 지었으면 그대로 쓰고 강화한다.
+export const facUnlocked=(d,id)=>!FACILITY_UNLOCK[id]||(d.maxL|0)>=FACILITY_UNLOCK[id]||(NEW_FACILITY_IDS.includes(id)?c02RewardUnlocked(id==='mg_tower'?'mg-tower':id,d.cyc?.[2]?.maxL??1):facLv(d,id)>0);
 export function buildFac(d, id, expectedLv) {
   if (!FAC[id]) return { ok: false, why: '' };
   if(!facUnlocked(d,id))return {ok:false,why:'아직 건설할 수 없어요'};

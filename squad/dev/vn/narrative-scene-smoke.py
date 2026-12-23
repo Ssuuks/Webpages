@@ -131,7 +131,7 @@ cases.extend([
         {"text": "나도 그 자리에 섰다", "background": "p06-plaza", "actor": "fox", "count": 2},
     ]},
     {"name": "l15-settlement-bag", "scene": "narrative-scene:p01_settlement", "sizes": all_sizes, "steps": [
-        {"text": "보따리를 내려놓았다", "cg": "p01-settlement-bag", "fallback": "town-plaza", "count": 0, "first": True},
+        {"text": "보따리를 내려놓고", "cg": "p01-settlement-bag", "fallback": "town-plaza", "count": 0},
     ]},
     {"name": "moru-bond05-carry", "scene": "narrative-scene:br_fox_bond_05", "sizes": all_sizes, "steps": [
         {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-hq", "count": 0},
