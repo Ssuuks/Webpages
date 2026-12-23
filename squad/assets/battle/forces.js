@@ -210,7 +210,6 @@ export function sync(ctx) {
   kitsOf(f).forEach(([k], i) => write(ctx, k, d.kits[i]));
   if(rev!==undefined)syncedAssembly.set(ctx,{exposed,st,rev,n,peak,step,reference,bodyCards,heroCards,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
 }
-export const refreshPower = sync;
 
 // ---------- queues (R5) and allied activation (R6b) ----------
 function resolve(ctx, srcId) {

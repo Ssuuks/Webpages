@@ -19,7 +19,6 @@
 | `sceneBackground` | 공개 |  |  |
 | `speakerFace` |  |  |  |
 | `speakerLine` | 공개 |  | 대사 한 줄: 얼굴 · 이름 · 말 |
-| `townCastTile` | 공개 | ⚠ 미사용 |  |
 
 ## 값
 
@@ -30,5 +29,4 @@
 | `RAID_GATES` | 공개 |  |  |
 | `SCENE_ART` | 공개 |  | Background keys resolve to assets/town/story-.webp |
 | `SCENE_CUTS` | 공개 |  | Cut at the original manuscript line index, before optional lines are filtered |
-| `TOWN_CAST` | 공개 | ⚠ 미사용 |  |
 | `VILLAGE_ART` | 공개 |  | First settlement plate (settlement.css --town-stage-art) |

@@ -153,12 +153,6 @@ export function silhouette(R, color = '#FFFFFF') {
   return out;
 }
 
-/* 색 바꾸기(팔레트 교체 대신 완성된 래스터에) */
-export function recolor(R, map) {
-  const out = R.clone();
-  for (let i = 0; i < out.a.length; i++) { const c = out.a[i]; if (c && map[c]) out.a[i] = map[c]; }
-  return out;
-}
 
 /* RGBA 바이트로 */
 const hexCache = new Map();

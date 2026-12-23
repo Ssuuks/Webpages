@@ -29,7 +29,6 @@
 
 | 파일 | 이름 | 상태 |
 | --- | --- | --- |
-| [battle/field.js](code/battle/field.md) | `cellValue` | 아무 데서도 안 씀 |
 | [battle/field.js](code/battle/field.md) | `onPad` | 시험·도구만 |
 | [battle/forces.js](code/battle/forces.md) | `shotsOf` | 시험·도구만 |
 | [battle/geometry.js](code/battle/geometry.md) | `moveTimeFrom` | 시험·도구만 |
@@ -47,13 +46,11 @@
 | [brstate.js](code/brstate.md) | `normalizeNews` | 시험·도구만 |
 | [brstate.js](code/brstate.md) | `takeNews` | 시험·도구만 |
 | [c1.js](code/c1.md) | `isC1NamedEncounter` | 시험·도구만 |
-| [catalog/battle-allies.js](code/catalog/battle-allies.md) | `power` | 시험·도구만 |
 | [catalog/narrative-data.js](code/catalog/narrative-data.md) | `vnSceneJSON` | 시험·도구만 |
 | [chronicle.js](code/chronicle.md) | `beginFirstSortie` | 시험·도구만 |
 | [chronicle.js](code/chronicle.md) | `dawnBand` | 시험·도구만 |
 | [chronicle.js](code/chronicle.md) | `dueScenes` | 시험·도구만 |
 | [chronicle.js](code/chronicle.md) | `fireLine` | 시험·도구만 |
-| [chronicle.js](code/chronicle.md) | `graveChOf` | 아무 데서도 안 씀 |
 | [chronicle.js](code/chronicle.md) | `linesOf` | 시험·도구만 |
 | [chronicle.js](code/chronicle.md) | `markSeen` | 시험·도구만 |
 | [chronicle.js](code/chronicle.md) | `pastList` | 시험·도구만 |
@@ -80,14 +77,12 @@
 | [domain/defense.js](code/domain/defense.md) | `defenseFacts` | 시험·도구만 |
 | [domain/defense.js](code/domain/defense.md) | `defenseLaunchFacts` | 시험·도구만 |
 | [domain/notice.js](code/domain/notice.md) | `noticeQuery` | 시험·도구만 |
-| [domain/relationship.js](code/domain/relationship.md) | `relationshipEpisode` | 아무 데서도 안 씀 |
 | [domain/relationship.js](code/domain/relationship.md) | `relationshipLines` | 시험·도구만 |
 | [domain/relationship.js](code/domain/relationship.md) | `relationshipQuery` | 시험·도구만 |
 | [domain/roster.js](code/domain/roster.md) | `rosterFacts` | 시험·도구만 |
 | [domain/roster.js](code/domain/roster.md) | `summonOdds` | 시험·도구만 |
 | [domain/roster.js](code/domain/roster.md) | `summonTarget` | 시험·도구만 |
 | [domain/scene.js](code/domain/scene.md) | `scenePresentationList` | 시험·도구만 |
-| [domain/settlement.js](code/domain/settlement.md) | `planSettlement` | 아무 데서도 안 씀 |
 | [domain/telemetry.js](code/domain/telemetry.md) | `sortieAdvice` | 시험·도구만 |
 | [domain/village.js](code/domain/village.md) | `questFactsFromLegacy` | 시험·도구만 |
 | [domain/village.js](code/domain/village.md) | `villageQuery` | 시험·도구만 |
@@ -132,27 +127,12 @@
 | [mode/defense.js](code/mode/defense.md) | `raidOptionsFromRoster` | 시험·도구만 |
 | [mode/endless.js](code/mode/endless.md) | `endlessOptionsFromRoster` | 시험·도구만 |
 | [mode/endless.js](code/mode/endless.md) | `localId` | 시험·도구만 |
-| [pix/art.js](code/pix/art.md) | `blank` | 시험·도구만 |
-| [pix/art.js](code/pix/art.md) | `hvFrames` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `hvTop` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `hvWalk` | 아무 데서도 안 씀 |
 | [pix/art.js](code/pix/art.md) | `over` | 시험·도구만 |
-| [pix/art.js](code/pix/art.md) | `sq10Frames` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `sq10Walk` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `stack` | 시험·도구만 |
-| [pix/art.js](code/pix/art.md) | `tankFrames` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `tkFrame` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `tkTread` | 아무 데서도 안 씀 |
 | [pix/bg3-infantry.js](code/pix/bg3-infantry.md) | `needsShotgunSource` | 시험·도구만 |
 | [pix/bg3-infantry.js](code/pix/bg3-infantry.md) | `shotgunPilotSheets` | 시험·도구만 |
 | [pix/bg3-vfx.js](code/pix/bg3-vfx.md) | `recoil` | 시험·도구만 |
-| [pix/bosses.js](code/pix/bosses.md) | `bossName` | 시험·도구만 |
-| [pix/foes.js](code/pix/foes.md) | `pad` | 시험·도구만 |
-| [pix/heroines.js](code/pix/heroines.md) | `munSheet` | 아무 데서도 안 씀 |
 | [pix/raster.js](code/pix/raster.md) | `deltaE` | 시험·도구만 |
 | [pix/raster.js](code/pix/raster.md) | `lab` | 시험·도구만 |
-| [pix/raster.js](code/pix/raster.md) | `recolor` | 아무 데서도 안 씀 |
-| [pix/townprops.js](code/pix/townprops.md) | `shade` | 아무 데서도 안 씀 |
 | [playlog.js](code/playlog.md) | `addLog` | 시험·도구만 |
 | [playlog.js](code/playlog.md) | `addPartsLog` | 시험·도구만 |
 | [playlog.js](code/playlog.md) | `clearLog` | 시험·도구만 |
@@ -189,13 +169,11 @@
 | [save.js](code/save.md) | `saveRun` | 시험·도구만 |
 | [save.js](code/save.md) | `stageRaidSettlement` | 시험·도구만 |
 | [save.js](code/save.md) | `toB64url` | 시험·도구만 |
-| [settlementart.js](code/settlementart.md) | `townCastTile` | 아무 데서도 안 씀 |
 | [store.js](code/store.md) | `addFin` | 시험·도구만 |
 | [store.js](code/store.md) | `addHeroLv` | 시험·도구만 |
 | [store.js](code/store.md) | `addUpg` | 시험·도구만 |
 | [store.js](code/store.md) | `ammoChapter` | 시험·도구만 |
 | [store.js](code/store.md) | `clampInt` | 시험·도구만 |
-| [store.js](code/store.md) | `dropBackup` | 아무 데서도 안 씀 |
 | [store.js](code/store.md) | `endlessStage` | 시험·도구만 |
 | [store.js](code/store.md) | `fixBond` | 시험·도구만 |
 | [store.js](code/store.md) | `fixFort` | 시험·도구만 |
@@ -206,7 +184,6 @@
 | [store.js](code/store.md) | `fixRoll` | 시험·도구만 |
 | [store.js](code/store.md) | `fixSend` | 시험·도구만 |
 | [store.js](code/store.md) | `fixTown` | 시험·도구만 |
-| [store.js](code/store.md) | `keepBackup` | 아무 데서도 안 씀 |
 | [store.js](code/store.md) | `load` | 시험·도구만 |
 | [store.js](code/store.md) | `migrateMates` | 시험·도구만 |
 | [store.js](code/store.md) | `normalize` | 시험·도구만 |
@@ -214,20 +191,17 @@
 | [store.js](code/store.md) | `probe` | 시험·도구만 |
 | [store.js](code/store.md) | `progressIsCurrent` | 시험·도구만 |
 | [store.js](code/store.md) | `progressIsIsolated` | 시험·도구만 |
-| [store.js](code/store.md) | `readBackup` | 아무 데서도 안 씀 |
 | [store.js](code/store.md) | `rememberRunSettlement` | 시험·도구만 |
 | [store.js](code/store.md) | `runWasSettled` | 시험·도구만 |
 | [store.js](code/store.md) | `save` | 시험·도구만 |
 | [store.js](code/store.md) | `seen` | 시험·도구만 |
 | [store.js](code/store.md) | `slotFloor` | 시험·도구만 |
-| [store.js](code/store.md) | `storageMode` | 아무 데서도 안 씀 |
 | [store.js](code/store.md) | `wipe` | 시험·도구만 |
 | [town.js](code/town.md) | `allStarsHave` | 시험·도구만 |
 | [town.js](code/town.md) | `nextStage` | 시험·도구만 |
 | [town.js](code/town.md) | `popOf` | 시험·도구만 |
 | [townview.js](code/townview.md) | `nextText` | 아무 데서도 안 씀 |
 | [townview.js](code/townview.md) | `rescueLine` | 아무 데서도 안 씀 |
-| [view.js](code/view.md) | `pxToWorld` | 아무 데서도 안 씀 |
 | [village.js](code/village.md) | `answerCamp` | 시험·도구만 |
 | [village.js](code/village.md) | `bonusCoins` | 시험·도구만 |
 | [village.js](code/village.md) | `keep` | 시험·도구만 |
@@ -246,11 +220,6 @@
 
 | 파일 | 이름 | 상태 |
 | --- | --- | --- |
-| [app/app.js](code/app/app.md) | `UNAVAILABLE_CODES` | 아무 데서도 안 씀 |
-| [battle/content.js](code/battle/content.md) | `FACILITY_KINDS` | 아무 데서도 안 씀 |
-| [battle/content.js](code/battle/content.md) | `KIT_ACTIONS` | 아무 데서도 안 씀 |
-| [battle/content.js](code/battle/content.md) | `SHAPE_CAPS` | 아무 데서도 안 씀 |
-| [battle/forces.js](code/battle/forces.md) | `refreshPower` | 아무 데서도 안 씀 |
 | [battle/geometry.js](code/battle/geometry.md) | `SLAM_STOP` | 시험·도구만 |
 | [battle/growth.js](code/battle/growth.md) | `MAX_GROWTH_STEP` | 시험·도구만 |
 | [battle/stage-routes.js](code/battle/stage-routes.md) | `STAGE_ROUTES_VERSION` | 시험·도구만 |
@@ -260,7 +229,6 @@
 | [catalog/narrative-product.js](code/catalog/narrative-product.md) | `FOREST_ENTRY` | 시험·도구만 |
 | [catalog/narrative-product.js](code/catalog/narrative-product.md) | `VOLCANO_ENTRY` | 시험·도구만 |
 | [deco.js](code/deco.md) | `SCAR_NAMES` | 시험·도구만 |
-| [domain/roster.js](code/domain/roster.md) | `UPG_CYCLE_K` | 아무 데서도 안 씀 |
 | [fieldview.js](code/fieldview.md) | `BOARD_LOCK` | 아무 데서도 안 씀 |
 | [guard.js](code/guard.md) | `HIRE_ORDER` | 시험·도구만 |
 | [guard.js](code/guard.md) | `scoutCache` | 시험·도구만 |
@@ -272,54 +240,15 @@
 | [pix/art.js](code/pix/art.md) | `ANIM` | 시험·도구만 |
 | [pix/art.js](code/pix/art.md) | `BIOME_GROUND_KEYS` | 시험·도구만 |
 | [pix/art.js](code/pix/art.md) | `BOSS_POSE_NAMES` | 시험·도구만 |
-| [pix/art.js](code/pix/art.md) | `HV_ARM` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `HV_BACK` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `HV_GUN` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `HV_HELM` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `HV_LEGS` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `HV_PAD_L` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `HV_PAD_R` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `MED_BODY` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `MED_HEAD` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `RAMP` | 아무 데서도 안 씀 |
 | [pix/art.js](code/pix/art.md) | `SEMANTIC` | 시험·도구만 |
-| [pix/art.js](code/pix/art.md) | `SNP_BODY` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `SNP_HEAD` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `SOL_BODY` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `SOL_HEAD` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `SQ10_LEGS` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `SQ10_TOP` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `TK_BARREL` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `TK_CLEAT` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `TK_HULL` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `TK_PIPE` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `TK_PUFF` | 아무 데서도 안 씀 |
-| [pix/art.js](code/pix/art.md) | `TK_TURRET` | 아무 데서도 안 씀 |
 | [pix/bg3-cage-heads.generated.js](code/pix/bg3-cage-heads.generated.md) | `CAGE_HEAD_SHA256` | 시험·도구만 |
 | [pix/bg3-cage-heads.generated.js](code/pix/bg3-cage-heads.generated.md) | `SPECIAL_ART_SOURCE_SHA256` | 시험·도구만 |
 | [pix/bg3-field-art.js](code/pix/bg3-field-art.md) | `BG3_FIELD_FILENAMES` | 시험·도구만 |
 | [pix/bg3-field-art.js](code/pix/bg3-field-art.md) | `FIELD_SAW_ART` | 시험·도구만 |
 | [pix/bg3-infantry.js](code/pix/bg3-infantry.md) | `FRAMES` | 시험·도구만 |
-| [pix/bg3-native-roster.js](code/pix/bg3-native-roster.md) | `BATTLE_ACTOR_SCALE` | 아무 데서도 안 씀 |
-| [pix/biomes.js](code/pix/biomes.md) | `HILLS` | 아무 데서도 안 씀 |
-| [pix/biomes.js](code/pix/biomes.md) | `WEATHER` | 아무 데서도 안 씀 |
 | [pix/bosses.js](code/pix/bosses.md) | `BOSS_POSE_NAMES` | 시험·도구만 |
 | [pix/bosses.js](code/pix/bosses.md) | `BOSS_TEXT` | 시험·도구만 |
-| [pix/foes.js](code/pix/foes.md) | `Z_BODY` | 아무 데서도 안 씀 |
-| [pix/foes.js](code/pix/foes.md) | `Z_HEAD` | 아무 데서도 안 씀 |
-| [pix/foes.js](code/pix/foes.md) | `_parts` | 아무 데서도 안 씀 |
 | [pix/heroines.js](code/pix/heroines.md) | `FACE_FRAME` | 시험·도구만 |
-| [pix/heroines.js](code/pix/heroines.md) | `HEROINE_LOOK` | 아무 데서도 안 씀 |
-| [pix/heroines.js](code/pix/heroines.md) | `HEROINE_PAL` | 아무 데서도 안 씀 |
-| [pix/heroines.js](code/pix/heroines.md) | `MUN_ACT` | 아무 데서도 안 씀 |
-| [pix/heroines.js](code/pix/heroines.md) | `MUN_BODY` | 아무 데서도 안 씀 |
-| [pix/heroines.js](code/pix/heroines.md) | `MUN_HEAD` | 아무 데서도 안 씀 |
-| [pix/heroines.js](code/pix/heroines.md) | `MUN_HORN` | 아무 데서도 안 씀 |
-| [pix/heroines.js](code/pix/heroines.md) | `MUN_NAPE` | 아무 데서도 안 씀 |
-| [pix/heroines.js](code/pix/heroines.md) | `MUN_SKIRT` | 아무 데서도 안 씀 |
-| [pix/heroines.js](code/pix/heroines.md) | `SPR_PANTS` | 아무 데서도 안 씀 |
-| [pix/townprops.js](code/pix/townprops.md) | `FACILITY_ART_LABEL` | 아무 데서도 안 씀 |
-| [render.js](code/render.md) | `FORM_P` | 아무 데서도 안 씀 |
 | [roster.js](code/roster.md) | `BOSS_FLOOR` | 시험·도구만 |
 | [roster.js](code/roster.md) | `BOSS_KNOCK` | 시험·도구만 |
 | [roster.js](code/roster.md) | `BOSS_PAT_IDS` | 시험·도구만 |
@@ -345,16 +274,12 @@
 | [save.js](code/save.md) | `RUN_KEY` | 시험·도구만 |
 | [save.js](code/save.md) | `runMemory` | 시험·도구만 |
 | [save.js](code/save.md) | `runMemoryOnly` | 시험·도구만 |
-| [settlementart.js](code/settlementart.md) | `TOWN_CAST` | 아무 데서도 안 씀 |
-| [store.js](code/store.md) | `BAK` | 시험·도구만 |
 | [store.js](code/store.md) | `CORRUPT` | 시험·도구만 |
 | [store.js](code/store.md) | `FORT_IDS` | 시험·도구만 |
 | [store.js](code/store.md) | `GUARD_CLS` | 시험·도구만 |
 | [store.js](code/store.md) | `KEY` | 시험·도구만 |
 | [store.js](code/store.md) | `RAID_DONE` | 시험·도구만 |
 | [store.js](code/store.md) | `SCAR_MORE` | 시험·도구만 |
-| [store.js](code/store.md) | `bakMemory` | 아무 데서도 안 씀 |
-| [store.js](code/store.md) | `bakMemoryOnly` | 아무 데서도 안 씀 |
 | [store.js](code/store.md) | `memory` | 시험·도구만 |
 | [store.js](code/store.md) | `mode` | 시험·도구만 |
 | [store.js](code/store.md) | `progressSource` | 시험·도구만 |

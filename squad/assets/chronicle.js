@@ -9,7 +9,7 @@ import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster
 import { levelTag } from './core.js';
 import { firstRaidSafeReturn } from './guard.js';
 import { isAway } from './mates.js';
-import { levelAt, worldOf, worldEnd, isWorldEnd, isWorldStart, C1_LEVELS, c1BossDef, isKingBossDef, midBossLabel } from './c1.js';
+import { levelAt, worldOf, worldEnd, isWorldStart, C1_LEVELS, c1BossDef, isKingBossDef, midBossLabel } from './c1.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
 export const sceneById = (id) => BY_ID.get(id) || null;
@@ -146,14 +146,6 @@ export function dawnBand(seg) {
 }
 
 /* ---------- 기억할 이름 ---------- */
-/* 장면이 적는 이름의 장(1~6, 없으면 0) — 장 끝 대왕을 깬 직후 장면과 2회차 엔딩 */
-export function graveChOf(sc) {
-  const w = sc.when || {};
-  if (sc.kind === 'tape' || sc.kind === 'band') return 0;
-  if (w.clear && w.L <= C1_LEVELS && isWorldEnd(w.L)) return worldOf(w.L) + 1;
-  if (w.ending && w.cycle === 2) return 6;
-  return 0;
-}
 export const gravesOf = (cycle, ch) => (GRAVES[cycle] && GRAVES[cycle][ch]) || [];
 /* 이 저장에서 회차 c의 명부에 적힌 이름 — [{ ch, cycle, name, note }] (장 순서) */
 export function gravesListed(d, cycle) {

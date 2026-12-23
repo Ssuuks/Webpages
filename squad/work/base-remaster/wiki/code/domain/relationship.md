@@ -15,7 +15,6 @@ N02 owns scores, released stages, daily talks and camp cadence
 | `owned` |  |  |  |
 | `projection` |  |  |  |
 | `reduceRelationship` | 공개 |  | Receipt is resolved by A01, not UI |
-| `relationshipEpisode` | 공개 | ⚠ 미사용 |  |
 | `relationshipLines` | 공개 | ⚠ 시험·도구만 |  |
 | `relationshipQuery` | 공개 | ⚠ 시험·도구만 |  |
 | `snapshot` |  |  |  |

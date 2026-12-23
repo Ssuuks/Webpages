@@ -20,9 +20,8 @@
 | `dueScenes` | 공개 | ⚠ 시험·도구만 |  |
 | `fireLine` | 공개 | ⚠ 시험·도구만 |  |
 | `firstSortie` | 공개 |  | 첫 출격(PLAN.md 3.6a · STORY.md 2절) ---------- 새 진행 = 한 번도 출격하지 않았고(plays 0) 깬 레벨 · 별 · 지난 회차가 없다 |
-| `graveChOf` | 공개 | ⚠ 미사용 | 장면이 적는 이름의 장(1~6, 없으면 0) — 장 끝 대왕을 깬 직후 장면과 2회차 엔딩 |
 | `gravesListed` | 공개 |  | 이 저장에서 회차 c의 명부에 적힌 이름 — ({ ch, cycle, name, note }) (장 순서) |
-| `gravesOf` | 공개 |  |  |
+| `gravesOf` | 공개 |  | 기억할 이름 |
 | `gravesTotal` | 공개 |  |  |
 | `hash` |  |  | 시드 |
 | `isSeen` | 공개 |  | 본 장면 |

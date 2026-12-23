@@ -62,10 +62,8 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | --- | --- | --- | --- |
 | `BATTLE_RULES_VERSION` | 공개 |  |  |
 | `BATTLE_SCHEMA_VERSION` | 공개 |  |  |
-| `FACILITY_KINDS` | 공개 | ⚠ 미사용 | Facility behaviour kinds (BD, E05-C) |
 | `FIELD_ACTIONS` | 공개 |  | fieldAction kinds (BF): gatePull = the next gate row ahead has its shot-changed cells raised to their cap;… |
 | `GATE_DEPTH` | 공개 |  | Depth (z half-extent) of a shot-changed gate cell body |
-| `KIT_ACTIONS` | 공개 | ⚠ 미사용 | Closed typed kit actions (CD-E03 §7.2) |
 | `LANE_W` | 공개 |  | Lane width used by the fair-telegraph check (three lanes over the road) |
 | `LOSS_UNITS` | 공개 |  |  |
 | `MAX_LEVEL` | 공개 |  | Most levels a special or a modifier can declare (CD-E05-A, provisional) |
@@ -75,7 +73,6 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `MOD_POINTS` | 공개 |  | Typed modifier contribution points (CD-E03 §7.1, §7.6) |
 | `PATTERN_KINDS` | 공개 |  | Boss pattern kinds (BE, E05-B): strike = telegraphed judgement; charge = strike then the boss moves to the… |
 | `RECOVERY_BASES` | 공개 |  |  |
-| `SHAPE_CAPS` | 공개 | ⚠ 미사용 | Product admission shape caps (§6.12-11, provisional): squad 3, boss 4, obstacle 4, normal foe 1 |
 | `SOURCE_KINDS` | 공개 |  | Source kinds a BA contribution may target |
 | `SQUAD_R_CAP` | 공개 |  | Formation half-width cap (§6.15-3, V1-02): one engine constant for every run, not content data |
 | `SUMMON_SCENES` | 공개 |  | Summon scenes of a styled boss (boss-duel.js): wall = three moving walls, one weak; split = decoys; throw =… |

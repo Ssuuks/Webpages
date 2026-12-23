@@ -1338,10 +1338,6 @@ export const BOSS_TIER = {
   hard: { prefix: '정예', crown: 'crown_elite', sparks: 4, sparkCol: null, band: null },
   super: { prefix: '대왕', crown: 'crown_king', sparks: 8, sparkCol: ['#FFF09A', '#FFD84A', '#FFFFFF'], band: '#FFD84A', line: '이 지역의 왕은 나다!' },
 };
-export const bossName = (bid, tag) => {
-  const t = BOSS_TEXT[bid] || BOSS_TEXT.desert, tier = BOSS_TIER[tag];
-  return tier ? `${tier.prefix} ${t.name}` : t.name;
-};
 
 /* 효과 색(render.js): dust = 내려찍기·짓밟기·등장 먼지, ring = 내려찍기 고리, roar = 부르기 고리, enrage = 분노 터짐,
    steam = 분노 중 머리 위 김({ c, spr }), death = 쓰러질 때 터짐, shard = 내려찍기 때 같이 튀는 조각 그림(없으면 null),

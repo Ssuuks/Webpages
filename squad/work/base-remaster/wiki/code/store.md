@@ -27,7 +27,6 @@
 | `cycLevels` | 공개 |  |  |
 | `cycleStars` | 공개 |  | 회차 c에서 받은 별(L1~60) |
 | `defaults` | 공개 |  |  |
-| `dropBackup` | 공개 | ⚠ 미사용 |  |
 | `end2Done` | 공개 |  |  |
 | `endedCycles` | 공개 |  | 끝낸(엔딩을 본 것으로 치는) 가장 높은 회차 |
 | `endlessStage` | 공개 | ⚠ 시험·도구만 | 선형 해금 단계만(예전 이름 — endlessUnlocks를 부른다) |
@@ -46,7 +45,6 @@
 | `fixTown` |  | ⚠ 시험·도구만 | 마을(town.js · village.js · deco.js): 알림(최근 16 — village.NEWS_MAX와 같게) · 꾸미기 놓은 것 · 상점에서 산 것 · 파견에서 찾은 것 ·… |
 | `heroLvOf` | 공개 |  | 단계 4: 대장 키트가 있는 동료 아홉 모두 — 옛 칸(heroes.lv)은 옛 영웅 셋(HERO_IDS)만 |
 | `heroMaxAt` | 공개 |  |  |
-| `keepBackup` | 공개 | ⚠ 미사용 |  |
 | `learnedOf` | 공개 |  | 72절: 무한모드가 아는 것(B1 — 2회차의 그 레벨을 깨야 무한모드에도 나온다) |
 | `legacyHeroLv` |  |  | 대장 레벨: 단계 3부터는 mates(id).lv가 정본 |
 | `load` | 공개 | ⚠ 시험·도구만 |  |
@@ -60,14 +58,12 @@
 | `prog` | 공개 |  | 회차 c의 진행 { maxL, cur, stars, best, fails } — 1회차는 저장 그 자체(옛 필드), 2회차부터는 data.cyc(c)(없으면 만든다) |
 | `progressIsCurrent` | 공개 | ⚠ 시험·도구만 |  |
 | `progressIsIsolated` | 공개 | ⚠ 시험·도구만 |  |
-| `readBackup` | 공개 | ⚠ 미사용 |  |
 | `rememberRunSettlement` | 공개 | ⚠ 시험·도구만 |  |
 | `runWasSettled` | 공개 | ⚠ 시험·도구만 |  |
 | `save` | 공개 | ⚠ 시험·도구만 |  |
 | `sceneReached` | 공개 |  | 이야기 장면의 때(story.js SCENES의 when) — 이 저장에서 이미 지났나 |
 | `seen` | 공개 | ⚠ 시험·도구만 | 도감·통계 기록 |
 | `slotFloor` | 공개 | ⚠ 시험·도구만 | 2회차 장 끝에 열리는 지원 칸 수(0 = 아직) — 코인으로 먼저 산 칸이 더 많으면 그쪽 |
-| `storageMode` | 공개 | ⚠ 미사용 |  |
 | `totalStars` | 공개 |  | 모은 별: 모든 회차의 합(예전에 L61+에서 받은 별도 남는다) |
 | `upgLv` | 공개 |  | 강화 단계(10단계 위 포함)와 영웅 레벨(Lv5 위 포함) |
 | `upgMaxAt` | 공개 |  | 단계의 끝(강화 단계 · 영웅 레벨) |
@@ -77,7 +73,6 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `BAK` |  | ⚠ 시험·도구만 |  |
 | `CORRUPT` |  | ⚠ 시험·도구만 |  |
 | `CYCLE_LEVELS` | 공개 |  | 회차 하나는 L1~CYCLE_LEVELS |
 | `CYC_LEVELS` | 공개 |  | C01 115, C02 90 (the final arena is release-gated); legacy patrol remains 60 |
@@ -89,8 +84,6 @@
 | `SAVE_V` | 공개 |  |  |
 | `SCAR_MORE` | 공개 | ⚠ 시험·도구만 | 7-E3: 방어 시설 밖 침식 대상(fort.mark) — 꾸미기 상점 · 의뢰 게시판 · 생활 시설(deco.LIFE id와 같다 — 시험이 본다) |
 | `UPGRADES` | 공개 |  | 강화 |
-| `bakMemory` |  | ⚠ 미사용 | 가져오기·초기화 전에 지금 진행을 한 칸 보관(되돌리기용) |
-| `bakMemoryOnly` |  | ⚠ 미사용 |  |
 | `memory` |  | ⚠ 시험·도구만 |  |
 | `mode` |  | ⚠ 시험·도구만 | ok / memory / full |
 | `progressSource` |  | ⚠ 시험·도구만 | Record the exact durable input behind each mutable progress copy |

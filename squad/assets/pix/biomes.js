@@ -360,12 +360,3 @@ export const PROP_SHEETS = {
 /* 세계 높이(m): 줄 수 / 7.5 */
 export const PROP_WORLD_H = Object.fromEntries(Object.entries(PROP_SHEETS).map(([k, s]) => [k, +(s.frames[0].length / 7.5).toFixed(2)]));
 
-/* 언덕 모양 설명(ground.js가 그린다) */
-export const HILLS = {
-  dunes: '모래 언덕(지금 모양: 사인 두 겹)',
-  blocks: '무너진 건물 스카이라인(납작한 지붕·부서진 꼭대기, 노란 창 몇 개) + 가까운 잔해 더미',
-  domes: '둥근 나무 꼭대기가 겹친 숲 + 가까운 덤불',
-  peaks: '뾰족한 화산 봉우리(꼭대기에 용암 빛) + 가까운 톱니 능선',
-  fair: '천막 지붕과 대관람차(전구 테두리) + 가까운 울타리',
-};
-export const WEATHER = Object.fromEntries(Object.entries({ ...BIOME_EXTRA, ...BIOME_PATCH }).filter(([, b]) => b.weather).map(([k, b]) => [k, b.weather]));

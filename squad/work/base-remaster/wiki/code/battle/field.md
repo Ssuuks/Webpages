@@ -10,7 +10,6 @@ CD-E04/E05-B BF — number gates (incl
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `cellValue` | 공개 | ⚠ 미사용 | Live value of an add/mul cell as it would apply now (projection) |
 | `clearSegment` | 공개 |  | Segment change: every BF body leaves (the new StageSpec restarts the cursors) |
 | `constrainSquad` | 공개 |  | R2 after the squad move: wind push, then dividers |
 | `consumeAndCull` | 공개 |  | After C1: a consumed prop (drum hit by the squad body) is removed (contact loss only, no explosion, no kill) |

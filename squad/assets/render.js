@@ -22,7 +22,7 @@ import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
 import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-art.js';
 import { SPECIAL_ART, SPECIAL_CAPTIVE_SHEET, specialArt, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { Raster, frameRaster, outline } from './pix/raster.js';
-import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
+import { facilityRaster, FACILITY_ART_IDS } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
@@ -382,7 +382,6 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
    모두 순수 함수(병력·화면 배율만으로 정해진다 — tests/art.mjs가 검사한다). 그리기 상태(합치기·나누기 움직임)는 렌더러 안에 있다. */
 // BG3 user-approved visual scale; never feed this into battleRadius or squad counts.
 export const TROOP_ART_SCALE = 1.5;
-export const FORM_P = 8;            // 그림자(둥근 네모) 지수
 export const FORM_IN = 0.08;
 /* 합친 병사 단계 — 그림 크기(외곽선 포함 px)는 art.js 시트와의 약속(tests/art.mjs가 spriteBox로 검사한다). 닻은 아래 가운데 */
 export const TIER = [

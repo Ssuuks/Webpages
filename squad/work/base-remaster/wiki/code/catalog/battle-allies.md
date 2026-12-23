@@ -38,7 +38,6 @@ CD-E06-AB production allied definitions
 | `mod` |  |  |  |
 | `near` |  |  |  |
 | `passives` |  |  |  |
-| `power` |  | ⚠ 시험·도구만 |  |
 | `profile` |  |  |  |
 | `projectile` |  |  |  |
 | `rider` |  |  |  |

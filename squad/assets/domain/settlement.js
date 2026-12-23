@@ -163,9 +163,6 @@ export function planEndlessSettlement(progress,f,ctx){
   event(events,'ProgressChanged',f,{facts:progressFacts(p)});
   return finish(f,p,steps,events,result);
 }
-export function planSettlement(progress,f,ctx){
-  return f?.kind==='endless'?planEndlessSettlement(progress,f,ctx):planCampaignSettlement(progress,f,ctx);
-}
 
 /** First ending gift is awarded when the ending is acknowledged, not at L60
  * result. A01 commits the gift flag and M04 delta atomically as a command. */

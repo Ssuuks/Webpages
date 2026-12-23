@@ -137,11 +137,6 @@ export function drainNear(ctx, x, z, reach, frac) {
   fd.drain[best] = (fd.drain[best] ?? 0) + frac * Math.abs(rows[ri].cells[ci].value) * DT;
   return true;
 }
-/** Live value of an add/mul cell as it would apply now (projection). */
-export function cellValue(ctx, ri, ci) {
-  const fd = ctx.st.field, c = ctx.stage.rows[ri].cells[ci], g = fd.gates.find(x => x.row === ri && x.cell === ci), dr = fd.drain[ri + ':' + ci];
-  return dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
-}
 
 // ---------------- props ----------------
 /** R3: props enter the window as L2 hp bodies; passed props are removed (no kill credit).

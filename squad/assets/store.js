@@ -5,10 +5,9 @@ import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAP
 import { SCENES } from './story.js';
 import { normalizeAcquisitions, normalizeNews } from './brstate.js';
 import { C1_LEVELS, worldOf, ammoUnlockRegion, regionAmmoUnlocked } from './c1.js';
-export { UPG_CYCLE_K, upgradePrice as upgCost } from './domain/roster.js';
+export { upgradePrice as upgCost } from './domain/roster.js';
 
 const KEY = 'squad.v1';
-const BAK = 'squad.bak';
 const CORRUPT = 'squad.corrupt';
 export const SAVE_V = 2;
 
@@ -152,7 +151,6 @@ export function addHeroLv(d, id) {
 
 let memory = null;
 let mode = 'ok';       // ok | memory | full
-export const storageMode = () => mode;
 
 /* 저장소를 실제로 쓸 수 있는지 한 번 확인한다 */
 export function probe() {
@@ -497,24 +495,6 @@ export function wipe() {
   return normalize(defaults());
 }
 
-/* 가져오기·초기화 전에 지금 진행을 한 칸 보관(되돌리기용). 저장소에 못 쓰면 이 탭 동안만 메모리에 둔다. */
-let bakMemory = null;
-let bakMemoryOnly = false;
-export function keepBackup(data) {
-  bakMemory = { at: Date.now(), data: JSON.parse(JSON.stringify(data)) };
-  try { localStorage.setItem(BAK, JSON.stringify(bakMemory)); bakMemoryOnly = false; } catch { bakMemoryOnly = true; }
-  return true;
-}
-export function readBackup() {
-  let raw;
-  try { raw = localStorage.getItem(BAK); } catch { return bakMemory; }
-  if (!raw) return bakMemoryOnly ? bakMemory : null;
-  try {
-    const o = JSON.parse(raw);
-    return o && o.data ? o : null;
-  } catch { return null; }
-}
-export function dropBackup() { bakMemory = null; bakMemoryOnly = false; try { localStorage.removeItem(BAK); } catch { /* 무시 */ } }
 
 /* 강화 */
 export const UPGRADES = [

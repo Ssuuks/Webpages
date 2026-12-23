@@ -59,4 +59,3 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `GROWTH_ENCOUNTER_MAX` | 공개 |  | CD-BAL: upper bound of the V3 encounter conversion (runtime applies min(this, growthEncounterScale)) |
-| `refreshPower` | 공개 | ⚠ 미사용 |  |
