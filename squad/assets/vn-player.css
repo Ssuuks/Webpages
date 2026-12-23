@@ -27,12 +27,9 @@
   --vn-actor-top:max(3.25rem,calc(env(safe-area-inset-top) + 2.75rem));
 }
 .vn-actor{position:absolute;bottom:0;width:auto;height:auto;max-width:min(100%,38rem);max-height:max(0px,calc(100% - var(--vn-actor-top)));object-fit:contain;object-position:center bottom;transform:translateX(-50%) scaleX(var(--vn-face-direction,1));filter:drop-shadow(0 5px 10px #07121e44)}
-/* Keep the solo scale as the reference; the stage may crop the outer shoulders.
-   Never resize or move an actor when the speaker changes. */
-.vn[data-cast="2"] .vn-actor{max-width:min(85%,38rem)}
-/* The megaphone and scarf make Mungchi's source wider than its body. */
-.vn[data-cast="2"] .vn-left[data-actor="mungchi"]{left:20%;transform:translateX(-50%) scaleX(var(--vn-face-direction,1)) scale(1.09);transform-origin:center bottom}
-.vn[data-cast="2"] .vn-right[data-actor="mungchi"]{left:80%;transform:translateX(-50%) scaleX(var(--vn-face-direction,1)) scale(1.09);transform-origin:center bottom}
+/* Full-portrait scale is identical for one or two actors. Only the anchors
+   change; the stage clips outer shoulders instead of squeezing the portraits.
+   Explicit solo close-up shots below remain authored framing, not cast sizing. */
 .vn-stage:has(.vn-actor) .vn-bg{filter:brightness(.75) blur(1.2px);transform:scale(1.015)}
 .vn-center{left:50%}
 .vn-left{left:20%}
