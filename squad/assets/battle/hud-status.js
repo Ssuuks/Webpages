@@ -181,10 +181,12 @@ export function mountLiveStatus(root,icon,portrait,slots){
     if(children.length!==effects.children.length||children.some((el,i)=>effects.children[i]!==el))effects.replaceChildren(...children);
   };
 }
-/** '292명', '+0.8/s'. 되살릴 병력이 없으면 null — 줄 자체를 숨긴다. */
+/** 첫 줄 '292명', 둘째 줄 회복 수단. 되살릴 병력이 없으면 null — 줄 자체를 숨긴다.
+    초당 회복은 주기 회복만 센다. 의무병은 따로 되살리므로 숫자에 더하지 않고 이름으로 알린다. 0.1 미만은 올려 적지 않는다. */
 export function recoveryHudModel(s){
-  const v=hudStatusModel(s);
-  return v.pool>=1?{pool:number(Math.floor(v.pool))+'명',rate:v.rate>0?'+'+Math.max(.1,v.rate).toFixed(1)+'/s':''}:null;
+  const v=hudStatusModel(s);if(!(v.pool>=1))return null;
+  const regen=v.rate>0?(v.rate<.1?'+0.1/s 미만':'+'+(Math.floor(v.rate*10+1e-9)/10).toFixed(1)+'/s'):'';
+  return {pool:number(Math.floor(v.pool))+'명',rate:v.medic?(regen?regen+' · 의무병':'의무병 회복'):regen};
 }
 /* 되살릴 병력: 부대 숫자 칸 바로 밑, 부대 반대쪽 끝에 맞춘다(부대를 덮지 않게). anchor는 렌더러가 그 프레임에 그린 칸 자리. */
 export function mountRecovery(root){
@@ -194,7 +196,7 @@ export function mountRecovery(root){
   return (s,anchor)=>{
     const v=anchor?recoveryHudModel(s):null;root.hidden=!v;if(!v)return;
     setText(pool,v.pool);setText(rate,v.rate);
-    const next=v.pool.length+'|'+v.rate.length;
+    const next=(v.pool+'|'+v.rate).replace(/\d/g,'0');   // 숫자만 바뀌면 폭은 같다(고정폭 숫자)
     if(next!==sig||!width){sig=next;width=root.offsetWidth;}
     const w=root.ownerDocument.defaultView.innerWidth;
     const x=anchor.side<0?anchor.right-width:anchor.side>0?anchor.left:(anchor.left+anchor.right-width)/2;

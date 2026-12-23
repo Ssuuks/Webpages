@@ -121,8 +121,10 @@ body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMo
 .hud-side #hudLiveStatus,.hud-side .live-hud-growth:not([hidden]){display:contents}
 .live-hud-product .growth-linked{color:#ffe29a;text-decoration:none}
 .hud-side .live-hud-effects{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;max-width:100%}
-.hud-side .live-hud-effect{position:relative;align-items:flex-start;gap:5px;padding-bottom:6px;color:#ffe29a;white-space:nowrap;overflow:hidden}
-.hud-side .live-hud-effect>b{margin-left:auto;font-size:15px!important;line-height:1.2!important;color:#fff5dc;white-space:nowrap}
+.hud-side .live-hud-effect{position:relative;align-items:flex-start;gap:5px;padding-bottom:6px;color:#ffe29a;overflow:hidden}
+/* 긴 이름은 두 줄로 접고, 남은 시간은 줄이거나 자르지 않는다 */
+.hud-side .live-hud-effect>span{min-width:0;white-space:normal;word-break:keep-all}
+.hud-side .live-hud-effect>b{flex:none;margin-left:auto;font-size:15px!important;line-height:1.2!important;color:#fff5dc;white-space:nowrap}
 .hud-side .live-hud-effect::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffc93c;transform:scaleX(var(--left,1));transform-origin:left}
 .hud-perm{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .hud-perm:not(:has(.sp-chip)){display:none}

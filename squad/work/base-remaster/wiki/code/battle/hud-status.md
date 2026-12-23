@@ -25,7 +25,7 @@ Shared read-only HUD presentation; never queries or advances the battle session
 | `number` |  |  |  |
 | `patIcon` | 공개 |  | Pattern role -› 9x9 icon name; roles without their own picture share a sibling's |
 | `rateText` |  |  | Periodic hero regeneration and an active medic's separate L2 heal pulse are different paths |
-| `recoveryHudModel` | 공개 |  | '292명', '+0.8/s' |
+| `recoveryHudModel` | 공개 |  | 첫 줄 '292명', 둘째 줄 회복 수단 |
 | `setPair` |  |  | '처치 44' -› 이름은 작게, 값은 크게 |
 | `setText` |  |  |  |
 | `shortEffect` |  |  | 왼쪽 칸은 한 줄만: 등장 이름은 길 위 큰 글자가 이미 알리고, 여럿에게 걸린 효과는 대상 나열을 뺀다 |
