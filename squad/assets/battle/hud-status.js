@@ -185,7 +185,7 @@ export function mountLiveStatus(root,icon,portrait,slots){
     초당 회복은 주기 회복만 센다. 의무병은 따로 되살리므로 숫자에 더하지 않고 이름으로 알린다. 0.1 미만은 올려 적지 않는다. */
 export function recoveryHudModel(s){
   const v=hudStatusModel(s);if(!(v.pool>=1))return null;
-  const regen=v.rate>0?(v.rate<.1?'+0.1/s 미만':'+'+(Math.floor(v.rate*10+1e-9)/10).toFixed(1)+'/s'):'';
+  const regen=v.rate>0?(v.rate<.1?'+0.1/s↓':'+'+(Math.floor(v.rate*10+1e-9)/10).toFixed(1)+'/s'):'';
   return {pool:number(Math.floor(v.pool))+'명',rate:v.medic?(regen?regen+' · 의무병':'의무병 회복'):regen};
 }
 /* 되살릴 병력: 부대 숫자 칸 바로 밑, 부대 반대쪽 끝에 맞춘다(부대를 덮지 않게). anchor는 렌더러가 그 프레임에 그린 칸 자리. */

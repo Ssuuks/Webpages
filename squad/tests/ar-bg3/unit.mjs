@@ -466,7 +466,7 @@ test('recovery line sits under the troop number: count and one-decimal rate, hid
   const at=(pool,recoveryRate,phase='run',sp=[])=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp}});
   assert.deepEqual(at(292.9,.8),{pool:'292명',rate:'+0.8/s'});
   assert.deepEqual(at(3,0),{pool:'3명',rate:''});
-  assert.equal(at(3,.02).rate,'+0.1/s 미만','a trickle is never rounded up');
+  assert.equal(at(3,.02).rate,'+0.1/s↓','a trickle is never rounded up');
   assert.equal(at(3,.1).rate,'+0.1/s');
   assert.equal(at(3,.19).rate,'+0.1/s','never overstated');
   assert.equal(at(3,0,'run',[{k:'medic',lv:1}]).rate,'의무병 회복');
