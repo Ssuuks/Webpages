@@ -55,12 +55,12 @@
 | 원정 판 끝 | `settleEndless`의 `paid` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 · `village.onEndless(d, res)` — 인연 · 여명의 지도 꾸미기 · 연구소 판 밖 몫 |
 | 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(복구 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
 | 마을을 열 때 | 알림 사슬의 `showTownNews`(장면 · 합류 · 엔딩 · 안내 다음) | `village.townNews(d, 1)` — 쌓인 알림을 하나 꺼내 지운다. `village.newsLeft(d)`가 남은 수를 낸다 |
-| 마을 소식을 확인할 때 | 띠의 × · 소식 목록의 줄 · ‘모두 확인’ | N03 `ack-news` — `br.newsRows(d)`의 token 하나를 확인(`confirm` · `move`)하거나 그 소식까지 모두 확인(`confirm-through`)한다. 목록을 연 뒤에 온 소식은 남는다 |
-| 광장 · 모닥불 | `talkToVisitor` · `openCamp` | `village.tapPlaza` · `village.answerCamp` — 오른 인연 단계 · 꾸미기를 바로 알리고 `gain` · `news`를 돌려준다 |
+| 마을 소식을 확인할 때 | 띠의 × · 소식 목록을 열 때 · 그 소식의 화면(의뢰 · 파견 · 연구 · 그 동료의 모닥불)을 열 때 | N03 `ack-news` — `br.newsRows(d)`의 token 하나를 확인(`confirm` · `move`)하거나 보여 준 token들만 한 번에 확인(`confirm-rows`)한다. 그 뒤에 온 소식은 남는다. 화면별 대응은 `newsview.newsSeenAt` |
+| 광장 · 모닥불 | `talkToVisitor` · `openCamp` | `village.tapPlaza` · `village.answerCamp` — 오른 인연 단계를 바로 알리고 `gain` · `news`를 돌려준다 |
 | 원정 출발 | `prepareEndless` | `resForRun` → `opt.res` · `village.labOpt(d)` → `opt.lab` · `opt.dawn = 1`(8-E2b에서 연결) |
 
 - `res`(판 끝에 넘기는 것)는 한 객체로 모은다: `{ mode: 'campaign' | 'endless', won, cycle, L, stars, prevStars, lead, sup: [], paid, s }`(`s` = 끝난 판 상태 — 의뢰 판정이 읽는다). `paid`가 거짓(다른 탭이 이미 정산)이면 `village`는 아무것도 주지 않는다.
-- 마을에서 보여 줄 알림은 `d.town.news`(최근 16개, `village.NEWS_MAX`)에 쌓고 `townNews`가 꺼내며 비운다(`defense.takeNews`와 같은 꼴). 화면은 `newsLeft`로 남은 수를 안다. 마을 하루 훅은 `{ news: [...] }`를 돌려주며, 광장 · 모닥불 뒤에도 인연 · 꾸미기 알림을 함께 돌려준다. 알림 하나는 `{ k: 'bond' | 'deco' | 'joy' | 'mig' | 'fest' | 'send' | 'quest' | 'lab', ... }`(id · 수만) — 화면 글은 `village.newsText(n)`이 그 모듈의 `newsText`로 만든다.
+- 마을에서 보여 줄 알림은 `d.town.news`(최근 16개, `village.NEWS_MAX`)에 쌓고 `townNews`가 꺼내며 비운다(`defense.takeNews`와 같은 꼴). 화면은 `newsLeft`로 남은 수를 안다. 마을 하루 훅은 `{ news: [...] }`를 돌려주며, 광장 · 모닥불 뒤에도 인연 알림을 함께 돌려준다. 꾸미기는 2026-12-23 사용자 결정으로 알리지 않고 `town.got`에만 기록하며, 이미 쌓인 `deco` 소식은 읽을 때 빠진다(효과는 그대로). 알림 하나는 `{ k: 'bond' | 'joy' | 'mig' | 'fest' | 'send' | 'quest' | 'lab', ... }`(id · 수만) — 화면 글은 `village.newsText(n)`이 그 모듈의 `newsText`로 만든다.
 - 캠페인 정산 코인의 덤(보급창 꾸미기 · 만족도 — 7-E1)은 `village.bonusCoins(d, coins)`를 `finish()`가 `recordSettle` 뒤에 더한다(밤 행렬의 B에는 넣지 않는다).
 
 ## 3. 모듈 — 맡는 일

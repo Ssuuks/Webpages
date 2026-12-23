@@ -21,4 +21,5 @@ Static village illustration + unlocked functional menus
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `HOME` | 공개 |  | 아래 줄의 첫 칸. 기능군과 같은 수준이고 탭은 없다 |
 | `recordTabs` | 공개 |  | One navigation inventory: three stable groups; unlocked tabs derive from existing rules |
