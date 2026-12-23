@@ -213,7 +213,6 @@ export function createMatesView(ctx) {
   /* ---------- 동료 숙소: 실제 합류한 동료만 표시(미합류 인물/조건 선공개 금지) ---------- */
   function renderHouse() {
     const d = D();
-    document.getElementById('hCoins').textContent = ctx.compact(d.coins);
     const available = MATE_IDS.filter(id => joined(d, id));
     if (!available.includes(view)) view = available.includes(d.deck.lead) ? d.deck.lead : available[0];
     // 덱 줄
@@ -318,9 +317,6 @@ export function createMatesView(ctx) {
   /* ---------- 무전탑: 호출 · 천장 · 확률 · 성 올리기 · 공명 · 고르는 신호 · 부품 꾸러미 ---------- */
   function renderRadio() {
     const d = D();
-    document.getElementById('pCoins').textContent = ctx.compact(d.coins);
-    document.getElementById('pParts').textContent = ko(d.parts);
-    document.getElementById('pParts').setAttribute('aria-label', `부품 ${ko(d.parts)}`);
     const radioIds = radioMemberIds(d).filter(x => joined(d,x));
     if (!radioIds.includes(radioView)) radioView = radioIds[0] || '';
     const id = radioView, M = MATES[id], m = mateOf(d, id);
@@ -444,7 +440,7 @@ export function createMatesView(ctx) {
       button.disabled = busy || info.out.length >= info.slots;
       button.append(el('b', '', `${land.name} · 새벽 ${land.loops}바퀴`));
       button.append(el('small', '', `코인 +${land.coin} · 신호 +${land.sig}`));
-      button.append(el('small', '', `부품 ${Math.round(land.parts * 100)}% · 꾸미기 ${Math.round(land.deco * 100)}% · 아직 없는 꾸미기 ${land.left}종`));
+      button.append(el('small', '', `부품 ${Math.round(land.parts * 100)}%`));
       button.addEventListener('click', () => {
         const who = sendMate;
         send(ctx.village, { type: 'dispatch', id: mate(who), to: land.to }, renderRadio).then((result) => {

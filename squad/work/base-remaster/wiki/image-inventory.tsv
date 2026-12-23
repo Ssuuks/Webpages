@@ -2172,7 +2172,7 @@ file:squad/assets/ui/icons/icon-wallet-supply-v01.png		asset-outside-export	18b1
 file:squad/assets/ui/navigation/navigation-bottom-frame.png		asset-outside-export	0159fe8e8a2d71d04a9233137ef09c11dc073300	-
 file:squad/assets/ui/navigation/navigation-control-back.png		asset-outside-export	f4a4c54239571cdb269a7135fab7302a4aa42308	-
 file:squad/assets/ui/navigation/navigation-control-forward.png		asset-outside-export	e5aae823ed8c2e369d27af55effe4526f0eff389	-
-file:squad/assets/ui/navigation/navigation-control-home.png		asset-outside-export	788e558b62d4a89bae902249a886f6ef27e7f5ce	-
+file:squad/assets/ui/navigation/navigation-control-home.png	product.assets.ui.navigation.navigation-control-home	product-export	788e558b62d4a89bae902249a886f6ef27e7f5ce	current:assets/ui/navigation/navigation-control-home.png
 file:squad/assets/ui/navigation/navigation-control-settings.png		asset-outside-export	6de0162fe9e89c94aa5b01cbb1354c9e2c178f21	-
 file:squad/assets/ui/navigation/navigation-left-rail-v01.png		asset-outside-export	2772c466ae0ba86329b847d55ec7cf56e76ab92c	-
 file:squad/assets/ui/navigation/navigation-page-back.png		asset-outside-export	d1f923eeb78f869131569496778763d77eec9ffd	-

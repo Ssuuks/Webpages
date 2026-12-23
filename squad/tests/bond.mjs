@@ -350,7 +350,7 @@ test('덱 막기: 나간 동료는 대장 · 지원에 못 넣고, 지원에서 
   assert.equal(d.deck.sup.includes('fox'), true);
 });
 
-test('돌아오기: 3일째 보상은 고정되고 찾은 꾸미기를 같은 날 알린다', () => {
+test('돌아오기: 3일째 보상은 고정되고 찾은 꾸미기는 알림 없이 기록한다', () => {
   let at = 0;
   while (at < 10000 && !(Send.roll('fox', 0, at, 'parts') < 0.3 && Send.roll('fox', 0, at, 'deco') < 0.2)) at++;
   assert.ok(at < 10000, '표본에서 두 보상이 함께 나오는 날을 찾는다');
@@ -374,7 +374,8 @@ test('돌아오기: 3일째 보상은 고정되고 찾은 꾸미기를 같은 �
   assert.equal(a.parts, 5);
   assert.equal(a.town.found.desert_s1, 1);
   assert.ok(outA.news.some((x) => x.k === 'send'));
-  assert.ok(outA.news.some((x) => x.k === 'deco' && x.id === 'desert_s1'));
+  assert.equal(outA.news.some((x) => x.k === 'deco'), false);
+  assert.doesNotMatch(V.newsText(outA.news.find((x) => x.k === 'send')), /꾸미기/);
   assert.deepEqual(outA.news, outB.news);
 });
 
@@ -476,7 +477,7 @@ test('모닥불 뒤 바로 알림: 큰 답과 작은 답의 실제 오른 점수
   }
 });
 
-test('출격 시작: 인연 단계 알림이 동료 꾸미기 알림보다 먼저 쌓인다', () => {
+test('출격 시작: 인연 단계만 알리고 동료 꾸미기는 조용히 기록한다', () => {
   const d = joinedSave(11, { town: { day: 5, camp: 0 }, bond: {} });
   for (const mate of Object.values(d.bond)) mate.s = 1;
   Deco.syncDeco(d, []);
@@ -484,11 +485,9 @@ test('출격 시작: 인연 단계 알림이 동료 꾸미기 알림보다 먼�
   d.bond[info.id].p = B.BOND.need[1] - B.BOND.camp[1];
   B.answerCamp(d, line.big);
   const out = V.onBegin(d, null);
-  const bondAt = out.news.findIndex((x) => x.k === 'bond' && x.id === info.id);
-  const decoAt = out.news.findIndex((x) => x.k === 'deco' && x.id === `mate_${info.id}`);
-  assert.ok(bondAt >= 0);
-  assert.ok(decoAt >= 0);
-  assert.ok(bondAt < decoAt);
+  assert.ok(out.news.some((x) => x.k === 'bond' && x.id === info.id));
+  assert.equal(out.news.some((x) => x.k === 'deco'), false);
+  assert.equal(d.town.got[`mate_${info.id}`], 1);
 });
 
 test('방어전 뒤: 대장이 없어도 꾸미기와 기다린 이주민을 맞춘다', () => {
@@ -577,8 +576,6 @@ test('BR6 all kinds route to existing destinations with current lock/ownership/a
   assert.equal(BR.lifeSnapshot(d).mates.find(x=>x.id==='fox').present,false);
   d.send=[];
   assert.equal(action({k:'lab',coin:1}).destination,'lab');
-  assert.equal(action({k:'deco',id:'desert_base'}).destination,'deco');
-  assert.equal(action({k:'deco',id:'missing'}).destination,null);
   assert.equal(action({k:'joy',lv:2}).destination,'town');
   assert.equal(action({k:'mig',n:2}).destination,null);
   assert.equal(action({k:'fest',parts:10}).destination,null);

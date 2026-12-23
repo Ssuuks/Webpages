@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.130.4';
+const VERSION = 'squad-v2.130.5';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -184,7 +184,7 @@ const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css', './assets/ux-r.css', './assets/ssd7.css',
   './assets/ui/buttons/button-primary-gold.png', './assets/ui/buttons/button-compact-navy.png', './assets/ui/buttons/button-compact-disabled.png', './assets/ui/panels/panel-plain-navy.png',
-  './assets/ui/icons/icon-menu-settings.png', './assets/ui/icons/icon-wallet-blueprint-v01.png',
+  './assets/ui/icons/icon-menu-settings.png', './assets/ui/navigation/navigation-control-home.png', './assets/ui/icons/icon-wallet-blueprint-v01.png',
   './assets/ui/buttons/button-sortie-laurel.svg', './assets/ui/icons/icon-roster-group-v01.png', './assets/ui/icons/icon-growth-progress-v01.png', './assets/ui/icons/icon-battle-attack.png', './assets/ui/icons/icon-wallet-coins-v01.png', './assets/ui/icons/icon-menu-map.png', './assets/ui/icons/icon-site-maintenance-v01.png', './assets/ui/icons/icon-site-headquarters-v01.png', './assets/ui/icons/icon-site-training-v01.png', './assets/ui/icons/icon-menu-campfire.png',
   './assets/ux-r-art/ux-r-tactical-category-v01.webp',
   './assets/ux-r-art/ux-r-lobby-v01.webp', './assets/ux-r-art/ux-r-compact-buttons-v01.webp', './assets/ux-r-art/ux-r-navy-panel-v01.webp', './assets/ux-r-art/ux-r-tactical-panel-v01.webp',
@@ -193,7 +193,7 @@ const SHELL = [
   './assets/vn-ui/record-card.svg', './assets/vn-ui/archive-seal.svg', './assets/vn-ui/completion-medal-v02.webp',
   './assets/vn-ui/dialogue-frame.svg', './assets/vn-ui/speaker-plate.svg', './assets/vn-ui/control-button.svg', './assets/vn-ui/divider.svg',
   './assets/join-ui/title-laurel.svg', './assets/join-ui/quote-frame.svg', './assets/join-ui/motion-frame.svg', './assets/join-ui/button-gold.svg', './assets/join-ui/button-navy.svg', './assets/join-ui/identity-plaque.svg', './assets/join-ui/sparkles.svg', './assets/town/join-backdrop-v01.webp', './assets/vn-player.css', './art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png',
-  './assets/main.js', './assets/core.js', './assets/render.js', './assets/view.js',
+  './assets/main.js', './assets/topbar.js', './assets/core.js', './assets/render.js', './assets/view.js',
   './assets/domain/progress.js', './assets/domain/settlement.js', './assets/domain/defense.js', './assets/domain/village.js', './assets/battle/campaign-quest-facts.js',
   './assets/domain/wallet.js', './assets/catalog/wallet-data.js',
   './assets/domain/narrative-context.js', './assets/domain/narrative-condition.js', './assets/domain/scene.js',

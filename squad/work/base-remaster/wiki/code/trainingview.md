@@ -34,4 +34,3 @@ SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · �
 - `supportNumber`
 - `track`
 - `upgrades`
-- `wallet`

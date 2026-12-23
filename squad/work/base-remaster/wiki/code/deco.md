@@ -34,7 +34,7 @@
 | `shopOpen` | 공개 |  |  |
 | `slotsOf` | 공개 |  |  |
 | `star3` | 공개 |  |  |
-| `syncDeco` | 공개 |  |  |
+| `syncDeco` | 공개 |  | 꾸미기 화면과 알림은 없앴다 |
 | `townOf` |  |  |  |
 | `unplace` | 공개 |  |  |
 

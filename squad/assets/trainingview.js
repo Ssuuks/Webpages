@@ -335,26 +335,6 @@ export function createTrainingView(ctx) {
     box.append(list);
   }
 
-  /* 위 오른쪽 자원: 코인 · 부품 · 별(마을 홈과 같은 그림) */
-  function wallet(screen, on) {
-    const sheet = screen?.querySelector('.sheet');
-    if (!sheet) return;
-    let w = sheet.querySelector(':scope > .ssd-wallet');
-    if (!on) { if (w) w.hidden = true; return; }
-    if (!w) { w = el('div', 'ssd-wallet'); sheet.prepend(w); }
-    w.hidden = false;
-    const d = ctx.data();
-    w.replaceChildren(...[['coins', d.coins, '코인'], ['parts', d.parts, '부품'], ['stars', ctx.stars(), '별']].map(([k, n, name]) => {
-      const s = el('button');
-      s.type = 'button';
-      s.dataset.resource = k;
-      s.setAttribute('aria-label', name + ' ' + n + ' 설명');
-      s.setAttribute('aria-controls', 'resourceHint');
-      s.setAttribute('aria-expanded', 'false');
-      s.append(el('i', 'hud-art hud-' + k), el('b', '', (ctx.short || ctx.ko)(n)));
-      return s;
-    }));
-  }
   function render(screenId, tab) {
     const box = host(screenId);
     if (!box) return;
@@ -363,7 +343,6 @@ export function createTrainingView(ctx) {
     const top = box.dataset.tab === tab ? old?.scrollTop || 0 : 0;
     box.replaceChildren();
     const screen = document.getElementById(screenId);
-    wallet(screen, screen?.dataset.villageGroup === 'training');
     const on = screen?.dataset.villageGroup === 'training' && ['status', 'hero', 'upg'].includes(tab);
     box.hidden = !on;
     screen?.toggleAttribute('data-ssd-train', on);

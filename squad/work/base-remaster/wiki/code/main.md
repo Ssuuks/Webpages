@@ -229,10 +229,12 @@
 | `pressSkill` |  |  |  |
 | `productBossPatList` |  |  |  |
 | `purchaseFacility` |  |  | 시설 구매는 M03 build-facility 한 명령 |
+| `purse` |  |  | 상단 자원: 값을 비교해 사는 화면이 많아 10만 전까지는 줄이지 않는다 |
 | `r2` |  |  | 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음') |
 | `randomSeed` |  |  |  |
 | `reachRank` |  |  | 진행을 한 수로(가져오기 비교용): 회차가 높을수록, 그 안에서는 레벨이 높을수록 |
 | `reachText` |  |  | 어디까지 왔나: '레벨 12' 또는 '2회차 레벨 12' |
+| `readNewsAt` |  |  | 알림을 거치지 않고 그 화면에 직접 들어가도 관련 소식은 확인한 것으로 지운다 |
 | `readView` |  |  |  |
 | `reconcileBoot` |  |  | 부팅 맞추기(옛 syncDefense · onBoot · 장면 정리 자리): M03 sync-defense → M05 boot-village → N01 reconcile-scenes 한 거래 |
 | `recoverDamagedSave` |  |  |  |

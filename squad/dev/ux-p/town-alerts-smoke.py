@@ -93,8 +93,7 @@ def scenario(page):
             page.wait_for_timeout(150)
     expect(page.locator("#scrRaid")).to_be_visible()
 
-def news_list(page):
-    """띠를 누르면 목록: 이동한 소식만 읽음, 닫기·뒤로는 그대로, 모두 확인은 전부."""
+def primed(page):
     more = (prime.replace("async (last=1) =>", "async ([first,last]) =>", 1)
                  .replace("for(let L=1;", "for(let L=first;", 1)
                  .replace("if(last>=15&&", "if(first===1&&last>=15&&", 1))
@@ -102,42 +101,71 @@ def news_list(page):
     page.evaluate(more, [16, 21])
     home(page)
     page.wait_for_timeout(700)
+
+def news_list(page):
+    """띠를 누르면 목록이 열리고 그 순간 읽음. 펼친 목록은 남아 줄로 이동하며, 닫으면 띠가 없다."""
+    primed(page)
     count = lambda: page.evaluate("__squad.data.town.news.length")
     opener, sheet = page.locator("#townNewsOpen"), page.locator("#scrNotice")
     box = opener.bounding_box()
     assert box["height"] >= 48 and page.locator("#townNewsClose").bounding_box()["height"] >= 48, box
-    total = count()
-    assert total >= 2
+    assert count() >= 2
+    assert page.evaluate("__squad.data.town.news.every(n => n.k !== 'deco')")
     opener.tap()
     expect(sheet).to_be_visible()
     expect(page.locator("#noticeTitle")).to_have_text("마을 소식")
+    expect(page.locator("#noticeRows")).not_to_contain_text("꾸미기")
     assert sheet.evaluate("""s => {
       const list=s.querySelector('.ssd-scroll'), sheet=s.querySelector('.sheet').getBoundingClientRect();
       return sheet.top>=0 && sheet.bottom<=innerHeight && list.scrollWidth<=list.clientWidth+1 &&
         list.parentElement.classList.contains('has-scroll')===(list.scrollHeight>list.clientHeight+1);
     }""")
-    sheet.get_by_role("button", name="닫기", exact=True).tap()
-    expect(sheet).to_be_hidden()
-    assert count() == total
-    opener.tap()
-    page.evaluate("history.back()")
-    expect(sheet).to_be_hidden()
-    expect(page.locator("#scrTown")).to_be_visible()
-    assert count() == total
-    opener.tap()
+    page.wait_for_function("__squad.data.town.news.length === 0")
+    expect(page.locator("#townNews")).to_be_hidden()
     row = page.locator('#noticeRows button[data-news="bond"]').first
     name = row.locator("b").inner_text().split(" · ")[0]
     row.tap()
     expect(page.locator("#scrSocial")).to_be_visible()
     expect(page.locator("#campScene h3")).to_have_text(name)
-    page.wait_for_function("n => __squad.data.town.news.length === n - 1", arg=total)
-    page.locator("#scrSocial .back").tap()
+    page.locator("#scrSocial [data-back]").tap()
     settle(page)
-    expect(page.locator("#townNews")).to_be_visible()
-    opener.tap()
-    sheet.get_by_role("button", name="모두 확인", exact=True).tap()
-    page.wait_for_function("__squad.data.town.news.length === 0")
     expect(page.locator("#townNews")).to_be_hidden()
 
-run(scenario)
-run(news_list)
+def news_back(page):
+    """뒤로 가기로 닫아도 읽은 것은 되살아나지 않는다."""
+    primed(page)
+    page.locator("#townNewsOpen").tap()
+    page.wait_for_function("__squad.data.town.news.length === 0")
+    page.evaluate("history.back()")
+    expect(page.locator("#scrNotice")).to_be_hidden()
+    expect(page.locator("#scrTown")).to_be_visible()
+    expect(page.locator("#townNews")).to_be_hidden()
+
+def news_visit(page):
+    """알림을 누르지 않고 모닥불에 가도, 거기서 본 동료의 소식만 지워진다."""
+    primed(page)
+    bonds = "__squad.data.town.news.filter(n => n.k === 'bond').map(n => n.id)"
+    before = page.evaluate(bonds)
+    page.locator('#townFacilityList [data-group="social"]').tap()
+    expect(page.locator("#scrSocial")).to_be_visible()
+    shown = page.locator('#campRoster [aria-pressed="true"]').get_attribute("data-mate")
+    other = next(x for x in before if x != shown)
+    page.wait_for_function(f"!{bonds}.includes('{shown}')")
+    assert other in page.evaluate(bonds)
+    page.locator(f'#campRoster [data-mate="{other}"]').tap()
+    page.wait_for_function(f"!{bonds}.includes('{other}')")
+
+def to_title(page):
+    """마을 왼쪽 위 홈 단추 → 타이틀, 게임 시작 → 다시 마을."""
+    primed(page)
+    box = page.locator("#btnLanding").bounding_box()
+    assert box["width"] >= 48 and box["height"] >= 48
+    first = page.locator(".town-res button").first.bounding_box()
+    assert box["x"] + box["width"] <= first["x"] + 1, (box, first)
+    page.locator("#btnLanding").tap()
+    expect(page.locator("#scrLanding")).to_be_visible()
+    page.locator("#landingPlay").tap()
+    expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
+
+for check in (scenario, news_list, news_back, news_visit, to_title):
+    run(check)
