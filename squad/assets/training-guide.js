@@ -82,7 +82,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
       if (compact) {
         switch (e.kind) {
           case 'heal.periodic': return [`10초에 ${per10(v)}명 회복`];
-          case 'gate.bonus': return [`파란 게이트 +${Math.floor(v)}명`];
+          case 'gate.bonus': return [`증원 게이트 +${Math.floor(v)}명`];
           case 'kit.charge': return [`스킬 충전 +${pct(v - 1)}`];
           case 'kit.duration': return [`스킬 지속 +${pct(v - 1)}`];
           case 'support.amp': return [`다른 지원 +${pct(v - 1)}`];
@@ -105,7 +105,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
         case 'loss.reduce': return [`${e.causes ? '길의 위험물에 ' : ''}잃는 병력 −${pct(v)}`];
         case 'death.guard': return [`특수병 손실을 ${pct(v)} 확률로 방지`];
         case 'heal.periodic': return [`전투 손실 10초에 ${per10(v)}명 회복`];
-        case 'gate.bonus': return [`파란 게이트마다 병력 +${Math.floor(v)}명`];
+        case 'gate.bonus': return [`증원 게이트마다 병력 +${Math.floor(v)}명`];
         case 'gate.reduce': return [`게이트 손실 −${pct(v)}`];
         case 'gain.mul': return [`${e.causes?.includes('skill') ? '상자·스킬' : '상자'} 병력 +${pct(v - 1)}`];
         case 'kit.duration': return [`대장 스킬 지속 시간 +${pct(v - 1)}`];

@@ -515,7 +515,7 @@ export function createRaidView(ctx) {
     for (const C of CLASSES) {
       if (g.units.some((u) => u.cls === C.id)) continue;
       const open = classOpen(d, C.id);
-      const eff = open ? C.what : `${C.k}번째 밤 행렬 직접 막기 필요`;
+      const eff = open ? C.what : `${C.k}번째 밤 행렬 방어 성공 필요`;
       const btn = !open ? { label: '잠김', disabled: true } : full ? { label: '칸 없음', disabled: true } : { label: costText(uc), sub: `모집 · ${partsText(uc)}`, disabled: !can(d, uc) };
       card(s3, C.name, eff, btn, () => act({ type: 'hire-unit', id: C.id }, `${C.name} 합류!`), !open);
     }

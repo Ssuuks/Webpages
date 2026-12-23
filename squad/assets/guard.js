@@ -216,7 +216,7 @@ export function buyGear(d, id) {
 export function hireUnit(d, cls) {
   const g = d.guard;
   if (!g || !CLASS[cls]) return { ok: false, why: '' };
-  if (!classOpen(d, cls)) return { ok: false, why: `${CLASS[cls].k}번째 밤 행렬 직접 막기 필요` };
+  if (!classOpen(d, cls)) return { ok: false, why: `${CLASS[cls].k}번째 밤 행렬 방어 성공 필요` };
   if (g.units.length >= unitSlots(d)) return { ok: false, why: '분대 칸이 다 찼어요 — 마을이 커지면 늘어요' };
   const c = unitCost(d);
   const why = pay(d, c.coin, c.parts, 'guard-unit');

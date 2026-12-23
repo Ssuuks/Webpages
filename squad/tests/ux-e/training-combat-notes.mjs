@@ -95,7 +95,12 @@ test('short effect copy keeps the reference troops, the mode, the gate kind and 
     assert.match(text,/기준 병력의 12% 합류/);assert.match(text,/출격 병력/);assert.match(text,/무한모드/);
   }
   for(const text of [HEROES.cat.skill.text(1),trainingCombatNotes('cat',1).skill])assert.match(text,/다음 사격 게이트 최대로/);
+  // × 게이트에서도 붙으므로 색이나 '더하기'로 좁혀 쓰지 않는다
+  assert.match(trainingCombatNotes('mungchi',1).support,/증원 게이트마다 병력/);
   const {readFile}=await import('node:fs/promises');
   const raid=await readFile(new URL('../../assets/raidview.js',import.meta.url),'utf8');
   assert.match(raid,/BROKEN'\?' · 파손 \(다음 방어전 자동 복구\)':f\.state==='INACTIVE'\?' · 고장 \(수리 필요\)'/);
+  // 분대는 자동 방어 · 경비 고용으로 막아도 열린다(domain/defense.js opens)
+  const guard=await readFile(new URL('../../assets/guard.js',import.meta.url),'utf8');
+  for(const src of [raid,guard]){assert.match(src,/번째 밤 행렬 방어 성공 필요/);assert.doesNotMatch(src,/직접 막기 필요/);}
 });
