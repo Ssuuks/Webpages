@@ -71,7 +71,7 @@ test('셈 글: 방어 시트에 적는 한 줄의 수가 그대로 셈이다((�
   const [fac] = nums(/시설 ([\d.]+)/);
   const [T, R0] = nums(/위협 (\d+) = ([\d.]+)/);
   const [R, pct] = nums(/R ([\d.]+) → 막을 확률 (\d+)%/);
-  const share = /병과 조 ([\d.]+)/.test(a.line) ? nums(/병과 조 ([\d.]+)/)[0] : 1;
+  const share = /분대 ([\d.]+)/.test(a.line) ? nums(/분대 ([\d.]+)/)[0] : 1;
   assert.equal(n, d.guard.n - G.hurtN(d));
   assert.ok(Math.abs((n * gm * am * share + fac) / T - R0) < 0.03, `(${n}×${gm}×${am}×${share}+${fac})÷${T} ≈ ${R0}`);
   assert.equal(a.F,0); assert.ok(near(a.R0,(a.P+a.Q)/a.T));

@@ -178,7 +178,7 @@ export function autoCalc(d, c, k, pick = {}, facilityConfig = FACILITY_TRIAL) {
   const p = raidOdds(R);
   const g = d.guard || { gun: 1, armor: 1 };
   const parts = [`병력 ${pw.n}명`, `총 ${g.gun}단계 ${f2(pw.gm)}`, `방탄 ${g.armor}단계 ${f2(pw.am)}`];
-  if (pw.share > 0) parts.push(`병과 조 ${f2(1 + pw.share)}`);
+  if (pw.share > 0) parts.push(`분대 ${f2(1 + pw.share)}`);
   if (!facilityConfig&&F > 0) parts.push(`시설 ${f2(1 + F)}`);
   let line = `${facilityConfig?'('+parts.join(' × ')+' + 시설 '+f2(Q)+')':parts.join(' × ')} ÷ 위협 ${Math.round(T)} = ${f2(R0)}`;
   const cs = Object.keys(cons).map((id) => `${DEF.cons[id].name}${cons[id] > 1 ? ` ×${cons[id]}` : ''} +${f2(DEF.cons[id].r * cons[id])}`);

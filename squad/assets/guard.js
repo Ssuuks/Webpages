@@ -230,7 +230,7 @@ export function promoteUnit(d, uid) {
   const u = g && g.units.find((x) => x.id === uid);
   const c = promoteCost(d, u);
   if (!c) return { ok: false, why: '가장 높은 등급이에요' };
-  if (!c.ready) return { ok: false, why: `레벨 ${2 * u.grade}이 되면 — 방어전을 직접 막을 때마다 올라요` };
+  if (!c.ready) return { ok: false, why: `레벨 ${2 * u.grade} 필요 (방어 성공 · 훈련으로 상승)` };
   if (!c.bpOk) return { ok: false, why: `설계도 ${c.bp}장이 있어야 해요` };
   const why = pay(d, c.coin, c.parts, 'guard-promote');
   if (why) return { ok: false, why };

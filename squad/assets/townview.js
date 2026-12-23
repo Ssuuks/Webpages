@@ -15,7 +15,7 @@ export function nextText(d) {
   if (!n) return '마을이 가장 커졌어요';
   if (n.kind === 'level') return n.ending ? `다음 단계: 레벨 ${n.at}(대왕)을 깨면 — 고갯마을` : `다음 단계: 레벨 ${n.at}에서 (${n.left}판 남음)`;
   if (n.kind === 'end2') return '다음 단계: 2장을 끝내면';
-  return `다음 단계: 한 회차를 모두 ★3으로 (★ ${n.have}/${n.need})`;
+  return `다음 단계: 한 장을 모두 ★3으로 (★ ${n.have}/${n.need})`;
 }
 /* 레벨 카드의 '구조 n/m' 한 줄(회차의 레벨 L — 구조는 1 · 2회차 이야기의 몫) */
 export function rescueLine(d, cycle, L) {
