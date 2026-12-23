@@ -332,8 +332,8 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 .ssd-slot .ssd-empty{font-size:22px}
 .ssd-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:4px 0}
 .ssd-pick{
-  flex-direction:row;justify-content:flex-start;gap:8px;text-align:left;
-  height:48px;padding:5px 8px;background:#14233b;border-color:#bacde633;font-size:14px
+  flex-direction:row;justify-content:flex-start;gap:6px;text-align:left;
+  height:auto;min-height:48px;padding:5px 6px;background:#14233b;border-color:#bacde633;font-size:14px
 }
 .ssd-pick .formation-face{--formation-size:32px !important;flex:none}
 .ssd-candidate{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0;flex:1}
@@ -344,7 +344,7 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 .ssd-pick-state{margin-left:auto;flex:none;color:#abdfff;font-weight:700;font-size:12px}
 .ssd-pick[aria-pressed=true] .ssd-pick-state{color:var(--ssd-gold)}
 .ssd-pick:disabled .ssd-pick-state{color:#cbd6e6}
-@media(max-height:720px){.ssd-choices{gap:4px}.ssd-pick{height:44px;padding-block:4px}}
+@media(max-height:720px){.ssd-choices{gap:4px}.ssd-pick{min-height:44px;padding-block:4px}}
 .ssd-choices .ssd-hint{grid-column:1/-1}
 .ssd-choice-info{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.4 var(--ui-system-font);color:#cbd6e6;padding:0 2px;min-height:28px}
 .ssd-choice-info button{flex:none;min-width:44px}
@@ -1127,7 +1127,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrRaid .raid-detail>p:not(.raid-line),#scrRaid :is(.raid-box,.rd-calc,.raid-detail-note){color:#cbd6e6;font:500 13px/1.5 var(--ui-system-font)}
 #scrRaid .raid-box{padding:8px 0;border:0;border-top:1px solid #d9ecff20;border-radius:0;background:none}
 :is(#scrRaid,#scrRaidRes) .raid-line{padding:6px 0;border:0;border-radius:0;background:none;color:#dceaf8}
-#scrRaid .rd-cons button{border:1px solid #45607c;border-radius:9px;background:#14233b;color:#edf5ff}
+#scrRaid .rd-cons button{min-width:124px;border:1px solid #45607c;border-radius:9px;background:#14233b;color:#edf5ff}
 #scrRaid .rd-cons button.on{border-color:#ffda7c;background:#374156;color:#ffda7c}
 #scrRaid .rd-cons button:disabled{background:#102039;color:#b0bfd2}
 
@@ -1207,6 +1207,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrTown[data-static-village] .town-news-open>span{flex:1;display:grid;gap:3px;min-width:0}
 #scrTown[data-static-village] #townNewsText{color:var(--ssd-text);font:500 13px/1.4 var(--ui-system-font);word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #scrTown[data-static-village] .town-news-head{display:flex;align-items:baseline;gap:8px}
+#scrTown[data-static-village] .town-news-head>*{flex:none;white-space:nowrap}
 #scrTown[data-static-village] .town-news-count{margin:0;white-space:nowrap}
 #scrTown[data-static-village] .town-news-open i{font-style:normal;color:#9bdbff;font-size:20px}
 #scrTown[data-static-village] #townNewsClose{align-self:center;width:48px;height:48px;color:var(--ssd-muted)}
@@ -1294,7 +1295,7 @@ body:has(#scrJoin:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top))}
 #joinMotionFrame:after{background:var(--product-assets-join-ui-motion-frame) center/100% 100% no-repeat}
 
 /* 짧은 글 두 줄: 첫 줄은 사실, 다음 줄은 할 일 */
-body :is(#toast,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,.ld-list small){white-space:pre-line}
+body :is(#toast,#townNewsText,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,#ldGunInfo,.ssd-ability p,.ssd-sortie-detail p,.upg-cap,.hero-cap,#endNextInfo,#bkErr,.ld-list small){white-space:pre-line}
 #guide .guide-card #guideText{color:#c7d9ed;font:500 15px/1.6 var(--ui-system-font);word-break:keep-all}
 #guide .guide-card #guideText::first-line{color:#fff;font-weight:800;font-size:18px}
 #guide .guide-card small{font:700 14px/1.4 var(--ui-system-font)}

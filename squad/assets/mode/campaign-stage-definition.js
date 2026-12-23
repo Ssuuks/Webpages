@@ -84,8 +84,8 @@ export function encounterMix(level) {
     T4: Math.max(abundant,scarcity),
     T5: m.eliteFoes<2?0:ramp(m.eliteHpShare,.08,.27),
   };
-  const t4=scarcity>abundant?{label:'증원·보급 적음',direction:'scarce'}:
-    {label:specialSupplyScore>=reinforcementScore?'특수병 보급 많음':'증원 기회 많음',direction:'abundant'};
+  const t4=scarcity>abundant?{label:'병력·상자 적음',direction:'scarce'}:
+    {label:specialSupplyScore>=reinforcementScore?'특수병 보급 많음':'얻는 병력 많음',direction:'abundant'};
   const traits=TRAITS.map(t=>Object.freeze({...t,...(t.id==='T4'?t4:{}),score:Math.round(scores[t.id]*100)}));
   const ranked=traits.filter(t=>t.score>=60).sort((a,b)=>b.score-a.score).slice(0,2);
   const primary=ranked[0]??Object.freeze({id:'T0',name:'기본',label:'기본 혼합'});

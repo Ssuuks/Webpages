@@ -4,6 +4,8 @@
 export function createTrainingView(ctx) {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const icon = k => { const i = el('i', 'ssd-icon ssd-icon-' + k); i.setAttribute('aria-hidden', 'true'); return i; };
+  // 효과가 둘이면 한 줄에 하나씩
+  const twoLines = t => t.split(' · ').length === 2 ? t.replace(' · ', '\n') : t;
   let busy = false, view = '';
 
   // 공통 세로 목록. 자식 크기 변화와 화면 회전에도 스크롤 위치를 다시 계산한다.
@@ -78,19 +80,19 @@ export function createTrainingView(ctx) {
     const box = el('div', 'ssd-abilities');
     if (!H) return box;
     const notes = ctx.combatNotes(d, id);
-    box.append(el('small', 'ssd-hint', '캠페인·무한의 기본 효과. 마을 방어에서는 일부 효과가 달라요.'));
+    box.append(el('small', 'ssd-hint', '마을 방어에서는 효과가 일부 다름'));
     const growth = ctx.growthOf(id);
-    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', '대장 기본 공격 성장'), el('p', '', growth[1])); box.append(g); }
+    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', growth[3] ? '기본 공격 · ' + growth[3] : '대장 기본 공격 성장'), el('p', '', growth[1])); box.append(g); }
     for (const [name, j] of [[notes?.passiveName, 0], [notes?.skillName, 1]]) {
       const desc = j ? notes?.skill : notes?.passive;
       if (!desc) continue;
       const a = el('div', 'ssd-ability');
-      a.append(el('b', '', name ?? (j ? '대장 스킬' : '지속 효과')), el('small', '', j ? `기본 충전 · ${notes.cd}초` : '지속 효과'), el('p', '', desc));
+      a.append(el('b', '', name ?? (j ? '대장 스킬' : '지속 효과')), el('small', '', j ? `스킬 충전 ${notes.cd}초` : '지속 효과'), el('p', '', twoLines(desc)));
       box.append(a);
     }
     if (notes?.support) {
       const a = el('div', 'ssd-ability');
-      a.append(el('b', '', '지원일 때'), el('p', '', notes.support));
+      a.append(el('b', '', '지원일 때'), el('p', '', twoLines(notes.support)));
       box.append(a);
     }
     return box;
@@ -247,10 +249,10 @@ export function createTrainingView(ctx) {
       detail = el('details','ssd-sortie-detail');
       detail.open = choices.querySelectorAll('button[data-mate]').length === 1;
       detail.append(el('summary','',slot?'지원 효과 상세':`${notes.skillName || '대장 기술'} · 충전 ${notes.cd}초`));
-      if (slot) detail.append(el('p','',notes.support));
+      if (slot) detail.append(el('p','',twoLines(notes.support)));
       else {
-        if(notes.skill) detail.append(el('p','',notes.skill));
-        if(notes.passive) { detail.append(el('b','',notes.passiveName || '지속 효과'),el('p','',notes.passive)); }
+        if(notes.skill) detail.append(el('p','',twoLines(notes.skill)));
+        if(notes.passive) { detail.append(el('b','',notes.passiveName || '지속 효과'),el('p','',twoLines(notes.passive))); }
       }
       choices.append(detail);
     }
@@ -338,7 +340,7 @@ export function createTrainingView(ctx) {
         continue;
       }
       list.append(row({ lead: icon('upg-' + u.id), title: u.id === 'coin' ? '코인 보급' : u.name, desc: blocked ? `Lv.${lv} · ${u.effect(lv).split(' · ')[0]}` : `Lv.${lv} → ${lv + 1} · ${u.effect(lv + 1).split(' · ')[0]}`,
-        right: st.maxed ? '최대' : st.locked ? '상한' : price(cost), disabled: blocked || d.coins < cost,
+        right: st.maxed ? '최대' : st.locked ? '잠김' : price(cost), disabled: blocked || d.coins < cost,
         onClick: () => ctx.buyUpgrade(u) }));
     }
     box.append(list);

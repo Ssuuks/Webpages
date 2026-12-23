@@ -81,9 +81,9 @@ test('five C02 stages are drawn by type, each type once, and never double-tuned;
   assert.equal(ids.length,5);
 });
 test('older roads use the same five names; a repeated name is written once',()=>{
-  const mix=(...ids)=>stageTypeText({encounterMix:{primary:{id:ids[0],label:'x'},secondary:ids[1]?{id:ids[1],label:'증원·보급 적음'}:null}}).name;
+  const mix=(...ids)=>stageTypeText({encounterMix:{primary:{id:ids[0],label:'x'},secondary:ids[1]?{id:ids[1],label:'병력·상자 적음'}:null}}).name;
   assert.equal(mix('T0'),'기본');assert.equal(mix('T1','T5'),'대량발생 · 정예 등장');
-  assert.equal(mix('T2','T3'),'험난한 길');assert.equal(mix('T5','T4'),'정예 등장 · 증원·보급 적음');
+  assert.equal(mix('T2','T3'),'험난한 길');assert.equal(mix('T5','T4'),'정예 등장 · 병력·상자 적음');
 });
 test('the wall quest of the 험난한 길 stage is earned by a squad that keeps to the opened gap',()=>{
   const s=playStage(content,4,{hero:'mungchi',unit:'medic'});

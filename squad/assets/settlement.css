@@ -554,6 +554,12 @@
 .mate-details { margin-top: 11px; border: 1px solid #c6a18856; padding: 8px 10px; border-radius: 8px; background: #ffffff09; }
 .mate-details summary { cursor: pointer; color: #f1d2a9; min-height: 34px; line-height: 34px; font-weight: 700; font-size: 13px; }
 .mate-details .skill-box { margin: 4px 0 6px; border: 1px solid #b6967d47; border-radius: 7px; background: #382b40; }
+.mate-roles .skill-box p { margin: 5px 0 0; }
+.mate-roles .skill-box p small { display: block; color: #d9c3ae; }
+.mate-traits { margin-top: 5px; }
+.mate-details .mate-traits summary { min-height: 30px; line-height: 30px; font-size: 12px; }
+.mate-traits p { opacity: .65; }
+.mate-traits p.on { opacity: 1; font-weight: 700; }
 
 /* 인물과 시설을 얹는 원화 위에, 둘러보기와 자주 쓰는 조작만 띄운다. */
 @font-face {

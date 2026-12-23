@@ -79,7 +79,7 @@ test('battle content and player text read the same ammo table; 이슬 keeps her 
   }
   assert.equal(l2data('l2effect:ally-acid-vine').op.factor,.1);
   assert.ok(content.l2.require('l2ability','l2ability:ally-basic-sprite').data.effects.includes('l2effect:ally-acid-vine'));
-  assert.match(ammoLiveText('frost'),/2초 동안 70%/); assert.match(ammoLiveText('pierce',2),/3마리까지.*80% → 64% → 51%/); assert.match(ammoLiveText('acid'),/매초 기관단총 10발/);
+  assert.match(ammoLiveText('frost'),/2초 동안 70%/); assert.match(ammoLiveText('pierce',2),/3마리까지.*80% → 64% → 51%/); assert.match(ammoLiveText('acid'),/3초간.*초당 10발분/);
 });
 
 /* ---- 2026-12-23 independent review of #647: the text must match what each gun really does ---- */
@@ -100,7 +100,7 @@ test('부식탄 text states the rounds per second each gun really deals: 10 / 5 
   for(const [gun,n] of [['rifle',10],['shotgun',5],['marksman',4]])for(const defense of ['human','shield','large']){
     const {lost,round}=oneRound(gun,['l2effect:ally-acid'],[[0,3]],{sec:4,defense});
     near((lost[0]-round)/round,n*AMMO_LIVE.acid[0].time,gun+' '+defense);
-    assert.match(ammoLiveText('acid',0,gun),new RegExp(`매초 (기관단총|산탄총|소총) ${n}발만큼`));
+    assert.match(ammoLiveText('acid',0,gun),new RegExp(`초당 ${n}발분`));
   }
 });
 test('작렬탄 and 전격탄 text states the share of a round for each gun',()=>{

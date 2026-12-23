@@ -39,14 +39,14 @@ export async function encodeBackupCode(backup){
 /** copyable code → P01 backup text (unverified; P01 verifies on restore). */
 export async function decodeBackupCode(code){
   const text=String(code||'').replace(/\s+/g,'');
-  if(/^SQD[01]\./.test(text))throw new BackupCodeError('이전 버전에서 만든 백업 코드예요. 새 저장 방식에서는 쓸 수 없어요.','legacy-code');
+  if(/^SQD[01]\./.test(text))throw new BackupCodeError('옛 버전 백업 코드라 사용 불가','legacy-code');
   const m=/^(SQD[23])\.([A-Za-z0-9_-]+)\.([0-9a-z]{6})$/.exec(text);
   if(!m)throw new BackupCodeError('코드 모양이 맞지 않아요. SQD로 시작하는 코드를 통째로 붙여 넣어 주세요.','shape');
   if(check(m[2])!==m[3])throw new BackupCodeError('코드 일부가 빠졌거나 바뀌었어요. 다시 복사해 주세요.','checksum');
   let bytes;
   try{bytes=fromB64url(m[2]);}catch{throw new BackupCodeError('코드를 읽지 못했어요.','decode');}
   if(m[1]==='SQD2'){
-    if(typeof DecompressionStream==='undefined')throw new BackupCodeError('이 브라우저는 압축된 코드를 풀 수 없어요. 최신 브라우저에서 열어 주세요.','unsupported');
+    if(typeof DecompressionStream==='undefined')throw new BackupCodeError('지원하지 않는 브라우저\n최신 브라우저 필요','unsupported');
     try{bytes=await pipe(bytes,new DecompressionStream('deflate-raw'));}catch{throw new BackupCodeError('코드를 읽지 못했어요.','decode');}
   }
   return new TextDecoder().decode(bytes);

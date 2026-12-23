@@ -71,7 +71,7 @@ test('셈 글: 방어 시트에 적는 한 줄의 수가 그대로 셈이다((�
   const [fac] = nums(/시설 ([\d.]+)/);
   const [T, R0] = nums(/위협 (\d+) = ([\d.]+)/);
   const [R, pct] = nums(/R ([\d.]+) → 막을 확률 (\d+)%/);
-  const share = /병과 조 ([\d.]+)/.test(a.line) ? nums(/병과 조 ([\d.]+)/)[0] : 1;
+  const share = /분대 ([\d.]+)/.test(a.line) ? nums(/분대 ([\d.]+)/)[0] : 1;
   assert.equal(n, d.guard.n - G.hurtN(d));
   assert.ok(Math.abs((n * gm * am * share + fac) / T - R0) < 0.03, `(${n}×${gm}×${am}×${share}+${fac})÷${T} ≈ ${R0}`);
   assert.equal(a.F,0); assert.ok(near(a.R0,(a.P+a.Q)/a.T));
@@ -126,7 +126,7 @@ test('감시탑: 1회차 L30 새벽(L30을 깨면) 1단계를 받는다 — 자�
   // 받은 감시탑이 침식되면 자동은 닫힌다(고치면 다시)
   d.fort.scar.push('tower');
   assert.equal(D.autoOpen(d), false);
-  assert.match(D.autoWhy(d), /침식/);
+  assert.match(D.autoWhy(d), /^감시탑 수리 필요$/);
 });
 
 test('자동 방어: 1.5B + 소모품을 내고 확률대로 — 막으면 코인 70% · 부품 3 · 경험치 · 깨운 사람 70%, 지면 보상 없이 잠시의 상태 · 비상은 끝난다', () => {

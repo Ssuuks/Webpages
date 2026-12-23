@@ -174,7 +174,7 @@ test('390×844: 8-U1 게시판·연구소·새벽 지도와 정산 알림, 1회�
       try {
         const news = page.locator('#townNews');
         await news.waitFor({ state: 'visible', timeout: 10000 });
-        assert.match(await page.locator('#townNewsText').innerText(), /현장 의뢰 완료 — 레벨 5/);
+        assert.match(await page.locator('#townNewsText').innerText(), /의뢰 완료\s+노트 \+1/);
         await record.capture('settlement-news');
         await page.getByRole('button', { name: '마을 소식 닫기' }).click();
 

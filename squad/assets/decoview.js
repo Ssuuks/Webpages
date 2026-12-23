@@ -65,7 +65,7 @@ export function createDecoView(ctx) {
     const lives = $('decoLife');
     lives.replaceChildren();
     for (const shop of joy.shops.filter((x) => x.lv > 0 || x.scar)) {
-      lives.append(el('span', 'deco-life' + (shop.scar ? ' damaged' : ''), shop.name + ' · ' + (shop.scar ? '복구 필요' : shop.lv + '단계')));
+      lives.append(el('span', 'deco-life' + (shop.scar ? ' damaged' : ''), shop.name + ' · ' + (shop.scar ? '수리 필요' : shop.lv + '단계')));
     }
     lives.hidden = lives.childElementCount === 0;
 
