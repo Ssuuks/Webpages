@@ -295,13 +295,10 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
         if(!await lock.acquire())return {ok:false,code:'read-only'};
         let restarted=false;
         try{
-          // Another tab may have repaired the slot since this one booted.
-          const now=await repo.read();
-          if(now.ok&&validGame(catalog,now.envelope.game)){await refresh();return {ok:false,code:'recovery-conflict'};}
-          const raw=await repo.exportRaw();
-          if(!raw.ok)return raw;
-          const r=await repo.restartDamaged({raw:raw.raw},createGame(catalog),{confirm});
+          const r=await repo.restartDamaged(createGame(catalog),{confirm,validateGame:g=>validGame(catalog,g)});
           if(r.ok&&adopt(r)){restarted=true;broadcast('commit');emit('restore');return {ok:true};}
+          // Another tab repaired or restarted this slot first: show that save instead.
+          if(r.code==='recovery-conflict')await refresh('stale');
           return r.ok?{ok:false,code:'invalid-game'}:r;
         }finally{if(!restarted)lock.release?.();}
       });

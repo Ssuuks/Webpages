@@ -105,14 +105,17 @@ export function createRepository({ adapter, identity, writerId, priorIdentities=
       return verifyRecoveryFloor(raw,acceptedIdentity(raw));
     }
   }
-  async function replaceDamaged(token, game, source, {signal, confirm, restart = false} = {}) {
+  async function replaceDamaged(token, game, source, {signal, confirm} = {}) {
     check(confirm === 'discard-unverified-history', 'confirmation-required');
     check(record(token) && Object.hasOwn(token, 'raw'), 'invalid-input');
     const expected = structuredClone(token.raw);
     const raw = await adapter.read();
     if (!sameRaw(expected, raw)) return fail('recovery-conflict');
-    check(raw !== undefined, 'missing');
-    if (!restart) await damaged(raw);
+    await damaged(raw);
+    return swapDamaged(raw, game, source, signal);
+  }
+  // `raw` must be the exact snapshot the caller judged unreadable: the CAS replaces that snapshot or nothing.
+  async function swapDamaged(raw, game, source, signal) {
     const lineage = newLineage();
     check(id(lineage) && lineage !== raw?.lineage && lineage !== source?.lineage, 'invalid-lineage');
     // Never reactivate old pending work when the receipt floor cannot be trusted.
@@ -302,10 +305,16 @@ export function createRepository({ adapter, identity, writerId, priorIdentities=
     }),
     // The player gave up an unreadable slot and starts over: same new lineage and
     // quarantine as resetDamaged, but a verified receipt floor does not block it.
-    restartDamaged: safely(async (token, game, { signal, confirm } = {}) => {
+    // One read: the snapshot proven unreadable here is the only one the CAS may replace.
+    restartDamaged: safely(async (game, { signal, confirm, validateGame } = {}) => {
       check(confirm === 'discard-current-progress', 'confirmation-required');
       game = copy(game); check(record(game));
-      return replaceDamaged(token, game, null, { signal, confirm: 'discard-unverified-history', restart: true });
+      const raw = await adapter.read();
+      check(raw !== undefined, 'missing');
+      let readable = false;
+      try { await verifyActive(raw); readable = validateGame ? !!validateGame(raw.game) : true; }
+      catch (e) { if (!(e instanceof SaveError) || e.code === 'unavailable') throw e; }
+      return readable ? fail('recovery-conflict') : swapDamaged(raw, game, null, signal);
     }),
     restoreDamaged: safely(async (token, backup, options) => {
       const source = await parseBackup(backup);

@@ -29,6 +29,46 @@ READ = """async (suffix) => {
   return createIndexedDbAdapter({name:SAVE_NAMESPACE+suffix}).read();
 }"""
 
+# Real IndexedDB: another connection repairs the slot (level 12) just before each storage call of start over.
+RACE = """async () => {
+  const {createIndexedDbAdapter}=await import('/squad/assets/persistence/idb.js');
+  const {createRepository}=await import('/squad/assets/persistence/repository.js');
+  const {createApp}=await import('/squad/assets/app/app.js');
+  const {createGame}=await import('/squad/assets/app/game.js');
+  const {createWriterLock}=await import('/squad/assets/app/writer.js');
+  const {appCatalog,appIdentity}=await import('/squad/assets/app/catalog.js');
+  const identity=await appIdentity(),levels=[];
+  for(let n=1;;n++){
+    const name='race-'+n,mine=createIndexedDbAdapter({name}),other=createIndexedDbAdapter({name});
+    const game=structuredClone(createGame(appCatalog));game.progress.maxL=12;game.progress.cur=12;
+    await createRepository({adapter:other,identity,writerId:'other'}).create(game);
+    const repaired=await other.read(),raw={...repaired,catalogHash:'00000000'};
+    await other.compareAndSwap(repaired,raw);
+    let armed=false,calls=0;
+    const step=async()=>{if(armed&&++calls===n)await other.compareAndSwap(raw,repaired,{rawMatch:true,preserveQuarantine:true});};
+    const adapter={...mine,read:async()=>{await step();return mine.read();},
+      compareAndSwap:async(...a)=>{await step();return mine.compareAndSwap(...a);}};
+    const app=await createApp({adapter,lock:createWriterLock({locks:null})});
+    armed=true;const r=await app.restartDamaged({confirm:'discard-current-progress'});armed=false;
+    const level=(await other.read()).game.progress.maxL;
+    await mine.close();await other.close();
+    if(calls<n)return {levels,restarted:r.ok,level};
+    if(level!==12||r.code!=='recovery-conflict')throw Error(`repair before call ${n}: level ${level}, ${JSON.stringify(r)}`);
+    levels.push(level);
+  }
+}"""
+
+
+def race(browser):
+    ctx = browser.new_context(service_workers="block")
+    page = ctx.new_page()
+    page.route(FIXTURE, lambda route: route.fulfill(body="<!doctype html>", content_type="text/html"))
+    page.goto(FIXTURE)
+    result = page.evaluate(RACE)
+    assert len(result["levels"]) >= 2 and result["restarted"] and result["level"] != 12, result
+    ctx.close()
+    print("PASS race", result, flush=True)
+
 
 def run(browser, width, height, via):
     ctx = browser.new_context(viewport={"width": width, "height": height}, is_mobile=True, has_touch=True,
@@ -87,6 +127,7 @@ def run(browser, width, height, via):
 if __name__ == "__main__":
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE"), args=["--no-sandbox"])
+        race(browser)
         for size in [(320, 568), (360, 640), (390, 844)]:
             for path in ("notice", "settings", "carry"):
                 run(browser, *size, path)

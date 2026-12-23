@@ -651,6 +651,50 @@ test('an unreadable slot can always start over: unknown catalog, damaged body wi
   assert.deepEqual(await adapter.read(),saved);
 });
 
+test('start over never replaces a save another tab repaired at any point of the operation',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {createGame}=await import('../../assets/app/game.js');
+  const {appIdentity}=await import('../../assets/app/catalog.js');
+  const identity=await appIdentity(),confirm='discard-current-progress';
+  const level12=structuredClone(createGame(appCatalog));level12.progress.maxL=12;level12.progress.cur=12;
+  const source=createMemoryAdapter();
+  ok(await createRepository({adapter:source,identity,writerId:'other-tab'}).create(level12));
+  const repaired=await source.read();
+  const damage={
+    'incompatible-catalog':v=>({...v,catalogHash:'00000000'}),
+    corrupt:v=>({...v,game:{...v.game,app:{...v.game.app,backupAt:876}}}),
+    'unknown-shape':()=>({unknown:'record'}),
+  };
+  for(const [name,make] of Object.entries(damage)){
+    let swept=0;
+    // Repair just before the n-th storage call of start over, then sweep n past the last call.
+    for(let n=1;;n++){
+      const base=createMemoryAdapter(),raw=make(repaired);
+      await base.compareAndSwap(undefined,raw);
+      let armed=false,calls=0,applied=false;
+      const step=async()=>{
+        if(armed&&++calls===n)applied=(await base.compareAndSwap(raw,repaired,{rawMatch:true,preserveQuarantine:true})).applied;
+      };
+      const adapter={...base,read:async()=>{await step();return base.read();},
+        compareAndSwap:async(...a)=>{await step();return base.compareAndSwap(...a);}};
+      const app=await boot({adapter,writerId:'restarting-tab'});
+      assert.equal(app.status,'damaged',name);
+      armed=true;
+      const r=await app.restartDamaged({confirm});
+      armed=false;
+      if(calls<n){ok(r);assert.equal((await base.read()).game.progress.maxL,createGame(appCatalog).progress.maxL);break;}
+      if(applied){
+        assert.equal(r.code,'recovery-conflict',name+' repaired before call '+n);
+        assert.deepEqual(await base.read(),repaired,name+' repaired before call '+n);
+        assert.deepEqual(await base.readQuarantine(),raw);
+        assert.equal(app.status,'ready');assert.equal(app.view().maxL,12);
+        swept++;
+      }
+    }
+    assert.ok(swept>=2,name+' sweep must cover the check and the swap');
+  }
+});
+
 test('a replaced scene never leaves an unfinishable save-retry overlay or calls the old route',async t=>{
   const {app,view,el,wait}=await storyHarness(t,null);
   let callbacks=0;
