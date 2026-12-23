@@ -635,8 +635,11 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 #scrPick #pickList .pick-option .pick-chg{font:750 16px/1.3 var(--ui-system-font);color:#fff;min-width:0}
 #scrPick #pickList .pick-option :is(.pick-cost,.pick-det){
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
-  font:500 14px/1.4 var(--ui-system-font);white-space:pre-line;word-break:normal;color:#d5e4f5
+  font:500 14px/1.4 var(--ui-system-font);white-space:pre-line;word-break:keep-all;color:#d5e4f5
 }
+/* 두 줄 요약: 줄마다 효과 하나. 길면 그 줄만 줄인다(전체는 상세) */
+#pickList .pick-det>.line{display:block}
+#pickList .pick-det.two>.line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #scrPick #pickList .pick-option .pick-det:has(+.pick-cost){-webkit-line-clamp:1}
 #scrPick #pickList .pick-option .pick-cost{color:#ffaba9;font-weight:700}
 #pickList .pick-info{
@@ -1301,7 +1304,14 @@ body:has(#scrJoin:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top))}
 #joinMotionFrame:after{background:var(--product-assets-join-ui-motion-frame) center/100% 100% no-repeat}
 
 /* 짧은 글 두 줄: 첫 줄은 사실, 다음 줄은 할 일 */
-body :is(#toast,#townNewsText,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,#ldGunInfo,.ssd-ability p,.ssd-sortie-detail p,.upg-cap,.hero-cap,#endNextInfo,#bkErr,.ld-list small){white-space:pre-line}
+body :is(#toast,#raidBandS,#cardHero>span small,.ssd-candidate small,#townNewsText,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,#ldGunInfo,.ssd-ability p,.ssd-sortie-detail p,.upg-cap,.hero-cap,#endNextInfo,#bkErr,.ld-list small){white-space:pre-line}
+#scrGuard .gd-bp+p{white-space:pre-line}
+/* 효과 목록: 한 줄에 하나, 왼쪽을 맞추고 줄 사이를 띄운다 */
+#scrNotice #noticeTitle{white-space:pre-line;text-wrap:balance}
+#scrNotice #noticeText.lines{display:grid;gap:8px;text-align:left;font-size:15px;line-height:1.45}
+#noticeText.lines>.line{display:block;padding-left:12px;text-indent:-12px}
+#infoPop #infoBody p{white-space:pre-line}
+#noticeText.lines>.line:before{content:'·';display:inline-block;width:12px;text-indent:0;color:#edcd91}
 #guide .guide-card #guideText{color:#c7d9ed;font:500 15px/1.6 var(--ui-system-font);word-break:keep-all}
 #guide .guide-card #guideText::first-line{color:#fff;font-weight:800;font-size:18px}
 #guide .guide-card small{font:700 14px/1.4 var(--ui-system-font)}

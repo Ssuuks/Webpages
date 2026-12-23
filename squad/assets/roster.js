@@ -512,21 +512,21 @@ export const RELICS = {
   loot: { name: '전리품 자루', kings: 1, tribe: 'build', b2: true, n: 1, text: () => `보스를 잡은 뒤 고르는 카드가 3장 → ${3 + RELICS.loot.n}장`, cost: () => '' },
   scope: { name: '황금 조준경', kings: 1, tribe: 'grow', b2: true, v: 1.8, text: () => `게이트를 쏘면 숫자가 ${RELICS.scope.v}배 빨리 올라요`, cost: () => '' },
   fourth: { name: '넷째 자리', kings: 2, tribe: 'build', slots: 4, escort: 6, lv: 3, text: () => `특수병을 3명 → ${RELICS.fourth.slots}명까지 데려가요(넷째는 Lv2로 합류)`, cost: () => `특수병 한 명마다 필요한 병사 4 → ${RELICS.fourth.escort}명` },
-  resonator: { name: '공명기', kings: 2, tribe: 'build', b2: true, v: 1.3, half: 0.3, text: () => `시너지 · 폭발 · 톱날 피해 +${apc(RELICS.resonator.v - 1)}%`, cost: () => '' },
+  resonator: { name: '공명기', kings: 2, tribe: 'build', b2: true, v: 1.3, half: 0.3, text: () => `시너지·폭발·톱날 피해 +${apc(RELICS.resonator.v - 1)}%`, cost: () => '' },
   pledge: { name: '부활 서약', kings: 3, tribe: 'live', text: () => `보스 격파 후 특수병 부활\n(레벨 유지)`, cost: () => '' },
   drum: { name: '진격 북', kings: 3, tribe: 'boss', b2: true, cd: 0.7, text: () => `보스전이 시작되면 영웅 스킬이 바로 준비되고, 특수병 대기 시간 −${apc(1 - RELICS.drum.cd)}%`, cost: () => '' },
   bag: { name: '수집가의 가방', kings: 4, tribe: 'luck', egg: 0.35, cards: 2, text: () => `일반 보스의 알 확률 ${apc(EGG.pEndless)} → ${apc(RELICS.bag.egg)}%`, cost: () => `카드 3장 → ${RELICS.bag.cards}장` },
   charge: { name: '폭약 배낭', kings: 4, tribe: 'land', b2: true, r: 4, v: 0.6, text: () => `벽·장갑문이 무너질 때 터져서 둘레 ${RELICS.charge.r}m 좀비에게 벽 체력의 ${apc(RELICS.charge.v)}% 피해`, cost: () => '' },
   ladder: { name: '사다리', kings: 4, tribe: 'land', b2: true, text: () => '구간마다 한 번, 칸막이·갈림길 벽을 넘어 옆 칸으로 가요(밀면 넘어가요)', cost: () => '' },
   pouch: { name: '넓은 탄낭', kings: 5, tribe: 'build', slots: 3, text: () => `탄 효과를 ${FX_SLOTS}개 → ${RELICS.pouch.slots}개까지 가질 수 있어요`, cost: () => '병력 추가 카드가 안 나와요' },
-  ward: { name: '방패막', kings: 5, tribe: 'live', saw: 2, spit: 1, road: 1, rock: 1, mine: 1, text: () => `구간마다 처음 닿는 톱날 ${RELICS.ward.saw}개 · 독침 · 길의 불 · 낙석 · 지뢰 한 번씩은 안 잃어요`, cost: () => '' },   // 84절: 길의 것(불 · 낙석 · 지뢰)도 — 개편 판만(앞 단계 판은 톱날 · 독침 하나)
+  ward: { name: '방패막', kings: 5, tribe: 'live', saw: 2, spit: 1, road: 1, rock: 1, mine: 1, text: () => `구간마다 처음 닿는 톱날 ${RELICS.ward.saw}개와 독침·길의\u00a0불·낙석·지뢰 한 번씩은 안 잃어요`, cost: () => '' },   // 84절: 길의 것(불 · 낙석 · 지뢰)도 — 개편 판만(앞 단계 판은 톱날 · 독침 하나)
   lucky: { name: '행운의 동전', kings: 6, tribe: 'luck', b2: true, p: 0.6, big: 0.2, text: () => `? 상자가 한 단계 좋게 열리고(대는 병사 +${apc(RELICS.lucky.big)}%), ? 상자 길이 ${apc(LANES_LUCK_P)} → ${apc(RELICS.lucky.p)}%로 잦아요`, cost: () => '' },
   // 77절(68.4): 유물 아홉 개 — 새 다섯(개편 판만 b2). 뺀 열둘(RELIC_CUT)은 새 판에 안 나온다(옛 저장 · 이어하기의 것은 그대로 든다)
   guard: { name: '근위대', kings: 0, tribe: 'live', b2: true, n: 3, men: 4, text: () => `큰 피해에 특수병 대신 호위 병사 ${RELICS.guard.men}명이 막아요(구간마다 ${RELICS.guard.n}번)`, cost: () => '' },
-  hoard: { name: '보물 자루', kings: 0, tribe: 'build', b2: true, v: 3, text: () => `희귀 · 전설 카드 확률 ${RELICS.hoard.v}배`, cost: () => '' },
+  hoard: { name: '보물 자루', kings: 0, tribe: 'build', b2: true, v: 3, text: () => `희귀·전설 카드 확률 ${RELICS.hoard.v}배`, cost: () => '' },
   cryo: { name: '냉각 코일', kings: 3, tribe: 'rule', b2: true, v: 1.5, text: () => `불이 얼음을 녹이지 않고, 느려진 좀비는 불 지대에서 피해 ×${RELICS.cryo.v}`, cost: () => '' },
-  powder: { name: '화약 전문가', kings: 3, tribe: 'rule', b2: true, r: 1.3, cr: 4, v: 0.6, text: () => `드럼통 폭발 반경 ×${RELICS.powder.r} · 무너진 벽 · 장갑문이 터져 둘레 ${RELICS.powder.cr}m에 벽 체력의 ${apc(RELICS.powder.v)}%`, cost: () => '' },
-  ap: { name: '철갑탄', kings: 4, tribe: 'rule', b2: true, text: () => '장갑문 · 방패 · 장갑 변이에 총알이 제 피해로 들어가요', cost: () => '' },
+  powder: { name: '화약 전문가', kings: 3, tribe: 'rule', b2: true, r: 1.3, cr: 4, v: 0.6, text: () => `드럼통 폭발 반경 ×${RELICS.powder.r} · 무너진 벽·장갑문이 터져 둘레 ${RELICS.powder.cr}m에 벽 체력의 ${apc(RELICS.powder.v)}%`, cost: () => '' },
+  ap: { name: '철갑탄', kings: 4, tribe: 'rule', b2: true, text: () => '장갑문·방패·장갑 변이에 총알이 제 피해로 들어가요', cost: () => '' },
   manual: { name: '훈련 교본', kings: 7, tribe: 'build', b2: true, every: 3, text: () => `같은 탄·특수병·총 카드를 ${RELICS.manual.every}번 고를 때마다 레벨이 하나 더 올라요`, cost: () => '' },
 };
 export const RELIC_TRIBE = { build: '빌드', grow: '성장', boss: '보스', land: '지형', luck: '운', live: '생존', rule: '규칙' };
@@ -550,16 +550,16 @@ export const RELIC_IDS = Object.keys(RELICS);
    - fog 독안개: 길 가장자리(가운데에서 FOG_X m 밖)에 있으면 병력이 초당 v씩 준다 */
 export const FOG_X = 2.6;
 export const MUTATIONS = {   // 79절(66.7): 숫자 변이 다섯을 보이는 구조로 + 새 여섯. [첫 단계, 둘째 단계]
-  armor: { name: '방패 무리', every: [4, 3], text: (lv) => `방패 정예가 ${lv > 1 ? '자주' : '가끔'} 섞여요 — 관통 · 폭발 · 저격이 잘 뚫어요` },
-  swarm: { name: '떼거리', n: [2, 3], hp: [0.7, 0.6], text: (lv) => `좀비가 ${MUTATIONS.swarm.n[lv - 1]}배, 대신 하나하나는 약해요 — 작렬 · 화염병이 좋아요` },
-  rush: { name: '도약 떼', every: [6, 4], v: [1.3, 1.5], text: (lv) => `도약 좀비가 ${lv > 1 ? '자주' : '가끔'} 섞이고 모두 빨라져요 — 빙결 · 밀기가 좋아요` },
-  rage: { name: '분노한 보스', hp: [1, 1], cd: [1, 1], more: [1, 2], text: (lv) => `보스 공격이 ${MUTATIONS.rage.more[lv - 1]}가지 늘어요 — 속사 · 저격이 좋아요` },
-  thick: { name: '겹벽', gap: 4, v: [1, 1], text: () => '벽 · 장갑문이 두 겹이에요 — 관통 · 폭발이 좋아요' },
+  armor: { name: '방패 무리', every: [4, 3], text: (lv) => `방패 정예가 ${lv > 1 ? '자주' : '가끔'} 섞여요 — 관통·폭발·저격이 잘 뚫어요` },
+  swarm: { name: '떼거리', n: [2, 3], hp: [0.7, 0.6], text: (lv) => `좀비가 ${MUTATIONS.swarm.n[lv - 1]}배, 대신 하나하나는 약해요 — 작렬·화염병이 좋아요` },
+  rush: { name: '도약 떼', every: [6, 4], v: [1.3, 1.5], text: (lv) => `도약 좀비가 ${lv > 1 ? '자주' : '가끔'} 섞이고 모두 빨라져요 — 빙결·밀기가 좋아요` },
+  rage: { name: '분노한 보스', hp: [1, 1], cd: [1, 1], more: [1, 2], text: (lv) => `보스 공격이 ${MUTATIONS.rage.more[lv - 1]}가지 늘어요 — 속사·저격이 좋아요` },
+  thick: { name: '겹벽', gap: 4, v: [1, 1], text: () => '벽·장갑문이 두 겹이에요 — 관통·폭발이 좋아요' },
   fog: { name: '독안개', v: [0.055, 0.075], text: () => '길 가장자리에서 병력이 줄어요 — 가운데로 달리세요' },
   sawroad: { name: '톱날 길', n: [2, 3], text: (lv) => `게이트 앞 톱날이 ${MUTATIONS.sawroad.n[lv - 1]}줄 늘어요 — 방패막이 좋아요` },
   hurry: { name: '급한 길', v: [0.2, 0.35], text: () => '가속 발판이 더 빨라요 — 밟기 전에 자리를 잡아요' },
   night: { name: '밤길', text: () => '벽과 위험한 길의 숫자가 늦게 보여요 — 게이트 숫자는 그대로 보여요' },
-  thieves: { name: '도둑 떼', n: [2, 3], text: (lv) => `게이트 도둑이 ${MUTATIONS.thieves.n[lv - 1]}마리 늘어요 — 저격 · 관통이 좋아요` },
+  thieves: { name: '도둑 떼', n: [2, 3], text: (lv) => `게이트 도둑이 ${MUTATIONS.thieves.n[lv - 1]}마리 늘어요 — 저격·관통이 좋아요` },
   rollroad: { name: '굴림 길', n: [2, 3], text: (lv) => `드럼통이 ${MUTATIONS.rollroad.n[lv - 1]}개 더 굴러와요 — 무리 속에서 터뜨려요` },
   fireroad: { name: '불길', n: [2, 3], text: (lv) => `길에 불이 ${MUTATIONS.fireroad.n[lv - 1]}곳 늘어요 — 얼음은 녹고 드럼통은 터져요` },
   minefield: { name: '지뢰밭', n: [2, 3], text: (lv) => `지뢰 줄이 ${MUTATIONS.minefield.n[lv - 1]}개 늘어요 — 빈틈으로 지나거나 폭발로 치워요` },   // 84절(67.2)
@@ -847,12 +847,12 @@ function fx2Base(id, lv) {
 export const GUNS = {
   rifle: { name: '기관단총', stars: 0, color: '#FFE38A', line: '빠른 연사 · 범용 기본 총', text: () => '사거리 30m · 어떤 적에게도 무난해요' },
   shotgun: { name: '산탄총', stars: 50, color: '#FF8A5B', line: '가까이 · 넓게 · 세게', text: () => '짧은 사거리(24m) · 강한 한 발\n몰려오는 적에 유리' },
-  marksman: { name: '소총', stars: 90, color: '#7FE3FF', line: '멀리 · 느리게 · 묵직하게', text: () => '긴 사거리(40m) · 느린 연사\n방패병 · 거구에 유리' },
+  marksman: { name: '소총', stars: 90, color: '#7FE3FF', line: '멀리 · 느리게 · 묵직하게', text: () => '긴 사거리(40m) · 느린 연사\n방패병·거구에 유리' },
 };
 export const GUN_IDS = Object.keys(GUNS);
 export const GUN_EVO = { rifle: '연사 강화', shotgun: '집중 산탄', marksman: '관통' };
 /* 36절: 화면 글에는 이름 대신 무엇을 하는지(이름은 일시정지 칸 이름에만) */
-export const GUN_EVO_TEXT = { rifle: '발사 위력과 연사 속도가 올라요', shotgun: '발사 위력 증가 · 탄 분포 폭 축소', marksman: '발사 위력 증가 · 관통' };
+export const GUN_EVO_TEXT = { rifle: '발사 위력과 연사 속도가 올라요', shotgun: '발사 위력 증가, 탄 분포 폭 축소', marksman: '발사 위력 증가, 관통' };
 export const GUN_EVO2 = { rifle: '관통 연사', shotgun: '강화 산탄', marksman: '강화 관통' };
 const GUN_EVO2_TEXT = { rifle: '발사 위력과 연사 속도 추가 증가 · 관통', shotgun: '발사 위력 추가 증가 · 집중 산탄', marksman: '발사 위력 추가 증가 · 관통 유지' };
 /* 총의 바탕 수치(Lv1) — 봇으로 맞춘다(21.12). 산탄: 피해·퍼짐·사거리·감쇠(near m부터 range에서 fall까지)·벽 / 저격: 초당 발·조준 폭·피해·보스 */
