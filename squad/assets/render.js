@@ -6623,8 +6623,8 @@ export function createRenderer(cvs, opt = {}) {
     if (!o) return;
     if (!ovShown) { ov.style.display = 'block'; ovShown = true; }
     octx.clearRect(0, 0, ov.width, ov.height);
-    if (art.px) {   // 도트 보스는 화면 화소로 그리는 덧캔버스에 띠 높이로 맞춘다(논리 화소에 줄이면 뭉개진다)
-      const src = hdSrc.get(art.px), frame = bossActFrames(bossCut.boss.def).windup, cell = atlas.get(art.px, frame);
+    if (art.px) {   // 도트 보스는 화면 화소로 그리는 덧캔버스에 띠 높이로 맞춘다(논리 화소에 줄이면 뭉개진다). 들었다가 내려치는 두 칸이라 우락이의 방망이처럼 손에 든 것이 보인다
+      const src = hdSrc.get(art.px), act = bossActFrames(bossCut.boss.def), frame = t < 0.45 ? act.windup : act.blow, cell = atlas.get(art.px, frame);
       const k = (hh - 8) * K / src.inkHeight;
       octx.imageSmoothingEnabled = false;
       atlas.draw(octx, art.px, frame, right * K - cell.w * k / 2, (hh - 4) * K - src.inkBottom[frame] * k, 0, '', k);
