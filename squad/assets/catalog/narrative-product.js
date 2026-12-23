@@ -4432,7 +4432,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -6014,7 +6014,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "right",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -6035,7 +6035,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -6146,7 +6146,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "right",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -6167,7 +6167,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "right",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -10258,7 +10258,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "fox",
                 "slot": "left",
                 "art": "clean:fox",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "mungchi",
@@ -12394,13 +12394,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "left",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "fox",
                 "slot": "right",
                 "art": "clean:fox",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }

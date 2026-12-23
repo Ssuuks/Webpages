@@ -3990,7 +3990,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         }
@@ -5399,7 +5399,7 @@
               "who": "penguin",
               "slot": "right",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -5416,7 +5416,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -5501,7 +5501,7 @@
               "who": "penguin",
               "slot": "right",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -5518,7 +5518,7 @@
               "who": "penguin",
               "slot": "right",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -9017,7 +9017,7 @@
               "who": "fox",
               "slot": "left",
               "art": "clean:fox",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "mungchi",
@@ -10752,13 +10752,13 @@
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         }

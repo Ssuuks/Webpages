@@ -50,6 +50,7 @@ def open_game(browser,clear,raids):
     page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base.split('/squad/')[0]) else r.abort())
     # Later saves start in the village, so stand in for a finished sortie there.
     src=(Path(__file__).resolve().parents[2]/'assets/main.js').read_text(encoding='utf8')+'\nwindow.talkTest=()=>{townTalked=false;};'
+    src=src.replace('({start:r.start,fire:r.fire','({start:window.talkTroops||r.start,fire:window.talkTroops?40:r.fire')
     page.route('**/assets/main.js*',lambda r:r.fulfill(body=src,content_type='text/javascript'))
     page.route(base+'dev/vn/test-prime',lambda r:r.fulfill(body='<html></html>',content_type='text/html'))
     page.goto(base+'dev/vn/test-prime');page.evaluate(PRIME,{'clear':clear,'raids':raids})
@@ -101,7 +102,7 @@ def battle(p):
     return p.evaluate('window.__squad.state.phase')
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox'])
-    parts=os.getenv('PARTS','ab')
+    parts=os.getenv('PARTS','ab')  # j: only the two scenes after a join
     # A. settlement → first village → L16 morning → real battle → return
     if 'a' in parts:
         p,errors=open_game(browser,14,False)
@@ -142,9 +143,9 @@ with sync_playwright() as pw:
         sortie(p,'#btnPlay');until(p,want);print('##',clear+1,want);print('\n'.join(read(p,f'c{clear+1}')))
         until(p,'#cardGo');assert not errors,errors;p.context.close()
     # The two companions talk about Bingsu right after they join.
-    for clear,want in () if 'c' not in parts else ((24,'c1p02_nabi_bingsu'),(29,'c1p02_penguin_bingsu')):
+    for clear,want in () if not {'c','j'}&set(parts) else ((24,'c1p02_nabi_bingsu'),(29,'c1p02_penguin_bingsu')):
         p,errors=open_game(browser,clear,True);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
-        sortie(p,'#btnPlay');outcome=battle(p);print('##',clear+1,outcome)
+        p.evaluate('window.talkTroops=400');sortie(p,'#btnPlay');outcome=battle(p);print('##',clear+1,outcome)  # extra soldiers: this checks the scene, not the balance
         assert outcome=='won',outcome
         tap(p,'#resPrimary');until(p,want);print('\n'.join(read(p,f'c{clear+1}-join')));assert not errors,errors;p.context.close()
     browser.close()
