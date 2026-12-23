@@ -215,7 +215,7 @@ export const battle = [
   hmod('support-sprite-defense', [linear('loss.reduce',0.07,0.02)]),   // no road in a defence: the plain guard stays there
   hmod('support-sprite', [linear('loss.reduce',0.3625,0.0375,{causes:road})]),
   hmod('support-newt', [linear('attack.mul',1.1625,0.0375,{src:['special']})]),
-  hmod('support-mungchi', [linear('gate.bonus',0.01,0.001,{of:'gain'})]),
+  hmod('support-mungchi', [linear('gate.bonus',0.0045,0.0005,{of:'gain'})]),
   hmod('support-mungchi-defense', [linear('attack.mul',1.08,0.027,{src:['body']})]),
   hmod('support-bori', [linear('heal.periodic',0.012,0.003,{of:'lost'})]),
   hmod('support-nabi', [linear('attack.mul',1.1,0.03,targetSpecial('sniper')),linear('attack.speed',1.12,0.035,targetSpecial('sniper'))]),

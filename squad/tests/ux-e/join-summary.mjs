@@ -33,7 +33,7 @@ test('join summary uses canonical current sortie notes for every hero at all tes
     const panel=new El();assert.ok(createMatesView({data:()=>d}).renderJoinDetails(panel,'mungchi'));
     const [lead,support]=panel.children.at(-1).children;
     assert.match(lead.innerHTML,/공격력 \+12%/);
-    assert.match(support.innerHTML,/증원 게이트로 얻는 병력 \+1\.1%/);
+    assert.match(support.innerHTML,/증원 게이트로 얻는 병력 \+0\.5%/);
     assert.doesNotMatch(support.innerHTML,/17\.3%/);
     assert.equal(createMatesView({data:()=>d}).renderJoinDetails(new El(),'click'),false);
   }finally{delete globalThis.document;}

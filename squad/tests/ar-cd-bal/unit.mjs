@@ -249,7 +249,7 @@ test('으뜸 knockback: captain passive, skill and support raise the chance with
 test('supports: ★1/★5 values, eutteum support shares the captain riders, click keeps its rest-only support',()=>{
   const fx=id=>content.battle.require('bsupport','bsupport:'+id).data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects);
   const at=(id,kind,src)=>{const e=fx(id).find(x=>x.kind===kind&&(!src||x.src?.includes(src)));return [e.value[1],e.value[9]].map(v=>Math.round(v*1000)/1000);};
-  assert.deepEqual(at('mungchi','gate.bonus'),[0.011,0.019]);
+  assert.deepEqual(at('mungchi','gate.bonus'),[0.005,0.009]);
   assert.deepEqual(at('newt','attack.mul'),[1.2,1.5]);
   assert.deepEqual(at('puppy','gain.mul'),[1.3,2]);
   assert.deepEqual(at('cat','support.amp'),[1.4,2]);
@@ -297,7 +297,7 @@ test('뭉치 support: +share of what a positive gate gives, whole troops rounded
     level.rows=[{...level.rows[0],z:6,cells:[{...level.rows[0].cells[0],x0:-5,x1:5,...cell}]}];level.foes=[];
     const s=createCampaignSession({content,level,runId:'gate-share',biome:'city',bossGap:BOSS_GAP,star3Troops:99,start:100,hero:{id:'fox',lv:1},supports:sup?[{id:'mungchi',lv:10}]:[],growthV3:true});
     for(let i=0;i<600&&s.view().squad.z<8;i++)s.step({tx:0});return s.view().ledger.gained;};
-  for(const cell of [{op:'add',v:31},{op:'mul',v:2}]){const plain=cross(cell,false),more=cross(cell,true);assert.ok(plain>0);assert.equal(more-plain,Math.ceil(plain*0.019-1e-9),cell.op);}
+  for(const cell of [{op:'add',v:31},{op:'mul',v:2}]){const plain=cross(cell,false),more=cross(cell,true);assert.ok(plain>0);assert.equal(more-plain,Math.ceil(plain*0.009-1e-9),cell.op);}
   assert.equal(cross({op:'add',v:-20},true),0);
 });
 
