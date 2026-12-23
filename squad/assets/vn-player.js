@@ -31,6 +31,7 @@ export function warmImage(src, urgent = false) {
 
 /* 이미 받아 디코딩까지 끝난 그림들인가 — 그렇다면 기다리는 화면을 띄우지 않는다 */
 export const imagesWarm = (srcs) => (srcs || []).every((src) => held.get(src)?.done);
+/** 이야기에 쓸 그림들을 미리 받아 펼쳐 둔다. */
 export const warmImages = (srcs, urgent = false) => Promise.all([...new Set((srcs || []).filter(Boolean))].map((src) => warmImage(src, urgent)));
 
 /* 내려받기만 먼저(디코딩은 볼 때): 큰 장면 전체를 메모리에 펼치지 않고 브라우저 캐시에 넣어 둔다.
@@ -51,6 +52,7 @@ function pumpAhead() {
       .then((ok) => { aheadBusy--; if (!ok) ahead.delete(src); done(ok); pumpAhead(); });
   }
 }
+/** 앞으로 나올 그림들을 급하지 않게 차례로 받아 둔다. */
 export function fetchAhead(srcs, signal = null) {
   if (typeof fetch !== 'function' || signal?.aborted) return Promise.resolve([]);
   const all = [...new Set((srcs || []).filter(Boolean))].map((src) => {
@@ -131,6 +133,7 @@ export const visualClip = (visual, resolve) => (visual?.cgMotion ? resolve(visua
 // A new visual is decoded off-stage and swapped in whole, so the stage never flashes empty between beats.
 // Waiting is capped; a slow image then appears on its own as before.
 const SWAP_WAIT = 1200, MOTION_WAIT = 2500, LOADING_AFTER = 150, LOADING_OVER = 400, PEEK_AHEAD = 3, MOTION_SCAN = 80;
+/** 이야기 화면(대사 · 인물 · 자동 · 기록 · 건너뛰기)을 만들어 붙인다. */
 export function mountVN(root, {read, send, resolve, name, color = () => null, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual, peek = null}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>

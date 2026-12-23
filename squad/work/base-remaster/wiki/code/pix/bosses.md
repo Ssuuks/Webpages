@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | `beam` |  |  | H빔(옆에서 본 긴 쇠기둥): 왼쪽 위 (x, y), 길이, 9px 높이, 리벳 + 녹 |
 | `beamV` |  |  | 세운 H빔(외칠 때 한 손으로 번쩍): 왼쪽 위 (x, y), 9px 폭, 높이 len |
-| `bossLookOf` | 공개 |  |  |
+| `bossLookOf` | 공개 |  | 이 판의 보스가 쓰는 겉모습 이름(기본이면 빈 글자) |
 | `bossSheet` |  |  | 시트: 프레임은 한 장씩 처음 읽을 때 만든다(시작이 느려지지 않게 — 그 지역에 갈 때 아틀라스가 굽는다) |
 | `boulder` |  |  | 각진 바위 + 왼쪽 위 밝은 면 |
 | `box` |  |  |  |
@@ -40,7 +40,7 @@
 | `ogreCrown` |  |  |  |
 | `ogreRemaster` |  |  |  |
 | `paradeCart` |  |  |  |
-| `paradeFrame` | 공개 |  |  |
+| `paradeFrame` | 공개 |  | 마지막 퍼레이드 차의 자세와 남은 체력에 맞는 그림 번호 |
 | `plume` |  |  |  |
 | `poly` |  |  |  |
 | `regionalMaterialBoss` |  |  |  |

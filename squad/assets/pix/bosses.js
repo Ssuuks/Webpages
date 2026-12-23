@@ -1310,6 +1310,7 @@ export const BOSS_LOOKS = Object.fromEntries(Object.values(BOSS_SKIN).map((name)
 }));
 BOSS_LOOKS[PARADE_BOSS] = { frames: paradeFrames, pal: PARADE_PAL, lod: [1, 0.75, 0.5, 0.33], flash: true, detail: ['K', 'Y', 'y', 'v', 'W'] };
 
+/** 이 판의 보스가 쓰는 겉모습 이름(기본이면 빈 글자). */
 export function bossLookOf(s, bid) {
   if (s.endless) return '';
   if(s.boss?.def==='bboss:last-parade'||s.bossId==='bboss:last-parade')return PARADE_BOSS;
@@ -1318,6 +1319,7 @@ export function bossLookOf(s, bid) {
   return '';
 }
 
+/** 마지막 퍼레이드 차의 자세와 남은 체력에 맞는 그림 번호. */
 export function paradeFrame(pose, hpRatio = 1, fallTime = 0) {
   if (hpRatio <= 0) return PARADE_POSES.length * 3 + (fallTime < 0.35 ? 0 : 1);
   const stage = hpRatio < 0.2 ? 2 : hpRatio <= 0.5 ? 1 : 0;

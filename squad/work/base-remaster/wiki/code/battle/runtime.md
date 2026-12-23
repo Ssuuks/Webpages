@@ -31,7 +31,7 @@ CD-E04/E05-A BR — Battle Runtime (CD-E03 §3~5, §6.1~6.10, §6.13, §10)
 | `isSrc` |  |  | Modifier source id: the granting relic/research/kit id (1..64 chars) |
 | `maxStageAdvance` |  |  |  |
 | `reject` |  |  |  |
-| `restoreBattle` | 공개 |  |  |
+| `restoreBattle` | 공개 |  | 저장한 전투를 규칙 · 콘텐츠 판과 맞는지 검사한 뒤 되살린다 |
 | `runtime` |  |  |  |
 | `stageShapes` |  |  |  |
 

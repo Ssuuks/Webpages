@@ -10,4 +10,4 @@ AR-I-A01: in-memory P01 adapter
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `createMemoryAdapter` | 공개 |  |  |
+| `createMemoryAdapter` | 공개 |  | 메모리에만 저장하는 저장소를 만든다(시험용, IndexedDB를 못 쓸 때의 대체) |

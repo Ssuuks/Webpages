@@ -117,6 +117,7 @@ const FOG0 = 0.61;
 /* 지역 판(RGBA, pix/hd.js가 받은 것) → 색 u32(투명 = 0) */
 const planeU32 = (px) => { const o = new Uint32Array(px.w * px.h); for (let i = 0; i < o.length; i++) { const d = px.data, k = i * 4; o[i] = d[k + 3] < 128 ? 0 : pack(d[k], d[k + 1], d[k + 2]); } return o; };
 
+/** 하늘 · 언덕 · 길바닥을 그리는 도구를 만든다. */
 export function createGround() {
   const pals = new Map();
   const envs = new Map();   // 지형(BIOME.terrainArt) → 지역 원경·중경·도로 판(AP-BT P02~P06, setEnv)

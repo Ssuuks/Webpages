@@ -10,7 +10,7 @@ Numeric/ID-only extraction
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `progressOnlyJoin` | 공개 |  |  |
+| `progressOnlyJoin` | 공개 |  | 호출이 아니라 이야기 진행으로만 합류하는 방식인지 본다 |
 
 ## 값
 

@@ -18,9 +18,9 @@
 | `crater` |  |  |  |
 | `crops` |  |  |  |
 | `deadBush` |  |  |  |
-| `decoRaster` | 공개 |  |  |
+| `decoRaster` | 공개 |  | 꾸미기 물건의 도트 그림을 만든다(없는 ID면 null) |
 | `dummy` |  |  |  |
-| `facilityRaster` | 공개 |  |  |
+| `facilityRaster` | 공개 |  | 방어시설의 레벨별 도트 그림을 만든다 |
 | `fireRing` |  |  |  |
 | `hay` |  |  |  |
 | `hedgehog` |  |  |  |

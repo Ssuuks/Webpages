@@ -1,3 +1,4 @@
+// 마을 · 이야기 배경 · 방어전 화면이 쓰는 그림을 고른다.
 import {productImage} from './product-image-art.generated.js';
 import {VN_STILLS} from './vn-pose.js';
 import {JOIN_ART, JOIN_SCENE_MOTION, joinCrop} from './join-art.js';
@@ -53,6 +54,7 @@ export const SCENE_CUTS = {
   dawn1_5: [[3, 'p05-control'], [5, 'town-lit'], [8, 'p06-entrance'], [9, 'town-lit']],
   ending1: [[6, 'town-lit']],
 };
+/** 장면의 이 대사에서 보여 줄 배경 이름. */
 export function sceneBackground(sc, line) {
   const cuts = SCENE_CUTS[sc.id] ?? [];
   const index = sc.lines?.findIndex(x => x.text === line?.text) ?? -1;
@@ -62,8 +64,10 @@ export function sceneBackground(sc, line) {
 }
 export const RAID_BACKDROP = productImage('product.assets.town.story-procession');
 export const RAID_GATES = productImage('product.assets.town.scene-gates');
+/** 방어전 문 그림에서 단계별로 잘라 쓸 자리. */
 export const raidGateTile = (tier) => [tier * 224, 0, 224, 174];
 
+/** 방어시설 상태를 적은 작은 표시를 만든다. */
 export function defenseBadge(state, label) {
   const badge = document.createElement('span');
   badge.className = 'defense-status';
@@ -72,6 +76,7 @@ export function defenseBadge(state, label) {
   return badge;
 }
 
+/** 동료 얼굴 그림 칸을 만든다(불러오기 전이나 실패하면 대신할 그림). */
 export function paintedPortrait(id, size, fallback) {
   const slot = PORTRAIT_SLOTS.indexOf(id);
   if (slot < 0) return fallback;

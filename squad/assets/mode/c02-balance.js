@@ -27,6 +27,7 @@ export const C02_MAP_TYPES=Object.freeze({
 export const c02BossHpMul=L=>C02_BOSS_HP[L]??1;
 export const c02BalanceIds=Object.freeze(Object.keys(TUNING));
 
+/** 2회차 레벨에 게이트 · 적 · 보스 체력 보정값을 적용한다. */
 export function tuneC02Stage(level){
   const tune=TUNING[level.stageId];
   const bossHpMul=c02BossHpMul(level.L),scaled=out=>{if(bossHpMul!==1)out.bossHp=Math.max(1,Math.round(out.bossHp*bossHpMul));return out;};

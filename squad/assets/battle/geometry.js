@@ -12,6 +12,7 @@ export const SQUAD_DEPTH = 0.55;
 export const heroDepthOffset = (formation, R) => formation === 'front' ? SQUAD_DEPTH * R + 1.5 : formation === 'rear' ? -(SQUAD_DEPTH * R + 0.8) : 0;
 /* 병사 한 명(R = radius(1) = 0.53)은 그림 한 장이 전부라 그 그림의 반폭(가장 작게 그리는 화면에서 0.35m)까지만 — 셋 이하일 때만 걸린다 */
 export const SOLO_HALF = 0.34;
+/** 부대 반지름을 실제로 맞는 가로 반폭으로 바꾼다(가장자리는 봐준다). */
 export const hitHalf = (R) => Math.min(R - CONTACT_GRACE, SOLO_HALF + 1.5 * (R - 0.53));
 /* 분대 몸(옆 ±hx, 앞뒤 ±hz 네모)과 땅 위 타원(가운데에서 dx·dz 떨어진, 반지름 a·b — 좀비·톱날의 발밑, 그림자 크기)이 겹치나.
    네모와 타원이 겹치는 것과 똑같다(모서리는 둥글다 — 좀비가 분대 모서리를 비스듬히 지나갈 때 그림이 닿아야 문다) */
@@ -28,6 +29,7 @@ export const ACCEL = 80;
 export const VMAX = 11;
 export const REACT_FAR = 0.45;
 export const WARN_MIN = 0.7;
+/** 부대가 옆으로 d만큼 가는 데 걸리는 시간. */
 export function moveTime(d) {
   const a = Math.abs(d);
   const d1 = (VMAX * VMAX) / (2 * ACCEL);
@@ -81,4 +83,5 @@ export function slamFairWarn(x, vx, R, x0, x1, laneW) {
   return best === Infinity ? WARN_MIN : best;
 }
 export const R_MAX = 2.4;
+/** 병력 수에 따른 부대 반지름(cap이 상한). */
 export function radiusWithCap(n, cap) { return Math.min(cap, 0.35 + 0.18 * Math.sqrt(Math.max(1, n))); }

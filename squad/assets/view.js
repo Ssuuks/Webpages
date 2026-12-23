@@ -3,6 +3,7 @@
 
 export const NEAR = 1;
 
+/** 카메라 위치와 화면 크기를 담는 시야의 처음 값을 만든다. */
 export function makeView() {
   return {
     w: 0, h: 0,           // 캔버스 CSS 크기
@@ -57,6 +58,7 @@ export function fitView(v, w, h, roadHalf, extra = 0, opt = null) {
 /* 투영 결과를 담는 재사용 객체 — 프레임마다 객체를 만들지 않는다 */
 export const P = { x: 0, y: 0, s: 0, d: 0 };
 
+/** 월드 좌표를 화면 좌표와 크기로 바꾼다(카메라 뒤면 false). */
 export function project(v, x, y, z) {
   const dy = y - v.camH;
   const dz = z - v.camZ;

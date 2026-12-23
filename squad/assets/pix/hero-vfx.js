@@ -367,6 +367,7 @@ function zap(t, x, y, a, len, c, seed) {
 /* 저격 명중 표시는 엔진의 실제 충돌 기록만 쓴다 — 빗나가거나 사거리가 끝난 탄은 표시하지 않는다 */
 export const isSniperHit = e => e?.t === 'shotHit' && e.source === 'special' && String(e.sourceDef ?? '').split(':').pop() === 'sniper';
 
+/** 영웅 스킬 효과를 모아 두고 시간에 맞춰 그리는 도구를 만든다. */
 export function createHeroVfx() {
   const CAP = 90;
   let list = [], count = 0, lastAct = new Map();

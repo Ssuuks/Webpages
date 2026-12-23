@@ -1112,6 +1112,7 @@ export function muzzleOn(f60, ph, period, low) {
   return ((f60 + ph) % period) === 0;
 }
 
+/** 전투 화면 전체를 캔버스에 그리는 도구를 만든다. */
 export function createRenderer(cvs, opt = {}) {
   const ctx = cvs.getContext('2d', { alpha: false });
   const nativeHD3=opt.bg3Native===true||opt.bg3Pilot===true;

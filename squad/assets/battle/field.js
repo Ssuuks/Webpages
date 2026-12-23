@@ -12,7 +12,9 @@ import { GATE_DEPTH } from './content.js';
  *  divider index -> crossings used; drain: 'row:cell' -> value drained from an add cell (thief, fractional);
  *  opened: prop groups already opened (lucky boxes: the other boxes of the group are gone, dormant ones never spawn). */
 export function createField(t0 = 0) { return { row: 0, propNext: 0, props: [], stage: null, t0, gateNext: 0, gates: [], zoneNext: 0, zones: [], cross: {}, drain: {}, opened: [] }; }
+/** 가로 · 세로 크기를 충돌 판정용 원(하나 또는 여러 개)으로 바꾼다. */
 export const fieldShape = (hx, hz) => { const c = rowCircles(hx, hz, 4); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
+/** 게이트 한 칸의 충돌 모양. */
 export const gateShape = c => fieldShape(Math.max(0.05, (c.x1 - c.x0) / 2), GATE_DEPTH);
 const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);

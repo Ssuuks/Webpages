@@ -10,12 +10,12 @@ Shared scalar contracts for new callers
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `ValidationError` | 공개 |  |  |
+| `ValidationError` | 공개 |  | 어느 칸의 값이 잘못되었는지 담은 오류 |
 | `readClockMs` | 공개 | ⚠ 시험·도구만 | ClockPort: () =› number, milliseconds |
 | `readEntropy` | 공개 | ⚠ 시험·도구만 | EntropyPort: () =› number in (0,1) |
-| `requireCount` | 공개 |  |  |
-| `requireFinite` | 공개 |  |  |
-| `requireUint32` | 공개 |  |  |
+| `requireCount` | 공개 |  | 0 이상의 정수가 아니면 오류를 낸다 |
+| `requireFinite` | 공개 |  | 유한한 수가 아니면 오류를 낸다 |
+| `requireUint32` | 공개 |  | 부호 없는 32비트 정수가 아니면 오류를 낸다 |
 | `stableId` | 공개 |  | Explicit namespace, opaque key; never normalize or hash identity |
 
 ## 값

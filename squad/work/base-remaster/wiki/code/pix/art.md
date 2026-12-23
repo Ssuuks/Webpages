@@ -27,7 +27,7 @@
 | `sampleDot` |  |  | Legacy fallback and canvas portrait are derived from the same approved dot, never another hero |
 | `sawOps` |  |  |  |
 | `shiftRows` |  |  |  |
-| `skinOf` | 공개 |  |  |
+| `skinOf` | 공개 |  | 지역 전용 그림이 있으면 그 이름을, 없으면 원래 이름을 돌려준다 |
 | `walk` |  |  |  |
 | `zombieWalk` |  |  |  |
 

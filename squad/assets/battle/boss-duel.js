@@ -19,6 +19,7 @@ export const BRAWL_GAP = 2.2;
 const RETREAT = 12, SWING_WINDUP = 0.9, AFTER_REST = 0.4, MIX_GAP = 2.6, MIX_FIRST = 1;
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 
+/** 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음). */
 export const troopScale = n => Math.min(TROOP_MAX, Math.max(TROOP_MIN, (Math.max(1, n) / TROOP_REF) ** TROOP_EXP));
 /** Damage dealt so far to foes and bosses, from the run's own ledger. */
 function dealt(st) {
@@ -26,6 +27,7 @@ function dealt(st) {
   for (const byDef of Object.values(st.stats.damage)) for (const [def, v] of Object.entries(byDef)) if (def.startsWith('bfoe:') || def.startsWith('bboss:')) sum += v;
   return sum;
 }
+/** 보스 고유 싸움의 처음 상태(쉼 · 근접전 · 분신 · 물결 · 연속 공격 기록)를 만든다. */
 export const createDuel = (ctx, walk) => ({ walk, k: troopScale(ctx.st.squad.n), t0: ctx.st.clock.t, dealt0: dealt(ctx.st), rest: 0, exposed: 1, back: null, swingAt: null, need: 0,
   hop: null, nextHop: ctx.st.clock.t + 1.2, split: null, wave: null, combo: null, mixAt: 0 });
 /** This squad's fire (HP per second) since the arena opened; a floor keeps a run that has not hit yet sane. */
@@ -33,6 +35,7 @@ export function firepower(ctx, b, maxHp) {
   const t = Math.max(1, ctx.st.clock.t - b.duel.t0);
   return Math.max(maxHp / SLOWEST_KILL, (dealt(ctx.st) - b.duel.dealt0) / t);
 }
+/** 지금 화력으로 secs초가 걸릴 피해량을 보스 최대 체력의 share 비율 안에서 정한다. */
 export const sized = (ctx, b, maxHp, { secs, share }) => Math.max(1, Math.min(share * maxHp, secs * firepower(ctx, b, maxHp)));
 
 /** How much of its own pace the boss keeps now: L2 slows (frost, spores...) and holds act on moveSpeed, whatever the style. */
@@ -41,7 +44,9 @@ const phaseOf = (d, b) => (b.phase ? d.phases[b.phase - 1] : null);
 export const bossStyle = (d, b) => phaseOf(d, b)?.style ?? d.style ?? null;
 /** Damage multiplier on an exposed boss (BA reads it as a base-attack multiplier of every allied source). */
 export const bossExposed = ctx => { const b = ctx.st.foes?.boss; return b?.duel && !b.down && b.duel.rest > ctx.st.clock.t + 1e-9 ? b.duel.exposed : 1; };
+/** 보스가 큰 기술 뒤 빈틈을 보이는 중인지 본다. */
 export const exposedNow = (ctx, b) => !!b.duel && ctx.st.clock.t + 1e-9 < b.duel.rest;
+/** 보스가 쉬며 더 아프게 맞는 빈틈을 연다. */
 export function openRest(ctx, b, rest, why) {
   if (!rest) return;
   const u = b.duel; u.rest = ctx.st.clock.t + rest.time; u.exposed = rest.exposed; b.gapT = Math.max(b.gapT, u.rest + AFTER_REST);
@@ -110,6 +115,7 @@ export function styleMove(ctx, b, e, d, reachZ) {
   ctx.l2.move(b.l2, clampX(e.x + Math.sign(dx) * Math.min(Math.abs(dx), st.side * pace * DT)), z);
   return false;
 }
+/** 근접전 보스가 부대와 맞붙은 거리까지 왔는지 본다. */
 export const inBrawl = (d, b, e, reachZ, slack = 0.2) => bossStyle(d, b)?.kind === 'brawl' && e.z <= reachZ + BRAWL_GAP + slack;
 /** In contact: the push-back need is fixed when contact starts and fills a little by itself, so a squad cut down during
  *  the brawl still gets free. Returns true when a swing may land now. */
@@ -143,6 +149,7 @@ function comboStep(ctx, b, e, p, s, k) {
   for (const i of s.lanes ?? []) lane(LANES[i], 'lane');
   if (s.light !== undefined) lane(LANES[s.light], 'light');
 }
+/** 연속 공격의 다음 동작을 제때 내고, 모두 끝나면 빈틈을 연다. */
 export function comboUpdate(ctx, b, e, d) {
   const u = b.duel, c = u.combo, p = d.patterns[c.pat], steps = p.combo[c.v], t = ctx.st.clock.t;
   b.tele = b.tele.filter(x => !(x.drop && t + 1e-9 >= x.drop));
@@ -158,7 +165,9 @@ export function mixOnly(ctx, b, d) {
   const t = ctx.st.clock.t, from = Math.max(u.mixAt, u.wave ? u.wave.at + MIX_FIRST : 0);
   return d.patterns[act.pat].mix === false || b.tele.length || t < from ? 'none' : 'mix';
 }
+/** 분신 · 물결 중에 기존 공격을 냈다면 다음 기존 공격까지 간격을 둔다. */
 export const noteMix = (ctx, b) => { if (b.duel.split || b.duel.wave) b.duel.mixAt = ctx.st.clock.t + MIX_GAP; };
+/** 보스가 예고한 자리로 뛰어드는 움직임을 시작한다. */
 export function startPounce(ctx, b, e, p) {
   const u = b.duel, sq = ctx.st.squad;
   u.back = e.z; u.hop = { r: 0, strike: true, air: p.warn, x0: e.x, x1: b.tele.at(-1).x, z0: e.z, z1: sq.z + 3.4 };
@@ -197,6 +206,7 @@ export function recoilPayload(ctx, f, ev) {
   ctx.cue({ kind: 'bossRecoil', x: ev.x, z: ev.z });
   return { kind: 'event', epoch: ctx.st.clock.epoch, x: e.x, z: e.z, ability: d.patterns[f.recoil.pat].recoil.ability, attack: f.recoil.damage, team: 'ally', role, def: b.def };
 }
+/** 예고선 하나의 판정을 전투 엔진에 넘길 공격 정보로 만든다. */
 export const laneStrike = (ctx, b, d, x) => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz, ability: x.ability, attack: d.attack * b.duel.k, team: 'enemy', role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
 
 // ---------------- checkpoint ----------------

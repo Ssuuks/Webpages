@@ -19,28 +19,28 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `brawlTick` | 공개 |  | In contact: the push-back need is fixed when contact starts and fills a little by itself, so a squad cut… |
 | `clampX` |  |  |  |
 | `comboStep` |  |  |  |
-| `comboUpdate` | 공개 |  |  |
-| `createDuel` | 공개 |  |  |
+| `comboUpdate` | 공개 |  | 연속 공격의 다음 동작을 제때 내고, 모두 끝나면 빈틈을 연다 |
+| `createDuel` | 공개 |  | 보스 고유 싸움의 처음 상태(쉼 · 근접전 · 분신 · 물결 · 연속 공격 기록)를 만든다 |
 | `dealt` |  |  | Damage dealt so far to foes and bosses, from the run's own ledger |
 | `duelView` | 공개 |  | Read-only facts for the screen: what the boss is doing and what the player can do about it |
 | `endSplit` | 공개 |  | The decoys vanish; 'found' = the squad kept its fire on the real one long enough |
-| `exposedNow` | 공개 |  |  |
+| `exposedNow` | 공개 |  | 보스가 큰 기술 뒤 빈틈을 보이는 중인지 본다 |
 | `firepower` | 공개 |  | This squad's fire (HP per second) since the arena opened; a floor keeps a run that has not hit yet sane |
-| `inBrawl` | 공개 |  |  |
-| `laneStrike` | 공개 |  |  |
+| `inBrawl` | 공개 |  | 근접전 보스가 부대와 맞붙은 거리까지 왔는지 본다 |
+| `laneStrike` | 공개 |  | 예고선 하나의 판정을 전투 엔진에 넘길 공격 정보로 만든다 |
 | `mixOnly` | 공개 |  | Which patterns may start while an act runs: only 'mix' basics, one at a time, with a breather |
-| `noteMix` | 공개 |  |  |
-| `openRest` | 공개 |  |  |
+| `noteMix` | 공개 |  | 분신 · 물결 중에 기존 공격을 냈다면 다음 기존 공격까지 간격을 둔다 |
+| `openRest` | 공개 |  | 보스가 쉬며 더 아프게 맞는 빈틈을 연다 |
 | `paceOf` | 공개 |  | How much of its own pace the boss keeps now: L2 slows (frost, spores...) and holds act on moveSpeed,… |
 | `phaseOf` |  |  |  |
 | `recoilPayload` | 공개 |  | A thrown body broken near the boss hurts the boss: one ally payload on its position |
 | `sceneSpawns` | 공개 |  | A summon resolves: returns the spawn payloads |
-| `sized` | 공개 |  |  |
+| `sized` | 공개 |  | 지금 화력으로 secs초가 걸릴 피해량을 보스 최대 체력의 share 비율 안에서 정한다 |
 | `splitDamage` | 공개 |  | Boss damage while split: true = consumed here (no stagger build-up) |
 | `startCombo` | 공개 |  | combos (kings) |
-| `startPounce` | 공개 |  |  |
+| `startPounce` | 공개 |  | 보스가 예고한 자리로 뛰어드는 움직임을 시작한다 |
 | `styleMove` | 공개 |  | Movement of a styled boss that is neither acting nor warning |
-| `troopScale` | 공개 |  |  |
+| `troopScale` | 공개 |  | 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음) |
 | `verifyDuel` | 공개 |  | checkpoint |
 
 ## 값

@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | `bay` |  |  |  |
 | `chans` |  |  |  |
-| `createGround` | 공개 |  |  |
+| `createGround` | 공개 |  | 하늘 · 언덕 · 길바닥을 그리는 도구를 만든다 |
 | `decodeRidge` |  |  |  |
 | `fillPat` |  |  | 구간 (a, b)를 4칸 주기 무늬로 채운다: x&3 번째 비트가 1이면 rB(ci), 아니면 rA(ci) |
 | `hash2` |  |  |  |

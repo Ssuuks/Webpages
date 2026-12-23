@@ -11,6 +11,7 @@ const DECOY = 'decoy';
 /** Presentation facts of a styled boss (projection `boss.duel`); a boss without a duel keeps its shipped shape. */
 const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
 
+/** 전투 화면이 읽는 표시용 상태의 처음 값을 만든다. */
 export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.mapId}={}){
   const out={
     L:level.L,t:0,tick:0,phase:'run',endT:0,cause:'',speed:level.speed,arenaZ:level.arenaZ,stopZ:level.arenaZ+6,
@@ -30,6 +31,7 @@ export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.m
   return out;
 }
 
+/** 자동 시연 때 부대가 갈 자리를 고른다(이득 큰 게이트, 예고 피하기). */
 export function campaignBotInput(screen) {
   const q=screen.squad;
   const row=screen.rows.find(r=>!r.done&&r.z>=q.z&&r.z-q.z<16);
@@ -69,6 +71,7 @@ export function chargeMotionForCue(cue, telegraphs, oldBoss, boss, now) {
   return { pat:cue.pat, fromX:oldBoss.x, fromZ:oldBoss.z, toX:boss.x, toZ:boss.z, at:now };
 }
 export const CHARGE_SLIDE = .26, CHARGE_SETTLE = .26;
+/** 돌진한 보스를 화면에서 어디에 어떤 자세로 그릴지 계산한다(표시 전용). */
 export function bossChargePose(motion, boss, now) {
   if (!motion || !boss || boss.hp <= 0 || boss.dead) return null;
   const age = Math.max(0, now - motion.at);
@@ -84,6 +87,7 @@ export function bossChargePose(motion, boss, now) {
 
 // 표시 전용: 병력이 많을수록 한 발의 무게를 크게 보여 준다(10명 0.2 → 약 3,000명 1). 피해 계산과 무관.
 export const hitForce=n=>Math.max(.2,Math.min(1,.2+.8*(Math.log10(Math.max(10,n))-1)/2.5));
+/** 전투 엔진의 최신 상태를 화면용 상태에 옮긴다. */
 export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
   const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs;

@@ -1,3 +1,4 @@
+// 전투에 나오는 인물 · 적 · 보스의 도트 시트를 불러오고 다듬는다.
 import {productImage} from '../product-image-art.generated.js';
 import {SPECIAL_ART} from './bg3-cage-heads.generated.js';
 import {mkCanvas} from './atlas.js';

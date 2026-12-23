@@ -13,13 +13,18 @@ export const walletSchemas={
 export const WALLET_IDS=Object.freeze({
   coins:'currency:coins',parts:'currency:parts',pick:'currency:pick-signal',relicTicket:'currency:relic-ticket'
 });
+/** 동료 신호(호출 조각)의 지갑 ID. */
 export const signalId=id=>stableId('currency','signal:'+id);
+/** 방어 도면의 지갑 ID. */
 export const blueprintId=id=>stableId('blueprint',id);
+/** 방어 도구의 지갑 ID. */
 export const kitId=id=>stableId('item','guard-kit:'+id);
+/** 상점 꾸미기 물건의 지갑 ID. */
 export const shopItemId=id=>stableId('item','decor:'+id);
 const def=(namespace,id,source,walletKind,unit='Count',max=Number.MAX_SAFE_INTEGER)=>({
   namespace,id,source,data:{walletKind,initial:0,max,unit}
 });
+/** 지갑이 다루는 모든 재화 · 도면 · 물건의 정의를 만든다. */
 export function walletDefinitions() {
   return [
     def('currency',WALLET_IDS.coins,'store.defaults.coins','currency','Coin'),

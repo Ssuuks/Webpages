@@ -64,6 +64,7 @@ export const MOD_POINTS = Object.freeze({
  *  0 (so does a non-positive input, which the callers already treat as nothing). The result is saturated once, at the end, to `limit` (the destination's technical bound). Factors are finite >= 0
  *  (catalog admission); no per-source cap, no source-count cap. */
 const P = 2 ** 500, Q = 2 ** -500;
+/** 배수들을 넘침 없이 곱하고 마지막에 한도(limit)로 자른다. */
 export function finiteProduct(values, limit = Number.MAX_VALUE) {
   let m = 1, e = 0;
   for (let v of values) {
@@ -379,14 +380,20 @@ export function specialLevel(d, lv) {
   for (let i = 0; i < lv - 1 && d.levels; i++) { ability = d.levels[i].ability ?? ability; attackScale = d.levels[i].attackScale; }
   return { ability, attackScale };
 }
+/** 특수병 정의가 허용하는 최고 레벨. */
 export const specialMaxLv = d => 1 + (d.levels?.length ?? 0);
 export const specialAbilities = d => [...new Set([1, ...(d.levels ?? []).map((_, i) => i + 2)].map(lv => specialLevel(d, lv).ability))];
 /** Kit actions (no actions = one l2Activate of the kit ability, E04 behaviour) and the slot abilities of a kit body. */
 export const kitActions = d => d.actions ?? (d.ability === undefined ? [] : [{ kind: 'l2Activate', ability: d.ability }]);
+/** 영웅 · 지원 구성이 쓰는 능력 ID를 겹치지 않게 모은다. */
 export const kitAbilities = d => [...new Set([d.ability, d.basic?.ability, ...kitActions(d).filter(a => a.kind === 'l2Activate').map(a => a.ability)].filter(x => x !== undefined))];
+/** 방어전이면 방어전용 구성을, 아니면 원래 구성을 고른다. */
 export const kitForMode = (d, mode) => mode === 'defense' && d.defense ? d.defense : d;
+/** 스킬이 거는 효과의 레벨(구성 레벨을 따르거나 고정값)을 정한다. */
 export const kitModLevel = (action, lv, maxLv) => action.scaleWithLevel ? Math.min(lv, maxLv) : action.lv ?? 1;
+/** 병력 지원량을 기준 병력의 비율로 정하는 스킬인지 본다. */
 export const usesReferenceTroops = a => a.kind === 'grantTroops' && (a.fraction !== undefined || a.fractionByLevel !== undefined);
+/** 스킬이 이 레벨에서 더해 주는 병력 수. */
 export function kitTroopGrant(a, lv, reference) {
   const at = xs => xs[Math.min(lv, xs.length) - 1];
   return a.n ?? (a.nByLevel ? at(a.nByLevel) : Math.max(1, Math.floor(reference * (a.fraction ?? at(a.fractionByLevel)))));

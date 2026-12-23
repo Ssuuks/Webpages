@@ -441,6 +441,7 @@ const DECO_FORMS = {
   shop: { bench:'bench', flower:'pot2', fence:'palisade', flag:'garland', lamp:'lantern', well:'well' },
 };
 const DECO_TINT = { desert:'#D7AC67', snow:'#A7D7EA', city:'#E89B65', forest:'#8CBF80', lava:'#D47B5D', park:'#C3A3DD', mate:'#D8AE86', rec:'#C4B6DA', gold:'#F2CE70', shop:'#E0C38F' };
+/** 꾸미기 물건의 도트 그림을 만든다(없는 ID면 null). */
 export function decoRaster(id) {
   const split = typeof id === 'string' ? id.indexOf('_') : -1;
   if (split < 0) return null;
@@ -492,6 +493,7 @@ export function decoRaster(id) {
 
 /* DR7: shared, bounded pixel-art facility tiles. UI only; no simulation values. */
 export const FACILITY_ART_IDS = ['barricade','tower','lamp','bell','magazine','infirmary','mg_tower','mortar'];
+/** 방어시설의 레벨별 도트 그림을 만든다. */
 export function facilityRaster(id, level=1) {
   const lv=Math.max(1,Math.min(3,level|0)), R=new Raster(32,48);
   const m=[WOOD,STONE,METAL][lv-1], dark='#241A2C', gold='#F5CC75', white='#F1E8D6', red='#C65350';

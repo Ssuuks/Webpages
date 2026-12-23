@@ -20,9 +20,9 @@ CD-E04/E05-B BF — number gates (incl
 | `drainNear` | 공개 |  | Thief drain (BE calls it for a foe with 'drain'): the nearest add cell of an uncrossed row within 'reach'… |
 | `dropGates` |  |  |  |
 | `fieldAction` | 공개 |  | gatePull: the nearest live gate row ahead (z › squad z + 1) with a cell below its cap has those cells set… |
-| `fieldShape` | 공개 |  |  |
+| `fieldShape` | 공개 |  | 가로 · 세로 크기를 충돌 판정용 원(하나 또는 여러 개)으로 바꾼다 |
 | `forwardMul` | 공개 |  | Forward speed factor of the pads under the squad (multiply) |
-| `gateShape` | 공개 |  |  |
+| `gateShape` | 공개 |  | 게이트 한 칸의 충돌 모양 |
 | `gateWindow` | 공개 |  | R3: rows within the window spawn their shot-changed cells as hittable port bodies (allied fire changes the… |
 | `inRange` |  |  |  |
 | `isOpen` | 공개 |  | Shutter cycle (bprop.cycle): open during the first 'open' s of every 'period' (shifted by 'offset'), from… |

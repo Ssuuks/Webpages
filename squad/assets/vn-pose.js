@@ -12,6 +12,7 @@ export const VN_STILLS=Object.freeze({
   click:productImage('product.art-concepts.br-character.click.click-fullbody-v15-transparent'),
   eutteum:productImage('product.art-concepts.br-character.eutteum.eutteum-fullbody-v07-transparent'),
 });
+/** 인물 자세 이름을 실제 그림 주소로 바꾼다(없으면 null). */
 export function resolvePoseArt(key){
   if(typeof key!=='string')return null;
   const pose=/^pose:([A-Za-z0-9]+):(happy|sad|serious|signature)$/.exec(key);
@@ -28,6 +29,7 @@ export function resolvePoseArt(key){
   return VN_STILLS[key.startsWith('clean:')?key.slice(6):key]??null;
 }
 const keys=new Set(['happy','sad','serious','signature']);
+/** 장면 인물에게 대사 표정에 맞는 자세 그림을 붙인다. */
 export function poseVisual(visual,frame,registry=VN_POSE_ART){
   if(!visual?.actors || visual.cg)return visual;
   return {...visual,actors:visual.actors.map(actor=>{

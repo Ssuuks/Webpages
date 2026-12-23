@@ -185,6 +185,7 @@ export const PURSUIT_MODE_SCALE = Object.freeze({ campaign: 0.7, endless: 0.7, e
 // 정예·대왕 구간(gradeMul < 1): 그 구간은 이미 적 체력·물량에 위협 배수(ENDLESS.threat × ENDLESS.wave)가 곱해진다.
 // 공격력 몫은 그 배수로 나눠 두 배수가 겹치지 않게 한다(endless-product가 core 값으로 계산해 넘긴다). 일반 구간 1.
 export const ENDLESS_ATTACK_GROWTH = Object.freeze({ share: 0.07, base: 3, from: 2 });
+/** 무한모드 구간의 기준 병력에 맞춘 적 공격 배수. */
 export const endlessAttackMul = (seg, ref, g = ENDLESS_ATTACK_GROWTH, gradeMul = 1) => seg < g.from ? 1 : Math.max(1, g.share * gradeMul * ref / g.base);
 export const battle = [
   foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: PURSUIT.walker }),

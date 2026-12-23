@@ -11,7 +11,7 @@ AR-I-M05: permanent village/services owner
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `bad` |  |  |  |
-| `createVillage` | 공개 |  |  |
+| `createVillage` | 공개 |  | 마을 · 파견 · 의뢰 · 연구의 처음 값을 만든다 |
 | `legacy` |  |  |  |
 | `own` |  |  |  |
 | `projection` |  |  | Context = exact current M01 progress, M02 roster, M03 defense, and a read-only N02 bond projection (legacy… |
@@ -22,5 +22,5 @@ AR-I-M05: permanent village/services owner
 | `reduceVillage` | 공개 |  | A01 executes the ordered steps against the same provisional envelope |
 | `snapshot` |  |  |  |
 | `stable` |  |  |  |
-| `villageFacts` | 공개 |  |  |
+| `villageFacts` | 공개 |  | 다른 소유자가 읽는 마을 요약(날짜 · 시간대 · 파견 중인 동료 등) |
 | `villageQuery` | 공개 | ⚠ 시험·도구만 |  |

@@ -218,6 +218,7 @@ export function createTelemetry(storage){
   return Object.freeze({publishCommitted,query,clear});
 }
 
+/** 플레이 기록을 판 · 결과 · 피해 · 손실별로 요약한다. */
 export function summarizeTelemetry(runs,parts=[],ver=''){
   const all=runs.filter(obj),selected=all.filter(x=>!ver||x.v===ver);
   // Reuse the existing build/boss/legacy aggregates. Unknown boss counts
