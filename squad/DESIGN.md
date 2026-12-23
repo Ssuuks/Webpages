@@ -113,7 +113,7 @@ buildLevel(L, attempt, bare)        // bare: 높인 끝·빠른 칸 없이, 특�
 - 끝을 직접 정한 칸(`o.cap`: 잭팟·생각·위기·보스 직전·지킨 줄의 쏴서 키우는 +)과 파랑 덧셈 칸이 없는 줄은 높이지 않는다. 레벨 생성(`goldenValue`·`holdVal`)은 redFast 전에 끝나고 다가오는 동안 오르는 만큼만 봐서 cap0 아래 — bare 배치 = SIM 8 배치, 그 밖의 배치 = bare + 특수병 병과·MAX 칸.
 - 합류(`addSpecial`): 같은 병과가 Lv3 아래면 레벨 업(자리·호위 병사 필요 없음, 짝 영웅 게이지 +25%). Lv3인 같은 병과·자리 3명·호위 부족이면 병사 +max(5, nice(0.12N)).
 - 이벤트: `spUp {k, lv, id, via, x, z}`, `spFull {k, n, why: 'max'|'full'|'escort', x, z}`, `flip {row, v, cap, x, x0, x1, z}`(빨간 칸이 0을 넘어 파랑이 된 순간, 칸마다 한 번), `capped {row, v, x, z}`(빨간 칸이 끝에 닿음). `s.stats.spUp`·`s.stats.flips`. `stateHash`에 특수병 레벨이 들어간다.
-- 렌더러: 높인 빨간 칸·잭팟 칸 윗 띠 위에 `MAX+끝`(좁으면 두 줄, 다 오르면 금빛 `MAX`), flip에 하얀 번쩍임·'역전!'·터짐. 특수병 머리 위 별(레벨 수, Lv3 반짝임), spUp에 'Lv2' 숫자·금빛 반짝임. 화면(main.js): 레벨 업 알림·첫 안내, HUD 칩 'Lv2'·'Lv3', 일시정지 판의 지금 수치, 결과 화면 '빨간 게이트 역전 n번'.
+- 렌더러: 높인 빨간 칸·잭팟 칸 윗 띠 위에 `MAX+끝`(좁으면 두 줄, 다 오르면 금빛 `MAX`), flip에 하얀 번쩍임·'역전!'·터짐. 특수병 머리 위 별(레벨 수, Lv3 반짝임), spUp에 'Lv2' 숫자·금빛 반짝임. 화면(main.js): 레벨 업 알림·첫 안내, HUD 칩 'Lv2'·'Lv3', 일시정지 판의 지금 수치, 결과 화면 '파랗게 바꾼 게이트 n번'.
 - 측정: 빠르기를 그대로 둔 첫 시도는 몰아 쏴도 파란 끝을 넘는 칸이 0개였다(MAX가 거짓말). 마지막 규칙은 L5~60에 MAX 칸 12개쯤, 몰아 쏘면 모두 파란 끝을 넘는다. bench·stakes·fairprobe·영웅 동등성은 마지막 규칙으로 아직 다시 재지 않았다(README).
 
 새 이벤트(`s.ev`): `spGet {k, via:'gate'|'cage', x, z}`, `spFull {k, n, x, z}`, `spLose {k, cause:'hit'|'escort', x, z}`, `snipe {x0, z0, x1, z1, src:'sniper'|'hero', kill}`, `rocket {id, x0, z0, x, z}`, `boom {x, z, r}`, `heal {n, x, z}`, `cageMiss {k, x, z}`, `heroReady {id}`, `heroCast {id}`, `heroEnd {id}`. `kill`에는 `by: 'gun'|'sniper'|'rocket'|'hero'`.
@@ -212,7 +212,7 @@ bullet.c(크리티컬) · bullet.r(사거리) · bullet.w(넓게 쏘기로 더�
 
 | 판 상태 | 언제 생기나 | 화면이 읽는 것 |
 |---|---|---|
-| `s.mode = 'raid'` · `s.raid { k, c, armor, wall, fix? }` | 방어전 · 복구 의뢰 판(`newRaid`) | 성벽 `rwall` · 행렬 우두머리 · 결과(`raidview`) |
+| `s.mode = 'raid'` · `s.raid { k, c, armor, wall, fix? }` | 방어전 · 수리 의뢰 판(`newRaid`) | 성벽 `rwall` · 행렬 우두머리 · 결과(`raidview`) |
 | `s.hero.star` | 대장 3성 이상 | 성 특성(첫 나팔 · 손발) |
 | `s.res` | 원정 · 공명 1 이상 | (그림 없음 — 셈만) |
 | `s.endless.dawn` | 구 원정 이어하기·연구 옵션 전용(10-E2) | 신규 원정 미주입, 여명 몫 카드 표시 금지; `dawnPick`은 구 판 호환·연구용 |
