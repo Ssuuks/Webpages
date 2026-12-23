@@ -774,6 +774,14 @@ export function formPositions(arr, g, out = []) {
    Rows are ordered far (screen top) to near (screen bottom); the near row is the
    readable front, the penultimate row is a rank showcase, the rear packs densely. */
 /* 병종 등장 강화(본대 일시 화력)가 켜져 있으면 그 항목(남은 시간·단계) — 엔진이 준 값을 읽기만 한다 */
+/* 산탄 한 사격이 어느 쪽에서 터졌는지: 부채꼴은 바깥으로만 벌어지므로 탄의 진행 방향(dx)이 쏜 쪽을 그대로 담는다.
+   지금 분대 자리와 견주면 낮은 프레임에서 옆으로 움직일 때 좌우가 뒤집힌다. 돌려주는 값은 분대 중심 기준 -1·0·1 */
+export const shotgunSide = (dxSum, n) => (n > 0 && Math.abs(dxSum / n) > .004 ? Math.sign(dxSum) : 0);
+// 산탄 탄알의 색: 병종 등장 강화와 금탄은 본대의 다른 탄처럼 금빛이 먼저고, 그다음이 탄종
+export const shotgunTracerLook = ({ammo, gold, boost}) => ({
+  trail: boost || gold ? GOLD_BULLET : (ammo ? AMMO_COL[ammo] : null) ?? '#f59a37',
+  head: boost ? '#FFFFFF' : '#fff9d5', rim: boost?.rim ?? null, len: boost?.len ?? 1,
+});
 export const troopBoost = (s) => ((s.phase === 'run' || s.phase === 'arena') && s.timedMods?.find((m) => m.promotion && m.left > 0)) || null;
 export function crowdArrange(n, g, artScale = 1, promotionRanks = false) {
   n = Math.max(0, Math.floor(n));
@@ -5199,13 +5207,16 @@ export function createRenderer(cvs, opt = {}) {
     // 한 사격의 탄알이 빗살처럼 한 줄로 서지 않게 앞뒤로 흩어 그린다(그림만)
     const z=b.z+BULLET_SPEED*DT*(alpha-1)+((b.id*0.618034)%1-.5)*BLAST_SCATTER;
     if(z<muzzleZ+.2||!project(view,b.x,.75,z))return;
-    const hx=P.x, hy=P.y, k=P.s, back=Math.min(BLAST_TAIL,z-muzzleZ);
+    const look=shotgunTracerLook({ammo:shotAmmo(s),gold:s.hero?.id==='mungchi'&&s.hero.act>0,
+      boost:BOOST_SHOT[troopPromotionTier(troopBoost(s)?.promotion.threshold)?.rank??0]});
+    const hx=P.x, hy=P.y, k=P.s, back=Math.min(BLAST_TAIL*look.len,z-muzzleZ);
     if(!project(view,b.x-(b.dx||0)*back,.75,z-back))return;
-    const ammo=shotAmmo(s);
+    const w=Math.max(3,k*.27);
     ctx.save(); ctx.lineCap='round';
-    ctx.strokeStyle=(ammo?AMMO_COL[ammo]:null)??'#f59a37'; ctx.lineWidth=Math.max(3,k*.27);
-    ctx.beginPath(); ctx.moveTo(P.x,P.y); ctx.lineTo(hx,hy); ctx.stroke();
-    ctx.strokeStyle='#fff9d5'; ctx.lineWidth=Math.max(1.5,k*.13);
+    ctx.beginPath(); ctx.moveTo(P.x,P.y); ctx.lineTo(hx,hy);
+    if(look.rim){ctx.strokeStyle=look.rim; ctx.lineWidth=w+Math.max(2,k*.1); ctx.stroke();}
+    ctx.strokeStyle=look.trail; ctx.lineWidth=w; ctx.stroke();
+    ctx.strokeStyle=look.head; ctx.lineWidth=Math.max(1.5,k*.13);
     ctx.beginPath(); ctx.moveTo((P.x+hx)/2,(P.y+hy)/2); ctx.lineTo(hx,hy); ctx.stroke();
     ctx.restore();
   }
@@ -5214,12 +5225,12 @@ export function createRenderer(cvs, opt = {}) {
     const half = s.battleRadius ?? radius(s.squad.n);
     const muzzleZ = s.squad.z + SQUAD_DEPTH * half + 0.15;
     const ammo=shotAmmo(s), color=ammo?AMMO_COL[ammo]:undefined;
-    const now=new Map();   // 사격(act) → 탄알의 분대 중심 기준 좌우 자리
+    const now=new Map();   // 사격(act) → 탄알 진행 방향의 합
     for(const b of s.bullets)if(b.source==='body'&&b.g==='s'){
       const row=now.get(b.act)??now.set(b.act,{sum:0,n:0}).get(b.act);
-      row.sum+=b.x-s.squad.x; row.n++;
+      row.sum+=b.dx||0; row.n++;
     }
-    for(const [act,row] of now)if(!blastActs.has(act)&&s.squad.n>0)blasts.push({at:time,off:Math.max(-half,Math.min(half,row.sum/row.n)),seed:act,color});
+    for(const [act,row] of now)if(!blastActs.has(act)&&s.squad.n>0)blasts.push({at:time,off:shotgunSide(row.sum,row.n)*half*.5,seed:act,color});
     blastActs=new Set(now.keys());
     // 총구 불꽃: 처음부터 크게 터지고 짧게 흩어진다
     for(let i=blasts.length-1;i>=0;i--){

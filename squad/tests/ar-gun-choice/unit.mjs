@@ -8,6 +8,7 @@ import {biomeOf} from '../../assets/roster.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from '../../assets/battle/campaign-session.js';
 import {campaignLaunchOptions} from '../../assets/mode/campaign.js';
+import {shotgunSide,shotgunTracerLook} from '../../assets/render.js';
 import {createL2Session} from '../../assets/battle/l2/engine.js';
 import {BODY_WEAPON_IDS} from '../../assets/catalog/battle-allies.js';
 import {AMMO_LIVE,GUN_ROUND,ammoLiveText} from '../../assets/catalog/combat-tuning.js';
@@ -46,6 +47,30 @@ test('산탄총 fires from the left and the right half in turn, four times a sec
   const r=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});
   for(let i=0;i<240;i++){s.step({tx:0});r.step({tx:0});}
   assert.deepEqual(r.checkpoint(),s.checkpoint());
+});
+test('산탄 폭발 방향: 15 FPS 로 보며 좌우로 움직여도 쏜 쪽이 뒤집히지 않는다',()=>{
+  for(const phase of [0,1,2,3]){
+    const s=launch('shotgun'),seen=new Set(),sides=[];
+    for(let i=0;i<20*60;i++){
+      s.step({tx:Math.floor(i/30)%2?4:-4});
+      if(i%4!==phase)continue;   // 화면은 네 틱에 한 번 그린다
+      const rows=new Map();
+      for(const p of s.view().projectiles)if(p.source==='body'&&!seen.has(p.act))(rows.get(p.act)??rows.set(p.act,[]).get(p.act)).push(p);
+      for(const [act,row] of rows){seen.add(act);sides.push(shotgunSide(row.reduce((n,p)=>n+p.dx,0),row.length));}
+    }
+    assert.ok(sides.length>=78,sides.length+' volleys');
+    sides.forEach((side,i)=>assert.equal(side,i%2?1:-1,`phase ${phase} volley ${i}`));
+  }
+});
+test('산탄 탄알은 병종 등장 강화와 금탄에서 금빛이다',()=>{
+  const boost={len:1.2,rim:'#D9641A'};
+  for(const ammo of ['','pierce','frost']){
+    assert.equal(shotgunTracerLook({ammo,gold:false,boost}).trail,'#FFD84A');
+    assert.equal(shotgunTracerLook({ammo,gold:false,boost}).rim,boost.rim);
+    assert.equal(shotgunTracerLook({ammo,gold:true}).trail,'#FFD84A');
+  }
+  assert.notEqual(shotgunTracerLook({ammo:'',gold:false}).trail,'#FFD84A');
+  assert.equal(shotgunTracerLook({ammo:'frost'}).trail,'#8FD3FF');
 });
 test('소총 really fires 8% slower, in V3 (L12) and in the older rules (L60) alike; a restored run keeps gun and rate',()=>{
   for(const L of [12,60]){
