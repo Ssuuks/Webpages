@@ -1,7 +1,7 @@
 // Chapter one roads. Every stage is drawn by the map-type generator (map-types.js): the plain type by default, and a type with
 // named set pieces where the story has a scene. This file is data plus one lookup: no battle rule, no state.
 // Order of first appearance and the story scenes follow lore/SCENARIO.md (C1-P01 ~ P06, "첫 적·기믹 안내").
-import {C1_LEVELS,worldOf,isWorldEnd,isC1NamedEncounter} from '../c1.js';
+import {C1_LEVELS,P01_END,worldOf,isWorldEnd,isC1NamedEncounter} from '../c1.js';
 import {expectAt,stageTag,prepareLevel} from '../core.js';
 import {buildMap,mapRecipe,seeded} from './map-types.js';
 
@@ -10,9 +10,9 @@ export const C01_TROOPS=Object.freeze({first:40,last:800});
 export const c01Troops=L=>Math.round((C01_TROOPS.first+(C01_TROOPS.last-C01_TROOPS.first)*(L-1)/(C1_LEVELS-1))/5)*5;
 
 // First stage of each foe, trap, wall, box and gate row. Nothing appears earlier, and each one does stand on its first stage.
-// Mycelium and leaping foes wait: FOE-BOARD has no approved chapter one place for them.
+// Leaping foes wait: FOE-BOARD has no approved chapter one place for them. Mycelium was approved for the forest (2026-12-23).
 export const C01_FIRST=Object.freeze({
-  foes:Object.freeze({grunt:1,runner:5,brute:10,shield:21,ice:26,bomb:40,cart:41,spit:56,toxic:66,split:71,firez:76}),
+  foes:Object.freeze({grunt:1,runner:5,brute:10,shield:21,ice:26,bomb:40,cart:41,spit:56,toxic:66,mycelium:70,split:71,firez:76}),
   traps:Object.freeze({wind:20,fork:32,drum:45,roll:46,saw:51,rock:71,fire:81}),
   walls:Object.freeze({wall:5,door:30,shutter:86}),
   boxes:Object.freeze({men:10,medic:10,gun:16,coin:19,sniper:25,rocket:31,lucky:101}),
@@ -20,7 +20,7 @@ export const C01_FIRST=Object.freeze({
 });
 const NAMES=Object.freeze({
   runner:'질주 좀비',brute:'거구 좀비',shield:'방패 좀비',ice:'얼음 좀비',bomb:'자폭 좀비',cart:'수레 좀비',spit:'독침 좀비',
-  toxic:'오염 좀비 — 쓰러진 자리의 웅덩이를 피하세요',split:'분열 좀비 — 쓰러지면 둘로 갈라져요',firez:'불붙은 좀비',
+  toxic:'오염 좀비 — 쓰러진 자리의 웅덩이를 피하세요',mycelium:'균사 좀비 — 닿으면 균사가 옮겨붙어요',split:'분열 좀비 — 쓰러지면 둘로 갈라져요',firez:'불붙은 좀비',
   wind:'옆바람',fork:'갈림길',drum:'폭발 드럼통',roll:'굴러오는 드럼통',saw:'톱날',rock:'낙석',fire:'길 위의 불',
   wall:'바리케이드',door:'장갑문',shutter:'셔터',
   men:'보급 상자',medic:'철창 속 의무병',gun:'무기 상자',coin:'코인 상자',sniper:'철창 속 저격수',rocket:'철창 속 로켓병',lucky:'행운 상자',
@@ -38,7 +38,7 @@ const REGION=Object.freeze([
   {mix:{grunt:8,runner:2,brute:1},                              traps:[],              walls:['wall'],           boxes:['men','medic']},
   {mix:{grunt:7,runner:2,brute:1,shield:2,ice:2},               traps:['wind','fork'], walls:['wall','door'],    boxes:['men','medic','coin','sniper','gun','rocket']},
   {mix:{grunt:6,runner:1,brute:2,bomb:2,cart:1,shield:1},       traps:['roll','saw','drum'], walls:['wall'],     boxes:['men','rocket','gun','medic']},
-  {mix:{grunt:6,runner:1,brute:1,spit:2,toxic:2,split:2},       traps:['saw','rock','fork'], walls:['wall'],     boxes:['men','medic','sniper','coin']},
+  {mix:{grunt:6,runner:1,brute:1,spit:2,toxic:2,mycelium:1,split:2},       traps:['saw','rock','fork'], walls:['wall'],     boxes:['men','medic','sniper','coin']},
   {mix:{grunt:6,brute:1,shield:1,spit:1,firez:3,cart:1},        traps:['fire','saw','drum'], walls:['wall','shutter'], boxes:['men','rocket','gun','sniper']},
   {mix:{grunt:6,runner:3,shield:1,brute:1,bomb:1,split:1},      traps:['saw','roll','fork','rock'], walls:['wall','shutter'], boxes:['lucky','medic','gun','men']},
 ]);
@@ -67,9 +67,9 @@ export const C01_SCENES=Object.freeze({
   55:scene('rough','회전 톱날과 벽이 번갈아 나오는 공사장 길이에요',{mix:{grunt:6,brute:1,bomb:2,cart:1},traps:['saw'],walls:['wall'],n:{walls:4,traps:3}}),
   60:scene('trick','숲길 여기저기서 독침이 쉬지 않고 날아와요',{mix:{spit:5,grunt:3,runner:2}}),
   65:scene('swarm','나무 사이사이에서 적이 떼로 쏟아져 나와요',{mix:{grunt:6,runner:3,spit:1}}),
-  70:scene('rough','균사에 덮인 집들이 길을 막고 있어요',{mix:{grunt:6,toxic:3,brute:1},walls:['wall'],traps:['fork'],n:{walls:4,traps:1}}),
-  71:scene('rough','균사가 뒤덮은 비탈길에 돌이 쉬지 않고 떨어져요',{mix:{grunt:6,split:3,toxic:1},traps:['rock'],walls:['wall'],n:{walls:1,traps:5}}),
-  75:scene('swarm','쓰러뜨려도 둘로 나뉘는 적이 숲을 메웠어요',{mix:{grunt:6,split:3,toxic:1}}),
+  70:scene('rough','균사에 덮인 집들이 길을 막고 있어요',{mix:{grunt:6,mycelium:3,toxic:1,brute:1},walls:['wall'],traps:['fork'],n:{walls:4,traps:1}}),
+  71:scene('rough','균사가 뒤덮은 비탈길에 돌이 쉬지 않고 떨어져요',{mix:{grunt:6,split:3,mycelium:1},traps:['rock'],walls:['wall'],n:{walls:1,traps:5}}),
+  75:scene('swarm','쓰러뜨려도 둘로 나뉘는 적이 숲을 메웠어요',{mix:{grunt:6,split:3,mycelium:1}}),
   80:scene('rough','외곽 작업장 길을 벽과 드럼통이 막고, 불붙은 적이 와요',{mix:{grunt:6,firez:4},traps:['drum'],walls:['wall'],n:{walls:2,traps:3}}),
   85:scene('trick','빈 수레가 오가는 길로 불길이 넘쳐흘러요',{mix:{cart:4,grunt:4,firez:2},traps:['fire'],n:{traps:3}}),
   90:scene('elite','오르내리는 셔터 너머를 불붙은 정예들이 지켜요',{mix:{firez:4,shield:3,brute:2,grunt:2},walls:['shutter'],boxes:['gun'],n:{walls:2}}),
@@ -83,14 +83,17 @@ export const C01_SCENES=Object.freeze({
 });
 /** Boss HP in seconds of the expected squad's fire, by region: gate-keeper, the region's named boss, its last fight. Fitted by bots
  *  (tools/map-type-check.mjs): about 10 s, 15-30 s and 25-45 s. Later regions need more because captains and specials add fire. */
-const BOSS_SECS=Object.freeze({mid:[13,15,10,26,20,15],named:[26,22,19,36,54,40],king:[36,30,32,46,46,46]});
-/** Road HP in per cent (100 = about 1.8 s a wave), straight lines between these stages. */
-const TOUGH=Object.freeze([[1,70],[10,150],[55,270],[75,280],[115,390]]);
+const BOSS_SECS=Object.freeze({mid:[13,15,10,26,20,15],named:[23.5,22,19,36,54,40],king:[31,30,32,46,46,46]});
+/** Road HP in per cent (100 = about 1.8 s a wave), straight lines between these stages. Up to the first settlement nothing can be
+ *  upgraded and no help is offered after defeats, so those stages are fitted to a squad without upgrades. */
+const TOUGH=Object.freeze([[1,70],[P01_END,100],[P01_END+1,163],[55,270],[75,280],[115,390]]);
+/** Upgrades a normal player owns when the stage is first played: none before the first settlement, which opens the shop. */
+export const c01Growth=L=>L<=P01_END?{start:0,fire:0,heroLv:1}:expectAt(L);
 /** Stages whose drawing came out harder than their neighbours for the bots. */
 const EASE=Object.freeze({21:.85,22:.85,51:.9,64:.85,67:.75,87:.9});
 /** Story stages are the hard ones. Road HP against a plain stage at the same place, fitted by bots so an average formation still wins
  *  but keeps about seven of ten troops (two stars). Below 1 = the pieces of that stage alone are hard enough. */
-const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.45,20:1.4,25:1.7,30:1.6,35:1.4,40:1.2,45:1.4,50:1.7,55:1.4,60:1.8,65:1.8,70:1.8,71:1.7,75:1.6,
+const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.45,20:1.4,25:1.7,30:1.6,35:1.4,40:1.2,45:1.4,50:1.7,55:1.4,60:1.8,65:1.8,70:1.8,71:1.7,75:1.35,
   80:.65,85:1.15,90:1.6,91:1.6,95:.7,100:1.7,105:1.15,106:1.5,110:1.6,115:.5});
 const toughAt=L=>{const i=Math.max(1,TOUGH.findIndex(([l])=>L<=l)),[a,x]=TOUGH[i-1],[b,y]=TOUGH[i];return Math.round((x+(y-x)*(L-a)/(b-a))*(EASE[L]??1));};
 /** What bots did clearly better with on these roads. The other types showed no steady difference here, so their card advises nothing. */
@@ -127,7 +130,7 @@ export function c01Map(L){
   const units=story||L%2?[]:known('boxes',['medic','sniper','rocket'],L);
   const kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid';
   const line=story?.line??(vars.traps?'':vars.walls?'여러 적과 벽이 섞인 보통 길':'적을 헤치고 달리는 보통 길');
-  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*expectAt(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)],units,ramp:true},hard,line};
+  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)],units,ramp:true},hard,line};
 }
 /** The campaign level of a chapter one stage. The older generator still lends the shell (number, speed, tag, boss walk). */
 export function prepareC01CampaignLevel(L,{prepareShell=prepareLevel}={}){

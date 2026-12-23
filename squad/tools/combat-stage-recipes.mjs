@@ -4,8 +4,9 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {START_N, expectAt, prepareLevel, upgCap} from '../assets/core.js';
-import {C1_LEVELS, c1BossDef, isC1NamedEncounter, isWorldEnd} from '../assets/c1.js';
+import {C1_LEVELS, P01_END, c1BossDef, isC1NamedEncounter, isWorldEnd} from '../assets/c1.js';
 import {heroCap} from '../assets/roster.js';
+import {c01Growth} from '../assets/mode/c01-campaign.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
 import {STAGE_ROUTE_KEYS, STAGE_ROUTE_SCOPES, mainStoryLevel, stageRouteApprovalId, stageRouteFingerprint, stageRouteKey} from '../assets/battle/campaign-session.js';
 import {STAGE_ROUTES} from '../assets/battle/stage-routes.js';
@@ -193,13 +194,15 @@ export function buildStageRecipes(plan) {
 /* ---------- Standard formations (no per-hero matrix; detailed compositions are a follow-up) ----------
  * Defined from existing progression data so any later stage reuses them unchanged:
  *   unfavorable: no upgrades (start 12, fire 0), first captain 뭉치 Lv1
- *   average:     EXPECT(L), the game's own expected upgrades at that stage (core.expectAt); 뭉치 at its expected level (min Lv1)
+ *   average:     EXPECT(L), the upgrades expected at that stage (core.expectAt); 뭉치 at its expected level (min Lv1)
  *   favorable:   upgCap(L), the most a player can have bought by that stage; 뭉치 at the region hero cap (roster.heroCap)
  * All use the greedy gate bot. L1 has no captain (unlocked from L2). */
-export function standardFormations(L) {
-  const e=expectAt(L), cap=upgCap(L), captain=lv=>L>=2?{id:'mungchi',lv:Math.max(1,lv)}:null;
+/* `locked` = what a player can really own: before the first settlement upgrades and captain levels are closed, so all three are the
+ * same. The committed §3.7 evidence of the older roads was measured without it; the chapter one roads (§3.12) are fitted with it. */
+export function standardFormations(L,{locked=false}={}) {
+  const camp=locked&&L<=P01_END, e=camp?c01Growth(L):expectAt(L), cap=camp?0:upgCap(L), captain=lv=>L>=2?{id:'mungchi',lv:Math.max(1,lv)}:null;
   return [
-    {profile:'favorable',label:'유리',loadout:{start:START_N+2*cap,fire:cap,hero:captain(heroCap(L)),experimental:true}},
+    {profile:'favorable',label:'유리',loadout:{start:START_N+2*cap,fire:cap,hero:captain(camp?1:heroCap(L)),experimental:true}},
     {profile:'average',label:'평범',loadout:{start:START_N+2*e.start,fire:e.fire,hero:captain(e.heroLv),experimental:true}},
     {profile:'unfavorable',label:'불리',loadout:{start:START_N,fire:0,hero:captain(1)}},
   ];

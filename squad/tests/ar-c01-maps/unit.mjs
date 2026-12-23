@@ -4,11 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {createCampaignSession,mainStoryLevel} from '../../assets/battle/campaign-session.js';
-import {C01_FIRST,C01_SCENES,c01Map,c01News,c01Troops,prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
+import {C01_FIRST,C01_SCENES,c01Growth,c01Map,c01News,c01Troops,prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from '../../assets/mode/campaign-stage-definition.js';
 import {MAP_TYPES,buildMap,mapRecipe} from '../../assets/mode/map-types.js';
-import {C1_LEVELS,isC1NamedEncounter,isWorldEnd} from '../../assets/c1.js';
-import {BOSS_GAP,ROAD,coinsFor,levelTag,prepareLevel,stageTag,starGoals} from '../../assets/core.js';
+import {C1_LEVELS,P01_END,isC1NamedEncounter,isWorldEnd} from '../../assets/c1.js';
+import {BOSS_GAP,ROAD,START_N,coinsFor,levelTag,prepareLevel,stageTag,starGoals} from '../../assets/core.js';
 import {biomeOf} from '../../assets/roster.js';
 import {standardFormations} from '../../tools/combat-stage-recipes.mjs';
 import {playStage} from '../../tools/map-type-check.mjs';
@@ -57,7 +57,7 @@ test('the story stage stands on what its line says',()=>{
   assert.ok(kinds(5,'wall')>=9);assert.ok(kinds(10,'cage')>=1&&foe(10,'brute')>.1);assert.ok(at(20).winds.length>=3&&kinds(20,'wall')>=6);
   assert.ok(at(25).props.some(p=>p.reward?.k==='sniper')&&foe(25,'shield')>.3);assert.ok(kinds(30,'door')>=9);assert.ok(foe(35,'shield','ice')>.6);
   assert.ok(kinds(40,'wall')>=12&&foe(40,'bomb')>.3);assert.ok(kinds(45,'drum')>=6&&foe(45,'cart')>.3);assert.ok(kinds(50,'roll')>=6);assert.ok(at(55).saws.length>=9&&kinds(55,'wall')>=12);
-  assert.ok(foe(60,'spit')>.4);assert.ok(at(65).foes.length>1.4*at(64).foes.length);assert.ok(kinds(70,'wall')>=12&&foe(70,'toxic')>.2);assert.ok(at(71).rocks.length>=16);assert.ok(foe(75,'split')>.2);
+  assert.ok(foe(60,'spit')>.4);assert.ok(at(65).foes.length>1.4*at(64).foes.length);assert.ok(kinds(70,'wall')>=12&&foe(70,'mycelium')>.2);assert.ok(at(71).rocks.length>=16);assert.ok(foe(75,'split')>.2);
   assert.ok(foe(80,'firez')>.3&&kinds(80,'wall')>=6&&kinds(80,'drum')>=6);assert.ok(at(85).fires.length>=6&&foe(85,'cart')>.3);assert.ok(foe(90,'firez')>.3&&kinds(90,'shutter')>=6);assert.ok(at(91).fires.length>=8&&at(91).props.filter(p=>p.reward).length>=3);
   assert.ok(at(105).props.some(p=>p.reward?.type==='lucky'));assert.ok(foe(106,'shield','brute')>.6);assert.ok(kinds(110,'shutter')>=12);
   assert.equal(Math.max(...levels.map(x=>x.foes.length)),at(115).foes.length);
@@ -106,9 +106,21 @@ test('unknown pieces are refused, and a recipe without them keeps the plain set'
   const base=prepareLevel(3,1),lv=buildMap(mapRecipe({preset:'rough',seed:4}),base);
   assert.ok(lv.props.every(p=>p.kind==='wall'||p.kind==='crate'));
 });
+test('before the first settlement every stage is winnable without upgrades, since shop and help are still closed',()=>{
+  for(let L=1;L<=P01_END;L++){
+    assert.deepEqual([c01Growth(L).start,c01Growth(L).fire],[0,0]);
+    const r=playStage(content,L,{chapter:1,hero:L>1?'mungchi':null,heroLv:1,start:START_N,fire:0,unit:'medic'});
+    assert.ok(r.won,'L'+L);
+  }
+  assert.ok(c01Growth(P01_END+1).fire>0);
+});
+test('mycelium foes stand from stage 70 on, in the forest only',()=>{
+  const at=Array.from({length:115},(_,i)=>i+1).filter(L=>prepareCampaignStageDefinition(L).foes.some(f=>JSON.stringify(f).includes('mycelium')));
+  assert.equal(at[0],70);assert.ok(at.includes(71)&&at.every(L=>L<=75),at.join());
+});
 test('an ordinary player clears each region with troops near the plan, never above a thousand',()=>{
   for(const L of [1,8,15,22,35,40,55,63,75,83,95,103,115]){
-    const f=standardFormations(L).find(x=>x.profile==='average').loadout,r=playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit:'medic'});
+    const f=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout,r=playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit:'medic'});
     assert.ok(r.won,'L'+L);assert.ok(r.arrive>.5&&r.troops<1000,`L${L} ${r.troops}`);
   }
 });

@@ -10,6 +10,7 @@ Chapter one roads
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `c01Growth` | 공개 |  | Upgrades a normal player owns when the stage is first played: none before the first settlement, which opens… |
 | `c01Map` | 공개 |  | Recipe of a stage: {recipe, options, line} |
 | `c01News` | 공개 |  | Sortie card text for the first things of a stage, or '' |
 | `c01Troops` | 공개 |  |  |
