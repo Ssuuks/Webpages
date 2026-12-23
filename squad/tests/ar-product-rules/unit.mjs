@@ -1,5 +1,6 @@
 // Product rules and drawings that no other automatic test covers. Each file is one subject.
 import './rules.mjs';
+import './numbers.mjs';
 import './art.mjs';
 import './boss-art.mjs';
 import './region-art.mjs';
