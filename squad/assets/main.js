@@ -6,7 +6,7 @@ import {
   progress, radius, newEndless, segInfo, expectAt,
   CARD, WEAPON, offerOf, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   relicsOf, mutLv, mutRaw, enhN, tierMax, spMax, spEscort, fxCan,
-  fmtN, bldSpeed, MILESTONE, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, comboParts, comboList, LANES, segMood, petsOf,
+  fmtN, bldSpeed, MILESTONE, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, comboParts, comboList, LANES, segMood, petsOf, liveBossTag,
 } from './core.js';
 import { RELIC_COL, WTIER, troopBoost } from './render.js';
 import { troopPromotionTier } from './battle/growth.js';
@@ -4454,7 +4454,7 @@ async function resumeOwned() {
   tutorial = false;
   lastSaveT = s.t;
   setHudLevel();
-  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, s.battleTag??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, liveBossTag(s)??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
   prepBiome(lv.L, s.cyc, s.mode);
   $('bossBar').hidden = !(s.boss && !s.boss.dead);   // 무한모드: 쓰러진 보스(다음 구간·3택 1을 기다리는 중)의 빈 막대는 띄우지 않는다
   $('bossBar').classList.toggle('rage', !!(s.boss && s.boss.enraged));
@@ -4775,7 +4775,7 @@ function handleEvents(ev) {
       case 'boss':
         sfx.bossIn((s.battleTag??tagOf(lv.L).tag) === 'super');
         bossQ = 4;
-        { const band = bossBand(cyc, lv.L, s.battleTag??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+        { const band = bossBand(cyc, lv.L, liveBossTag(s)??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
         setBossPats();
         showBossBarLater();
         if (run) run.arenaN = s.squad.n;

@@ -28,6 +28,8 @@
 | `blastRing` | 공개 |  | 폭발 드럼통(prop.kind 'drum')의 폭발 반경 — 땅 위 원의 꼭짓점 n개(x, z를 번갈아 out에) |
 | `bodyTracerOrigin` | 공개 |  | 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은 서로 다른 프레임에 쏜다(한… |
 | `bodyTracerPoint` | 공개 |  |  |
+| `bossActFrames` | 공개 |  | 보스 도트에서 치려고 드는 칸과 내려친 칸 |
+| `bossArtId` | 공개 |  | 보스가 쓰는 도트 그림의 보스 ID(다른 보스의 모습을 빌리면 그 보스) |
 | `bossIdleBreath` | 공개 |  | Planted breathing accompanies the boss pose, including a long wind-up |
 | `bossNearScale` | 공개 |  | How much a duel boss grows as it walks up: 1 at its own line, 1.55 in the squad's face |
 | `brittle` |  |  | 병사를 다 잃고 한 명 더 잃으면(가장 작은 합친 병사를 줄줄이 나눠) keep을 넘는가 — 그때 나누기 하나가 합치기까지 부르지 않게 |
@@ -113,6 +115,7 @@
 - `boostRim`
 - `boostShellBand`
 - `boostShellTrail`
+- `bossArt`
 - `bossBody`
 - `bossFeedback`
 - `bossFrame`
