@@ -97,11 +97,11 @@ const EASE=Object.freeze({21:.85,22:.68,27:.8,33:.68,51:.9,64:.85,67:.75,87:.9,1
 /** Story stages are the hard ones. Road HP against a plain stage at the same place, fitted by bots so an average formation still wins
  *  but keeps about seven of ten troops (two stars). Below 1 = the pieces of that stage alone are hard enough. */
 const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.45,20:1.4,25:1.32,30:1.6,35:1.4,40:1.2,45:1.4,50:1.7,55:1.4,60:1.58,65:1.27,70:1.8,71:.5,75:.86,
-  80:.65,85:1.15,90:1.41,91:1.6,95:.7,100:1.36,105:.8,106:1.16,110:1.6,115:.5});
+  80:.65,85:1.15,90:1.41,91:1.6,95:.7,100:1.24,105:.8,106:1.16,110:1.6,115:.5});
 /** From the first settlement on nobody wins by standing still in front of a boss (user decision 2026-12-23), and a player who moves keeps
  *  most troops. [share of BOSS_SECS, the boss's own attack where its definition is too light]. A gate-keeper strikes seldom, so its blow
  *  is heavy. Fitted by bots: average formation, three opening units, three standing places, three dodging players. */
-const BOSS_FIT=Object.freeze({5:[1.1],40:[1.19],20:[1.1],
+const BOSS_FIT=Object.freeze({5:[1.09,12],40:[1.19],20:[1.1],
   16:[1.93,23], 17:[1.5,18], 18:[1.54,20], 19:[1.71,16], 21:[1.15,28], 22:[1.18,36], 23:[1.89,26], 24:[1.67,26], 25:[1.2], 26:[1.75,16], 27:[1,36], 28:[2.36,22], 29:[1.91,24],
   31:[2.23,18], 32:[2.01,18], 33:[2.11,18], 34:[2.12,28], 36:[2.5,30], 37:[2.2,25], 38:[3.4,25], 39:[2.2,25], 41:[3,25], 42:[3.8,25], 43:[2.67,30], 44:[3.1,25],
   45:[1.44], 46:[3.4,25], 47:[2.8,30], 48:[2.92,25], 49:[3.23,25], 50:[1.57], 51:[2.8,25], 52:[3.2,25], 53:[2.92,25], 54:[4.06,25], 56:[1.6,16], 57:[1.5,16],
