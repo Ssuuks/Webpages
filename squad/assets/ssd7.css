@@ -1207,6 +1207,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrTown[data-static-village] .town-news-open>span{flex:1;display:grid;gap:3px;min-width:0}
 #scrTown[data-static-village] #townNewsText{color:var(--ssd-text);font:500 13px/1.4 var(--ui-system-font);word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #scrTown[data-static-village] .town-news-head{display:flex;align-items:baseline;gap:8px}
+#scrTown[data-static-village] .town-news-head>*{flex:none;white-space:nowrap}
 #scrTown[data-static-village] .town-news-count{margin:0;white-space:nowrap}
 #scrTown[data-static-village] .town-news-open i{font-style:normal;color:#9bdbff;font-size:20px}
 #scrTown[data-static-village] #townNewsClose{align-self:center;width:48px;height:48px;color:var(--ssd-muted)}
