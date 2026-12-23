@@ -11,20 +11,29 @@ notices = {
     "난이도가 새로 맞춰졌어요": "알겠어요",
     "마을과 이야기가 생겼어요": "알겠어요",
     "1회차 엔딩": "확인",
+    "1장 엔딩": "확인",
+    "비상!": "확인",
+    "새로 열렸어요!": "확인",
     "진행을 지키는 방법": "다음에",
 }
+
+def settle(page):
+    quiet = 0   # 안내는 앞 안내를 닫은 뒤 늦게 이어서 뜰 수 있다
+    while quiet < 4:
+        page.wait_for_timeout(400)
+        if not page.locator("#scrNotice").is_visible():
+            quiet += 1
+            continue
+        quiet = 0
+        title = page.locator("#noticeTitle").inner_text()
+        page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
 
 def home(page):
     page.goto(base, wait_until="domcontentloaded")
     page.wait_for_function("window.__squad?.mode === 'landing'")
     page.locator("#landingPlay").tap()
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
-    for _ in range(6):
-        if not page.locator("#scrNotice").is_visible():
-            break
-        title = page.locator("#noticeTitle").inner_text()
-        page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
-        page.wait_for_timeout(900)
+    settle(page)
 
 def run(scenario):
     with sync_playwright() as p:
@@ -84,4 +93,51 @@ def scenario(page):
             page.wait_for_timeout(150)
     expect(page.locator("#scrRaid")).to_be_visible()
 
+def news_list(page):
+    """띠를 누르면 목록: 이동한 소식만 읽음, 닫기·뒤로는 그대로, 모두 확인은 전부."""
+    more = (prime.replace("async (last=1) =>", "async ([first,last]) =>", 1)
+                 .replace("for(let L=1;", "for(let L=first;", 1)
+                 .replace("if(last>=15&&", "if(first===1&&last>=15&&", 1))
+    page.evaluate(prime, 15)
+    page.evaluate(more, [16, 21])
+    home(page)
+    page.wait_for_timeout(700)
+    count = lambda: page.evaluate("__squad.data.town.news.length")
+    opener, sheet = page.locator("#townNewsOpen"), page.locator("#scrNotice")
+    box = opener.bounding_box()
+    assert box["height"] >= 48 and page.locator("#townNewsClose").bounding_box()["height"] >= 48, box
+    total = count()
+    assert total >= 2
+    opener.tap()
+    expect(sheet).to_be_visible()
+    expect(page.locator("#noticeTitle")).to_have_text("마을 소식")
+    assert sheet.evaluate("""s => {
+      const list=s.querySelector('.ssd-scroll'), sheet=s.querySelector('.sheet').getBoundingClientRect();
+      return sheet.top>=0 && sheet.bottom<=innerHeight && list.scrollWidth<=list.clientWidth+1 &&
+        list.parentElement.classList.contains('has-scroll')===(list.scrollHeight>list.clientHeight+1);
+    }""")
+    sheet.get_by_role("button", name="닫기", exact=True).tap()
+    expect(sheet).to_be_hidden()
+    assert count() == total
+    opener.tap()
+    page.evaluate("history.back()")
+    expect(sheet).to_be_hidden()
+    expect(page.locator("#scrTown")).to_be_visible()
+    assert count() == total
+    opener.tap()
+    row = page.locator('#noticeRows button[data-news="bond"]').first
+    name = row.locator("b").inner_text().split(" · ")[0]
+    row.tap()
+    expect(page.locator("#scrSocial")).to_be_visible()
+    expect(page.locator("#campScene h3")).to_have_text(name)
+    page.wait_for_function("n => __squad.data.town.news.length === n - 1", arg=total)
+    page.locator("#scrSocial .back").tap()
+    settle(page)
+    expect(page.locator("#townNews")).to_be_visible()
+    opener.tap()
+    sheet.get_by_role("button", name="모두 확인", exact=True).tap()
+    page.wait_for_function("__squad.data.town.news.length === 0")
+    expect(page.locator("#townNews")).to_be_hidden()
+
 run(scenario)
+run(news_list)
