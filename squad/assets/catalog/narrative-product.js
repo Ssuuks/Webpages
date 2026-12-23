@@ -6,7 +6,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p01_l05",
-    "source": "lore/SCENARIO.md:1363 #42721eed6d425740",
+    "source": "lore/SCENARIO.md:1429 #42721eed6d425740",
     "data": {
       "title": "C1-P01 네임드 조우 뒤",
       "trigger": "after",
@@ -198,7 +198,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p01_l10",
-    "source": "lore/SCENARIO.md:1374 #261aac8ccd3eb204",
+    "source": "lore/SCENARIO.md:1440 #261aac8ccd3eb204",
     "data": {
       "title": "C1-P01 네임드 조우 뒤",
       "trigger": "after",
@@ -306,7 +306,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p02_l05",
-    "source": "lore/SCENARIO.md:1381 #f99135737d925808",
+    "source": "lore/SCENARIO.md:1447 #f99135737d925808",
     "data": {
       "title": "C1-P02 네임드 조우 뒤",
       "trigger": "after",
@@ -405,7 +405,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p02_l10",
-    "source": "lore/SCENARIO.md:1387 #b1c028b7b7d1a73f",
+    "source": "lore/SCENARIO.md:1453 #b1c028b7b7d1a73f",
     "data": {
       "title": "C1-P02 네임드 조우 뒤",
       "trigger": "after",
@@ -483,7 +483,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p02_l15",
-    "source": "lore/SCENARIO.md:1392 #8c54ece5bc627b79",
+    "source": "lore/SCENARIO.md:1458 #8c54ece5bc627b79",
     "data": {
       "title": "C1-P02 네임드 조우 뒤",
       "trigger": "after",
@@ -561,7 +561,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p03_l05",
-    "source": "lore/SCENARIO.md:1397 #d368730b73640626",
+    "source": "lore/SCENARIO.md:1463 #d368730b73640626",
     "data": {
       "title": "C1-P03 네임드 조우 뒤",
       "trigger": "after",
@@ -639,7 +639,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p03_l10",
-    "source": "lore/SCENARIO.md:1402 #852d93d5b66dc448",
+    "source": "lore/SCENARIO.md:1468 #852d93d5b66dc448",
     "data": {
       "title": "C1-P03 네임드 조우 뒤",
       "trigger": "after",
@@ -777,7 +777,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:p03_l15_boss_encounter",
-    "source": "lore/SCENARIO.md:1409 #bc9667cac9829d31",
+    "source": "lore/SCENARIO.md:1475 #bc9667cac9829d31",
     "data": {
       "title": "와장창과 다시 맞서다",
       "trigger": "card",
@@ -972,7 +972,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p03_l15",
-    "source": "lore/SCENARIO.md:1409 #bc9667cac9829d31",
+    "source": "lore/SCENARIO.md:1475 #bc9667cac9829d31",
     "data": {
       "title": "C1-P03 네임드 조우 뒤",
       "trigger": "after",
@@ -1020,7 +1020,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p04_l05",
-    "source": "lore/SCENARIO.md:1419 #b5d9acec232d41e6",
+    "source": "lore/SCENARIO.md:1485 #b5d9acec232d41e6",
     "data": {
       "title": "C1-P04 네임드 조우 뒤",
       "trigger": "after",
@@ -1083,7 +1083,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p04_l10",
-    "source": "lore/SCENARIO.md:1423 #75f4ecf59dd4d09e",
+    "source": "lore/SCENARIO.md:1489 #75f4ecf59dd4d09e",
     "data": {
       "title": "C1-P04 네임드 조우 뒤",
       "trigger": "after",
@@ -1200,7 +1200,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p04_l16",
-    "source": "lore/SCENARIO.md:1429 #277978aeecd953a6",
+    "source": "lore/SCENARIO.md:1495 #277978aeecd953a6",
     "data": {
       "title": "C1-P04 네임드 조우 뒤",
       "trigger": "after",
@@ -1296,7 +1296,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p05_l05",
-    "source": "lore/SCENARIO.md:1434 #6150fb029732839d",
+    "source": "lore/SCENARIO.md:1500 #6150fb029732839d",
     "data": {
       "title": "C1-P05 네임드 조우 뒤",
       "trigger": "after",
@@ -1389,7 +1389,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p05_l10",
-    "source": "lore/SCENARIO.md:1440 #7c10d5837eab8bf6",
+    "source": "lore/SCENARIO.md:1506 #7c10d5837eab8bf6",
     "data": {
       "title": "C1-P05 네임드 조우 뒤",
       "trigger": "after",
@@ -1527,7 +1527,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p05_l16",
-    "source": "lore/SCENARIO.md:1447 #24f340cfc0f97625",
+    "source": "lore/SCENARIO.md:1513 #24f340cfc0f97625",
     "data": {
       "title": "C1-P05 네임드 조우 뒤",
       "trigger": "after",
@@ -1644,7 +1644,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p06_l05",
-    "source": "lore/SCENARIO.md:1453 #c2ebcbd521882277",
+    "source": "lore/SCENARIO.md:1519 #c2ebcbd521882277",
     "data": {
       "title": "C1-P06 네임드 조우 뒤",
       "trigger": "after",
@@ -1719,7 +1719,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p06_l11",
-    "source": "lore/SCENARIO.md:1457 #10761444d1d8d156",
+    "source": "lore/SCENARIO.md:1523 #10761444d1d8d156",
     "data": {
       "title": "C1-P06 네임드 조우 뒤",
       "trigger": "after",
@@ -1767,7 +1767,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p06_l15",
-    "source": "lore/SCENARIO.md:1460 #219d31e54dd854fe",
+    "source": "lore/SCENARIO.md:1526 #219d31e54dd854fe",
     "data": {
       "title": "C1-P06 네임드 조우 뒤",
       "trigger": "after",
@@ -4231,7 +4231,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_bingsu_first",
-    "source": "lore/SCENARIO.md:1467 #9511e0a7d88d9bdd",
+    "source": "lore/SCENARIO.md:1533 #9511e0a7d88d9bdd",
     "data": {
       "title": "교대인가?",
       "trigger": "card",
@@ -4630,7 +4630,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_nabi_bingsu",
-    "source": "lore/SCENARIO.md:1478 #689496b4416779ec",
+    "source": "lore/SCENARIO.md:1544 #689496b4416779ec",
     "data": {
       "title": "밤마다 한 바퀴",
       "trigger": "event",
@@ -4807,7 +4807,7 @@ export const productNarrativeDefinitions=()=>([
     "data": {
       "title": "과녁 두 개",
       "trigger": "event",
-      "priority": 304,
+      "priority": 290,
       "condition": {
         "kind": "all",
         "children": [
@@ -4817,28 +4817,27 @@ export const productNarrativeDefinitions=()=>([
               "kind": "trigger-event"
             },
             "op": "eq",
-            "value": "town-talk"
+            "value": "town-unlock"
           },
           {
             "kind": "compare",
             "metric": {
-              "kind": "max-cleared-level"
+              "kind": "ended-cycles"
             },
-            "op": "gte",
-            "value": 25
-          },
-          {
-            "kind": "compare",
-            "metric": {
-              "kind": "max-cleared-level"
-            },
-            "op": "lt",
-            "value": 56
+            "op": "eq",
+            "value": 0
           },
           {
             "kind": "fact",
             "fact": {
               "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "sniper"
             }
           },
           {
@@ -5276,7 +5275,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_penguin_bingsu",
-    "source": "lore/SCENARIO.md:1487 #fe0927d0b94db1e6",
+    "source": "lore/SCENARIO.md:1553 #fe0927d0b94db1e6",
     "data": {
       "title": "문 앞의 눈",
       "trigger": "event",
@@ -6801,7 +6800,7 @@ export const productNarrativeDefinitions=()=>([
     "data": {
       "title": "솥뚜껑",
       "trigger": "event",
-      "priority": 305,
+      "priority": 296,
       "condition": {
         "kind": "all",
         "children": [
@@ -6811,28 +6810,27 @@ export const productNarrativeDefinitions=()=>([
               "kind": "trigger-event"
             },
             "op": "eq",
-            "value": "town-talk"
+            "value": "town-unlock"
           },
           {
             "kind": "compare",
             "metric": {
-              "kind": "max-cleared-level"
+              "kind": "ended-cycles"
             },
-            "op": "gte",
-            "value": 30
-          },
-          {
-            "kind": "compare",
-            "metric": {
-              "kind": "max-cleared-level"
-            },
-            "op": "lt",
-            "value": 56
+            "op": "eq",
+            "value": 0
           },
           {
             "kind": "fact",
             "fact": {
               "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "bell"
             }
           },
           {
@@ -7095,7 +7093,7 @@ export const productNarrativeDefinitions=()=>([
     "data": {
       "title": "사라진 과녁",
       "trigger": "event",
-      "priority": 306,
+      "priority": 291,
       "condition": {
         "kind": "all",
         "children": [
@@ -7105,23 +7103,15 @@ export const productNarrativeDefinitions=()=>([
               "kind": "trigger-event"
             },
             "op": "eq",
-            "value": "town-talk"
+            "value": "town-unlock"
           },
           {
             "kind": "compare",
             "metric": {
-              "kind": "max-cleared-level"
+              "kind": "ended-cycles"
             },
-            "op": "gte",
-            "value": 31
-          },
-          {
-            "kind": "compare",
-            "metric": {
-              "kind": "max-cleared-level"
-            },
-            "op": "lt",
-            "value": 116
+            "op": "eq",
+            "value": 0
           },
           {
             "kind": "fact",
@@ -7132,7 +7122,7 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "guard-class-open",
+              "kind": "feature-new",
               "id": "heavy"
             }
           }
@@ -7365,7 +7355,7 @@ export const productNarrativeDefinitions=()=>([
     "data": {
       "title": "캄캄한 길목",
       "trigger": "event",
-      "priority": 307,
+      "priority": 295,
       "condition": {
         "kind": "all",
         "children": [
@@ -7375,28 +7365,27 @@ export const productNarrativeDefinitions=()=>([
               "kind": "trigger-event"
             },
             "op": "eq",
-            "value": "town-talk"
+            "value": "town-unlock"
           },
           {
             "kind": "compare",
             "metric": {
-              "kind": "max-cleared-level"
+              "kind": "ended-cycles"
             },
-            "op": "gte",
-            "value": 35
-          },
-          {
-            "kind": "compare",
-            "metric": {
-              "kind": "max-cleared-level"
-            },
-            "op": "lt",
-            "value": 56
+            "op": "eq",
+            "value": 0
           },
           {
             "kind": "fact",
             "fact": {
               "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "lamp"
             }
           },
           {
@@ -7867,8 +7856,1026 @@ export const productNarrativeDefinitions=()=>([
   },
   {
     "namespace": "narrative-scene",
+    "id": "narrative-scene:c1_unlock_mg_tower",
+    "source": "lore/SCENARIO.md:538 #58cc5724dcc15ec4",
+    "data": {
+      "title": "들고 뛸 사람",
+      "trigger": "event",
+      "priority": 293,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "town-unlock"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "mg_tower"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:nabi"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "모루가 기지에서 주워 온 기관총을 내려놓았다. 땅이 쿵 울렸다.",
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "weak"
+            }
+          ],
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "이걸 들고 싸워요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "들면 되지! 으으읍…!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "기관총은 꿈쩍도 하지 않았다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "그거 들고 뛸 사람은 저밖에 없어요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "모루 씨는 맨날 출격하시잖아요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "…안 들면 되잖아.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "나비가 마을 입구를 가리켰다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "저기 높이 올려놓고, 거기서 쏴.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "오! 모루, 들었지?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "…올리는 건 또 저고요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:c1_unlock_engineer",
+    "source": "lore/SCENARIO.md:551 #990fa4b9dc1c00e1",
+    "data": {
+      "title": "식탁이 없다",
+      "trigger": "event",
+      "priority": 292,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "town-unlock"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "engineer"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "저녁을 먹으려는데 식탁이 없었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "식탁 어디 갔어요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "저… 길목에요. 지난번 행렬 때 막을 게 없어서요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "그럼 우리 집 문짝은?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "그것도요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "길목에 식탁과 문짝이 나란히 서 있었다. 식탁은 다리가 하나 없었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": []
+          }
+        },
+        {
+          "who": "resident",
+          "text": "맨 앞에 달려오던 놈이 여기 걸려서 넘어졌어요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "…좋은 식탁이었네.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "다음엔 판자로 해요. 밥은 앉아서 먹게.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "네! 못 쓰는 판자부터 모아 놓을게요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:c1_unlock_mortar",
+    "source": "lore/SCENARIO.md:563 #4ae7c57dd0019be7",
+    "data": {
+      "title": "굴뚝 아니고",
+      "trigger": "event",
+      "priority": 294,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "town-unlock"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "mortar"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:nabi"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "br_p02_chief"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "주민들이 도시에서 실어 온 고철을 내렸다. 굵은 쇠통이 하나 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "chief",
+          "text": "이거 굴뚝 하면 딱이겄네.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "할머니, 밑이 막혔는데요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "chief",
+          "text": "그럼 절구로 쓰지 뭐.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "지나가던 나비가 걸음을 멈췄다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "nabi",
+                "slot": "right",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "…그거 박격포야.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "nabi",
+                "slot": "right",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "chief",
+          "text": "박 뭐?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "nabi",
+                "slot": "right",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "포탄 넣으면 날아가. 저 언덕 너머까지.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "nabi",
+                "slot": "right",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "할머니가 들고 있던 절굿공이를 슬그머니 내려놓았다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "할머니! 그거 저 주세요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "chief",
+                "slot": "left",
+                "art": "fullbody.chief.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:c1_unlock_medic",
+    "source": "lore/SCENARIO.md:575 #84c9eecc9dd0385f",
+    "data": {
+      "title": "그저께 다친 팔",
+      "trigger": "event",
+      "priority": 297,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "town-unlock"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "medic"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "보건소 앞에 수비대원이 팔을 뒤로 감추고 서 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "어? 다치셨어요? 봐도 돼요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "left",
+                "art": "clean:bori",
+                "expression": "happy"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "아, 아뇨! 바쁘신데 저는 나중에요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "left",
+                "art": "clean:bori",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "언제 다치셨는데요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "left",
+                "art": "clean:bori",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "…그저께요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "left",
+                "art": "clean:bori",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "그저께요?!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "left",
+                "art": "clean:bori",
+                "expression": "serious"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "의료 인력이 구급 가방을 메고 나왔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "medic",
+                "slot": "left",
+                "art": "fullbody.medic.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "medic",
+          "text": "다음엔 저희도 같이 나갈게요. 다치면 바로 보게.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "medic",
+                "slot": "left",
+                "art": "fullbody.medic.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "거긴 위험해요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "medic",
+                "slot": "left",
+                "art": "fullbody.medic.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "medic",
+          "text": "그저께 다친 팔을 오늘 보는 게 더 위험해요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "medic",
+                "slot": "left",
+                "art": "fullbody.medic.vn.base",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "저도 갈래요! 방금 다친 데는 저도 잘 못 봤단 말이에요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "left",
+                "art": "clean:bori",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "medic",
+          "text": "보리 씨는 여기 계세요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "medic",
+                "slot": "left",
+                "art": "fullbody.medic.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
     "id": "narrative-scene:br_p03_city_entry",
-    "source": "lore/SCENARIO.md:605 #f5c702b4c227af28",
+    "source": "lore/SCENARIO.md:666 #f5c702b4c227af28",
     "data": {
       "title": "집을 지으러 가자",
       "trigger": "card",
@@ -8089,7 +9096,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep2",
-    "source": "lore/SCENARIO.md:622 #2722ac0c29ec160d",
+    "source": "lore/SCENARIO.md:683 #2722ac0c29ec160d",
     "data": {
       "title": "L10 건축 물자 완료",
       "trigger": "event",
@@ -8264,7 +9271,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep3",
-    "source": "lore/SCENARIO.md:633 #09d2c31258a67fff",
+    "source": "lore/SCENARIO.md:694 #09d2c31258a67fff",
     "data": {
       "title": "EP3 — L15 마을 행정부",
       "trigger": "after",
@@ -8732,7 +9739,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep4",
-    "source": "lore/SCENARIO.md:661 #3bde08bb0f274649",
+    "source": "lore/SCENARIO.md:722 #3bde08bb0f274649",
     "data": {
       "title": "L20 와장창",
       "trigger": "card",
@@ -9054,7 +10061,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep4_after",
-    "source": "lore/SCENARIO.md:675 #25d09ace0c2bb557",
+    "source": "lore/SCENARIO.md:736 #25d09ace0c2bb557",
     "data": {
       "title": "길과 표지판이 남았다",
       "trigger": "after",
@@ -9245,7 +10252,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep5",
-    "source": "lore/SCENARIO.md:689 #322fd50fedd95786",
+    "source": "lore/SCENARIO.md:750 #322fd50fedd95786",
     "data": {
       "title": "오래된 경위서",
       "trigger": "after",
@@ -9446,7 +10453,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_3",
-    "source": "lore/SCENARIO.md:704 #3341c5b9ca46406c",
+    "source": "lore/SCENARIO.md:765 #3341c5b9ca46406c",
     "data": {
       "title": "송신탑의 불",
       "trigger": "after",
@@ -9547,7 +10554,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep7",
-    "source": "lore/SCENARIO.md:711 #5f51991cd97475d3",
+    "source": "lore/SCENARIO.md:772 #5f51991cd97475d3",
     "data": {
       "title": "이제 저희가 지키겠습니다",
       "trigger": "after",
@@ -9892,7 +10899,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p04_forest_entry",
-    "source": "lore/SCENARIO.md:772 #bb1a165ba2dd3649",
+    "source": "lore/SCENARIO.md:833 #bb1a165ba2dd3649",
     "data": {
       "title": "숲으로",
       "trigger": "card",
@@ -10084,7 +11091,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_bogeul_first",
-    "source": "lore/SCENARIO.md:1508 #2abad9528a99b698",
+    "source": "lore/SCENARIO.md:1574 #2abad9528a99b698",
     "data": {
       "title": "토닥이는 버섯",
       "trigger": "card",
@@ -10275,7 +11282,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep2",
-    "source": "lore/SCENARIO.md:785 #dbbd75f4e34bd4e6",
+    "source": "lore/SCENARIO.md:846 #dbbd75f4e34bd4e6",
     "data": {
       "title": "이슬의 장보기",
       "trigger": "card",
@@ -10589,7 +11596,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_bogeul_basket",
-    "source": "lore/SCENARIO.md:1518 #4dce61d3f135bdb3",
+    "source": "lore/SCENARIO.md:1584 #4dce61d3f135bdb3",
     "data": {
       "title": "바구니 속 버섯",
       "trigger": "card",
@@ -10807,7 +11814,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep3",
-    "source": "lore/SCENARIO.md:802 #f787414b75c3d0c9",
+    "source": "lore/SCENARIO.md:863 #f787414b75c3d0c9",
     "data": {
       "title": "새로운 단골",
       "trigger": "event",
@@ -11217,7 +12224,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep4",
-    "source": "lore/SCENARIO.md:824 #bf40679e29cf001e",
+    "source": "lore/SCENARIO.md:885 #bf40679e29cf001e",
     "data": {
       "title": "자기 집을 잊은 사람",
       "trigger": "card",
@@ -11523,36 +12530,92 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_infirmary_after",
-    "source": "lore/SCENARIO.md:839 #064f1327ae5aefed",
+    "source": "lore/SCENARIO.md:900 #dc2dd43088c00440",
     "data": {
-      "title": "보건소 앞",
-      "trigger": "after",
-      "priority": 0,
+      "title": "바닥이 편해요",
+      "trigger": "event",
+      "priority": 299,
       "condition": {
         "kind": "all",
         "children": [
           {
             "kind": "compare",
             "metric": {
-              "kind": "trigger-cycle"
+              "kind": "trigger-event"
             },
             "op": "eq",
-            "value": 1
+            "value": "town-unlock"
           },
           {
             "kind": "compare",
             "metric": {
-              "kind": "max-cleared-level"
+              "kind": "ended-cycles"
             },
             "op": "eq",
-            "value": 66
+            "value": 0
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "infirmary"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-open",
+              "id": "medic"
+            }
           }
         ]
       },
       "frames": [
         {
           "who": "narr",
-          "text": "보건소 앞에 주민과 수비대원이 한 줄로 서 있었다.",
+          "text": "보건소 침대가 모자라 수비대원이 바닥에 누워 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "어머, 여기서 주무시면 안 돼요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "left",
+                "art": "clean:bori",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "침대는 어르신들이 쓰셔야죠. 저는 바닥이 편해요.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -11573,37 +12636,28 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "bori",
-          "text": "보건소에는 마을 환자분들이 계속 오세요.",
+          "text": "등에 자국 다 났는데요?",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "bori",
-                "slot": "center",
+                "slot": "left",
                 "art": "clean:bori",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
           }
         },
         {
-          "who": "bori",
-          "text": "수비대에서 다친 분들도 따로 돌볼 자리가 있으면 좋겠어요.",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "medic",
-          "text": "그럼 방어를 맡은 분들 곁에 의무실을 마련하겠습니다.",
+          "who": "narr",
+          "text": "의료 인력이 열쇠를 흔들며 들어왔다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -11615,23 +12669,71 @@ export const productNarrativeDefinitions=()=>([
               },
               {
                 "who": "medic",
+                "slot": "right",
                 "art": "fullbody.medic.vn.base",
-                "expression": "normal",
-                "slot": "right"
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "medic",
+          "text": "옆집이 비었대요. 거기 침대 놓을까요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "left",
+                "art": "clean:bori",
+                "expression": "normal"
+              },
+              {
+                "who": "medic",
+                "slot": "right",
+                "art": "fullbody.medic.vn.base",
+                "expression": "normal"
               }
             ]
           }
         },
         {
           "who": "bori",
-          "text": "네! 아픈 분들이 기다리지 않게 해요!",
+          "text": "네! 그럼 거기도 그림 붙여도 돼요?",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "bori",
-                "slot": "center",
+                "slot": "left",
                 "art": "clean:bori",
+                "expression": "happy"
+              },
+              {
+                "who": "medic",
+                "slot": "right",
+                "art": "fullbody.medic.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "…그림은 여기만요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "left",
+                "art": "clean:bori",
+                "expression": "happy"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
@@ -11643,7 +12745,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep5",
-    "source": "lore/SCENARIO.md:847 #9762167481819d10",
+    "source": "lore/SCENARIO.md:911 #9762167481819d10",
     "data": {
       "title": "사라지는 이름",
       "trigger": "card",
@@ -12030,43 +13132,70 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_scout_after",
-    "source": "lore/SCENARIO.md:865 #f8923d962ccbe7e7",
+    "source": "lore/SCENARIO.md:929 #370c73ce8a0f4b0d",
     "data": {
       "title": "숲길 지도",
-      "trigger": "after",
-      "priority": 0,
+      "trigger": "event",
+      "priority": 298,
       "condition": {
         "kind": "all",
         "children": [
           {
             "kind": "compare",
             "metric": {
-              "kind": "trigger-cycle"
+              "kind": "trigger-event"
             },
             "op": "eq",
-            "value": 1
+            "value": "town-unlock"
           },
           {
             "kind": "compare",
             "metric": {
-              "kind": "max-cleared-level"
+              "kind": "ended-cycles"
             },
             "op": "eq",
-            "value": 71
+            "value": 0
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "scout"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:sprite"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:cat"
+            }
           }
         ]
       },
       "frames": [
         {
           "who": "narr",
-          "text": "마을로 돌아오자 주민들이 직접 그린 숲길 지도를 내밀었다.",
+          "text": "주민들이 직접 그린 숲길 지도를 내밀었다.",
           "visual": {
-            "background": "town-lit",
+            "background": "town-plaza",
             "actors": [
               {
-                "who": "cat",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
@@ -12080,62 +13209,83 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "resident",
-          "text": "매번 기다리기만 할 수는 없잖아요.",
+          "text": "저희가 그려 봤어요. 마을 둘레 길이에요.",
           "visual": {
-            "background": "town-lit",
+            "background": "town-plaza",
             "actors": [
               {
-                "who": "cat",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
                 "who": "resident",
+                "slot": "right",
                 "art": "fullbody.resident.vn.base",
-                "expression": "normal",
-                "slot": "right"
-              }
-            ]
-          }
-        },
-        {
-          "who": "resident",
-          "text": "저희도 마을 둘레 길부터 살펴볼게요.",
-          "visual": {
-            "background": "town-lit",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "left",
-                "art": "clean:cat",
                 "expression": "normal"
-              },
-              {
-                "who": "resident",
-                "art": "fullbody.resident.vn.base",
-                "expression": "normal",
-                "slot": "right"
               }
             ]
           }
         },
         {
           "who": "sprite",
-          "text": "길 잘 모르면 나한테 물어봐! 내가 아는 길은 많거든!",
+          "text": "어? 여기 틀렸어! 이리로 가면 낭떠러지야!",
           "visual": {
-            "background": "town-lit",
+            "background": "town-plaza",
             "actors": [
               {
-                "who": "cat",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:cat",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "resident",
                 "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "…어쩐지 어제 한참 헤맸어요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
                 "art": "clean:sprite",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "모르면 나한테 물어봐! 내가 아는 길은 많거든!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "happy"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
@@ -12143,20 +13293,41 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "좋습니다.",
+          "text": "다음부터는 어디로 가시는지 적어 두고 가시죠.",
           "visual": {
-            "background": "town-lit",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "cat",
                 "slot": "left",
                 "art": "clean:cat",
-                "expression": "serious"
+                "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "resident",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "그럼 행렬이 어디쯤 왔는지도 보고 올까요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "left",
+                "art": "clean:cat",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
@@ -12164,20 +13335,20 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "수비대에 정찰조를 마련하고 돌아오는 길도 확인해 둡시다.",
+          "text": "…그건 제가 부탁드리고 싶었습니다.",
           "visual": {
-            "background": "town-lit",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "cat",
                 "slot": "left",
                 "art": "clean:cat",
-                "expression": "serious"
+                "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "resident",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
@@ -12189,7 +13360,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_bogeul_last",
-    "source": "lore/SCENARIO.md:1529 #a1c4a9741238ce69",
+    "source": "lore/SCENARIO.md:1595 #a1c4a9741238ce69",
     "data": {
       "title": "이름 위에 웅크린",
       "trigger": "card",
@@ -12411,7 +13582,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep6",
-    "source": "lore/SCENARIO.md:876 #fdb56f773fc23a86",
+    "source": "lore/SCENARIO.md:942 #fdb56f773fc23a86",
     "data": {
       "title": "뽀글이",
       "trigger": "after",
@@ -12546,7 +13717,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_4",
-    "source": "lore/SCENARIO.md:886 #eab01aa79cf2fa21",
+    "source": "lore/SCENARIO.md:952 #eab01aa79cf2fa21",
     "data": {
       "title": "사상자 없음",
       "trigger": "after",
@@ -12855,7 +14026,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep8",
-    "source": "lore/SCENARIO.md:903 #21cd04508ecdbe57",
+    "source": "lore/SCENARIO.md:969 #21cd04508ecdbe57",
     "data": {
       "title": "내일 또 오자",
       "trigger": "after",
@@ -13143,7 +14314,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p05_volcano_entry",
-    "source": "lore/SCENARIO.md:954 #d0bf1526dcef9642",
+    "source": "lore/SCENARIO.md:1020 #d0bf1526dcef9642",
     "data": {
       "title": "불이 모자란 마을",
       "trigger": "card",
@@ -13417,7 +14588,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_hareuruk_first",
-    "source": "lore/SCENARIO.md:1539 #db27a921f713d5d4",
+    "source": "lore/SCENARIO.md:1605 #db27a921f713d5d4",
     "data": {
       "title": "뭐든 옮겨!",
       "trigger": "card",
@@ -13657,7 +14828,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep2",
-    "source": "lore/SCENARIO.md:975 #63e29a9a90fe3311",
+    "source": "lore/SCENARIO.md:1041 #63e29a9a90fe3311",
     "data": {
       "title": "바쁘게 아무것도 안 하는 기계",
       "trigger": "card",
@@ -14111,7 +15282,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep3",
-    "source": "lore/SCENARIO.md:998 #97ac523c34af9a81",
+    "source": "lore/SCENARIO.md:1064 #97ac523c34af9a81",
     "data": {
       "title": "힘을 아껴야 또 쓰지",
       "trigger": "after",
@@ -14438,7 +15609,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep3_l15",
-    "source": "lore/SCENARIO.md:998 #97ac523c34af9a81",
+    "source": "lore/SCENARIO.md:1064 #97ac523c34af9a81",
     "data": {
       "title": "기술이 마을에 남는다",
       "trigger": "after",
@@ -14576,7 +15747,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep4",
-    "source": "lore/SCENARIO.md:1025 #458a80c7e8bdfdcf",
+    "source": "lore/SCENARIO.md:1091 #458a80c7e8bdfdcf",
     "data": {
       "title": "일보다 사람이 먼저",
       "trigger": "card",
@@ -14963,7 +16134,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep5",
-    "source": "lore/SCENARIO.md:1045 #ec00db555263a8d9",
+    "source": "lore/SCENARIO.md:1111 #ec00db555263a8d9",
     "data": {
       "title": "화르륵",
       "trigger": "card",
@@ -15249,7 +16420,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep6",
-    "source": "lore/SCENARIO.md:1060 #f80f4f2fd11b69b5",
+    "source": "lore/SCENARIO.md:1126 #f80f4f2fd11b69b5",
     "data": {
       "title": "발전소가 조용해졌다",
       "trigger": "after",
@@ -15444,7 +16615,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_5",
-    "source": "lore/SCENARIO.md:1071 #3e22a17eccf58c3f",
+    "source": "lore/SCENARIO.md:1137 #3e22a17eccf58c3f",
     "data": {
       "title": "오늘은 불을 켜고 밥을 먹자",
       "trigger": "after",
@@ -16180,7 +17351,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep1",
-    "source": "lore/SCENARIO.md:1155 #3487fe78e775d064",
+    "source": "lore/SCENARIO.md:1221 #3487fe78e775d064",
     "data": {
       "title": "다시 켜진 불빛",
       "trigger": "card",
@@ -16749,7 +17920,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_gomgom_first",
-    "source": "lore/SCENARIO.md:1551 #43e87da32d810a95",
+    "source": "lore/SCENARIO.md:1617 #43e87da32d810a95",
     "data": {
       "title": "똑같이 도는 둘",
       "trigger": "card",
@@ -16952,7 +18123,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep3",
-    "source": "lore/SCENARIO.md:1189 #56d7f5ac77a251eb",
+    "source": "lore/SCENARIO.md:1255 #56d7f5ac77a251eb",
     "data": {
       "title": "단골손님",
       "trigger": "after",
@@ -17186,7 +18357,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep4",
-    "source": "lore/SCENARIO.md:1205 #dc8a7a03df567d3c",
+    "source": "lore/SCENARIO.md:1271 #dc8a7a03df567d3c",
     "data": {
       "title": "손님 어디 계세요?",
       "trigger": "card",
@@ -17480,7 +18651,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_memory_before",
-    "source": "lore/SCENARIO.md:1224 #314d3c036dd7e13a",
+    "source": "lore/SCENARIO.md:1290 #314d3c036dd7e13a",
     "data": {
       "title": "함께 서 있던 사람",
       "trigger": "card",
@@ -17572,7 +18743,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_theatre_after",
-    "source": "lore/SCENARIO.md:1221 #f8a5237cd2ca37ab",
+    "source": "lore/SCENARIO.md:1287 #f8a5237cd2ca37ab",
     "data": {
       "title": "공연장 통로",
       "trigger": "after",
@@ -17613,7 +18784,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:confession",
-    "source": "lore/SCENARIO.md:1230 #c1ae14b06e999ad6",
+    "source": "lore/SCENARIO.md:1296 #c1ae14b06e999ad6",
     "data": {
       "title": "둘만의 약속",
       "trigger": "after",
@@ -17994,7 +19165,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p06_empty_costume",
-    "source": "lore/SCENARIO.md:1259 #823936abc3a487bc",
+    "source": "lore/SCENARIO.md:1325 #823936abc3a487bc",
     "data": {
       "title": "빈 탈",
       "trigger": "card",
@@ -18196,7 +19367,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_empty_costume_after",
-    "source": "lore/SCENARIO.md:1271 #9fbc6695c88fbc61",
+    "source": "lore/SCENARIO.md:1337 #9fbc6695c88fbc61",
     "data": {
       "title": "빈 탈",
       "trigger": "ending",
@@ -18435,7 +19606,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:ending1",
-    "source": "lore/SCENARIO.md:1287 #f57af563a17839b7",
+    "source": "lore/SCENARIO.md:1353 #f57af563a17839b7",
     "data": {
       "title": "우리가 해냈다",
       "trigger": "ending",
@@ -18970,7 +20141,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep9",
-    "source": "lore/SCENARIO.md:1315 #0169159c0fc37a42",
+    "source": "lore/SCENARIO.md:1381 #0169159c0fc37a42",
     "data": {
       "title": "이제는 맡길 수 있다",
       "trigger": "ending",
@@ -33643,7 +34814,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_jangchang_first",
-    "source": "lore/SCENARIO.md:1497 #5c03e037b2470f73",
+    "source": "lore/SCENARIO.md:1563 #5c03e037b2470f73",
     "data": {
       "title": "밤마다 벽을 쌓는 분",
       "trigger": "card",

@@ -1,7 +1,8 @@
 // N01 evaluation for C01's validated inert conditions; unknown is not false.
 import {endedCycles,totalStars} from '../store.js';
 import {SCENES} from '../story.js';
-import {raidDue,firstRaidSafeReturn,classOpen} from '../guard.js';
+import {raidDue,firstRaidSafeReturn} from '../guard.js';
+import {VILLAGE_FEATURES,featureOpen,featureNew} from '../unlocks.js';
 import {isAway} from '../mates.js';
 import {townStage} from '../town.js';
 import {legacyMate,own} from './narrative-context.js';
@@ -39,7 +40,8 @@ export function narrativeFacts(d,extra={}){
         case 'member-present':return key?own(d.mates,key)&&!isAway(d,key):undefined;
         case 'no-alarm':return !raidDue(d);
         case 'guard-formed':return !!(d.guard&&d.guard.n>0);
-        case 'guard-class-open':return typeof f.id==='string'?classOpen(d,f.id):undefined;
+        case 'feature-open':return VILLAGE_FEATURES.includes(f.id)?featureOpen(d,f.id):undefined;
+        case 'feature-new':return VILLAGE_FEATURES.includes(f.id)?featureNew(d,f.id):undefined;
         case 'first-raid-safe-return':return extra.safeVillage===true&&d.story.seen.includes('raid_form')&&firstRaidSafeReturn(d);
         default:return undefined;
       }
