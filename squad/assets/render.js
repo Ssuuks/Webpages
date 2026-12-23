@@ -66,6 +66,10 @@ export function nativeFoeIdleFrame(t, seed=0, walkOnly=false, reduced=false) {
   const i=(Math.floor(t*(walkOnly?6:4)+seed)) & (walkOnly?7:3);
   return walkOnly?i:(i===3?1:i);
 }
+/** How much a duel boss grows as it walks up: 1 at its own line, 1.55 in the squad's face. Camera distances in metres. */
+export function bossNearScale(squadDist, bossDist) {
+  return squadDist > 0 && bossDist > 0 ? Math.max(1, Math.min(1.55, squadDist / bossDist / 0.56)) : 1;
+}
 // Planted breathing accompanies the boss pose, including a long wind-up. Real stun,
 // recovery, flight and charge poses retain their exact shape (and no extra motion in reduced mode).
 export function bossIdleBreath(t,b,{active=true,reduced=false,charge=false}={}) {
@@ -4199,9 +4203,11 @@ export function createRenderer(cvs, opt = {}) {
     if (b.hp <= 0) return null;
     if (b.rest > 0) return 6;
     if (b.air !== null) return 3;
-    if (b.swing !== null) return b.swing > 0.95 ? 4 : b.swing < 0.5 ? 3 : 0;
-    if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss')) return 3;
-    if (!b.decoy && (s.bossPatternFired ?? []).some((t) => t > s.t)) return 4;
+    // Midboss sheets raise the arm on frame 4 and land the blow on frame 5; named bosses use 3 and 4.
+    const mid = isMidBossDef(b.def), windup = mid ? 4 : 3, blow = mid ? 5 : 4;
+    if (b.swing !== null) return b.swing > 0.95 ? blow : b.swing < 0.5 ? windup : 0;
+    if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss')) return windup;
+    if (!b.decoy && (s.bossPatternFired ?? []).some((t) => t > s.t)) return blow;
     return [0, 1, 2, 7][((s.t * 8) | 0) & 3];
   }
   function drawBoss(s, b, lag, bio, chargePose) {
@@ -4303,7 +4309,8 @@ export function createRenderer(cvs, opt = {}) {
     const bossSource=pxBoss?hdSrc.get(pxBoss):null;
     // Do not normalize native art against legacy sheets or ink height. Preserve pose and planted feet.
     // A boss that walks up to the squad must look close: duel bosses grow with the projection past their arena size.
-    const nativeBossScale = b.rest === undefined ? 1 : clamp(P.s / 17, 1, 1.9);
+    // The gap to the squad counts too, so coming closer is visible on a small phone (full size from about 19 m away).
+    const nativeBossScale = b.rest === undefined ? 1 : Math.max(clamp(P.s / 17, 1, 1.9), bossNearScale(s.squad.z - view.camZ, z - view.camZ));
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
     const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
