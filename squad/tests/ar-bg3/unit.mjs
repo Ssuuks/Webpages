@@ -460,3 +460,13 @@ test('HUD distinguishes real medic healing from periodic hero regeneration',asyn
  for(let i=0;i<120&&!b.result();i++)b.step({});
  assert.ok(b.state().squad.ledger.healed>0,'medic actually restores lost troops');
 });
+
+test('recovery line sits under the troop number: count and one-decimal rate, hidden when nobody can return',async()=>{
+  const {recoveryHudModel}=await import('../../assets/battle/hud-status.js');
+  const at=(pool,recoveryRate,phase='run')=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp:[]}});
+  assert.deepEqual(at(292.9,.8),{pool:'292명',rate:'+0.8/s'});
+  assert.deepEqual(at(3,0),{pool:'3명',rate:''});
+  assert.equal(at(3,.02).rate,'+0.1/s');
+  assert.equal(at(.4,.3),null);
+  assert.equal(at(30,.3,'won'),null);
+});
