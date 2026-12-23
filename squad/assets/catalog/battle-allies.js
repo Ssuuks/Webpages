@@ -183,7 +183,7 @@ export const battle = [
   special('sniper', '저격수', 'snipe', 'highestHp'),
   special('rocket', '로켓병', 'rocket', 'densest'),
   special('flame', '화염병', 'flame', 'densest'),
-  hmod('mungchi-passive', [linear('gate.bonus',0.06,0.008,{of:'gain'})]),
+  hmod('mungchi-passive', [linear('gate.bonus',0.04,0.004,{of:'gain'})]),
   // 마을 방어에는 게이트가 없어 예전 충돌 손실 감소를 그대로 쓴다.
   hmod('mungchi-defense', [linear('loss.contact',0.1,0.01)]),
   hmod('mungchi-horn', [linear('attack.mul',1.12,0.02,{src:['body','special']})]),
@@ -213,7 +213,7 @@ export const battle = [
   hmod('support-fox', [linear('attack.mul',1.1,0.035,{src:['hero']})]),
   hmod('support-sprite', [linear('loss.reduce',0.07,0.02)]),
   hmod('support-newt', [linear('attack.mul',1.1625,0.0375,{src:['special']})]),
-  hmod('support-mungchi', [linear('gate.bonus',0.04375,0.00625,{of:'gain'})]),
+  hmod('support-mungchi', [linear('gate.bonus',0.025,0.0025,{of:'gain'})]),
   hmod('support-mungchi-defense', [linear('attack.mul',1.08,0.027,{src:['body']})]),
   hmod('support-bori', [linear('heal.periodic',0.012,0.003,{of:'lost'})]),
   hmod('support-nabi', [linear('attack.mul',1.1,0.03,targetSpecial('sniper')),linear('attack.speed',1.12,0.035,targetSpecial('sniper'))]),

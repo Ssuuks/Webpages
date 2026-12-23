@@ -75,19 +75,32 @@ export function createTrainingView(ctx) {
     ctx.refresh();
     return r || { ok: false };
   }
-  function abilities(id) {
+  /* 다음 레벨(nextLv)이 있으면 달라지는 숫자를 '지금 → 다음'으로 같은 자리에 보여준다. */
+  function values(tag, now, next) {
+    const p = el(tag);
+    for (const part of ctx.withNextValues(now, next)) {
+      if (typeof part === 'string') p.append(document.createTextNode(part));
+      else p.append(document.createTextNode(part[0] + ' → '), el('strong', 'ssd-up', part[1]));
+    }
+    return p;
+  }
+  function abilities(id, nextLv = 0) {
     const d = ctx.data(), H = ctx.HEROES[id];
     const box = el('div', 'ssd-abilities');
     if (!H) return box;
     const notes = ctx.combatNotes(d, id);
+    const next = nextLv ? ctx.combatNotes(d, id, nextLv) : null;
     box.append(el('small', 'ssd-hint', '마을 방어에서는 효과가 일부 다름'));
     const growth = ctx.growthOf(id);
-    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', growth[3] ? '기본 공격 · ' + growth[3] : '대장 기본 공격 성장'), el('p', '', growth[1])); box.append(g); }
+    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', growth[3] ? '기본 공격 · ' + growth[3] : '대장 기본 공격 성장'), el('p', '', growth[1]));
+      const power = ctx.basicPower(d, id);
+      if (power) g.append(values('p', '공격력 ' + power, next ? '공격력 ' + ctx.basicPower(d, id, nextLv) : null));
+      box.append(g); }
     for (const [name, j] of [[notes?.passiveName, 0], [notes?.skillName, 1]]) {
       const desc = j ? notes?.skill : notes?.passive;
       if (!desc) continue;
       const a = el('div', 'ssd-ability');
-      a.append(el('b', '', name ?? (j ? '대장 스킬' : '지속 효과')), el('small', '', j ? `스킬 충전 ${notes.cd}초` : '지속 효과'), el('p', '', twoLines(desc)));
+      a.append(el('b', '', name ?? (j ? '대장 스킬' : '지속 효과')), el('small', '', j ? `스킬 충전 ${notes.cd}초` : '지속 효과'), values('p', twoLines(desc), next ? twoLines(j ? next.skill : next.passive) : null));
       box.append(a);
     }
     if (notes?.support) {
@@ -107,26 +120,13 @@ export function createTrainingView(ctx) {
     const cost = ctx.heroCost(lv);
     return { lv, cost, ready: d.coins >= cost };
   }
-  function preview(lv, changes) {
-    const box = el('div', 'ssd-next');
-    box.append(el('b', '', `Lv.${lv}에서 바뀌는 것`));
-    for (const c of changes) {
-      const line = el('div');
-      const what = el('span'); what.append(el('small', '', c.name), document.createTextNode(c.text));
-      const value = el('em'); value.append(el('s', '', c.from), document.createTextNode(' → '), el('strong', '', c.to));
-      line.append(what, value); box.append(line);
-    }
-    return box;
-  }
   function growth(id) {
-    const up = levelUp(id), list = el('div', 'ssd-list'), notes = abilities(id), out = [];
+    const up = levelUp(id), list = el('div', 'ssd-list'), notes = abilities(id, up && up.cost != null ? up.lv + 1 : 0), out = [];
     if (up) {
       list.append(up.cost == null
         ? row({ lead: icon('up'), title: '레벨업', desc: `Lv.${up.lv} · 지금 단계 최대`, right: '' })
         : row({ lead: icon('up'), title: '레벨업', desc: `Lv.${up.lv} → ${up.lv + 1}`, right: price(up.cost), disabled: !up.ready, onClick: () => act({ type: 'raise-lead', id: 'mate:' + id }) }));
       out.push(list);
-      const changes = up.cost == null ? [] : ctx.levelChanges(id, up.lv);
-      if (changes.length) out.push(preview(up.lv + 1, changes));
     }
     if (notes.childElementCount) out.push(notes);
     return out;
