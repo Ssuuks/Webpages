@@ -95,6 +95,8 @@ const EASE=Object.freeze({21:.85,22:.85,51:.9,64:.85,67:.75,87:.9});
  *  but keeps about seven of ten troops (two stars). Below 1 = the pieces of that stage alone are hard enough. */
 const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.45,20:1.4,25:1.7,30:1.6,35:1.4,40:1.2,45:1.4,50:1.7,55:1.4,60:1.8,65:1.8,70:1.8,71:1.7,75:1.35,
   80:.65,85:1.15,90:1.6,91:1.6,95:.7,100:1.7,105:1.15,106:1.5,110:1.6,115:.5});
+/** Boss HP on story stages where a squad that cleared the road well still won by standing still (review of #672). */
+const STORY_BOSS=Object.freeze({45:1.1,50:1.1,85:1.1});
 const toughAt=L=>{const i=Math.max(1,TOUGH.findIndex(([l])=>L<=l)),[a,x]=TOUGH[i-1],[b,y]=TOUGH[i];return Math.round((x+(y-x)*(L-a)/(b-a))*(EASE[L]??1));};
 /** What bots did clearly better with on these roads. The other types showed no steady difference here, so their card advises nothing. */
 const FITS=Object.freeze({elite:Object.freeze({guns:['marksman'],ammo:[],heroes:[]})});
@@ -130,7 +132,7 @@ export function c01Map(L){
   const units=story||L%2?[]:known('boxes',['medic','sniper','rocket'],L);
   const kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid';
   const line=story?.line??(vars.traps?'':vars.walls?'여러 적과 벽이 섞인 보통 길':'적을 헤치고 달리는 보통 길');
-  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)],units,ramp:true},hard,line};
+  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*(STORY_BOSS[L]??1),units,ramp:true},hard,line};
 }
 /** The campaign level of a chapter one stage. The older generator still lends the shell (number, speed, tag, boss walk). */
 export function prepareC01CampaignLevel(L,{prepareShell=prepareLevel}={}){

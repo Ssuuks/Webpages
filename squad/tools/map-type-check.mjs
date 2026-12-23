@@ -37,15 +37,17 @@ export function roadX(level,view,pick){
   }
   return best;
 }
-export function playStage(content,L,{hero,unit,weapon='rifle',ammo,start=32,fire=10,heroLv=5,seed=1,chapter=2,level=chapter===1?prepareC01CampaignLevel(L):prepareC02CampaignLevel(L)}){
+/** hold = stand at this x from the arena on with automatic skills only: a boss must beat that. null = dodge like a person. */
+export function playStage(content,L,{hero,unit,weapon='rifle',ammo,start=32,fire=10,heroLv=5,seed=1,chapter=2,hold=null,hpMul=1,level=chapter===1?prepareC01CampaignLevel(L):prepareC02CampaignLevel(L)}){
+  if(hpMul!==1)level={...level,bossHp:level.bossHp*hpMul}; // trial multiplier, for fitting only
   const par=parFor(level),duel=arenaBot({react:.5,miss:.25,seed});
   const s=createCampaignSession({content,level,runId:'map-type:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,star3Troops:starGoals(par,level).three,start,fire,weapon,
-    growthV3:growthV3Stage(L,chapter),spitLead:true,...(hero?{hero:{id:hero,lv:heroLv,charge:35}}:{}),...(ammo?{ammo:[{id:ammo}]}:{})});
+    growthV3:growthV3Stage(L,chapter),spitLead:true,troopPromotion:true,...(hero?{hero:{id:hero,lv:heroLv,charge:35}}:{}),...(ammo?{ammo:[{id:ammo}]}:{})});
   let tx=0,arena=0,from=0,low=1,top=0;const lost={};
   while(!s.result()&&s.view().tick<60*220){
     const v=s.view(),boss=v.phase==='arena';
-    if(boss){arena||=v.n;from||=v.tick;tx=duel(v);}else if(v.tick%15===0)tx=roadX(level,v,unit);
-    s.step({tx,autoSkill:true,skill:boss});
+    if(boss){arena||=v.n;from||=v.tick;tx=hold??duel(v);}else if(v.tick%15===0)tx=roadX(level,v,unit);
+    s.step({tx,autoSkill:true,skill:boss&&hold===null});
     top=Math.max(top,v.n);low=Math.min(low,v.n/top); // deepest fall from the best count so far
     for(const c of s.cues())if(c.kind==='loss')lost[c.cause]=(lost[c.cause]??0)+c.amount;
   }

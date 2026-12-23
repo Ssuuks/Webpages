@@ -124,6 +124,14 @@ test('mycelium foes stand from stage 70 on, in the forest only',()=>{
   const at=Array.from({length:115},(_,i)=>i+1).filter(L=>prepareCampaignStageDefinition(L).foes.some(f=>JSON.stringify(f).includes('mycelium')));
   assert.equal(at[0],70);assert.ok(at.includes(71)&&at.every(L=>L<=75),at.join());
 });
+test('a squad that clears the road well and then stands still loses to every region boss, and wins by moving',()=>{
+  const wins=[];
+  const run=(L,hold)=>{const f=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout;
+    return playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit:'medic',hold});};
+  for(const L of STORY.filter(L=>isC1NamedEncounter(L)||isWorldEnd(L)))for(const hold of [45,50,85].includes(L)?[0,-3,3]:[0]){const r=run(L,hold);assert.ok(r.troops>0,'L'+L+' reached');if(r.won)wins.push(L+'@'+hold+':'+r.left);}
+  assert.deepEqual(wins,[]);
+  for(const L of [45,50,85])assert.ok(run(L,null).won,'L'+L+' moving');
+});
 test('an ordinary player clears each region with troops near the plan, never above a thousand',()=>{
   for(const L of [1,8,15,22,35,40,55,63,75,83,95,103,115]){
     const f=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout,r=playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit:'medic'});
