@@ -856,8 +856,6 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 #scrSet[data-save-only] #setList, #scrSet[data-save-only] #setLog, #scrSet[data-save-only] #setStory { display: none; }
 #scrTown[data-static-village] .town-strip { max-height: 55dvh; overflow-y: auto; touch-action: pan-y; }
 #scrTown[data-static-village] #townFacilities { position: static; width: 100%; max-height: none; overflow: visible; padding: 4px; }
-#scrTown[data-static-village] #townFacilityList { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
-#scrTown[data-static-village] .town-service-button { min-height: 44px; font: 600 14px var(--body); }
 #scrTown[data-static-village] .town-service-heading { font: 600 14px var(--body); margin: 4px 0; }
 .village-tabs { display: grid; gap: 6px; margin-bottom: 12px; flex: none; }
 .village-tab-list { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -954,7 +952,7 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
     </div>
     <div class="town-facilities" id="townFacilities" hidden>
       <h2 class="town-service-heading">마을 메뉴</h2>
-      <div id="townFacilityList" class="town-facility-list"></div>
+      <nav id="townFacilityList" class="village-groups" aria-label="마을 기능군"></nav>
     </div>
     <div class="town-facilities" id="townMenu" hidden>
       <div class="town-facilities-head"><h2>메뉴</h2><button id="townMenuClose" type="button" aria-label="메뉴 닫기">×</button></div>

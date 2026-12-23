@@ -195,12 +195,6 @@
 .town-facilities-head { display: flex; align-items: center; justify-content: space-between; padding: 0 3px 3px 6px; }
 .town-facilities-head h2 { font: 400 19px var(--display); color: var(--town-paper); }
 .town-facilities-head button { width: 44px; height: 44px; color: var(--town-muted); font-size: 22px; }
-.town-facility-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
-.town-facility-list button { display: grid; gap: 4px; text-align: left; padding: 8px; border: 1px solid #d7b18135; border-radius: 7px; min-height: 49px; background: #fff1d60b; }
-.town-facility-list b { color: var(--town-paper); font-size: 13px; }
-.town-facility-list small { color: var(--town-muted); font-size: 10px; }
-.town-facility-list button:disabled { opacity: 0.65; }
-.town-facility-list button.novel b::after { content: ' •'; color: #ff9d87; }
 #scrTown #resumeCard { width: min(340px, 100%); border: 1px solid var(--town-rim); border-radius: 12px; background: #261f33ee; }
 #scrTown #storeChip { align-self: flex-start; }
 
@@ -1095,14 +1089,10 @@
 .town-growth-steps li.reached { border-color: #d7b181b0; }
 .town-growth-steps li[aria-current=step] { color: var(--town-paper); border-color: #ffdb80; background: #d7b18115; border-radius: 5px 5px 0 0; font-weight: 700; }
 .town-growth-goal { color: var(--town-paper); font-size: 12px; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
-.town-facility-list button { display: grid; grid-template-columns: 40px minmax(0,1fr); align-items: center; gap: 7px; min-height: 60px; }
 .town-facility-icon { display: grid; place-items: center; width: 40px; height: 44px; }
 .town-facility-art { display: block; background-image: var(--product-assets-town-atlas); background-repeat: no-repeat; flex: none; }
 .town-facility-copy { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
-.town-facility-list small { line-height: 1.35; font-size: 11px; }
-.town-facility-list button.novel:not(:disabled) { border-color: #e9b67e; background: #e9b67e13; }
-.town-facility-list button:disabled .town-facility-icon { opacity: .6; filter: saturate(.35); }
-@media (max-width: 350px) { .town-facility-list button { grid-template-columns: 40px minmax(0,1fr); gap: 4px; padding: 6px; } .town-growth-steps li { font-size: 9px; } }
+@media (max-width: 350px) { .town-growth-steps li { font-size: 9px; } }
 
 /* 7-U2 — distinguish unread tasks and completed daily conversations. */
 .town-visit-list button.tapped { border-color: #d7b18160; background: #302839e8; color: var(--town-muted); }
