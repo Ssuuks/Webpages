@@ -234,20 +234,20 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     update(s);assert.equal(root.hidden,false);assert.equal(root.classList.contains('live-hud-skill-intro'),false);
     update(s,true);assert.equal(root.classList.contains('live-hud-skill-intro'),true);
     update({...s,squad:{pool:31,recoveryRate:1.5}},true);
-    assert.equal(root.children[0].children[0].textContent,'회복 가능 31명');
+    assert.equal(root.children[0].children[0].textContent,'되살릴 병력 31명');
     update({...s,squad:{pool:31,recoveryRate:1.5}},false);
     assert.equal(root.classList.contains('live-hud-skill-intro'),false);
     update({...s,squad:{pool:31,recoveryRate:0}});
-    assert.equal(root.children[0].children[1].textContent,'자동 회복 없음');
+    assert.equal(root.children[0].children[1].textContent,'회복 수단 없음');
     update({...s,squad:{pool:31,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
     assert.equal(root.children[0].children[1].textContent,'의무병 회복');
     assert.equal(root.children[0].children[1].classList.contains('inactive'),false);
     update({...s,squad:{pool:31,recoveryRate:.3,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'+0.3명/s · 의무병');
+    assert.equal(root.children[0].children[1].textContent,'10초에 3명 회복 · 의무병');
     update({...s,squad:{pool:31,recoveryRate:0,sp:[]}});
-    assert.equal(root.children[0].children[1].textContent,'자동 회복 없음');
+    assert.equal(root.children[0].children[1].textContent,'회복 수단 없음');
     update({...s,squad:{pool:0,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'회복할 병력 없음');
+    assert.equal(root.children[0].children[1].textContent,'되살릴 병력 없음');
     update({...s,phase:'won'});assert.equal(root.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });

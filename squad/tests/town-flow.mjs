@@ -255,7 +255,7 @@ test('109: 자연 보스 전이와 지원 0/1/3, 외부 글꼴 차단', {timeout
 // real touch pan and the full 16-item FIFO. Fixtures are not performance claims.
 test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {timeout:180000}, async t=>{
   if (!chromium) { t.skip('로컬 Playwright가 없습니다. CI에서는 Playwright가 필수입니다.'); return; }
-  const {onBoot,newsText}=await import('../assets/village.js');
+  const {onBoot,newsBand}=await import('../assets/village.js');
   const {townStageInfo,townPopInfo}=await import('../assets/town.js');
   const {lifeInfo}=await import('../assets/deco.js');
   const server=await serve(), browser=await chromium.launch({headless:true});
@@ -297,8 +297,8 @@ test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {
         if(name==='camp'){
           await page.locator('#townNews').waitFor({state:'visible'});
           for(let i=0;i<queue.length;i++){
-            await page.waitForFunction(({remaining,text})=>window.__squad.data.town.news.length===remaining&&!document.querySelector('#townNews').hidden&&document.querySelector('#townNewsText').innerText===text,{remaining:16-i,text:newsText(queue[i])});
-            assert.equal(await page.locator('#townNewsText').innerText(),newsText(queue[i]));
+            await page.waitForFunction(({remaining,text})=>window.__squad.data.town.news.length===remaining&&!document.querySelector('#townNews').hidden&&document.querySelector('#townNewsText').innerText===text,{remaining:16-i,text:newsBand(queue[i])});
+            assert.equal(await page.locator('#townNewsText').innerText(),newsBand(queue[i]));
             assert.equal(await page.evaluate(()=>window.__squad.data.town.news.length),16-i);
             await page.locator('#townNewsClose').tap();
           }
