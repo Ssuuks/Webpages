@@ -65,9 +65,10 @@ test('types name only real guns, ammo, captains and road foes; 기본 favours no
   }
   assert.deepEqual(Object.values(MAP_TYPES.basic.fits).flat(),[]);
 });
-test('five C02 stages are drawn by type, each type once, and never double-tuned; the others keep their road',()=>{
+test('ten C02 stages are drawn by type: the first five once each, then 보급로 once per later region; never double-tuned, the others keep their road',()=>{
   const ids=Object.keys(C02_MAP_TYPES);
-  assert.deepEqual(Object.values(C02_MAP_TYPES).map(x=>x.type).sort(),Object.keys(MAP_TYPES).sort());
+  assert.deepEqual(ids.filter(id=>C02_MAP_TYPES[id].type==='supply').map(id=>id.split(':')[0]),['C02-P02','C02-P03','C02-P04','C02-P05','C02-P06']);
+  assert.deepEqual(Object.values(C02_MAP_TYPES).map(x=>x.type).filter(t=>t!=='supply').sort(),Object.keys(MAP_TYPES).filter(t=>t!=='supply').sort());
   for(const profile of C02_STAGES){
     const level=prepareC02CampaignLevel(profile.chapterLevel),typed=C02_MAP_TYPES[profile.id];
     assert.equal(level.mapType,typed?.type);
@@ -78,7 +79,15 @@ test('five C02 stages are drawn by type, each type once, and never double-tuned;
     const text=stageTypeText(prepareCampaignStageDefinition(profile.chapterLevel,2));
     assert.equal(text.name,MAP_TYPES[typed.type].name);assert.ok(text.line);
   }
-  assert.equal(ids.length,5);
+  assert.equal(ids.length,10);
+});
+test('보급로: crates carry about half of the growth, so the captain of crates arrives with clearly more troops',()=>{
+  for(const L of [28,48]){
+    const level=prepareC02CampaignLevel(L),men=level.props.filter(p=>p.reward?.type==='men');
+    assert.equal(men.length,6);assert.ok(men.reduce((a,p)=>a+p.reward.v,0)>=level.par*.3,'L'+L);
+    const arrive=hero=>[1,2,3].reduce((a,seed)=>a+playStage(content,L,{hero,unit:['medic','sniper','rocket'][seed-1],seed}).troops,0);
+    assert.ok(arrive('puppy')>arrive('mungchi')*1.05,'L'+L);
+  }
 });
 test('older roads use the same five names; a repeated name is written once',()=>{
   const mix=(...ids)=>stageTypeText({encounterMix:{primary:{id:ids[0],label:'x'},secondary:ids[1]?{id:ids[1],label:'병력·상자 적음'}:null}}).name;

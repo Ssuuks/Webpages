@@ -49,7 +49,7 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
     return {
       skill: `${oneLine(HEROES.sprite.skill.text(lv))} · 스킬 충전 ${kit.cd}초`,
       passive: `길의 위험물에 잃는 병력 −${percent(atLevel(passive.value, lv))}%`,
-      support: '병력 손실 감소'
+      support: '길의 위험물 손실 감소'
     };
   }
   const grant = kit.actions.find(x => x.kind === 'grantTroops');
@@ -89,7 +89,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
           case 'gain.mul': return [`${e.causes?.includes('skill') ? '상자·스킬' : '상자'} 병력 +${pct(v - 1)}`];
           case 'gate.reduce': return [`게이트 손실 −${pct(v)}`];
           case 'loss.contact': return [`충돌 손실 −${pct(v)}`];
-          case 'loss.reduce': return [`병력 손실 −${pct(v)}`];
+          case 'loss.reduce': return [`${e.causes ? '길의 위험물' : '병력'} 손실 −${pct(v)}`];
         }
       }
       switch (e.kind) {

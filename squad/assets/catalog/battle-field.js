@@ -14,9 +14,11 @@ export const l2 = [
   ab('crash'),
   ab('drum-shot', { ...point(2.2), targetLabels: ['foe','boss','prop'], coefficient: 2 }),
   ab('drum-near', { ...point(2.2), coefficient: 0.5 }),
+  ab('drum-touch'),
   ab('saw', { coefficient: 0.6 }),
   ab('rock', { ...point(1.2), coefficient: 1.5 }),
-  ab('mine', { ...point(2), coefficient: 1.2 }),
+  // The squad's own body reaches 1.2 m to each side: a wider blast would also cover the gap a mine row leaves.
+  ab('mine', { ...point(0.3), coefficient: 1.2 }),
   ab('fire', { coefficient: 0.5, period: S(0.2) }),
   ab('poison', { coefficient: 0.35, period: S(0.5) }),
 ];
@@ -27,16 +29,17 @@ export const drumExplosion = [
   { ability: A('drum-shot'), attack: 8, team: 'ally' },
   { ability: A('drum-near'), attack: 8, team: 'enemy' },
 ];
-export const drumContact = contact();
+export const drumContact = contact('drum-touch');
 const drumDeath = { kind: 'explode', ability: drumExplosion[0].ability, attack: drumExplosion[0].attack, extra: [drumExplosion[1]] };
 const trigger = (key, dist, warn, attack) => ({ ability: A(key), dist, warn, attack, team: 'enemy' });
 const zone = (key, attack, every) => d('bzone', key, { label: key, ability: A(key), attack, every });
-const policy = (key, cause) => d('bpolicy', 'field-' + key, { ability: A(key), lossUnit: 'hit', threat: 'normal', cause });
+// Traps cost a share of the squad (RULES.md: saw 8%, boulder 10%, mine row 8%, fire about 20% a second), so they mean the same at 40 and at 800.
+const policy = (key, cause, share) => d('bpolicy', 'field-' + key, { ability: A(key), lossUnit: 'hit', threat: 'normal', cause, ...(share ? { share } : {}) });
 export const battle = [
   prop('wall', { targetPriority: 58, hp: 120, halfX: 1.6, contact: contact() }),
   prop('door', { targetPriority: 56, hp: 90, halfX: 1.4, contact: contact() }),
-  prop('drum', { targetPriority: 18, hp: 18, halfX: 0.45, halfZ: 0.45, contact: contact(), death: drumDeath }),
-  prop('roll', { targetPriority: 57, hp: 18, halfX: 0.45, halfZ: 0.45, move: { kind: 'roll', speed: 5 }, contact: contact(), death: drumDeath }),
+  prop('drum', { targetPriority: 18, hp: 18, halfX: 0.45, halfZ: 0.45, contact: drumContact, death: drumDeath }),
+  prop('roll', { targetPriority: 57, hp: 18, halfX: 0.45, halfZ: 0.45, move: { kind: 'roll', speed: 5 }, contact: drumContact, death: drumDeath }),
   prop('saw', { targetPriority: 0, hp: 100, halfX: 0.6, halfZ: 0.3, attack: 4, hittable: false, move: { kind: 'sway', amp: 2, period: 4 }, contact: contact('saw', 1.5) }),
   prop('rock', { targetPriority: 0, hp: 100, halfX: 0.6, halfZ: 0.6, hittable: false, trigger: trigger('rock', 6, 1.2, 6) }),
   prop('mine', { targetPriority: 0, hp: 100, halfX: 0.3, halfZ: 0.3, hittable: false, trigger: trigger('mine', 6, 1.5, 5) }),
@@ -49,8 +52,8 @@ export const battle = [
   prop('lucky-blank', { targetPriority: 3, hp: 20, halfX: 0.4, reward: { kind: 'lose', n: 3 } }),
   prop('lucky-empty', { targetPriority: 1, hp: 20, halfX: 0.4, reward: { kind: 'none' } }),
   zone('fire', 2, 0.2), zone('poison', 2, 0.5),
-  policy('crash','prop'), policy('drum-shot','drum'), policy('drum-near','drum'), policy('saw','saw'), policy('rock','rock'),
-  policy('mine','mine'), policy('fire','fire'), policy('poison','toxin'),
+  policy('crash','prop'), policy('drum-shot','drum'), policy('drum-near','drum'), policy('saw','saw',0.08), policy('rock','rock',0.1),
+  policy('mine','mine',0.08), policy('fire','fire',0.04), policy('drum-touch','drum',0.08), policy('poison','toxin'),
 ];
 // wind is a typed StageSpec band, not a catalog definition. G supplies coordinates.
 // overlap is a layout recipe, not an ability; references below are real components, not a new ID.

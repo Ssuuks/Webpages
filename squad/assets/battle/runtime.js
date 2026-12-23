@@ -499,9 +499,10 @@ function runtime(cfg, content, st0, l20, ports) {
         if (fp && fp.lossUnit === 'own') { key = 'a:' + ev.act; pol = fp; polAb = ev.ab; }
         else { pol = rp; polAb = rootAb; key = (rp?.lossUnit === 'activation') ? 'r:' + ev.root : ev.hitId !== null ? 'h:' + ev.hitId : 'a:' + ev.act; }
       }
+      if (pol?.share) key = 'p:' + polAb;
       const u = units.get(key);
-      if (u) u.amount += ev.amount;
-      else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
+      if (u) u.amount = pol?.share ? Math.max(u.amount, ev.amount) : u.amount + ev.amount;
+      else units.set(key, { ...(pol?.share ? { share: pol.share } : {}), unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.body(ev.src)?.x ?? sq.x });
     });
     const before = new Map(sq.sp.map(x=>[x.order,x]));
@@ -513,6 +514,7 @@ function runtime(cfg, content, st0, l20, ports) {
     };
     for (const u of units.values()) {
       if (sq.wiped) break;
+      if (u.share) u.amount = Math.max(u.amount, u.share * sq.n);
       const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
       cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
       for (const o of r.deaths) drop(o,'specialLost');

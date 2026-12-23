@@ -197,7 +197,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
   if(kind==='campaign'&&star3Troops!==undefined) stage.star3Troops=star3Troops;
   const selected=kind==='campaign' ? c1BossDef(level.L,level.cycle??1) : null;
   const boss=get(content,'bboss',battleProfile?.bossId??selected??'bboss:'+biome).id;
-  const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.campaign,
+  const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),pursuit:level.pursuit??PURSUIT_MODE_SCALE.campaign,
     ...(growthV3 ? {growthV3:campaignGrowthReference(level.par)} : {}),
     ...(spitLead && kind==='campaign' ? {spitLead:true} : {}),
     ...(troopPromotion&&kind==='campaign'?{troopPromotion:true}:{}),

@@ -332,7 +332,8 @@ test('E06-C flame shield reduces actual contact only; frozen medic retains heali
  grant(b,['enh:flame.legend']);run(a,64,false);run(b,64,false);
  const losses=x=>x.state().squad.ledger.byCause;
  assert.ok(losses(a).foe.lost>losses(b).foe.lost);
- assert.ok(losses(a).fire.lost>0);assert.equal(losses(a).fire.lost,losses(b).fire.lost);
+ // APPROVED-DIFF 2026-12-23: fire burns a share of the troops, so the squad the shield kept larger loses at most a soldier more; the shield itself takes nothing off.
+ assert.ok(losses(a).fire.lost>0);assert.ok(losses(b).fire.lost>=losses(a).fire.lost&&losses(b).fire.lost<=losses(a).fire.lost+1);
  const bare=make({stage:combat,specials:['medic']}),frost=make({stage:combat,specials:['medic'],ammo:[{id:'frost'}]});
  near(unit(frost,'medic').atk/unit(bare,'medic').atk,1.2);
  run(bare,180);run(frost,180);

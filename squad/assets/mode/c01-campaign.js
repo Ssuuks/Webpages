@@ -90,20 +90,25 @@ const TOUGH=Object.freeze([[1,70],[P01_END,100],[P01_END+1,163],[55,270],[75,280
 /** Upgrades a normal player owns when the stage is first played: none before the first settlement, which opens the shop. */
 export const c01Growth=L=>L<=P01_END?{start:0,fire:0,heroLv:1}:expectAt(L);
 /** Stages whose drawing came out harder than their neighbours for the bots. */
-const EASE=Object.freeze({21:.85,22:.68,27:.8,51:.9,64:.85,67:.75,87:.9,103:.8});
+const EASE=Object.freeze({112:.88,101:.8,33:.88,21:.85,22:.68,27:.8,51:.9,64:.85,67:.75,87:.9,103:.8});
 /** Story stages are the hard ones. Road HP against a plain stage at the same place, fitted by bots so an average formation still wins
  *  but keeps about seven of ten troops (two stars). Below 1 = the pieces of that stage alone are hard enough. */
-const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.45,20:1.4,25:1.7,30:1.6,35:1.4,40:1.2,45:1.4,50:1.7,55:1.4,60:1.8,65:1.8,70:1.8,71:1.7,75:1.35,
-  80:.65,85:1.15,90:1.6,91:1.6,95:.7,100:1.7,105:.98,106:1.5,110:1.6,115:.5});
+const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.45,20:1.4,25:1.32,30:1.6,35:1.4,40:1.2,45:1.4,50:1.7,55:1.4,60:1.58,65:1.27,70:1.8,71:.68,75:.86,
+  80:.65,85:1.15,90:1.41,91:1.6,95:.7,100:1.36,105:.84,106:1.16,110:1.6,115:.5});
 /** From the first settlement on nobody wins by standing still in front of a boss (user decision 2026-12-23), and a player who moves keeps
  *  most troops. [share of BOSS_SECS, the boss's own attack where its definition is too light]. A gate-keeper strikes seldom, so its blow
  *  is heavy. Fitted by bots: average formation, three opening units, three standing places, three dodging players. */
-const BOSS_FIT=Object.freeze({45:[1.1],50:[1.1],70:[1.5,10],85:[1.1],90:[2.3,20],105:[2,20],
-  16:[1.6,16], 17:[1.5,18], 18:[1.3,20], 19:[1,16], 21:[1.6,18], 22:[1,30], 23:[1.65,18], 24:[1.5,22], 26:[1.6,16], 27:[1.15,16], 28:[2,22], 29:[1.15,20], 31:[1.65,18], 32:[1.65,18], 33:[1.5,18], 34:[1.8,22],
-  36:[2.5,25], 37:[2.2,25], 38:[3.4,25], 39:[2.2,25], 41:[2.8,25], 42:[3.8,25], 43:[2.5,25], 44:[3.1,25], 46:[3.4,25], 47:[2.8,25], 48:[2.5,25], 49:[2.8,25], 51:[2.8,25], 52:[2.8,25], 53:[2.2,25], 54:[3.8,25],
-  56:[1.6,16], 57:[1.5,16], 58:[1.5,16], 59:[1,16], 61:[1.5,16], 62:[1.6,16], 63:[1,16], 64:[1.6,16], 66:[1.5,16], 67:[1,16], 68:[1.2,16], 69:[1.5,16], 72:[1.4,16], 73:[1.6,16], 74:[1.4,16],
-  76:[2.6,25], 77:[2.6,25], 78:[2.9,25], 79:[1.4,25], 81:[2.4,25], 82:[3.2,25], 83:[2,25], 84:[2.6,25], 86:[2.9,25], 87:[2,25], 88:[2.6,25], 89:[2.3,25], 92:[2.9,25], 93:[2.9,25], 94:[3.6,25],
-  96:[2.7,37], 97:[2.6,25], 98:[2.6,30], 99:[2.9,25], 101:[2,25], 102:[3.3,30], 103:[2.4,30], 104:[2.6,35], 107:[2.3,25], 108:[2.9,25], 109:[3.3,25], 111:[1.7,30], 112:[2.3,35], 113:[3.3,25], 114:[2.9,30]});
+const BOSS_FIT=Object.freeze({65:[1.12],45:[1.24],50:[1.39],70:[1.5,10],71:[.8],85:[1.1],90:[2.81,20],105:[3.82,20],
+  16:[1.93,16], 17:[1.5,18], 18:[1.54,20], 19:[1.45,16], 21:[1.6,18], 22:[1.18,30], 23:[1.89,18], 24:[1.5,22], 26:[1.6,16], 27:[1.4,16], 28:[2,22], 29:[1.61,20], 31:[1.91,18], 32:[1.65,18], 33:[1.81,18], 34:[2.12,22],
+  36:[2.5,25], 37:[2.2,25], 38:[3.4,25], 39:[2.2,25], 41:[3,25], 42:[3.8,25], 43:[2.67,25], 44:[3.1,25], 46:[3.4,25], 47:[2.8,25], 48:[2.92,25], 49:[3.23,25], 51:[2.8,25], 52:[2.8,25], 53:[2.71,25], 54:[4.06,25],
+  56:[1.6,16], 57:[1.5,16], 58:[1.5,16], 59:[1,16], 61:[1.5,16], 62:[1.6,16], 63:[1,16], 64:[1.6,16], 66:[1.5,16], 67:[1,16], 68:[1.52,16], 69:[1.5,16], 72:[1.4,16], 73:[1.6,16], 74:[1.4,16],
+  76:[2.96,25], 77:[2.6,25], 78:[3.35,25], 79:[1.74,25], 81:[2.4,25], 82:[3.63,25], 83:[2.7,25], 84:[2.6,25], 86:[2.9,25], 87:[2,25], 88:[2.96,25], 89:[2.61,25], 92:[2.9,25], 93:[2.9,25], 94:[3.6,25],
+  96:[2.7,37], 97:[2.98,25], 98:[2.6,30], 99:[2.9,25], 101:[2,25], 102:[3.3,30], 103:[2.4,30], 104:[2.6,35], 107:[2.3,25], 108:[2.9,25], 109:[3.3,25], 111:[1.56,30], 112:[2.3,35], 113:[3.3,25], 114:[2.9,30]});
+/** Traps cost a share of the squad, so a road with traps meets weaker foes: this much less HP per trap that hurts (user decision 2026-12-23). */
+const TRAP_EASE=.1,HARMLESS=new Set(['wind','fork']);
+/** From the first settlement on foes get harder by how they move, not by HP (user decision 2026-12-23): they walk faster toward the last
+ *  stage and follow the squad sideways harder than the mode's default, and carry less HP for it. */
+const FOE_PACE=.7,FOE_HP=.72,FOE_CROWD=1.5;
 const toughAt=L=>{const i=Math.max(1,TOUGH.findIndex(([l])=>L<=l)),[a,x]=TOUGH[i-1],[b,y]=TOUGH[i];return Math.round((x+(y-x)*(L-a)/(b-a))*(EASE[L]??1));};
 /** What bots did clearly better with on these roads. The other types showed no steady difference here, so their card advises nothing. */
 const FITS=Object.freeze({elite:Object.freeze({guns:['marksman'],ammo:[],heroes:[]})});
@@ -123,7 +128,7 @@ export function c01Map(L){
   const count=(k,plain)=>own[k]??shape[k]??plain;
   const vars={
     length:Math.round(360+140*up)+(shape.length??0),
-    crowd:(5.5+7.5*up)*(shape.crowd??1)*(story?1:wave(.2))*(rest?.8:1),
+    crowd:(5.5+7.5*up)*(shape.crowd??1)*(story?1:wave(.2))*(rest?.8:1)*(L>P01_END?FOE_CROWD:1),
     waves:Math.round(4.2+2.4*up)+(shape.waves??0),
     walls:count('walls',L<5?0:L<40?1:1+L%2),
     traps:count('traps',known('traps',region.traps,L).length?(L<56?1:2):0),
@@ -135,12 +140,15 @@ export function c01Map(L){
   const gates=dealt('gates',GATES,L),mix=story?.mix??Object.fromEntries(Object.entries(region.mix).filter(([k])=>C01_FIRST.foes[k]<=L).map(([k,n])=>[k,C01_FIRST.foes[k]===L?Math.max(3,n):n]));
   const pieces={gates};
   for(const k of ['walls','traps','boxes']){const list=story?.[k]??dealt(k,region[k],L);if(list.length)pieces[k]=list;}
+  const hurts=pieces.traps?Array.from({length:vars.traps},(_,i)=>pieces.traps[i%pieces.traps.length]).filter(k=>!HARMLESS.has(k)).length:0;
+  vars.tough=Math.round(vars.tough*(1-TRAP_EASE*hurts)*(L>P01_END?FOE_HP:1));
   // Every other plain stage opens with a choice of special units; the rest open with an ordinary row and keep them in cages.
   // L26 keeps the ordinary row: there the pick alone decided how long the boss stood.
   const units=story||L%2||L===26?[]:known('boxes',['medic','sniper','rocket'],L);
+  const late=L>P01_END?(L-P01_END)/(C1_LEVELS-P01_END):0,pace=1+FOE_PACE*late,pursuit=late?Math.min(1.5,1+.55*late):undefined;
   const [bossShare,bossAttack]=BOSS_FIT[L]??[1],kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid';
   const line=story?.line??(vars.traps?'':vars.walls?'여러 적과 벽이 섞인 보통 길':'적을 헤치고 달리는 보통 길');
-  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack}:{}),units,ramp:true},hard,line};
+  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack}:{}),units,ramp:true,pace,...(pursuit===undefined?{}:{pursuit})},hard,line};
 }
 /** The campaign level of a chapter one stage. The older generator still lends the shell (number, speed, tag, boss walk). */
 export function prepareC01CampaignLevel(L,{prepareShell=prepareLevel}={}){

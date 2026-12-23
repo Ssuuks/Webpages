@@ -18,10 +18,16 @@ const C02_BOSS_HP=Object.freeze({1: 5.45, 2: 7.54, 5: 8, 6: 4.92, 9: 5.25, 10: 3
 // one type plus the few variables it needs: a seed, foe HP fitted by bots, a boss HP in seconds of fire, and a crate where its quest asks for one.
 export const C02_MAP_TYPES=Object.freeze({
   'C02-P01:3':{type:'basic',seed:101,bossSecs:20,vars:{troops:130,tough:265}},
-  'C02-P01:4':{type:'rough',seed:101,bossSecs:20,vars:{troops:130,tough:400}},
+  'C02-P01:4':{type:'rough',seed:101,bossSecs:20,vars:{troops:130,tough:190}},
   'C02-P01:7':{type:'swarm',seed:101,bossSecs:20,vars:{troops:140,tough:290}},
   'C02-P01:8':{type:'elite',seed:101,bossSecs:20,vars:{troops:140,tough:340,boxes:1}},
   'C02-P01:13':{type:'trick',seed:101,bossSecs:20,vars:{troops:150,tough:290,boxes:1}},
+  // 보급로: one per later region, for 짤랑 (she joins after L15). Stages whose quest is two crates, or free of road pieces.
+  'C02-P02:4':{type:'supply',seed:101,bossSecs:20,vars:{troops:150,tough:235}},
+  'C02-P03:3':{type:'supply',seed:102,bossSecs:20,vars:{troops:150,tough:235}},
+  'C02-P04:8':{type:'supply',seed:103,bossSecs:20,vars:{troops:150,tough:235}},
+  'C02-P05:4':{type:'supply',seed:107,bossSecs:20,vars:{troops:150,tough:235}},
+  'C02-P06:8':{type:'supply',seed:105,bossSecs:20,vars:{troops:150,tough:235}},
 });
 
 export const c02BossHpMul=L=>C02_BOSS_HP[L]??1;
