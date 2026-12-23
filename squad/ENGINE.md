@@ -155,7 +155,7 @@
 |---|---|---|---|
 | 마을 알림 | `village.townNews(d)` → `[{ k, … }]` | — | 6a-E2 |
 | 광장 방문 | `bond.plazaInfo(d)` → `{ open, day, who: [{ id, spot, line, tapped }] }` | `village.tapPlaza(d, id)` → `{ ok, from, to, line, gain, news }` | 6a-E2 · 7-E4 |
-| 동료 숙소 인연 | `bond.bondInfo(d, id)` → `{ id, lv(알린 단계), name, p, next, ready, wait, perks, lines }` | — | 6a-E2 · 7-E2 · 7-E4 |
+| 동료 숙소 인연 | `bond.bondInfo(d, id)` → `{ id, lv(알린 단계), name, p, next, ready, wait, gains(지금 오르는 길과 점수), perks, lines }` | — | 6a-E2 · 7-E2 · 7-E4 |
 | 모닥불 | `bond.campInfo(d)` → `{ open, due, id, q, a: [a1, a2], left }` | `village.answerCamp(d, i)` → `{ ok, reply, big, gain, news }` | 7-E2 · 7-E4 |
 | 짝 대사 · 결과 한 줄 · 외침 | `bond.pairLine(d, ids)` · `bond.winLine(d, id)` · `bond.shoutOf(d, id)` | — | 7-E2 |
 | 꾸미기 | `deco.decoInfo(d)` → `{ owned: [{ id, name, kind, biome, n, placed, from }], slots, place, shop: { open, why, items }, fx }` | `deco.place(d, bid, id)` · `deco.unplace(d, bid, i)` · `deco.buy(d, id)` | 7-E1 |

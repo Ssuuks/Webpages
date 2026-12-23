@@ -20,7 +20,7 @@ const UNLOCK={kind:'event',event:TOWN_UNLOCK,limit:1};
 const WHERE={kind:'event',event:TOWN_TALK,limit:1};
 
 test('village talk stays in the village, waits out an alarm and never gates another scene',()=>{
-  assert.deepEqual(talk.map(bare).sort(),['br_p02_familiar_face','br_p02_roof','c1p01_town_clinic','c1p01_town_soup','c1p02_town_high_place']);
+  assert.deepEqual(talk.map(bare).sort(),['br_p02_familiar_face','br_p02_roof','c1p01_town_clinic','c1p01_town_soup','c1p02_nabi_training','c1p02_town_high_place','c1p04_scout_after']);
   const ids=new Set(talk.flatMap(d=>[bare(d),d.id]));
   for(const d of talk){
     assert.equal(d.data.trigger,'event',bare(d));
@@ -67,7 +67,7 @@ test('every C1 village feature has one scene and one notice, both on the same un
     const d=unlock.find(d=>bare(d)===x.scene);
     assert.ok(d,x.id);assert.equal(rules(d).find(x=>x.fact?.kind==='feature-new').fact.id,x.feature,x.id);
     assert.doesNotMatch(JSON.stringify(d.data.condition),/cleared-level|trigger-level/,x.id);
-    assert.ok(rules(d).some(r=>r.fact?.kind==='no-alarm')&&rules(d).some(r=>r.metric?.kind==='ended-cycles'),x.id);
+    assert.ok(rules(d).some(r=>r.metric?.kind==='ended-cycles'),x.id);
     assert.ok(d.data.frames.every(f=>f.visual.background.startsWith('town-')&&f.visual.background!=='town-lit'),x.id);
     // Whoever talks has joined by then; Mungchi, Moru, Bori and the residents already live there.
     for(const who of new Set(d.data.frames.map(f=>f.who)))if(['nabi','penguin','cat','sprite','newt'].includes(who))
@@ -106,17 +106,66 @@ test('winning the defence that opens a class makes its scene due, whatever the s
   g.progress.maxL=90;g.defense.guard.units=[{id:1,cls:'engineer'}];g.defense.fort.fac.mortar=1;
   assert.equal(sceneUpcoming(app.catalog,g,UNLOCK),false,'nothing new is left');
 });
+// The review case (2026-12-23): Sniper opens at L20 and Scout at L60, before Nabi (L25) and Iseul (L65) join. Settle every stage and
+// defence in order, and look at each feature in the very moment it opens: its scene must be playable then, both on the way back
+// and for a player who hires or builds first.
+for(const mode of ['read on return','hire or build at once'])test('sequential settlement: no unlock scene is late or lost, '+mode,async()=>{
+  const {campaignFacts,campaignCtx,battleActive}=await import('../ar-a01/fixtures.mjs');
+  const {sceneNow}=await import('../../assets/app/commands.js');
+  const {raidDue}=await import('../../assets/guard.js');
+  const app=await boot(), ok=r=>{assert.ok(r.ok,JSON.stringify(r).slice(0,300));return r;};
+  let n=0;const opened=new Map(), seen=[];
+  const drain=async where=>{
+    ok(await app.dispatch({type:'scene.enqueue',where}));
+    for(;;){
+      const route=app.game().app.sceneRoute;if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
+      const id=sceneNow(app.catalog,app.game()).nextId;if(!id)break;
+      const sessionId='seq-'+(++n);
+      ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+      ok(await app.dispatch({type:'scene.finish',id,sessionId,read:true}));seen.push(id);
+    }
+  };
+  const visit=async L=>{
+    await drain({kind:'after'});
+    for(const id of FEATURES)if(featureNew(app.view(),id)&&!opened.has(id)){
+      opened.set(id,L);
+      const only={...UNLOCK,only:'narrative-scene:'+MAJOR_UNLOCKS.find(x=>x.feature===id).scene};
+      assert.equal(sceneUpcoming(app.catalog,app.game(),only),true,id+' opened after L'+L+' and its scene is not playable yet');
+      if(mode!=='read on return'){await drain(only);assert.equal(seen.at(-1),only.only,id);}
+    }
+    if(mode==='read on return'&&!raidDue(app.view()))await drain(UNLOCK);
+  };
+  for(let L=1;L<=70;L++){
+    const runId='seq-run-'+L;
+    ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
+    ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L}),ctx:campaignCtx}}));
+    await visit(L);
+    const due=raidDue(app.view());
+    if(due){
+      ok(await app.dispatch({type:'defense.terminal',cmdId:'seq-raid-'+due.k,lineage:app.lineage,facts:{runId:'seq-raid-'+due.k,kind:'defense',fix:false,cycle:1,k:due.k,facilities:[],outcome:'won'},rec:{},rolls:[0.9],result:{won:true}}));
+      await drain({kind:'after',safeVillage:true});await visit(L);
+    }
+  }
+  assert.equal(opened.get('sniper'),20);assert.equal(opened.get('scout'),60);
+  assert.deepEqual([...opened.keys()].sort(),[...FEATURES].sort());
+  for(const x of MAJOR_UNLOCKS.filter(x=>x.feature))assert.equal(seen.filter(id=>id==='narrative-scene:'+x.scene).length,1,x.scene);
+});
 test('the notice follows its scene only while the thing is really available and not yet taken',()=>{
   const rows=o=>majorNotices(village(o)).filter(x=>x.id!=='alarm').map(x=>x.id);
   assert.deepEqual(rows(),[]);
   assert.deepEqual(rows({seen:['c1p02_town_bell','c1p02_town_lamp']}),['fac-bell','fac-lamp']);
   assert.deepEqual(rows({seen:['c1p02_town_bell'],fac:{bell:1}}),[],'already built');
-  assert.deepEqual(rows({seen:['c1p02_nabi_training']}),[],'class still locked');
-  assert.deepEqual(rows({seen:['c1p02_nabi_training'],open:['sniper']}),['class-sniper']);
+  assert.deepEqual(rows({seen:['c1_unlock_sniper']}),[],'class still locked');
+  assert.deepEqual(rows({seen:['c1_unlock_sniper'],open:['sniper']}),['class-sniper']);
   assert.deepEqual(rows({seen:['c1_unlock_mg_tower']}),['mg_tower']);
   assert.deepEqual(rows({seen:['c1p02_town_bell'],tips:{'open:fac-bell':1}}),[],'shown once');
 });
 
+test('using a feature for the first time plays its scene first, from every door',()=>{
+  const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  assert.match(main,/if \(c\.type === 'hire-unit'\) await storyFirst\(c\.id\); return ownerAct\('M03', c\);/);
+  assert.match(main,/if \(!expectedLv\) await storyFirst\(id\);\s*const r = await ownerAct\('M03', \{ type: 'build-facility'/);
+});
 test('the return flow runs talk before the notice, only after a finished sortie',()=>{
   const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
   assert.match(main,/playTownEvent\(\(\)=>\{renderTitle\(\);offerMajorNotices\(\);\}\)/);

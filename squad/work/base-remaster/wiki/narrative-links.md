@@ -9,9 +9,9 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **335개 장면 · 1694프레임 · 배경 키 31개 · 배우 아트 키 28개.** C02 별도 실제 등록: **39개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **337개 장면 · 1717프레임 · 배경 키 31개 · 배우 아트 키 28개.** C02 별도 실제 등록: **39개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
-C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · 대장과 동료 9 · 해금 장면 10 · 마을 귀환 5 · 합류 11 · 인연 43 · 모닥불 26 · 일상 159
+C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · 대장과 동료 9 · 해금 장면 10 · 마을 귀환 7 · 합류 11 · 인연 43 · 모닥불 26 · 일상 159
 <!-- narrative-summary:end -->
 
 - 연결 방향: **승인 원고 → 연결 대장 ID → 제품 장면 → [장면 조건](../../../assets/domain/narrative-condition.js)·[장면 큐](../../../assets/domain/scene.js) → [서사 화면](../../../assets/storyview.js)·[VN 플레이어](../../../assets/vn-player.js)**.
@@ -188,16 +188,16 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
-| [`c1p02_nabi_training`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L10 합류 뒤 — 나비와 사격 훈련.**` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:sniper 그리고 member-owned:mate:nabi)` | 8 | `town-plaza` | `clean:nabi` · `fullbody.resident.vn.base` |
-| [`c1p02_town_bell`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-BELL` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:bell 그리고 member-owned:mate:penguin)` | 12 | `town-plaza` | `clean:penguin` · `fullbody.resident.vn.base` · `clean:fox` |
-| [`c1p02_town_crater`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-CRATER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:heavy)` | 11 | `town-plaza` | `clean:mungchi` · `fullbody.resident.vn.base` · `clean:fox` |
-| [`c1p02_town_lamp`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-LAMP` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:lamp 그리고 scene-seen:br_p02_chief)` | 10 | `town-night` | `clean:mungchi` · `clean:fox` · `fullbody.chief.vn.base` · `fullbody.resident.vn.base` |
-| [`c1_unlock_mg_tower`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MG-TOWER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:mg_tower 그리고 member-owned:mate:nabi)` | 11 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` · `clean:mungchi` · `clean:nabi` |
-| [`c1_unlock_engineer`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-ENGINEER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:engineer)` | 10 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` · `clean:mungchi` |
-| [`c1_unlock_mortar`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MORTAR` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:mortar 그리고 member-owned:mate:nabi 그리고 scene-seen:br_p02_chief)` | 10 | `town-plaza` | `fullbody.chief.vn.base` · `fullbody.resident.vn.base` · `clean:nabi` · `clean:mungchi` |
-| [`c1_unlock_medic`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MEDIC` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:medic)` | 12 | `town-plaza` | `fullbody.resident.vn.base` · `clean:bori` · `fullbody.medic.vn.base` |
-| [`c1p04_infirmary_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 후반 — 보건소 앞 / 귀환` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:infirmary)` | 8 | `town-plaza` | `fullbody.resident.vn.base` · `clean:bori` · `fullbody.medic.vn.base` |
-| [`c1p04_scout_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 후반 — 숲길 지도 / 귀환` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 no-alarm 그리고 feature-new:scout 그리고 member-owned:mate:sprite 그리고 member-owned:mate:cat)` | 8 | `town-plaza` | `clean:sprite` · `fullbody.resident.vn.base` · `clean:cat` |
+| [`c1p02_town_bell`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-BELL` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:bell 그리고 member-owned:mate:penguin)` | 12 | `town-plaza` | `clean:penguin` · `fullbody.resident.vn.base` · `clean:fox` |
+| [`c1p02_town_crater`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-CRATER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:heavy)` | 11 | `town-plaza` | `clean:mungchi` · `fullbody.resident.vn.base` · `clean:fox` |
+| [`c1p02_town_lamp`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-LAMP` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:lamp 그리고 scene-seen:br_p02_chief)` | 10 | `town-night` | `clean:mungchi` · `clean:fox` · `fullbody.chief.vn.base` · `fullbody.resident.vn.base` |
+| [`c1_unlock_sniper`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-SNIPER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:sniper)` | 11 | `town-plaza` | `clean:mungchi` · `fullbody.resident.vn.base` · `clean:fox` |
+| [`c1_unlock_mg_tower`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MG-TOWER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:mg_tower 그리고 member-owned:mate:nabi)` | 11 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` · `clean:mungchi` · `clean:nabi` |
+| [`c1_unlock_engineer`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-ENGINEER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:engineer)` | 10 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` · `clean:mungchi` |
+| [`c1_unlock_mortar`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MORTAR` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:mortar 그리고 member-owned:mate:nabi 그리고 scene-seen:br_p02_chief)` | 10 | `town-plaza` | `fullbody.chief.vn.base` · `fullbody.resident.vn.base` · `clean:nabi` · `clean:mungchi` |
+| [`c1_unlock_medic`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MEDIC` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:medic)` | 12 | `town-plaza` | `fullbody.resident.vn.base` · `clean:bori` · `fullbody.medic.vn.base` |
+| [`c1_unlock_scout`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-SCOUT` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:scout 그리고 member-owned:mate:cat)` | 12 | `town-plaza` | `clean:cat` · `fullbody.resident.vn.base` · `clean:mungchi` |
+| [`c1p04_infirmary_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 후반 — 보건소 앞 / 귀환` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:infirmary)` | 8 | `town-plaza` | `fullbody.resident.vn.base` · `clean:bori` · `fullbody.medic.vn.base` |
 
 ## 마을 귀환
 
@@ -207,9 +207,11 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 11 · C1-P06 14 · �
 | --- | --- | --- | ---: | --- | --- |
 | [`br_p02_roof`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P01-ROOF` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 15 그리고 클리어 < 20 그리고 no-alarm 그리고 scene-seen:dawn1_1)` | 8 | `town-plaza` | `fullbody.resident.vn.base` · `fullbody.p01Elder.vn.base` · `clean:fox` |
 | [`br_p02_familiar_face`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 21 그리고 클리어 < 36 그리고 no-alarm 그리고 scene-seen:br_p02_chief)` | 8 | `town-plaza` | `fullbody.chief.vn.base` |
+| [`c1p02_nabi_training`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L10 합류 뒤 — 나비와 사격 훈련.**` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 25 그리고 클리어 < 56 그리고 no-alarm 그리고 member-owned:mate:nabi)` | 8 | `town-plaza` | `clean:nabi` · `fullbody.resident.vn.base` |
 | [`c1p01_town_soup`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P01-SOUP` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 15 그리고 클리어 < 20 그리고 no-alarm 그리고 scene-seen:dawn1_1)` | 10 | `town-plaza` | `clean:fox` · `clean:mungchi` · `fullbody.p01Elder.vn.base` |
 | [`c1p01_town_clinic`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P01-CLINIC` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 15 그리고 클리어 < 20 그리고 no-alarm 그리고 scene-seen:dawn1_1)` | 10 | `town-plaza` | `fullbody.resident.vn.base` · `clean:bori` |
 | [`c1p02_town_high_place`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-HIGH-PLACE` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 35 그리고 클리어 < 56 그리고 no-alarm 그리고 member-owned:mate:penguin 그리고 member-owned:mate:nabi)` | 10 | `town-lit` | `clean:penguin` · `clean:nabi` |
+| [`c1p04_scout_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 후반 — 숲길 지도 / 귀환` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 65 그리고 클리어 < 116 그리고 no-alarm 그리고 member-owned:mate:sprite 그리고 member-owned:mate:cat)` | 8 | `town-plaza` | `clean:sprite` · `fullbody.resident.vn.base` · `clean:cat` |
 
 ## 합류
 

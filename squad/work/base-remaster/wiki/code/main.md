@@ -352,6 +352,7 @@
 | `stillScreen` |  |  | 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 |
 | `storageMode` |  |  |  |
 | `storageText` |  |  |  |
+| `storyFirst` |  |  | 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(결과 화면의 수비대 막사, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다 |
 | `supplyNow` |  |  | 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost } |
 | `supplyText` |  |  |  |
 | `syncField` |  |  |  |

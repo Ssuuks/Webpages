@@ -155,7 +155,7 @@ export function createMatesView(ctx) {
     const box = el('div', 'mate-bond');
     const row = el('div');
     row.append(el('b', '', `인연 ${bond.lv}단계 · ${bond.name}`));
-    row.append(el('span', '', bond.next === null ? '최고 단계' : bond.ready ? '다음 단계 — 이야기를 기다려요' : `다음 단계까지 ${ko(Math.max(0, bond.next - bond.p))}점`));
+    row.append(el('span', '', bond.next === null ? '최고 단계' : bond.ready ? '시나리오 진행 필요' : `다음 단계까지 ${ko(Math.max(0, bond.next - bond.p))}점`));
     box.append(row);
     if (bond.next !== null) {
       const progress = el('progress');
@@ -167,6 +167,10 @@ export function createMatesView(ctx) {
     const episodes=el('section','ux-bond-stages');
     episodes.setAttribute('aria-label', '인연 이야기 1~5단계');
     episodes.append(el('h4','','인연 이야기'));
+    if(bond.next!==null){
+      const {lead,sup,talk,camp}=bond.gains;
+      episodes.append(el('p','',[`대장 출격 +${lead}`,sup&&`지원 출격 +${sup}`,`대화 +${talk}`,camp&&`특별 대화 +${camp[0]}~${camp[1]}`].filter(Boolean).join(' · ')));
+    }
     for(let lv=1;lv<=5;lv++){
       const unlocked=lv<=bond.lv;
       const episode=unlocked && ctx.bondEpisode?.(id,lv);

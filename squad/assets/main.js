@@ -90,7 +90,7 @@ import { canLead as mateCanLead, isAway as mateAway } from './mates.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, recallDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
-import { raidRecord } from './guard.js';
+import { raidRecord, raidDue } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsLeft, newsText, labOpt, bonusCoins } from './village.js';
 import { newsFeed, renderNewsList } from './newsview.js';
@@ -1335,7 +1335,7 @@ function defensePanels(prefix) {
 }
 const raidView = createRaidView({
   panels:defensePanels('gd'),
-  data: () => data, defense: (c) => ownerAct('M03', c), notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
+  data: () => data, defense: async (c) => { if (c.type === 'hire-unit') await storyFirst(c.id); return ownerAct('M03', c); }, notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
   withWriter: action => withRunSettlement(() => { if (app.active()) { toast('진행 중인 판을 먼저 끝내 주세요', 2200); return; } action(); }),
@@ -1345,6 +1345,7 @@ const raidView = createRaidView({
 /* 방어 시설 · 복구(fortview.js — 단계 6). 셈은 defense.js, 복구 의뢰 판은 core.newRaid({ fix }) */
 /* 시설 구매는 M03 build-facility 한 명령. 화면은 보여 준 단계를 함께 보낸다(낡으면 거절) */
 async function purchaseFacility(id, expectedLv) {
+  if (!expectedLv) await storyFirst(id);
   const r = await ownerAct('M03', { type: 'build-facility', id, expectedLv });
   if (!r.ok) return { ok: false, why: r.storage ? '' : r.code === 'STALE' ? '다른 곳에서 이미 바뀌었어요' : (r.why || '지금은 지을 수 없어요') };
   return { ok: true, ...(r.value?.outcome || {}) };
@@ -1573,7 +1574,13 @@ const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ ki
 const TOWN_NEW = Object.freeze({ kind: 'event', event: TOWN_UNLOCK, limit: 1 });
 const TALK = Object.freeze({ kind: 'event', event: TOWN_TALK, limit: 1 });
 let townTalked = true;   // 출격(finishNow)이나 방어(commitRaidResult·settleSideRaid)를 마친 귀환에서만 한 번 연다. 앱을 켜서 들어온 마을에서는 메뉴를 막지 않는다
-const townScene = () => townTalked || story.hasDue({ kind: 'after' }) ? null : story.hasDue(TOWN_NEW) ? TOWN_NEW : story.hasDue(TALK) ? TALK : null;
+const townScene = () => townTalked || raidDue(data) || story.hasDue({ kind: 'after' }) ? null : story.hasDue(TOWN_NEW) ? TOWN_NEW : story.hasDue(TALK) ? TALK : null;
+/* 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(결과 화면의 수비대 막사, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다. */
+const storyFirst = (feature) => new Promise((done) => {
+  const scene = BR.MAJOR_UNLOCKS.find((x) => x.feature === feature)?.scene;
+  const where = scene && { kind: 'event', event: TOWN_UNLOCK, only: 'narrative-scene:' + scene };
+  if (!where || app.readOnly || !story.hasDue(where) || !story.playWhere(where, () => done())) done();
+});
 function playTownEvent(after) {
   if (modalOpen() || presettled() || app.readOnly) return false;
   const where = townEventDue() ? { kind: 'event', event: TOWN_VISIT } : townScene();

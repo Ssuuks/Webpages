@@ -127,8 +127,8 @@ with sync_playwright() as pw:
     p,errors=open_game(browser,16,False);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
     p.wait_for_timeout(2500);assert scene(p) is None,scene(p)
     # B. later saves: scene, then the matching notice in the same visit
-    for clear,want,title in () if 'b' not in parts else ((25,'c1p02_nabi_training','저격조'),(29,'c1_unlock_mg_tower','기관총탑'),(30,'c1_unlock_engineer','공병조'),(31,'c1p02_town_bell','종탑'),(35,'c1p02_town_lamp','조명등'),
-            (44,'c1_unlock_mortar','박격포'),(50,'c1_unlock_medic','의무조'),(65,'c1p04_scout_after','정찰조'),(66,'c1p04_infirmary_after','의무실')):
+    for clear,want,title in () if 'b' not in parts else ((20,'c1_unlock_sniper','저격조'),(29,'c1_unlock_mg_tower','기관총탑'),(30,'c1_unlock_engineer','공병조'),(31,'c1p02_town_bell','종탑'),(35,'c1p02_town_lamp','조명등'),
+            (44,'c1_unlock_mortar','박격포'),(50,'c1_unlock_medic','의무조'),(60,'c1_unlock_scout','정찰조'),(66,'c1p04_infirmary_after','의무실')):
         p,errors=open_game(browser,clear,True)
         g=p.evaluate("({due:window.__squad.data.guard?.open,seen:window.__squad.data.story.seen.filter(x=>/town|training|chief|familiar/.test(x))})");print(clear,g)
         p.evaluate('talkTest()');tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
@@ -142,21 +142,41 @@ with sync_playwright() as pw:
         assert any(title in x for x in rows),(want,rows);print('->',p.locator('#noticeTitle').inner_text(),rows)
         p.screenshot(path=shots/f'b{clear}-notice.png');assert not errors,errors
     # D. a real defence: alarm -> hold the gate -> back in the village, the class that just opened has its scene and notice.
-    if 'd' in parts:
-        p,errors=open_game(browser,30,True,True);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
+    def defend(clear):
+        p,errors=open_game(browser,clear,True,True);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
         for _ in range(80):
             if p.locator('#rdGo').is_visible():break
             if p.locator('#scrNotice').is_visible():p.locator('#scrNotice .notice-row',has_text='밤 행렬').locator('button').tap()
             elif p.locator('#storyVN [data-vn=skip]').is_visible():tap(p,'#storyVN [data-vn=skip]')
             p.wait_for_timeout(250)
-        print('before',p.evaluate("window.__squad.data.guard.open"));tap(p,'#rdGo');p.wait_for_function("window.__squad.mode==='play'");p.evaluate('window.__squad.auto=true')
+        tap(p,'#rdGo');p.wait_for_function("window.__squad.mode==='play'");p.evaluate('window.__squad.auto=true')
         for _ in range(400):
             p.wait_for_timeout(500)
             if p.locator('#guideOk').is_visible():tap(p,'#guideOk')
             if p.locator('#rrTown').is_visible():break
-        p.screenshot(path=shots/'d-result.png');print('after',p.evaluate("window.__squad.data.guard.open"),p.locator('#rrTitle').inner_text())
-        tap(p,'#rrTown');until(p,'c1_unlock_engineer');print('\n'.join(read(p,'d30')))
-        p.wait_for_timeout(1500);assert any('공병조' in x for x in p.locator('#scrNotice .notice-row').all_inner_texts());p.screenshot(path=shots/'d30-notice.png')
+        print(clear,p.locator('#rrTitle').inner_text(),p.evaluate("window.__squad.data.guard.open"));return p,errors
+    if 'd' in parts:
+        p,errors=defend(20);tap(p,'#rrTown');until(p,'c1_unlock_sniper');print('\n'.join(read(p,'d20')))
+        p.wait_for_timeout(1500);assert any('저격조' in x for x in p.locator('#scrNotice .notice-row').all_inner_texts());p.screenshot(path=shots/'d20-notice.png')
+        assert not errors,errors
+    # E. straight from the result to the barracks: hiring first still plays the scene, then the class is hired.
+    if 'e' in parts:
+        p,errors=defend(20);tap(p,'#rrBarracks');p.wait_for_timeout(600)
+        hire=p.locator('.upg',has_text='저격조').locator('button').first
+        p.evaluate("[...document.querySelectorAll('[data-panel]')].filter(b=>!b.hidden&&/병과/.test(b.textContent)).forEach(b=>b.click())");p.wait_for_timeout(300)
+        hire.scroll_into_view_if_needed();p.screenshot(path=shots/'e0-barracks.png');hire.tap();p.wait_for_timeout(500)
+        assert scene(p)=='narrative-scene:c1_unlock_sniper',scene(p);assert p.evaluate("window.__squad.data.guard.units.length")==0
+        read(p,'e20',[7]);p.wait_for_timeout(1200);p.screenshot(path=shots/'e1-hired.png')
+        print('hired',p.evaluate("window.__squad.data.guard.units.map(u=>u.cls)"));assert p.evaluate("window.__squad.data.guard.units.some(u=>u.cls==='sniper')")
+        assert not errors,errors
+        # and building first, after reopening the app in the village
+        p,errors=open_game(browser,31,True);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000);p.wait_for_timeout(1500)
+        for _ in range(6):
+            if p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap();p.wait_for_timeout(400)
+        assert scene(p) is None;p.evaluate("window.__squad.screen('fort')");p.wait_for_timeout(1200)
+        build=p.locator('[data-facility=bell] button').first;build.scroll_into_view_if_needed();build.tap();p.wait_for_timeout(500)
+        assert scene(p)=='narrative-scene:c1p02_town_bell',scene(p);tap(p,'#storyVN [data-vn=skip]');p.wait_for_timeout(1500)
+        print('built',p.evaluate("window.__squad.data.fort.fac"));assert p.evaluate("window.__squad.data.fort.fac.bell")==1;p.screenshot(path=shots/'e2-built.png')
         assert not errors,errors
     # C. region bosses: enter the stage from the village and read the scene with real taps.
     for clear,want in () if 'c' not in parts else ((19,'c1p02_bingsu_first'),(34,'c1p02_bingsu_before'),(39,'c1p03_jangchang_first'),(59,'c1p04_bogeul_first'),

@@ -33,7 +33,7 @@ function whereValid(w,d){
     case 'first':case 'after':return true;
     case 'card':return (w.cycle!==2||d.endSeen>=1)&&positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=cycLevels(w.cycle)&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
     case 'ending':return positive(w.cycle)&&w.cycle<=endedCycles(d);
-    case 'event':return token(w.event)&&(w.limit===undefined||positive(w.limit));
+    case 'event':return token(w.event)&&(w.limit===undefined||positive(w.limit))&&(w.only===undefined||token(w.only));
     default:return false;
   }
 }
@@ -48,6 +48,7 @@ function pending(d,s,where,catalog){
   const out=[];
   for(const def of defs){
     const id=narrativeSceneId(def);
+    if(where.only!==undefined&&id!==where.only)continue;   // one named scene of this event
     if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,read(d,where,catalog)))
       out.push(entry(id,where,def.data.priority));
   }

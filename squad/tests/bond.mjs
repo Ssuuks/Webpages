@@ -51,10 +51,10 @@ test('저장 모양: town 알림 · 새 칸은 옛 저장에도 맞추고 bond�
   assert.equal(Object.hasOwn(bad.bond, 'unknown'), false);
 });
 
-test('단계: 10 · 30 · 60 · 100점에서 오르고 5단계가 끝이다', () => {
+test('단계: 40 · 120 · 240 · 400점에서 오르고 5단계가 끝이다', () => {
   const d = joinedSave(4, { bond: {} });
   const m = d.bond.mungchi;
-  for (const [p, lv] of [[0, 1], [9, 1], [10, 2], [59, 3], [60, 4], [100, 5], [9999, 5]]) {
+  for (const [p, lv] of [[0, 1], [39, 1], [40, 2], [239, 3], [240, 4], [400, 5], [9999, 5]]) {
     m.p = p;
     assert.equal(B.bondLv(d, 'mungchi'), lv, `p=${p}`);
   }
@@ -73,12 +73,12 @@ test('함께 출격: 대장 +2 · 지원 +1, 중복 지원과 미합류 동료�
 });
 
 test('단계 알림: 닫힌 대사 앞에서 멈추고 장면을 본 뒤 이어서 내며 반복 호출은 멱등이다', () => {
-  const d = joinedSave(4, { bond: { mungchi: { p: 9, s: 1, t: -1, q: 0 }, fox: { p: 0, s: 1, t: -1, q: 0 } } });
+  const d = joinedSave(4, { bond: { mungchi: { p: 39, s: 1, t: -1, q: 0 }, fox: { p: 0, s: 1, t: -1, q: 0 } } });
   const out = V.onFinish(d, { paid: true, lead: 'mungchi', sup: [] });
   assert.deepEqual(out.news, [{ k: 'bond', id: 'mungchi', lv: 2 }]);
   assert.equal(d.bond.mungchi.s, 2);
 
-  d.bond.mungchi.p = 100;
+  d.bond.mungchi.p = 400;
   let news = [];
   assert.equal(B.syncBond(d, news), true);
   assert.deepEqual(news, [{ k: 'bond', id: 'mungchi', lv: 3 }]);
@@ -126,7 +126,7 @@ test('광장 누르기: 하루 한 번만 점수를 얻고 다음 날 다시 누
   const before = d.bond[id].p;
   const tapped = B.tapPlaza(d, id);
   assert.equal(tapped.ok, true);
-  assert.equal(d.bond[id].p, before + 1);
+  assert.equal(d.bond[id].p, before + 2);
   assert.equal(B.plazaInfo(d).who.find((x) => x.id === id).tapped, true);
   assert.deepEqual(B.tapPlaza(d, id), { ok: false, why: '오늘은 벌써 이야기했어요' });
   const absent = R.MATE_IDS.find((mate) => !B.plazaInfo(d).who.some((x) => x.id === mate));
@@ -261,17 +261,17 @@ test('모닥불 해금 직후와 열린 옛 저장: 현재 날짜부터 5회 출
   assert.equal(B.campInfo(old).due, true);
 });
 
-test('모닥불 점수: 큰 답 +5 · 작은 답 +3 · 잘못된 차례는 그대로', () => {
+test('모닥불 점수: 큰 답 +8 · 작은 답 +4 · 잘못된 차례는 그대로', () => {
   const big = joinedSave(11, { town: { day: 5, camp: 0 }, bond: {} });
   let info = B.campInfo(big), line = T.CAMP_LINES[info.id][0], before = big.bond[info.id].p;
   const a = B.answerCamp(big, line.big);
   assert.equal(a.big, true);
-  assert.equal(big.bond[info.id].p, before + 5);
+  assert.equal(big.bond[info.id].p, before + 8);
   const small = joinedSave(11, { town: { day: 5, camp: 0 }, bond: {} });
   info = B.campInfo(small); line = T.CAMP_LINES[info.id][0]; before = small.bond[info.id].p;
   const b = B.answerCamp(small, 1 - line.big);
   assert.equal(b.big, false);
-  assert.equal(small.bond[info.id].p, before + 3);
+  assert.equal(small.bond[info.id].p, before + 4);
   const invalid = joinedSave(11, { town: { day: 5, camp: 0 }, bond: {} });
   const beforeInvalid = JSON.stringify(invalid);
   assert.deepEqual(B.answerCamp(invalid, 2), { ok: false, why: '' });
@@ -425,7 +425,7 @@ test('단계 이름과 보상: 점수는 찼지만 장면 전이면 알린 단�
   const index = T.BOND_LINES.nabi.findIndex((line) => line.need);
   assert.ok(index >= 0, '나비에게 장면 조건이 있는 단계가 있다');
   const blocked = T.BOND_LINES.nabi[index];
-  d.bond.nabi.p = 100;
+  d.bond.nabi.p = 400;
   d.bond.nabi.s = index;
   assert.equal(B.bondLv(d, 'nabi'), 5);
   B.syncBond(d, []);
