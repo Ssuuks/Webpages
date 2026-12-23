@@ -14,7 +14,7 @@ const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 /* 레벨 태그: { tag: '' | 'hard' | 'super' | 'rest', label, coinMul }.
    core.levelTag가 없으면 태그도 없다(시뮬레이션에 없는 난이도를 화면에 약속하지 않는다). */
 export function tagOf(L, core = C) {
-  const f = fn(core, 'levelTag');
+  const f = fn(core, 'stageTag') || fn(core, 'levelTag');
   if (f) {
     try {
       const t = f(L);

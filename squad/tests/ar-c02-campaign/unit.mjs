@@ -34,7 +34,7 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       assert.deepEqual(level.foes,donor.foes);
       assert.deepEqual(level.rows,donor.rows);
     }
-    // APPROVED-DIFF (2026-12-22, user): five stages are drawn by map type instead of a donor road (ar-map-types).
+    // APPROVED-DIFF (2026-12-22/23, user): twelve stages are drawn by map type instead of a donor road (ar-map-types).
     if(!C02_MAP_TYPES[profile.id]){
       // APPROVED-DIFF (2026-12-22): V3 covers all of C02, so every boss is fitted by one per-stage table.
       assert.equal(level.bossHp,Math.max(1,Math.round(donor.bossHp*c02BossHpMul(L))));

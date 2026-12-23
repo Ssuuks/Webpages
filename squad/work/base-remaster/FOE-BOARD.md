@@ -46,7 +46,7 @@
 | P01 모래 고개 | 기본/질주/거구 | [#316 manifest](../../art-concepts/br-world/c1-p01/manifest.json): 길 잃은 거인 중간보스 채택·설계 인계 §5 | 공통 3종 채택 원화 |
 | P02 눈보라 기지 | 방패·얼음; 의무병/박격포병/장교 배치 후보 | [#321 manifest](../../art-concepts/br-world/c1-p02/manifest.json): 방패·얼음·설인·의무병·박격포병·장교 채택, 미결 §5 | 공통 적 팔레트 |
 | P03 무너진 도시 | 자폭·수레 | 자폭·수레 채택 완료 [#319 manifest](../../art-concepts/br-world/c1-p03/manifest.json); 중간보스 ID 미정 | 공통 적 팔레트 |
-| P04 버섯 숲 | 독침·오염·분열 | 오염·분열 외형 채택; 균사 좀비·중간보스 신규 후보(§5) | [P04 manifest](../../art-concepts/br-world/c1-p04/manifest.json), 독침 채택 원화 및 공통 적 팔레트 |
+| P04 버섯 숲 | 독침·오염·분열 | 오염·분열 외형 채택; 균사 좀비는 C1 L70~75 배치(2026-12-23 사용자 승인), 중간보스 신규 후보(§5) | [P04 manifest](../../art-concepts/br-world/c1-p04/manifest.json), 독침 채택 원화 및 공통 적 팔레트 |
 | P05 용암 협곡 | 불; 굴착 배치 후보 | [P05 manifest](../../art-concepts/br-world/c1-p05/manifest.json): 불·굴착·석탄 노동 거인 외형 채택, 미결 §5 | 공통 적 팔레트 |
 | P06 놀이공원 | 신규 첫 적 미확인; 게이트 도둑 배치 후보 | [P06 manifest](../../art-concepts/br-world/c1-p06/manifest.json): 지휘자 중간보스·게이트 도둑 외형 채택, 미결 §5 | 방패·거구·질주 등 |
 
@@ -74,7 +74,7 @@
 | 설인 / P02 | 미정 | 중간보스 외형 채택, 빙수와 별개, 패턴·등록·assetKey 미정 | P02 중간보스 방향 채택, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [#321 manifest: yeti](../../art-concepts/br-world/c1-p02/manifest.json) |
 | 철거 작업자 / P03 | 미정 | 중간보스 외형 채택, 패턴·등록·assetKey 미정 | P03 중간보스 방향 채택, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [#319 manifest](../../art-concepts/br-world/c1-p03/manifest.json) |
 | 균사 거인 / P04 | 미정 | 중간보스 외형 채택, 패턴·등록·assetKey 미정 | P04 중간보스 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P04 manifest: miniboss](../../art-concepts/br-world/c1-p04/manifest.json) |
-| 균사 좀비 / P04 | 미정 (가칭 elite:mycelium) | **분대 접촉 후 균사 부착·지속 피해 신규 기능 방향 채택**; 외형 채택, 미구현/assetKey 미등록, 지속시간·틱·피해 및 원천별 중첩 미정 | P04 후보, 레벨 미정 | CD-E05 접촉 효과·상태이상 조합 지원 확인, CD-E06 상세 계약/등록, G01·서사 배치, AP/U02 납품 | [P04 manifest: mycelium](../../art-concepts/br-world/c1-p04/manifest.json) |
+| 균사 좀비 / P04 | elite:mycelium | 분대 접촉 후 균사 부착·지속 피해: 구현·등록 완료(수치 정본 `assets/catalog/battle-foes.js`), 외형 채택, `battle.foe.mycelium.default` 연결 | **C1 L70 첫 등장, L70~75 버섯 숲만 (2026-12-23 사용자 승인)** | 완료. 수량·비중은 [CD-BAL §3.14](../combat-design/CD-BAL-DESIGN.md) 최종 밸런싱에서 조정 | [P04 manifest: mycelium](../../art-concepts/br-world/c1-p04/manifest.json) |
 | 석탄 노동 거인 / P05 | 미정 | 중간보스 외형 채택; 삽으로 석탄 퍼 던지기·내려찍기 후보, 패턴·등록·assetKey 미정 | P05 중간보스 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P05 manifest: miniboss](../../art-concepts/br-world/c1-p05/manifest.json) |
 | 굴착 좀비 / P05 | elite:mole | 기존 지하 접근·출현 예고·돌출 타격 재사용, 외형 채택, assetKey 미등록 | P05 후보, 레벨 미정 | CD-E06 기존 ID 이관 확인, G01·서사 배치, AP/U02 요구 등록 | [P05 manifest: mole](../../art-concepts/br-world/c1-p05/manifest.json) |
 | 악단 지휘자 / P06 | 미정 | 중간보스 외형 채택; 지휘봉 내려찍기·휘두르기 후보, 패턴·등록·assetKey 미정 | P06 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P06 manifest: miniboss](../../art-concepts/br-world/c1-p06/manifest.json) |
@@ -116,7 +116,8 @@
 
 | 대상 | 판정 및 다음 게이트 |
 |---|---|
-| 장교 P02 / 균사 좀비 P04 | bfoe:officer/mycelium 등록 인수, 무단 신규 배치 보류. ST-03R/서사 owner 등장 조건 승인 → BR10/AP/U02 |
+| 장교 P02 | bfoe:officer 등록 인수, 무단 신규 배치 보류. ST-03R/서사 owner 등장 조건 승인 → BR10/AP/U02 |
+| 균사 좀비 P04 | bfoe:mycelium, C1 L70~75 배치 완료(2026-12-23 사용자 승인). 남은 게이트 없음 |
 | 의무병 / 박격포병 / 굴착 좀비 / 게이트 도둑 | bfoe:healer/cannon/mole/thief 기존 배치 재사용, 신규 월드별 등장 미승인. D8 게이트 없는 전선 도둑의 grunt 전환 유지. ST-03R/서사 → BR10/AP/U02 |
 | 길 잃은 거인 / 설인 / 철거 작업자 / 균사 거인 / 석탄 노동 거인 / 악단 지휘자 | §5.2 bboss:mid-* 6종 등록 인수. 일반/정예/대왕 슬롯 대체·추가 배치 보류, ST-03R/서사·총괄 승인 → BR10/AP/U02 |
 

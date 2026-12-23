@@ -7,7 +7,7 @@ export const TRAP3 = {
   // 81절(67.2 둘째 · 셋째 묶음): 치유 좀비 · 불 좀비 · 지뢰 줄 · 옆바람 판 · 대포 좀비 · 얼음 좀비 · 겹침
   heal: { from: 11, r: 3, v: 0.15 },
   firez: { from: 14, p: 0.25, every: 0.6, w: 1.4, len: 1.6, T: 2 },
-  mine: { from: 17, p: 0.5, gap: 2.8, step: 1.1, r: 2, hit: 0.08 },
+  mine: { from: 17, p: 0.5, gap: 3.6, step: 1.1, r: 2, hit: 0.08 },
   wind: { from: 19, p: 0.4, v: 4, len: 18 },
   cannon: { from: 20, n: 1, ahead: 35, cd: 2.5, T: 1.2, r: 2, hit: 0.1 },
   ice: { from: 23, gun: 0.7, slow: 1.5, r: 1.5 },

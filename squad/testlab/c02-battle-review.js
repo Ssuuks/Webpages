@@ -9,7 +9,7 @@ export function battleScenerySample(mapId){
   if(index<0||!Object.hasOwn(BIOME,mapId))throw Error('전투 배경이 연결되지 않은 지역: '+mapId);
   const level=worldStart(index);
   if(biomeOf(level).id!==mapId)throw Error('전투 배경 검수 판의 지역 불일치: '+mapId);
-  return {level,mapId,params:new URLSearchParams({level:String(level),scenario:'empty',hold:'1',route:'0'})};
+  return {level,mapId,params:new URLSearchParams({level:String(level),scenario:'empty',hold:'1'})};
 }
 
 // P01–P05 reuse the exact named C01 boss asset (not the regional mid-boss).
@@ -23,7 +23,7 @@ export function battleBossSample(mapId){
   const index=BIOMES.findIndex(b=>b.id===mapId),wanted='bboss:'+mapId;
   for(let level=stage.level;level<=worldEnd(index);level++){
     if(c1BossDef(level)===wanted)return {label:BIOMES[index].boss.name,assetStatus:'reuse',id:wanted,level,
-      params:new URLSearchParams({level:String(level),scenario:'boss',route:'0'})};
+      params:new URLSearchParams({level:String(level),scenario:'boss'})};
   }
   throw Error('재사용할 네임드 보스 미연결: '+mapId);
 }

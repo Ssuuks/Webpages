@@ -27,7 +27,8 @@ export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   const identity=shell=>({...shell,tag,params:{...shell.params,tag},L,cycle:2,mapId:profile.mapId,bossId:profile.bossId,stageId:profile.id,
     sourceLevel:profile.sourceLevel,battleProfile:profile});
   const typed=C02_MAP_TYPES[profile.id];
-  if(typed)return buildMap(mapRecipe({preset:typed.type,seed:typed.seed,vars:typed.vars}),identity(structuredClone(prepareDonor(profile.sourceLevel,1))),{bossSecs:typed.bossSecs});
+  if(typed)return {...buildMap(mapRecipe({preset:typed.type,seed:typed.seed,vars:typed.vars}),identity(structuredClone(prepareDonor(profile.sourceLevel,1))),{bossSecs:typed.bossSecs}),
+    ...(typed.line?{mapLine:typed.line}:{}),...(typed.fits?{mapFits:typed.fits}:{})};
   // Apply only routes already suitable for the donor's legacy rules, before
   // reidentifying it. Never replay a C01 scope check against C02 progress.
   const donor=structuredClone(mainStoryLevel(prepareDonor(profile.sourceLevel,1)));
