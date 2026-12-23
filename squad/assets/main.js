@@ -33,7 +33,7 @@ import {mountLiveStatus,mountBossStatus,patIcon} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stage-definition.js';
-import {TOWN_VISIT,TOWN_TALK} from './c02-scenes.js';
+import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):prepareLevel(L,cycle);
@@ -1140,7 +1140,7 @@ function openBuilding(b) {
   else if (b.opens === 'upg') openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
-const markTownDot = () => { $('resDot').hidden = !(resultTownDot(data, townFlags()) || townEventDue() || townTalkDue()); };
+const markTownDot = () => { $('resDot').hidden = !(resultTownDot(data, townFlags()) || townEventDue() || townScene()); };
 
 /* ---------- 영웅 ---------- */
 function ownedHero(id) { return heroLvOf(data, id); }
@@ -1304,6 +1304,7 @@ const story = createStoryView({
 async function settleSideRaid(how, expected, pick) {
   const r = await ownerAct('M03', { type: how === 'hire' ? 'hire' : 'auto', c: expected.c, k: expected.k, pick: { ...(pick || {}) }, rolls: [Math.random(), Math.random()] });
   if (!r.ok) return { ok: false, stale: r.code === 'STALE', why: r.storage ? '' : r.code === 'STALE' ? '이미 정산됐거나 지난 행렬이에요' : (r.why || '지금은 맡길 수 없어요') };
+  townTalked = false;
   const o = r.value?.outcome || {};
   return { ok: true, ...o, news: newsOf(r) };
 }
@@ -1567,13 +1568,15 @@ function openMajor(row) {
 }
 /* 별을 채워 여는 탄종과, 이미 합류해 있던 동료의 합류 장면은 마을에 왔을 때 보여 준다. 아직 못 본 본편 장면이 남아 있으면 그 장면을 앞세우고 다음 방문에 나온다. */
 const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ kind: 'event', event: TOWN_VISIT });
-/* 1장 마을 장면: 출격하고 돌아올 때마다 하나만. 이어지는 안내(offerMajorNotices)는 새 탄 소개와 같은 길을 쓴다. */
+/* 1장 마을 장면: 출격이나 방어를 마치고 돌아올 때마다 하나만. 새로 열린 기능의 장면(TOWN_NEW)이 일상 장면(TALK)보다 먼저다.
+   이어지는 안내(offerMajorNotices)는 새 탄 소개와 같은 길을 쓴다. */
+const TOWN_NEW = Object.freeze({ kind: 'event', event: TOWN_UNLOCK, limit: 1 });
 const TALK = Object.freeze({ kind: 'event', event: TOWN_TALK, limit: 1 });
-let townTalked = true;   // 출격을 마친 귀환에서만 한 번 연다(finishNow). 앱을 켜서 들어온 마을에서는 메뉴를 막지 않는다
-const townTalkDue = () => !townTalked && !story.hasDue({ kind: 'after' }) && story.hasDue(TALK);
+let townTalked = true;   // 출격(finishNow)이나 방어(commitRaidResult·settleSideRaid)를 마친 귀환에서만 한 번 연다. 앱을 켜서 들어온 마을에서는 메뉴를 막지 않는다
+const townScene = () => townTalked || story.hasDue({ kind: 'after' }) ? null : story.hasDue(TOWN_NEW) ? TOWN_NEW : story.hasDue(TALK) ? TALK : null;
 function playTownEvent(after) {
   if (modalOpen() || presettled() || app.readOnly) return false;
-  const where = townEventDue() ? { kind: 'event', event: TOWN_VISIT } : townTalkDue() ? TALK : null;
+  const where = townEventDue() ? { kind: 'event', event: TOWN_VISIT } : townScene();
   if (!where || !story.playWhere(where, after)) return false;
   townTalked = true;
   return true;
@@ -2395,7 +2398,7 @@ const withRunSettlement=action=>{
 function pendingRaidResult(){ return loadRaidSettlement(); }
 async function commitRaidResult(p){
   const r=await act({type:'defense.terminal',cmdId:'raid:'+p.id,facts:p.facts,rec:p.rec,lead:p.lead,scar:p.scar,sleep:p.sleep,rolls:p.rolls,lineage:p.lineage,result:p.result,telemetry:p.telemetry});
-  if(r.ok){clearRaidSettlement(p.id);return {ok:true,already:!!r.duplicate&&!r.value,result:r.value?.outcome??null,events:r.events??[]};}
+  if(r.ok){clearRaidSettlement(p.id);townTalked=false;return {ok:true,already:!!r.duplicate&&!r.value,result:r.value?.outcome??null,events:r.events??[]};}
   if(['STALE','INVALID_RESULT','INVALID_RECORD','lineage-mismatch'].includes(r.code)){clearRaidSettlement(p.id);return {ok:false,stale:true};}
   return {ok:false,code:r.code};
 }
@@ -5132,7 +5135,7 @@ async function finishNow(onWriteFailure) {
   if(paid&&!labBefore&&labInfo(data).open)lines.push(['새로 열림','연구소']);
   if(paid&&data.pets.slots>slotsBefore)lines.push(['지원 편성',`지원 동료 ${data.pets.slots}명 가능`]);
   if (paid && !presettled() && townEventDue()) lines.push(['마을 소식', '으뜸이 새 탄을 완성했어요']);
-  else if (paid && !presettled() && townTalkDue()) lines.push(['마을 소식', '마을에 새 이야기가 있어요']);
+  else if (paid && !presettled() && townScene()) lines.push(['마을 소식', '마을에 새 이야기가 있어요']);
   if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' · 캠페인 정비']);
   if (newExpeditionAmmo.length) lines.push(['새 탄종 열림', newExpeditionAmmo.map(ammoName).join(', ') + ' — 무한모드 편성에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' · 출격 정비에서 골라요']);

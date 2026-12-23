@@ -4347,7 +4347,7 @@
       "runtime": {
         "title": "과녁 두 개",
         "trigger": "event",
-        "priority": 304,
+        "priority": 290,
         "condition": {
           "kind": "all",
           "children": [
@@ -4357,28 +4357,27 @@
                 "kind": "trigger-event"
               },
               "op": "eq",
-              "value": "town-talk"
+              "value": "town-unlock"
             },
             {
               "kind": "compare",
               "metric": {
-                "kind": "max-cleared-level"
+                "kind": "ended-cycles"
               },
-              "op": "gte",
-              "value": 25
-            },
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "lt",
-              "value": 56
+              "op": "eq",
+              "value": 0
             },
             {
               "kind": "fact",
               "fact": {
                 "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "sniper"
               }
             },
             {
@@ -6091,7 +6090,7 @@
       "runtime": {
         "title": "솥뚜껑",
         "trigger": "event",
-        "priority": 305,
+        "priority": 296,
         "condition": {
           "kind": "all",
           "children": [
@@ -6101,28 +6100,27 @@
                 "kind": "trigger-event"
               },
               "op": "eq",
-              "value": "town-talk"
+              "value": "town-unlock"
             },
             {
               "kind": "compare",
               "metric": {
-                "kind": "max-cleared-level"
+                "kind": "ended-cycles"
               },
-              "op": "gte",
-              "value": 30
-            },
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "lt",
-              "value": 56
+              "op": "eq",
+              "value": 0
             },
             {
               "kind": "fact",
               "fact": {
                 "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "bell"
               }
             },
             {
@@ -6348,7 +6346,7 @@
       "runtime": {
         "title": "사라진 과녁",
         "trigger": "event",
-        "priority": 306,
+        "priority": 291,
         "condition": {
           "kind": "all",
           "children": [
@@ -6358,23 +6356,15 @@
                 "kind": "trigger-event"
               },
               "op": "eq",
-              "value": "town-talk"
+              "value": "town-unlock"
             },
             {
               "kind": "compare",
               "metric": {
-                "kind": "max-cleared-level"
+                "kind": "ended-cycles"
               },
-              "op": "gte",
-              "value": 31
-            },
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "lt",
-              "value": 116
+              "op": "eq",
+              "value": 0
             },
             {
               "kind": "fact",
@@ -6385,7 +6375,7 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "guard-class-open",
+                "kind": "feature-new",
                 "id": "heavy"
               }
             }
@@ -6589,7 +6579,7 @@
       "runtime": {
         "title": "캄캄한 길목",
         "trigger": "event",
-        "priority": 307,
+        "priority": 295,
         "condition": {
           "kind": "all",
           "children": [
@@ -6599,28 +6589,27 @@
                 "kind": "trigger-event"
               },
               "op": "eq",
-              "value": "town-talk"
+              "value": "town-unlock"
             },
             {
               "kind": "compare",
               "metric": {
-                "kind": "max-cleared-level"
+                "kind": "ended-cycles"
               },
-              "op": "gte",
-              "value": 35
-            },
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "lt",
-              "value": 56
+              "op": "eq",
+              "value": 0
             },
             {
               "kind": "fact",
               "fact": {
                 "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "lamp"
               }
             },
             {
@@ -6796,7 +6785,7 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "##### TOWN-P02-HIGH-PLACE",
-        "until": "#### 해금·정산·후속 의존성 계약",
+        "until": "#### 해금 이야기 — 새로 열린 뒤 처음 마을에 돌아온 자리",
         "regionId": "C1-P02",
         "excludeLines": [
           ""
@@ -7019,6 +7008,900 @@
               "slot": "right",
               "art": "clean:penguin",
               "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1_unlock_mg_tower",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### UNLOCK-MG-TOWER",
+        "until": "##### UNLOCK-ENGINEER",
+        "regionId": "C1-P02",
+        "excludeLines": [
+          ""
+        ],
+        "fingerprint": "58cc5724dcc15ec4"
+      },
+      "runtime": {
+        "title": "들고 뛸 사람",
+        "trigger": "event",
+        "priority": 293,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "town-unlock"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "mg_tower"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03",
+      "cues": {
+        "0": {
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "weak"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c1_unlock_engineer",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### UNLOCK-ENGINEER",
+        "until": "##### UNLOCK-MORTAR",
+        "regionId": "C1-P02",
+        "excludeLines": [
+          ""
+        ],
+        "fingerprint": "990fa4b9dc1c00e1"
+      },
+      "runtime": {
+        "title": "식탁이 없다",
+        "trigger": "event",
+        "priority": 292,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "town-unlock"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "engineer"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": []
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1_unlock_mortar",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### UNLOCK-MORTAR",
+        "until": "##### UNLOCK-MEDIC",
+        "regionId": "C1-P02",
+        "excludeLines": [
+          ""
+        ],
+        "fingerprint": "4ae7c57dd0019be7"
+      },
+      "runtime": {
+        "title": "굴뚝 아니고",
+        "trigger": "event",
+        "priority": 294,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "town-unlock"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "mortar"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "br_p02_chief"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "left",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1_unlock_medic",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### UNLOCK-MEDIC",
+        "until": "#### 해금·정산·후속 의존성 계약",
+        "regionId": "C1-P02",
+        "excludeLines": [
+          ""
+        ],
+        "fingerprint": "84c9eecc9dd0385f"
+      },
+      "runtime": {
+        "title": "그저께 다친 팔",
+        "trigger": "event",
+        "priority": 297,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "town-unlock"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "medic"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "happy"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "serious"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "medic",
+              "slot": "left",
+              "art": "fullbody.medic.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "medic",
+              "slot": "left",
+              "art": "fullbody.medic.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "medic",
+              "slot": "left",
+              "art": "fullbody.medic.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "medic",
+              "slot": "left",
+              "art": "fullbody.medic.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "medic",
+              "slot": "left",
+              "art": "fullbody.medic.vn.base",
+              "expression": "normal"
             }
           ]
         }
@@ -10049,35 +10932,66 @@
         "heading": "#### EP4 후반 — 보건소 앞 / 귀환",
         "until": "#### EP5 — 사라지는 이름 / L16~19",
         "regionId": "C1-P04",
-        "fingerprint": "064f1327ae5aefed"
+        "fingerprint": "dc2dd43088c00440"
       },
       "runtime": {
-        "title": "보건소 앞",
-        "trigger": "after",
-        "priority": 0,
+        "title": "바닥이 편해요",
+        "trigger": "event",
+        "priority": 299,
         "condition": {
           "kind": "all",
           "children": [
             {
               "kind": "compare",
               "metric": {
-                "kind": "trigger-cycle"
+                "kind": "trigger-event"
               },
               "op": "eq",
-              "value": 1
+              "value": "town-unlock"
             },
             {
               "kind": "compare",
               "metric": {
-                "kind": "max-cleared-level"
+                "kind": "ended-cycles"
               },
               "op": "eq",
-              "value": 66
+              "value": 0
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "infirmary"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-open",
+                "id": "medic"
+              }
             }
           ]
         }
       },
       "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
         {
           "background": "town-plaza",
           "actors": [
@@ -10100,8 +11014,14 @@
           "actors": [
             {
               "who": "bori",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -10111,8 +11031,14 @@
           "actors": [
             {
               "who": "bori",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -10128,9 +11054,9 @@
             },
             {
               "who": "medic",
+              "slot": "right",
               "art": "fullbody.medic.vn.base",
-              "expression": "normal",
-              "slot": "right"
+              "expression": "normal"
             }
           ]
         },
@@ -10139,8 +11065,48 @@
           "actors": [
             {
               "who": "bori",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "medic",
+              "slot": "right",
+              "art": "fullbody.medic.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "happy"
+            },
+            {
+              "who": "medic",
+              "slot": "right",
+              "art": "fullbody.medic.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "happy"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -10468,37 +11434,149 @@
         "heading": "#### EP5 후반 — 숲길 지도 / 귀환",
         "until": "#### EP6 — 뽀글이 / L20",
         "regionId": "C1-P04",
-        "fingerprint": "f8923d962ccbe7e7"
+        "fingerprint": "370c73ce8a0f4b0d"
       },
       "runtime": {
         "title": "숲길 지도",
-        "trigger": "after",
-        "priority": 0,
+        "trigger": "event",
+        "priority": 298,
         "condition": {
           "kind": "all",
           "children": [
             {
               "kind": "compare",
               "metric": {
-                "kind": "trigger-cycle"
+                "kind": "trigger-event"
               },
               "op": "eq",
-              "value": 1
+              "value": "town-unlock"
             },
             {
               "kind": "compare",
               "metric": {
-                "kind": "max-cleared-level"
+                "kind": "ended-cycles"
               },
               "op": "eq",
-              "value": 71
+              "value": 0
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "scout"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:sprite"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:cat"
+              }
             }
           ]
         }
       },
       "visuals": [
         {
-          "background": "town-lit",
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "happy"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
           "actors": [
             {
               "who": "cat",
@@ -10515,7 +11593,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "cat",
@@ -10525,14 +11603,14 @@
             },
             {
               "who": "resident",
+              "slot": "right",
               "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "right"
+              "expression": "normal"
             }
           ]
         },
         {
-          "background": "town-lit",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "cat",
@@ -10542,59 +11620,8 @@
             },
             {
               "who": "resident",
+              "slot": "right",
               "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "serious"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "serious"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
               "expression": "normal"
             }
           ]

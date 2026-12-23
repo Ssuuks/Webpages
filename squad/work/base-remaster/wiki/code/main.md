@@ -370,7 +370,7 @@
 | `townEventDue` |  |  | 별을 채워 여는 탄종과, 이미 합류해 있던 동료의 합류 장면은 마을에 왔을 때 보여 준다 |
 | `townFaceEl` |  |  |  |
 | `townFlags` |  |  | 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 |
-| `townTalkDue` |  |  |  |
+| `townScene` |  |  |  |
 | `tryEndless` |  |  |  |
 | `tryStart` |  |  | 진행 중인 판이 있으면 먼저 물어본다 |
 | `undoImport` |  |  |  |

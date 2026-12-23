@@ -27,7 +27,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1592
+            1658
           ]
         },
         "frames": [
@@ -226,7 +226,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1594
+            1660
           ]
         },
         "frames": [
@@ -529,9 +529,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1626,
-            1627,
-            1628
+            1692,
+            1693,
+            1694
           ]
         },
         "frames": [
@@ -618,7 +618,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1596
+            1662
           ]
         },
         "frames": [
@@ -736,7 +736,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1598
+            1664
           ]
         },
         "frames": [
@@ -969,7 +969,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1600
+            1666
           ]
         },
         "frames": [
@@ -1308,7 +1308,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1649
+            1715
           ]
         },
         "frames": [
@@ -1630,9 +1630,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1661,
-            1665,
-            1666
+            1727,
+            1731,
+            1732
           ]
         },
         "frames": [
@@ -1877,7 +1877,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1681
+            1747
           ]
         },
         "frames": [
@@ -1956,7 +1956,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1697
+            1763
           ]
         },
         "frames": [
@@ -2253,7 +2253,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1698
+            1764
           ]
         },
         "frames": [
@@ -2344,7 +2344,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1685
+            1751
           ]
         },
         "frames": [
@@ -2479,10 +2479,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1687,
-            1689,
-            1691,
-            1693
+            1753,
+            1755,
+            1757,
+            1759
           ]
         },
         "frames": [
@@ -2840,15 +2840,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1706,
-            1708,
-            1709,
-            1710,
-            1711,
-            1712,
-            1713,
-            1714,
-            1715
+            1772,
+            1774,
+            1775,
+            1776,
+            1777,
+            1778,
+            1779,
+            1780,
+            1781
           ]
         },
         "frames": [
@@ -3251,7 +3251,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1765
+            1831
           ]
         },
         "frames": [
@@ -3325,21 +3325,21 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1717,
-            1719,
-            1720,
-            1721,
-            1722,
-            1723,
-            1724,
-            1725,
-            1726,
-            1727,
-            1728,
-            1730,
-            1731,
-            1732,
-            1733
+            1783,
+            1785,
+            1786,
+            1787,
+            1788,
+            1789,
+            1790,
+            1791,
+            1792,
+            1793,
+            1794,
+            1796,
+            1797,
+            1798,
+            1799
           ]
         },
         "frames": [
@@ -3639,19 +3639,19 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1737,
-            1738,
-            1739,
-            1745,
-            1746,
-            1747,
-            1748,
-            1749,
-            1750,
-            1752,
-            1754,
-            1755,
-            1756
+            1803,
+            1804,
+            1805,
+            1811,
+            1812,
+            1813,
+            1814,
+            1815,
+            1816,
+            1818,
+            1820,
+            1821,
+            1822
           ]
         },
         "frames": [
@@ -4028,7 +4028,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1775
+            1841
           ]
         },
         "frames": [
@@ -4315,7 +4315,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1777
+            1843
           ]
         },
         "frames": [
@@ -4471,8 +4471,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1779,
-            1781
+            1845,
+            1847
           ]
         },
         "frames": [
@@ -4645,21 +4645,21 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1787,
-            1788,
-            1789,
-            1790,
-            1791,
-            1793,
-            1794,
-            1795,
-            1796,
-            1797,
-            1798,
-            1799,
-            1800,
-            1801,
-            1802
+            1853,
+            1854,
+            1855,
+            1856,
+            1857,
+            1859,
+            1860,
+            1861,
+            1862,
+            1863,
+            1864,
+            1865,
+            1866,
+            1867,
+            1868
           ]
         },
         "frames": [
@@ -5009,16 +5009,16 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1806,
-            1807,
-            1808,
-            1809,
-            1810,
-            1811,
-            1812,
-            1813,
-            1814,
-            1815
+            1872,
+            1873,
+            1874,
+            1875,
+            1876,
+            1877,
+            1878,
+            1879,
+            1880,
+            1881
           ]
         },
         "frames": [
@@ -5281,11 +5281,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1876,
-            1877,
-            1878,
-            1880,
-            1881
+            1942,
+            1943,
+            1944,
+            1946,
+            1947
           ]
         },
         "frames": [
@@ -5592,7 +5592,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1865
+            1931
           ]
         },
         "frames": [
@@ -5836,24 +5836,24 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1833,
-            1834,
-            1835,
-            1836,
-            1837,
-            1838,
-            1839,
-            1840,
-            1841,
-            1842,
-            1843,
-            1844,
-            1845,
-            1847,
-            1849,
-            1850,
-            1851,
-            1852
+            1899,
+            1900,
+            1901,
+            1902,
+            1903,
+            1904,
+            1905,
+            1906,
+            1907,
+            1908,
+            1909,
+            1910,
+            1911,
+            1913,
+            1915,
+            1916,
+            1917,
+            1918
           ]
         },
         "frames": [
@@ -6128,15 +6128,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1891,
-            1892,
-            1893,
-            1894,
-            1895,
-            1896,
-            1856,
-            1897,
-            1899
+            1957,
+            1958,
+            1959,
+            1960,
+            1961,
+            1962,
+            1922,
+            1963,
+            1965
           ]
         },
         "frames": [

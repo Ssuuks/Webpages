@@ -44,6 +44,7 @@ export const PICK = {
   dawn1_2: 'sad',
   c1p01_town_soup: 'day', c1p01_town_clinic: 'day', c1p02_town_bell: 'day', c1p02_town_crater: 'day',
   c1p02_town_lamp: 'day', c1p02_town_high_place: 'day',
+  c1_unlock_mg_tower: 'day', c1_unlock_engineer: 'day', c1_unlock_mortar: 'day', c1_unlock_medic: 'day',
   c1p02_bingsu_before: 'tense',
   c1p02_bingsu_first: 'tense', c1p02_nabi_bingsu: 'tense', c1p02_penguin_bingsu: 'sad',
   c1p03_jangchang_first: 'day', c1p04_bogeul_first: 'day', c1p04_bogeul_basket: 'day', c1p04_bogeul_last: 'sad',

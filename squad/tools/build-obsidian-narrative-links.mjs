@@ -28,7 +28,7 @@ function conditionText(c){
  return JSON.stringify(c);
 }
 // 장면이 속할 표는 발동 이벤트로 정한다. 새 이벤트 종류도 자기 표가 자동으로 생긴다.
-const eventGroup={join:'합류','town-talk':'마을 귀환',bond:'인연',camp:'모닥불',daily:'일상'};
+const eventGroup={join:'합류','town-talk':'마을 귀환','town-unlock':'해금 장면',bond:'인연',camp:'모닥불',daily:'일상'};
 // 원고 표제 AP-MEET-*는 지역 대장이 동료와 엮이는 장면이다. 지역 표가 아니라 한 표에 모은다.
 const MEET='대장과 동료';
 const files={'narrative-links.md':null,'narrative-optional.md':['인연','모닥불'],'narrative-daily.md':['일상']};

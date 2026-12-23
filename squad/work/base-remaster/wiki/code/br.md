@@ -15,9 +15,8 @@ BR5/6/7 public read and acknowledgement contract
 | `alarmAction` | 공개 |  |  |
 | `ammoRow` |  |  | 주요 알림: 새로 열린 것과 밤 행렬 경보만 한 번 자동으로 띄운다 |
 | `bondEpisode` | 공개 |  |  |
-| `classRow` |  |  | 1장 마을 장면 뒤에 이어지는 안내 |
 | `confirmSettlement` | 공개 |  |  |
-| `facilityRow` |  |  |  |
+| `featureRow` |  |  | 1장 마을 기능: 열리면(featureNew) 해금 장면이 나오고 바로 뒤에 이 안내가 이어진다 |
 | `info` |  |  |  |
 | `knownMate` |  |  |  |
 | `lifeSnapshot` | 공개 |  |  |

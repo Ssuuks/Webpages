@@ -20,4 +20,5 @@ Project the same authored frames as Test Lab into the persistent N01 scene queue
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `TOWN_TALK` | 공개 |  | C1 village talk |
+| `TOWN_UNLOCK` | 공개 |  | C1 unlock scenes |
 | `TOWN_VISIT` | 공개 |  | Fired by the village screen itself, so it never delays the next sortie |
