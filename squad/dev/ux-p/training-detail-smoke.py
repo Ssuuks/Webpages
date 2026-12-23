@@ -13,18 +13,27 @@ notices = {
     "1회차 엔딩": "확인",
     "진행을 지키는 방법": "다음에",
 }
+for title, button in re.findall(r'"([^"]+)": "([^"]+)",', (source.parent / "late_save.py").read_text(encoding="utf-8").split("BOOT_NOTICES")[1]):
+    notices.setdefault(title, button)
 
 def home(page, query=""):
     page.goto(base + query, wait_until="domcontentloaded")
     page.wait_for_function("window.__squad?.mode === 'landing'")
     page.locator("#landingPlay").tap()
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
-    for _ in range(6):
-        if not page.locator("#scrNotice").is_visible():
-            break
-        title = page.locator("#noticeTitle").inner_text()
-        page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
-        page.wait_for_timeout(200)
+    quiet = 0   # 안내는 앞 안내를 닫은 뒤 늦게 이어서 뜰 수 있다
+    while quiet < 5:
+        page.wait_for_timeout(300)
+        skip = page.locator('#storyVN [data-vn="skip"]')
+        if page.locator("#scrNotice").is_visible():
+            title = page.locator("#noticeTitle").inner_text()
+            page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
+        elif skip.is_visible():
+            skip.tap()
+        else:
+            quiet += 1
+            continue
+        quiet = 0
 
 def run(scenario, sizes=((320, 568), (360, 640), (390, 844))):
     with sync_playwright() as p:
@@ -64,15 +73,33 @@ def scenario(page):
     expect(page.locator('#scrHero [data-village-tab="status"][aria-current="page"]')).to_be_visible()
     check_resources(page, '#scrHero .ssd-wallet')
     page.locator('#scrHero .ssd-item').filter(has_text='상세').first.tap()
-    hero = page.locator("#scrHero")
-    expect(hero.locator('[data-village-tab="hero"][aria-current="page"]')).to_be_visible()
-    expect(hero.get_by_role("button", name=re.compile("상세 닫기"))).to_be_visible()
-    notes = hero.locator(".ssd-abilities")
-    for text in ["P01–P02", "새 무한", "45% 감소", "5% 확률로 추가 피해", "지원일 때", "공격력 +13.5%"]:
+    # 상세와 레벨업은 모닥불의 성장 항목이고, 뒤로는 고르던 편성으로 돌아온다.
+    camp, hero = page.locator("#scrSocial"), page.locator("#scrHero")
+    growing = camp.locator('#campTabs [aria-pressed="true"]')
+    expect(growing).to_have_text("성장")
+    expect(camp.locator("#campScene h3")).to_have_text("모루")
+    notes = camp.locator(".ssd-abilities")
+    for text in ["적 5마리마다", "45% 감소", "5% 확률", "지원일 때", "공격력 +13.5%"]:
         expect(notes).to_contain_text(text)
-    expect(notes).not_to_contain_text("병사를 안 잃어요")
-    hero.get_by_role("button", name=re.compile("상세 닫기")).tap()
+    camp.locator("[data-back]").tap()
+    expect(hero.locator('[data-village-tab="status"][aria-current="page"]')).to_be_visible()
+    hero.locator('[data-village-tab="hero"]').tap()
+    expect(hero.get_by_text("대장 강화")).to_have_count(0)
+    hero.locator('.ssd-pick[data-mate="mungchi"]').tap()
+    hero.get_by_role("button", name=re.compile("상세 · 레벨업")).tap()
+    before = page.evaluate("[__squad.data.coins, __squad.data.heroes.lv.mungchi]")
+    up = camp.locator("#socialBody .ssd-item")
+    expect(up).to_contain_text("Lv.1 → 2")
+    up.tap()
+    expect(up).to_contain_text("Lv.2 → 3")
+    after = page.evaluate("[__squad.data.coins, __squad.data.heroes.lv.mungchi]")
+    assert after[1] == before[1] + 1 and after[0] < before[0], (before, after)
+    expect(camp.locator('[data-resource="coins"] b')).to_have_text(f"{after[0]:,}")
+    expect(growing).to_have_text("성장")
+    camp.locator('#campTabs button', has_text="대화·인연").tap()
     expect(notes).to_have_count(0)
+    camp.locator("[data-back]").tap()
+    expect(hero.locator('[data-village-tab="hero"][aria-current="page"]')).to_be_visible()
 
 def check_candidate_rows(root):
     assert root.locator(".ssd-pick").evaluate_all("""rows => rows.length > 0 && rows.every(row => {
@@ -84,7 +111,7 @@ def check_candidate_rows(root):
 
 def loadout(page):
     # M02 requires a completed first cycle for endless equipment changes.
-    capture = Path(__file__).with_name("capture.py").read_text(encoding="utf-8")
+    capture = (source.parent / "late_save.py").read_text(encoding="utf-8")
     late = re.search(r'LATE = """(.*?)"""', capture, re.S).group(1)
     page.evaluate(late, 115)
     home(page, "?endless=1&unl=3&relics=all")

@@ -36102,6 +36102,10 @@
       "source": "current:assets/ui/icons/icon-wallet-blueprint-v01.png"
     },
     {
+      "id": "product.assets.ui.icons.icon-site-village-v01",
+      "source": "current:assets/ui/icons/icon-site-village-v01.png"
+    },
+    {
       "id": "product.assets.ui.panels.panel-plain-navy",
       "source": "current:assets/ui/panels/panel-plain-navy.png"
     },

@@ -50,7 +50,7 @@ test('facility repair/build pending lock, rejection, committed refresh',async()=
  assert.ok(button(root,'재화로 복구').disabled&&button(root,'짓기').disabled);
  p.resolve({ok:false,why:'STALE'});await flush();assert.ok(p.messages.includes('STALE'));assert.equal(button(root,'재화로 복구').disabled,false);
  button(root,'재화로 복구').click();d.fort.scar=[];d.fort.sleep=0;d.coins=950;p.resolve({ok:true,value:{outcome:{fixed:'tower',woke:2}}});await flush();
- assert.equal(get('ftCoins').textContent,'950');assert.ok(!walk(root).some(e=>e.textContent==='재화로 복구'));
+ assert.ok(!walk(root).some(e=>e.textContent==='재화로 복구'));
  button(root,'짓기').click();assert.equal(p.calls.at(-1).type,'build-facility');p.resolve({ok:false,why:'실패'});await flush();assert.equal(button(root,'짓기').disabled,false);
 });
 test('barracks recruit/gear commands pending lock, rejection, committed refresh',async()=>{
@@ -59,7 +59,7 @@ test('barracks recruit/gear commands pending lock, rejection, committed refresh'
  const view=create({data:()=>d,defense:p.send,sfx:p.sfx,toast:p.toast,open(){},compact:String});
  view.openBarracks();const root=get('gdBody'),recruit=button(root,'100'),gear=button(root,'200');
  recruit.click();gear.click();recruit.click();assert.deepEqual(p.calls,[{type:'recruit'}]);assert.ok(button(root,'100').disabled&&button(root,'200').disabled);
- d.guard.n=12;d.coins=900;p.resolve({ok:true});await flush();assert.equal(get('gdCoins').textContent,'900');assert.ok(walk(root).some(e=>e.textContent==='출전 가능 12명'));
+ d.guard.n=12;d.coins=900;p.resolve({ok:true});await flush();assert.ok(walk(root).some(e=>e.textContent==='출전 가능 12명'));
  button(root,'200').click();p.resolve({ok:false,why:'재화 부족'});await flush();assert.ok(p.messages.includes('재화 부족'));assert.equal(button(root,'200').disabled,false);
 });
 
@@ -94,7 +94,7 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  const original=level();original.click();original.click();
  assert.deepEqual(p.calls,[{type:'raise-lead',id:'mate:a'}]);assert.ok(level().disabled);
  d.lv.a=2;d.coins=900;p.resolve({ok:true});await flush();await flush();
- assert.equal(get('hCoins').textContent,'900');assert.ok(level().innerHTML.includes('Lv2 → Lv3'));
+ assert.ok(level().innerHTML.includes('Lv2 → Lv3'));
  view.setView('b');view.renderHouse();button(root,'지원으로 함께 (0/2)').click();
  p.resolve({ok:false,why:'편성 실패'});await flush();await flush();assert.ok(p.messages.includes('편성 실패'));assert.ok(!button(root,'지원으로 함께 (0/2)').disabled);
  button(root,'지원으로 함께 (0/2)').click();d.deck.sup=['b'];p.resolve({ok:true});await flush();await flush();assert.ok(button(root,'지원에서 빼기'));

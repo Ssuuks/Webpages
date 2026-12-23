@@ -1,7 +1,6 @@
 /* 마을 소식 목록: 알림 띠를 누르면 공통 안내 창에 쌓인 소식을 한 번에 보여 준다.
-   읽기 전용이다. 이동과 확인 저장은 부르는 쪽(main.js brActions)이 한다. */
+   읽기 전용이다. 이동과 확인 저장은 부르는 쪽(main.js)이 한다. */
 import { newsLines } from './village.js';
-import { DECO_BY_ID, joyInfo } from './deco.js';
 
 /* 엔진 목적지(br.newsAction) → 지금 있는 마을 화면과 단추 글. 여기 없는 목적지는 읽기만 한다. */
 export const NEWS_ROUTES = Object.freeze({
@@ -12,24 +11,21 @@ export const NEWS_ROUTES = Object.freeze({
 });
 /* 밤 행렬이나 파손으로 엔진이 마을로 돌려도(town) 그 화면은 열어 볼 수 있다. */
 const HOME = { quest: 'quests', send: 'radio', lab: 'lab' };
-const ICON = { quest: 'map', send: 'map', lab: 'lab', deco: 'upg-coin', fest: 'gear' };
+const ICON = { quest: 'map', send: 'map', lab: 'lab', fest: 'gear' };
 
 /* 열 화면이 없고 판마다 쌓이는 소식은 종류마다 한 줄로 묶어 합계를 보여 준다. */
 const FOLD = {
-  deco(list, d) {
-    const names = list.map((n) => DECO_BY_ID[n.id].name), pct = joyInfo(d).coin;
-    return {
-      title: names.length > 1 ? `새 꾸미기 ${names.length}개` : '새 꾸미기',
-      desc: (names.length > 2 ? `${names[0]}, ${names[1]} 외 ${names.length - 2}개` : names.join(', '))
-        + (pct > 0 ? `\n모은 꾸미기 덕분에 전투 코인 +${pct}%` : ''),
-    };
-  },
   fest: (list) => ({ title: list.length > 1 ? `마을 축제 ${list.length}번` : '마을 축제', desc: `부품 +${list.reduce((sum, n) => sum + n.parts, 0)}` }),
   mig: (list) => ({ title: '새 이주민', desc: `${list.reduce((sum, n) => sum + n.n, 0)}명이 마을에 왔어요` }),
 };
 
-/* 새 소식부터. 글이 없는 옛 소식은 뺀다('모두 확인'에는 함께 지워진다). */
-export function newsFeed(d, rows, actionOf, canOpen) {
+/* 그 화면을 열면 이미 본 셈인 소식의 token. 인연은 그 동료의 모닥불을 열었을 때만. */
+const SEEN_AT = { quest: 'scrQuests', send: 'scrPet', lab: 'scrLab', bond: 'scrSocial' };
+export const newsSeenAt = (rows, screen, mate = null) => rows
+  .filter(({ news }) => SEEN_AT[news.k] === screen && (news.k !== 'bond' || news.id === mate)).map((x) => x.token);
+
+/* 새 소식부터. 글이 없는 옛 소식은 뺀다(목록을 열면 함께 지워진다). */
+export function newsFeed(rows, actionOf, canOpen) {
   const out = [], folded = {};
   for (const { token, news } of rows.slice().reverse()) {
     const lines = newsLines(news);
@@ -44,7 +40,7 @@ export function newsFeed(d, rows, actionOf, canOpen) {
     const route = target && canOpen(target.opens) ? target : null;
     out.push({ token, kind: news.k, mate: news.k === 'bond' || news.k === 'send' ? news.id : null, ...lines, route });
   }
-  for (const row of Object.values(folded)) Object.assign(row, FOLD[row.kind](row.list, d));
+  for (const row of Object.values(folded)) Object.assign(row, FOLD[row.kind](row.list));
   return out.map(({ list, ...row }) => row);
 }
 

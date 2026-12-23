@@ -357,7 +357,6 @@
   text-shadow: 0 2px 0 #281720, 0 0 15px #1c1226;
   font-size: clamp(23px, 6vw, 32px);
 }
-.raid-banner-art .back { border-radius: 7px; background: #281f36de; padding: 0 10px; color: #f0d9ce; }
 #scrRaid .raid-banner-art {
   min-height: clamp(116px, 17vh, 154px);
   background-position: center 49%;
@@ -365,7 +364,6 @@
 #scrRaid .raid-banner-art::after {
   background: linear-gradient(0deg, #2b2133 0%, #2b21331a 74%);
 }
-#scrRaid .raid-banner-art .back { position: absolute; top: 8px; right: 8px; }
 .raid-banner-copy { padding: 0 52px 13px 1px; }
 .raid-banner-copy p { color: #f2c8b4; font-size: 12px; font-weight: 700; text-shadow: 0 1px 5px #180e26; }
 .raid-banner-copy h2 { font-size: clamp(30px, 8vw, 42px); line-height: 1.08; margin: 4px 0 0; }
@@ -460,23 +458,6 @@
 #scrRaidRes .raid-banner-art:has(.raid-title.won) { background-image: linear-gradient(90deg, #211b2bf5, transparent), var(--product-assets-town-ridge); }
 #scrRaidRes .raid-banner-art .raid-title.won { color: #ffdc9c; }
 
-.defense-head {
-  position: sticky;
-  top: -18px;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 7px 12px;
-  margin: -18px -16px 10px;
-  padding: 10px 16px 9px;
-  border-bottom: 1px solid #bd908156;
-  background: #34283b;
-}
-.defense-head h2 { margin: 0; font-size: clamp(20px, 6vw, 26px); color: #ffe3c7; }
-.defense-head .btn { min-height: 44px; padding-inline: 10px; }
-.defense-wallet { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; font-variant-numeric: tabular-nums; }
-.defense-wallet > span { font-size: 13px; white-space: nowrap; }
 .defense-sheet .upg { grid-template-columns: minmax(0, 1fr) minmax(92px, 38%); }
 .defense-sheet .upg.hurt { opacity: 1; border-left-color: #f4a698; }
 .defense-sheet .upg.scar { border-color: #c994f7; box-shadow: none; }

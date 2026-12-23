@@ -137,7 +137,7 @@ export function createRaidView(ctx) {
     const info = raidInfo(r.c, r.k);
     drawGate('rdGate');
     $('rdTitle').textContent = `${info.name} 행렬`;
-    $('rdArrival').textContent = `밤 행렬 · ${r.c > 1 ? `${r.c}회차 · ` : ''}${r.k}번째 · 방어 Lv.${r.L}`;
+    $('rdArrival').textContent = `${r.c > 1 ? `${r.c}회차 · ` : ''}${r.k}번째 · 방어 Lv.${r.L}`;
     dashText($('rdWhat'), `${info.what.replace(' — ', ' · ')} — 앞장선 적: ${info.lead}`);
     $('rdGood').textContent = info.good;
     line($('rdBoss'), RAID_LINES.boss[info.region] || RAID_LINES.sheet);
@@ -436,10 +436,6 @@ export function createRaidView(ctx) {
   }
   function renderBarracks() {
     const d = D();
-    $('gdCoins').textContent = ctx.compact(d.coins);
-    $('gdCoins').setAttribute('aria-label', `코인 ${fmt(d.coins)}`);
-    $('gdParts').textContent = fmt(d.parts | 0);
-    $('gdParts').setAttribute('aria-label', `부품 ${fmt(d.parts | 0)}`);
     const body = $('gdBody');
     body.textContent = '';
     const g = d.guard;
