@@ -52,6 +52,7 @@
 - [story-bgm.js](code/story-bgm.md) — 장면 배경음악 고르기 — music.js의 서사곡(day 일상 · tense 긴장 · sad 회상 · resolve 결의)
 - [story.js](code/story.md) — 이야기 · 대사 한곳(PLAN.md 1절 — 한국어는 DOM에서만, 판 안(캔버스)에는 글이 없다)
 - [storyview.js](code/storyview.md) — 이야기 화면(STORY.md 3.4 · 6.4 — PLAN.md 단계 2): 대화 상자 · 장 끝 보상 띠 · 본부의 '지난 이야기' · '주민 명부'
+- [text-lines.js](code/text-lines.md) — 줄나눔(UX-13): 짧은 화면 글을 뜻이 끊기는 곳에서만 꺾는다
 - [topbar.js](code/topbar.md) — 전 화면 공통 상단 한 줄: 뒤로 · 화면 이름 · 자원(코인 · 부품 · 별)
 - [town.js](code/town.md) — 마을 껍데기(STORY.md 3.3 · 6.2 · 6.3, PLAN.md 3.1) — DOM 없는 셈
 - [townart.js](code/townart.md) — tools/townart.py가 만든다 — 손으로 고치지 않는다

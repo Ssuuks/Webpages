@@ -7,6 +7,7 @@ import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, pa
 import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
 import { sendInfo } from './send.js';
+import { keepTogether } from './text-lines.js';
 import { heroBasicStats, joinCombatNotes, trainingCombatNotes, statFormat } from './training-guide.js';
 export { heroBasicStats, joinCombatNotes, trainingCombatNotes } from './training-guide.js';
 
@@ -115,8 +116,8 @@ export function createMatesView(ctx) {
       const lv = supLv(D(), id), st = m ? m.star : 1;
       // 지원 설명은 출격 카탈로그에서 읽는다(훈련소와 같은 문구). 옛 펫 설명(P.text)은 쓰지 않는다.
       const supportText = at => trainingCombatNotes(id, 1, at).support;
-      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>` + roleRow('지금 효과', notes?.supportName ?? P.fxName, notes?.support ?? supportText(lv)) +
-        (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<p><em>${st + 1}성: ${changedValues(supportText(lv), supportText(lv + 2))}</em></p>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>` + roleRow('지금 효과', notes?.supportName ?? P.fxName, keepTogether(notes?.support ?? supportText(lv))) +
+        (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<p><em>${st + 1}성: ${keepTogether(changedValues(supportText(lv), supportText(lv + 2)))}</em></p>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;
@@ -172,7 +173,7 @@ export function createMatesView(ctx) {
     episodes.append(el('h4','','인연 이야기'));
     if(bond.next!==null){
       const {lead,sup,talk,camp}=bond.gains;
-      episodes.append(el('p','',[`대장 출격 +${lead}`,sup&&`지원 출격 +${sup}`,`대화 +${talk}`,camp&&`특별 대화 +${camp[0]}~${camp[1]}`].filter(Boolean).join(' · ')));
+      episodes.append(el('p','',[`대장 출격 +${lead}`,sup&&`지원 출격 +${sup}`,`대화 +${talk}`,camp&&`특별 대화 +${camp[0]}~${camp[1]}`].filter(Boolean).map(t=>t.replaceAll(' ','\u00a0')).join('\u00a0· ')));
     }
     for(let lv=1;lv<=5;lv++){
       const unlocked=lv<=bond.lv;

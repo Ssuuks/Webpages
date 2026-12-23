@@ -1,6 +1,7 @@
 /* SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · 영웅 편성 · 부대 강화)의 표시 계층.
    상태는 읽기만 하고, 바꾸는 일은 기존 명령(M02 raise-lead · set-lead · set-support · buy-slot, 강화 구매)과
    기존 화면 이동(openBuilding)으로만 한다. 새 저장 · 규칙 · 라우터 없음. 바깥 글자는 textContent로만 넣는다. */
+import { keepTogether } from './text-lines.js';
 export function createTrainingView(ctx) {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const icon = k => { const i = el('i', 'ssd-icon ssd-icon-' + k); i.setAttribute('aria-hidden', 'true'); return i; };
@@ -87,12 +88,12 @@ export function createTrainingView(ctx) {
       const desc = j ? notes?.skill : notes?.passive;
       if (!desc) continue;
       const a = el('div', 'ssd-ability');
-      a.append(el('b', '', name ?? (j ? '대장 스킬' : '지속 효과')), el('small', '', j ? `스킬 충전 ${notes.cd}초` : '지속 효과'), el('p', '', twoLines(desc)));
+      a.append(el('b', '', name ?? (j ? '대장 스킬' : '지속 효과')), el('small', '', j ? `스킬 충전 ${notes.cd}초` : '지속 효과'), el('p', '', keepTogether(twoLines(desc))));
       box.append(a);
     }
     if (notes?.support) {
       const a = el('div', 'ssd-ability');
-      a.append(el('b', '', '지원일 때'), el('p', '', twoLines(notes.support)));
+      a.append(el('b', '', '지원일 때'), el('p', '', keepTogether(twoLines(notes.support))));
       box.append(a);
     }
     return box;
@@ -196,8 +197,8 @@ export function createTrainingView(ctx) {
       const skill = notes?.skillName;
       const heading = el('span', 'ssd-candidate-title');
       heading.append(el('b', '', ctx.MATES[x].name), el('span', '', 'Lv.' + ctx.heroLv(d, x) + (skill ? ' · ' + skill : '')));
-      const summary = slot ? '★' + d.mates[x].star + ' · ' + (notes?.supportSummary || '지원') : notes?.leadSummary || ctx.MATES[x].kind;
-      info.append(heading, el('small', '', summary));
+      const summary = slot ? '★' + d.mates[x].star + ' · ' + twoLines(notes?.supportSummary || '지원') : notes?.leadSummary || ctx.MATES[x].kind;
+      info.append(heading, el('small', '', keepTogether(summary)));
       const state = reason || (x === current ? '편성 중' : '선택');
       b.append(ctx.faceEl(x, 1), info, el('span', 'ssd-pick-state', state));
       b.addEventListener('click', () => { if (!busy) onPick(x); });

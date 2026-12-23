@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {heroBasicStats,joinCombatNotes,statFormat} from '../../assets/training-guide.js';
 import {c02RewardLevel} from '../../assets/c02.js';
+import {keepTogether} from '../../assets/text-lines.js';
 function dom(){
  class El{
  constructor(){this.children=[];this.dataset={};this.style={};this.listeners={};this.attrs={};this.disabled=false;this._text='';this.classList={add(){}};}
@@ -26,7 +27,7 @@ function port(){const calls=[],messages=[];let settle;return {calls,messages,sen
 const fromFile=f=>readFileSync(new URL('../../assets/'+f,import.meta.url),'utf8');
 function load(f,name,env){
  const code=fromFile(f).replace(/^(?:import|export \{[^}]*\})[\s\S]*?from\s+['"][^'"]+['"];\s*$/gm,'').replace(/^export /gm,'');
- env={structuredClone:x=>JSON.parse(JSON.stringify(x)),...env};
+ env={structuredClone:x=>JSON.parse(JSON.stringify(x)),keepTogether,...env};
  return new Function(...Object.keys(env),code+'\nreturn '+name+';')(...Object.values(env));
 }
 const textKit={speakerLine(){},dashText(el,text){el.textContent=text;return el;},raidLine(){}};

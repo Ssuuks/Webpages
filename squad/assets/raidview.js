@@ -24,7 +24,7 @@ const fmt = (n) => n.toLocaleString('ko');
 const price = (coin, parts) => [coin ? `${fmt(coin)}코인` : '', parts ? `부품 ${fmt(parts)}` : ''].filter(Boolean).join(' · ');
 const shortfall = (d, coin, parts = 0) => price(Math.max(0, coin - d.coins), Math.max(0, parts - (d.parts | 0)));
 const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt(rw.parts)}` : '',
-  rw.woke ? `새 주민 +${fmt(rw.woke)}명` : ''].filter(Boolean).join(' · ');
+  rw.woke ? `새 주민 +${fmt(rw.woke)}명` : ''].filter(Boolean).map(t => t.replaceAll(' ', '\u00a0')).join('\u00a0· ');
 
 export function createRaidView(ctx) {
   /* ctx: { data(), defense(command) → M03, notice(command) → N03, sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
@@ -100,7 +100,7 @@ export function createRaidView(ctx) {
     if (!r) return;
     const info = raidInfo(r.c, r.k);
     $('raidBandT').textContent = `밤 행렬 · ${info.name}`;
-    $('raidBandS').textContent = `${REGION[info.region]}에서 접근 중 · 적 레벨 ${r.L}`;
+    $('raidBandS').textContent = `${REGION[info.region]}에서 접근 중\n적 레벨 ${r.L}`;
     band.setAttribute('aria-label', `밤 행렬이 와요 — ${info.name} 행렬, 눌러서 막기`);
     // 북소리: 경보마다 한 번(이 세션) — 마을이 실제로 보인 뒤에(renderTitle은 화면을 띄우기 전에도 불린다)
     const key = `${r.c}:${r.k}`;
@@ -543,7 +543,7 @@ export function createRaidView(ctx) {
     const p = document.createElement('p');
     p.className = 'muted';
     p.style.fontSize = '12px';
-    p.textContent = '행렬을 처음 직접 막으면 얻어요. 장비 · 시설 · 승급에 써요.';
+    p.textContent = '행렬을 처음 직접 막으면 얻어요.\n장비·시설·승급에 써요.';
     s4.appendChild(p);
     ctx.panels?.();
   }

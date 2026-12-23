@@ -74,7 +74,7 @@ export function ammoLiveText(id, tier = 0, gun = 'rifle') {
   }
   if (id === 'burst') return `맞은 자리 주변 ${v.r}m에 ${pc(v.share / round)}% 피해`;
   if (id === 'rapid') return `연사 속도 +${pc(v.rate - 1)}%${v.power > 1 ? ` · 총알 피해 +${pc(v.power - 1)}%` : ''}`;
-  if (id === 'frost') return `맞은 좀비가 ${v.time}초 동안 ${pc(v.slow)}% 느려져요 · 보스는 조금만`;
+  if (id === 'frost') return `맞은 좀비가 ${v.time}초 동안 ${pc(v.slow)}% 느려져요 (보스는 조금만)`;
   if (id === 'shock') return `가까운 좀비 ${v.arcs}마리${v.arcs > 1 ? '까지' : '에'} ${pc(v.share / round)}% 피해 전이`;
   return `${v.time}초간 지속 피해 (초당 ${Math.round(v.dps / round * 10) / 10}발분)`;
 }
