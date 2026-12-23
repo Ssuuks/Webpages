@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     for reduce in ("no-preference","reduce"):
         ctx,page=new_context(browser,390,844,reduce)
         page.add_init_script(watch_saw)
-        launch_lab(page,"scenario=stage&level=6&speed=4&auto=1&troops=205")
+        launch_lab(page,"scenario=stage&level=58&speed=4&auto=1&troops=205")
         page.locator('#pause').click()
         # Require the modeled strip: fallback draws alone must not pass this check.
         page.wait_for_function("window.__sawFrames?.filter(f=>f[3]===64).length>=12",timeout=60000)
@@ -93,7 +93,7 @@ with sync_playwright() as pw:
         before=page.evaluate("window.__bg3Lab().display.tick")
         page.wait_for_timeout(200)
         assert before==page.evaluate("window.__bg3Lab().display.tick")
-        print('L6 saw:',reduce,'phase count',len(phases),'moving on its track; pause stops the tick',flush=True)
+        print('L58 saw:',reduce,'phase count',len(phases),'moving on its track; pause stops the tick',flush=True)
         ctx.close()
     browser.close()
 assert not errors, errors
