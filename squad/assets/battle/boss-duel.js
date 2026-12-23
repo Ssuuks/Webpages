@@ -104,7 +104,7 @@ export const advanceDue = (ctx, b, d) => !b.duel.adv && !!bossStyle(d, b)?.advan
 /** Which patterns may start now: 'none' while it walks in (or is about to), 'close' / 'mix' once there, null = its own fight. */
 export function advanceOnly(ctx, b, d) {
   const u = b.duel, a = bossStyle(d, b)?.advance;
-  if (!u.adv) return advanceDue(ctx, b, d) ? 'none' : null;
+  if (!u.adv) return !advanceDue(ctx, b, d) ? null : ahead(ctx) ? 'mix' : 'none'; // something it threw is still on the road: it waits, basics go on
   return u.adv.at === null || (a.strikes && u.adv.left <= 0) ? 'none' : a.strikes ? 'close' : 'mix';
 }
 /** A phase that keeps the same line keeps a running advance; another line calls the boss back to it first. */
@@ -119,7 +119,7 @@ export function advanceTick(ctx, b, e, d) {
   const u = b.duel, st = bossStyle(d, b), a = st?.advance, t = ctx.st.clock.t;
   if (!a) return;
   if (!u.adv) {
-    if (!advanceDue(ctx, b, d)) return;
+    if (!advanceDue(ctx, b, d) || ahead(ctx)) return;
     u.adv = { from: t, at: null, left: a.strikes ?? 0 };
     ctx.cue({ kind: 'bossAdvance', melee: !!a.strikes });
     return;

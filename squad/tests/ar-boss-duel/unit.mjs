@@ -242,7 +242,7 @@ test('the yeti rolls one snowball down the squad column: it grows with distance,
 });
 
 // 2026-12-23 user: bosses only drifted left and right at the far end; melee ones should come up and hit.
-const MELEE={snow:'sweep',city:'crush','mid-yeti':'stamp','mid-demolition':'stamp','mid-coal':'stamp','snow-king':'sweep','city-king':'crush'},STEPS=['forest','lava','park','mid-mycelium','mid-conductor','forest-king','lava-king','park-king'];
+const MELEE={snow:'sweep',city:'crush','mid-yeti':'stamp','mid-demolition':'stamp','mid-coal':'stamp',lava:'pound','snow-king':'sweep','city-king':'crush','lava-king':'pound'},STEPS=['forest','park','mid-mycelium','mid-conductor','forest-king','park-king'];
 test('every boss leaves its line: melee ones come up to the squad, strike and walk back; the others step in and out',()=>{
   for(const id of [...Object.keys(MELEE),...STEPS]){
     const gaps=[],style=content.battle.require('bboss','bboss:'+id).data.style;let strikes=0,tooFar=0;
@@ -256,7 +256,7 @@ test('every boss leaves its line: melee ones come up to the squad, strike and wa
 });
 
 test('a close strike misses a squad that steps out of its warning, costs one that stays, and opens the boss only when it misses',()=>{
-  for(const id of ['snow','city','mid-yeti','mid-demolition','mid-coal']){
+  for(const id of ['snow','city','lava','mid-yeti','mid-demolition','mid-coal']){
     const run=dodge=>{const {s}=arena(id,{troops:900,hp:9e5}),out={fired:0,lost:0,open:0,early:0};
       for(let i=0;i<60*24&&!s.result();i++){const v=s.view(),w=v.telegraphs.find(t=>t.source==='boss'&&roles(id)[t.pat]===MELEE[id]);
         s.step({tx:w&&dodge?(w.x>0?-4.4:4.4):0});const c=s.cues();
@@ -266,6 +266,14 @@ test('a close strike misses a squad that steps out of its warning, costs one tha
     const stay=run(false),leave=run(true);
     assert.ok(stay.fired&&stay.lost>0,id+' '+JSON.stringify(stay));assert.ok(leave.fired&&leave.lost===0,id+' '+JSON.stringify(leave));
     assert.equal(stay.open,0,id);assert.equal(leave.open,leave.fired,id);assert.equal(stay.early,0,id);
+  }
+});
+
+test('a boss never walks up behind something it threw: the strike and a rolling body do not come together',()=>{
+  for(const id of ['lava','lava-king','mid-coal']){
+    let visits=0;play(id,{seconds:60,hp:4e5,troops:90,each:s=>{const v=s.view();
+      if(s.cues().some(c=>c.kind==='bossAdvance')){visits++;assert.equal(v.foes.filter(f=>['bfoe:hot-drum','bfoe:hot-coal'].includes(f.def)&&f.z>v.squad.z-.5).length,0,id);}}});
+    assert.ok(visits>=1,id+' '+visits);
   }
 });
 

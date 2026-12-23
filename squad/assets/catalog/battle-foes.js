@@ -64,6 +64,7 @@ export const l2 = [
   ab('hug', { ...point(2.1), coefficient: 1.6 }),
   // Close strikes of a boss that walked up (style.advance): a stamp under it, a sweep across its front.
   ab('stamp', { ...point(2.2), coefficient: 1.4 }),
+  ab('pound', { ...point(2.3), coefficient: 1.8 }), // both iron fists
   ab('crush', { ...point(2.3), coefficient: 2.4 }), // a whole building's foot
   ab('sweep', { targeting: near('point'), range: M(40), shape: line(7.5, 4.4), coefficient: 2.2 }),
   ab('recoil', { attackType: 'l2attack:light', ...event(2), targetLabels: ['boss'] }),
@@ -136,6 +137,7 @@ const ACT = {
   hug: { role: 'hug', weight: 6, every: 6.5, first: 4.5, warn: 1.6, mix: true, kind: 'pounce', rest: EXPOSED(2.2, 1.8) },
   // Close strikes: only during an advance
   stamp: { role: 'stamp', every: 1, first: 0, warn: 1.2, close: true, rest: EXPOSED(1.1, 1.5) },
+  pound: { role: 'pound', every: 1, first: 0, warn: 1.3, close: true, rest: EXPOSED(1.1, 1.5) },
   crush: { role: 'crush', every: 1, first: 0, warn: 1.35, close: true, rest: EXPOSED(1.1, 1.5) },
   sweep: { role: 'sweep', every: 1, first: 0, warn: 1.2, close: true, rest: EXPOSED(1.1, 1.5) },
   // Shipped basics
@@ -165,7 +167,7 @@ const DUELS = [
   ['snow', '빙수', 950, 5.5, 'rear', ['rollcall', 'double', 'slam', 'sweep'], 'patrol', ['tank', 'melee', 'summon'], 86, 94, 'melee'],
   ['city', '와장창', 1100, 8, 'rear', ['wall', 'slam', 'wide', 'crush'], 'rewind', ['tank', 'melee', 'area', 'summon'], 87, 96, 'heavy'],
   ['forest', '뽀글이', 1000, 5.4, 'near', ['split', 'volley', 'line'], 'forget', ['tank', 'ranged', 'summon'], 88, 97, 'step'],
-  ['lava', '화르륵', 1200, 6.8, 'far', ['throw', 'slam', 'wide'], 'overwork', ['tank', 'area', 'ranged'], 91, 99, 'step'],
+  ['lava', '화르륵', 1200, 6.8, 'far', ['throw', 'slam', 'wide', 'pound'], 'overwork', ['tank', 'area', 'ranged'], 91, 99, 'melee'],
   ['park', '곰곰이', 1150, 6.2, 'hop', ['hug', 'slam', 'double'], 'spotlight', ['tank', 'melee', 'summon'], 90, 98, 'step'],
 ];
 const MID_BASICS = { slam: { every: 5, first: 4 }, double: { every: 7, first: 4 }, volley: { every: 6.5, first: 4 } };
@@ -259,7 +261,7 @@ export const battle = [
   policy('clash','hit','normal','boss-clash'), policy('slam','activation','heavy','boss'), policy('volley','hit','normal','boss'),
   policy('charge','hit','normal','boss'), policy('wide','activation','heavy','boss'), policy('double','activation','heavy','boss'),
   policy('firespray','hit','normal','fire'),
-  ...COMBO_ROLES.map(key => policy(key, 'hit', 'normal', 'boss')), policy('club', 'hit', 'normal', 'boss-clash'), policy('hug', 'hit', 'normal', 'boss'), policy('stamp', 'hit', 'normal', 'boss'), policy('crush', 'hit', 'normal', 'boss'), policy('sweep', 'hit', 'normal', 'boss'),
+  ...COMBO_ROLES.map(key => policy(key, 'hit', 'normal', 'boss')), policy('club', 'hit', 'normal', 'boss-clash'), policy('hug', 'hit', 'normal', 'boss'), policy('stamp', 'hit', 'normal', 'boss'), policy('pound', 'hit', 'normal', 'boss'), policy('crush', 'hit', 'normal', 'boss'), policy('sweep', 'hit', 'normal', 'boss'),
 ];
 const bind = (namespace, keys, prefix) => Object.fromEntries(keys.map(key => [namespace + ':' + key, [prefix + key]]));
 export const bindings = {
