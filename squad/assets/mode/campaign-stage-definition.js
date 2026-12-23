@@ -5,6 +5,7 @@ import {C1_LEVELS} from '../c1.js';
 import {mainStoryLevel} from '../battle/campaign-session.js';
 import {prepareC02CampaignLevel} from './c02-campaign.js';
 import {campaignGrowthV3} from './campaign.js';
+import {MAP_TYPES} from './map-types.js';
 
 const TRAITS=Object.freeze([
   {id:'T3',name:'함정',label:'함정 밀집'},
@@ -17,6 +18,18 @@ const HAZARDS=new Set(['saw','rock','mine','drum','roll']);
 const clip=n=>Math.max(0,Math.min(1,n));
 const ramp=(n,low,high)=>clip((n-low)/(high-low));
 const lengthOf=n=>Number.isFinite(n)&&n>0?n:0;
+
+// The player sees one vocabulary for every stage: the five map types. A generated stage names its own type; an older road is
+// named after its strongest trait. Supply has no type of its own and stays a plain note.
+const TRAIT_TYPE=Object.freeze({T0:'basic',T1:'swarm',T5:'elite',T2:'rough',T3:'rough'});
+/** Sortie text of a prepared stage: {name, line, fits}. `line`/`fits` exist only where the map was built for the type. */
+export function stageTypeText(definition){
+  const own=MAP_TYPES[definition.mapType];
+  if(own)return {name:own.name,line:own.line,fits:own.fits};
+  const {primary,secondary}=definition.encounterMix;
+  const names=[primary,secondary].filter(Boolean).map(t=>MAP_TYPES[TRAIT_TYPE[t.id]]?.name??t.label);
+  return {name:[...new Set(names)].join(' · '),line:'',fits:null};
+}
 
 /** Metrics count the approach only, not the arena, the selected lane or expected bot behavior. */
 export function encounterMix(level) {

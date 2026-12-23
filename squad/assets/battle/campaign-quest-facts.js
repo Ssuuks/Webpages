@@ -6,7 +6,7 @@ const map=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const sum=(o,match)=>Object.entries(o).reduce((n,[id,v])=>n+(match(id)?v:0),0);
 const boss=id=>id.startsWith('bboss:');
 // Obstacles a boss brings (walls, burning drums) and its decoys are not zombies.
-const DRUMS=new Set(['bfoe:rolling-drum','bfoe:hot-drum']),SCENERY=new Set([...DRUMS,'bfoe:wall','bfoe:wall-weak','bfoe:decoy']);
+const DRUMS=new Set(['bfoe:rolling-drum','bfoe:hot-drum']),SCENERY=new Set([...DRUMS,'bfoe:wall','bfoe:wall-weak','bfoe:decoy','bfoe:snowball','bfoe:hot-coal']);
 const foe=id=>id.startsWith('bfoe:')&&!SCENERY.has(id);
 const special=role=>role.startsWith('special:');
 const companion=role=>role.startsWith('hero:')||role.startsWith('support:');

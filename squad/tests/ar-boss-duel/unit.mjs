@@ -176,9 +176,11 @@ test('product frost rounds hold the walking boss back exactly like the L2 slow s
 
 test('midbosses fight like their region boss, scaled down: same style and act, weaker, slower, no combo',()=>{
   const pairs=[['mid-lost-giant','desert'],['mid-yeti','snow'],['mid-demolition','city'],['mid-mycelium','forest'],['mid-coal','lava'],['mid-conductor','park']];
+  const OWN={'mid-yeti':'snowball','mid-coal':'coal','mid-conductor':'march'}; // acts that belong to the body, not to the region boss
   for(const [mid,named] of pairs){
     const m=content.battle.require('bboss','bboss:'+mid).data,n=content.battle.require('bboss','bboss:'+named).data;
-    assert.deepEqual(m.style,n.style,mid);assert.equal(m.patterns[0].role,n.patterns[0].role,mid);
+    if(mid!=='mid-conductor')assert.deepEqual(m.style,n.style,mid); // the conductor stands back and conducts
+    assert.equal(m.patterns[0].role,OWN[mid]??n.patterns[0].role,mid);
     assert.ok(m.attack<n.attack&&m.gap>n.gap&&m.tier<n.tier,mid);
     assert.ok(m.patterns.length<=n.patterns.length&&!m.patterns.some(p=>p.kind==='combo'),mid);
     const {cues}=play(mid,{seconds:40,hp:9000}),roleOf=i=>m.patterns[i].role;
@@ -186,6 +188,55 @@ test('midbosses fight like their region boss, scaled down: same style and act, w
   }
   const walls=play('mid-demolition',{seconds:6,each:s=>{const w=s.view().foes.filter(f=>f.def==='bfoe:wall');if(w.length)assert.equal(w.length,2);}});assert.ok(walls);
   let decoys=0;play('mid-mycelium',{seconds:6,each:s=>{decoys=Math.max(decoys,s.view().foes.filter(f=>f.def==='bfoe:decoy').length);}});assert.equal(decoys,1);
+});
+
+test('the conductor band steps together on the beat and opens him once it is broken; the coal worker throws coal, not drums',()=>{
+  const {s}=arena('mid-conductor',{hp:60000,troops:200}),steps=new Map();let moving=0,halted=0,mixed=0,rest=0;
+  for(let i=0;i<60*12&&!s.result();i++){const v=s.view(),b=v.foes.filter(f=>f.def==='bfoe:band'),d=b.filter(f=>steps.has(f.id)).map(f=>steps.get(f.id)-f.z>1e-6);
+    if(d.length){if(d.every(Boolean))moving++;else if(!d.some(Boolean))halted++;else mixed++;}
+    steps.clear();for(const f of b)steps.set(f.id,f.z);s.step({tx:0});rest+=s.cues().filter(c=>c.kind==='bossRest').length;}
+  assert.ok(moving>20&&halted>20,JSON.stringify({moving,halted}));assert.equal(mixed,0);assert.ok(rest>=1);
+  const seen=new Set();play('mid-coal',{seconds:10,hp:60000,each:s=>{for(const f of s.view().foes)seen.add(f.def);}});assert.deepEqual([...seen],['bfoe:hot-coal']);
+});
+
+test('the screen stops the band on the halting beat: no speed, planted feet, one half stride per beat',()=>{
+  const {s}=arena('mid-conductor',{hp:60000,troops:200}),level=structuredClone(prepareLevel(40,1));let screen,prev=null;const seen={go:0,halt:0,feet:new Set()};
+  for(let i=0;i<60*6&&!s.result();i++){
+    screen??=newCampaignDisplay(level);syncCampaignView(screen,s,{events:true});
+    const band=screen.foes.filter(f=>f.look==='band'),raw=s.view().foes.find(f=>f.def==='bfoe:band');
+    s.step({tx:0});const next=raw&&s.view().foes.find(f=>f.id===raw.id);
+    if(!band.length)continue;
+    assert.equal(new Set(band.map(f=>JSON.stringify(f.march))).size,1,'the band shares one beat');
+    const {march,spd}=band[0];assert.equal(spd===0,march.halt);
+    if(next&&!s.result())assert.equal(next.z<raw.z-1e-9,!march.halt,'the picture and the body move together');
+    if(march.halt){seen.halt++;assert.ok(Number.isInteger(march.stride));if(prev?.halt)assert.equal(march.stride,prev.stride);seen.feet.add((2+Math.floor(march.stride*4+1e-6))&7);}else seen.go++;
+    prev=march;
+  }
+  assert.ok(seen.go>20&&seen.halt>20,JSON.stringify(seen));assert.deepEqual([...seen.feet].sort(),[2,6]);
+});
+
+test('a broken roll or recoil record is refused on restore, and a sound one continues the same',()=>{
+  const grab=(id,def)=>{const {s}=arena(id,{hp:60000,troops:60});for(let i=0;i<60*20;i++){s.step({tx:0});const f=s.view().foes.find(x=>x.def===def);if(f&&i%3===0)return s;}throw Error(id+' showed no '+def);};
+  const bad=(c,def,patch)=>{const x=clone(c);patch(x.battle.foes.active.find(f=>f.def===def),x);return ()=>restoreCampaignSession({content,checkpoint:x});};
+  const ball=grab('mid-yeti','bfoe:snowball'),b=clone(ball.checkpoint());
+  for(const grow of [undefined,null,5,{},{z:10},{z:null,attack:5},{z:'10',attack:5},{z:1e9,attack:5},{z:10,attack:0},{z:10,attack:-1},{z:10,attack:1e15},{z:10,attack:null},{z:10,attack:5,extra:1}])
+    assert.throws(bad(b,'bfoe:snowball',f=>{if(grow===undefined)delete f.grow;else f.grow=grow;}),JSON.stringify(grow));
+  const coal=grab('mid-coal','bfoe:hot-coal'),k=clone(coal.checkpoint());
+  for(const patch of [{pat:9},{pat:1},{damage:null},{damage:-1},{damage:1e16},{within:99},{extra:1}])assert.throws(bad(k,'bfoe:hot-coal',f=>{f.recoil={...f.recoil,...patch};}),JSON.stringify(patch));
+  assert.throws(bad(k,'bfoe:hot-coal',f=>{f.grow={z:10,attack:5};}),'only a growing body keeps a roll');
+  for(const [live,c] of [[ball,b],[coal,k]]){const again=restoreCampaignSession({content,checkpoint:clone(c)});for(let i=0;i<240;i++){live.step({tx:0});again.step({tx:0});}assert.deepEqual(clone(again.checkpoint()),clone(live.checkpoint()));}
+});
+
+test('the yeti rolls one snowball down the squad column: it grows with distance, breaks into an opening, and can be left behind',()=>{
+  const track=(o,steer)=>{const {s}=arena('mid-yeti',o),seen=[],out={seen,rest:0,lost:0,sentry:0};
+    for(let i=0;i<60*9&&!s.result();i++){const v=s.view(),b=v.foes.find(f=>f.def==='bfoe:snowball');out.sentry+=v.foes.some(f=>f.def==='bfoe:sentry');if(b)seen.push({r:b.r,x:b.x,z:b.z,sx:v.squad.x});
+      s.step({tx:steer(b,v)});for(const c of s.cues()){if(c.kind==='bossRest')out.rest++;if(c.kind==='loss'&&c.cause==='foe')out.lost+=c.amount;}}
+    return out;};
+  const hold=track({hp:20000},()=>0),leave=track({hp:900000,troops:10},(b,v)=>b?(b.x>0?-4:4):v.squad.x);
+  assert.equal(hold.sentry,0);assert.ok(hold.seen.length>30);assert.ok(Math.abs(hold.seen[0].x-hold.seen[0].sx)<.6,'aimed at the squad');
+  assert.ok(hold.seen[0].r<.7&&hold.seen.every((b,i,a)=>!i||b.z>a[i-1].z||b.r>=a[i-1].r-1e-9),'grows while it rolls');
+  assert.ok(hold.rest>=1,'broken ball opens the boss');
+  assert.ok(Math.max(...leave.seen.map(b=>b.r))>1.35,'full size when it is not broken');assert.equal(leave.lost,0,'the other lane is safe');assert.ok(leave.rest>=1);
 });
 
 test('real stages: a midboss shows its act and an average squad clears it',()=>{

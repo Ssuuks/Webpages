@@ -14,7 +14,7 @@ import { MATES_DATA, progressOnlyJoin } from './catalog/roster-legacy-data.js';
 export const SP_LV_MAX = 3;
 export const UNITS = {
   medic: {
-    name: '의무병', unlock: 5, color: '#FF8FB8',
+    name: '의무병', unlock: 10, color: '#FF8FB8',
     line: '다친 병사를 일으켜 세워요',
     desc: '좀비·벽·독침·톱날·보스에게 잃은 병사의 60%가 몇 초 만에 다시 일어나요(분대 숫자 옆 초록 +N이 돌아올 병사)',
     tip: '의무병 합류! 잃은 병사 일부가 다시 일어나요',
@@ -24,7 +24,7 @@ export const UNITS = {
     up: (lv) => `잃은 병사의 ${pc(unitVal('medic', 'share', lv))}%를 되살려요`,
   },
   sniper: {
-    name: '저격수', unlock: 9, color: '#4FD1C5',
+    name: '저격수', unlock: 25, color: '#4FD1C5',
     line: '서 있는 칸과 상관없이 멀리 있는 강적부터',
     desc: '1.2초마다 독침 좀비·거구를 먼저 저격해요. 보스전에서는 보스를 쏴요',
     tip: '저격수 합류! 독침 좀비와 거구를 먼저 노려요',
@@ -34,7 +34,7 @@ export const UNITS = {
     up: (lv) => `${unitVal('sniper', 'every', lv)}초마다 저격(위력 ${pc(unitVal('sniper', 'dmg', lv))}%)`,
   },
   rocket: {
-    name: '로켓병', unlock: 13, color: '#FFB347',
+    name: '로켓병', unlock: 31, color: '#FFB347',
     line: '뭉친 좀비에 펑!',
     desc: '2.4초마다 가장 큰 무리나 앞을 막은 벽에 범위 로켓을 쏴요',
     tip: '로켓병 합류! 몰려온 좀비 떼를 한 번에 날려요',
@@ -91,6 +91,7 @@ const kitMod = (key, kind, lv, pick = () => true) => kitData('bmod:ally-' + key)
 const kitHero = id => kitData('bhero:' + id);
 const kitAbility = key => kitData('l2ability:ally-' + key);
 const kitEffect = key => kitData('l2effect:ally-' + key);
+const knockbackP = lv => kitData(kitData('bmod:ally-eutteum-knockback').effects[0].ids[kitLv(lv) - 1]).chance;
 const pctOf = v => Math.round(v * 100);
 
 export const HEROES = {
@@ -187,15 +188,15 @@ export const HEROES = {
     name: '으뜸', role: '제어', color: '#B8A4E6',
     line: '내가 직접 현장에서 검증하겠어.',
     unlock: { type: 'c02-ending', text: '2장 엔딩 확인 뒤 합류' }, num: {},
-    passive: { name: '전용 충격탄', text: () => `으뜸의 기본 공격이 일반 적을 밀쳐 내요. 추가 충격탄의 넉백 확률은 ${pctOf(kitEffect('knockback').chance)}%예요.` },
+    passive: { name: '전용 충격탄', text: (lv) => `으뜸의 기본 공격이 일반 적을 밀쳐 내요. 본대 명중 시 충격탄이 더해질 확률은 ${pctOf(knockbackP(lv))}%예요.` },
     skill: { name: '정리의 귀결', cd: kitHero('eutteum').cd, dur: kitHero('eutteum').duration, text: lv => `${kitHero('eutteum').duration}초 동안 본대 공격 속도 ×${kitMod('eutteum-haste', 'attack.speed', lv).toFixed(2)}. 공격 특수병 공격에 충격탄을 더해요.` },
   },
   click: {
     name: '딸깍', role: '증원', color: '#B8C4D6',
     line: '나도 갈래. 이거 챙겼어!',
     unlock: { type: 'c01-c02-perfect', text: '1장·2장 모든 스테이지에서 별 3개를 얻으면 합류' }, num: {},
-    passive: { name: '음공', text: () => `기본 공격으로 전방의 일반 적을 ${kitEffect('sonic-push').op.distance.value}m 밀쳐 내요.` },
-    skill: { name: '여기 여기 붙어라!', cd: kitHero('click').cd, dur: kitHero('click').duration ?? 0, text: lv => `전투 기준 병력의 ${pctOf(kitHero('click').actions[0].fractionByLevel[kitLv(lv)-1])}%만큼 의용군을 모아요. 현재 병력이나 회복과는 별개예요.` },
+    passive: { name: '다 같이 놀자!', text: () => `함께하는 병사가 많을수록 기본 공격이 최대 ${kitHero('click').crowd.bonusPct}% 강해져요. 기본 공격은 전방의 일반 적을 ${kitEffect('sonic-push').op.distance.value}m 밀쳐 내요.` },
+    skill: { name: '여기 여기 붙어라!', cd: kitHero('click').cd, dur: kitHero('click').duration ?? 0, text: lv => `전투 기준 병력의 ${pctOf(kitHero('click').actions[0].fractionByLevel[kitLv(lv)-1])}%만큼 의용군을 모아요. 무한모드에서는 멀리 갈수록 더 많이 와요.` },
   },
 };
 /* 성 특성(STORY.md 4.4 — 대장일 때, 아홉 모두 같다): 3성 '첫 나팔' = 판 시작에 스킬 게이지 charge, 5성 '손발' = 스킬 대기 ×cd.
@@ -280,17 +281,17 @@ export const PETS = {
   fox: {
     name: '모루', biome: 'desert', fx: 'crit', p: [0.02, 0.1], color: '#E8B86A',
     line: '빈틈 보인다. 거기!',
-    fxName: '크리티컬', text: (lv) => `총알이 ${pp('fox', lv)}% 확률로 2배 피해(보스에게도)`,
+    fxName: '대장 화력', text: (lv) => `총알이 ${pp('fox', lv)}% 확률로 2배 피해(보스에게도)`,
   },
   penguin: {
     name: '방울', biome: 'snow', fx: 'far', p: [0.07, 0.35], color: '#8FD3FF',
     line: '좌표 불러요, 더 멀리!',
-    fxName: '멀리 쏘기', text: (lv) => `일제 사격마다 ${pp('penguin', lv)}% 확률로 그 한 번은 사거리 1.5배`,
+    fxName: '좌표 호출', text: (lv) => `일제 사격마다 ${pp('penguin', lv)}% 확률로 그 한 번은 사거리 1.5배`,
   },
   cat: {
     name: '쪽지', biome: 'city', fx: 'wide', p: [0.06, 0.3], color: '#B9B4C8',
     line: '양옆 커버, 들어갑니다.',
-    fxName: '넓게 쏘기', text: (lv) => `일제 사격마다 ${pp('cat', lv)}% 확률로 양옆에 총알을 더 쏴요(폭 1.5배)`,
+    fxName: '양옆 커버', text: (lv) => `일제 사격마다 ${pp('cat', lv)}% 확률로 양옆에 총알을 더 쏴요(폭 1.5배)`,
   },
   sprite: {
     name: '이슬', biome: 'forest', fx: 'block', p: [0.04, 0.18], color: '#FF7A8A',
@@ -308,9 +309,15 @@ export const PETS = {
     fxName: '줍줍', text: (lv) => `판이 끝날 때 ${pp('puppy', lv)}% 확률로 받는 코인이 두 배`,
   },
   eutteum: {
-    name: '으뜸', fx: 'knockback-sniper', p: [kitEffect('knockback').chance, kitEffect('knockback').chance], color: '#B8A4E6',
+    name: '으뜸', fx: 'knockback-sniper', p: [knockbackP(1), knockbackP(10)], color: '#B8A4E6',
     line: '검증은 철저하게.',
-    fxName: '보조정리', text: () => `저격 특수병의 공격에 충격탄을 더해 일반 적을 ${pctOf(kitEffect('knockback').chance)}% 확률로 밀쳐 내요.`,
+    fxName: '보조정리', text: (lv) => `본대와 저격수의 공격에 충격탄을 더해 일반 적을 ${pctOf(knockbackP(lv))}% 확률로 밀쳐 내요.`,
+  },
+  /* 무한모드 정비 전용: 적정 병력을 넘어 정착할 병사 가운데 더 남는 비율(%p, 지원 Lv1~10 — ★1 = Lv2). 전투 중 효과는 없다 */
+  click: {
+    name: '딸깍', fx: 'stay', stay: [5, 5, 6, 6, 7, 7, 8, 8, 9, 10], p: [0.05, 0.1], color: '#B8C4D6',
+    line: '여기 있어~! 같이 가!',
+    fxName: '조금만 더 같이 가자', text: (lv) => `무한모드 정비에서 적정 병력을 넘은 병사가 ${10 + PETS.click.stay[kitLv(lv) - 1]}%까지 남아요(기본 10%)`,
   },
   /* ---- 핵심 셋의 지원 솜씨(STORY.md 4.2 · PLAN.md 단계 4 — 새 fx id, 판 규칙은 core.js의 그 fx 길에서만). 옛 펫 틀 그대로(p: [Lv1, Lv10]) ---- */
   mungchi: {
@@ -644,6 +651,9 @@ export const BOSS_PAT = {
   split: { name: '분신', do: '진짜를 쏴라', text: () => '분신을 만들어요 — 공격을 준비하는 쪽이 진짜, 계속 맞히면 분신이 사라져요' },
   wall: { name: '벽 밀기', do: '지나갈 길을 찾아라', text: () => '벽이 밀려와요 — 빈 칸으로 가거나 금 간 벽을 부수고 지나가세요' },
   throw: { name: '불통 던지기', do: '불통을 쏴라', text: () => '불붙은 통을 굴려요 — 보스 가까이서 터뜨리면 보스도 다쳐요' },
+  coal: { name: '석탄 던지기', do: '석탄을 쏴라', text: () => '불붙은 석탄을 퍼 던져요 — 보스 가까이서 터뜨리면 보스도 다쳐요' },
+  march: { name: '행진 지휘', do: '악대를 뚫어라', text: () => '지휘봉을 흔들면 악대가 박자에 맞춰 다가와요 — 다 뚫으면 빈틈이 생겨요' },
+  snowball: { name: '눈덩이 굴리기', do: '눈덩이를 부숴라', text: () => '눈덩이가 구를수록 커져요 — 작을 때 부수거나 옆으로 비키면 빈틈이 생겨요' },
   hug: { name: '껴안기', do: '비켜라', text: () => '내가 선 자리로 뛰어들어요 — 비키면 엎어져서 빈틈이 생겨요' },
   corner: { name: '몰아넣고 돌진', do: '빈 칸으로 — 돌진 대비', text: () => '한 칸으로 몰아넣은 뒤 곧바로 돌진해요' },
   patrol: { name: '교대 순찰', do: '빈 칸을 따라가라', text: () => '빈 칸이 한 칸씩 옮겨 가요 — 따라 걸으세요' },
@@ -829,9 +839,9 @@ function fx2Base(id, lv) {
    - burst 소총 Lv5 '점사': every번째 일제 사격마다 피해 ×k(Lv10이면 그 사격이 관통 예산) · slug 산탄 Lv5: 맞힌 맨 앞 적을 m만큼 밀어낸다 · shard 산탄 Lv10: 부순 벽 뒤 4m에 벽 체력의 몫
    - head 저격 Lv5 '헤드샷': 맞은 뒤 체력이 이 몫 아래인 일반 좀비는 바로 쓰러진다 · pop 저격 Lv10: 쓰러뜨린 적이 터져 둘레 1.6m에 제 체력의 몫 */
 export const GUNS = {
-  rifle: { name: '기관단총', stars: 0, color: '#FFE38A', line: '빠른 연사 · 범용 기본 총', text: () => '초당 10회 · 사거리 30m · 전방 직진 · 인간형에 유리' },
-  shotgun: { name: '산탄총', stars: 50, color: '#FF8A5B', line: '가까이 · 넓게 · 세게', text: () => '초당 4회 · 사거리 24m · 넓은 전방 직진 · 인간형과 건물형에 유리' },
-  marksman: { name: '소총', stars: 90, color: '#7FE3FF', line: '중장거리 · 높은 단발 위력', text: () => '초당 3회 · 사거리 40m · 전방 직진 · 방패형과 대형에 유리' },
+  rifle: { name: '기관단총', stars: 0, color: '#FFE38A', line: '빠른 연사 · 범용 기본 총', text: () => '사거리 30m · 어떤 적에게도 무난해요' },
+  shotgun: { name: '산탄총', stars: 50, color: '#FF8A5B', line: '가까이 · 넓게 · 세게', text: () => '사거리 24m로 짧은 대신 한 발이 강해요 · 떼로 몰려오는 적에 유리' },
+  marksman: { name: '소총', stars: 90, color: '#7FE3FF', line: '멀리 · 느리게 · 묵직하게', text: () => '사거리 40m로 긴 대신 천천히 쏴요 · 방패병과 거구에 유리' },
 };
 export const GUN_IDS = Object.keys(GUNS);
 export const GUN_EVO = { rifle: '연사 강화', shotgun: '집중 산탄', marksman: '관통' };

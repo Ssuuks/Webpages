@@ -1,7 +1,7 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf,trimT} from '../core.js';
+  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf,trimT,segBk} from '../core.js';
 import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
@@ -34,6 +34,8 @@ function stageOf(content,s){
   const out=projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});
   // Segment 1 has no generator floor; use the actual BR segment-start reference instead.
   const floor=segFloor(s.endless.seg);if(floor)out.stage.recoveryFloor=floor;
+  // V3 endless only: the segment's troop reference B(k) for fraction grants (딸깍) and the crowd bonus; the engine takes the larger of this and the launch count.
+  if(s.endless.growthV3)out.stage.referenceTroops=Math.min(ENDLESS.maxN,Math.round(segBk(s.endless.seg)));
   // CD-BAL 4 (V3 endless only): foe attack follows min(segment start troops, T(k)) like the HP threat does.
   const mul=!s.endless.growthV3?1:endlessAttackMul(s.endless.seg,Math.min(Math.max(1,s.squad.n),trimT(s.endless.seg)),undefined,endlessAttackGrade(s.endless.seg));
   if(mul>1)for(const f of out.stage.foes)f.attack=(f.attack??content.battle.require('bfoe',f.def).data.attack)*mul;

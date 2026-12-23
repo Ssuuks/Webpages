@@ -2,9 +2,10 @@
 import {C02_REGIONS,C02_LEVELS,C02_FINAL_BOSS} from '../c02.js';
 export {C02_LEVELS};
 import {chapterStageCandidates} from './chapter-stages.js';
-import {prepareLevel,levelTag,levelTagInfo} from '../core.js';
+import {prepareDonorLevel,levelTag,levelTagInfo} from '../core.js';
 import {mainStoryLevel} from '../battle/campaign-session.js';
-import {tuneC02Stage} from './c02-balance.js';
+import {tuneC02Stage,C02_MAP_TYPES} from './c02-balance.js';
+import {mapRecipe,buildMap} from './map-types.js';
 
 export const C02_STAGES=Object.freeze(C02_REGIONS.flatMap(region=>chapterStageCandidates(region,region.start-1,{finaleBossId:C02_FINAL_BOSS})));
 export const c02StageAt=L=>Number.isSafeInteger(L)&&L>=1?C02_STAGES[L-1]:undefined;
@@ -18,14 +19,17 @@ export function c02StageTag(L){
   return levelTagInfo(p.bossId==='bboss:'+p.mapId||donor==='super'?'hard':donor);
 }
 
-export function prepareC02CampaignLevel(L,{prepareDonor=prepareLevel}={}){
+export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   const profile=c02StageAt(L);
   if(!profile)throw new RangeError('Unknown C02 stage: '+L);
   if(profile.status!=='candidate'||!profile.bossId)throw new RangeError('마지막 퍼레이드 차 전투 준비 중');
+  const tag=c02StageTag(L).tag;
+  const identity=shell=>({...shell,tag,params:{...shell.params,tag},L,cycle:2,mapId:profile.mapId,bossId:profile.bossId,stageId:profile.id,
+    sourceLevel:profile.sourceLevel,battleProfile:profile});
+  const typed=C02_MAP_TYPES[profile.id];
+  if(typed)return buildMap(mapRecipe({preset:typed.type,seed:typed.seed,vars:typed.vars}),identity(structuredClone(prepareDonor(profile.sourceLevel,1))),{bossSecs:typed.bossSecs});
   // Apply only routes already suitable for the donor's legacy rules, before
   // reidentifying it. Never replay a C01 scope check against C02 progress.
   const donor=structuredClone(mainStoryLevel(prepareDonor(profile.sourceLevel,1)));
-  const tag=c02StageTag(L).tag;
-  return tuneC02Stage({...donor,tag,params:{...donor.params,tag},L,cycle:2,mapId:profile.mapId,bossId:profile.bossId,stageId:profile.id,
-    sourceLevel:profile.sourceLevel,battleProfile:profile});
+  return tuneC02Stage(identity(donor));
 }

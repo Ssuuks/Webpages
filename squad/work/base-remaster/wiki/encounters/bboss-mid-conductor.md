@@ -4,7 +4,7 @@ battle_id: "bboss:mid-conductor"
 display_name: "악단 지휘자"
 combat_group: "중간 보스"
 combat_tier: 4
-combat_tags: ["tank","area"]
+combat_tags: ["tank","melee","summon"]
 native_hd3_status: "HD3 등록"
 ---
 

@@ -51,7 +51,7 @@ test('CD-BAL scope: only V3 endless changes; the first V3 boss is 0.7/0.85 of th
 
 // ---------- CD-BAL product scope and preset balance (V3 new 1st-cycle campaign + new endless) ----------
 import {prepareLevel,BOSS_GAP,parFor,starGoals} from '../../assets/core.js';
-import {P01_END,GROWTH_V3_CAMPAIGN_END,worldEnd} from '../../assets/c1.js';
+import {C1_LEVELS,GROWTH_V3_CAMPAIGN_END,growthV3Stage} from '../../assets/c1.js';
 import {campaignGrowthV3,campaignLaunchOptions} from '../../assets/mode/campaign.js';
 import {createCampaignSession,GROWTH_CAMPAIGN_REFERENCE,GROWTH_CAMPAIGN_PAR_CAP,campaignGrowthReference} from '../../assets/battle/campaign-session.js';
 import {endlessAttackGrade} from '../../assets/battle/endless-product.js';
@@ -59,14 +59,15 @@ import {GROWTH_ENCOUNTER_MAX,growthEncounterScale} from '../../assets/battle/for
 import {HERO_DAMAGE_COEFFICIENTS,heroDamageCoefficient,heroDps} from '../../assets/battle/growth.js';
 import {onPort} from '../../assets/battle/field.js';
 
-test('CD-BAL scope: V3 launches only for a new 1st-cycle campaign sortie on P01–P02; cycle 2+, attract and later stages stay legacy',()=>{
-  // CD-BAL 6 (2026-12-20, user decision): P02 joins the V3 campaign. APPROVED-DIFF: the end moved from P01_END (15) to the P02 end (35).
-  assert.equal(GROWTH_V3_CAMPAIGN_END,worldEnd(1));assert.equal(GROWTH_V3_CAMPAIGN_END,35);assert.ok(GROWTH_V3_CAMPAIGN_END>P01_END);
-  for(let L=1;L<=GROWTH_V3_CAMPAIGN_END;L++)assert.equal(campaignGrowthV3({cycle:1,L}),true,'L'+L);
-  assert.equal(campaignGrowthV3({cycle:1,L:GROWTH_V3_CAMPAIGN_END+1}),false);
-  assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:1,L:27}).growthV3,true);
-  assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:1,L:36}).growthV3,false);
-  for(const cycle of [2,3])assert.equal(campaignGrowthV3({cycle,L:3}),false);
+test('CD-BAL scope: V3 launches for every new main-story sortie of chapters 1 and 2; learning, patrol and attract stay legacy',()=>{
+  // APPROVED-DIFF (2026-12-22, user decision): the V3 campaign covers all of C01 (115) and C02 (90); before it was C01 L1–35.
+  assert.deepEqual({...GROWTH_V3_CAMPAIGN_END},{1:115,2:90});assert.equal(GROWTH_V3_CAMPAIGN_END[1],C1_LEVELS);
+  for(let L=1;L<=115;L++)assert.equal(campaignGrowthV3({cycle:1,L}),true,'C01 L'+L);
+  for(let L=1;L<=90;L++)assert.equal(campaignGrowthV3({cycle:2,kind:'campaign',L}),true,'C02 L'+L);
+  for(const [cycle,L] of [[1,0],[1,116],[2,91],[3,1],[1,1.5]])assert.equal(growthV3Stage(L,cycle),false,cycle+':'+L);
+  assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:1,L:36}).growthV3,true);
+  assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:2,kind:'campaign',L:36}).growthV3,true);
+  for(const cycle of [2,3])assert.equal(campaignGrowthV3({cycle,L:3}),false,'learning/patrol '+cycle);
   assert.equal(campaignGrowthV3({cycle:1,kind:'attract',L:3}),false);
   assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:1,L:2}).growthV3,true);
   assert.equal(campaignLaunchOptions({start:12,fire:0},{cycle:2,L:2}).growthV3,false);
@@ -86,8 +87,8 @@ test('CD-BAL campaign reference: V3 campaign uses min(par, GROWTH_CAMPAIGN_PAR_C
   const authoredFoe=(s)=>{for(let i=0;i<600&&!s.checkpoint().battle.l2.entities.some(e=>e.label==='foe');i++)s.step({tx:0});
     return s.checkpoint().battle.l2.entities.find(e=>e.label==='foe').maxHp;};
   assert.ok(authoredFoe(camp(true,13))<authoredFoe(camp(false,13)));
-  // Every V3 campaign stage (P01–P02) now converts below authored HP; the runtime cap stays the guard for a larger reference.
-  for(let L=1;L<=GROWTH_V3_CAMPAIGN_END;L++)assert.ok(growthEncounterScale(content,campaignGrowthReference(prepareLevel(L).par),smg)<GROWTH_ENCOUNTER_MAX,'L'+L);
+  // Every V3 campaign stage (chapter 1) now converts below authored HP; the runtime cap stays the guard for a larger reference.
+  for(let L=1;L<=C1_LEVELS;L++)assert.ok(growthEncounterScale(content,campaignGrowthReference(prepareLevel(L).par),smg)<GROWTH_ENCOUNTER_MAX,'L'+L);
   assert.ok(growthEncounterScale(content,1000,smg)>GROWTH_ENCOUNTER_MAX);
   assert.equal(campaignGrowthReference(1),1);assert.equal(campaignGrowthReference(0),1);
 });
@@ -111,7 +112,7 @@ test('CD-BAL endless attack growth: elite/king segments divide out their HP/coun
   assert.ok(Math.abs(endlessAttackMul(6,1000,G,endlessAttackGrade(6))-G.share*1000/G.base*endlessAttackGrade(6))<1e-9);
 });
 test('CD-BAL hero presets: per-captain coefficients sit on top of the CG-01 role budget (heroDps unchanged)',()=>{
-  assert.deepEqual({...HERO_DAMAGE_COEFFICIENTS},{'bhero:fox':1.5,'bhero:nabi':1.5,'bhero:newt':2,'bhero:puppy':1.5});
+  assert.deepEqual({...HERO_DAMAGE_COEFFICIENTS},{'bhero:fox':1.5,'bhero:nabi':1.5,'bhero:newt':2,'bhero:puppy':0.4}); // APPROVED-DIFF 2026-12-22: 짤랑 1.5 -> 0.4 (user decision, every V3 mode)
   assert.equal(heroDamageCoefficient('bhero:mungchi'),1);
   assert.ok(Math.abs(heroDps({n:500,peak:1000,captain:'bhero:nabi',kills:400,cards:2})-402)<1e-9,'CG-01 formula untouched');
 });
@@ -157,13 +158,145 @@ test('CD-BAL 6 growth pace: campaign grows +10% per 5 eligible kills / 100 m; en
   assert.equal(growthStep('attack',99,0),0);assert.equal(growthStep('attack',100,0),1);
   assert.equal(growthStep('defense',0,9999),0);assert.equal(growthStep('defense',0,10000),1);
 });
-test('CD-BAL 6 P02: a V3 campaign sortie launches on P02 (L27) with the capped reference; the runtime refuses V3 past the P02 end',()=>{
+test('CD-BAL 6 P02: a V3 campaign sortie launches on P02 (L27) with the capped reference; the runtime refuses V3 past the chapter end',()=>{
   const s=camp(true,27);
   assert.equal(s.checkpoint().battle.config.mode.growthV3,campaignGrowthReference(prepareLevel(27).par));
   assert.equal(s.checkpoint().battle.config.mode.growthV3,105);
   for(let i=0;i<120;i++)s.step({tx:0});
   assert.equal(s.result(),null);
-  assert.equal(camp(true,GROWTH_V3_CAMPAIGN_END).checkpoint().battle.config.mode.level,35);
-  assert.throws(()=>camp(true,GROWTH_V3_CAMPAIGN_END+1),/growthV3/);
-  assert.equal(camp(false,GROWTH_V3_CAMPAIGN_END+1).checkpoint().battle.config.mode.growthV3,undefined);
+  assert.equal(camp(true,C1_LEVELS).checkpoint().battle.config.mode.level,115);
+  assert.throws(()=>camp(true,C1_LEVELS+1),/growthV3/);
+  assert.equal(camp(false,C1_LEVELS+1).checkpoint().battle.config.mode.growthV3,undefined);
+});
+
+// ---------- 2026-12-22: chapter 2 on V3, 으뜸 · 딸깍 growth, grant reference and support ----------
+import {prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
+import {segBk} from '../../assets/core.js';
+import {PETS,starPetLv} from '../../assets/roster.js';
+import {crowdBonusPct} from '../../assets/battle/growth.js';
+import {restoreCampaignSession} from '../../assets/battle/campaign-session.js';
+
+test('C02 V3: a chapter 2 sortie carries its own par reference, converts its foes and resumes; the chapter end is guarded',()=>{
+  const c02=(L,growthV3,over={})=>{const level={...prepareC02CampaignLevel(L),...over};return createCampaignSession({content,level,runId:'c02-'+L,biome:level.mapId,
+    bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start:60,fire:20,hero:{id:'eutteum',lv:5},growthV3});};
+  for(const L of [1,41,90]){
+    const s=c02(L,true),mode=s.checkpoint().battle.config.mode;
+    assert.equal(mode.cycle,2);assert.equal(mode.growthV3,campaignGrowthReference(prepareC02CampaignLevel(L).par),'L'+L);
+    for(let i=0;i<120;i++)s.step({tx:0});
+    const back=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});
+    for(let i=0;i<60;i++){s.step({tx:0});back.step({tx:0});}
+    assert.deepEqual(back.view(),s.view());
+  }
+  assert.equal(c02(1,false).checkpoint().battle.config.mode.growthV3,undefined);
+  assert.throws(()=>c02(90,true,{L:91}),/growthV3/);
+});
+const endless=(hero,pets,seed=1001)=>makeEndlessProduct({content,runId:'heroes-'+seed,growthV3:true,
+  screen:newEndless({seed,start:64,fire:10,hero:{id:hero,lv:5},...(pets?{pets}:{}),build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']})});
+const play=(p,until)=>{const rests=[];for(let i=0;i<60*420&&!p.result()&&!until(p);i++){
+  if(p.facts().phase==='offer'){const e=p.screen.endless;if(rests.at(-1)?.seg!==e.seg)rests.push({seg:e.seg,...e.trim});p.choose(0);continue;}
+  p.step(campaignBotInput(p.screen));}return rests;};
+test('딸깍 skill: the grant follows the segment reference B(k) in endless, equals the shown number, and stays on the launch count in a campaign',()=>{
+  const p=endless('click');
+  assert.equal(p.view().hero.skillGain,Math.floor(64*0.192),'segment 1 keeps the launch count (B(1) is smaller)');
+  for(const seg of [3,6]){
+    play(p,x=>x.screen.endless.seg===seg&&x.facts().phase==='run');
+    assert.equal(p.screen.endless.seg,seg);
+    assert.equal(p.view().hero.skillGain,Math.floor(Math.round(segBk(seg))*0.192));
+  }
+  assert.equal(p.view().hero.skillGain,96);
+  while(!p.facts().hero.ready)p.step({tx:0});
+  const gained=p.view().ledger.gained,shown=p.view().hero.skillGain;p.step({tx:0,skill:true});
+  assert.ok(p.view().ledger.gained-gained>=shown);
+  const level=prepareLevel(40),c=createCampaignSession({content,level,runId:'click-c',biome:'city',bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start:50,hero:{id:'click',lv:1},growthV3:true});
+  assert.equal(c.view().hero.skillGain,6);
+  assert.equal(endless('nabi').view().hero.skillGain,undefined);
+});
+test('딸깍 crowd bonus: whole percent, 0 at the reference, full at four times, none for other captains',()=>{
+  const crowd=content.battle.require('bhero','bhero:click').data.crowd;
+  assert.deepEqual([50,100,250,399,400,9999].map(n=>crowdBonusPct(crowd,n,100)),[0,0,25,49,50,50]);
+  assert.equal(crowdBonusPct(undefined,400,100),0);
+  const p=endless('click');play(p,x=>x.view().n>=130);
+  const g=p.session.growth();assert.equal(g.role,'operations');assert.equal(g.bonusPct,crowdBonusPct(crowd,p.view().n,64));assert.ok(g.bonusPct>0);
+  for(const x of content.battle.list('bhero'))assert.equal(Boolean(x.data.crowd),x.id==='bhero:click',x.id);
+});
+test('딸깍 support: only surplus troops stay (★1 15% … ★5 20% instead of 10%), the threat and the coin rule do not change, others play identically',()=>{
+  assert.deepEqual([1,2,3,4,5].map(s=>10+PETS.click.stay[starPetLv(s)-1]),[15,16,17,18,20]);
+  const upTo=x=>x.screen.endless.seg===4;
+  const plain=play(endless('mungchi'),upTo),kept=play(endless('mungchi',[{id:'click',lv:10}]),upTo);
+  const first=kept.find(r=>r.stay>0),same=plain.find(r=>r.seg===first.seg);
+  assert.deepEqual([first.n,first.T,first.coin],[same.n,same.T,same.coin],'same troops before the first retained rest');
+  assert.equal(first.keep,Math.round(first.T+0.2*(first.n-first.T)));assert.equal(first.stay,first.keep-same.keep);assert.equal(first.cut,first.n-first.keep);
+  for(const r of kept)if(r.n<=r.T){assert.equal(r.keep,r.n);assert.equal(r.stay,undefined);}
+  assert.ok(plain.every(r=>r.stay===undefined));
+  assert.deepEqual(endless('mungchi',[{id:'click',lv:10}]).checkpoint().battle.config.loadout.supports,[],'no in-battle support source');
+});
+test('으뜸 knockback: captain passive, skill and support raise the chance with their level (Lv1 10% … Lv10 19%); push is 2m for all, cooldown stays',()=>{
+  const eff=id=>content.l2.require('l2effect',id).data;
+  for(const key of ['eutteum-knockback','eutteum-knockback-specials','eutteum-knockback-sniper']){
+    const ids=content.battle.require('bmod','bmod:ally-'+key).data.effects[0].ids;
+    assert.deepEqual(ids.map(id=>Math.round(eff(id).chance*100)),[10,11,12,13,14,15,16,17,18,19],key);
+    assert.equal(eff(ids[0]).op.distance.value,2,key);   // 2026-12-23 사용자 결정: 1m → 2m
+    for(const id of ids){assert.deepEqual(eff(id).op,eff(ids[0]).op);assert.deepEqual(eff(id).limit,eff(ids[0]).limit);}
+  }
+  const p=endless('eutteum');for(let i=0;i<60*8;i++)p.step(campaignBotInput(p.screen));
+  const g=p.session.growth();assert.equal(g.role,'defense');assert.ok(g.bonusPct>=5);
+  assert.ok(JSON.stringify(p.checkpoint().battle.l2).includes('l2effect:ally-knockback-lv5"'),'the Lv5 id is the one installed');
+});
+
+// 2026-12-23: supports work without a sniper or a crate; the eutteum support reuses the captain's riders (no new body rider id).
+test('supports: ★1/★5 values, eutteum support shares the captain riders, click keeps its rest-only support',()=>{
+  const fx=id=>content.battle.require('bsupport','bsupport:'+id).data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects);
+  const at=(id,kind,src)=>{const e=fx(id).find(x=>x.kind===kind&&(!src||x.src?.includes(src)));return [e.value[1],e.value[9]].map(v=>Math.round(v*1000)/1000);};
+  assert.deepEqual(at('mungchi','gate.bonus'),[2,6]);
+  assert.deepEqual(at('nabi','attack.mul','body'),[1.08,1.15]);
+  assert.deepEqual(at('newt','attack.speed','body'),[1.08,1.15]);
+  assert.deepEqual(at('puppy','gate.reduce'),[0.18,0.35]);
+  assert.deepEqual(at('cat','loss.contact'),[0.15,0.3]);
+  const lead=content.battle.require('bmod','bmod:ally-eutteum-knockback').data.effects[0].ids;
+  assert.deepEqual(fx('eutteum').map(e=>e.src[0]),['body','special']);
+  for(const e of fx('eutteum'))assert.deepEqual(e.ids,lead);
+  assert.equal(content.battle.list('bsupport').some(x=>x.id==='bsupport:click'),false);
+});
+
+// 2026-12-22: V3 firepower and the #643 boss HP table meet in one place (C1_BOSS_HP / C02_BOSS_HP). Played, not computed:
+// the boss shows its own fight, a player who moves wins, and a formation that never moves loses.
+import {runBossStage} from '../../tools/boss-duel-check.mjs';
+test('V3 region bosses and kings past L35 stay a fight: the act shows, moving wins, standing still loses',()=>{
+  for(const [chapter,L,min,max] of [[1,40,20,50],[1,55,25,50],[1,60,15,40],[1,75,22,45],[1,80,15,36],[2,15,15,36],[2,55,18,42],[2,70,20,50]]){
+    const at=(chapter===2?'C02 L':'L')+L,moving=runBossStage(content,L,{chapter,bot:'person1'}),still=runBossStage(content,L,{chapter,bot:'still'});
+    assert.equal(moving.outcome,'won',at);assert.ok(moving.seconds>=min&&moving.seconds<=max,at+' '+moving.seconds+' s');
+    assert.ok(moving.acts>=3,at+' acts '+moving.acts);
+    if(!moving.boss.startsWith('lava'))assert.ok(moving.exposed>=1,at+' opening'); // the lava boss opens only when a thrown drum bursts next to it
+    assert.equal(still.outcome,'lost',at+' standing still');
+  }
+});
+test('V3 midbosses last long enough to act, and average formations reach the ones that V3 had cut off',()=>{
+  for(const [chapter,L] of [[1,47],[1,63],[1,69],[1,81],[2,12],[2,38],[2,45],[2,60]]){
+    const at=(chapter===2?'C02 L':'L')+L,r=runBossStage(content,L,{chapter,bot:'person1'});
+    assert.equal(r.outcome,'won',at);assert.ok(r.acts>=1&&r.seconds>=8&&r.seconds<=24,at+' '+r.seconds+' s, acts '+r.acts);
+  }
+});
+
+// 2026-12-22 (#645 independent review): Math.pow differs in its last bits between JS engines, so L63's base fingerprint moved on
+// Node 24 and its approved road was not read. Values are now fixed where they are made; the fingerprint check itself is unchanged.
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {mainStoryLevel as routedLevel} from '../../assets/battle/campaign-session.js';
+import {STAGE_ROUTES as ROUTES} from '../../assets/battle/stage-routes.js';
+test('stage roads and approvals do not depend on the last bits of the platform math library',()=>{
+  const child=fileURLToPath(new URL('./platform-math.mjs',import.meta.url));
+  const run=(...a)=>JSON.parse(execFileSync(process.execPath,[child,...a.map(String)],{encoding:'utf8'}));
+  const plain=run(0);
+  assert.equal(plain.stages,205);assert.deepEqual(plain.unread,[]);
+  for(const seed of [1,2,3])assert.deepEqual(run(seed),plain,'noise seed '+seed);
+});
+test('the approval check still refuses a real change of the generated road',()=>{
+  const base=()=>structuredClone(prepareLevel(63)),route=ROUTES['1:63'];
+  assert.notEqual(routedLevel(base(),{growthV3:true}).rows[2].z,base().rows[2].z);
+  const step=base(),cell=step.rows.flatMap(r=>r.cells).find(c=>c.op==='add');cell.step+=1e-6;
+  const foe=base();foe.foes[0].x+=1e-9;
+  const gate=base();gate.rows[0].z+=1;
+  for(const [name,level] of Object.entries({step,foe,gate}))assert.equal(routedLevel(level,{growthV3:true}),level,name);
+  const edited=structuredClone(route);edited.patch.rows[2].z+=1;
+  const clean=base();assert.equal(routedLevel(clean,{growthV3:true,routes:{'1:63':edited}}),clean,'edited after approval');
 });

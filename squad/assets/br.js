@@ -121,7 +121,7 @@ export const MAJOR_UNLOCKS = Object.freeze([
   {id:'pierce',cycle:2,L:0,icon:'fx_pierce',name:'관통탄',text:'좀비를 뚫고 뒤까지 맞혀요',label:'탄종 고르기',opens:'upg',only:'ammo'},
   {id:'slot1',cycle:2,L:0,icon:'crew',name:'지원 동료 1명',text:'대장과 함께 출격할 동료를 골라요',label:'편성하기',opens:'hero'},
   {id:'quests',cycle:2,L:1,icon:'map',name:'현장 의뢰',text:'지역마다 조건을 채우고 보상을 받아요',label:'의뢰 보기',opens:'quests'},
-  ammoRow('rapid','속사탄','화력이 올라가고 사거리는 짧아져요','br_eutteum_progress_c2_01'),
+  ammoRow('rapid','속사탄','쏘는 속도가 빨라져요','br_eutteum_progress_c2_01'),
   {id:'slot2',cycle:2,L:c02RewardLevel('slot2'),icon:'crew',name:'지원 동료 2명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',opens:'hero',scene:'c02p01_slot2'},
   ammoRow('frost','빙결탄','맞은 좀비가 느려져요','br_eutteum_progress_c2_02'),
   {id:'dispatch',cycle:2,L:c02RewardLevel('dispatch'),icon:'map',name:'파견',text:'쉬는 동료를 보내 보급을 받아요',label:'파견 보내기',opens:'pet',scene:'c02p03_dispatch'},

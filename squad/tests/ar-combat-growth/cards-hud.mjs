@@ -25,9 +25,9 @@ test('CG-05 candidate sanitizes old troop, rare unit, no-captain and relic lanes
   const s={hero:{id:'fox'},squad:{sp:[{k:'flame',lv:10}]},endless:{growthV3:true,seg:1}};
   const base=[{k:'men'},{k:'unit',u:'flame',n:3},{k:'unit',u:'sniper',n:3,sup:1},{k:'fx',a:'rapid'}];
   assert.deepEqual(growthOffer(s,base,3,12),[{k:'growth-body'},{k:'unit',u:'sniper',n:1},{k:'growth-hero'}]);
-  for(const id of [undefined,'eutteum','click']){
+  for(const [id,offered] of [[undefined,false],['eutteum',true],['click',true]]){   // 2026-12-22: both captains have a growth role
     s.hero=id?{id}:null;
-    assert.equal(growthOffer(s,base,3,10).some(c=>c.k==='growth-hero'),false);
+    assert.equal(growthOffer(s,base,3,10).some(c=>c.k==='growth-hero'),offered,id);
   }
   assert.deepEqual(growthOffer(s,[{k:'relic',r:'drum'}],3,10),[{k:'relic',r:'drum'}]);
   assert.deepEqual(growthOffer(s,[{k:'relic',r:'drum'},...base],3,10),growthOffer(s,base,3,10));
