@@ -183,6 +183,14 @@ test('BG3 HUD periodic recovery reads the actual pipeline without spending the p
   assert.equal(periodicHealRate({...sq,wiped:true},def,pipe),0);
   assert.equal(periodicHealRate(sq,def,{at:()=>[]}),0);
 });
+test('BG3 HUD shows the recovery rate now: a share of the lost troops slows down as they return',()=>{
+  const def={start:2000,nMax:9999},sq=createSquad(def);sq.n=1000;sq.recoveryByCause={contact:1000};sq.pool=1000;
+  const pipe={at:k=>k==='heal.periodic'?[{v:0.0515,e:{of:'lost'}}]:[]},first=periodicHealRate(sq,def,pipe);
+  assert.equal(first,51.5);
+  let back=0;for(let i=0;i<600;i++)back+=periodicHeal(sq,def,pipe,1/60);
+  assert.ok(back>380&&back<420,'about 40% of the lost troops in 10 s, not 515: '+back);
+  assert.ok(Math.abs(periodicHealRate(sq,def,pipe)-sq.pool*0.0515)<1e-9&&periodicHealRate(sq,def,pipe)<first);
+});
 test('BG3 HUD timed effects use real remaining duration and source targets',()=>{
   const mod={mod:'bmod:test',owner:'skill',src:'bhero:mungchi',left:3.21,effects:[
     {kind:'attack.mul',src:['body','special']},{kind:'attack.speed',src:['special'],targetIds:['bspecial:sniper']}]};
@@ -243,7 +251,9 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     assert.equal(root.children[0].children[1].textContent,'의무병 회복');
     assert.equal(root.children[0].children[1].classList.contains('inactive'),false);
     update({...s,squad:{pool:31,recoveryRate:.3,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'10초에 3명 회복 · 의무병');
+    assert.equal(root.children[0].children[1].textContent,'초당 0.3명 회복 · 의무병');
+    update({...s,squad:{pool:1000,recoveryRate:51.5}});
+    assert.equal(root.children[0].children[1].textContent,'초당 52명 회복');
     update({...s,squad:{pool:31,recoveryRate:0,sp:[]}});
     assert.equal(root.children[0].children[1].textContent,'회복 수단 없음');
     update({...s,squad:{pool:0,recoveryRate:0,sp:[{k:'medic',lv:1}]}});

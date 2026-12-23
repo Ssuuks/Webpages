@@ -384,6 +384,6 @@ test('released C02 leaders step their real product combat actions and Eutteum ca
     if(id==='click')assert.deepEqual(config.loadout.supports,['bsupport:eutteum']);
     s.step({skill:true,tx:0});
     assert.equal(s.view().hero.uses,1);
-    if(id==='click')assert.equal(s.view().n,112);
+    if(id==='click')assert.equal(s.view().n,108);
   }
 });

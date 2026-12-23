@@ -127,7 +127,13 @@ test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from 
   const spit=new URL('../../work/combat-design/cd-bal-v3-spit-2026-12-23/',import.meta.url);
   assert.equal(summarize(readFileSync(new URL('matrix.jsonl',spit),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',spit),'utf8'));
   // Three midbosses fight in their own way (v2.130.0): the yeti, the coal worker and the conductor.
-  const current=new URL('../../work/combat-design/cd-bal-midboss-2026-12-23/',import.meta.url);
+  const midboss=new URL('../../work/combat-design/cd-bal-midboss-2026-12-23/',import.meta.url);
+  assert.equal(summarize(readFileSync(new URL('matrix.jsonl',midboss),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',midboss),'utf8'));
+  // Hero traits (v2.134.0) and the percent recovery (v2.133.0) change 나비 and 보리.
+  const traits=new URL('../../work/combat-design/cd-bal-hero-traits-2026-12-23/',import.meta.url);
+  assert.equal(summarize(readFileSync(new URL('matrix.jsonl',traits),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',traits),'utf8'));
+  // Road hazards cost a share of the squad and boulders and mines land in time (v2.135.0, user decision 2026-12-23).
+  const current=new URL('../../work/combat-design/cd-bal-traps-2026-12-23/',import.meta.url);
   const nowLines=readFileSync(new URL('matrix.jsonl',current),'utf8').trim().split('\n');
   assert.equal(nowLines.length,2*4*114*2);
   assert.equal(readFileSync(new URL('matrix-before-main.jsonl',now),'utf8').trim().split('\n').length,2*4*80*2);

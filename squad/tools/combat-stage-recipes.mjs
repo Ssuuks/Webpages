@@ -198,7 +198,7 @@ export function buildStageRecipes(plan) {
  *   favorable:   upgCap(L), the most a player can have bought by that stage; 뭉치 at the region hero cap (roster.heroCap)
  * All use the greedy gate bot. L1 has no captain (unlocked from L2). */
 /* `locked` = what a player can really own: before the first settlement upgrades and captain levels are closed, so all three are the
- * same. The committed §3.7 evidence of the older roads was measured without it; the chapter one roads (§3.12) are fitted with it. */
+ * same. The committed §3.7 evidence of the older roads was measured without it; the chapter one roads (§3.14) are fitted with it. */
 export function standardFormations(L,{locked=false}={}) {
   const camp=locked&&L<=P01_END, e=camp?c01Growth(L):expectAt(L), cap=camp?0:upgCap(L), captain=lv=>L>=2?{id:'mungchi',lv:Math.max(1,lv)}:null;
   return [

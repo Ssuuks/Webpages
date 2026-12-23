@@ -366,7 +366,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }
   }
   const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','facility.attack','kit.charge','kit.duration'];
-  const supportAbsolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
+  const supportAbsolute = ['heal.periodic','gate.bonus','loss.reduce','loss.contact','gate.reduce'];
   /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
     modIndex();
@@ -419,7 +419,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const m = modDef(a.mod);
       upsertMod(a.mod, 'skill', k.def, kitModLevel(a, ctx.kitLevel(k.def), m.maxLv), BA.kitDuration(a.duration ?? (d.duration || null) ?? m.duration ?? null, durationMul, 3600), m.uses ?? null);
       cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
-    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, kitTroopGrant(a, ctx.kitLevel(k.def), BA.troopReference(ctx)), 'skill', sqDef, pipe());
+    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, kitTroopGrant(a, ctx.kitLevel(k.def), BA.troopReference(ctx), S.st.squad.n), 'skill', sqDef, pipe());
     else if (a.kind === 'fieldAction') {
       // The cast pre-check (fieldCheck) already admitted it; nothing changed between the check and here.
       const why = BF.fieldAction(ctx, a, false);
@@ -675,7 +675,8 @@ function runtime(cfg, content, st0, l20, ports) {
       if (g.special !== undefined) {
         try { acquire(g.special); } catch (e) { if (!(e instanceof Reject)) throw e; cues.push({kind:'recruit',special:g.special,ok:false,reason:e.reason}); }
       } else BS.applyGate(sq, g.op, g.value, sqDef, pipe());
-      if (g.bonus > 0) BS.applyGain(sq, g.bonus, 'rally', sqDef, pipe());
+      const bonus = g.bonus + Math.ceil(Math.max(0, sq.n - before) * g.share - 1e-9);
+      if (bonus > 0) BS.applyGain(sq, bonus, 'rally', sqDef, pipe());
       st.stats.activity.gates++;
       cues.push({ kind: 'gate', op:g.op, value:g.value, n:sq.n, before, row:g.row, cell:g.cell, z:g.z });
     }
@@ -1007,7 +1008,7 @@ function runtime(cfg, content, st0, l20, ports) {
   }
   function skillGain() {
     const k = S.st.forces.hero, grant = k && kitActions(ctx.kit(k.def)).find(a => a.kind === 'grantTroops');
-    return grant ? BS.gainAmount(S.st.squad, kitTroopGrant(grant, ctx.kitLevel(k.def), BA.troopReference(ctx)), 'skill', sqDef, pipe()) : 0;
+    return grant ? BS.gainAmount(S.st.squad, kitTroopGrant(grant, ctx.kitLevel(k.def), BA.troopReference(ctx), S.st.squad.n), 'skill', sqDef, pipe()) : 0;
   }
   function facts_() {
     const st = S.st, b = st.foes.boss, be = b && S.l2.body(b.l2);

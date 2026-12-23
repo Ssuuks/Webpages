@@ -18,7 +18,7 @@ CD-E06-C production field definitions
 | `d` |  |  |  |
 | `near` |  |  |  |
 | `point` |  |  |  |
-| `policy` |  |  |  |
+| `policy` |  |  | Traps cost a share of the squad (RULES.md: saw 8%, boulder 10%, mine row 8%, fire about 20% a second), so… |
 | `prop` |  |  |  |
 | `trigger` |  |  |  |
 | `zone` |  |  |  |

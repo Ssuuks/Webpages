@@ -56,6 +56,7 @@
 - [정예 등장](objects/map-types/elite.md) · `map-type:elite`
 - [험난한 길](objects/map-types/rough.md) · `map-type:rough`
 - [변칙 공격](objects/map-types/trick.md) · `map-type:trick`
+- [보급로](objects/map-types/supply.md) · `map-type:supply`
 
 ## 지형 지역
 

@@ -1,4 +1,4 @@
-// 2026-12-22 user decision: map types are variable bundles of one generator; five C02 stages use them (기본 + 네 유형).
+// 2026-12-22 user decision: map types are variable bundles of one generator; ten C02 stages use them (기본 + 네 유형 once each, 보급로 in five later regions).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {MAP_TYPES,MAP_VARS,MAP_FOES,MAP_HP_SCALE,mapRecipe,mapPlan,buildMap,mapHpScale} from '../../assets/mode/map-types.js';

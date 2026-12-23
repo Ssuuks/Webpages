@@ -23,12 +23,15 @@ const TARGETS=id=>{const k=id.slice(id.indexOf(':')+1);return id.startsWith('bsp
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
 // 서식기는 한 번만 만든다(toLocaleString은 부를 때마다 새로 만든다 — 같은 ECMA-402 서식이라 글자는 같다)
 const NUM0=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+const NUM1=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1});
 const number=n=>NUM0.format(Math.max(0,n));
 // Periodic hero regeneration and an active medic's separate L2 heal pulse are
 // different paths. Don't present the latter as a made-up per-second rate.
+// The regeneration is a share of the lost troops and slows down as they return, so only the rate now is true:
+// never multiply it into a longer window (1,000 lost at 5.15%/s returns about 400 in 10 s, not 515).
 const rateText=(n,pool,medic)=>{
   if(pool<=0)return '되살릴 병력 없음';
-  const regen=n>0?(n<.1?'조금씩 회복 중':'10초에 '+number(n*10)+'명 회복'):'회복 수단 없음';
+  const regen=n>0?(n<.1?'조금씩 회복 중':'초당 '+(n<10?NUM1:NUM0).format(n)+'명 회복'):'회복 수단 없음';
   return medic?(n>0?regen+' · 의무병':'의무병 회복'):regen;
 };
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
