@@ -12,6 +12,7 @@ const def = (product, effects, opts={}) => ({
 const one = (kind,value,extra={}) => ({kind,value:[value],...extra});
 const resonance={power:.30,radius:1.5,chance:.12,cooldown:.6};
 const powder={power:.50,radius:2};
+const guardUses=3;
 const cryoPower=.30, armorPower=.35;
 const pct=n=>Math.round(n*100)+'%';
 const S=value=>({value,unit:'Sec'});
@@ -51,7 +52,7 @@ const recoveryMods=recovery.map(([id,,effect,mod])=>({...def(id,[effect],{uses:1
 const hazards = ['saw','fire','rock','mine'];
 const rows = [
   ...['resonator','cryo','powder','ap'].map(key=>['relic:'+key,[rider(key,key==='ap'?['body']:allies)]]),
-  ['relic:guard',[one('death.guard',1,{threat:'heavy'})],{uses:3}],
+  ['relic:guard',[one('death.guard',1,{threat:'heavy'})],{uses:guardUses}],
   ['mutation:rush',[{kind:'foe.move',value:[1.3,1.5]}]],
   ['upgrade:fire',[attack('attack.mul',lv(n=>1+0.05*n))]],
   ['final:fire',[attack('attack.mul',lv(n=>1.02**n))]],
@@ -77,12 +78,12 @@ export const bindings = {
 
 // 화면 글: 무한모드 카드 · 유물 · 보급 · 일시정지가 읽는다(main.js liveText). 말은 lore/GLOSSARY.md, 값은 위 정의에서 가져온다.
 export const descriptions = {
-  'relic:guard': '큰 피해에도 특수병 사망 방지 (구간마다 3번)',
-  'relic:resonator': `본대·특수병이 맞히면 ${pct(resonance.chance)} 확률로 주변에 공격력 ${pct(resonance.power)} 피해 (공격당 1번, 같은 적은 ${resonance.cooldown}초마다)`,
+  'relic:guard': `내려찍기 같은 강한 공격에 특수병이 쓰러지지 않음 (구간마다 ${guardUses}번, 그 밖의 큰 병력 손실은 못 막음)`,
+  'relic:resonator': `본대·특수병이 맞히면 ${pct(resonance.chance)} 확률로 주변 ${resonance.radius}m 다른 적에게 공격력 ${pct(resonance.power)} 피해 (공격당 1번, 최대 8마리, 같은 적은 ${resonance.cooldown}초마다)`,
   'relic:cryo': `빙결된 적·보스에게 본대·특수병 피해 +${pct(cryoPower)}`,
-  'relic:powder': `본대·특수병이 벽·장갑문을 부수면 주변에 공격력 ${pct(powder.power)} 피해`,
+  'relic:powder': `본대·특수병이 벽·장갑문을 부수면 주변 ${powder.radius}m 적에게 공격력 ${pct(powder.power)} 피해 (최대 8마리)`,
   'relic:ap': `방패형 적·보스와 장갑문에 본대 피해 +${pct(armorPower)}`,
   'spevo2:medic': `전투 손실로 전멸하면 구간 기준 병력의 ${pct(RT.medic)}로 부활 (구간마다 1번)`,
   'supply:revive': `전투 손실로 전멸하면 구간 기준 병력의 ${pct(RT.supply)}로 부활 (출격당 1번)`,
-  'enh:medic.legend': `전투 손실로 구간 시작 병력의 ${pct(RT.transfusionThreshold)} 밑이 되면 부족한 병력의 ${pct(RT.transfusion)} 회복 (구간마다 1번)`,
+  'enh:medic.legend': `전투 손실로 구간 시작 병력의 ${pct(RT.transfusionThreshold)} 밑이 되면 모자란 병력의 ${pct(RT.transfusion)} 회복 (구간마다 1번, 남은 전투 손실까지만, 전멸하면 발동 안 함)`,
 };

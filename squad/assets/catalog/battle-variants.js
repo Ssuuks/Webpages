@@ -5,10 +5,11 @@ import {AMMO_LIVE} from './combat-tuning.js';
 const S=value=>({value,unit:'Sec'});
 const M=value=>({value,unit:'M'});
 const id=(ns,k)=>ns+':var-'+k;
+const NEAR_MAX=8;   // 터지는 효과 하나가 맞히는 최대 적 수
 const def=(ns,key,data)=>({namespace:ns,id:id(ns,key),source:'CD-E03-CONTENT-INVENTORY / D2#'+key,data});
 const b=(key,effects,extra)=>def('bmod',key,{label:key,maxLv:1,effects,...extra});
 const e=(key,op,extra={})=>def('l2effect',key,{trigger:'hit',to:'target',op,...extra});
-const shot=(key,type,coefficient,radius,effects=['l2effect:direct'],select='self',maxTargets=8)=>def('l2ability',key,{
+const shot=(key,type,coefficient,radius,effects=['l2effect:direct'],select='self',maxTargets=NEAR_MAX)=>def('l2ability',key,{
   attackType:'l2attack:'+type,coefficient,period:S(1),range:M(radius),
   targeting:select==='self'?{mode:'self'}:{mode:'target',select:'nearest'},
   filter:'hostile',volley:{count:1,spreadDeg:0},burst:{count:1,interval:S(0)},
@@ -33,9 +34,10 @@ export const frozenTarget=()=>hasAnyEffect(['l2effect:ally-frost','l2effect:ally
 const huntPower=.65, focusPower=.35, flameContact=.15, acidPower=.45, frostHeal=1.20;
 const sniperBurst={power:.50,r:1.6}, killBurst={power:.6,r:1.6}, sniperNext={power:.5,r:4};
 // 강화 카드의 수치: 아래 정의와 화면 글(descriptions)이 같은 값을 읽는다
-const T={wall:.3,ricochet:{power:.45,r:3},seed:{r:1.4,t:1.5},pressure:{power:.55,r:2},haste:{speed:1.25,t:1.5},storm:{speed:1.24,power:1.07},crack:.35,
-  freeze:{chance:.22,t:.4,cd:1.6},stun:{chance:.2,t:.6,cd:1.6},charge:1.10,snipe:1.35,rocket:{power:.45,r:1.65},cluster:{power:.55,r:2.3},ember:{r:1.6,t:2.5},
-  flame:1.2,medic:1.2,acid:6,spread:{power:.30,r:3},cover:.16};
+const T={wall:.3,ricochet:{power:.45,r:3},seed:{hit:.25,tick:.19,r:1.4,t:1.5},pressure:{power:.55,r:2},haste:{speed:1.25,t:1.5},storm:{speed:1.24,power:1.07},crack:.35,
+  freeze:{chance:.22,t:.4,cd:1.6},stun:{chance:.2,t:.6,cd:1.6},charge:1.10,snipe:1.35,rocket:{power:.45,r:1.65},cluster:{power:.55,r:2.3},ember:{hit:.25,tick:.18,r:1.6,t:2.5},
+  flame:1.2,medic:1.2,acid:6,spread:{power:.30,r:3},cover:.16,
+  rifle:1.15,shotgun:1.2,marksman:1.14,round:{power:.55,r:1.6},chain:{power:.35,r:2.4},cull:{power:.30,r:2},sniperTwo:3.3,quarantine:.5,sea:{n:9,tick:.5},follow:{n:6,tick:.5,r:3.2}};
 const pct=n=>Math.round(n*100)+'%';
 const largeOrBoss={labels:['foe','boss'],any:[{labels:['boss']},{defenses:['large']}]};
 const foe={targetLabels:['foe']};
@@ -45,7 +47,7 @@ const blast=(key,coef,r)=>[shot(key+'-pulse','heavy',coef,r),cast(key,key+'-puls
 const corpse=(key,coef,r)=>[shot(key+'-pulse','heavy',coef,r),cast(key,key+'-pulse',kill)];
 const burn=(key,coef,r,total)=>[
   e(key+'-burn',dmg('attack',coef),{interval:S(0.5),...status('var-burn',total)}),
-  shot(key+'-pulse','heavy',0.25,r,['l2effect:direct',id('l2effect',key+'-burn')]),
+  shot(key+'-pulse','heavy',T.seed.hit,r,['l2effect:direct',id('l2effect',key+'-burn')]),
   cast(key,key+'-pulse'),
 ];
 const weapons=['rifle','shotgun','marksman'];
@@ -60,20 +62,20 @@ export const l2=[
   shot('shock-two-pulse','rifle',AMMO_LIVE.shock[2].share,AMMO_LIVE.shock[2].r,['l2effect:direct'],'self',AMMO_LIVE.shock[2].arcs),
   cast('shock-two','shock-two-pulse',{limit:{perActivation:3}}),
   l2acid('acid-one',AMMO_LIVE.acid[1].dps,AMMO_LIVE.acid[1].time),l2acid('acid-two',AMMO_LIVE.acid[2].dps,AMMO_LIVE.acid[2].time),
-  ...corpse('execute-one',0.22,1.5),...corpse('execute-two',0.30,2),
+  ...corpse('execute-one',0.22,1.5),...corpse('execute-two',T.cull.power,T.cull.r),
   e('wall-burst',dmg('unit',T.wall),{targetLabels:['prop']}),
   ...corpse('pierce-ricochet',T.ricochet.power,T.ricochet.r),
   shot('sniper-through-pulse','sniper',sniperNext.power,sniperNext.r,['l2effect:direct'],'target'),
   cast('sniper-through','sniper-through-pulse',{limit:{perActivation:1}}),
-  ...burn('fire-seed',0.19,T.seed.r,T.seed.t),...blast('burst-pressure',T.pressure.power,T.pressure.r),
+  ...burn('fire-seed',T.seed.tick,T.seed.r,T.seed.t),...blast('burst-pressure',T.pressure.power,T.pressure.r),
   e('kill-haste',{kind:'stat',stat:'attackSpeed',multiplier:T.haste.speed},{...kill,to:'self',...status('var-kill-haste',T.haste.t)}),
   e('frost-crack',dmg('unit',T.crack),{when:frozenTarget()}),
   e('frost-stop',{kind:'restrict',move:true,attack:true},{...foe,chance:T.freeze.chance,limit:{targetCooldown:S(T.freeze.cd)},duration:S(T.freeze.t),stacking:{policy:'refresh',max:1}}),
   ...corpse('sniper-burst',sniperBurst.power,sniperBurst.r),...blast('rocket-extra',T.rocket.power,T.rocket.r),...blast('rocket-cluster',T.cluster.power,T.cluster.r),
   e('shock-stop',{kind:'restrict',move:true,attack:true},{...foe,chance:T.stun.chance,limit:{targetCooldown:S(T.stun.cd)},duration:S(T.stun.t),stacking:{policy:'refresh',max:1}}),
   l2acid('acid-deep',AMMO_LIVE.acid[1].dps,T.acid),...corpse('acid-spread',T.spread.power,T.spread.r),
-  ...corpse('shotgun-burst',killBurst.power,killBurst.r),...corpse('marksman-burst',0.55,1.6),
-  ...corpse('execute-chain',0.35,2.4), ...burn('rocket-embers',0.18,T.ember.r,T.ember.t),
+  ...corpse('shotgun-burst',killBurst.power,killBurst.r),...corpse('marksman-burst',T.round.power,T.round.r),
+  ...corpse('execute-chain',T.chain.power,T.chain.r), ...burn('rocket-embers',T.ember.tick,T.ember.r,T.ember.t),
   e('acid-trigger',dmg('unit',acidPower),{hitTarget:{labels:['foe','boss']},when:hasAnyEffect(acidIds)}),
   e('sniper-hunt',dmg('unit',huntPower),{hitTarget:{...largeOrBoss,
     any:[...largeOrBoss.any,{tiers:[3,4,5]},{definitionIds:['bfoe:spit']}]}}),
@@ -113,9 +115,9 @@ const enhancement = {
   shock:[[varRider('shock-one')],[varRider('shock-stop')]],
   acid:[[varRider('acid-deep')],[varRider('acid-spread')]],
   execute:[[varRider('execute-chain')],[varRider('execute-two')]],
-  rifle:[[speed(1.15,['body'],weapon('rifle'))],[varRider('rifle-focus',['body'],weapon('rifle'))]],
-  shotgun:[[power(1.2,['body'],weapon('shotgun'))],[varRider('shotgun-burst',['body'],weapon('shotgun'))]],
-  marksman:[[power(1.14,['body'],weapon('marksman'))],[varRider('marksman-burst',['body'],weapon('marksman'))]],
+  rifle:[[speed(T.rifle,['body'],weapon('rifle'))],[varRider('rifle-focus',['body'],weapon('rifle'))]],
+  shotgun:[[power(T.shotgun,['body'],weapon('shotgun'))],[varRider('shotgun-burst',['body'],weapon('shotgun'))]],
+  marksman:[[power(T.marksman,['body'],weapon('marksman'))],[varRider('marksman-burst',['body'],weapon('marksman'))]],
   medic:[[speed(T.medic,['special'],special('medic'))]], // legend belongs to the scoped recovery supply in D1
 };
 const mods=[];
@@ -164,44 +166,59 @@ export const joinedProfiles=Object.fromEntries(weapons.map(w=>[w,[0,1,2].map(tie
 })]));
 export const specialPatches=[
   ['sniper',5,{effects:['l2effect:direct',id('l2effect','sniper-hunt')]}],
-  ['sniper',10,{coefficient:3.3,effects:['l2effect:direct',id('l2effect','sniper-hunt'),id('l2effect','sniper-burst')]}],
+  ['sniper',10,{coefficient:T.sniperTwo,effects:['l2effect:direct',id('l2effect','sniper-hunt'),id('l2effect','sniper-burst')]}],
   ['rocket',5,{burst:{count:2,interval:S(0.25)}}],['rocket',10,{burst:{count:2,interval:S(0.25)},effects:['l2effect:direct',id('l2effect','rocket-embers')]}],
-  ['flame',5,{delivery:{kind:'area',delay:S(0),pulses:9,interval:S(0.5),anchor:'fixed'}}],
-  ['flame',10,{delivery:{kind:'area',delay:S(0),pulses:6,interval:S(0.5),anchor:'source'},targeting:{mode:'self'},range:M(3.2),shape:{kind:'circle',radius:M(3.2),maxTargets:12}}],
+  ['flame',5,{delivery:{kind:'area',delay:S(0),pulses:T.sea.n,interval:S(T.sea.tick),anchor:'fixed'}}],
+  ['flame',10,{delivery:{kind:'area',delay:S(0),pulses:T.follow.n,interval:S(T.follow.tick),anchor:'source'},targeting:{mode:'self'},range:M(T.follow.r),shape:{kind:'circle',radius:M(T.follow.r),maxTargets:12}}],
 ];
 for(const [key,level] of specialPatches) bindings['spevo'+(level===5?1:2)+':'+key]=[id('l2ability','special-'+key+'-'+level)];
-add('spevo1:medic',[val('loss.reduce',0.5,{causes:['toxin','fog']})]);
+add('spevo1:medic',[val('loss.reduce',T.quarantine,{causes:['toxin','fog']})]);
 // Medic second evolution and legendary recovery bind in D1 (scoped supply).
 export const battle=mods;
 
+// 화면 글(무한모드 카드 · 일시정지). 이어지는 효과는 맞은 적 자신을 빼고 주변만 친다(l2/engine.js followUp exclude).
+// 강화는 모두 한 단계뿐이다: 같은 강화를 또 뽑아도 수치가 오르지 않는다(maxLv 1).
+const around=(p,r)=>`주변 ${r}m 다른 적에게 공격력 ${pct(p)} 피해 (최대 ${NEAR_MAX}마리)`;
+const ignite=x=>`주변 ${x.r}m 다른 적에게 공격력 ${pct(x.hit)} 피해, ${x.t}초간 0.5초마다 ${pct(x.tick)} (최대 ${NEAR_MAX}마리)`;
+const stopText=x=>`본대가 맞힌 적이 ${pct(x.chance)} 확률로 ${x.t}초 멈춤 (보스 제외, 같은 적은 ${x.cd}초마다)`;
 export const descriptions = {
-  'enh:pierce.rare': `벽·장애물에 주는 피해 +${pct(T.wall)}`,
-  'enh:pierce.legend': `본대가 처치하면 주변 ${T.ricochet.r}m에 공격력 ${pct(T.ricochet.power)} 피해`,
-  'enh:burst.rare': `맞은 적과 주변 ${T.seed.r}m 적이 ${T.seed.t}초간 불탐`,
-  'enh:burst.legend': `맞은 자리 주변 ${T.pressure.r}m에 공격력 ${pct(T.pressure.power)} 추가 피해`,
+  'enh:pierce.rare': `벽·장애물에 본대 피해 +${pct(T.wall)}`,
+  'enh:pierce.legend': `본대가 처치하면 ${around(T.ricochet.power,T.ricochet.r)}`,
+  'enh:burst.rare': `본대가 맞힌 적 ${ignite(T.seed)}`,
+  'enh:burst.legend': `본대가 맞힌 적 ${around(T.pressure.power,T.pressure.r)}`,
   'enh:rapid.rare': `본대가 처치하면 ${T.haste.t}초간 공격 속도 +${pct(T.haste.speed-1)}`,
   'enh:rapid.legend': `본대 공격 속도 +${pct(T.storm.speed-1)} · 공격력 +${pct(T.storm.power-1)}`,
   'enh:frost.rare': `빙결된 적·보스에게 본대 피해 +${pct(T.crack)}`,
-  'enh:frost.legend': `맞은 적이 ${pct(T.freeze.chance)} 확률로 ${T.freeze.t}초 멈춤 (보스 제외, 같은 적은 ${T.freeze.cd}초마다)`,
+  'enh:frost.legend': stopText(T.freeze),
   'enh:sniper.rare': `대장 스킬 충전 속도 +${pct(T.charge-1)}`,
   'enh:sniper.legend': `저격수 공격력 +${pct(T.snipe-1)}`,
-  'enh:rocket.rare': `로켓이 터진 주변 ${T.rocket.r}m에 공격력 ${pct(T.rocket.power)} 추가 피해`,
-  'enh:rocket.legend': `로켓이 터진 주변 ${T.cluster.r}m에 공격력 ${pct(T.cluster.power)} 추가 피해`,
+  'enh:rocket.rare': `로켓이 맞힌 적 ${around(T.rocket.power,T.rocket.r)}`,
+  'enh:rocket.legend': `로켓이 맞힌 적 ${around(T.cluster.power,T.cluster.r)}`,
   'enh:flame.rare': `화염병 공격 속도 +${pct(T.flame-1)}`,
-  'enh:shock.rare': `맞은 적 근처 1마리에게 공격력 ${pct(AMMO_LIVE.shock[1].share)} 추가 피해`,
-  'enh:shock.legend': `맞은 적이 ${pct(T.stun.chance)} 확률로 ${T.stun.t}초 멈춤 (보스 제외, 같은 적은 ${T.stun.cd}초마다)`,
-  'enh:acid.rare': `부식이 ${T.acid}초간 이어짐`,
-  'enh:acid.legend': `본대가 처치하면 주변 ${T.spread.r}m에 공격력 ${pct(T.spread.power)} 피해`,
-  'enh:medic.rare': `의무병 회복 속도 +${pct(T.medic-1)}`,
-  'spevo2:rocket': `로켓에 맞은 적과 주변 ${T.ember.r}m 적이 ${T.ember.t}초간 불탐`,
-  'combo:shockRocket': `로켓에 맞은 적 근처 1마리에게 공격력 ${pct(AMMO_LIVE.shock[1].share)} 추가 피해`,
-  'combo:executeMedic': `의무병 엄호로 충돌 손실 −${pct(T.cover)}`,
   'enh:flame.legend': `충돌 손실 −${pct(flameContact)} (불 지대 밖에서도)`,
+  'enh:shock.rare': `본대가 맞힌 적의 ${AMMO_LIVE.shock[1].r}m 안 다른 적 1마리에게 공격력 ${pct(AMMO_LIVE.shock[1].share)} 피해`,
+  'enh:shock.legend': stopText(T.stun),
+  'enh:acid.rare': `부식이 ${T.acid}초간 이어짐`,
+  'enh:acid.legend': `본대가 처치하면 ${around(T.spread.power,T.spread.r)}`,
+  'enh:execute.rare': `본대가 처치하면 ${around(T.chain.power,T.chain.r)}`,
+  'enh:execute.legend': `본대가 처치하면 ${around(T.cull.power,T.cull.r)}`,
+  'enh:rifle.rare': `기관단총 공격 속도 +${pct(T.rifle-1)}`,
   'enh:rifle.legend': `기관단총이 보스·거대형 적에게 주는 피해 +${pct(focusPower)}`,
+  'enh:shotgun.rare': `산탄총 공격력 +${pct(T.shotgun-1)}`,
+  'enh:shotgun.legend': `산탄총으로 처치하면 ${around(killBurst.power,killBurst.r)}`,
+  'enh:marksman.rare': `소총 공격력 +${pct(T.marksman-1)}`,
+  'enh:marksman.legend': `소총으로 처치하면 ${around(T.round.power,T.round.r)}`,
+  'enh:medic.rare': `의무병 회복 속도 +${pct(T.medic-1)}`,
   'spevo1:sniper': `저격수가 보스·독침 좀비와 거구·방패 등 강한 적에게 주는 피해 +${pct(huntPower)}`,
-  'spevo2:sniper': `저격수가 처치하면 주변 ${sniperBurst.r}m에 공격력 ${pct(sniperBurst.power)} 피해`,
+  'spevo1:flame': `불 지대가 ${T.sea.n*T.sea.tick}초 동안 타오름 (기본 2.5초)`,
+  'spevo2:flame': `불 지대(반경 ${T.follow.r}m)가 화염병을 따라다님`,
+  'spevo1:medic': `오염 웅덩이에 잃는 병력 −${pct(T.quarantine)}`,
+  'spevo2:sniper': `저격 위력 +${pct(T.sniperTwo/3-1)}, 처치하면 ${around(sniperBurst.power,sniperBurst.r)}`,
+  'spevo2:rocket': `로켓이 맞힌 적 ${ignite(T.ember)}`,
   'combo:frostMedic': `의무병 회복량 +${pct(frostHeal-1)}`,
   'combo:acidSniper': `부식된 적·보스에게 저격수 피해 +${pct(acidPower)}`,
-  'combo:burstFlame': `화염병이 처치하면 주변 ${killBurst.r}m에 공격력 ${pct(killBurst.power)} 피해`,
+  'combo:burstFlame': `화염병이 처치하면 ${around(killBurst.power,killBurst.r)}`,
   'combo:pierceSniper': `저격에 맞은 적의 ${sniperNext.r}m 안 다른 적 1마리에게 공격력 ${pct(sniperNext.power)} 피해`,
+  'combo:shockRocket': `로켓이 맞힌 적의 ${AMMO_LIVE.shock[1].r}m 안 다른 적 1마리에게 공격력 ${pct(AMMO_LIVE.shock[1].share)} 피해`,
+  'combo:executeMedic': `의무병 엄호로 충돌 손실 −${pct(T.cover)}`,
 };

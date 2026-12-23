@@ -885,7 +885,7 @@ export function gunText(id, lv) {
   return G.text() + (L >= 10 ? ' · 위력 ×1.18 · 연사 ×1.22 · 관통' : L >= 5 ? ' · 위력 ×1.09 · 연사 ×1.11' : '');
 }
 /* 카드 등급 = 강화(개편 판 — ENDGAME.md 18.8): 일반은 레벨 +1, 희귀는 레벨 +1 + 그 대상(탄 효과·특수병)의 부가 능력, 전설은 레벨 +1 + 규칙을 바꾸는 능력(판 끝까지).
-   같은 강화를 또 뽑으면 그 강화가 한 단계 세진다(수치 ×enhStr — 한 번 더 뽑을 때마다 +50%, 규칙형은 효과가 한 번 더 겹친다). 수치는 모두 [초안].
+   옛 규칙: 같은 강화를 또 뽑으면 그 강화가 한 단계 세진다 — 지금 전투(battle-variants)는 한 단계뿐이라 안 세진다(수치 ×enhStr — 한 번 더 뽑을 때마다 +50%, 규칙형은 효과가 한 번 더 겹친다). 수치는 모두 [초안].
    B.enh[id] = { r: 희귀를 뽑은 수, l: 전설을 뽑은 수 } */
 export const enhStr = (n) => 1 + 0.5 * Math.max(0, n - 1);
 /* 전설 강화(ENDGAME.md 20절 — 가던 성장 길을 바꿀 만큼): 그 대상의 2차 진화(Lv10)를 레벨과 상관없이 바로 켜고, 핵심 수치 ×legK(n) = 1 + LEG × enhStr(n)
@@ -951,7 +951,7 @@ export const ENH = {
   },
   medic: {
     rare: { name: '숨 돌리기', v: 0.3, text: (k, k0) => `회복할 때마다 특수병의 다음 차례가 ${ka((x) => `${r2(ENH.medic.rare.v * x)}초`, k, k0)} 앞당겨져요` },
-    legend: { name: '응급 수혈', v: RT.transfusion, text: () => `전투 손실로 구간 시작 병력의 ${apc(RT.transfusionThreshold)}% 밑이 되면 부족한 병력의 ${apc(RT.transfusion)}% 회복 (구간마다 1번)` },
+    legend: { name: '응급 수혈', v: RT.transfusion, text: () => `전투 손실로 구간 시작 병력의 ${apc(RT.transfusionThreshold)}% 밑이 되면 모자란 병력의 ${apc(RT.transfusion)}% 회복 (구간마다 1번, 남은 전투 손실까지만, 전멸하면 발동 안 함)` },
   },
 };
 /* 특수병 Lv5 고유 능력(개편 판 — ENDGAME.md 18.3: 전문화 카드(둘 중 고르기)는 없어졌다). Lv1 합류, Lv2~4는 간격·피해, Lv5에 아래 능력 — Lv5가 상한(각성은 4단계) [수치는 초안]

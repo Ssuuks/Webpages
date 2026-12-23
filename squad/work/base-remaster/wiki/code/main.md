@@ -90,10 +90,9 @@
 | `endlessUnlocksNow` |  |  | 이번 판에 여는 무한모드 빌드 해금 { unl, flame, relics, next }(store.endlessUnlocks — 저장에서 셈, 시험 주소가 있으면 그 값) |
 | `endlessV3Test` |  |  | ?v3=1 test sortie (64 troops, firepower 10): only in a memory profile (Test Lab town.html), never on the… |
 | `enhLine` |  |  |  |
-| `enhLine1` |  |  |  |
+| `enhLine1` |  |  | 강화는 한 단계뿐이다(battle-variants maxLv 1) — 또 뽑아도 수치를 키워 보여 주지 않는다 |
 | `enhLines` |  |  | 대상 id의 강화·진화 설명 줄(따로 나오던 '희귀 강화'·'전설 강화'·'진화' 칸을 대상 칸의 설명으로 합친다 — 23.7 ①) |
-| `enhRoman` |  |  |  |
-| `enhText` |  |  | 카드 등급 = 강화: 희귀·전설 카드가 더하는 부가 능력·규칙(이미 가진 강화면 한 단계 세진다) |
+| `enhText` |  |  | 카드 등급 = 강화: 희귀·전설 카드가 더하는 부가 능력·규칙(이미 가진 강화면 그대로라고 알린다) |
 | `enterGame` |  |  |  |
 | `eul` |  |  | 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) |
 | `evo2Text` |  |  |  |

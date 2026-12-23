@@ -2911,7 +2911,8 @@ const relicTix = () => (data.endless && data.endless.rtix) | 0;
 const liveText = (key, old) => productContentDescriptions[key] ?? old();
 const supplyText = id => liveText('supply:'+id, SUPPLY[id].text);
 const comboLine = id => liveText('combo:'+(id==='cureMedic'?'executeMedic':id), () => comboText(id, !!bldOf(s)));
-const enhLine1 = (id, kind, n, n0) => id==='cure' ? '소멸한 적 주변에 추가 피해' : liveText('enh:'+id+'.'+kind, () => ENH[id][kind].text(enhStr(n), n0 ? enhStr(n0) : undefined) + (kind==='legend' && n0 ? ` · 세기 ×${enhStr(n0)} → ×${enhStr(n)}` : ''));
+/* 강화는 한 단계뿐이다(battle-variants maxLv 1) — 또 뽑아도 수치를 키워 보여 주지 않는다 */
+const enhLine1 = (id, kind) => id==='cure' ? '소멸한 적 주변에 추가 피해' : liveText('enh:'+id+'.'+kind, () => ENH[id][kind].text(1));
 const evoText = id => liveText('spevo1:'+id, () => SP_EVO[id].text().replace(/^Lv\d+: /, ''));
 const evo2Text = id => liveText('spevo2:'+id, () => SP_EVO2[id].text().replace(/^Lv\d+: /, ''));
 /* 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost }. 유물은 열린 것만, 합계가 가진 코인보다 많으면 아무것도 안 산다 */
@@ -3597,16 +3598,12 @@ function cardText(c) {
   const A = battleAmmoText(c.to,gunNow());
   return { kind: '탄종 바꾸기', lead: '', from: ammoName(c.from), to: ammoName(c.to), det: A.bad ? `${A.good} · 대신 ${A.bad}` : A.good, col: AMMO[c.to] ? AMMO[c.to].color : '#fff', icon: '' };
 }
-/* 강화 단계 표시: 두 장째부터 Ⅱ·Ⅲ… */
-const ROMAN = ['', '', ' Ⅱ', ' Ⅲ', ' Ⅳ', ' Ⅴ', ' Ⅵ', ' Ⅶ', ' Ⅷ', ' Ⅸ', ' Ⅹ'];
-const enhRoman = (n) => (n >= 2 ? ROMAN[n] || ` ×${n}` : '');
-/* 카드 등급 = 강화: 희귀·전설 카드가 더하는 부가 능력·규칙(이미 가진 강화면 한 단계 세진다) */
+/* 카드 등급 = 강화: 희귀·전설 카드가 더하는 부가 능력·규칙(이미 가진 강화면 그대로라고 알린다) */
 function enhText(c) {
   const E = c.enh && ENH[c.enhId] ? ENH[c.enhId][c.enh] : null;
   if (!E) return '';
-  const n = enhN(s, c.enhId, c.enh === 'rare' ? 'r' : 'l');   // 이미 가진 수 — 있으면 '전 → 후'로(무엇이 얼마나 세지는지)
-  const body = enhLine1(c.enhId, c.enh, n + 1, n);
-  return ` · ${c.enh === 'rare' ? '희귀' : '전설'} 강화${enhRoman(n + 1)}: ${body}`;   // 36절: 강화 이름 대신 효과만(이름은 일시정지 칸에)
+  const own = enhN(s, c.enhId, c.enh === 'rare' ? 'r' : 'l') > 0;
+  return ` · ${c.enh === 'rare' ? '희귀' : '전설'} 강화: ${own ? '이미 있음 (더 세지지 않음)' : enhLine1(c.enhId, c.enh)}`;   // 36절: 강화 이름 대신 효과만(이름은 일시정지 칸에)
 }
 /* 고른 뒤 알림의 앞부분: '병력 +43' · '무기 2단계' · '저격수 합류' · '관통탄 장전' */
 function cardDone(c) {
@@ -4159,7 +4156,7 @@ const partName = (x) => (AMMO[x] ? fxName(x) : UNITS[x] ? UNITS[x].name : HEROES
 function enhLines(id) {
   const out = [];
   if (!ENH[id]) return out;
-  for (const [kind, key, nm] of [['legend', 'l', '전설'], ['rare', 'r', '희귀']]) { const n = enhN(s, id, key); if (n) out.push(`${nm} 강화${enhRoman(n)}: ${enhLine1(id, kind, n)}`); }
+  for (const [kind, key, nm] of [['legend', 'l', '전설'], ['rare', 'r', '희귀']]) if (enhN(s, id, key)) out.push(`${nm} 강화: ${enhLine1(id, kind)}`);
   return out;
 }
 /* 개편 판 일시정지: 수치 표 → 적 변이 칩 줄 → 칸 셋(① 탄종 · ② 시너지 · ③ 유물) → 누른 칸의 설명(23.7) */
@@ -4232,7 +4229,7 @@ function renderPausePanes(box) {
   for (const a of AMMO_IDS2) {
     const lv = fx[a] | 0;
     if (!lv) continue;
-    items.push({ icon: 'fx_' + a, short: fxName(a), badge: `Lv${LV(lv)}`, name: `${fxName(a)} Lv${LV(lv)}`, lines: [fxT(a, lv), ...enhLines(a), `또 얻으면 Lv${LV(lv) + 1}`], cls: 'g' + gradeOf(a) });
+    items.push({ icon: 'fx_' + a, short: fxName(a), badge: `Lv${LV(lv)}`, name: `${fxName(a)} Lv${LV(lv)}`, lines: [fxT(a, lv), ...enhLines(a), ...(fxCan(s, a) ? [`또 얻으면 Lv${LV(lv) + 1}`] : [])], cls: 'g' + gradeOf(a) });
   }
   for (const m of q.sp) {
     const U = UNITS[m.k];
@@ -4355,8 +4352,7 @@ function renderPauseUnits() {
   // 빌드 개편: 무기 개조·영웅·생존 카드·전문화
   if (Bd) {
     for (const id of Object.keys(ENH)) for (const [kind, key] of [['rare', 'r'], ['legend', 'l']]) {   // 카드 강화(희귀·전설)
-      const n = enhN(s, id, key);
-      if (n) addRow(UNITS[id] ? id : GUNS[id] ? 'gun' : 'fx_' + id, `${kind === 'rare' ? '희귀' : '전설'} 강화 ‘${ENH[id][kind].name}${enhRoman(n)}’`, enhLine1(id, kind, n), kind === 'rare' ? '희귀' : '전설');
+      if (enhN(s, id, key)) addRow(UNITS[id] ? id : GUNS[id] ? 'gun' : 'fx_' + id, `${kind === 'rare' ? '희귀' : '전설'} 강화 ‘${ENH[id][kind].name}’`, enhLine1(id, kind), kind === 'rare' ? '희귀' : '전설');
     }
     if (Bd.gun) addRow('gun', `무기 개조 Lv${Bd.gun}`, `총알 화력 +${pct(BUILD.gun * Bd.gun)}%`);
     for (const m of sp) if (SP_EVO[m.k] && (m.lv || 1) >= BUILD.evo) addRow(m.k, `${UNITS[m.k].name} ‘${SP_EVO[m.k].name}’${(m.lv || 1) >= 10 ? ` · ‘${SP_EVO2[m.k].name}’` : ''}${(m.lv || 1) > BUILD.evo ? ` · 각성 +${Math.round((awk(m.lv || 1) - 1) * 100)}%` : ''}`, evoText(m.k) + ((m.lv || 1) >= 10 ? ' · ' + evo2Text(m.k) : ''), '진화');   // Lv5 고유 능력·Lv10 2차 진화·각성
