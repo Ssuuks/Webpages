@@ -282,7 +282,10 @@ with sync_playwright() as pw:
                    for c in cards), (w, cards)
         page.screenshot(path=str(out/f"{w}x{h}-map-rest-badge.png"),animations="disabled")
     page.set_viewport_size({"width": width, "height": height})
-    tap('#scrLevels [data-village-tab="past"]')
+    expect(page.locator('#scrLevels [data-village-tab="past"]')).to_have_count(0)
+    tap('#levelsBack')
+    expect(page.locator("#scrTown")).to_be_visible()
+    tap('#btnTownLog')
     expect(page.locator("#scrPast")).to_be_visible()
     assert not errors, errors
     print("360x640: real settled village, menu unlock and training/collection navigation")

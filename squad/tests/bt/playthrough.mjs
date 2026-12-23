@@ -68,7 +68,7 @@ for (let n = 0; n < N; n++) {
   await settle(300);
   shown.length = 0;
   const phase = sq.state?.phase;
-  const row = { n, L, ok, phase, secs: Math.round((T - t0) / 1000), maxL: sq.data.maxL, coins: sq.data.coins | 0, primary: el('resPrimary').textContent, menu: el('resMenu').hidden ? 'hidden' : 'shown', upg: el('resUpg').hidden ? 'hidden' : 'shown' };
+  const row = { n, L, ok, phase, secs: Math.round((T - t0) / 1000), maxL: sq.data.maxL, coins: sq.data.coins | 0, primary: el('resPrimary').textContent, menu: el('resMenu').hidden ? 'hidden' : 'shown', upg: 'moved-to-sortie' };
   click('resPrimary');
   await settle(300);
   await clearOverlays();
