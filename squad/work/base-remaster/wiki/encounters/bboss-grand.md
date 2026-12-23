@@ -15,5 +15,7 @@ native_hd3_status: "HD3 등록 없음"
 - [제품 전투 카탈로그](../../../../assets/catalog/battle-foes.js): bboss:grand
 - [기존 적 작업판](../../FOE-BOARD.md)은 탐색용. 실제 수치·등급·행동은 카탈로그에서 확인.
 - [HD3 등록](../../../../assets/pix/bg3-native-roster.js): HD3 등록 없음 · [표시 코드](../../../../assets/render.js). 등록은 해당 판 출현·로딩 성공·전용 동작까지 보장하지 않는다.
+- [보스 전투/경고](../objects/systems/boss-duel.md) · 실제 패턴 종류: summon, double, combo, volley, charge
+- C01/C02 배치표에 이 ID는 없음. 다른 모드의 사용 여부를 별도 확인.
 
 [엔진 상태 지도](../engine.md)
