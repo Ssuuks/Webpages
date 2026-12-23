@@ -132,7 +132,10 @@ test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from 
   // Hero traits (v2.134.0) and the percent recovery (v2.133.0) change 나비 and 보리.
   const traits=new URL('../../work/combat-design/cd-bal-hero-traits-2026-12-23/',import.meta.url);
   assert.equal(summarize(readFileSync(new URL('matrix.jsonl',traits),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',traits),'utf8'));
-  // Road hazards cost a share of the squad and boulders and mines land in time (v2.135.0, user decision 2026-12-23).
+  // Bosses walk up to the squad (v2.135.0).
+  const advance=new URL('../../work/combat-design/cd-bal-boss-advance-2026-12-23/',import.meta.url);
+  assert.equal(summarize(readFileSync(new URL('matrix.jsonl',advance),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',advance),'utf8'));
+  // Road hazards cost a share of the squad and boulders and mines land in time (v2.136.0, user decision 2026-12-23).
   const current=new URL('../../work/combat-design/cd-bal-traps-2026-12-23/',import.meta.url);
   const nowLines=readFileSync(new URL('matrix.jsonl',current),'utf8').trim().split('\n');
   assert.equal(nowLines.length,2*4*114*2);

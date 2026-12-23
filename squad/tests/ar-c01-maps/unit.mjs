@@ -131,7 +131,7 @@ test('story stages of the first region are not won by standing still either',()=
 });
 test('a stage may give its boss a heavier blow; other stages keep the definition',()=>{
   const arena=L=>{const level=prepareCampaignStageDefinition(L);return createCampaignSession({content,level,runId:'atk:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,start:32}).checkpoint().battle.config.mode.arena;};
-  assert.deepEqual([70,90,105].map(L=>arena(L).attack),[10,20,20]);assert.equal('attack' in arena(71),false);
+  assert.deepEqual([70,90,105].map(L=>arena(L).attack),[10,20,24]);assert.equal('attack' in arena(71),false);
   const level={...prepareCampaignStageDefinition(90),bossAttack:-1};
   assert.throws(()=>createCampaignSession({content,level,runId:'bad',biome:'lava',bossGap:BOSS_GAP,start:32}),/arena/);
 });
