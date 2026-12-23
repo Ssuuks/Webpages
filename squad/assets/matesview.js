@@ -179,10 +179,11 @@ export function createMatesView(ctx) {
       const unlocked=lv<=bond.lv;
       const episode=unlocked && ctx.bondEpisode?.(id,lv);
       const readable=!!episode?.lines?.length;
-      const status=readable ? (history.has(episode.sceneId)?'다시 보기':'이야기 보기') : unlocked ? '볼 수 없음' : '잠김';
+      const status=readable ? (history.has(episode.sceneId)?'다시 보기':episode.wait||'이야기 보기') : unlocked ? '볼 수 없음' : '잠김';
       const item=el('button','btn small ux-bond-stage');
       item.type='button';
       item.disabled=!readable;
+      item.dataset.bond=lv;
       item.append(el('b','',`인연 ${lv}단계`),el('span','',status));
       item.setAttribute('aria-label', `인연 ${lv}단계 · ${status}`);
       if(readable)item.addEventListener('click',()=>ctx.showBondEpisode?.(id,lv));

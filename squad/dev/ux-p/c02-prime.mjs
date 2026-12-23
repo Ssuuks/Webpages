@@ -45,7 +45,7 @@ for(const cycle of [1,2]){
     if(result.value.stars!==3)throw Error('missing stars '+L);
     if(cycle===2||L===15)await scenes({kind:'after'});
     // Leave the L75 star event for the smoke test to play on screen.
-    if(cycle===2&&L!==74)await scenes({kind:'event',event:'town-visit'});
+    if(cycle===2&&L!==74)for(const event of ['town-visit','sortie-prep'])await scenes({kind:'event',event});
   }
   await scenes({kind:'ending',cycle});
   await send({type:'campaign.ending',cycle});

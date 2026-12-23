@@ -11,7 +11,7 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `allStars` | 공개 |  | 상한 단계(ENDGAME.md 57절 — 회차마다 끝없이 풀던 상한을 2회차 안에서 끝낸다 · 57.7 보상은 단계적으로): 1 = 1회차(엔딩 전) — 진행에 따라 강화 10단계 · 영웅… |
-| `ammoEventReady` | 공개 |  | 별과 진행을 모두 채워 마을에서 소개 장면을 기다리는 탄종 |
+| `ammoEventReady` | 공개 |  | 별과 진행을 모두 채워 출격 준비에서 소개 장면을 기다리는 탄종 |
 | `ammoOpenOf` | 공개 |  | 탄종이 열렸나: 관통·부식은 지역 진행, 속사·빙결·작렬·전격은 마을의 소개 장면을 본 뒤, 나머지는 별 문턱 |
 | `campaignReach` | 공개 |  | Keep the completion marker (last stage + 1) distinguishable from arriving at the last stage |
 | `capStage` | 공개 |  | 강화 상한 단계(1~4, 회차와 별로 오른다) |

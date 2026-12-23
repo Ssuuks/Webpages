@@ -190,7 +190,7 @@ test('Eutteum introduces applicable research in the next region, after the event
     assert.ok(scene.frames.some(f=>f.who==='eutteum'&&(!ammo||f.text.includes(ammo))));
     const def=publishedCatalog.require('narrative-scene','narrative-scene:'+id).data;
     assert.equal(def.trigger,ammo?'event':'after');
-    assert.deepEqual(def.condition.children.slice(0,2).map(x=>[x.metric.kind,x.value]),[ammo?['trigger-event','town-visit']:['trigger-cycle',2],['max-cleared-level',L]]);
+    assert.deepEqual(def.condition.children.slice(0,2).map(x=>[x.metric.kind,x.value]),[ammo?['trigger-event','sortie-prep']:['trigger-cycle',2],['max-cleared-level',L]]);
     assert.equal(def.condition.children.at(-1).fact.id,'narrative-scene:'+after);
   }
   assert.equal(byId('c02p02_relay').after,'br_click_discover');
@@ -227,11 +227,11 @@ test('C02 staging rejects unshipped portraits, unknown cues and beats',()=>{
   assert.throws(bad(f=>{f.cue={volume:1};}),/Invalid C02 cue/);
   assert.throws(bad(f=>{f.beats={9:{}};}),/Unknown C02 beat/);
 });
-test('star ammo opens with its village scene once stars and progress are both met, then pops up once',async()=>{
+test('star ammo opens with its sortie-prep scene once stars and progress are both met, then pops up once',async()=>{
   const {AMMO}=await import('../../assets/roster.js');
   const {c02RewardLevel,c02AmmoEvent}=await import('../../assets/c02.js');
   const {C1_LEVELS}=await import('../../assets/c1.js');
-  const {MAJOR_UNLOCKS,majorNotices}=await import('../../assets/br.js');
+  const {MAJOR_UNLOCKS,majorNotices,prepNotices,prepNews}=await import('../../assets/br.js');
   const {defaults,ammoOpenOf,ammoEventReady,totalStars}=await import('../../assets/store.js');
   const four=['rapid','frost','burst','shock'];
   for(const id of four){
@@ -244,7 +244,7 @@ test('star ammo opens with its village scene once stars and progress are both me
   for(const x of MAJOR_UNLOCKS){assert.ok(Number.isInteger(x.L),x.id);if(x.scene)assert.ok(known.has(x.scene),x.id);}
   const fill=(n,per)=>Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,per]));
   const save=(maxL,{seen=[],tips={},per=3}={})=>{const d=({...defaults(),maxL:C1_LEVELS+1,endSeen:1,cycle:2,stars:fill(C1_LEVELS,per),cyc:{2:{maxL,cur:maxL,stars:fill(maxL-1,per)}},tips});d.story={...d.story,seen};return d;};
-  const ids=d=>majorNotices(d).filter(x=>x.id!=='alarm').map(x=>x.id), saw=id=>[c02AmmoEvent(id)];
+  const ids=d=>{assert.deepEqual(majorNotices(d).filter(x=>x.section),[],'the village never announces sortie choices');return prepNotices(d).map(x=>x.id);}, saw=id=>[c02AmmoEvent(id)];
   // Stars early, progress late; and progress early, stars late.
   assert.ok(totalStars(save(11))>=AMMO.rapid.stars);assert.deepEqual(ammoEventReady(save(11)),[]);
   assert.deepEqual(ammoEventReady(save(21)),['rapid']);
@@ -258,6 +258,9 @@ test('star ammo opens with its village scene once stars and progress are both me
   assert.deepEqual(ids(save(76,{seen:saw('shock')})),['shock']);
   assert.deepEqual(ids(save(88,{seen:saw('shock')})),['shock'],'late stars still announce');
   assert.deepEqual(ids(save(88,{seen:saw('shock'),tips:{'open:shock':1}})),[]);
+  // Closing the notice keeps the mark until the item itself is looked at in the prep sheet.
+  assert.deepEqual(prepNews(save(88,{seen:saw('shock'),tips:{'open:shock':1}})).map(x=>x.id),['shock']);
+  assert.deepEqual(prepNews(save(88,{seen:saw('shock'),tips:{'open:shock':1,'new:shock':1}})),[]);
   assert.deepEqual(ids(save(51,{seen:['narrative-scene:c02p04_slot3']})),['slot3']);
 });
 
@@ -271,17 +274,18 @@ test('the removed healing ammo never comes back in product text',async()=>{
     assert.doesNotMatch(readFileSync(new URL('../../assets/'+f,import.meta.url),'utf8'),/'치료탄'/,f);
 });
 
-test('the village visit plays only the star scenes, and the unlock follows the finished scene',async()=>{
+test('the sortie card plays the star scenes, the village does not, and the unlock follows the finished scene',async()=>{
   const {boot}=await import('../ar-a01/fixtures.mjs');
   const {sceneUpcoming}=await import('../../assets/app/commands.js');
   const app=await boot(),g=structuredClone(app.game());
   const fill=n=>Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,3]));
   Object.assign(g.progress,{maxL:116,endSeen:1,cycle:2,stars:fill(115)});
   g.progress.cyc[2]={maxL:21,cur:21,stars:fill(20),best:{},fails:{},roll:{}};
-  const visit={kind:'event',event:'town-visit'};
+  const visit={kind:'event',event:'sortie-prep'};
   assert.equal(sceneUpcoming(app.catalog,g,visit),false,'the discovery scene comes first');
   g.scene.seen=['narrative-scene:br_click_discover'];
   assert.equal(sceneUpcoming(app.catalog,g,visit),true);
+  assert.equal(sceneUpcoming(app.catalog,g,{kind:'event',event:'town-visit'}),false);
   g.progress.cyc[2].maxL=20;assert.equal(sceneUpcoming(app.catalog,g,visit),false);
   g.progress.cyc[2].maxL=21;g.progress.stars=fill(80);assert.equal(sceneUpcoming(app.catalog,g,visit),false);
 });

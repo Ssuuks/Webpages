@@ -37,6 +37,8 @@
 | `beginOwned` |  |  |  |
 | `bldCardLines` |  |  | 개편 판 카드 셋(탄 효과·특수병·총 Lv): 밝은 줄 = 이번에 얻는 것(바뀌는 값 · 새 능력 · 희귀·전설 강화), 기본 글씨 = 그대로인 것 · 나중(다음 문턱·칸 수) |
 | `bondEpisode` |  |  |  |
+| `bondWait` |  |  | 열린 이야기를 지금 볼 수 없는 까닭 |
+| `bondWaiting` |  |  | 열렸지만 아직 안 본 인연 이야기 |
 | `brFor` |  |  |  |
 | `buyUpgrade` |  |  |  |
 | `c02Ready` |  |  |  |
@@ -152,7 +154,7 @@
 | `markInput` |  |  |  |
 | `markPickSel` |  |  |  |
 | `markTip` |  |  |  |
-| `markTownDot` |  |  | 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 |
+| `markTownDot` |  |  | 결과 화면의 '마을로' — 마을에 주요 소식이 있을 때만 점을 찍는다(레벨업·강화는 부르지 않는다) |
 | `maybeNudge` |  |  | 레벨 10쯤에서 한 번만: 백업 권하기(영웅 합류 안내가 모두 끝난 뒤) |
 | `mmss` |  |  | 80절(66.8): 판 시간 '7:42'(카드 · 멈춤은 안 센다 — s.t)과 5 · 10 · 20분 이정표 |
 | `modalOpen` |  |  |  |
@@ -171,6 +173,7 @@
 | `noticeAct` |  |  |  |
 | `offerDamagedSaveOptions` |  |  |  |
 | `offerMajorNotices` |  |  |  |
+| `offerPrep` |  |  |  |
 | `offerSceneRouteRetry` |  |  |  |
 | `offerTakeover` |  |  |  |
 | `on` |  |  | 버튼 |
@@ -225,6 +228,7 @@
 | `popBanner` |  |  |  |
 | `popInfo` |  |  | 설명 팝업(38절): 일시정지 칸을 누르면 가운데에 이름과 설명 — 아무 데나 누르거나 닫기·뒤로 가기로 닫는다 |
 | `prepBiome` |  |  | 지역 그림과 그 회차의 보스 그림을 쉬는 틈에 굽는다 |
+| `prepSceneDue` |  |  | 출격 준비에서 고르는 것(탄종 · 지원 자리)은 소개 장면도 알림도 출격 카드 위에서 나온다(2026-12-24 사용자 결정) |
 | `prepareEndless` |  |  |  |
 | `prepareRun` |  |  | 레벨·영웅·강화로 이번 판을 준비하고 카드 뒤에 출발 장면을 깐다 |
 | `prepareStories` |  |  |  |
@@ -237,10 +241,11 @@
 | `randomSeed` |  |  |  |
 | `reachRank` |  |  | 진행을 한 수로(가져오기 비교용): 회차가 높을수록, 그 안에서는 레벨이 높을수록 |
 | `reachText` |  |  | 어디까지 왔나: '레벨 12' 또는 '2회차 레벨 12' |
-| `readNewsAt` |  |  | 알림을 거치지 않고 그 화면에 들어가도 관련 소식은 확인한 것으로 지운다 |
+| `readNewsAt` |  |  | 도착지(의뢰 · 파견 · 연구)를 열면 그 소식을 지운다 |
 | `readView` |  |  |  |
 | `reconcileBoot` |  |  | 부팅 맞추기(옛 syncDefense · onBoot · 장면 정리 자리): M03 sync-defense → M05 boot-village → N01 reconcile-scenes 한 거래 |
 | `recoverDamagedSave` |  |  |  |
+| `refreshCard` |  |  |  |
 | `rejectLaunch` |  |  |  |
 | `releaseWake` |  |  |  |
 | `relicBad` |  |  | 개편 판 유물에는 '대신'이 없다(24절) |
@@ -335,9 +340,11 @@
 | `showStageStartNotice` |  |  |  |
 | `showStoryNote` |  |  | 93절 세계관: 처음 한 번(기존 플레이어에게도) — 좀비에게 빼앗긴 여섯 지역을 숫자부대가 되찾는다 |
 | `showTownNews` |  |  |  |
+| `showUnlocks` |  |  |  |
 | `showZone` |  |  |  |
 | `skillText` |  |  | 판 안의 스킬 설명: 긴 나팔(속사 + 뭉치 시너지)이 켜졌으면 스킬 길이를 그 값으로(roster의 글은 기본 길이를 적는다) |
 | `slow` |  |  |  |
+| `sortieAlerts` |  |  |  |
 | `spDesc` |  |  | 55절 · 94절: 어디에 보이나 |
 | `spPowText` |  |  | 개편 판 특수병의 위력 글(그 레벨): 저격·로켓·불 지대 위력 배수, 의무병은 덜 잃는 몫 |
 | `spRole` |  |  |  |
@@ -374,7 +381,8 @@
 | `toast` |  |  |  |
 | `toggleSkillMode` |  |  |  |
 | `topCycle` |  |  |  |
-| `townEventDue` |  |  | 별을 채워 여는 탄종과, 이미 합류해 있던 동료의 합류 장면은 마을에 왔을 때 보여 준다 |
+| `townAlerts` |  |  | 알림 점(alerts.js): 마을 메뉴의 길과 출격 준비의 길은 따로 센다 |
+| `townEventDue` |  |  | 이미 합류해 있던 동료의 합류 장면은 마을에 왔을 때 보여 준다 |
 | `townFaceEl` |  |  |  |
 | `townFlags` |  |  | 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 |
 | `townScene` |  |  |  |
@@ -396,6 +404,7 @@
 | `upgText` |  |  | 강화 효과 글: 무한모드 몫(' · ' 뒤)은 무한모드가 열렸을 때만(훈련소와 같다) |
 | `usableRun` |  |  |  |
 | `vibe` |  |  |  |
+| `waitingBonds` |  |  |  |
 | `wardText` |  |  | 57.6: 의무병 '방역'으로 안 받는 변이(받는 단계 0)의 글 — 독안개는 깔리지만(화면에 보인다) 병력이 안 준다 |
 | `watchTips` |  |  |  |
 | `withRunSettlement` |  |  | 타이틀에서 판을 바꾸는 일(출격 · 포기 · 이어하기): 이 탭이 저장할 수 있고 보관된 방어전 결과가 없을 때만 |

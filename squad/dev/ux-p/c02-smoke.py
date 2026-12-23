@@ -52,7 +52,7 @@ def run(browser,L):
             if loc('#scrNotice').is_visible():
                 title=loc('#noticeTitle').inner_text()
                 print('notice',title,flush=True)
-                if title not in ['난이도가 새로 맞춰졌어요','마을과 이야기가 생겼어요','1회차 엔딩','진행을 지키는 방법']:break
+                if title not in ['난이도가 새로 맞춰졌어요','마을과 이야기가 생겼어요','1회차 엔딩','1장 엔딩','비상!','지을 수 있어요','새로 열렸어요!','진행을 지키는 방법']:break
                 loc('#scrNotice button:visible').last.tap()
             elif loc('#storyVN [data-vn="skip"]').is_visible():tap('#storyVN [data-vn="skip"]')
             elif loc('#scrJoin').is_visible():
@@ -91,13 +91,15 @@ def run(browser,L):
         return
     tap('[data-group="operations"]')
     expect(loc('#levelGrid .lv')).to_have_count(L)
-    expect(loc('#levelGrid .cur b')).to_have_text(str(L))
+    expect(loc('#levelGrid .cur b').first).to_have_text(str(L))
     if L==90:
         expect(loc('#levelGrid .ux-region')).to_have_count(6)
         for i,label in enumerate(['버섯','용암','도시','놀이공원'],2):
             expect(loc('#levelGrid .ux-region').nth(i)).to_contain_text(label)
         shot('map','#levelsBack')
     tap('#levelGrid .cur')
+    advance('#cardGo:not(.off)')
+    page.wait_for_timeout(500)   # 새 탄종·지원 자리 알림은 카드가 뜬 바로 뒤에 나온다
     advance('#cardGo:not(.off)')
     before=read()
     print('card',before,loc('#cardMix').inner_text(),flush=True)
@@ -155,19 +157,29 @@ def run(browser,L):
             assert read()['lab']
         if L==75:
             assert not before['lab'] and not before['shock']
-            expect(loc('#resRewards')).to_contain_text('마을 소식')
+            # 탄종 소개는 마을이 아니라 출격 카드 위에서 나온다.
+            expect(loc('#resRewards')).to_contain_text('으뜸이 새 탄을 완성했어요')
             assert not read()['shock']
             tap('#resMenu')
             advance('#btnPlay')
-            assert read()['shock']
+            assert not read()['shock']
             tap('#btnPlay')
+            page.wait_for_function("__squad.app.game().app.sceneSession?.occurrenceId==='narrative-scene:br_eutteum_progress_c2_03'")
+            assert page.evaluate("__squad.mode")=='card'
             advance('#cardGo:not(.off)')
+            page.wait_for_function("!document.querySelector('#scrNotice').hidden")
+            expect(loc('#noticeRows')).to_contain_text('전격탄')
+            loc('#noticeBtns button').tap()
+            assert read()['shock']
             expect(loc('#cardL')).to_have_text('76')
+            expect(loc('#cardHero .alert-mark')).to_have_attribute('data-alert','event')
             tap('#cardHero')
             tap('#ldTabs [aria-controls="ldAmmoWrap"]')
+            expect(loc('#ldAmmo button',has_text='전격탄').locator('.alert-mark')).to_have_count(1)
             loc('#ldAmmo button:enabled',has_text='전격탄').tap()
             tap('#ldOk')
             assert read()['ammo']=='shock'
+            expect(loc('#cardHero .alert-mark')).to_have_count(0)
         if L==90:
             assert not read()['eutteum'] and read()['click']
             expect(loc('#resRewards')).not_to_contain_text('으뜸')

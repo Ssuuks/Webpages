@@ -1,8 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { recentDamageShares } from '../../assets/playlog.js';
-import { resultTownDot } from '../../assets/town.js';
-import { defaults } from '../../assets/store.js';
 import { bossHudModel, mountBossStatus } from '../../assets/battle/hud-status.js';
 
 test('recent battle display never rounds two sources to 101% or discards the rest', () => {
@@ -19,14 +17,6 @@ test('charge warning explicitly identifies the action and the remaining interrup
   assert.match(labels[1],/돌진 예고.*쏴서 막기 25$/);
 });
 
-
-test('battle result only shows a town alert when the secondary action leads to the village', () => {
-  const data = defaults();
-  data.coins = 0;
-  assert.equal(resultTownDot(data, {settled: false, newHero: true}), false, 'L1 recruit is not a town notification on sortie preparation');
-  assert.equal(resultTownDot(data, {settled: true, newHero: true}), true, 'settled village keeps the pending recruit dot');
-  assert.equal(resultTownDot(data, {settled: true}), false, 'no pending town notification');
-});
 
 test('boss HUD reserves skill space only at collision and keeps the Lab anchor', t => {
   const el=()=>({dataset:{},style:{},children:[],classList:{add(){}},

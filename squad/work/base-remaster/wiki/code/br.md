@@ -20,9 +20,12 @@ BR5/6/7 public read and acknowledgement contract
 | `info` |  |  |  |
 | `knownMate` |  |  |  |
 | `lifeSnapshot` | 공개 |  | 마을의 지금 모습(단계 · 시간대 · 경보 · 동료 · 시설)을 한 번에 모은다 |
-| `majorNotices` | 공개 |  | 한 번만 띄우는 큰 알림(새 기능 해금 · 밤 행렬 경보) 가운데 지금 보여 줄 것 |
+| `majorNotices` | 공개 |  | 마을에서 한 번만 띄우는 큰 알림(새 기능 해금 · 밤 행렬 경보) 가운데 지금 보여 줄 것 |
 | `mateDetail` | 공개 |  | 합류한 동료 한 명의 상세 정보(레벨 · 스킬 · 편성 가능 여부 · 인연)를 모은다 |
 | `newsAction` | 공개 |  | token을 주면 목록의 그 소식, 없으면 맨 앞 소식 |
+| `openNotices` |  |  | 알리는 자리: section(출격 정비 창의 항목)이 있으면 출격 준비에서, 없으면 마을에서 알린다 |
+| `prepNews` | 공개 |  | 알림은 봤지만 출격 정비에서 아직 확인하지 않은 것 |
+| `prepNotices` | 공개 |  | 출격 준비에서 한 번 띄울 알림(새 탄종 · 지원 자리) |
 | `route` |  |  |  |
 | `settlementCards` | 공개 |  | 마을 정착 확인이 남은 동료와 지금 확인할 수 있는지를 모은다 |
 | `storyGuard` | 공개 |  | Only existing public gates; no author manuscript imported into runtime |
