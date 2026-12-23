@@ -56,7 +56,7 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
   return {
     skill: `지금 병력의 ${percent(atLevel(grant.fractionByLevel, lv))}% 즉시 합류 · 스킬 충전 ${kit.cd}초`,
     passive: `상자에서 얻는 병력 +${percent(atLevel(passive.value, lv) - 1)}%`,
-    support: '상자·스킬 병력 증가 · 게이트 손실 감소'
+    support: '상자 병력 증가 · 코인 2배 기회'
   };
 }
 

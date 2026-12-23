@@ -523,7 +523,7 @@ test('Iseul and Jjallang join notes match their current sortie skills', async ()
   assert.match(iseul.passive, /잃는 병력 −26%/);
   assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*14초/);
   assert.match(joinCombatNotes('puppy', 10).skill, /지금 병력의 19.7% 즉시/);
-  assert.match(joinCombatNotes('puppy', 1).passive, /병력 \+20%/);
+  assert.match(joinCombatNotes('puppy', 1).passive, /병력 \+65%/);
   assert.equal(joinCombatNotes('bori', 1), null);
 });
 

@@ -250,16 +250,31 @@ test('supports: ★1/★5 values, eutteum support shares the captain riders, cli
   const fx=id=>content.battle.require('bsupport','bsupport:'+id).data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects);
   const at=(id,kind,src)=>{const e=fx(id).find(x=>x.kind===kind&&(!src||x.src?.includes(src)));return [e.value[1],e.value[9]].map(v=>Math.round(v*1000)/1000);};
   assert.deepEqual(at('mungchi','gate.bonus'),[0.05,0.1]);
-  assert.deepEqual(at('nabi','attack.mul','body'),[1.08,1.15]);
-  assert.deepEqual(at('newt','attack.speed','body'),[1.08,1.15]);
-  assert.deepEqual(at('puppy','gate.reduce'),[0.18,0.35]);
-  assert.deepEqual(at('cat','loss.contact'),[0.15,0.3]);
+  assert.deepEqual(at('newt','attack.mul'),[1.2,1.5]);
+  assert.deepEqual(at('puppy','gain.mul'),[1.3,2]);
+  assert.deepEqual(at('cat','support.amp'),[1.4,2]);
   const lead=content.battle.require('bmod','bmod:ally-eutteum-knockback').data.effects[0].ids;
   assert.deepEqual(fx('eutteum').map(e=>e.src[0]),['body','special']);
   for(const e of fx('eutteum'))assert.deepEqual(e.ids,lead);
   assert.equal(content.battle.list('bsupport').some(x=>x.id==='bsupport:click'),false);
 });
 
+// 2026-12-23 사용자 결정: 다 비슷한 스킬 대신 좁고 확실한 특성. 지원은 같은 특성의 대장 패시브보다 살짝 아래.
+test('특성: 나비 저격수 · 영차 특수병 · 쪽지 다른 지원 · 짤랑 상자, none of them buffs the ordinary squad, support below passive',()=>{
+  const fx=(ns,id)=>content.battle.require(ns,ns+':'+id).data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects);
+  const power=(list,kind)=>i=>list.filter(e=>kind.includes(e.kind)).reduce((m,e)=>m*e.value[i],1);
+  for(const id of ['nabi','newt','cat','puppy'])for(const e of fx('bsupport',id)){
+    assert.ok(!e.src?.includes('body'),id);assert.ok(!['loss.contact','gate.reduce','loss.reduce'].includes(e.kind),id+' '+e.kind);
+  }
+  for(const e of [...fx('bsupport','nabi'),...fx('bhero','nabi')])assert.deepEqual(e.targetIds,['bspecial:sniper']);
+  for(const id of ['nabi','newt','puppy']){
+    const kinds=id==='puppy'?['gain.mul']:['attack.mul','attack.speed'],lead=power(fx('bhero',id),kinds),support=power(fx('bsupport',id),kinds);
+    for(let i=1;i<10;i++)assert.ok(support(i)>1&&support(i)<lead(i),`${id} Lv${i+1} ${support(i)} < ${lead(i)}`);
+  }
+  // 저격수만 있을 때는 나비가 영차보다 확실히 세고, 영차는 모든 특수병에 붙는다
+  assert.ok(power(fx('bsupport','nabi'),['attack.mul','attack.speed'])(9)>1.25*power(fx('bsupport','newt'),['attack.mul'])(9));
+  assert.deepEqual(fx('bsupport','newt').map(e=>[e.src,e.targetIds]),[[['special'],undefined]]);
+});
 // 2026-12-23: troop effects are shares, so they keep their worth in a large squad; a support stays below the captain's passive.
 test('보리: periodic recovery is a share of the lost troops, and the support stays below the captain passive at every level',()=>{
   const heal=key=>content.battle.require('bmod','bmod:ally-'+key).data.effects.find(e=>e.kind==='heal.periodic');

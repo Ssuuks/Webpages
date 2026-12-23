@@ -173,7 +173,7 @@ export const HEROES = {
     line: '노동요 한 소절이면 다들 일어난다! 허허!',
     unlock: { type: 'clear', L: 80, text: '레벨 80을 깨면 합류' },
     num: { song: [0.5, 0.7], fire: [1.6, 1.9], cut: 0.5 },
-    passive: { name: '노동요', text: (lv) => `특수병 손실을 ${pctOf(kitMod('newt-passive', 'death.guard', lv))}% 확률로 방지` },
+    passive: { name: '노동요', text: (lv) => `특수병 공격력 +${pctOf(kitMod('newt-passive', 'attack.mul', lv) - 1)}%\n특수병 손실을 ${pctOf(kitMod('newt-passive', 'death.guard', lv))}% 확률로 방지` },
     skill: { name: '영차!', cd: 18, dur: 4, text: (lv) => `${kitHero('newt').actions[0].duration}초간 특수병 · 영차\n공격력 +${pctOf(kitMod('newt-work', 'attack.mul', lv) - 1)}%, 공격 속도 +${pctOf(kitMod('newt-work', 'attack.speed', lv) - 1)}%` },
   },
   puppy: {
