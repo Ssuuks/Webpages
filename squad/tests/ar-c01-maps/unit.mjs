@@ -4,11 +4,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {createCampaignSession,mainStoryLevel} from '../../assets/battle/campaign-session.js';
-import {C01_FIRST,C01_SCENES,c01Map,c01Troops,prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
+import {C01_FIRST,C01_SCENES,c01Map,c01News,c01Troops,prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from '../../assets/mode/campaign-stage-definition.js';
 import {MAP_TYPES,buildMap,mapRecipe} from '../../assets/mode/map-types.js';
 import {C1_LEVELS,isC1NamedEncounter,isWorldEnd} from '../../assets/c1.js';
-import {BOSS_GAP,ROAD,prepareLevel,starGoals} from '../../assets/core.js';
+import {BOSS_GAP,ROAD,coinsFor,levelTag,prepareLevel,stageTag,starGoals} from '../../assets/core.js';
 import {biomeOf} from '../../assets/roster.js';
 import {standardFormations} from '../../tools/combat-stage-recipes.mjs';
 import {playStage} from '../../tools/map-type-check.mjs';
@@ -34,7 +34,7 @@ test('plain map by default; every fifth stage and every named boss stage has its
 });
 test('nothing stands on the road before its first stage, and every listed piece is used',()=>{
   const seen={foes:new Set(),traps:new Set(),walls:new Set(),boxes:new Set(),gates:new Set()};
-  const put=(kind,k,L)=>{assert.ok(C01_FIRST[kind][k]<=L,`L${L} ${kind} ${k}`);seen[kind].add(k);};
+  const on={},put=(kind,k,L)=>{(on[L]??=new Set()).add(kind+':'+k);assert.ok(C01_FIRST[kind][k]<=L,`L${L} ${kind} ${k}`);seen[kind].add(k);};
   for(const lv of levels){
     for(const f of lv.foes)put('foes',f.elite??f.kind,lv.L);
     for(const p of lv.props){
@@ -49,16 +49,33 @@ test('nothing stands on the road before its first stage, and every listed piece 
     }
   }
   for(const [kind,set] of Object.entries(seen))assert.deepEqual([...set].sort(),Object.keys(C01_FIRST[kind]).sort(),kind);
+  // The sortie card announces a piece on its first stage, so it has to stand there.
+  for(const [kind,rows] of Object.entries(C01_FIRST))for(const [k,L] of Object.entries(rows))assert.ok(on[L]?.has(kind+':'+k),`${k} on L${L}`);
 });
 test('the story stage stands on what its line says',()=>{
   const at=L=>levels[L-1],kinds=(L,k)=>at(L).props.filter(p=>p.kind===k).length,foe=(L,...k)=>at(L).foes.filter(f=>k.includes(f.elite??f.kind)).length/at(L).foes.length;
   assert.ok(kinds(5,'wall')>=9);assert.ok(kinds(10,'cage')>=1&&foe(10,'brute')>.1);assert.ok(at(20).winds.length>=3&&kinds(20,'wall')>=6);
   assert.ok(at(25).props.some(p=>p.reward?.k==='sniper')&&foe(25,'shield')>.3);assert.ok(kinds(30,'door')>=9);assert.ok(foe(35,'shield','ice')>.6);
   assert.ok(kinds(40,'wall')>=12&&foe(40,'bomb')>.3);assert.ok(kinds(45,'drum')>=6&&foe(45,'cart')>.3);assert.ok(kinds(50,'roll')>=6);assert.ok(at(55).saws.length>=9&&kinds(55,'wall')>=12);
-  assert.ok(foe(60,'spit','mycelium')>.7);assert.ok(foe(65,'toxic')>.2);assert.ok(at(71).rocks.length>=16);assert.ok(foe(75,'split')>.2);
-  assert.ok(at(80).fires.length>=8);assert.ok(kinds(85,'shutter')>=6&&foe(85,'cart')>.3);assert.ok(foe(90,'firez')>.3);assert.ok(at(91).fires.length>=8&&at(91).props.filter(p=>p.reward).length>=3);
+  assert.ok(foe(60,'spit')>.4);assert.ok(at(65).foes.length>1.4*at(64).foes.length);assert.ok(kinds(70,'wall')>=12&&foe(70,'toxic')>.2);assert.ok(at(71).rocks.length>=16);assert.ok(foe(75,'split')>.2);
+  assert.ok(foe(80,'firez')>.3&&kinds(80,'wall')>=6&&kinds(80,'drum')>=6);assert.ok(at(85).fires.length>=6&&foe(85,'cart')>.3);assert.ok(foe(90,'firez')>.3&&kinds(90,'shutter')>=6);assert.ok(at(91).fires.length>=8&&at(91).props.filter(p=>p.reward).length>=3);
   assert.ok(at(105).props.some(p=>p.reward?.type==='lucky'));assert.ok(foe(106,'shield','brute')>.6);assert.ok(kinds(110,'shutter')>=12);
   assert.equal(Math.max(...levels.map(x=>x.foes.length)),at(115).foes.length);
+});
+test('every regional boss stage is a hard one: grade, coins and a heavier road; the easy stage comes after it',()=>{
+  for(let L=5;L<=C1_LEVELS;L++){
+    const want=isWorldEnd(L)?'super':isC1NamedEncounter(L)||L%5===0?'hard':isC1NamedEncounter(L-1)||L%5===1?'rest':'';
+    assert.equal(stageTag(L).tag,want,'L'+L);assert.equal(levels[L-1].tag,want,'L'+L);assert.equal(levels[L-1].params.tag,want,'L'+L);
+  }
+  assert.deepEqual([70,71,72,91,92,106,107].map(L=>stageTag(L).tag),['hard','hard','rest','hard','rest','hard','rest']);
+  const none={stats:{kills:0,coins:0},squad:{sp:[]}};assert.equal(coinsFor({L:71,cycle:1},none,true,0),Math.round((10+142)*1.5));
+  // Chapter two and the lent older roads keep their grade.
+  assert.equal(levelTag(71).tag,'rest');assert.equal(stageTag(71,2).tag,levelTag(71,2).tag);
+});
+test('the sortie card names what is new on that stage and nothing else',()=>{
+  const firsts=new Set(Object.values(C01_FIRST).flatMap(Object.values));
+  for(let L=1;L<=C1_LEVELS;L++){const t=c01News(L);assert.equal(!!t,firsts.has(L),'L'+L);assert.ok(!t.includes('undefined'),t);}
+  assert.match(c01News(5),/질주 좀비.*바리케이드/);assert.match(c01News(81),/불/);assert.equal(c01News(6),'');
 });
 test('the road is playable: inside the lanes, before the arena, in order, and the same every time',()=>{
   for(const lv of levels){
@@ -78,7 +95,7 @@ test('the session reads a generated map as it is: no older route, opening or bos
   }
 });
 test('the sortie card shows the type and the line of that stage',()=>{
-  assert.deepEqual([1,3,30].map(L=>{const {name,line}=stageTypeText(prepareCampaignStageDefinition(L));return [name,line];}),
+  assert.deepEqual([1,7,30].map(L=>{const {name,line}=stageTypeText(prepareCampaignStageDefinition(L));return [name,line];}),
     [['기본','적을 헤치고 달리는 보통 길'],['기본','여러 적과 벽이 섞인 보통 길'],['험난한 길',C01_SCENES[30].line]]);
   assert.equal(stageTypeText(prepareCampaignStageDefinition(77)).line,MAP_TYPES.basic.line);
   // Advice is shown only where bots measured it on these roads.

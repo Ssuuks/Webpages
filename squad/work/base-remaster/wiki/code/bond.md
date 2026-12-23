@@ -12,6 +12,7 @@
 | --- | --- | --- | --- |
 | `addBond` | 공개 |  |  |
 | `answerCamp` | 공개 |  |  |
+| `bondGains` | 공개 |  | 지금 인연을 올리는 길과 점수 |
 | `bondInfo` | 공개 |  |  |
 | `bondLv` | 공개 |  |  |
 | `bondOf` | 공개 |  |  |

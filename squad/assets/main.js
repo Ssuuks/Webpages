@@ -36,7 +36,7 @@ import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stag
 import {TOWN_VISIT} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
-import {prepareC01CampaignLevel} from './mode/c01-campaign.js';
+import {c01News,prepareC01CampaignLevel} from './mode/c01-campaign.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):cycle===1&&L<=C1_LEVELS?prepareC01CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
 const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
@@ -1626,7 +1626,7 @@ function nextJoinNotice(deferOptional = false) {
 }
 /* 규칙(SIM)이 바뀔 때마다 기존 플레이어에게 그 사이 바뀐 것만 한 번 알린다. 키 = 그 규칙이 들어온 SIM */
 const BALANCE_NOTES = [
-  [5, '5레벨마다 불꽃 표시가 붙은 어려운 판이 있어요(코인을 더 줘요). 그 바로 다음 판은 쉬어 가요.'],
+  [5, '5레벨마다, 그리고 지역 대장이 나오는 판에 불꽃 표시가 붙어요(어렵고 코인을 더 줘요). 그다음 판은 쉬어 가요.'],
   [6, '판 중간이 조여졌어요: 판돈 걸린 게이트 줄, 보스 앞 몰이(양옆에서도 와요), 어려운 판의 금테 보급 상자. 못 부순 상자·철창에 부딪히면 병사를 잃어요.'],
   [7, '보스 내려찍기의 빨간 구역이 실제로 맞는 범위만큼 넓게 보여요. 몰이가 오면 알림이 뜨고, 3번 지면 받는 지원은 강화가 적을수록 커져요.'],
   [8, '보이는 대로 부딪혀요: 부대 모양이 실제로 맞는 크기와 같아졌고, 살짝 스치기만 한 좀비·톱날·독침·벽은 안 맞아요. 벽·상자에 걸치면 걸친 쪽 병사만 잃어요. 대신 제대로 부딪힌 거구는 더 아파요.'],
@@ -2311,21 +2311,6 @@ async function markBackedUp() {
 }
 
 /* ---------- 레벨 시작 ---------- */
-const NEW_THING = {
-  1: '화면을 누른 채 옆으로 끌어 큰 숫자 게이트로!',
-  2: '새로 나와요: ×2 게이트, 쏴서 올리는 마이너스 게이트, 뭉치 대장과 함께 출격',
-  3: '새로 나와요: 바리케이드',
-  4: '새로 나와요: 보급 상자, 질주 좀비',
-  5: '새로 나와요: 독침 좀비, 보스 앞 몰이(양옆에서도 와요)',
-  6: '새로 나와요: 톱날',
-  7: '새로 나와요: 거구 좀비',
-  10: '새로 나와요: 세 갈래 게이트, ×3, 철창 속 의무병, 금색 특수병 게이트',
-  17: '새로 나와요: ÷2 게이트',
-  16: '새로 나와요: 오염 좀비 — 쓰러진 자리의 보라 웅덩이를 피하세요',
-  25: '새로 나와요: 저격수',
-  31: '새로 나와요: 로켓병',
-  36: '새로 나와요: 분열 좀비 — 쓰러지면 둘로 갈라져요',
-};
 let startToken = 0;     // 카드가 떠 있는 동안 다른 레벨을 누르면 앞의 예약은 버린다
 let runCycle = 1;       // 이번 판의 회차
 let support = 0;        // 연패 지원 병력
@@ -2491,7 +2476,7 @@ function fillCard(L) {
   $('cardStory').textContent = cl;
   $('cardRescue').hidden = true;
   $('cardRescue').textContent = '';
-  $('cardNew').textContent = (runCycle===1?NEW_THING[L]:'') || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
+  $('cardNew').textContent = (runCycle===1?c01News(L):'') || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = runCycle===1?UNIT_IDS.find((k) => UNITS[k].unlock === L):null;
   const bb = b.boss;
   { const band = bb ? bossBand(runCycle, L, tg.tag, runCycle===2 ? c02StageAt(L).bossId : null) : null; $('cardBoss').textContent = band ? `보스: ${band.name} — ${band.title}` : ''; }
@@ -2501,7 +2486,7 @@ function fillCard(L) {
 }
 /* 카드가 떠 있는 시간: 새 메커닉 소개 3초, 어려움·매우 어려움 2.2초, 나머지 1.3초 */
 function cardWait(L) {
-  const intro = runCycle===1&&(NEW_THING[L]||UNIT_IDS.some(k=>UNITS[k].unlock===L));
+  const intro = runCycle===1&&(c01News(L)||UNIT_IDS.some(k=>UNITS[k].unlock===L));
   if (intro) return 3000;
   if (runCycle===1&&story.cardLine(runCycle, L)) return 2600;   // 장의 첫 레벨: 카드 한 줄을 읽을 시간
   const t = campaignTag(L,runCycle).tag;
