@@ -434,10 +434,6 @@ export function createRaidView(ctx) {
   }
   function renderBarracks() {
     const d = D();
-    $('gdCoins').textContent = ctx.compact(d.coins);
-    $('gdCoins').setAttribute('aria-label', `코인 ${fmt(d.coins)}`);
-    $('gdParts').textContent = fmt(d.parts | 0);
-    $('gdParts').setAttribute('aria-label', `부품 ${fmt(d.parts | 0)}`);
     const body = $('gdBody');
     body.textContent = '';
     const g = d.guard;

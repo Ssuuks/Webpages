@@ -220,7 +220,7 @@ with sync_playwright() as pw:
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
     expect(page.locator("#townWorld")).to_be_visible()
     assert page.evaluate("window.__squad.data.maxL")==16
-    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["operations","training","social"]
+    assert page.locator("#townFacilityList button").evaluate_all("els=>els.map(el=>el.dataset.group)")==["home","operations","training","social"]
     expect(page.locator("#townOverview")).to_have_count(0)
     # The village smoke uses a new page/context after closing the title fixtures.
     notice = page.locator("#scrNotice")

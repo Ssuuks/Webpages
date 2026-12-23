@@ -161,7 +161,7 @@ test('하루: 이주민은 비상 중 기다렸다가 오고, 상한을 넘지 �
   assert.equal(festival.parts, 10, '같은 날은 한 번만');
 });
 
-test('알림: 옛 저장은 조용히 맞추고, 새 꾸미기 · 만족도 상승만 알리며 상점 구매는 알리지 않는다', () => {
+test('알림: 옛 저장은 조용히 맞추고, 만족도 상승만 알리며 꾸미기는 조용히 기록한다', () => {
   const old = n({ maxL: 11 });
   const silent = [];
   assert.equal(D.syncDeco(old, silent), true);
@@ -173,7 +173,8 @@ test('알림: 옛 저장은 조용히 맞추고, 새 꾸미기 · 만족도 상�
   assert.ok(old.town.got.desert_base);
   old.maxL = 21;
   const finish = V.onFinish(old, { paid: true, mode: 'campaign', lead: '', sup: [] });
-  assert.deepEqual(finish.news.filter((x) => x.k === 'deco'), [{ k: 'deco', id: 'snow_base', from: '장 끝 여명' }]);
+  assert.equal(finish.news.some((x) => x.k === 'deco'), false);
+  assert.equal(old.town.got.snow_base, 1);
   assert.equal(V.onBoot(old).news.some((x) => x.k === 'deco'), false);
 
   const rise = joy3({ joy: 1 });
@@ -185,7 +186,7 @@ test('알림: 옛 저장은 조용히 맞추고, 새 꾸미기 · 만족도 상�
   const buyNews = []; D.syncDeco(shop, buyNews);
   assert.equal(buyNews.some((x) => x.k === 'deco'), false);
   for (const item of [
-    { k: 'deco', id: 'desert_base' }, { k: 'joy', lv: 2 }, { k: 'mig', n: 3 }, { k: 'fest', parts: 10 },
+    { k: 'joy', lv: 2 }, { k: 'mig', n: 3 }, { k: 'fest', parts: 10 },
   ]) assert.ok(V.newsText(item).length > 0, JSON.stringify(item));
 });
 

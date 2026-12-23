@@ -982,6 +982,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <h2 id="socialTitle"><span id="socialHeading">모닥불</span> <button class="back" data-back="title" data-focus>닫기</button></h2>
     <div id="campScene"></div>
     <nav id="campRoster" aria-label="모닥불 동료"></nav>
+    <div id="campTabs" class="camp-tabs" role="group" aria-label="동료 항목"></div>
     <div class="ld-window ld-list"><div class="ssd-scroll"><div id="socialBody"></div></div></div>
   </div>
 </section>
@@ -1013,7 +1014,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrLevels" class="screen dim ssd-frame" hidden>
   <div class="sheet">
-    <h2><span>지역 선택</span> <button id="mapStars" aria-controls="resourceHint" type="button" data-resource="stars" aria-expanded="false"></button><button id="levelsBack" class="back" data-back="title" data-focus>닫기</button></h2>
+    <h2><span>지역 선택</span> <button id="levelsBack" class="back" data-back="title" data-focus>닫기</button></h2>
     <button id="mapSettlement" class="btn primary" hidden>이야기 계속</button>
     <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 장">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 장">▶</button></div>
     <div class="map-jumps" id="mapJumps">
@@ -1049,7 +1050,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrHero" class="screen dim" hidden>
   <div class="sheet">
-    <h2>동료 편성 <span class="coinchip" id="hCoins">0</span></h2>
+    <h2>동료 편성</h2>
     <div id="heroDeck" class="deck-row" aria-label="덱 — 대장 하나와 지원 칸"></div>
     <div class="hero-list" id="heroList" aria-label="동료 선택"></div>
     <div id="heroDetail"></div>
@@ -1059,7 +1060,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrUpg" class="screen dim" hidden>
   <div class="sheet">
-    <h2><span id="upgTitle">강화</span> <span class="coinchip" id="uCoins">0</span></h2>
+    <h2 id="upgTitle">강화</h2>
     <button class="btn camp-roster" type="button">영웅 성장 · 편성</button><div id="upgList" class="stack"></div>
     <div id="upgAmmoBox">
     <h3>탄종 <small id="ammoStars" class="muted"></small></h3>
@@ -1293,7 +1294,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrLoad" class="screen dim" hidden>
   <div class="sheet">
-    <h2>출격 정비<span class="coinchip" id="ldCoins"></span></h2>
+    <h2>출격 정비 <button class="back" type="button" data-back="card">닫기</button></h2>
     <p id="ldMix" class="muted" hidden></p>
     <div class="ld-window ld-nav">
       <div id="ldTabs" role="group" aria-label="정비 항목"></div>
@@ -1354,7 +1355,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrPet" class="screen dim ssd-frame" hidden>
   <div class="sheet">
-    <h2><span>무전탑</span> <span class="coinchip" id="pCoins">0</span> <span class="partchip" id="pParts" role="img">0</span></h2>
+    <h2><span>무전탑</span></h2>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="petScroll"><div>
     <div id="petEgg" class="pet-egg"></div>
     <div class="hero-list" id="petList" aria-label="동료 선택"></div>
@@ -1365,7 +1366,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrRaid" class="screen dim ssd-frame" aria-labelledby="rdTitle" hidden>
+<section id="scrRaid" data-title="밤 행렬" class="screen dim ssd-frame" aria-labelledby="rdTitle" hidden>
   <div class="sheet raid-sheet">
     <div class="raid-banner-art"><canvas id="rdGate" aria-hidden="true" hidden></canvas>
       <div class="raid-banner-copy">
@@ -1438,7 +1439,6 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <header class="defense-head">
       <h2 id="gdTitle">수비대 막사</h2>
       <button id="gdBack" class="btn small" data-back="title" data-focus>마을로</button>
-      <div class="defense-wallet"><button type="button" class="coinchip" id="gdCoins" data-resource="coins" aria-expanded="false"></button><button type="button" class="partchip" id="gdParts" data-resource="parts" aria-expanded="false"></button></div>
     </header>
     <div class="defense-tabs" id="gdTabs" role="group" aria-label="막사 항목"><button type="button" data-panel="team" aria-controls="gdBody">병력</button><button type="button" data-panel="units" aria-controls="gdBody">분대</button><button type="button" data-panel="kits" aria-controls="gdBody">장비</button><button type="button" data-panel="plans" aria-controls="gdBody">설계도</button></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="gdScroll"><div>
@@ -1453,7 +1453,6 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <header class="defense-head">
       <h2 id="ftTitle">방어 시설</h2>
       <button id="ftBack" class="btn small" data-back="title" data-focus>마을로</button>
-      <div class="defense-wallet"><button type="button" class="coinchip" id="ftCoins" data-resource="coins" aria-expanded="false"></button><button type="button" class="partchip" id="ftParts" data-resource="parts" aria-expanded="false"></button></div>
     </header>
     <div class="defense-tabs" id="ftTabs" role="group" aria-label="시설 항목"><button type="button" data-panel="repair" aria-controls="ftBody">수리</button><button type="button" data-panel="base" aria-controls="ftBody">일반 시설</button><button type="button" data-panel="attack" aria-controls="ftBody">공격 시설</button></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="ftScroll"><div>

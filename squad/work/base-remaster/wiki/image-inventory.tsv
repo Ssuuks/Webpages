@@ -2149,7 +2149,7 @@ file:squad/assets/ui/icons/icon-site-infirmary-v01.png		asset-outside-export	df9
 file:squad/assets/ui/icons/icon-site-maintenance-v01.png	product.assets.ui.icons.icon-site-maintenance-v01	product-export	29ed1cb128c801a573e649b3f53c0f31315a5dc3	current:assets/ui/icons/icon-site-maintenance-v01.png
 file:squad/assets/ui/icons/icon-site-shop-v01.png		asset-outside-export	0b5210932c39fca9b7cc8957248fdc2e400d867b	-
 file:squad/assets/ui/icons/icon-site-training-v01.png	product.assets.ui.icons.icon-site-training-v01	product-export	c61ddc3b5edcd9048bd97a4a0af8529ee8088ee1	current:assets/ui/icons/icon-site-training-v01.png
-file:squad/assets/ui/icons/icon-site-village-v01.png		asset-outside-export	880b0b0e3daf41f2d9a097ac8c2b7bc8cdcc6f83	-
+file:squad/assets/ui/icons/icon-site-village-v01.png	product.assets.ui.icons.icon-site-village-v01	product-export	880b0b0e3daf41f2d9a097ac8c2b7bc8cdcc6f83	current:assets/ui/icons/icon-site-village-v01.png
 file:squad/assets/ui/icons/icon-site-warehouse-v01.png		asset-outside-export	25dce906501493500d6c0c42916aa03ded89ebdc	-
 file:squad/assets/ui/icons/icon-stage-route-v01.png		asset-outside-export	3658b3198f6cb383d34684e0b1f3391d5fef4cdd	-
 file:squad/assets/ui/icons/icon-status-bookmark-v01.png		asset-outside-export	205cf3948645d301d2fbb215a7ed157c804caf09	-

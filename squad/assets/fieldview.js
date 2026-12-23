@@ -5,7 +5,7 @@ import { maxCycle } from './store.js';
 import { questInfo, notesInfo, QUEST, QUEST_REGIONS } from './quest.js';
 import { labInfo, labOpen, LAB_LOCK } from './lab.js';
 import { newsText } from './village.js';
-import { DECO_BY_ID, dawnMap } from './deco.js';
+import { dawnMap } from './deco.js';
 import { BIOME, SHEETS } from './pix/art.js';
 import { createGround } from './pix/ground.js';
 import { frameRaster } from './pix/raster.js';
@@ -190,10 +190,6 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       const item = el('li', 'field-land');
       item.dataset.state = land.loops ? 'done' : 'locked';
       item.append(regionTile(i), el('span', 'field-state', land.loops ? `✓ 새벽 ${land.loops}바퀴 · 기념비 ${land.mon}단계` : '아직 새벽이 오지 않았어요'));
-      if (land.loops) {
-        const deco = DECO_BY_ID[land.sp];
-        item.append(el('small', 'field-land-deco', `특산 꾸미기 · ${deco ? deco.name : '새벽의 기념품'}`));
-      }
       return item;
     }));
   }

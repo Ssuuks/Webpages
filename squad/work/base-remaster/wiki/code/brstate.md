@@ -14,7 +14,7 @@ BR5/6 save-only metadata
 | `acknowledgeSettlement` | 공개 |  |  |
 | `acquisitions` | 공개 |  |  |
 | `appendNews` | 공개 |  |  |
-| `dropNews` | 공개 |  | Drop a run of rows by position; the remaining rows keep their IDs and order |
+| `dropNews` | 공개 |  | Drop rows by position; the remaining rows keep their IDs and order |
 | `exact` |  |  |  |
 | `install` |  |  |  |
 | `integer` |  |  |  |

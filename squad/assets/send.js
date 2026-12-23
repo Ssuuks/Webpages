@@ -8,7 +8,7 @@ import { placedN } from './store.js';
 import { c02RewardLevel, c02RewardUnlocked } from './c02.js';
 import { dawnLoops, townDay } from './town.js';
 import { addSig, deckIds, isAway, joined } from './mates.js';
-import { DECO_BY_ID, DECOS, decoOwned } from './deco.js';
+import { DECOS, decoOwned } from './deco.js';
 
 export const SEND = {
   slots: 2, radioN: 3,             // 칸 2 · 무전탑에 꾸미기 3개 이상이면 3
@@ -101,8 +101,7 @@ export function daySend(d, news = [], grant = (x, coin, sig, parts) => {
 
 export function newsText(n) {
   if (!n || n.k !== 'send' || !MATES[n.id] || !BIOMES[n.to]) return '';
-  const item = n.deco ? DECO_BY_ID[n.deco] : null;
-  return `${MATES[n.id].name} 귀환 — ${BIOMES[n.to].name}: 코인 +${n.coin} · 신호 +${n.sig}${n.parts ? ` · 부품 +${n.parts}` : ''}${item ? ` · 꾸미기 ${item.name}` : ''}`;
+  return `${MATES[n.id].name} 귀환 — ${BIOMES[n.to].name}: 코인 +${n.coin} · 신호 +${n.sig}${n.parts ? ` · 부품 +${n.parts}` : ''}`;
 }
 /* 마을 알림에 아직 안 본 파견 귀환이 있다 */
 export const sendDot = (d) => Array.isArray(d.town && d.town.news) && d.town.news.some((n) => n && n.k === 'send');

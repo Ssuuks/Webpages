@@ -76,6 +76,8 @@ export function villageGroups(d, flags = {}) {
   if(flags.petOpen)ops.tabs.push(tab('pet','호출·파견','scrPet'));
   return groups;
 }
+/* 아래 줄의 첫 칸. 기능군과 같은 수준이고 탭은 없다. */
+export const HOME = {id:'home',name:'홈'};
 export const villageMenus=(d,flags)=>villageGroups(d,flags).flatMap(g=>g.tabs.flatMap(t=>t.id==='past'?recordTabs:[t]));
 export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) {
   const $=id=>root.querySelector('#'+id);
@@ -111,18 +113,18 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     dots.radio=!!(dots.radio||(flags.petOpen&&sendDot(d)));
     dots.campfire=settled&&campInfo(d).due;
     const groups=villageGroups(d,flags);
-    const groupDot=g=>g.id==='training'?!!(dots.camp||dots.lodge||dots.lab):g.id==='social'?!!dots.campfire:!!(dots.hq||dots.quests||(flags.guardOpen&&(dots.guard||dots.fort))||(flags.petOpen&&dots.radio));
+    const groupDot=g=>g.id==='training'?!!(dots.camp||dots.lodge||dots.lab):g.id==='social'?!!(dots.campfire||dots.grow):!!(dots.hq||dots.quests||(flags.guardOpen&&(dots.guard||dots.fort))||(flags.petOpen&&dots.radio));
     $('townNext').textContent=settled?'마을에서 이용할 장소를 선택하세요':'';
     const key=groups.map(g=>g.id+':'+groupDot(g)).join('|');
     if(key!==menuKey){
       menuKey=key;list.replaceChildren();
-      for(const group of groups){
+      for(const group of [HOME,...groups]){
         const b=document.createElement('button');b.type='button';b.className='btn small town-service-button';
         b.dataset.group=group.id;
         const icon=document.createElement('i');icon.className='town-nav-icon';icon.setAttribute('aria-hidden','true');
         b.append(icon,group.name);
-        b.classList.toggle('novel',groupDot(group));
-        b.addEventListener('click',()=>onOpen({group:group.id}));
+        if(group===HOME)b.setAttribute('aria-current','page');   // 지금 있는 곳
+        else{b.classList.toggle('novel',groupDot(group));b.addEventListener('click',()=>onOpen({group:group.id}));}
         list.append(b);
       }
     }

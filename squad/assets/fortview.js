@@ -102,10 +102,6 @@ export function createFortView(ctx) {
   }
   function render() {
     const d = D();
-    $('ftCoins').textContent = ctx.compact(d.coins);
-    $('ftCoins').setAttribute('aria-label', `코인 ${n(d.coins)}`);
-    $('ftParts').textContent = n(d.parts | 0);
-    $('ftParts').setAttribute('aria-label', `부품 ${n(d.parts | 0)}`);
     const body = $('ftBody');
     body.textContent = '';
     const fort = d.fort || { scar: [], sleep: 0 };
