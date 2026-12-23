@@ -33,6 +33,9 @@ test('home sits first in the one shared bottom row, in the village and on every 
   assert.doesNotMatch(css,/town-nav-icon|town-service-button|#townFacilityList/);
   // 홈의 넓은 배경이나 기능군의 제한된 셸을 기준으로 계산하지 않는다.
   const nav=css.match(/\.village-groups:not\(\[hidden\]\)\{([^}]+)\}/)[1];
+  assert.match(town,/HOME = \{id:'home',name:'마을'\}/);
+  assert.match(nav,/display:flex!important;flex-flow:row nowrap;gap:4px!important/);
+  assert.match(css,/gap:2px;flex:1 1 0;width:0;min-width:0;height:62px/);
   assert.match(nav,/--ssd-nav-width:min\(100vw,var\(--ssd-menu-width\)\)/);
   assert.match(nav,/width:var\(--ssd-nav-width\);margin:auto calc\(\(100% - var\(--ssd-nav-width\)\) \/ 2\) 0/);
   assert.match(nav,/padding:8px calc\(var\(--ssd-nav-width\) \* \.0528\)/);
