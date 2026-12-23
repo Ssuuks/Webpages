@@ -11,6 +11,9 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `actUpdate` | 공개 |  | One tick of the running act |
+| `advanceDue` | 공개 |  | A boss whose advance is due lets the warnings on the road run out first |
+| `advanceOnly` | 공개 |  | Which patterns may start now: 'none' while it walks in (or is about to), 'close' / 'mix' once there, null =… |
+| `advanceTick` | 공개 |  | Start, arrival and end of an advance; called while no act, warning or repeat is running |
 | `ahead` |  |  |  |
 | `awayLane` |  |  |  |
 | `bodyZ` |  |  |  |
@@ -18,6 +21,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `bossStyle` | 공개 |  |  |
 | `brawlTick` | 공개 |  | In contact: the push-back need is fixed when contact starts and fills a little by itself, so a squad cut… |
 | `clampX` |  |  |  |
+| `closeMissed` | 공개 |  | A close strike opens the boss only when it hits nothing: the squad (at its real width) left the drawn shape |
 | `comboStep` |  |  |  |
 | `comboUpdate` | 공개 |  |  |
 | `createDuel` | 공개 |  |  |
@@ -32,6 +36,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `noteMix` | 공개 |  |  |
 | `openRest` | 공개 |  |  |
 | `paceOf` | 공개 |  | How much of its own pace the boss keeps now: L2 slows (frost, spores...) and holds act on moveSpeed,… |
+| `phaseAdvance` | 공개 |  | A phase that keeps the same line keeps a running advance; another line calls the boss back to it first |
 | `phaseOf` |  |  |  |
 | `recoilPayload` | 공개 |  | A thrown body broken near the boss hurts the boss: one ally payload on its position |
 | `sceneSpawns` | 공개 |  | A summon resolves: returns the spawn payloads |

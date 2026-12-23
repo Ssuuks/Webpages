@@ -448,7 +448,10 @@ test('C1 final forms have independent IDs: the named kit plus one combo, hitting
     assert.notEqual(normal.id,king.id);
     const n=normal.data,f=king.data,roles=d=>d.patterns.map(p=>p.role);
     assert.deepEqual(roles(f).slice(0,-1),roles(n),k);assert.equal(f.patterns.at(-1).kind,'combo',k);
-    for(const key of ['hp','halfX','depth','defense','style','stagger','gap'])assert.deepEqual(f[key],n[key],k+' '+key);
+    for(const key of ['hp','halfX','depth','defense','stagger','gap'])assert.deepEqual(f[key],n[key],k+' '+key);
+    // Same line and same advance; a king only leaves it later and less often, to keep room for its combo.
+    const at=s=>s.advance?{...s,advance:{...s.advance,first:0,every:0}}:s;
+    assert.deepEqual(at(f.style),at(n.style),k+' style');if(n.style.advance)assert.ok(f.style.advance.every>n.style.advance.every||k==='city',k);
     assert.ok(f.targetPriority>n.targetPriority&&f.attack>n.attack,k);
   }
 });

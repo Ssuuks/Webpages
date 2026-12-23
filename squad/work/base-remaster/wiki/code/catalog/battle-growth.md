@@ -29,6 +29,6 @@ E06 D1. Only battle-executable contributions are registered here
 | --- | --- | --- | --- |
 | `battle` | 공개 |  |  |
 | `bindings` | 공개 |  |  |
-| `descriptions` | 공개 |  | Future E07 presentation reads these, not the legacy roster descriptions |
+| `descriptions` | 공개 |  | 화면 글: 무한모드 카드 · 유물 · 보급 · 일시정지가 읽는다(main.js liveText) |
 | `l2` | 공개 |  |  |
 | `scopedGrants` | 공개 |  |  |

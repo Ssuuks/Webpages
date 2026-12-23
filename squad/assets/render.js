@@ -66,6 +66,10 @@ export function nativeFoeIdleFrame(t, seed=0, walkOnly=false, reduced=false) {
   const i=(Math.floor(t*(walkOnly?6:4)+seed)) & (walkOnly?7:3);
   return walkOnly?i:(i===3?1:i);
 }
+/** How much a duel boss grows as it walks up: 1 at its own line, 1.55 in the squad's face. Camera distances in metres. */
+export function bossNearScale(squadDist, bossDist) {
+  return squadDist > 0 && bossDist > 0 ? Math.max(1, Math.min(1.55, squadDist / bossDist / 0.56)) : 1;
+}
 // Planted breathing accompanies the boss pose, including a long wind-up. Real stun,
 // recovery, flight and charge poses retain their exact shape (and no extra motion in reduced mode).
 export function bossIdleBreath(t,b,{active=true,reduced=false,charge=false}={}) {
@@ -1191,7 +1195,7 @@ export function createRenderer(cvs, opt = {}) {
   const font = createFont(atlas);
   const ground = createGround();
   let BW = 0, BH = 0, VW = 0, VH = 0, K = 1, dpr = 1, cssPer = 1, cssW = 0, cssH = 0;
-  let liveHud=false,bossHudAnchor=null;
+  let liveHud=false,bossHudAnchor=null,countHudAnchor=null;   // countHudAnchor: 부대 숫자 칸의 CSS 자리(되살릴 병력을 그 밑에 붙인다)
   function setLiveHud(on){const next=!!on;if(next!==liveHud){liveHud=next;bossHudAnchor=null;dirty=true;}}
   let img = null, u32 = null, pixelScale = 1;
   const groundView = makeView();
@@ -1629,6 +1633,8 @@ export function createRenderer(cvs, opt = {}) {
   function setBossBand(fn) { bossBandOf = typeof fn === 'function' ? fn : null; bossTitleKey = ''; if (tagL > 0) idle(renderBossTitle); }
   /* 레벨 카드가 떠 있는 동안: 숫자 말풍선·떠오르는 숫자를 그리지 않는다(카드 글자와 겹치지 않게, V6) */
   function setCard(on) { cardOn = !!on; dirty = true; }
+  let supportFaceTop = null;   // CSS 좌표. 없으면 컷인 띠 바로 아래
+  function setSupportFaceTop(y) { supportFaceTop = y; }
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
 
   let raidGate = 0, raidEntry = null, raidAtlas = null, raidSky = null, paintedGates = null;
@@ -4199,9 +4205,11 @@ export function createRenderer(cvs, opt = {}) {
     if (b.hp <= 0) return null;
     if (b.rest > 0) return 6;
     if (b.air !== null) return 3;
-    if (b.swing !== null) return b.swing > 0.95 ? 4 : b.swing < 0.5 ? 3 : 0;
-    if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss')) return 3;
-    if (!b.decoy && (s.bossPatternFired ?? []).some((t) => t > s.t)) return 4;
+    // Midboss sheets raise the arm on frame 4 and land the blow on frame 5; named bosses use 3 and 4.
+    const mid = isMidBossDef(b.def), windup = mid ? 4 : 3, blow = mid ? 5 : 4;
+    if (b.swing !== null) return b.swing > 0.95 ? blow : b.swing < 0.5 ? windup : 0;
+    if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss')) return windup;
+    if (!b.decoy && (s.bossPatternFired ?? []).some((t) => t > s.t)) return blow;
     return [0, 1, 2, 7][((s.t * 8) | 0) & 3];
   }
   function drawBoss(s, b, lag, bio, chargePose) {
@@ -4303,7 +4311,8 @@ export function createRenderer(cvs, opt = {}) {
     const bossSource=pxBoss?hdSrc.get(pxBoss):null;
     // Do not normalize native art against legacy sheets or ink height. Preserve pose and planted feet.
     // A boss that walks up to the squad must look close: duel bosses grow with the projection past their arena size.
-    const nativeBossScale = b.rest === undefined ? 1 : clamp(P.s / 17, 1, 1.9);
+    // The gap to the squad counts too, so coming closer is visible on a small phone (full size from about 19 m away).
+    const nativeBossScale = b.rest === undefined ? 1 : Math.max(clamp(P.s / 17, 1, 1.9), bossNearScale(s.squad.z - view.camZ, z - view.camZ));
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
     const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
@@ -4912,7 +4921,7 @@ export function createRenderer(cvs, opt = {}) {
       const art = HERO_ART[id];
       if (!art || !atlas.has(art.portrait) || age < 0 || i >= 3) continue;
       const r = faceRecord(id, art, 0);
-      const y = band().y0 + band().hh + 3 + i++ * (size + gap + 4);
+      const y = (supportFaceTop == null ? band().y0 + band().hh + 3 : Math.round(supportFaceTop / cssPer)) + i++ * (size + gap + 4);
       const x = 4;
       ctx.globalAlpha = Math.min(1, (D - age) / 0.16);
       ctx.fillStyle = OUT;
@@ -5073,7 +5082,7 @@ export function createRenderer(cvs, opt = {}) {
   const fOpt = { size: 'big', scale: 1, fill: '#FFFFFF', out: OUT };   // 글자 옵션(재사용)
   function drawCount(s, dt, qx) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
-    pill.on = false;
+    pill.on = false; countHudAnchor = null;
     if (q.n !== lastN) lastN = q.n;
     shownN += (q.n - shownN) * Math.min(1, dt * 9);
     // 멈춘 그림(일시정지·3택 1·결과 — dt 0)은 따라 세지 못한다: 이어하기(reset 뒤 0부터)로 연 카드 화면에 병력이 '0'으로 남지 않게 지금 값으로
@@ -5119,6 +5128,7 @@ export function createRenderer(cvs, opt = {}) {
     if (Math.abs(target - pillA) < 0.02) pillA = target;
     pill.on = true; pill.x0 = x; pill.x1 = x + w; pill.y0 = top; pill.y1 = y + h + 2;   // 안 그릴 때도 자리는 남긴다(떠오르는 숫자 기준)
     if (pillA <= 0) return;
+    if (liveHud) countHudAnchor = { left: x * cssPer, right: (x + w) * cssPer, y: (y + h + 1) * cssPer, side, alpha: pillA };
     ctx.globalAlpha = pillA;
     ctx.fillStyle = OUT;
     ctx.fillRect(x + 2, y, w - 4, h); ctx.fillRect(x, y + 2, w, h - 4); ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
@@ -6789,7 +6799,7 @@ export function createRenderer(cvs, opt = {}) {
     dirty = false;
     const rdt = frozen ? 0 : Math.min(0.1, Math.max(0, dt));
     heroOver=null;
-    bg3Muzzles=0;productVfxCost=0;bossHudAnchor=null;bossDamageAnchor=null;
+    bg3Muzzles=0;productVfxCost=0;countHudAnchor=null;bossHudAnchor=null;bossDamageAnchor=null;
     bodyTracersDrawn=bodyTracersAnchored=0;shotFrame++;
     selectVfx(s);
     if(productVfx)bg3Fx?.consume(s,[],time);
@@ -7111,12 +7121,12 @@ export function createRenderer(cvs, opt = {}) {
   function floatCompat(x, y, z, text, color) { float(x, y, z, String(text).replace('−', '-').replace('×', 'x').replace('÷', '/'), color || '#FFFFFF'); }
 
   const api = {
-    view, screen, resize, draw, events, takeCues, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setHitbox, setHD,
+    view, screen, resize, draw, events, takeCues, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setSupportFaceTop, setHitbox, setHD,
     get hitbox() { return hitboxOn; },
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
     get skillIntroActive() { return cut !== null; },
-    setLiveHud,setSkillAvoidRect,setFormationHudTop,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
+    setLiveHud,setSkillAvoidRect,setFormationHudTop,get countHudAnchor(){return countHudAnchor;},get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
     portrait, petFace, icon, ready, prepBiome, prepBoss, prepareEntryArt, burst: burstCompat, float: floatCompat,
     get info() {
       return {

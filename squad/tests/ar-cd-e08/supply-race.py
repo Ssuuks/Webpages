@@ -21,7 +21,7 @@ with sync_playwright() as w:
  # A's card is already prepared. B buys normal +1 start for 40 coins in the real live UI.
  b.locator('#scrUpg .ssd-train button.ssd-item:enabled').first.evaluate('e=>e.click()')
  b.wait_for_function("JSON.parse(localStorage.getItem('squad.v1')).coins===260")
- click(a,'#cardGo')
+ # A starts automatically after its card (2.2s); the payment still must be checked against B’s write.
  a.wait_for_function("__squad.mode==='title' || __squad.mode==='play' || __squad.mode==='pause'")
  result=a.evaluate("""()=>{const d=JSON.parse(localStorage.getItem('squad.v1'));return [__squad.mode,d.coins,d.plays,d.supply.men,!!localStorage.getItem('squad.run.v1'),document.querySelector('#toast').textContent]}""")
  print(result,flush=True)
