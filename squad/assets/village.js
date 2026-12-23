@@ -62,3 +62,10 @@ export function townNews(d, max = 8) {
 export const newsLeft = (d) => (Array.isArray(d.town && d.town.news) ? d.town.news.length : 0);
 /* 알림 하나의 화면 글 */
 export function newsText(n) { return n && n.k === 'bond' ? bondText(n) : n && n.k === 'quest' ? questText(n) : n && n.k === 'send' ? sendText(n) : n && n.k === 'lab' ? labText(n) : decoText(n); }
+/* 목록 한 줄: 같은 글을 제목과 설명으로 나눈다(인연은 '단계', 나머지는 ' — ' 앞이 제목) */
+export function newsLines(n) {
+  const text = newsText(n);
+  if (!text) return null;
+  const m = n.k === 'bond' ? text.match(/^(.+?단계) (.+)$/s) : text.match(/^(.+?) — (.+)$/s);
+  return m ? { title: m[1], desc: n.k === 'quest' ? m[2].replace(' · 현장 노트', '\n현장 노트') : m[2] } : { title: text, desc: '' };
+}

@@ -73,7 +73,7 @@ test('판 끝: 이긴 2회차 유료 판은 노트·알림·구조 +3·대장 �
   assert.equal(Town.townPopInfo(d).total, beforePop + 3);
   assert.equal(Q.notes(d), 1);
   const text = T.QUEST_TEXT[Q.QUESTS[2].t](Q.QUESTS[2]);
-  assert.equal(V.newsText(news[0]), `현장 의뢰 완료 — L2 ${text} · 현장 노트 +1 · 구조 +3명`);
+  assert.equal(V.newsText(news[0]), `현장 의뢰 완료 — 레벨 2 · ${text} · 현장 노트 +1 · 구조 +3명`);
   assert.equal(Q.questInfo(d, 2, 2).done, true);
   assert.deepEqual(Q.notesInfo(d).list[1], { L: 2, done: true });
   assert.deepEqual(Q.questInfo(d, 1, 2), { on: false });

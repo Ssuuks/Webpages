@@ -65,10 +65,10 @@ export function villageGroups(d, flags = {}) {
   return groups;
 }
 export const villageMenus=(d,flags)=>villageGroups(d,flags).flatMap(g=>g.tabs.flatMap(t=>t.id==='past'?recordTabs:[t]));
-export function createTownView({ root, host, onOpen, onNewsClose }) {
+export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) {
   const $=id=>root.querySelector('#'+id);
   const firstReturn=$('townFirstReturn'), news=$('townNews'), newsText=$('townNewsText'), newsClose=$('townNewsClose');
-  const newsCount=document.createElement('small');newsCount.className='town-news-count';newsText.after(newsCount);
+  const newsCount=document.createElement('small');newsCount.className='town-news-count';news.querySelector('b').after(newsCount);
   const menu=$('townMenu'),menuToggle=$('btnTownMenu'),list=$('townFacilityList'),facilities=$('townFacilities');
   let settled=false,menuOpen=false,menuKey='';
   function selectMenu(open,focus=false){
@@ -83,6 +83,7 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
   // SSD7 home: same openers as the group tabs (existing openBuilding checks unlocks).
   for(const [id,opens] of [['btnTownLevels','levels'],['btnTownGear','hero'],['btnTownLog','past'],['btnTownDefense','guard']])
     $(id).addEventListener('click',()=>onOpen({opens}));
+  $('townNewsOpen').addEventListener('click',()=>onNewsOpen?.());
   newsClose.addEventListener('click',()=>{news.hidden=true;if(onNewsClose?.())newsClose.focus({preventScroll:true});else $('btnPlay').focus({preventScroll:true});});
   function render(d,flags={}){
     settled=!!flags.settled;
@@ -123,7 +124,8 @@ export function createTownView({ root, host, onOpen, onNewsClose }) {
   return {
     render,dotsOf:(d,flags)=>townDots(d,flags),
     showFirstReturn(){if(settled)firstReturn.hidden=false;},
-    showNews(text,remaining=0){news.hidden=false;newsText.textContent=text;newsCount.hidden=remaining<=0;newsCount.textContent=remaining>0?'알림 '+remaining+'개 더':'';newsClose.setAttribute('aria-label',remaining>0?'다음 마을 소식':'마을 소식 닫기');},
+    showNews(text,remaining=0){news.hidden=false;newsText.textContent=text;newsCount.hidden=remaining<=0;newsCount.textContent=remaining>0?remaining+'개 더':'';newsClose.setAttribute('aria-label',remaining>0?'다음 마을 소식':'마을 소식 닫기');},
+    hideNews(){news.hidden=true;},
     setActive(on){if(!on){selectMenu(false);firstReturn.hidden=true;news.hidden=true;}},
   };
 }

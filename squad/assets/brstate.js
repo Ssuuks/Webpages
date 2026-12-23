@@ -96,9 +96,19 @@ export function takeNews(t, max) {
   install(t, state);
   return out;
 }
-export function newsHead(d) {
+/* Drop a run of rows by position; the remaining rows keep their IDs and order. */
+export function dropNews(t, from, count) {
+  const state = normalizedNews(t);
+  state.news.splice(from, count); state.ids.splice(from, count);
+  install(t, state);
+}
+/* Every unread row, oldest first. Read-only. */
+export function newsRows(d) {
   const { news, ids } = normalizedNews(d.town || {});
-  if (!news.length) return null;
   // Include the actual payload in the opaque identity, not just the ordinal.
-  return { token: 'news:' + ids[0] + ':' + JSON.stringify(news[0]), news: structuredClone(news[0]), remaining: news.length - 1 };
+  return news.map((n, i) => ({ token: 'news:' + ids[i] + ':' + JSON.stringify(n), news: structuredClone(n) }));
+}
+export function newsHead(d) {
+  const rows = newsRows(d);
+  return rows.length ? { ...rows[0], remaining: rows.length - 1 } : null;
 }
