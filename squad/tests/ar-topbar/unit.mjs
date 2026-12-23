@@ -24,7 +24,15 @@ test('news is read in the one place every screen change passes, not per button',
   assert.match(show,/\n  readNewsAt\(id\);/);
   assert.doesNotMatch(main.slice(main.indexOf('function openBuilding(b)'),main.indexOf('const markTownDot')),/readNewsAt/);
 });
-test('the village home has its own way to the title, outside the settings menu',()=>{
-  const town=sections.find(s=>s.id==='scrTown').text;
-  assert.match(town,/<header class="town-head">\s*<button id="btnLanding"[^>]*aria-label="타이틀로"/);
+test('home sits first in the bottom row, level with the three groups, in the village and on every group screen',()=>{
+  const town=read('assets/townview.js'),css=read('assets/ssd7.css');
+  assert.match(town,/for\(const group of \[HOME,\.\.\.groups\]\)/);
+  assert.match(main,/for\(const g of \[HOME,\.\.\.villageGroups\(data,townFlags\(\)\)\]\)/);
+  assert.equal((css.match(/grid-template-columns:repeat\(4,(?:1fr|minmax\(0,1fr\))\);gap:4px;margin/g)||[]).length,3);
+});
+test('level-up lives in the campfire only; the lineup screen just leads there',()=>{
+  const view=read('assets/trainingview.js'),lineup=view.slice(view.indexOf('function formation(box)'));
+  assert.equal((view.match(/type: 'raise-lead'/g)||[]).length,1);
+  assert.doesNotMatch(lineup,/raise-lead/);
+  assert.match(lineup,/ctx\.openGrowth\(id\)/);
 });

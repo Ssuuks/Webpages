@@ -80,7 +80,7 @@ const SKILL_FACE_CROP = Object.freeze({
   "click": [0.5, 0.043, 0.27]
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
-import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle } from './townview.js';
+import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, HOME } from './townview.js';
 import { createDecoView } from './decoview.js';
 import { canSup, supLv, deckIds, resForRun, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView, joinCardQuote } from './matesview.js';
@@ -982,7 +982,7 @@ async function talkToVisitor(id) {
 }
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); jumpToLevel(); armHistory(); }
 let heroTab = 'hero';
-function openHero(tab = 'hero', id = data.deck.lead, details = false, slot) { const reopening=mode!=='hero'; sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, details, slot); renderHero(); show('scrHero'); if(reopening){const screen=$('scrHero');for(const pane of screen.querySelectorAll('.sheet,.ssd-scroll'))pane.scrollTop=0;} armHistory(); }
+function openHero(tab = 'hero', id = data.deck.lead, slot) { const reopening=mode!=='hero'; sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, slot); renderHero(); show('scrHero'); if(reopening){const screen=$('scrHero');for(const pane of screen.querySelectorAll('.sheet,.ssd-scroll'))pane.scrollTop=0;} armHistory(); }
 function openUpg(only = '') { if (presettled()) { sfx.deny(); toast('첫 마을 정착 뒤에 강화할 수 있어요'); return; } sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
@@ -991,7 +991,7 @@ const PRESETTLE_OPENS = ['levels', 'hero'];
 for (const button of document.querySelectorAll('.camp-roster')) {
   button.addEventListener('click', () => openBuilding({ opens: 'hero' }));
 }
-let campMate='';
+let campMate='',campTab='talk';   // 모닥불에서 고른 동료와 항목(talk 대화·인연 / grow 성장)
 function currentVillageTab(id) {
   if(id==='scrUpg')return upgOnly==='ammo'?'ammo':'upg';
   if(id==='scrHero')return heroTab;
@@ -1039,11 +1039,11 @@ function renderVillageTabs(id,inTown) {
   if(records)return group.name;
   if(!groupsNav){groupsNav=document.createElement('nav');groupsNav.className='village-groups';sheet.append(groupsNav);}
   groupsNav.hidden=false;groupsNav.setAttribute('aria-label','마을 기능군');groupsNav.replaceChildren();
-  for(const g of villageGroups(data,townFlags())){
+  for(const g of [HOME,...villageGroups(data,townFlags())]){
     const b=document.createElement('button');b.type='button';b.dataset.navGroup=g.id;
     const icon=document.createElement('i');icon.className='village-group-icon';icon.setAttribute('aria-hidden','true');
     b.append(icon,g.name);b.setAttribute('aria-current',g.id===group.id?'page':'false');
-    b.addEventListener('click',()=>{if(g.id!==group.id)openBuilding({group:g.id});});
+    b.addEventListener('click',()=>{if(g===HOME){sfx.click();goTitle(true);}else if(g.id!==group.id)openBuilding({group:g.id});});
     groupsNav.append(b);
   }
   if(ssdFrame)renderTraining(id);
@@ -1096,6 +1096,19 @@ function renderSocial(){
   }
   if(ids.length>size)page(1,'다음 동료');
 
+  const tabs=$('campTabs');tabs.replaceChildren();
+  for(const [key,label] of [['talk','대화·인연'],['grow','성장']]){
+    const tab=button(label,'ssd-tab',()=>{
+      if(campTab===key)return;
+      sfx.click();campTab=key;list.parentElement.scrollTop=0;renderSocial();readNewsAt('scrSocial');
+      tabs.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    });
+    tab.setAttribute('aria-pressed',String(campTab===key));
+    tab.classList.toggle('novel',key==='grow'&&trainingView.canGrow(id));
+    tabs.append(tab);
+  }
+  if(campTab==='grow'){list.append(...trainingView.growth(id));return;}
+
   if(info.id===id)list.append(button(name+' · 특별 대화','camp-talk special',openCamp));
   const visitor=who.find(v=>v.id===id);
   if(visitor){
@@ -1121,8 +1134,9 @@ function renderSocial(){
     if(unlocked.has(key))list.append(button(recordTitle(def.data.title),'ux-bond-stage',()=>replayRecord(key)));
   }
 }
-function openSocial(id=''){
-  campMate=id;$('socialBody').parentElement.scrollTop=0;
+/* back: 편성에서 왔으면 뒤로가 편성(고르던 칸 그대로)으로 간다 */
+function openSocial(id='',tab='talk',back='title'){
+  campMate=id;campTab=tab;$('scrSocial').querySelector('[data-back]').dataset.back=back;$('socialBody').parentElement.scrollTop=0;
   mode='social';renderSocial();show('scrSocial');armHistory();
 }
 function openBuilding(b) {
@@ -1275,9 +1289,10 @@ const trainingView = createTrainingView({
   buyUpgrade: (u) => { const lv = upgInfo(u).lv; buyUpgrade('raise-upgrade', u.id, () => { const cur = upgInfo(u); return cur.lv === lv && cur.canBuy; }); },
   ammoName: () => ammoName(ammoForRun(false)), gunName: () => GUNS[gunForRun()]?.name ?? '', stars: () => totalStars(data),
   ammoOpen: () => townFlags().ammoOpen,
-  openTab: (tab, id, details, slot) => tab === 'hero' ? openHero('hero', id || data.deck.lead, details, slot) : openUpg(tab === 'ammo' ? 'ammo' : ''),
+  openGrowth: (id) => { sfx.click(); openSocial(id, 'grow', 'hero'); },
+  openTab: (tab, id, slot) => tab === 'hero' ? openHero('hero', id || data.deck.lead, slot) : openUpg(tab === 'ammo' ? 'ammo' : ''),
   goHome: () => goTitle(true),
-  refresh: () => { if (mode === 'hero') renderHero(); else if (mode === 'upg') renderUpg(); renderTitle(); },
+  refresh: () => { if (mode === 'hero') renderHero(); else if (mode === 'upg') renderUpg(); else if (mode === 'social') renderSocial(); renderTitle(); },
 });
 function renderTraining(id) {
   if (id === 'scrHero') trainingView.render('scrHero', heroTab);
@@ -1498,7 +1513,7 @@ function followNews(item) {
    (모닥불에서 동료만 바꿀 때는 화면이 그대로라 따로 부른다). 실패하면 다음에 열 때 다시 한다. */
 function readNewsAt(screen) {
   if (app.readOnly || newsWritePending) return;
-  const tokens = newsSeenAt(BR.newsRows(data), screen, screen === 'scrSocial' ? campMate : null);
+  const tokens = newsSeenAt(BR.newsRows(data), screen, screen === 'scrSocial' && campTab === 'talk' ? campMate : null);
   if (tokens.length) void brActions.confirmNewsRows(tokens);
 }
 /* 확인 저장 하나. 다른 탭이 먼저 읽었으면(stale) 지금 목록으로 다시 그린다. */
@@ -5747,6 +5762,7 @@ for (const b of document.querySelectorAll('[data-back]')) {
     if (to === 'set') { mode = 'set'; renderSet(); show('scrSet'); return; }
     if (to === 'levels') { mode = 'levels'; renderLevels(); show('scrLevels'); return; }   // 지난 이야기 · 주민 명부 → 본부
     if (to === 'quests') { fieldView.openBoard(false); return; }
+    if (to === 'hero') { mode = 'hero'; renderHero(); show('scrHero'); return; }
     if (to === 'card') { heroPickFromCard = false; backToCard(); return; }
     if (to === 'raid') { raidView.showSheet(); return; }   // 막사 → 방어 시트
     if (to === 'raidres') { raidView.showResult(); return; }   // 막사 → 방어전 결과

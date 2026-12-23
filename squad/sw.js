@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.130.5';
+const VERSION = 'squad-v2.131.1';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -184,7 +184,7 @@ const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css', './assets/ux-r.css', './assets/ssd7.css',
   './assets/ui/buttons/button-primary-gold.png', './assets/ui/buttons/button-compact-navy.png', './assets/ui/buttons/button-compact-disabled.png', './assets/ui/panels/panel-plain-navy.png',
-  './assets/ui/icons/icon-menu-settings.png', './assets/ui/navigation/navigation-control-home.png', './assets/ui/icons/icon-wallet-blueprint-v01.png',
+  './assets/ui/icons/icon-menu-settings.png', './assets/ui/icons/icon-site-village-v01.png', './assets/ui/icons/icon-wallet-blueprint-v01.png',
   './assets/ui/buttons/button-sortie-laurel.svg', './assets/ui/icons/icon-roster-group-v01.png', './assets/ui/icons/icon-growth-progress-v01.png', './assets/ui/icons/icon-battle-attack.png', './assets/ui/icons/icon-wallet-coins-v01.png', './assets/ui/icons/icon-menu-map.png', './assets/ui/icons/icon-site-maintenance-v01.png', './assets/ui/icons/icon-site-headquarters-v01.png', './assets/ui/icons/icon-site-training-v01.png', './assets/ui/icons/icon-menu-campfire.png',
   './assets/ux-r-art/ux-r-tactical-category-v01.webp',
   './assets/ux-r-art/ux-r-lobby-v01.webp', './assets/ux-r-art/ux-r-compact-buttons-v01.webp', './assets/ux-r-art/ux-r-navy-panel-v01.webp', './assets/ux-r-art/ux-r-tactical-panel-v01.webp',

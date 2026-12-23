@@ -904,7 +904,6 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 </section>
 <section id="scrTown" class="screen" hidden data-tier="tent">
   <header class="town-head">
-    <button id="btnLanding" class="town-home" type="button" aria-label="타이틀로"></button>
     <div class="town-top">
       <div class="town-identity">
         <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
@@ -959,6 +958,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <button id="btnEndless" class="town-menu-action" type="button"><b>원정 지도</b><small id="tEndless"></small></button>
       </div>
       <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
+      <button id="btnLanding" class="town-menu-action" type="button"><b>타이틀로</b></button>
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
     </div>
     <div class="town-dock">
@@ -982,6 +982,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <h2 id="socialTitle"><span id="socialHeading">모닥불</span> <button class="back" data-back="title" data-focus>닫기</button></h2>
     <div id="campScene"></div>
     <nav id="campRoster" aria-label="모닥불 동료"></nav>
+    <div id="campTabs" class="camp-tabs" role="group" aria-label="동료 항목"></div>
     <div class="ld-window ld-list"><div class="ssd-scroll"><div id="socialBody"></div></div></div>
   </div>
 </section>

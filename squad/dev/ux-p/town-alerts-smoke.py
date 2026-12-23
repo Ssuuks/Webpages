@@ -155,17 +155,27 @@ def news_visit(page):
     page.locator(f'#campRoster [data-mate="{other}"]').tap()
     page.wait_for_function(f"!{bonds}.includes('{other}')")
 
-def to_title(page):
-    """마을 왼쪽 위 홈 단추 → 타이틀, 게임 시작 → 다시 마을."""
+def bottom_home(page):
+    """아래 줄의 홈은 어느 화면에서든 마을로. 타이틀은 톱니 메뉴에서."""
     primed(page)
-    box = page.locator("#btnLanding").bounding_box()
-    assert box["width"] >= 48 and box["height"] >= 48
-    first = page.locator(".town-res button").first.bounding_box()
-    assert box["x"] + box["width"] <= first["x"] + 1, (box, first)
+    town = page.locator("#townFacilityList")
+    assert town.locator("button").all_inner_texts() == ["홈", "작전본부", "훈련소", "모닥불"]
+    expect(town.locator('[aria-current="page"]')).to_have_text("홈")
+    for group in ("operations", "training", "social"):
+        town.locator(f'[data-group="{group}"]').tap()
+        nav = page.locator(".screen:not([hidden]):not([inert]) .village-groups")
+        assert nav.locator("button").all_inner_texts() == ["홈", "작전본부", "훈련소", "모닥불"]
+        box = nav.locator('[data-nav-group="home"]').bounding_box()
+        assert box["width"] >= 48 and box["height"] >= 48
+        nav.locator('[data-nav-group="home"]').tap()
+        settle(page)
+        expect(town).to_be_visible()
+        expect(nav).to_have_count(0)
+    page.locator("#btnTownMenu").tap()
     page.locator("#btnLanding").tap()
     expect(page.locator("#scrLanding")).to_be_visible()
     page.locator("#landingPlay").tap()
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
 
-for check in (scenario, news_list, news_back, news_visit, to_title):
+for check in (scenario, news_list, news_back, news_visit, bottom_home):
     run(check)

@@ -450,6 +450,8 @@ export const raidLine = (id, d) => { const L = RAID_LINES[id]; return L.before &
    과거를 드러내는 줄(need)은 그 장면을 본 뒤에만 나온다 — 점수는 그대로 쌓인다 */
 export const BOND_NAMES = ['', '아는 사이', '믿는 동료', '등을 맡기는 사이', '속을 아는 사이', '약속'];
 // Old bond dialogue retired; need/mate preserve the existing progression gates.
+// need는 본편이 나중에 밝히는 사실을 먼저 말하는 단계에만 둔다(2026-12-23 사용자 결정). 점수와 need를 모두 채워야 열린다.
+// 쪽지 3 회의에서의 침묵 → 2장 deulkkak · 영차 4 점검 연기 도장 → 2장 c02p04_evidence · 짤랑 4 손님 배웅 → 2장 lastline
 export const BOND_LINES = {
   "mungchi": [
     {
@@ -550,15 +552,16 @@ export const BOND_LINES = {
       "text": ""
     },
     {
-      "text": ""
+      "text": "",
+      "need": "narrative-scene:deulkkak"
     },
     {
       "text": "",
-      "need": "dawn1_3"
+      "need": "narrative-scene:deulkkak"
     },
     {
       "text": "",
-      "need": "dawn1_3"
+      "need": "narrative-scene:deulkkak"
     }
   ],
   "sprite": [
@@ -591,7 +594,7 @@ export const BOND_LINES = {
     },
     {
       "text": "",
-      "need": "dawn1_5"
+      "need": "narrative-scene:c02p04_evidence"
     },
     {
       "text": ""
@@ -609,11 +612,11 @@ export const BOND_LINES = {
     },
     {
       "text": "",
-      "need": "ending1"
+      "need": "narrative-scene:lastline"
     },
     {
       "text": "",
-      "need": "ending1"
+      "need": "narrative-scene:lastline"
     }
   ]
 };
@@ -957,7 +960,7 @@ export const CAMP_LINES = {
         ]
       ],
       "big": 0,
-      "need": "dawn1_3"
+      "need": "narrative-scene:deulkkak"
     }
   ],
   "sprite": [
@@ -1092,7 +1095,7 @@ export const CAMP_LINES = {
         ]
       ],
       "big": 0,
-      "need": "ending1"
+      "need": "narrative-scene:lastline"
     }
   ]
 };

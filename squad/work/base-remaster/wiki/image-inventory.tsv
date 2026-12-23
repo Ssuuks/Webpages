@@ -2149,7 +2149,7 @@ file:squad/assets/ui/icons/icon-site-infirmary-v01.png		asset-outside-export	df9
 file:squad/assets/ui/icons/icon-site-maintenance-v01.png	product.assets.ui.icons.icon-site-maintenance-v01	product-export	29ed1cb128c801a573e649b3f53c0f31315a5dc3	current:assets/ui/icons/icon-site-maintenance-v01.png
 file:squad/assets/ui/icons/icon-site-shop-v01.png		asset-outside-export	0b5210932c39fca9b7cc8957248fdc2e400d867b	-
 file:squad/assets/ui/icons/icon-site-training-v01.png	product.assets.ui.icons.icon-site-training-v01	product-export	c61ddc3b5edcd9048bd97a4a0af8529ee8088ee1	current:assets/ui/icons/icon-site-training-v01.png
-file:squad/assets/ui/icons/icon-site-village-v01.png		asset-outside-export	880b0b0e3daf41f2d9a097ac8c2b7bc8cdcc6f83	-
+file:squad/assets/ui/icons/icon-site-village-v01.png	product.assets.ui.icons.icon-site-village-v01	product-export	880b0b0e3daf41f2d9a097ac8c2b7bc8cdcc6f83	current:assets/ui/icons/icon-site-village-v01.png
 file:squad/assets/ui/icons/icon-site-warehouse-v01.png		asset-outside-export	25dce906501493500d6c0c42916aa03ded89ebdc	-
 file:squad/assets/ui/icons/icon-stage-route-v01.png		asset-outside-export	3658b3198f6cb383d34684e0b1f3391d5fef4cdd	-
 file:squad/assets/ui/icons/icon-status-bookmark-v01.png		asset-outside-export	205cf3948645d301d2fbb215a7ed157c804caf09	-
@@ -2172,7 +2172,7 @@ file:squad/assets/ui/icons/icon-wallet-supply-v01.png		asset-outside-export	18b1
 file:squad/assets/ui/navigation/navigation-bottom-frame.png		asset-outside-export	0159fe8e8a2d71d04a9233137ef09c11dc073300	-
 file:squad/assets/ui/navigation/navigation-control-back.png		asset-outside-export	f4a4c54239571cdb269a7135fab7302a4aa42308	-
 file:squad/assets/ui/navigation/navigation-control-forward.png		asset-outside-export	e5aae823ed8c2e369d27af55effe4526f0eff389	-
-file:squad/assets/ui/navigation/navigation-control-home.png	product.assets.ui.navigation.navigation-control-home	product-export	788e558b62d4a89bae902249a886f6ef27e7f5ce	current:assets/ui/navigation/navigation-control-home.png
+file:squad/assets/ui/navigation/navigation-control-home.png		asset-outside-export	788e558b62d4a89bae902249a886f6ef27e7f5ce	-
 file:squad/assets/ui/navigation/navigation-control-settings.png		asset-outside-export	6de0162fe9e89c94aa5b01cbb1354c9e2c178f21	-
 file:squad/assets/ui/navigation/navigation-left-rail-v01.png		asset-outside-export	2772c466ae0ba86329b847d55ec7cf56e76ab92c	-
 file:squad/assets/ui/navigation/navigation-page-back.png		asset-outside-export	d1f923eeb78f869131569496778763d77eec9ffd	-
