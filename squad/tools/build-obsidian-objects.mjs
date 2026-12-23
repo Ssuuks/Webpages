@@ -145,7 +145,7 @@ for(const [i,key] of regionIds.entries()){
 for(const f of FACS){
  object('facilities',f.id,'facility:'+f.id,f.name,[f.id,'bfacility:'+f.id],L=>[
    '- 직접 방어: '+f.direct+' · 자동 방어: '+f.auto,
-   '- '+(FACILITY_UNLOCK[f.id]?'특수 시설: C01 maxL ≥ '+FACILITY_UNLOCK[f.id]+' 또는 C02 보상 조건을 확인(최초 보유/배치·수리와 별개).':'수비대/방어 시설 메뉴 개방 이후 비용·설계도·시설 칸과 실제 건설 조건 확인.')+' 침식된 시설은 작동 단계 0; 그림만 존재한다고 소유·활성 상태가 아니다.',
+   '- '+(FACILITY_UNLOCK[f.id]&&!f.dedicated?'C01 maxL ≥ '+FACILITY_UNLOCK[f.id]+'부터 지을 수 있다. 그 전에 지은 저장은 그대로 쓴다. 비용·설계도·시설 칸은 별도로 확인.':FACILITY_UNLOCK[f.id]?'특수 시설: C01 maxL ≥ '+FACILITY_UNLOCK[f.id]+' 또는 C02 보상 조건을 확인(최초 보유/배치·수리와 별개).':'수비대/방어 시설 메뉴 개방 이후 비용·설계도·시설 칸과 실제 건설 조건 확인.')+' 침식된 시설은 작동 단계 0; 그림만 존재한다고 소유·활성 상태가 아니다.',
    '- '+L(asset('defense.js'),'FACS/비용/해금/침식/자동 방어')+' · '+L(asset('facilities.js'),'시설 배치·정의')+' · '+L(asset('catalog/battle-facilities.js'),'직접 방어 효과')+' · '+L(asset('domain/defense.js'),'M03 상태·명령')+' · '+L(asset('fortview.js'),'시설 UI')+'.'
  ],[[objectFile('systems','defense-raid'),'밤 행렬·수비대'],[WIKI('engine.md#마을'),'마을 엔진']]);
 }

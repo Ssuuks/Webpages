@@ -33,7 +33,7 @@ import {mountLiveStatus,mountBossStatus,patIcon} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stage-definition.js';
-import {TOWN_VISIT} from './c02-scenes.js';
+import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 import {c01News,prepareC01CampaignLevel} from './mode/c01-campaign.js';
@@ -91,7 +91,7 @@ import { canLead as mateCanLead, isAway as mateAway } from './mates.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, recallDue, chiefSceneDue, bossBand, patName, arenaLine } from './chronicle.js';
-import { raidRecord } from './guard.js';
+import { raidRecord, raidDue } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsLeft, newsText, labOpt, bonusCoins } from './village.js';
 import { newsFeed, renderNewsList } from './newsview.js';
@@ -1141,7 +1141,7 @@ function openBuilding(b) {
   else if (b.opens === 'upg') openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
-const markTownDot = () => { $('resDot').hidden = !(resultTownDot(data, townFlags()) || townEventDue()); };
+const markTownDot = () => { $('resDot').hidden = !(resultTownDot(data, townFlags()) || townEventDue() || townScene()); };
 
 /* ---------- 영웅 ---------- */
 function ownedHero(id) { return heroLvOf(data, id); }
@@ -1305,6 +1305,7 @@ const story = createStoryView({
 async function settleSideRaid(how, expected, pick) {
   const r = await ownerAct('M03', { type: how === 'hire' ? 'hire' : 'auto', c: expected.c, k: expected.k, pick: { ...(pick || {}) }, rolls: [Math.random(), Math.random()] });
   if (!r.ok) return { ok: false, stale: r.code === 'STALE', why: r.storage ? '' : r.code === 'STALE' ? '이미 정산됐거나 지난 행렬이에요' : (r.why || '지금은 맡길 수 없어요') };
+  townTalked = false;
   const o = r.value?.outcome || {};
   return { ok: true, ...o, news: newsOf(r) };
 }
@@ -1335,7 +1336,7 @@ function defensePanels(prefix) {
 }
 const raidView = createRaidView({
   panels:defensePanels('gd'),
-  data: () => data, defense: (c) => ownerAct('M03', c), notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
+  data: () => data, defense: async (c) => { if (c.type === 'hire-unit') await storyFirst(c.id); return ownerAct('M03', c); }, notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
   withWriter: action => withRunSettlement(() => { if (app.active()) { toast('진행 중인 판을 먼저 끝내 주세요', 2200); return; } action(); }),
@@ -1345,6 +1346,7 @@ const raidView = createRaidView({
 /* 방어 시설 · 복구(fortview.js — 단계 6). 셈은 defense.js, 복구 의뢰 판은 core.newRaid({ fix }) */
 /* 시설 구매는 M03 build-facility 한 명령. 화면은 보여 준 단계를 함께 보낸다(낡으면 거절) */
 async function purchaseFacility(id, expectedLv) {
+  if (!expectedLv) await storyFirst(id);
   const r = await ownerAct('M03', { type: 'build-facility', id, expectedLv });
   if (!r.ok) return { ok: false, why: r.storage ? '' : r.code === 'STALE' ? '다른 곳에서 이미 바뀌었어요' : (r.why || '지금은 지을 수 없어요') };
   return { ok: true, ...(r.value?.outcome || {}) };
@@ -1568,9 +1570,24 @@ function openMajor(row) {
 }
 /* 별을 채워 여는 탄종과, 이미 합류해 있던 동료의 합류 장면은 마을에 왔을 때 보여 준다. 아직 못 본 본편 장면이 남아 있으면 그 장면을 앞세우고 다음 방문에 나온다. */
 const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ kind: 'event', event: TOWN_VISIT });
+/* 1장 마을 장면: 출격이나 방어를 마치고 돌아올 때마다 하나만. 새로 열린 기능의 장면(TOWN_NEW)이 일상 장면(TALK)보다 먼저다.
+   이어지는 안내(offerMajorNotices)는 새 탄 소개와 같은 길을 쓴다. */
+const TOWN_NEW = Object.freeze({ kind: 'event', event: TOWN_UNLOCK, limit: 1 });
+const TALK = Object.freeze({ kind: 'event', event: TOWN_TALK, limit: 1 });
+let townTalked = true;   // 출격(finishNow)이나 방어(commitRaidResult·settleSideRaid)를 마친 귀환에서만 한 번 연다. 앱을 켜서 들어온 마을에서는 메뉴를 막지 않는다
+const townScene = () => townTalked || raidDue(data) || story.hasDue({ kind: 'after' }) ? null : story.hasDue(TOWN_NEW) ? TOWN_NEW : story.hasDue(TALK) ? TALK : null;
+/* 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(결과 화면의 수비대 막사, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다. */
+const storyFirst = (feature) => new Promise((done) => {
+  const scene = BR.MAJOR_UNLOCKS.find((x) => x.feature === feature)?.scene;
+  const where = scene && { kind: 'event', event: TOWN_UNLOCK, only: 'narrative-scene:' + scene };
+  if (!where || app.readOnly || !story.hasDue(where) || !story.playWhere(where, () => done())) done();
+});
 function playTownEvent(after) {
-  if (modalOpen() || presettled() || app.readOnly || !townEventDue()) return false;
-  return story.playWhere({ kind: 'event', event: TOWN_VISIT }, after);
+  if (modalOpen() || presettled() || app.readOnly) return false;
+  const where = townEventDue() ? { kind: 'event', event: TOWN_VISIT } : townScene();
+  if (!where || !story.playWhere(where, after)) return false;
+  townTalked = true;
+  return true;
 }
 function offerMajorNotices(after = null) {
   if (modalOpen() || presettled() || app.readOnly) return false;
@@ -1591,7 +1608,7 @@ function offerMajorNotices(after = null) {
     return row;
   });
   const alarmOnly = list.every(x => x.id === 'alarm');
-  notice(alarmOnly ? '비상!' : '새로 열렸어요!', '', [{ label: '확인', fn: confirm }], { rows, dismiss: confirm });
+  notice(alarmOnly ? '비상!' : list.every(x => x.facility) ? '지을 수 있어요' : '새로 열렸어요!', '', [{ label: '확인', fn: confirm }], { rows, dismiss: confirm });
   armHistory();
   if (alarmOnly) sfx.drum(); else sfx.levelUp();
   return true;
@@ -2374,7 +2391,7 @@ const withRunSettlement=action=>{
 function pendingRaidResult(){ return loadRaidSettlement(); }
 async function commitRaidResult(p){
   const r=await act({type:'defense.terminal',cmdId:'raid:'+p.id,facts:p.facts,rec:p.rec,lead:p.lead,scar:p.scar,sleep:p.sleep,rolls:p.rolls,lineage:p.lineage,result:p.result,telemetry:p.telemetry});
-  if(r.ok){clearRaidSettlement(p.id);return {ok:true,already:!!r.duplicate&&!r.value,result:r.value?.outcome??null,events:r.events??[]};}
+  if(r.ok){clearRaidSettlement(p.id);townTalked=false;return {ok:true,already:!!r.duplicate&&!r.value,result:r.value?.outcome??null,events:r.events??[]};}
   if(['STALE','INVALID_RESULT','INVALID_RECORD','lineage-mismatch'].includes(r.code)){clearRaidSettlement(p.id);return {ok:false,stale:true};}
   return {ok:false,code:r.code};
 }
@@ -5057,6 +5074,7 @@ async function finishNow(onWriteFailure) {
   if (st !== s) return;
   if (!got.ok) { onWriteFailure(false, got.pending === true); return; }
   const paid = !got.already && !!got.value;
+  if (paid) townTalked = false;
   const v = got.value || {};
   const stars = paid ? v.stars : won ? (support ? 1 : starsFor(par, n, true, lv)) : 0;
   const P = prog(data, cyc);
@@ -5110,6 +5128,7 @@ async function finishNow(onWriteFailure) {
   if(paid&&!labBefore&&labInfo(data).open)lines.push(['새로 열림','연구소']);
   if(paid&&data.pets.slots>slotsBefore)lines.push(['지원 편성',`지원 동료 ${data.pets.slots}명 가능`]);
   if (paid && !presettled() && townEventDue()) lines.push(['마을 소식', '으뜸이 새 탄을 완성했어요']);
+  else if (paid && !presettled() && townScene()) lines.push(['마을 소식', '마을에 새 이야기가 있어요']);
   if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' · 캠페인 정비']);
   if (newExpeditionAmmo.length) lines.push(['새 탄종 열림', newExpeditionAmmo.map(ammoName).join(', ') + ' — 무한모드 편성에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' · 출격 정비에서 골라요']);
@@ -5794,6 +5813,7 @@ const afterStory = (fn) => {
   // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
   if (settlementPending()) {
     const finishSettlement = () => {
+      townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
       goTitle(true);
       if (firstVillageUnlocked()) townView.showFirstReturn();
       else toast('정착 이야기를 먼저 마쳐 주세요.');
