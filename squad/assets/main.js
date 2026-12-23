@@ -2131,10 +2131,11 @@ function renderSet(fresh=false) {
   const separateStart=app.status==='damaged'&&!freshSave;
   $('saveSlotOther').hidden=!(freshSave||(!separateStart&&hasFreshSlot()));
   $('saveSlotOther').textContent=freshSave?'기존 저장으로 돌아가기':'새 게임 이어하기';
-  $('resetAsk').hidden = app.status==='damaged'&&freshSave;
-  $('resetAsk').textContent = separateStart?(hasFreshSlot()?'새 게임 이어하기':'새 게임 시작'):'진행 초기화';
-  $('resetYes').textContent = separateStart?(hasFreshSlot()?'이어하기':'새 게임 시작'):'지우기';
-  $('resetMessage').textContent = separateStart
+  const restartFresh=app.status==='damaged'&&freshSave;
+  $('resetAsk').hidden = false;
+  $('resetAsk').textContent = restartFresh?'새 게임 시작':separateStart?(hasFreshSlot()?'새 게임 이어하기':'새 게임 시작'):'진행 초기화';
+  $('resetYes').textContent = restartFresh?'새 게임 시작':separateStart?(hasFreshSlot()?'이어하기':'새 게임 시작'):'지우기';
+  $('resetMessage').textContent = restartFresh ? RESTART_FRESH_TEXT : separateStart
     ? (hasFreshSlot()?'기존 저장은 그대로 두고, 새로 시작했던 진행을 이어가요.':'기존 저장은 그대로 두고, 별도의 저장으로 처음부터 시작해요.')
     : "레벨·별·코인·강화·동료가 모두 지워져요. 설정의 '되돌리기'로 한 번은 살릴 수 있어요.";
   $('resetConfirm').hidden = true;
@@ -2240,6 +2241,19 @@ async function recoverDamagedSave(backup=null){
   data=readView();applySettings();
   toast(backup?'백업에서 진행을 복구했어요.':'새 진행으로 시작했어요.',3000);
   if ($('setBack').dataset.back === 'landing') goLanding(); else goTitle();
+}
+const RESTART_FRESH_TEXT='읽지 못한 새 게임 진행 대신 처음부터 시작해요. 기존 저장은 그대로 둬요.';
+/* 새 게임 저장까지 읽지 못할 때: 그 자리에서 처음부터 다시 시작한다(읽지 못한 원본은 따로 보관) */
+async function restartFreshSave(){
+  const r=await app.restartDamaged({confirm:'discard-current-progress'});
+  if(!r.ok){toast(RECOVERY_TEXT[r.code]||storageText(r.code),3600);return;}
+  saveSelection.rememberFresh();
+  pendingImport=null;
+  marks.clear();
+  clearRaidSettlement(loadRaidSettlement()?.id);
+  data=readView();applySettings();
+  toast('새 게임을 시작했어요.',3000);
+  goLanding();
 }
 function applyImport() {
   if(app.status==='damaged'){
@@ -5904,7 +5918,7 @@ on('resetAsk', () => {
 });
 on('resetNo', () => { sfx.click(); $('resetAsk').hidden = false; $('resetConfirm').hidden = true; $('resetAsk').focus(); });
 on('resetYes', () => {
-  if(app.status==='damaged'){if(!freshSave)openSaveSlot(FRESH_SAVE_SLOT);return;}
+  if(app.status==='damaged'){if(freshSave)void restartFreshSave();else openSaveSlot(FRESH_SAVE_SLOT);return;}
   if (app.readOnly) { offerTakeover(); return; }
   // 새로 시작(P01): 지금 진행은 이전 백업으로 보관하고 새 lineage로 한 번에 바꾼다(되돌리기 한 번 가능)
   app.startOver({ confirm: 'discard-current-progress' }).then((r) => {
@@ -5919,7 +5933,7 @@ on('resetYes', () => {
 });
 
 function offerDamagedSaveOptions() {
-  const buttons = [{ label: '데이터 설정 열기', primary: freshSave, fn: () => openLandingSettings(true) }];
+  const buttons = [{ label: '데이터 설정 열기', fn: () => openLandingSettings(true) }];
   if (!freshSave) {
     const resuming = hasFreshSlot();
     const label = resuming ? '새 게임 이어하기' : '새 게임 시작';
@@ -5931,10 +5945,15 @@ function offerDamagedSaveOptions() {
         { label: '취소', fn: offerDamagedSaveOptions },
       ],
     ) });
+  } else {
+    buttons.unshift({ label: '새 게임 시작', primary: true, fn: () => notice('새 게임을 시작할까요?', RESTART_FRESH_TEXT, [
+      { label: '새 게임 시작', primary: true, fn: restartFreshSave },
+      { label: '취소', fn: offerDamagedSaveOptions },
+    ]) });
   }
   buttons.push({ label: '닫기' });
   notice('저장을 읽지 못했어요', freshSave
-    ? '새 게임 저장을 읽을 수 없어요. 백업으로 복구하거나 기존 저장 화면으로 돌아갈 수 있어요.'
+    ? '새 게임 저장을 읽을 수 없어요. 처음부터 다시 시작하거나 백업 코드로 복구할 수 있어요.'
     : '백업 코드로 복구하거나 기존 저장을 보존한 채 새 게임을 시작할 수 있어요.', buttons);
 }
 
