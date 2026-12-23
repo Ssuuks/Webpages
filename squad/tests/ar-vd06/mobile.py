@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 base = os.getenv("SQUAD_URL", "http://127.0.0.1:8060/squad/").rstrip("/")
-groups = ["operations", "training", "social"]
+groups = ["home", "operations", "training", "social"]
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE") or shutil.which("chromium"))
     page = browser.new_page(is_mobile=True, has_touch=True, device_scale_factor=2,
