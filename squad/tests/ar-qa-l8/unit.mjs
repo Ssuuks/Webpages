@@ -30,9 +30,10 @@ test('first and returning sortie card reads money from the committed current sav
  g.data.coins=298;g.show('scrCard');assert.equal($('hudCoins').textContent,'298');
  g.data.coins=201;g.show('scrHero');assert.equal($('hudCoins').textContent,'298');
 });
-test('quick launch stage banner is a HUD flow row; clears on timeout or leaving play',()=>{
+test('quick launch stage banner sits in the cleared bottom strip, off the side status columns; clears on timeout or leaving play',()=>{
  const {g,$,timers}=fixture();
- assert.match(html,/<div id="hudLiveStatus" hidden><\/div>\s*<div id="stageStartNotice" hidden role="status"><\/div>/);
+ assert.match(html,/<\/div>\s*<div id="stageStartNotice" hidden role="status"><\/div>/);
+ assert.match(readFileSync(new URL('../../assets/battle/hud-status.css',import.meta.url),'utf8'),/#stageStartNotice\{position:fixed;[^}]*bottom:/);
  assert.match(source,/ownedRunId=run.id;[\s\S]*?mode = 'play';[\s\S]*?show\(null\);\s*showStageStartNotice\(stageNotice\)/);
  g.mode='play';g.showStageStartNotice('레벨 9 · ★★★ 355명');assert.equal($('stageStartNotice').hidden,false);
  assert.equal($('stageStartNotice').textContent,'레벨 9 · ★★★ 355명');[...timers.values()][0]();assert.equal($('stageStartNotice').hidden,true);

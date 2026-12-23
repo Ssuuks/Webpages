@@ -460,3 +460,24 @@ test('HUD distinguishes real medic healing from periodic hero regeneration',asyn
  for(let i=0;i<120&&!b.result();i++)b.step({});
  assert.ok(b.state().squad.ledger.healed>0,'medic actually restores lost troops');
 });
+
+test('recovery line sits under the troop number: count and one-decimal rate, hidden when nobody can return',async()=>{
+  const {recoveryHudModel}=await import('../../assets/battle/hud-status.js');
+  const at=(pool,recoveryRate,phase='run',sp=[])=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp}});
+  assert.deepEqual(at(292.9,.8),{pool:'292명',rate:'+0.8/s'});
+  assert.deepEqual(at(3,0),{pool:'3명',rate:''});
+  assert.equal(at(3,.02).rate,'+0.1/s↓','a trickle is never rounded up');
+  assert.equal(at(3,.1).rate,'+0.1/s');
+  assert.equal(at(3,.19).rate,'+0.1/s','never overstated');
+  assert.equal(at(3,0,'run',[{k:'medic',lv:1}]).rate,'의무병 회복');
+  assert.equal(at(3,.3,'run',[{k:'medic',lv:1}]).rate,'+0.3/s · 의무병');
+  assert.equal(at(.4,.3),null);
+  assert.equal(at(30,.3,'won'),null);
+});
+
+test('a long effect name wraps instead of pushing its remaining time out of the plate',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const css=readFileSync(new URL('../../assets/battle/hud-status.css',import.meta.url),'utf8');
+  assert.match(css,/\.hud-side \.live-hud-effect>span\{[^}]*min-width:0;[^}]*white-space:normal/);
+  assert.match(css,/\.hud-side \.live-hud-effect>b\{flex:none;/);
+});
