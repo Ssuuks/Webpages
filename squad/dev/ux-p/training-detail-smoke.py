@@ -21,12 +21,19 @@ def home(page, query=""):
     page.wait_for_function("window.__squad?.mode === 'landing'")
     page.locator("#landingPlay").tap()
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
-    for _ in range(6):
-        if not page.locator("#scrNotice").is_visible():
-            break
-        title = page.locator("#noticeTitle").inner_text()
-        page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
-        page.wait_for_timeout(200)
+    quiet = 0   # 안내는 앞 안내를 닫은 뒤 늦게 이어서 뜰 수 있다
+    while quiet < 5:
+        page.wait_for_timeout(300)
+        skip = page.locator('#storyVN [data-vn="skip"]')
+        if page.locator("#scrNotice").is_visible():
+            title = page.locator("#noticeTitle").inner_text()
+            page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
+        elif skip.is_visible():
+            skip.tap()
+        else:
+            quiet += 1
+            continue
+        quiet = 0
 
 def run(scenario, sizes=((320, 568), (360, 640), (390, 844))):
     with sync_playwright() as p:
