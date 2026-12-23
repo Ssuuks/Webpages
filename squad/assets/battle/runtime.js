@@ -14,7 +14,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
-import { verifyDuel } from './boss-duel.js';
+import { verifyDuel, bodySize } from './boss-duel.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -92,6 +92,7 @@ const bounded = (value, min, max, field) => {
 function admitEncounter(row, field, speed = false) {
   if (row.hp !== undefined) bounded(row.hp, Number.MIN_VALUE, MAX_MAGNITUDE, field + '.hp');
   if (row.attack !== undefined) bounded(row.attack, 0, MAX_MAGNITUDE, field + '.attack');
+  if (speed && row.bodies !== undefined && !bodySize(row.bodies)) bad(field + '.bodies', 'body size outside bounds');
   if (speed && row.speed !== undefined) bounded(row.speed, 0, MAX_RATE, field + '.speed');
 }
 // Only multi-circle bodies consume L2's shape budget. Foes (including wave/child

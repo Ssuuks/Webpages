@@ -3,12 +3,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createProductBattleContent} from '../../assets/battle/product.js';
-import {createCampaignSession,mainStoryLevel} from '../../assets/battle/campaign-session.js';
+import {createCampaignSession,mainStoryLevel,restoreCampaignSession} from '../../assets/battle/campaign-session.js';
+import {createRaidSession} from '../../assets/battle/raid-session.js';
 import {C01_FIRST,C01_SCENES,c01Growth,c01Map,c01News,c01Troops,prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from '../../assets/mode/campaign-stage-definition.js';
 import {MAP_TYPES,buildMap,mapRecipe} from '../../assets/mode/map-types.js';
 import {C1_LEVELS,P01_END,isC1NamedEncounter,isWorldEnd} from '../../assets/c1.js';
-import {BOSS_GAP,ROAD,START_N,coinsFor,levelTag,prepareLevel,stageTag,starGoals} from '../../assets/core.js';
+import {BOSS_GAP,ROAD,START_N,buildRaid,newRaid,coinsFor,levelTag,prepareLevel,stageTag,starGoals} from '../../assets/core.js';
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 import {biomeOf} from '../../assets/roster.js';
 import {standardFormations} from '../../tools/combat-stage-recipes.mjs';
@@ -56,7 +57,7 @@ test('nothing stands on the road before its first stage, and every listed piece 
 test('the story stage stands on what its line says',()=>{
   const at=L=>levels[L-1],kinds=(L,k)=>at(L).props.filter(p=>p.kind===k).length,foe=(L,...k)=>at(L).foes.filter(f=>k.includes(f.elite??f.kind)).length/at(L).foes.length;
   assert.ok(kinds(5,'wall')>=9);assert.ok(kinds(10,'cage')>=1&&foe(10,'brute')>.1);assert.ok(at(20).winds.length>=3&&kinds(20,'wall')>=6);
-  assert.ok(at(25).props.some(p=>p.reward?.k==='sniper')&&foe(25,'shield')>.3);assert.ok(kinds(30,'door')>=9);assert.ok(foe(35,'shield','ice')>.6);
+  assert.ok(foe(25,'shield')>.3);assert.ok(kinds(30,'door')>=9);assert.ok(foe(35,'shield','ice')>.6);
   assert.ok(kinds(40,'wall')>=12&&foe(40,'bomb')>.3);assert.ok(kinds(45,'drum')>=6&&foe(45,'cart')>.3);assert.ok(kinds(50,'roll')>=6);assert.ok(at(55).saws.length>=9&&kinds(55,'wall')>=12);
   assert.ok(foe(60,'spit')>.4);assert.ok(at(65).foes.length>1.4*at(64).foes.length);assert.ok(kinds(70,'wall')>=12&&foe(70,'mycelium')>.2);assert.ok(at(71).rocks.length>=16);assert.ok(foe(75,'split')>.2);
   assert.ok(foe(80,'firez')>.3&&kinds(80,'wall')>=6&&kinds(80,'drum')>=6);assert.ok(at(85).fires.length>=6&&foe(85,'cart')>.3);assert.ok(foe(90,'firez')>.3&&kinds(90,'shutter')>=6);assert.ok(at(91).fires.length>=8&&at(91).props.filter(p=>p.reward).length>=3);
@@ -133,6 +134,29 @@ test('a stage may give its boss a heavier blow; other stages keep the definition
   assert.deepEqual([70,90,105].map(L=>arena(L).attack),[10,20,20]);assert.equal('attack' in arena(71),false);
   const level={...prepareCampaignStageDefinition(90),bossAttack:-1};
   assert.throws(()=>createCampaignSession({content,level,runId:'bad',biome:'lava',bossGap:BOSS_GAP,start:32}),/arena/);
+});
+test('the sniper cage first stands on the stage after the captain with the long gun joins (#679 order)',()=>{
+  const cages=Array.from({length:115},(_,i)=>i+1).filter(L=>prepareCampaignStageDefinition(L).props.some(p=>p.reward?.k==='sniper'));
+  assert.equal(cages[0],26);assert.match(c01News(26),/철창 속 저격수/);assert.doesNotMatch(c01News(25)+C01_SCENES[25].line,/저격수|철창/);
+});
+test('the city gate-keeper brings thick walls on this chapter\'s main road only; defence, repair and chapter two keep the definition\'s',()=>{
+  const start=(level,L)=>createCampaignSession({content,level,runId:'wall:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,start:200});
+  const arena=(L,cycle=1)=>start(prepareCampaignStageDefinition(L,cycle),L).checkpoint().battle.config.mode.arena;
+  const own=content.battle.require('bboss','bboss:mid-demolition').data.patterns.find(p=>p.scene==='wall').size;
+  assert.deepEqual({...own},{secs:5,share:.3});
+  assert.deepEqual([37,54].map(L=>[arena(L).boss,arena(L).bodies]),[['bboss:mid-demolition',{secs:14,share:1}],['bboss:mid-demolition',{secs:14,share:1}]]);
+  assert.deepEqual([24,45,63].map(L=>'bodies' in arena(L)),[false,false,false]);
+  for(let L=1;L<=90;L++)assert.equal(prepareCampaignStageDefinition(L,2).bossBodies,undefined,'C02 L'+L);
+  // Highest HP of the walls a fight brings, as a share of the boss's; `after` swaps in another session on the way.
+  const wallShare=(s,step,after=x=>x)=>{for(let i=0;i<60*60&&!s.result();i++){step(s);const v=s.view(),w=v.foes.filter(f=>f.def==='bfoe:wall');if(w.length){s=after(s);return Math.max(...s.view().foes.filter(f=>f.def==='bfoe:wall').map(f=>f.maxHp))/v.boss.maxHp;}}assert.fail('no wall');};
+  for(const fix of [false,true]){const level=buildRaid(4,1,{fix}),screen=newRaid({k:4,c:1,n:900,gun:3,armor:3,fix,fixedFront:!fix,facilities:[]});screen.bossHp=20000;
+    const share=wallShare(createRaidSession({content,level,screen,runId:'raid',biome:'city',bossGap:BOSS_GAP,armorPerLevel:.05}),s=>s.step({dir:0,skill:true}));
+    assert.ok(share<=.3+1e-6,(fix?'repair ':'defence ')+share);}
+  // The wall really is thicker in the fight, and a checkpoint keeps it.
+  const wall=bodies=>{const level={...structuredClone(prepareCampaignStageDefinition(37)),bossBodies:bodies,arenaZ:8,bossHp:20000};for(const k of ['rows','foes','props','saws','rocks','mines','fires'])level[k]=[];
+    return wallShare(start(level,37),s=>s.step({tx:0}),s=>restoreCampaignSession({content,checkpoint:structuredClone(s.checkpoint())}));};
+  const thick=wall({secs:14,share:1}),thin=wall(undefined);assert.ok(thin<=.3+1e-6&&thick>thin*2,`${thick} ${thin}`);
+  for(const bad of [{secs:0,share:1},{secs:5,share:2},{secs:5}])assert.throws(()=>start({...prepareCampaignStageDefinition(37),bossBodies:bad},37),/arena/);
 });
 test('an ordinary player clears each region with troops near the plan, never above a thousand',()=>{
   for(const L of [1,8,15,22,35,40,55,63,75,83,95,103,115]){

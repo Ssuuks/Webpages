@@ -11,6 +11,7 @@ import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
 import {hash} from '../kernel/hash.js';
 import {STAGE_ROUTES} from './stage-routes.js';
 import {PURSUIT_MODE_SCALE} from '../catalog/battle-foes.js';
+import {bodySize} from './boss-duel.js';
 
 export const CAMPAIGN_SESSION_VERSION = 2;
 
@@ -128,7 +129,8 @@ function validateArena(content, mode) {
   if (a?.kind!=='enterArena'||!Number.isFinite(a.dz)||a.dz<=0||
       !Number.isFinite(a.hp)||a.hp<=0||a.hp>MAX_MAGNITUDE||
       !Number.isFinite(a.speed)||a.speed<0||a.speed>MAX_RATE||
-      (a.attack!==undefined&&(!Number.isFinite(a.attack)||a.attack<=0||a.attack>MAX_MAGNITUDE)))
+      (a.attack!==undefined&&(!Number.isFinite(a.attack)||a.attack<=0||a.attack>MAX_MAGNITUDE))||
+      (a.bodies!==undefined&&!bodySize(a.bodies)))
     throw new TypeError('Invalid campaign arena');
   get(content,'bboss',a.boss);
 }
@@ -202,7 +204,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     ...(spitLead && kind==='campaign' ? {spitLead:true} : {}),
     ...(troopPromotion&&kind==='campaign'?{troopPromotion:true}:{}),
     arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp*(pilot?.bossHpMul ?? 1)*(authored&&selected&&!battleProfile?c1BossHpMul(level.L,level.cycle??1):1),speed:level.params.bossWalk,
-      ...(level.bossAttack===undefined?{}:{attack:level.bossAttack})}};
+      ...(level.bossAttack===undefined?{}:{attack:level.bossAttack}),...(level.bossBodies===undefined?{}:{bodies:level.bossBodies})}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([
     ...(hero?[[get(content,'bhero','bhero:'+hero.id).id,hero.lv]]:[]),

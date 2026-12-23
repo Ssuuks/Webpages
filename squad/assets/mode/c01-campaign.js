@@ -15,7 +15,7 @@ export const C01_FIRST=Object.freeze({
   foes:Object.freeze({grunt:1,runner:5,brute:10,shield:21,ice:26,bomb:40,cart:41,spit:56,toxic:66,mycelium:70,split:71,firez:76}),
   traps:Object.freeze({wind:20,fork:32,drum:45,roll:46,saw:51,rock:71,fire:81}),
   walls:Object.freeze({wall:5,door:30,shutter:86}),
-  boxes:Object.freeze({men:10,medic:10,gun:16,coin:19,sniper:25,rocket:31,lucky:101}),
+  boxes:Object.freeze({men:10,medic:10,gun:16,coin:19,sniper:26,rocket:31,lucky:101}),
   gates:Object.freeze({add:1,mul:2,minus:2,shoot:5,div:17,trio:27}),
 });
 const NAMES=Object.freeze({
@@ -58,7 +58,7 @@ export const C01_SCENES=Object.freeze({
   10:scene('elite','거구가 앞을 막고, 길가 철창에 사람이 갇혀 있어요',{mix:{grunt:7,brute:2,runner:1},boxes:['medic','men'],n:{boxes:2}}),
   15:scene('swarm','정류장 앞 넓은 길을 적이 가득 채웠어요',{mix:{grunt:7,runner:3}}),
   20:scene('rough','눈보라 옆바람에 떠밀리며 초소의 벽을 뚫어요',{mix:{grunt:7,brute:1,runner:1},traps:['wind'],walls:['wall'],n:{walls:2}}),
-  25:scene('elite','경계탑 앞을 방패와 거구가 지키고, 철창에 저격수가 있어요',{mix:{shield:5,brute:2,grunt:4},boxes:['sniper','men'],n:{boxes:2}}),
+  25:scene('elite','경계탑 앞을 방패와 거구가 지키고 있어요',{mix:{shield:5,brute:2,grunt:4},boxes:['men','medic'],n:{boxes:2}}),
   30:scene('rough','통신실까지 두꺼운 장갑문이 이어져요',{mix:{grunt:6,ice:3,shield:1},traps:['wind'],walls:['door'],n:{traps:1}}),
   35:scene('elite','얼어붙은 보초들이 방패를 들고 줄지어 서 있어요',{mix:{shield:4,ice:4,brute:1,grunt:2},boxes:['rocket']}),
   40:scene('rough','골목마다 새로 쌓은 벽이 있고, 자폭 좀비가 달려와요',{mix:{grunt:6,bomb:4},walls:['wall'],n:{walls:4,traps:0}}),
@@ -84,6 +84,9 @@ export const C01_SCENES=Object.freeze({
 /** Boss HP in seconds of the expected squad's fire, by region: gate-keeper, the region's named boss, its last fight. Fitted by bots
  *  (tools/map-type-check.mjs): about 10 s, 15-30 s and 25-45 s before BOSS_FIT. Later regions need more because captains and specials add fire. */
 const BOSS_SECS=Object.freeze({mid:[13,15,10,26,20,15],named:[23.5,22,19,36,54,40],king:[31,30,32,46,46,46]});
+/** What a region's gate-keeper brings to this chapter's main road. The city's walls are too thick to shoot down in time, so the answer is
+ *  the open lane; defence, repair and later chapters keep the definition's own walls. By region, null = the definition's. */
+const MID_BODIES=Object.freeze([null,null,Object.freeze({secs:14,share:1}),null,null,null]);
 /** Road HP in per cent (100 = about 1.8 s a wave), straight lines between these stages. Up to the first settlement nothing can be
  *  upgraded and no help is offered after defeats, so those stages are fitted to a squad without upgrades. */
 const TOUGH=Object.freeze([[1,70],[P01_END,100],[P01_END+1,163],[55,270],[75,280],[115,390]]);
@@ -146,12 +149,12 @@ export function c01Map(L){
   const hurts=pieces.traps?Array.from({length:vars.traps},(_,i)=>pieces.traps[i%pieces.traps.length]).filter(k=>!HARMLESS.has(k)).length:0;
   vars.tough=Math.round(vars.tough*(1-TRAP_EASE*hurts)*(L>P01_END?FOE_HP:1));
   // Every other plain stage opens with a choice of special units; the rest open with an ordinary row and keep them in cages.
-  // L26 keeps the ordinary row: there the pick alone decided how long the boss stood.
+  // L26 keeps the ordinary row: its cage shows the sniper for the first time.
   const units=story||L%2||L===26?[]:known('boxes',['medic','sniper','rocket'],L);
   const late=L>P01_END?(L-P01_END)/(C1_LEVELS-P01_END):0,pace=1+FOE_PACE*late,pursuit=late?Math.min(1.5,1+.55*late):undefined;
-  const [bossShare,bossAttack]=BOSS_FIT[L]??[1],kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid';
+  const [bossShare,bossAttack]=BOSS_FIT[L]??[1],kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid',bossBodies=kind==='mid'?MID_BODIES[worldOf(L)]:null;
   const line=story?.line??(vars.traps?'':vars.walls?'여러 적과 벽이 섞인 보통 길':'적을 헤치고 달리는 보통 길');
-  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack}:{}),units,ramp:true,pace,...(pursuit===undefined?{}:{pursuit})},hard,line};
+  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack}:{}),...(bossBodies?{bossBodies}:{}),units,ramp:true,pace,...(pursuit===undefined?{}:{pursuit})},hard,line};
 }
 /** The campaign level of a chapter one stage. The older generator still lends the shell (number, speed, tag, boss walk). */
 export function prepareC01CampaignLevel(L,{prepareShell=prepareLevel}={}){

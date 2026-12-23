@@ -29,7 +29,8 @@ export const drumExplosion = [
   { ability: A('drum-shot'), attack: 8, team: 'ally' },
   { ability: A('drum-near'), attack: 8, team: 'enemy' },
 ];
-export const drumContact = contact('drum-touch');
+// A drum on the road (standing or rolling) takes a share of the squad; a plain crash, such as a cart enemy's body, costs its own attack.
+export const drumContact = contact('drum-touch'), crashContact = contact();
 const drumDeath = { kind: 'explode', ability: drumExplosion[0].ability, attack: drumExplosion[0].attack, extra: [drumExplosion[1]] };
 const trigger = (key, dist, warn, attack) => ({ ability: A(key), dist, warn, attack, team: 'enemy' });
 const zone = (key, attack, every) => d('bzone', key, { label: key, ability: A(key), attack, every });

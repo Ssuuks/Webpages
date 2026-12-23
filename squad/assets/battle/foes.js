@@ -290,7 +290,7 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
   ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + (p.first ?? p.every)),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0,
-    ...(d.style ? { duel: createDuel(ctx, instance.speed ?? d.move?.approach ?? 0) } : {}),
+    ...(d.style ? { duel: createDuel(ctx, instance.speed ?? d.move?.approach ?? 0, instance.bodies) } : {}),
     ...(d.move?.sweep?{sweep:{dir:1,next:ctx.st.clock.t,zones:[]}}:{}) };
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is

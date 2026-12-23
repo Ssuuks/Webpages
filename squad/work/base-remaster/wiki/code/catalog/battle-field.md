@@ -29,6 +29,7 @@ CD-E06-C production field definitions
 | --- | --- | --- | --- |
 | `battle` | 공개 |  |  |
 | `bindings` | 공개 |  | wind is a typed StageSpec band, not a catalog definition |
-| `drumContact` | 공개 |  |  |
+| `crashContact` | 공개 |  | A drum on the road (standing or rolling) takes a share of the squad; a plain crash, such as a cart enemy's… |
+| `drumContact` | 공개 |  | A drum on the road (standing or rolling) takes a share of the squad; a plain crash, such as a cart enemy's… |
 | `drumExplosion` | 공개 |  | Shared across stationary drums, rolling drums and cart enemies |
 | `l2` | 공개 |  |  |

@@ -1,6 +1,6 @@
 // CD-E06-C production enemy definitions. Numbers are provisional until CD-BAL.
 // Legacy IDs are bindings, not runtime branches. No asset or encounter activation here.
-import { drumExplosion, drumContact } from './battle-field.js';
+import { drumExplosion, drumContact, crashContact } from './battle-field.js';
 const source = 'catalog/battle-foes.js';
 const d = (namespace, key, data, origin = key) => ({ namespace, id: namespace + ':' + key, source: source + '#' + origin, data });
 const S = value => ({ value, unit: 'Sec' }), M = value => ({ value, unit: 'M' });
@@ -153,8 +153,8 @@ const MID_BASICS = { slam: { every: 5, first: 4 }, double: { every: 7, first: 4 
 const MIDS = [
   ['mid-lost-giant', '길 잃은 거인', 400, 4, 'brawl', ['charge', 'slam'], {}, ['tank', 'melee'], 77],
   ['mid-yeti', '설인', 460, 4, 'far', ['snowball', 'slam'], {}, ['tank', 'area', 'summon'], 78],
-  // Two walls and an open lane instead of a weak wall to break: too thick to shoot down in time, so the answer is the open lane.
-  ['mid-demolition', '철거 작업자', 480, 5, 'far', ['wall', 'slam'], { wall: { every: 9, weak: undefined, size: { secs: 14, share: 1 } } }, ['tank', 'area', 'summon'], 79],
+  // Two walls and an open lane instead of a weak wall to break. Chapter one's main road brings thicker ones (c01-campaign MID_BODIES).
+  ['mid-demolition', '철거 작업자', 480, 5, 'far', ['wall', 'slam'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 } } }, ['tank', 'area', 'summon'], 79],
   ['mid-mycelium', '균사 거인', 430, 4, 'near', ['split', 'volley'], { split: { every: 9, count: 1, life: 5 } }, ['tank', 'ranged', 'summon'], 80],
   ['mid-coal', '석탄 노동 거인', 500, 5, 'far', ['coal', 'slam'], { coal: { every: 4 } }, ['tank', 'ranged', 'melee'], 82],
   ['mid-conductor', '악단 지휘자', 450, 4, 'far', ['march', 'slam'], { march: { every: 5 } }, ['tank', 'melee', 'summon'], 84],
@@ -195,7 +195,8 @@ export const battle = [
   foe('split', { tier: 2, targetPriority: 42, tags: ['melee', 'summon'], hp: 45, steer: PURSUIT.mixed, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1 }] }),
   foe('shield', { tier: 3, targetPriority: 66, tags: ['melee', 'tank'], defense: 'shield', hp: 55, speed: 2.4, steer: PURSUIT.front }),
   foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 36, speed: 4.4, r: 0.55, steer: PURSUIT.hunter, contact: contact('bite', blast('bomb')), death: bombDeath }),
-  foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 2.8, r: 0.55, attack: 4, steer: PURSUIT.slow, contact: drumContact, death: drumDeaths }),
+  // A walking foe that carries a drum: its body hits with its own attack; only drums on the road take a share of the squad.
+  foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 2.8, r: 0.55, attack: 4, steer: PURSUIT.slow, contact: crashContact, death: drumDeaths }),
   foe('leap', { tier: 2, targetPriority: 71, tags: ['fast', 'area'], hp: 45, attack: 5, move: { kind: 'leap', trigger: 8, warn: 1.1, ability: A('leap') } }),
   foe('healer', { tier: 3, targetPriority: 89, tags: ['support'], hp: 42, speed: 2, attack: 4, steer: PURSUIT.escort, abilities: [A('heal')] }),
   foe('thief', { tier: 2, targetPriority: 53, tags: ['drain'], hp: 36, speed: 0, drain: { reach: 4, frac: 0.35 } }),
