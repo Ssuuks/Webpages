@@ -293,6 +293,7 @@
 - `setRaidGate`
 - `setShake`
 - `setSkillAvoidRect`
+- `setSupportFaceTop`
 - `shadowAt`
 - `shake`
 - `sizeOverlay`
