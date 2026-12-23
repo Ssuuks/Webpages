@@ -14,8 +14,6 @@
 | `coinPct` | 공개 |  |  |
 | `dawnMap` | 공개 |  |  |
 | `dayDeco` | 공개 |  |  |
-| `decoCoins` | 공개 | ⚠ 시험·도구만 |  |
-| `decoDot` | 공개 | ⚠ 시험·도구만 | 놓지 않은 꾸미기가 있고 놓을 칸이 남았다 |
 | `decoInfo` | 공개 |  |  |
 | `decoOwned` | 공개 |  |  |
 | `freeOf` | 공개 |  |  |
@@ -29,7 +27,6 @@
 | `placedOf` | 공개 |  |  |
 | `progressOwned` |  |  |  |
 | `regionN` | 공개 |  |  |
-| `scarList` | 공개 | ⚠ 시험·도구만 | 지금 난 침식 흔적 전부(방어 시설 먼저) — 화면이 이름만 그린다 |
 | `settledTown` | 공개 |  | BT-C: 첫 정착(P01 L15 승리) 전에는 마을이 없어 꾸미기도 놓지 못한다 |
 | `shopOpen` | 공개 |  |  |
 | `slotsOf` | 공개 |  |  |
@@ -49,4 +46,3 @@
 | `JOY_NAMES` | 공개 |  |  |
 | `LIFE` | 공개 |  | 생활 시설(STORY.md 6.2) — 1회차 그 지역의 장을 끝내면(장 끝 꾸미기) 선다 |
 | `PLACES` | 공개 |  | 꾸미기를 놓는 곳: 건물(town.BUILDINGS) + 광장 |
-| `SCAR_NAMES` | 공개 | ⚠ 시험·도구만 |  |

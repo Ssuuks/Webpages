@@ -1,4 +1,4 @@
-/* 미소녀 영웅 그림 검사 — node --test squad/tests/heroines.mjs
+/* 미소녀 영웅 그림 검사
    (얼굴 30×30 · 2장, 뒷모습 16×20, 스킬 장) */
 import test from 'node:test';
 import assert from 'node:assert/strict';

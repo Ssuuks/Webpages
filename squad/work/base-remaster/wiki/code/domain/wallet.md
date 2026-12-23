@@ -12,8 +12,6 @@ M04: pure, catalog-backed balances
 | --- | --- | --- | --- |
 | `WalletError` | 공개 |  |  |
 | `arrayEntry` |  |  |  |
-| `blueprintCount` | 공개 | ⚠ 시험·도구만 |  |
-| `canPay` | 공개 | ⚠ 시험·도구만 | Costs are positive magnitudes, not signed deltas; no implicit conversion or reward netting |
 | `checkedBalances` |  |  |  |
 | `count` |  |  |  |
 | `createWallet` | 공개 |  |  |
@@ -26,6 +24,5 @@ M04: pure, catalog-backed balances
 | `own` |  |  |  |
 | `planWalletChange` | 공개 |  | Ordered plan: each prefix must be payable; no netting a future credit against an earlier debit |
 | `record` |  |  |  |
-| `reduceWallet` | 공개 | ⚠ 시험·도구만 | Reducer result is provisional until A01/P01 commit |
 | `validateWallet` | 공개 |  |  |
 | `walletBalance` | 공개 |  |  |

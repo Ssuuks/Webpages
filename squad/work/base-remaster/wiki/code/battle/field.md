@@ -10,7 +10,6 @@ CD-E04/E05-B BF — number gates (incl
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `cellValue` | 공개 | ⚠ 미사용 | Live value of an add/mul cell as it would apply now (projection) |
 | `clearSegment` | 공개 |  | Segment change: every BF body leaves (the new StageSpec restarts the cursors) |
 | `constrainSquad` | 공개 |  | R2 after the squad move: wind push, then dividers |
 | `consumeAndCull` | 공개 |  | After C1: a consumed prop (drum hit by the squad body) is removed (contact loss only, no explosion, no kill) |
@@ -29,7 +28,6 @@ CD-E04/E05-B BF — number gates (incl
 | `isOpen` | 공개 |  | Shutter cycle (bprop.cycle): open during the first 'open' s of every 'period' (shifted by 'offset'), from… |
 | `moveProps` | 공개 |  | R3: prop motion (sway / roll), shutter cycles and triggers |
 | `onKill` | 공개 |  | L2 kill of a prop (ev: the L2 kill event with the death point, E05-B P2-1): capture the immutable payload… |
-| `onPad` | 공개 | ⚠ 시험·도구만 |  |
 | `onPort` | 공개 |  | Port damage on a gate cell: every 'per' damage raises its value by 'step' up to 'cap' (no carry past the cap) |
 | `padsAt` | 공개 |  | One centre-point, inclusive x/z judgement for forward speed |
 | `propWindow` | 공개 |  | R3: props enter the window as L2 hp bodies; passed props are removed (no kill credit) |

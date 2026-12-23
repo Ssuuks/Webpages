@@ -12,6 +12,7 @@ import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
 import {biomeOf,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
 import {actorRegion} from '../../assets/pix/bg3-native-roster.js';
+import {C1_LEVELS,c1BossDef,isMidBossDef} from '../../assets/c1.js';
 import {arenaBot,runBossStage} from '../../tools/boss-duel-check.mjs';
 
 const content=await createProductBattleContent(),clone=x=>JSON.parse(JSON.stringify(x));
@@ -306,15 +307,18 @@ test('real stages: a midboss shows its act and an average squad clears it',()=>{
   for(const L of [1,4,9,17,24,33,39,47,59,83,99]){const r=runBossStage(content,L,{bot:'person1'});assert.equal(r.outcome,'won','L'+L);assert.ok(r.seconds>=7,JSON.stringify(r));assert.ok(r.acts>=1||r.lost['boss-clash'],JSON.stringify(r));}
 });
 
+// The stages of chapter one where a named boss or a final waits. ar-c01-stand checks every other stage.
+const BOSS_STAGES=Array.from({length:C1_LEVELS},(_,i)=>i+1).filter(L=>!isMidBossDef(c1BossDef(L)));
 test('real stages: an average squad that never moves loses to every named boss and final it reaches',()=>{
   const wins=[];
-  for(const L of [5,10,15,20,25,30,35,40,45,50,55,60,65,71,75,80,85,91,95,100,106,115])for(const bot of ['still','still-4','still4']){
+  for(const L of BOSS_STAGES)for(const bot of ['still','still-4','still4']){
     const r=runBossStage(content,L,{bot});
     assert.ok(r.seconds>0,'L'+L+' reached');if(r.outcome==='won')wins.push(L+':'+bot);
   }
   for(const L of [15,25,40,55,70])for(const bot of ['still','still-4','still4']){const r=runBossStage(content,L,{bot,chapter:2});assert.ok(r.seconds>0);if(r.outcome==='won')wins.push('2:'+L+':'+bot);}
   assert.deepEqual(wins,[]);
-  for(const L of [15,25,40,55,70])assert.equal(runBossStage(content,L,{bot:'person1',chapter:2}).outcome,'won','2:'+L);
+  // C02 L15, L55 and L70 are won by a moving squad in ar-cd-bal, with their length and acts.
+  for(const L of [25,40])assert.equal(runBossStage(content,L,{bot:'person1',chapter:2}).outcome,'won','2:'+L);
 });
 
 test('real stages: an average formation sees the fight and wins it; finals show their combo',()=>{

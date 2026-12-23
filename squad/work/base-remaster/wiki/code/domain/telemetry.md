@@ -26,7 +26,6 @@ P02: non-authoritative, post-commit diagnostic projection
 | `positiveId` |  |  |  |
 | `readState` |  |  |  |
 | `round` |  |  |  |
-| `sortieAdvice` | 공개 | ⚠ 시험·도구만 | Existing advice policies are reused, but distinguish rule lookup, observed facts and counterfactual estimates |
 | `summarizeTelemetry` | 공개 |  |  |
 | `terminalEntry` | 공개 |  | f is G01/G02/G03 terminal facts; result is the corresponding immutable BR result |
 | `total` |  |  |  |

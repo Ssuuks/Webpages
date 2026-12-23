@@ -20,15 +20,12 @@ BR5/6 save-only metadata
 | `integer` |  |  |  |
 | `newsHead` | 공개 |  |  |
 | `newsRows` | 공개 |  | Every unread row, oldest first |
-| `normalizeAcquisitions` | 공개 | ⚠ 시험·도구만 | Loading/migrating ownership is not a new acquisition |
-| `normalizeNews` | 공개 | ⚠ 시험·도구만 |  |
 | `normalizedNews` | 공개 |  |  |
 | `originOf` |  |  |  |
 | `owns` |  |  |  |
 | `pendingAcquisitions` | 공개 |  |  |
 | `pendingSettlements` | 공개 |  |  |
 | `recordAcquisition` | 공개 |  | Called only at a real new ownership mutation, in the same save transaction |
-| `takeNews` | 공개 | ⚠ 시험·도구만 |  |
 | `unique` |  |  |  |
 | `validToken` |  |  |  |
 

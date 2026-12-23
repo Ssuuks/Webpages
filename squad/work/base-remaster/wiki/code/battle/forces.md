@@ -38,7 +38,6 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | `runAllied` | 공개 |  | R6b (kit skills in loadout order, then targeted in source id order) |
 | `sameRiders` |  |  |  |
 | `sameSlots` | 공개 |  | Installed slots equal the desired ones (ability, auto policy and riders) |
-| `shotsOf` | 공개 | ⚠ 시험·도구만 |  |
 | `slot` |  |  |  |
 | `spawnBody` | 공개 |  | Body source. shape = BS squad shape for the current R |
 | `spawnHero` | 공개 |  |  |
@@ -59,4 +58,3 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `GROWTH_ENCOUNTER_MAX` | 공개 |  | CD-BAL: upper bound of the V3 encounter conversion (runtime applies min(this, growthEncounterScale)) |
-| `refreshPower` | 공개 | ⚠ 미사용 |  |

@@ -20,10 +20,3 @@
 | `getSheet` |  |  |  |
 | `rasterFieldSaw` | 공개 |  |  |
 | `recolorGate` |  |  |  |
-
-## 값
-
-| 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
-| --- | --- | --- | --- |
-| `BG3_FIELD_FILENAMES` | 공개 | ⚠ 시험·도구만 |  |
-| `FIELD_SAW_ART` | 공개 | ⚠ 시험·도구만 | One authored beveled blade |

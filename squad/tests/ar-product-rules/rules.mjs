@@ -252,9 +252,11 @@ test('보스 이름 띠: 회차와 지역에 맞는 이름 · 칭호가 있고 �
 });
 
 /* ---------- 배포 묶음 ---------- */
-test('sw.js 버전은 patch.js와 같고, 게임이 불러오는 모든 모듈이 오프라인 목록에 있다', () => {
+test('sw.js · RULES.md 버전은 patch.js와 같고, 게임이 불러오는 모든 모듈이 오프라인 목록에 있다', () => {
   const sw = src('sw.js');
-  assert.equal(/ver: '([\d.]+)'/.exec(src('assets/patch.js'))[1], /VERSION = 'squad-v([\d.]+)'/.exec(sw)[1]);
+  const ver = /ver: '([\d.]+)'/.exec(src('assets/patch.js'))[1];
+  assert.equal(/VERSION = 'squad-v([\d.]+)'/.exec(sw)[1], ver);
+  assert.ok(src('RULES.md').slice(0, 1500).includes(ver), 'RULES.md 머리의 버전');
   const seen = new Set(), todo = [...src('index.html').matchAll(/(?:src|href)="\.\/(assets\/[^"]+\.js)"/g)].map((m) => m[1]);
   assert.ok(todo.length, 'index.html이 모듈을 부른다');
   while (todo.length) {

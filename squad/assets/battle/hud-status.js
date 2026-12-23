@@ -222,8 +222,8 @@ export function bossHudModel(s){
     if(act&&roles[i]===b.act)continue;
     const state=states[i];if(state==='idle')continue;
     const role=roles[i], gauge=state==='warn'&&role==='charge'?b.chargeInterrupt:null;
-    const label=gauge?.need>0?patName(s.cyc??1,s.L,role)+' 예고 · 쏴서 막기 '+number(Math.max(0,Math.ceil(gauge.need-gauge.damage)))
-      :patName(s.cyc??1,s.L,role)+(state==='warn'?' 예고':' 중');
+    const label=gauge?.need>0?patName(role)+' 예고 · 쏴서 막기 '+number(Math.max(0,Math.ceil(gauge.need-gauge.damage)))
+      :patName(role)+(state==='warn'?' 예고':' 중');
     out.push({key:String(i),label,icon:patIcon(role),state});
   }
   return out;

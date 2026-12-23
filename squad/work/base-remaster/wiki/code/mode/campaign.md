@@ -13,6 +13,4 @@ G01 owns calibrated selection and launch policy; no battle or permanent writes
 | `campaignGrowthV3` | 공개 |  | CD-BAL product scope (2026-12-22): a NEW main-story sortie of chapter 1 or 2 launches with combat growth V3… |
 | `campaignLaunchOptions` | 공개 |  |  |
 | `campaignLearning` | 공개 |  |  |
-| `campaignOptionsFromRoster` | 공개 | ⚠ 시험·도구만 | A01 port: M02 owns permanent growth, E06 owns combat scaling |
 | `createCampaignGenerator` | 공개 |  |  |
-| `localId` |  | ⚠ 시험·도구만 |  |

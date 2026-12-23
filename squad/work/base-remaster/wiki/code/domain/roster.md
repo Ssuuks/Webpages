@@ -40,7 +40,6 @@
 | `progressOrigin` |  |  |  |
 | `reduceRoster` | 공개 |  | wallet port: {balance(id), plan(changes)} over one immutable M04 snapshot |
 | `removeSupport` |  |  |  |
-| `rosterFacts` | 공개 | ⚠ 시험·도구만 |  |
 | `rulesOf` | 공개 |  |  |
 | `score` |  |  |  |
 | `sequence` |  |  |  |
@@ -48,8 +47,6 @@
 | `snapshotOf` |  |  |  |
 | `stable` |  |  |  |
 | `stage` |  |  |  |
-| `summonOdds` | 공개 | ⚠ 시험·도구만 |  |
-| `summonTarget` | 공개 | ⚠ 시험·도구만 |  |
 | `supportSlotCount` | 공개 |  |  |
 | `supportSlots` |  |  | 전투·정산에는 기존의 밀집 배열을 전달한다 |
 | `supportsOpen` |  |  |  |
@@ -66,9 +63,3 @@
 - `add`
 - `credit`
 - `join`
-
-## 값
-
-| 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
-| --- | --- | --- | --- |
-| `UPG_CYCLE_K` | 공개 | ⚠ 미사용 |  |

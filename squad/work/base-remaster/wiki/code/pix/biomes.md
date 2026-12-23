@@ -18,7 +18,5 @@
 | --- | --- | --- | --- |
 | `BIOME_EXTRA` | 공개 |  |  |
 | `BIOME_PATCH` | 공개 |  | 기존 두 지역에 더할 키(사막: 모래 언덕, 눈: 지금 눈) — art.js BIOME.desert/snow에 Object.assign |
-| `HILLS` | 공개 | ⚠ 미사용 | 언덕 모양 설명(ground.js가 그린다) |
 | `PROP_SHEETS` | 공개 |  |  |
 | `PROP_WORLD_H` | 공개 |  | 세계 높이(m): 줄 수 / 7.5 |
-| `WEATHER` | 공개 | ⚠ 미사용 |  |

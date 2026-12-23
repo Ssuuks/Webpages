@@ -13,7 +13,6 @@ G03 selection and fixed-front admission; shared deterministic generation is supp
 | `initRaidFront` |  |  |  |
 | `prepareRaidScreen` | 공개 |  |  |
 | `raidFrontTuning` |  |  |  |
-| `raidOptionsFromRoster` | 공개 | ⚠ 시험·도구만 |  |
 | `selectRaidMix` | 공개 |  |  |
 | `selectRaidPlan` | 공개 |  |  |
 | `selectRaidRow` | 공개 |  |  |

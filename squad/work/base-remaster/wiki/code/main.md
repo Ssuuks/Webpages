@@ -87,7 +87,6 @@
 | `endlessMapOpen` |  |  | BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만) |
 | `endlessOpen` |  |  |  |
 | `endlessScreen` |  |  |  |
-| `endlessUnl` |  | ⚠ 미사용 |  |
 | `endlessUnlocksNow` |  |  | 이번 판에 여는 무한모드 빌드 해금 { unl, flame, relics, next }(store.endlessUnlocks — 저장에서 셈, 시험 주소가 있으면 그 값) |
 | `endlessV3Test` |  |  | ?v3=1 test sortie (64 troops, firepower 10): only in a memory profile (Test Lab town.html), never on the… |
 | `enhLine` |  |  |  |
@@ -321,7 +320,6 @@
 | `settlementPending` |  |  |  |
 | `shipLog` |  |  |  |
 | `show` |  |  |  |
-| `showArenaSpeech` |  |  | 보스 등장 띠(0.2초 뒤부터 1.4초)가 지나간 뒤에 띄운다 — 띠의 이름·칭호·대사를 덮지 않게(보스 체력 막대와 같은 1.6초) |
 | `showBalanceNote` |  |  |  |
 | `showBondScene` |  |  |  |
 | `showBossBarLater` |  |  |  |
@@ -402,12 +400,3 @@
 | `watchTips` |  |  |  |
 | `withRunSettlement` |  |  | 타이틀에서 판을 바꾸는 일(출격 · 포기 · 이어하기): 이 탭이 저장할 수 있고 보관된 방어전 결과가 없을 때만 |
 | `writeFailureText` |  |  | 판 끝 저장 실패 안내: 결과를 보관한 단계에 따라 창을 닫았을 때 어떻게 되는지를 다르게 말한다 |
-
-## 값
-
-| 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
-| --- | --- | --- | --- |
-| `TIP_CUT` |  | ⚠ 미사용 | first: 다가오는 것을 알리는 안내(처음 보는 장애물 — 45m 앞에서 와서, 밀린 안내 뒤에 서면 지나간 뒤에 뜬다) |
-| `TIP_CUT_FIRST` |  | ⚠ 미사용 | first: 다가오는 것을 알리는 안내(처음 보는 장애물 — 45m 앞에서 와서, 밀린 안내 뒤에 서면 지나간 뒤에 뜬다) |
-| `TIP_SHOW` |  | ⚠ 미사용 | first: 다가오는 것을 알리는 안내(처음 보는 장애물 — 45m 앞에서 와서, 밀린 안내 뒤에 서면 지나간 뒤에 뜬다) |
-| `decoView` |  | ⚠ 미사용 |  |

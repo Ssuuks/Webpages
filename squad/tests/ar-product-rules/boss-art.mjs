@@ -1,4 +1,4 @@
-/* 지역 보스 검사(그래픽 업그레이드 2) — node --test squad/tests/bosses.mjs
+/* 지역 보스 검사(그래픽 업그레이드 2)
    보스는 그림만 바뀐다: 크기·닻·몸통 폭(총알 받는 띠)·예고 자세가 지금 보스와 같은 약속을 지키는지 잰다. */
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -16,11 +16,9 @@ AR-I-M05: permanent village/services owner
 | `own` |  |  |  |
 | `projection` |  |  | Context = exact current M01 progress, M02 roster, M03 defense, and a read-only N02 bond projection (legacy… |
 | `questDecision` | 공개 |  |  |
-| `questFactsFromLegacy` | 공개 | ⚠ 시험·도구만 | Adapter for a complete legacy/oracle end view |
 | `questState` |  |  | Active quest predicates use only terminal metrics; absent facts are not zero |
 | `record` |  |  |  |
 | `reduceVillage` | 공개 |  | A01 executes the ordered steps against the same provisional envelope |
 | `snapshot` |  |  |  |
 | `stable` |  |  |  |
 | `villageFacts` | 공개 |  |  |
-| `villageQuery` | 공개 | ⚠ 시험·도구만 |  |

@@ -1,5 +1,4 @@
-/* 배경 음악 자료(assets/music.js)와 소리 배선 검사 — 브라우저 없이 자료·글만 본다.
-   실행: node --test squad/tests/sound.mjs */
+/* 배경 음악 자료(assets/music.js)와 소리 배선 검사 — 브라우저 없이 자료·글만 본다. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

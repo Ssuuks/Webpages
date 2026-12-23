@@ -11,9 +11,7 @@ Static village illustration + unlocked functional menus
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `createTownView` | 공개 |  |  |
-| `nextText` | 공개 | ⚠ 미사용 | '다음 단계' 한 줄 |
 | `recordTitle` | 공개 |  |  |
-| `rescueLine` | 공개 | ⚠ 미사용 | 레벨 카드의 '구조 n/m' 한 줄(회차의 레벨 L — 구조는 1 · 2회차 이야기의 몫) |
 | `villageGroups` | 공개 |  |  |
 | `villageMenus` | 공개 |  | Records are a home shortcut, not an operations-center tab |
 

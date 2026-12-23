@@ -16,7 +16,6 @@
 | `finite` |  |  |  |
 | `fn` |  |  |  |
 | `gateAlts` | 공개 |  | 지난 게이트 줄의 다른 칸 결과(같은 순간의 숫자 — 쏴서 올린 값 그대로) |
-| `gearGap` | 공개 | ⚠ 시험·도구만 | 이 레벨을 맞춘 '기대 강화'(core.expectAt)보다 시작 병력·화력이 낮은가 |
 | `hasTags` | 공개 |  |  |
 | `mulText` | 공개 |  | 코인 배수 글자: 1.5 → '×1.5', 2 → '×2' |
 | `nearMiss` | 공개 |  | 근소한 패배. arenaN = 경기장에 들어섰을 때 병력 |
@@ -26,9 +25,6 @@
 | `rowOrdinal` | 공개 |  | 그 줄이 레벨의 몇 번째 게이트 줄인가(앞에서부터 1, 2, …) |
 | `supportSize` | 공개 |  | own = 그 플레이어가 실제로 들고 가는 { start(시작 병력), fire(화력 단계) } — 기대 강화보다 모자라면 core.supportFor가 그만큼 더 준다 |
 | `tagOf` | 공개 |  | 레벨 태그: { tag: '' / 'hard' / 'super' / 'rest', label, coinMul } |
-| `unlockAt` | 공개 | ⚠ 시험·도구만 | lvU 단계 위로 더 사려면 깨야 하는 레벨(그 레벨을 깨면 maxL = 그 레벨 + 1) |
-| `upgLimit` | 공개 | ⚠ 시험·도구만 | 지금 진행(maxL)에서 새로 살 수 있는 강화 단계 상한 |
-| `upgState` | 공개 | ⚠ 시험·도구만 | 강화 하나의 상태: { lv, cap, canBuy, locked(상한에 걸림), maxed, at(깨야 하는 레벨) } |
 
 ## 값
 

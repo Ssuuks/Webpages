@@ -25,9 +25,3 @@
 - `renderBoard`
 - `renderDawn`
 - `renderLab`
-
-## 값
-
-| 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
-| --- | --- | --- | --- |
-| `BOARD_LOCK` | 공개 | ⚠ 미사용 |  |

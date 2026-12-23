@@ -11,8 +11,6 @@ Shared scalar contracts for new callers
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `ValidationError` | 공개 |  |  |
-| `readClockMs` | 공개 | ⚠ 시험·도구만 | ClockPort: () =› number, milliseconds |
-| `readEntropy` | 공개 | ⚠ 시험·도구만 | EntropyPort: () =› number in (0,1) |
 | `requireCount` | 공개 |  |  |
 | `requireFinite` | 공개 |  |  |
 | `requireUint32` | 공개 |  |  |

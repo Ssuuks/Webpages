@@ -11,11 +11,9 @@ G02 generation and build policies
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `allowGrowthOfferCard` | 공개 |  |  |
-| `endlessOptionsFromRoster` | 공개 | ⚠ 시험·도구만 |  |
 | `growthHero` |  |  |  |
 | `growthOffer` | 공개 |  |  |
 | `growthOfferCard` | 공개 |  |  |
-| `localId` |  | ⚠ 시험·도구만 |  |
 | `modeApplyEndlessCratePolicy` | 공개 |  |  |
 | `modeFinishEndlessBoss` | 공개 |  |  |
 | `modeMakeOffer3` | 공개 |  |  |

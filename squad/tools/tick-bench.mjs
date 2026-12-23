@@ -1,7 +1,7 @@
 // Battle tick A/B bench (OPT-01). Times session.step + syncCampaignView per tick for fixed campaign/raid/endless
 // scenarios with the product content. Each measurement runs in a fresh Node process and base/candidate processes
 // alternate order every round, so JIT state and machine drift do not favour one side. No hashing in the timed loop;
-// use squad/tests/ar-cd-e08/perf-parity.mjs for result identity.
+// the battle suites (tests/ar-cd-e0*) check result identity.
 //
 //   node squad/tools/tick-bench.mjs                       # this checkout, 3 rounds
 //   node squad/tools/tick-bench.mjs --base ../main-wt     # A/B against another checkout (worktree of main)

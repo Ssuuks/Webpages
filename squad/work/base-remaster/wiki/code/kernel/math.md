@@ -12,4 +12,3 @@ Preserve comparison order (including NaN and signed zero)
 | --- | --- | --- | --- |
 | `clamp` | 공개 |  | Preserve comparison order (including NaN and signed zero) |
 | `nice` | 공개 |  | 보기 좋은 숫자로 반올림 |
-| `overlap` | 공개 | ⚠ 시험·도구만 |  |

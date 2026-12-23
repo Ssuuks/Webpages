@@ -6,28 +6,20 @@
 
 파일 설명 주석 없음.
 
-> ⚠ **시설 정의와 계산은 지금도 쓰지만, 건설·훈련·장비·자동 방어를 확정하는 함수는 옛 경로다.** ⚠ 표시 함수를 고쳐도 게임은 바뀌지 않는다. 현재 경로: [domain/defense.js](domain/defense.md)
-
 ## 함수
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `applyLoss` | 공개 |  | R에 따라: 홀린 주민(종탑 · 확성기면 바로 정신을 차린다), R ‹ 0.9면 침식 흔적 하나(공병조가 막는다 → 바리케이드가 먼저 → 다른 시설, 감시탑은 마지막) · 부상 |
-| `applyRaidSettlement` | 공개 | ⚠ 시험·도구만 | Terminal-only receipt: direct reward/injury, village effects and the run id belong in one caller-owned… |
 | `autoCalc` | 공개 |  | 자동 방어 DR: R=(P+Q)/T+S |
 | `autoCost` | 공개 |  |  |
-| `autoDefend` | 공개 | ⚠ 시험·도구만 | 자동 방어: 1.5B + 소모품을 내고 확률대로 |
-| `autoExpect` | 공개 | ⚠ 미사용 | 자동 방어 기대값(도구 · 시험): 1.5B를 내고 확률 p로 1.4B |
 | `autoOpen` | 공개 |  | 무엇이 열렸나 · 값 |
 | `autoWhy` | 공개 |  |  |
 | `bellBack` | 공개 |  | 종탑: 방어전에서 잃은 병사 일부가 판 끝에 돌아온다(단계마다 10% — 결과 화면의 남은 병력) |
-| `buildFac` | 공개 | ⚠ 시험·도구만 |  |
 | `consCost` | 공개 |  |  |
 | `consFix` | 공개 |  | 소모품: 고른 것 { guard: 0/1, ammo: 0~2, flare: 0/1 } → 쓸 수 있게 고친 것 · 값 · S |
 | `consShare` | 공개 |  |  |
-| `craftKit` | 공개 | ⚠ 시험·도구만 |  |
 | `ensureFort` | 공개 |  |  |
-| `equipKit` | 공개 | ⚠ 시험·도구만 | 조에 장비를 단다(id '' = 뗀다 — 떼면 창고로 돌아온다) |
 | `f2` |  |  |  |
 | `facCost` | 공개 |  | 다음 단계 값: { lv(다음), coin, parts, bp(설계도가 있어야 하나), bpOk } / null(3단계) |
 | `facCount` | 공개 |  |  |
@@ -36,20 +28,15 @@
 | `facShare` | 공개 |  | 시설 몫 F(침식된 시설은 빠진다) |
 | `facSlots` | 공개 |  |  |
 | `facUnlocked` | 공개 |  | 이야기에 맞춰 여는 시설(종탑·조명등·의무실)은 그 전에 지었으면 그대로 쓰고 강화한다 |
-| `fortDot` | 공개 | ⚠ 시험·도구만 | 수비대 막사 · 방어 시설 건물의 점: 고칠 곳이 있다 |
-| `giveXp` |  | ⚠ 시험·도구만 |  |
 | `guardPower` | 공개 |  | 지금 수비대의 P(다친 사람 · 쉬는 조 빼고) |
 | `hireCost` | 공개 |  |  |
-| `hireDefend` | 공개 | ⚠ 시험·도구만 | 완전 위임: 2.5~3B, 반드시 막는다 |
 | `hireOpen` | 공개 |  |  |
 | `hurtLess` | 공개 |  | 부상 낫는 속도: 의무실 · 구급 상자(다치지 않은 조가 들고 있으면) — 한 번 빨리 |
 | `kitCost` | 공개 |  |  |
 | `needRepair` | 공개 |  | 복구(STORY.md 7.8) |
 | `news` |  |  |  |
-| `opens` |  | ⚠ 시험·도구만 |  |
 | `passRoll` | 공개 |  | 지나간 행렬의 정리 굴림 — 행렬마다 정해진 값(같은 저장을 다시 열어도 같다) |
 | `pay` |  |  |  |
-| `payCons` | 공개 | ⚠ 미사용 | 직접 방어전을 시작할 때 소모품 값을 낸다(지면 다시 할 때도 그 판의 몫을 낸다) |
 | `powerOf` | 공개 |  | 수비대 g({ n, gun, armor, units: ({ cls, grade, lv?, kit? }) })의 P와 조 몫 합 |
 | `powerSummary` |  |  |  |
 | `raidBellReturned` | 공개 |  | DR results must report actual returned troops, never recalculate from the current save |
@@ -62,14 +49,11 @@
 | `repairCost` | 공개 |  |  |
 | `repairRun` | 공개 |  | 복구 의뢰 판의 행렬(그 회차에서 경보가 온 가장 늦은 행렬 — 없으면 첫 행렬) |
 | `scarred` | 공개 |  |  |
-| `setScarMore` | 공개 | ⚠ 시험·도구만 | 10-E1: fort.mark는 옛 저장 이력만 보존한다 |
 | `sideReward` | 공개 |  | 막았을 때 받는 것(자동 · 위임) — 직접 보상(guard.raidReward)의 몫 |
 | `syncDefense` | 공개 |  | guard.syncRaid(결성 · 지나감) + 감시탑 선물(1회차 L30 새벽) + 지나간 행렬 정리(수수료 · 보상 없는 자동 방어 — 지면 잠시의 상태) |
-| `takeNews` | 공개 | ⚠ 시험·도구만 | 아직 안 본 정리 소식(화면이 보여 주고 지운다) |
 | `threatOf` | 공개 |  | 행렬 (c, k)의 위협 T = 기본 수비대(표의 줄 — 조는 Lv1 · 장비 없음)의 P ÷ r0 |
 | `today` |  |  | 막사: 훈련 · 전술 장비(STORY.md 7.3) |
 | `trainCost` | 공개 |  |  |
-| `trainUnit` | 공개 | ⚠ 시험·도구만 |  |
 | `trainedToday` | 공개 |  |  |
 | `unitShare` |  |  |  |
 | `up` |  |  |  |

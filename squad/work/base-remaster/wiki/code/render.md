@@ -10,7 +10,7 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `SKINS` |  |  | 렌더러가 쓰는 프레임 번호(시트 길이와 맞는지 tests/art.mjs가 검사한다) |
+| `SKINS` |  |  | 렌더러가 쓰는 프레임 번호(시트 길이와 맞는지 tests/ar-product-rules/art.mjs가 검사한다) |
 | `advanceFireFrame` | 공개 |  | 화면 해상도만 분리한다 |
 | `battlePixelScale` | 공개 |  |  |
 | `bg3FormationDepthScale` | 공개 |  | Hold the leading row and widen only in screen depth |
@@ -53,7 +53,6 @@
 | `formArrange` | 공개 |  | 구성 → 줄 배치 { rows: ((단계, …) 앞줄부터), sizes, key, cost } |
 | `formGeom` | 공개 |  | 대형 자리 크기(px): W = 옆 폭(2R), S = 맨 앞줄 발 ~ 맨 뒷줄 발의 화면 높이 = D·(vf + vb) |
 | `formPositions` | 공개 |  | 자리(m, 분대 가운데 기준) — 정확한 배율로 매 프레임 다시 잰다 |
-| `formationPlan` | 공개 | ⚠ 시험·도구만 | 한 번에: 병력 n, 분대 반지름 R, 배율 → { comp, arr, g, units: ({ t, x, z, r, j }) } (테스트·처음 그릴 때) |
 | `gatePanelStyle` | 공개 |  | Arithmetic colors match the title mark |
 | `greedyComp` | 공개 |  | 자릿수 그대로 나누기: 205 → (5, 0, 2, 0) (병사, 10, 100, 1000) |
 | `groundPixelView` | 공개 |  |  |
@@ -335,21 +334,20 @@
 | `BODY_WALK` | 공개 |  | 걷기(사용자 요청 2026-12-19): 본대 걷는 병사는 총구 불꽃처럼 4묶음으로 걸음 위상을 나누고(같은 묶음은 같은 칸), 걷는 동안 병사·특수병·영웅이 들썩인다 |
 | `DOOR_D` | 공개 |  | 벽·장갑문의 그린 높이·두께(m — 폭은 둘 다 x0~x1 그대로) |
 | `DOOR_H` | 공개 |  | 벽·장갑문의 그린 높이·두께(m — 폭은 둘 다 x0~x1 그대로) |
-| `FIRE_IGNITE` | 공개 |  | 불 지대(화염병 — 무한모드 4단계)의 바닥 타일: 한 변 FIRE_TILE m의 바둑판(그린 네모 = core hitShapes 'fire' = 타는 네모, tests/art.mjs) |
-| `FIRE_TILE` | 공개 |  | 불 지대(화염병 — 무한모드 4단계)의 바닥 타일: 한 변 FIRE_TILE m의 바둑판(그린 네모 = core hitShapes 'fire' = 타는 네모, tests/art.mjs) |
+| `FIRE_IGNITE` | 공개 |  | 불 지대(화염병 — 무한모드 4단계)의 바닥 타일: 한 변 FIRE_TILE m의 바둑판(그린 네모 = core hitShapes 'fire' = 타는 네모,… |
+| `FIRE_TILE` | 공개 |  | 불 지대(화염병 — 무한모드 4단계)의 바닥 타일: 한 변 FIRE_TILE m의 바둑판(그린 네모 = core hitShapes 'fire' = 타는 네모,… |
 | `FORM_IN` | 공개 |  |  |
 | `FORM_LIM` | 공개 |  | 채우기 기준(그림 폭 합 ÷ (줄 수 m0 × 몸 폭 W)): 모자라면(min 미만이거나 줄마다 두 장이 안 되면) 큰 단계부터 열 장으로 쪼개되 max를 넘지 않게 |
-| `FORM_P` | 공개 | ⚠ 미사용 | 그림자(둥근 네모) 지수 |
 | `FRAMES` | 공개 |  |  |
 | `GLYPH_PAIRS` | 공개 |  | 화면에 쓰는 글자 색 조합 전부(쉬는 틈에 미리 굽는다 — 그리는 중에 아틀라스에 굽지 않게, T1) |
-| `HB_COL` | 공개 |  | 충돌 크기 보기(?hitbox=1)의 색 — core.hitShapes가 돌려주는 모양 종류(k)마다 하나(tests/art.mjs가 장애물이 있는 판의 모든 k를 본다) |
+| `HB_COL` | 공개 |  | 충돌 크기 보기(?hitbox=1)의 색 — core.hitShapes가 돌려주는 모양 종류(k)마다 하나(tests/ar-product-rules/art.mjs가 장애물이 있는 판의 모든… |
 | `LEAN_REACH` | 공개 |  | 총구에서 출발한 탄 그림이 실제 줄로 모이는 정도(m) |
 | `PACK_SHOULDER` | 공개 |  |  |
 | `RELIC_COL` | 공개 |  | 유물(무한모드 3·5단계)의 색: 보라 테두리 + 금빛 — 카드(index.html .pick-card.relic)·HUD 줄·나침반 표시가 같은 짝 |
 | `RELIC_GOLD` | 공개 |  | 유물(무한모드 3·5단계)의 색: 보라 테두리 + 금빛 — 카드(index.html .pick-card.relic)·HUD 줄·나침반 표시가 같은 짝 |
 | `SCENERY_STEP` | 공개 |  | 길가 소품 자리(순수 함수): 9u마다 양쪽에 하나 |
 | `TANK_GAP` | 공개 |  | 줄 높이(px, 맨 앞줄 발 0 ~ 맨 뒷줄 발 S): 고르게 |
-| `TIER` | 공개 |  | 합친 병사 단계 — 그림 크기(외곽선 포함 px)는 art.js 시트와의 약속(tests/art.mjs가 spriteBox로 검사한다) |
+| `TIER` | 공개 |  | 합친 병사 단계 — 그림 크기(외곽선 포함 px)는 art.js 시트와의 약속(tests/ar-product-rules/art.mjs가 spriteBox로 검사한다) |
 | `TROOP_ART_SCALE` | 공개 |  | 분대 대형(SIM 8 충돌 크기 + 합친 병사): 그린 무리 = 시뮬레이션의 분대 몸 — 줄마다 왼쪽 끝 그림의 왼쪽 가장자리가 −R, 오른쪽 끝이 +R, 맨 앞줄 발이… |
 | `WALK_BOB_DOTS` | 공개 |  |  |
 | `WALL_H` | 공개 |  | 벽·장갑문의 그린 높이·두께(m — 폭은 둘 다 x0~x1 그대로) |

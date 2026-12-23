@@ -2,6 +2,8 @@
 
 사용자와 합의한 범위: 도트 그래픽, 특수병과 3종, 영웅 3명(스킬은 **버튼으로 직접**, 설정에서 자동 가능), 판 중간 이어하기·백업 코드, 배경음악, 리뷰에서 나온 버그 수정. 미룬 것은 맨 아래.
 
+> 이 문서는 v2 설계 당시의 기록이다. 전투는 `assets/battle/`, 저장은 `assets/app/` · `assets/persistence/`로 옮겨 갔고 여기 적힌 함수 일부는 지웠다. 지금 규칙은 [RULES.md](RULES.md), 지금 코드는 [엔진 안내](work/base-remaster/wiki/engine.md)를 본다.
+
 ## 1. 원칙
 
 - 시뮬레이션(`assets/core.js`)은 DOM 없는 순수·결정적 코드다. 새 상태도 평범한 JSON 객체(Map·Set·함수 금지)라 판 중간 저장이 그대로 된다.
@@ -68,7 +70,7 @@ lv.marks / s.marks = [{ t:'surge', z }]   // 몰이 청크 시작 — MARK_AHEAD
 
 3단계 약속(SIM 7):
 
-- `slamZone(slam, R)` → `{ x0, x1 }`: 내려찍기가 실제로 맞는 범위(칸 ± `SLAM_EDGE`·R, 길 안). 렌더러는 이 범위를 빨갛게, 가장자리에 밝은 선을 그린다 — `slamHits`와 같은 범위(테스트). 예고 중 범위 밖의 분대는 가장자리(`SLAM_STOP`)에서 멈춘다.
+- `slamZone(slam, R)` → `{ x0, x1 }`: 내려찍기가 실제로 맞는 범위(칸 ± `SLAM_EDGE`·R, 길 안). 렌더러는 이 범위를 빨갛게, 가장자리에 밝은 선을 그린다. 예고 중 범위 밖의 분대는 가장자리(`SLAM_STOP`)에서 멈춘다.
 - `slamFairWarn(x, vx, R, x0, x1, laneW)`·`moveTimeFrom(d, vx)`·`TURN`: 움직이는 분대의 공정한 예고(반대로 가던 속도를 멈추는 시간 + 밀린 거리).
 - 독침은 `spitEscape`가 피할 쪽을 찾을 때만 쏜다(없으면 `SPIT_WAIT` 0.25초 뒤 다시 본다).
 - `POP`에 `pump`(덧셈 칸을 쏘아 올리는 집중한 사람) — `humanBot(seed, err, skill, { pump })`. `POP_K` 48. `BOSS_SPEC.*.band.pump`, `band.w`.
@@ -90,7 +92,7 @@ hitShapes(s) → [{ k, x0, x1, z0, z1, ell? }]   // 시뮬레이션이 실제로
 - 벽·상자·철창·독침은 분대 몸 ±hitHalf와 x로 겹친 몫(`ov` = 겹친 폭 / 2·hitHalf). 벽·상자·철창 손실은 `min(ceil(체력/10 × min(1, 2ov)), ceil(n × ov))` — 걸친 폭의 병사까지만.
 - 봇·레벨 생성(`foeLeftover`·`waveLeak`)·독침 공정성(`spitEscape`)은 그린 크기(R, R + 0.8r)로 판단한다 — 사람이 보고 피하는 크기, 은혜는 덤.
 - 보스 총알 판정(±`BOSS_HIT` 1.8)·짓밟기(옆 판정 없음)·내려찍기(`slamZone`)는 그대로.
-- 렌더러: `formationPlan(n, R, ppm, vf, vb, pb)`(대형 — 합친 병사 구성 `composeSquad`·이어 가기 `nextComp`·줄 배치 `formArrange`·자리 `formPositions`, 단계 표 `TIER`, 기준 `FORM_LIM`. 줄마다 옆 끝 그림 = ±R, 맨 앞·뒷줄 발 = ±(0.55R − `FORM_IN`)), `slotPos`·`heroZ`(특수병·영웅은 무리 뒤, 분대 폭 안)를 내보낸다(테스트가 읽는다). 그림자도 같은 네모. 보스 총알 판(보스 − 1m)을 지난 총알은 보스 그림 뒤에(정렬 항목 k 11) 그린다. 짓밟기(`stomp`)마다 분대 뒤 끝 ~ 보스 발의 길 전체를 0.22초 밝힌다. 독침 고리는 `SPIT_R`.
+- 렌더러: 대형(합친 병사 구성 `composeSquad`·이어 가기 `nextComp`·줄 배치 `formArrange`·자리 `formPositions`, 단계 표 `TIER`, 기준 `FORM_LIM`. 줄마다 옆 끝 그림 = ±R, 맨 앞·뒷줄 발 = ±(0.55R − `FORM_IN`)), `slotPos`·`heroZ`(특수병·영웅은 무리 뒤, 분대 폭 안)를 내보낸다(테스트가 읽는다). 그림자도 같은 네모. 보스 총알 판(보스 − 1m)을 지난 총알은 보스 그림 뒤에(정렬 항목 k 11) 그린다. 짓밟기(`stomp`)마다 분대 뒤 끝 ~ 보스 발의 길 전체를 0.22초 밝힌다. 독침 고리는 `SPIT_R`.
 - 충돌 크기 보기: `renderer.setHitbox(on)`·`renderer.hitbox`·`info.hitbox`, 화면은 `?hitbox=1`·`__squad.hitbox`. `hitShapes`만 그린다(그림과 같은 시간축으로 분대를 보간).
 - 배치 유지: `calibrateLevel(key, tries, keep = keepAttempt(key))` — 보정 표에 이미 적힌 배치(`CALT.keep[L]`, 없으면 `CALT.levels[L].attempt`, 어느 SIM이든)를 먼저 보고, 새 규칙의 보정·배치 검사를 넘으면 그대로 쓴다. `tools/caltable.mjs --keep <표>`(기본: 지금 표). SIM 8 표는 SIM 7 표를 keep으로 만들었다(L1~60 배치는 모두 그대로). 표 밖 레벨(그 자리 보정)과 `benchlib.timeCal`은 keep 없이. SIM 9: 배치마다 먼저 새 규칙 그대로, 서 있기만 해도 이기면 같은 배치를 `buildLevel(L, attempt, bare = true)`(빨간 칸 끝 = `cap0`, 특수병은 SIM 8 배치 그대로)로 다시 보정하고, 보스 올리기(`qaBoost`)는 bare에서만 — 표의 `bare`(`CAL_FIELDS`).
 - 난이도 유지(SIM 8 — 스치기가 안 무는 만큼): 거구 상한 `BRUTE_CAP` 0.4 → 0.55, 일반 L11+ 보스 `BOSS_SPEC.normal.m` 0.55 → 0.565, 어려움(L15+) 판 중 위협 `TAG_THREAT.hard` 1.2 → 1.25, 일반 L11+ 보스 도착 `BOSS_SPEC.normal.c` 1.0 → 1.04(맞붙는 승리가 상한 50%에 붙지 않게). 지킨 줄 판돈 칸은 그대로(20~35%) — 알던 레벨의 게이트 숫자가 바뀌지 않게. 졸개 체력(`GRUNT_HP`)은 SIM 7 그대로.

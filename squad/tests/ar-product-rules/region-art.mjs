@@ -1,5 +1,5 @@
-/* 지역별 좀비 옷·땅·소품 검사 — node --test squad/tests/skins.mjs (그래픽 업그레이드 2; 그림만, 시뮬레이션은 그대로)
-   보스 쪽 항목(보스 시트·왕관·소개 글)은 bosses.js 쪽 검사가 더한다. */
+/* 지역별 좀비 옷·땅·소품 검사 (그래픽 업그레이드 2; 그림만, 시뮬레이션은 그대로)
+   보스 쪽 항목(보스 시트·왕관)은 boss-art.mjs가 본다. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SHEETS, PAL, BIOME, OUT, WORLD_H, SKIN, skinOf, biomeSheets } from '../../assets/pix/art.js';

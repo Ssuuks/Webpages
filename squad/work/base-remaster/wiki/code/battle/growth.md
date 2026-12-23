@@ -42,7 +42,6 @@
 | `HERO_GROWTH_ROLES` | 공개 |  |  |
 | `KILLS_PER_STEP` | 공개 |  |  |
 | `MAX_GROWTH_BONUS_PCT` | 공개 |  |  |
-| `MAX_GROWTH_STEP` | 공개 | ⚠ 시험·도구만 | 20 at the CG-01 step |
 | `SPECIAL_DAMAGE_COEFFICIENTS` | 공개 |  |  |
 | `TROOP_PROMOTION_TRIAL` | 공개 |  | First lifetime Peak crossings only |
 | `WORLD_UNIT_MM` | 공개 |  | 전투 성장 V3의 공식과 계수 |

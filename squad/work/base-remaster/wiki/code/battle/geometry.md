@@ -14,10 +14,7 @@ B01 collision/motion primitives, extracted from pinned main core.js
 | `heroDepthOffset` | 공개 |  | Main hero follows the squad center, just outside its front/rear edge |
 | `hitHalf` | 공개 |  |  |
 | `moveTime` | 공개 |  |  |
-| `moveTimeFrom` | 공개 | ⚠ 시험·도구만 |  |
 | `radiusWithCap` | 공개 |  |  |
-| `slamDodgeDist` | 공개 | ⚠ 시험·도구만 | 내려찍기 구역 (x0, x1)을 피하려면 분대 중심이 움직여야 하는 거리(맞는 자리가 아니면 0) |
-| `slamFairWarn` | 공개 | ⚠ 시험·도구만 | 움직이는 분대의 공정한 내려찍기 예고(P14, 3단계): 양쪽 출구마다 '반대로 가던 속도를 멈추는 시간 + 그 사이 밀린 거리'를 더해 가장 짧은 쪽 |
 | `slamZone` | 공개 |  | 내려찍기 구역이 맞히는 범위: 분대 중심이 (x0 − SLAM_EDGE·R, x1 + SLAM_EDGE·R) 안이면 맞는다 |
 | `touches` | 공개 |  | 분대 몸(옆 ±hx, 앞뒤 ±hz 네모)과 땅 위 타원(가운데에서 dx·dz 떨어진, 반지름 a·b — 좀비·톱날의 발밑, 그림자 크기)이 겹치나 |
 
@@ -33,7 +30,6 @@ B01 collision/motion primitives, extracted from pinned main core.js
 | `ROAD` | 공개 |  | B01 collision/motion primitives, extracted from pinned main core.js |
 | `R_MAX` | 공개 |  |  |
 | `SLAM_EDGE` | 공개 |  | 내려찍기는 분대의 몸(반지름 R) 기준: 중심이 빨간 구역에서 SLAM_EDGE·R 안쪽이면 맞는다(큰 분대는 더 멀리 비켜야 한다) |
-| `SLAM_STOP` | 공개 | ⚠ 시험·도구만 | 예고 중인 내려찍기의 맞는 범위 밖에 있던 분대가 멈추는 자리(가장자리에서 이만큼 밖) |
 | `SOLDIER_HP` | 공개 |  | 부딪히면 남은 체력 10마다 병사 1명을 잃는다 |
 | `SOLO_HALF` | 공개 |  | 병사 한 명(R = radius(1) = 0.53)은 그림 한 장이 전부라 그 그림의 반폭(가장 작게 그리는 화면에서 0.35m)까지만 — 셋 이하일 때만 걸린다 |
 | `SQUAD_DEPTH` | 공개 |  |  |

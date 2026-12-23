@@ -13,7 +13,6 @@
 | `beam` |  |  | H빔(옆에서 본 긴 쇠기둥): 왼쪽 위 (x, y), 길이, 9px 높이, 리벳 + 녹 |
 | `beamV` |  |  | 세운 H빔(외칠 때 한 손으로 번쩍): 왼쪽 위 (x, y), 9px 폭, 높이 len |
 | `bossLookOf` | 공개 |  |  |
-| `bossName` | 공개 | ⚠ 시험·도구만 |  |
 | `bossSheet` |  |  | 시트: 프레임은 한 장씩 처음 읽을 때 만든다(시작이 느려지지 않게 — 그 지역에 갈 때 아틀라스가 굽는다) |
 | `boulder` |  |  | 각진 바위 + 왼쪽 위 밝은 면 |
 | `box` |  |  |  |
@@ -67,10 +66,8 @@
 | `BOSS_FX` | 공개 |  | 효과 색(render.js): dust = 내려찍기·짓밟기·등장 먼지, ring = 내려찍기 고리, roar = 부르기 고리, enrage = 분노 터짐, steam = 분노 중 머리 위… |
 | `BOSS_H` | 공개 |  |  |
 | `BOSS_LOOKS` | 공개 |  |  |
-| `BOSS_POSE_NAMES` | 공개 | ⚠ 시험·도구만 |  |
 | `BOSS_SHEETS` | 공개 |  |  |
 | `BOSS_SKIN` | 공개 |  | 지역 → 보스 시트(art.js SKIN(bid).boss) |
-| `BOSS_TEXT` | 공개 | ⚠ 시험·도구만 | 이름·칭호·등장 대사(roster.js BIOMES().boss) |
 | `BOSS_TIER` | 공개 |  | 등급(core.js levelTag: hard = 5의 배수, super = 10의 배수) |
 | `BOSS_W` | 공개 |  |  |
 | `PARADE_BOSS` | 공개 |  |  |

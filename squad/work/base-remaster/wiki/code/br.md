@@ -31,5 +31,4 @@ BR5/6/7 public read and acknowledgement contract
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `DESTINATIONS` | 공개 | ⚠ 시험·도구만 |  |
 | `MAJOR_UNLOCKS` | 공개 |  |  |

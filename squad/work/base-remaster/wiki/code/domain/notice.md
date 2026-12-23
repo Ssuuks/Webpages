@@ -12,7 +12,6 @@ N03 only: acquisition/settlement confirmations and ordered notice projection
 | --- | --- | --- | --- |
 | `cardFor` |  |  |  |
 | `createNotice` | 공개 |  |  |
-| `noticeQuery` | 공개 | ⚠ 시험·도구만 |  |
 | `projection` |  |  |  |
 | `reduceNotice` | 공개 |  |  |
 | `snapshot` |  |  |  |

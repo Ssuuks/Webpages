@@ -15,7 +15,7 @@
 
 ## 검증
 
-`node --test squad/tests/vn-preview.mjs` — C01 배치 검증, N01 선택/재열람, 손대지 않은 별도 세션.
+`node --test squad/tests/ar-product-rules/vn-preview.mjs` — C01 배치 검증, N01 선택/재열람, 손대지 않은 별도 세션.
 
 로컬 서버에서 `python squad/dev/vn/smoke.py` (Playwright) — 390×844, 360×640, 844×390.
 시스템 Chromium 경로가 필요하면 `CHROMIUM_EXECUTABLE` 환경 변수에 지정한다.

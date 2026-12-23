@@ -38,4 +38,3 @@ AR-I-A01 application service: the ONE permanent-state writer of the product
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `DAMAGED_CODES` | 공개 |  |  |
-| `UNAVAILABLE_CODES` |  | ⚠ 미사용 |  |

@@ -16,20 +16,15 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `ARENA_LINES` | 공개 |  |  |
 | `BAND_ITEMS` | 공개 |  | 장 c(1~5) 끝에 열리는 것의 이름표 순서(CHAPTER_UNLOCKS와 같은 차례) · 6 = 2회차 엔딩 |
 | `BOND_LINES` | 공개 |  | Old bond dialogue retired; need/mate preserve the existing progression gates |
 | `BOND_NAMES` | 공개 |  | 인연(STORY.md 10.2 · lore/CHARACTERS.md 9절 — 6a-E2) ---------- BOND_LINES(id)(단계 − 1) = { text, need?: 본 장면… |
 | `CAMP_LINES` | 공개 |  | 모닥불 점수와 진행 차례는 보존한다 |
 | `CARD_LINES` | 공개 |  | 레벨 카드 한 줄: 장의 첫 레벨 카드(lore/SCENARIO.md 3 · 4.3절) |
-| `DAWN_BAND` | 공개 | ⚠ 시험·도구만 | 원정 보스 처치 띠(STORY.md 8장 머리 — 8-E6): 구간의 지역(BIOMES 차례)마다 한 줄 |
-| `FIRE_LINES` | 공개 | ⚠ 시험·도구만 | 엔딩 불꽃: 인연이 가장 높은 동료(3단계 이상)와 본다 — 없으면 ending2의 줄 그대로(뭉치와 부대 모두) C2 엔딩·경기장 대사는 제품 승인 전에는 배포하지 않는다 |
 | `GRAVES` | 공개 |  | 기억할 이름(STORY.md 6.4 — 장의 대왕을 깰 때 명부에 적힌다) ---------- 1회차: 장마다 돌아오지 못한 사람(6장은 빈 탈이라 없다) · 2회차: 그날 밤의 41명이… |
-| `GUARD_REC` | 공개 | ⚠ 시험·도구만 | 주민 명부 '수비대' 장(6-E2): 특별 전투 기록 이름(STORY.md 7.6 — lore/GLOSSARY.md '특별 전투 기록') |
 | `JOY_LINES` | 공개 |  |  |
 | `LAST_LINE` | 공개 |  | 마흔두 번째 줄 — 찾지 못한 사람(지휘관) |
 | `MATE_LINES` | 공개 |  | lore/CHARACTERS.md 3 · 5.2절 '호출(신호)' 그대로, star5는 같은 문서 5.3절 |
-| `NIGHT_BOSS` | 공개 |  | 2회차 L60의 대왕 — 그림 · 판 규칙은 그대로, 이름과 띠 글만 |
 | `PAIR_LINES` | 공개 |  | 인연 보상: 4단계 승리 대사 · 5단계 전투 외침은 기존 게임 기능 데이터 |
 | `PLAZA_LINES` | 공개 |  | 광장 방문 문구는 신규 카탈로그 원고에서 재생한다 |
 | `PLAZA_SPOTS` | 공개 |  | 광장 방문 자리(엔진이 고르는 곳 — 화면이 그 건물 옆에 동료를 세운다) |
@@ -42,9 +37,7 @@
 | `RES_OPEN` | 공개 |  | 처음 5성이 될 때 화면 글(STORY.md 4.5) |
 | `ROLL` | 공개 |  | 주민 명부 풀(STORY.md 6.4) — 레벨 첫 클리어마다 이름 있는 주민 하나 |
 | `SCENES` | 공개 |  | 장면(STORY.md 3.4 · lore/SCENARIO.md) ---------- { id, kind: 'scene' / 'tape' / 'band', grp(지난 이야기의 묶음 이름),… |
-| `SCENE_IDS` | 공개 | ⚠ 시험·도구만 |  |
 | `SHOUT_LINES` | 공개 |  |  |
-| `TAPES` | 공개 | ⚠ 시험·도구만 | C2 녹음 조각은 제품 승인 전에는 배포하지 않는다 |
 | `UNLOCK_ITEMS` | 공개 |  | 장 끝 보상 띠(STORY.md 9절): 열린 것 · 처음 써 볼 곳 |
 | `WHO` | 공개 |  | 말하는 사람 ---------- face: 'hero' = renderer.portrait(id)(단계 4부터 동료 아홉 모두) · 'pet' = petFace(id) · '' = 얼굴… |
 | `WIN_LINES` | 공개 |  |  |

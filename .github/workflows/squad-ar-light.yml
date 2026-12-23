@@ -96,7 +96,7 @@ jobs:
         run: node squad/tools/build-c02-vn.mjs --check
       - name: Core import smoke
         run: node --experimental-default-type=module --input-type=module -e 'await import("./squad/assets/core.js")'
-      - name: Fast AR package unit and import contracts
+      - name: Automatic tests (every unit.mjs and the UX-E checks)
         shell: bash
         run: |
           set -euo pipefail
@@ -108,7 +108,6 @@ jobs:
             printf 'Unit entry points: %s\n' "${tests[*]}" >> "$GITHUB_STEP_SUMMARY"
             node --experimental-default-type=module --test "${tests[@]}"
           fi
-          echo 'Legacy full, browser and oracle parity suites are manual/DEFERRED unless required by the package.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build standalone join UI review (changed join presentation only)
         id: join_review
