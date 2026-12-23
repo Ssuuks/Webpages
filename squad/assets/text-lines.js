@@ -41,6 +41,11 @@ export function fillLines(el, lines, tag = 'span') {
 }
 /* 두 줄 요약: 강화가 있으면 '바뀌는 수치 / 강화', 없으면 앞의 두 효과. 되풀이되는 '새로:'는 한 번만 */
 export function summaryLines(lines) {
+  // Keep the complete amount early in the two-line card. Detailed text is
+  // generated from the untouched lines, including the recovery conditions.
+  lines = lines.map(t => t
+    .replace(/좀비·보스에게 잃은 병사의 (\d+(?:\.\d+)?(?:→\d+(?:\.\d+)?)?)%가 돌아와요/g, '좀비·보스 손실 $1% 회복')
+    .replace(/돌아오는 속도 /g, '회복 속도 '));
   const at = lines.findIndex((t) => /^(희귀|전설) 강화: /.test(t));
   if (at < 0) return lines.slice(0, 2);
   const stats = lines.slice(0, at).map((t, i) => (i ? t.replace(/^새로: /, '') : t)).join(' · ');

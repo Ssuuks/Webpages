@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import {keepTogether,effectLines,packLines,summaryLines} from '../../assets/text-lines.js';
 import {productContentDescriptions} from '../../assets/battle/product.js';
 import {ammoLiveText,AMMO_LIVE} from '../../assets/catalog/combat-tuning.js';
-import {GUN_EVO_TEXT,GUNS} from '../../assets/roster.js';
+import {GUN_EVO_TEXT,GUNS,unitVal} from '../../assets/roster.js';
+import {diffParts} from '../../assets/insight.js';
 const read=p=>fs.readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const plain=t=>t.replaceAll('\u00a0',' ').replaceAll('\u2060','');
 test('gluing never changes the words',()=>{
@@ -23,6 +24,20 @@ test('one effect per line, short values share a line',()=>{
   assert.deepEqual(packLines(GUNS.shotgun.text()),['짧은 사거리(24m) · 강한 한 발','몰려오는 적에 유리']);
   assert.deepEqual(packLines('새로: 위력 ×1.16 · 새로: 관통'),['새로: 위력 ×1.16','새로: 관통']);
   assert.deepEqual(summaryLines(['새로: 위력 ×1.16','새로: 탄 분포 폭 ×0.79','전설 강화: 가','짧은 사거리']),['새로: 위력 ×1.16 · 탄 분포 폭 ×0.79','전설 강화: 가']);
+});
+test('medic reward summary keeps the complete recovery rate and scope before secondary effects',()=>{
+  const original=lv=>`좀비·보스에게 잃은 병사의 ${Math.round(unitVal('medic','share',lv)*100)}%가 돌아와요 · 돌아오는 속도 ×${1+0.5*Math.min(lv,5)}`;
+  const {hi}=diffParts(original(3),original(5));
+  assert.equal(hi[0],'좀비·보스에게 잃은 병사의 80→88%가 돌아와요');
+  const short=summaryLines(hi);
+  assert.deepEqual(short,['좀비·보스 손실 80→88% 회복','회복 속도 ×2.5→3.5']);
+  // A rare/legendary card keeps the whole first amount ahead of its other
+  // stats, and the underlying detailed description remains intact.
+  const enhanced=summaryLines([...hi,'전설 강화: 추가 효과']);
+  assert.ok(enhanced[0].startsWith('좀비·보스 손실 80→88% 회복'));
+  assert.equal(enhanced[1],'전설 강화: 추가 효과');
+  assert.equal(hi[0],'좀비·보스에게 잃은 병사의 80→88%가 돌아와요');
+  assert.equal(summaryLines(['좀비·보스에게 잃은 병사의 60%가 돌아와요'])[0],'좀비·보스 손실 60% 회복');
 });
 test('a condition never loses its second effect to the next line',()=>{
   // ' · '는 줄이 나뉘는 자리다. 조건 하나에 딸린 효과는 쉼표로 잇는다
