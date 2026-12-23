@@ -276,6 +276,7 @@
 | `restRegion` |  |  |  |
 | `restRows` |  |  |  |
 | `restText` |  |  |  |
+| `restartFreshSave` |  |  | 새 게임 저장까지 읽지 못할 때: 그 자리에서 처음부터 다시 시작한다(읽지 못한 원본은 따로 보관) |
 | `restartRun` |  |  | 처음부터 다시(일시정지): 카드 없이 바로 |
 | `restoreMungchiSortie` |  |  |  |
 | `resultToTown` |  |  | 일반 메뉴는 곧바로 이동한다 |

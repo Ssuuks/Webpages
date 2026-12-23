@@ -32,6 +32,7 @@
 - `replaceDamaged`
 - `safely`
 - `stale`
+- `swapDamaged`
 - `verifyActive`
 - `withCommand`
 - `write`
