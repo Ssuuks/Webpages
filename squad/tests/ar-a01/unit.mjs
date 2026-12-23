@@ -589,6 +589,112 @@ test('damaged recovery requires confirmation and preserves a verified run receip
   assert.deepEqual(await adapter.readQuarantine(),raw);
 });
 
+test('v2.128 saves keep their progress across the #645 support values',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {createGame}=await import('../../assets/app/game.js');
+  const {appIdentity,PRE_SUPPORT_V3_IDENTITY}=await import('../../assets/app/catalog.js');
+  const adapter=createMemoryAdapter();
+  const old=createRepository({adapter,identity:PRE_SUPPORT_V3_IDENTITY,writerId:'before',newLineage:()=>'v2128'});
+  const game=structuredClone(createGame(appCatalog));game.progress.maxL=6;game.progress.cur=6;
+  ok(await old.create(game));
+  const app=await boot({adapter,writerId:'after'});
+  assert.equal(app.status,'ready');assert.deepEqual(app.game(),game);
+  assert.equal((await adapter.read()).catalogDigest,(await appIdentity()).catalogDigest);
+});
+
+// Any change to wallet/roster definitions changes the save identity, and every existing save then opens as damaged.
+// When this fails: add the OLD value below as a PRE_*_IDENTITY in app/catalog.js, admit it in app/app.js, then update the pin.
+test('the permanent save identity changes only together with a declared predecessor',async()=>{
+  const {appIdentity}=await import('../../assets/app/catalog.js');
+  assert.deepEqual({...await appIdentity()},{rulesVersion:1,catalogHash:'74c07c75',
+    catalogDigest:'bad59f926c19ec11801ecf78c48803c4d0dc7b2840c099fd6a7d43db65d4cf98'});
+});
+
+test('an unreadable slot can always start over: unknown catalog, damaged body with receipts, invalid game',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {createGame}=await import('../../assets/app/game.js');
+  const {appIdentity}=await import('../../assets/app/catalog.js');
+  const identity=await appIdentity(),confirm='discard-current-progress';
+  const cases={
+    async 'incompatible-catalog'(adapter){
+      ok(await createRepository({adapter,writerId:'old',identity:{...identity,catalogHash:'00000000'}}).create(createGame(appCatalog)));
+    },
+    async corrupt(adapter){
+      ok(await earn(await boot({adapter}),'paid'));
+      const prior=await adapter.read();
+      await adapter.compareAndSwap(prior,{...prior,game:{...prior.game,app:{...prior.game.app,backupAt:876}}});
+    },
+    async 'invalid-game'(adapter){
+      ok(await createRepository({adapter,writerId:'old',identity}).create({broken:true}));
+    },
+  };
+  for(const [code,damage] of Object.entries(cases)){
+    const adapter=createMemoryAdapter();await damage(adapter);
+    const raw=await adapter.read(),app=await boot({adapter,writerId:'new'});
+    assert.equal(app.status,'damaged',code);assert.equal(app.code,code);
+    assert.equal((await app.restartDamaged()).code,'confirmation-required');
+    assert.deepEqual(await adapter.read(),raw);
+    ok(await app.restartDamaged({confirm}));
+    assert.equal(app.status,'ready');assert.equal(app.readOnly,false);
+    assert.deepEqual(app.game(),createGame(appCatalog));
+    assert.deepEqual(await adapter.readQuarantine(),raw);
+    assert.notEqual((await adapter.read()).lineage,raw.lineage);
+    assert.equal((await app.restartDamaged({confirm})).code,'recovery-conflict');
+    ok(await earn(app,'after-restart'));
+    assert.equal((await boot({adapter,writerId:'reload'})).status,'ready');
+  }
+  // A second tab that still shows the damaged notice must not wipe the restarted game.
+  const adapter=createMemoryAdapter();await cases['incompatible-catalog'](adapter);
+  const a=await boot({adapter,writerId:'a'}),b=await boot({adapter,writerId:'b'});
+  ok(await a.restartDamaged({confirm}));const saved=await adapter.read();
+  assert.equal((await b.restartDamaged({confirm})).code,'recovery-conflict');
+  assert.deepEqual(await adapter.read(),saved);
+});
+
+test('start over never replaces a save another tab repaired at any point of the operation',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {createGame}=await import('../../assets/app/game.js');
+  const {appIdentity}=await import('../../assets/app/catalog.js');
+  const identity=await appIdentity(),confirm='discard-current-progress';
+  const level12=structuredClone(createGame(appCatalog));level12.progress.maxL=12;level12.progress.cur=12;
+  const source=createMemoryAdapter();
+  ok(await createRepository({adapter:source,identity,writerId:'other-tab'}).create(level12));
+  const repaired=await source.read();
+  const damage={
+    'incompatible-catalog':v=>({...v,catalogHash:'00000000'}),
+    corrupt:v=>({...v,game:{...v.game,app:{...v.game.app,backupAt:876}}}),
+    'unknown-shape':()=>({unknown:'record'}),
+  };
+  for(const [name,make] of Object.entries(damage)){
+    let swept=0;
+    // Repair just before the n-th storage call of start over, then sweep n past the last call.
+    for(let n=1;;n++){
+      const base=createMemoryAdapter(),raw=make(repaired);
+      await base.compareAndSwap(undefined,raw);
+      let armed=false,calls=0,applied=false;
+      const step=async()=>{
+        if(armed&&++calls===n)applied=(await base.compareAndSwap(raw,repaired,{rawMatch:true,preserveQuarantine:true})).applied;
+      };
+      const adapter={...base,read:async()=>{await step();return base.read();},
+        compareAndSwap:async(...a)=>{await step();return base.compareAndSwap(...a);}};
+      const app=await boot({adapter,writerId:'restarting-tab'});
+      assert.equal(app.status,'damaged',name);
+      armed=true;
+      const r=await app.restartDamaged({confirm});
+      armed=false;
+      if(calls<n){ok(r);assert.equal((await base.read()).game.progress.maxL,createGame(appCatalog).progress.maxL);break;}
+      if(applied){
+        assert.equal(r.code,'recovery-conflict',name+' repaired before call '+n);
+        assert.deepEqual(await base.read(),repaired,name+' repaired before call '+n);
+        assert.deepEqual(await base.readQuarantine(),raw);
+        assert.equal(app.status,'ready');assert.equal(app.view().maxL,12);
+        swept++;
+      }
+    }
+    assert.ok(swept>=2,name+' sweep must cover the check and the swap');
+  }
+});
+
 test('a replaced scene never leaves an unfinishable save-retry overlay or calls the old route',async t=>{
   const {app,view,el,wait}=await storyHarness(t,null);
   let callbacks=0;
