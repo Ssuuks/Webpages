@@ -147,6 +147,23 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   };
 }
 
+/* 레벨업 미리보기: 같은 문장의 지금·다음 레벨에서 숫자만 비교한다. 글은 문자열, 달라지는 숫자는 [지금, 다음].
+   문장 틀이 달라지면 지금 문장을 그대로 둔다. */
+export function withNextValues(now, next) {
+  const NUM = /[+−]?\d+(?:,\d{3})*(?:\.\d+)?%?/g;
+  const a = String(now ?? ''), b = String(next ?? a);
+  if (a.replace(NUM, '#') !== b.replace(NUM, '#')) return [a];
+  const after = b.match(NUM) ?? [], out = [];
+  let at = 0;
+  [...a.matchAll(NUM)].forEach((m, i) => {
+    if (m[0] === after[i]) return;
+    out.push(a.slice(at, m.index), [m[0], after[i]]);
+    at = m.index + m[0].length;
+  });
+  out.push(a.slice(at));
+  return out;
+}
+
 export function heroGrowthOf(id) {
   const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign, e = GROWTH_PACE.default;
   const crowd = heroKits.get('bhero:' + id)?.crowd;

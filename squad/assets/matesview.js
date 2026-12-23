@@ -107,9 +107,9 @@ export function createMatesView(ctx) {
     const rp = showProgression && m && m.res ? resPct(m.res) : null;
     if (M.lead && H) {
       const lv = Math.max(1, heroLvOf(D(), id));
-      // 외침은 이름 아래에 이미 있고, 원정 효과는 원정이 열렸을 때만, 성 특성은 접어 둔다
+      // 외침은 이름 아래에 이미 있고, 성 특성은 접어 둔다. 원정도 같은 대장 효과를 쓰므로 따로 적지 않는다
       lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>` + roleRow('스킬', H.skill.name, notes?.skill ?? H.skill.text(lv)) + roleRow('패시브', H.passive.name, notes?.passive ?? H.passive.text(lv)) +
-        (H.skillB && ctx.endlessOpen?.() ? `<p><small>원정: ${H.passiveB.text(lv)}</small></p>` : '') + (showProgression ? `<details class="mate-traits"><summary>성 특성</summary>${traitLine(m ? m.star : 1)}</details>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+        (showProgression ? `<details class="mate-traits"><summary>성 특성</summary>${traitLine(m ? m.star : 1)}</details>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {

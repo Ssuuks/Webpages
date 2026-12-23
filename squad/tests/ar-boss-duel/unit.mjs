@@ -309,7 +309,8 @@ test('real stages: a midboss shows its act and an average squad clears it',()=>{
 test('real stages: an average squad that never moves loses to every named boss and final it reaches',()=>{
   const wins=[];
   for(const L of [5,10,15,20,25,30,35,40,45,50,55,60,65,71,75,80,85,91,95,100,106,115])for(const bot of ['still','still-4','still4']){
-    const r=runBossStage(content,L,{bot});assert.ok(r.seconds>0,'L'+L+' reached');if(r.outcome==='won')wins.push(L+':'+bot);
+    const r=runBossStage(content,L,{bot});
+    assert.ok(r.seconds>0,'L'+L+' reached');if(r.outcome==='won')wins.push(L+':'+bot);
   }
   for(const L of [15,25,40,55,70])for(const bot of ['still','still-4','still4']){const r=runBossStage(content,L,{bot,chapter:2});assert.ok(r.seconds>0);if(r.outcome==='won')wins.push('2:'+L+':'+bot);}
   assert.deepEqual(wins,[]);

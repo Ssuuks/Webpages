@@ -102,7 +102,7 @@ export const HEROES = {
     line: '목소리는 부대 최강, 용기는… 연습 중!',
     unlock: { type: 'clear', L: 1, text: '레벨 1을 깨면 합류' },
     num: { pump: [1.2, 1.4], dmg: [1.12, 1.25], guard: [0.1, 0.2] },
-    passive: { name: '돌격 대형', text: (lv) => `충돌로 잃는 병력 −${pctOf(kitMod('mungchi-passive', 'loss.contact', lv))}%` },
+    passive: { name: '돌격 대형', text: (lv) => `증원 게이트로 얻는 병력 +${Math.round(kitMod('mungchi-passive', 'gate.bonus', lv) * 1000) / 10}%` },
     skill: { name: '돌격 나팔', cd: 16, dur: 5, text: (lv) => `5초간 본대·특수병 공격력 +${pctOf(kitMod('mungchi-horn', 'attack.mul', lv) - 1)}%\n앞의 적을 밀치고 잠깐 멈춤` },
     /* 무한모드 개편 판(ENDGAME.md 46.7 — 게이트 대신 돌격): 패시브는 좀비에게 잃는 병사를 줄이고, 스킬은 게이트에 안 들고 불 때 충격파(HORN).
        캠페인·앞 단계 판은 위 그대로(보정표 caltable·cyctable과 지문이 그 규칙으로 잰 값) */
