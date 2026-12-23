@@ -3,6 +3,7 @@ import {bossChargePose} from './battle/campaign-view.js';
 import {TROOP_PROMOTION_TRIAL,troopPromotionTier} from './battle/growth.js';
 import {telegraphOutline,visibleTelegraph,telegraphFill,judgedAt} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
+import {createHeroVfx,isSniperHit} from './pix/hero-vfx.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
    가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
@@ -81,6 +82,8 @@ const SPARK4 = '#F2E8FF';   // 4단계 총알 옆 전기 불꽃
 /* 유물(무한모드 3·5단계)의 색: 보라 테두리 + 금빛 — 카드(index.html .pick-card.relic)·HUD 줄·나침반 표시가 같은 짝 */
 export const RELIC_COL = '#9B6BFF', RELIC_GOLD = '#FFD84A';
 const GOLD_BULLET = '#FFD84A';
+// 병종 등장 강화 중인 본대 탄(단계별): 흰 머리 + 금빛 몸 + 주황 테두리(탄마다 갈라져 보이게). 피해·수·궤적은 그대로
+const BOOST_SHOT = Object.freeze([null, {len:1.2,rim:'#D9641A',glow:'#FFB52E'}, {len:1.35,rim:'#D24A12',glow:'#FFA01F'}, {len:1.5,rim:'#C2300C',glow:'#FF8A1C'}]);
 const FORM_N_MAX = 9999;     // 대형으로 그리는 병력의 끝(전차 9대 몫) — 그 위는 숫자만 커진다
 const AMMO_COL = { pierce: '#F4F7FF', burst: '#FFB347', rapid: '#FFF4B0', frost: '#8FD3FF', shock: '#D6CCFF', acid: '#9BE36B', cure: '#FF8FB8' };   // 탄종 머리 색(roster.AMMO와 같은 id)
 const GUN_COL = { shotgun: '#FF8A5B', marksman: '#7FE3FF', rifle: '#FFE38A' };   // 총 종류(21절) 색 — roster.GUNS와 같은 id
@@ -361,6 +364,7 @@ const ELITE_COL = {
 const PAD_COL = { base: '#7A4A12', chev: '#FFC83D', hot: '#FFF4B0', edge: '#FFB347' };
 const MAX_PARTS = 320;
 const FLAG_X = [0, -0.55, 0.55];
+const FLAG_X_LEAD = [-0.6, 0.55, -1];   // 대장이 앞에 서는 판: 깃발이 대장을 덮지 않게 가운데를 비운다
 
 function hashInt(n) {
   let h = (n | 0) * 2654435761;
@@ -752,6 +756,8 @@ export function formPositions(arr, g, out = []) {
    coexist with a main-sized rank even when the visual sum exceeds n. HUD remains exact.
    Rows are ordered far (screen top) to near (screen bottom); the near row is the
    readable front, the penultimate row is a rank showcase, the rear packs densely. */
+/* 병종 등장 강화(본대 일시 화력)가 켜져 있으면 그 항목(남은 시간·단계) — 엔진이 준 값을 읽기만 한다 */
+export const troopBoost = (s) => ((s.phase === 'run' || s.phase === 'arena') && s.timedMods?.find((m) => m.promotion && m.left > 0)) || null;
 export function crowdArrange(n, g, artScale = 1, promotionRanks = false) {
   n = Math.max(0, Math.floor(n));
   const baseCap = Math.min(43, Math.max(12, 12 + Math.floor(g.R * 13)));
@@ -820,9 +826,92 @@ function crowdPositions(arr,g,out) {
    three rows without packing more sprites shoulder-to-shoulder. The battle
    still uses the full troop count, collision footprint and fixed hero/special slots. */
 const BG3_BODY_ROWS = 3;
-export function bg3LooseArrange(n,g,comp,artScale=1,promotionRanks=false) {
+/* 차량(트랙터·전차)이 있는 V3 부대: 전차가 앞장서고 트랙터가 뒤따르며, 차량 사이사이와 뒤를 병사가 채운다.
+   줄마다 지금 화면에 실제로 투영된 폭으로 채운다: 차량끼리는 겹치지 않고, 이웃한 병사는 어깨(PACK_SHOULDER)까지만 겹친다.
+   둘이 못 서는 좁은 화면(320px 보스전)에서는 그 줄에 차량을 한 대만 세운다. 크기는 native actor 8프레임 불투명 영역(논리 px).
+   표시 전용 — 병력·탄 구성·판정 폭은 읽거나 바꾸지 않는다 */
+export const BODY_ART_W = Object.freeze([9.7, 9.7, 15.7, 20]);
+export const BODY_ART_H = Object.freeze([18, 18, 19.3, 24.7]);
+export const PACK_SHOULDER = 4.5;
+const PACK_SNUG = 2.2;   // 줄을 더 채울 때 이웃끼리 허용하는 겹침(px)
+/* widths: 앞줄부터 줄마다 실제 폭(px) */
+export function packVehicleRows(c, widths) {
+  const left = c.slice(), rows = [], foot0 = BODY_ART_W[0];
+  for (let r = 0; r < BG3_BODY_ROWS; r++) {
+    const last = r === BG3_BODY_ROWS - 1, cars = [], foot = [], width = widths[r];
+    let sum = 0;
+    const over = (k) => (sum + k * foot0 - width) / Math.max(1, cars.length + k - 1);   // 병사 k명이 설 때 이웃끼리 겹치는 폭
+    // 전차는 앞줄에만: 좁아서 못 선 전차가 트랙터 뒤로 밀려나지 않게 한다
+    if (!last) for (let t = r ? 2 : 3; t >= 2; t--) while (left[t] > 0 && cars.length < 2) {
+      const w = BODY_ART_W[t];
+      // 둘째 차량은 1px 더 남을 때만: 직전 줄 구성을 1px까지 지켜도(bg3LooseArrange) 두 차량이 겹치지 않는다
+      if (sum + w + cars.length > width || (cars.length && (sum + w + foot0 - width) / 2 > PACK_SHOULDER)) break;
+      cars.push(t); left[t]--; sum += w;
+    }
+    // 차량 둘 사이에는 병사를 세운다(앞줄 1명, 둘째 줄은 들어가면 2명). 마지막 줄은 여섯까지 어깨를 맞댄다
+    const between = cars.length > 1 ? r + 1 : last ? 6 : 1;
+    // 앞줄은 기관총병부터. 마지막 줄에는 두 병종을 섞어 둘 다 보이게 한다
+    while (left[0] + left[1] > 0) {
+      const t = left[1] > 0 && (!last || left[0] === 0 || foot.length % 2) ? 1 : left[0] > 0 ? 0 : 1;
+      if (over(foot.length + 1) > (foot.length < between ? PACK_SHOULDER : PACK_SNUG)) break;
+      foot.push(t); left[t]--;
+    }
+    // 차량은 바깥 자리: 둘이면 양 끝, 하나면 줄마다 번갈아 — 가운데는 대장·보병 자리
+    const row = cars.length > 1 ? [cars[0], ...foot, cars[1]] : cars.length ? (r & 1 ? [...foot, cars[0]] : [cars[0], ...foot]) : foot;
+    if (row.length) rows.push(row);
+  }
+  return rows;
+}
+/* 줄 사이를 병사로 메워 부대가 한 덩어리로 보이게 한다: 선두 차량 바로 뒤 넷, 둘째 줄 뒤 셋을 가운데부터 고르게.
+   두 줄의 가운데 깊이에 선다. 줄을 다 채우고 남은 병력 몫 안에서만. 실제로 그릴지는 fillerShown이 화면 간격으로 정한다 */
+const PACK_FILL = [4, 3];
+const FILL_STEP = BODY_ART_W[0] * .8;
+export function packFillers(rows, c) {
+  const left = c.slice(), fill = [];
+  for (const row of rows) for (const t of row) left[t]--;
+  for (let r = 0; r + 1 < rows.length; r++) for (let j = 0; j < PACK_FILL[r]; j++) {
+    const t = left[1] > 0 && (r === 0 || left[0] <= 0) ? 1 : 0;
+    if (left[t] <= 0) return fill;
+    fill.push({ t, r, j, o: j - (PACK_FILL[r] - 1) / 2 }); left[t]--;
+  }
+  return fill;
+}
+/* 줄 사이 병사를 그릴지: 이웃한 두 줄의 실제 화면 간격으로 정한다(평균 간격이 아니다).
+   up = 앞줄 발끝까지, down = 뒷줄 발끝까지(px). cars = 앞줄 차량 [{x, t}](px). was = 직전에 그렸는가(경계에서 깜빡이지 않게 여유를 둔다).
+   - 뒷줄이 바로 붙어 있으면 머리끝만 나오니 뺀다
+   - 어깨보다 깊이 겹치는 앞 차량의 몸을 1/3 넘게 가리면 뺀다 */
+export function fillerShown(x, up, down, cars, was = false) {
+  if (down < (was ? 5.5 : 6.5)) return false;
+  for (const v of cars) {
+    if ((BODY_ART_W[0] + BODY_ART_W[v.t]) / 2 - Math.abs(x - v.x) <= PACK_SHOULDER) continue;
+    if (BODY_ART_H[0] - up > BODY_ART_H[v.t] * (was ? .36 : .33)) return false;
+  }
+  return true;
+}
+/* 줄마다 실제 투영 폭(px, 앞줄부터) */
+const packWidths = g => Array.from({ length: BG3_BODY_ROWS }, (_, r) => {
+  const d = g.D * g.vf - r * g.S / (BG3_BODY_ROWS - 1);
+  return 2 * g.R * bg3PPM(g, d >= 0 ? d / g.vf : d / g.vb);
+});
+export function bg3LooseArrange(n,g,comp,artScale=1,promotionRanks=false,prev=null) {
   const crowd=n>12?crowdArrange(n,g,artScale,promotionRanks):null;
   const c=crowd?crowd.comp.split(',').map(Number):comp;
+  if(crowd&&promotionRanks&&c[2]+c[3]>0){
+    // 보스 카메라가 천천히 빠지는 동안 경계에서 자리가 왔다 갔다 하지 않게, 폭이 1px 안에서만 다르면 직전 줄 구성을 지킨다.
+    const widths=packWidths(g),same=x=>x.map(row=>row.join('.')).join('/')===prev.rowKey;
+    let rows=packVehicleRows(c,widths);
+    if(prev?.packed&&prev.source===crowd.comp&&!same(rows))for(const d of [-.5,.5,-1,1]){
+      const near=packVehicleRows(c,widths.map(w=>w+d));
+      if(same(near)){rows=near;break;}
+    }
+    const kept=[0,0,0,0];
+    const fill=packFillers(rows,c);
+    for(const row of rows)for(const t of row)kept[t]++;
+    for(const f of fill)kept[f.t]++;
+    const ck=kept.join(','),count=compCount(kept);
+    return {crowd:true,loose:true,packed:true,source:crowd.comp,rowKey:rows.map(r=>r.join('.')).join('/'),comp:ck,count,cap:count,scale:1,artScale,columns:Math.max(...rows.map(r=>r.length)),rows,fill,
+      sizes:rows.map(r=>r.length),key:'bg3-pack:'+ck+'|'+rows.map(r=>r.join('.')).join('/')+'|'+fill.map(f=>f.t+'@'+f.r+'.'+f.j).join('/'),cost:0};
+  }
   const originalCount=compCount(c),columns=Math.max(1,Math.ceil(Math.sqrt(originalCount))),rows=[];
   const limit=columns*BG3_BODY_ROWS;
   if(crowd&&originalCount>limit){
@@ -873,6 +962,20 @@ function bg3LoosePositions(arr,g,out) {
     const y=m>1?r*stepY:g.D*g.vf;
     const z=y<=g.D*g.vf?(g.D*g.vf-y)/g.vf:(g.D*g.vf-y)/g.vb;
     const pr=bg3PPM(g,z);
+    if(arr.packed){
+      // 양 끝 그림을 몸 폭에 맞추고 그 사이 틈(좁은 화면에서는 겹침)을 고르게 나눈다.
+      let sum=0;
+      for(const t of row)sum+=BODY_ART_W[t];
+      const W=2*g.R*pr,gap=k>1?(W-sum)/(k-1):0;
+      let x=k>1?-W/2:-sum/2;
+      for(let j=0;j<k;j++){
+        const p=out[n]||(out[n]={}),w=BODY_ART_W[row[j]],car=row[j]>=2;
+        p.t=row[j];p.x=(x+w/2)/pr;p.z=z;p.r=r;p.j=j;p.scale=1;
+        p.stepX=w/pr;p.stepY=stepY;p.solo=false;p.artScale=1;p.keep=true;p.fill=false;p.half=w/2;p.jx=car?0:.12;p.jy=car?.06:.26;
+        x+=w+gap;n++;
+      }
+      continue;
+    }
     let half=0;
     for(const t of row)half=Math.max(half,TIER[t].halfL,TIER[t].halfR);
     half*= (arr.artScale??1)/pr;
@@ -882,26 +985,33 @@ function bg3LoosePositions(arr,g,out) {
       const p=out[n]||(out[n]={});
       p.t=row[j];p.x=(j-(k-1)/2)*stepX;p.z=z;p.r=r;p.j=j;p.scale=1;
       p.stepX=stepX;p.stepY=stepY;p.solo=arr.count<=1;p.artScale=arr.artScale??1;
+      // 어깨가 닿는 줄은 옆 흔들림을 줄여 둘이 한 몸으로 붙지 않게 한다(앞뒤 흔들림은 그대로).
+      p.keep=false;p.fill=false;p.half=0;p.jx=stepX*pr<BODY_ART_W[0]*p.artScale?.16:.46;p.jy=.46;
       n++;
     }
+  }
+  if(arr.packed)for(const f of arr.fill){
+    const y=(f.r+.5)*stepY,d=g.D*g.vf-y,p=out[n]||(out[n]={});
+    p.t=f.t;p.x=f.o*FILL_STEP/g.ppm;p.fill=true;p.z=d>=0?d/g.vf:d/g.vb;p.r=f.r+.5;p.j=f.j;p.scale=1;
+    p.stepX=BODY_ART_W[0]/g.ppm;p.stepY=stepY;p.solo=false;p.artScale=1;p.keep=true;p.half=BODY_ART_W[f.t]/2;p.jx=.12;p.jy=.16;n++;
   }
   out.length=n;return out;
 }
 function bg3PPM(g,z) {
   return g.D>0?1/(1/g.ppm+(z/-g.D)*(1/g.pb-1/g.ppm)):g.ppm;
 }
-/* Fixed per-unit noise: +/- 0.23 of one grid step, independent of depth-sort order.
+/* Fixed per-unit noise: up to +/- 0.23 of one grid step (less where shoulders already touch), independent of depth-sort order.
    Clamp the ground anchor and the sprite side edges to the existing footprint.
    Jitter uses no RNG state, timer, or camera-dependent hash. */
 export function bg3LooseTarget(p,g,id,out={}) {
   if(p.solo){out.x=p.x;out.z=p.z;return out;}
-  const nx=(hashInt(id*2+17)/4294967296-.5)*.46;
-  const ny=(hashInt(id*2+18)/4294967296-.5)*.46;
+  const nx=(hashInt(id*2+17)/4294967296-.5)*(p.jx??.46);
+  const ny=(hashInt(id*2+18)/4294967296-.5)*(p.jy??.46);
   const y0=g.D*g.vf-p.z*(p.z>=0?g.vf:g.vb);
   const y=clamp(y0+ny*p.stepY,0,g.S),d=g.D*g.vf-y;
   const z=d>=0?d/g.vf:d/g.vb,pr=bg3PPM(g,z);
   const artScale=p.artScale??1;
-  const left=-Math.max(0,g.R-TIER[p.t].halfL*artScale/pr),right=Math.max(0,g.R-TIER[p.t].halfR*artScale/pr);
+  const left=-Math.max(0,g.R-(p.half||TIER[p.t].halfL*artScale)/pr),right=Math.max(0,g.R-(p.half||TIER[p.t].halfR*artScale)/pr);
   out.x=clamp(p.x+nx*p.stepX,left,right);out.z=z;return out;
 }
 // Reserve one presentation-only slot directly behind a forward hero in dense formations.
@@ -912,7 +1022,7 @@ export function heroClearSlot(positions, n, hero) {
   let best = -1, center = Infinity;
   for (let i = 0; i < positions.length; i++) {
     const p = positions[i];
-    if (p.z < front - 1e-7) continue;
+    if (p.z < front - 1e-7 || p.keep) continue;   // 차량이 있는 부대는 비우지 않는다: 대장은 앞줄보다 앞에 서서 발끝만 겹친다
     const d = Math.abs(p.x);
     if (d < center - 1e-7 || (Math.abs(d-center) <= 1e-7 && best >= 0 && p.t < positions[best].t)) {
       best = i; center = d;
@@ -939,9 +1049,12 @@ export function slotPos(q, i, R, qx) {
 // Stable visual lanes only. L2 still emits from the actual squad source; never
 // use these positions in runtime targeting, attribution or casualties.
 const SPECIAL_ROW = Object.freeze({flame:[.98,.45],rocket:[.66,1.12],medic:[.92,-.29],sniper:[.82,-.96]});
-export function bg3SpecialSlotPos(q, i, R, qx, kind = q.sp?.[i]?.k) {
+// 차량이 줄 바깥에 서는 부대(packed)에서는 특수병을 왼쪽 옆줄로 한 걸음 빼 전차 뒤에 묻히지 않게 한다(표시만).
+const SPECIAL_SIDE_GAP = 0.42;
+export function bg3SpecialSlotPos(q, i, R, qx, kind = q.sp?.[i]?.k, packed = false) {
   const lane = SPECIAL_ROW[kind];
   if (!lane) return slotPos(q, i, R, qx);
+  if (packed) return {x:qx-R-SPECIAL_SIDE_GAP,z:q.z+lane[1]*Math.max(.9,R)};
   const [left, depth] = lane;
   // Stagger both pairs on the left shoulder, not outside the formation.
   return {x:qx-left*R,z:q.z+depth*Math.max(.9,R)};
@@ -990,6 +1103,11 @@ export const LEAN_REACH = 24;
 export function muzzleLean(lean, travelled) {
   return lean * clamp(1 - Math.max(0, travelled) / LEAN_REACH, 0, 1);
 }
+/* 탄을 겹쳐 그리는 순서: 본대(0) → 특수병(1) → 영웅(2). 시설 탄은 본대와 같은 층 */
+export const shotLayer = (b) => b.source === 'hero' ? 2 : b.source === 'special' ? 1 : 0;
+/* 한 탄은 한 프레임에 한 구간에서만 그린다: behind = 보스 뒤, launch = 부대보다 먼저(갓 나간 본대 탄), air = 부대 다음.
+   특수병·영웅 탄은 늘 air라 가까이에서도 본대 탄 위에 남는다 */
+export const shotPass = (b, z, plane, shotPlane) => z > plane ? 'behind' : shotLayer(b) === 0 && z < shotPlane ? 'launch' : 'air';
 export function muzzleOn(f60, ph, period, low) {
   if (low) return (f60 & 1) === 0 && (((f60 >> 1) + ph) % period) === 0;
   return ((f60 + ph) % period) === 0;
@@ -1003,6 +1121,7 @@ export function createRenderer(cvs, opt = {}) {
   const vfxBinding=vfxApi?.createVfxBinding()??null;
   let bg3Fx=opt.bg3Pilot?vfxBinding:null;
   let bg3Muzzles=0,productVfxCost=0;
+  const heroVfx=createHeroVfx();
   function selectVfx(s){
     if(!productVfx)return;
     const active=productVfxActive(s,quality)?vfxBinding:null;
@@ -1189,7 +1308,7 @@ export function createRenderer(cvs, opt = {}) {
   const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: bid=>[...biomeSheets(bid),...(pixelGrid?.byBiome?.(bid)??[])], groupOf: nativeGroup, now: () => curBid, before: (names) => Promise.race([hdSrc.load(names), new Promise((r) => setTimeout(r, 1500))]) });   // 원본이 멈춰도 지역 굽기를 막지 않는다
   let touchedBid = '';
   /* 지역 원경·중경·도로 판(AP-BT P02~P06): 그 지역을 처음 준비하거나 그릴 때 한 번 받아 땅에 건넨다. 오기 전·못 받으면 예전 지형 */
-  const envAsked = new Set(), envReady = new Map();
+  const envAsked = new Map(), envReady = new Map();
   let farPilot = null, farPilotAsked = false;
   function wantFarPilot(b) {
     if (nativeHD3 || b.terrainArt !== 'sand-pass' || farPilotAsked || typeof Image !== 'function') return;
@@ -1214,9 +1333,9 @@ export function createRenderer(cvs, opt = {}) {
   }
   function wantEnv(b) {
     const k = b && b.terrainArt;
-    if (!k || envAsked.has(k) || !hdSrc.hasEnv(k)) return;
-    envAsked.add(k);
-    hdSrc.loadEnv(k).then((env) => { if (!env) return; envReady.set(k, env); if (atlas.hdOn) ground.setEnv(k, env); dirty = true; });
+    if (!k || !hdSrc.hasEnv(k)) return;
+    if (!envAsked.has(k)) envAsked.set(k, hdSrc.loadEnv(k).then((env) => { if (!env) return; envReady.set(k, env); if (atlas.hdOn) ground.setEnv(k, env); dirty = true; }));
+    return envAsked.get(k);
   }
   let nativeCommon=null;
   const prepBiome = (bid) => {
@@ -1235,6 +1354,18 @@ export function createRenderer(cvs, opt = {}) {
     const look = bossLookOf(sortie, bid);
     if (look) return biomeCache.prep(look);
   };
+
+  /* 이 판의 첫 장면에 필요한 그림(지역 시트·지형 판·길가 원화·방어전 배경)이 다 준비되면 끝난다. 실패는 기존 대체 그림으로 두고 기다리지 않는다.
+     새 목록이 아니라 렌더러가 이미 하는 준비를 모아 돌려준다. 대장 컷인은 첫 장면에 안 나와 받기만 시작한다 */
+  function prepareEntryArt(s) {
+    if (!s) return Promise.resolve([]);
+    const bid = Object.hasOwn(BIOME, s.mapId) ? s.mapId : biomeOf(s.L || 1).id;
+    const bio = BIOME[bid] || BIOME.desert;
+    const tasks = [ready, prepBiome(bid), nativeCommon, wantEnv(bio), atlas.hdOn ? fieldScenery?.prepRegion(bio.terrainArt) : null];
+    if (s.hero?.id) cutImage(s.hero.id);
+    if (s.mode === 'raid') for (const img of [raidAtlas, raidSky, paintedGates]) if (img?.src) tasks.push(img.decode?.());
+    return Promise.allSettled(tasks);
+  }
 
   /* 프레임 상태 */
   const teleSeen = new Map(), teleHits = [];   // 예고 첫 본 시각 · 맞는 순간 번쩍임(drawBattleTelegraphs)
@@ -1353,6 +1484,7 @@ export function createRenderer(cvs, opt = {}) {
   }
   const badgeBody={left:Infinity,right:-Infinity,front:Infinity,rear:-Infinity};
   const badgePos={x:0,y:0,side:0};
+  const vehicleBox={ax:0,w:0};
   function noteBadgeActor(x, r, foot) {
     const left = x - r.ax;
     badgeBody.left = Math.min(badgeBody.left,left);
@@ -1364,6 +1496,24 @@ export function createRenderer(cvs, opt = {}) {
   }
   function bodyDrawY(y) {
     return bg3FormationFootY(y,depthFrontY,depthRearY,depthScale);
+  }
+  // 줄 사이 병사: 이번 프레임에 실제로 그려질 줄 발끝(rowFoot)으로 하나씩 정한다(fillerShown)
+  const rowFoot = [], fillOff = new Set();
+  const unitHidden = (u) => u.slot === clearHeroSlot || fillOff.has(u.slot);
+  function selectFillers(qx) {
+    rowFoot.length = 0;
+    if (!fArr?.packed) { fillOff.clear(); return; }
+    const footAt = z => project(view, qx, 0, sq.z + z) ? bodyDrawY(P.y) : NaN;
+    for (const p of fPos) if (!p.fill && rowFoot[p.r] === undefined) rowFoot[p.r] = footAt(p.z);
+    for (let i = 0; i < fPos.length; i++) {
+      const p = fPos[i];
+      if (!p.fill) continue;
+      const r = Math.floor(p.r), y = footAt(p.z);
+      const cars = fPos.filter(v => !v.fill && v.r === r && v.t >= 2).map(v => (project(view, qx + v.x, 0, sq.z + v.z), { x: P.x, t: v.t }));
+      project(view, qx + p.x, 0, sq.z + p.z);
+      if (fillerShown(P.x, y - rowFoot[r], rowFoot[r + 1] - y, cars, !fillOff.has(i))) fillOff.delete(i); else fillOff.add(i);
+    }
+    for (const i of fillOff) if (!fPos[i]?.fill) fillOff.delete(i);
   }
   let clearHeroSlot = -1; // visual vacancy only; no battle or formation state changes
   let fComp = null, fArr = null, fGeo = null, fN = -1, formS = null, unitId = 0, pendingLoss = 0, formPlans = 0;
@@ -1492,7 +1642,7 @@ export function createRenderer(cvs, opt = {}) {
 
   function reset() {
     bossHudAnchor=null;
-    vfxBinding?.reset();bg3Anchors.clear();bodyFrontMuzzles.length=0;bodyTracerOrigins.clear();bossDamageAnchor=null;
+    vfxBinding?.reset();heroVfx.reset();spMarks.length=0;spHealed=null;bg3Anchors.clear();bodyFrontMuzzles.length=0;bodyTracerOrigins.clear();launchOrigins.clear();bossDamageAnchor=null;
     raidEntry = null;
     raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[]; facilityOwnedDrawn=[]; facilityEventTypes={};
     for (const p of parts) p.on = false;
@@ -1832,7 +1982,7 @@ export function createRenderer(cvs, opt = {}) {
   /* ---------- 시뮬레이션 이벤트 → 효과 ---------- */
   // Fixed defense and legacy renderer keep their existing geometry.
   function specialSlot(s, q, i, R, qx, kind) {
-    return nativeHD3 && s.mode !== 'raid' ? bg3SpecialSlotPos(q, i, R, qx, kind) : slotPos(q, i, R, qx);
+    return nativeHD3 && s.mode !== 'raid' ? bg3SpecialSlotPos(q, i, R, qx, kind, !!fArr?.packed) : slotPos(q, i, R, qx);
   }
   const heroDrawX = (s, qx, R, h = s.hero) => nativeHD3 && s.mode !== 'raid' ? bg3HeroDrawX(qx, R, h) : qx;
   const heroDrawZ = (s, q, R, h = s.hero) => nativeHD3 && s.mode !== 'raid' ? bg3HeroDrawZ(q, R, h) : heroZ(q, R, h);
@@ -1841,6 +1991,7 @@ export function createRenderer(cvs, opt = {}) {
   const pushCue=c=>{if(cues.length>=32)cues.shift();cues.push(c);};   // 소리를 듣지 않는 화면(Test Lab)에서 쌓이지 않게
   function events(s, ev) {
     selectVfx(s);bg3Fx?.consume(s,ev,time);
+    if(bg3Fx)heroVfx.events(s,ev,time,{shake,flash:screenFlash});
     for(const c of bg3Fx?.takeCues?.()??[]){
       pushCue(c);
       if(c.t==='shellHit'||c.t==='rocketHit'){
@@ -1883,6 +2034,10 @@ export function createRenderer(cvs, opt = {}) {
         case 'troopPromotion': {
           const tier=troopPromotionTier(e.threshold)?.rank ?? 1;
           const blue='#90DEFF',gold='#FFE29A',ink=tier===1?blue:gold;
+          if(!reduce){
+            screenFlash(.12+tier*.04,'255,214,110');shake(.10+tier*.06);
+            ring(e.x,e.z,.3,R+2.2+tier*.5,.55,GOLD_BULLET,{follow:'sq',thick:3});
+          }
           ring(e.x,e.z,Math.max(.3,R*.36),R+.65+tier*.13,.48,ink,{follow:'sq',thick:2});
           if(!reduce){
             ring(e.x,e.z,Math.max(.2,R*.21),R+.34+tier*.10,.65,tier===1?gold:blue,{follow:'sq',thick:1});
@@ -1895,7 +2050,7 @@ export function createRenderer(cvs, opt = {}) {
                 .32+(i%4)*.075,i%3===0?gold:i%3===1?blue:'#F3FBFF',i%4===0?2:1,8);
             }
           }
-          float(q.x,2.1+.3*R,q.z,e.name+' 등장!',ink,{life:1,vz:q.vz,rise:.42,pill:true,nativeLabel:true});
+          float(q.x,2.1+.3*R,q.z,`${e.name} 등장! 화력 +${e.pct}%`,ink,{life:1.6,vz:q.vz,rise:.42,pill:true,nativeLabel:true});
           break;
         }
         case 'tick': tickAt.set(e.row, time); if (Math.random() < 0.5) fx('spark', e.x, 1.2 + Math.random(), e.z, 0.07); break;
@@ -1916,7 +2071,8 @@ export function createRenderer(cvs, opt = {}) {
           break;
         }
         case 'duelBreak':   // 보스가 데려온 큰 몸이 부서졌다: 불통은 폭발, 분신은 연기, 벽은 돌가루
-          if (e.what === 'hot-drum') { fx('boom', e.x, 0.9, e.z, 0.5); burst(e.x, 0.8, e.z, 12, FX_COL.boom, 4, 5, 0.6); ring(e.x, e.z, 0.5, 6, 0.4, '#FFB347', { thick: 2 }); shake(0.3); }
+          if (e.what === 'hot-drum' || e.what === 'hot-coal') { fx('boom', e.x, 0.9, e.z, 0.5); burst(e.x, 0.8, e.z, 12, FX_COL.boom, 4, 5, 0.6); ring(e.x, e.z, 0.5, 6, 0.4, '#FFB347', { thick: 2 }); shake(0.3); }
+          else if (e.what === 'snowball') { burst(e.x, 0.9, e.z, 22, ['#FFFFFF', '#DCEBFA', '#A9C6E8'], 5, 5, 0.7); fx('puff', e.x, 0.9, e.z, 0.7); ring(e.x, e.z, 0.4, 3, 0.3, '#DCEBFA', { thick: 2 }); shake(0.22); }
           else if (e.what === 'decoy') { fx('puff', e.x, 2, e.z, 0.7); fx('puff', e.x, 0.8, e.z, 0.6); burst(e.x, 1.5, e.z, 14, FX_COL.purple, 3, 3); }
           else { burst(e.x, 1, e.z, 20, FX_COL.dust, 5, 5, 0.8); fx('puff', e.x, 0.8, e.z, 0.6); shake(0.3); }
           break;
@@ -2460,12 +2616,18 @@ export function createRenderer(cvs, opt = {}) {
           shake(0.3); screenFlash(0.12, '255,255,255');
           break;
         }
+        case 'shotHit':
+          if (bg3Fx && isSniperHit(e)) {
+            spMarks.push({ x: e.x, z: e.z, at: time });
+            burst(e.x, 1.8, e.z, 9, ['#FFFFFF', '#7FE3FF'], 6, 4, 0.35);
+          }
+          break;
         case 'heroCast': {
           castT = time; castId = e.id;
           const arena = !!s.boss;
           if (!castRun || (arena && !castArena)) { cut = { t: 0, id: e.id }; castRun = true; if (arena) castArena = true; }
           const hz = heroDrawZ(s, q, R);
-          powerSurge(SKILL_LINE[e.id] || '#FFFFFF', true, e.id==='mungchi');
+          powerSurge(SKILL_LINE[e.id] || '#FFFFFF', true, !!bg3Fx || e.id==='mungchi');   // 영웅별 타격 연출이 나올 때만 옅은 기둥(가리지 않게). VFX 끔·저사양은 예전 그대로
           ring(q.x, q.z, 0.4, R + 2.2, 0.5, SKILL_LINE[e.id] || '#FFFFFF', { follow: 'sq', thick: 2 });
           if (e.id === 'bori') for (let i = 0; i < 10; i++) part(q.x + (Math.random() - 0.5) * 2 * R, 0.8 + Math.random(), q.z + (Math.random() - 0.5) * R, (Math.random() - 0.5) * 2, 2 + Math.random() * 2, 0, 1.1, '#FF6FA0', 1, 0, 'heart');
           if (e.id === 'mungchi') ring(q.x, hz, 0.5, 4, 0.5, '#FFD84A', { follow: true, thick: 2 });
@@ -3626,8 +3788,9 @@ export function createRenderer(cvs, opt = {}) {
     if (project(view, w.xa - 0.5, 0.02, w.z)) {
       const ax = P.x, ay = P.y;
       project(view, w.xb + 0.5, 0.02, w.z);
-      ctx.fillStyle = 'rgba(43,29,46,.65)';
-      ctx.fillRect(Math.round(ax), Math.round(ay) - 1, Math.max(1, Math.round(P.x - ax)), Math.max(1, Math.round(P.s * 0.12)));
+      const railX=Math.round(ax),railY=Math.round(ay),railW=Math.max(1,Math.round(P.x-ax)),railH=Math.max(2,Math.round(P.s*.14));
+      ctx.fillStyle='#302C38';ctx.fillRect(railX,railY-1,railW,railH);
+      ctx.fillStyle='#827C85';ctx.fillRect(railX,railY-1,railW,1);
     }
     if (!project(view, x, 0, w.z)) return;
     const a = fadeIn(P.d);
@@ -3646,6 +3809,83 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   /* ---------- 좀비 ---------- */
+  /* 행진 악대: 졸개 몸에 깃털 모자와 배에 멘 북. 북채는 걷는 동안 들고, 멈추는 박자에 내려친다 */
+  function drawBandGear(x, y, rr, f) {
+    const u = Math.max(1, Math.round(rr.h / 26)), cx = Math.round(x), top = Math.round(y - rr.h) + 3 * u, dy = Math.round(y - rr.h * 0.54), hit = !!f.march?.halt;
+    const box = (c, a, b, w, h) => { ctx.fillStyle = c; ctx.fillRect(cx + a * u, b, w * u, h * u); };
+    box(OUT, -4, top - 3 * u, 8, 6); box('#C8323F', -3, top - 2 * u, 6, 4); box('#FFD84A', -3, top + u, 6, 1);   // 모자
+    box('#FFFFFF', 0, top - 6 * u, 2, 4); box('#F2C9D6', 1, top - 7 * u, 2, 2);                                       // 깃털
+    box(OUT, -5, dy - u, 10, 7); box('#C8323F', -4, dy, 8, 5); box('#FFFFFF', -4, dy, 8, 1); box('#FFD84A', -4, dy + 4 * u, 8, 1);   // 북(다리는 가리지 않는다)
+    for (const i of [-3, 0, 2]) box('#FFD84A', i, dy + u, 1, 3);
+    const k = hit ? 0 : 3; box('#F0C27E', -6, dy - (1 + k) * u, 4, 1); box('#F0C27E', 2, dy - (1 + k) * u, 4, 1);         // 북채: 멈추는 박자에 둘 다 내려친다
+  }
+  /* 설인의 눈덩이: 구를수록 커지는 몸(f.r)을 화면 도트 크기 그대로 굽는다. 움푹한 자국은 공 표면의 점이라 앞으로 구르는 것이 보인다 */
+  const snowCache = new Map(), SNOW_TURNS = 12, SNOW_TONES = ['#FFFFFF', '#DCEBFA', '#A9C6E8', '#7C9FCC'];
+  const SNOW_DENTS = [[0.1, 0.2], [0.55, 1.5], [-0.5, 2.4], [0.25, 3.4], [-0.3, 4.3], [0.6, 5.0], [-0.65, 5.6]];
+  /* 석탄: 공 위의 열네 면(보로노이)이 각각 제 밝기를 갖고, 면 사이 틈이 달아올라 빛난다. 테두리도 면을 따라 각진다 */
+  const COAL_FACES = Array.from({ length: 14 }, (_, i) => { const y = 1 - (i + 0.5) / 7, k = Math.sqrt(1 - y * y), a = i * 2.39996; return [y, Math.cos(a) * k, Math.sin(a) * k]; });
+  function coalSprite(R, turn) {
+    const key = 'coal' + R + ':' + turn, hit = snowCache.get(key);
+    if (hit) return hit;
+    const cv = document.createElement('canvas'), w = cv.width = cv.height = R * 2 + 3, g = cv.getContext('2d'), c = R + 1, a = turn / SNOW_TURNS * Math.PI * 2, C = Math.cos(a), S = Math.sin(a);
+    const faces = COAL_FACES.map(([x, y, z]) => [x, y * C + z * S, z * C - y * S]), px = [];
+    const at = (x, y) => {   // 면 둘까지의 가까움 — 가장 가까운 면이 중심에서 멀수록 테두리가 들어간다
+      const nx = (x - c) / R, ny = (y - c) / R, d = nx * nx + ny * ny; if (d > 1) return null;
+      const nz = Math.sqrt(1 - d); let one = -2, two = -2, id = 0;
+      faces.forEach((f, i) => { const v = f[0] * nx + f[1] * ny + f[2] * nz; if (v > one) { two = one; one = v; id = i; } else if (v > two) two = v; });
+      return d > (0.8 + 0.2 * one) ** 2 * 1.0 ? null : { one, gap: one - two, id, nz };
+    };
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) px.push(at(x, y));
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+      const p = px[y * w + x], edge = p && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => !px[(y + j) * w + x + i]);
+      if (!p) continue;
+      const f = faces[p.id], lit = -0.45 * f[0] - 0.65 * f[1] + 0.6 * f[2];
+      g.fillStyle = edge ? OUT : p.gap < 0.045 ? '#FFD27A' : p.gap < 0.1 ? '#F0682E' : lit > 0.55 ? '#7A6A72' : lit > 0.1 ? '#544852' : '#3A3040';
+      g.fillRect(x, y, 1, 1);
+    }
+    if (snowCache.size > 400) snowCache.clear();
+    snowCache.set(key, cv);
+    return cv;
+  }
+  function snowballSprite(R, turn) {
+    const key = R + ':' + turn, hit = snowCache.get(key);
+    if (hit) return hit;
+    const cv = document.createElement('canvas'), w = cv.width = cv.height = R * 2 + 3, g = cv.getContext('2d'), c = R + 1, spin = turn / SNOW_TURNS * Math.PI * 2;
+    const dents = SNOW_DENTS.map(([x, a]) => { const k = Math.sqrt(1 - x * x); return [x, -Math.cos(a + spin) * k, Math.sin(a + spin) * k]; }).filter(p => p[2] > 0);
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+      const nx = (x - c) / R, ny = (y - c) / R, d = nx * nx + ny * ny;
+      if (d > (1 + 1.2 / R) ** 2) continue;
+      if (d > 1) { g.fillStyle = OUT; g.fillRect(x, y, 1, 1); continue; }
+      const nz = Math.sqrt(1 - d), lit = -0.45 * nx - 0.65 * ny + 0.61 * nz;
+      let tone = lit > 0.62 ? 0 : lit > 0.18 ? 1 : lit > -0.25 ? 2 : 3;
+      const near = Math.max(...dents.map(p => p[0] * nx + p[1] * ny + p[2] * nz), -1);
+      if (near > 0.955) tone = Math.min(3, tone + 1); else if (near > 0.925 && tone) tone--;
+      g.fillStyle = SNOW_TONES[tone]; g.fillRect(x, y, 1, 1);
+    }
+    if (snowCache.size > 400) snowCache.clear();
+    snowCache.set(key, cv);
+    return cv;
+  }
+  function drawSnowball(s, f, bio) {
+    if (!project(view, f.x, 0, f.z)) return;
+    const a = fadeIn(P.d);
+    if (!a) return;
+    const R = Math.max(3, Math.round(f.r * P.s)), turn = ((Math.floor(-f.z / Math.max(0.3, f.r) / (Math.PI * 2) * SNOW_TURNS) % SNOW_TURNS) + SNOW_TURNS) % SNOW_TURNS;
+    const cv = f.look === 'coal' ? coalSprite(R, turn) : snowballSprite(R, turn), x = Math.round(P.x) - R - 1, y = Math.round(P.y) - R * 2;
+    if (a < 1) ctx.globalAlpha = a;
+    ctx.fillStyle = bio.shadow; ellipse(P.x, P.y, R * 1.1, Math.max(2, R * 0.36));
+    // 지나온 자리의 눌린 눈 · 석탄은 불티
+    ctx.fillStyle = f.look === 'coal' ? '#FFB347' : 'rgba(255,255,255,.7)';
+    for (let i = 0; i < 4; i++) { const k = ((s.t * 5 + i * 0.27) % 1); ctx.fillRect(Math.round(P.x + (i % 2 ? 1 : -1) * R * (0.7 + k * 0.6)), Math.round(P.y - k * R * 0.6), 2, 2); }
+    const white = flashFoe.on(f.id, f.hitT, s.t, time, reduce);
+    if (white) { ctx.save(); ctx.filter = 'brightness(1.25)'; }
+    ctx.drawImage(cv, x, y);
+    if (white) ctx.restore();
+    // 부수는 목표라 맞기 전부터 체력바를 보인다(불통과 같은 막대)
+    const bw = Math.max(12, Math.round(R * 1.5));
+    foeBars.push(Math.round(P.x - bw / 2), y - 5, bw, Math.max(1, Math.round(bw * clamp(f.hp / f.max, 0, 1))), a);
+    ctx.globalAlpha = 1;
+  }
   function drawFoe(s, f, lag, bio) {
     if (f.elite === 'mole' && !f.up) {   // 83절 땅굴 좀비: 땅속 흙더미(들썩이면 흔들린다)
       if (!project(view, f.x, 0, f.z)) return;
@@ -3655,6 +3895,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle = '#A07A50'; ctx.fillRect(Math.round(P.x + sh - rx * 0.3), Math.round(P.y - ry), 2, 1);
       return;
     }
+    if (f.look === 'snowball' || f.look === 'coal') { drawSnowball(s, f, bio); return; }
     const moving = f.kind !== 'spit' && f.awake && f.lp !== 1 && f.lp !== 2;   // 도약 좀비(46.6)는 웅크리기·뛰기 동안 걸음을 앞질러 그리지 않는다
     const approachingSpit = !!s.raid?.front && f.kind === 'spit' && f.spd > 0;
     const z = moving || approachingSpit ? f.z + f.spd * lag : f.z;
@@ -3725,7 +3966,7 @@ export function createRenderer(cvs, opt = {}) {
       :null;
     const basePxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
     // Only forward gait uses the walk sheet; lunge effects keep their original action cells.
-    const nativeWalkPose = !f.elite && !f.lp && !tell && f.spd>0 && (s.phase==='run'||s.phase==='arena');
+    const nativeWalkPose = !f.elite && !f.lp && !tell && (f.spd>0 || f.march) && (s.phase==='run'||s.phase==='arena');
     const pxFoe = foeLook(f.look) || (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
     notePixel(pxFoe);
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
@@ -3734,6 +3975,7 @@ export function createRenderer(cvs, opt = {}) {
     const idleSpit = pxFoe && f.kind==='spit' && !f.spd && !tell && !reduce && (s.phase==='run'||s.phase==='arena');
     const idleStep = ((s.t*4+f.seed)|0)&3;
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
+      : f.march ? (2 + Math.floor(f.march.stride * 4 + 1e-6)) & 7   // 행진: 한 박자에 반 걸음, 멈춘 박자에는 두 발을 디딘 칸(2·6)에 선다
       : idleSpit ? (idleStep===3?1:idleStep) : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
     // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
     const spitRecoil = Number.isFinite(f.spitAge) && f.spitAge < .27 ? 1-f.spitAge/.27 : 0;
@@ -3750,6 +3992,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle='#B9F25B';ellipse(pxs,y,r,r);
       ctx.fillStyle='#F4FFB0';ctx.fillRect(Math.round(pxs),Math.round(y),1,1);
     }
+    if (f.look === 'band') drawBandGear(pxs, pys, rr, f);
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
       const ph = ((time * 8 + f.seed) | 0) & 1, hh = Math.round(rr.h * 0.35);
@@ -4143,7 +4386,7 @@ export function createRenderer(cvs, opt = {}) {
       formPlans++;
       const comp = n <= 0 ? EMPTY_COMP : fComp ? nextComp(fComp, fN, n, g) : composeSquad(n, g);
       const same = fComp && fArr && !fArr.crowd && comp.join(',') === fArr.comp;
-      const arr = nativeHD3 && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,actorArtScale,s.troopPromotion) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,actorArtScale,s.troopPromotion) : formArrange(comp,g,same?fArr:null);
+      const arr = nativeHD3 && s.mode !== 'raid' ? bg3LooseArrange(n,g,comp,actorArtScale,s.troopPromotion,fArr) : s.mode !== 'raid' && n > 12 ? crowdArrange(n,g,actorArtScale,s.troopPromotion) : formArrange(comp,g,same?fArr:null);
       if (!fArr || arr.key !== fArr.key) {
         const first=!fComp||!units.length, dir=n>fN?1:n<fN?-1:0;
         if(arr.crowd||fArr?.crowd) remapCrowd(arr,g,first,dir);
@@ -4400,11 +4643,44 @@ export function createRenderer(cvs, opt = {}) {
     }
   }
   /* 그림 단위 하나(u: 살아 있는 것 또는 사라지는 중인 것 — gh가 참) */
-  function drawMember(s, u, qx, gh) {
+  /* 그리기 전에 이번 프레임의 총구 자리를 모두 잰다: 본대 앞줄 → 특수병 → 대장. 탄을 부대보다 먼저 그리는 구간도,
+     나중에 그리는 구간도 같은 프레임의 자리를 쓴다(끌어 움직여도 한 프레임 늦은 자리에서 나가지 않는다) */
+  function prepareMuzzles(s, qx, R) {
+    bodyFrontMuzzles.length = 0; bg3Anchors.clear();
+    const q = sq;
+    let rear = -Infinity;
+    if (q.n > 0) for (const u of units) {
+      if (unitHidden(u)) continue;
+      const o = memberPose(s, u, qx, false);
+      if (!o) continue;
+      if (o.foot > rear) rear = o.foot;
+      noteMemberMuzzle(s, u);
+    }
+    if (q.n > 0) for (let i = 0; i < q.sp.length; i++) specialPose(s, q.sp[i], i, qx, R);
+    if (s.hero && (q.n > 0 || s.phase === 'lost')) heroPose(s, s.hero, qx, R, rear);
+  }
+  /* 대장·특수병 탄의 그림 자리: 처음 보인 프레임에 총구와의 차이를 한 번만 잡고 5m 안에서 푼다.
+     날아가는 탄이 지금 총구를 따라 끌려오지 않는다 — 부대를 좌우로 끌어도 쏜 자리에서 곧게 나간다. 판정·궤적은 그대로 */
+  const launchOrigins = new Map();
+  function launchPoint(b, owner, hx, hy, z) {
+    let o = launchOrigins.get(b.id);
+    if (!o) {
+      const a = bg3Anchors.get(owner);
+      launchOrigins.set(b.id, o = bodyTracerOrigin(a ? [a] : [], hx, hy, z, P.s, !!a && Math.abs(z - a.z) < 8));
+    }
+    o.frame = shotFrame;
+    return bodyTracerPoint(o, hx, hy, z, P.s);
+  }
+  /* 병사 한 명의 이번 프레임 자세(자리·걸음 칸·반동). 그리기 전에 한 번 재고, 총구 자리와 그림이 같은 값을 쓴다. 그리지 않을 병사는 null */
+  function memberPose(s, u, qx, gh) {
+    if (u.poseAt === shotFrame) return u.pose;
+    u.poseAt = shotFrame;
+    u.pose = null;
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
-    if (!gh && time < u.pop) return;   // 합쳐지는 중: 모두 모이면 나타난다
+    if (!gh && time < u.pop) return null;   // 합쳐지는 중: 모두 모이면 나타난다
+    if (!gh && u.hop > 0 && time < u.hop) return null;
     const wx = qx + u.x, wz = q.z + u.z;
-    if (!project(view, wx, 0, wz)) return;
+    if (!project(view, wx, 0, wz)) return null;
     const won = s.phase === 'won';
     // 정수 좌표로 먼저 반올림(실수 인자가 상자에 담기지 않게)
     const px = Math.round(P.x);
@@ -4412,23 +4688,10 @@ export function createRenderer(cvs, opt = {}) {
     let y = foot;
     const ph = u.id * 0.37;
     if (!gh) {
-      const age = time - u.born;
+      const age = time - u.born, pop = time - u.pop, hop = time - u.hop;
       if (u.born > 0 && age < 0.22) y -= Math.round((1 - age / 0.22) * 6);
-      else if (u.born > 0 && age < 0.27) { part(wx, 0.05, wz, 0, 0.5, q.vz, 0.25, '#E6D2B0', 1, 0, 'dust'); u.born = -9; }
-      if (u.pop > 0) {
-        // 합친 것이 톡: 펑 하고 한 번 뛴다
-        const a = time - u.pop;
-        if (!u.fx) { u.fx = 1; popFx(wx, wz, u.t); }
-        if (a < 0.3) y -= Math.round(Math.sin((a / 0.3) * Math.PI) * 4);
-        else u.pop = -9;
-      }
-      if (u.hop > 0) {
-        // 나뉜 것: 큰 그림 자리에서 튀어나와 제자리로
-        const a = time - u.hop;
-        if (a < 0) return;
-        if (a < 0.32) y -= Math.round(Math.sin((a / 0.32) * Math.PI) * 5);
-        else u.hop = -9;
-      }
+      if (u.pop > 0 && pop < 0.3) y -= Math.round(Math.sin((pop / 0.3) * Math.PI) * 4);   // 합친 것이 톡: 한 번 뛴다
+      if (u.hop > 0 && hop < 0.32) y -= Math.round(Math.sin((hop / 0.32) * Math.PI) * 5);   // 나뉜 것: 큰 그림 자리에서 튀어나와 제자리로
     } else if (u.kind === 'split') {
       // 나뉘기 직전: 살짝 들썩
       y -= ((time - u.t0) / u.dur) > 0.4 ? 1 : 0;
@@ -4442,20 +4705,17 @@ export function createRenderer(cvs, opt = {}) {
     const T = TIER[u.t], sheet = T.sheet; // logical art/muzzle contract
     const bodyKey=bg3Fx?.bodyLook(u.t);
     const shotgun=bodyKey==='pellet';
-    const pxRank=pixelReady(pixelGrid?.army[['infantry','machine-gunner','tractor','tank'][u.t]]);
+    const nativeRank=pixelReady(pixelGrid?.army[['infantry','machine-gunner','tractor','tank'][u.t]]);   // 산탄총 보병도 같은 원본 도트(총구 불꽃만 산탄용으로 따로 얹는다) — 예전 작은 그림으로 바뀌지 않게
     const drawSheet=shotgun&&u.t===0&&atlas.has('bg3_shotgun_soldier')?'bg3_shotgun_soldier':sheet;
-    const walkingRank = u.t < 2; // 들썩임은 걷는 병사만. 차량은 바퀴·궤도만 돈다
+    const walker = u.t < 2; // 들썩임은 걷는 병사만. 차량은 바퀴·궤도만 돈다
     const advancing = q.vz > 0.5 && !won;
     const moving = advancing || arenaMarch;
     const loop = atlas.animation(drawSheet);
     const fr = loop ? advanceFireFrame(loop, runStride, u.id, moving && !gh) : moving ? FR.tier.walk[((runStride * T.fps + ph) | 0) & 3] : FR.tier.idle[((time * T.idleFps + u.id * 0.31) | 0) & 1];
-    if (!gh && advancing && !reduce && !lowFx() && u.t === 0 && u.id % 7 === 0 && beats(3) > 0) part(wx, 0.03, wz - 0.18, 0, 0.25, 0, 0.24, '#CBB99E', 1, 0, 'dust');
     const hurt = !gh && time - hurtAt < 0.15 && (u.hr + hurtSeed) % hurtMod === 0;
     // 총구 불꽃은 60Hz 시계로(120Hz 화면에서 두 배로 번쩍이지 않게, T8)
     const fire = !loop && !gh && !won && q.n > 0 && s.t > 0 && u.fire && muzzleOn(f60, u.ph, firePeriod, quality === 'low');
     const scale = (u.scale ?? 1) * actorArtScale;
-    const nativeRank=pxRank;   // 산탄총 보병도 같은 원본 도트(총구 불꽃만 산탄용으로 따로 얹는다) — 예전 작은 그림으로 바뀌지 않게
-    const walker = walkingRank;
     const nf=moving?(walker?advanceFireFrame(BODY_WALK,runStride,u.id,true):((runStride*10+ph)|0)&7):0;
     let recoil=0, shotAge=Infinity;
     const act=nativeRank&&bg3Fx&&!gh&&!won&&s.phase!=='lost';
@@ -4466,14 +4726,38 @@ export function createRenderer(cvs, opt = {}) {
       recoil=shotAge<0?0:shotAge<.045?4/3:shotAge<.09?2/3:shotAge<.13?1/3:0;
     }
     const by = recoil + (walker && moving && !gh ? bobY(walkBobDots(nativeRank ? nf : loop ? fr : (((runStride * T.fps + ph) | 0) & 3) * 2)) : 0);
+    return u.pose = {wx,wz,px,foot,y,ph,sheet,drawSheet,nativeRank,bodyKey,shotgun,advancing,moving,loop,fr,nf,hurt,fire,scale,act,shotAge,by,won};
+  }
+  /* 맨 앞줄 총구 자리(논리 px) */
+  function noteMemberMuzzle(s, u) {
+    const o = u.pose;
+    if(!o||!productVfx||!nativeHD3||s.mode==='raid'||o.won||fPos[u.slot]?.r!==0)return;
+    const {sheet,drawSheet,nativeRank,nf,fr,scale,by,fire}=o;
+    const source=nativeRank?hdSrc.get(nativeRank):atlas.isHD(drawSheet)?hdSrc.get(drawSheet):null;
+    const r=source?null:atlas.get(drawSheet,fr,0,o.hurt?'hurt':'');
+    const m=vfxApi.spriteMuzzleOffset(sheet,nativeRank?nf:fr,r&&{ax:r.ax*scale,ay:r.ay*scale},source,SHEETS[sheet],nativeRank?1:scale);
+    if(m)bodyFrontMuzzles.push({x:o.px+m.x,y:o.y+(fire&&!nativeRank?1:0)+m.y+by,t:u.t,u});
+  }
+  function drawMember(s, u, qx, gh) {
+    const q = sq, o = memberPose(s, u, qx, gh);
+    if (!o) return;
+    const {wx,wz,px,foot,y,ph,sheet,drawSheet,nativeRank,bodyKey,shotgun,advancing,moving,loop,fr,nf,hurt,fire,scale,act,shotAge,by,won} = o;
+    if (!gh) {
+      const age = time - u.born;
+      if (u.born > 0 && age >= 0.22 && age < 0.27) { part(wx, 0.05, wz, 0, 0.5, q.vz, 0.25, '#E6D2B0', 1, 0, 'dust'); u.born = -9; }
+      if (u.pop > 0) {
+        if (!u.fx) { u.fx = 1; popFx(wx, wz, u.t); }   // 합친 것이 톡: 펑
+        if (time - u.pop >= 0.3) u.pop = -9;
+      }
+      if (u.hop > 0 && time - u.hop >= 0.32) u.hop = -9;
+    }
+    if (!gh && advancing && !reduce && !lowFx() && u.t === 0 && u.id % 7 === 0 && beats(3) > 0) part(wx, 0.03, wz - 0.18, 0, 0.25, 0, 0.24, '#CBB99E', 1, 0, 'dust');
     notePixel(nativeRank);
     const r = nativeRank ? atlas.draw(ctx,nativeRank,nf,px,y,0,hurt?'white':'',1,by)
       : atlas.draw(ctx, drawSheet, fr, px, y + (fire ? 1 : 0), 0, hurt ? 'hurt' : '', scale, by);
-    if (!gh) noteBadgeActor(px,r,foot);
-    if(productVfx&&nativeHD3&&s.mode!=='raid'&&!gh&&!won&&fPos[u.slot]?.r===0){
-      const source=nativeRank?hdSrc.get(nativeRank):atlas.isHD(drawSheet)?hdSrc.get(drawSheet):null;
-      const m=vfxApi.spriteMuzzleOffset(sheet,nativeRank?nf:fr,r,source,SHEETS[sheet],nativeRank?1:scale);
-      if(m)bodyFrontMuzzles.push({x:px+m.x,y:y+(fire&&!nativeRank?1:0)+m.y+by,t:u.t,u});
+    if (!gh) {   // 차량 칸은 투명 여백이 넓다: 숫자판 자리는 실제 몸 폭으로 잰다
+      if (nativeRank && u.t >= 2) { vehicleBox.ax = BODY_ART_W[u.t] / 2; vehicleBox.w = BODY_ART_W[u.t]; noteBadgeActor(px, vehicleBox, foot); }
+      else noteBadgeActor(px, r, foot);
     }
     if (fire&&!nativeRank) {
       // 총구 끝 칸(프레임마다 — 걸음에 따라 솟는다, art.js muzzles) 위 외곽선 한 칸 위에 불꽃. ox·oy = 반동으로 1px 내린 그림의 왼쪽 위
@@ -4519,7 +4803,7 @@ export function createRenderer(cvs, opt = {}) {
     }
   }
   function drawFlag(s, i, qx, R, z) {
-    const x = qx + FLAG_X[i] * R;
+    const x = qx + (s.hero?.offsetZ > 0 ? FLAG_X_LEAD : FLAG_X)[i] * R;
     if (!project(view, x, 0, z)) return;
     // 맨 앞줄에서 가장 키 큰 그림 위로 천이 보이게
     let hf = 14;
@@ -4528,7 +4812,8 @@ export function createRenderer(cvs, opt = {}) {
     if (s.phase === 'won') y -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
     atlas.draw(ctx, 'flag', ((time * 3 + i * 0.5) | 0) & 1, P.x + 3, y);
   }
-  function drawSpecial(s, m, i, qx, R) {
+  /* 특수병 한 명의 이번 프레임 자세와 총구 자리. 병사와 같이 그리기 전에 한 번 잰다 */
+  function specialPose(s, m, i, qx, R) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
     const slot = specialSlot(s, q, i, R, qx);
     let x = slot.x, z = slot.z, y = 0;
@@ -4539,6 +4824,8 @@ export function createRenderer(cvs, opt = {}) {
       seen = { born: time, fx: from ? from.x : x, fz: from ? from.z : z + 1, hop: !!from };
       spSeen.set(m.id, seen);
     }
+    if (seen.poseAt === shotFrame) return seen.pose;
+    seen.poseAt = shotFrame; seen.pose = null;
     const age = time - seen.born;
     if (seen.hop && age < 0.45) {
       const u = age / 0.45;
@@ -4546,11 +4833,8 @@ export function createRenderer(cvs, opt = {}) {
       z = seen.fz + (z - seen.fz) * u;
       y = 1.6 * 4 * u * (1 - u);
     }
-    if (project(view, x, 0, z)) {
-      ctx.fillStyle = 'rgba(43,29,46,.28)';
-      ellipse(P.x, P.y, 5, 1.6);
-    }
-    if (!project(view, x, y, z)) return;
+    if (!project(view, x, y, z)) return null;
+    const px = P.x;
     const won = s.phase === 'won';
     const moving = (q.vz > 0.5 && !won) || arenaMarch;
     const sheet = UNIT_ART[m.k] || 'soldier';
@@ -4564,29 +4848,37 @@ export function createRenderer(cvs, opt = {}) {
     let py = P.y;
     if (won) py -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
     const nativeSpecial=specialPixel(m.k);
-    notePixel(nativeSpecial);
     const action = ownerShotAge<.36 || (m.k==='rocket'&&time-rocketT<.36) || (m.k==='flame'&&time-flameT<.3);
     const nf=action ? (ownerShotAge<.12?4:0) : moving?((time*10+i)|0)&7:0;
-    if(nativeSpecial&&variant==='glow') glow(P.x,py-7,8,6,'#95FFD0',.35);
     const sb = moving && !action ? bobY(walkBobDots(nativeSpecial ? nf : (((time * 10 + i * 0.5) | 0) & 3) * 2)) : 0;   // 쏘는·던지는 자세는 들썩이지 않는다
-    const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,P.x,py,0,variant==='white'?'white':'',1,sb)
-      : atlas.draw(ctx, sheet, fr, P.x, py, 0, variant, 1, sb);
-    // A just-rescued specialist is animated in from its cage, not part of the row yet.
-    if (!seen.hop || age >= 0.45) noteBadgeActor(Math.round(P.x),r);
-    if(bg3Fx&&!won&&s.phase!=='lost'){
+    if(vfxApi&&!won&&s.phase!=='lost'){
       const source=nativeSpecial?hdSrc.get(nativeSpecial):atlas.isHD(sheet)?hdSrc.get(sheet):null;
-      const anchor=m.k==='medic'?{x:0,y:0}:vfxApi.spriteMuzzleOffset(sheet,nativeSpecial?nf:fr,r,source,SHEETS[sheet]);
-      if(anchor){
-        const point={x:Math.round(P.x)+anchor.x,y:Math.round(py)+anchor.y+sb};
-        bg3Anchors.set('sp:'+m.id,point);
-        if(m.k!=='flame')bg3Fx.muzzle(ctx,'sp:'+m.id,point.x,point.y,time,.32,{casing:!lowFx()});
-      }
+      const anchor=m.k==='medic'?{x:0,y:0}:vfxApi.spriteMuzzleOffset(sheet,nativeSpecial?nf:fr,atlas.get(sheet,fr,0,variant),source,SHEETS[sheet]);
+      if(anchor)bg3Anchors.set('sp:'+m.id,{x:Math.round(px)+anchor.x,y:Math.round(py)+anchor.y+sb,z});
     }
+    return seen.pose = {x,z,px,py,sheet,fr,nf,sb,variant,nativeSpecial,inRow:!seen.hop||age>=0.45};
+  }
+  function drawSpecial(s, m, i, qx, R) {
+    const o = specialPose(s, m, i, qx, R);
+    if (!o) return;
+    const {px,py,sheet,fr,nf,sb,variant,nativeSpecial} = o;
+    if (project(view, o.x, 0, o.z)) {
+      ctx.fillStyle = 'rgba(43,29,46,.28)';
+      ellipse(P.x, P.y, 5, 1.6);
+    }
+    notePixel(nativeSpecial);
+    if(nativeSpecial&&variant==='glow') glow(px,py-7,8,6,'#95FFD0',.35);
+    const r=nativeSpecial ? atlas.draw(ctx,nativeSpecial,nf,px,py,0,variant==='white'?'white':'',1,sb)
+      : atlas.draw(ctx, sheet, fr, px, py, 0, variant, 1, sb);
+    // A just-rescued specialist is animated in from its cage, not part of the row yet.
+    if (o.inRow) noteBadgeActor(Math.round(px),r);
+    const point=bg3Anchors.get('sp:'+m.id);
+    if(bg3Fx&&point&&m.k!=='flame')bg3Fx.muzzle(ctx,'sp:'+m.id,point.x,point.y,time,.32,{casing:!lowFx()});
     // 레벨(SIM 9): Lv2·Lv3은 머리 위 별
     const lv = m.lv || 1;
-    if (lv > 1) lvStars(P.x, Math.round(py) - r.ay - 3 + sb, lv, time - (spUpAt.get(m.id) ?? -9) < 0.8);
+    if (lv > 1) lvStars(px, Math.round(py) - r.ay - 3 + sb, lv, time - (spUpAt.get(m.id) ?? -9) < 0.8);
     // 저격수 조준 반짝임(쿨이 거의 다 찼을 때)
-    if (m.k === 'sniper' && typeof m.cd === 'number' && m.cd < 0.18 && m.cd > 0 && (f60 & 2)) atlas.draw(ctx, 'glint', 0, P.x + 6, py - 14, 0, '', 1, sb);
+    if (m.k === 'sniper' && typeof m.cd === 'number' && m.cd < 0.18 && m.cd > 0 && (f60 & 2)) atlas.draw(ctx, 'glint', 0, px + 6, py - 14, 0, '', 1, sb);
   }
   /* 지원 동료는 전장에 서지 않는다. 발동한 얼굴만 HUD 아래 왼쪽에 짧게 표시.
      동시 발동은 서로 다른 칸, 같은 동료의 연속 발동은 기존 칸을 갱신한다.
@@ -4616,12 +4908,77 @@ export function createRenderer(cvs, opt = {}) {
       ctx.globalAlpha = 1;
     }
   }
-  function drawHero(s, h, qx, R) {
+  /* 대장 덧그리기: 액티브 스킬 동안만 제자리·제크기로 탄 위에 다시 그리고 고유색 테두리를 두른다(평소에는 원래 겹침 순서) */
+  let heroOver = null, heroCv = null, heroSil = null;
+  function drawHeroOver() {
+    const o = heroOver; if (!o) return;
+    const k = ctx.getTransform().a || 1, W = 96, H = 112, fx = 48, fy = 96;
+    if (!heroCv || heroCv.width !== Math.ceil(W * k)) { heroCv = mkCanvas(Math.ceil(W * k), Math.ceil(H * k)); heroSil = mkCanvas(heroCv.width, heroCv.height); }
+    const g = heroCv.getContext('2d'), m = heroSil.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, heroCv.width, heroCv.height);
+    g.setTransform(k, 0, 0, k, 0, 0); g.imageSmoothingEnabled = false;
+    atlas.draw(g, o.back, o.fr, fx, fy, 0, '', 1, o.hb);
+    const tint = (c) => { m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, heroSil.width, heroSil.height); m.drawImage(heroCv, 0, 0); m.globalCompositeOperation = 'source-in'; m.fillStyle = c; m.fillRect(0, 0, heroSil.width, heroSil.height); };
+    const x = Math.round(o.x) - fx, y = Math.round(o.y) - fy;
+    tint(OUT);
+    for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, -1], [-1, 1], [1, 1]]) ctx.drawImage(heroSil, x + dx, y + dy, W, H);
+    tint(o.color);
+    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) ctx.drawImage(heroSil, x + dx, y + dy, W, H);
+    ctx.drawImage(heroCv, x, y, W, H);
+  }
+  // 특수병 연출(그리기만): 판정은 읽기만 한다. 저격 표시는 실제 명중(shotHit)에만, 회복 누계가 늘면 치료. VFX를 끄면(bg3Fx 없음) 모두 끈다
+  const spMarks = []; let spHealed = null, spHealAt = -9, spEmber = 0;
+  function specialFx(s, qx, R) {
+    if (!bg3Fx) { spMarks.length = 0; spHealed = null; return; }
+    for (let i = spMarks.length - 1; i >= 0; i--) {
+      const m = spMarks[i], u = (time - m.at) / 0.25;
+      if (u >= 1 || !project(view, m.x, 1.8, m.z)) { spMarks.splice(i, 1); continue; }
+      const x = Math.round(P.x), y = Math.round(P.y), r = Math.round(P.s * (0.9 + u * 0.8)), g = Math.max(2, r >> 2);
+      for (const [c, w] of [[OUT, 3], ['#BFF2FF', 1]]) {
+        const o = w >> 1; ctx.fillStyle = c;
+        ctx.fillRect(x - r, y - o, r - g, w); ctx.fillRect(x + g, y - o, r - g, w);
+        ctx.fillRect(x - o, y - r, w, r - g); ctx.fillRect(x - o, y + g, w, r - g);
+      }
+    }
+    // 화염병: 타는 원 위로 불꽃이 올라온다(지대 크기 = 판정 크기 그대로)
+    const embers = beats(36);
+    for (const a of s.battleFlameZones ?? []) {
+      if (s.t < a.from || s.t > a.until) continue;
+      // 둘레의 불꽃 혀 — 바닥 원만으로는 불로 안 읽힌다
+      for (let i = 0; i < 12; i++) {
+        const t = i * Math.PI / 6 + 0.26;
+        if (!project(view, a.x + Math.cos(t) * a.radius * 0.9, 0, a.z + Math.sin(t) * a.radius * 0.9)) continue;
+        const x = Math.round(P.x), y = Math.round(P.y), k = ((time * 10) | 0) + i * 7;
+        const h = Math.max(3, Math.round(P.s * (0.55 + (k % 3) * 0.18)));
+        ctx.fillStyle = '#FF7A3C'; ctx.fillRect(x - 1, y - (h >> 1), 3, h >> 1); ctx.fillRect(x - 1 + (k & 1), y - h, 2, h >> 1);
+        ctx.fillStyle = '#FFF4B0'; ctx.fillRect(x, y - (h >> 1), 1, h >> 1);
+      }
+      for (let i = 0; i < embers; i++) {
+        const t = spEmber++ * 2.39996, r = a.radius * Math.sqrt((spEmber * 0.618034) % 1);
+        part(a.x + Math.cos(t) * r, 0.2, a.z + Math.sin(t) * r, 0, 1.6 + (spEmber % 3) * 0.5, 0, 0.45, ['#FFF4B0', '#FFB347', '#FF7A3C'][spEmber % 3], 2 + (spEmber % 2), -1);
+      }
+    }
+    // 의무병: 되살아나는 동안 의무병 자리에서 분대로 초록 십자가 날아든다
+    const healed = s.stats?.healed ?? 0, mi = (sq.sp ?? []).findIndex((m) => m.k === 'medic');
+    if (spHealed != null && healed > spHealed && mi >= 0 && time - spHealAt >= 0.45) {
+      spHealAt = healT = time;
+      const from = specialSlot(s, sq, mi, R, qx);
+      for (let i = 0; i < 5; i++) part(from.x, 1.4, from.z, (qx - from.x) * 1.6 + (Math.random() - 0.5) * R * 2, 2 + Math.random() * 2, (sq.z - from.z) * 1.6 + (Math.random() - 0.5) * R, 0.7, '#7CE07A', 1, 3, 'plus');
+      ring(sq.x, sq.z, R * 0.5, R * 1.4, 0.4, '#7CE07A', { thick: 2 });
+    }
+    spHealed = healed;
+  }
+  /* 대장의 이번 프레임 자세와 총구 자리. rear = 이번 프레임에 그릴 병사들의 맨 뒤 발끝(뒤에 서는 대장의 자리 기준) */
+  const heroBox = { at: -1, pose: null };
+  function heroPose(s, h, qx, R, rear) {
+    if (heroBox.at === shotFrame) return heroBox.pose;
+    heroBox.at = shotFrame; heroBox.pose = null;
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
     const art = HERO_ART[h.id];
-    if (!art) return;
+    if (!art) return null;
     const z = heroDrawZ(s, q, R, h);
-    if (!project(view, heroDrawX(s, qx, R, h), 0, z)) return;
+    if (!project(view, heroDrawX(s, qx, R, h), 0, z)) return null;
+    const px = P.x, scale = P.s;
     const lost = s.phase === 'lost';
     const won = s.phase === 'won';
     let fr;
@@ -4646,36 +5003,42 @@ export function createRenderer(cvs, opt = {}) {
     let py = P.y;
     if (nativeHD3 && s.mode !== 'raid' && h.offsetZ < 0 && !lost && cssPer > 0) {
       const floor = Math.min(BH,(depthHudTop ?? cssH)/cssPer);
-      py = bg3RearHeroFootY(py,badgeBody.rear,floor,cssPer);
+      py = bg3RearHeroFootY(py,rear,floor,cssPer);
     }
-    ctx.fillStyle = 'rgba(43,29,46,.28)';
-    ellipse(P.x, py, 0.6 * P.s, 0.22 * P.s);
+    const ground = py;
     if (won) py -= Math.round(Math.abs(Math.sin(time * 7)) * 3);
     const muzzle = walking ? aim?.aimMuzzles?.[fr] : null;
     const age=s.tick-bg3HeroFire.shotTick;
     const proceduralNabi = productVfx && nativeHD3 && bg3Fx && !atlas.isHD(art.back) && art.back==='hero_nabi' && walking;
     const flash=!!((muzzle||proceduralNabi) && bg3HeroFire.id===h.id && age>=0 && age<4 && !reduce);
-    if(opt.bg3Pilot && aim?.aimMuzzles)bg3HeroFire.visible=flash;
-    const r = atlas.draw(ctx, art.back, fr, P.x, py+(flash&&age<2?1:0), 0, '', 1, hb);
-    if (!lost) noteBadgeActor(Math.round(P.x),r);
-    if(flash&&!bg3Fx&&muzzle) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, P.x + muzzle[0]/3, py + muzzle[1]/3 + hb);
-    if(bg3Fx&&!lost&&!won){
+    if(vfxApi&&!lost&&!won){
       const muzzleSource=productVfx&&atlas.isHD(art.back)?hdSrc.get(art.back):aim;
-      const anchor=vfxApi.spriteMuzzleOffset(art.back,fr,r,muzzleSource,SHEETS[art.back]);
-      if(anchor){
-        const point={x:Math.round(P.x)+anchor.x,y:Math.round(py+(flash&&age<2?1:0))+anchor.y+hb};
-        bg3Anchors.set('hero',point);
-        bg3Fx.muzzle(ctx,'hero',point.x,point.y,time,.34,{casing:!lowFx()});
-      }
+      const anchor=vfxApi.spriteMuzzleOffset(art.back,fr,atlas.get(art.back,fr),muzzleSource,SHEETS[art.back]);
+      if(anchor)bg3Anchors.set('hero',{x:Math.round(px)+anchor.x,y:Math.round(py+(flash&&age<2?1:0))+anchor.y+hb,z});
     }
+    return heroBox.pose = {art,z,px,py,ground,scale,fr,hb,aim,muzzle,age,flash,lost,won};
+  }
+  function drawHero(s, h, qx, R) {
+    const o = heroPose(s, h, qx, R, badgeBody.rear);
+    if (!o) return;
+    const {art,z,px,py,fr,hb,aim,muzzle,age,flash,lost,won} = o, q = sq;
+    ctx.fillStyle = 'rgba(43,29,46,.28)';
+    ellipse(px, o.ground, 0.6 * o.scale, 0.22 * o.scale);
+    if(opt.bg3Pilot && aim?.aimMuzzles)bg3HeroFire.visible=flash;
+    const r = atlas.draw(ctx, art.back, fr, px, py+(flash&&age<2?1:0), 0, '', 1, hb);
+    if (!lost) noteBadgeActor(Math.round(px),r);
+    if (bg3Fx && !lost && (h.act > 0 || time - castT < 0.6)) heroOver = { back: art.back, fr, x: px, y: py + (flash && age < 2 ? 1 : 0), hb, color: art.color || '#FFFFFF' };
+    if(flash&&!bg3Fx&&muzzle) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, px + muzzle[0]/3, py + muzzle[1]/3 + hb);
+    const point=bg3Anchors.get('hero');
+    if(bg3Fx&&point&&!lost&&!won)bg3Fx.muzzle(ctx,'hero',point.x,point.y,time,.34,{casing:!lowFx()});
     const topY = Math.round(py) - r.ay;
     if (lost) {
       // 기절: 머리 위 어지러운 별
       for (let i = 0; i < 3; i++) {
         const a = time * 5 + (i * 2 * Math.PI) / 3;
-        atlas.draw(ctx, 'star', FR.star.f[0], P.x + Math.cos(a) * 8, topY + 2 + Math.sin(a) * 2);
+        atlas.draw(ctx, 'star', FR.star.f[0], px + Math.cos(a) * 8, topY + 2 + Math.sin(a) * 2);
       }
-    } else if (time - readyT < 0.5 && (f60 & 4)) atlas.draw(ctx, 'glint', 1, P.x + 7, topY + 2);
+    } else if (time - readyT < 0.5 && (f60 & 4)) atlas.draw(ctx, 'glint', 1, px + 7, topY + 2);
     // 스킬 중 효과(시간 기준 빈도: 고리 초당 60/26번, 하트 초당 6번)
     if (h.act > 0 && !lost) {
       if (h.id === 'mungchi' && beats(60 / 26) > 0) ring(qx, z, 0.4, R + 2.5, 0.5, '#FFD84A', { follow: true, thick: 2 });
@@ -4782,7 +5145,19 @@ export function createRenderer(cvs, opt = {}) {
      머리·꼬리 = 화력 강화(5단계부터 머리 2px, 10·20단계부터 불씨 꼬리 한 겹·두 겹, 30단계부터 머리 반짝임).
      한 총알의 모양은 그 총알의 x로 정한다(곧게 날아 x가 변하지 않는다 — 날아가는 동안 모양이 바뀌지 않게). 낮은 품질은 꼬리·잔상 없음 */
   const EMBER = ['#FF7A3C', '#C2452D'];
-  function drawBullets(s, alpha, behind = false) {
+  // 특수병·영웅 탄은 크기·모양 그대로 두고 병사 탄보다 나중에 그려 묻히지 않게 한다(그리기 순서만). 한 프레임에 한 번 나눠 모든 그리기 구간이 함께 쓴다
+  const shotLayers = [[], [], []];
+  let bodyVfxCap = 64;
+  function layerShots(s) {
+    for (const l of shotLayers) l.length = 0;
+    for (const b of s.bullets) shotLayers[shotLayer(b)].push(b);
+    // 먼저 그리는 본대 탄(산탄 등)이 비싼 효과 몫을 다 써서 특수병·영웅 탄이 단순한 탄으로 바뀌지 않게 몫을 남겨 둔다
+    bodyVfxCap = 64 - Math.min(32, 2 * (shotLayers[1].length + shotLayers[2].length));
+  }
+  // 갓 나간 본대 탄은 부대보다 멀지만 총구 자리(몸 위)에서 그려진다: 부대·앞 대장보다 먼저 그려 몸을 덮지 않게 한다.
+  // 꼬리가 몸을 벗어나고(2.6m) 총구에서 원래 줄로 모이는(5m) 동안만. 적·게이트 위에 보이는 순서는 그대로다(shotPass).
+  const LAUNCH_NEAR = 7.8;
+  function drawBullets(s, alpha, pass, shotPlane = -Infinity) {
     const ext = BULLET_SPEED * DT * (alpha - 1);   // 카메라와 같은 시간축(R4)
     const gold = s.hero && s.hero.id === 'mungchi' && s.hero.act > 0;
     const tier = s.squad.tier | 0;
@@ -4803,8 +5178,9 @@ export function createRenderer(cvs, opt = {}) {
     // 총알 빛(고사양, 무기 2단계부터·뭉치 금탄): 머리 둘레가 단계 색으로 번진다 — 한 번에 48발까지
     const lit = !low && (gold || tier >= 2);
     let nLit = 0;
-    for (const b of s.bullets) {
-      if ((b.z + ext > plane) !== behind) continue;
+    const boost = BOOST_SHOT[troopPromotionTier(troopBoost(s)?.promotion.threshold)?.rank ?? 0];
+    for (const layer of shotLayers) for (const b of layer) {
+      if (shotPass(b, b.z + ext, plane, shotPlane) !== pass) continue;
       const vfxAllowed=bg3Fx&&(!productVfx||productProjectileVfxAllowed(b,{ammo,gold}));
       const ownLaunch=vfxAllowed&&(b.source==='hero'||b.source==='special');
       if (b.source!=='hero' && !ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
@@ -4817,7 +5193,7 @@ export function createRenderer(cvs, opt = {}) {
       if(productVfx&&nativeHD3&&s.mode!=='raid'&&b.source==='body'&&!ammo&&!b.c&&b.g!=='s'&&b.g!=='m'){
         let o=bodyTracerOrigins.get(b.id);
         if(!o){
-          o=bodyTracerOrigin(bodyFrontMuzzles,hx,hy,b.z+ext,P.s,b.z+ext-muzzleZ<8&&!behind);
+          o=bodyTracerOrigin(bodyFrontMuzzles,hx,hy,b.z+ext,P.s,b.z+ext-muzzleZ<8&&pass!=='behind');
           {
             o.dx=0;
             if(o.anchored){ // 전차가 쏜 차례에는 그 앞의 탄 하나를 포탄으로 그린다(피해·판정은 그대로)
@@ -4838,19 +5214,25 @@ export function createRenderer(cvs, opt = {}) {
         if(o.lean)p.x=Math.round(p.x+muzzleLean(o.lean,b.z+ext-o.z)*P.s);
         const rank=o.rank, x=p.x-(rank>=1||gold?1:0), y=p.y;
         if(o.shell&&vfxApi){
-          vfxApi.draw(ctx,'shell',p.x,p.y,.5,{scale:clamp(P.s/17,.55,1)*.95,seconds:time,seed:b.id});
+          const k=clamp(P.s/17,.55,1)*.95;
+          if(boost)boostShellTrail(p.x,p.y,k,boost);
+          vfxApi.draw(ctx,'shell',p.x,p.y,.5,{scale:k,seconds:time,seed:b.id});
+          if(boost)boostShellBand(p.x,p.y,k);
           bodyTracersDrawn++;continue;
         }
         { // 병종별 탄: 밝은 머리 · 몸 · 식어 가는 꼬리
           const k=BODY_SHOT[o.kind??Math.min(2,rank)], far=clamp(P.s/17,.55,1);
-          const L=Math.max(4,Math.round(7*k.len*(far+.15)*(gold?1.3:1))), head=Math.max(2,Math.round(L*.3)), W=k.w>1&&far>.6?2:1, ga=ctx.globalAlpha;
-          const main=gold?col:o.kind===0&&tier>0?col:k.body, hot=gold?'#FFF9D5':k.head;   // 보병 탄은 무기 단계 색을 그대로 알린다
+          const L=Math.max(4,Math.round(7*(boost?Math.max(k.len,boost.len):k.len)*(far+.15)*(gold?1.3:1))), head=Math.max(2,Math.round(L*.3)), W=boost||k.w>1&&far>.6?2:1, ga=ctx.globalAlpha;
+          // 멀리서는 테두리끼리 붙어 빨간 덩어리(위험 예고 색)로 보인다: 거리에 따라 옅어지고 금빛 몸만 남는다
+          const rim=boost?clamp((far-.6)/.2,0,1):0;
+          const main=boost&&!k.twin?GOLD_BULLET:gold?col:o.kind===0&&tier>0?col:k.body, hot=boost?'#FFFFFF':gold?'#FFF9D5':k.head;   // 보병 탄은 무기 단계 색을 그대로 알린다
           ctx.save();ctx.translate(0,Math.round(((b.id*.754878)%1)*1.1*P.s*(1-p.blend))); // 한 줄로 늘어서지 않게 앞뒤로 흩는다(표시만)
           for(let n=0;n<(k.twin?2:1);n++){
             const bx=k.twin?x+(n?W+1:-W):x;
             ctx.globalAlpha=ga*.45;ctx.fillStyle=k.tail;ctx.fillRect(bx,y+L,1,Math.max(2,Math.round(L*.7)));
             ctx.globalAlpha=ga;
-            if(k.twin){ctx.fillStyle=OUT;ctx.fillRect(bx-1,y,W+2,L-1);ctx.fillRect(bx,y-1,W,L+1);}
+            if(rim>0){ctx.globalAlpha=ga*rim;boostRim(bx,y,W,L,boost);ctx.globalAlpha=ga;}
+            else if(k.twin){ctx.fillStyle=OUT;ctx.fillRect(bx-1,y,W+2,L-1);ctx.fillRect(bx,y-1,W,L+1);}
             ctx.fillStyle=k.tail;ctx.fillRect(bx,y+head,W,L-head);
             ctx.fillStyle=main;ctx.fillRect(bx,y,W,Math.round(L*.75));
             ctx.fillStyle=hot;ctx.fillRect(bx,y,W,head);
@@ -4863,10 +5245,13 @@ export function createRenderer(cvs, opt = {}) {
       // The generic high-quality pistol dot is yellow like body bullets. Distinguish
       // the existing captain projectile before the optional VFX/budget path.
       if(isMungchiBasicProjectile(b)){
-        const anchor=bg3Anchors.get('hero'), blend=(bg3Fx?.launchBlend(b.id,time)??0)*.55;
-        if(anchor&&blend>0){hx=Math.round(hx+(anchor.x-hx)*blend);hy=Math.round(hy+(anchor.y-hy)*blend);}
+        ({x:hx,y:hy}=launchPoint(b,'hero',hx,hy,b.z+ext));
         drawMungchiTracer(ctx,hx,hy);
         continue;
+      }
+      if (boost && b.source === 'body') {   // 탄종·산탄·저격 탄은 제 모양 그대로 두고 뒤에 금빛 꼬리만 단다
+        ctx.fillStyle = boost.rim; ctx.fillRect(hx - 1, hy + 2, 3, 7);
+        ctx.fillStyle = GOLD_BULLET; ctx.fillRect(hx, hy + 1, 1, 7);
       }
       if(vfxAllowed){
         if(b.source==='hero'&&(b.sourceDef?.endsWith(':fox')||b.ability?.endsWith('-fox')))continue;
@@ -4875,18 +5260,11 @@ export function createRenderer(cvs, opt = {}) {
         // Expensive pixel effects have a frame budget on the live renderer.
         // Overflow uses the pre-existing projectile renderer rather than disappearing.
         const cost=key==='pellet'?4:key==='shell'?3:key==='rocket'||key==='heavy'?2:1;
-        if(key&&(!productVfx||productVfxCost+cost<=64)){
+        if(key&&(!productVfx||productVfxCost+cost<=(shotLayer(b)?64:bodyVfxCap))){
           if(productVfx)productVfxCost+=cost;
           // Brief visual-only launch blend from the owning sprite to the authoritative trajectory.
           // No displacement at impact; BR projectile coordinates and collision are untouched.
-          if(ownLaunch){
-            const blend=bg3Fx.launchBlend(b.id,time);
-            const anchor=bg3Anchors.get(b.source==='hero'?'hero':'sp:'+b.sourceOrder);
-            if(blend>0&&anchor){
-              const a=b.source==='hero'?blend*.55:blend;
-              hx=Math.round(hx+(anchor.x-hx)*a);hy=Math.round(hy+(anchor.y-hy)*a);
-            }
-          }
+          if(ownLaunch)({x:hx,y:hy}=launchPoint(b,b.source==='hero'?'hero':'sp:'+b.sourceOrder,hx,hy,b.z+ext));
           const angle=Math.atan2(b.dx||0,Math.abs(b.dz||1));
           const scale=key==='rocket'?clamp(P.s/17,.55,1)*.85:key==='pellet'?.20:key==='shell'?.30:b.source==='hero'&&key==='pistol'?.65:productVfx&&['pistol','rifle','bolt','impactBolt'].includes(key)?.50:.28;
           vfxApi.draw(ctx,key,hx,hy,key==='pellet'?.23:(time*9+(b.id||0)*.13)%1,bg3Fx.options(b,key,{scale,angle,seed:b.id||0,...(key==='sniper'&&b.source==='special'?{length:46,color:'#7FE3FF',coreColor:'#FFFFFF',trailColor:'#3FA9D8',scale:.8}:{})}));
@@ -4896,6 +5274,7 @@ export function createRenderer(cvs, opt = {}) {
       // Essential readability is not optional VFX. Use a small distinct tracer
       // even on low or when the costly-pixel budget runs out, for real shots only.
       if(b.source==='hero'){
+        ({x:hx,y:hy}=launchPoint(b,'hero',hx,hy,b.z+ext));
         ctx.fillStyle=OUT; ctx.fillRect(hx-1,hy-1,4,6);
         ctx.fillStyle='#79C7FF'; ctx.fillRect(hx,hy,2,4);
         ctx.fillStyle='#EFFAFF'; ctx.fillRect(hx,hy,2,1);
@@ -5024,6 +5403,23 @@ export function createRenderer(cvs, opt = {}) {
       if (crackle) spark4(hx, hy, len, shape === 1 ? Math.max(2, wide) : wide, b.x);
     }
   }
+  /* 병종 등장 강화 중의 탄 테두리: 1px 주황 — 빛을 더하지 않아 탄이 몰려도 한 덩어리로 뭉치지 않는다 */
+  /* 강화 중의 전차 포탄도 본대 탄과 같은 말로: 주황 테두리·금빛 꼬리(뒤) → 포탄 → 흰 머리·금빛 몸(위). k = 포탄 그림 배율 */
+  function boostShellTrail(x, y, k, look) {
+    const ga = ctx.globalAlpha, w = Math.max(2, Math.round(6 * k)), at = (v) => y + Math.round(v * k), len = Math.round(26 * k * look.len);
+    glow(x, y, 13 * k, 17 * k, look.glow, .8);
+    ctx.globalAlpha = ga * .5; ctx.fillStyle = look.rim; ctx.fillRect(x - (w >> 1), at(7), w, len);
+    ctx.globalAlpha = ga * .85; ctx.fillStyle = GOLD_BULLET; ctx.fillRect(x - 1, at(7), 2, Math.round(len * .7));
+    ctx.globalAlpha = ga; ctx.fillStyle = look.rim;
+    const s = Math.round(6 * k), n = Math.round(4 * k);
+    ctx.fillRect(x - s, at(-9), s * 2, at(8) - at(-9)); ctx.fillRect(x - n, at(-14), n * 2, at(9) - at(-14));
+  }
+  function boostShellBand(x, y, k) {
+    const w = Math.max(1, Math.round(3 * k)), at = (v) => y + Math.round(v * k);
+    ctx.fillStyle = GOLD_BULLET; ctx.fillRect(x - w, at(-7), w * 2, at(4) - at(-7));
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x - Math.max(1, w - 1), at(-10), Math.max(1, w - 1) * 2, at(-4) - at(-10));
+  }
+  function boostRim(x, y, w, len, look) { ctx.fillStyle = look.rim; ctx.fillRect(x - 1, y, w + 2, len); ctx.fillRect(x, y - 1, w, len + 2); }
   /* 4단계 총알의 전기 불꽃: 몸 옆 한 칸에 1px — 박자(f60)와 총알 x로 왼쪽·오른쪽·몸 중간 높이를 바꾼다(그리기만, 맞는 자리는 그대로) */
   function spark4(hx, hy, len, w, bx) {
     const ph = (f60 + ((Math.abs(bx) * 13.7) | 0)) & 3;
@@ -5099,7 +5495,7 @@ export function createRenderer(cvs, opt = {}) {
     // One nonzero fill: touching footprints don't stack opacity into a dark patch.
     ctx.beginPath();
     for (const u of units) {
-      if (u.slot === clearHeroSlot || time < u.pop || (u.hop > 0 && time < u.hop)) continue;
+      if (unitHidden(u) || time < u.pop || (u.hop > 0 && time < u.hop)) continue;
       appendContactShadow(qx, qz, u);
     }
     for (const gh of fading) appendContactShadow(qx, qz, gh);
@@ -5319,6 +5715,7 @@ export function createRenderer(cvs, opt = {}) {
         if (!reduce) for (let k = beats(2); k > 0; k--) ring(qx, q.z, 0.3, R + 1.3, 0.45, hc, { follow: 'sq' });
         if (s.hero.id === 'mungchi' && !lowFx() && Math.random() < 0.25) part(qx + (Math.random() - 0.5) * 2 * R, 0.3, q.z + (Math.random() - 0.5) * R, 0, 1.8 + Math.random(), q.vz || 0, 0.6, GOLD_BULLET, 1, -0.5, 'star');
       }
+      drawTroopBoost(s, qx, q, R);
       // 희귀 강화가 켜진 순간들(글자 없이): 신바람(잡으면 잠깐 연사) = 노란 고리가 빠르게 번지고 발밑이 노랗게,
       // 뜨거운 기운(불 위에서 연사) = 주황 열기가 피어오른다. 강화가 겹칠수록 밝고 잦다
       if ((s.phase === 'run' || s.phase === 'arena') && project(view, qx, 0.02, q.z)) {
@@ -5480,6 +5877,28 @@ export function createRenderer(cvs, opt = {}) {
       ctx.globalAlpha = u > 0.7 ? 0.5 : 1;
       ellRing(P.x, P.y, rr * P.s, rr * P.s * 0.36, r.thick);
       ctx.globalAlpha = 1;
+    }
+  }
+
+  /* 병종 등장 강화 중(100·500·1000명): 발밑 금빛 + 남은 시간만큼 이어지는 굵은 고리 + 솟는 불티. 마지막 1초는 깜박인다.
+     영웅 스킬 고리(R + 1.1)보다 바깥이라 함께 켜져도 겹치지 않는다. 움직임 줄이기에서는 깜박임·불티 없이 고리만 */
+  function drawTroopBoost(s, qx, q, R) {
+    const m = troopBoost(s);
+    if (!m || !project(view, qx, 0.02, q.z)) return;
+    const {rank, seconds} = troopPromotionTier(m.promotion.threshold), left = clamp(m.left / seconds, 0, 1);
+    const dim = !reduce && m.left < 1 && (f60 & 4) ? 0.35 : 1, look = BOOST_SHOT[rank];
+    glow(P.x, P.y, (R + 1.7) * P.s, (R + 1.7) * P.s * 0.42, look.glow, (0.5 + rank * 0.08 + (reduce ? 0 : 0.1 * Math.sin(time * 10))) * dim);
+    const rx = (R + 1.5) * P.s, ry = rx * 0.4, n = 40, on = Math.ceil(n * left);
+    for (let pass = 0; pass < 2; pass++) for (let i = 0; i < on; i++) {
+      const a = -Math.PI / 2 + (i / n) * 6.283, x = Math.round(P.x + Math.cos(a) * rx), y = Math.round(P.y + Math.sin(a) * ry);
+      ctx.globalAlpha = dim;
+      if (pass) { ctx.fillStyle = i === on - 1 ? '#FFFFFF' : GOLD_BULLET; ctx.fillRect(x - 1, y - 1, 3, 2); }
+      else { ctx.fillStyle = OUT; ctx.fillRect(x - 2, y - 2, 5, 4); }
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) for (let i = beats(8 + rank * 4); i > 0; i--) {
+      const a = Math.random() * 6.283;
+      part(qx + Math.cos(a) * (R + 0.4), 0.2, q.z + Math.sin(a) * (R + 0.2), 0, 2.4 + Math.random() * 1.6, q.vz || 0, 0.55, i & 1 ? '#FFF3B0' : GOLD_BULLET, i % 3 ? 1 : 2, -0.6);
     }
   }
 
@@ -6349,8 +6768,9 @@ export function createRenderer(cvs, opt = {}) {
     if (frozen && !dirty) return;
     dirty = false;
     const rdt = frozen ? 0 : Math.min(0.1, Math.max(0, dt));
-    bg3Muzzles=0;productVfxCost=0;bg3Anchors.clear();bossHudAnchor=null;bossDamageAnchor=null;
-    bodyFrontMuzzles.length=0;bodyTracersDrawn=bodyTracersAnchored=0;shotFrame++;
+    heroOver=null;
+    bg3Muzzles=0;productVfxCost=0;bossHudAnchor=null;bossDamageAnchor=null;
+    bodyTracersDrawn=bodyTracersAnchored=0;shotFrame++;
     selectVfx(s);
     if(productVfx)bg3Fx?.consume(s,[],time);
     prevTime = time;
@@ -6424,6 +6844,7 @@ export function createRenderer(cvs, opt = {}) {
         depthScale = bg3FormationDepthScale(depthFrontY,depthRearY,limit);
       }
     }
+    selectFillers(qx);
     drawDecals(s, bio, qx, lag, R);
     drawBattleTelegraphs(s);
     for(const p of s.battleHostileShots??[])if(project(view,p.x,0.55,p.z)){
@@ -6468,7 +6889,7 @@ export function createRenderer(cvs, opt = {}) {
       firePeriod = Math.max(6, Math.round(NU / 2.2));
       hurtMod = clamp(Math.ceil(NU / 3), 1, 11);
       const bias = 0.03 / Math.max(0.5, R);
-      if (q.n > 0) for (const u of units) if (u.slot !== clearHeroSlot) push(sq.z + u.z + Math.abs(u.x) * bias, 6, u);
+      if (q.n > 0) for (const u of units) if (!unitHidden(u)) push(sq.z + u.z + Math.abs(u.x) * bias, 6, u);
       for (const gh of fading) push(sq.z + gh.z + Math.abs(gh.x) * bias, 12, gh);
     }
     const flagsN = q.n >= 1000 ? 3 : q.n >= 500 ? 2 : q.n >= 200 ? 1 : 0;
@@ -6477,6 +6898,11 @@ export function createRenderer(cvs, opt = {}) {
     const sp = sq.sp;
     if (q.n > 0) for (let i = 0; i < sp.length; i++) push(specialSlot(s, sq, i, R, qx).z, 7, sp[i], i);
     if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroDrawZ(s, sq, R), 8, s.hero);
+    const frontZ = sq.z + SQUAD_DEPTH * R;
+    const shotPlane = s.mode !== 'raid' && q.n > 0 ? frontZ + LAUNCH_NEAR : -Infinity;
+    push(Math.max(frontZ + .3, s.hero?.offsetZ > 0 ? heroDrawZ(s, sq, R) + .1 : -Infinity), 16, null);
+    layerShots(s);
+    prepareMuzzles(s, qx, R);
     const nOrd = sortItems();
     badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity;
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
@@ -6505,7 +6931,10 @@ export function createRenderer(cvs, opt = {}) {
         case 7: drawSpecial(s, it.o, it.i, qx, R); break;
         case 8: drawHero(s, it.o, qx, R); break;
         case 9: drawFlag(s, it.i, qx, R, it.z); break;
-        case 11: if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, true); break;
+        case 16:
+          if (s.phase !== 'won' && s.phase !== 'lost' && Number.isFinite(shotPlane)) drawBullets(s, alpha, 'launch', shotPlane);
+          break;
+        case 11: if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, 'behind'); break;
         default:
       }
     }
@@ -6524,9 +6953,10 @@ export function createRenderer(cvs, opt = {}) {
 
     drawSpits(s, lag);
     drawRockets(s, lag, qx, R);
-    if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha);   // 끝난 판의 총알은 멈춰 있으니 그리지 않는다
-    for(const [id,o] of bodyTracerOrigins)if(o.frame!==shotFrame)bodyTracerOrigins.delete(id);
+    if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, 'air', shotPlane);   // 끝난 판의 총알은 멈춰 있으니 그리지 않는다
+    for(const m of [bodyTracerOrigins,launchOrigins])for(const [id,o] of m)if(o.frame!==shotFrame)m.delete(id);
     drawTracers(rdt);
+    if (s.phase !== 'won' && s.phase !== 'lost') specialFx(s, qx, R);
     drawFacilityFx(s);
     for (const r of rings) if (r.on) { r.t += rdt; if (r.t >= r.dur) r.on = false; }
     for (const c of scorches) if (c.on) { c.t += rdt; if (c.t >= c.T) c.on = false; }
@@ -6534,6 +6964,12 @@ export function createRenderer(cvs, opt = {}) {
     if(bg3Fx)bg3Fx.world(ctx,(x,y,z)=>project(view,x,y,z)?{x:P.x,y:P.y}:null,time,s.boss?hitBody:null);
     drawSurges(rdt, R);
     drawFallen(rdt);
+    drawHeroOver();
+    if(bg3Fx&&s.phase!=='won'&&s.phase!=='lost'){
+      const h=s.hero;
+      heroVfx.draw(ctx,(x,y,z)=>project(view,x,y,z)?{x:P.x,y:P.y,s:P.s}:null,time,
+        {id:h?.id,act:h?.act??0,cut:!!cut,R,squad:{x:qx,z:q.z},hero:h?{x:heroDrawX(s,qx,R,h),z:heroDrawZ(s,q,R,h)}:{x:qx,z:q.z}});
+    }
     if(bg3Fx&&s.phase!=='won'&&s.phase!=='lost'){ // 이번 일제 사격에 쏜 병종을 소리로 알린다
       const v=bg3Fx.bodyVolley();
       if(v!==volleyHeard){volleyHeard=v;const k=[0,0,0];for(const u of units)if(u.t<3&&time-(u.shotAt??-9)<.06)k[u.t]++;if(k[0]+k[1]+k[2])pushCue({t:'volley',k});}
@@ -6661,7 +7097,7 @@ export function createRenderer(cvs, opt = {}) {
     get bossIntroActive() { return bossCut !== null; },
     get skillIntroActive() { return cut !== null; },
     setLiveHud,setSkillAvoidRect,setFormationHudTop,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
-    portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
+    portrait, petFace, icon, ready, prepBiome, prepBoss, prepareEntryArt, burst: burstCompat, float: floatCompat,
     get info() {
       return {
         pixelGridDrawn:[...pixelShown],
@@ -6679,7 +7115,7 @@ export function createRenderer(cvs, opt = {}) {
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         fieldScenery: { scenery:[...fieldSceneDrawn], facilities:[...fieldFacilityDrawn] },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
-        squad: { units: units.length, visibleUnits:units.filter(u=>u.slot!==clearHeroSlot).length, heroClearSlot:clearHeroSlot, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:(fArr?.scale ?? 1)*actorArtScale, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
+        squad: { units: units.length, visibleUnits:units.filter(u=>!unitHidden(u)).length, rowGaps:rowFoot.slice(1).map((y,i)=>+(y-rowFoot[i]).toFixed(1)),fillers:fArr?.packed?{all:fArr.fill.length,hidden:fillOff.size}:null,members:units.filter(u=>!unitHidden(u)&&u.pose).map(u=>({t:u.t,r:fPos[u.slot]?.r,x:u.pose.px,foot:u.pose.foot})), heroClearSlot:clearHeroSlot, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:(fArr?.scale ?? 1)*actorArtScale, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },
   };

@@ -281,17 +281,17 @@ export const PETS = {
   fox: {
     name: '모루', biome: 'desert', fx: 'crit', p: [0.02, 0.1], color: '#E8B86A',
     line: '빈틈 보인다. 거기!',
-    fxName: '크리티컬', text: (lv) => `총알이 ${pp('fox', lv)}% 확률로 2배 피해(보스에게도)`,
+    fxName: '대장 화력', text: (lv) => `총알이 ${pp('fox', lv)}% 확률로 2배 피해(보스에게도)`,
   },
   penguin: {
     name: '방울', biome: 'snow', fx: 'far', p: [0.07, 0.35], color: '#8FD3FF',
     line: '좌표 불러요, 더 멀리!',
-    fxName: '멀리 쏘기', text: (lv) => `일제 사격마다 ${pp('penguin', lv)}% 확률로 그 한 번은 사거리 1.5배`,
+    fxName: '좌표 호출', text: (lv) => `일제 사격마다 ${pp('penguin', lv)}% 확률로 그 한 번은 사거리 1.5배`,
   },
   cat: {
     name: '쪽지', biome: 'city', fx: 'wide', p: [0.06, 0.3], color: '#B9B4C8',
     line: '양옆 커버, 들어갑니다.',
-    fxName: '넓게 쏘기', text: (lv) => `일제 사격마다 ${pp('cat', lv)}% 확률로 양옆에 총알을 더 쏴요(폭 1.5배)`,
+    fxName: '양옆 커버', text: (lv) => `일제 사격마다 ${pp('cat', lv)}% 확률로 양옆에 총알을 더 쏴요(폭 1.5배)`,
   },
   sprite: {
     name: '이슬', biome: 'forest', fx: 'block', p: [0.04, 0.18], color: '#FF7A8A',
@@ -311,7 +311,7 @@ export const PETS = {
   eutteum: {
     name: '으뜸', fx: 'knockback-sniper', p: [knockbackP(1), knockbackP(10)], color: '#B8A4E6',
     line: '검증은 철저하게.',
-    fxName: '보조정리', text: (lv) => `저격 특수병의 공격에 충격탄을 더해 일반 적을 ${pctOf(knockbackP(lv))}% 확률로 밀쳐 내요.`,
+    fxName: '보조정리', text: (lv) => `본대와 저격수의 공격에 충격탄을 더해 일반 적을 ${pctOf(knockbackP(lv))}% 확률로 밀쳐 내요.`,
   },
   /* 무한모드 정비 전용: 적정 병력을 넘어 정착할 병사 가운데 더 남는 비율(%p, 지원 Lv1~10 — ★1 = Lv2). 전투 중 효과는 없다 */
   click: {
@@ -651,6 +651,9 @@ export const BOSS_PAT = {
   split: { name: '분신', do: '진짜를 쏴라', text: () => '분신을 만들어요 — 공격을 준비하는 쪽이 진짜, 계속 맞히면 분신이 사라져요' },
   wall: { name: '벽 밀기', do: '지나갈 길을 찾아라', text: () => '벽이 밀려와요 — 빈 칸으로 가거나 금 간 벽을 부수고 지나가세요' },
   throw: { name: '불통 던지기', do: '불통을 쏴라', text: () => '불붙은 통을 굴려요 — 보스 가까이서 터뜨리면 보스도 다쳐요' },
+  coal: { name: '석탄 던지기', do: '석탄을 쏴라', text: () => '불붙은 석탄을 퍼 던져요 — 보스 가까이서 터뜨리면 보스도 다쳐요' },
+  march: { name: '행진 지휘', do: '악대를 뚫어라', text: () => '지휘봉을 흔들면 악대가 박자에 맞춰 다가와요 — 다 뚫으면 빈틈이 생겨요' },
+  snowball: { name: '눈덩이 굴리기', do: '눈덩이를 부숴라', text: () => '눈덩이가 구를수록 커져요 — 작을 때 부수거나 옆으로 비키면 빈틈이 생겨요' },
   hug: { name: '껴안기', do: '비켜라', text: () => '내가 선 자리로 뛰어들어요 — 비키면 엎어져서 빈틈이 생겨요' },
   corner: { name: '몰아넣고 돌진', do: '빈 칸으로 — 돌진 대비', text: () => '한 칸으로 몰아넣은 뒤 곧바로 돌진해요' },
   patrol: { name: '교대 순찰', do: '빈 칸을 따라가라', text: () => '빈 칸이 한 칸씩 옮겨 가요 — 따라 걸으세요' },

@@ -15,8 +15,8 @@ function fixture(){
   setAttribute(k,v){this[k]=v;},textContent:''});return nodes.get(id)};
  const nop=()=>{};
  const g=vm.createContext({$,data:{coins:289,deck:{lead:'fox'}},mode:'card',s:null,SCREENS:['scrTown','scrCard','scrHero'],TOWN_SUBSCREENS:new Set(),
-  townSceneVisible:false,vnBattleReveal:null,closeResourceHint:nop,townView:{setActive:nop},renderVillageTabs:nop,trainingView:{track:nop,setView:nop},matesView:{setView:nop},renderHero:nop,armHistory:nop,sfx:{click:nop},
-  syncSkillAvoidRect:nop,syncFormationHudTop:nop,renderer:{},updateMusic:nop,arenaSpeechT:0,compact:String,heroTab:'hero',heroPickFromCard:false,
+  townSceneVisible:false,vnBattleReveal:null,syncField:nop,coverEntry:nop,prepareStories:nop,closeResourceHint:nop,townView:{setActive:nop},renderVillageTabs:nop,trainingView:{track:nop,setView:nop},matesView:{setView:nop},renderHero:nop,armHistory:nop,sfx:{click:nop},
+  syncSkillMode:nop,syncSkillAvoidRect:nop,syncFormationHudTop:nop,renderer:{},updateMusic:nop,arenaSpeechT:0,compact:String,heroTab:'hero',heroPickFromCard:false,
   setTimeout(fn){timers.set(++next,fn);return next;},clearTimeout(id){timers.delete(id);}});
  vm.runInContext(slice('let toastT = 0;','let arenaSpeechT = 0;')+
    slice('function show(id) {','// Legacy internal')+
@@ -59,23 +59,36 @@ test('formation informational toast never carries onto a sortie card or battle H
 });
 
 
-test('skill charge indicator is graphical, no numeric percent; other states remain readable',()=>{
- const nodes=new Map(), progress=[];
- const $=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',style:{setProperty:(k,v)=>progress.push(v)},classList:{toggle(){}},setAttribute(k,v){this[k]=v;}});return nodes.get(id)};
- const h={id:'fox',charge:.12,act:0,cd:0};
- const g=vm.createContext({$,s:{hero:h},mode:'play',brFor:()=>null,data:{set:{autoSkill:false}},HEROES:{fox:{skill:{name:'Counter'}}}});
- vm.runInContext(slice("let skillState = ''","function updateSpChips()"),g);
- const update=()=>g.updateHeroUi();
- update();assert.equal($('skillMode').textContent,'\uC218\uB3D9 \u00B7 \uCDA9\uC804 \uC911');
- assert.equal(progress.at(-1),'0.120');h.charge=.78;update();
- assert.equal(progress.at(-1),'0.780');assert.equal($('skillMode').textContent,'\uC218\uB3D9 \u00B7 \uCDA9\uC804 \uC911');
- assert.doesNotMatch($('skillBtn')['aria-label'],/%/);
- h.charge=1;update();assert.match($('skillMode').textContent,/\uC900\uBE44!/);
- g.data.set.autoSkill=true;update();assert.match($('skillMode').textContent,/\uC790\uB3D9 \uB300\uAE30/);
- h.act=3;update();assert.match($('skillMode').textContent,/\uBC1C\uB3D9 3\uCD08/);
- h.act=0;h.cd=7;update();assert.match($('skillMode').textContent,/\uB300\uAE30 7\uCD08/);
- // A reinforcement skill (딸깍) shows how many troops would join now, and follows that number while it waits.
- Object.assign(h,{cd:0,skillGain:96});g.fmtN=String;g.data.set.autoSkill=false;update();assert.equal($('skillMode').textContent,'수동 · +96명');
- h.skillGain=120;update();assert.equal($('skillMode').textContent,'수동 · +120명');
- assert.equal($('skillLbl').textContent,'Counter');
+test('skill mode is a separate sibling button, gauge stays visual and statuses stay accessible',()=>{
+ assert.match(html,/<button id="skillMode"[^>]*aria-pressed="false"[^>]*>[\s\S]*?<\/button>\s*<button id="skillBtn"/);
+ const nodes=new Map(),progress=[];const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',style:{setProperty:(k,v)=>progress.push(v)},classList:{toggle(){}},setAttribute(k,v){this[k]=v;}});return nodes.get(id)};
+ const h={id:'fox',charge:.12,act:0,cd:0};const g=vm.createContext({$,s:{hero:h},mode:'play',brFor:()=>null,data:{set:{autoSkill:false}},HEROES:{fox:{skill:{name:'Counter'}}}});
+ vm.runInContext(slice("let skillState = ''","function updateSpChips()"),g);const update=()=>g.updateHeroUi();update();
+ assert.equal($('skillModeText').textContent,'수동');assert.equal($('skillMode')['aria-pressed'],'false');assert.match($('skillBtn')['aria-label'],/충전 중/);assert.equal(progress.at(-1),'0.120');
+ h.charge=.78;update();assert.equal(progress.at(-1),'0.780');assert.equal($('skillModeText').textContent,'수동');assert.doesNotMatch($('skillBtn')['aria-label'],/%/);
+ h.charge=1;update();assert.match($('skillBtn')['aria-label'],/준비!/);assert.equal($('skillModeText').textContent,'수동');
+ g.data.set.autoSkill=true;update();assert.equal($('skillModeText').textContent,'자동');assert.equal($('skillMode')['aria-pressed'],'true');assert.match($('skillBtn')['aria-label'],/자동 대기/);
+ h.act=3;update();assert.equal($('skillModeText').textContent,'자동');assert.match($('skillBtn')['aria-label'],/발동 3초/);h.act=0;h.cd=7;update();assert.equal($('skillModeText').textContent,'자동');assert.match($('skillBtn')['aria-label'],/대기 7초/);assert.equal($('skillLbl').textContent,'Counter');
+ // 딸깍: 숫자는 준비 상태일 때만 이름에 붙고, 조작 모드 버튼은 독립적으로 유지한다.
+ Object.assign(h,{cd:0,skillGain:96});g.fmtN=String;g.data.set.autoSkill=false;update();
+ assert.equal($('skillModeText').textContent,'수동');assert.equal($('skillLbl').textContent,'Counter · +96명');
+ h.skillGain=120;update();assert.equal($('skillLbl').textContent,'Counter · +120명');assert.match($('skillBtn')['aria-label'],/120명/);
+ g.data.set.autoSkill=true;update();assert.equal($('skillModeText').textContent,'자동');assert.equal($('skillLbl').textContent,'Counter · +120명');
+ h.charge=.3;update();assert.equal($('skillLbl').textContent,'Counter');
 });
+
+test('mode toggle uses committed settings command, ignores repeat while pending, handles rejection without casting',async()=>{
+ const calls=[],notices=[],nodes=new Map();let done,can=true,deny=0;const $=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',style:{setProperty(){}},classList:{toggle(){}},setAttribute(k,v){this[k]=v;}});return nodes.get(id)};
+ const data={set:{autoSkill:false}},h={id:'fox',charge:0,act:0,cd:0};const g=vm.createContext({$,s:{hero:h},mode:'play',guideHold:false,modalOpen:()=>false,brFor:()=>null,data,HEROES:{fox:{skill:{name:'Counter'}}},sfx:{click(){},deny(){deny++;}},toast:t=>notices.push(t),skillPressed:false,act:cmd=>{calls.push(cmd);return new Promise(r=>{done=()=>{if(can)data.set.autoSkill=cmd.value;r(can?{ok:true}:{ok:false,why:'거절'});}});}});
+ vm.runInContext(slice("let skillState = ''","function updateSpChips()"),g);g.updateHeroUi();const p=g.toggleSkillMode();assert.equal($('skillMode').disabled,true);await g.toggleSkillMode();assert.equal(calls.length,1);assert.equal(calls[0].type,'app.settings');assert.equal(calls[0].key,'autoSkill');assert.equal(calls[0].value,true);assert.equal(data.set.autoSkill,false);done();await p;assert.equal(data.set.autoSkill,true);assert.equal($('skillModeText').textContent,'자동');
+ can=false;const q=g.toggleSkillMode();done();await q;assert.equal(data.set.autoSkill,true);assert.equal($('skillModeText').textContent,'자동');assert.equal($('skillMode').disabled,false);assert.equal(deny,1);assert.deepEqual(notices,['거절']);assert.equal(g.skillPressed,false);
+ assert.match(source,/on\('skillMode', e => \{e\.stopPropagation\(\);toggleSkillMode\(\);\}\);/);assert.match(source,/on\('skillBtn', \(\) => pressSkill\(\)\);/);assert.match(source,/e\.target===\$\('skillMode'\).*Space/);
+});
+
+test('renderer skill avoidance rect includes independent mode toggle above portrait and level labels below',()=>{
+ const box=(left,top,right,bottom)=>({left,top,right,bottom});let reserved;const el={skillBtn:{hidden:false,getBoundingClientRect:()=>box(230,300,310,380),querySelectorAll:()=>[{getBoundingClientRect:()=>box(220,390,312,408)}]},skillMode:{hidden:false,getBoundingClientRect:()=>box(230,244,310,292)}};const g=vm.createContext({$:id=>el[id],cvs:{getBoundingClientRect:()=>box(0,0,320,568)},renderer:{setSkillAvoidRect:r=>reserved=r}});vm.runInContext(slice('function syncSkillAvoidRect()','function syncFormationHudTop()'),g);g.syncSkillAvoidRect();assert.equal(reserved.top,244);assert.equal(reserved.bottom,408);assert.equal(reserved.left,220);assert.equal(reserved.right,312);el.skillBtn.hidden=true;g.syncSkillAvoidRect();assert.equal(reserved,null);
+});
+
+test('all eleven playable leaders use registered cached serious portraits rather than permanent pixel fallback',async()=>{const {LEAD_IDS}=await import('../../assets/roster.js');const {productImage}=await import('../../assets/product-image-art.generated.js');const map=slice('const SKILL_FACE_SOURCE = Object.freeze({','});');const entries=[...map.matchAll(/"([a-z]+)": productImage\('([^']+)'\)/g)];const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');assert.equal(LEAD_IDS.length,11);assert.deepEqual(entries.map(m=>m[1]).sort(),[...LEAD_IDS].sort());for(const [,id,art] of entries){const path=productImage(art);assert.ok(path.endsWith('.webp')&&path.includes('serious'),id);assert.ok(sw.includes("'"+path+"'"),id+' offline source');}assert.equal(productImage(entries.find(m=>m[1]==='eutteum')[2]),'./art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp');assert.equal(productImage(entries.find(m=>m[1]==='click')[2]),'./art-concepts/br-character/click/click-vn-pose-serious-v01.webp');});
+
+test('HUD face crop covers 11 leaders using one normalized square draw at identical 128px resolution',async()=>{const {LEAD_IDS}=await import('../../assets/roster.js');const block=slice('const SKILL_FACE_CROP = Object.freeze({','import { upgState');const crop=vm.runInNewContext(block+';SKILL_FACE_CROP');assert.deepEqual(Object.keys(crop).sort(),[...LEAD_IDS].sort());const actual=slice('function setSkillFace()','let skillState =');for(const id of LEAD_IDS){const [x,y,size]=crop[id];assert.ok(x-size/2>=0&&x+size/2<=1&&y>=0&&y+size<=1.5&&size>=.25&&size<=.32,id);for(const [w,h] of [[1024,1536],[1072,1608]]){const draw=[];let replaced;const fallback={isConnected:true,replaceWith:c=>{replaced=c;}};const face={appendChild:c=>assert.equal(c,fallback)};const lbl={};const canvas={getContext:()=>({drawImage:(...args)=>draw.push(args)})};let loaded;class Img{constructor(){this.naturalWidth=w;this.naturalHeight=h;}set src(v){loaded=this;this.onload();}}const fixture={$:x=>x==='skillFace'?face:lbl,faceEl:()=>fallback,document:{createElement:()=>canvas},s:{hero:{id}},skillState:'',SKILL_FACE_SOURCE:{[id]:'portrait'},SKILL_FACE_CROP:crop,HEROES:{[id]:{skill:{name:'skill'}}},Image:Img};vm.runInNewContext(actual+';setSkillFace()',fixture);assert.equal(replaced,canvas);assert.equal(canvas.width,128);assert.equal(canvas.height,128);assert.equal(draw.length,1);assert.equal(draw[0][0],loaded);const [,sx,sy,sw,sh,...dest]=draw[0];assert.ok(Math.abs(sx/w-(x-size/2))<1e-10&&Math.abs(sy/w-y)<1e-10&&Math.abs(sw/w-size)<1e-10&&sw===sh,id);assert.deepEqual(dest,[0,0,128,128]);assert.equal(lbl.textContent,'skill');}}});

@@ -52,10 +52,12 @@ export function artCellBoxes(data, width, height, columns, rows) {
 }
 
 export function createFieldScenery(onChange) {
-  const sheets = new Map();
+  const sheets = new Map(), loads = new Map();
   function load(name) {
-    if (sheets.has(name) || typeof Image !== 'function' || typeof document === 'undefined') return;
+    if (sheets.has(name) || typeof Image !== 'function' || typeof document === 'undefined') return loads.get(name);
     sheets.set(name, null);
+    let settle;
+    loads.set(name, new Promise(resolve => { settle = resolve; }));
     const [columns, rows] = FIELD_SCENERY_SHEETS[name];
     const im = new Image();
     im.decoding = 'async';
@@ -70,10 +72,12 @@ export function createFieldScenery(onChange) {
         const cells = artCellBoxes(g.getImageData(0, 0, w, h).data, w, h, columns, rows);
         sheets.set(name, cells.map(cell => cell && {...cell, img: im}));
         onChange();
-      } catch { /* optional raster: retain pre-existing sprite */ }
+      } catch { /* optional raster: retain pre-existing sprite */ } finally { settle(); }
     };
+    im.onerror = () => settle();
     const src = productImage(`product.assets.battle-art.env.${name}`);
-    if (src) im.src = src;
+    if (src) im.src = src; else settle();
+    return loads.get(name);
   }
   function get(slot) {
     if (!slot) return null;
@@ -82,7 +86,8 @@ export function createFieldScenery(onChange) {
     return sheets.get(name)?.[i] || null;
   }
   return {
-    prepRegion: region => { if (Object.hasOwn(REGIONS, region)) load(REGIONS[region][0]); },
+    // Resolves once the sheet is usable or has failed (never rejects).
+    prepRegion: region => Object.hasOwn(REGIONS, region) ? load(REGIONS[region][0]) : undefined,
     prepFacility: () => { load('bg3-facility-a'); load('bg3-facility-b'); },
     scene: (region, kind) => get(sceneSlot(region, kind)),
     facility: id => get(facilitySlot(id)),

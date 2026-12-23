@@ -8,7 +8,8 @@ import {
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, fxCan, flameOn,
   nMax, fmtN, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, LANES, SAW2, segMood, segBk, petsOf,
 } from './core.js';
-import { RELIC_COL, WTIER } from './render.js';
+import { RELIC_COL, WTIER, troopBoost } from './render.js';
+import { troopPromotionTier } from './battle/growth.js';
 import {createProductBattleRenderer} from './pix/bg3-source.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
@@ -20,7 +21,7 @@ import { loadRaidOutbox, stageRaidOutbox as saveRaidOutbox, clearRaidOutbox } fr
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE, FRESH_SAVE_SLOT, saveSlotStorage, createSaveSlotSelection } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
-import { sceneNow, sceneUpcoming } from './app/commands.js';
+import { sceneNow, scenesAhead, sceneUpcoming } from './app/commands.js';
 import {catalogScenePresentation,narrativeSceneId} from './domain/scene.js';
 import { PATCH } from './patch.js';
 import {AMMO_LIVE,ammoLiveText} from './catalog/combat-tuning.js';
@@ -42,7 +43,8 @@ const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
 import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
-import { warmImages } from './vn-player.js';
+import { imagesWarm, warmImages } from './vn-player.js';
+import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
 import { isImmediateAuto } from './battle/hero-auto.js';
 import { heroGrowthForPlayer, trainingCombatNotes } from './training-guide.js';
@@ -56,7 +58,26 @@ const SKILL_FACE_SOURCE = Object.freeze({
   "cat": productImage('product.art-concepts.br-character.cat.cat-vn-serious-v01'),
   "sprite": productImage('product.art-concepts.br-character.sprite.sprite-vn-serious-v01'),
   "newt": productImage('product.art-concepts.br-character.newt.newt-vn-serious-v01'),
-  "puppy": productImage('product.art-concepts.br-character.puppy.puppy-vn-serious-v01')
+  "puppy": productImage('product.art-concepts.br-character.puppy.puppy-vn-serious-v01'),
+  "eutteum": productImage('product.art-concepts.br-character.eutteum.eutteum-vn-pose-serious-v01'),
+  "click": productImage('product.art-concepts.br-character.click.click-vn-pose-serious-v01')
+});
+// Authored HUD face framing: [head center x, crop top y, square side], all normalized to source width.
+// The upper silhouette includes hats, ponytails, raised hands and tools, so its width is
+// not a reliable head measure. Keep the source art and 128px canvas; only framing differs.
+// Main cranial/head scale is kept comparable while retaining recognizable hair and headwear.
+const SKILL_FACE_CROP = Object.freeze({
+  "mungchi": [0.5, 0.115, 0.305],
+  "fox": [0.51, 0.022, 0.285],
+  "bori": [0.49, 0, 0.29],
+  "penguin": [0.495, 0.007, 0.27],
+  "nabi": [0.49, 0.005, 0.27],
+  "cat": [0.5, 0.02, 0.27],
+  "sprite": [0.53, 0.03, 0.275],
+  "newt": [0.53, 0.063, 0.285],
+  "puppy": [0.5, 0.022, 0.28],
+  "eutteum": [0.47, 0.072, 0.31],
+  "click": [0.5, 0.043, 0.27]
 });
 import { upgState, heroLimitOf, townPop, townStageInfo, resultTownDot } from './town.js';
 import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle } from './townview.js';
@@ -124,7 +145,7 @@ const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('batt
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'));
-const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'));
+const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'),$('skillMode'));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
 
@@ -362,6 +383,8 @@ window.addEventListener('keydown', (e) => {
   unlock();
   if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
   if (mode === 'pick') { pickKey(e); return; }
+  // Focused mode button keeps its native Space/Enter click, never a manual cast.
+  if (e.target===$('skillMode') && (e.key===' '||e.code==='Space'||e.key==='Enter'))return;
   if (LEFT(e)) { keys.left = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
   else if (RIGHT(e)) { keys.right = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
   else if (SKILL(e) && mode === 'play') { pressSkill(); e.preventDefault(); }
@@ -586,6 +609,56 @@ const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrDeco', 'scrLevels', '
 const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
 let townSceneVisible = false;
 let vnBattleReveal;
+/* 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 */
+const stillScreen = () => !!data?.set?.low || autoLow || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const cover = createSceneCover($('sceneCover'), { still: stillScreen });
+const ENTRY_WAIT = 3000, BATTLE_WAIT = 5000, COVER_AFTER = 180;
+/* 큰 그림이 있는 첫 화면은 처음 들어갈 때 한 번, 실제로 쓰는 그림이 올 때까지 덮어 둔다 */
+const ENTRY_LABEL = { scrLanding: '게임을 불러오는 중…', scrTown: '마을로 이동 중…', scrLevels: '지역을 불러오는 중…' };
+const entered = new Set();
+function coverEntry(id) {
+  if (!Object.hasOwn(ENTRY_LABEL, id)) return;
+  const key = id === 'scrTown' ? `${id}:${$(id).dataset.tier}` : id;
+  if (entered.has(key)) return;
+  entered.add(key);
+  const art = screenImages($(id));
+  if (!imagesWarm(art)) void cover.during(warmImages(art, true), { label: ENTRY_LABEL[id], cap: ENTRY_WAIT });
+}
+/* 다음 이야기의 그림을 앞 화면에서 미리 받는다(데이터 절약 모드는 제외). 순서는 실제로 열리는 순서: 엔딩 → 깬 뒤 → 합류 → 마을 → 다음 판 카드 */
+const STORY_AHEAD = new Set(['scrLanding', 'scrTown', 'scrLevels', 'scrResult']);
+function prepareStories(id) {
+  if (!STORY_AHEAD.has(id)) { story.stopPreparing(); return; }   // 카드·전투·다른 메뉴로 떠나면 남은 미리 받기를 멈춘다
+  if (app.status !== 'ready' || navigator.connection?.saveData) return;
+  const cycle = data.cycle, ending = (data.endSeen | 0) + 1;
+  const live = () => mode !== 'play' && app.status === 'ready';
+  const idle = () => new Promise((resolve) => {
+    const go = () => resolve(live());
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(go, { timeout: 500 }); else setTimeout(go, 60);
+  });
+  void story.prepare(firstSortie(data) ? [{ kind: 'first' }] : [
+    ...(endedCycles(data) >= ending ? [{ kind: 'ending', cycle: ending }] : []),
+    { kind: 'after', ...(id === 'scrTown' ? { safeVillage: true } : {}) },
+    ...newlyEarned().map((who) => ({ kind: 'event', event: 'join:' + who })),
+    ...(id === 'scrTown' ? [{ kind: 'event', event: TOWN_VISIT }] : []),
+    { kind: 'card', cycle, L: curProg().cur },
+  ], idle);
+}
+/* 출격 카드 뒤의 전투 화면: 이번 판의 지역 그림이 준비될 때까지 숨긴다(직전 판·다른 지역이 비치지 않게) */
+let fieldWait = null, screenId = null;
+function syncField() {
+  // display:none은 렌더러의 캔버스 크기 계약에 영향을 줄 수 있으므로 visibility만 바꾼다.
+  $('cv').style.visibility = townSceneVisible || screenId === 'scrLanding' || (screenId === 'scrLevels' && mode === 'title') || (mode === 'card' && fieldWait) ? 'hidden' : '';
+}
+function revealField() {
+  const mine = fieldWait;
+  if (!mine) return;
+  Promise.race([renderer.prepareEntryArt(s), new Promise((r) => setTimeout(r, BATTLE_WAIT))]).then(() => {
+    if (fieldWait !== mine) return;
+    fieldWait = null;
+    syncField();
+    if (mode === 'card' && !stillScreen()) $('cv').animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+  });
+}
 function show(id) {
   if(id!=='scrTown' && $('toast').classList.contains('town-only'))$('toast').hidden=true;
   if(id!=='scrHero' && $('toast').classList.contains('hero-only'))$('toast').hidden=true;
@@ -599,8 +672,10 @@ function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id && !(k === 'scrTown' && townUnderlay);
   town.inert = townUnderlay;   // 아래 마을의 터치·키보드 포커스·접근성 탐색을 차단
   town.style.zIndex = townUnderlay ? '19' : '';
-  // display:none은 렌더러의 캔버스 크기 계약에 영향을 줄 수 있으므로 visibility만 바꾼다.
-  $('cv').style.visibility = townSceneVisible || id === 'scrLanding' || (id === 'scrLevels' && mode === 'title') ? 'hidden' : '';
+  screenId = id;
+  syncField();
+  coverEntry(id);
+  prepareStories(id);
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');
   renderVillageTabs(id, townSceneVisible);
@@ -617,6 +692,8 @@ function show(id) {
   if(mode!=='play')clearStageStartNotice();
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
+  $('skillMode').hidden=$('skillBtn').hidden;
+  syncSkillMode();
   syncSkillAvoidRect();
   syncFormationHudTop();
   if (!touch) $('tip').hidden = true;
@@ -1204,6 +1281,7 @@ const story = createStoryView({
   scene: {
     enqueue: (where) => act({ type: 'scene.enqueue', where }),
     upcoming: where => sceneUpcoming(app.catalog, app.game(), where),
+    ahead: where => scenesAhead(app.catalog, app.game(), where),
     definition: id => catalogScenePresentation(id,app.catalog),
     recordTitle,
     catalogPast: () => sceneNow(app.catalog,app.game()).past.filter(s=>s.catalog),
@@ -1214,7 +1292,7 @@ const story = createStoryView({
     advance: (id, sessionId, cursor) => act({ type: 'scene.advance', id, sessionId, cursor }),
     continue: continueSceneRoute,
     active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay, frames: a.frames } : null; },
-  }, sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
+  }, cover: () => cover.hold(), sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   onFirstRecall: () => { if (mode === 'title' && firstVillageUnlocked()) townView.showFirstReturn(); },
   onStale: () => goTitle(),
@@ -1405,6 +1483,7 @@ function continueSceneRoute(fallback) {
   const directCard = route.kind === 'card' && fallback?.sceneCard?.direct &&
     fallback.sceneCard.cycle === route.cycle && fallback.sceneCard.L === route.L;
   renderingSceneRoute=true;
+  const uncover=cover.hold({after:COVER_AFTER});
   (async()=>{
     // An ack retry only clears the persisted marker; it never presents the
     // card again or runs ending settlement again. A reload can present it anew.
@@ -1435,7 +1514,7 @@ function continueSceneRoute(fallback) {
       else {renderTitle();setTimeout(nextJoinNotice,300);}
     }
   })().catch(error=>{console.warn('Scene continuation',error);offerSceneRouteRetry(id,fallback);})
-    .finally(()=>{renderingSceneRoute=false;});
+    .finally(()=>{renderingSceneRoute=false;uncover();});
   return true;
 }
 /* 주요 알림 자동 팝업: 새로 열린 것 · 밤 행렬 경보. 소개 장면과 합류 화면 뒤, 다음 화면 앞에 한 번.
@@ -2417,6 +2496,7 @@ function startLevel(L, opts = {}) {
   }
   renderStageType($('cardMix'),L);
   $('cardMix').hidden=false;
+  fieldWait = {};
   show('scrCard');
   armHistory();
   sfx.click();
@@ -2424,6 +2504,7 @@ function startLevel(L, opts = {}) {
   setTimeout(() => {
     if (token !== startToken || mode !== 'card') return;
     prepareRun(L);
+    revealField();
     if (opts.openMaintenance && !$('cardHero').hidden) {
       $('cardGo').classList.remove('off');
       $('cardQuestBack').hidden=false;
@@ -3135,6 +3216,7 @@ function startEndless(opts = {}) {
     else toast(`무한모드 · ${segName(1)}`, 1600);
     return;
   }
+  fieldWait = {};
   show('scrCard');
   armHistory();
   sfx.click();
@@ -3142,6 +3224,7 @@ function startEndless(opts = {}) {
   setTimeout(() => {
     if (token !== startToken || mode !== 'card') return;
     prepareEndless();
+    revealField();
     const wait = Math.max(0, 2200 - (performance.now() - t0));
     setTimeout(() => { if (token === startToken && mode === 'card') begin(0); }, wait);
   }, 30);
@@ -3823,7 +3906,9 @@ function begin(L, {fromVN=false,stageNotice=''}={}) {
   if(continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
-  withRunSettlement(async()=>{
+  const uncover=cover.hold({label:'출격 준비 중…',after:COVER_AFTER,cap:BATTLE_WAIT*2});
+  let owned=false;
+  const launch=async()=>{
     if(record!==run||screen!==s||!record||!screen)return;
     if(record.mode!=='raid'){
       await discardUnusable();
@@ -3844,14 +3929,21 @@ function begin(L, {fromVN=false,stageNotice=''}={}) {
     }
     if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
     await beginOwned(L, {fromVN,stageNotice});
-  });
+  };
+  withRunSettlement(()=>{owned=true;launch().finally(uncover);});
+  if(!owned)uncover();
 }
 /* 출격 승인(A01): 보급품 값 · 마을 하루 · 첫 체크포인트를 run.launch 한 번으로 확정한 뒤에만 판을 움직인다.
    방어전 · 복구전은 이어하기가 없는 기존 정책 그대로(종료 사실만 defense.terminal로) */
 let launching=false;
 async function beginOwned(L, {fromVN,stageNotice}) {
   if(launching)return;
-  const raid=isRaid(), record=run;
+  const raid=isRaid(), record=run, screen=s, from=mode;
+  // 첫 장면의 지역 그림을 기다린 뒤에 출격을 확정한다. 그사이 화면을 떠났으면 출격하지 않는다(하루·보급품을 쓰기 전).
+  launching=true;
+  try{await cover.during(renderer.prepareEntryArt(screen),{label:'출격 준비 중…',after:COVER_AFTER,cap:BATTLE_WAIT});}
+  finally{launching=false;}
+  if(record!==run||screen!==s||mode!==from)return;
   if(!raid){
     const rec=runRecord();
     if(!rec){rejectLaunch();return;}
@@ -4344,6 +4436,7 @@ async function resumeOwned() {
   $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : '처음부터 다시';
   renderPauseUnits();
   renderPauseRestart();
+  void cover.during(renderer.prepareEntryArt(s),{label:'전투를 불러오는 중…',cap:BATTLE_WAIT});
   show('scrPause');
   pSpMore();
   toast(READY_TOAST);
@@ -4451,7 +4544,13 @@ function handleEvents(ev) {
   for (const e of ev) {
     const cyc = (run && run.cycle) || runCycle;
     switch (e.t) {
-      case 'shot': sfx.shot(s.squad.tier | 0); break;
+      case 'shot': {
+        sfx.shot(s.squad.tier | 0);
+        const boost = troopBoost(s);
+        if (boost) sfx.boostShot(troopPromotionTier(boost.promotion.threshold).rank);
+        break;
+      }
+      case 'troopPromotion': { const rank = troopPromotionTier(e.threshold)?.rank ?? 1; sfx.promote(rank); vibe(rank > 1 ? [25, 30, 45] : 30); break; }
       case 'tick': sfx.gateTick(); gateTip(); break;
       case 'gate':
         if (e.after >= e.before) { sfx.gateGood(e.op === 'mul'); vibe(12); } else { sfx.gateBad(); vibe(35); }
@@ -5090,41 +5189,19 @@ function setSkillFace() {
     const fallback = faceEl(s.hero.id, 2);
     face.appendChild(fallback);
     const heroId = s.hero.id;
-    const src = SKILL_FACE_SOURCE[heroId];
-    if (src) {
+    const src = SKILL_FACE_SOURCE[heroId], crop = SKILL_FACE_CROP[heroId];
+    if (src && crop) {
       const image = new Image(); image.decoding = 'async';
       image.onload = () => {
         if (!fallback.isConnected || !image.naturalWidth || !image.naturalHeight) return;
         try {
-          // Mungchi's raised scarf is not part of the face bounds. Explicit crop measured
-          // on #436 serious source (1024×1536), normalized for proportional source sizes.
-          if (heroId === 'mungchi') {
-            const c = document.createElement('canvas'); c.width = c.height = 128;
-            const cg = c.getContext('2d'); cg.imageSmoothingQuality = 'high';
-            const k = image.naturalWidth / 1024;
-            if (Math.abs(image.naturalHeight / image.naturalWidth - 1.5) < 0.001) {
-              cg.drawImage(image, 345*k, 120*k, 320*k, 320*k, 0, 0, 128, 128);
-              fallback.replaceWith(c);
-              return;
-            }
-          }
-          // Crop the upper silhouette from the face-edited #436 full-body source; keep fallback on failure.
-          const sample = document.createElement('canvas'); sample.width = 96; sample.height = Math.round(96 * image.naturalHeight / image.naturalWidth);
-          const g = sample.getContext('2d', {willReadFrequently:true}); g.drawImage(image,0,0,sample.width,sample.height);
-          const {data} = g.getImageData(0,0,sample.width,sample.height);
-          let top=sample.height, bottom=0;
-          for(let y=0;y<sample.height;y++) for(let x=0;x<sample.width;x++) if(data[(y*sample.width+x)*4+3]>200){top=Math.min(top,y);bottom=Math.max(bottom,y);}
-          if(bottom<=top)return;
-          const edge=Math.min(sample.height-1, Math.round(top+(bottom-top)*0.24));
-          let left=sample.width,right=0;
-          for(let y=top;y<=edge;y++)for(let x=0;x<sample.width;x++)if(data[(y*sample.width+x)*4+3]>200){left=Math.min(left,x);right=Math.max(right,x);}
-          if(right<=left)return;
-          const span=Math.min(sample.width,Math.max(edge-top+1,(right-left+1)*0.88));
-          const sx=Math.max(0,Math.min(sample.width-span,(left+right-span)/2));
-          const sy=Math.max(0,Math.min(sample.height-span,top-2));
-          const c=document.createElement('canvas'); c.width=c.height=128;
-          const cg=c.getContext('2d'); cg.imageSmoothingQuality='high'; const k=image.naturalWidth/sample.width;
-          cg.drawImage(image,sx*k,sy*k,span*k,span*k,0,0,128,128);
+          const w = image.naturalWidth, h = image.naturalHeight;
+          const side = Math.min(w,h,w*crop[2]);
+          const sx = Math.max(0,Math.min(w-side,w*crop[0]-side/2));
+          const sy = Math.max(0,Math.min(h-side,w*crop[1]));
+          const c = document.createElement('canvas'); c.width = c.height = 128;
+          const cg = c.getContext('2d'); cg.imageSmoothingQuality = 'high';
+          cg.drawImage(image,sx,sy,side,side,0,0,128,128);
           fallback.replaceWith(c);
         } catch { /* old portrait remains */ }
       };
@@ -5134,7 +5211,25 @@ function setSkillFace() {
   }
 }
 let skillState = '', skillSeconds = 0, skillAuto = false, skillDuration = 0, skillHeroId = '', skillGainShown = 0;
-let spKey = 0;
+let spKey = 0,skillModeBusy=false;
+function syncSkillMode(){
+  const toggle=$('skillMode'),auto=!!data.set.autoSkill;
+  $('skillModeText').textContent=auto?'자동':'수동';
+  toggle.setAttribute('aria-pressed',String(auto));
+  toggle.disabled=skillModeBusy;
+}
+async function toggleSkillMode(){
+  if(skillModeBusy||mode!=='play'||!s?.hero||guideHold||modalOpen())return;
+  skillModeBusy=true;syncSkillMode();
+  let result;
+  try {result=await act({type:'app.settings',key:'autoSkill',value:!data.set.autoSkill});}
+  finally {
+    skillModeBusy=false;syncSkillMode();updateHeroUi();
+    const label=$('pauseSkill')?.querySelector?.('strong');if(label)label.textContent=data.set.autoSkill?'자동':'수동';
+    if(mode==='set')renderSet();
+  }
+  if(result?.ok)sfx.click();else if(!result?.storage){sfx.deny();if(result?.why)toast(result.why);}
+}
 function updateHeroUi() {
   const btn = $('skillBtn');
   const h = s && s.hero;
@@ -5161,9 +5256,11 @@ function updateHeroUi() {
     btn.classList.toggle('ready', st === 'ready' && !auto);
     btn.classList.toggle('active', st === 'active');
     btn.classList.toggle('auto',auto);
-    $('skillMode').textContent=`${auto?'자동':'수동'} · ${label}`;
-    $('skillLbl').textContent=name;
-    btn.title = `${name} · ${label} (자동 발동 설정은 일시정지 메뉴)`;
+    syncSkillMode();
+    const skillLabel=$('skillLbl');
+    skillLabel.textContent=gain>0?name+' · +'+fmtN(gain)+'명':name;
+    skillLabel.classList.toggle('has-gain',gain>0);
+    btn.title = name;
     btn.setAttribute('aria-label',`${name} · ${auto?'자동':'수동'} · ${label}`);
   }
 }
@@ -5425,7 +5522,7 @@ function updateHud() {
   const region=s.raid?'':campaignBiome(s.L,s.endless?1:runCycle).name;
   if($('hudRegion').textContent!==region)$('hudRegion').textContent=region;
   updateLiveStatus(s,renderer.skillIntroActive);
-  const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}`:'';
+  const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}:${$('skillLbl').textContent}`:'';
   if(skillKey!==skillAvoidLevelKey){skillAvoidLevelKey=skillKey;syncSkillAvoidRect();}
   updateNearBoss(s,renderer.bossHudAnchor,intro);
   updateBossPatternUi();
@@ -5479,8 +5576,9 @@ function syncSkillAvoidRect() {
   const button=$('skillBtn');
   if(button.hidden){renderer.setSkillAvoidRect(null);return;}
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
-  const labels=[...button.querySelectorAll('.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')].map(el=>el.getBoundingClientRect());
-  renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:r.top-c.top,
+  const toggle=$('skillMode');
+  const labels=[...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])'),...(!toggle.hidden?[toggle]:[])].map(el=>el.getBoundingClientRect());
+  renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:Math.min(r.top,...labels.map(x=>x.top))-c.top,
     right:Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom:Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top});
 }
 function syncFormationHudTop() {
@@ -5596,6 +5694,7 @@ for (const b of document.querySelectorAll('[data-back]')) {
   });
 }
 on('btnPause', () => { sfx.click(); pause(); });   // 3택 1 중에도 눌린다(카드 화면은 카드 밖을 눌러도 가로막지 않는다)
+on('skillMode', e => {e.stopPropagation();toggleSkillMode();});
 on('skillBtn', () => pressSkill());
 function pressSkill() {
   if (mode !== 'play') return;
@@ -5832,6 +5931,9 @@ function start() {
 
 const hot = window.claude && window.claude.hot;
 // 개발용 핫 리로드: 진행은 IndexedDB 앱 저장이 정본이라 스냅숏에 싣지 않는다
+void warmImages(screenImages($('scrLanding'), { all: true }), true);   // 타이틀 그림은 부팅 안내가 떠 있는 동안 글꼴과 함께 받는다
+// 이어볼(또는 첫) 이야기의 그림도 도트 시트보다 먼저 줄 세운다. 그 뒤 이야기는 타이틀이 뜬 뒤 prepareStories가 이어 받는다
+if (app.status === 'ready' && !navigator.connection?.saveData) void story.prepare(firstSortie(data) ? [{ kind: 'first' }] : []);
 const fontsReady = document.fonts && document.fonts.load ? Promise.race([
   Promise.all([document.fonts.load('40px "Jua"'), document.fonts.ready, renderer.ready || Promise.resolve()]),
   new Promise((r) => setTimeout(r, 1500)),

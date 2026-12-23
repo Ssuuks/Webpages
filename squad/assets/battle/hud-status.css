@@ -41,7 +41,15 @@
 #hud.live-hud-product .hud-lvl{font-size:18px}
 #hud.live-hud-product #hudCoins{margin-left:auto}
 #hud.live-hud-product #spChips{margin-top:5px;gap:5px}
-#skillBtn{left:auto;right:max(10px,env(safe-area-inset-right));bottom:auto;top:63%;transform:translateY(-50%);width:80px;height:80px;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#skillBtn,#skillMode{--skill-size:80px;--skill-top:63%;--skill-right:max(10px,env(safe-area-inset-right))}
+#skillBtn{left:auto;right:var(--skill-right);bottom:auto;top:var(--skill-top);transform:translateY(-50%);width:var(--skill-size);height:var(--skill-size);grid-template:minmax(0,1fr)/minmax(0,1fr)}
+/* Independent 48px touch area above the skill portrait; only the compact mode pill is painted. */
+#skillMode{position:fixed;z-index:11;right:var(--skill-right);top:calc(var(--skill-top) - var(--skill-size)/2 - 56px);width:var(--skill-size);height:48px;min-height:48px;padding:0;border:0;background:transparent;box-shadow:none;display:grid;place-items:center;touch-action:manipulation}
+#skillMode[hidden]{display:none!important}
+#skillModeText{font:750 12px/1.3 system-ui,sans-serif;white-space:nowrap;border-radius:9px;color:#e1efff;background:#101d32;border:1px solid #6680a2;box-shadow:0 1px 3px #030b19;padding:4px 14px;pointer-events:none}
+#skillMode[aria-pressed=true] #skillModeText{background:#b6e5ff;color:#102442;border-color:#ecf8ff}
+#skillMode:disabled{opacity:.7}
+#skillMode:focus-visible #skillModeText{outline:2px solid #ffe29a;outline-offset:3px}
 #skillBtn .face{position:relative;min-width:0;min-height:0}
 #skillBtn .face canvas,#skillBtn .face img{position:absolute;inset:0;margin:auto;width:86%!important;height:86%!important;max-width:100%;max-height:100%;object-fit:contain}
 #skillBtn.ready{animation:none;box-shadow:0 0 0 2px #ffe29a,0 0 10px #ffe29a80}
@@ -50,17 +58,18 @@
 #skillBtn.nope{animation:live-skill-nope .32s ease-in-out}
 @keyframes live-skill-ready{50%{transform:translateY(calc(-50% - 4px))}}
 @keyframes live-skill-nope{25%{transform:translate(-4px,-50%)}75%{transform:translate(4px,-50%)}}
-@media(max-height:600px){#skillBtn{top:61%;width:76px;height:76px}}
+@media(max-height:600px){#skillBtn,#skillMode{--skill-top:61%;--skill-size:76px}}
 @media(prefers-reduced-motion:reduce){#skillBtn.ready,#skillBtn.ready .face,#skillBtn.nope{animation:none}}
-#skillBtn #skillMode{right:0;width:96px;text-align:center;box-sizing:border-box;font-size:11px}
 #skillBtn #skillLbl{left:auto;right:0;transform:none;width:max-content;min-width:76px;max-width:112px;text-align:center;box-sizing:border-box;white-space:normal}
-body:has(#guide:not([hidden])) #skillBtn{visibility:hidden}
+/* The ready reinforcement number stays next to the skill name, not inside the mode toggle. */
+#skillBtn #skillLbl.has-gain{max-width:min(180px,calc(100vw - 24px));white-space:nowrap}
+body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMode{visibility:hidden}
 @media(min-width:800px){
   #hud.live-hud-product .live-hud-recovery,#hud.live-hud-product .live-hud-growth,#hud.live-hud-product .live-hud-effects{justify-content:center}
   #hud.live-hud-product .live-hud-recovery strong{font-size:16px}
   #hud.live-hud-product .live-hud-recovery [data-live-hud=rate]{font-size:15px}
   #hud.live-hud-product .live-hud-growth{font-size:15px}
-  #skillBtn{right:max(10px,calc((100vw - 760px)/2),env(safe-area-inset-right))}
+  #skillBtn,#skillMode{--skill-right:max(10px,calc((100vw - 760px)/2),env(safe-area-inset-right))}
 }
 
 /* CG-06 preview: reuse the existing status stack and preserve the full cut-in hide rule. */

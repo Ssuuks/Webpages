@@ -8,6 +8,7 @@ import { rand } from '../kernel/rng.js';
 import { hitHalf, SQUAD_DEPTH, touches, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
+import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
 import { actUpdate, bossStyle, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
@@ -27,7 +28,7 @@ export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   const id = ctx.newId();
   ctx.link(l2, { role: 'foe:' + d.label, def: defId, kind: 'foe', id });
   // mv: the movement act in progress (charge/leap/burrow); used: the one-shot act already started; ev: next evade time.
-  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null, ...(instance.recoil ? { recoil: instance.recoil } : {}) };
+  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null, ...(instance.recoil ? { recoil: instance.recoil } : {}), ...(d.grow ? { grow: { z, attack: instance.attack ?? d.attack } } : {}) };
   ctx.st.foes.active.push(rec);
   return rec;
 }
@@ -55,6 +56,25 @@ export function spawnChildren(ctx, p) {
     n++;
   }
   return n;
+}
+/** Where a marching foe (bfoe.beat) is on the shared clock: strides finished (a fraction while it walks) and whether it halts now. */
+export function beatAt(beat, t) {
+  const n = t / (beat.go + beat.rest), whole = Math.floor(n + 1e-9), at = Math.max(0, t - whole * (beat.go + beat.rest)), halt = at + 1e-9 >= beat.go;
+  return { stride: whole + (halt ? 1 : at / beat.go), halt };
+}
+/** Restore check of the per-body records the walk and the kill read later (bfoe.grow, a boss pattern's recoil). */
+export function verifyFoeExtras(need, ctx, f, e, d) {
+  const at = 'foes.active', only = (o, keys) => !!o && typeof o === 'object' && Object.keys(o).sort().join(',') === keys, w = ctx.stage.window;
+  if (!d.grow) need(f.grow === undefined, at + '.grow', 'only a growing body rolls');
+  else {
+    need(only(f.grow, 'attack,z') && Number.isFinite(f.grow.z) && Number.isFinite(f.grow.attack), at + '.grow', 'roll record');
+    need(f.grow.attack > 0 && f.grow.attack * d.grow.attack <= MAX_MAGNITUDE, at + '.grow.attack', 'roll attack range');
+    need(Math.abs(f.grow.z - e.z) <= w.ahead + w.back, at + '.grow.z', 'roll start near the body');
+    need(e.r >= d.r - 1e-9 && e.r <= d.grow.r + 1e-9, at + '.grow', 'size between start and full');
+  }
+  if (f.recoil === undefined) return;
+  const boss = ctx.st.foes.boss, p = boss && only(f.recoil, 'damage,pat,within') ? ctx.def(boss.def).patterns[f.recoil.pat] : null;
+  need(!!p?.recoil && p.foe === f.def && f.recoil.within === p.recoil.within && Number.isFinite(f.recoil.damage) && f.recoil.damage > 0 && f.recoil.damage <= MAX_MAGNITUDE, at + '.recoil', 'recoil of a boss pattern');
 }
 /** Thieves (bfoe.drain): active foes that drain a nearby gate cell this tick (BF applies it: BR R4 after movement). */
 export function drainers(ctx) {
@@ -175,6 +195,7 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
       if (x !== e.x || z !== e.z) ctx.l2.move(f.l2, x, z);
       continue;
     }
+    if (d.beat && beatAt(d.beat, t).halt) continue;
     const dist = Math.hypot(sq.x - e.x, sq.z - e.z);
     if (mv && mv.kind !== 'walk' && !f.used && dist <= mv.trigger && canMove) {
       f.used = true;
@@ -195,6 +216,11 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
     if (d.evade && t + 1e-9 >= f.ev) { f.ev = t + d.evade.every; x += (rand(ctx.st.rng.ai) < 0.5 ? -1 : 1) * d.evade.dx; }
     x = clampX(x + windAt(z) * DT);
     if (x !== e.x || z !== e.z) ctx.l2.move(f.l2, x, z);
+    if (d.grow) { // size and weight follow the distance rolled, so a held ball stops growing
+      const k = Math.max(0, Math.min(1, (f.grow.z - z) / d.grow.over));
+      ctx.l2.setShape(f.l2, { r: d.r + (d.grow.r - d.r) * k });
+      ctx.l2.setBase(f.l2, { attack: f.grow.attack * (1 + (d.grow.attack - 1) * k) });
+    }
   }
   return out;
 }

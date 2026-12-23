@@ -5,24 +5,66 @@
 const KEEP = 16;
 const held = new Map();
 
-export function warmImage(src) {
+/* urgent: 지금 화면이 기다리는 그림. 먼저 줄 선 도트 시트·미리 받기보다 앞에서 받는다 */
+export function warmImage(src, urgent = false) {
   if (!src || typeof src !== 'string' || typeof Image !== 'function') return Promise.resolve(false);
   const hit = held.get(src);
-  if (hit) { held.delete(src); held.set(src, hit); return hit.ready; }
+  if (hit) {
+    held.delete(src); held.set(src, hit);
+    // 이미 줄 선 그림은 fetchPriority를 바꿔도 순서가 그대로다. 같은 주소를 급하게 한 번 더 부르면 브라우저가 그 요청을 앞으로 당긴다(내려받기는 한 번)
+    if (urgent === true && !hit.done && !hit.urgent) { hit.urgent = new Image(); hit.urgent.fetchPriority = 'high'; hit.urgent.src = src; }
+    return hit.ready;
+  }
   const img = new Image();
   img.decoding = 'async';
+  if (urgent === true) img.fetchPriority = 'high';   // src보다 먼저 정해야 듣는다
   const loaded = new Promise((resolve) => { img.onload = () => resolve(true); img.onerror = () => resolve(false); });
   img.src = src;
   const ready = (typeof img.decode === 'function' ? img.decode().then(() => true, () => loaded) : loaded)
     .then(ok => { if (!ok && held.get(src)?.img === img) held.delete(src); return ok; });
-  const entry = { img, ready, done: false };
-  ready.then(() => { entry.done = true; });
+  const entry = { img, ready, done: false, urgent: urgent === true };
+  ready.then(() => { entry.done = true; entry.urgent = true; });
   held.set(src, entry);
   while (held.size > KEEP) held.delete(held.keys().next().value);
   return ready;
 }
 
-export const warmImages = (srcs) => Promise.all([...new Set((srcs || []).filter(Boolean))].map(warmImage));
+/* 이미 받아 디코딩까지 끝난 그림들인가 — 그렇다면 기다리는 화면을 띄우지 않는다 */
+export const imagesWarm = (srcs) => (srcs || []).every((src) => held.get(src)?.done);
+export const warmImages = (srcs, urgent = false) => Promise.all([...new Set((srcs || []).filter(Boolean))].map((src) => warmImage(src, urgent)));
+
+/* 내려받기만 먼저(디코딩은 볼 때): 큰 장면 전체를 메모리에 펼치지 않고 브라우저 캐시에 넣어 둔다.
+   낮은 우선순위로 몇 장씩만 받고, 같은 주소는 한 번만 — 실패하면 잊어서 다음에 다시 시도한다.
+   signal: 부탁한 화면이 떠나면 끊는다. 아직 줄만 선 것은 버리고(다른 화면도 부탁했으면 남긴다), 이미 받는 중인 것은 마저 받는다 */
+const AHEAD_LANES = 3;
+const ahead = new Map(), aheadQueue = [];
+let aheadBusy = 0;
+function pumpAhead() {
+  while (aheadBusy < AHEAD_LANES && aheadQueue.length) {
+    const entry = aheadQueue.shift(), { src, done, signals } = entry;
+    if (signals.every((s) => s?.aborted)) { ahead.delete(src); done(false); continue; }
+    // Once started, the fetch finishes regardless of navigation. Drop all requesters
+    // now so a cached result never retains a screen's AbortSignal.
+    entry.signals = null;
+    aheadBusy++;
+    fetch(src, { priority: 'low' }).then((r) => (r.ok ? r.blob().then(() => true) : false)).catch(() => false)
+      .then((ok) => { aheadBusy--; if (!ok) ahead.delete(src); done(ok); pumpAhead(); });
+  }
+}
+export function fetchAhead(srcs, signal = null) {
+  if (typeof fetch !== 'function' || signal?.aborted) return Promise.resolve([]);
+  const all = [...new Set((srcs || []).filter(Boolean))].map((src) => {
+    if (held.has(src)) return held.get(src).ready;
+    const hit = ahead.get(src);
+    if (hit) { hit.signals?.push(signal); return hit.ready; }
+    const entry = { src, signals: [signal] };
+    entry.ready = new Promise((done) => { entry.done = done; });
+    ahead.set(src, entry); aheadQueue.push(entry);
+    return entry.ready;
+  });
+  pumpAhead();
+  return Promise.all(all);
+}
 
 /* 기다려도 ms를 넘기지 않는다 — 느린 망에서도 화면은 멈추지 않는다 */
 const within = (promise, ms) => Promise.race([promise, new Promise((r) => setTimeout(r, ms, false))]);
@@ -95,7 +137,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     <div class="vn-motion-area" aria-hidden="true" hidden></div>
     <div class="vn-caption" aria-live="polite" hidden></div>
     <header class="vn-toolbar"><small class="vn-tag" hidden></small>
-      <button type="button" data-vn="auto" aria-pressed="false">▷ AUTO</button>
+      <button type="button" data-vn="auto" aria-pressed="false"><span class="vn-auto-icon" aria-hidden="true">▷</span> <span class="vn-auto-label">AUTO</span></button>
       <button type="button" data-vn="log" aria-expanded="false" aria-label="로그">LOG</button>
       <button type="button" data-vn="skip" aria-label="건너뛰기">SKIP</button>
       <button type="button" data-vn="exit">나가기</button>
@@ -113,8 +155,8 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
   let castScope=null, previousActor=null, motionScope=null, clipURL=null;
   function dropClip(){if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null;}}
   let auto=false, autoTimer=0, logScope=null;
-  const seen=new Map(), autoButton=$('[data-vn=auto]'), logButton=$('[data-vn=log]'), log=$('.vn-log');
-  function stopAuto(){clearTimeout(autoTimer);autoTimer=0;auto=false;autoButton.setAttribute('aria-pressed','false');autoButton.textContent='▷ AUTO';}
+  const seen=new Map(), autoButton=$('[data-vn=auto]'), autoIcon=$('.vn-auto-icon'), logButton=$('[data-vn=log]'), log=$('.vn-log');
+  function stopAuto(){clearTimeout(autoTimer);autoTimer=0;auto=false;autoButton.setAttribute('aria-pressed','false');autoIcon.textContent='▷';}
   function scheduleAuto(){
     clearTimeout(autoTimer);autoTimer=0;
     const a=read();
@@ -489,7 +531,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
       return;
     }
     const a=read();
-    if(b.dataset.vn==='auto'){if(auto)stopAuto();else{auto=true;autoButton.setAttribute('aria-pressed','true');autoButton.textContent='Ⅱ AUTO';scheduleAuto();}}
+    if(b.dataset.vn==='auto'){if(auto)stopAuto();else{auto=true;autoButton.setAttribute('aria-pressed','true');autoIcon.textContent='Ⅱ';scheduleAuto();}}
     else if(b.dataset.vn==='log')toggleLog(true);
     else if(b.dataset.vn==='log-close')toggleLog(false);
     else if(b.dataset.vn==='exit'){stopAuto();onExit?.();}

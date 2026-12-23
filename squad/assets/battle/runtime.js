@@ -526,6 +526,9 @@ function runtime(cfg, content, st0, l20, ports) {
           cues.push({kind:'heroBasicVfx', visualKey:basic.visualKey, phase:ev.phase??'hit',
             source:'hero', sourceDef:st.forces.hero.def, ability:ev.ab, act:ev.act,
             x:ev.x, z:ev.z, dx:ev.dx, dz:ev.dz, pulse:ev.pulse});
+        // Presentation cue for the hero's own activated ability (same read-only contract as the basic cue).
+        if (ctx.kit(st.forces.hero.def).actions?.some(a => a.kind === 'l2Activate' && a.ability === ev.ab))
+          cues.push({kind:'heroSkillVfx', phase:ev.phase??'hit', ability:ev.ab, act:ev.act, x:ev.x, z:ev.z, pulse:ev.pulse});
       }
       // Presentation cue: which ally projectile really touched which foe/boss, and where. Read-only; no rule consumes it.
       if (ev.type === 'hit' && ev.proj !== undefined) {
@@ -724,11 +727,10 @@ function runtime(cfg, content, st0, l20, ports) {
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.
     const t0 = S.l2.tick;
-    // Only new forward fights opt in. Keep old active runs and stationary defenses untouched.
-    // Crossing the warning now regularly costs troops; use 30% of the former per-hit damage.
-    S.l2.step(cfg.mode.spitLead
-      ? {id:st.forces.body.l2,ability:'l2ability:c-spit',vz:Math.max(0,(sq.z-prevZ)/DT),scale:0.3}
-      : undefined);
+    // New spit activations aim only forward; committed impacts remain fixed.
+    // Only lead-enabled fights predict movement and use the existing reduced damage.
+    S.l2.step({id:st.forces.body.l2,ability:'l2ability:c-spit',frontOnly:true,
+      vz:cfg.mode.spitLead?Math.max(0,(sq.z-prevZ)/DT):0,scale:0.3});
     if (S.l2.tick !== t0 + 1) fault('l2 tick');
     if (barrier()) return end(); // C2
     // R8 patterns -> C3, then follow-up rounds (<= FOLLOW_MAX), remaining -> deferred.
@@ -1307,6 +1309,7 @@ function runtime(cfg, content, st0, l20, ports) {
       need(typeof f.used === 'boolean' && (f.ev === null) === !d.evade, 'foes.active', 'movement record');
       need(m === null || (f.used && ['charge', 'leap', 'burrow'].includes(m.k) && m.k === d.move?.kind && Number.isFinite(m.at)), 'foes.active.mv', 'movement act');
       if (m?.k === 'burrow') need(l2.entity(f.l2).defense === 'building', 'foes.active.mv', 'burrowed foe is S8 building');
+      BE.verifyFoeExtras(need, ctx, f, l2.entity(f.l2), d);
     }
     for (const p of st.field.props) {
       known('bprop', p.def, 'field.props'); linked(p, 'prop', 'field.props');

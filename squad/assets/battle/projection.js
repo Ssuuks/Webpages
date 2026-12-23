@@ -1,7 +1,8 @@
-import {activeSweepZones} from './foes.js';
+import {activeSweepZones,beatAt} from './foes.js';
 import {duelView} from './boss-duel.js';
 import { activeTroopPromotion, growthFacts } from './growth.js';
 import {DT} from '../kernel/contracts.js';
+import {EDGE} from './geometry.js';
 
 import {radiusOf} from './squad.js';
 import {chargeInterruptNeed} from './foes.js';
@@ -18,6 +19,13 @@ const deepFreeze = v => {
   return v;
 };
 
+/** A marching body (bfoe.beat): no speed while it halts, and its strides so far, so the screen stops the feet on the same clock. */
+const marchView = (beat, e, t) => {
+  if (!beat) return null;
+  if (e.moveSpeed <= 0 || e.canMove === false) return { speed: 0, march: { stride: 0, halt: true } };
+  const march = beatAt(beat, t + DT); // the next tick moves on its own clock value; speed is what it will do
+  return { ...(march.halt ? { speed: 0 } : {}), march };
+};
 const len = q => (q ? q.value : undefined);
 const FLAME_ABILITIES = new Set(['l2ability:ally-special-flame','l2ability:ally-special-flame-lv2','l2ability:ally-special-flame-lv3']);
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
@@ -79,13 +87,14 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
       weaponRank:st.mods.find(m=>m.mod==='bmod:campaign-crate-rank'&&m.owner==='cmd'&&m.src==='campaign:crate-rank')?.lv??0,
       specials:sq.sp.map(x=>({...x})) },
     field: { row:st.field.row, props:st.field.props.flatMap(p=>{
-      const e=byId.get(p.l2);
+      const e=byId.get(p.l2), move=def(p.def).move;
       return e?.alive&&!p.bit?[{id:p.id,def:p.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,
-        halfX:p.halfX??def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable}]:[];
+        halfX:p.halfX??def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable,
+        ...(move?.kind==='sway'?{sway:{xa:Math.max(-EDGE,p.x0-move.amp),xb:Math.min(EDGE,p.x0+move.amp)}}:{})}]:[];
     }) },
     foes:st.foes.active.flatMap(f=>{
       const e=byId.get(f.l2);
-      return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed,...(f.mv?.k==='burrow'?{burrowed:true}:{})}]:[];
+      return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed,...marchView(def(f.def).beat,e,st.clock.t),...(f.mv?.k==='burrow'?{burrowed:true}:{})}]:[];
     }),
     activity:{...st.stats.activity,spPk:{...st.stats.activity.spPk},down:{...st.stats.activity.down},spawned:start,
       kb},

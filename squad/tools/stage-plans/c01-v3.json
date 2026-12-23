@@ -2,6 +2,18 @@
   "growthV3": true,
   "stages": [
     {
+      "id": "L39-supply-540m",
+      "stageId": 39,
+      "storyGoal": "후방 독침 재발사 방지 후 533m 전멸 회귀를 막도록 마지막 증원 줄을 558m에서 540m로 당긴다",
+      "route": {
+        "moveSupply": {
+          "from": 558,
+          "z": 540
+        }
+      },
+      "approved": "2060bbe9"
+    },
+    {
       "id": "L63-supply-190m",
       "stageId": 63,
       "storyGoal": "V3에서 평범한 편성이 보스 앞에 닿지 못하던 판. 수치는 그대로 두고 294m 증원 줄을 190m로 당겨 210m 파동 앞에서 병력을 되찾는다",
