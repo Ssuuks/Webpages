@@ -239,6 +239,7 @@ body .screen:not(#_) .village-groups>button{
 body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .village-groups>button.novel::after{content:"";position:absolute;top:6px;left:calc(50% + 12px);width:8px;height:8px;border-radius:50%;background:#ff9d87}
 .village-group-icon{display:block;flex:none;width:36px;height:36px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
+.village-groups>button:not([aria-current="page"]) .village-group-icon{opacity:.72}
 [data-nav-group="home"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-village-v01)}
 [data-nav-group="operations"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-headquarters-v01)}
 [data-nav-group="training"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-training-v01)}
