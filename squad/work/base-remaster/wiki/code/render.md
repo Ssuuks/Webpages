@@ -28,6 +28,7 @@
 | `blastRing` | 공개 |  | 폭발 드럼통(prop.kind 'drum')의 폭발 반경 — 땅 위 원의 꼭짓점 n개(x, z를 번갈아 out에) |
 | `bodyTracerOrigin` | 공개 |  | 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은 서로 다른 프레임에 쏜다(한… |
 | `bodyTracerPoint` | 공개 |  |  |
+| `bossIdleBreath` | 공개 |  | Planted breathing accompanies the boss pose, including a long wind-up |
 | `brittle` |  |  | 병사를 다 잃고 한 명 더 잃으면(가장 작은 합친 병사를 줄줄이 나눠) keep을 넘는가 — 그때 나누기 하나가 합치기까지 부르지 않게 |
 | `capOf` |  |  |  |
 | `clamp` |  |  |  |
@@ -63,6 +64,7 @@
 | `lensOpt` | 공개 |  | 카메라 맞춤(순수 함수) |
 | `muzzleLean` | 공개 |  |  |
 | `muzzleOn` | 공개 |  |  |
+| `nativeFoeIdleFrame` | 공개 |  | Presentation-only idle loops: use the first three held poses on an ordinary atlas, or the eight walk-only… |
 | `needFor` | 공개 |  | 그림 수 하한: 줄마다 두 장 이상(한 장으로는 양옆 끝, 특히 앞 모서리에 닿지 못한다 — 큰 좀비는 모서리에서 문다) |
 | `nextComp` | 공개 |  | 이어 가기(머뭇거림 — 한 명씩 늘고 줄 때 합치기·나누기는 많아야 한 번, 늘 n이 움직인 쪽으로): 이전 구성에서 병사만 더하고 뺀다 |
 | `packFillers` | 공개 |  |  |
