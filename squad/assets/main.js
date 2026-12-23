@@ -106,6 +106,7 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
+import { keepTogether, effectLines, packLines, fillLines, summaryLines } from './text-lines.js';
 import { C1_LEVELS, levelAt, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
@@ -595,8 +596,9 @@ function notice(title, text, buttons, { rows = [], dismiss = null } = {}) {
   $('noticeRows').replaceChildren(...rows);
   $('noticeRows').hidden = !rows.length;
   $('noticeText').hidden = !text;
-  $('noticeTitle').textContent = title;
-  $('noticeText').textContent = text;
+  $('noticeTitle').textContent = keepTogether(title);
+  $('noticeText').classList.toggle('lines', Array.isArray(text));
+  if (Array.isArray(text)) fillLines($('noticeText'), text); else $('noticeText').textContent = text && keepTogether(text);
   const box = $('noticeBtns');
   box.textContent = '';
   for (const b of buttons) {
@@ -3089,7 +3091,7 @@ function cardChip(hero, pet, heroOk) {
   summary.append(heading);
   if(parts.length){
     const detail=document.createElement('small');
-    detail.textContent=parts.join(' · ');
+    detail.textContent=hero?[parts[0],parts.slice(1).join(' · ')].filter(Boolean).join('\n'):parts.join(' · ');
     summary.append(detail);
   }
   chip.append(summary);
@@ -3190,7 +3192,7 @@ const MOOD_TEXT = { rich: '풍요: 좋은 칸이 커요', lean: '기근: 나쁜 
 /* 80절(66.9): 맞물림 이름 · 처음 한 번 글 · 고른 뒤 '이제 맞물려요' 줄(새로 닿은 규칙 — 판마다 한 번씩) */
 const MESH_NAME = { saw: '톱날에 갈림', chain: '드럼통 연쇄', fuse: '불 → 드럼통', thaw: '녹은 얼음', shatter: '깨진 얼음', push: '밀어 터뜨림' };
 const MESH_FIRST = { saw: '갈림! 톱날은 좀비도 베요', chain: '연쇄! 폭발이 드럼통을 터뜨려요', fuse: '펑 — 불이 드럼통에 붙었어요', thaw: '녹음 — 불은 얼음을 녹여요', shatter: '깨짐! 얼어붙은 좀비는 폭발에 두 배', push: '쾅 — 밀린 좀비가 드럼통에' };
-const RULE_OF = { flame: '화염병의 불이 드럼통을 터뜨리고 얼음을 녹여요', frost: '얼린 좀비는 폭발에 깨지고, 불 속에선 녹아요', burst: '폭발이 벽 · 드럼통 · 상자 · 보스까지 쳐요', rocket: '로켓 폭발이 벽 · 드럼통 · 상자 · 보스까지 쳐요', sniper: '저격에도 탄 효과가 들어요', shotgun: '밀린 좀비가 톱날 · 불 · 드럼통에 부딪혀요' };
+const RULE_OF = { flame: '화염병의 불이 드럼통을 터뜨리고 얼음을 녹여요', frost: '얼린 좀비는 폭발에 깨지고, 불 속에선 녹아요', burst: '폭발이 벽·드럼통·상자·보스까지 쳐요', rocket: '로켓 폭발이 벽·드럼통·상자·보스까지 쳐요', sniper: '저격에도 탄 효과가 들어요', shotgun: '밀린 좀비가 톱날·불·드럼통에 부딪혀요' };
 let ruleSeen = new Set();
 function ruleLine(e) {
   const id = e.k === 'unit' ? e.u : e.k === 'fx' ? e.a : e.k === 'gunlv' ? e.g : '';
@@ -3505,9 +3507,7 @@ const enhLine = (c) => enhText(c).replace(/^ · /, '');
 /* 개편 판 카드 셋(탄 효과·특수병·총 Lv): 밝은 줄 = 이번에 얻는 것(바뀌는 값 · 새 능력 · 희귀·전설 강화), 기본 글씨 = 그대로인 것 · 나중(다음 문턱·칸 수) */
 function bldCardLines(fromTxt, toTxt, c, later = []) {
   const d = diffParts(fromTxt, toTxt);
-  const hi = [...d.hi];
-  if (enhLine(c)) hi.push(enhLine(c));
-  return { delta: hi.join(' · '), det: [...d.lo, ...later.filter(Boolean)].join(' · ') };
+  return { delta: [d.hi.join(' · '), enhLine(c)].filter(Boolean).join('\n'), det: [...d.lo, ...later.filter(Boolean)].join(' · ') };
 }
 const deltaOf = (k, id, from, to) => (bldOf(s) && to > from ? `지금 ${statOf(k, id, from)} → 고르면 ${statOf(k, id, to)}` : '');
 /* 특수병 레벨 글(개편 판의 로켓병은 간격·조준이 다르다 — BUILD.rocket) */
@@ -3640,15 +3640,15 @@ function pickSummaryText(info,t,syn){
   const kind=gun?'총 강화':t.kind;
   const change=[!gun&&t.lead,t.from&&t.from+' →',t.to].filter(Boolean).join(' ');
   const limit=gun?[rank,t.det].filter(Boolean).join(' · '):[rank,(syn||combos.length)?'시너지':t.tribe].filter(Boolean).join(' · ');
-  const title=[kind,change,limit].filter(Boolean).join(' · ');
-  const full=[t.delta,!gun&&t.det,t.cost&&'대신 '+t.cost,synergy&&'시너지 '+synergy].filter(Boolean).join('\n');
+  const title=[change,[kind,limit].filter(Boolean).join(' · ')].filter(Boolean).join('\n');
+  const full=packLines(t.delta,!gun&&t.det,t.cost&&'대신 '+t.cost,synergy&&'시너지 '+synergy);
   const role=info.k==='unit'&&!info.from&&bldOf(s)&&{
     flame:'좀비가 몰리는 곳에 불 지대 생성',rocket:'벽 우선 공격 후 무리 폭격',
     sniper:'독침 좀비·거구 우선 저격',medic:'좀비·보스에게 잃은 병사 회복'
   }[info.u];
-  const description=role?role+'\n'+statOf('unit',info.u,info.to)
-    :gun?`총알 피해 ×${WEAPON[info.from]} → ×${WEAPON[info.to]}`
-    :[t.delta,t.det].filter(Boolean).join(' · ');
+  const description=role?[role,statOf('unit',info.u,info.to)]
+    :gun?[`총알 피해 ×${WEAPON[info.from]} → ×${WEAPON[info.to]}`]
+    :summaryLines(effectLines(t.delta,t.det));
   return {kind,change,limit,title,full,description};
 }
 function renderPick() {
@@ -3696,13 +3696,17 @@ function renderPick() {
       node.className=cls;node.textContent=value;parent.append(node);
     };
     text(header,'pick-kind',view.kind);
-    text(header,'pick-chg',view.change);
+    text(header,'pick-chg',keepTogether(view.change));
     text(header,'pick-limit',view.limit);
     body.append(header);
-    text(body,'pick-det',view.description);
+    if(view.description.length){
+      const det=document.createElement('span');
+      det.className='pick-det'+(view.description.length>1?' two':'');
+      fillLines(det,view.description);body.append(det);
+    }
     text(body,'pick-cost',T.cost&&'대신 '+T.cost);
     b.append(body);
-    b.setAttribute('aria-label',`${i+1}번 ${view.title}. ${view.full}`);
+    b.setAttribute('aria-label',`${i+1}번 ${view.title.replace('\n',' · ')}. ${view.full.join('. ')}`);
     const row=document.createElement('div');
     row.className='pick-option';
     row.style.animationDelay=`${i * 70}ms`;
@@ -3712,7 +3716,7 @@ function renderPick() {
     help.append(ic);
     text(help,'pick-caption','상세');
     if(FINE)text(header,'pick-key',String(i+1));
-    help.setAttribute('aria-label',view.title+' 상세 설명');
+    help.setAttribute('aria-label',view.title.replace('\n',' · ')+' 상세 설명');
     help.setAttribute('aria-haspopup','dialog');
     help.addEventListener('click',()=>{
       if(mode!=='pick'||modalOpen())return;
@@ -4221,7 +4225,7 @@ function renderPausePanes(box) {
     const U = UNITS[m.k];
     if (!U) continue;
     const lv = m.lv || 1;
-    const lines = [lv > 1 ? `${spRole(m.k)}. 지금 ${spUp(m.k, lv)}` : spDesc(m.k)];
+    const lines = lv > 1 ? [spRole(m.k), `지금 ${spUp(m.k, lv)}`] : [spDesc(m.k)];
     if (SP_EVO[m.k] && lv >= BUILD.evo) lines.push(`진화 ‘${SP_EVO[m.k].name}’: ${evoText(m.k)}`);
     if (SP_EVO2[m.k] && lv >= 10) lines.push(`2차 진화 ‘${SP_EVO2[m.k].name}’: ${evo2Text(m.k)}`);
     if (lv > BUILD.evo) lines.push(`레벨 보너스 +${Math.round((awk(lv) - 1) * 100)}%`);
@@ -4272,8 +4276,7 @@ const TRIBE = RELIC_TRIBE;
 /* 설명 팝업(38절): 일시정지 칸을 누르면 가운데에 이름과 설명 — 아무 데나 누르거나 닫기·뒤로 가기로 닫는다 */
 function popInfo(name, lines) {
   $('infoHead').textContent = name;
-  const b = $('infoBody'); b.textContent = '';
-  for (const ln of lines.flatMap((t) => String(t).split(' — '))) { const p = document.createElement('p'); p.textContent = ln; b.appendChild(p); }
+  fillLines($('infoBody'), packLines(...lines.flatMap((t) => String(t).split(' — '))), 'p');
   $('infoPop').hidden = false;
   setTimeout(() => $('infoOk').focus({ preventScroll: true }), 30);
 }

@@ -243,6 +243,7 @@ node squad/tools/caltable.mjs --iters 0 --keep old-caltable.js --expect old-expe
 - `assets/quest.js` — 현장 의뢰
 - `assets/lab.js` — 연구소
 - `assets/insight.js` — 결과 화면 안내
+- `assets/text-lines.js` — 화면 글 줄나눔(UX-13): 효과마다 한 줄, 떨어지면 안 되는 말 붙이기
 - `assets/playlog.js` — 판 기록 · 처치 출처 · 잃은 까닭
 - `assets/storyview.js` — 이야기 화면 · 장 끝 보상 띠 · 지난 이야기 · 주민 명부
 - `assets/raidview.js` — 방어전 화면
