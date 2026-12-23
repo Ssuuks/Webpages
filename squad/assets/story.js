@@ -675,7 +675,7 @@ export const QUEST_TEXT = {
   treasure: (q) => (q.n > 1 ? `미로 끝 보물 상자 ${q.n}개 열기` : '미로 끝 보물 상자 열기'),
   luck: () => '행운 길에서 중간 이상 상자',
   sp: (q) => `특수병 ${q.n}명과 끝까지`,
-  keep: (q) => `최고 병력 ${Math.round(q.pct * 100)}% 이상으로 승리`,
+  keep: (q) => `최고 병력의 ${Math.round(q.pct * 100)}% 이상 남기고 승리`,
 };
 
 
