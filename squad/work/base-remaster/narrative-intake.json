@@ -5370,7 +5370,7 @@
         "heading": "#### EP4 — dawn1_2 / L20 대왕 빙수, 여명",
         "until": "#### EP4 후반 — dawn1_2 / 교대와 여명",
         "regionId": "C1-P02",
-        "fingerprint": "4f474798a378545f",
+        "fingerprint": "6fcaeeb323910909",
         "excludeLines": [
           "L16~19 기존 요소를 충분히 조합하고 갈림길을 경험. 빈 초소와 같은 방향으로 돌아가는 레이더, 경계등, 교대 근무표가 지나간다(기존 배경/소품 재사용 우선; 신규 아트 후보). 마지막 출격 전 지휘 본부. 눈 쌓인 보초들이 얼어붙은 채 같은 방향을 바라본다. 방울이 비어 있는 근무표의 교대 표시란을 확인한다."
         ]
@@ -5511,23 +5511,6 @@
               "who": "nabi",
               "slot": "left",
               "art": "clean:nabi",
-              "expression": "serious"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
-        },
-        {
-          "background": "p02-watchtower",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
               "expression": "normal"
             },
             {
@@ -5622,7 +5605,7 @@
             }
           ]
         },
-        "10": {
+        "9": {
           "effects": [
             {
               "type": "shake",
@@ -10969,13 +10952,6 @@
                 "kind": "feature-new",
                 "id": "infirmary"
               }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "feature-open",
-                "id": "medic"
-              }
             }
           ]
         }
@@ -11641,7 +11617,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "a1c4a9741238ce69"
+        "fingerprint": "2f440a52275e987c"
       },
       "runtime": {
         "title": "이름 위에 웅크린",
@@ -11745,40 +11721,6 @@
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "bogeul",
-              "slot": "right",
-              "art": "fullbody.bogeul.vn.king",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "bogeul",
-              "slot": "right",
-              "art": "fullbody.bogeul.vn.king",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
               "expression": "serious"
             },
             {
@@ -11792,15 +11734,7 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "5": {
-          "effects": [
-            {
-              "type": "zoom",
-              "target": "speaker"
-            }
-          ]
-        },
-        "6": {
+        "4": {
           "effects": [
             {
               "type": "shake",

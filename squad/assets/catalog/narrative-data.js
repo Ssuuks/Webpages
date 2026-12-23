@@ -59,8 +59,7 @@ export const narrativeContracts={
       'member-present':{fields:{id:ref('mate')}},
       'no-alarm':{fields:{}},
       'guard-formed':{fields:{}},
-      // Village features (assets/unlocks.js). open = usable now, new = usable but not hired/built yet.
-      'feature-open':{fields:{id:villageFeature}},
+      // Village features (assets/unlocks.js). new = usable but not hired/built yet.
       'feature-new':{fields:{id:villageFeature}},
       'first-raid-safe-return':{fields:{}},
     },

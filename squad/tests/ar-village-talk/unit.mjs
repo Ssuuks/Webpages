@@ -7,6 +7,7 @@ import {sceneUpcoming} from '../../assets/app/commands.js';
 import {TOWN_TALK,TOWN_UNLOCK} from '../../assets/c02-scenes.js';
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 import {MAJOR_UNLOCKS,majorNotices} from '../../assets/br.js';
+import {facUnlocked} from '../../assets/defense.js';
 import {VILLAGE_FEATURES,featureNew} from '../../assets/unlocks.js';
 import {defaults,normalize} from '../../assets/store.js';
 import {conditionValue} from '../../assets/domain/narrative-condition.js';
@@ -80,6 +81,13 @@ test('a feature is new from the moment it opens until it is hired or built',()=>
   assert.equal(featureNew(village(),'bell'),true);assert.equal(featureNew(village({fac:{bell:1}}),'bell'),false,'already built');
   assert.equal(featureNew(village({L:29}),'mg_tower'),false);assert.equal(featureNew(village({L:30}),'mg_tower'),true);
   assert.equal(featureNew(village({L:44}),'mortar'),false);assert.equal(featureNew(village({L:45}),'mortar'),true);
+  // Story order: the bell comes with Bangul (L30), the lamp after the watch lights die (L35), the infirmary mid-forest (L66).
+  for(const [id,L] of [['bell',31],['lamp',36],['infirmary',67]]){
+    assert.equal(featureNew(village({L:L-1}),id),false,id);assert.equal(featureNew(village({L}),id),true,id);
+    assert.equal(facUnlocked(village({L:21,fac:{[id]:1}}),id),true,id+' built earlier keeps working and upgrading');
+    assert.equal(facUnlocked(village({L:21}),id),false,id);
+  }
+  for(const id of ['barricade','tower','magazine'])assert.equal(facUnlocked(village({L:21}),id),true,id+' is open from the first night');
   const before=village();before.guard=null;for(const id of FEATURES)assert.equal(featureNew(before,id),false,id+' before the guard exists');
 });
 test('winning the defence that opens a class makes its scene due, whatever the stage; one per return',async()=>{

@@ -127,8 +127,8 @@ with sync_playwright() as pw:
     p,errors=open_game(browser,16,False);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
     p.wait_for_timeout(2500);assert scene(p) is None,scene(p)
     # B. later saves: scene, then the matching notice in the same visit
-    for clear,want,title in () if 'b' not in parts else ((25,'c1p02_nabi_training','저격조'),(29,'c1_unlock_mg_tower','기관총탑'),(30,'c1_unlock_engineer','공병조'),
-            (44,'c1_unlock_mortar','박격포'),(50,'c1_unlock_medic','의무조'),(51,'c1p04_infirmary_after','의무실'),(65,'c1p04_scout_after','정찰조')):
+    for clear,want,title in () if 'b' not in parts else ((25,'c1p02_nabi_training','저격조'),(29,'c1_unlock_mg_tower','기관총탑'),(30,'c1_unlock_engineer','공병조'),(31,'c1p02_town_bell','종탑'),(35,'c1p02_town_lamp','조명등'),
+            (44,'c1_unlock_mortar','박격포'),(50,'c1_unlock_medic','의무조'),(65,'c1p04_scout_after','정찰조'),(66,'c1p04_infirmary_after','의무실')):
         p,errors=open_game(browser,clear,True)
         g=p.evaluate("({due:window.__squad.data.guard?.open,seen:window.__squad.data.story.seen.filter(x=>/town|training|chief|familiar/.test(x))})");print(clear,g)
         p.evaluate('talkTest()');tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
