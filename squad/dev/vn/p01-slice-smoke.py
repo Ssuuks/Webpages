@@ -128,9 +128,6 @@ with sync_playwright() as pw:
         for _ in range(3):
             expect(page.locator('#storyVN .vn-panel')).to_be_visible(timeout=9000)
             current=read()
-            if current=='narrative-scene:br_p02_roof':
-                tap('#storyVN [data-vn=skip]')
-                continue
             assert current=='narrative-scene:c1p02_ep0', current
             break
         else:

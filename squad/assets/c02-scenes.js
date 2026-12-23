@@ -4,6 +4,10 @@ import {C02_REGIONS} from './c02.js';
 import {AMMO} from './roster.js';
 // Fired by the village screen itself, so it never delays the next sortie.
 export const TOWN_VISIT='town-visit';
+// C1 village talk. One scene per return from a sortie; the main line never depends on it.
+export const TOWN_TALK='town-talk';
+// C1 unlock scenes. The condition is the unlock itself (feature-new), never a stage number.
+export const TOWN_UNLOCK='town-unlock';
 const vnId=id=>'narrative-scene:'+id;
 const eq=(kind,value)=>({kind:'compare',metric:{kind},op:'eq',value});
 const clear=L=>({kind:'compare',metric:{kind:'max-cleared-level',cycle:2},op:'gte',value:L});

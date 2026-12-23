@@ -23,5 +23,5 @@ DR4–6 trial candidate: pure engine; final values require measured approval
 | `FACILITY_BP` | 공개 |  |  |
 | `FACILITY_IDS` | 공개 |  | DR4–6 trial candidate: pure engine; final values require measured approval |
 | `FACILITY_TRIAL` | 공개 |  |  |
-| `FACILITY_UNLOCK` | 공개 |  |  |
+| `FACILITY_UNLOCK` | 공개 |  | First stage (C1 maxL) where each can be built |
 | `NEW_FACILITY_IDS` | 공개 |  |  |
