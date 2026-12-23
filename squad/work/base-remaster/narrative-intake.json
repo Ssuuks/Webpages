@@ -15805,7 +15805,7 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "##### AP-MEET-P06-L05",
-        "until": "## 후반 메인 시나리오 — 확정 구조와 기존 핵심 대사",
+        "until": "## C1 길 앞에서 — 특수 판의 출격 전 대화",
         "excludeLines": [
           ""
         ],
@@ -15949,6 +15949,678 @@
               "slot": "right",
               "art": "clean:mungchi",
               "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1p04_covered_road",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### AP-ROAD-P04-L15",
+        "until": "##### AP-ROAD-P05-L10",
+        "excludeLines": [
+          ""
+        ],
+        "regionId": "C1-P04",
+        "fingerprint": "6dbbb8b2a5129383"
+      },
+      "runtime": {
+        "title": "끊긴 표식",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 4,
+          "local": 15
+        }
+      },
+      "visuals": [
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": []
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03",
+      "cues": {
+        "5": {
+          "effects": [
+            {
+              "type": "shake",
+              "target": "background",
+              "intensity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c1p05_cart_road",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### AP-ROAD-P05-L10",
+        "until": "##### AP-ROAD-P05-L15",
+        "excludeLines": [
+          ""
+        ],
+        "regionId": "C1-P05",
+        "fingerprint": "4b1924a8a538034e"
+      },
+      "runtime": {
+        "title": "수레가 돌아 나오는 길",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 5,
+          "local": 10
+        }
+      },
+      "visuals": [
+        {
+          "background": "p05-plant",
+          "actors": []
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "happy"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1p05_shutter_road",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### AP-ROAD-P05-L15",
+        "until": "##### AP-ROAD-P06-L10",
+        "excludeLines": [
+          ""
+        ],
+        "regionId": "C1-P05",
+        "fingerprint": "3e798b91edd567fc"
+      },
+      "runtime": {
+        "title": "세기 전에 닫혔어",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 5,
+          "local": 15
+        }
+      },
+      "visuals": [
+        {
+          "background": "p05-plant",
+          "actors": []
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03",
+      "cues": {
+        "0": {
+          "effects": [
+            {
+              "type": "shake",
+              "target": "background",
+              "intensity": "medium"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c1p06_shortcut_road",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### AP-ROAD-P06-L10",
+        "until": "## 후반 메인 시나리오 — 확정 구조와 기존 핵심 대사",
+        "excludeLines": [
+          ""
+        ],
+        "regionId": "C1-P06",
+        "fingerprint": "b363e28902469789"
+      },
+      "runtime": {
+        "title": "아는 지름길",
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 6,
+          "local": 10
+        }
+      },
+      "visuals": [
+        {
+          "background": "p06-entrance",
+          "actors": []
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "happy"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
             }
           ]
         }

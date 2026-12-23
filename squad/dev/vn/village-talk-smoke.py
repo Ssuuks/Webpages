@@ -1,5 +1,6 @@
 """Village talk in the real product (390x844): L15 settlement, L16 morning, return, one scene per return, notice right after.
 PARTS=c walks every C1 region boss: the first meeting, the companion scene and the last fight.
+PARTS=r walks the four story roads L70, 85, 90 and 105.
 Env: VN_PRODUCT_URL, CHROMIUM_EXECUTABLE, SHOTS (folder)."""
 import os
 from pathlib import Path
@@ -178,9 +179,11 @@ with sync_playwright() as pw:
         assert scene(p)=='narrative-scene:c1p02_town_bell',scene(p);tap(p,'#storyVN [data-vn=skip]');p.wait_for_timeout(1500)
         print('built',p.evaluate("window.__squad.data.fort.fac"));assert p.evaluate("window.__squad.data.fort.fac.bell")==1;p.screenshot(path=shots/'e2-built.png')
         assert not errors,errors
-    # C. region bosses: enter the stage from the village and read the scene with real taps.
-    for clear,want in () if 'c' not in parts else ((19,'c1p02_bingsu_first'),(34,'c1p02_bingsu_before'),(39,'c1p03_jangchang_first'),(59,'c1p04_bogeul_first'),
-            (64,'c1p04_bogeul_basket'),(74,'c1p04_bogeul_last'),(79,'c1p05_hareuruk_first'),(99,'c1p06_gomgom_first')):
+    # C. region bosses, R. the other story roads: enter the stage from the village and read the scene with real taps.
+    BOSS=((19,'c1p02_bingsu_first'),(34,'c1p02_bingsu_before'),(39,'c1p03_jangchang_first'),(59,'c1p04_bogeul_first'),
+            (64,'c1p04_bogeul_basket'),(74,'c1p04_bogeul_last'),(79,'c1p05_hareuruk_first'),(99,'c1p06_gomgom_first'))
+    ROAD=((69,'c1p04_covered_road'),(84,'c1p05_cart_road'),(89,'c1p05_shutter_road'),(104,'c1p06_shortcut_road'))
+    for clear,want in (BOSS if 'c' in parts else ())+(ROAD if 'r' in parts else ()):
         p,errors=open_game(browser,clear,True);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
         sortie(p,'#btnPlay');until(p,want);print('##',clear+1,want);print('\n'.join(read(p,f'c{clear+1}')))
         until(p,'#cardGo');assert not errors,errors;p.context.close()

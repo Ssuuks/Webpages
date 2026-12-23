@@ -49,6 +49,7 @@ export const PICK = {
   c1p02_bingsu_first: 'tense', c1p02_nabi_bingsu: 'tense', c1p02_penguin_bingsu: 'sad',
   c1p03_jangchang_first: 'day', c1p04_bogeul_first: 'day', c1p04_bogeul_basket: 'day', c1p04_bogeul_last: 'sad',
   c1p05_hareuruk_first: 'day', c1p06_gomgom_first: 'tense',
+  c1p04_covered_road: 'day', c1p05_cart_road: 'day', c1p05_shutter_road: 'tense', c1p06_shortcut_road: 'day',
   br_p03_city_entry: 'day', c1p03_ep2: 'day', c1p03_ep3: 'day',
   c1p03_cat_before: 'day', br_cat_sortie: 'day', br_cat_daily_19: 'day',
   c1p03_ep4: 'tense', c1p03_ep4_after: 'day',

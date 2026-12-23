@@ -9,6 +9,7 @@ import {prepareCampaignStageDefinition,stageTypeText} from '../../assets/mode/ca
 import {MAP_TYPES,buildMap,mapRecipe} from '../../assets/mode/map-types.js';
 import {C1_LEVELS,P01_END,isC1NamedEncounter,isWorldEnd} from '../../assets/c1.js';
 import {BOSS_GAP,ROAD,START_N,coinsFor,levelTag,prepareLevel,stageTag,starGoals} from '../../assets/core.js';
+import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 import {biomeOf} from '../../assets/roster.js';
 import {standardFormations} from '../../tools/combat-stage-recipes.mjs';
 import {playStage} from '../../tools/map-type-check.mjs';
@@ -113,6 +114,11 @@ test('before the first settlement every stage is winnable without upgrades, sinc
     assert.ok(r.won,'L'+L);
   }
   assert.ok(c01Growth(P01_END+1).fire>0);
+});
+test('every story stage opens with a scene before its first sortie',()=>{
+  const at=(d,kind)=>d.data.condition.children?.find(x=>x.metric?.kind===kind)?.value;
+  const cards=productNarrativeDefinitions().filter(d=>d.data.trigger==='card'&&at(d,'trigger-cycle')===1).map(d=>at(d,'trigger-level'));
+  assert.deepEqual(STORY.filter(L=>!cards.includes(L)),[]);
 });
 test('mycelium foes stand from stage 70 on, in the forest only',()=>{
   const at=Array.from({length:115},(_,i)=>i+1).filter(L=>prepareCampaignStageDefinition(L).foes.some(f=>JSON.stringify(f).includes('mycelium')));
