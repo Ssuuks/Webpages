@@ -132,7 +132,7 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 
 ### 5.6 보스가 데려오는 몸 — 2026-12-22 사용자 결정
 
-얼어붙은 보초(`bfoe:sentry`, 빙수) · 분신(`bfoe:decoy`, 뽀글이) · 밀려오는 벽 / 금 간 벽(`bfoe:wall`, `bfoe:wall-weak`, 와장창) · 불붙은 드럼통(`bfoe:hot-drum`, 화르륵)은 보스전에서만 나온다. 길 배치에는 쓰지 않는다. 그림은 기존 방패 좀비(실행 중 얼음 색), 보스 자신, 길의 벽, 드럼통을 재사용하며 새 어셋은 없다. 중간보스 6종도 같은 몸을 적은 수로 쓴다. 규칙과 결과는 [보스 대결](../combat-design/boss-duel-2026-12-22/README.md).
+얼어붙은 보초(`bfoe:sentry`, 빙수) · 분신(`bfoe:decoy`, 뽀글이) · 밀려오는 벽 / 금 간 벽(`bfoe:wall`, `bfoe:wall-weak`, 와장창) · 불붙은 드럼통(`bfoe:hot-drum`, 화르륵) · 눈덩이(`bfoe:snowball`, 설인) · 불붙은 석탄(`bfoe:hot-coal`, 석탄 노동 거인) · 행진 악대(`bfoe:band`, 악단 지휘자)는 보스전에서만 나온다. 길 배치에는 쓰지 않는다. 그림은 기존 방패 좀비(실행 중 얼음 색), 보스 자신, 길의 벽, 드럼통을 재사용한다. 눈덩이·석탄·악대의 모자와 북은 `render.js`가 그리며 새 이미지 파일은 없다. 길 잃은 거인·철거 작업자·균사 거인은 지역 보스의 몸을 적은 수로 쓰고, 설인·석탄 노동 거인·악단 지휘자는 제 몸을 쓴다(2026-12-23). 규칙과 결과는 [보스 대결](../combat-design/boss-duel-2026-12-22/README.md).
 
 ## 6. 적 티어·전술 유형·표적 우선순위 (CD-TARGET, 사용자 승인)
 
@@ -164,6 +164,9 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 | bfoe:wall | T2 | 17 | obstacle |
 | bfoe:wall-weak | T2 | 14 | obstacle |
 | bfoe:hot-drum | T2 | 15 | explosive, obstacle |
+| bfoe:snowball | T2 | 19 | obstacle |
+| bfoe:hot-coal | T2 | 20 | explosive, obstacle |
+| bfoe:band | T1 | 21 | melee |
 | bboss:desert | T5 | 85 | tank, melee |
 | bboss:snow | T5 | 86 | tank, melee, summon |
 | bboss:city | T5 | 87 | tank, melee, area, summon |
@@ -172,10 +175,10 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 | bboss:park | T5 | 90 | tank, melee, summon |
 | bboss:grand (무한모드 대왕) | T5 | 75 | tank, melee, summon |
 | bboss:mid-lost-giant | T4 | 77 | tank, melee |
-| bboss:mid-yeti | T4 | 78 | tank, melee, summon |
+| bboss:mid-yeti | T4 | 78 | tank, area, summon |
 | bboss:mid-demolition | T4 | 79 | tank, area, summon |
 | bboss:mid-mycelium | T4 | 80 | tank, ranged, summon |
 | bboss:mid-coal | T4 | 82 | tank, ranged, melee |
-| bboss:mid-conductor | T4 | 84 | tank, area |
+| bboss:mid-conductor | T4 | 84 | tank, melee, summon |
 
 파괴 가능한 환경 물체는 적 티어가 아닌 T0 취급, 별도 targetPriority([battle-field.js](../../assets/catalog/battle-field.js)). 점수 없음/분류 없음은 0, 비피격 개체는 후보에서 제외. 현재 모든 등록 적/보스 및 피격 가능 prop 점수는 서로 다름. 같은 개체 종류가 여러 마리인 경우 거리 및 L2 id로 결정론적 동점 처리. highestTier / valueTarget 공통 선택 지원, 기존 highestHp 유지. 동적 상황 점수·AI 모드 UI는 #332 미래 후보.

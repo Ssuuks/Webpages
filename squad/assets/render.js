@@ -2071,7 +2071,8 @@ export function createRenderer(cvs, opt = {}) {
           break;
         }
         case 'duelBreak':   // 보스가 데려온 큰 몸이 부서졌다: 불통은 폭발, 분신은 연기, 벽은 돌가루
-          if (e.what === 'hot-drum') { fx('boom', e.x, 0.9, e.z, 0.5); burst(e.x, 0.8, e.z, 12, FX_COL.boom, 4, 5, 0.6); ring(e.x, e.z, 0.5, 6, 0.4, '#FFB347', { thick: 2 }); shake(0.3); }
+          if (e.what === 'hot-drum' || e.what === 'hot-coal') { fx('boom', e.x, 0.9, e.z, 0.5); burst(e.x, 0.8, e.z, 12, FX_COL.boom, 4, 5, 0.6); ring(e.x, e.z, 0.5, 6, 0.4, '#FFB347', { thick: 2 }); shake(0.3); }
+          else if (e.what === 'snowball') { burst(e.x, 0.9, e.z, 22, ['#FFFFFF', '#DCEBFA', '#A9C6E8'], 5, 5, 0.7); fx('puff', e.x, 0.9, e.z, 0.7); ring(e.x, e.z, 0.4, 3, 0.3, '#DCEBFA', { thick: 2 }); shake(0.22); }
           else if (e.what === 'decoy') { fx('puff', e.x, 2, e.z, 0.7); fx('puff', e.x, 0.8, e.z, 0.6); burst(e.x, 1.5, e.z, 14, FX_COL.purple, 3, 3); }
           else { burst(e.x, 1, e.z, 20, FX_COL.dust, 5, 5, 0.8); fx('puff', e.x, 0.8, e.z, 0.6); shake(0.3); }
           break;
@@ -3808,6 +3809,83 @@ export function createRenderer(cvs, opt = {}) {
   }
 
   /* ---------- 좀비 ---------- */
+  /* 행진 악대: 졸개 몸에 깃털 모자와 배에 멘 북. 북채는 걷는 동안 들고, 멈추는 박자에 내려친다 */
+  function drawBandGear(x, y, rr, f) {
+    const u = Math.max(1, Math.round(rr.h / 26)), cx = Math.round(x), top = Math.round(y - rr.h) + 3 * u, dy = Math.round(y - rr.h * 0.54), hit = !!f.march?.halt;
+    const box = (c, a, b, w, h) => { ctx.fillStyle = c; ctx.fillRect(cx + a * u, b, w * u, h * u); };
+    box(OUT, -4, top - 3 * u, 8, 6); box('#C8323F', -3, top - 2 * u, 6, 4); box('#FFD84A', -3, top + u, 6, 1);   // 모자
+    box('#FFFFFF', 0, top - 6 * u, 2, 4); box('#F2C9D6', 1, top - 7 * u, 2, 2);                                       // 깃털
+    box(OUT, -5, dy - u, 10, 7); box('#C8323F', -4, dy, 8, 5); box('#FFFFFF', -4, dy, 8, 1); box('#FFD84A', -4, dy + 4 * u, 8, 1);   // 북(다리는 가리지 않는다)
+    for (const i of [-3, 0, 2]) box('#FFD84A', i, dy + u, 1, 3);
+    const k = hit ? 0 : 3; box('#F0C27E', -6, dy - (1 + k) * u, 4, 1); box('#F0C27E', 2, dy - (1 + k) * u, 4, 1);         // 북채: 멈추는 박자에 둘 다 내려친다
+  }
+  /* 설인의 눈덩이: 구를수록 커지는 몸(f.r)을 화면 도트 크기 그대로 굽는다. 움푹한 자국은 공 표면의 점이라 앞으로 구르는 것이 보인다 */
+  const snowCache = new Map(), SNOW_TURNS = 12, SNOW_TONES = ['#FFFFFF', '#DCEBFA', '#A9C6E8', '#7C9FCC'];
+  const SNOW_DENTS = [[0.1, 0.2], [0.55, 1.5], [-0.5, 2.4], [0.25, 3.4], [-0.3, 4.3], [0.6, 5.0], [-0.65, 5.6]];
+  /* 석탄: 공 위의 열네 면(보로노이)이 각각 제 밝기를 갖고, 면 사이 틈이 달아올라 빛난다. 테두리도 면을 따라 각진다 */
+  const COAL_FACES = Array.from({ length: 14 }, (_, i) => { const y = 1 - (i + 0.5) / 7, k = Math.sqrt(1 - y * y), a = i * 2.39996; return [y, Math.cos(a) * k, Math.sin(a) * k]; });
+  function coalSprite(R, turn) {
+    const key = 'coal' + R + ':' + turn, hit = snowCache.get(key);
+    if (hit) return hit;
+    const cv = document.createElement('canvas'), w = cv.width = cv.height = R * 2 + 3, g = cv.getContext('2d'), c = R + 1, a = turn / SNOW_TURNS * Math.PI * 2, C = Math.cos(a), S = Math.sin(a);
+    const faces = COAL_FACES.map(([x, y, z]) => [x, y * C + z * S, z * C - y * S]), px = [];
+    const at = (x, y) => {   // 면 둘까지의 가까움 — 가장 가까운 면이 중심에서 멀수록 테두리가 들어간다
+      const nx = (x - c) / R, ny = (y - c) / R, d = nx * nx + ny * ny; if (d > 1) return null;
+      const nz = Math.sqrt(1 - d); let one = -2, two = -2, id = 0;
+      faces.forEach((f, i) => { const v = f[0] * nx + f[1] * ny + f[2] * nz; if (v > one) { two = one; one = v; id = i; } else if (v > two) two = v; });
+      return d > (0.8 + 0.2 * one) ** 2 * 1.0 ? null : { one, gap: one - two, id, nz };
+    };
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) px.push(at(x, y));
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+      const p = px[y * w + x], edge = p && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => !px[(y + j) * w + x + i]);
+      if (!p) continue;
+      const f = faces[p.id], lit = -0.45 * f[0] - 0.65 * f[1] + 0.6 * f[2];
+      g.fillStyle = edge ? OUT : p.gap < 0.045 ? '#FFD27A' : p.gap < 0.1 ? '#F0682E' : lit > 0.55 ? '#7A6A72' : lit > 0.1 ? '#544852' : '#3A3040';
+      g.fillRect(x, y, 1, 1);
+    }
+    if (snowCache.size > 400) snowCache.clear();
+    snowCache.set(key, cv);
+    return cv;
+  }
+  function snowballSprite(R, turn) {
+    const key = R + ':' + turn, hit = snowCache.get(key);
+    if (hit) return hit;
+    const cv = document.createElement('canvas'), w = cv.width = cv.height = R * 2 + 3, g = cv.getContext('2d'), c = R + 1, spin = turn / SNOW_TURNS * Math.PI * 2;
+    const dents = SNOW_DENTS.map(([x, a]) => { const k = Math.sqrt(1 - x * x); return [x, -Math.cos(a + spin) * k, Math.sin(a + spin) * k]; }).filter(p => p[2] > 0);
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+      const nx = (x - c) / R, ny = (y - c) / R, d = nx * nx + ny * ny;
+      if (d > (1 + 1.2 / R) ** 2) continue;
+      if (d > 1) { g.fillStyle = OUT; g.fillRect(x, y, 1, 1); continue; }
+      const nz = Math.sqrt(1 - d), lit = -0.45 * nx - 0.65 * ny + 0.61 * nz;
+      let tone = lit > 0.62 ? 0 : lit > 0.18 ? 1 : lit > -0.25 ? 2 : 3;
+      const near = Math.max(...dents.map(p => p[0] * nx + p[1] * ny + p[2] * nz), -1);
+      if (near > 0.955) tone = Math.min(3, tone + 1); else if (near > 0.925 && tone) tone--;
+      g.fillStyle = SNOW_TONES[tone]; g.fillRect(x, y, 1, 1);
+    }
+    if (snowCache.size > 400) snowCache.clear();
+    snowCache.set(key, cv);
+    return cv;
+  }
+  function drawSnowball(s, f, bio) {
+    if (!project(view, f.x, 0, f.z)) return;
+    const a = fadeIn(P.d);
+    if (!a) return;
+    const R = Math.max(3, Math.round(f.r * P.s)), turn = ((Math.floor(-f.z / Math.max(0.3, f.r) / (Math.PI * 2) * SNOW_TURNS) % SNOW_TURNS) + SNOW_TURNS) % SNOW_TURNS;
+    const cv = f.look === 'coal' ? coalSprite(R, turn) : snowballSprite(R, turn), x = Math.round(P.x) - R - 1, y = Math.round(P.y) - R * 2;
+    if (a < 1) ctx.globalAlpha = a;
+    ctx.fillStyle = bio.shadow; ellipse(P.x, P.y, R * 1.1, Math.max(2, R * 0.36));
+    // 지나온 자리의 눌린 눈 · 석탄은 불티
+    ctx.fillStyle = f.look === 'coal' ? '#FFB347' : 'rgba(255,255,255,.7)';
+    for (let i = 0; i < 4; i++) { const k = ((s.t * 5 + i * 0.27) % 1); ctx.fillRect(Math.round(P.x + (i % 2 ? 1 : -1) * R * (0.7 + k * 0.6)), Math.round(P.y - k * R * 0.6), 2, 2); }
+    const white = flashFoe.on(f.id, f.hitT, s.t, time, reduce);
+    if (white) { ctx.save(); ctx.filter = 'brightness(1.25)'; }
+    ctx.drawImage(cv, x, y);
+    if (white) ctx.restore();
+    // 부수는 목표라 맞기 전부터 체력바를 보인다(불통과 같은 막대)
+    const bw = Math.max(12, Math.round(R * 1.5));
+    foeBars.push(Math.round(P.x - bw / 2), y - 5, bw, Math.max(1, Math.round(bw * clamp(f.hp / f.max, 0, 1))), a);
+    ctx.globalAlpha = 1;
+  }
   function drawFoe(s, f, lag, bio) {
     if (f.elite === 'mole' && !f.up) {   // 83절 땅굴 좀비: 땅속 흙더미(들썩이면 흔들린다)
       if (!project(view, f.x, 0, f.z)) return;
@@ -3817,6 +3895,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle = '#A07A50'; ctx.fillRect(Math.round(P.x + sh - rx * 0.3), Math.round(P.y - ry), 2, 1);
       return;
     }
+    if (f.look === 'snowball' || f.look === 'coal') { drawSnowball(s, f, bio); return; }
     const moving = f.kind !== 'spit' && f.awake && f.lp !== 1 && f.lp !== 2;   // 도약 좀비(46.6)는 웅크리기·뛰기 동안 걸음을 앞질러 그리지 않는다
     const approachingSpit = !!s.raid?.front && f.kind === 'spit' && f.spd > 0;
     const z = moving || approachingSpit ? f.z + f.spd * lag : f.z;
@@ -3887,7 +3966,7 @@ export function createRenderer(cvs, opt = {}) {
       :null;
     const basePxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
     // Only forward gait uses the walk sheet; lunge effects keep their original action cells.
-    const nativeWalkPose = !f.elite && !f.lp && !tell && f.spd>0 && (s.phase==='run'||s.phase==='arena');
+    const nativeWalkPose = !f.elite && !f.lp && !tell && (f.spd>0 || f.march) && (s.phase==='run'||s.phase==='arena');
     const pxFoe = foeLook(f.look) || (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
     notePixel(pxFoe);
     // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
@@ -3896,6 +3975,7 @@ export function createRenderer(cvs, opt = {}) {
     const idleSpit = pxFoe && f.kind==='spit' && !f.spd && !tell && !reduce && (s.phase==='run'||s.phase==='arena');
     const idleStep = ((s.t*4+f.seed)|0)&3;
     const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
+      : f.march ? (2 + Math.floor(f.march.stride * 4 + 1e-6)) & 7   // 행진: 한 박자에 반 걸음, 멈춘 박자에는 두 발을 디딘 칸(2·6)에 선다
       : idleSpit ? (idleStep===3?1:idleStep) : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
     // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
     const spitRecoil = Number.isFinite(f.spitAge) && f.spitAge < .27 ? 1-f.spitAge/.27 : 0;
@@ -3912,6 +3992,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle='#B9F25B';ellipse(pxs,y,r,r);
       ctx.fillStyle='#F4FFB0';ctx.fillRect(Math.round(pxs),Math.round(y),1,1);
     }
+    if (f.look === 'band') drawBandGear(pxs, pys, rr, f);
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
       const ph = ((time * 8 + f.seed) | 0) & 1, hh = Math.round(rr.h * 0.35);

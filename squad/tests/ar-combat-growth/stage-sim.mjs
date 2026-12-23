@@ -124,12 +124,15 @@ test('CD-BAL §3.7 evidence: the committed balance matrix still reproduces from 
   assert.equal(priorLines.length,2*4*114*2);
   assert.equal(summarize(priorLines.map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',now),'utf8'));
   // The approved rear-spit guard changes the road outcome. Keep prior full evidence as history.
-  const current=new URL('../../work/combat-design/cd-bal-v3-spit-2026-12-23/',import.meta.url);
+  const spit=new URL('../../work/combat-design/cd-bal-v3-spit-2026-12-23/',import.meta.url);
+  assert.equal(summarize(readFileSync(new URL('matrix.jsonl',spit),'utf8').trim().split('\n').map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',spit),'utf8'));
+  // Three midbosses fight in their own way (v2.130.0): the yeti, the coal worker and the conductor.
+  const current=new URL('../../work/combat-design/cd-bal-midboss-2026-12-23/',import.meta.url);
   const nowLines=readFileSync(new URL('matrix.jsonl',current),'utf8').trim().split('\n');
   assert.equal(nowLines.length,2*4*114*2);
   assert.equal(readFileSync(new URL('matrix-before-main.jsonl',now),'utf8').trim().split('\n').length,2*4*80*2);
   assert.equal(summarize(nowLines.map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',current),'utf8'));
-  for(const L of [18,57,79]){
+  for(const L of [18,57,79,99]){
     const fresh=(await runMatrix({...o,rules:['v3'],heroes:['nabi'],stages:[L,L]},content)).map(line);
     assert.deepEqual(fresh,nowLines.filter(x=>{const r=JSON.parse(x);return r.L===L&&r.policy==='greedy'&&r.hero==='nabi';}),'L'+L);
   }
