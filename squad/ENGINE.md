@@ -193,6 +193,15 @@
 - 저장 칸을 더하면 빈 저장의 기본값, 이상한 값(음수 · 모르는 id · 다른 꼴)의 거절, 가진 것이 줄지 않음을 함께 시험한다.
 - 돌리는 법은 `AGENTS.md` 6절.
 
+**수동 검증 — 실제 브라우저 저장:** `squad/tests/ar-p01/browser.mjs`는 CI에서 돌지 않는다. 진짜 IndexedDB에서 두 탭 동시 저장, 정산 확정 직전의 저장 중단, 보상 중복 지급 방지, 망가진 저장 복구를 본다. `assets/persistence/`나 정산 경로를 바꾸면 직접 돌리고 결과를 PR에 적는다.
+
+```sh
+npm install --prefix /tmp/p01 playwright-core
+P01_BROWSER_DEPS=/tmp/p01 CHROMIUM_PATH=<크롬 실행 파일> node squad/tests/ar-p01/browser.mjs
+```
+
+`PASS` 두 줄이 나오고 종료 코드가 0이면 통과다.
+
 ## 9. 측정
 
 아래는 과거에 잰 기록이다. 도구는 커밋 `fa2ba31e`에서만 돌아간다([보관 안내](archive/README.md)).
