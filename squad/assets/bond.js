@@ -12,16 +12,16 @@ import { MATES, MATE_IDS } from './roster.js';
 import { BOND_NAMES, BOND_LINES, PLAZA_LINES, PLAZA_SPOTS, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES } from './story.js';
 
 export const BOND = {
-  need: [0, 10, 30, 60, 100],
+  need: [0, 40, 120, 240, 400],   // 많이 쓰고 많이 대화해야 오른다(2026-12-23 사용자 결정 — 앞서 0/10/30/60/100)
   lead: 2, sup: 1,
-  plaza: 1,
+  plaza: 2,
   plazaFrom: 2,
   plazaTwo: 4,
   lodge: { plaza: 2, lead: 4 },   // 동료 숙소 꾸미기가 이만큼 이상이면 광장 누르기 +1 · 함께 출격 대장 +1(7-E1) [초안]
   spotW: 2,   // 광장 방문 자리: 놓은 꾸미기 하나마다 무게 +2(기본 1 — 7-E1) [초안]
   campFrom: 10,        // 모닥불: 1회차 1장(L10)을 깬 뒤(maxL > 10) — 1회차를 끝냈으면 늘 열림
   campEvery: 5,        // 출격 5번마다 한 번(답하기 전까지 남아 있다 — 출격을 막지 않는다)
-  camp: [3, 5],        // 답: [작게, 크게] 오르는 점수
+  camp: [4, 8],        // 답: [작게, 크게] 오르는 점수
   raid: 2,             // 방어전을 대장으로 막았다
 };
 
@@ -42,7 +42,8 @@ export function peekBond(d, id) {
 export function bondLv(d, id) {
   const m = peekBond(d, id);
   if (!m) return 0;
-  return BOND.need.filter((need) => m.p >= need).length;
+  // 이미 열린 단계(s)는 문턱이 올라도 닫히지 않는다
+  return Math.max(m.s | 0, BOND.need.filter((need) => m.p >= need).length);
 }
 export function addBond(d, id, n) {
   const m = bondOf(d, id);
@@ -76,7 +77,7 @@ export function syncBond(d, news = []) {
   return changed;
 }
 export function sortieBond(d, lead, sup = []) {
-  if (lead) addBond(d, lead, BOND.lead + (placedN(d, 'lodge') >= BOND.lodge.lead ? 1 : 0));
+  if (lead) addBond(d, lead, bondGains(d).lead);
   const seen = new Set(lead ? [lead] : []);
   for (const id of Array.isArray(sup) ? sup : []) {
     if (!id || seen.has(id)) continue;
@@ -171,10 +172,19 @@ export function tapPlaza(d, id) {
   if (!visitor) return { ok: false, why: '오늘은 광장에 없어요' };
   const m = bondOf(d, id);
   if (visitor.tapped || m.t === townDay(d)) return { ok: false, why: '오늘은 벌써 이야기했어요' };
-  const gain = BOND.plaza + (placedN(d, 'lodge') >= BOND.lodge.plaza ? 1 : 0);
+  const gain = bondGains(d).talk;
   const points = addBond(d, id, gain);
   m.t = townDay(d);
   return { ok: true, from: points.from, to: points.to, line: visitor.line, gain };
+}
+/* 지금 인연을 올리는 길과 점수. 아직 안 열린 길은 0(지원) · null(모닥불) */
+export function bondGains(d) {
+  return {
+    lead: BOND.lead + (placedN(d, 'lodge') >= BOND.lodge.lead ? 1 : 0),
+    sup: endedCycles(d) >= 1 ? BOND.sup : 0,
+    talk: BOND.plaza + (placedN(d, 'lodge') >= BOND.lodge.plaza ? 1 : 0),
+    camp: campOpen(d) ? BOND.camp : null,
+  };
 }
 export function bondInfo(d, id) {
   const m = peekBond(d, id);
@@ -186,6 +196,7 @@ export function bondInfo(d, id) {
     next: lv >= BOND.need.length ? null : BOND.need[lv],
     ready: score > lv,
     wait,
+    gains: bondGains(d),
     perks: { deco: score >= 2 ? `mate_${id}` : '', pair: lv >= 3, win: lv >= 4, shout: lv >= 5 },
     lines: (BOND_LINES[id] || []).slice(0, lv).map((ln) => ln.text),
   };

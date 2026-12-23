@@ -13,6 +13,9 @@ import {compileCatalog} from '../../assets/catalog/compile.js';
 import {narrativeContracts} from '../../assets/catalog/narrative-data.js';
 import * as C from '../../assets/chronicle.js';
 import * as B from '../../assets/bond.js';
+import {BOND_LINES,SCENES} from '../../assets/story.js';
+import {narrativeSceneId} from '../../assets/domain/scene.js';
+import {appCatalog} from '../../assets/app/catalog.js';
 import {newsRows} from '../../assets/br.js';
 import {newsFeed} from '../../assets/newsview.js';
 
@@ -101,6 +104,42 @@ test('F27-03/04: daily plaza and camp query parity, stale day and invalid answer
   const legacyAnswer=B.answerCamp(beforeAnswer,0);
   assert.deepEqual(relation(c,{...cmd,choice:0}).outcome,legacyAnswer);
   assert.equal(reduceRelationship(c.relationship,c,{...cmd,choice:0}).ok,false);
+});
+test('bond pace: thresholds, talk weight, support point and stages opened under the old thresholds stay open',()=>{
+  const c=context(),d=narrativeProjection(c);
+  d.bond={mungchi:{p:0,s:1,t:-1,q:0},fox:{p:0,s:1,t:-1,q:0}};
+  const m=d.bond.mungchi;
+  for(const [p,lv] of [[39,1],[40,2],[119,2],[120,3],[239,3],[240,4],[399,4],[400,5]]){m.p=p;assert.equal(B.bondLv(d,'mungchi'),lv,`p=${p}`);}
+  m.p=0;B.sortieBond(d,'mungchi',['fox']);
+  assert.deepEqual([m.p,d.bond.fox.p],[2,1]);
+  assert.equal(B.BOND.plaza,2);assert.deepEqual(B.BOND.camp,[4,8]);
+  Object.assign(m,{p:32,s:3});
+  assert.equal(B.bondLv(d,'mungchi'),3);
+  const news=[];B.syncBond(d,news);
+  assert.equal(m.s,3);assert.ok(!news.some(n=>n.id==='mungchi'));
+  const info=B.bondInfo(d,'mungchi');
+  assert.deepEqual([info.lv,info.next,info.ready,info.perks.deco],[3,240,false,'mate_mungchi']);
+});
+test('bond spoiler gates: points alone never open them, and every gate is a scene the product can show',()=>{
+  const ids=new Set([...SCENES.map(x=>x.id),...appCatalog.list('narrative-scene').map(narrativeSceneId)]);
+  const gates=[['cat',3,'narrative-scene:deulkkak'],['newt',4,'narrative-scene:c02p04_evidence'],['puppy',4,'narrative-scene:lastline'],['mungchi',4,'confession'],['sprite',4,'dawn1_4']];
+  for(const [id,lv,need] of gates){
+    assert.ok(ids.has(need),need);assert.equal(BOND_LINES[id][lv-1].need,need);
+    const d={mates:{[id]:{lv:1,star:1,sig:0,res:0}},bond:{[id]:{p:9999,s:0,t:-1,q:0}},town:{place:{}},story:{seen:[]},maxL:116,cyc:{},endSeen:1};
+    B.syncBond(d,[]);assert.equal(d.bond[id].s,lv-1,id);
+    assert.equal(B.bondInfo(d,id).wait,need);
+    d.story.seen.push(need);B.syncBond(d,[]);assert.equal(d.bond[id].s,5,id);
+    // Points stay required once the scene has been seen.
+    d.bond[id]={p:B.BOND.need[lv-1]-1,s:0,t:-1,q:0};B.syncBond(d,[]);assert.equal(d.bond[id].s,lv-1,id);
+    // A stage that was already open is never taken back.
+    d.story.seen=[];d.bond[id]={p:0,s:lv,t:-1,q:0};assert.equal(B.bondInfo(d,id).lv,lv);
+  }
+  for(const id of ['fox','penguin'])assert.ok(BOND_LINES[id].every(x=>!x.need),id);
+});
+test('bond pace: support and campfire gains are shown only once they are open',()=>{
+  const d={maxL:6,cyc:{},endSeen:0,town:{place:{}}};
+  assert.deepEqual(B.bondGains(d),{lead:2,sup:0,talk:2,camp:null});
+  assert.deepEqual(B.bondGains({...d,maxL:16}).camp,[4,8]);
 });
 test('F27-05/06: pair, victory and shout read-only legacy parity',()=>{
   const c=context(),s={members:{'mate:mungchi':{p:100,s:5,t:-1,q:0},'mate:fox':{p:100,s:5,t:-1,q:0}},campDay:-1};
