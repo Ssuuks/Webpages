@@ -190,7 +190,7 @@ export async function decodeBackup(code) {
   let bytes;
   try { bytes = fromB64url(m[2]); } catch { throw new Error('코드를 읽지 못했어요.'); }
   if (m[1] === 'SQD1') {
-    if (typeof DecompressionStream === 'undefined') throw new Error('이 브라우저는 압축된 코드를 풀 수 없어요. 최신 브라우저에서 열어 주세요.');
+    if (typeof DecompressionStream === 'undefined') throw new Error('지원하지 않는 브라우저\n최신 브라우저 필요');
     bytes = await pipe(bytes, new DecompressionStream('deflate-raw'));
   }
   let o;

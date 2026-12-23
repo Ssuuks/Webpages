@@ -37,11 +37,11 @@ const joins=kind=>MATES_DATA.filter(m=>m.joinKind===kind).sort((a,b)=>a.joinAt-b
 const meters=mm=>mm/1000+'m';
 const pace=p=>({kill:p.kills+'회마다 +'+p.pct+'%p',move:meters(p.mm)+'마다 +'+p.pct+'%p'});
 const stars=k=>'★'+GUNS[k].stars;
-const acidByGun=Object.keys(GUNS).map(g=>ammoLiveText('acid',0,g).match(/매초 (.+?)만큼/)?.[1]);
+const acidByGun=Object.keys(GUNS).map(g=>{const n=ammoLiveText('acid',0,g).match(/초당 (.+?발)분/)?.[1];return n&&GUNS[g].name+' '+n;});
 need(acidByGun.every(Boolean),'부식탄 설명 형태가 바뀌었습니다: '+ammoLiveText('acid',0));
 
 /** 탄종 효과 한 줄. 게임 화면이 쓰는 문장을 그대로 쓴다. */
-export const ammoEffect=key=>key==='acid'?ammoLiveText('acid',0).replace(/기관단총 .+?만큼/,acidByGun.join('·')+'만큼')
+export const ammoEffect=key=>key==='acid'?ammoLiveText('acid',0).replace(/초당 .+?발분/,'초당 '+acidByGun.join('·')+'분')
   :AMMO[key]&&(ammoLiveText(key,0)||ammoText(key,'rifle').good.replace(/\(무한모드 전용\)$/,''));
 
 export const FACTS={

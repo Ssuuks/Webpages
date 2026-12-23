@@ -34,7 +34,19 @@ const recordNames={
   p01_boss:'대왕 우락이',dawn1_1:'대왕 우락이와의 결전 후',p01_settlement:'첫 마을 정착',
   raid_form:'수비대 결성',dawn1_2:'기지에 찾아온 여명',
 };
-export function recordTitle(title){
+// 제작용 제목(C1-P0n …)을 쓰는 장면은 장면 번호로 이름을 붙인다. 원고 파일은 그대로 둔다.
+const recordNamesById={
+  boss_p01_l05:'정류장을 막아선 우락이',boss_p01_l10:'정류장을 지키는 우락이',
+  boss_p02_l05:'교대를 기다리는 빙수',boss_p02_l10:'비어 있는 근무표',boss_p02_l15:'아직도 오지 않은 교대',
+  boss_p03_l05:'벽돌을 줍는 와장창',boss_p03_l10:'벽을 떠나지 않는 와장창',boss_p03_l15:'도시 안쪽으로 물러난 와장창',
+  boss_p04_l05:'잊으면 안 아파',boss_p04_l10:'다시 열린 숲길',boss_p04_l16:'균사에 덮인 이름',
+  boss_p05_l05:'하나만 더 넣으면 되는데',boss_p05_l10:'또 불을 넣는 화르륵',boss_p05_l16:'혼자 남은 화르륵',
+  boss_p06_l05:'매표소 앞의 인사',boss_p06_l11:'빈 객석의 인사',boss_p06_l15:'또 그 인사',
+  c1p03_ep3:'첫 번째 안건',c1p03_ep2:'새로 올라간 지붕',c1p03_ep4:'다시 만난 와장창',
+};
+export function recordTitle(title,id=''){
+  const named=recordNamesById[String(id).replace(/^narrative-scene:/,'')];
+  if(named)return named;
   const match=/^(?:br_([a-z]+)_(bond|daily|camp|discover|join)|join_([a-z]+))(?:_(\d+))?$/.exec(title);
   if(!match)return recordNames[title]??title;
   const [,mate,kind='join',joined,n]=match;

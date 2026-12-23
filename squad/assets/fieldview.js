@@ -12,8 +12,8 @@ import { frameRaster } from './pix/raster.js';
 import { fitView, makeView } from './view.js';
 
 export const boardOpen = (d) => maxCycle(d) >= QUEST.cycle;
-export const BOARD_LOCK = '1장 엔딩 뒤에 열려요';
-const PAUSE = '비상 — 게시판이 멈췄어요';
+export const BOARD_LOCK = '1장 엔딩 필요';
+const PAUSE = '밤 행렬을 막은 뒤 이용 가능';
 const LANDMARKS = ['cactus', 'pine', 'rubble', 'shroom', 'vent', 'booth'];
 const artCache = new Map();
 const ground = createGround();
@@ -116,9 +116,9 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       button.type = 'button';
       button.disabled = L > max || info.shut;
       const top = el('span', 'field-row-head');
-      top.append(el('b', '', `레벨 ${L}`), el('span', 'field-state', locked ? '잠김' : info.done ? '✓ 완료' : info.shut ? '중지' : '미완료'));
+      top.append(el('b', '', `레벨 ${L}`), el('span', 'field-state', locked ? '잠김' : info.done ? '✓ 완료' : info.shut ? '행렬 뒤 가능' : '미완료'));
       button.dataset.state = locked ? 'locked' : info.done ? 'done' : info.shut ? 'paused' : 'available';
-      button.append(top, el('span', 'field-effect', locked ? '이 레벨을 열면 의뢰가 보여요.' : `${info.name} · ${info.text}`));
+      button.append(top, el('span', 'field-effect', locked ? '이전 레벨 클리어 필요' : `${info.name} · ${info.text}`));
       button.addEventListener('click', () => { sfx.click(); startQuest(L, QUEST.cycle); });
       const item = el('li');
       item.append(button);
@@ -137,7 +137,7 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       const top = el('div', 'field-row-head');
       const title = el('h3', '', `${row.n + 1}단계`);
       title.id = `fieldResearch-${row.n}`;
-      top.append(regionArt(row.n), title, el('span', 'field-state', `노트 ${row.need}개${row.can ? '' : ' · 잠김'}`));
+      top.append(regionArt(row.n), title, el('span', 'field-state', `노트 ${row.need}개${row.can ? '' : ' 필요'}`));
       const choices = el('div', 'field-choices');
       choices.setAttribute('role', 'group');
       choices.setAttribute('aria-labelledby', title.id);

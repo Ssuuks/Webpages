@@ -612,7 +612,7 @@ export function createStoryView(ctx) {
     for(const entry of catalogPast){
       const sc=ctx.scene.definition?.(entry.id);
       if(!sc?.lines?.length)continue;
-      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.dataset.unread=String(!entry.seen); b.textContent=(ctx.scene.recordTitle?.(sc.title)??sc.title)+(entry.seen?'':' · 새 이야기');
+      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.dataset.unread=String(!entry.seen); b.textContent=(ctx.scene.recordTitle?.(sc.title,entry.id)??sc.title)+(entry.seen?'':' · 새 이야기');
       b.addEventListener('click',()=>play([sc],()=>{},{replay:true})); box.appendChild(b);
     }
     $('pastMeta').textContent = catalogPast.length ? '지금까지의 이야기' : '아직 들려줄 이야기가 없어요.';

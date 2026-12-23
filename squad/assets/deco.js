@@ -149,9 +149,9 @@ export function unplace(d, bid, i) {
 }
 export const shopOpen = (d) => endedCycles(d) >= 1;
 export function buy(d, id) {
-  if (!shopOpen(d)) return { ok: false, why: '1장 엔딩 뒤에 열려요' };
+  if (!shopOpen(d)) return { ok: false, why: '1장 엔딩 필요' };
   if (raidDue(d)) return { ok: false, why: '비상이에요 — 행렬을 막은 뒤에 열려요' };
-  if (scarred(d, 'shop')) return { ok: false, why: '침식 흔적 — 방어 시설에서 고치면 다시 열려요' };
+  if (scarred(d, 'shop')) return { ok: false, why: '방어 시설에서 수리 필요' };
   const x = DECO_BY_ID[id];
   if (!x || x.kind !== 'shop') return { ok: false, why: '상점에 없는 꾸미기예요' };
   const n = (d.town && d.town.buy && d.town.buy[id]) | 0;
@@ -195,7 +195,7 @@ export function decoInfo(d) {
   const owned = decoOwned(d), progress = progressOwned(d), t = d.town || {};
   const placed = {};
   for (const bid of PLACES) placed[bid] = placedOf(d, bid);
-  const shopWhy = !shopOpen(d) ? '1장 엔딩 뒤에 열려요' : raidDue(d) ? '비상이에요 — 행렬을 막은 뒤에 열려요' : scarred(d, 'shop') ? '침식 흔적 — 방어 시설에서 고치면 다시 열려요' : '';
+  const shopWhy = !shopOpen(d) ? '1장 엔딩 필요' : raidDue(d) ? '비상이에요 — 행렬을 막은 뒤에 열려요' : scarred(d, 'shop') ? '방어 시설에서 수리 필요' : '';
   return {
     owned: DECOS.filter((x) => owned[x.id] > 0).map((x) => ({ id: x.id, name: x.name, kind: x.kind, biome: x.biome, mate: x.mate, n: owned[x.id], placed: PLACES.reduce((n, bid) => n + placed[bid].filter((id) => id === x.id).length, 0), from: x.kind !== 'shop' && t.found && t.found[x.id] && !progress[x.id] ? FROM.found : FROM[x.kind] })),
     slots: Object.fromEntries(PLACES.map((bid) => [bid, slotsOf(d, bid)])), place: placed,
@@ -243,7 +243,7 @@ export function dayDeco(d, news = [], grantParts = (n) => { d.parts = (d.parts |
 export function newsText(n) {
   if (!n) return '';
   if (n.k === 'deco') { const x = DECO_BY_ID[n.id]; return x ? `새 꾸미기: ${x.name} — ${n.from || FROM[x.kind]}` : ''; }
-  if (n.k === 'joy') { const ln = JOY_LINES[n.lv]; return ln ? `마을이 ${JOY_NAMES[n.lv]}! ${ln.who}: ${ln.text}` : ''; }
+  if (n.k === 'joy') { const ln = JOY_LINES[n.lv]; return ln ? `마을 분위기 ‘${JOY_NAMES[n.lv]}’ — ${ln.who}: ${ln.text}` : ''; }
   if (n.k === 'mig') return `이주민 ${n.n}명이 한꺼번에 왔어요`;
   if (n.k === 'fest') return `축제! 부품 +${n.parts}`;
   return '';

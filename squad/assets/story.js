@@ -16,7 +16,7 @@ export const MATE_LINES = {
   puppy: { call: '출장비는 외상으로 해 줄게요, 단골님~', star5: '단골님은 이제 평생 단골이에요. 할인은… 생각해 볼게요.' },
 };
 /* 처음 5성이 될 때 화면 글(STORY.md 4.5) */
-export const RES_OPEN = '공명이 열렸어요 — 원정에서 함께 싸울수록 깊어져요.';
+export const RES_OPEN = '공명 열림 · 원정 전용 (준비 중)';
 
 
 /* ---------- 말하는 사람 ----------
@@ -70,7 +70,7 @@ export const UNLOCK_ITEMS = {
   acid: { name: '부식탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
   cure: { name: '소멸탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
   slot3: { name: '지원 칸 3', where: '동료 숙소 덱에서 지원 동료를 하나 더 태워요' },
-  capFinal: { name: '최종 상한', where: `강화 ${CAPS.upgFinal}단계 · 대장 Lv${CAPS.heroFinal}까지 올려요` },
+  capFinal: { name: '최대 강화', where: `강화 ${CAPS.upgFinal}단계 · 대장 Lv${CAPS.heroFinal}까지 올려요` },
   flame: { name: '화염병', where: '무한모드 특수병 카드 · 철창에서 만나요' },
   relicAll: { name: '유물 전부', where: '무한모드 유물 고르기에 모든 유물이 나와요' },
   finPlus: { name: '최종 강화 +N', where: `강화 ${CAPS.upgFinal}단계 위로 +N을 끝없이 올려요` },
@@ -650,30 +650,30 @@ export const QUEST_CAUSE = {
 const NATIVE_QUEST_METRIC = {
   specialKills: n=>`특수병이 좀비 ${n}마리 이상 처치`,
   heroUses: n=>`대장 기술 ${n}회 이상 사용`,
-  specialBossDamage: ()=> '특수병으로 우두머리에게 피해 주기',
+  specialBossDamage: ()=> '특수병으로 보스 공격하기',
   drums: n=>`드럼통 ${n}개 이상 파괴`,
   walls: n=>`벽·문·셔터 ${n}개 이상 파괴`,
   specialUp: n=>`특수병 ${n}회 이상 강화`,
   rocketCrates: ()=> '로켓병 상자를 열고 승리',
   healed: n=>`잃은 병력 ${n}명 이상 회복`,
-  companionBossDamage: ()=> '대장 또는 지원 동료가 우두머리에게 피해 주기',
+  companionBossDamage: ()=> '대장 · 지원으로 보스 공격하기',
   gateGain: n=>`게이트로 병력 ${n}명 이상 늘리기`,
-  teamBossShare: n=>`대장·지원·특수병의 우두머리 피해 기여도 ${Math.round(n*100)}% 이상`,
+  teamBossShare: n=>`대장·지원·특수병 보스 피해 ${Math.round(n*100)}% 이상`,
 };
-const NATIVE_QUEST_CAUSE={saw:'톱날',prop:'장애물 충돌',bomb:'폭발 좀비',drum:'드럼통 폭발',fire:'불',mole:'땅굴 공격',mine:'지뢰'};
+const NATIVE_QUEST_CAUSE={saw:'톱날',prop:'장애물',bomb:'폭발 좀비',drum:'드럼통 폭발',fire:'불',mole:'땅굴 공격',mine:'지뢰'};
 export const QUEST_TEXT = {
   metric: q=>NATIVE_QUEST_METRIC[q.key](q.n),
-  loss: q=>`${q.causes.map(c=>NATIVE_QUEST_CAUSE[c]).join(' · ')}로 병력을 잃지 않고 이기기`,
-  bossLoss: q=>`우두머리에게 잃는 병력을 최대의 ${Math.round(q.pct*100)}% 이하로`,
+  loss: q=>`${q.causes.map(c=>NATIVE_QUEST_CAUSE[c]).join(' · ')} 피해 없이 승리`,
+  bossLoss: q=>`보스전 병력 손실 ${Math.round(q.pct*100)}% 이하`,
   kills: (q) => `좀비 ${q.n}마리 이상 처치하고 이기기`,
   kill: (q) => `${QUEST_SRC[q.key]}로 좀비 ${q.n}마리`,
-  safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')}에 한 명도 잃지 않고 이기기`,
-  flip: (q) => (q.n > 1 ? `빨간 게이트 ${q.n}번 역전` : '빨간 게이트 역전'),
+  safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')} 피해 없이 승리`,
+  flip: (q) => (q.n > 1 ? `빨간 게이트 ${q.n}번 파랗게 바꾸기` : '빨간 게이트 파랗게 바꾸기'),
   crate: (q) => `보급 상자 ${q.n}개 열기`,
   treasure: (q) => (q.n > 1 ? `미로 끝 보물 상자 ${q.n}개 열기` : '미로 끝 보물 상자 열기'),
   luck: () => '행운 길에서 중간 이상 상자',
   sp: (q) => `특수병 ${q.n}명과 끝까지`,
-  keep: (q) => `병력을 최대의 ${Math.round(q.pct * 100)}% 이상 지키고 이기기`,
+  keep: (q) => `최고 병력 ${Math.round(q.pct * 100)}% 지키기`,
 };
 
 
@@ -1130,7 +1130,7 @@ export const SHOUT_LINES = {
   puppy: '떨이예요 떨이~ 단골님 몫은 평생 공짜!',
 };
 /* 주민 명부 '수비대' 장(6-E2): 특별 전투 기록 이름(STORY.md 7.6 — lore/GLOSSARY.md '특별 전투 기록') */
-export const GUARD_REC = { p: '완벽 방어 — 한 명도 흩어지지 않은 밤', a: '아슬아슬 — 마지막 몇 명이 지킨 밤', f: '우두머리 빨리 잡기 — 일찍 끝난 밤' };
+export const GUARD_REC = { p: '완벽 방어 — 한 명도 흩어지지 않은 밤', a: '아슬아슬 — 마지막 몇 명이 지킨 밤', f: '보스 빨리 잡기 — 일찍 끝난 밤' };
 
 /* 원정 보스 처치 띠(STORY.md 8장 머리 — 8-E6): 구간의 지역(BIOMES 차례)마다 한 줄 */
 export const DAWN_BAND = ['모래 고개를 닮은 땅에 여명을!', '눈보라 기지를 닮은 땅에 여명을!', '무너진 도시를 닮은 땅에 여명을!', '버섯 숲을 닮은 땅에 여명을!', '용암 협곡을 닮은 땅에 여명을!', '한밤 놀이공원을 닮은 땅에 여명을!'];

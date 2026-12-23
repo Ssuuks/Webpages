@@ -28,7 +28,7 @@ export const DEF = {
   cons: {                       // 소모품(한 번의 방어에 3개까지): 값 · R +
     guard: { name: '임시 경비', b: 0.5, r: 0.1, what: '시작 병력 +10%' },
     ammo: { name: '탄약', b: 0.3, r: 0.05, what: '화력 +1' },
-    flare: { name: '조명탄', parts: 2, r: 0.1, what: '우두머리 체력 −15%', only: ['elite', 'king'] },
+    flare: { name: '조명탄', parts: 2, r: 0.1, what: '보스 체력 −15%', only: ['elite', 'king'] },
   },
   consMax: 3, magazine: { ammo: 2, cut: 0.2 },   // 탄약고: 탄약 2개까지 · 값 −20%
   reward: { auto: { coin: 0.7, parts: 3, xp: 0.7, woke: 0.7 }, hire: { coin: 0.5, parts: 0, xp: 0.5, woke: 0 } },
@@ -43,7 +43,7 @@ export const DEF = {
 };
 /* 방어 시설(STORY.md 7.4) — 설계도 id와 같다 */
 export const FACS = [
-  { id: 'barricade', name: '바리케이드', f: true, auto: '독립 시설 전력 · 지면 침식 흔적을 먼저 받아요', direct: '충돌 손실 흡수 · 파손되면 멈춰요' },
+  { id: 'barricade', name: '바리케이드', f: true, auto: '독립 시설 전력 · 지면 먼저 고장 나요', direct: '충돌 손실 흡수 · 파손되면 멈춰요' },
   { id: 'tower', name: '감시탑', f: true, auto: '독립 시설 전력 · 자동 방어가 열려요', direct: '정찰 표식과 지원 사격' },
   { id: 'lamp', name: '조명등', f: true, auto: '독립 시설 전력 · 질주 행렬에 유리', direct: '범위 내 적 접근 지연' },
   { id: 'bell', name: '종탑', f: false, auto: '지면 홀린 주민이 바로 정신을 차려요', direct: '위기 시 예비 병력이 돌아와요' },
@@ -55,10 +55,10 @@ export const FACS = [
 export const FAC = Object.fromEntries(FACS.map((f) => [f.id, f]));
 /* 전술 장비(STORY.md 7.3) — 설계도 id와 같다. bonus = 자동 방어에서 그 조 몫에 더한다 */
 export const KITS = [
-  { id: 'sandbag', name: '모래주머니', what: '자동 방어 전력 상승 · 직접 방어 방탄 +1', bonus: () => 0.05 },
-  { id: 'scope', name: '망원경', what: '저격 · 정찰조에 달면 자동 방어 전력 상승 · 직접 방어 저격수 +1레벨', bonus: (u) => (u.cls === 'sniper' || u.cls === 'scout' ? 0.05 : 0) },
-  { id: 'flare', name: '조명탄', what: '정예 · 대왕 행렬에서 자동 방어 전력 상승 · 직접 방어 우두머리 체력 −15%', bonus: (u, kinds) => (kinds.some((k) => k === 'elite' || k === 'king') ? 0.08 : 0) },
-  { id: 'ammo', name: '예비 탄통', what: '중화기조에 달면 자동 방어 전력 상승 · 직접 방어 로켓병 +1레벨', bonus: (u) => (u.cls === 'heavy' ? 0.05 : 0) },
+  { id: 'sandbag', name: '모래주머니', what: '자동 방어 강화, 직접 방어 방탄 +1', bonus: () => 0.05 },
+  { id: 'scope', name: '망원경', what: '저격 · 정찰조용 — 자동 방어 강화, 저격수 +1레벨', bonus: (u) => (u.cls === 'sniper' || u.cls === 'scout' ? 0.05 : 0) },
+  { id: 'flare', name: '조명탄', what: '정예 · 대왕 행렬용 — 자동 방어 강화, 보스 체력 −15%', bonus: (u, kinds) => (kinds.some((k) => k === 'elite' || k === 'king') ? 0.08 : 0) },
+  { id: 'ammo', name: '예비 탄통', what: '중화기조용 — 자동 방어 강화, 로켓병 +1레벨', bonus: (u) => (u.cls === 'heavy' ? 0.05 : 0) },
   { id: 'kit', name: '구급 상자', what: '부상이 출격 1번 빨리 나아요', bonus: () => 0 },
   { id: 'megaphone', name: '확성기', what: '지면 홀린 주민이 바로 정신을 차려요', bonus: () => 0 },
 ];
@@ -195,13 +195,13 @@ function powerSummary(d, n, g, cons) {
   const units = d.guard ? d.guard.units.filter((u) => !(u.hurt > 0)).length : 0;
   const facs = getDefenseLayout(d).filter((f) => f.active).length;
   const used = Object.values(cons).reduce((a, x) => a + x, 0);
-  const from = [`병력 ${n}명`, `총 ${g.gun}단계`, `방탄 ${g.armor}단계`, units ? `병과 조 ${units}개` : '', facs ? `방어 시설 ${facs}곳` : '', used ? `소모품 ${used}개` : ''].filter(Boolean);
-  return `합친 전력: ${from.join(' · ')}`;
+  const from = [`병력 ${n}명`, `총 ${g.gun}`, `방탄 ${g.armor}`, units ? `분대 ${units}` : '', facs ? `시설 ${facs}` : '', used ? `소모품 ${used}` : ''].filter(Boolean);
+  return from.join(' · ');
 }
 
 /* ---------- 무엇이 열렸나 · 값 ---------- */
 export const autoOpen = (d) => facOn(d, 'tower') > 0;
-export const autoWhy = (d) => (facLv(d, 'tower') ? '감시탑이 침식됐어요 — 고치면 다시 열려요' : '1장 3지역 끝에 감시탑이 서면 열려요');
+export const autoWhy = (d) => (facLv(d, 'tower') ? '감시탑 수리 필요' : '1장 3지역 클리어 필요 (감시탑)');
 export const hireOpen = (d) => endedCycles(d) >= 1;
 export const autoCost = (d, B = baseB(d)) => up(B * DEF.auto);
 export function hireCost(d, k0, B = baseB(d)) {
@@ -286,7 +286,7 @@ export function hireDefend(d) {
   syncRaid(d);
   const r = raidDue(d);
   if (!r) return { ok: false, why: '막을 행렬이 없어요' };
-  if (!hireOpen(d)) return { ok: false, why: '1장 엔딩 뒤에 열려요' };
+  if (!hireOpen(d)) return { ok: false, why: '1장 엔딩 필요' };
   const B = baseB(d);
   const why = pay(d, hireCost(d, r.k, B));
   if (why) return { ok: false, why };
@@ -346,7 +346,7 @@ export function buildFac(d, id, expectedLv) {
   if(expectedLv!==undefined&&expectedLv!==facLv(d,id))return {ok:false,why:'시설 단계가 바뀌었어요'};
   if (!guardOn(d)) return { ok: false, why: '첫 밤 행렬 뒤에 지을 수 있어요' };
   if (raidDue(d)) return { ok: false, why: '비상이에요 — 행렬을 막은 뒤에 지어요' };
-  if (scarred(d, id)) return { ok: false, why: '침식 흔적부터 걷어요' };
+  if (scarred(d, id)) return { ok: false, why: '먼저 수리 필요' };
   const c = facCost(d, id);
   if (!c) return { ok: false, why: '가장 높은 단계예요' };
   if (c.lv === 1 && !FAC[id].dedicated && facCount(d) >= facSlots(d)) return { ok: false, why: '시설 칸이 다 찼어요 — 마을이 커지면 늘어요' };
@@ -440,8 +440,8 @@ export function trainUnit(d, uid) {
   const u = g && g.units.find((x) => x.id === uid);
   if (!u) return { ok: false, why: '' };
   if (trainedToday(d)) return { ok: false, why: '오늘은 훈련했어요 — 출격 한 번 뒤에 또 해요' };
-  if (u.hurt > 0) return { ok: false, why: '다친 조는 쉬어야 해요' };
-  if (unitMax(u)) return { ok: false, why: '레벨 상한이에요 — 승급하면 더 올라요' };
+  if (u.hurt > 0) return { ok: false, why: '다친 분대는 쉬어야 해요' };
+  if (unitMax(u)) return { ok: false, why: '최대 레벨이에요 — 승급하면 더 올라요' };
   const c = trainCost(d, u);
   const why = pay(d, c.coin);
   if (why) return { ok: false, why };

@@ -6,12 +6,12 @@ import { heroGrowthForPlayer,heroGrowthOf,joinCombatNotes } from '../../assets/t
 test('training shows the current Moru kit with separate lead and support levels', () => {
   const base = trainingCombatNotes('fox', 1, 2);
   assert.equal(base.cd, 15);
-  assert.match(base.skill, /45% 감소/);
-  assert.match(base.passive, /5% 확률로 해당 타격 피해의 100% 추가/);
-  assert.match(joinCombatNotes('fox',1,2).passive,/5% 확률로 해당 타격 피해의 100%를 추가/);
+  assert.match(base.skill, /잃는 병력 −45%/);
+  assert.match(base.passive, /5% 확률로 피해 2배/);
+  assert.match(joinCombatNotes('fox',1,2).passive,/5% 확률로 피해 2배/);
   assert.match(base.support, /13\.5%/);
   const upgraded = trainingCombatNotes('fox', 2, 2);
-  assert.match(upgraded.skill, /47\.78% 감소/);
+  assert.match(upgraded.skill, /잃는 병력 −47\.78%/);
   assert.equal(upgraded.support, base.support);
   assert.equal(base.supportSummary, base.support);
   assert.notEqual(trainingCombatNotes('fox', 1, 4).supportSummary, base.supportSummary);
@@ -30,12 +30,12 @@ test('published base kits describe actions, passives and support without legacy 
 
 test('CD-HR2 training summaries and details track the revised sortie abilities', () => {
   assert.doesNotMatch(trainingCombatNotes('fox', 10).skill, /멈|기절/);
-  assert.match(trainingCombatNotes('fox', 10).skill, /70% 감소/);
+  assert.match(trainingCombatNotes('fox', 10).skill, /잃는 병력 −70%/);
   assert.match(trainingCombatNotes('mungchi', 1).skill, /멈/);
   const sprite = trainingCombatNotes('sprite', 1);
   assert.equal(sprite.cd, 16);
   assert.match(sprite.leadSummary, /범위 공격·이동 속박/);
-  assert.match(sprite.skill, /20m.*3\.3m.*한 번.*일반 적.*2초.*공격은 할 수/);
+  assert.match(sprite.skill, /적이 몰린 곳을 공격.*일반 적 2초간 발 묶임.*공격은 가능/);
   const newt = trainingCombatNotes('newt', 1);
   assert.match(newt.leadSummary, /대장·특수병/);
   assert.match(newt.skill, /대장·특수병 공격력.*대장·특수병 공격 속도/);

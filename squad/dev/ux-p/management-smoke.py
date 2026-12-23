@@ -58,7 +58,7 @@ def run(page,width):
     tap('#logMore')
     expect(loc('#logList li:visible')).to_have_count(5)
     expect(loc('#logList')).to_contain_text('방어전')
-    expect(loc('#logList')).to_contain_text('복구 의뢰')
+    expect(loc('#logList')).to_contain_text('수리 의뢰')
     expect(loc('#logList')).not_to_contain_text('undefined')
     tap('#logMore')
     tap('#logActions summary')

@@ -32,7 +32,6 @@
 | `applySettings` |  |  |  |
 | `armHistory` |  |  |  |
 | `backToCard` |  |  |  |
-| `balanceNoteText` |  |  |  |
 | `battleAmmoText` |  |  |  |
 | `begin` |  |  |  |
 | `beginOwned` |  |  |  |
@@ -352,6 +351,7 @@
 | `stillScreen` |  |  | 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 |
 | `storageMode` |  |  |  |
 | `storageText` |  |  |  |
+| `storyPage` |  |  | 긴 이야기는 한 문단씩 넘겨 본다 |
 | `supplyNow` |  |  | 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost } |
 | `supplyText` |  |  |  |
 | `syncField` |  |  |  |
@@ -385,6 +385,7 @@
 | `updateTips` |  |  | 안내는 플레이 중에만 넘기고, 실제로 보여 준 것만 '봤음'으로 저장한다 |
 | `upgInfo` |  |  | 강화 · 영웅 상한의 상태(57절 상한 단계 — store.capStage)는 마을 점과 함께 읽으려고 town.js에 있다 |
 | `upgOf` |  |  |  |
+| `upgText` |  |  | 강화 효과 글: 무한모드 몫(' · ' 뒤)은 무한모드가 열렸을 때만(훈련소와 같다) |
 | `usableRun` |  |  |  |
 | `vibe` |  |  |  |
 | `wardText` |  |  | 57.6: 의무병 '방역'으로 안 받는 변이(받는 단계 0)의 글 — 독안개는 깔리지만(화면에 보인다) 병력이 안 준다 |

@@ -2,6 +2,8 @@
    돌려주는 것은 늘 { news: [...] } — 마을에서 보여 줄 알림은 d.town.news(최근 16개)에도 쌓는다. 화면 글은 newsText. */
 import { syncBond, sortieBond, raidBond, initCamp, tapPlaza as bondTap, answerCamp as bondAnswer, newsText as bondText } from './bond.js';
 import { judgeQuest, newsText as questText } from './quest.js';
+import { MATES } from './roster.js';
+import { RESCUE } from './town.js';
 import { labOpt, labMeta, newsText as labText } from './lab.js';
 import { syncDeco, dayDeco, decoCoins, newsText as decoText } from './deco.js';
 import { daySend, newsText as sendText } from './send.js';
@@ -62,10 +64,18 @@ export function townNews(d, max = 8) {
 export const newsLeft = (d) => (Array.isArray(d.town && d.town.news) ? d.town.news.length : 0);
 /* 알림 하나의 화면 글 */
 export function newsText(n) { return n && n.k === 'bond' ? bondText(n) : n && n.k === 'quest' ? questText(n) : n && n.k === 'send' ? sendText(n) : n && n.k === 'lab' ? labText(n) : decoText(n); }
+/* 마을 띠(두 줄)의 짧은 글. 자세한 내용은 띠를 눌러 여는 목록에 있다 */
+export function newsBand(n) {
+  const text = newsText(n);
+  if (!text) return '';
+  if (n.k === 'quest') return `의뢰 완료\n노트 +1 구조 +${RESCUE.quest}`;
+  if (n.k === 'bond') return `${MATES[n.id].name} 인연 ${n.lv}단계\n이야기 열림`;
+  return n.k === 'joy' || n.k === 'send' ? text.split(' — ')[0] : text;
+}
 /* 목록 한 줄: 같은 글을 제목과 설명으로 나눈다(인연은 '단계', 나머지는 ' — ' 앞이 제목) */
 export function newsLines(n) {
   const text = newsText(n);
   if (!text) return null;
   const m = n.k === 'bond' ? text.match(/^(.+?단계) (.+)$/s) : text.match(/^(.+?) — (.+)$/s);
-  return m ? { title: m[1], desc: n.k === 'quest' ? m[2].replace(' · 현장 노트', '\n현장 노트') : m[2] } : { title: text, desc: '' };
+  return m ? { title: m[1], desc: n.k === 'quest' ? m[2].replace(' · 노트 +', '\n노트 +') : m[2] } : { title: text, desc: '' };
 }

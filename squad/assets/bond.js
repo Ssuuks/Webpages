@@ -203,5 +203,5 @@ export function bondInfo(d, id) {
 }
 export function newsText(n) {
   if (!n || n.k !== 'bond' || !MATES[n.id] || !BOND_NAMES[n.lv]) return '';
-  return MATES[n.id].name + ' · 인연 ' + n.lv + '단계 이야기를 다시 볼 수 있어요.';
+  return MATES[n.id].name + ' · 인연 ' + n.lv + '단계 이야기 열림';
 }

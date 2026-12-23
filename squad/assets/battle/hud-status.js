@@ -8,27 +8,27 @@ import {heroBasicStats,statFormat} from '../training-guide.js';
 const EFFECTS={
   'attack.mul':['화력 강화','gun'],'attack.speed':['공격속도 강화','fx_rapid'],
   'heal.periodic':['지속 회복','medic'],'heal.mul':['회복량 강화','heart'],
-  'loss.reduce':['피해 감소','shield'],'loss.contact':['접촉 피해 감소','shield'],
+  'loss.reduce':['피해 감소','shield'],'loss.contact':['충돌 손실 감소','shield'],
   'loss.evade':['피해 회피','shield'],'loss.revive':['병력 복귀','medic'],
-  'death.guard':['특수병 보호','shield'],'gain.mul':['증원 강화','men'],
+  'death.guard':['특수병 보호','shield'],'gain.mul':['얻는 병력 증가','men'],
   'gate.reduce':['게이트 손실 감소','shield'],'gate.bonus':['게이트 보너스','men'],
-  'attack.rider':['추가 타격 효과','gun'],'attack.profile':['공격 변경','gun'],
-  'facility.attack':['시설 화력 강화','gun'],'facility.dur':['시설 내구 강화','shield'],
+  'attack.rider':['추가 공격','gun'],'attack.profile':['공격 방식 변화','gun'],
+  'facility.attack':['시설 화력 강화','gun'],'facility.dur':['시설이 더 튼튼해짐','shield'],
   'kit.charge':['스킬 충전 강화','star'],'kit.duration':['스킬 지속 강화','star'],
-  'support.amp':['지원 효과 강화','star'],'field.cross':['통과 효과','star'],
-  'foe.move':['적 이동 효과','star'],'boss.rate':['보스 공격 주기 효과','star']
+  'support.amp':['지원 효과 강화','star'],'field.cross':['통과 보너스','star'],
+  'foe.move':['적 이동 속도 변화','star'],'boss.rate':['보스 공격 속도 변화','star']
 };
 const ROLES={body:'본대',special:'특수병',hero:'영웅',support:'지원'};
 const TARGETS=id=>{const k=id.slice(id.indexOf(':')+1);return id.startsWith('bspecial:')?UNITS[k]?.name:id.startsWith('bhero:')?HEROES[k]?.name:id.startsWith('bsupport:')?PETS[k]?.name:undefined;};
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
 // 서식기는 한 번만 만든다(toLocaleString은 부를 때마다 새로 만든다 — 같은 ECMA-402 서식이라 글자는 같다)
-const NUM0=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0}), NUM1=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1,minimumFractionDigits:1});
+const NUM0=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
 const number=n=>NUM0.format(Math.max(0,n));
 // Periodic hero regeneration and an active medic's separate L2 heal pulse are
 // different paths. Don't present the latter as a made-up per-second rate.
 const rateText=(n,pool,medic)=>{
-  if(pool<=0)return '회복할 병력 없음';
-  const regen=n>0?(n<.1?'+0.1 미만 명/s':'+'+NUM1.format(n)+'명/s'):'자동 회복 없음';
+  if(pool<=0)return '되살릴 병력 없음';
+  const regen=n>0?(n<.1?'조금씩 회복 중':'10초에 '+number(n*10)+'명 회복'):'회복 수단 없음';
   return medic?(n>0?regen+' · 의무병':'의무병 회복'):regen;
 };
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
@@ -102,7 +102,7 @@ export function mountLiveStatus(root,icon,portrait){
     // Hide only this row while the renderer actually displays a skill cut-in.
     // Keep updating the model so the latest values reappear on the first frame after it.
     root.classList.toggle('live-hud-skill-intro',!!skillIntro);
-    setText(pool,'회복 가능 '+number(v.pool)+'명');setText(rate,rateText(v.rate,v.pool,v.medic));rate.classList.toggle('inactive',!(v.rate>0||v.medic));
+    setText(pool,'되살릴 병력 '+number(v.pool)+'명');setText(rate,rateText(v.rate,v.pool,v.medic));rate.classList.toggle('inactive',!(v.rate>0||v.medic));
     const g=growthStatusModel(s);
     const leader=leaderStatusModel(s);
     growth.hidden=!leader;
@@ -149,7 +149,7 @@ export function bossHudModel(s){
   // Read the authoritative telegraph progress; HP outside its window is irrelevant.
   // A duel boss names what to do now: the exposed window, the push-back, or the running act.
   if(b.rest>0)return [{key:'rest',label:'빈틈! '+b.rest.toFixed(1)+'초',icon:'star',state:'stun'}];
-  if(b.stun>0)return [{key:'stun',label:s.bossChargeBlockedUntil>s.t?'돌진 저지!':'경직',icon:'star',state:'stun'}];
+  if(b.stun>0)return [{key:'stun',label:s.bossChargeBlockedUntil>s.t?'돌진 저지!':'보스 멈춤',icon:'star',state:'stun'}];
   if(b.push)return [{key:'push',label:'밀어내라! '+Math.min(99,Math.floor(100*b.push.damage/Math.max(1e-9,b.push.need)))+'%',icon:'gun',state:'warn'}];
   const act=b.act&&BOSS_PAT[b.act]?.do;
   if(act)out.push({key:'act',label:act,icon:patIcon(b.act),state:'warn'});
@@ -157,8 +157,8 @@ export function bossHudModel(s){
     if(act&&roles[i]===b.act)continue;
     const state=states[i];if(state==='idle')continue;
     const role=roles[i], gauge=state==='warn'&&role==='charge'?b.chargeInterrupt:null;
-    const label=gauge?.need>0?patName(s.cyc??1,s.L,role)+' 예고 · 저지 피해 '+number(Math.max(0,Math.ceil(gauge.need-gauge.damage)))+' 남음'
-      :patName(s.cyc??1,s.L,role)+(state==='warn'?' 예고':' 발동');
+    const label=gauge?.need>0?patName(s.cyc??1,s.L,role)+' 예고 · 쏴서 막기 '+number(Math.max(0,Math.ceil(gauge.need-gauge.damage)))
+      :patName(s.cyc??1,s.L,role)+(state==='warn'?' 예고':' 중');
     out.push({key:String(i),label,icon:patIcon(role),state});
   }
   return out;

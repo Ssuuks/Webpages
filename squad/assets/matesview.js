@@ -29,8 +29,8 @@ export function createMatesView(ctx) {
   const formationFace = (id, scale, detail=false) => ctx.formationFaceEl?.(id,scale,detail) ?? face(id,scale);
   const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : el('span', 'fallback', '?'));   // 단계 4: 아홉 모두 30×30 얼굴
   const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
-  const slotHelp=i=>i===0?'1장 엔딩을 확인하면 첫 지원 칸이 열려요.':
-    `코인 ${ko(PET_SLOTS[i])}으로 앞자리부터 열거나 2장 레벨 ${c02RewardLevel('slot'+(i+1))}을 깨면 지원 ${i+1}칸이 열려요.`;
+  const slotHelp=i=>i===0?'지원 1칸: 1장 엔딩 필요':
+    `지원 ${i+1}칸: 코인 ${ko(PET_SLOTS[i])} 또는 2장 레벨 ${c02RewardLevel('slot'+(i+1))}`;
   const done = () => { ctx.renderTitle(); };
   const mate = (id) => 'mate:' + id;
   const legacyId = (x) => (typeof x === 'string' && x.startsWith('mate:') ? x.slice(5) : x);
@@ -71,8 +71,15 @@ export function createMatesView(ctx) {
   /* 성 특성 한 줄(대장일 때 — 아홉 모두 같다): 닿은 것은 굵게 */
   const traitLine = (st) => {
     const F = STAR_TRAIT.first, Q = STAR_TRAIT.quick;
-    const a = `${F.star}성 첫 나팔(시작 게이지 ${Math.round(F.charge * 100)}%)`, b = `${Q.star}성 손발(스킬 대기 −${Math.round((1 - Q.cd) * 100)}%)`;
-    return `<small>성 특성 · ${st >= F.star ? `<b>${a}</b>` : a} · ${st >= Q.star ? `<b>${b}</b>` : b}</small>`;
+    const a = `${F.star}성: 스킬 ${F.charge === 0.5 ? '절반' : Math.round(F.charge * 100) + '%'} 충전 상태로 시작`, b = `${Q.star}성: 스킬 충전 시간 −${Math.round((1 - Q.cd) * 100)}%`;
+    return [[a, st >= F.star], [b, st >= Q.star]].map(([t, on]) => `<p${on ? ' class="on"' : ''}>${t}</p>`).join('');
+  };
+  const roleRow = (kind, name, text) => `<p><small>${kind} · ${name}</small>${text.replaceAll('\n', '<br>')}</p>`;
+  /* 다음 성에서 바뀌는 수치만: '18% → 22.25%' */
+  const changedValues = (now, next) => {
+    const a = now.match(/[\d.,]+[%명]?/g) ?? [], b = next.match(/[\d.,]+[%명]?/g) ?? [];
+    if (a.length !== b.length) return next;
+    return a.map((x, i) => x === b[i] ? '' : `${x} → ${b[i]}`).filter(Boolean).join(' · ') || next;
   };
   /* '대장일 때' · '지원일 때' 두 칸 */
   function roleBoxes(id, m, {showProgression=true, join=false} = {}) {
@@ -86,12 +93,8 @@ export function createMatesView(ctx) {
       const notes = trainingCombatNotes(id, lv, supLv(D(), id));
       if (notes) {
         const compact = notes.skill
-          .replace(/전방 \d+(?:\.\d+)?m의 적을 때려 밀치고 잠시 멈춰요\./g, '전방 적 밀치기·멈춤')
-          .replace(/전방 \d+(?:\.\d+)?m의 적을 때려 밀쳐 내요\./g, '전방 적 밀치기')
-          .replace(/사거리 \d+(?:\.\d+)?m · 반경 \d+(?:\.\d+)?m /g, '')
-          .replace(/사거리 \d+(?:\.\d+)?m에서 /g, '')
-          .replace(/사거리 \d+(?:\.\d+)?m, 밀집 지점 반경 \d+(?:\.\d+)?m를 /g, '밀집 지점을 ')
-          .replace(/맞은 일반 적은 각각 (\d+(?:\.\d+)?)초 동안 움직이지 못하지만 공격은 할 수 있어요/g, '일반 적 이동만 속박 $1초');
+          .replace('앞의 적을 밀치고 잠깐 멈춤', '앞의 적 밀치기·멈춤')
+          .replace(/사거리 \d+(?:\.\d+)?m에서 /g, '');
         lead.innerHTML = '<b>출격 대장 · Lv'+lv+'</b>스킬 · '+notes.skillName+': '+compact+'<br>패시브 · '+notes.passiveName+': '+notes.passive;
         const support = el('div', 'skill-box');
         support.innerHTML = '<b>출격 지원</b>'+notes.support;
@@ -99,21 +102,21 @@ export function createMatesView(ctx) {
         return box;
       }
     }
-    const shout = shoutOf(D(), id);
     const notes = join ? joinCombatNotes(id, Math.max(1, heroLvOf(D(), id)), supLv(D(), id)) : null;
     const rp = showProgression && m && m.res ? resPct(m.res) : null;
     if (M.lead && H) {
       const lv = Math.max(1, heroLvOf(D(), id));
-      lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>스킬 · ${H.skill.name}: ${notes?.skill ?? H.skill.text(lv)}<br>패시브 · ${H.passive.name}: ${notes?.passive ?? H.passive.text(lv)}` +
-        `<br><small>스킬 외침 · “${leadSkillShout(D(), id)}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '')  + (showProgression ? `<br>${traitLine(m ? m.star : 1)}` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+      // 외침은 이름 아래에 이미 있고, 원정 효과는 원정이 열렸을 때만, 성 특성은 접어 둔다
+      lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>` + roleRow('스킬', H.skill.name, notes?.skill ?? H.skill.text(lv)) + roleRow('패시브', H.passive.name, notes?.passive ?? H.passive.text(lv)) +
+        (H.skillB && ctx.endlessOpen?.() ? `<p><small>원정: ${H.passiveB.text(lv)}</small></p>` : '') + (showProgression ? `<details class="mate-traits"><summary>성 특성</summary>${traitLine(m ? m.star : 1)}</details>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
       const lv = supLv(D(), id), st = m ? m.star : 1;
       // 지원 설명은 출격 카탈로그에서 읽는다(훈련소와 같은 문구). 옛 펫 설명(P.text)은 쓰지 않는다.
       const supportText = at => trainingCombatNotes(id, 1, at).support;
-      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>${notes?.supportName ?? P.fxName}: ${notes?.support ?? supportText(lv)}` + (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<br><em>${st + 1}성: ${supportText(lv + 2)}</em>` : '') +
-        (notes ? '' : `<br><small>스킬 외침 · “${shout || P.line}” — 지원 효과가 발동하면 얼굴 아이콘이 반짝여요.</small>`) + (rp ? `<br><em>공명 ${m.res}: 원정에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>` + roleRow('지금 효과', notes?.supportName ?? P.fxName, notes?.support ?? supportText(lv)) +
+        (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<p><em>${st + 1}성: ${changedValues(supportText(lv), supportText(lv + 2))}</em></p>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;
@@ -175,7 +178,7 @@ export function createMatesView(ctx) {
       const unlocked=lv<=bond.lv;
       const episode=unlocked && ctx.bondEpisode?.(id,lv);
       const readable=!!episode?.lines?.length;
-      const status=readable ? (history.has(episode.sceneId)?'다시 보기':'이야기 보기') : unlocked ? '열람 불가' : '잠김';
+      const status=readable ? (history.has(episode.sceneId)?'다시 보기':'이야기 보기') : unlocked ? '볼 수 없음' : '잠김';
       const item=el('button','btn small ux-bond-stage');
       item.type='button';
       item.disabled=!readable;
@@ -210,7 +213,7 @@ export function createMatesView(ctx) {
     const text = HEROES[id] && ctx.growthOf?.(id);
     if (!text) return null;
     const line = el('p', 'hero-growth');
-    line.append(el('b', '', text[0]), ' ', text[1]);
+    line.textContent = text[2];
     return line;
   }
 
@@ -237,13 +240,13 @@ export function createMatesView(ctx) {
     for (let i = 0; i < PET_SLOTS.length; i++) {
       const id = available.includes(d.deck.sup[i]) ? d.deck.sup[i] : '';
       if (i < n) deck.appendChild(slot(id || '', id ? `지원 ${i + 1}` : '빈 지원 칸'));
-      else if (!ctx.petOpen()) deck.appendChild(slot('', i===0?'1장 엔딩 후':'잠김', () => {
-        ctx.toast(i===0?slotHelp(i):'1장 엔딩 뒤 지원 편성이 열려요. '+slotHelp(i));
+      else if (!ctx.petOpen()) deck.appendChild(slot('', i===0?'1장 엔딩 필요':'잠김', () => {
+        ctx.toast(i===0?slotHelp(i):'1장 엔딩 필요\n'+slotHelp(i));
       }));
       else if (i === n) {
         const cost = PET_SLOTS[i];
         deck.appendChild(slot('', `칸 열기 ${ko(cost)}`, () => {
-          if (d.coins < cost) { ctx.sfx.deny(); ctx.toast(`코인 ${ko(cost)}이 있으면 지원 칸이 하나 더 열려요`); return; }
+          if (d.coins < cost) { ctx.sfx.deny(); ctx.toast(`지원 칸 추가: 코인 ${ko(cost)} 필요`); return; }
           send(ctx.roster, { type: 'buy-slot' }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderHouse(); });
         }));
       } else deck.appendChild(slot('', '잠김', () => ctx.toast(slotHelp(i))));
@@ -270,9 +273,8 @@ export function createMatesView(ctx) {
     if (growth) info.appendChild(growth);
     info.appendChild(el('p', 'hero-line mate-dia', `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''}`));
     const currentShout = HEROES[id]?.skill?.shout || HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
-    info.appendChild(el('p', 'hero-line mate-shout-detail', `스킬 외침 · “${shoutOf(d, id) || currentShout}”`));
     top.append(pf, info);
-    box.appendChild(top);
+    box.append(top, el('p', 'hero-line mate-shout-detail', `“${shoutOf(d, id) || currentShout}”`));
 
     const act = el('div', 'stack');
     act.style.marginTop = '12px';
@@ -281,9 +283,9 @@ export function createMatesView(ctx) {
       if (canLead(d, id)) {
         const lvH = heroLvOf(d, id), lim = ctx.heroLimit(), cap = lim.cap;
         if (lvH >= cap) {
-          act.appendChild(el('p', 'muted hero-cap', lim.settlementLocked ? '첫 마을에 정착한 뒤에 대장을 강화할 수 있어요'
-            : lim.at ? `${ctx.lvName(lim.at, 1)}${ctx.eul(lim.at)} 깨면 Lv${cap + 1}까지 올릴 수 있어요`
-            : lim.stage >= 4 ? `최종 레벨이에요(Lv${CAPS.heroFinal})` : ctx.nextCapText(lim.stage, 'hero')));
+          act.appendChild(el('p', 'muted hero-cap', lim.settlementLocked ? '첫 마을 정착 필요'
+            : lim.at ? `Lv${cap + 1}까지 강화: ${ctx.lvName(lim.at, 1)} 클리어 필요`
+            : lim.stage >= 4 ? `최대 레벨이에요(Lv${CAPS.heroFinal})` : ctx.nextCapText(lim.stage, 'hero')));
         } else {
           const cost = heroCost(lvH);
           const up = el('button', 'btn');
@@ -303,7 +305,7 @@ export function createMatesView(ctx) {
       }
       if (canSup(d, id)) {
         const inDeck = d.deck.sup.includes(id), n = slots();
-        const b = el('button', 'btn', id === d.deck.lead ? '대장으로 편성 중 · 지원 불가' : inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '1장 엔딩 후 지원 가능' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
+        const b = el('button', 'btn', id === d.deck.lead ? '대장으로 편성 중 · 지원 불가' : inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원: 1장 엔딩 필요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
         b.disabled = busy || id === d.deck.lead || (!inDeck && (isAway(d, id) || !n || d.deck.sup.length >= n));
         b.addEventListener('click', () => { send(ctx.roster, { type: 'toggle-support', id: mate(id) }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.click(); done(); renderHouse(); }); });
         act.appendChild(b);
@@ -347,7 +349,7 @@ export function createMatesView(ctx) {
       act.style.marginTop = '12px';
       const s = nextStep(m), left = sigLeft(m);
       const up = el('button', 'btn' + (left ? '' : ' glow'));
-      up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 원정에서만 힘이 돼요</small>`;
+      up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 원정 전용 (준비 중)</small>`;
       up.classList.add('pet-up');
       up.disabled = busy || left > 0;
       up.addEventListener('click', () => { send(ctx.roster, { type: 'raise-star', id: mate(id) }, renderRadio).then((r) => { if (!r.ok) return; const o = r.value?.outcome || {}; done(); renderRadio(); afterStep(id, { k: o.kind, to: o.to, star5: !!o.star5 }); }); });
@@ -402,8 +404,8 @@ export function createMatesView(ctx) {
     const odds = el('p', 'muted');
     const pct = (callOdds(d) * 100).toFixed(1);
     const pity = pityOf(d);
-    odds.textContent = `호출하면 동료 신호 ${CALL.sig}개 · 호출 대상마다 ${pct}%\n` +
-      `고르는 신호까지 ${pity - d.call.pity}번 · 원정에서도 얻어요`;
+    odds.textContent = `1회당 신호 ${CALL.sig}개 · 동료별 확률 ${pct}%\n` +
+      `${pity - d.call.pity}번 더 호출하면 동료 직접 선택`;
     call.appendChild(odds);
     renderSend();
   }

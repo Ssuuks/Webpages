@@ -91,9 +91,9 @@ test('Boss HUD shows genuine charge progress and does not label ordinary stun as
   const {bossHudModel}=await import('../../assets/battle/hud-status.js');
   const boss={hp:450,patternRoles:['charge'],chargeInterrupt:{need:60,damage:19.6}};
   const screen={L:1,t:2,phase:'arena',boss,newTelegraphs:[{source:'boss',pat:0}]};
-  assert.equal(bossHudModel(screen)[0].label,'돌진 예고 · 저지 피해 41 남음');
+  assert.equal(bossHudModel(screen)[0].label,'돌진 예고 · 쏴서 막기 41');
   assert.equal(bossHudModel({...screen,boss:{...boss,stun:1},bossChargeBlockedUntil:2.5})[0].label,'돌진 저지!');
-  assert.equal(bossHudModel({...screen,boss:{...boss,stun:1}})[0].label,'경직');
+  assert.equal(bossHudModel({...screen,boss:{...boss,stun:1}})[0].label,'보스 멈춤');
 });
 
 test('C1 boss display uses the authored form for all 115 levels, not the difficulty tag',async()=>{

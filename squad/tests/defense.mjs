@@ -126,7 +126,7 @@ test('감시탑: 1회차 L30 새벽(L30을 깨면) 1단계를 받는다 — 자�
   // 받은 감시탑이 침식되면 자동은 닫힌다(고치면 다시)
   d.fort.scar.push('tower');
   assert.equal(D.autoOpen(d), false);
-  assert.match(D.autoWhy(d), /침식/);
+  assert.match(D.autoWhy(d), /^감시탑 수리 필요$/);
 });
 
 test('자동 방어: 1.5B + 소모품을 내고 확률대로 — 막으면 코인 70% · 부품 3 · 경험치 · 깨운 사람 70%, 지면 보상 없이 잠시의 상태 · 비상은 끝난다', () => {
