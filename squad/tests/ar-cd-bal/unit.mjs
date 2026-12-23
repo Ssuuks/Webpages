@@ -275,6 +275,14 @@ test('특성: 나비 저격수 · 영차 특수병 · 쪽지 다른 지원 · �
   assert.ok(power(fx('bsupport','nabi'),['attack.mul','attack.speed'])(9)>1.25*power(fx('bsupport','newt'),['attack.mul'])(9));
   assert.deepEqual(fx('bsupport','newt').map(e=>[e.src,e.targetIds]),[[['special'],undefined]]);
 });
+test('쪽지 support: every other support number grows, the listed exceptions do not, and the screen says so',async()=>{
+  const {trainingCombatNotes}=await import('../../assets/training-guide.js');
+  assert.match(trainingCombatNotes('cat',1,2).support,/^다른 지원 효과 \+40% \(밀치기 · 코인 · 정비 제외\)$/);
+  const {readFileSync}=await import('node:fs'),src=readFileSync(new URL('../../assets/battle/runtime.js',import.meta.url),'utf8');
+  const amplified=[...src.matchAll(/support(?:Multipliers|Absolute) = \[(.*?)\]/g)].flatMap(m=>[...m[1].matchAll(/'(.*?)'/g)].map(x=>x[1]));
+  const left=content.battle.list('bsupport').filter(x=>x.id!=='bsupport:cat').flatMap(x=>x.data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects).filter(e=>!amplified.includes(e.kind)).map(e=>x.id+' '+e.kind));
+  assert.deepEqual([...new Set(left)],['bsupport:eutteum attack.rider'],'a new exception must be named on the screen');
+});
 // 2026-12-23: troop effects are shares, so they keep their worth in a large squad; a support stays below the captain's passive.
 test('보리: periodic recovery is a share of the lost troops, and the support stays below the captain passive at every level',()=>{
   const heal=key=>content.battle.require('bmod','bmod:ally-'+key).data.effects.find(e=>e.kind==='heal.periodic');

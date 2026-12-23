@@ -59,6 +59,19 @@ export function drawCrateHit(ctx, paint, x, y, w, h, density, scratch) {
   return true;
 }
 
+// Presentation-only idle loops: use the first three held poses on an ordinary atlas,
+// or the eight walk-only poses when a dedicated gait is loaded. Never use a release pose for idle.
+export function nativeFoeIdleFrame(t, seed=0, walkOnly=false, reduced=false) {
+  if (reduced) return 0;
+  const i=(Math.floor(t*(walkOnly?6:4)+seed)) & (walkOnly?7:3);
+  return walkOnly?i:(i===3?1:i);
+}
+// Planted breathing accompanies the boss pose, including a long wind-up. Real stun,
+// recovery, flight and charge poses retain their exact shape (and no extra motion in reduced mode).
+export function bossIdleBreath(t,b,{active=true,reduced=false,charge=false}={}) {
+  if(!active||reduced||charge||b.hp<=0||b.dead||b.decoy||b.stun>0||b.rest>0||b.air!=null||b.dash?.go)return 0;
+  return Math.sin(t*Math.PI*2*1.25)*.055;
+}
 /* 화면 배치: 분대는 화면 높이 약 77~80%, 짧은 화면/보스/방어전은 별도 안전 배치. 영웅과 하단 버튼 간격은 실제 제품 검수.
    카메라는 분대 24m 뒤(망원) — 분대를 아래에 두고 앞을 멀리·크게 본다(390×844에서 40m 앞 게이트 폭 25px), 분대 자리의 도트 크기는 그대로.
    far = 그리는 끝(카메라 깊이 m): 분대 앞 160m쯤까지 — 도로가 화면 17~18% 높이(지평선 바로 아래)까지 이어지고, 그 끝의 배율(px/m)은 예전 카메라의 끝(115)과 비슷하다.
@@ -3889,7 +3902,7 @@ export function createRenderer(cvs, opt = {}) {
   function drawFoe(s, f, lag, bio) {
     if (f.elite === 'mole' && !f.up) {   // 83절 땅굴 좀비: 땅속 흙더미(들썩이면 흔들린다)
       if (!project(view, f.x, 0, f.z)) return;
-      const sh = f.riseT != null ? (((time * 20) | 0) & 1 ? 1 : -1) : 0, rx = Math.max(3, 0.6 * P.s), ry = Math.max(2, 0.3 * P.s);
+      const sh = f.riseT != null ? (((time * 20) | 0) & 1 ? 1 : -1) : !reduce && (s.phase==='run'||s.phase==='arena') ? (nativeFoeIdleFrame(s.t,f.seed)===2?1:0) : 0, rx = Math.max(3, 0.6 * P.s), ry = Math.max(2, 0.3 * P.s);
       ctx.fillStyle = OUT; ellipse(P.x + sh, P.y - ry * 0.4, rx + 1, ry + 1);
       ctx.fillStyle = '#7A5A3A'; ellipse(P.x + sh, P.y - ry * 0.5, rx, ry);
       ctx.fillStyle = '#A07A50'; ctx.fillRect(Math.round(P.x + sh - rx * 0.3), Math.round(P.y - ry), 2, 1);
@@ -3931,7 +3944,7 @@ export function createRenderer(cvs, opt = {}) {
     } else if (moving || candidateAdvance) {
       const fps = f.kind === 'runner' ? 12 : f.kind === 'brute' ? 5 : 7;
       fr = FR.foe.walk[(((candidateAdvance ? s.t : time) * fps + f.seed) | 0) & 3];
-    } else fr = FR.foe.idle[((time * 2 + f.seed) | 0) & 1];
+    } else fr = !reduce&&(s.phase==='run'||s.phase==='arena') ? FR.foe.walk[((s.t * 4 + f.seed)|0)&3] : FR.foe.idle[0];
     const pxs = P.x, pys = P.y, ps = P.s;
     ctx.fillStyle = bio.shadow;
     ellipse(pxs, pys, Math.max(2, f.r * 1.1 * ps), Math.max(1, f.r * 0.4 * ps));
@@ -3965,18 +3978,20 @@ export function createRenderer(cvs, opt = {}) {
         || atlas.draw(ctx,'drumRoll',Math.abs((f.z*10)|0)%4,pxs,pys,0,white?'white':'',projectedScale(want,0.5))
       :null;
     const basePxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
-    // Only forward gait uses the walk sheet; lunge effects keep their original action cells.
-    const nativeWalkPose = !f.elite && !f.lp && !tell && (f.spd>0 || f.march) && (s.phase==='run'||s.phase==='arena');
-    const pxFoe = foeLook(f.look) || (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
+    // A living foe can step in place. Keep the walk-only art for ordinary grunts/runners
+    // and retain the original sheet during a tell, recoil or leap.
+    const liveFoe=s.phase==='run'||s.phase==='arena';
+    const spitFiring=f.kind==='spit'&&Number.isFinite(f.spitAge)&&f.spitAge<.27;
+    const nativeWalkPose=!f.elite&&!f.lp&&!tell&&!spitFiring&&liveFoe&&(f.spd>0||f.march||!reduce);
+    const walkArt=nativeWalkPose?pixelReady(pixelGrid?.foeWalks?.[f.kind]):null;
+    const lookArt=foeLook(f.look);
+    const pxFoe=lookArt||walkArt||basePxFoe;
     notePixel(pxFoe);
-    // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
-    // Cycle only the still poses while the stationary spitter waits; firing keeps its own sheet cells.
-    // This deliberately does not move the projected contact point or telegraph.
-    const idleSpit = pxFoe && f.kind==='spit' && !f.spd && !tell && !reduce && (s.phase==='run'||s.phase==='arena');
-    const idleStep = ((s.t*4+f.seed)|0)&3;
-    const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
-      : f.march ? (2 + Math.floor(f.march.stride * 4 + 1e-6)) & 7   // 행진: 한 박자에 반 걸음, 멈춘 박자에는 두 발을 디딘 칸(2·6)에 선다
-      : idleSpit ? (idleStep===3?1:idleStep) : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
+    // Action and the synchronized conductor march always outrank incidental animation.
+    // Only the sprite cell changes; no change to the foe's position, hit or next attack.
+    const nativeFoeFrame = spitFiring ? 4 : tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
+      : f.march ? (2 + Math.floor(f.march.stride * 4 + 1e-6)) & 7
+      : f.spd>0&&liveFoe?((s.t*10+f.seed)|0)&7:liveFoe?nativeFoeIdleFrame(s.t,f.seed,!!walkArt&&!lookArt,reduce):0;
     // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
     const spitRecoil = Number.isFinite(f.spitAge) && f.spitAge < .27 ? 1-f.spitAge/.27 : 0;
     if (spitRecoil && !reduce) {
@@ -4292,22 +4307,26 @@ export function createRenderer(cvs, opt = {}) {
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
     const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
-    const paintNativeBoss = variant => {
-      const kick=b.hp>0&&!reduce&&!b.decoy?bossKick:0;
-      if(kick>.04){ // 맞는 순간: 발은 땅에 두고 몸이 눌렸다 펴진다(판정·위치 불변)
-        ctx.save();ctx.translate(px,Math.round(py)-Math.round(kick*1.6));ctx.scale(1+.055*kick,collapse*(1-.075*kick));ctx.translate(-px,-Math.round(py));
-        atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);ctx.restore();
-      } else if(collapse!==1){
-        ctx.save();ctx.translate(0,Math.round(py));ctx.scale(1,collapse);ctx.translate(0,-Math.round(py));
-        atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);ctx.restore();
-      } else atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);
+    // Animate the held body around the same foot anchor; the hit/attack pose is unchanged.
+    const breath=bossIdleBreath(s.t,b,{active:s.phase==='run'||s.phase==='arena',reduced:reduce,charge:!!chargePose});
+    const scaleY=collapse*(1+breath), scaleX=1-breath*.45;
+    const paintBossBody = (paint,native=true) => {
+      const kick=native&&b.hp>0&&!reduce&&!b.decoy?bossKick:0;
+      const sy=native?scaleY:1+breath;
+      if(kick>.04 || sy!==1 || scaleX!==1){
+        ctx.save();ctx.translate(px,Math.round(py)-(kick>.04?Math.round(kick*1.6):0));
+        ctx.scale(scaleX*(kick>.04?1+.055*kick:1),sy*(kick>.04?1-.075*kick:1));
+        ctx.translate(-px,-Math.round(py));paint();ctx.restore();
+      }else paint();
     };
+    const paintNativeBoss = variant => paintBossBody(()=>atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale));
     if(pxBoss) {
       paintNativeBoss('');
       const crown=bossSource?.inkTop?.[nativeBossFrame];
-      if(Number.isFinite(crown)&&b.hp>0&&!b.decoy){const h=Math.max(12,-crown*nativeBossScale+footOffset);hitBody={x:px,foot:py,h,half:h*.52};}
-      if(Number.isFinite(crown)&&!b.decoy)bossDamageAnchor={x:px,y:py+(nativeBossY+crown*nativeBossScale-py)*collapse};
+      if(Number.isFinite(crown)&&b.hp>0&&!b.decoy){const h=Math.max(12,(-crown*nativeBossScale+footOffset)*scaleY);hitBody={x:px,foot:py,h,half:h*.52*scaleX};}
+      if(Number.isFinite(crown)&&!b.decoy)bossDamageAnchor={x:px,y:py+(nativeBossY+crown*nativeBossScale-py)*scaleY};
     }
+    else if(breath)paintBossBody(()=>atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale),false);
     else atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
     // Read-only screen anchor from the exact interpolated boss draw (including shake).
     if(liveHud&&b.hp>0&&!b.dead&&!b.decoy){const x=px*cssPer,y=py*cssPer;
@@ -4317,6 +4336,7 @@ export function createRenderer(cvs, opt = {}) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.72;
       if(pxBoss) paintNativeBoss('white');
+      else if(breath)paintBossBody(()=>atlas.draw(ctx, (parade || candidate ? body : bs), spriteFrame, px, py, 0, 'white', scale),false);
       else atlas.draw(ctx, (parade || candidate ? body : bs), spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
