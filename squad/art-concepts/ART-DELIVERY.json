@@ -6095,6 +6095,22 @@
       "owner": "A3",
       "status": "READY",
       "notes": "아침이 온 공원 출구. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn.base",
+      "assetKey": "fullbody.mungchi.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/art-concepts/br-character/mungchi/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 전용 기본 전신 투명 여백 정규화. 기존 합류·편성·전투 정본 유지."
     }
   ],
   "assets": [
@@ -7294,20 +7310,20 @@
       }
     },
     {
-      "assetId": "fullbody.mungchi.vn.pose.happy.36f3c2d84c07",
+      "assetId": "fullbody.mungchi.vn.pose.happy.b0eb34983e26",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
         "recordId": "slots.happy",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "abd4be7d94965442bdcc0670cd3361729b9e4262"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v01.webp",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v02-standard.webp",
         "mime": "image/webp",
-        "bytes": 180402,
-        "sha256": "36f3c2d84c07753ce893399f4b14f7188ff047e3cce581455896cf97fed85432",
-        "gitBlobSha": "dcf3b42019de3bbdb03fe348ed59aa31da678d5c",
+        "bytes": 204438,
+        "sha256": "b0eb34983e26be253c64415d44de30702de3d317af7a616fd93138b4e04ec1d2",
+        "gitBlobSha": "3f08629b74533c574f0d52f37f68836e440177bc",
         "width": 1024,
         "height": 1536
       },
@@ -7338,6 +7354,7 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v02-standard.webp",
           "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v01.webp"
         ],
         "reviewedSourceRefs": [
@@ -7347,24 +7364,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
       }
     },
     {
-      "assetId": "fullbody.mungchi.vn.pose.sad.8d484349da41",
+      "assetId": "fullbody.mungchi.vn.pose.sad.560ab0ef56cd",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
         "recordId": "slots.sad",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "abd4be7d94965442bdcc0670cd3361729b9e4262"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v01.webp",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v02-standard.webp",
         "mime": "image/webp",
-        "bytes": 175968,
-        "sha256": "8d484349da41baa4e09a69638ed2600a0409cbaaef1e95caa4f5318506fa1fe7",
-        "gitBlobSha": "4634f1678119b8ecf907391c7dda02a327d39323",
+        "bytes": 195308,
+        "sha256": "560ab0ef56cd65aa66ac13c9a0fe588ac1f7b4acfc1cffeaa0686311d7de4ca8",
+        "gitBlobSha": "25753905c21b1de6e6dfcd082890214221efa29b",
         "width": 1024,
         "height": 1536
       },
@@ -7395,6 +7412,7 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v02-standard.webp",
           "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v01.webp"
         ],
         "reviewedSourceRefs": [
@@ -7404,24 +7422,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
       }
     },
     {
-      "assetId": "fullbody.mungchi.vn.pose.serious.0e22e6be65ba",
+      "assetId": "fullbody.mungchi.vn.pose.serious.cf7baf3979a6",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
         "recordId": "slots.serious",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "abd4be7d94965442bdcc0670cd3361729b9e4262"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v01.webp",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v02-standard.webp",
         "mime": "image/webp",
-        "bytes": 190856,
-        "sha256": "0e22e6be65bafb2fedde4563943a01a910e7fd8df8d4fe67eabbe0140043563d",
-        "gitBlobSha": "6ce94efe62b6b1744f8d0aa1320fb736fde0d156",
+        "bytes": 212654,
+        "sha256": "cf7baf3979a6819318cf04d33005bf1c476583ef2f8c990937292525a5d354ee",
+        "gitBlobSha": "7869038ffe8571710e0d81e738190b229295d2e2",
         "width": 1024,
         "height": 1536
       },
@@ -7452,6 +7470,7 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v02-standard.webp",
           "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v01.webp"
         ],
         "reviewedSourceRefs": [
@@ -7461,24 +7480,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
       }
     },
     {
-      "assetId": "fullbody.mungchi.vn.pose.signature.2204d7d9ffae",
+      "assetId": "fullbody.mungchi.vn.pose.signature.93229536cd07",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
         "recordId": "slots.signature",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "abd4be7d94965442bdcc0670cd3361729b9e4262"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v02-standard.webp",
         "mime": "image/webp",
-        "bytes": 204946,
-        "sha256": "2204d7d9ffae308d6d986784bbb7c1d0be015f8b5acfae5922cf067d89dee54e",
-        "gitBlobSha": "d6e53750c0c61910bf46f2cf2a9f50857914f4be",
+        "bytes": 239452,
+        "sha256": "93229536cd078a69b26c023ebd268ce5b04fd4a262d171130f1ca79c7ddb402d",
+        "gitBlobSha": "d64e182d5ea9b82bc7c0de4ee91a7917a5f7aec0",
         "width": 1024,
         "height": 1536
       },
@@ -7509,6 +7528,7 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v02-standard.webp",
           "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp"
         ],
         "reviewedSourceRefs": [
@@ -7518,7 +7538,7 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
       }
     },
     {
@@ -32363,6 +32383,64 @@
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
       }
+    },
+    {
+      "assetId": "fullbody.mungchi.vn.base.e100dd560f42",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
+        "recordId": "normal",
+        "commit": "abd4be7d94965442bdcc0670cd3361729b9e4262"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp",
+        "mime": "image/webp",
+        "bytes": 250538,
+        "sha256": "e100dd560f42563bad9ce0418397db244433b376ff6f8ebaa9f27f20a80aa090",
+        "gitBlobSha": "b2194da380f3ffba9d5f652b634564763418a9af",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "mungchi",
+        "actorId": "mungchi",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/mungchi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp",
+          "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
+      }
     }
   ],
   "bindings": [
@@ -32539,32 +32617,32 @@
       "assetKey": "fullbody.mungchi.vn.pose.happy",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:mungchi",
-      "assetId": "fullbody.mungchi.vn.pose.happy.36f3c2d84c07",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.mungchi.vn.pose.happy.b0eb34983e26",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
     },
     {
       "demandId": "demand.fullbody.mungchi.vn.pose.sad",
       "assetKey": "fullbody.mungchi.vn.pose.sad",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:mungchi",
-      "assetId": "fullbody.mungchi.vn.pose.sad.8d484349da41",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.mungchi.vn.pose.sad.560ab0ef56cd",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
     },
     {
       "demandId": "demand.fullbody.mungchi.vn.pose.serious",
       "assetKey": "fullbody.mungchi.vn.pose.serious",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:mungchi",
-      "assetId": "fullbody.mungchi.vn.pose.serious.0e22e6be65ba",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.mungchi.vn.pose.serious.cf7baf3979a6",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
     },
     {
       "demandId": "demand.fullbody.mungchi.vn.pose.signature",
       "assetKey": "fullbody.mungchi.vn.pose.signature",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:mungchi",
-      "assetId": "fullbody.mungchi.vn.pose.signature.2204d7d9ffae",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.mungchi.vn.pose.signature.93229536cd07",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
     },
     {
       "demandId": "demand.fullbody.nabi.vn.pose.happy",
@@ -34479,6 +34557,14 @@
       "visibilityRef": "scene:c02p01_meal",
       "assetId": "fullbody.urak.vn.human.059f6dfd2809",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
+    },
+    {
+      "demandId": "demand.fullbody.mungchi.vn.base",
+      "assetKey": "fullbody.mungchi.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:mungchi",
+      "assetId": "fullbody.mungchi.vn.base.e100dd560f42",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
     }
   ],
   "specialArt": {
@@ -35067,19 +35153,19 @@
     },
     {
       "id": "product.art-concepts.br-character.mungchi.mungchi-vn-pose-happy-v01",
-      "source": "delivery:fullbody.mungchi.vn.pose.happy.36f3c2d84c07"
+      "source": "delivery:fullbody.mungchi.vn.pose.happy.b0eb34983e26"
     },
     {
       "id": "product.art-concepts.br-character.mungchi.mungchi-vn-pose-sad-v01",
-      "source": "delivery:fullbody.mungchi.vn.pose.sad.8d484349da41"
+      "source": "delivery:fullbody.mungchi.vn.pose.sad.560ab0ef56cd"
     },
     {
       "id": "product.art-concepts.br-character.mungchi.mungchi-vn-pose-serious-v01",
-      "source": "delivery:fullbody.mungchi.vn.pose.serious.0e22e6be65ba"
+      "source": "delivery:fullbody.mungchi.vn.pose.serious.cf7baf3979a6"
     },
     {
       "id": "product.art-concepts.br-character.mungchi.mungchi-vn-pose-signature-v01",
-      "source": "delivery:fullbody.mungchi.vn.pose.signature.2204d7d9ffae"
+      "source": "delivery:fullbody.mungchi.vn.pose.signature.93229536cd07"
     },
     {
       "id": "product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01",
@@ -36463,6 +36549,10 @@
     {
       "id": "product.art-concepts.br-character.urak.urak-fullbody-human-v01-transparent",
       "source": "delivery:fullbody.urak.vn.human.059f6dfd2809"
+    },
+    {
+      "id": "product.art-concepts.br-character.mungchi.mungchi-vn-base-v02-standard",
+      "source": "delivery:fullbody.mungchi.vn.base.e100dd560f42"
     }
   ]
 }
