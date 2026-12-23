@@ -7,6 +7,11 @@ v3_growth_role: "운영형"
 c01_appearance: "이 색인에서 근거 없음"
 c01_regions: []
 c01_scene_count: 0
+c02_regions: ["C02-P01","C02-P02","C02-P04","C02-P05","C02-P06"]
+c02_scene_count: 10
+join_kind: "c01-c02-perfect"
+join_at: 90
+support_eligible: true
 exclusive_gear_reference: false
 sd_status: "도트화 입력 승인"
 hd3_status: "제품 HD3 등록"
@@ -22,6 +27,7 @@ hd3_status: "제품 HD3 등록"
 - [SD 승인 입력 manifest](../../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json): 도트화 입력 승인
 - 개별 무기·공구 원화 등록 없음 ([외형 참조 목록](../../../../art-concepts/bg3-sd-roster-v2/weapons/README.md))
 - [HD3 제품 등록](../../../../assets/pix/bg3-source.js): 제품 HD3 등록 · [등록 모듈](../../../../assets/pix/hero64/click.js)
+- 전투 합류: **C01 115판·C02 90판 모두 ★3** · 지원 가능: 예. NPC 등장·소유·출격은 별도 조건. [합류 정의](../../../../assets/catalog/roster-legacy-data.js) · [진도 가드](../../../../assets/domain/roster.js)
 
 ## 훈련소와 출격 정비
 
@@ -43,5 +49,16 @@ hd3_status: "제품 HD3 등록"
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.
 
 일치 자료 없음. 캐릭터가 없다는 판정은 아니다.
+
+## C02 제품 서사 근거
+
+실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
+- [C02-P01](../objects/phases/c02-p01.md) (1장면) · `br_click_discover` · [원고](../../cast/click.md)
+- [C02-P02](../objects/phases/c02-p02.md) (1장면) · `br_click_settle` · [원고](../../cast/click.md)
+- [C02-P04](../objects/phases/c02-p04.md) (1장면) · `br_click_pair_puppy_01` · [원고](../../cast/click.md)
+- [C02-P05](../objects/phases/c02-p05.md) (3장면) · `c02p05_depart` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P06](../objects/phases/c02-p06.md) (4장면) · `chief56` · [원고](../../../../lore/SCENARIO.md)
+
+[동료·편성·지원](../objects/systems/formation-roster.md) · [자동 발동](../objects/systems/hero-automation.md)
 
 [조회 시작점](../index.md)

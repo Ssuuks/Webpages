@@ -15,5 +15,8 @@ native_hd3_status: "HD3 등록"
 - [제품 전투 카탈로그](../../../../assets/catalog/battle-foes.js): bboss:forest-king · 연결 키 kingboss:forest-king
 - [기존 적 작업판](../../FOE-BOARD.md)은 탐색용. 실제 수치·등급·행동은 카탈로그에서 확인.
 - [HD3 등록](../../../../assets/pix/bg3-native-roster.js): HD3 등록 · [등록 파일](../../../../assets/pix/native-actors/boss-named-forest-king-8x1.png) · [표시 코드](../../../../assets/render.js). 등록은 해당 판 출현·로딩 성공·전용 동작까지 보장하지 않는다.
+- [보스 전투/경고](../objects/systems/boss-duel.md) · 실제 패턴 종류: summon, volley, combo
+- 본편 출현 P: [C01-P04](../objects/phases/c01-p04.md)
+- [인물/보스 정본](../../bosses/bogeul.md)
 
 [엔진 상태 지도](../engine.md)
