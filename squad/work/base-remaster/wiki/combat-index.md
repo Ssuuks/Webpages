@@ -28,6 +28,7 @@
 | [곰곰이](encounters/bboss-park-king.md) | 진보스 | bboss:park-king | 5 | HD3 등록 |
 | [빙수](encounters/bboss-snow.md) | 네임드 보스 | bboss:snow | 5 | HD3 등록 |
 | [빙수](encounters/bboss-snow-king.md) | 진보스 | bboss:snow-king | 5 | HD3 등록 |
+| [행진 악대](encounters/bfoe-band.md) | 보스 소환물 | bfoe:band | 1 | HD3 등록 없음 |
 | [자폭](encounters/bfoe-bomb.md) | 특수 적 | bfoe:bomb | 2 | HD3 등록 |
 | [거구](encounters/bfoe-brute.md) | 일반 적 | bfoe:brute | 3 | HD3 등록 |
 | [대포](encounters/bfoe-cannon.md) | 특수 적 | bfoe:cannon | 3 | HD3 등록 |
@@ -36,6 +37,7 @@
 | [불](encounters/bfoe-firez.md) | 특수 적 | bfoe:firez | 2 | HD3 등록 |
 | [기본](encounters/bfoe-grunt.md) | 일반 적 | bfoe:grunt | 1 | HD3 등록 |
 | [치유](encounters/bfoe-healer.md) | 특수 적 | bfoe:healer | 3 | HD3 등록 |
+| [불붙은 석탄](encounters/bfoe-hot-coal.md) | 전투 오브젝트 | bfoe:hot-coal | 2 | 별도 렌더 경로 |
 | [불붙은 드럼통](encounters/bfoe-hot-drum.md) | 전투 오브젝트 | bfoe:hot-drum | 2 | 별도 렌더 경로 |
 | [얼음](encounters/bfoe-ice.md) | 특수 적 | bfoe:ice | 2 | HD3 등록 |
 | [도약](encounters/bfoe-leap.md) | 특수 적 | bfoe:leap | 2 | HD3 등록 |
@@ -46,6 +48,7 @@
 | [질주](encounters/bfoe-runner.md) | 일반 적 | bfoe:runner | 2 | HD3 등록 |
 | [얼어붙은 보초](encounters/bfoe-sentry.md) | 보스 소환물 | bfoe:sentry | 1 | HD3 등록 없음 |
 | [방패](encounters/bfoe-shield.md) | 특수 적 | bfoe:shield | 3 | HD3 등록 |
+| [눈덩이](encounters/bfoe-snowball.md) | 전투 오브젝트 | bfoe:snowball | 2 | 별도 렌더 경로 |
 | [독침](encounters/bfoe-spit.md) | 일반 적 | bfoe:spit | 2 | HD3 등록 |
 | [분열](encounters/bfoe-split.md) | 특수 적 | bfoe:split | 2 | HD3 등록 |
 | [게이트 도둑](encounters/bfoe-thief.md) | 특수 적 | bfoe:thief | 2 | HD3 등록 |
