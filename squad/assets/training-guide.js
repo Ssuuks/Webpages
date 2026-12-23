@@ -56,7 +56,7 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
   return {
     skill: `지금 병력의 ${percent(atLevel(grant.fractionByLevel, lv))}% 즉시 합류 · 스킬 충전 ${kit.cd}초`,
     passive: `상자에서 얻는 병력 +${percent(atLevel(passive.value, lv) - 1)}%`,
-    support: '상자·스킬 병력 증가 · 게이트 손실 감소'
+    support: '상자 병력 증가 · 코인 2배 기회'
   };
 }
 
@@ -110,7 +110,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
         case 'gain.mul': return [`${e.causes?.includes('skill') ? '상자·스킬' : '상자'} 병력 +${pct(v - 1)}`];
         case 'kit.duration': return [`대장 스킬 지속 시간 +${pct(v - 1)}`];
         case 'kit.charge': return [`대장 스킬 충전 속도 +${pct(v - 1)}`];
-        case 'support.amp': return [`다른 지원 효과 +${pct(v - 1)}`];
+        case 'support.amp': return [`다른 지원 효과 +${pct(v - 1)} (밀치기 · 코인 · 정비 제외)`];   // 수치 효과만 커진다: runtime.js supportMultipliers · supportAbsolute
         default: return [];
       }
     }));
