@@ -1,4 +1,4 @@
-// 2026-12-22 user decision: map types are variable bundles of one generator; ten C02 stages use them (기본 + 네 유형 once each, 보급로 in five later regions).
+// 2026-12-22 user decision: map types are variable bundles of one generator; twelve C02 stages use them (기본 + 네 유형 once each, 보급로 in seven later stages).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {MAP_TYPES,MAP_VARS,MAP_FOES,MAP_HP_SCALE,mapRecipe,mapPlan,buildMap,mapHpScale} from '../../assets/mode/map-types.js';
@@ -65,9 +65,9 @@ test('types name only real guns, ammo, captains and road foes; 기본 favours no
   }
   assert.deepEqual(Object.values(MAP_TYPES.basic.fits).flat(),[]);
 });
-test('ten C02 stages are drawn by type: the first five once each, then 보급로 once per later region; never double-tuned, the others keep their road',()=>{
+test('twelve C02 stages are drawn by type: the first five once each, then 보급로 in every later region; never double-tuned, the others keep their road',()=>{
   const ids=Object.keys(C02_MAP_TYPES);
-  assert.deepEqual(ids.filter(id=>C02_MAP_TYPES[id].type==='supply').map(id=>id.split(':')[0]),['C02-P02','C02-P03','C02-P04','C02-P05','C02-P06']);
+  assert.deepEqual(ids.filter(id=>C02_MAP_TYPES[id].type==='supply').map(id=>id.split(':')[0]),['C02-P02','C02-P03','C02-P04','C02-P05','C02-P05','C02-P06','C02-P06']);
   assert.deepEqual(Object.values(C02_MAP_TYPES).map(x=>x.type).filter(t=>t!=='supply').sort(),Object.keys(MAP_TYPES).filter(t=>t!=='supply').sort());
   for(const profile of C02_STAGES){
     const level=prepareC02CampaignLevel(profile.chapterLevel),typed=C02_MAP_TYPES[profile.id];
@@ -79,7 +79,22 @@ test('ten C02 stages are drawn by type: the first five once each, then 보급로
     const text=stageTypeText(prepareCampaignStageDefinition(profile.chapterLevel,2));
     assert.equal(text.name,MAP_TYPES[typed.type].name);assert.ok(text.line);
   }
-  assert.equal(ids.length,10);
+  assert.equal(ids.length,12);
+});
+test('guarded 보급로 (user decision 2026-12-23): hazards stand only in the crates\' own lane, and 이슬 with 짤랑 beats either alone',()=>{
+  const guarded=Object.entries(C02_MAP_TYPES).filter(([,x])=>x.vars.guard);
+  assert.deepEqual(guarded.map(([id])=>id),['C02-P05:11','C02-P06:8','C02-P06:13']);
+  const play=(L,hero,sup=[])=>[1,2,3].reduce((a,seed)=>{const r=playStage(content,L,{hero,supports:sup.map(id=>({id,lv:10})),unit:['medic','sniper','rocket'][seed-1],seed});assert.ok(r.won,hero+' L'+L);return a+r.troops;},0);
+  for(const L of [66,78,83]){
+    const level=prepareC02CampaignLevel(L),crates=level.props.filter(p=>p.reward?.type==='men'),near=z=>crates.find(c=>c.z-z>0&&c.z-z<=13);
+    const text=stageTypeText(prepareCampaignStageDefinition(L,2));
+    assert.deepEqual(text.fits.heroes,['puppy','sprite']);assert.match(text.line,/위험물/);
+    // The guarded crates' hazards keep to the crate's half of the road, so walking past on the other side costs nothing.
+    let lanes=0;for(const h of [...level.saws.map(x=>({x:x.x,z:x.z})),...level.rocks,...level.mines]){const c=near(h.z);if(c&&Math.abs(h.x-(c.x0+c.x1)/2)<=1.9)lanes++;}
+    assert.ok(lanes>=12,'L'+L+' '+lanes);
+  }
+  const both=play(78,'sprite',['puppy']);
+  assert.ok(both>play(78,'sprite')*1.15);assert.ok(both>play(78,'puppy')*1.05);
 });
 test('보급로: crates carry about half of the growth, so the captain of crates arrives with clearly more troops',()=>{
   for(const L of [28,48]){

@@ -11,7 +11,7 @@ aliases: ["swarm","대량발생"]
 
 현행 제품 정의 · 실제 출격/보유/화면은 조건별로 확인
 
-- 길을 꽉 채운 적이 쉬지 않고 밀려와요 · 생성기 기본 변수 `boxes`=0 · `troops`=130 · `length`=440 · `crowd`=20 · `waves`=7 · `walls`=0 · `traps`=0 · `supply`=4 · `tough`=170.
+- 길을 꽉 채운 적이 쉬지 않고 밀려와요 · 생성기 기본 변수 `boxes`=0 · `guard`=0 · `troops`=130 · `length`=440 · `crowd`=20 · `waves`=7 · `walls`=0 · `traps`=0 · `supply`=4 · `tough`=170.
 - 현행 생성기 배치: `C02-P01:7` (seed 101) · [실제 판별 보정](../../../../../assets/mode/c02-balance.js).
 - 1장 배치: L15·50·65·75·95·100·115 · [C01_SCENES](../../../../../assets/mode/c01-campaign.js).
 - 유리한 편성(봇 측정, 보유한 것만 표시): [산탄총](../weapons/shotgun.md) · [관통탄](../ammo/pierce.md) · [전격탄](../ammo/shock.md) · [부식탄](../ammo/acid.md) · [딸깍](../../heroes/hero-click.md) · [이슬](../../heroes/hero-sprite.md) · [모루](../../heroes/hero-fox.md). 기존 맵에 이 유불리를 추정해서 표시하지 않는다.

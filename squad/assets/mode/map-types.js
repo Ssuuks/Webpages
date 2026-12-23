@@ -40,8 +40,9 @@ export const MAP_VARS = Object.freeze({
   supply: {name:'증원',    min:2,   max:6,   step:1,  unit:'번'},
   troops: {name:'기준 병력', min:40, max:900, step:5, unit:'명'},
   tough:  {name:'적 체력', min:30,  max:600, step:5,  unit:'%'},
+  guard:  {name:'상자 앞 함정', min:0, max:6, step:1,  unit:'개'},
 });
-const type = (name, line, vars, mix, form, fits) => Object.freeze({name, line, vars:Object.freeze({boxes:0, troops:130, ...vars}), mix, form, fits:Object.freeze({guns:[], ammo:[], heroes:[], ...fits})});
+const type = (name, line, vars, mix, form, fits) => Object.freeze({name, line, vars:Object.freeze({boxes:0, guard:0, troops:130, ...vars}), mix, form, fits:Object.freeze({guns:[], ammo:[], heroes:[], ...fits})});
 /** The presets. `crates` = its crates carry the growth together with the gates, so `troops` counts them (elsewhere a crate is a bonus). `fits` is what bots did clearly better with (CD-BAL-DESIGN §3.10); the sortie card shows the part the player owns. */
 export const MAP_TYPES = Object.freeze({
   basic: type('기본', '여러 적과 벽, 함정이 고루 섞인 보통 길',
@@ -77,7 +78,7 @@ export function mapRecipe({preset = 'basic', vars = {}, mix, form, pieces, seed 
   for (const [k, list] of Object.entries(pieces ?? {})) if (!Object.hasOwn(MAP_PIECES, k) || !Array.isArray(list) || !list.length || list.some(x => !Object.hasOwn(MAP_PIECES[k], x))) throw new RangeError('Unknown map piece: ' + k + ' ' + list);
   const g = seeded(seed ^ 0x51ed), out = {};
   for (const [k, d] of Object.entries(MAP_VARS)) {
-    const shake = k === 'boxes' || k === 'troops' ? 0 : (g() * 2 - 1) * jitter * .25;
+    const shake = k === 'boxes' || k === 'guard' || k === 'troops' ? 0 : (g() * 2 - 1) * jitter * .25;
     const v = vars[k] ?? p.vars[k] * (1 + shake);
     if (!Number.isFinite(v)) throw new RangeError('Map variable needs a number: ' + k);
     out[k] = clamp(Math.round(v / d.step) * d.step, d.min, d.max);
@@ -194,6 +195,13 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, units
         if (what === 'lucky') { const lg = nid(), sizes = [0, 1, 2], turn = Math.floor(g() * 3); for (let i = 0; i < 3; i++) put(q(i * 10 / 3 - 4.333), q(i * 10 / 3 - 2.333), hp(n * .35), {type: 'lucky', size: sizes[(i + turn) % 3]}, {luck: true, lg}); }
         else {
           put(x0, x0 + 2.2 === 3.6 ? 3.6 : q(x0 + 2.2), h, what === 'men' ? {type: 'men', v: Math.max(1, Math.round((ramp ? n * CRATE_GAIN : gain * (counted ? BOX_SHARE : .4))))} : what === 'gun' ? {type: 'gun'} : what === 'coin' ? {type: 'coin', v: 8} : {type: 'unit', k: what});
+          // The last `guard` crates have a hazard in their own lane, on the way to them: the other side stays clear.
+          if (box > v.boxes - v.guard) {
+            const c = side * 2.5, trap = ['rock','saw','mine'][box % 3];
+            if (trap === 'saw') for (const d of [10, 5]) lv.saws.push({id: nid(), z: q(z - d), x: c, xa: c - 1.2, xb: c + 1.2, spd: 4.5, dir: 1, w: 1.1});
+            if (trap === 'rock') for (const d of [12, 8, 4]) lv.rocks.push({x: q(c), z: q(z - d)});
+            if (trap === 'mine') for (let x = -1.8; x <= 1.8; x += .9) lv.mines.push({x: q(c + x), z: q(z - 6)});
+          }
           if (ramp && what === 'men') n *= CRATE; else if (counted && what === 'men') n += gain * BOX_SHARE * CRATE_AIM;
         }
       }

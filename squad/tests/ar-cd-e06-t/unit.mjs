@@ -408,8 +408,8 @@ test('E06 approved alternatives have bound content and replacement display descr
  assert.equal(productContentDescriptions['relic:boots'],undefined);
  assert.match(productContentDescriptions['relic:resonator'],/12%.*30%.*0.6초/);
  assert.match(productContentDescriptions['enh:flame.legend'],/15%.*지대 밖/);
- assert.match(productContentDescriptions['supply:revive'],/출격당 1회.*100%/);
- assert.match(productContentDescriptions['spevo2:medic'],/구간당 1회.*50%/);
+ assert.match(productContentDescriptions['supply:revive'],/전투 손실.*100%.*출격당 1번/);
+ assert.match(productContentDescriptions['spevo2:medic'],/전투 손실.*50%.*구간마다 1번/);
 });
 
 test('E06-C production guard on heavy loss: first three protected, then no extra draw or troop sacrifice',()=>{

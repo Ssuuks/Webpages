@@ -29,7 +29,7 @@ import {createProductBattleContent,productCombos,productContentDescriptions} fro
 import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
-import {mountLiveStatus,mountBossStatus,patIcon} from './battle/hud-status.js';
+import {mountLiveStatus,mountRecovery,mountBossStatus,patIcon} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stage-definition.js';
@@ -147,7 +147,9 @@ const graphicsQuery = new URLSearchParams(location.search);
 const renderer = createProductBattleRenderer(cvs,{legacy:graphicsQuery.get('battleArt')==='legacy'||graphicsQuery.get('hd')==='0',pixelGrid:graphicsQuery.get('pixelGrid')==='0'?null:undefined});
 renderer.setBossBand(bossBand);
 renderer.setLiveHud(true);
-const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'));
+const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'),
+  {kills:$('hudKills'),distance:$('hudDistance'),effects:$('hudEffects'),hero:$('hudHero')});
+const updateRecovery=mountRecovery($('hudRecovery'));
 const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'),$('skillMode'));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
@@ -2543,7 +2545,7 @@ function startLevel(L, opts = {}) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = '';
+  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -2603,7 +2605,7 @@ function startRaid(level, st, meta) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = '';
+  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -2893,7 +2895,14 @@ function renderNotes() {
   }
 }
 const relicTix = () => (data.endless && data.endless.rtix) | 0;
-const supplyText = id => productContentDescriptions['supply:'+id]??SUPPLY[id].text();
+/* 지금 전투가 실제로 쓰는 효과의 글이 있으면 그 글, 없으면 옛 글(카드 · 일시정지가 같이 쓴다) */
+const liveText = (key, old) => productContentDescriptions[key] ?? old();
+const supplyText = id => liveText('supply:'+id, SUPPLY[id].text);
+const comboLine = id => liveText('combo:'+(id==='cureMedic'?'executeMedic':id), () => comboText(id, !!bldOf(s)));
+/* 강화는 한 단계뿐이다(battle-variants maxLv 1) — 또 뽑아도 수치를 키워 보여 주지 않는다 */
+const enhLine1 = (id, kind) => id==='cure' ? '소멸한 적 주변에 추가 피해' : liveText('enh:'+id+'.'+kind, () => ENH[id][kind].text(1));
+const evoText = id => liveText('spevo1:'+id, () => SP_EVO[id].text().replace(/^Lv\d+: /, ''));
+const evo2Text = id => liveText('spevo2:'+id, () => SP_EVO2[id].text().replace(/^Lv\d+: /, ''));
 /* 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost }. 유물은 열린 것만, 합계가 가진 코인보다 많으면 아무것도 안 산다 */
 function supplyNow(U = endlessUnlocksNow()) {
   const P = data.supply || {};
@@ -3264,7 +3273,7 @@ function startEndless(opts = {}) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = '';
+  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -3536,7 +3545,7 @@ function cardText(c) {
     const pair = U.pair && s && s.hero && HEROES[s.hero.id] && HEROES[s.hero.id].match === c.u ? ` · ${U.pair(c.to || 1)}` : '';
     if (c.n) {
       // 개편 판: 등급만큼 한 번에 오른다(합류도 Lv n으로). 위력 배수·전문화 안내
-      const hint = SP_EVO[c.u] && c.to < BUILD.evo ? ` · Lv${LV(BUILD.evo)}부터 ${SP_EVO[c.u].text().replace(/^Lv\d+: /, '')}` : '';
+      const hint = SP_EVO[c.u] && c.to < BUILD.evo ? ` · Lv${LV(BUILD.evo)}부터 ${evoText(c.u)}` : '';
       const delta = deltaOf('unit', c.u, c.from || 0, c.to);
       if (bldOf(s)) {   // 39.2
         const L2 = c.from ? bldCardLines(spUp(c.u, c.from) + spPowText(c.u, c.from), spUp(c.u, c.to) + spPowText(c.u, c.to), c, [pair.replace(/^ · /, ''), hint.replace(/^ · /, '')])
@@ -3577,16 +3586,12 @@ function cardText(c) {
   const A = battleAmmoText(c.to,gunNow());
   return { kind: '탄종 바꾸기', lead: '', from: ammoName(c.from), to: ammoName(c.to), det: A.bad ? `${A.good} · 대신 ${A.bad}` : A.good, col: AMMO[c.to] ? AMMO[c.to].color : '#fff', icon: '' };
 }
-/* 강화 단계 표시: 두 장째부터 Ⅱ·Ⅲ… */
-const ROMAN = ['', '', ' Ⅱ', ' Ⅲ', ' Ⅳ', ' Ⅴ', ' Ⅵ', ' Ⅶ', ' Ⅷ', ' Ⅸ', ' Ⅹ'];
-const enhRoman = (n) => (n >= 2 ? ROMAN[n] || ` ×${n}` : '');
-/* 카드 등급 = 강화: 희귀·전설 카드가 더하는 부가 능력·규칙(이미 가진 강화면 한 단계 세진다) */
+/* 카드 등급 = 강화: 희귀·전설 카드가 더하는 부가 능력·규칙(이미 가진 강화면 그대로라고 알린다) */
 function enhText(c) {
   const E = c.enh && ENH[c.enhId] ? ENH[c.enhId][c.enh] : null;
   if (!E) return '';
-  const n = enhN(s, c.enhId, c.enh === 'rare' ? 'r' : 'l');   // 이미 가진 수 — 있으면 '전 → 후'로(무엇이 얼마나 세지는지)
-  const body = c.enhId==='cure'?'소멸한 적 주변에 추가 피해':c.enh === 'rare' ? E.text(enhStr(n + 1), n ? enhStr(n) : undefined) : E.text() + (n ? ` · 세기 ×${enhStr(n)} → ×${enhStr(n + 1)}` : '');
-  return ` · ${c.enh === 'rare' ? '희귀' : '전설'} 강화${enhRoman(n + 1)}: ${body}`;   // 36절: 강화 이름 대신 효과만(이름은 일시정지 칸에)
+  const own = enhN(s, c.enhId, c.enh === 'rare' ? 'r' : 'l') > 0;
+  return ` · ${c.enh === 'rare' ? '희귀' : '전설'} 강화: ${own ? '이미 있음 (더 세지지 않음)' : enhLine1(c.enhId, c.enh)}`;   // 36절: 강화 이름 대신 효과만(이름은 일시정지 칸에)
 }
 /* 고른 뒤 알림의 앞부분: '병력 +43' · '무기 2단계' · '저격수 합류' · '관통탄 장전' */
 function cardDone(c) {
@@ -3632,7 +3637,7 @@ function pickSummary(picks) {
 function pickSummaryText(info,t,syn){
   const gun=info.k==='gun'&&bldOf(s);
   const combos=(info.combos||[]).filter(id=>COMBOS[id]);
-  const synergy=combos.map(id=>COMBOS[id].name+': '+comboText(id,!!bldOf(s))).join(' · ');
+  const synergy=combos.map(id=>COMBOS[id].name+': '+comboLine(id)).join(' · ');
   const rank=t.n>=2?RARITY[Math.min(3,t.n)]+(bldOf(s)?'':' +'+t.n):'';
   const kind=gun?'총 강화':t.kind;
   const change=[!gun&&t.lead,t.from&&t.from+' →',t.to].filter(Boolean).join(' ');
@@ -4139,7 +4144,7 @@ const partName = (x) => (AMMO[x] ? fxName(x) : UNITS[x] ? UNITS[x].name : HEROES
 function enhLines(id) {
   const out = [];
   if (!ENH[id]) return out;
-  for (const [kind, key, nm] of [['legend', 'l', '전설'], ['rare', 'r', '희귀']]) { const n = enhN(s, id, key); if (n) out.push(`${nm} 강화${enhRoman(n)}: ${id==='cure'?'소멸한 적 주변에 추가 피해':ENH[id][kind].text(enhStr(n))}`); }
+  for (const [kind, key, nm] of [['legend', 'l', '전설'], ['rare', 'r', '희귀']]) if (enhN(s, id, key)) out.push(`${nm} 강화: ${enhLine1(id, kind)}`);
   return out;
 }
 /* 개편 판 일시정지: 수치 표 → 적 변이 칩 줄 → 칸 셋(① 탄종 · ② 시너지 · ③ 유물) → 누른 칸의 설명(23.7) */
@@ -4212,15 +4217,15 @@ function renderPausePanes(box) {
   for (const a of AMMO_IDS2) {
     const lv = fx[a] | 0;
     if (!lv) continue;
-    items.push({ icon: 'fx_' + a, short: fxName(a), badge: `Lv${LV(lv)}`, name: `${fxName(a)} Lv${LV(lv)}`, lines: [fxT(a, lv), ...enhLines(a), `또 얻으면 Lv${LV(lv) + 1}`], cls: 'g' + gradeOf(a) });
+    items.push({ icon: 'fx_' + a, short: fxName(a), badge: `Lv${LV(lv)}`, name: `${fxName(a)} Lv${LV(lv)}`, lines: [fxT(a, lv), ...enhLines(a), ...(fxCan(s, a) ? [`또 얻으면 Lv${LV(lv) + 1}`] : [])], cls: 'g' + gradeOf(a) });
   }
   for (const m of q.sp) {
     const U = UNITS[m.k];
     if (!U) continue;
     const lv = m.lv || 1;
     const lines = [lv > 1 ? `${spRole(m.k)}. 지금 ${spUp(m.k, lv)}` : spDesc(m.k)];
-    if (SP_EVO[m.k] && lv >= BUILD.evo) lines.push(`진화 ‘${SP_EVO[m.k].name}’: ${SP_EVO[m.k].text()}`);
-    if (SP_EVO2[m.k] && lv >= 10) lines.push(`2차 진화 ‘${SP_EVO2[m.k].name}’: ${SP_EVO2[m.k].text()}`);
+    if (SP_EVO[m.k] && lv >= BUILD.evo) lines.push(`진화 ‘${SP_EVO[m.k].name}’: ${evoText(m.k)}`);
+    if (SP_EVO2[m.k] && lv >= 10) lines.push(`2차 진화 ‘${SP_EVO2[m.k].name}’: ${evo2Text(m.k)}`);
     if (lv > BUILD.evo) lines.push(`레벨 보너스 +${Math.round((awk(lv) - 1) * 100)}%`);
     lines.push(...enhLines(m.k));
     if (U.pair && s.hero && HEROES[s.hero.id] && HEROES[s.hero.id].match === m.k) lines.push(`짝 효과: ${U.pair(lv)}`);
@@ -4239,7 +4244,7 @@ function renderPausePanes(box) {
     const on = !miss.length;
     if (!on && miss.length > 1) continue;
     syn.push({ icon: C.need.find((x) => AMMO[x]) ? 'fx_' + C.need.find((x) => AMMO[x]) : C.need[0], short: C.name, syn: true, name: `시너지 ${C.name}${on ? '' : ' (꺼짐)'}`,
-      lines: [productContentDescriptions['combo:'+actual]??comboText(id,true), `재료: ${C.need.map(partName).join(' + ')}`, ...(on ? [] : [`${partName(miss[0])}이(가) 있으면 켜져요`])], need: on ? '' : `${partName(miss[0])} 필요`, cls: on ? '' : 'dim' });
+      lines: [comboLine(id), `재료: ${C.need.map(partName).join(' + ')}`, ...(on ? [] : [`${partName(miss[0])}이(가) 있으면 켜져요`])], need: on ? '' : `${partName(miss[0])} 필요`, cls: on ? '' : 'dim' });
   }
   const g2 = pane('② 시너지');
   if (syn.length) for (const it of syn) cell(g2, it);
@@ -4335,11 +4340,10 @@ function renderPauseUnits() {
   // 빌드 개편: 무기 개조·영웅·생존 카드·전문화
   if (Bd) {
     for (const id of Object.keys(ENH)) for (const [kind, key] of [['rare', 'r'], ['legend', 'l']]) {   // 카드 강화(희귀·전설)
-      const n = enhN(s, id, key);
-      if (n) addRow(UNITS[id] ? id : GUNS[id] ? 'gun' : 'fx_' + id, `${kind === 'rare' ? '희귀' : '전설'} 강화 ‘${ENH[id][kind].name}${enhRoman(n)}’`, id==='cure'?'소멸한 적 주변에 추가 피해':ENH[id][kind].text(enhStr(n)), kind === 'rare' ? '희귀' : '전설');
+      if (enhN(s, id, key)) addRow(UNITS[id] ? id : GUNS[id] ? 'gun' : 'fx_' + id, `${kind === 'rare' ? '희귀' : '전설'} 강화 ‘${ENH[id][kind].name}’`, enhLine1(id, kind), kind === 'rare' ? '희귀' : '전설');
     }
     if (Bd.gun) addRow('gun', `무기 개조 Lv${Bd.gun}`, `총알 화력 +${pct(BUILD.gun * Bd.gun)}%`);
-    for (const m of sp) if (SP_EVO[m.k] && (m.lv || 1) >= BUILD.evo) addRow(m.k, `${UNITS[m.k].name} ‘${SP_EVO[m.k].name}’${(m.lv || 1) >= 10 ? ` · ‘${SP_EVO2[m.k].name}’` : ''}${(m.lv || 1) > BUILD.evo ? ` · 각성 +${Math.round((awk(m.lv || 1) - 1) * 100)}%` : ''}`, SP_EVO[m.k].text() + ((m.lv || 1) >= 10 ? ' · ' + SP_EVO2[m.k].text() : ''), '진화');   // Lv5 고유 능력·Lv10 2차 진화·각성
+    for (const m of sp) if (SP_EVO[m.k] && (m.lv || 1) >= BUILD.evo) addRow(m.k, `${UNITS[m.k].name} ‘${SP_EVO[m.k].name}’${(m.lv || 1) >= 10 ? ` · ‘${SP_EVO2[m.k].name}’` : ''}${(m.lv || 1) > BUILD.evo ? ` · 각성 +${Math.round((awk(m.lv || 1) - 1) * 100)}%` : ''}`, evoText(m.k) + ((m.lv || 1) >= 10 ? ' · ' + evo2Text(m.k) : ''), '진화');   // Lv5 고유 능력·Lv10 2차 진화·각성
     for (const d of Bd.down) addRow(d.k, `${UNITS[d.k].name} 쓰러짐`, `보스를 잡으면 Lv${LV(Math.max(1, Math.floor(d.lv * (rl && rl.includes('pledge') ? 1 : BUILD.spBack))))}로 돌아와요`, '쓰러짐');
   }
   // 최종 강화(57.7 — 산 판에만): 화력 · 방호
@@ -4349,7 +4353,7 @@ function renderPauseUnits() {
     const l = mutLv(s, id), raw = mutRaw(s, id);
     if (raw) addRow('skull', `변이 ${MUTATIONS[id].name}${raw > 1 ? ' Ⅱ' : ''}${l < raw ? ' · 방역' : ''}`, l ? MUTATIONS[id].text(l) + (l < raw ? ' · 방역으로 한 단계 낮게' : '') : wardText(id), '변이');
   }
-  if (fx) for (const id of combosOn(s)) addRow('star', `시너지 ${COMBOS[id].name}`, comboText(id, !!bldOf(s)), '시너지');
+  if (fx) for (const id of combosOn(s)) addRow('star', `시너지 ${COMBOS[id].name}`, comboLine(id), '시너지');
   if (rl) for (const id of rl) {
     const Rl = RELICS[id];
     if (!Rl) continue;
@@ -4680,7 +4684,7 @@ function handleEvents(ev) {
       case 'combo':
         // 시너지가 켜졌다: 금빛 고리는 renderer가. 규칙 풀이는 시너지마다 처음 한 번 안내로
         (combos || (combos = [])).push(e.id);
-        if (COMBOS[e.id]) tip('combo-' + e.id, `시너지 ${COMBOS[e.id].name}: ${comboText(e.id, !!bldOf(s))}`);
+        if (COMBOS[e.id]) tip('combo-' + e.id, `시너지 ${COMBOS[e.id].name}: ${comboLine(e.id)}`);
         break;
       case 'cageOpen': sfx.crate(); break;
       case 'spGet':
@@ -5327,6 +5331,13 @@ function updateHeroUi() {
     btn.setAttribute('aria-label',`${name} · ${auto?'자동':'수동'} · ${label}`);
   }
 }
+function chipName(chip, name) {
+  if (!name) return;
+  const el = document.createElement('span');
+  el.className = 'sp-name';
+  el.textContent = name;
+  chip.appendChild(el);
+}
 function updateSpChips() {
   const sp = (s && s.squad.sp) || [];
   const fx = fxOf(s);
@@ -5351,8 +5362,8 @@ function updateSpChips() {
   for (const id of muts) mix((MUT_IDS.indexOf(id) + 1) * 5 + mutLv(s, id));
   if (key === spKey) return;
   spKey = key;
-  const box = $('spChips');
-  box.textContent = '';
+  const box = $('spChips'), side = $('fxChips'), foe = $('foeChips');   // 진행 막대 아래 한 줄: 무기·특수병 → 탄 효과·유물 → 적 변이
+  box.textContent = side.textContent = foe.textContent = '';
   // 무기 단계(상자·카드로 얻은 총알 파워업): 1단계부터 칩으로 — 테두리·숫자는 그 단계의 총알 색
   if (tier > 0 || (Bg && Bg.gt)) {
     const chip = document.createElement('span');
@@ -5360,7 +5371,7 @@ function updateSpChips() {
     chip.style.setProperty('--acc', WTIER[Math.min(WTIER.length - 1, tier)]);
     chip.appendChild(iconEl('gun', 2));
     const gl = Bg && Bg.gt ? (Bg.gl && Bg.gl[Bg.gt]) || 1 : 0;
-    // 39.9: 글자 없이 — 총 아이콘 · 총 Lv 숫자 · ★
+    chipName(chip, Bg && Bg.gt && GUNS[Bg.gt] ? GUNS[Bg.gt].name : '무기');
     if (gl > 1) chip.append(`${gl}`);
     chip.setAttribute('aria-label', Bg && Bg.gt && GUNS[Bg.gt] ? `${GUNS[Bg.gt].name} Lv${LV(gl)} ★${tier + 1}` : '무기');
     const b = document.createElement('b');
@@ -5384,6 +5395,7 @@ function updateSpChips() {
     chip.className = 'sp-chip fx-chip';
     chip.style.setProperty('--acc', AMMO[ammoChip].color);
     chip.appendChild(iconEl('fx_' + ammoChip, 2));
+    chipName(chip, ammoName(ammoChip));
     chip.setAttribute('aria-label', ammoName(ammoChip));
     box.appendChild(chip);
   }
@@ -5391,6 +5403,7 @@ function updateSpChips() {
     const chip = document.createElement('span');
     chip.className = 'sp-chip' + ((m.lv || 1) > 1 ? ' up lv' + Math.min(3, m.lv) : '');
     chip.appendChild(iconEl(m.k, 2));
+    chipName(chip, UNITS[m.k]?.name);
     const b = document.createElement('b');
     b.textContent = `${m.lv || 1}`;
     chip.appendChild(b);
@@ -5402,6 +5415,7 @@ function updateSpChips() {
     const chip = document.createElement('span');
     chip.className = 'sp-chip off';
     chip.appendChild(iconEl(d.k, 2));
+    chipName(chip, UNITS[d.k]?.name);
     const b = document.createElement('b');
     b.textContent = `${d.lv || 1}`;
     chip.appendChild(b);
@@ -5409,11 +5423,9 @@ function updateSpChips() {
     box.appendChild(chip);
   }
   // 탄 효과(무한모드 2단계): 특수병 칩과 같은 모양 — 탄종 색 테두리, 레벨은 늘(효과는 Lv1부터 센다), Lv3은 금빛
-  let nfx = 0;
   if (fx) for (const a of AMMO_IDS2) {
     const lv = fx[a] | 0;
     if (!lv) continue;
-    nfx++;
     const chip = document.createElement('span');
     chip.className = 'sp-chip fx-chip' + (lv >= FX_LV_SOFT ? ' lv3' : '');
     chip.style.setProperty('--acc', AMMO[a].color);
@@ -5422,7 +5434,7 @@ function updateSpChips() {
     const b = document.createElement('b');
     b.textContent = `${lv}`;
     chip.appendChild(b);
-    box.appendChild(chip);
+    side.appendChild(chip);
   }
   // 유물(무한모드 3·5단계): 아이콘만 든 칩 하나(보라 테두리) — 얻은 순서대로, 쓴 것은 흐리게. 풀이는 일시정지 목록에
   if (rl && rl.length) {
@@ -5439,24 +5451,20 @@ function updateSpChips() {
     }
     chip.setAttribute('aria-label', `유물: ${names.join(', ')}`);
     chip.setAttribute('role', 'img');
-    box.appendChild(chip);
+    side.appendChild(chip);
   }
   // 적 변이(35절): 해골 칩 하나에 이름들 — 판 안에서도 무엇이 걸렸는지 보인다(풀이는 일시정지)
   if (muts.length) {
     const chip = document.createElement('span');
     chip.className = 'sp-chip mut-chip';
     chip.appendChild(iconEl('skull', 2));
+    chipName(chip, '적 변이');
     const b = document.createElement('b');   // 39.9: 이름 대신 걸린 변이 수(이름·풀이는 일시정지)
     b.textContent = `${muts.length}`;
     chip.appendChild(b);
     chip.setAttribute('aria-label', `적 변이: ${muts.map((id) => MUTATIONS[id].name).join(', ')}`);
-    box.appendChild(chip);
+    foe.appendChild(chip);
   }
-  document.body.classList.toggle('has-sp', sp.length + downSp.length + nfx + (rl ? rl.length : 0) + (tier > 0 ? 1 : 0) + (ammoChip ? 1 : 0) + muts.length > 0);
-  // 칩이 두 줄로 넘치면(특수병 셋 + 효과 둘) 위에 뜨는 알림을 한 줄만큼 더 내린다 — 세 줄(넷째 자리·넓은 탄낭·유물 칩)이면 한 줄 더
-  const hh = box.offsetHeight;
-  document.body.classList.toggle('sp-wrap', hh > 40);
-  document.body.classList.toggle('sp-wrap3', hh > 76);
 }
 
 /* ---------- 배경 음악 ---------- */
@@ -5588,6 +5596,11 @@ function updateHud() {
   const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}:${$('skillLbl').textContent}`:'';
   if(skillKey!==skillAvoidLevelKey){skillAvoidLevelKey=skillKey;syncSkillAvoidRect();}
   updateNearBoss(s,renderer.bossHudAnchor,intro);
+  updateRecovery(s,renderer.countHudAnchor);
+  // 캠페인 별 셋 기준 병력: 시작 알림이 사라진 뒤에도 남기고, 넘기면 금색
+  const goal=!s.endless&&!s.raid&&!support&&lv?starGoals(par,lv).three:0,goalEl=$('hudGoal');
+  if(goalEl.hidden!==!goal)goalEl.hidden=!goal;
+  if(goal){const text=`★★★ ${goal}명`;if(goalEl.textContent!==text)goalEl.textContent=text;goalEl.classList.toggle('met',s.squad.n>=goal);}
   updateBossPatternUi();
   const p = s.boss ? 1 : progress(s);
   $('hudBar').style.transform = `scaleX(${p})`;
@@ -5657,14 +5670,21 @@ function resize() {
   syncFormationHudTop();
   // '세로로 돌려 주세요'가 떠 있는 동안 판은 멈춘다
   if (mode === 'play' && getComputedStyle($('rotate')).display !== 'none') pause();
-  if (renderer.setHudTarget) {
-    const r = $('hudCoins').getBoundingClientRect();
-    renderer.setHudTarget(r.width ? r.left + 10 : w - 90, r.height ? r.top + r.height / 2 : 26);
-  }
+  syncCoinTarget();
+}
+/* 코인이 날아갈 자리 = 오른쪽 위 코인 표시. HUD가 가려져 있으면 보일 때 다시 잰다 */
+function syncCoinTarget() {
+  const r = $('hudCoins').getBoundingClientRect();
+  if (r.width) renderer.setHudTarget(r.left + 10, r.top + r.height / 2);
 }
 window.addEventListener('resize', resize);
 if (typeof ResizeObserver !== 'undefined')
+{
   new ResizeObserver(syncFormationHudTop).observe(document.querySelector('#hud .hud-bottom'));
+  new ResizeObserver(syncCoinTarget).observe($('hudCoins'));   // HUD가 처음 보일 때와 금액 폭이 바뀔 때
+  // 지원 동료 얼굴은 왼쪽 정보 묶음 바로 아래에 뜬다(칩이 늘면 따라 내려간다)
+  new ResizeObserver(() => { const r = $('hudSideL').getBoundingClientRect(); renderer.setSupportFaceTop(r.height ? r.bottom + 6 : null); }).observe($('hudSideL'));
+}
 (function watchDpr() {
   if (typeof matchMedia !== 'function') return;
   try {
