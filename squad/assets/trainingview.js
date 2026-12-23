@@ -1,9 +1,12 @@
 /* SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · 영웅 편성 · 부대 강화)의 표시 계층.
    상태는 읽기만 하고, 바꾸는 일은 기존 명령(M02 raise-lead · set-lead · set-support · buy-slot, 강화 구매)과
    기존 화면 이동(openBuilding)으로만 한다. 새 저장 · 규칙 · 라우터 없음. 바깥 글자는 textContent로만 넣는다. */
+import { keepTogether } from './text-lines.js';
 export function createTrainingView(ctx) {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const icon = k => { const i = el('i', 'ssd-icon ssd-icon-' + k); i.setAttribute('aria-hidden', 'true'); return i; };
+  // 효과가 둘이면 한 줄에 하나씩
+  const twoLines = t => t.split(' · ').length === 2 ? t.replace(' · ', '\n') : t;
   let busy = false, view = '';
 
   // 공통 세로 목록. 자식 크기 변화와 화면 회전에도 스크롤 위치를 다시 계산한다.
@@ -73,24 +76,38 @@ export function createTrainingView(ctx) {
     ctx.refresh();
     return r || { ok: false };
   }
-  function abilities(id) {
+  /* 다음 레벨(nextLv)이 있으면 달라지는 숫자를 '지금 → 다음'으로 같은 자리에 보여준다. */
+  function values(tag, now, next) {
+    now = keepTogether(now); if (next) next = keepTogether(next);
+    const p = el(tag);
+    for (const part of ctx.withNextValues(now, next)) {
+      if (typeof part === 'string') p.append(document.createTextNode(part));
+      else p.append(document.createTextNode(part[0] + '\u00a0→\u00a0'), el('strong', 'ssd-up', part[1]));
+    }
+    return p;
+  }
+  function abilities(id, nextLv = 0) {
     const d = ctx.data(), H = ctx.HEROES[id];
     const box = el('div', 'ssd-abilities');
     if (!H) return box;
     const notes = ctx.combatNotes(d, id);
-    box.append(el('small', 'ssd-hint', '캠페인·무한의 기본 효과. 마을 방어에서는 일부 효과가 달라요.'));
+    const next = nextLv ? ctx.combatNotes(d, id, nextLv) : null;
+    box.append(el('small', 'ssd-hint', '마을 방어에서는 효과가 일부 다름'));
     const growth = ctx.growthOf(id);
-    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', '대장 기본 공격 성장'), el('p', '', growth[1])); box.append(g); }
+    if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', growth[3] ? '기본 공격 · ' + growth[3] : '대장 기본 공격 성장'), el('p', '', growth[1]));
+      const power = ctx.basicPower(d, id);
+      if (power) g.append(values('p', '공격력 ' + power, next ? '공격력 ' + ctx.basicPower(d, id, nextLv) : null));
+      box.append(g); }
     for (const [name, j] of [[notes?.passiveName, 0], [notes?.skillName, 1]]) {
       const desc = j ? notes?.skill : notes?.passive;
       if (!desc) continue;
       const a = el('div', 'ssd-ability');
-      a.append(el('b', '', name ?? (j ? '대장 스킬' : '지속 효과')), el('small', '', j ? `기본 충전 · ${notes.cd}초` : '지속 효과'), el('p', '', desc));
+      a.append(el('b', '', name ?? (j ? '대장 스킬' : '지속 효과')), el('small', '', j ? `스킬 충전 ${notes.cd}초` : '지속 효과'), values('p', twoLines(desc), next ? twoLines(j ? next.skill : next.passive) : null));
       box.append(a);
     }
     if (notes?.support) {
       const a = el('div', 'ssd-ability');
-      a.append(el('b', '', '지원일 때'), el('p', '', notes.support));
+      a.append(el('b', '', '지원일 때'), el('p', '', keepTogether(twoLines(notes.support))));
       box.append(a);
     }
     return box;
@@ -106,7 +123,7 @@ export function createTrainingView(ctx) {
     return { lv, cost, ready: d.coins >= cost };
   }
   function growth(id) {
-    const up = levelUp(id), list = el('div', 'ssd-list'), notes = abilities(id), out = [];
+    const up = levelUp(id), list = el('div', 'ssd-list'), notes = abilities(id, up && up.cost != null ? up.lv + 1 : 0), out = [];
     if (up) {
       list.append(up.cost == null
         ? row({ lead: icon('up'), title: '레벨업', desc: `Lv.${up.lv} · 지금 단계 최대`, right: '' })
@@ -194,8 +211,8 @@ export function createTrainingView(ctx) {
       const skill = notes?.skillName;
       const heading = el('span', 'ssd-candidate-title');
       heading.append(el('b', '', ctx.MATES[x].name), el('span', '', 'Lv.' + ctx.heroLv(d, x) + (skill ? ' · ' + skill : '')));
-      const summary = slot ? '★' + d.mates[x].star + ' · ' + (notes?.supportSummary || '지원') : notes?.leadSummary || ctx.MATES[x].kind;
-      info.append(heading, el('small', '', summary));
+      const summary = slot ? '★' + d.mates[x].star + ' · ' + twoLines(notes?.supportSummary || '지원') : notes?.leadSummary || ctx.MATES[x].kind;
+      info.append(heading, el('small', '', keepTogether(summary)));
       const state = reason || (x === current ? '편성 중' : '선택');
       b.append(ctx.faceEl(x, 1), info, el('span', 'ssd-pick-state', state));
       b.addEventListener('click', () => { if (!busy) onPick(x); });
@@ -247,10 +264,10 @@ export function createTrainingView(ctx) {
       detail = el('details','ssd-sortie-detail');
       detail.open = choices.querySelectorAll('button[data-mate]').length === 1;
       detail.append(el('summary','',slot?'지원 효과 상세':`${notes.skillName || '대장 기술'} · 충전 ${notes.cd}초`));
-      if (slot) detail.append(el('p','',notes.support));
+      if (slot) detail.append(el('p','',twoLines(notes.support)));
       else {
-        if(notes.skill) detail.append(el('p','',notes.skill));
-        if(notes.passive) { detail.append(el('b','',notes.passiveName || '지속 효과'),el('p','',notes.passive)); }
+        if(notes.skill) detail.append(el('p','',twoLines(notes.skill)));
+        if(notes.passive) { detail.append(el('b','',notes.passiveName || '지속 효과'),el('p','',twoLines(notes.passive))); }
       }
       choices.append(detail);
     }
@@ -338,7 +355,7 @@ export function createTrainingView(ctx) {
         continue;
       }
       list.append(row({ lead: icon('upg-' + u.id), title: u.id === 'coin' ? '코인 보급' : u.name, desc: blocked ? `Lv.${lv} · ${u.effect(lv).split(' · ')[0]}` : `Lv.${lv} → ${lv + 1} · ${u.effect(lv + 1).split(' · ')[0]}`,
-        right: st.maxed ? '최대' : st.locked ? '상한' : price(cost), disabled: blocked || d.coins < cost,
+        right: st.maxed ? '최대' : st.locked ? '잠김' : price(cost), disabled: blocked || d.coins < cost,
         onClick: () => ctx.buyUpgrade(u) }));
     }
     box.append(list);

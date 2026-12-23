@@ -1310,7 +1310,6 @@ export const BOSS_LOOKS = Object.fromEntries(Object.values(BOSS_SKIN).map((name)
 }));
 BOSS_LOOKS[PARADE_BOSS] = { frames: paradeFrames, pal: PARADE_PAL, lod: [1, 0.75, 0.5, 0.33], flash: true, detail: ['K', 'Y', 'y', 'v', 'W'] };
 
-/** 이 판의 보스가 쓰는 겉모습 이름(기본이면 빈 글자). */
 export function bossLookOf(s, bid) {
   if (s.endless) return '';
   if(s.boss?.def==='bboss:last-parade'||s.bossId==='bboss:last-parade')return PARADE_BOSS;
@@ -1319,7 +1318,6 @@ export function bossLookOf(s, bid) {
   return '';
 }
 
-/** 마지막 퍼레이드 차의 자세와 남은 체력에 맞는 그림 번호. */
 export function paradeFrame(pose, hpRatio = 1, fallTime = 0) {
   if (hpRatio <= 0) return PARADE_POSES.length * 3 + (fallTime < 0.35 ? 0 : 1);
   const stage = hpRatio < 0.2 ? 2 : hpRatio <= 0.5 ? 1 : 0;
@@ -1329,7 +1327,7 @@ export function paradeFrame(pose, hpRatio = 1, fallTime = 0) {
 /* 이름·칭호·등장 대사(roster.js BIOMES[].boss) */
 export const BOSS_TEXT = {
   desert: { name: '우락이', kind: '모래 도깨비', title: '모래 고개의 골목대장', line: '내 방망이 맛 좀 볼래?' },
-  snow: { name: '빙수', kind: '설인', title: '눈보라 기지의 털복숭이', line: '으슬으슬~ 꽁꽁 얼려 주마!' },
+  snow: { name: '빙수', kind: '설인', title: '교대를 기다리는 수문장', line: '으슬으슬~ 꽁꽁 얼려 주마!' },
   city: { name: '와장창', kind: '철거반장', title: '무너진 도시의 공사왕', line: '공사 중! 싹 다 밀어 버린다!' },
   forest: { name: '뽀글이', kind: '왕버섯', title: '버섯 숲의 포자 군주', line: '포자 한 아름 받아라~!' },
   lava: { name: '화르륵', kind: '용암 거인', title: '용암 협곡의 심장', line: '뜨거운 맛 좀 봐라!' },
@@ -1339,6 +1337,10 @@ export const BOSS_TEXT = {
 export const BOSS_TIER = {
   hard: { prefix: '정예', crown: 'crown_elite', sparks: 4, sparkCol: null, band: null },
   super: { prefix: '대왕', crown: 'crown_king', sparks: 8, sparkCol: ['#FFF09A', '#FFD84A', '#FFFFFF'], band: '#FFD84A', line: '이 지역의 왕은 나다!' },
+};
+export const bossName = (bid, tag) => {
+  const t = BOSS_TEXT[bid] || BOSS_TEXT.desert, tier = BOSS_TIER[tag];
+  return tier ? `${tier.prefix} ${t.name}` : t.name;
 };
 
 /* 효과 색(render.js): dust = 내려찍기·짓밟기·등장 먼지, ring = 내려찍기 고리, roar = 부르기 고리, enrage = 분노 터짐,

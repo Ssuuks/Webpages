@@ -1,7 +1,6 @@
 // G01 owns calibrated selection and launch policy; no battle or permanent writes.
 import {LEARN,LEARN_IDS,learnAtLevel} from '../roster.js';
 import {growthV3Stage} from '../c1.js';
-/** 보정표에 맞춰 캠페인 레벨을 만들고 한 번 만든 것은 기억하는 준비기를 만든다. */
 export function createCampaignGenerator({buildLevel,getCal,getCycles,sim:SIM}) {
   const cache = new Map();
 
@@ -48,7 +47,6 @@ export function createCampaignGenerator({buildLevel,getCal,getCycles,sim:SIM}) {
   return prepareLevel;
 }
 
-/** 2회차부터 이 레벨에서 이미 배운 것과 새로 가르칠 것. */
 export function campaignLearning(L,cycle,{first,kMin}) {
   const c = Math.max(1, Math.floor(cycle) || 1);
   if (c < 2) return null;
@@ -66,7 +64,6 @@ export function campaignLearning(L,cycle,{first,kMin}) {
 // CD-BAL product scope (2026-12-22): a NEW main-story sortie of chapter 1 or 2 launches with combat growth V3 (c1.js growthV3Stage,
 // the same table the runtime validates). Restored checkpoints keep their own config; learning/patrol, attract and raid stay legacy.
 export const campaignGrowthV3=({cycle=1,kind,L})=>(kind??(cycle===1?'campaign':''))==='campaign'&&growthV3Stage(L,cycle);
-/** 출격 편성을 캠페인 전투 시작값으로 바꾼다. */
 export function campaignLaunchOptions(opt,{cycle=1,kind,L}={}) {
   return {kind:kind??(cycle===1?'campaign':cycle===2?'learning':'patrol'),growthV3:campaignGrowthV3({cycle,kind,L}),
     start:opt.start,fire:opt.fire,weapon:opt.gun??'rifle',

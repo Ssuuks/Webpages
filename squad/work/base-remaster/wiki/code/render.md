@@ -28,6 +28,8 @@
 | `blastRing` | 공개 |  | 폭발 드럼통(prop.kind 'drum')의 폭발 반경 — 땅 위 원의 꼭짓점 n개(x, z를 번갈아 out에) |
 | `bodyTracerOrigin` | 공개 |  | 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은 서로 다른 프레임에 쏜다(한… |
 | `bodyTracerPoint` | 공개 |  |  |
+| `bossIdleBreath` | 공개 |  | Planted breathing accompanies the boss pose, including a long wind-up |
+| `bossNearScale` | 공개 |  | How much a duel boss grows as it walks up: 1 at its own line, 1.55 in the squad's face |
 | `brittle` |  |  | 병사를 다 잃고 한 명 더 잃으면(가장 작은 합친 병사를 줄줄이 나눠) keep을 넘는가 — 그때 나누기 하나가 합치기까지 부르지 않게 |
 | `capOf` |  |  |  |
 | `clamp` |  |  |  |
@@ -37,7 +39,7 @@
 | `composeSquad` | 공개 |  | 구성(순수 함수): 10명 미만은 병사 그대로 |
 | `costPrep` |  |  | 줄 비용 표 준비(O(1)로 재게): 폭 누적합, 단계가 바뀌는 자리 |
 | `createFlashLimiter` | 공개 |  | 피격 번쩍임 제한: 같은 대상은 gap초에 한 번, dur초 동안(초당 1/gap회 이하 — 보스 0.5초, 좀비 0.34초) |
-| `createRenderer` | 공개 |  | 전투 화면 전체를 캔버스에 그리는 도구를 만든다 |
+| `createRenderer` | 공개 |  |  |
 | `crowdArrange` | 공개 |  |  |
 | `crowdPositions` |  |  |  |
 | `drawCrateHit` | 공개 |  | Some canvas engines have no drawing filter |
@@ -63,6 +65,7 @@
 | `lensOpt` | 공개 |  | 카메라 맞춤(순수 함수) |
 | `muzzleLean` | 공개 |  |  |
 | `muzzleOn` | 공개 |  |  |
+| `nativeFoeIdleFrame` | 공개 |  | Presentation-only idle loops: use the first three held poses on an ordinary atlas, or the eight walk-only… |
 | `needFor` | 공개 |  | 그림 수 하한: 줄마다 두 장 이상(한 장으로는 양옆 끝, 특히 앞 모서리에 닿지 못한다 — 큰 좀비는 모서리에서 문다) |
 | `nextComp` | 공개 |  | 이어 가기(머뭇거림 — 한 명씩 늘고 줄 때 합치기·나누기는 많아야 한 번, 늘 n이 움직인 쪽으로): 이전 구성에서 병사만 더하고 뺀다 |
 | `packFillers` | 공개 |  |  |
@@ -84,6 +87,8 @@
 | `shotAmmo` | 공개 |  | 총알 모양을 고를 탄종: 출격 탄종(s.ammo — 대신 쪽까지 진 탄), 없으면 무한모드 2단계 판의 탄 효과 중 가장 높은 레벨(같으면 위 순서) |
 | `shotLayer` | 공개 |  | 탄을 겹쳐 그리는 순서: 본대(0) → 특수병(1) → 영웅(2) |
 | `shotPass` | 공개 |  | 한 탄은 한 프레임에 한 구간에서만 그린다: behind = 보스 뒤, launch = 부대보다 먼저(갓 나간 본대 탄), air = 부대 다음 |
+| `shotgunSide` | 공개 |  | 산탄 한 사격이 어느 쪽에서 터졌는지: 부채꼴은 바깥으로만 벌어지므로 탄의 진행 방향(dx)이 쏜 쪽을 그대로 담는다 |
+| `shotgunTracerLook` | 공개 |  | 산탄 탄알의 색: 병종 등장 강화와 금탄은 본대의 다른 탄처럼 금빛이 먼저고, 그다음이 탄종 |
 | `sizesCost` |  |  |  |
 | `slotPos` | 공개 |  | 특수병 자리: 무리 맨 뒤 바로 뒤 양쪽(분대 폭 안), 셋째는 왼쪽 자리 한 줄 뒤(영웅과 안 겹치게) |
 | `splitBest` |  |  |  |
@@ -91,7 +96,7 @@
 | `squadMarch` | 공개 |  | 표시 전용(사용자 결정 2026-12-22): 살아 있는 부대는 서 있어도 언제나 걷는다 |
 | `steady` |  |  | k명 잃어도 나누기가 일어나지 않는가(병사가 k명 넘게 있고, 장 수·채우기가 버틴다) — 합친 직후 몇 명 잃었다고 바로 되돌지 않게 (잃는 흐름에 한 명 아물었다고 합쳤다가 곧 다시 나누지… |
 | `towards` |  |  | 구성 a → b가 한쪽으로만 바뀌는가: dir 0이면 합치기·더하기만 |
-| `troopBoost` | 공개 |  | 병종 등장 강화(본대 일시 화력)가 켜져 있으면 그 항목(남은 시간·단계) — 엔진이 준 값을 읽기만 한다 |
+| `troopBoost` | 공개 |  |  |
 | `walkBobDots` | 공개 |  |  |
 
 ### `createRenderer` 안의 함수
@@ -175,6 +180,8 @@
 - `drawRow`
 - `drawSaw`
 - `drawScenery`
+- `drawShotgunBlasts`
+- `drawShotgunTracer`
 - `drawSnowball`
 - `drawSpecial`
 - `drawSpits`
@@ -291,6 +298,7 @@
 - `setRaidGate`
 - `setShake`
 - `setSkillAvoidRect`
+- `setSupportFaceTop`
 - `shadowAt`
 - `shake`
 - `sizeOverlay`
@@ -331,6 +339,7 @@
 | `FIRE_TILE` | 공개 |  | 불 지대(화염병 — 무한모드 4단계)의 바닥 타일: 한 변 FIRE_TILE m의 바둑판(그린 네모 = core hitShapes 'fire' = 타는 네모, tests/art.mjs) |
 | `FORM_IN` | 공개 |  |  |
 | `FORM_LIM` | 공개 |  | 채우기 기준(그림 폭 합 ÷ (줄 수 m0 × 몸 폭 W)): 모자라면(min 미만이거나 줄마다 두 장이 안 되면) 큰 단계부터 열 장으로 쪼개되 max를 넘지 않게 |
+| `FORM_P` | 공개 | ⚠ 미사용 | 그림자(둥근 네모) 지수 |
 | `FRAMES` | 공개 |  |  |
 | `GLYPH_PAIRS` | 공개 |  | 화면에 쓰는 글자 색 조합 전부(쉬는 틈에 미리 굽는다 — 그리는 중에 아틀라스에 굽지 않게, T1) |
 | `HB_COL` | 공개 |  | 충돌 크기 보기(?hitbox=1)의 색 — core.hitShapes가 돌려주는 모양 종류(k)마다 하나(tests/art.mjs가 장애물이 있는 판의 모든 k를 본다) |

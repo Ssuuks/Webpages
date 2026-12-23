@@ -6,7 +6,7 @@ battle_row: "전열"
 v3_growth_role: "공격형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 59
+c01_scene_count: 62
 c02_regions: ["C02-P01","C02-P04","C02-P05","C02-P06"]
 c02_scene_count: 7
 join_kind: "clear"
@@ -38,8 +38,8 @@ hd3_status: "제품 HD3 등록"
 | 대장 후보 | 카운터 · 적 밀치기 · 충돌 손실 감소 |
 | 지원 후보 | 대장 공격력 +13.5% |
 | 대장 성장 | 공격형 · 캠페인: 적 5마리마다 +10% · 무한모드: 100마리마다 +5% · 최대 +100% |
-| 지속 효과 · 원투 | 명중 시 5% 확률로 해당 타격 피해의 100% 추가 |
-| 스킬 · 카운터 | 기본 충전 15초 · 전방 4m의 적을 때려 밀쳐 내요. · 3초간 적과 부딪쳐 잃는 병력 45% 감소 |
+| 지속 효과 · 원투 | 명중 시 5% 확률로 피해 2배 |
+| 스킬 · 카운터 | 기본 충전 15초 · 앞의 적 밀치기 · 3초간 충돌로 잃는 병력 −45% |
 | 지원 효과 | 대장 공격력 +13.5% |
 
 [게임과 위키의 공통 설명](../../../../assets/training-guide.js) · [명칭과 성급 환산](../../../../assets/roster.js)
@@ -51,9 +51,9 @@ hd3_status: "제품 HD3 등록"
 - C1-P01 (27장면) · `join_fox` · [원고](../../cast/fox.md)
 - C1-P02 (9장면) · `br_p02_roof` · [원고](../../../../lore/SCENARIO.md)
 - C1-P03 (4장면) · `br_p03_city_entry` · [원고](../../../../lore/SCENARIO.md)
-- C1-P04 (8장면) · `br_fox_daily_15` · [원고](../../cast/fox.md)
-- C1-P05 (4장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
-- C1-P06 (7장면) · `br_p06_empty_costume` · [원고](../../../../lore/SCENARIO.md)
+- C1-P04 (9장면) · `br_fox_daily_15` · [원고](../../cast/fox.md)
+- C1-P05 (5장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
+- C1-P06 (8장면) · `br_p06_empty_costume` · [원고](../../../../lore/SCENARIO.md)
 
 ## C02 제품 서사 근거
 

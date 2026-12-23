@@ -1,14 +1,12 @@
 // N02 owns scores, released stages, daily talks and camp cadence.
 import * as B from '../bond.js';
-import {lifeSnapshot} from '../br.js';
+import {bondEpisode,lifeSnapshot} from '../br.js';
 import {QUEST} from '../quest.js';
 import {MATE_IDS} from '../roster.js';
 import {count,reject} from './progress.js';
 import {accepted,frozen,legacyMate,narrativeProjection,own,stableMate,token,record} from './narrative-context.js';
 import { C1_LEVELS } from '../c1.js';
-/** 인연 기록의 처음 값을 만든다. */
 export const createRelationship=()=>frozen({members:{},campDay:-1});
-/** 인연 기록을 화면과 옛 규칙이 읽는 동료 이름 기준으로 바꾼다. */
 export const bondProjection=state=>frozen(Object.fromEntries(Object.entries(state.members).map(([id,b])=>[legacyMate(id),b])));
 function projection(state,ctx){return narrativeProjection({...ctx,relationship:state});}
 function owned(d,id){const key=legacyMate(id);return key&&own(d.mates,key)?key:null;}
@@ -25,6 +23,9 @@ export function relationshipQuery(state,ctx){
 export function relationshipLines(state,ctx,ids=[]){
   const d=projection(state,ctx),keys=ids.map(legacyMate).filter(Boolean);
   return frozen({pair:B.pairLine(d,keys),wins:Object.fromEntries(keys.map(id=>[stableMate(id),B.winLine(d,id)])),shouts:Object.fromEntries(keys.map(id=>[stableMate(id),B.shoutOf(d,id)]))});
+}
+export function relationshipEpisode(state,ctx,id,lv,episode=null){
+  return frozen(bondEpisode(projection(state,ctx),legacyMate(id),lv,episode));
 }
 /** Receipt is resolved by A01, not UI. Internal substeps have distinct admitted
  * identities (runId + type or top-level cmdId + index) and run once in order. */

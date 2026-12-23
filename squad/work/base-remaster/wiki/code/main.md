@@ -32,7 +32,6 @@
 | `applySettings` |  |  |  |
 | `armHistory` |  |  |  |
 | `backToCard` |  |  |  |
-| `balanceNoteText` |  |  |  |
 | `battleAmmoText` |  |  |  |
 | `begin` |  |  |  |
 | `beginOwned` |  |  |  |
@@ -55,6 +54,7 @@
 | `cardText` |  |  |  |
 | `cardWait` |  |  | 카드가 떠 있는 시간: 새 메커닉 소개 3초, 어려움·매우 어려움 2.2초, 나머지 1.3초 |
 | `checkImport` |  |  |  |
+| `chipName` |  |  |  |
 | `choosePick` |  |  |  |
 | `clearRaidSettlement` |  |  |  |
 | `clearStageStartNotice` |  |  |  |
@@ -63,6 +63,7 @@
 | `closeResourceHint` |  |  |  |
 | `closeRest` |  |  |  |
 | `cmpRow` |  |  |  |
+| `comboLine` |  |  |  |
 | `comboNames` |  |  | 시너지 이름들: '연쇄 폭발 · 꿰뚫는 저격' |
 | `commitRaidResult` |  |  |  |
 | `compact` |  |  |  |
@@ -90,11 +91,13 @@
 | `endlessUnlocksNow` |  |  | 이번 판에 여는 무한모드 빌드 해금 { unl, flame, relics, next }(store.endlessUnlocks — 저장에서 셈, 시험 주소가 있으면 그 값) |
 | `endlessV3Test` |  |  | ?v3=1 test sortie (64 troops, firepower 10): only in a memory profile (Test Lab town.html), never on the… |
 | `enhLine` |  |  |  |
+| `enhLine1` |  |  | 강화는 한 단계뿐이다(battle-variants maxLv 1) — 또 뽑아도 수치를 키워 보여 주지 않는다 |
 | `enhLines` |  |  | 대상 id의 강화·진화 설명 줄(따로 나오던 '희귀 강화'·'전설 강화'·'진화' 칸을 대상 칸의 설명으로 합친다 — 23.7 ①) |
-| `enhRoman` |  |  |  |
-| `enhText` |  |  | 카드 등급 = 강화: 희귀·전설 카드가 더하는 부가 능력·규칙(이미 가진 강화면 한 단계 세진다) |
+| `enhText` |  |  | 카드 등급 = 강화: 희귀·전설 카드가 더하는 부가 능력·규칙(이미 가진 강화면 그대로라고 알린다) |
 | `enterGame` |  |  |  |
 | `eul` |  |  | 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) |
+| `evo2Text` |  |  |  |
+| `evoText` |  |  |  |
 | `executeText` |  |  | 카드 한 장의 글(cardInfo → 화면): kind 종류, lead·from·to 바뀌는 값(숫자로), det 풀이, col 강조 색, icon |
 | `exportDamagedSave` |  |  |  |
 | `faceEl` |  |  |  |
@@ -139,6 +142,7 @@
 | `ldOpt` |  |  |  |
 | `levelOfSeg` |  |  |  |
 | `liveBattleMouse` |  |  |  |
+| `liveText` |  |  | 지금 전투가 실제로 쓰는 효과의 글이 있으면 그 글, 없으면 옛 글(카드 · 일시정지가 같이 쓴다) |
 | `loadLabel` |  |  |  |
 | `loadLog` |  |  |  |
 | `loadRaidSettlement` |  |  |  |
@@ -355,8 +359,10 @@
 | `storageMode` |  |  |  |
 | `storageText` |  |  |  |
 | `storyFirst` |  |  | 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(결과 화면의 수비대 막사, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다 |
+| `storyPage` |  |  | 긴 이야기는 한 문단씩 넘겨 본다 |
 | `supplyNow` |  |  | 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost } |
 | `supplyText` |  |  |  |
+| `syncCoinTarget` |  |  | 코인이 날아갈 자리 = 오른쪽 위 코인 표시 |
 | `syncField` |  |  |  |
 | `syncFormationHudTop` |  |  |  |
 | `syncSkillAvoidRect` |  |  | 화면 크기 |
@@ -389,6 +395,7 @@
 | `updateTips` |  |  | 안내는 플레이 중에만 넘기고, 실제로 보여 준 것만 '봤음'으로 저장한다 |
 | `upgInfo` |  |  | 강화 · 영웅 상한의 상태(57절 상한 단계 — store.capStage)는 마을 점과 함께 읽으려고 town.js에 있다 |
 | `upgOf` |  |  |  |
+| `upgText` |  |  | 강화 효과 글: 무한모드 몫(' · ' 뒤)은 무한모드가 열렸을 때만(훈련소와 같다) |
 | `usableRun` |  |  |  |
 | `vibe` |  |  |  |
 | `wardText` |  |  | 57.6: 의무병 '방역'으로 안 받는 변이(받는 단계 0)의 글 — 독안개는 깔리지만(화면에 보인다) 병력이 안 준다 |

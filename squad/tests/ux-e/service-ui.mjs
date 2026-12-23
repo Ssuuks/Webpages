@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {heroBasicStats,joinCombatNotes,statFormat} from '../../assets/training-guide.js';
 import {c02RewardLevel} from '../../assets/c02.js';
+import {keepTogether} from '../../assets/text-lines.js';
 function dom(){
  class El{
  constructor(){this.children=[];this.dataset={};this.style={};this.listeners={};this.attrs={};this.disabled=false;this._text='';this.classList={add(){}};}
@@ -26,7 +27,7 @@ function port(){const calls=[],messages=[];let settle;return {calls,messages,sen
 const fromFile=f=>readFileSync(new URL('../../assets/'+f,import.meta.url),'utf8');
 function load(f,name,env){
  const code=fromFile(f).replace(/^(?:import|export \{[^}]*\})[\s\S]*?from\s+['"][^'"]+['"];\s*$/gm,'').replace(/^export /gm,'');
- env={structuredClone:x=>JSON.parse(JSON.stringify(x)),...env};
+ env={structuredClone:x=>JSON.parse(JSON.stringify(x)),keepTogether,...env};
  return new Function(...Object.keys(env),code+'\nreturn '+name+';')(...Object.values(env));
 }
 const textKit={speakerLine(){},dashText(el,text){el.textContent=text;return el;},raidLine(){}};
@@ -45,12 +46,12 @@ test('facility repair/build pending lock, rejection, committed refresh',async()=
  const {document,get}=dom(),p=port();const d={coins:1000,parts:5,fort:{scar:['tower'],sleep:2},deck:{}};
  const create=load('fortview.js','createFortView',{document,...textKit,WHO:{},RAID_LINES:{},GUARD:{slots:[2]},BLUEPRINTS:[],FAC:{tower:{name:'탑'}},FACS:[{id:'tower',name:'탑'}],facLv:()=>0,scarred:()=>false,facSlots:()=>2,facCount:()=>0,facCost:()=>({coin:100,parts:0,lv:1,bpOk:true}),facUnlocked:()=>true,needRepair:x=>!!(x.fort.scar.length||x.fort.sleep),repairCost:()=>({coin:50,parts:0}),guardOn:()=>true,baseB:()=>1,raidDue:()=>null,syncDefense:()=>false,defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:()=>document.createElement()});
  const view=create({data:()=>d,defense:p.send,purchaseFacility:(id,lv)=>p.send({type:'build-facility',id,expectedLv:lv}),compact:String,sfx:p.sfx,toast:p.toast,open(){},start(){throw Error('launch during pending');}});
- view.open();const root=get('ftBody'),pay=button(root,'재화로 복구'),build=button(root,'짓기'),run=button(root,'복구 의뢰 · 무료');
+ view.open();const root=get('ftBody'),pay=button(root,'재화로 수리'),build=button(root,'짓기'),run=button(root,'수리 의뢰 · 무료');
  pay.click();pay.click();build.click();run.click();assert.deepEqual(p.calls,[{type:'repair-pay',scar:'tower',sleep:2}]);
- assert.ok(button(root,'재화로 복구').disabled&&button(root,'짓기').disabled);
- p.resolve({ok:false,why:'STALE'});await flush();assert.ok(p.messages.includes('STALE'));assert.equal(button(root,'재화로 복구').disabled,false);
- button(root,'재화로 복구').click();d.fort.scar=[];d.fort.sleep=0;d.coins=950;p.resolve({ok:true,value:{outcome:{fixed:'tower',woke:2}}});await flush();
- assert.ok(!walk(root).some(e=>e.textContent==='재화로 복구'));
+ assert.ok(button(root,'재화로 수리').disabled&&button(root,'짓기').disabled);
+ p.resolve({ok:false,why:'STALE'});await flush();assert.ok(p.messages.includes('STALE'));assert.equal(button(root,'재화로 수리').disabled,false);
+ button(root,'재화로 수리').click();d.fort.scar=[];d.fort.sleep=0;d.coins=950;p.resolve({ok:true,value:{outcome:{fixed:'tower',woke:2}}});await flush();
+ assert.ok(!walk(root).some(e=>e.textContent==='재화로 수리'));
  button(root,'짓기').click();assert.equal(p.calls.at(-1).type,'build-facility');p.resolve({ok:false,why:'실패'});await flush();assert.equal(button(root,'짓기').disabled,false);
 });
 test('barracks recruit/gear commands pending lock, rejection, committed refresh',async()=>{
@@ -74,11 +75,11 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  const view=create({data:()=>d,roster:p.send,village:p.send,sfx:{...p.sfx,buy(){},join(){}},toast:p.toast,renderTitle(){},faceEl:()=>document.createElement(),compact:String,petOpen:()=>petOpen,pickingForCard:()=>false,pickForCard:()=>false,heroLimit:()=>({cap:10}),seed:()=>7});
  // Before the first ending, a locked slot is an informational click only.
  view.setView('b');view.renderHouse();
- const deck=get('heroDeck');assert.equal(deck.children[1].children.at(-1).textContent,'1장 엔딩 후');
+ const deck=get('heroDeck');assert.equal(deck.children[1].children.at(-1).textContent,'1장 엔딩 필요');
  deck.children[1].click();assert.match(p.messages.at(-1),/1장 엔딩/);
  deck.children[2].click();assert.match(p.messages.at(-1),new RegExp('2장 레벨 '+c02RewardLevel('slot2')));
  deck.children[3].click();assert.match(p.messages.at(-1),new RegExp('2장 레벨 '+c02RewardLevel('slot3')));
- assert.equal(p.calls.length,0);assert.ok(walk(get('heroDetail')).some(e=>e.textContent==='1장 엔딩 후 지원 가능'&&e.disabled));
+ assert.equal(p.calls.length,0);assert.ok(walk(get('heroDetail')).some(e=>e.textContent==='지원: 1장 엔딩 필요'&&e.disabled));
  petOpen=true;
  // Stale selection and even a stale deck slot must not reveal unjoined identities.
  view.setView('locked-hero');d.deck.sup=['locked-hero'];view.renderHouse();
@@ -103,7 +104,7 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  assert.equal(get('petDetail').dataset.mate,'a');
  assert.doesNotMatch(walk(get('petDetail')).map(e=>e.textContent).join(' '),/locked-hero|레벨 30을 깨면 합류/);
  const oddsText=()=>walk(get('petEgg')).map(e=>e.textContent).join(' ');
- assert.match(oddsText(),/호출 대상마다 33.3%/);
+ assert.match(oddsText(),/동료별 확률 33.3%/);
  const board=get('sendBoard');const land=()=>walk(board).find(e=>e.className==='send-land');
  const send=land();send.click();send.click();assert.equal(p.calls.filter(c=>c.type==='dispatch').length,1);assert.deepEqual(p.calls.at(-1),{type:'dispatch',id:'mate:c',to:0});assert.ok(land().disabled);
  d.send=[{id:'c',to:0,left:3}];p.resolve({ok:true});await flush();await flush();
@@ -120,7 +121,7 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  assert.equal(get('petList').childElementCount,0);
  assert.equal(get('petDetail').dataset.mate,undefined);
  assert.match(walk(get('petDetail')).map(e=>e.textContent).join(' '),/아직 합류한 동료가 없어요/);
- assert.match(oddsText(),/호출 대상마다 33.3%/);
+ assert.match(oddsText(),/동료별 확률 33.3%/);
 });
 
 test('SSD7 sortie choices and deck slots never expose unjoined heroes',()=>{

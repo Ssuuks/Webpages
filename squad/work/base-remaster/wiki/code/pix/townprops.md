@@ -18,9 +18,9 @@
 | `crater` |  |  |  |
 | `crops` |  |  |  |
 | `deadBush` |  |  |  |
-| `decoRaster` | 공개 |  | 꾸미기 물건의 도트 그림을 만든다(없는 ID면 null) |
+| `decoRaster` | 공개 |  |  |
 | `dummy` |  |  |  |
-| `facilityRaster` | 공개 |  | 방어시설의 레벨별 도트 그림을 만든다 |
+| `facilityRaster` | 공개 |  |  |
 | `fireRing` |  |  |  |
 | `hay` |  |  |  |
 | `hedgehog` |  |  |  |
@@ -34,6 +34,7 @@
 | `rng` |  |  | 작은 결정적 난수 |
 | `sacks` |  |  |  |
 | `searchlight` |  |  |  |
+| `shade` |  | ⚠ 미사용 | 이미 칠한 곳에만(음영) |
 | `signpost` |  |  |  |
 | `stairs` |  |  |  |
 | `stoneWall` |  |  |  |
@@ -54,6 +55,7 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `FACILITY_ART_IDS` | 공개 |  | DR7: shared, bounded pixel-art facility tiles |
+| `FACILITY_ART_LABEL` | 공개 | ⚠ 미사용 |  |
 | `FLAT` | 공개 |  | 외곽선을 두르지 않는 것(땅에 붙은 무늬) |
 | `OUT` | 공개 |  |  |
 | `PROPS` | 공개 |  | 한 장으로 굽는 표: 이름 → () =› Raster (외곽선은 OUTLINE에 든 것만) |

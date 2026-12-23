@@ -9,6 +9,7 @@ import {C1_LEVELS,RAID_AT,worldEnd,growthV3Stage} from '../assets/c1.js';
 import {C02_LEVELS,c02RewardLevel,c02AmmoEvent} from '../assets/c02.js';
 import {C02_MAP_TYPES,c02BalanceIds} from '../assets/mode/c02-balance.js';
 import {MAP_TYPES} from '../assets/mode/map-types.js';
+import {C01_SCENES,C01_TROOPS} from '../assets/mode/c01-campaign.js';
 import {STAGE_ROUTES} from '../assets/battle/stage-routes.js';
 import {TROOP_PROMOTION_TRIAL,HERO_DAMAGE_COEFFICIENTS,GROWTH_PACE,MAX_GROWTH_BONUS_PCT} from '../assets/battle/growth.js';
 import {FACILITY_UNLOCK} from '../assets/facilities.js';
@@ -37,11 +38,11 @@ const joins=kind=>MATES_DATA.filter(m=>m.joinKind===kind).sort((a,b)=>a.joinAt-b
 const meters=mm=>mm/1000+'m';
 const pace=p=>({kill:p.kills+'회마다 +'+p.pct+'%p',move:meters(p.mm)+'마다 +'+p.pct+'%p'});
 const stars=k=>'★'+GUNS[k].stars;
-const acidByGun=Object.keys(GUNS).map(g=>ammoLiveText('acid',0,g).match(/매초 (.+?)만큼/)?.[1]);
+const acidByGun=Object.keys(GUNS).map(g=>{const n=ammoLiveText('acid',0,g).match(/초당 (.+?발)분/)?.[1];return n&&GUNS[g].name+' '+n;});
 need(acidByGun.every(Boolean),'부식탄 설명 형태가 바뀌었습니다: '+ammoLiveText('acid',0));
 
 /** 탄종 효과 한 줄. 게임 화면이 쓰는 문장을 그대로 쓴다. */
-export const ammoEffect=key=>key==='acid'?ammoLiveText('acid',0).replace(/기관단총 .+?만큼/,acidByGun.join('·')+'만큼')
+export const ammoEffect=key=>key==='acid'?ammoLiveText('acid',0).replace(/초당 .+?발분/,'초당 '+acidByGun.join('·')+'분')
   :AMMO[key]&&(ammoLiveText(key,0)||ammoText(key,'rifle').good.replace(/\(무한모드 전용\)$/,''));
 
 export const FACTS={
@@ -52,6 +53,8 @@ export const FACTS={
   'c02.balance':c02BalanceIds.join(' · '),
   'maptype.names':Object.values(MAP_TYPES).map(x=>x.name).join('·'),
   'maptype.levels':byGroup(Object.keys(C02_MAP_TYPES).map(id=>id.replace('-',' ').split(':'))),
+  'maptype.c01':Object.keys(MAP_TYPES).map(k=>[MAP_TYPES[k].name,Object.keys(C01_SCENES).filter(L=>C01_SCENES[L].type===k)]).filter(([,l])=>l.length).map(([n,l])=>n+' L'+l.join('·')).join(', '),
+  'c01.troops':C01_TROOPS.first+'명 → '+C01_TROOPS.last+'명',
   'promotion.steps':TROOP_PROMOTION_TRIAL.map(x=>x.threshold+'명 '+x.name+' +'+x.pct+'%/'+x.seconds+'초').join(', '),
   'hero.coefs':[...coefs].sort((a,b)=>b[0]-a[0]).map(([v,n])=>n.join('·')+' ×'+v).join(', '),
   'growth.kills':'캠페인 '+pace(GROWTH_PACE.campaign).kill+', 무한 '+pace(GROWTH_PACE.default).kill,

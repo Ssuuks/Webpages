@@ -13,7 +13,7 @@ function battle(troops=99,{enabled=true,rows=[],ports,kind='endless'}={}){
   return createBattle({content,ports,config:{runId:'promotion-test',seed:812,squad:'bsquad:main',
     initial:{troops,cap:4000},
     stage:{...stage,rows},mode:{kind,win:'none',...(enabled?{troopPromotion:true}:{})},
-    loadout:{specialCap:3,specials:['bspecial:rocket'],hero:'bhero:mungchi',facilities:[]}}});
+    loadout:{specialCap:3,specials:['bspecial:rocket'],hero:'bhero:fox',facilities:[]}}});
 }
 const row=(z,value)=>({z,cells:[{op:'add',value,x0:-5,x1:5}]});
 const fx=b=>b.view().timedMods.find(m=>m.mod==='troop-promotion');

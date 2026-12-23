@@ -22,12 +22,12 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `eventShape` | 공개 |  | Event payload abilities (§6.13): one burst and no source-bound pulse, so the temporary source can go at once |
 | `expandVariants` |  |  |  |
 | `fail` |  |  |  |
-| `finiteProduct` | 공개 |  | 배수들을 넘침 없이 곱하고 마지막에 한도(limit)로 자른다 |
-| `kitAbilities` | 공개 |  | 영웅 · 지원 구성이 쓰는 능력 ID를 겹치지 않게 모은다 |
+| `finiteProduct` | 공개 |  |  |
+| `kitAbilities` | 공개 |  |  |
 | `kitActions` | 공개 |  | Kit actions (no actions = one l2Activate of the kit ability, E04 behaviour) and the slot abilities of a kit… |
-| `kitForMode` | 공개 |  | 방어전이면 방어전용 구성을, 아니면 원래 구성을 고른다 |
-| `kitModLevel` | 공개 |  | 스킬이 거는 효과의 레벨(구성 레벨을 따르거나 고정값)을 정한다 |
-| `kitTroopGrant` | 공개 |  | 스킬이 이 레벨에서 더해 주는 병력 수 |
+| `kitForMode` | 공개 |  |  |
+| `kitModLevel` | 공개 |  |  |
+| `kitTroopGrant` | 공개 |  | Troops one grant adds: a fixed count, or a share of the reference troops (of:'current' = of the troops now) |
 | `kitVariants` |  |  |  |
 | `num` |  |  |  |
 | `obj` |  |  |  |
@@ -49,9 +49,9 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `shotTierOf` | 공개 |  | Shot-count tier index for N (old volleySize table by data) |
 | `specialAbilities` | 공개 |  |  |
 | `specialLevel` | 공개 |  | Ability and attack scale of a special at level lv (levels override from lv 2; ability inherits) |
-| `specialMaxLv` | 공개 |  | 특수병 정의가 허용하는 최고 레벨 |
+| `specialMaxLv` | 공개 |  |  |
 | `stageBodyReach` |  |  | Largest enemy body half-extent a StageSpec can place (spawn compares the center z with the window edge) |
-| `usesReferenceTroops` | 공개 |  | 병력 지원량을 기준 병력의 비율로 정하는 스킬인지 본다 |
+| `usesReferenceTroops` | 공개 |  |  |
 | `variantId` | 공개 |  | Deterministic variant id of a template for a shot count (generated, never hand-authored) |
 | `weaponAbilities` | 공개 |  | Every L2 ability a body weapon can install (all profiles x shot tiers) |
 | `weaponTemplates` | 공개 |  | Profile-axis templates of a body weapon: the base template first, then each profile (§6.4) |
@@ -62,8 +62,10 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | --- | --- | --- | --- |
 | `BATTLE_RULES_VERSION` | 공개 |  |  |
 | `BATTLE_SCHEMA_VERSION` | 공개 |  |  |
+| `FACILITY_KINDS` | 공개 | ⚠ 미사용 | Facility behaviour kinds (BD, E05-C) |
 | `FIELD_ACTIONS` | 공개 |  | fieldAction kinds (BF): gatePull = the next gate row ahead has its shot-changed cells raised to their cap;… |
 | `GATE_DEPTH` | 공개 |  | Depth (z half-extent) of a shot-changed gate cell body |
+| `KIT_ACTIONS` | 공개 | ⚠ 미사용 | Closed typed kit actions (CD-E03 §7.2) |
 | `LANE_W` | 공개 |  | Lane width used by the fair-telegraph check (three lanes over the road) |
 | `LOSS_UNITS` | 공개 |  |  |
 | `MAX_LEVEL` | 공개 |  | Most levels a special or a modifier can declare (CD-E05-A, provisional) |
@@ -73,6 +75,7 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `MOD_POINTS` | 공개 |  | Typed modifier contribution points (CD-E03 §7.1, §7.6) |
 | `PATTERN_KINDS` | 공개 |  | Boss pattern kinds (BE, E05-B): strike = telegraphed judgement; charge = strike then the boss moves to the… |
 | `RECOVERY_BASES` | 공개 |  |  |
+| `SHAPE_CAPS` | 공개 | ⚠ 미사용 | Product admission shape caps (§6.12-11, provisional): squad 3, boss 4, obstacle 4, normal foe 1 |
 | `SOURCE_KINDS` | 공개 |  | Source kinds a BA contribution may target |
 | `SQUAD_R_CAP` | 공개 |  | Formation half-width cap (§6.15-3, V1-02): one engine constant for every run, not content data |
 | `SUMMON_SCENES` | 공개 |  | Summon scenes of a styled boss (boss-duel.js): wall = three moving walls, one weak; split = decoys; throw =… |

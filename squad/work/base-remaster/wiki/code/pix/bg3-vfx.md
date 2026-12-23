@@ -12,11 +12,11 @@ BG3 common VFX visual-only primitives
 | --- | --- | --- | --- |
 | `clamp` |  |  |  |
 | `colorOptions` |  |  |  |
-| `draw` | 공개 |  | 이름으로 고른 효과의 한 순간(p는 0~1)을 그린다 |
-| `effectDuration` | 공개 |  | 효과가 이어지는 시간(초) |
+| `draw` | 공개 |  |  |
+| `effectDuration` | 공개 |  |  |
 | `flashShape` |  |  |  |
 | `gunCasing` | 공개 |  |  |
-| `gunMuzzle` | 공개 |  | 총구의 불꽃 · 연기 · 탄피를 그린다 |
+| `gunMuzzle` | 공개 |  |  |
 | `hex` |  |  | Semantic overrides, not a canvas tint |
 | `mix` |  |  |  |
 | `rand` |  |  |  |

@@ -24,11 +24,20 @@ test('news is read in the one place every screen change passes, not per button',
   assert.match(show,/\n  readNewsAt\(id\);/);
   assert.doesNotMatch(main.slice(main.indexOf('function openBuilding(b)'),main.indexOf('const markTownDot')),/readNewsAt/);
 });
-test('home sits first in the bottom row, level with the three groups, in the village and on every group screen',()=>{
-  const town=read('assets/townview.js'),css=read('assets/ssd7.css');
-  assert.match(town,/for\(const group of \[HOME,\.\.\.groups\]\)/);
-  assert.match(main,/for\(const g of \[HOME,\.\.\.villageGroups\(data,townFlags\(\)\)\]\)/);
-  assert.equal((css.match(/grid-template-columns:repeat\(4,(?:1fr|minmax\(0,1fr\))\);gap:4px;margin/g)||[]).length,3);
+test('home sits first in the one shared bottom row, in the village and on every group screen',()=>{
+  const town=read('assets/townview.js'),css=['assets/ssd7.css','assets/ux-r.css','assets/settlement.css','index.html'].map(read).join('\n');
+  assert.match(town,/fillBottomNav\(list,\[HOME,\.\.\.groups\]/);
+  assert.match(main,/fillBottomNav\(groupsNav,\[HOME,\.\.\.villageGroups\(data,townFlags\(\)\)\]/);
+  // 크기 · 칸 수는 한 곳에서만 정한다: 화면별 규칙이 되살아나면 홈과 다른 화면의 크기가 다시 갈라진다.
+  assert.equal((css.match(/\.village-groups:not\(\[hidden\]\)\{/g)||[]).length,1);
+  assert.doesNotMatch(css,/town-nav-icon|town-service-button|#townFacilityList/);
+  // 홈의 넓은 배경이나 기능군의 제한된 셸을 기준으로 계산하지 않는다.
+  const nav=css.match(/\.village-groups:not\(\[hidden\]\)\{([^}]+)\}/)[1];
+  assert.match(nav,/--ssd-nav-width:min\(100vw,var\(--ssd-menu-width\)\)/);
+  assert.match(nav,/width:var\(--ssd-nav-width\);margin:auto calc\(\(100% - var\(--ssd-nav-width\)\) \/ 2\) 0/);
+  assert.match(nav,/padding:8px calc\(var\(--ssd-nav-width\) \* \.0528\)/);
+  assert.match(css,/:root\{--ssd-menu-width:520px\}/);
+  assert.match(css,/max-width:var\(--ssd-menu-width\)/);
 });
 test('level-up lives in the campfire only; the lineup screen just leads there',()=>{
   const view=read('assets/trainingview.js'),lineup=view.slice(view.indexOf('function formation(box)'));

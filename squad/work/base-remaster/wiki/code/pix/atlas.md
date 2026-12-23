@@ -12,17 +12,17 @@
 | --- | --- | --- | --- |
 | `alignHD` |  |  | 접지 anchor(ax, ay, HD px)가 s의 배수가 되게 왼쪽·위를, 크기가 s의 배수가 되게 오른쪽·아래를 투명으로 덧댄다(그림은 anchor에 대해 그대로) |
 | `combatIconRaster` | 공개 |  | Fallback used while the shared approved-input head sheet loads or on failure |
-| `createAtlas` | 공개 |  | 도트 그림을 구워 큰 캔버스에 모아 두는 그림판을 만든다 |
+| `createAtlas` | 공개 |  |  |
 | `createBiomeCache` | 공개 |  | 지역 그림 캐시(오래 안 간 지역 비우기 — 무한모드 30구간 판에서도 아틀라스 페이지가 상한 안): 지역(묶음)을 많아야 keep개 들고 있다 |
 | `directBossRaster` | 공개 |  | Exact B02 v02 source PNG pixels (A41-A46 pose masks) before the existing outline/LOD/flash bake |
 | `hdFrameRaster` |  |  | HD 원본 한 프레임 → 래스터(알파 128 이상만 칠한다 — 납품 검수는 0/255만 통과시킨다) |
 | `hdSheetSource` | 공개 |  | 이 시트의 HD 원본을 쓸 수 있는가: 프레임 수 = 시트 프레임 수, 프레임 크기 = s × (기존 논리 칸 + 외곽선 2), rect가 그림 안 |
-| `mkCanvas` | 공개 |  | 크기가 1 이상인 캔버스를 만든다 |
+| `mkCanvas` | 공개 |  |  |
 | `paletteShift` | 공개 |  | 원본 색 → 변형(hurt/glow/a/b) 색: 원본 음영은 두고 가장 가까운 팔레트 칸의 의미 차이(변형 팔레트 − 기본 팔레트)만 옮긴다 |
 | `pickStep` | 공개 |  | 단계 고르기: 로그 거리로 가장 가까운 단계, 경계에서 ±10% 머뭇거림(왔다 갔다 깜빡이지 않게) |
 | `rasterCanvas` | 공개 |  | 래스터 → 독립 캔버스(DOM 아이콘·초상화용), 정수 배율 |
 | `resolvePal` |  |  |  |
-| `sourceRaster` | 공개 |  | 직접 그린 원본이 있으면 그것을, 없으면 기본 그림을 돌려준다 |
+| `sourceRaster` | 공개 |  |  |
 | `writeRGBA` |  |  | 래스터를 RGBA 버퍼(폭 stride)의 (x, y)에 그대로 쓴다 |
 
 ### `createAtlas` 안의 함수

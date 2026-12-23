@@ -4,21 +4,22 @@
 
 [코드 지도](../code-index.md) · [코드 열기](../../../../assets/settlementart.js)
 
-마을 · 이야기 배경 · 방어전 화면이 쓰는 그림을 고른다
+파일 설명 주석 없음.
 
 ## 함수
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `dashText` | 공개 |  | '결과 — 덧붙이는 말'을 두 줄로: 앞은 그대로, 뒤는 아래 작은 줄 |
-| `defenseBadge` | 공개 |  | 방어시설 상태를 적은 작은 표시를 만든다 |
+| `defenseBadge` | 공개 |  |  |
 | `formationClip` |  |  |  |
 | `formationPortrait` | 공개 |  | Same approved still for both formation screens; optional explicit play only in the detail pane |
-| `paintedPortrait` | 공개 |  | 동료 얼굴 그림 칸을 만든다(불러오기 전이나 실패하면 대신할 그림) |
-| `raidGateTile` | 공개 |  | 방어전 문 그림에서 단계별로 잘라 쓸 자리 |
-| `sceneBackground` | 공개 |  | 장면의 이 대사에서 보여 줄 배경 이름 |
+| `paintedPortrait` | 공개 |  |  |
+| `raidGateTile` | 공개 |  |  |
+| `sceneBackground` | 공개 |  |  |
 | `speakerFace` |  |  |  |
 | `speakerLine` | 공개 |  | 대사 한 줄: 얼굴 · 이름 · 말 |
+| `townCastTile` | 공개 | ⚠ 미사용 |  |
 
 ## 값
 
@@ -29,4 +30,5 @@
 | `RAID_GATES` | 공개 |  |  |
 | `SCENE_ART` | 공개 |  | Background keys resolve to assets/town/story-.webp |
 | `SCENE_CUTS` | 공개 |  | Cut at the original manuscript line index, before optional lines are filtered |
+| `TOWN_CAST` | 공개 | ⚠ 미사용 |  |
 | `VILLAGE_ART` | 공개 |  | First settlement plate (settlement.css --town-stage-art) |

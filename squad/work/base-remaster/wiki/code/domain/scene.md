@@ -13,12 +13,12 @@ N01: occurrence queue and active scene checkpoint candidate
 | `activeValid` |  |  |  |
 | `catalogEntries` |  |  | Catalog replacements retain the existing semantic scene ID (progress/guards) |
 | `catalogEntry` |  |  |  |
-| `catalogScenePresentation` | 공개 |  | 장면을 재생할 제목 · 대사 · 배경음악을 꺼낸다(없으면 null) |
-| `createScene` | 공개 |  | 장면 기록(본 장면 · 대기 줄 · 이력)의 빈 상태를 만든다 |
+| `catalogScenePresentation` | 공개 |  |  |
+| `createScene` | 공개 |  |  |
 | `definition` |  |  |  |
 | `entry` |  |  |  |
 | `frames` |  |  |  |
-| `narrativeSceneId` | 공개 |  | 카탈로그 장면이 옛 장면을 대신하면 옛 ID를, 새 장면이면 자기 ID를 쓴다 |
+| `narrativeSceneId` | 공개 |  |  |
 | `openPast` |  |  |  |
 | `pending` |  |  |  |
 | `pendingRoute` |  |  |  |
@@ -26,13 +26,13 @@ N01: occurrence queue and active scene checkpoint candidate
 | `queuePolicy` |  |  |  |
 | `read` |  |  |  |
 | `reconcile` |  |  | Only runnable occurrences hold the foreground route |
-| `reduceScene` | 공개 |  | 장면 명령(대기 · 시작 · 넘기기 · 끝내기 등)을 처리해 새 상태를 돌려준다 |
+| `reduceScene` | 공개 |  |  |
 | `runnable` |  |  |  |
 | `sameRoute` |  |  |  |
 | `sameWhere` |  |  |  |
-| `sceneHasUpcoming` | 공개 |  | 이 계기(where)로 지금 열릴 장면이 하나라도 있는지 본다 |
+| `sceneHasUpcoming` | 공개 |  |  |
 | `scenePresentationList` | 공개 | ⚠ 시험·도구만 |  |
-| `sceneQuery` | 공개 |  | 화면이 읽는 장면 현황(대기 줄 · 다시보기 · 재생 중인 장면 · 기록)을 만든다 |
+| `sceneQuery` | 공개 |  |  |
 | `sceneUpcomingIds` | 공개 |  | Read-only: the scenes this trigger would open now, in play order |
 | `validContinuation` |  |  |  |
 | `whereValid` |  |  |  |

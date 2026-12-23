@@ -404,7 +404,6 @@ export function tuneOf(id) {
 const gainOf = (tn) => (tn && (tn.song === 'boss' ? 0.85 : ((tn.story ? STORY[tn.story] : ARR[tn.arr]) || {}).gain)) || 1;
 const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
-/** 배경음악 연주기(소리 길 · 곡 바꾸기 · 세기)를 만든다. */
 export function createMusic(ctx, dest) {
   /* 출력: out(전체 세기) → 저역 필터(일시정지 때 먹먹하게) → dest. 가락은 메아리(echo)에도 보낸다 */
   const out = ctx.createGain();

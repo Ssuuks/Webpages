@@ -1,4 +1,3 @@
-// 동료 · 강화 · 편성 · 호출의 상태와 규칙을 소유한다.
 import {c02WorldUnlocks,c02AmmoUnlocked,c02AmmoEvent} from '../c02.js';
 import { ValidationError, requireCount, requireUint32 } from '../kernel/contracts.js';
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
@@ -9,7 +8,6 @@ import { worldOf, settledBy, ammoUnlockRegion, regionAmmoUnlocked } from '../c1.
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
 const owns=(o,k)=>Object.hasOwn(o,k);
 const plain=x=>x!==null&&typeof x==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
-/** 안쪽까지 모두 바꿀 수 없게 얼린다. */
 export function deepFreeze(value) {
   if (value && typeof value==='object') { Object.values(value).forEach(deepFreeze); Object.freeze(value); }
   return value;
@@ -41,7 +39,6 @@ function progressJoinOpen(a,f){
 const defaultMember=()=>({level:1,star:1,resonance:0});
 const upgradeIds=['start','fire','coin'];
 const levelSet=()=>({start:0,fire:0,coin:0});
-/** 동료 · 강화 · 편성 · 장비의 처음 값을 만든다. */
 export function createRoster() {
   return freeze({members:{},upgrades:levelSet(),finals:levelSet(),deck:{lead:null,support:[]},
     ownedSlots:1,gear:{campaign:null,endless:null,gun:null},
@@ -52,7 +49,7 @@ const supportsOpen=f=>f.endedCycles>=1;
 const stage=f=>f.endedCycles<1?1:f.endedCycles>=2?4:f.perfectCycle?3:2;
 const heroCap=l=>Math.min(5,2+worldOf(l));   // BT-C: 지역마다 +1(roster.heroCap과 같다)
 const score=(r,l)=>r.upgCapByLevel[Math.min(r.upgCapByLevel.length,Math.max(1,l))-1];
-/** 다음 강화의 코인 가격(레벨과 구간이 오를수록 비싸진다). */
+export const UPG_CYCLE_K=BASIC_UPGRADE_PRICE.bandGain;
 export const upgradePrice=(l,{base,grow,levelsPerBand,bandGain}=BASIC_UPGRADE_PRICE)=>
   Math.round(base*Math.pow(grow,l%levelsPerBand)*(1+bandGain*Math.floor(l/levelsPerBand)));
 export const leaderPrice=(c,l)=>{
@@ -112,7 +109,6 @@ export function rosterFacts(c,s) {
   return freeze(Object.fromEntries(ordered(c).map(({id})=>[id,s.members[id]
     ?{owned:true,...s.members[id]}:{owned:false}])));
 }
-/** 동료 · 편성 상태가 카탈로그 규칙에 맞는지 본다. */
 export function validateRoster(c,s) {
   try { return validRoster(c,s); }
   catch(e) { if(e instanceof ValidationError)return false; throw e; }

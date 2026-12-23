@@ -12,8 +12,8 @@ CD-E04 closed target policies for domain-targeted (grade B) sources: BA sources 
 | --- | --- | --- | --- |
 | `before` |  |  |  |
 | `inTargetRange` | 공개 |  | Match the actual L2 activation contract: point aims use the exact centre, entity aims keep body reach |
-| `pickTarget` | 공개 |  | 사거리 안의 적 가운데 정책(가까운 적 · 밀집 등)에 맞는 하나를 고른다 |
-| `targetMetadata` | 공개 |  | 표적을 고를 때 쓰는 적의 등급 · 우선순위 · 태그 |
+| `pickTarget` | 공개 |  |  |
+| `targetMetadata` | 공개 |  |  |
 
 ## 값
 

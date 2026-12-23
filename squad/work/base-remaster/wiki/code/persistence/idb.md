@@ -4,7 +4,7 @@
 
 [코드 지도](../../code-index.md) · [코드 열기](../../../../../assets/persistence/idb.js)
 
-저장본 한 칸을 브라우저 IndexedDB에 읽고 쓴다
+파일 설명 주석 없음.
 
 ## 함수
 

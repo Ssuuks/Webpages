@@ -1,4 +1,3 @@
-// 전투에 나오는 인물 · 적 · 보스의 도트 시트를 불러오고 다듬는다.
 import {productImage} from '../product-image-art.generated.js';
 import {SPECIAL_ART} from './bg3-cage-heads.generated.js';
 import {mkCanvas} from './atlas.js';
@@ -9,6 +8,7 @@ const MID_BIOME={
   'mid-mycelium':'forest','mid-coal':'lava','mid-conductor':'park',
 };
 export const BIOMES=Object.freeze(['desert','snow','city','forest','lava','park']);
+export const BATTLE_ACTOR_SCALE=1;
 export const BOOT_ARMY=new Set(['infantry','machine-gunner','marksman','flame','medic','rocket','tank','tractor']);
 export const actorKey=({group,id})=>'bg3_px_'+group.replaceAll('-','_')+'_'+id.replaceAll('-','_');
 export function actorRegion({group,id}){

@@ -10,11 +10,11 @@ DR4–6 trial candidate: pure engine; final values require measured approval
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `getDefenseLayout` | 공개 |  | 저장된 방어시설을 마을과 전장에서의 자리와 함께 늘어놓는다(부서진 것은 꺼짐) |
-| `getFacilityAutoScore` | 공개 |  | 자동 방어 계산에 더할 시설들의 점수 |
-| `getFacilityResultStats` | 공개 |  | 방어전이 끝난 뒤 시설별 피해 · 흡수 · 회복 기록 |
+| `getDefenseLayout` | 공개 |  |  |
+| `getFacilityAutoScore` | 공개 |  |  |
+| `getFacilityResultStats` | 공개 |  |  |
 | `level` |  |  |  |
-| `resolveFacilityLayout` | 공개 |  | 시설 목록을 방어전에 세울 자리와 상태로 바꾼다 |
+| `resolveFacilityLayout` | 공개 |  |  |
 
 ## 값
 

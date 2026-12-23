@@ -7,7 +7,6 @@ import { productImageByPath } from '../product-image-art.generated.js';
 import { HD_SHEETS, HD_ENV } from './hd-sheets.js';
 import { mkCanvas } from './atlas.js';
 
-/** 고해상도 도트 시트를 불러와 칸별로 내주는 도구를 만든다. */
 export function createHDSource(reg = HD_SHEETS, o = {}) {
   const envReg = o.env || (reg === HD_SHEETS ? HD_ENV : {});
   const envs = new Map();    // 지형 → 약속(→ { far, mid, road } RGBA 또는 null)

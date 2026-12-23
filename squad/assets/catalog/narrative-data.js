@@ -82,7 +82,6 @@ export const narrativeContracts={
 export function vnSceneJSON({frames,camp,bgm}){
   return JSON.stringify({...(bgm?{bgm}:{}),frames,...(camp?{camp}:{})},null,2);
 }
-/** 이야기 편집기의 JSON을 검사해 장면으로 읽는다(잘못되면 몇 번째 컷인지 알린다). */
 export function parseVNJSON(source,{single=false,resolveSpeaker=x=>x}={}){
   const value=JSON.parse(source);
   const scene=single?{frames:[value]}:Array.isArray(value)?{frames:value}:value;

@@ -1,4 +1,3 @@
-// 동료 · 총 · 탄종 · 조합 · 편성 규칙의 카탈로그 정의와 검사 규칙.
 import { stableId } from '../kernel/contracts.js';
 import { signalId } from './wallet-data.js';
 import { MATES_DATA, AMMO_DATA, GUN_DATA, COMBO_DATA, ROSTER_RULES, PROGRESS_ONLY_JOIN_KINDS } from './roster-legacy-data.js';

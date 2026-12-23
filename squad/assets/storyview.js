@@ -13,7 +13,7 @@ import { worldOf } from './c1.js';
 import { parseVNJSON } from './catalog/narrative-data.js';
 import { fetchAhead, imagesWarm, mountVN, visualClip, visualImages, visualMotions, warmImages } from './vn-player.js';
 import { cueAt } from './story-bgm.js';
-import {JOIN_ART, JOIN_SCENE_MOTION} from './join-art.js';
+import {JOIN_SCENE_MOTION} from './join-art.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -35,7 +35,6 @@ const VN_ART = {
     'bori-bond05-doodles', 'mungchi-bond02-pose', 'bori-bond02-record',
     'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
   ])].map(key => [key, productImage(`product.assets.town.story-${key}`)])),
-  mungchi: JOIN_ART.mungchi.still,
   'mungchi-join-motion': JOIN_SCENE_MOTION.mungchi.clip,
   'scene.c1-p01.join.fox.cg.motion': JOIN_SCENE_MOTION.fox,
   'scene.c1-p01.join.fox.cg.motion-backdrop': productImage('product.art-concepts.br-character.moru-sol.p01-rescue-cg-v01'),
@@ -612,7 +611,7 @@ export function createStoryView(ctx) {
     for(const entry of catalogPast){
       const sc=ctx.scene.definition?.(entry.id);
       if(!sc?.lines?.length)continue;
-      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.dataset.unread=String(!entry.seen); b.textContent=(ctx.scene.recordTitle?.(sc.title)??sc.title)+(entry.seen?'':' · 새 이야기');
+      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.dataset.unread=String(!entry.seen); b.textContent=(ctx.scene.recordTitle?.(sc.title,entry.id)??sc.title)+(entry.seen?'':' · 새 이야기');
       b.addEventListener('click',()=>play([sc],()=>{},{replay:true})); box.appendChild(b);
     }
     $('pastMeta').textContent = catalogPast.length ? '지금까지의 이야기' : '아직 들려줄 이야기가 없어요.';

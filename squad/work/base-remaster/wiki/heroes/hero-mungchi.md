@@ -6,7 +6,7 @@ battle_row: "전열"
 v3_growth_role: "운영형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 100
+c01_scene_count: 104
 c02_regions: ["C02-P01","C02-P02","C02-P03","C02-P04","C02-P05","C02-P06"]
 c02_scene_count: 17
 join_kind: "clear"
@@ -36,11 +36,11 @@ hd3_status: "제품 HD3 등록"
 | 항목 | 게임 표시 |
 |---|---|
 | 대장 후보 | 돌격 나팔 · 적 밀치기 · 아군 공격 강화 |
-| 지원 후보 | 증원 게이트 +2명 |
+| 지원 후보 | 증원 게이트 병력 +0.5% |
 | 대장 성장 | 운영형 · 병력이 많을수록 대장의 기본 공격이 세져요 |
-| 지속 효과 · 돌격 대형 | 적과 부딪쳐 잃는 병력 10% 감소 |
-| 스킬 · 돌격 나팔 | 기본 충전 16초 · 전방 6m의 적을 때려 밀치고 잠시 멈춰요. · 5초간 본대·특수병 공격력 +12% |
-| 지원 효과 | 증원 게이트마다 병력 +2명 |
+| 지속 효과 · 돌격 대형 | 증원 게이트로 얻는 병력 +1% |
+| 스킬 · 돌격 나팔 | 기본 충전 16초 · 앞의 적을 밀치고 잠깐 멈춤 · 5초간 본대·특수병 공격력 +12% |
+| 지원 효과 | 증원 게이트로 얻는 병력 +0.5% |
 
 [게임과 위키의 공통 설명](../../../../assets/training-guide.js) · [명칭과 성급 환산](../../../../assets/roster.js)
 
@@ -51,9 +51,9 @@ hd3_status: "제품 HD3 등록"
 - C1-P01 (37장면) · `br_bori_discover` · [원고](../../cast/bori.md)
 - C1-P02 (20장면) · `join_nabi` · [원고](../../cast/nabi.md)
 - C1-P03 (12장면) · `br_cat_discover` · [원고](../../cast/cat.md)
-- C1-P04 (8장면) · `br_sprite_discover` · [원고](../../cast/sprite.md)
-- C1-P05 (10장면) · `join_newt` · [원고](../../cast/newt.md)
-- C1-P06 (13장면) · `br_puppy_discover` · [원고](../../cast/puppy.md)
+- C1-P04 (9장면) · `br_sprite_discover` · [원고](../../cast/sprite.md)
+- C1-P05 (12장면) · `join_newt` · [원고](../../cast/newt.md)
+- C1-P06 (14장면) · `br_puppy_discover` · [원고](../../cast/puppy.md)
 
 ## C02 제품 서사 근거
 

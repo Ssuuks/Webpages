@@ -9,7 +9,6 @@ export const DENSE_R = 2.5;
  *  densest: [-(hostile centres within DENSE_R of the candidate, all candidates counted), near, id]. */
 /** Target selection priority is read from the registry/catalog; L2 independently owns the static hit-filter metadata snapshot. */
 const UNCLASSIFIED = Object.freeze({ tier: 0, targetPriority: 0, tags: Object.freeze([]) });
-/** 표적을 고를 때 쓰는 적의 등급 · 우선순위 · 태그. */
 export function targetMetadata(ctx, id) {
   const r = ctx.st.registry[id];
   if (!r || !['foe','boss','prop'].includes(r.kind)) return UNCLASSIFIED;
@@ -28,7 +27,6 @@ export function inTargetRange(origin, e, range, mode = 'target') {
   if (mode === 'point') return Math.hypot(e.x - origin.x, e.z - origin.z) <= range;
   return reach(origin.x, origin.z, e.x, e.z, e.r, e.circles) <= range;
 }
-/** 사거리 안의 적 가운데 정책(가까운 적 · 밀집 등)에 맞는 하나를 고른다. */
 export function pickTarget(origin, candidates, range, policy, metadata = () => UNCLASSIFIED, mode = 'target') {
   let best = null, key = null;
   for (const e of candidates) {

@@ -10,12 +10,12 @@ CD-E01 L2 combat data contracts
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `assertAffinityCoverage` | 공개 |  | 상성표가 모든 공격 종류를 빠짐없이 다루는지 검사한다 |
+| `assertAffinityCoverage` | 공개 |  |  |
 | `compileL2Catalog` | 공개 |  | Explicit profile: fixture for tests/harness; product admission is a later A01/CD-M decision |
 | `countMax` |  |  | Throughput caps per activation (E02-01): bounded shots, pulses and targets; values are safety limits, not… |
 | `effectsOf` |  |  | Effects reachable from an ability, in declared order |
 | `enm` |  |  |  |
-| `guidanceOf` | 공개 |  | 능력의 유도 세기(없음 · 약함 · 완전) |
+| `guidanceOf` | 공개 |  |  |
 | `laneProblem` | 공개 |  | S9 lane admission, shared by catalog compile and engine plan admission (restore/spawn/setAbilities read… |
 | `len` |  |  |  |
 | `lifetimeOf` | 공개 |  | Seconds an activation keeps records scheduled (burst spread + area pulses or projectile flight) |

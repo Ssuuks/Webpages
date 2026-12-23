@@ -10,5 +10,5 @@ CD-E07 B4. Raid/repair generation and the permanent ledger remain G03/M03-owned
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `createRaidSession` | 공개 |  | 몰려오는 적과 마을 방어시설로 방어전 한 판을 만든다 |
+| `createRaidSession` | 공개 |  |  |
 | `raidSettlementFacts` | 공개 |  | Terminal-only projection |

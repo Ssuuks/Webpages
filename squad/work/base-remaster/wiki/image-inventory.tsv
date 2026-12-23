@@ -849,10 +849,15 @@ file:squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png	he
 file:squad/art-concepts/br-character/mungchi/mungchi-hero-v07.webp		art-source-tree	5f0a88d7cab414e488d146565719796aed98054b	-
 file:squad/art-concepts/br-character/mungchi/mungchi-megaphone-closeup-v02.gif		art-source-tree	84b31266e32d551ac4f1f47451d08e0ed367bb20	-
 file:squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01.gif		art-source-tree	6bd3e15a06641144c48c10929f6f2229b6656eb3	-
-file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v01.webp	approved:fullbody.mungchi.vn.pose.happy,delivery:fullbody.mungchi.vn.pose.happy.36f3c2d84c07,product.art-concepts.br-character.mungchi.mungchi-vn-pose-happy-v01	product-export	dcf3b42019de3bbdb03fe348ed59aa31da678d5c	delivery:fullbody.mungchi.vn.pose.happy.36f3c2d84c07
-file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v01.webp	approved:fullbody.mungchi.vn.pose.sad,delivery:fullbody.mungchi.vn.pose.sad.8d484349da41,product.art-concepts.br-character.mungchi.mungchi-vn-pose-sad-v01	product-export	4634f1678119b8ecf907391c7dda02a327d39323	delivery:fullbody.mungchi.vn.pose.sad.8d484349da41
-file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v01.webp	approved:fullbody.mungchi.vn.pose.serious,delivery:fullbody.mungchi.vn.pose.serious.0e22e6be65ba,product.art-concepts.br-character.mungchi.mungchi-vn-pose-serious-v01	product-export	6ce94efe62b6b1744f8d0aa1320fb736fde0d156	delivery:fullbody.mungchi.vn.pose.serious.0e22e6be65ba
-file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp	approved:fullbody.mungchi.vn.pose.signature,delivery:fullbody.mungchi.vn.pose.signature.2204d7d9ffae,product.art-concepts.br-character.mungchi.mungchi-vn-pose-signature-v01	product-export	d6e53750c0c61910bf46f2cf2a9f50857914f4be	delivery:fullbody.mungchi.vn.pose.signature.2204d7d9ffae
+file:squad/art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp	approved:fullbody.mungchi.vn.base,delivery:fullbody.mungchi.vn.base.e100dd560f42,product.art-concepts.br-character.mungchi.mungchi-vn-base-v02-standard	product-export	b2194da380f3ffba9d5f652b634564763418a9af	delivery:fullbody.mungchi.vn.base.e100dd560f42
+file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v01.webp		art-source-tree	dcf3b42019de3bbdb03fe348ed59aa31da678d5c	-
+file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v02-standard.webp	approved:fullbody.mungchi.vn.pose.happy,delivery:fullbody.mungchi.vn.pose.happy.b0eb34983e26,product.art-concepts.br-character.mungchi.mungchi-vn-pose-happy-v01	product-export	3f08629b74533c574f0d52f37f68836e440177bc	delivery:fullbody.mungchi.vn.pose.happy.b0eb34983e26
+file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v01.webp		art-source-tree	4634f1678119b8ecf907391c7dda02a327d39323	-
+file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v02-standard.webp	approved:fullbody.mungchi.vn.pose.sad,delivery:fullbody.mungchi.vn.pose.sad.560ab0ef56cd,product.art-concepts.br-character.mungchi.mungchi-vn-pose-sad-v01	product-export	25753905c21b1de6e6dfcd082890214221efa29b	delivery:fullbody.mungchi.vn.pose.sad.560ab0ef56cd
+file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v01.webp		art-source-tree	6ce94efe62b6b1744f8d0aa1320fb736fde0d156	-
+file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v02-standard.webp	approved:fullbody.mungchi.vn.pose.serious,delivery:fullbody.mungchi.vn.pose.serious.cf7baf3979a6,product.art-concepts.br-character.mungchi.mungchi-vn-pose-serious-v01	product-export	7869038ffe8571710e0d81e738190b229295d2e2	delivery:fullbody.mungchi.vn.pose.serious.cf7baf3979a6
+file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp		art-source-tree	d6e53750c0c61910bf46f2cf2a9f50857914f4be	-
+file:squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v02-standard.webp	approved:fullbody.mungchi.vn.pose.signature,delivery:fullbody.mungchi.vn.pose.signature.93229536cd07,product.art-concepts.br-character.mungchi.mungchi-vn-pose-signature-v01	product-export	d64e182d5ea9b82bc7c0de4ee91a7917a5f7aec0	delivery:fullbody.mungchi.vn.pose.signature.93229536cd07
 file:squad/art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp	product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01	product-export	8f19dee9cf5ebbb2e263c15487ea3e4cda005033	current:art-concepts/br-character/mungchi/mungchi-vn-serious-v01.webp
 file:squad/art-concepts/br-character/nabi-base-v02.webp		art-source-tree	4cdcd2d83d56996358fbc70b3de9d91a977d0b7a	-
 file:squad/art-concepts/br-character/nabi-bench-v01.webp		art-source-tree	dff8d85e1122d6064ead30f15b7011ca8b44e2f0	-
@@ -2262,6 +2267,7 @@ file:squad/testlab/ssd7/review/update.webp		other-repository	ac3134c3d7bdb7cf4f3
 file:squad/testlab/ssd7/sortie.svg		other-repository	05a6811c29777ab70844efcba99bdae235cf46ee	-
 file:squad/work/combat-design/ally-formation-2026-12-23/before-after.jpg		other-repository	9b874fa5cee4fe1b1434d04228d3951abafdaf9b	-
 file:squad/work/combat-design/ally-formation-2026-12-23/in-game.jpg		other-repository	eb01e5e3221f17c426cfe3198005bfacd15d6416	-
+file:squad/work/combat-design/boss-duel-2026-12-22/boss-advance-before-after.jpg		other-repository	bca28f64fbe428953ddd83443e8a126006f0ae99	-
 file:squad/work/combat-design/boss-duel-2026-12-22/midboss-own-act-before-after.jpg		other-repository	c57fd2f5e812cac9aefc7644b9f9fb4aa4dedb01	-
 file:squad/work/combat-design/boss-duel-2026-12-22/midboss-yeti-before-after.jpg		other-repository	886f38b3c747b3cec6114987c7bbc6530fb1c220	-
 file:squad/work/combat-design/cd-bal-guns-2026-12-22/ammo-by-gun.jpg		other-repository	52b5b8826292eb0c2560b52eeedb5ffdb8c1c9f8	-
@@ -2272,8 +2278,33 @@ file:squad/work/combat-design/cd-bal-map-types-2026-12-22/types-play.jpg		other-
 file:squad/work/combat-design/cd-bal-v3-all-2026-12-22/battle-hud.jpg		other-repository	bcc34448cc4f124f5537347072757f06e5cdd6a5	-
 file:squad/work/combat-design/cd-bal-v3-all-2026-12-22/rest-training.jpg		other-repository	2a5de0be935f2f41e8bec9dadf3852863f6bbdf7	-
 file:squad/work/combat-design/hit-feel-2026-12-22/before-after.jpg		other-repository	27274165a89d0d23616879ff5c2bae4be27874ad	-
+file:squad/work/combat-design/hud-four-areas-2026-12-23/before-after.jpg		other-repository	57c499125e2d8d52f209762ed2d3547b7bb956b6	-
+file:squad/work/combat-design/hud-four-areas-2026-12-23/review-fix.jpg		other-repository	53beb2bd937bd3458932e9bcb7c0db538f51212b	-
+file:squad/work/combat-design/shotgun-blast-2026-12-23/before-after.jpg		other-repository	1be5476bb454d91a63ebf49fcdca901b526eecd0	-
 file:squad/work/combat-design/troop-promotion-2026-12-23/before-after.jpg		other-repository	3a45df68be36166ac50fa06901c4d57fd5beaf60	-
+file:squad/work/product-design/line-breaks-2026-12-23/1-reward-320.jpg		other-repository	62c23e34a71023ecd2f7d6bcb7873ead7ce897c4	-
+file:squad/work/product-design/line-breaks-2026-12-23/1-reward-390.jpg		other-repository	6bfb6ae8e3640085e8d36536578ba92cea91638b	-
+file:squad/work/product-design/line-breaks-2026-12-23/2-pause-320.jpg		other-repository	de2a2a5ed293d7ca197463d0bbc60c7329f53dfe	-
+file:squad/work/product-design/line-breaks-2026-12-23/2-pause-390.jpg		other-repository	14fb0f1216ce6681a0fec97ec143137981c6aed3	-
+file:squad/work/product-design/line-breaks-2026-12-23/3-menu-320.jpg		other-repository	f9a7c40c2c17ac98afcdfcb347d3cbfcf8f1b541	-
+file:squad/work/product-design/line-breaks-2026-12-23/3-menu-390.jpg		other-repository	593a39aa5ab02b1d8e4e5ae43eaf4c1e6b536efb	-
 file:squad/work/product-design/save-restart-2026-12-23/before-after.jpg		other-repository	92f155acfba0d176f0c702d38a383f7f24c61d19	-
+file:squad/work/product-design/system-text-2026-12-23/1-hero-training-320.jpg		other-repository	1c921e2e298e36624988760235a2d2c2c682323e	-
+file:squad/work/product-design/system-text-2026-12-23/1-hero-training-390.jpg		other-repository	57b64c13931bfe1ce343078575996f7632c48229	-
+file:squad/work/product-design/system-text-2026-12-23/2-town-news-raid-320.jpg		other-repository	b6e0fddbffde8d57e85b7bec8ee7dc629a639512	-
+file:squad/work/product-design/system-text-2026-12-23/2-town-news-raid-390.jpg		other-repository	fb5790a258f629e2d73a7738143f1fdb905a204a	-
+file:squad/work/product-design/system-text-2026-12-23/3-save-ending-story-320.jpg		other-repository	f46b511a83ebd4deceafbe67af8a8d6d03043620	-
+file:squad/work/product-design/system-text-2026-12-23/3-save-ending-story-390.jpg		other-repository	1bef9e22d209bd779b92c1b9b1404831b30995c5	-
+file:squad/work/product-design/system-text-2026-12-23/4-record-result-quest-320.jpg		other-repository	24ad81410a9731e95c8fe05389706977b00f0f04	-
+file:squad/work/product-design/system-text-2026-12-23/4-record-result-quest-390.jpg		other-repository	41ebb463e7e38fe2393718b2d0d73c64238dcab9	-
+file:squad/work/product-design/system-text-2026-12-23/5-hold-fixes-320.jpg		other-repository	7845ac3e6d670bfa30108cdb56df28cf0841e0b4	-
+file:squad/work/product-design/system-text-2026-12-23/5-hold-fixes-390.jpg		other-repository	883eecf08588cbb53e243ad05b5164cd390105dd	-
+file:squad/work/product-design/system-text-2026-12-23/6-merged-320.jpg		other-repository	e3639a24d5af7829459cf3e40288b0a4900410fa	-
+file:squad/work/product-design/system-text-2026-12-23/6-merged-390.jpg		other-repository	db8422d5c5c7e08628f7f82ab008162c38e786b4	-
+file:squad/work/product-design/system-text-2026-12-23/7-followup-320.jpg		other-repository	33944e5c2d13a74dede5b88eea0d6316441dab4d	-
+file:squad/work/product-design/system-text-2026-12-23/7-followup-390.jpg		other-repository	97518f02b2f365acf267f17e75bb05c6d02cc1b2	-
+file:squad/work/product-design/system-text-2026-12-23/8-hold-320.jpg		other-repository	b82a62e408db9de55c99cafceae650b5636166e8	-
+file:squad/work/product-design/system-text-2026-12-23/8-hold-390.jpg		other-repository	e9fd03091692c0deea94ee1e087537305231b46e	-
 file:squad/work/product-design/ux-references/ux-01-vn-join.webp		other-repository	bffe92d89b3644dd23c9fb4c3e5d1d7282587a3c	-
 file:squad/work/product-design/ux-references/ux-02-records.webp		other-repository	a726d4a50cbd829ea57df06797435d42aeb5ce76	-
 file:squad/work/product-design/ux-references/ux-03-camp-ending.webp		other-repository	5083c2d73b37facd0b9317545bad9972538a274a	-

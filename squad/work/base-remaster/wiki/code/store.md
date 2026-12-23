@@ -20,19 +20,20 @@
 | `ammoEventReady` | 공개 |  | 별과 진행을 모두 채워 마을에서 소개 장면을 기다리는 탄종 |
 | `ammoOpenOf` | 공개 |  | 탄종이 열렸나: 관통·부식은 지역 진행, 속사·빙결·작렬·전격은 마을의 소개 장면을 본 뒤, 나머지는 별 문턱 |
 | `campaignReach` | 공개 |  | Keep the completion marker (last stage + 1) distinguishable from arriving at the last stage |
-| `capStage` | 공개 |  | 강화 상한 단계(1~4, 회차와 별로 오른다) |
+| `capStage` | 공개 |  |  |
 | `chapterEnds` | 공개 |  | A region clears only after its last C02 stage |
-| `chapterUnlocks` | 공개 |  | 2회차 진행으로 열린 것(지원 칸 · 무한모드 단계 · 탄종) |
+| `chapterUnlocks` | 공개 |  |  |
 | `clampInt` |  | ⚠ 시험·도구만 |  |
-| `cycLevels` | 공개 |  | 그 회차의 레벨 수 |
+| `cycLevels` | 공개 |  |  |
 | `cycleStars` | 공개 |  | 회차 c에서 받은 별(L1~60) |
-| `defaults` | 공개 |  | 옛 한 덩어리 저장 모양의 처음 값을 만든다 |
+| `defaults` | 공개 |  |  |
+| `dropBackup` | 공개 | ⚠ 미사용 |  |
 | `end2Done` | 공개 |  |  |
 | `endedCycles` | 공개 |  | 끝낸(엔딩을 본 것으로 치는) 가장 높은 회차 |
 | `endlessStage` | 공개 | ⚠ 시험·도구만 | 선형 해금 단계만(예전 이름 — endlessUnlocks를 부른다) |
 | `endlessUnlocks` | 공개 |  | 무한모드 빌드의 해금(단계 해금 기획서 1절) |
 | `finLv` | 공개 |  | 최종 강화(57.7): 그 강화가 최종 상한(CAPS.upgFinal)이면 열린다 |
-| `finOpenFor` | 공개 |  | 기본 강화를 끝까지 올려 최종 강화가 열렸는지 본다 |
+| `finOpenFor` | 공개 |  |  |
 | `finalOpen` | 공개 |  | 단계 2(STORY.md 9절): 최종 상한(30단계 · Lv9)은 2회차 엔딩 하나로 연다 |
 | `fixBond` |  | ⚠ 시험·도구만 | 인연(bond.js): 합류한 동료만 · 점수 0 이상 정수 · 알림 단계 0~5 · 누른 날 −1 이상 |
 | `fixFort` |  | ⚠ 시험·도구만 |  |
@@ -44,7 +45,8 @@
 | `fixSend` |  | ⚠ 시험·도구만 | 파견(send.js): 합류한 동료만 · 한 동료 한 번 · 셋까지 |
 | `fixTown` |  | ⚠ 시험·도구만 | 마을(town.js · village.js · deco.js): 알림(최근 16 — village.NEWS_MAX와 같게) · 꾸미기 놓은 것 · 상점에서 산 것 · 파견에서 찾은 것 ·… |
 | `heroLvOf` | 공개 |  | 단계 4: 대장 키트가 있는 동료 아홉 모두 — 옛 칸(heroes.lv)은 옛 영웅 셋(HERO_IDS)만 |
-| `heroMaxAt` | 공개 |  | 강화 상한 단계에서의 영웅 최고 레벨 |
+| `heroMaxAt` | 공개 |  |  |
+| `keepBackup` | 공개 | ⚠ 미사용 |  |
 | `learnedOf` | 공개 |  | 72절: 무한모드가 아는 것(B1 — 2회차의 그 레벨을 깨야 무한모드에도 나온다) |
 | `legacyHeroLv` |  |  | 대장 레벨: 단계 3부터는 mates(id).lv가 정본 |
 | `load` | 공개 | ⚠ 시험·도구만 |  |
@@ -58,12 +60,14 @@
 | `prog` | 공개 |  | 회차 c의 진행 { maxL, cur, stars, best, fails } — 1회차는 저장 그 자체(옛 필드), 2회차부터는 data.cyc(c)(없으면 만든다) |
 | `progressIsCurrent` | 공개 | ⚠ 시험·도구만 |  |
 | `progressIsIsolated` | 공개 | ⚠ 시험·도구만 |  |
+| `readBackup` | 공개 | ⚠ 미사용 |  |
 | `rememberRunSettlement` | 공개 | ⚠ 시험·도구만 |  |
 | `runWasSettled` | 공개 | ⚠ 시험·도구만 |  |
 | `save` | 공개 | ⚠ 시험·도구만 |  |
 | `sceneReached` | 공개 |  | 이야기 장면의 때(story.js SCENES의 when) — 이 저장에서 이미 지났나 |
 | `seen` | 공개 | ⚠ 시험·도구만 | 도감·통계 기록 |
 | `slotFloor` | 공개 | ⚠ 시험·도구만 | 2회차 장 끝에 열리는 지원 칸 수(0 = 아직) — 코인으로 먼저 산 칸이 더 많으면 그쪽 |
+| `storageMode` | 공개 | ⚠ 미사용 |  |
 | `totalStars` | 공개 |  | 모은 별: 모든 회차의 합(예전에 L61+에서 받은 별도 남는다) |
 | `upgLv` | 공개 |  | 강화 단계(10단계 위 포함)와 영웅 레벨(Lv5 위 포함) |
 | `upgMaxAt` | 공개 |  | 단계의 끝(강화 단계 · 영웅 레벨) |
@@ -73,6 +77,7 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `BAK` |  | ⚠ 시험·도구만 |  |
 | `CORRUPT` |  | ⚠ 시험·도구만 |  |
 | `CYCLE_LEVELS` | 공개 |  | 회차 하나는 L1~CYCLE_LEVELS |
 | `CYC_LEVELS` | 공개 |  | C01 115, C02 90 (the final arena is release-gated); legacy patrol remains 60 |
@@ -84,6 +89,8 @@
 | `SAVE_V` | 공개 |  |  |
 | `SCAR_MORE` | 공개 | ⚠ 시험·도구만 | 7-E3: 방어 시설 밖 침식 대상(fort.mark) — 꾸미기 상점 · 의뢰 게시판 · 생활 시설(deco.LIFE id와 같다 — 시험이 본다) |
 | `UPGRADES` | 공개 |  | 강화 |
+| `bakMemory` |  | ⚠ 미사용 | 가져오기·초기화 전에 지금 진행을 한 칸 보관(되돌리기용) |
+| `bakMemoryOnly` |  | ⚠ 미사용 |  |
 | `memory` |  | ⚠ 시험·도구만 |  |
 | `mode` |  | ⚠ 시험·도구만 | ok / memory / full |
 | `progressSource` |  | ⚠ 시험·도구만 | Record the exact durable input behind each mutable progress copy |

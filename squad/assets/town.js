@@ -9,16 +9,13 @@ import { isWorldEnd, worldOf } from './c1.js';
 
 /* 새벽 지도(STORY.md 8.2 — 7-E1): 원정 최고 기록에서 셈한다 — 저장하지 않는다. */
 export const DAWN = { mig: 10, loops: 5, mon: [2, 3, 5] };
-/** 무한모드 최고 기록이 이 지역(0~5)을 지난 횟수. */
 export const dawnLoops = (d, i) => { const b = Math.max(0, (d.endless && d.endless.best) | 0); return b > i ? Math.floor((b - 1 - i) / 6) + 1 : 0; };
-/** 무한모드 기록으로 늘어난 주민 수. */
 export function dawnPop(d) { let n = 0; for (let i = 0; i < 6; i++) n += Math.min(DAWN.loops, dawnLoops(d, i)) * DAWN.mig; return n; }
 
 /* ---------- 구조 = 주민(3.3) ---------- */
 /* 구조 대상 R(L): 보통 5 · 정예(어려움) 10 · 대왕(매우 어려움) 20. 별 1 = 첫 클리어 60%, 별 2 80%, 별 3 100%.
    대왕을 깨면 지역 이주민 20 × 장(별과 상관없이). 회차마다 따로 센다 — 구조는 1 · 2회차 이야기의 몫이라 3회차(순찰)부터는 새 주민이 없다 */
 export const RESCUE = { normal: 5, hard: 10, super: 20, star: [0, 0.6, 0.8, 1], migrant: 20, cycles: 2, quest: 3 };
-/** 이 레벨에서 별을 다 받으면 구하는 주민 수. */
 export function rescueTarget(L) {
   const t = levelTag(L).tag;
   return t === 'super' ? RESCUE.super : t === 'hard' ? RESCUE.hard : RESCUE.normal;
@@ -63,7 +60,6 @@ export function townPopInfo(d) {
   const mig = Math.max(0, (d.town && d.town.mig) | 0);   // 만족도로 온 이주민(7-E1 — deco.dayDeco가 쌓는다)
   return { total: rescued + migrants + woke + quest + dawn + mig, rescued, migrants, woke, quest, dawn, mig };
 }
-/** 마을 주민 수. */
 export const townPop = (d) => townPopInfo(d).total;
 
 /* ---------- 마을 단계 = 지금의 상한(6.3) ---------- */
@@ -75,14 +71,11 @@ export const TOWN_STAGES = [
   { n: 3, name: '고갯읍', tier: 'stone' },
   { n: 4, name: '고갯성', tier: 'steel' },
 ];
-/** 마을 성장 단계(1~4). */
 export const townStage = (d) => capStage(d);
-/** 지금 마을 단계의 이름과 모습. */
 export const townStageInfo = (d) => TOWN_STAGES[Math.max(1, Math.min(4, townStage(d)))];
 
 /* 출격 날짜(출격 1번 = 하루) */
 export const townDay = (d) => Math.max(0, (d.town && d.town.day) | 0);
-/** 마을 날짜를 하루 넘기고 새 날짜를 돌려준다. */
 export function bumpDay(d) {
   if (!d.town || typeof d.town !== 'object') d.town = { day: 0 };
   d.town.day = townDay(d) + 1;
@@ -95,7 +88,6 @@ export const DAY_PHASES = [
   { id: 'night', name: '밤' },
   { id: 'dawn', name: '새벽' },
 ];
-/** 지금 마을의 시간대. */
 export const dayPhase = (d) => DAY_PHASES[townDay(d) % DAY_PHASES.length];
 
 /* ---------- 강화 · 영웅 상한의 상태(화면 main.js와 마을 점이 함께 읽는다) ---------- */
@@ -191,7 +183,6 @@ export function townDots(d, opt = {}) {
   dots.fort = !!opt.fortDot;   // 단계 6: 고칠 곳(침식 흔적 · 잠든 주민)이 있다   // 단계 5: 밤 행렬이 와 있다(셈은 guard.js — main.js가 flags로 넘긴다)
   return dots;
 }
-/** 새 소식 점이 하나라도 있는지 본다. */
 export const anyDot = (dots) => Object.values(dots).some(Boolean);
 
 // 정착 전 정산의 보조 버튼은 마을이 아니라 출격 준비로 간다.

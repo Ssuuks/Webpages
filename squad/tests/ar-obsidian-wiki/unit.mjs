@@ -248,7 +248,7 @@ test('Narrative link table count, source lines, condition and rendered-frame key
  assert.match(result,/CHECKED: \d+ C01 scene rows, \d+ separate C02 scene definitions/);
 });
 
-test('All 205 new story sorties and the five shipped map types are represented by their canonical owners',async()=>{
+test('All 205 new story sorties and the six shipped map types are represented by their canonical owners',async()=>{
   const {growthV3Stage}=await import('../../assets/c1.js');
   const {C02_LEVELS}=await import('../../assets/c02.js');
   const {MAP_TYPES}=await import('../../assets/mode/map-types.js');
@@ -262,10 +262,10 @@ test('All 205 new story sorties and the five shipped map types are represented b
   }
   assert.equal(covered,205);
   assert.deepEqual(new Set(Object.values(C02_MAP_TYPES).map(x=>x.type)),new Set(Object.keys(MAP_TYPES)));
-  const phase=readFileSync(new URL('objects/phases/c02-p01.md',root),'utf8');
   for(const [id,conf] of Object.entries(C02_MAP_TYPES)){
     const doc=readFileSync(new URL('objects/map-types/'+conf.type+'.md',root),'utf8');
     assert.ok(doc.includes('object_id: "map-type:'+conf.type+'"')&&doc.includes(id));
+    const phase=readFileSync(new URL('objects/phases/'+id.split(':')[0].toLowerCase()+'.md',root),'utf8');
     assert.ok(phase.includes(id+' '+MAP_TYPES[conf.type].name));
   }
 });

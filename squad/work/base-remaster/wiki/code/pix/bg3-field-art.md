@@ -4,7 +4,7 @@
 
 [코드 지도](../../code-index.md) · [코드 열기](../../../../../assets/pix/bg3-field-art.js)
 
-벽 · 상자 · 게이트 · 위험 지대의 도트 그림을 불러와 그린다(판정은 맡지 않음)
+파일 설명 주석 없음.
 
 ## 함수
 
@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | `cageCaptiveRect` | 공개 |  | Fits the full 40×64 front cell inside the cage's front plane, avoiding its right wall |
 | `cageHeadBadge` | 공개 |  | Round badge coordinates to canvas pixels; keep the role head above the outlined HP |
-| `createFieldArt` | 공개 |  | 벽 · 상자 · 게이트 같은 길 위 물건의 그림을 불러와 그리는 도구를 만든다 |
+| `createFieldArt` | 공개 |  |  |
 | `fieldAlphaBounds` | 공개 |  | Find fully visible subject and keep small alpha edge pixels inside this one cell |
 | `fieldSawPose` | 공개 |  |  |
 | `fieldSawStrip` |  |  |  |

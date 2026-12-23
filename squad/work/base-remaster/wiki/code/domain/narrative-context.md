@@ -10,14 +10,14 @@ Shared detached legacy-policy adapter
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `accepted` | 공개 |  | 소유자 명령을 받을 수 있는 모양인지 본다 |
-| `frozen` | 공개 |  | 복사한 뒤 바꿀 수 없게 얼린다 |
-| `legacyMate` | 공개 |  | 저장용 ID를 동료 이름으로 되돌린다(모르는 동료면 null) |
-| `narrativeProjection` | 공개 |  | 나뉜 저장 상태를 이야기 · 인연 규칙이 읽는 옛 한 덩어리 모양으로 모은다 |
-| `own` | 공개 |  | 객체가 이 칸을 직접 가졌는지 본다 |
-| `record` | 공개 |  | 배열이 아닌 객체인지 본다 |
-| `stableMate` | 공개 |  | 동료 이름에 'mate:'를 붙여 저장용 ID로 바꾼다 |
-| `token` | 공개 |  | 비어 있지 않은 짧은 글자(160자 이하)인지 본다 |
+| `accepted` | 공개 |  |  |
+| `frozen` | 공개 |  |  |
+| `legacyMate` | 공개 |  |  |
+| `narrativeProjection` | 공개 |  |  |
+| `own` | 공개 |  |  |
+| `record` | 공개 |  |  |
+| `stableMate` | 공개 |  |  |
+| `token` | 공개 |  |  |
 
 ## 값
 

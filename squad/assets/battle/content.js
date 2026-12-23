@@ -19,6 +19,8 @@ export const MAX_SHOTS = 12;
  *  It also satisfies the R <= ROAD/3 ceiling; bsquad has no cap field, so any other value is refused as an unknown key. */
 export const SQUAD_R_CAP = 1.4;
 if (!(SQUAD_R_CAP <= ROAD / 3)) throw new Error('SQUAD_R_CAP exceeds ROAD/3');
+/** Product admission shape caps (§6.12-11, provisional): squad 3, boss 4, obstacle 4, normal foe 1. */
+export const SHAPE_CAPS = Object.freeze({ squad: 3, boss: 4, prop: 4, foe: 1 });
 export const LOSS_UNITS = Object.freeze(['hit', 'activation', 'own', 'inherit']);
 export const THREATS = Object.freeze(['normal', 'heavy']);
 export const TARGET_POLICIES = Object.freeze(['nearest', 'frontmost', 'highestHp', 'densest', 'highestTier', 'valueTarget']);
@@ -32,7 +34,7 @@ export const MOD_OWNERS = Object.freeze(['kit', 'cmd', 'skill']);
  *  loss.reduce  BS stage 1: amount *= 1 - v            loss.contact BS stage 2 (contact units only): amount *= 1 - v
  *  loss.evade   BS stage 3: each soldier blocked w.p. v  loss.revive  BS stage 6: fixed or reference-relative recovery after a loss unit
  *  death.guard  BS stage 7 (before the special death roll): the special is kept w.p. v
- *  heal.periodic BS R5: v soldiers/s back from the pool  heal.mul BS: pool returns (port + periodic) *= v
+ *  heal.periodic BS R5: v soldiers/s back from the pool (of:'lost' = v of the pool per second)  heal.mul BS: pool returns (port + periodic) *= v
  *  gain.mul     BS gain pipeline (not gates): amount *= v gate.reduce BS gate path: a gate loss is cut by v (separate)
  *  attack.mul / attack.speed  BA base attack / attackSpeed *= v (per source kind)
  *  attack.rider BA S3 rider ids[lv-1] on hostile damage slots   attack.profile BA body profile axis key
@@ -51,7 +53,7 @@ export const MOD_POINTS = Object.freeze({
   'support.amp': { owner: 'BA', min: 1, max: 2 },
   // CD-E05-B/C rows (same instance/composition rules; each point has one reader at one fixed stage):
   // foe.move      BE R4: foe walking/charge speed *= v (multiplies)      boss.rate  BE R4: boss pattern interval /= v (multiplies)
-  // gate.bonus    BF R3: a positive add/mul gate adds v soldiers (adds; BS gain path, cause 'rally')
+  // gate.bonus    BF R3: a positive add/mul gate adds v soldiers (adds; BS gain path, cause 'rally'); of:'gain' = v of what the gate just gave, rounded up
   // field.cross   BF R2: v extra divider crossings per divider (adds, whole)
   // facility.attack BD R5: facility attack *= v (multiplies)          facility.dur BD spawn: durability *= v (multiplies)
   'foe.move': { owner: 'BE', min: 0, max: 10 }, 'boss.rate': { owner: 'BE', min: 0.1, max: 10 },
@@ -64,7 +66,6 @@ export const MOD_POINTS = Object.freeze({
  *  0 (so does a non-positive input, which the callers already treat as nothing). The result is saturated once, at the end, to `limit` (the destination's technical bound). Factors are finite >= 0
  *  (catalog admission); no per-source cap, no source-count cap. */
 const P = 2 ** 500, Q = 2 ** -500;
-/** 배수들을 넘침 없이 곱하고 마지막에 한도(limit)로 자른다. */
 export function finiteProduct(values, limit = Number.MAX_VALUE) {
   let m = 1, e = 0;
   for (let v of values) {
@@ -88,9 +89,14 @@ const SOURCE_NAMESPACE = Object.freeze({ body: 'bweapon', special: 'bspecial', h
 export function attackSourceMatches(effect, kind, defId) {
   return effect.src.includes(kind) && (effect.targetIds === undefined || effect.targetIds.includes(defId));
 }
+/** Closed typed kit actions (CD-E03 §7.2). fieldAction is the BF contract (E05-B): BR delegates it to BF. */
+export const KIT_ACTIONS = Object.freeze(['l2Activate', 'timedModifier', 'grantTroops', 'recruitSpecial', 'fieldAction']);
 /** fieldAction kinds (BF): gatePull = the next gate row ahead has its shot-changed cells raised to their cap;
  *  pathGuard = untriggered hazards (trigger/contact props) within dist ahead are removed without effect. */
 export const FIELD_ACTIONS = Object.freeze(['gatePull', 'pathGuard']);
+/** Facility behaviour kinds (BD, E05-C). attack covers tower/mg_tower/mortar/lamp by data; barricade absorbs contact;
+ *  supply re-applies a friendly status to the squad body; restore returns eligible losses (bell once / infirmary period). */
+export const FACILITY_KINDS = Object.freeze(['attack', 'barricade', 'supply', 'restore']);
 /** Boss pattern kinds (BE, E05-B): strike = telegraphed judgement; charge = strike then the boss moves to the line end;
  *  summon = telegraphed spawn of foes (event path). */
 export const PATTERN_KINDS = Object.freeze(['strike', 'charge', 'summon', 'pounce', 'combo']);
@@ -111,7 +117,10 @@ const bool = { type: 'boolean' };
 // Boss duel data (boss-duel.js). size: seconds of this squad's fire, capped at a share of the boss HP.
 const sizeRule = obj({ secs: pos(60), share: num({ min: 0.0001, max: 1 }) });
 const restRule = obj({ time: num({ min: 0.1, max: 10 }), exposed: num({ min: 1, max: 4 }) });
-const styleRule = obj({ kind: enm(['brawl', 'hold', 'hop']), speed: pos(30), side: opt(pos(30)), reach: opt(pos(8)), keep: opt(pos(40)), every: opt(pos(30)), air: opt(pos(5)) });
+// advance: every `every` s (first after `first`) the boss comes in to `keep` at `speed`: a melee one lands `strikes` close
+// patterns there, any other stays `stay` s with its `mix` basics; then it goes back to its own line.
+const advanceRule = obj({ first: num({ min: 0, max: 60 }), every: num({ min: 1, max: 60 }), keep: pos(40), speed: pos(30), side: opt(pos(30)), strikes: opt(num({ count: true, min: 1, max: 4 })), stay: opt(num({ min: 0.5, max: 20 })) });
+const styleRule = obj({ advance: opt(advanceRule), kind: enm(['brawl', 'hold', 'hop']), speed: pos(30), side: opt(pos(30)), reach: opt(pos(8)), keep: opt(pos(40)), every: opt(pos(30)), air: opt(pos(5)) });
 const comboStep = obj({ t: num({ min: 0, max: 20 }), warn: num({ min: 0.5, max: 5 }), lanes: opt(arr(num({ count: true, min: 0, max: 2 }), 1, 2)), aim: opt(bool), charge: opt(bool),
   light: opt(num({ count: true, min: 0, max: 2 })), show: opt(num({ min: 0.1, max: 5 })), feint: opt(num({ min: 0.1, max: 5 })) });
 const perLevel = arr(num({ min: 0, max: 1e6 }), 1, 10);
@@ -126,7 +135,7 @@ const battleRules = {
       basis: opt(enm(RECOVERY_BASES)), method: opt(enm(['target','add','deficit'])),
       threshold: opt(obj({basis:enm(RECOVERY_BASES),ratio:num({min:0,max:10}),comparison:enm(['lt','lte'])})),
       minTroops: opt(num({count:true,min:0})), allowReinforcement:opt(bool) }, 'death.guard': { value: perLevel, ...filters },
-    'heal.periodic': { value: perLevel }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
+    'heal.periodic': { value: perLevel, of: opt(enm(['lost'])) }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
     'gate.reduce': { value: perLevel },
     'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
     'attack.speed': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
@@ -135,13 +144,13 @@ const battleRules = {
     'kit.duration': { value: perLevel, src: arr(enm(['hero', 'support']), 1, 2), targetIds: opt(arr(str, 1, 32)) },
     'support.amp': { value: perLevel },
     // E05-B/C points (value per level; ranges in MOD_POINTS).
-    'foe.move': { value: perLevel }, 'boss.rate': { value: perLevel }, 'gate.bonus': { value: perLevel }, 'field.cross': { value: perLevel },
+    'foe.move': { value: perLevel }, 'boss.rate': { value: perLevel }, 'gate.bonus': { value: perLevel, of: opt(enm(['gain'])) }, 'field.cross': { value: perLevel },
     'facility.attack': { value: perLevel }, 'facility.dur': { value: perLevel },
   },
   bkitAction: {
     l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)) },
     timedModifier: { mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), scaleWithLevel: opt(bool), duration: opt(num({ min: 0.05, max: 600 })) },
-    grantTroops: { n: opt(num({ count: true, min: 1 })), fraction: opt(num({ min: 0.000001, max: 1 })), nByLevel: opt(arr(num({ count: true, min: 1 }), 1, 10)), fractionByLevel: opt(arr(num({ min: 0.000001, max: 1 }), 1, 10)) },
+    grantTroops: { n: opt(num({ count: true, min: 1 })), fraction: opt(num({ min: 0.000001, max: 1 })), nByLevel: opt(arr(num({ count: true, min: 1 }), 1, 10)), fractionByLevel: opt(arr(num({ min: 0.000001, max: 1 }), 1, 10)), of: opt(enm(['current'])) },
     recruitSpecial: { special: ref('bspecial') },
     fieldAction: { field: enm(FIELD_ACTIONS), dist: opt(pos(60)) },
   },
@@ -191,6 +200,7 @@ function semanticKit(k, { fail }) {
   const l2 = kitActions(d).filter(a => a.kind === 'l2Activate');
   for (const a of kitActions(d)) {
     if (a.kind === 'grantTroops' && ['n','fraction','nByLevel','fractionByLevel'].filter(k => a[k] !== undefined).length !== 1) fail('actions', 'COMBINATION', 'grantTroops needs exactly one fixed or level-scaled amount');
+    if (a.kind === 'grantTroops' && a.of !== undefined && a.fraction === undefined && a.fractionByLevel === undefined) fail('actions', 'COMBINATION', 'grantTroops.of needs a fraction');
     if (a.kind === 'timedModifier' && a.scaleWithLevel && a.lv !== undefined) fail('actions', 'COMBINATION', 'choose fixed lv or scaleWithLevel');
   }
   for (const p of d.passive ?? []) if (p.scaleWithLevel && p.lv !== undefined) fail('passive', 'COMBINATION', 'choose fixed lv or scaleWithLevel');
@@ -244,6 +254,11 @@ function semanticBoss(b, ctx) {
   for (const [at, s] of [['style', b.style], ...b.phases.map((p, i) => ['phases.' + i + '.style', p.style])]) {
     if (!s) continue;
     if (!b.style) fail(at, 'REQUIRED', 'a phase style needs a boss style');
+    if (s.advance) {
+      const a = s.advance, slots = at === 'style' ? b.slots : b.phases[+at.split('.')[1]].slots, close = b.patterns.some(p => p.close && slots.some(x => x.role === p.role));
+      if (s.kind === 'brawl' || !(a.keep < s.keep)) fail(at + '.advance', 'RANGE', 'an advance comes nearer than the line the boss holds');
+      if ((a.strikes === undefined) === (a.stay === undefined) || close !== (a.strikes !== undefined)) fail(at + '.advance', 'REQUIRED', 'either strikes with a close pattern or a stay without one');
+    }
     if (s.kind === 'brawl' ? !(s.side && s.reach && b.clash && b.stagger?.brawl) : s.kind === 'hold' ? !(s.side && s.keep) : !(s.keep && s.every && s.air)) fail(at, 'REQUIRED', 'missing numbers for ' + s.kind);
   }
   for (let i = 1; i < b.phases.length; i++) if (!(b.phases[i].below < b.phases[i - 1].below)) fail('phases.' + i + '.below', 'RANGE', 'phase thresholds strictly decrease');
@@ -256,7 +271,7 @@ function semanticBoss(b, ctx) {
       if (n && s.t < steps[n - 1].t) fail('patterns.' + i + '.combo.' + v + '.' + n + '.t', 'RANGE', 'steps are in time order');
       if (s.feint && n === steps.length - 1) fail('patterns.' + i + '.combo.' + v + '.' + n + '.feint', 'RANGE', 'the last step is real');
     }));
-    if (!b.style && (p.scene || p.kind === 'combo' || p.kind === 'pounce' || p.size)) fail('patterns.' + i, 'COMBINATION', 'acts need a boss style');
+    if (!b.style && (p.scene || p.kind === 'combo' || p.kind === 'pounce' || p.close || p.size)) fail('patterns.' + i, 'COMBINATION', 'acts need a boss style');
     if (p.scene && p.kind !== 'summon') fail('patterns.' + i + '.scene', 'RANGE', 'only a summon pattern has a scene');
     if ((p.scene || p.size) && !p.size) fail('patterns.' + i + '.size', 'REQUIRED', 'a scene sizes its bodies');
     if (p.scene === 'wall' && !p.rest) fail('patterns.' + i + '.rest', 'REQUIRED', 'a wall ends in a rest');
@@ -318,13 +333,13 @@ export const battleContracts = Object.freeze({
       phases: arr(obj({ style: opt(styleRule), below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })), moveRate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
       patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }), kind: opt(enm(PATTERN_KINDS)),
         repeat: opt(obj({ count: num({ count: true, min: 2, max: 8 }), gap: num({ min: 0.05, max: 10 }) })), weight: opt(num({ min: 0.01, max: 100 })),
-        // first: delay of the first start; mix: may join a running act; rest: exposed window after the act (combo, pounce, charge, wave).
-        first: opt(num({ min: 0, max: 60 })), mix: opt(bool), rest: opt(restRule), combo: opt(arr(arr(comboStep, 1, 12), 1, 8)), tempo: opt(num({ min: 0.5, max: 1 })),
+        // first: delay of the first start; mix: may join a running act; close: only from up close, during an advance; rest: exposed window after the act (combo, pounce, charge, wave).
+        first: opt(num({ min: 0, max: 60 })), mix: opt(bool), close: opt(bool), rest: opt(restRule), combo: opt(arr(arr(comboStep, 1, 12), 1, 8)), tempo: opt(num({ min: 0.5, max: 1 })),
         scene: opt(enm(SUMMON_SCENES)), size: opt(sizeRule), weak: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: num({ min: 0.0001, max: 1 }) })), life: opt(num({ min: 1, max: 30 })), find: opt(sizeRule),
         recoil: opt(obj({ ability: str, share: num({ min: 0.0001, max: 1 }), within: pos(40) })),
         foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)),
         // line (summon only): `rows` rows `dz` apart, each leaving `gaps` slots empty (drawn at resolution).
-        line: opt(obj({ gaps: num({ count: true, min: 0, max: 7 }), rows: opt(num({ count: true, min: 1, max: 3 })), dz: opt(pos(4)) })) }), 0, 8),
+        line: opt(obj({ gaps: num({ count: true, min: 0, max: 7 }), rows: opt(num({ count: true, min: 1, max: 3 })), dz: opt(pos(4)) })) }), 0, 12),
       // stagger (legacy clash knockback): `damage` taken -> `time` s without movement / pattern starts, pushed `push` m.
       stagger: opt(obj({ damage: pos(MAX_MAGNITUDE), time: num({ min: 0.05, max: 30 }), push: opt(num({ min: 0, max: 20 })), contactOnly: opt(bool), brawl: opt(sizeRule) })) }, semantic: semanticBoss },
     // levels: lv 2.. overrides (ability of the same role, attack scale); fallback: troops granted when an acquisition
@@ -343,7 +358,8 @@ export const battleContracts = Object.freeze({
     bfacility: { fields: { label: str, ability: opt(str), select: opt(enm(TARGET_POLICIES)), attack: pos(MAX_MAGNITUDE), behavior: opt(rule('bfacBehavior')),
       dur: opt(obj({ value: pos(1e6), per: enm(['flat', 'troops']) })), breach: opt(bool) }, semantic: semanticFacility },
     // Loss-unit policy owned by the root ability's domain definition (§7.1). Absent = {hit|inherit, normal}.
-    bpolicy: { fields: { ability: str, lossUnit: enm(LOSS_UNITS), threat: enm(THREATS), cause: str } },
+    // share: the loss is at least this part of the troops now, once per tick however many of these overlap.
+    bpolicy: { fields: { ability: str, lossUnit: enm(LOSS_UNITS), threat: enm(THREATS), cause: str, share: opt(num({ min: 0.001, max: 1 })) } },
   },
   rules: battleRules,
 });
@@ -380,23 +396,18 @@ export function specialLevel(d, lv) {
   for (let i = 0; i < lv - 1 && d.levels; i++) { ability = d.levels[i].ability ?? ability; attackScale = d.levels[i].attackScale; }
   return { ability, attackScale };
 }
-/** 특수병 정의가 허용하는 최고 레벨. */
 export const specialMaxLv = d => 1 + (d.levels?.length ?? 0);
 export const specialAbilities = d => [...new Set([1, ...(d.levels ?? []).map((_, i) => i + 2)].map(lv => specialLevel(d, lv).ability))];
 /** Kit actions (no actions = one l2Activate of the kit ability, E04 behaviour) and the slot abilities of a kit body. */
 export const kitActions = d => d.actions ?? (d.ability === undefined ? [] : [{ kind: 'l2Activate', ability: d.ability }]);
-/** 영웅 · 지원 구성이 쓰는 능력 ID를 겹치지 않게 모은다. */
 export const kitAbilities = d => [...new Set([d.ability, d.basic?.ability, ...kitActions(d).filter(a => a.kind === 'l2Activate').map(a => a.ability)].filter(x => x !== undefined))];
-/** 방어전이면 방어전용 구성을, 아니면 원래 구성을 고른다. */
 export const kitForMode = (d, mode) => mode === 'defense' && d.defense ? d.defense : d;
-/** 스킬이 거는 효과의 레벨(구성 레벨을 따르거나 고정값)을 정한다. */
 export const kitModLevel = (action, lv, maxLv) => action.scaleWithLevel ? Math.min(lv, maxLv) : action.lv ?? 1;
-/** 병력 지원량을 기준 병력의 비율로 정하는 스킬인지 본다. */
-export const usesReferenceTroops = a => a.kind === 'grantTroops' && (a.fraction !== undefined || a.fractionByLevel !== undefined);
-/** 스킬이 이 레벨에서 더해 주는 병력 수. */
-export function kitTroopGrant(a, lv, reference) {
+export const usesReferenceTroops = a => a.kind === 'grantTroops' && a.of === undefined && (a.fraction !== undefined || a.fractionByLevel !== undefined);
+/** Troops one grant adds: a fixed count, or a share of the reference troops (of:'current' = of the troops now). */
+export function kitTroopGrant(a, lv, reference, current) {
   const at = xs => xs[Math.min(lv, xs.length) - 1];
-  return a.n ?? (a.nByLevel ? at(a.nByLevel) : Math.max(1, Math.floor(reference * (a.fraction ?? at(a.fractionByLevel)))));
+  return a.n ?? (a.nByLevel ? at(a.nByLevel) : Math.max(1, Math.floor((a.of === 'current' ? current : reference) * (a.fraction ?? at(a.fractionByLevel)))));
 }
 const kitVariants = d => [d, ...(d.defense ? [d.defense] : [])];
 /** S3 rider applicability (BA): only on hostile damage slots with an attack type, never repeating an own effect. */

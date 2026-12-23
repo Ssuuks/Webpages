@@ -1,4 +1,3 @@
-// 현재 도트 그림을 골라 전투 화면 그리기 도구에 연결한다.
 import {productImage} from '../product-image-art.generated.js';
 import {createRenderer} from '../render.js';
 import {createNativePixelGrid} from './bg3-native-roster.js';
@@ -52,7 +51,6 @@ export const HERO64_BATTLE_IDS=Object.freeze(Object.keys(HERO64_SOURCES));
 export function productBattleSheets({productVfx=true,heroDot=true}={}) {
   return {...(productVfx?{bg3_shotgun_soldier:shotgunInfantrySource()}:{}),...(heroDot?Object.fromEntries(HERO64_BATTLE_IDS.map(id=>[`hero_${id}`,HERO64_SOURCES[id]()])):{})};
 }
-/** 현재 도트 그림을 연결한 전투 화면 그리기 도구를 만든다. */
 export function createProductBattleRenderer(canvas,{legacy=false,productVfx=true,heroDot=true,pixelGrid=undefined}={}) {
   if(legacy)return createRenderer(canvas,{productVfx});
   const roster=pixelGrid===undefined?createNativePixelGrid():pixelGrid;

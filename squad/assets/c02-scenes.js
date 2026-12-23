@@ -11,7 +11,6 @@ export const TOWN_UNLOCK='town-unlock';
 const vnId=id=>'narrative-scene:'+id;
 const eq=(kind,value)=>({kind:'compare',metric:{kind},op:'eq',value});
 const clear=L=>({kind:'compare',metric:{kind:'max-cleared-level',cycle:2},op:'gte',value:L});
-/** 2회차 장면 원고를 카탈로그 정의(여는 조건 · 순서 · 대사)로 바꾼다. */
 export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
   let priority=0;
   const batches=new Map();

@@ -16,7 +16,7 @@ Existing G02 generation and rules, applied to detached candidates
 | `endlessAttackGrade` | 공개 |  | CD-BAL 3: a V3 endless run's first boss uses ENDLESS.bossFirstV3 in place of bossMul0 (later bosses and… |
 | `endlessBossDef` | 공개 |  | The boss of a segment: every super segment (the sixth) is the great king, the others their region's named… |
 | `fields` |  |  |  |
-| `makeEndlessProduct` | 공개 |  | 무한모드 전투를 화면 · 카드 · 정산과 이어 게임에서 쓰는 한 판으로 만든다 |
+| `makeEndlessProduct` | 공개 |  |  |
 | `modeDiff` |  |  |  |
 | `modeOf` |  |  |  |
 | `offerOf` |  |  |  |

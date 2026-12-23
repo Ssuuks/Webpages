@@ -14,7 +14,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
-import { verifyDuel } from './boss-duel.js';
+import { verifyDuel, bodySize } from './boss-duel.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -92,6 +92,7 @@ const bounded = (value, min, max, field) => {
 function admitEncounter(row, field, speed = false) {
   if (row.hp !== undefined) bounded(row.hp, Number.MIN_VALUE, MAX_MAGNITUDE, field + '.hp');
   if (row.attack !== undefined) bounded(row.attack, 0, MAX_MAGNITUDE, field + '.attack');
+  if (speed && row.bodies !== undefined && !bodySize(row.bodies)) bad(field + '.bodies', 'body size outside bounds');
   if (speed && row.speed !== undefined) bounded(row.speed, 0, MAX_RATE, field + '.speed');
 }
 // Only multi-circle bodies consume L2's shape budget. Foes (including wave/child
@@ -285,7 +286,6 @@ export function createBattle({ config, content, ports = {} }) {
   rt.init();
   return rt.api;
 }
-/** 저장한 전투를 규칙 · 콘텐츠 판과 맞는지 검사한 뒤 되살린다. */
 export function restoreBattle({ checkpoint: cp, content, ports = {} }) {
   admitContent(content);
   if (!cp || (cp.v !== PRE_GROWTH_STATE_VERSION && cp.v !== BATTLE_STATE_VERSION) || cp.battleRules !== BATTLE_RULES_VERSION) bad('checkpoint.v', 'unsupported battle checkpoint/rules version');
@@ -367,7 +367,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }
   }
   const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','facility.attack','kit.charge','kit.duration'];
-  const supportAbsolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
+  const supportAbsolute = ['heal.periodic','gate.bonus','loss.reduce','loss.contact','gate.reduce'];
   /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
     modIndex();
@@ -420,7 +420,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const m = modDef(a.mod);
       upsertMod(a.mod, 'skill', k.def, kitModLevel(a, ctx.kitLevel(k.def), m.maxLv), BA.kitDuration(a.duration ?? (d.duration || null) ?? m.duration ?? null, durationMul, 3600), m.uses ?? null);
       cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
-    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, kitTroopGrant(a, ctx.kitLevel(k.def), BA.troopReference(ctx)), 'skill', sqDef, pipe());
+    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, kitTroopGrant(a, ctx.kitLevel(k.def), BA.troopReference(ctx), S.st.squad.n), 'skill', sqDef, pipe());
     else if (a.kind === 'fieldAction') {
       // The cast pre-check (fieldCheck) already admitted it; nothing changed between the check and here.
       const why = BF.fieldAction(ctx, a, false);
@@ -500,9 +500,10 @@ function runtime(cfg, content, st0, l20, ports) {
         if (fp && fp.lossUnit === 'own') { key = 'a:' + ev.act; pol = fp; polAb = ev.ab; }
         else { pol = rp; polAb = rootAb; key = (rp?.lossUnit === 'activation') ? 'r:' + ev.root : ev.hitId !== null ? 'h:' + ev.hitId : 'a:' + ev.act; }
       }
+      if (pol?.share) key = 'p:' + polAb;
       const u = units.get(key);
-      if (u) u.amount += ev.amount;
-      else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
+      if (u) u.amount = pol?.share ? Math.max(u.amount, ev.amount) : u.amount + ev.amount;
+      else units.set(key, { ...(pol?.share ? { share: pol.share } : {}), unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.body(ev.src)?.x ?? sq.x });
     });
     const before = new Map(sq.sp.map(x=>[x.order,x]));
@@ -514,6 +515,7 @@ function runtime(cfg, content, st0, l20, ports) {
     };
     for (const u of units.values()) {
       if (sq.wiped) break;
+      if (u.share) u.amount = Math.max(u.amount, u.share * sq.n);
       const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
       cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
       for (const o of r.deaths) drop(o,'specialLost');
@@ -674,7 +676,8 @@ function runtime(cfg, content, st0, l20, ports) {
       if (g.special !== undefined) {
         try { acquire(g.special); } catch (e) { if (!(e instanceof Reject)) throw e; cues.push({kind:'recruit',special:g.special,ok:false,reason:e.reason}); }
       } else BS.applyGate(sq, g.op, g.value, sqDef, pipe());
-      if (g.bonus > 0) BS.applyGain(sq, g.bonus, 'rally', sqDef, pipe());
+      const bonus = g.bonus + Math.ceil(Math.max(0, sq.n - before) * g.share - 1e-9);
+      if (bonus > 0) BS.applyGain(sq, bonus, 'rally', sqDef, pipe());
       st.stats.activity.gates++;
       cues.push({ kind: 'gate', op:g.op, value:g.value, n:sq.n, before, row:g.row, cell:g.cell, z:g.z });
     }
@@ -1006,7 +1009,7 @@ function runtime(cfg, content, st0, l20, ports) {
   }
   function skillGain() {
     const k = S.st.forces.hero, grant = k && kitActions(ctx.kit(k.def)).find(a => a.kind === 'grantTroops');
-    return grant ? BS.gainAmount(S.st.squad, kitTroopGrant(grant, ctx.kitLevel(k.def), BA.troopReference(ctx)), 'skill', sqDef, pipe()) : 0;
+    return grant ? BS.gainAmount(S.st.squad, kitTroopGrant(grant, ctx.kitLevel(k.def), BA.troopReference(ctx), S.st.squad.n), 'skill', sqDef, pipe()) : 0;
   }
   function facts_() {
     const st = S.st, b = st.foes.boss, be = b && S.l2.body(b.l2);

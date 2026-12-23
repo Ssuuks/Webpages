@@ -20,7 +20,7 @@ CD-E06-AB production allied definitions
 | `aimed` |  |  |  |
 | `area` |  |  |  |
 | `atk` |  |  |  |
-| `bodyWeaponId` | 공개 |  | 영웅 명부의 총 이름을 전투용 총 ID로 바꾼다 |
+| `bodyWeaponId` | 공개 |  |  |
 | `captain` |  |  |  |
 | `circle` |  |  |  |
 | `cone` |  |  |  |
@@ -38,6 +38,7 @@ CD-E06-AB production allied definitions
 | `mod` |  |  |  |
 | `near` |  |  |  |
 | `passives` |  |  |  |
+| `power` |  | ⚠ 시험·도구만 |  |
 | `profile` |  |  |  |
 | `projectile` |  |  |  |
 | `rider` |  |  |  |

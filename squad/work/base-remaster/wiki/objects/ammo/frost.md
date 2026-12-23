@@ -11,7 +11,7 @@ aliases: ["ammo:frost","roster-ammo:frost","frost"]
 
 현행 제품 정의 · 실제 출격/보유/화면은 조건별로 확인
 
-- 제품 표시 키 `frost` → 전투 `bmod:ally-ammo-frost`. 기본 단계 효과: 맞은 좀비가 2초 동안 70% 느려져요 · 보스는 조금만.
+- 제품 표시 키 `frost` → 전투 `bmod:ally-ammo-frost`. 기본 단계 효과: 맞은 좀비가 2초 동안 70% 느려져요 (보스는 조금만).
 - 누적 ★400 및 C02 L30 승리, 마을 소개 장면 열람/스킵 후 선택 가능.
 - [AMMO 이름/설명](../../../../../assets/roster.js) · [ammoUnlocked/선택 승인](../../../../../assets/domain/roster.js) · [ammoOpenOf / 이벤트 대기](../../../../../assets/store.js) · [보상과 소개 시점](../../../../../assets/c02.js) · [실제 효과/변형](../../../../../assets/catalog/battle-allies.js) · [전투 조합](../../../../../assets/battle/product.js).
 - 보스 고유 이동에도 감속이 적용된다. 공격 예고 시점과는 별도다.

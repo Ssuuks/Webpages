@@ -8,6 +8,7 @@ import { labOpen } from './lab.js';
 import { boardOpen } from './fieldview.js';
 import { biomeOf, MATES } from './roster.js';
 import { P01_END } from './c1.js';
+import { fillBottomNav } from './bottomnav.js';
 
 /* '다음 단계' 한 줄 */
 export function nextText(d) {
@@ -15,7 +16,7 @@ export function nextText(d) {
   if (!n) return '마을이 가장 커졌어요';
   if (n.kind === 'level') return n.ending ? `다음 단계: 레벨 ${n.at}(대왕)을 깨면 — 고갯마을` : `다음 단계: 레벨 ${n.at}에서 (${n.left}판 남음)`;
   if (n.kind === 'end2') return '다음 단계: 2장을 끝내면';
-  return `다음 단계: 한 회차를 모두 ★3으로 (★ ${n.have}/${n.need})`;
+  return `다음 단계: 한 장을 모두 ★3으로 (★ ${n.have}/${n.need})`;
 }
 /* 레벨 카드의 '구조 n/m' 한 줄(회차의 레벨 L — 구조는 1 · 2회차 이야기의 몫) */
 export function rescueLine(d, cycle, L) {
@@ -34,7 +35,19 @@ const recordNames={
   p01_boss:'대왕 우락이',dawn1_1:'대왕 우락이와의 결전 후',p01_settlement:'첫 마을 정착',
   raid_form:'수비대 결성',dawn1_2:'기지에 찾아온 여명',
 };
-export function recordTitle(title){
+// 제작용 제목(C1-P0n …)을 쓰는 장면은 장면 번호로 이름을 붙인다. 원고 파일은 그대로 둔다.
+const recordNamesById={
+  boss_p01_l05:'정류장을 막아선 우락이',boss_p01_l10:'정류장을 지키는 우락이',
+  boss_p02_l05:'교대를 기다리는 빙수',boss_p02_l10:'비어 있는 근무표',boss_p02_l15:'아직도 오지 않은 교대',
+  boss_p03_l05:'벽돌을 줍는 와장창',boss_p03_l10:'벽을 떠나지 않는 와장창',boss_p03_l15:'도시 안쪽으로 물러난 와장창',
+  boss_p04_l05:'잊으면 안 아파',boss_p04_l10:'다시 열린 숲길',boss_p04_l16:'균사에 덮인 이름',
+  boss_p05_l05:'하나만 더 넣으면 되는데',boss_p05_l10:'또 불을 넣는 화르륵',boss_p05_l16:'혼자 남은 화르륵',
+  boss_p06_l05:'매표소 앞의 인사',boss_p06_l11:'빈 객석의 인사',boss_p06_l15:'또 그 인사',
+  c1p03_ep3:'첫 번째 안건',c1p03_ep2:'새로 올라간 지붕',c1p03_ep4:'다시 만난 와장창',
+};
+export function recordTitle(title,id=''){
+  const named=recordNamesById[String(id).replace(/^narrative-scene:/,'')];
+  if(named)return named;
   const match=/^(?:br_([a-z]+)_(bond|daily|camp|discover|join)|join_([a-z]+))(?:_(\d+))?$/.exec(title);
   if(!match)return recordNames[title]??title;
   const [,mate,kind='join',joined,n]=match;
@@ -51,7 +64,7 @@ export function villageGroups(d, flags = {}) {
   if (!flags.settled) return [];
   const tab=(id,name,screen)=>({id,name,opens:id,screen});
   const groups=[
-    {id:'operations',name:'작전본부',tabs:[tab('levels','지역 선택','scrLevels'),{...recordTabs[0],name:'기록'}]},
+    {id:'operations',name:'작전본부',tabs:[tab('levels','지역 선택','scrLevels')]},
     {id:'training',name:'훈련소',tabs:[tab('status','부대 현황','scrHero'),tab('hero','영웅 편성','scrHero'),{...tab('upg','부대 강화','scrUpg'),only:''},{...tab('ammo','탄종','scrUpg'),only:'ammo',opens:'upg'}]},
     {id:'social',name:'모닥불',tabs:[tab('daily','대화','scrSocial')]},
   ];
@@ -66,7 +79,8 @@ export function villageGroups(d, flags = {}) {
 }
 /* 아래 줄의 첫 칸. 기능군과 같은 수준이고 탭은 없다. */
 export const HOME = {id:'home',name:'홈'};
-export const villageMenus=(d,flags)=>villageGroups(d,flags).flatMap(g=>g.tabs.flatMap(t=>t.id==='past'?recordTabs:[t]));
+// Records are a home shortcut, not an operations-center tab. Keep both routes in the unlock inventory.
+export const villageMenus=(d,flags)=>flags?.settled?[...villageGroups(d,flags).flatMap(g=>g.tabs),...recordTabs]:[];
 export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) {
   const $=id=>root.querySelector('#'+id);
   const firstReturn=$('townFirstReturn'), news=$('townNews'), newsText=$('townNewsText'), newsClose=$('townNewsClose');
@@ -105,16 +119,9 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     $('townNext').textContent=settled?'마을에서 이용할 장소를 선택하세요':'';
     const key=groups.map(g=>g.id+':'+groupDot(g)).join('|');
     if(key!==menuKey){
-      menuKey=key;list.replaceChildren();
-      for(const group of [HOME,...groups]){
-        const b=document.createElement('button');b.type='button';b.className='btn small town-service-button';
-        b.dataset.group=group.id;
-        const icon=document.createElement('i');icon.className='town-nav-icon';icon.setAttribute('aria-hidden','true');
-        b.append(icon,group.name);
-        if(group===HOME)b.setAttribute('aria-current','page');   // 지금 있는 곳
-        else{b.classList.toggle('novel',groupDot(group));b.addEventListener('click',()=>onOpen({group:group.id}));}
-        list.append(b);
-      }
+      menuKey=key;
+      fillBottomNav(list,[HOME,...groups],HOME.id,group=>onOpen({group:group.id}),groupDot);
+      for(const b of list.children)b.dataset.group=b.dataset.navGroup;
     }
     $('btnFacilities').hidden=true;$('btnTownGuard').hidden=true;$('btnTownCamp').hidden=true;
     $('btnTownMates').hidden=settled;

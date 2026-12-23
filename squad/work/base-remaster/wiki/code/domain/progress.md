@@ -11,13 +11,13 @@ AR-I-M01: owner-only progress state; no balance, roster, receipts or storage
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `bothStoryCampaignsPerfect` | 공개 |  | Unlike allStars(), this reward requires every real board in both story campaigns |
-| `count` | 공개 |  | 0 이상의 정수인지 본다 |
-| `createProgress` | 공개 |  | 진행도(회차 · 별 · 무한모드 기록 · 통계)의 처음 값을 만든다 |
+| `count` | 공개 |  |  |
+| `createProgress` | 공개 |  |  |
 | `cycleProgress` | 공개 |  |  |
 | `cycleState` |  |  |  |
 | `editCycle` | 공개 |  | Mutable helper only for detached candidate owned by settlement |
-| `levelValid` | 공개 |  | 지금 진행도로 들어갈 수 있는 회차 · 레벨인지 본다 |
-| `positive` | 공개 |  | 1 이상의 정수인지 본다 |
-| `progressFacts` | 공개 |  | 다른 소유자가 해금을 판정할 때 읽는 진행도 요약 |
-| `reduceProgress` | 공개 |  | 회차 고르기 명령을 처리한다 |
-| `reject` | 공개 |  | 명령을 거절한 이유(code)를 담은 결과를 만든다 |
+| `levelValid` | 공개 |  |  |
+| `positive` | 공개 |  |  |
+| `progressFacts` | 공개 |  |  |
+| `reduceProgress` | 공개 |  |  |
+| `reject` | 공개 |  |  |

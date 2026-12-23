@@ -4,7 +4,7 @@
 
 [코드 지도](../../code-index.md) · [코드 열기](../../../../../assets/domain/roster.js)
 
-동료 · 강화 · 편성 · 호출의 상태와 규칙을 소유한다
+파일 설명 주석 없음.
 
 ## 함수
 
@@ -13,8 +13,8 @@
 | `admittedCalls` |  |  |  |
 | `ammoUnlocked` | 공개 |  |  |
 | `callMembers` |  |  |  |
-| `createRoster` | 공개 |  | 동료 · 강화 · 편성 · 장비의 처음 값을 만든다 |
-| `deepFreeze` | 공개 |  | 안쪽까지 모두 바꿀 수 없게 얼린다 |
+| `createRoster` | 공개 |  |  |
+| `deepFreeze` | 공개 |  |  |
 | `defaultMember` |  |  |  |
 | `draw` |  |  |  |
 | `err` |  |  |  |
@@ -54,10 +54,10 @@
 | `supportSlots` |  |  | 전투·정산에는 기존의 밀집 배열을 전달한다 |
 | `supportsOpen` |  |  |  |
 | `u` |  |  |  |
-| `upgradePrice` | 공개 |  | 다음 강화의 코인 가격(레벨과 구간이 오를수록 비싸진다) |
+| `upgradePrice` | 공개 |  |  |
 | `validRoster` |  |  |  |
 | `validTape` |  |  |  |
-| `validateRoster` | 공개 |  | 동료 · 편성 상태가 카탈로그 규칙에 맞는지 본다 |
+| `validateRoster` | 공개 |  |  |
 | `walletRead` |  |  |  |
 | `writeSlots` |  |  |  |
 
@@ -66,3 +66,9 @@
 - `add`
 - `credit`
 - `join`
+
+## 값
+
+| 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
+| --- | --- | --- | --- |
+| `UPG_CYCLE_K` | 공개 | ⚠ 미사용 |  |

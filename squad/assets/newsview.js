@@ -21,7 +21,6 @@ const FOLD = {
 
 /* 그 화면을 열면 이미 본 셈인 소식의 token. 인연은 그 동료의 모닥불을 열었을 때만. */
 const SEEN_AT = { quest: 'scrQuests', send: 'scrPet', lab: 'scrLab', bond: 'scrSocial' };
-/** 이 화면을 열면 본 것으로 치고 지울 소식들. */
 export const newsSeenAt = (rows, screen, mate = null) => rows
   .filter(({ news }) => SEEN_AT[news.k] === screen && (news.k !== 'bond' || news.id === mate)).map((x) => x.token);
 
@@ -51,7 +50,6 @@ const el = (tag, cls, text) => {
   if (text != null) node.textContent = text;
   return node;
 };
-/** 마을 소식 목록 화면을 만든다. */
 export function renderNewsList(feed, { faceEl, onOpen }) {
   const frame = el('div', 'ld-window ld-list news-list'), scroll = el('div', 'ssd-scroll');
   for (const item of feed) {

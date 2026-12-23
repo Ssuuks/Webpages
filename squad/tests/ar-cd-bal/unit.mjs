@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newEndless,trimT,ENDLESS} from '../../assets/core.js';
 import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
+import {createSquad,periodicHealRate} from '../../assets/battle/squad.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {campaignBotInput} from '../../assets/battle/campaign-view.js';
 import {ENDLESS_ATTACK_GROWTH as G,endlessAttackMul,PURSUIT_MODE_SCALE} from '../../assets/catalog/battle-foes.js';
@@ -171,7 +172,6 @@ test('CD-BAL 6 P02: a V3 campaign sortie launches on P02 (L27) with the capped r
 
 // ---------- 2026-12-22: chapter 2 on V3, 으뜸 · 딸깍 growth, grant reference and support ----------
 import {prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
-import {segBk} from '../../assets/core.js';
 import {PETS,starPetLv} from '../../assets/roster.js';
 import {crowdBonusPct} from '../../assets/battle/growth.js';
 import {restoreCampaignSession} from '../../assets/battle/campaign-session.js';
@@ -195,20 +195,22 @@ const endless=(hero,pets,seed=1001)=>makeEndlessProduct({content,runId:'heroes-'
 const play=(p,until)=>{const rests=[];for(let i=0;i<60*420&&!p.result()&&!until(p);i++){
   if(p.facts().phase==='offer'){const e=p.screen.endless;if(rests.at(-1)?.seg!==e.seg)rests.push({seg:e.seg,...e.trim});p.choose(0);continue;}
   p.step(campaignBotInput(p.screen));}return rests;};
-test('딸깍 skill: the grant follows the segment reference B(k) in endless, equals the shown number, and stays on the launch count in a campaign',()=>{
-  const p=endless('click');
-  assert.equal(p.view().hero.skillGain,Math.floor(64*0.192),'segment 1 keeps the launch count (B(1) is smaller)');
-  for(const seg of [3,6]){
-    play(p,x=>x.screen.endless.seg===seg&&x.facts().phase==='run');
-    assert.equal(p.screen.endless.seg,seg);
-    assert.equal(p.view().hero.skillGain,Math.floor(Math.round(segBk(seg))*0.192));
+test('짤랑·딸깍 skill: the grant is a share of the troops now in every mode and equals the shown number',()=>{
+  const share=id=>{const a=content.battle.require('bhero','bhero:'+id).data.actions[0];assert.equal(a.of,'current');return a.fractionByLevel;};
+  assert.deepEqual(share('puppy'),share('click'));assert.deepEqual([share('click')[0],share('click')[9]],[0.08,0.197]);
+  for(const id of ['puppy','click']){
+    const p=endless(id);let grown=0;
+    for(const seg of [1,3]){
+      play(p,x=>x.screen.endless.seg===seg&&x.facts().phase==='run');
+      assert.equal(p.view().hero.skillGain,Math.floor(p.view().n*share(id)[4]),id+' segment '+seg);
+      assert.ok(p.view().hero.skillGain>grown);grown=p.view().hero.skillGain;
+    }
+    while(!p.facts().hero.ready)p.step({tx:0});
+    const gained=p.view().ledger.gained,shown=p.view().hero.skillGain;p.step({tx:0,skill:true});
+    assert.ok(p.view().ledger.gained-gained>=shown);
   }
-  assert.equal(p.view().hero.skillGain,96);
-  while(!p.facts().hero.ready)p.step({tx:0});
-  const gained=p.view().ledger.gained,shown=p.view().hero.skillGain;p.step({tx:0,skill:true});
-  assert.ok(p.view().ledger.gained-gained>=shown);
   const level=prepareLevel(40),c=createCampaignSession({content,level,runId:'click-c',biome:'city',bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start:50,hero:{id:'click',lv:1},growthV3:true});
-  assert.equal(c.view().hero.skillGain,6);
+  assert.equal(c.view().hero.skillGain,4);
   assert.equal(endless('nabi').view().hero.skillGain,undefined);
 });
 test('딸깍 crowd bonus: whole percent, 0 at the reference, full at four times, none for other captains',()=>{
@@ -247,15 +249,56 @@ test('으뜸 knockback: captain passive, skill and support raise the chance with
 test('supports: ★1/★5 values, eutteum support shares the captain riders, click keeps its rest-only support',()=>{
   const fx=id=>content.battle.require('bsupport','bsupport:'+id).data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects);
   const at=(id,kind,src)=>{const e=fx(id).find(x=>x.kind===kind&&(!src||x.src?.includes(src)));return [e.value[1],e.value[9]].map(v=>Math.round(v*1000)/1000);};
-  assert.deepEqual(at('mungchi','gate.bonus'),[2,6]);
-  assert.deepEqual(at('nabi','attack.mul','body'),[1.08,1.15]);
-  assert.deepEqual(at('newt','attack.speed','body'),[1.08,1.15]);
-  assert.deepEqual(at('puppy','gate.reduce'),[0.18,0.35]);
-  assert.deepEqual(at('cat','loss.contact'),[0.15,0.3]);
+  assert.deepEqual(at('mungchi','gate.bonus'),[0.005,0.009]);
+  assert.deepEqual(at('newt','attack.mul'),[1.2,1.5]);
+  assert.deepEqual(at('puppy','gain.mul'),[1.3,2]);
+  assert.deepEqual(at('cat','support.amp'),[1.4,2]);
   const lead=content.battle.require('bmod','bmod:ally-eutteum-knockback').data.effects[0].ids;
   assert.deepEqual(fx('eutteum').map(e=>e.src[0]),['body','special']);
   for(const e of fx('eutteum'))assert.deepEqual(e.ids,lead);
   assert.equal(content.battle.list('bsupport').some(x=>x.id==='bsupport:click'),false);
+});
+
+// 2026-12-23 사용자 결정: 다 비슷한 스킬 대신 좁고 확실한 특성. 지원은 같은 특성의 대장 패시브보다 살짝 아래.
+test('특성: 나비 저격수 · 영차 특수병 · 쪽지 다른 지원 · 짤랑 상자, none of them buffs the ordinary squad, support below passive',()=>{
+  const fx=(ns,id)=>content.battle.require(ns,ns+':'+id).data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects);
+  const power=(list,kind)=>i=>list.filter(e=>kind.includes(e.kind)).reduce((m,e)=>m*e.value[i],1);
+  for(const id of ['nabi','newt','cat','puppy'])for(const e of fx('bsupport',id)){
+    assert.ok(!e.src?.includes('body'),id);assert.ok(!['loss.contact','gate.reduce','loss.reduce'].includes(e.kind),id+' '+e.kind);
+  }
+  for(const e of [...fx('bsupport','nabi'),...fx('bhero','nabi')])assert.deepEqual(e.targetIds,['bspecial:sniper']);
+  for(const id of ['nabi','newt','puppy']){
+    const kinds=id==='puppy'?['gain.mul']:['attack.mul','attack.speed'],lead=power(fx('bhero',id),kinds),support=power(fx('bsupport',id),kinds);
+    for(let i=1;i<10;i++)assert.ok(support(i)>1&&support(i)<lead(i),`${id} Lv${i+1} ${support(i)} < ${lead(i)}`);
+  }
+  // 저격수만 있을 때는 나비가 영차보다 확실히 세고, 영차는 모든 특수병에 붙는다
+  assert.ok(power(fx('bsupport','nabi'),['attack.mul','attack.speed'])(9)>1.25*power(fx('bsupport','newt'),['attack.mul'])(9));
+  assert.deepEqual(fx('bsupport','newt').map(e=>[e.src,e.targetIds]),[[['special'],undefined]]);
+});
+test('쪽지 support: every other support number grows, the listed exceptions do not, and the screen says so',async()=>{
+  const {trainingCombatNotes}=await import('../../assets/training-guide.js');
+  assert.match(trainingCombatNotes('cat',1,2).support,/^다른 지원 효과 \+40% \(밀치기 · 코인 · 정비 제외\)$/);
+  const {readFileSync}=await import('node:fs'),src=readFileSync(new URL('../../assets/battle/runtime.js',import.meta.url),'utf8');
+  const amplified=[...src.matchAll(/support(?:Multipliers|Absolute) = \[(.*?)\]/g)].flatMap(m=>[...m[1].matchAll(/'(.*?)'/g)].map(x=>x[1]));
+  const left=content.battle.list('bsupport').filter(x=>x.id!=='bsupport:cat').flatMap(x=>x.data.passive.flatMap(p=>content.battle.require('bmod',p.mod).data.effects).filter(e=>!amplified.includes(e.kind)).map(e=>x.id+' '+e.kind));
+  assert.deepEqual([...new Set(left)],['bsupport:eutteum attack.rider'],'a new exception must be named on the screen');
+});
+// 2026-12-23: troop effects are shares, so they keep their worth in a large squad; a support stays below the captain's passive.
+test('보리: periodic recovery is a share of the lost troops, and the support stays below the captain passive at every level',()=>{
+  const heal=key=>content.battle.require('bmod','bmod:ally-'+key).data.effects.find(e=>e.kind==='heal.periodic');
+  const lead=heal('bori-passive'),support=heal('support-bori');
+  assert.equal(lead.of,'lost');assert.equal(support.of,'lost');
+  for(let i=0;i<10;i++)assert.ok(support.value[i]<lead.value[i]);
+  const def={start:900,nMax:9999},rate=pool=>periodicHealRate({...createSquad(def),recoveryByCause:{contact:pool},pool},def,{at:k=>k==='heal.periodic'?[{v:0.05,e:lead}]:[]});
+  assert.equal(rate(100),5);assert.equal(rate(1000),50);assert.equal(rate(0),0);
+});
+test('뭉치 support: +share of what a positive gate gives, whole troops rounded up; a loss gate gives nothing',()=>{
+  const cross=(cell,sup)=>{const level=prepareLevel(2);
+    level.rows=[{...level.rows[0],z:6,cells:[{...level.rows[0].cells[0],x0:-5,x1:5,...cell}]}];level.foes=[];
+    const s=createCampaignSession({content,level,runId:'gate-share',biome:'city',bossGap:BOSS_GAP,star3Troops:99,start:100,hero:{id:'fox',lv:1},supports:sup?[{id:'mungchi',lv:10}]:[],growthV3:true});
+    for(let i=0;i<600&&s.view().squad.z<8;i++)s.step({tx:0});return s.view().ledger.gained;};
+  for(const cell of [{op:'add',v:31},{op:'mul',v:2}]){const plain=cross(cell,false),more=cross(cell,true);assert.ok(plain>0);assert.equal(more-plain,Math.ceil(plain*0.009-1e-9),cell.op);}
+  assert.equal(cross({op:'add',v:-20},true),0);
 });
 
 // 2026-12-22: V3 firepower and the #643 boss HP table meet in one place (C1_BOSS_HP / C02_BOSS_HP). Played, not computed:
@@ -273,7 +316,9 @@ test('V3 region bosses and kings past L35 stay a fight: the act shows, moving wi
 test('V3 midbosses last long enough to act, and average formations reach the ones that V3 had cut off',()=>{
   for(const [chapter,L] of [[1,47],[1,63],[1,69],[1,81],[2,12],[2,38],[2,45],[2,60]]){
     const at=(chapter===2?'C02 L':'L')+L,r=runBossStage(content,L,{chapter,bot:'person1'});
-    assert.equal(r.outcome,'won',at);assert.ok(r.acts>=1&&r.seconds>=8&&r.seconds<=24,at+' '+r.seconds+' s, acts '+r.acts);
+    assert.equal(r.outcome,'won',at);
+    // APPROVED-DIFF 2026-12-23: chapter one gate-keepers outlast a squad that stands still (BOSS_FIT), so their fights run longer.
+    assert.ok(r.acts>=1&&r.seconds>=8&&r.seconds<=(chapter===1?40:24),at+' '+r.seconds+' s, acts '+r.acts);
   }
 });
 
@@ -287,7 +332,7 @@ test('stage roads and approvals do not depend on the last bits of the platform m
   const child=fileURLToPath(new URL('./platform-math.mjs',import.meta.url));
   const run=(...a)=>JSON.parse(execFileSync(process.execPath,[child,...a.map(String)],{encoding:'utf8'}));
   const plain=run(0);
-  assert.equal(plain.stages,205);assert.deepEqual(plain.unread,[]);
+  assert.equal(plain.stages,320);assert.deepEqual(plain.unread,[]);
   for(const seed of [1,2,3])assert.deepEqual(run(seed),plain,'noise seed '+seed);
 });
 test('the approval check still refuses a real change of the generated road',()=>{

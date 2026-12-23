@@ -11,7 +11,7 @@ AR-I-A01: single permanent game state = owner snapshots + A01 app slice
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `createAppSlice` | 공개 |  |  |
-| `createGame` | 공개 |  | 새 게임의 저장 상태를 소유자별 처음 값으로 만든다 |
+| `createGame` | 공개 |  |  |
 | `legacyView` | 공개 |  | Legacy read model consumed by the existing UI and legacy policy helpers |
 | `record` |  |  |  |
 | `tail` |  |  |  |

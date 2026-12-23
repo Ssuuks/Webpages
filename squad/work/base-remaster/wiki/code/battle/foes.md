@@ -15,24 +15,24 @@ CD-E04/E05-B BE — enemy spawn window, typed movement intent (walk / charge / l
 | `alone` |  |  | Starts that move the boss or open an act wait until no other warning is pending |
 | `atClash` |  |  |  |
 | `beatAt` | 공개 |  | Where a marching foe (bfoe.beat) is on the shared clock: strides finished (a fraction while it walks) and… |
-| `bossGroundSpeed` | 공개 |  | 보스가 쓸고 지나간 자리에 부대가 있으면 걸리는 이동 속도 배수 |
+| `bossGroundSpeed` | 공개 |  |  |
 | `bossPhase` |  |  | boss |
 | `bossRate` | 공개 |  | Pattern interval divisor: the current phase's enrage rate x the boss.rate modifiers (multiply) |
 | `bossReach` |  |  | Legacy front contact distance: squad depth plus the current boss body's front extent |
-| `bossStaggerNeed` | 공개 |  | 보스를 비틀거리게 하는 데 필요한 누적 피해(돌진을 막을 때는 따로 정한 값) |
-| `bossUpdate` | 공개 |  | 보스의 단계 전환 · 이동 · 예고 · 공격을 한 틱 진행한다 |
+| `bossStaggerNeed` | 공개 |  |  |
+| `bossUpdate` | 공개 |  |  |
 | `canStart` |  |  | A telegraph is a promise (§6.10): it starts only when its ability will be ready at the judge time (slot… |
 | `chargeInterruptNeed` | 공개 |  | Charge has a 1.8 s opportunity, unlike open-ended clash damage |
 | `chargePending` |  |  | Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at 'damage'… |
 | `clampX` |  |  |  |
 | `consumeAndCull` | 공개 |  | After C1: bitten foes are consumed by domain remove (no kill credit) |
-| `createFoes` | 공개 |  | 적과 보스가 없는 처음 상태를 만든다 |
+| `createFoes` | 공개 |  |  |
 | `detectContacts` | 공개 |  | R4: body contact with the squad's legacy rectangle (±hitHalf(R), ±0.55R) vs the foe footprint; one bite each |
 | `drainers` | 공개 |  | Thieves (bfoe.drain): active foes that drain a nearby gate cell this tick (BF applies it: BR R4 after… |
-| `enterArena` | 공개 |  | 보스를 전장에 세우고 패턴 시계와 고유 싸움을 준비한다 |
+| `enterArena` | 공개 |  |  |
 | `moveFoes` | 공개 |  | R4 movement intent |
 | `moveMul` |  |  | Composed foe.move modifier (multiplies; one reader: BE R4) |
-| `onBossDamage` | 공개 |  | 보스가 받은 피해를 쌓아 비틀거림 · 돌진 저지를 처리한다 |
+| `onBossDamage` | 공개 |  |  |
 | `onKill` | 공개 |  | L2 kill of an active foe/boss (ev: the L2 kill event with its death point x/z, E05-B P2-1) |
 | `resolvePatterns` | 공개 |  | R8: resolve telegraphs due this tick while the caster is alive |
 | `shapeOfBody` |  |  |  |

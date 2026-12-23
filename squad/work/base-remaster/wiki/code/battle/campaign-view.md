@@ -10,14 +10,14 @@ Temporary presentation boundary for the reused renderer and progression screens
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `bossChargePose` | 공개 |  | 돌진한 보스를 화면에서 어디에 어떤 자세로 그릴지 계산한다(표시 전용) |
+| `bossChargePose` | 공개 |  |  |
 | `bossPatternStates` | 공개 |  | Presentation only: the indexed pattern matches the boss catalog and actual R8 cue |
-| `campaignBotInput` | 공개 |  | 자동 시연 때 부대가 갈 자리를 고른다(이득 큰 게이트, 예고 피하기) |
+| `campaignBotInput` | 공개 |  |  |
 | `chargeMotionForCue` | 공개 |  | Read-only animation derived from a successful engine resolution and its prior telegraph |
 | `duelFacts` |  |  | Presentation facts of a styled boss (projection 'boss.duel'); a boss without a duel keeps its shipped shape |
 | `hitForce` | 공개 |  | 표시 전용: 병력이 많을수록 한 발의 무게를 크게 보여 준다(10명 0.2 → 약 3,000명 1) |
-| `newCampaignDisplay` | 공개 |  | 전투 화면이 읽는 표시용 상태의 처음 값을 만든다 |
-| `syncCampaignView` | 공개 |  | 전투 엔진의 최신 상태를 화면용 상태에 옮긴다 |
+| `newCampaignDisplay` | 공개 |  |  |
+| `syncCampaignView` | 공개 |  |  |
 | `tail` |  |  |  |
 
 ## 값

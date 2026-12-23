@@ -1,4 +1,3 @@
-// 저장본 읽기 · 쓰기 · 복구를 맡는다(쓰는 탭 하나, 지급 영수증 보존).
 import { SAVE_SCHEMA_VERSION, COMMAND_RECEIPT_LIMIT, SaveError, check, canonical, copy, id, record, receiptKey,
   validActive, seal, verify, verifySealed, verifyRecoveryFloor, backupChecksum, sameRaw } from './envelope.js';
 
@@ -18,7 +17,6 @@ function errorResult(e) {
   return fail(code ?? 'storage-error');
 }
 
-/** 저장본을 읽고 쓰고 고치는 저장소를 만든다(쓰는 탭 하나, 영수증 보존). */
 export function createRepository({ adapter, identity, writerId, priorIdentities=[], newLineage = () => crypto.randomUUID() }) {
   check(id(writerId) && Number.isSafeInteger(identity?.rulesVersion) && identity.rulesVersion >= 0 &&
     /^[0-9a-f]{8}$/.test(identity.catalogHash) && /^[0-9a-f]{64}$/.test(identity.catalogDigest));

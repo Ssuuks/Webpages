@@ -10,5 +10,5 @@ Player opt-in timing only
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `isImmediateAuto` | 공개 |  | 표적이 없어도 차는 대로 바로 쓰는 영웅 스킬인지 본다 |
-| `shouldAutoActivateHero` | 공개 |  | 지금 상황에서 이 영웅의 스킬을 자동으로 쓸지 정한다 |
+| `isImmediateAuto` | 공개 |  |  |
+| `shouldAutoActivateHero` | 공개 |  |  |

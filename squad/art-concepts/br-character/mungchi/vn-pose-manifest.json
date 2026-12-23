@@ -5,14 +5,36 @@
   "normal": {
     "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
     "sha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742",
-    "status": "REUSE_SOURCE"
+    "status": "REUSE_SOURCE",
+    "vnDerived": {
+      "assetKey": "fullbody.mungchi.vn.base",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp",
+      "sha256": "e100dd560f42563bad9ce0418397db244433b376ff6f8ebaa9f27f20a80aa090",
+      "bytes": 250538,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+      "sourceSha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1505
+      },
+      "method": "uniform-alpha-canvas-transform",
+      "scale": 1.0919117647058822,
+      "offset": [
+        -47,
+        -138
+      ]
+    }
   },
   "slots": {
     "happy": {
       "assetKey": "fullbody.mungchi.vn.pose.happy",
-      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v01.webp",
-      "sha256": "36f3c2d84c07753ce893399f4b14f7188ff047e3cce581455896cf97fed85432",
-      "bytes": 180402,
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v02-standard.webp",
+      "sha256": "b0eb34983e26be253c64415d44de30702de3d317af7a616fd93138b4e04ec1d2",
+      "bytes": 204438,
       "dimensions": [
         1024,
         1536
@@ -20,20 +42,29 @@
       "expression": "happy",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1504
+        "y": 1505
       },
       "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
       "sourceSha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "approved-pose-uniform-alpha-canvas-transform",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "normalizedFrom": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v01.webp",
+        "sha256": "36f3c2d84c07753ce893399f4b14f7188ff047e3cce581455896cf97fed85432",
+        "scale": 1.0919117647058822,
+        "offset": [
+          -47,
+          -138
+        ]
+      }
     },
     "sad": {
       "assetKey": "fullbody.mungchi.vn.pose.sad",
-      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v01.webp",
-      "sha256": "8d484349da41baa4e09a69638ed2600a0409cbaaef1e95caa4f5318506fa1fe7",
-      "bytes": 175968,
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v02-standard.webp",
+      "sha256": "560ab0ef56cd65aa66ac13c9a0fe588ac1f7b4acfc1cffeaa0686311d7de4ca8",
+      "bytes": 195308,
       "dimensions": [
         1024,
         1536
@@ -41,20 +72,29 @@
       "expression": "sad",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1504
+        "y": 1505
       },
       "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
       "sourceSha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "approved-pose-uniform-alpha-canvas-transform",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "normalizedFrom": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v01.webp",
+        "sha256": "8d484349da41baa4e09a69638ed2600a0409cbaaef1e95caa4f5318506fa1fe7",
+        "scale": 1.0919117647058822,
+        "offset": [
+          -47,
+          -138
+        ]
+      }
     },
     "serious": {
       "assetKey": "fullbody.mungchi.vn.pose.serious",
-      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v01.webp",
-      "sha256": "0e22e6be65bafb2fedde4563943a01a910e7fd8df8d4fe67eabbe0140043563d",
-      "bytes": 190856,
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v02-standard.webp",
+      "sha256": "cf7baf3979a6819318cf04d33005bf1c476583ef2f8c990937292525a5d354ee",
+      "bytes": 212654,
       "dimensions": [
         1024,
         1536
@@ -62,20 +102,29 @@
       "expression": "serious",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1504
+        "y": 1505
       },
       "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
       "sourceSha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "approved-pose-uniform-alpha-canvas-transform",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "normalizedFrom": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v01.webp",
+        "sha256": "0e22e6be65bafb2fedde4563943a01a910e7fd8df8d4fe67eabbe0140043563d",
+        "scale": 1.0919117647058822,
+        "offset": [
+          -47,
+          -138
+        ]
+      }
     },
     "signature": {
       "assetKey": "fullbody.mungchi.vn.pose.signature",
-      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp",
-      "sha256": "2204d7d9ffae308d6d986784bbb7c1d0be015f8b5acfae5922cf067d89dee54e",
-      "bytes": 204946,
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v02-standard.webp",
+      "sha256": "93229536cd078a69b26c023ebd268ce5b04fd4a262d171130f1ca79c7ddb402d",
+      "bytes": 239452,
       "dimensions": [
         1024,
         1536
@@ -83,14 +132,23 @@
       "expression": "signature",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1504
+        "y": 1505
       },
       "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
       "sourceSha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "approved-pose-uniform-alpha-canvas-transform",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "normalizedFrom": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v01.webp",
+        "sha256": "2204d7d9ffae308d6d986784bbb7c1d0be015f8b5acfae5922cf067d89dee54e",
+        "scale": 1.0919117647058822,
+        "offset": [
+          -47,
+          -138
+        ]
+      }
     }
   }
 }

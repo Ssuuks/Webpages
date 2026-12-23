@@ -2,7 +2,6 @@
 // once; the permanent writer consumes this ledger at run settlement, not here.
 import {keyedRng,rand} from '../kernel/rng.js';
 
-/** 무한모드에서 잡은 보스의 코인 · 부품을 장부에 한 번만 적는다. */
 export function recordEndlessBoss(ledger,{runId,seed,segment,def,grade,coin,parts,eggChance}) {
   if(typeof runId!=='string'||!runId||!Number.isSafeInteger(segment)||segment<1||
       !Number.isSafeInteger(coin)||coin<0||!Number.isSafeInteger(parts)||parts<0||
@@ -32,7 +31,6 @@ export function creditEndlessBoss(ledger,segment,{bonus,trimCoin,bankDelta}){
   return Object.freeze([...ledger.slice(0,-1),Object.freeze({...row,bonus,trimCoin,bankDelta})]);
 }
 const freeze=x=>{if(x&&typeof x==='object'){for(const v of Object.values(x))freeze(v);Object.freeze(x);}return x;};
-/** 끝난 무한모드 판의 결과와 장부를 맞춰 보고 정산에 쓸 수치로 만든다. */
 export function endlessSettlementFacts(result,mode,{tick,seconds,coinMultiplier=1}={}){
   if(!result||!['won','lost','aborted'].includes(result.outcome))return null;
   const e=mode.policy?.endless;

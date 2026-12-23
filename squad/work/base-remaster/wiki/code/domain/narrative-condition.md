@@ -10,7 +10,7 @@ N01 evaluation for C01's validated inert conditions; unknown is not false
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `conditionValue` | 공개 |  | 장면 조건을 참 · 거짓으로 계산한다(판단할 수 없으면 undefined) |
-| `eligible` | 공개 |  | 조건이 확실히 참인지 본다 |
-| `narrativeFacts` | 공개 |  | 장면 조건이 묻는 사실과 수치를 저장 상태에서 찾아 주는 함수를 만든다 |
+| `conditionValue` | 공개 |  |  |
+| `eligible` | 공개 |  |  |
+| `narrativeFacts` | 공개 |  |  |
 | `scalar` |  |  |  |

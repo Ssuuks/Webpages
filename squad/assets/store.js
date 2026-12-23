@@ -5,13 +5,13 @@ import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAP
 import { SCENES } from './story.js';
 import { normalizeAcquisitions, normalizeNews } from './brstate.js';
 import { C1_LEVELS, worldOf, ammoUnlockRegion, regionAmmoUnlocked } from './c1.js';
-export { upgradePrice as upgCost } from './domain/roster.js';
+export { UPG_CYCLE_K, upgradePrice as upgCost } from './domain/roster.js';
 
 const KEY = 'squad.v1';
+const BAK = 'squad.bak';
 const CORRUPT = 'squad.corrupt';
 export const SAVE_V = 2;
 
-/** 옛 한 덩어리 저장 모양의 처음 값을 만든다. */
 export function defaults() {
   return {
     v: SAVE_V,
@@ -71,7 +71,6 @@ export const CYCLE_LEVELS = C1_LEVELS;   // BT-C: 1회차 115판(c1.js)
 /* C01 115, C02 90 (the final arena is release-gated); legacy patrol remains 60. */
 export const CYC_LEVELS = 60;
 export const LAST_CAMPAIGN_CYCLE = 2;
-/** 그 회차의 레벨 수. */
 export const cycLevels = (c) => (c <= 1 ? C1_LEVELS : c===2?C02_LEVELS:CYC_LEVELS);
 const newProg = () => ({ maxL: 1, cur: 1, stars: {}, best: {}, fails: {} });
 /* 회차 c의 진행 { maxL, cur, stars, best, fails } — 1회차는 저장 그 자체(옛 필드), 2회차부터는 data.cyc[c](없으면 만든다) */
@@ -137,7 +136,6 @@ export const upgLv = (d, id) => (d.upg[id] | 0) + (d.upgX ? d.upgX[id] | 0 : 0);
 export function addUpg(d, id) { if ((d.upg[id] | 0) < 10) d.upg[id] = (d.upg[id] | 0) + 1; else d.upgX[id] = (d.upgX[id] | 0) + 1; }
 /* 최종 강화(57.7): 그 강화가 최종 상한(CAPS.upgFinal)이면 열린다. finLv = 산 +N */
 export const finLv = (d, id) => (d.fin ? d.fin[id] | 0 : 0);
-/** 기본 강화를 끝까지 올려 최종 강화가 열렸는지 본다. */
 export const finOpenFor = (d, id) => upgLv(d, id) >= CAPS.upgFinal;
 export function addFin(d, id) { if (!d.fin) d.fin = { start: 0, fire: 0, coin: 0 }; d.fin[id] = (d.fin[id] | 0) + 1; }
 /* 대장 레벨: 단계 3부터는 mates[id].lv가 정본. 옛 칸(heroes.lv — 옛 탭이 Lv5로 자른다 · heroX)도 함께 올려 옛 탭이 읽어도 같게 둔다 */
@@ -154,6 +152,7 @@ export function addHeroLv(d, id) {
 
 let memory = null;
 let mode = 'ok';       // ok | memory | full
+export const storageMode = () => mode;
 
 /* 저장소를 실제로 쓸 수 있는지 한 번 확인한다 */
 export function probe() {
@@ -498,6 +497,24 @@ export function wipe() {
   return normalize(defaults());
 }
 
+/* 가져오기·초기화 전에 지금 진행을 한 칸 보관(되돌리기용). 저장소에 못 쓰면 이 탭 동안만 메모리에 둔다. */
+let bakMemory = null;
+let bakMemoryOnly = false;
+export function keepBackup(data) {
+  bakMemory = { at: Date.now(), data: JSON.parse(JSON.stringify(data)) };
+  try { localStorage.setItem(BAK, JSON.stringify(bakMemory)); bakMemoryOnly = false; } catch { bakMemoryOnly = true; }
+  return true;
+}
+export function readBackup() {
+  let raw;
+  try { raw = localStorage.getItem(BAK); } catch { return bakMemory; }
+  if (!raw) return bakMemoryOnly ? bakMemory : null;
+  try {
+    const o = JSON.parse(raw);
+    return o && o.data ? o : null;
+  } catch { return null; }
+}
+export function dropBackup() { bakMemory = null; bakMemoryOnly = false; try { localStorage.removeItem(BAK); } catch { /* 무시 */ } }
 
 /* 강화 */
 export const UPGRADES = [
@@ -537,21 +554,18 @@ export function allStars(d) {
 export const end2Done = (d) => endedCycles(d) >= 2;
 /* 단계 2(STORY.md 9절): 최종 상한(30단계 · Lv9)은 2회차 엔딩 하나로 연다. 올 별3은 중간 단계(25 · Lv8)를 그대로 연다 — '올 별3 = 황금 꾸미기'로 바꾸는 것은 단계 7(옛 저장이 이미 연 상한은 줄지 않는다) */
 export const finalOpen = (d) => end2Done(d);
-/** 강화 상한 단계(1~4, 회차와 별로 오른다). */
 export function capStage(d) {
   if (endedCycles(d) < 1) return 1;
   return end2Done(d) ? 4 : allStars(d) ? 3 : 2;
 }
 /* 단계의 끝(강화 단계 · 영웅 레벨). 단계 1은 진행에 따라 그 안에서 열린다 */
 export const upgMaxAt = (stage) => (stage <= 1 ? 10 : Math.min(CAPS.upgFinal, CAPS.upgOpen + CAPS.upgStep * (stage - 2)));
-/** 강화 상한 단계에서의 영웅 최고 레벨. */
 export const heroMaxAt = (stage) => (stage <= 1 ? HERO_MAX_LV : Math.min(CAPS.heroFinal, CAPS.heroOpen + CAPS.heroStep * (stage - 2)));
 
 /* ---------- 2회차 장 끝 해금(STORY.md 9절 — roster.CHAPTER_UNLOCKS) ----------
    저장하지 않고 2회차 진행에서 셈한다. 지금 조건(별 · 무한모드 기록 · 코인)도 그대로라 '먼저 닿는 쪽'으로 열린다 */
 /* A region clears only after its last C02 stage. */
 export const chapterEnds = d => c02ChaptersCleared(d.cyc?.[2]?.maxL??1);
-/** 2회차 진행으로 열린 것(지원 칸 · 무한모드 단계 · 탄종). */
 export const chapterUnlocks = d => c02WorldUnlocks(d.cyc?.[2]?.maxL??1);
 
 /* 2회차 장 끝에 열리는 지원 칸 수(0 = 아직) — 코인으로 먼저 산 칸이 더 많으면 그쪽 */

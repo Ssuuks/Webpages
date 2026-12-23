@@ -11,6 +11,6 @@ G02 supplies the already-authorized reward terms
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `creditEndlessBoss` | 공개 |  | Credits are the existing G02 bank delta, split for M01 audit |
-| `endlessSettlementFacts` | 공개 |  | 끝난 무한모드 판의 결과와 장부를 맞춰 보고 정산에 쓸 수치로 만든다 |
+| `endlessSettlementFacts` | 공개 |  |  |
 | `freeze` |  |  |  |
-| `recordEndlessBoss` | 공개 |  | 무한모드에서 잡은 보스의 코인 · 부품을 장부에 한 번만 적는다 |
+| `recordEndlessBoss` | 공개 |  |  |

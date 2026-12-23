@@ -31,7 +31,7 @@ CD-E01 independent L2 combat judgement engine
 | `nonneg` |  |  |  |
 | `planAbility` |  |  |  |
 | `planEffect` |  |  | catalog → immutable runtime plans (derived, never saved) |
-| `restoreL2Session` | 공개 |  | 저장한 전투 엔진 상태를 카탈로그와 맞는지 검사한 뒤 되살린다 |
+| `restoreL2Session` | 공개 |  |  |
 | `runtime` |  |  |  |
 
 ### `runtime` 안의 함수

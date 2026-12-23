@@ -4,7 +4,7 @@
 
 [코드 지도](../../code-index.md) · [코드 열기](../../../../../assets/battle/projection.js)
 
-전투 상태를 화면이 읽는 모양으로 바꾼다(읽기 전용, 저장하지 않음)
+파일 설명 주석 없음.
 
 ## 함수
 
@@ -13,7 +13,7 @@
 | `buildView` | 공개 |  | growthPace: false without V3, else the mode's growth pace (growth.js GROWTH_PACE) |
 | `deepFreeze` |  |  | CD-E04 BP (minimal) — read-only projection: bodies (world sub-circles from L2 queries), telegraphs (the… |
 | `fieldTelegraphs` |  |  | Foe movement telegraphs (charge line from its fixed start, leap landing point) and prop triggers (fixed… |
-| `freezeCues` | 공개 |  | 이번 틱의 연출 신호를 복사해 바꿀 수 없게 얼린다 |
+| `freezeCues` | 공개 |  |  |
 | `len` |  |  |  |
 | `marchView` |  |  | A marching body (bfoe.beat): no speed while it halts, and its strides so far, so the screen stops the feet… |
 | `telegraphShape` | 공개 |  | A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03… |

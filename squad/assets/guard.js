@@ -31,8 +31,8 @@ export const GUARD = {
 };
 /* 병과 조(STORY.md 7.3): 열림 = 그 행렬(k)을 막으면, good = 자동 방어 상성(단계 6에서 쓴다) */
 export const CLASSES = [
-  { id: 'sniper', name: '저격조', sp: '저격수', k: 1, good: ['brute', 'elite'], what: '방어전에 저격수로 나가요' },
-  { id: 'heavy', name: '중화기조', sp: '로켓병', k: 2, good: ['rush', 'split', 'horde'], what: '방어전에 로켓병으로 나가요' },
+  { id: 'sniper', name: '저격조', sp: '저격수', k: 3, good: ['brute', 'elite'], what: '방어전에 저격수로 나가요' },
+  { id: 'heavy', name: '중화기조', sp: '로켓병', k: 4, good: ['rush', 'split', 'horde'], what: '방어전에 로켓병으로 나가요' },
   { id: 'engineer', name: '공병조', sp: '', k: 3, good: [], what: '길에 아군 바리케이드 — 앞의 손실을 먼저 받아요' },
   { id: 'medic', name: '의무조', sp: '의무병', k: 5, good: ['toxic'], what: '방어전에 의무병으로 나가요 · 부상이 빨리 나아요' },
   { id: 'scout', name: '정찰조', sp: '', k: 6, good: ['ambush'], what: '행렬 구성을 미리 보여요' },
@@ -43,7 +43,7 @@ export const RAID_KINDS = {
   drill: { name: '연습', what: '졸개만, 짧게', good: '병력' },
   brute: { name: '거구', what: '거구 좀비의 줄', good: '저격' },
   rush: { name: '질주', what: '질주 좀비 떼 · 가장자리', good: '중화기' },
-  elite: { name: '정예', what: '정예 우두머리 + 독침 엄호', good: '저격 · 공병' },
+  elite: { name: '정예', what: '정예 보스 + 독침 엄호', good: '저격 · 공병' },
   split: { name: '분열', what: '분열 좀비 무리', good: '중화기' },
   toxic: { name: '오염', what: '오염 좀비 · 보라 웅덩이', good: '의무 · 공병' },
   ambush: { name: '매복', what: '옆에서 늦게 파고드는 질주 · 독침', good: '정찰' },
@@ -52,7 +52,7 @@ export const RAID_KINDS = {
   king: { name: '대왕', what: '가장 큰 행렬 — 마을 문 앞까지', good: '고루' },
 };
 /* 청크 이름(정찰조가 있으면 방어 시트에 행렬 구성으로) */
-export const RAID_CHUNK_NAME = { drill: '졸개 무리', wave: '무리', bruteLine: '거구 줄', rush: '질주 떼', elite: '정예 우두머리', spit: '독침', split: '분열 무리', toxic: '오염 무리', ambush: '옆 매복', horde: '큰 무리' };
+export const RAID_CHUNK_NAME = { drill: '졸개 무리', wave: '무리', bruteLine: '거구 줄', rush: '질주 떼', elite: '정예 보스', spit: '독침', split: '분열 무리', toxic: '오염 무리', ambush: '옆 매복', horde: '큰 무리' };
 /* 설계도(STORY.md 7.4 · 7.3 — 만드는 법): 행렬 k를 처음 직접 막으면 BLUEPRINTS[k−1]. 쓰는 곳(전술 장비 · 시설 2 · 3단계)은 단계 6 */
 export const BLUEPRINTS = [
   { id: 'sandbag', name: '모래주머니' }, { id: 'scope', name: '망원경' }, { id: 'lamp', name: '조명등' }, { id: 'flare', name: '조명탄' },
@@ -198,7 +198,7 @@ const pay = (d, coin, parts = 0, reason = '') => {
 };
 export function buyRecruit(d) {
   const c = recruitCost(d);
-  if (!c) return { ok: false, why: '병력 상한이에요 — 주민이 늘면 더 모집할 수 있어요' };
+  if (!c) return { ok: false, why: '최대 병력이에요 — 주민이 늘면 더 모집할 수 있어요' };
   const why = pay(d, c.coin);
   if (why) return { ok: false, why };
   d.guard.n += c.n;
@@ -216,8 +216,8 @@ export function buyGear(d, id) {
 export function hireUnit(d, cls) {
   const g = d.guard;
   if (!g || !CLASS[cls]) return { ok: false, why: '' };
-  if (!classOpen(d, cls)) return { ok: false, why: `${raidL(CLASS[cls].k)} 행렬을 막으면 열려요` };
-  if (g.units.length >= unitSlots(d)) return { ok: false, why: '조 칸이 다 찼어요 — 마을이 커지면 늘어요' };
+  if (!classOpen(d, cls)) return { ok: false, why: `${CLASS[cls].k}번째 밤 행렬 방어 성공 필요` };
+  if (g.units.length >= unitSlots(d)) return { ok: false, why: '분대 칸이 다 찼어요 — 마을이 커지면 늘어요' };
   const c = unitCost(d);
   const why = pay(d, c.coin, c.parts, 'guard-unit');
   if (why) return { ok: false, why };
@@ -230,7 +230,7 @@ export function promoteUnit(d, uid) {
   const u = g && g.units.find((x) => x.id === uid);
   const c = promoteCost(d, u);
   if (!c) return { ok: false, why: '가장 높은 등급이에요' };
-  if (!c.ready) return { ok: false, why: `레벨 ${2 * u.grade}이 되면 — 방어전을 직접 막을 때마다 올라요` };
+  if (!c.ready) return { ok: false, why: `레벨 ${2 * u.grade} 필요 (방어 성공 · 훈련으로 상승)` };
   if (!c.bpOk) return { ok: false, why: `설계도 ${c.bp}장이 있어야 해요` };
   const why = pay(d, c.coin, c.parts, 'guard-promote');
   if (why) return { ok: false, why };
@@ -328,7 +328,7 @@ function ensureRaid(d) {
    앞의 행렬로 열리는 병과는 열어 둔다(옛 저장 — 그 행렬들을 막은 것으로) */
 export function formGuard(c, k) {
   const row = c <= 1 && k <= 1 ? { ...GUARD.form, units: [] } : raidRow(c, k);
-  const units = (Array.isArray(row.units) ? row.units : []).filter((u) => CLASS[u.cls]).map((u, i) => ({ id: 'u' + (i + 1), cls: u.cls, grade: Math.max(1, Math.min(5, u.grade | 0 || 1)), lv: 1, xp: 0, kit: '', hurt: 0 }));
+  const units = (Array.isArray(row.units) ? row.units : []).filter((u) => CLASS[u.cls] && (!['sniper','heavy'].includes(u.cls) || c > 1 || CLASS[u.cls].k < k)).map((u, i) => ({ id: 'u' + (i + 1), cls: u.cls, grade: Math.max(1, Math.min(5, u.grade | 0 || 1)), lv: 1, xp: 0, kit: '', hurt: 0 }));
   for (const u of units) { u.xp = (2 * u.grade - 1) * GUARD.lvXp; u.lv = unitLv(u); }
   const open = CLASSES.filter((x) => c > 1 || x.k < k || units.some((u) => u.cls === x.id)).map((x) => x.id);
   return { n: Math.max(GUARD.form.n, Math.round(row.n) || 0), hurt: 0, heal: 0, gun: Math.max(GUARD.form.gun, row.gun | 0), armor: Math.max(GUARD.form.armor, row.armor | 0), units, kits: {}, bp: {}, open, uid: units.length };

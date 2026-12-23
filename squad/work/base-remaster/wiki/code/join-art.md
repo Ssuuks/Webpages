@@ -12,7 +12,7 @@ Adopted stills are the final reveal; explicitly selected clips are a separate, o
 | --- | --- | --- | --- |
 | `createJoinPresentation` | 공개 |  | This controller never reads or writes acquisitions, inventory, deck or save state |
 | `joinCrop` | 공개 |  | The requested 120px crop is measured at a 640px source height |
-| `presentJoinArt` | 공개 |  | 합류 화면에 동료 그림을 띄우고, 없거나 실패하면 대신할 그림을 쓴다 |
+| `presentJoinArt` | 공개 |  |  |
 
 ## 값
 

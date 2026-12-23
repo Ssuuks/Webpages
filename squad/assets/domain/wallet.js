@@ -37,7 +37,6 @@ function definition(defs,id) {
   if (typeof id!=='string' || !defs.has(id)) fail('UNKNOWN_ID',typeof id==='string'?id:null,'unknown wallet ID');
   return defs.get(id);
 }
-/** 모든 재화를 처음 값으로 채운 지갑을 만든다. */
 export function createWallet(catalog) {
   return freezeState(Object.fromEntries([...definitions(catalog)].map(([id,d])=>[id,d.initial])));
 }
@@ -55,12 +54,10 @@ function checkedBalances(defs,state) {
   for (const id of defs.keys()) if (!own(balances,id)) fail('INVALID_STATE',id,'missing balance');
   return balances;
 }
-/** 지갑 잔액을 검사하고 정의 순서대로 정리한다. */
 export function validateWallet(catalog,state) {
   const defs=definitions(catalog), balances=checkedBalances(defs,state);
   return freezeState(Object.fromEntries([...defs.keys()].map(id=>[id,balances[id]])));
 }
-/** 재화 하나의 잔액. */
 export function walletBalance(catalog,state,id) {
   const defs=definitions(catalog); definition(defs,id);
   return checkedBalances(defs,state)[id];

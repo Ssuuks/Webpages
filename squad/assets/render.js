@@ -22,7 +22,7 @@ import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
 import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-art.js';
 import { SPECIAL_ART, SPECIAL_CAPTIVE_SHEET, specialArt, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { Raster, frameRaster, outline } from './pix/raster.js';
-import { facilityRaster, FACILITY_ART_IDS } from './pix/townprops.js';
+import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
@@ -59,6 +59,23 @@ export function drawCrateHit(ctx, paint, x, y, w, h, density, scratch) {
   return true;
 }
 
+// Presentation-only idle loops: use the first three held poses on an ordinary atlas,
+// or the eight walk-only poses when a dedicated gait is loaded. Never use a release pose for idle.
+export function nativeFoeIdleFrame(t, seed=0, walkOnly=false, reduced=false) {
+  if (reduced) return 0;
+  const i=(Math.floor(t*(walkOnly?6:4)+seed)) & (walkOnly?7:3);
+  return walkOnly?i:(i===3?1:i);
+}
+/** How much a duel boss grows as it walks up: 1 at its own line, 1.55 in the squad's face. Camera distances in metres. */
+export function bossNearScale(squadDist, bossDist) {
+  return squadDist > 0 && bossDist > 0 ? Math.max(1, Math.min(1.55, squadDist / bossDist / 0.56)) : 1;
+}
+// Planted breathing accompanies the boss pose, including a long wind-up. Real stun,
+// recovery, flight and charge poses retain their exact shape (and no extra motion in reduced mode).
+export function bossIdleBreath(t,b,{active=true,reduced=false,charge=false}={}) {
+  if(!active||reduced||charge||b.hp<=0||b.dead||b.decoy||b.stun>0||b.rest>0||b.air!=null||b.dash?.go)return 0;
+  return Math.sin(t*Math.PI*2*1.25)*.055;
+}
 /* 화면 배치: 분대는 화면 높이 약 77~80%, 짧은 화면/보스/방어전은 별도 안전 배치. 영웅과 하단 버튼 간격은 실제 제품 검수.
    카메라는 분대 24m 뒤(망원) — 분대를 아래에 두고 앞을 멀리·크게 본다(390×844에서 40m 앞 게이트 폭 25px), 분대 자리의 도트 크기는 그대로.
    far = 그리는 끝(카메라 깊이 m): 분대 앞 160m쯤까지 — 도로가 화면 17~18% 높이(지평선 바로 아래)까지 이어지고, 그 끝의 배율(px/m)은 예전 카메라의 끝(115)과 비슷하다.
@@ -382,6 +399,7 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
    모두 순수 함수(병력·화면 배율만으로 정해진다 — tests/art.mjs가 검사한다). 그리기 상태(합치기·나누기 움직임)는 렌더러 안에 있다. */
 // BG3 user-approved visual scale; never feed this into battleRadius or squad counts.
 export const TROOP_ART_SCALE = 1.5;
+export const FORM_P = 8;            // 그림자(둥근 네모) 지수
 export const FORM_IN = 0.08;
 /* 합친 병사 단계 — 그림 크기(외곽선 포함 px)는 art.js 시트와의 약속(tests/art.mjs가 spriteBox로 검사한다). 닻은 아래 가운데 */
 export const TIER = [
@@ -756,6 +774,14 @@ export function formPositions(arr, g, out = []) {
    Rows are ordered far (screen top) to near (screen bottom); the near row is the
    readable front, the penultimate row is a rank showcase, the rear packs densely. */
 /* 병종 등장 강화(본대 일시 화력)가 켜져 있으면 그 항목(남은 시간·단계) — 엔진이 준 값을 읽기만 한다 */
+/* 산탄 한 사격이 어느 쪽에서 터졌는지: 부채꼴은 바깥으로만 벌어지므로 탄의 진행 방향(dx)이 쏜 쪽을 그대로 담는다.
+   지금 분대 자리와 견주면 낮은 프레임에서 옆으로 움직일 때 좌우가 뒤집힌다. 돌려주는 값은 분대 중심 기준 -1·0·1 */
+export const shotgunSide = (dxSum, n) => (n > 0 && Math.abs(dxSum / n) > .004 ? Math.sign(dxSum) : 0);
+// 산탄 탄알의 색: 병종 등장 강화와 금탄은 본대의 다른 탄처럼 금빛이 먼저고, 그다음이 탄종
+export const shotgunTracerLook = ({ammo, gold, boost}) => ({
+  trail: boost || gold ? GOLD_BULLET : (ammo ? AMMO_COL[ammo] : null) ?? '#f59a37',
+  head: boost ? '#FFFFFF' : '#fff9d5', rim: boost?.rim ?? null, len: boost?.len ?? 1,
+});
 export const troopBoost = (s) => ((s.phase === 'run' || s.phase === 'arena') && s.timedMods?.find((m) => m.promotion && m.left > 0)) || null;
 export function crowdArrange(n, g, artScale = 1, promotionRanks = false) {
   n = Math.max(0, Math.floor(n));
@@ -1112,7 +1138,6 @@ export function muzzleOn(f60, ph, period, low) {
   return ((f60 + ph) % period) === 0;
 }
 
-/** 전투 화면 전체를 캔버스에 그리는 도구를 만든다. */
 export function createRenderer(cvs, opt = {}) {
   const ctx = cvs.getContext('2d', { alpha: false });
   const nativeHD3=opt.bg3Native===true||opt.bg3Pilot===true;
@@ -1178,7 +1203,7 @@ export function createRenderer(cvs, opt = {}) {
   const font = createFont(atlas);
   const ground = createGround();
   let BW = 0, BH = 0, VW = 0, VH = 0, K = 1, dpr = 1, cssPer = 1, cssW = 0, cssH = 0;
-  let liveHud=false,bossHudAnchor=null;
+  let liveHud=false,bossHudAnchor=null,countHudAnchor=null;   // countHudAnchor: 부대 숫자 칸의 CSS 자리(되살릴 병력을 그 밑에 붙인다)
   function setLiveHud(on){const next=!!on;if(next!==liveHud){liveHud=next;bossHudAnchor=null;dirty=true;}}
   let img = null, u32 = null, pixelScale = 1;
   const groundView = makeView();
@@ -1616,6 +1641,8 @@ export function createRenderer(cvs, opt = {}) {
   function setBossBand(fn) { bossBandOf = typeof fn === 'function' ? fn : null; bossTitleKey = ''; if (tagL > 0) idle(renderBossTitle); }
   /* 레벨 카드가 떠 있는 동안: 숫자 말풍선·떠오르는 숫자를 그리지 않는다(카드 글자와 겹치지 않게, V6) */
   function setCard(on) { cardOn = !!on; dirty = true; }
+  let supportFaceTop = null;   // CSS 좌표. 없으면 컷인 띠 바로 아래
+  function setSupportFaceTop(y) { supportFaceTop = y; }
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
 
   let raidGate = 0, raidEntry = null, raidAtlas = null, raidSky = null, paintedGates = null;
@@ -3889,7 +3916,7 @@ export function createRenderer(cvs, opt = {}) {
   function drawFoe(s, f, lag, bio) {
     if (f.elite === 'mole' && !f.up) {   // 83절 땅굴 좀비: 땅속 흙더미(들썩이면 흔들린다)
       if (!project(view, f.x, 0, f.z)) return;
-      const sh = f.riseT != null ? (((time * 20) | 0) & 1 ? 1 : -1) : 0, rx = Math.max(3, 0.6 * P.s), ry = Math.max(2, 0.3 * P.s);
+      const sh = f.riseT != null ? (((time * 20) | 0) & 1 ? 1 : -1) : !reduce && (s.phase==='run'||s.phase==='arena') ? (nativeFoeIdleFrame(s.t,f.seed)===2?1:0) : 0, rx = Math.max(3, 0.6 * P.s), ry = Math.max(2, 0.3 * P.s);
       ctx.fillStyle = OUT; ellipse(P.x + sh, P.y - ry * 0.4, rx + 1, ry + 1);
       ctx.fillStyle = '#7A5A3A'; ellipse(P.x + sh, P.y - ry * 0.5, rx, ry);
       ctx.fillStyle = '#A07A50'; ctx.fillRect(Math.round(P.x + sh - rx * 0.3), Math.round(P.y - ry), 2, 1);
@@ -3931,7 +3958,7 @@ export function createRenderer(cvs, opt = {}) {
     } else if (moving || candidateAdvance) {
       const fps = f.kind === 'runner' ? 12 : f.kind === 'brute' ? 5 : 7;
       fr = FR.foe.walk[(((candidateAdvance ? s.t : time) * fps + f.seed) | 0) & 3];
-    } else fr = FR.foe.idle[((time * 2 + f.seed) | 0) & 1];
+    } else fr = !reduce&&(s.phase==='run'||s.phase==='arena') ? FR.foe.walk[((s.t * 4 + f.seed)|0)&3] : FR.foe.idle[0];
     const pxs = P.x, pys = P.y, ps = P.s;
     ctx.fillStyle = bio.shadow;
     ellipse(pxs, pys, Math.max(2, f.r * 1.1 * ps), Math.max(1, f.r * 0.4 * ps));
@@ -3965,18 +3992,20 @@ export function createRenderer(cvs, opt = {}) {
         || atlas.draw(ctx,'drumRoll',Math.abs((f.z*10)|0)%4,pxs,pys,0,white?'white':'',projectedScale(want,0.5))
       :null;
     const basePxFoe = !isRollingDrum && foePixel(f.elite||f.kind);
-    // Only forward gait uses the walk sheet; lunge effects keep their original action cells.
-    const nativeWalkPose = !f.elite && !f.lp && !tell && (f.spd>0 || f.march) && (s.phase==='run'||s.phase==='arena');
-    const pxFoe = foeLook(f.look) || (nativeWalkPose && pixelReady(pixelGrid?.foeWalks?.[f.kind])) || basePxFoe;
+    // A living foe can step in place. Keep the walk-only art for ordinary grunts/runners
+    // and retain the original sheet during a tell, recoil or leap.
+    const liveFoe=s.phase==='run'||s.phase==='arena';
+    const spitFiring=f.kind==='spit'&&Number.isFinite(f.spitAge)&&f.spitAge<.27;
+    const nativeWalkPose=!f.elite&&!f.lp&&!tell&&!spitFiring&&liveFoe&&(f.spd>0||f.march||!reduce);
+    const walkArt=nativeWalkPose?pixelReady(pixelGrid?.foeWalks?.[f.kind]):null;
+    const lookArt=foeLook(f.look);
+    const pxFoe=lookArt||walkArt||basePxFoe;
     notePixel(pxFoe);
-    // Keep the authored body through the attack. The existing tell and jump arc stay authoritative.
-    // Cycle only the still poses while the stationary spitter waits; firing keeps its own sheet cells.
-    // This deliberately does not move the projected contact point or telegraph.
-    const idleSpit = pxFoe && f.kind==='spit' && !f.spd && !tell && !reduce && (s.phase==='run'||s.phase==='arena');
-    const idleStep = ((s.t*4+f.seed)|0)&3;
-    const nativeFoeFrame = tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
-      : f.march ? (2 + Math.floor(f.march.stride * 4 + 1e-6)) & 7   // 행진: 한 박자에 반 걸음, 멈춘 박자에는 두 발을 디딘 칸(2·6)에 선다
-      : idleSpit ? (idleStep===3?1:idleStep) : f.spd>0&&(s.phase==='run'||s.phase==='arena')?((s.t*10+f.seed)|0)&7:0;
+    // Action and the synchronized conductor march always outrank incidental animation.
+    // Only the sprite cell changes; no change to the foe's position, hit or next attack.
+    const nativeFoeFrame = spitFiring ? 4 : tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
+      : f.march ? (2 + Math.floor(f.march.stride * 4 + 1e-6)) & 7
+      : f.spd>0&&liveFoe?((s.t*10+f.seed)|0)&7:liveFoe?nativeFoeIdleFrame(s.t,f.seed,!!walkArt&&!lookArt,reduce):0;
     // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
     const spitRecoil = Number.isFinite(f.spitAge) && f.spitAge < .27 ? 1-f.spitAge/.27 : 0;
     if (spitRecoil && !reduce) {
@@ -4184,9 +4213,11 @@ export function createRenderer(cvs, opt = {}) {
     if (b.hp <= 0) return null;
     if (b.rest > 0) return 6;
     if (b.air !== null) return 3;
-    if (b.swing !== null) return b.swing > 0.95 ? 4 : b.swing < 0.5 ? 3 : 0;
-    if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss')) return 3;
-    if (!b.decoy && (s.bossPatternFired ?? []).some((t) => t > s.t)) return 4;
+    // Midboss sheets raise the arm on frame 4 and land the blow on frame 5; named bosses use 3 and 4.
+    const mid = isMidBossDef(b.def), windup = mid ? 4 : 3, blow = mid ? 5 : 4;
+    if (b.swing !== null) return b.swing > 0.95 ? blow : b.swing < 0.5 ? windup : 0;
+    if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss')) return windup;
+    if (!b.decoy && (s.bossPatternFired ?? []).some((t) => t > s.t)) return blow;
     return [0, 1, 2, 7][((s.t * 8) | 0) & 3];
   }
   function drawBoss(s, b, lag, bio, chargePose) {
@@ -4288,26 +4319,31 @@ export function createRenderer(cvs, opt = {}) {
     const bossSource=pxBoss?hdSrc.get(pxBoss):null;
     // Do not normalize native art against legacy sheets or ink height. Preserve pose and planted feet.
     // A boss that walks up to the squad must look close: duel bosses grow with the projection past their arena size.
-    const nativeBossScale = b.rest === undefined ? 1 : clamp(P.s / 17, 1, 1.9);
+    // The gap to the squad counts too, so coming closer is visible on a small phone (full size from about 19 m away).
+    const nativeBossScale = b.rest === undefined ? 1 : Math.max(clamp(P.s / 17, 1, 1.9), bossNearScale(s.squad.z - view.camZ, z - view.camZ));
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
     const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
-    const paintNativeBoss = variant => {
-      const kick=b.hp>0&&!reduce&&!b.decoy?bossKick:0;
-      if(kick>.04){ // 맞는 순간: 발은 땅에 두고 몸이 눌렸다 펴진다(판정·위치 불변)
-        ctx.save();ctx.translate(px,Math.round(py)-Math.round(kick*1.6));ctx.scale(1+.055*kick,collapse*(1-.075*kick));ctx.translate(-px,-Math.round(py));
-        atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);ctx.restore();
-      } else if(collapse!==1){
-        ctx.save();ctx.translate(0,Math.round(py));ctx.scale(1,collapse);ctx.translate(0,-Math.round(py));
-        atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);ctx.restore();
-      } else atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale);
+    // Animate the held body around the same foot anchor; the hit/attack pose is unchanged.
+    const breath=bossIdleBreath(s.t,b,{active:s.phase==='run'||s.phase==='arena',reduced:reduce,charge:!!chargePose});
+    const scaleY=collapse*(1+breath), scaleX=1-breath*.45;
+    const paintBossBody = (paint,native=true) => {
+      const kick=native&&b.hp>0&&!reduce&&!b.decoy?bossKick:0;
+      const sy=native?scaleY:1+breath;
+      if(kick>.04 || sy!==1 || scaleX!==1){
+        ctx.save();ctx.translate(px,Math.round(py)-(kick>.04?Math.round(kick*1.6):0));
+        ctx.scale(scaleX*(kick>.04?1+.055*kick:1),sy*(kick>.04?1-.075*kick:1));
+        ctx.translate(-px,-Math.round(py));paint();ctx.restore();
+      }else paint();
     };
+    const paintNativeBoss = variant => paintBossBody(()=>atlas.draw(ctx,pxBoss,nativeBossFrame,px,nativeBossY,0,variant,nativeBossScale));
     if(pxBoss) {
       paintNativeBoss('');
       const crown=bossSource?.inkTop?.[nativeBossFrame];
-      if(Number.isFinite(crown)&&b.hp>0&&!b.decoy){const h=Math.max(12,-crown*nativeBossScale+footOffset);hitBody={x:px,foot:py,h,half:h*.52};}
-      if(Number.isFinite(crown)&&!b.decoy)bossDamageAnchor={x:px,y:py+(nativeBossY+crown*nativeBossScale-py)*collapse};
+      if(Number.isFinite(crown)&&b.hp>0&&!b.decoy){const h=Math.max(12,(-crown*nativeBossScale+footOffset)*scaleY);hitBody={x:px,foot:py,h,half:h*.52*scaleX};}
+      if(Number.isFinite(crown)&&!b.decoy)bossDamageAnchor={x:px,y:py+(nativeBossY+crown*nativeBossScale-py)*scaleY};
     }
+    else if(breath)paintBossBody(()=>atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale),false);
     else atlas.draw(ctx, body, spriteFrame, px, py, 0, body === bs && b.enraged ? 'rage' : '', scale);
     // Read-only screen anchor from the exact interpolated boss draw (including shake).
     if(liveHud&&b.hp>0&&!b.dead&&!b.decoy){const x=px*cssPer,y=py*cssPer;
@@ -4317,6 +4353,7 @@ export function createRenderer(cvs, opt = {}) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.72;
       if(pxBoss) paintNativeBoss('white');
+      else if(breath)paintBossBody(()=>atlas.draw(ctx, (parade || candidate ? body : bs), spriteFrame, px, py, 0, 'white', scale),false);
       else atlas.draw(ctx, (parade || candidate ? body : bs), spriteFrame, px, py, 0, 'white', scale);
       ctx.globalAlpha = ga;
     }
@@ -4892,7 +4929,7 @@ export function createRenderer(cvs, opt = {}) {
       const art = HERO_ART[id];
       if (!art || !atlas.has(art.portrait) || age < 0 || i >= 3) continue;
       const r = faceRecord(id, art, 0);
-      const y = band().y0 + band().hh + 3 + i++ * (size + gap + 4);
+      const y = (supportFaceTop == null ? band().y0 + band().hh + 3 : Math.round(supportFaceTop / cssPer)) + i++ * (size + gap + 4);
       const x = 4;
       ctx.globalAlpha = Math.min(1, (D - age) / 0.16);
       ctx.fillStyle = OUT;
@@ -5053,7 +5090,7 @@ export function createRenderer(cvs, opt = {}) {
   const fOpt = { size: 'big', scale: 1, fill: '#FFFFFF', out: OUT };   // 글자 옵션(재사용)
   function drawCount(s, dt, qx) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
-    pill.on = false;
+    pill.on = false; countHudAnchor = null;
     if (q.n !== lastN) lastN = q.n;
     shownN += (q.n - shownN) * Math.min(1, dt * 9);
     // 멈춘 그림(일시정지·3택 1·결과 — dt 0)은 따라 세지 못한다: 이어하기(reset 뒤 0부터)로 연 카드 화면에 병력이 '0'으로 남지 않게 지금 값으로
@@ -5099,6 +5136,7 @@ export function createRenderer(cvs, opt = {}) {
     if (Math.abs(target - pillA) < 0.02) pillA = target;
     pill.on = true; pill.x0 = x; pill.x1 = x + w; pill.y0 = top; pill.y1 = y + h + 2;   // 안 그릴 때도 자리는 남긴다(떠오르는 숫자 기준)
     if (pillA <= 0) return;
+    if (liveHud) countHudAnchor = { left: x * cssPer, right: (x + w) * cssPer, y: (y + h + 1) * cssPer, side, alpha: pillA };
     ctx.globalAlpha = pillA;
     ctx.fillStyle = OUT;
     ctx.fillRect(x + 2, y, w - 4, h); ctx.fillRect(x, y + 2, w, h - 4); ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
@@ -5157,6 +5195,60 @@ export function createRenderer(cvs, opt = {}) {
   // 갓 나간 본대 탄은 부대보다 멀지만 총구 자리(몸 위)에서 그려진다: 부대·앞 대장보다 먼저 그려 몸을 덮지 않게 한다.
   // 꼬리가 몸을 벗어나고(2.6m) 총구에서 원래 줄로 모이는(5m) 동안만. 적·게이트 위에 보이는 순서는 그대로다(shotPass).
   const LAUNCH_NEAR = 7.8;
+  /* 산탄총 본대(표시 전용): 좌우는 엔진이 번갈아 쏜다(lane.sweep). 사격마다 그쪽 총구에서 짧고 굵은 불꽃이 "빵" 터졌다
+     바로 사라지고, 탄알은 짧은 꼬리를 단 채 실제 탄 자리로 날아간다. 이어지는 화염 줄기는 만들지 않는다. 판정은 탄 그대로.
+     뚫고 지나가는 범위 공격이라 병사·좀비·게이트보다 아래 층에 그린다: 불꽃은 닿는 끝 깊이에, 탄알은 제 깊이보다 조금 먼 곳에 끼워 정렬한다 */
+  const BLAST_LIFE=.16, BLAST_LEN=7, BLAST_TAIL=2.2, BLAST_SCATTER=1.8, TRACER_UNDER=1.5;
+  const blasts=[];
+  let blastActs=new Set();
+  // 탄알 하나: 밝은 머리 + 주황 꼬리
+  function drawShotgunTracer(s, b, alpha) {
+    const muzzleZ = s.squad.z + SQUAD_DEPTH * (s.battleRadius ?? radius(s.squad.n)) + 0.15;
+    // 한 사격의 탄알이 빗살처럼 한 줄로 서지 않게 앞뒤로 흩어 그린다(그림만)
+    const z=b.z+BULLET_SPEED*DT*(alpha-1)+((b.id*0.618034)%1-.5)*BLAST_SCATTER;
+    if(z<muzzleZ+.2||!project(view,b.x,.75,z))return;
+    const look=shotgunTracerLook({ammo:shotAmmo(s),gold:s.hero?.id==='mungchi'&&s.hero.act>0,
+      boost:BOOST_SHOT[troopPromotionTier(troopBoost(s)?.promotion.threshold)?.rank??0]});
+    const hx=P.x, hy=P.y, k=P.s, back=Math.min(BLAST_TAIL*look.len,z-muzzleZ);
+    if(!project(view,b.x-(b.dx||0)*back,.75,z-back))return;
+    const w=Math.max(3,k*.27);
+    ctx.save(); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(P.x,P.y); ctx.lineTo(hx,hy);
+    if(look.rim){ctx.strokeStyle=look.rim; ctx.lineWidth=w+Math.max(2,k*.1); ctx.stroke();}
+    ctx.strokeStyle=look.trail; ctx.lineWidth=w; ctx.stroke();
+    ctx.strokeStyle=look.head; ctx.lineWidth=Math.max(1.5,k*.13);
+    ctx.beginPath(); ctx.moveTo((P.x+hx)/2,(P.y+hy)/2); ctx.lineTo(hx,hy); ctx.stroke();
+    ctx.restore();
+  }
+  function drawShotgunBlasts(s, alpha) {
+    if(!bg3Fx){blasts.length=0;return;}
+    const half = s.battleRadius ?? radius(s.squad.n);
+    const muzzleZ = s.squad.z + SQUAD_DEPTH * half + 0.15;
+    const ammo=shotAmmo(s), color=ammo?AMMO_COL[ammo]:undefined;
+    const now=new Map();   // 사격(act) → 탄알 진행 방향의 합
+    for(const b of s.bullets)if(b.source==='body'&&b.g==='s'){
+      const row=now.get(b.act)??now.set(b.act,{sum:0,n:0}).get(b.act);
+      row.sum+=b.dx||0; row.n++;
+    }
+    for(const [act,row] of now)if(!blastActs.has(act)&&s.squad.n>0)blasts.push({at:time,off:shotgunSide(row.sum,row.n)*half*.5,seed:act,color});
+    blastActs=new Set(now.keys());
+    // 총구 불꽃: 처음부터 크게 터지고 짧게 흩어진다
+    for(let i=blasts.length-1;i>=0;i--){
+      const o=blasts[i], age=time-o.at;
+      if(age<0||age>=BLAST_LIFE){blasts.splice(i,1);continue;}
+      const k=age/BLAST_LIFE, x=s.squad.x+o.off*1.35, opt={seed:o.seed*7,...(o.color?{color:o.color}:{})};
+      if(!project(view,x,.75,muzzleZ+.45))continue;
+      const rx=P.x, ry=P.y, unit=P.s;
+      if(!project(view,x+o.off*.12,.75,muzzleZ+BLAST_LEN*(.8+.2*k)))continue;
+      const dx=P.x-rx, dy=P.y-ry;
+      ctx.save(); ctx.translate(rx,ry); ctx.rotate(Math.atan2(dx,-dy));
+      // pellet 그림: 뿌리 (0,0), 길이 약 52, 최대 폭 약 44. 두 그림 모두 잿빛 연기가 끼기 전(p .55·.6)까지만 쓴다
+      ctx.scale(unit*Math.max(2,half*1.55)/44, Math.hypot(dx,dy)/52);
+      vfxApi.draw(ctx,'pellet',0,0,.2+k*.34,opt);
+      ctx.restore();
+      vfxApi.draw(ctx,'shotgunFlash',rx,ry,.3+k*.28,{...opt,scale:unit*.12});
+    }
+  }
   function drawBullets(s, alpha, pass, shotPlane = -Infinity) {
     const ext = BULLET_SPEED * DT * (alpha - 1);   // 카메라와 같은 시간축(R4)
     const gold = s.hero && s.hero.id === 'mungchi' && s.hero.act > 0;
@@ -5181,6 +5273,7 @@ export function createRenderer(cvs, opt = {}) {
     const boost = BOOST_SHOT[troopPromotionTier(troopBoost(s)?.promotion.threshold)?.rank ?? 0];
     for (const layer of shotLayers) for (const b of layer) {
       if (shotPass(b, b.z + ext, plane, shotPlane) !== pass) continue;
+      if(bg3Fx&&b.source==='body'&&b.g==='s')continue;   // 산탄 본대 탄과 총구 불꽃은 drawShotgunBlasts가 그린다
       const vfxAllowed=bg3Fx&&(!productVfx||productProjectileVfxAllowed(b,{ammo,gold}));
       const ownLaunch=vfxAllowed&&(b.source==='hero'||b.source==='special');
       if (b.source!=='hero' && !ownLaunch && b.z - (b.g === 'm' ? 5 : b.g === 's' ? 0 : 2.6) < muzzleZ) continue;   // 꼬리가 아직 분대 몸 안
@@ -6769,7 +6862,7 @@ export function createRenderer(cvs, opt = {}) {
     dirty = false;
     const rdt = frozen ? 0 : Math.min(0.1, Math.max(0, dt));
     heroOver=null;
-    bg3Muzzles=0;productVfxCost=0;bossHudAnchor=null;bossDamageAnchor=null;
+    bg3Muzzles=0;productVfxCost=0;countHudAnchor=null;bossHudAnchor=null;bossDamageAnchor=null;
     bodyTracersDrawn=bodyTracersAnchored=0;shotFrame++;
     selectVfx(s);
     if(productVfx)bg3Fx?.consume(s,[],time);
@@ -6867,6 +6960,10 @@ export function createRenderer(cvs, opt = {}) {
       }
     }
     for (const p of s.props) if (p.alive && p.z < zMax && p.z > view.camZ + 1.5) push(p.z - 0.35, 2, p);
+    if (bg3Fx && s.phase !== 'won' && s.phase !== 'lost') {   // 산탄 사격: 아래 층(drawShotgunBlasts 주석)
+      push(q.z + SQUAD_DEPTH * R + BLAST_LEN + 1, 17, null);
+      for (const b of s.bullets) if (b.source === 'body' && b.g === 's' && b.z < zMax) push(b.z + TRACER_UNDER, 18, b);
+    }
     for (const w of wrecks) if (w.on) { if (w.z < view.camZ + 1.5) w.on = false; else if (w.z < zMax) push(w.z - 0.3, 14, w); }
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
     for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
@@ -6935,6 +7032,8 @@ export function createRenderer(cvs, opt = {}) {
           if (s.phase !== 'won' && s.phase !== 'lost' && Number.isFinite(shotPlane)) drawBullets(s, alpha, 'launch', shotPlane);
           break;
         case 11: if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, 'behind'); break;
+        case 17: drawShotgunBlasts(s, alpha); break;
+        case 18: drawShotgunTracer(s, it.o, alpha); break;
         default:
       }
     }
@@ -7091,12 +7190,12 @@ export function createRenderer(cvs, opt = {}) {
   function floatCompat(x, y, z, text, color) { float(x, y, z, String(text).replace('−', '-').replace('×', 'x').replace('÷', '/'), color || '#FFFFFF'); }
 
   const api = {
-    view, screen, resize, draw, events, takeCues, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setHitbox, setHD,
+    view, screen, resize, draw, events, takeCues, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setSupportFaceTop, setHitbox, setHD,
     get hitbox() { return hitboxOn; },
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
     get skillIntroActive() { return cut !== null; },
-    setLiveHud,setSkillAvoidRect,setFormationHudTop,get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
+    setLiveHud,setSkillAvoidRect,setFormationHudTop,get countHudAnchor(){return countHudAnchor;},get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
     portrait, petFace, icon, ready, prepBiome, prepBoss, prepareEntryArt, burst: burstCompat, float: floatCompat,
     get info() {
       return {

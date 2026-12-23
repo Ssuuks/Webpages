@@ -10,7 +10,7 @@ BG3-02 infantry candidate: normalized from user-provided rear-view eight-frame s
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `infantrySource` | 공개 |  | 보병 도트 그림 원본을 돌려준다 |
+| `infantrySource` | 공개 |  |  |
 | `needsShotgunSource` | 공개 | ⚠ 시험·도구만 | Test Lab selects its atlas before boot; do not allocate a shotgun matrix for other weapons |
 | `shotgunInfantrySource` | 공개 |  | BG3-08 shotgun-only presentation derivative |
 | `shotgunPilotSheets` | 공개 | ⚠ 시험·도구만 |  |

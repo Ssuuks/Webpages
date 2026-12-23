@@ -2,7 +2,6 @@
 // authority; the Web Lock only decides whether this tab may take over at boot
 // without asking, and tells a tab when another tab explicitly took over.
 export const WRITER_LOCK='numbers-squad.ar.writer';
-/** 저장을 쓰는 탭을 하나로 정하는 잠금(얻기 · 빼앗기 · 놓기 · 잃음 알림)을 만든다. */
 export function createWriterLock({locks=globalThis.navigator?.locks,name=WRITER_LOCK}={}){
   let held=false,release=null,lost=()=>{};
   function request(options){

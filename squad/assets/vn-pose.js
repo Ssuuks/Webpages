@@ -1,6 +1,6 @@
 import {productImage} from './product-image-art.generated.js';
 // Full-body pose variants are optional. Explicit CG, motion and authored art stay intact.
-import {VN_POSE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART,VN_HUMAN_ART} from './vn-pose-registry.js';
+import {VN_POSE_ART,VN_DIALOGUE_BASE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART,VN_HUMAN_ART} from './vn-pose-registry.js';
 import {JOIN_ART} from './join-art.js';
 export const VN_STANDALONE_CG_ART=Object.freeze({
   'moru-p01-rescue':productImage('product.art-concepts.br-character.moru-sol.p01-rescue-cg-v01'),
@@ -12,7 +12,6 @@ export const VN_STILLS=Object.freeze({
   click:productImage('product.art-concepts.br-character.click.click-fullbody-v15-transparent'),
   eutteum:productImage('product.art-concepts.br-character.eutteum.eutteum-fullbody-v07-transparent'),
 });
-/** 인물 자세 이름을 실제 그림 주소로 바꾼다(없으면 null). */
 export function resolvePoseArt(key){
   if(typeof key!=='string')return null;
   const pose=/^pose:([A-Za-z0-9]+):(happy|sad|serious|signature)$/.exec(key);
@@ -23,13 +22,13 @@ export function resolvePoseArt(key){
   const human=/^fullbody\.([A-Za-z0-9]+)\.vn\.human$/.exec(key);
   if(human)return VN_HUMAN_ART[human[1]]??null;
   const base=/^fullbody\.([A-Za-z0-9]+)\.vn\.(?:base|normal)$/.exec(key);
-  if(base)return VN_FULLBODY_ART[base[1]]??VN_STILLS[base[1]]??null;
+  if(base)return VN_DIALOGUE_BASE_ART[base[1]]??VN_FULLBODY_ART[base[1]]??VN_STILLS[base[1]]??null;
   const full=/^fullbody\.([A-Za-z0-9]+)\.vn\.(?:pose\.)?(happy|sad|serious|signature)$/.exec(key);
-  if(full)return full[2]==='normal'?VN_STILLS[full[1]]??null:VN_POSE_ART[full[1]]?.[full[2]]??VN_STILLS[full[1]]??null;
-  return VN_STILLS[key.startsWith('clean:')?key.slice(6):key]??null;
+  if(full)return VN_POSE_ART[full[1]]?.[full[2]]??VN_DIALOGUE_BASE_ART[full[1]]??VN_STILLS[full[1]]??null;
+  const actor=key.startsWith('clean:')?key.slice(6):key;
+  return VN_DIALOGUE_BASE_ART[actor]??VN_STILLS[actor]??null;
 }
 const keys=new Set(['happy','sad','serious','signature']);
-/** 장면 인물에게 대사 표정에 맞는 자세 그림을 붙인다. */
 export function poseVisual(visual,frame,registry=VN_POSE_ART){
   if(!visual?.actors || visual.cg)return visual;
   return {...visual,actors:visual.actors.map(actor=>{

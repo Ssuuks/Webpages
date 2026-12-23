@@ -62,7 +62,6 @@ export function joinCrop(width,height) {
   return {width,height:height-bottom,bottom};
 }
 
-/** 합류 화면에 동료 그림을 띄우고, 없거나 실패하면 대신할 그림을 쓴다. */
 export function presentJoinArt(stage,id,fallback) {
   stage.replaceChildren();
   const art=JOIN_ART[id];

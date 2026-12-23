@@ -9,10 +9,9 @@ import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster
 import { levelTag } from './core.js';
 import { firstRaidSafeReturn } from './guard.js';
 import { isAway } from './mates.js';
-import { levelAt, worldOf, worldEnd, isWorldStart, C1_LEVELS, c1BossDef, isKingBossDef, midBossLabel } from './c1.js';
+import { levelAt, worldOf, worldEnd, isWorldEnd, isWorldStart, C1_LEVELS, c1BossDef, isKingBossDef, midBossLabel } from './c1.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
-/** ID로 이야기 장면을 찾는다. */
 export const sceneById = (id) => BY_ID.get(id) || null;
 export const STORY_CYCLES = 2;   // 이야기가 있는 회차(3회차부터는 순찰 — 이야기 없음)
 
@@ -95,7 +94,6 @@ export const tapeNoisy = (d, n) => !!(TAPES[n] && TAPES[n].noise) && chapterEnds
 
 /* ---------- 2회차 엔딩 · 진보스 · 경기장(9-E1) ---------- */
 export function nightBoss() { return false; } // Old L60 Goum encounter is not a C02 boss.
-/** 보스가 나올 때 띄우는 이름 · 칭호 · 대사. */
 export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false) {
   // The live boss ID and the authored C1 encounter identify the form; the
   // difficulty tag still controls stage rules, not the character's name.
@@ -118,7 +116,6 @@ export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false
   const name = isC1 ? (isKingBossDef(authored) ? '대왕 ' : '') + boss.name : bossNameOf(L, tag);
   return { name, kind: boss.kind, title: boss.title, line: boss.line };
 }
-/** 보스 패턴의 화면 이름. */
 export function patName(cycle, L, k) {
   if (nightBoss(cycle, L) && NIGHT_BOSS.pat[k]) return NIGHT_BOSS.pat[k];
   return BOSS_PAT[k] ? BOSS_PAT[k].name : k;
@@ -136,7 +133,6 @@ export function fireLine(d) {
   }
   return best ? { who: 'narr', text: FIRE_LINES[best.id], id: best.id } : null;
 }
-/** 2회차 어려운 레벨의 경기장 이름과 소개 글(없으면 null). */
 export function arenaLine(cycle, L, tag) {
   if (cycle !== 2 || (tag !== 'hard' && tag !== 'super')) return null;
   const row = ARENA_LINES[worldOf(L)];
@@ -150,6 +146,14 @@ export function dawnBand(seg) {
 }
 
 /* ---------- 기억할 이름 ---------- */
+/* 장면이 적는 이름의 장(1~6, 없으면 0) — 장 끝 대왕을 깬 직후 장면과 2회차 엔딩 */
+export function graveChOf(sc) {
+  const w = sc.when || {};
+  if (sc.kind === 'tape' || sc.kind === 'band') return 0;
+  if (w.clear && w.L <= C1_LEVELS && isWorldEnd(w.L)) return worldOf(w.L) + 1;
+  if (w.ending && w.cycle === 2) return 6;
+  return 0;
+}
 export const gravesOf = (cycle, ch) => (GRAVES[cycle] && GRAVES[cycle][ch]) || [];
 /* 이 저장에서 회차 c의 명부에 적힌 이름 — [{ ch, cycle, name, note }] (장 순서) */
 export function gravesListed(d, cycle) {
@@ -160,7 +164,6 @@ export function gravesListed(d, cycle) {
   }
   return out;
 }
-/** 그 회차에서 찾을 수 있는 이름 있는 묘비 수. */
 export const gravesTotal = (cycle) => { let n = 0; for (let ch = 1; ch <= 6; ch++) n += gravesOf(cycle, ch).filter((g) => g.name).length; return n; };
 /* 마흔두 번째 줄 — 2회차 4장 끝에 보이고(찾지 못한 사람), 2회차 엔딩에 줄이 그어진다 */
 export function lastLine(d) {

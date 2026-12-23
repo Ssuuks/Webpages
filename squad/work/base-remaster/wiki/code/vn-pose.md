@@ -10,8 +10,8 @@ Full-body pose variants are optional
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `poseVisual` | 공개 |  | 장면 인물에게 대사 표정에 맞는 자세 그림을 붙인다 |
-| `resolvePoseArt` | 공개 |  | 인물 자세 이름을 실제 그림 주소로 바꾼다(없으면 null) |
+| `poseVisual` | 공개 |  |  |
+| `resolvePoseArt` | 공개 |  |  |
 
 ## 값
 

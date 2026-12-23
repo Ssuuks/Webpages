@@ -27,7 +27,6 @@ export function bodyAbility(weapon, n, key = null) { return variantId(profileTem
 export const troopReference = ctx => Math.max(ctx.stage?.referenceTroops ?? 0, ctx.cfg.loadout.referenceTroops ?? ctx.sqDef.start);
 /** CD-BAL: upper bound of the V3 encounter conversion (runtime applies min(this, growthEncounterScale)). */
 export const GROWTH_ENCOUNTER_MAX = 1;
-/** 전투 성장 화력에 맞춰 적 체력 기준을 옮기는 배수. */
 export function growthEncounterScale(content, reference, catalogWeapon) {
   const w = content.battle.require('bweapon',catalogWeapon).data;
   const a = content.l2.require('l2ability',bodyAbility(w,reference)).data;
@@ -40,7 +39,6 @@ const forKind = (ctx, point, kind, defId) => ctx.at(point).filter(c => attackSou
 /** Composed multiplier of one point for a source kind, times `base` last (finite, V2-01; saturated by base()). */
 // An exposed boss (boss-duel.js) takes more from every source: one shared base-attack multiplier, 1 outside the window.
 const mul = (ctx, point, kind, base = 1, defId) => finiteProduct([...forKind(ctx, point, kind, defId).map(c => c.v), base, ...(point === 'attack.mul' ? [bossExposed(ctx)] : [])]);
-/** 스킬 지속 시간에 배수를 곱하고 상한으로 자른다. */
 export const kitDuration = (value, multiplier, cap = 600) => value == null ? value : finiteProduct([value, multiplier], cap);
 const kitPower = (ctx, d, k, shotAtk) => d.power ? d.power.attackScale[Math.min(ctx.kitLevel(k.def), d.power.attackScale.length) - 1] * (1 + d.power.troopInfluence * (shotAtk - 1)) : 1;
 const basicAuto = (ctx, d, a) => d.basic?.ability === a && ['self','forward'].includes(ctx.content.l2.require('l2ability', a).data.targeting.mode);
@@ -99,9 +97,7 @@ function spawnKit(ctx, def, kind) {
   ctx.link(l2, { role: kind + ':' + d.label, def, kind, id });
   return { id, l2, def, charge: 0, cd: 0, act: 0, uses: 0, atk: 1, spd: 1 };
 }
-/** 출격 영웅을 전장에 세운다. */
 export function spawnHero(ctx, def) { ctx.st.forces.hero = spawnKit(ctx, def, 'hero'); }
-/** 지원 동료를 전장에 세운다. */
 export function spawnSupport(ctx, def) { ctx.st.forces.supports.push(spawnKit(ctx, def, 'support')); }
 /** R2: companions follow the squad (BS is the position owner; one-way move). */
 export function followSquad(ctx) {
@@ -153,7 +149,6 @@ export function desired(ctx, n = ctx.st.squad.n) {
   }
   return out;
 }
-/** 영웅과 지원 동료를 역할과 함께 한 줄로 늘어놓는다. */
 export const kitsOf = f => [...(f.hero ? [[f.hero, 'hero']] : []), ...f.supports.map(s => [s, 'support'])];
 const sameRiders = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 /** Installed slots equal the desired ones (ability, auto policy and riders). */
@@ -192,7 +187,6 @@ function roleOfAny(ctx, a) {
 // A context-owned memo, never serialized. R9′ and R9 still see a change
 // at their original barriers; repeated, identical assembly does no L2 writes.
 const syncedAssembly = new WeakMap();
-/** 병력 · 총 · 효과가 달라졌을 때만 아군 전투력을 다시 계산해 적용한다. */
 export function sync(ctx) {
   const st=ctx.st,f=st.forces,n=st.squad.n,rev=ctx.assemblyRevision,sp=st.squad.sp;
   // The modifier revision already represents deployed modifier/card changes.
@@ -216,6 +210,7 @@ export function sync(ctx) {
   kitsOf(f).forEach(([k], i) => write(ctx, k, d.kits[i]));
   if(rev!==undefined)syncedAssembly.set(ctx,{exposed,st,rev,n,peak,step,reference,bodyCards,heroCards,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
 }
+export const refreshPower = sync;
 
 // ---------- queues (R5) and allied activation (R6b) ----------
 function resolve(ctx, srcId) {

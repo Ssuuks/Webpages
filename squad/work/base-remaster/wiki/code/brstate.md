@@ -10,23 +10,23 @@ BR5/6 save-only metadata
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `acknowledgeAcquisition` | 공개 |  | 합류 기록을 확인한 것으로 표시한다 |
-| `acknowledgeSettlement` | 공개 |  | 마을 정착을 확인한 것으로 표시한다(합류 확인이 먼저) |
-| `acquisitions` | 공개 |  | 가지고 있는 동료의 합류 기록을 복사해 돌려준다 |
-| `appendNews` | 공개 |  | 마을 소식을 더하고 오래된 것부터 한도에 맞춰 버린다 |
+| `acknowledgeAcquisition` | 공개 |  |  |
+| `acknowledgeSettlement` | 공개 |  |  |
+| `acquisitions` | 공개 |  |  |
+| `appendNews` | 공개 |  |  |
 | `dropNews` | 공개 |  | Drop rows by position; the remaining rows keep their IDs and order |
 | `exact` |  |  |  |
 | `install` |  |  |  |
 | `integer` |  |  |  |
-| `newsHead` | 공개 |  | 맨 앞 소식 하나와 남은 소식 수(없으면 null) |
+| `newsHead` | 공개 |  |  |
 | `newsRows` | 공개 |  | Every unread row, oldest first |
 | `normalizeAcquisitions` | 공개 | ⚠ 시험·도구만 | Loading/migrating ownership is not a new acquisition |
 | `normalizeNews` | 공개 | ⚠ 시험·도구만 |  |
-| `normalizedNews` | 공개 |  | 마을 소식 목록을 정리한다(잘못된 것과 없앤 종류는 빼고 번호를 맞춘다) |
+| `normalizedNews` | 공개 |  |  |
 | `originOf` |  |  |  |
 | `owns` |  |  |  |
-| `pendingAcquisitions` | 공개 |  | 아직 확인하지 않은 합류 기록 |
-| `pendingSettlements` | 공개 |  | 합류는 확인했고 마을 정착 확인이 남은 기록 |
+| `pendingAcquisitions` | 공개 |  |  |
+| `pendingSettlements` | 공개 |  |  |
 | `recordAcquisition` | 공개 |  | Called only at a real new ownership mutation, in the same save transaction |
 | `takeNews` | 공개 | ⚠ 시험·도구만 |  |
 | `unique` |  |  |  |

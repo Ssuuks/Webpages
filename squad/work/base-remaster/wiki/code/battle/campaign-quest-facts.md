@@ -16,7 +16,7 @@ Read-only campaign terminal facts for quests, shared by G01/M01/M05
 | `foe` |  |  |  |
 | `map` |  |  |  |
 | `numeric` |  |  |  |
-| `questFactsFromBattle` | 공개 |  | 끝난 전투 결과에서 의뢰 판정에 쓰는 수치(상자 · 처치 · 보스 피해 · 손실)를 뽑는다 |
+| `questFactsFromBattle` | 공개 |  |  |
 | `rolesTotal` |  |  |  |
 | `special` |  |  |  |
 | `sum` |  |  |  |

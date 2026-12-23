@@ -10,7 +10,7 @@ SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · �
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `createTrainingView` | 공개 |  | SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · 영웅 편성 · 부대 강화)의 표시 계층 |
+| `createTrainingView` | 공개 |  |  |
 
 ### `createTrainingView` 안의 함수
 
@@ -35,4 +35,6 @@ SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · �
 - `status`
 - `supportNumber`
 - `track`
+- `twoLines`
 - `upgrades`
+- `values`

@@ -1,7 +1,6 @@
 /* 도트 래스터 — DOM 없는 색 격자. 스프라이트 정의(art.js)를 색 배열로 펼치고,
    줄이기(정해진 단계)·외곽선·실루엣을 만든다. 캔버스로 옮기는 일은 atlas.js가 한다(노드 테스트에서도 돈다). */
 
-/** 칸마다 색을 가진 작은 도트 그림. */
 export class Raster {
   constructor(w, h) {
     this.w = w;
@@ -148,23 +147,26 @@ export function outline(R, color) {
   return out;
 }
 
-/** 그림의 모양만 한 색으로 채운다. */
 export function silhouette(R, color = '#FFFFFF') {
   const out = new Raster(R.w, R.h);
   for (let i = 0; i < R.a.length; i++) if (R.a[i]) out.a[i] = color;
   return out;
 }
 
+/* 색 바꾸기(팔레트 교체 대신 완성된 래스터에) */
+export function recolor(R, map) {
+  const out = R.clone();
+  for (let i = 0; i < out.a.length; i++) { const c = out.a[i]; if (c && map[c]) out.a[i] = map[c]; }
+  return out;
+}
 
 /* RGBA 바이트로 */
 const hexCache = new Map();
-/** '#rrggbb' 색을 [빨강, 초록, 파랑] 수로 바꾼다. */
 export function rgb(h) {
   let v = hexCache.get(h);
   if (!v) { const n = parseInt(h.slice(1), 16); v = [(n >> 16) & 255, (n >> 8) & 255, n & 255]; hexCache.set(h, v); }
   return v;
 }
-/** 도트 그림을 캔버스용 RGBA 배열로 바꾼다. */
 export function toRGBA(R) {
   const d = new Uint8ClampedArray(R.w * R.h * 4);
   for (let i = 0; i < R.a.length; i++) {

@@ -216,7 +216,6 @@ export function createL2Session({ catalog, affinity, seed }) {
   };
   return runtime(catalog, plans, state);
 }
-/** 저장한 전투 엔진 상태를 카탈로그와 맞는지 검사한 뒤 되살린다. */
 export function restoreL2Session({ catalog, snapshot }) {
   if (!snapshot || snapshot.v !== L2_STATE_VERSION) bad('snapshot.v', 'unsupported L2 state version');
   if (snapshot.catalogHash !== catalog.contentHash || snapshot.rulesVersion !== catalog.rulesVersion || snapshot.schemaVersion !== catalog.schemaVersion)
@@ -649,14 +648,22 @@ function runtime(catalog, plans, state) {
     const [bx, bz] = p.mode === 'point' ? unit(act.px - src.x, act.pz - src.z, act.dx, act.dz) : [act.dx, act.dz];
     // S9 (§6.15-2): parallel origins across the source width read from the CURRENT shape at shot creation.
     const lane = p.lane, w = lane ? (lane.from === 'body' ? bodyHalfX(src.r, src.sh) + lane.pad : lane.half) : 0;
+    // A swept lane fires each activation from one sector of the width in turn. The turn is this source's own activation
+    // count in the ledger (saved with the run), so a restored run keeps the beat.
+    const sweep = lane?.sweep ?? 1, fired = sweep > 1 ? ledgerOf(src.id)?.byAbility[p.id]?.activations ?? 1 : 1;
+    const half = w / sweep, mid = -w + (2 * ((fired - 1) % sweep) + 1) * half;
     for (let i = 0; i < p.volley; i++) {
-      const [dx, dz] = rotate(bx, bz, fanAngle(i, p.volley, p.spread));
+      let u = 0;
+      if (lane) {
+        const j = frac(act.id * 0.618034 + i * 0.381966) - 0.5;
+        u = mid - half + ((i + 0.5 + lane.jitter * j) / p.volley) * 2 * half;
+      }
+      // With a lane, the fan opens away from the shooter's centre line (the left side leans left): never converge, then spread.
+      const angle = sweep > 1 ? (w > 0 ? -p.spread / 2 * (u / w) : 0) : (lane ? -1 : 1) * fanAngle(i, p.volley, p.spread);
+      const [dx, dz] = rotate(bx, bz, angle);
       credit(src.id, null, 'shots', 1);
       let sx = src.x, sz = src.z;
-      if (lane) {
-        const j = frac(act.id * 0.618034 + i * 0.381966) - 0.5, u = -w + ((i + 0.5 + lane.jitter * j) / p.volley) * 2 * w;
-        sx += u * bz; sz -= u * bx; // perpendicular to the base direction (forward ally: +x)
-      }
+      if (lane) { sx += u * bz; sz -= u * bx; } // perpendicular to the base direction (forward ally: +x)
       if (d.kind === 'projectile') {
         // Point mode: travel to the committed point; a circle impact detonates there if nothing is struck first.
         const toPoint = p.mode === 'point' ? Math.hypot(act.px - src.x, act.pz - src.z) : Infinity;

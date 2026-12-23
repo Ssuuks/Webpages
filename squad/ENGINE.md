@@ -53,7 +53,7 @@
 | 출격 시작 | `begin(L)`(방어전 판은 빼고) | `bumpDay` · `healSortie` · `village.onBegin(d, run)` — `dayDeco` · `daySend` 뒤 인연 단계, 꾸미기 순서로 맞춘다 |
 | 캠페인 판 끝 | `finish()` — 정산 · 별 · `recordRoll` · `joinByProgress` 뒤, `save` 앞 | `recordSettle` · `village.bonusCoins` · `syncDefense` · `village.onFinish(d, res)` — 인연(함께 출격) · 현장 의뢰 판정 · 꾸미기 · 만족도. 돌려준 `news`를 결과 화면 · 마을이 쓴다 |
 | 원정 판 끝 | `settleEndless`의 `paid` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 · `village.onEndless(d, res)` — 인연 · 여명의 지도 꾸미기 · 연구소 판 밖 몫 |
-| 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(복구 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
+| 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(수리 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
 | 마을을 열 때 | 알림 사슬의 `showTownNews`(장면 · 합류 · 엔딩 · 안내 다음) | `village.townNews(d, 1)` — 쌓인 알림을 하나 꺼내 지운다. `village.newsLeft(d)`가 남은 수를 낸다 |
 | 마을 소식을 확인할 때 | 띠의 × · 소식 목록을 열 때 · 그 소식의 화면(의뢰 · 파견 · 연구 · 그 동료의 모닥불)을 열 때 | N03 `ack-news` — `br.newsRows(d)`의 token 하나를 확인(`confirm` · `move`)하거나 보여 준 token들만 한 번에 확인(`confirm-rows`)한다. 그 뒤에 온 소식은 남는다. 화면별 대응은 `newsview.newsSeenAt` |
 | 광장 · 모닥불 | `talkToVisitor` · `openCamp` | `village.tapPlaza` · `village.answerCamp` — 오른 인연 단계를 바로 알리고 `gain` · `news`를 돌려준다 |
@@ -128,7 +128,7 @@
 | ★ 알린 것 | `town.got { 꾸미기id: 1 }`(알린 꾸미기) · `town.joy`(알린 만족도 단계) — **없을 수 있다**: 없으면 처음 한 번 지금 것으로 조용히 채운다(옛 저장에서 알림이 쏟아지지 않게) | 없음 | `fixTown` · `deco.syncDeco` | deco |
 | ★ 모닥불 | `town.camp`(첫 해금 기준일, 이후 마지막 답한 날) | −1 | `fixTown` · `bond.initCamp` | bond · village |
 | 수비대 | `guard`(첫 경보 전 `null`) · `raid` · `fort` | — | `fixGuard` · `fixRaid` · `fixFort` | guard · defense |
-| 침식 흔적(방어 시설 밖) | `fort.mark: [id]` — `shop` · `quests` · 생활 시설 id. **없을 수 있다**(비면 지운다) · `fort.fixed`가 `SCAR_MORE` id도 받는다 | 없음 | `fixFort` | defense — 7-E3 |
+| 고장(방어 시설 밖) | `fort.mark: [id]` — `shop` · `quests` · 생활 시설 id. **없을 수 있다**(비면 지운다) · `fort.fixed`가 `SCAR_MORE` id도 받는다 | 없음 | `fixFort` | defense — 7-E3 |
 | ★ 인연 | `bond { 동료id: { p 점수, s 본 단계, t 광장을 누른 날, q 들은 모닥불 수 } }` | `{}` | `fixBond` | bond |
 | ★ 파견 | `send: [{ id 동료, to 지역 0~5, back 돌아오는 날, at 보낸 날 }]` | `[]` | `fixSend` | send |
 | ★ 현장 의뢰 | `quest { L: 1 }`(2회차에서 이룬 레벨) | `{}` | `fixQuest` | quest |
@@ -169,7 +169,7 @@
 | 엔딩 불꽃 · 경기장 한 줄 | `chronicle.linesOf(sc, d)`(불꽃 줄을 바꿔 넣는다 — `fireLine(d)`) · `chronicle.arenaLine(cycle, L, tag)` → `{ name, text }` | — | 9-E1 |
 | 마을 알림 남은 수 · 건물 점 | `village.newsLeft(d)` · `deco.decoDot(d)` · `send.sendDot(d)` | — | 7-E4 |
 | 꾸미기 칸이 열렸나 | `deco.placeOpen(d, bid)`(잠긴 건물은 칸 0) | — | 7-E4 |
-| 침식 흔적 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
+| 고장 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
 | 다음 밤 행렬 · 정찰 · 수비대 장 | `guard.raidNext(d)` → `{ c, k, L, left, name } \| null` · `guard.raidScout(d, c, k)` → `{ on, pats: [{ k, name, up }] }` · `guard.recList(d)` → `[{ L, k, name, got }]` + `story.GUARD_REC` | — | 6-E2 |
 | 구 원정·연구용 여명 몫 · 여명 띠 | `core.dawnPick(s, offer)` → id 또는 `''` (신규 원정 미주입) · `chronicle.dawnBand(seg)` → `{ biome, text }` | — | 8-E6 |
 
@@ -186,7 +186,7 @@
 | ★ `quest.mjs` | 현장 의뢰(봇 표본 셋) | 8-E1 · ☆ 8-E5(표 전체 기준 · 의도 봇 표본) |
 | ★ `lab.mjs` | 원정 유물 풀 한 칸 보장 · 연구소(옵션 없음 = 지문 그대로 포함) | 8-E2 · 8-E2b · 8-E3 · ☆ 8-E4 · 8-E6 |
 | ★ `finale.mjs` | 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 9-E1 |
-| `scar.mjs` | 방어 시설 밖 침식 흔적 · 복구 · 멈춘 서비스 | 7-E3 |
+| `scar.mjs` | 방어 시설 밖 고장 · 수리 · 멈춘 서비스 | 7-E3 |
 | `guard2.mjs` | 다음 행렬 · 정찰 패턴 · 수비대 장 | 6-E2 |
 
 - 새 기능의 시험은 **새 파일**에 넣는다(`AGENTS.md` 2절 — 있는 시험 파일은 테스트 역할의 것이다). 있는 시험의 기대값은 엔진이 바꾼 셈 때문에 달라질 때만 고친다(지시서가 그 줄을 말한 것만).
@@ -215,7 +215,7 @@
 | 차례 | 지시서 | 무엇 | 선행 | 판 규칙 | 저장 |
 |---|---|---|---|---|---|
 | 1 | [`work/7-E4.md`](work/7-E4.md) | 인연 · 알림 이음새 · 잠긴 건물 칸 · 장 끝 띠 · 건물 점 | — | 그대로 | 그대로(알림 길이만 16) |
-| 2 | [`work/7-E3.md`](work/7-E3.md) | 침식 흔적을 생활 시설 · 상점 · 게시판으로 | 7-E4 | 그대로 | ☆ `fort.mark` |
+| 2 | [`work/7-E3.md`](work/7-E3.md) | 고장을 생활 시설 · 상점 · 게시판으로 | 7-E4 | 그대로 | ☆ `fort.mark` |
 | 3 | [`work/6-E2.md`](work/6-E2.md) | 다음 행렬 · 정찰 패턴 · 명부 수비대 장 | 7-E3 | 그대로(판을 만들어 읽기만) | 그대로 |
 | 4 | [`work/8-E4.md`](work/8-E4.md) | 연구소 버그 · 128시드 다시 재기 · 갈래 사다리 | 6-E2 | `opt.lab` 수치만 | 그대로 |
 | 5 | [`work/8-E6.md`](work/8-E6.md) | 새벽 몫 표시 · 보스 처치 새벽 띠(D2) | 8-E4 | 그대로(읽기만) | 그대로 |
@@ -226,7 +226,7 @@
 
 ### D8 고정 전선 (10-E6, opt-in)
 
-`newRaid({ ...opt, fixedFront: true })`는 복구 의뢰를 제외한 직접 방어에서 `s.raid.front`를 만든다. `s.squad.z = 0`, `vz = 0`을 유지하고 기존 적 배치를 시간별 대기열로 전환하여 고정 상단에서 등장·진격한다. `lineZ`를 통과한 적도 기존 병력 손실/바리케이드/방탄으로 처리한다. 전진 게이트·길 함정은 후보에서 제외했고 기존 배치의 적 구성·판 길이는 유지하되 체력은 기본 수비대 DPS 기준 별도 후보 예산(웨이브 12~30초, 우두머리 6~8초)으로 재산정한다. 플레이어의 실제 강화 수준에 따라 적 체력이 증가하지 않는다. Test B 독립 검증에서 36/36 후보(31 Node, 5 기존 V8)와 36/36 legacy 비교를 확보했다. N400 시드 777777..778176, sloppy0.1, 승률 70~85%·승리 시간 중앙값 30~45초. 최종 통합 후보를 `RAID_FRONT_TUNE`에 그대로 적용하며, 증거는 [#117 최종 댓글](https://github.com/Ssuuks/Webpages/pull/117#issuecomment-7506558825) 및 `tools/raidfront-verified-36.json`에 보존한다. 1~3회차 12행렬만 검증됐으며 그 밖의 회차는 기존 fallback을 유지한다. 실제 런타임 일치 및 필수 독립 회귀 확인 전 기본 활성화하지 않는다. 기존 표 덮어쓰기 금지. 저장 스키마·캠페인/원정/복구는 변경하지 않는다.
+`newRaid({ ...opt, fixedFront: true })`는 수리 의뢰를 제외한 직접 방어에서 `s.raid.front`를 만든다. `s.squad.z = 0`, `vz = 0`을 유지하고 기존 적 배치를 시간별 대기열로 전환하여 고정 상단에서 등장·진격한다. `lineZ`를 통과한 적도 기존 병력 손실/바리케이드/방탄으로 처리한다. 전진 게이트·길 함정은 후보에서 제외했고 기존 배치의 적 구성·판 길이는 유지하되 체력은 기본 수비대 DPS 기준 별도 후보 예산(웨이브 12~30초, 우두머리 6~8초)으로 재산정한다. 플레이어의 실제 강화 수준에 따라 적 체력이 증가하지 않는다. Test B 독립 검증에서 36/36 후보(31 Node, 5 기존 V8)와 36/36 legacy 비교를 확보했다. N400 시드 777777..778176, sloppy0.1, 승률 70~85%·승리 시간 중앙값 30~45초. 최종 통합 후보를 `RAID_FRONT_TUNE`에 그대로 적용하며, 증거는 [#117 최종 댓글](https://github.com/Ssuuks/Webpages/pull/117#issuecomment-7506558825) 및 `tools/raidfront-verified-36.json`에 보존한다. 1~3회차 12행렬만 검증됐으며 그 밖의 회차는 기존 fallback을 유지한다. 실제 런타임 일치 및 필수 독립 회귀 확인 전 기본 활성화하지 않는다. 기존 표 덮어쓰기 금지. 저장 스키마·캠페인/원정/수리는 변경하지 않는다.
 
 ## 전투 성장 V3: CG-01·02 집계 기반
 
@@ -268,7 +268,7 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
    - 불리: 무강화(시작 12, 화력 0), 뭉치 Lv1. L1은 대장 없음.
    결과는 후보별 원본→후보의 별(★1~3·패), 남은 병력, 최저 병력과 유형 × 편성 별 분포다. 실행이 후보 길을 실제로 읽지 않은 조건(예: `growthV3` 길을 V3 끔으로 비교)은 결과 대신 `후보 미적용`으로 표시하고 분포에서도 따로 센다. 기본은 V3 켬(`growthV3`)이며 계획 파일에서 끌 수 있다. 도구 결과는 난이도나 출시 승인이 아니다.
 4. **승인**: 검수자가 결과를 본 뒤 계획 행에 `approved: "<candidateId>"`를 적는다. 다시 생성한 후보의 길이나 적용 범위가 다르면 내보내기가 거절되어 재승인이 필요하다.
-5. **내보내기** (`--export`, 미리보기 `--export-dry`): 승인 행만 [본편 경로 데이터](assets/battle/stage-routes.js)에 쓴다. 이미 승인된 판을 다른 후보로 바꾸려면 `replace: true`, 내리려면 `{stageId, retire: true}`. 승인하지 않은 행·미리보기 후보·적 수치가 바뀐 후보·보스 HP 변경은 쓰지 않는다. 이 파일은 생성물이라 직접 고치지 않는다.
+5. **내보내기** (`--export`, 미리보기 `--export-dry`): 승인 행만 [본편 경로 데이터](assets/battle/stage-routes.js)에 쓴다. v2.133.0부터 1장 본편은 생성기 길이라 여기 등록해도 제품에 나오지 않는다. 이미 승인된 판을 다른 후보로 바꾸려면 `replace: true`, 내리려면 `{stageId, retire: true}`. 승인하지 않은 행·미리보기 후보·적 수치가 바뀐 후보·보스 HP 변경은 쓰지 않는다. 이 파일은 생성물이라 직접 고치지 않는다.
 
 본편은 같은 함수로 읽는다. [캠페인 세션](assets/battle/campaign-session.js)의 `mainStoryLevel`은 1회차 캠페인 출격에서 판 지문(`base`)이 같을 때만 경로를 적용하고, 화면(main.js)과 전투가 같은 결과를 받는다. 생성 기준이 바뀌면 지문이 달라져 경로를 적용하지 않고 시험이 실패한다. 데이터의 `scope`만 고쳐 승인값과 맞지 않는 경로도 읽지 않는다. 적용한 결과의 지문이 승인한 길(`routed`)과 다르면(승인 뒤 데이터 수정) 적용하지 않고, 내보내기도 최종 표 전체를 같은 방식으로 다시 확인해 거절한다. 한 계획에서 같은 판을 내리기와 승인으로 함께 넣으면 거절한다(교체는 `replace:true`). `scope: growthV3` 경로는 V3 출격에서만, `all`은 모든 1회차 본편 출격에서 읽는다. v2.117.0부터 P01 1회차 새 출격은 V3이므로 L10·L14 경로도 일반 출격에 적용된다(V3로 시작하지 않은 체크포인트 이어하기는 제외). 기존 CG-04 L8·9·11 검수판 시작 보정은 별도 데이터로 그대로 두었다.
 
@@ -307,13 +307,14 @@ V3의 승인 방향은 **서사 진행을 막지 않는 전투**다. 성장으�
 - 본대 총 보정: [`growth.js`](assets/battle/growth.js) `BODY_WEAPON_TUNING`(`bweapon:rifle` 연사 0.92, `bweapon:shotgun` 위력 1.2)와 `bodyWeaponTuning(id)`. `forces.js` `desired()`가 본대의 실제 발사 속도와 한 발 위력에만 곱하며 V3 여부·모드로 갈라지지 않는다. 캠페인 출격은 `campaignLaunchOptions`의 `weapon`으로 고른 총을 받는다(없으면 기관단총).
 - 탄종 수치: [`combat-tuning.js`](assets/catalog/combat-tuning.js) `AMMO_LIVE`(탄종마다 기본·1차·2차 진화 세 줄). `battle-allies.js`와 `battle-variants.js`가 이 표로 효과를 만들고 화면 글은 `ammoLiveText`가 만든다. 작렬·전격·부식 효과는 기본 공격력(`atk`)을 읽고 총알 계수는 읽지 않으므로 `ammoLiveText(id,tier,gun)`이 `GUN_ROUND`로 나눠 지금 총 기준으로 적는다. 전격 2차의 `arcs`는 파동 도형의 `maxTargets`다(전에는 시전 횟수 제한에만 걸려 한 번에 8마리까지 맞았다). 구 규칙 자료 `AMMO_NUM`은 보관 oracle만 읽는다. 빙결탄은 모든 적의 약한 감속(`ally-frost`)과 일반 적 전용 강한 감속(`ally-frost-deep`)을 같은 그룹에 넣어 강한 쪽만 적용한다. 이슬의 독과 안개는 별도 효과라 탄종 수치에 따라 바뀌지 않는다.
 - 총 상성: 고른 산탄총·소총은 `l2attack:body-shotgun`·`body-rifle`을 쓴다. 영웅과 전격이 쓰는 `shotgun`·`rifle` 행은 총 조정과 무관하다.
-- 맵 유형: [`mode/map-types.js`](assets/mode/map-types.js) `mapRecipe`(유형+변수+seed) → `mapPlan`(배치표) → `buildMap`(레벨). 순수 함수이고 엔진 상태를 읽지 않는다. 2장 판은 [`c02-balance.js`](assets/mode/c02-balance.js) `C02_MAP_TYPES`에 유형·seed·기준 병력·적 체력만 적으면 `prepareC02CampaignLevel`이 만든다. 체력은 V3 환산(`MAP_HP_SCALE`)을 되돌려 쓰며 시험이 엔진 값과 비교한다. 유불리 확인은 `node squad/tools/map-type-check.mjs`.
+- 맵 유형: [`mode/map-types.js`](assets/mode/map-types.js) `mapRecipe`(유형+변수+seed) → `mapPlan`(배치표) → `buildMap`(레벨). 순수 함수이고 엔진 상태를 읽지 않는다. 2장 판은 [`c02-balance.js`](assets/mode/c02-balance.js) `C02_MAP_TYPES`에 유형·seed·기준 병력·적 체력만 적으면 `prepareC02CampaignLevel`이 만든다. `buildMap`의 `pace`(적 전진 속도 배수)와 `pursuit`(옆 추적 강도, 없으면 모드 기본값)는 판의 길 데이터이며 전투 규칙은 그대로다. 체력은 V3 환산(`MAP_HP_SCALE`)을 되돌려 쓰며 시험이 엔진 값과 비교한다. 유불리 확인은 `node squad/tools/map-type-check.mjs`.
+- 1장 배치(v2.136.0): [`mode/c01-campaign.js`](assets/mode/c01-campaign.js) `prepareC01CampaignLevel(L)`이 115판 모두 `buildMap`으로 만든다. 병력 곡선 `C01_TROOPS`, 첫 등장 판 `C01_FIRST`, 이야기 판 `C01_SCENES`, 특수 판 난이도 `STORY_TOUGH`, 정착 뒤 적의 속도·추적·머릿수·체력(`FOE_PACE`·`FOE_CROWD`·`FOE_HP`), 위험물에 따른 체력 완화 `TRAP_EASE`, 보스 시간 `BOSS_SECS`가 데이터의 전부다. 등급은 `core.js` `stageTag`(지역 대장 판 = 어려움)를 화면·정산·전투가 함께 읽고, `levelTag`는 2장이 빌려 쓰는 옛 길 생성용으로 남는다. 카드의 첫 등장 안내는 `c01News(L)`가 `C01_FIRST`에서 만든다. 판별 엔진 분기는 없다. 화면·전투·Test Lab이 같은 함수를 읽는다. `mainStoryLevel`은 `level.mapType`이 있는 길을 그대로 통과시키므로 1장 본편은 `STAGE_ROUTES`·`C1_BOSS_HP`·P01 첫 증원 보정을 읽지 않는다(표는 제작 도구와 회귀 시험용으로 남아 있다).
 - 체력바: [`render.js`](assets/render.js) `drawFoe`가 거구·독침·정예의 바를 `foeBars`에 모으고, 길 위 그림을 다 그린 뒤 `drawFoeBars`가 얹는다.
 - 영웅 기본 공격 계수: [`growth.js`](assets/battle/growth.js) `HERO_DAMAGE_COEFFICIENTS`(`bhero:fox` 1.5, `bhero:nabi` 1.5, `bhero:newt` 2, `bhero:puppy` 0.4 — 2026-12-22 하향, 전에는 1.5)와 `heroDamageCoefficient(id)`. `forces.js`가 V3 영웅 기본 공격 목표(`heroDps × 등급 × 계수`)에만 곱한다. CG-01 `heroDps` 식과 스킬·지원 수치는 그대로다. 근접(모루 4m·영차 5m)·저격(나비)·앞 장애물 우선(짤랑 `clearFront`) 기본 공격이 같은 예산에서 적에게 덜 들어가는 몫을 보정한다.
 - 같은 틱 보상 상자: 무한 세션([`endless-session.js`](assets/battle/endless-session.js))은 한 틱에 상자가 둘 이상 열리면 첫 상자만 훅에서 처리하고 나머지는 `b.step` 뒤 `claimReward` 명령으로 차례로 청구한다. 이전에는 둘째 상자가 `unknown-mod`로 거절돼 판이 '기록 저장 안 됨'으로 멈췄다. 청구 실패는 여전히 원장 미기록 오류로 멈춘다.
 - 캠페인 성장 기준(v2.118.0, CD-BAL 6단계):
   - 범위(v2.127.0): 출격 결정과 런타임 `config.mode.growthV3` 검증이 같은 `growthV3Stage`를 쓴다.
-  - 보스 체력(v2.127.0): 보스도 길 위 적과 같은 환산(`encounterHpScale`)을 쓰고, 그 위의 판별 배수는 표 하나뿐이다 — 1장 [`c1.js`](assets/c1.js) `C1_BOSS_HP`, 2장 [`c02-balance.js`](assets/mode/c02-balance.js) `C02_BOSS_HP`. 보스 전용 환산 기준을 따로 두지 않는다(두 보정이 곱해지지 않게). 배수는 `boss-duel-check.mjs`로 실제 전투를 돌려 맞춘 값이라 본대·영웅·총 화력이 바뀌면 다시 잰다.
+  - 보스 체력(v2.127.0): 보스도 길 위 적과 같은 환산(`encounterHpScale`)을 쓰고, 그 위의 판별 배수는 표 하나뿐이다 — 1장 [`c1.js`](assets/c1.js) `C1_BOSS_HP`(v2.133.0부터 1장 본편은 생성기 길의 `BOSS_SECS`를 쓰고 이 표를 읽지 않는다), 2장 [`c02-balance.js`](assets/mode/c02-balance.js) `C02_BOSS_HP`. 보스 전용 환산 기준을 따로 두지 않는다(두 보정이 곱해지지 않게). 배수는 `boss-duel-check.mjs`로 실제 전투를 돌려 맞춘 값이라 본대·영웅·총 화력이 바뀌면 다시 잰다.
   - 구간 기준 병력(v2.127.0): 무한모드 V3의 `stage.referenceTroops` = B(k). 비율 증원(딸깍)과 병력 규모 화력(`bhero.crowd`)은 `forces.js` `troopReference` = max(출격 기준 병력, 구간 기준)을 함께 읽는다. 현재 병력을 읽지 않아 증원이 스스로 불어나지 않는다.
   - 성장 문턱: [`growth.js`](assets/battle/growth.js) `GROWTH_PACE`(`default` 100처치·10m·+5%, `campaign` 5처치·100m·+10% — 정수만, 공격형 상한 50처치는 적이 가장 많은 P02 중후반 판에서만, 방어형 최대 +60%)과 `growthPace(kind)`·`maxGrowthStep(pace)`·`growthMultiplier(step,pace)`. `forces.js`(영웅 목표 화력·단계 동기화), `runtime.js`(문턱 신호·`growth()`), `projection.js`(HUD 성장 투영)가 `config.mode.kind`로 같은 표를 읽는다. 저장 필드·집계 규칙은 그대로다.
   - 환산 기준 병력: [`campaign-session.js`](assets/battle/campaign-session.js) `campaignGrowthReference(par) = max(1, round(min(par, GROWTH_CAMPAIGN_PAR_CAP) × GROWTH_CAMPAIGN_REFERENCE))`, 상한 150(B ≤ 105). `par`는 종료 병력이라 배수 게이트 판에서 수백~천이 되고, 그대로 쓰면 환산이 1에 걸려 20~30명으로 싸우는 길에서 V3가 기존보다 약했다. 현재 V3 캠페인 판은 모두 환산 1 미만이고 `GROWTH_ENCOUNTER_MAX`는 더 큰 기준에 대한 안전 상한으로 남는다.

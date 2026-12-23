@@ -68,8 +68,8 @@ body #scrTown[data-static-village] .town-strip{
 #scrTown[data-static-village] #townMenu{order:0}
 #scrTown[data-static-village] .town-dock{
   order:1;position:static;display:grid;grid-template-columns:1fr 1fr 2.3fr;grid-template-areas:"plan plan plan" "levels gear play";
-  align-items:center;gap:8px;padding:4px 6% 8px;margin:0 -6%;
-  border-block:1px solid #d9ecff30;background:linear-gradient(90deg,transparent,#07182a99,transparent)
+  align-items:center;gap:8px;padding:4px 6% 0;margin:0 -6%;
+  border-top:1px solid #d9ecff30;background:linear-gradient(90deg,transparent,#07182a99,transparent)
 }
 #scrTown[data-static-village] .town-plan{grid-area:plan;display:flex;align-items:center;gap:8px;margin:4px 0;min-height:28px;color:var(--ssd-text);font:700 14px/1.3 var(--ui-system-font);text-shadow:var(--ssd-shade)}
 #scrTown[data-static-village] .town-plan .town-leader{display:grid;place-items:center;width:28px;height:28px;flex:none;padding:0;border:0;border-radius:50%;background:#10233e;overflow:hidden;box-shadow:0 0 0 2px #f7ca6790}
@@ -128,24 +128,10 @@ body #scrTown[data-static-village] .town-strip{
   font-size:0;color:transparent;background:var(--product-assets-ui-icons-icon-menu-settings) center/36px no-repeat;border:0;box-shadow:none
 }
 #scrTown[data-static-village] #btnTownMenu i{display:none}
-/* 아래 네 칸(홈 + 기능군 셋): 같은 위치·같은 크기 */
-body #scrTown[data-static-village] #townFacilities{order:2;position:static;width:100%;padding:0;margin:0;border:0;background:none;box-shadow:none}
+/* 아래 네 칸은 아래쪽 공통 규칙(.village-groups)을 쓴다. 여기서는 묶음 상자만 비우고, 네 칸이 화면 끝에 붙게 한다 */
+body #scrTown[data-static-village] #townFacilities{order:2;position:static;width:100%;max-height:none;overflow:visible;padding:0;margin:0;border:0;background:none;box-shadow:none}
 #scrTown[data-static-village] .town-service-heading{display:none}
-body #scrTown[data-static-village] #townFacilityList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}
-#scrTown[data-static-village] #townFacilityList .town-service-button{
-  position:relative;width:100%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:6px 2px;
-  min-height:62px;border:0;border-image:none;border-radius:0;background:none;box-shadow:none;color:var(--ssd-muted);font:700 14px/1.2 var(--ui-system-font);text-shadow:var(--ssd-shade)
-}
-#scrTown[data-static-village] #townFacilityList [data-group="social"]:last-child{grid-column:auto}
-/* 금색은 지금 있는 곳(다른 화면의 아래 줄과 같은 뜻), 새 일은 점 */
-#scrTown[data-static-village] #townFacilityList .town-service-button[aria-current=page]{color:var(--ssd-gold)}
-#scrTown[data-static-village] #townFacilityList .town-service-button:not([aria-current=page]) .town-nav-icon{opacity:.72}
-#scrTown[data-static-village] #townFacilityList .town-service-button.novel::after{content:"";position:absolute;top:6px;left:calc(50% + 12px);margin:0;width:8px;height:8px;border-radius:50%;background:#ff9d87}
-#scrTown[data-static-village] .town-nav-icon{display:block;flex:none;width:36px;height:36px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
-#townFacilityList [data-group="home"] .town-nav-icon{background-image:var(--product-assets-ui-icons-icon-site-village-v01)}
-#townFacilityList [data-group="operations"] .town-nav-icon{background-image:var(--product-assets-ui-icons-icon-site-headquarters-v01)}
-#townFacilityList [data-group="training"] .town-nav-icon{background-image:var(--product-assets-ui-icons-icon-site-training-v01)}
-#townFacilityList [data-group="social"] .town-nav-icon{background-image:var(--product-assets-ui-icons-icon-menu-campfire)}
+body #scrTown[data-static-village] .town-strip:has(>#townFacilities:not([hidden])){padding-bottom:0}
 #scrTown[data-static-village] #resumeCard{width:100%}
 /* 정착 전 홈(지역 선택)에는 새 줄을 보이지 않는다 */
 #scrTown[data-presettle] :is(.town-plan,.town-op-btn,.town-side){display:none}
@@ -239,18 +225,25 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
   color:var(--ssd-muted,#cbd6e6);font:700 14px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:var(--ssd-shade)
 }
 .village-tab-list>.ssd-tab[aria-current="page"]{color:var(--ssd-accent,#9bdbff);border-bottom-color:currentColor;outline:0}
-/* 아래 네 칸(마을 홈과 같은 아이콘), 현재 위치는 금색 */
-:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups{
-  order:99;position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:auto -6.4% 0;
-  padding:8px 6% max(env(safe-area-inset-bottom),10px);border-top:1px solid var(--ssd-hair);background:linear-gradient(var(--ssd-ink),var(--ssd-deep) 60%)
+/* 아래 네 칸(홈 · 작전본부 · 훈련소 · 모닥불): 마을 홈과 모든 기능군 화면이 이 규칙 하나를 쓴다.
+   높이 · 칸 · 아이콘 · 구분선을 화면별로 다시 적지 않는다. 현재 위치는 금색, 새 일은 점.
+   :not(#_)는 화면마다 #id로 적힌 옛 규칙을 이기는 용도. */
+/* The same centered menu frame is used on phones and wide screens, even
+   when the town artwork occupies the full viewport. Insets use the menu width. */
+:root{--ssd-menu-width:520px}
+body .screen:not(#_) .village-groups:not([hidden]){
+  --ssd-nav-width:min(100vw,var(--ssd-menu-width));
+  order:99;position:sticky;bottom:0;z-index:3;flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  width:var(--ssd-nav-width);margin:auto calc((100% - var(--ssd-nav-width)) / 2) 0;
+  padding:8px calc(var(--ssd-nav-width) * .0528) max(env(safe-area-inset-bottom),10px);border-top:1px solid #d9ecff30;background:linear-gradient(#081426,#030b16 60%)
 }
-:is(#scrHero,#scrUpg)[data-village-group="training"]>.sheet>.village-groups[hidden]{display:none}
-.village-groups>button{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:2px 0;margin:0;background:none;border:0;box-shadow:none;
-  color:var(--ssd-muted,#cbd6e6);font:700 14px/1.2 var(--ui-system-font);text-shadow:var(--ssd-shade)
+body .screen:not(#_) .village-groups>button{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;height:62px;min-height:62px;padding:2px 0;margin:0;
+  background:none;border:0;border-radius:0;box-shadow:none;color:#cbd6e6;font:700 14px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:0 2px 3px #010815,0 0 12px #010815c9
 }
-.village-groups>button[aria-current="page"]{color:var(--ssd-gold,#ffda7c)}
-.village-group-icon{display:block;width:36px;height:36px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
+body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
+.village-groups>button.novel::after{content:"";position:absolute;top:6px;left:calc(50% + 12px);width:8px;height:8px;border-radius:50%;background:#ff9d87}
+.village-group-icon{display:block;flex:none;width:36px;height:36px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
 .village-groups>button:not([aria-current="page"]) .village-group-icon{opacity:.72}
 [data-nav-group="home"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-village-v01)}
 [data-nav-group="operations"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-headquarters-v01)}
@@ -291,6 +284,7 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 .ssd-metrics dt{color:var(--ssd-muted);font:600 14px/1.3 var(--ui-system-font)}
 .ssd-metrics dd{margin:0;text-align:right;color:var(--ssd-text);font:700 14px/1.3 var(--ui-system-font);font-variant-numeric:tabular-nums}
 .ssd-train .ssd-band{margin:8px 0 0;padding:6px 0;color:var(--ssd-gold);font:700 13px/1.3 var(--ui-system-font);border-top:1px solid var(--ssd-hair)}
+.ssd-up{color:#8fe388;font-weight:700}
 .ssd-ability{padding:8px 0;border-top:1px solid var(--ssd-hair);text-align:left}
 .ssd-ability:first-child{border-top:0}
 .ssd-ability b{color:var(--ssd-gold);font:700 15px/1.3 var(--ui-system-font)}
@@ -332,8 +326,8 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 .ssd-slot .ssd-empty{font-size:22px}
 .ssd-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:4px 0}
 .ssd-pick{
-  flex-direction:row;justify-content:flex-start;gap:8px;text-align:left;
-  height:48px;padding:5px 8px;background:#14233b;border-color:#bacde633;font-size:14px
+  flex-direction:row;justify-content:flex-start;gap:6px;text-align:left;
+  height:auto;min-height:48px;padding:5px 6px;background:#14233b;border-color:#bacde633;font-size:14px
 }
 .ssd-pick .formation-face{--formation-size:32px !important;flex:none}
 .ssd-candidate{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0;flex:1}
@@ -344,7 +338,7 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 .ssd-pick-state{margin-left:auto;flex:none;color:#abdfff;font-weight:700;font-size:12px}
 .ssd-pick[aria-pressed=true] .ssd-pick-state{color:var(--ssd-gold)}
 .ssd-pick:disabled .ssd-pick-state{color:#cbd6e6}
-@media(max-height:720px){.ssd-choices{gap:4px}.ssd-pick{height:44px;padding-block:4px}}
+@media(max-height:720px){.ssd-choices{gap:4px}.ssd-pick{min-height:44px;padding-block:4px}}
 .ssd-choices .ssd-hint{grid-column:1/-1}
 .ssd-choice-info{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.4 var(--ui-system-font);color:#cbd6e6;padding:0 2px;min-height:28px}
 .ssd-choice-info button{flex:none;min-width:44px}
@@ -551,7 +545,7 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 #scrResult #resStats span{white-space:normal;max-width:40%}
 #scrResult #resStats b span{max-width:none}
 #scrResult .result-actions{flex:none}
-#scrResult .result-actions .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+#scrResult .result-actions .row{grid-template-columns:1fr}
 #scrResult .result-actions .row:has(>button[hidden]){grid-template-columns:1fr}
 #scrResult .result-extra:not(:has(button:not([hidden]))){display:none}
 #scrRaidRes{--result-scene:var(--product-assets-town-story-town-lit)}
@@ -635,8 +629,11 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 #scrPick #pickList .pick-option .pick-chg{font:750 16px/1.3 var(--ui-system-font);color:#fff;min-width:0}
 #scrPick #pickList .pick-option :is(.pick-cost,.pick-det){
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
-  font:500 14px/1.4 var(--ui-system-font);white-space:pre-line;word-break:normal;color:#d5e4f5
+  font:500 14px/1.4 var(--ui-system-font);white-space:pre-line;word-break:keep-all;color:#d5e4f5
 }
+/* 두 줄 요약: 줄마다 효과 하나. 길면 그 줄만 줄인다(전체는 상세) */
+#pickList .pick-det>.line{display:block}
+#pickList .pick-det.two>.line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #scrPick #pickList .pick-option .pick-det:has(+.pick-cost){-webkit-line-clamp:1}
 #scrPick #pickList .pick-option .pick-cost{color:#ffaba9;font-weight:700}
 #pickList .pick-info{
@@ -696,7 +693,7 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
   #scrPause.screen:not(.field-screen)>.sheet.stack{gap:6px;padding:12px}
 }
 /* 멈춰 있는 전투 정보는 선택 화면과 겹치지 않게 한다. */
-body:has(#scrPick:not([hidden])) #hud :is(.hud-goal,.hud-bottom,#hudLiveStatus,#hudBossNear),
+body:has(#scrPick:not([hidden])) #hud :is(.hud-goal,.hud-bottom,.hud-perm,.hud-sides,#hudRecovery,#hudBossNear),
 body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrPause #pSp .st-grid{grid-template-columns:34% minmax(0,1fr);gap:6px 8px;word-break:keep-all}
 #scrPause #pSp .st-grid b{overflow-wrap:anywhere}
@@ -880,6 +877,12 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrCard .card>.ld-list{display:flex;flex-direction:column}
 #briefScroll{height:auto;min-height:0;touch-action:pan-y}
 #briefScroll>div{justify-items:center}
+/* 두 출격 전 행동은 버튼 높이를 맞추고 상세는 정비 칩에 남긴다. */
+#scrCard .card-prep-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,25%);gap:8px;align-items:stretch}
+#scrCard .card-prep-actions:not(:has(button:not([hidden]))){display:none}
+#scrCard .card-prep-actions:has(button[hidden]){grid-template-columns:1fr}
+#scrCard .card-prep-actions #cardHero{margin:0;min-width:0;padding-inline:5px}
+#scrCard .card-prep-actions #cardUpg{min-width:0;margin:0;min-height:48px}
 #scrCard #cardHero>span{min-width:0;display:grid;gap:2px}
 #cardHero>span b{font:700 15px/1.2 var(--ui-system-font)}
 #cardHero>span small{font:500 13px/1.3 var(--ui-system-font);color:#d5e8ff;word-break:keep-all}
@@ -1048,7 +1051,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrLevels.ssd-frame.screen:not(#_):not([data-village-group]):not([hidden]){--ssd-scene:none}
 :is(#scrRaid,#scrGuard:not([data-village-group]),#scrFort:not([data-village-group])).ssd-frame.screen:not(#_):not([hidden]){--ssd-scene:var(--product-assets-town-story-town-night)}
 .ssd-frame.screen:not(#_)>.sheet{
-  position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;height:100%;max-height:none;margin:0 auto;gap:0;overflow:hidden;
+  position:relative;display:flex;flex-direction:column;width:100%;max-width:var(--ssd-menu-width);height:100%;max-height:none;margin:0 auto;gap:0;overflow:hidden;
   padding:var(--ssd-top) 6% max(env(safe-area-inset-bottom),12px);background:none;border:0;border-image:none;border-radius:0;box-shadow:none;filter:none
 }
 .ssd-frame.screen:not(#_)>.sheet:has(>.village-groups:not([hidden])){padding-bottom:0}
@@ -1067,10 +1070,6 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 .ssd-frame.screen:not(#_)>.sheet>.village-tabs>.village-tab-list>button[data-village-tab][aria-current="page"]{color:var(--ssd-accent);border-bottom-color:currentColor}
 .ssd-frame.screen:not(#_)[data-village-group=records]>.sheet>.village-tabs>.village-tab-list>button[data-village-tab][type]{flex:1;border-bottom-color:var(--ssd-hair)}
 .ssd-frame.screen:not(#_)[data-village-group=records]>.sheet>.village-tabs>.village-tab-list>button[data-village-tab][aria-current="page"]{border-bottom-color:currentColor}
-.ssd-frame.screen:not(#_)>.sheet>.village-groups:not([hidden]){
-  order:99;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 -6.4%;
-  padding:8px 6% max(env(safe-area-inset-bottom),10px);border-top:1px solid var(--ssd-hair);background:linear-gradient(var(--ssd-ink),var(--ssd-deep) 60%)
-}
 .ssd-frame.screen:not(#_)>.sheet>:is(.map-jumps,.cyc-bar,.defense-tabs){margin:0 0 8px}
 .ssd-frame.screen:not(#_)>.sheet>:is(.map-tools,.field-actions,.raid-shortcuts,.manage-footer){display:flex;gap:8px;margin:8px 0}
 .ssd-frame.screen:not(#_)>.sheet>:is(.map-tools,.field-actions,.raid-shortcuts,.manage-footer)>button{flex:1 1 0;min-width:0}
@@ -1127,7 +1126,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrRaid .raid-detail>p:not(.raid-line),#scrRaid :is(.raid-box,.rd-calc,.raid-detail-note){color:#cbd6e6;font:500 13px/1.5 var(--ui-system-font)}
 #scrRaid .raid-box{padding:8px 0;border:0;border-top:1px solid #d9ecff20;border-radius:0;background:none}
 :is(#scrRaid,#scrRaidRes) .raid-line{padding:6px 0;border:0;border-radius:0;background:none;color:#dceaf8}
-#scrRaid .rd-cons button{border:1px solid #45607c;border-radius:9px;background:#14233b;color:#edf5ff}
+#scrRaid .rd-cons button{min-width:124px;border:1px solid #45607c;border-radius:9px;background:#14233b;color:#edf5ff}
 #scrRaid .rd-cons button.on{border-color:#ffda7c;background:#374156;color:#ffda7c}
 #scrRaid .rd-cons button:disabled{background:#102039;color:#b0bfd2}
 
@@ -1207,6 +1206,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrTown[data-static-village] .town-news-open>span{flex:1;display:grid;gap:3px;min-width:0}
 #scrTown[data-static-village] #townNewsText{color:var(--ssd-text);font:500 13px/1.4 var(--ui-system-font);word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #scrTown[data-static-village] .town-news-head{display:flex;align-items:baseline;gap:8px}
+#scrTown[data-static-village] .town-news-head>*{flex:none;white-space:nowrap}
 #scrTown[data-static-village] .town-news-count{margin:0;white-space:nowrap}
 #scrTown[data-static-village] .town-news-open i{font-style:normal;color:#9bdbff;font-size:20px}
 #scrTown[data-static-village] #townNewsClose{align-self:center;width:48px;height:48px;color:var(--ssd-muted)}
@@ -1294,7 +1294,14 @@ body:has(#scrJoin:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top))}
 #joinMotionFrame:after{background:var(--product-assets-join-ui-motion-frame) center/100% 100% no-repeat}
 
 /* 짧은 글 두 줄: 첫 줄은 사실, 다음 줄은 할 일 */
-body :is(#toast,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,.ld-list small){white-space:pre-line}
+body :is(#toast,#raidBandS,#cardHero>span small,.ssd-candidate small,#townNewsText,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,#ldGunInfo,.ssd-ability p,.ssd-sortie-detail p,.upg-cap,.hero-cap,#endNextInfo,#bkErr,.ld-list small){white-space:pre-line}
+#scrGuard .gd-bp+p{white-space:pre-line}
+/* 효과 목록: 한 줄에 하나, 왼쪽을 맞추고 줄 사이를 띄운다 */
+#scrNotice #noticeTitle{white-space:pre-line;text-wrap:balance}
+#scrNotice #noticeText.lines{display:grid;gap:8px;text-align:left;font-size:15px;line-height:1.45}
+#noticeText.lines>.line{display:block;padding-left:12px;text-indent:-12px}
+#infoPop #infoBody p{white-space:pre-line}
+#noticeText.lines>.line:before{content:'·';display:inline-block;width:12px;text-indent:0;color:#edcd91}
 #guide .guide-card #guideText{color:#c7d9ed;font:500 15px/1.6 var(--ui-system-font);word-break:keep-all}
 #guide .guide-card #guideText::first-line{color:#fff;font-weight:800;font-size:18px}
 #guide .guide-card small{font:700 14px/1.4 var(--ui-system-font)}

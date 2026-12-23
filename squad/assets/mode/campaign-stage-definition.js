@@ -1,10 +1,8 @@
 // Campaign scouting is a read-only view of the exact routed map definition.
 // Trait scores have independent scales. They never select or alter a route.
-import {prepareLevel} from '../core.js';
 import {C1_LEVELS} from '../c1.js';
-import {mainStoryLevel} from '../battle/campaign-session.js';
+import {prepareC01CampaignLevel} from './c01-campaign.js';
 import {prepareC02CampaignLevel} from './c02-campaign.js';
-import {campaignGrowthV3} from './campaign.js';
 import {MAP_TYPES} from './map-types.js';
 
 const TRAITS=Object.freeze([
@@ -22,10 +20,11 @@ const lengthOf=n=>Number.isFinite(n)&&n>0?n:0;
 // The player sees one vocabulary for every stage: the five map types. A generated stage names its own type; an older road is
 // named after its strongest trait. Supply has no type of its own and stays a plain note.
 const TRAIT_TYPE=Object.freeze({T0:'basic',T1:'swarm',T5:'elite',T2:'rough',T3:'rough'});
-/** Sortie text of a prepared stage: {name, line, fits}. `line`/`fits` exist only where the map was built for the type. */
+/** Sortie text of a prepared stage: {name, line, fits}. `line`/`fits` exist only where the map was built for the type;
+ *  a stage with its own scene or without walls and traps brings its own line. */
 export function stageTypeText(definition){
   const own=MAP_TYPES[definition.mapType];
-  if(own)return {name:own.name,line:own.line,fits:own.fits};
+  if(own)return {name:own.name,line:definition.mapLine??own.line,fits:definition.mapFits??own.fits};
   const {primary,secondary}=definition.encounterMix;
   const names=[primary,secondary].filter(Boolean).map(t=>MAP_TYPES[TRAIT_TYPE[t.id]]?.name??t.label);
   return {name:[...new Set(names)].join(' · '),line:'',fits:null};
@@ -85,8 +84,8 @@ export function encounterMix(level) {
     T4: Math.max(abundant,scarcity),
     T5: m.eliteFoes<2?0:ramp(m.eliteHpShare,.08,.27),
   };
-  const t4=scarcity>abundant?{label:'증원·보급 적음',direction:'scarce'}:
-    {label:specialSupplyScore>=reinforcementScore?'특수병 보급 많음':'증원 기회 많음',direction:'abundant'};
+  const t4=scarcity>abundant?{label:'병력·상자 적음',direction:'scarce'}:
+    {label:specialSupplyScore>=reinforcementScore?'특수병 보급 많음':'얻는 병력 많음',direction:'abundant'};
   const traits=TRAITS.map(t=>Object.freeze({...t,...(t.id==='T4'?t4:{}),score:Math.round(scores[t.id]*100)}));
   const ranked=traits.filter(t=>t.score>=60).sort((a,b)=>b.score-a.score).slice(0,2);
   const primary=ranked[0]??Object.freeze({id:'T0',name:'기본',label:'기본 혼합'});
@@ -98,7 +97,6 @@ export function encounterMix(level) {
 export function prepareCampaignStageDefinition(L,cycle=1) {
   if(cycle!==1&&cycle!==2)throw new RangeError('Scouting supports C01/C02 only');
   if(!Number.isSafeInteger(L)||L<1||(cycle===1&&L>C1_LEVELS))throw new RangeError('Unknown campaign stage: '+L);
-  const level=cycle===2?prepareC02CampaignLevel(L):
-    mainStoryLevel(prepareLevel(L,1),{growthV3:campaignGrowthV3({cycle:1,L})});
+  const level=cycle===2?prepareC02CampaignLevel(L):prepareC01CampaignLevel(L);
   return Object.freeze({...level,encounterMix:encounterMix(level)});
 }

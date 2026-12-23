@@ -10,9 +10,8 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { actUpdate, bossStyle, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, bossStyle, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
-/** 적과 보스가 없는 처음 상태를 만든다. */
 export function createFoes() { return { next: 0, active: [], boss: null }; }
 const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
@@ -260,7 +259,7 @@ export function onKill(ctx, ev, killerRole) {
   if (fs.boss && fs.boss.l2 === ev.tgt) {
     const growthEligible = !fs.boss.down;
     fs.boss.down = true; fs.boss.tele = []; fs.boss.rep = null;
-    if (fs.boss.duel) Object.assign(fs.boss.duel, { hop: null, split: null, wave: null, combo: null, back: null });
+    if (fs.boss.duel) Object.assign(fs.boss.duel, { hop: null, adv: null, split: null, wave: null, combo: null, back: null });
     return { boss: true, origin:'boss', growthEligible, payloads: [] };
   }
   const f = fs.active.find(x => x.l2 === ev.tgt);
@@ -280,7 +279,6 @@ const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
 // Legacy front contact distance: squad depth plus the current boss body's front extent.
 const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ctx.st.squad.n, SQUAD_R_CAP) + (bossPhase(d, b)?.depth ?? d.depth) * 0.6;
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
-/** 보스를 전장에 세우고 패턴 시계와 고유 싸움을 준비한다. */
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
   const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, ...shapeOfBody(d.halfX, d.depth, 4),
@@ -292,7 +290,7 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
   ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + (p.first ?? p.every)),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0,
-    ...(d.style ? { duel: createDuel(ctx, instance.speed ?? d.move?.approach ?? 0) } : {}),
+    ...(d.style ? { duel: createDuel(ctx, instance.speed ?? d.move?.approach ?? 0, d.style, instance.bodies) } : {}),
     ...(d.move?.sweep?{sweep:{dir:1,next:ctx.st.clock.t,zones:[]}}:{}) };
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
@@ -303,10 +301,8 @@ const chargePending = b => b.tele.some(x => x.kind === 'charge');
 // Early minimum plus a sublinear rise from the stage's fixed three-star target.
 export const chargeInterruptNeed = (d,star3Troops,hpScale=1) => d.stagger?.contactOnly
   ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) * hpScale : null;
-/** 보스를 비틀거리게 하는 데 필요한 누적 피해(돌진을 막을 때는 따로 정한 값). */
 export const bossStaggerNeed = (d,star3Troops,hpScale,charge) =>
   (charge && chargeInterruptNeed(d,star3Troops,hpScale)) || d.stagger.damage * hpScale;
-/** 보스가 받은 피해를 쌓아 비틀거림 · 돌진 저지를 처리한다. */
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -372,7 +368,6 @@ function startTele(ctx, b, e, i) {
  *  no telegraph is pending), repeats and pattern starts. Without `gap` every due pattern starts (E04 behaviour); with
  *  `gap` one due pattern per start is drawn from the ai stream by weight and the next start waits `gap`. */
 export const activeSweepZones=(boss,t)=>boss?.sweep?.zones?.filter(zone=>zone.until>t)??[];
-/** 보스가 쓸고 지나간 자리에 부대가 있으면 걸리는 이동 속도 배수. */
 export function bossGroundSpeed(ctx){
   const b=ctx.st.foes.boss,sq=ctx.st.squad;
   if(!b||b.down||!b.sweep)return 1;
@@ -380,8 +375,7 @@ export function bossGroundSpeed(ctx){
   return activeSweepZones(b,ctx.st.clock.t).some(z=>sq.x>=z.x0&&sq.x<=z.x1&&sq.z>=z.z0&&sq.z<=z.z1)?sweep.slow:1;
 }
 /** Starts that move the boss or open an act wait until no other warning is pending. */
-const alone = p => p.kind === 'charge' || p.kind === 'pounce' || p.kind === 'combo' || p.size !== undefined;
-/** 보스의 단계 전환 · 이동 · 예고 · 공격을 한 틱 진행한다. */
+const alone = p => p.kind === 'charge' || p.kind === 'pounce' || p.kind === 'combo' || p.close || p.size !== undefined;
 export function bossUpdate(ctx) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
@@ -406,6 +400,7 @@ export function bossUpdate(ctx) {
     if (b.rep && b.slots[d.patterns[b.rep.pat].role] === undefined) b.rep = null;
     if (b.duel?.combo && b.slots[d.patterns[b.duel.combo.pat].role] === undefined) b.duel.combo = null;
     // Patterns this phase introduces start on their own first delay, not on a clock that ran out long ago.
+    if (b.duel) phaseAdvance(ctx, b, d);
     if (b.duel) d.patterns.forEach((p, i) => { if (b.slots[p.role] !== undefined && !current.includes(b.slots[p.role])) b.pats[i] = t + (p.first ?? p.every); });
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
@@ -415,7 +410,10 @@ export function bossUpdate(ctx) {
     if (exposedNow(ctx, b)) return; // exposed: stands still, starts nothing
     act = actUpdate(ctx, b, e, d);
     if (act === 'hold') return;
-    if (!act && !b.tele.length && !b.rep && !b.duel.combo && styleMove(ctx, b, e, d, bossReach(ctx, d, b))) return;
+    if (!act && !b.tele.length && !b.rep && !b.duel.combo) {
+      advanceTick(ctx, b, e, d);
+      if (b.duel.back !== null || styleMove(ctx, b, e, d, bossReach(ctx, d, b))) return;
+    }
   } else if (d.move && !b.tele.length && !b.rep && e.canMove !== false) {
     const sq = ctx.st.squad, phase = bossPhase(d, b), rate = phase?.moveRate ?? 1;
     const mul = d.move.approach ? e.moveSpeed / d.move.approach : 1;
@@ -460,9 +458,9 @@ export function bossUpdate(ctx) {
   if (b.rep && t + 1e-9 >= b.rep.next && !charging()) {
     if (startTele(ctx, b, ee, b.rep.pat) && --b.rep.left > 0) b.rep.next = t + d.patterns[b.rep.pat].repeat.gap; else b.rep = null;
   }
-  const join = b.duel ? mixOnly(ctx, b, d) : null; // while an act runs: only basics that may join it
+  const join = b.duel ? mixOnly(ctx, b, d) ?? advanceOnly(ctx, b, d) : null; // while an act or an advance runs: only what may join it
   if (join === 'none') return;
-  const due = d.patterns.map((p, i) => i).filter(i => (!join || d.patterns[i].mix) && b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
+  const due = d.patterns.map((p, i) => i).filter(i => (join ? d.patterns[i][join] : !d.patterns[i].close) && b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
   if (!due.length || charging() || b.rep) return;
   const rate = bossRate(ctx, b);
   const start = i => {
@@ -471,6 +469,7 @@ export function bossUpdate(ctx) {
     if (b.rep || charging() || (alone(p) && b.tele.length) || !startTele(ctx, b, ee, i)) return;
     if (p.kind === 'pounce') startPounce(ctx, b, ee, p);
     if (b.duel) noteMix(ctx, b);
+    if (p.close) b.duel.adv.left--;
     b.pats[i] = t + p.every / rate;
     if (p.repeat) b.rep = { pat: i, left: p.repeat.count - 1, next: t + p.repeat.gap };
   };
@@ -523,7 +522,7 @@ export function resolvePatterns(ctx) {
       const z = x.oz + x.dz * len;
       ctx.l2.move(b.l2, clampX(x.ox + x.dx * len), d.move?.approach ? Math.max(bossReach(ctx, d, b) + (b.duel ? BRAWL_GAP : 0), z) : z);
     }
-    if (b.duel && (x.kind === 'charge' || x.kind === 'pounce')) { b.duel.combo = null; b.duel.hop = null; openRest(ctx, b, p.rest, 'miss'); }
+    if (b.duel && (x.kind === 'charge' || x.kind === 'pounce' || (p.close && closeMissed(ctx, x)))) { b.duel.combo = null; b.duel.hop = null; openRest(ctx, b, p.rest, 'miss'); }
   }
   return { results, payloads };
 }

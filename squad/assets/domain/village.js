@@ -20,12 +20,10 @@ const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const dayMax=0x7fffffff; // existing townDay is a signed integer projection.
 const shops=D.DECOS.filter(x=>x.kind==='shop');
 const bad=(code,why)=>Object.freeze({ok:false,code,...(why?{why}:{})});
-/** 마을 · 파견 · 의뢰 · 연구의 처음 값을 만든다. */
 export function createVillage(){
   return deepFreeze({town:{day:0,place:{},found:{},mig:0,wait:0,fest:-1},
     send:[],quest:{},lab:[]});
 }
-/** 다른 소유자가 읽는 마을 요약(날짜 · 시간대 · 파견 중인 동료 등). */
 export function villageFacts(state){
   const {town,quest,send}=state;
   return deepFreeze(clone({town,quest,day:town.day,phase:T.DAY_PHASES[town.day%T.DAY_PHASES.length].id,

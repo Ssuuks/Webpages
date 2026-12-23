@@ -11,13 +11,13 @@ AR-I-A01 command/query contract
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `count` |  |  |  |
-| `createCommands` | 공개 |  | 플레이어가 낼 수 있는 명령(소유자 명령 · 전투 · 장면 · 정산)의 처리기 묶음을 만든다 |
+| `createCommands` | 공개 |  |  |
 | `record` |  |  |  |
 | `reject` |  |  |  |
 | `same` |  |  |  |
 | `sceneNow` | 공개 |  | N01 read model over one game (queue head, active session, past list) |
-| `sceneUpcoming` | 공개 |  | 이 자리(where)에서 지금 열릴 장면이 하나라도 있는지 본다 |
-| `scenesAhead` | 공개 |  | 이 자리(where)에서 지금 열릴 장면 ID를 재생 순서대로 돌려준다 |
+| `sceneUpcoming` | 공개 |  |  |
+| `scenesAhead` | 공개 |  |  |
 | `uint32` |  |  |  |
 
 ### `createCommands` 안의 함수

@@ -10,4 +10,4 @@ Projects existing, calibrated roads into a new chapter without re-running genera
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `chapterStageCandidates` | 공개 |  | 2회차 지역의 각 판이 빌려 쓸 1회차 길과 보스를 정한다 |
+| `chapterStageCandidates` | 공개 |  |  |

@@ -22,6 +22,7 @@ AR-I-M01: immutable terminal facts -› ordered owner commands
 | `planCampaignSettlement` | 공개 |  | Context from admitted run + current owner snapshots (not mutable UI) |
 | `planEnding` | 공개 |  | First ending gift is awarded when the ending is acknowledged, not at L60 result |
 | `planEndlessSettlement` | 공개 |  | G02 terminal ledger is the sole source of boss coin/part awards |
+| `planSettlement` | 공개 | ⚠ 미사용 |  |
 | `stable` |  |  |  |
 | `step` |  |  |  |
 | `validActivity` |  |  |  |

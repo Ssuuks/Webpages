@@ -12,9 +12,7 @@ import { GATE_DEPTH } from './content.js';
  *  divider index -> crossings used; drain: 'row:cell' -> value drained from an add cell (thief, fractional);
  *  opened: prop groups already opened (lucky boxes: the other boxes of the group are gone, dormant ones never spawn). */
 export function createField(t0 = 0) { return { row: 0, propNext: 0, props: [], stage: null, t0, gateNext: 0, gates: [], zoneNext: 0, zones: [], cross: {}, drain: {}, opened: [] }; }
-/** 가로 · 세로 크기를 충돌 판정용 원(하나 또는 여러 개)으로 바꾼다. */
 export const fieldShape = (hx, hz) => { const c = rowCircles(hx, hz, 4); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
-/** 게이트 한 칸의 충돌 모양. */
 export const gateShape = c => fieldShape(Math.max(0.05, (c.x1 - c.x0) / 2), GATE_DEPTH);
 const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);
@@ -114,8 +112,9 @@ export function crossGates(ctx, prevZ) {
     // A drained add cell (thief) applies its live value minus the drained amount, rounded down (gate arithmetic is whole).
     const c = row.cells[best], g = fd.gates.find(x => x.row === ri && x.cell === best), dr = fd.drain[ri + ':' + best];
     const value = dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
+    const bonusOf = share => ctx.at('gate.bonus').reduce((n, c) => n + ((c.e.of === 'gain') === share ? c.v : 0), 0);
     const positive = (c.op === 'add' && value > 0) || (c.op === 'mul' && value > 1);
-    out.push({ op: c.op, special:c.special,row:ri,cell:best,value, z: row.z, bonus: positive ? Math.floor(sumAt(ctx, 'gate.bonus') + 1e-9) : 0 });
+    out.push({ op: c.op, special:c.special,row:ri,cell:best,value, z: row.z, bonus: positive ? Math.floor(bonusOf(false) + 1e-9) : 0, share: positive ? bonusOf(true) : 0 });
   }
   dropGates(ctx, g => g.row >= fd.row);
   for (const k of Object.keys(fd.drain)) if (+k.slice(0, k.indexOf(':')) < fd.row) delete fd.drain[k];
@@ -138,6 +137,11 @@ export function drainNear(ctx, x, z, reach, frac) {
   const [ri, ci] = best.split(':').map(Number);
   fd.drain[best] = (fd.drain[best] ?? 0) + frac * Math.abs(rows[ri].cells[ci].value) * DT;
   return true;
+}
+/** Live value of an add/mul cell as it would apply now (projection). */
+export function cellValue(ctx, ri, ci) {
+  const fd = ctx.st.field, c = ctx.stage.rows[ri].cells[ci], g = fd.gates.find(x => x.row === ri && x.cell === ci), dr = fd.drain[ri + ':' + ci];
+  return dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
 }
 
 // ---------------- props ----------------
@@ -163,10 +167,10 @@ export function propWindow(ctx) {
 /** Shutter cycle (bprop.cycle): open during the first `open` s of every `period` (shifted by `offset`), from the
  *  absolute clock, so it needs no state. Open = shots and the squad pass (not hittable, no contact). */
 export const isOpen = (d, t) => !!d.cycle && ((t + (d.cycle.offset ?? 0)) % d.cycle.period + d.cycle.period) % d.cycle.period < d.cycle.open - 1e-9;
-/** R3: prop motion (sway / roll), shutter cycles and triggers. A trigger fixes its point at the telegraph start (the prop stops) and,
+/** R3: prop motion (sway / roll), shutter cycles and triggers. A trigger fixes its point at the telegraph start (the prop stops) at `dist`, or `warn` s before a faster squad gets there, so it is never late; and,
  *  after `warn`, returns its event payload (BR runs it in the follow-up rounds) and the prop is removed (no kill). */
 export function moveProps(ctx) {
-  const fd = ctx.st.field, sq = ctx.st.squad, t = ctx.st.clock.t, payloads = [];
+  const fd = ctx.st.field, sq = ctx.st.squad, t = ctx.st.clock.t, speed = ctx.stage.speed * forwardMul(ctx), payloads = [];
   for (const p of [...fd.props]) {
     const d = ctx.def(p.def), e = ctx.l2.body(p.l2);
     if (!e || !e.alive) continue;
@@ -182,7 +186,7 @@ export function moveProps(ctx) {
     else if (d.move?.kind === 'roll') p.z -= d.move.speed * DT;
     if (d.move) ctx.l2.move(p.l2, p.x, p.z);
     if (d.cycle) { const h = (d.hittable ?? true) && !isOpen(d, t); if (e.hittable !== h) { ctx.l2.setHittable(p.l2, h); ctx.cue({ kind: 'shutter', id: p.id, open: !h }); } }
-    if (d.trigger && Math.hypot(sq.x - p.x, sq.z - p.z) <= d.trigger.dist) p.trig = { at: t + d.trigger.warn, x: p.x, z: p.z };
+    if (d.trigger && (Math.hypot(sq.x - p.x, sq.z - p.z) <= d.trigger.dist || (p.z > sq.z && p.z - sq.z <= speed * d.trigger.warn))) p.trig = { at: t + d.trigger.warn, x: p.x, z: p.z };
   }
   return payloads;
 }

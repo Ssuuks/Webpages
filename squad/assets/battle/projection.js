@@ -1,4 +1,3 @@
-// 전투 상태를 화면이 읽는 모양으로 바꾼다(읽기 전용, 저장하지 않음).
 import {activeSweepZones,beatAt} from './foes.js';
 import {duelView} from './boss-duel.js';
 import { activeTroopPromotion, growthFacts } from './growth.js';
@@ -134,5 +133,4 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,
   });
 }
-/** 이번 틱의 연출 신호를 복사해 바꿀 수 없게 얼린다. */
 export const freezeCues = cues => deepFreeze(cues.map(c => ({ ...c })));

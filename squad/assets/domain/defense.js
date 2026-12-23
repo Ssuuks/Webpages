@@ -14,7 +14,6 @@ import {count,positive,reject} from './progress.js';
 const copy=structuredClone;
 const own=(o,k)=>Object.hasOwn(o,k);
 const validRoll=x=>Number.isFinite(x)&&x>=0&&x<1;
-/** 방어전 · 수비대 · 방어시설 기록의 처음 값을 만든다. */
 export function createDefense(){
   return deepFreeze({guard:null,raid:{c:1,done:{},rec:{},coin:[],woke:0,pend:[],news:[]},fort:{fac:{},scar:[],sleep:0,fixed:{}}});
 }

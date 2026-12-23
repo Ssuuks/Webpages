@@ -14,6 +14,7 @@ import {createWriterLock} from './writer.js';
 
 export const DAMAGED_CODES=Object.freeze(['corrupt','incompatible-schema','incompatible-rules','incompatible-catalog',
   'unverified-receipts','invalid-input','invalid-game']);
+const UNAVAILABLE_CODES=new Set(['unavailable','permission','incompatible-storage','storage-blocked','storage-error']);
 const plain=v=>v===undefined?null:JSON.parse(JSON.stringify(v));
 const randomId=()=>globalThis.crypto?.randomUUID?.()??('id-'+Math.random().toString(36).slice(2)+Date.now().toString(36));
 

@@ -14,7 +14,7 @@ B01 terrain geometry/runtime constraints
 | `divAt` | 공개 | ⚠ 시험·도구만 | 분대가 지금 갇힌(또는 lead m 안에 들어설) 분리대 |
 | `divPad` | 공개 | ⚠ 시험·도구만 | 분리대 안에서 분대 중심이 가운데에서 떨어져 있어야 하는 거리: 코에서 0, FORK_TAPER m 뒤부터 분대 반지름 R(몸이 통째로 제 쪽에) |
 | `hideDistOf` | 공개 |  | 늦게 보이는 길의 숫자가 보이는 거리(64절): hideDist m는 hideRef m/s에서의 거리 — 더 빠르면 그만큼 멀리(보이는 시간 1.14초 그대로) |
-| `laneAt` | 공개 |  | 이 거리(z)에 걸린 칸막이 길을 찾는다(없으면 null) |
+| `laneAt` | 공개 |  |  |
 | `laneBounds` | 공개 | ⚠ 시험·도구만 | 칸 c에서 몸(반폭 pad)이 갈 수 있는 x 범위: 닫힌 칸막이 쪽은 칸막이 − pad(입구·열린 곳이 끝난 뒤 FORK_TAPER m에 걸쳐 0 → pad), 열린 쪽은 길 끝까지 |
 | `laneC` | 공개 |  | 84절: 칸 i(0 · 1 · 2)의 가운데(LANE_X는 칸 경계) |
 | `laneCell` | 공개 | ⚠ 시험·도구만 |  |

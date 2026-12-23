@@ -15,7 +15,6 @@ function validOffer(o,segment) {
     x?.card|| (Array.isArray(x?.commands)&&valid(x.next)&&x.next.segment===segment+1&&
     x.commands.filter(c=>c.kind==='beginSegment').length===1));
 }
-/** 구간 · 카드 · 상자 규칙을 얹은 무한모드 전투를 새로 만들거나 이어서 연다. */
 export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   const cfg=checkpoint?.battle?.config??config;
   let mode=copy(checkpoint?.mode??meta);

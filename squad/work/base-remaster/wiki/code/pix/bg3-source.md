@@ -4,14 +4,14 @@
 
 [코드 지도](../../code-index.md) · [코드 열기](../../../../../assets/pix/bg3-source.js)
 
-현재 도트 그림을 골라 전투 화면 그리기 도구에 연결한다
+파일 설명 주석 없음.
 
 ## 함수
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `createBG3MatrixSource` | 공개 |  | Product and preview share a matrix source |
-| `createProductBattleRenderer` | 공개 |  | 현재 도트 그림을 연결한 전투 화면 그리기 도구를 만든다 |
+| `createProductBattleRenderer` | 공개 |  |  |
 | `productBattleSheets` | 공개 |  | heroDot=false keeps the procedural hero sheets (Test Lab old/new comparison only) |
 
 ## 값

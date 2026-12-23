@@ -23,7 +23,7 @@ import { hash } from './kernel/hash.js';
 import { rand, randomBetween as U, chance } from './kernel/rng.js';
 
 import { clamp, nice } from "./kernel/math.js";
-import { localOf, isWorldEnd, worldOf, worldStart, C1_LEVELS, RAID_AT } from "./c1.js";
+import { localOf, isWorldEnd, isC1NamedEncounter, worldOf, worldStart, C1_LEVELS, RAID_AT } from "./c1.js";
 
 import { DT } from './kernel/contracts.js';
 
@@ -88,7 +88,6 @@ const physOf = (s) => !!(s && ((s.endless && s.endless.bld) || s.cyc >= 2));
    NCAP: 레벨·구간을 만드는 동안의 상한(applyOp의 기본값 — buildSegment가 잠깐 올린다). 판 안에서는 nMax(s)를 넘긴다 */
 let NCAP = MAX_N;
 
-/** 이 판의 최대 병력(무한모드는 상한이 다르다). */
 export const nMax = (s) => (s && s.endless ? ENDLESS.maxN : MAX_N);
 
 /* 큰 수를 짧게: 9999까지는 그대로, 그 위는 만·억·조(세 자리 유효숫자 — 1.23만, 45.6만, 789만, 1.23억) */
@@ -141,7 +140,7 @@ const BOSS_WALK_DIST = BOSS_GAP - 2.5;
 /* 메커닉이 처음 나오는 레벨 */
 export const UNLOCK = {
   mul: 2, shoot: 2, wall: 3, summon: 3, hero: 2, crate: 4, runner: 4, spit: 5, cage: 10, medic: 10, saw: 6, brute: 7, div: 17,   // BT-C: ÷는 P02 L2(전역 17)
-  recruit: 10, sniper: 25, triple: 10, mul3: 10, rocket: 31,
+  recruit: 10, sniper: 26, triple: 10, mul3: 10, rocket: 31,
   toxic: 16, split: 36,   // 정예 좀비(SIM 10): 둘째·셋째 지역의 첫 레벨(BT-C 지역 배치)
 };
 
@@ -208,7 +207,6 @@ export function dps(n,tier=0,fireLv=0){return n<=0?0:6*Math.pow(n,.8)*WEAPON[cla
 
 let RCAP = R_MAX;
 
-/** 부대 반지름 상한. */
 export const radiusCap = () => RCAP;
 
 const capFor = (s) => (physOf(s) ? BUILD.narrow : R_MAX);
@@ -244,7 +242,6 @@ const TAG_INFO = {
   rest: { tag: 'rest', label: '쉼', coinMul: 1 },
 };
 
-/** 난이도 표시(어려움 · 매우 어려움 등)의 이름과 보상 배수. */
 export const levelTagInfo=tag=>({...TAG_INFO[Object.hasOwn(TAG_INFO,tag)?tag:'']});
 
 /* BT-C(2026-12-14): 1회차는 지역 끝(c1.js — L15 · 35 · 55 · 75 · 95 · 115)이 대왕(매우 어려움)이고, 지역 안 5의 배수가 정예(어려움)다.
@@ -258,6 +255,15 @@ export function levelTag(L, cycle = 1) {
     else if (l % 5 === 1) t = 'rest';
   }
   return { ...TAG_INFO[t] };
+}
+
+/* 화면·정산·전투가 쓰는 1장 등급: 지역 대장(정예)이 5의 배수가 아닌 판(L71 · 91 · 106)에 나와도 '어려움'이고, 쉬어 가는 판은 그다음이다.
+   levelTag는 옛 길 생성(2장이 빌려 쓰는 원본 길 포함)의 등급이라 그대로 둔다. */
+export function stageTag(L, cycle = 1) {
+  if ((Math.floor(cycle) || 1) > 1) return levelTag(L, cycle);
+  if (isC1NamedEncounter(L)) return { ...TAG_INFO.hard };
+  if (isC1NamedEncounter(L - 1)) return { ...TAG_INFO.rest };
+  return levelTag(L, 1);
 }
 
 /* 태그 전체 효과(청크 ×0.5, 모든 청크의 위협 배수, 열쇠 상자, 상자 접촉 50%)는 L15부터. L5·L10은 소개 레벨이라 보스만 어렵다(2단계 — 1단계는 마지막 두 청크도) */
@@ -392,7 +398,6 @@ const CYCLE_UPG = 10;
 
 const CYCLE_HERO = 2;
 
-/** 이 레벨까지 왔을 때 기대하는 강화 · 영웅 레벨. */
 export function expectAt(L, c = 1) {
   if (c > 1) {
     const b = expectAt(L);
@@ -2268,7 +2273,6 @@ const comboIds = (s) => (bldOf(s) ? COMBO_IDS2 : COMBO_IDS);
 /* 한 판 유물 수 */
 export const relicMax = (s) => (bldOf(s) ? BUILD.relicMax : RELIC.max);
 
-/** 이 판에서 탄 효과 a의 레벨(없으면 0). */
 export const fxLv = (s, a) => { const fx = fxOf(s); return fx ? fx[a] | 0 : 0; };
 
 /* 슬롯 수 — 넓은 탄낭(유물)이면 RELICS.pouch.slots */
@@ -2315,7 +2319,6 @@ export function swapCombos(s, drop, a, to = 1) {
   return { off: was.filter((id) => !now.includes(id)), on: now.filter((id) => !was.includes(id)) };
 }
 
-/** 탄 효과 a를 새로 얻거나 더 올릴 수 있는지 본다. */
 export function fxCan(s, a) {
   const fx = fxOf(s);
   if (!fx || !AMMO[a]) return false;
@@ -2329,7 +2332,6 @@ function hasPart(s, id) {
   return !!(s.hero && s.hero.id === id);
 }
 
-/** 이 판에서 조합 효과가 켜졌는지 본다. */
 export const comboOn = (s, id) => !!fxOf(s) && (bldOf(s) ? COMBO_IDS2.includes(id) : !COMBOS[id].g2) && (COMBOS[id].need.every((x) => hasPart(s, x)) || comboHalf(s, id));
 
 // 개편 판은 짝 넷 + 영웅 짝, 앞 단계 판은 여섯
@@ -2342,7 +2344,6 @@ function comboHalf(s, id) { return false && !!bldOf(s) && relicOn(s, 'resonator'
 /* 일시정지 '시너지' 칸(ENDGAME.md 23.7): 이 판의 짝마다 가진 재료·모자란 재료 */
 export function comboParts(s, id) { const need = COMBOS[id].need; return { have: need.filter((x) => hasPart(s, x)), miss: need.filter((x) => !hasPart(s, x)) }; }
 
-/** 이 판에서 나올 수 있는 조합 효과 ID. */
 export const comboList = (s) => comboIds(s);
 
 /* 재료 id를 얻으면 새로 켜지는 시너지들(이미 가졌으면 없다) */
@@ -2550,7 +2551,6 @@ function crateSync(s) {
      바뀐 숫자는 상태(덧셈 칸 step, 상자 reward)에 실려 이어하기로 다시 걸리지 않는다 */
 export const RELIC = { max: 3, show: 3 };
 
-/** 무한모드에서 가진 유물 ID(없으면 null). */
 export const relicsOf = (s) => (s && s.endless && s.endless.relics) || null;
 
 /* 유물 id가 이 판에 켜져 있나(얻었고 아직 쓰지 않았다) */
@@ -2591,7 +2591,6 @@ export function tierMax(s) {
 /* 특수병 자리·호위 병사 수(넷째 자리면 RELICS.fourth) */
 export const spMax = (s) => (relicOn(s, 'fourth') ? RELICS.fourth.slots : SP_MAX);
 
-/** 특수병 한 명을 데리고 다니는 데 필요한 병력 수. */
 export const spEscort = (s) => (relicOn(s, 'fourth') && !bldOf(s) ? RELICS.fourth.escort : SP_ESCORT);
 
 // 개편 판 유물에는 '대신'이 없다(24절)
@@ -2738,13 +2737,11 @@ function makeOfferB(s) {
 /* 다시 뽑기: 떠 있는 카드(유물 카드도)를 다른 것으로. 남은 횟수가 없으면 false */
 export function rerollCards(s) {return modeRerollCards(s,{bldOf,makeOffer});}
 
-/** 남은 카드 다시 뽑기 횟수. */
 export const rerollsOf = (s) => { const B = bldOf(s); return B ? B.rr : 0; };
 
 /* 56절: 다시 뽑기를 새로 채울 때의 수(판의 기본 + 재굴림 주사위) · 다음에 새로 채우는 보스 수 */
 const rerollBase = (s) => BUILD.reroll + (relicOn(s, 'dice') ? RELICS.dice.n : 0);
 
-/** 다시 뽑기가 새로 채워지는 다음 보스 처치 수. */
 export const rerollNext = (s) => (Math.floor(((s.endless && s.endless.bosses) || 0) / BUILD.rerollReset) + 1) * BUILD.rerollReset;
 
 const pickName = (c) => (c.k === 'unit' ? 'unit:' + c.u : c.k === 'fx' ? 'fx:' + c.a : c.k === 'relic' ? 'relic:' + c.r : c.k === 'gunlv' ? 'gunlv:' + c.g : c.k === 'spec' ? 'spec:' + c.u + ':' + c.b : c.k === 'hero' ? 'hero:' + c.h : c.k === 'guard' ? 'guard:' + c.g : c.k);
@@ -2820,7 +2817,6 @@ export const milestoneMul = (s) => { if (!bldOf(s)) return 1; let m = 1; for (co
 /* 80절(66.9): 물리 규칙이 만난 수(판마다 — 'mesh' 이벤트는 그 판에서 처음 한 번씩: 화면이 '갈림!' 같은 글을 띄운다) */
 export const MESH_IDS = ['saw', 'chain', 'fuse', 'thaw', 'shatter', 'push'];
 
-/** 무한모드 판에서 받을 코인(보스 · 처치 · 상자 · 보너스). */
 export function endlessCoins(s, bonusPct = 0) {
   const e = s.endless;
   if (!e) return 0;
@@ -2947,7 +2943,6 @@ export const RAID = {
 /* 병과 조 → 방어전의 특수병(공병 · 정찰은 특수병이 아니다 — 공병은 바리케이드, 정찰은 화면에서 행렬을 미리 보인다) */
 export const RAID_SP = { sniper: 'sniper', heavy: 'rocket', medic: 'medic' };
 
-/** 방어전 단계를 1부터 마지막 단계 사이로 맞춘다. */
 export const raidK = (k) => clamp(Math.floor(k) || 1, 1, RAID.n);
 
 /* 행렬 k의 경보 레벨(그 레벨이 처음 열리는 밤 — L5k−1 첫 클리어) */
@@ -2964,7 +2959,6 @@ export function raidRow(c0,k0){return selectRaidRow(c0,k0,{table:RAIDT,sim:SIM,r
 
 /* 행렬 k(회차 c)의 위협 청크 순서. 겹침(9~11)은 앞의 행렬 둘 · 셋을 회차마다 정해진 순서로 섞는다(raidMix) */
 export function raidMix(k0,c=1){return selectRaidMix(k0,c,{raid:RAID,raidK,shuffle,hash,version:VERSION});}
-/** 방어전 단계에서 적 물결이 어떤 차례로 오는지 정한다. */
 export function raidPlan(k0,c=1){return selectRaidPlan(k0,c,{raid:RAID,raidK,raidMix});}
 
 function raidWave(lv, p, ng, foes, cap = LEAK_CAP.wave, len = 46) {
@@ -3259,7 +3253,6 @@ function cycBoss(s) {
   return pool.length ? { pats: [{ k: pool[Math.floor(L / 5) % pool.length], up: 0 }], king: false } : none;
 }
 
-/** 무한모드 k번째 보스가 쓰는 패턴과 강화(배운 패턴만). */
 export function bossPatsAt(s, k) {
   const e = s.endless;
   if (!e || !e.bld) return [];
@@ -3322,9 +3315,7 @@ const BT_BOSS_HP = { 17: 0.46, 35: 0.75, 75: 0.6 };
 const btScaled = new WeakSet();
 /* 2회차(C02)가 바탕으로 쓰는 1회차 레벨: 특수병은 배운 시점 그대로. 보정·보스 체력은 prepareLevel과 같고 캐시는 따로 */
 const prepareDonorCalibrated = createCampaignGenerator({buildLevel: (...a) => { const prev = SP_DONOR; SP_DONOR = true; try { return buildLevel(...a); } finally { SP_DONOR = prev; } }, getCal:()=>CALT, getCycles:()=>CYCT, sim:SIM});
-/** 2회차가 길을 빌려 쓰는 1회차 레벨을 준비한다. */
 export const prepareDonorLevel = (L) => scaleBoss(prepareDonorCalibrated(L, 1), 1);
-/** 캠페인 레벨을 보스 체력까지 맞춰 준비한다. */
 export function prepareLevel(L, cycle = 1) {
   return scaleBoss(prepareCalibrated(L, cycle), cycle);
 }
@@ -3354,7 +3345,6 @@ const STARS = {
 
 const STARS_CYC = { 2: 0.95, 3: 1 };
 
-/** 별 2개 · 3개에 필요한 남은 병력 수. */
 export function starGoals(par, lv) {
   const st = STARS[(lv && (lv.tag ?? (lv.params && lv.params.tag))) || ''] || STARS[''];
   const c = (lv && lv.cycle) || 1;
@@ -3362,7 +3352,6 @@ export function starGoals(par, lv) {
   return { two: Math.max(2, Math.round(par * st.two)), three: Math.max(3, Math.round(par * three)) };
 }
 
-/** 남은 병력으로 별 개수를 정한다(지면 0). */
 export function starsFor(par, n, won, lv) {
   if (!won) return 0;
   const g = starGoals(par, lv);
@@ -3371,10 +3360,10 @@ export function starsFor(par, n, won, lv) {
   return 1;
 }
 
-/* 판이 끝났을 때 받는 코인. 기본 몫에 레벨 태그 배수(levelTag(L).coinMul)를 곱한다 */
+/* 판이 끝났을 때 받는 코인. 기본 몫에 레벨 태그 배수(stageTag(L).coinMul)를 곱한다 */
 export function coinsFor(lv, s, won, stars, bonusPct = 0) {
   const mul = lv.cycle===2 && Object.hasOwn(TAG_INFO,lv.tag)
-    ? levelTagInfo(lv.tag).coinMul : levelTag(lv.L, lv.cycle || 1).coinMul;
+    ? levelTagInfo(lv.tag).coinMul : stageTag(lv.L, lv.cycle || 1).coinMul;
   const base = (won ? 10 + 2 * lv.L + 5 * stars : Math.floor((10 + 2 * lv.L) * 0.25)) * mul;
   const kills = Math.floor(s.stats.kills / 10);
   const sp = won ? 3 * s.squad.sp.length : 0;   // 살아남은 특수병 1명당 3코인
@@ -3464,7 +3453,6 @@ function upgradeBuildGun(s) {
  * Record the existing reward/grade and resolve resting cards. No simulation tick is run. */
 export function applyEndlessCratePolicy(s,reward,id) {return modeApplyEndlessCratePolicy(s,reward,id,{crateNow,gain,addSpecial,tierMax,fxAdd,upgradeBuildGun,relicOn,clamp,RELICS,LANES,emit});}
 
-/** 무한모드 보스를 잡은 뒤의 보상 · 정비 규칙을 쉬는 시간 없이 한 번에 처리한다. */
 export function finishEndlessModePolicy(s,b){
   s.ev=[];
   finishEndlessBoss(s,b,true);

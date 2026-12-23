@@ -90,6 +90,7 @@ with sync_playwright() as pw:
             if root=='#scrResult':
                 expect(page.locator('#resRewards [data-icon=coins]')).to_be_in_viewport(ratio=1)
                 expect(page.locator('#resPrimary')).to_be_in_viewport(ratio=1)
+                assert page.locator('#resPrimary').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'"), 'gold fallback must not extend outside button art'
                 expect(page.locator('#resDetails')).not_to_have_attribute('open','')
                 page.locator('#resDetails summary').tap()
                 expect(page.locator('#resStats')).to_be_visible()

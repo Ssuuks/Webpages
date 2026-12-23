@@ -33,11 +33,8 @@ const uint32=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 
 /** N01 read model over one game (queue head, active session, past list). */
 export const sceneNow=(catalog,g)=>sceneQuery(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog);
-/** 이 자리(where)에서 지금 열릴 장면이 하나라도 있는지 본다. */
 export const sceneUpcoming=(catalog,g,where)=>sceneHasUpcoming(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog,where);
-/** 이 자리(where)에서 지금 열릴 장면 ID를 재생 순서대로 돌려준다. */
 export const scenesAhead=(catalog,g,where)=>sceneUpcomingIds(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog,where);
-/** 플레이어가 낼 수 있는 명령(소유자 명령 · 전투 · 장면 · 정산)의 처리기 묶음을 만든다. */
 export function createCommands({catalog}){
   function keepRoute(tx,route){
     if(route)tx.patchApp(a=>{a.sceneRoute={id:tx.newId(),route};});

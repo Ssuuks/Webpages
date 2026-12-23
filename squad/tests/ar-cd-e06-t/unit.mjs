@@ -127,23 +127,20 @@ test('T toxic: Iseul DOT plus flame and acid are not a separate elemental system
  assert.ok(attacks(b,unit(b,'flame'))>0);assert.ok(log.statusDamage>0);
  t.diagnostic(JSON.stringify({heroDot:log.statusDamage,flame:attacks(b,unit(b,'flame'))}));
 });
-test('T large troop build: party boosts reinforcement on fixed baseline; restore does not reapply',(t)=>{
+test('T large troop build: reinforcement is a share of the troops now, 짤랑 support leaves it alone; restore does not reapply',(t)=>{
  const x={hero:'click',supports:['puppy','penguin','cat'],referenceTroops:100,stage:{foes:[]}};
  const a=make({...x,start:0}),b=make({...x,start:350});const before=[a.state().squad.n,b.state().squad.n];
  run(a,1280,false);run(b,1280,false);
  run(a,1);run(b,1);const delta=[a.state().squad.n-before[0],b.state().squad.n-before[1]];
- assert.equal(delta[0],delta[1]);assert.ok(delta[0]>12);
+ assert.equal(delta[0],1,'at least one');assert.equal(delta[1],Math.floor(before[1]*0.08),'8% of the troops, crates only for the support');
  const r=restoreBattle({content:C,checkpoint:structuredClone(b.checkpoint())});
  run(b,90);run(r,90);assert.equal(r.digest(),b.digest());t.diagnostic(JSON.stringify({delta}));
 });
-test('T skill-focused: charge larger, duration longer with one pass from original support strengths',(t)=>{
+test('T skill-focused: 방울 charges faster and 쪽지 amplifies it once from the original strength',(t)=>{
  const x={hero:'mungchi',stage:{foes:[]},ammo:[{id:'rapid'}]};
- const a=make(x),b=make({...x,supports:['penguin','newt','cat']});
- run(a,360,false);run(b,360,false);assert.ok(b.facts().hero.charge>a.facts().hero.charge);
- run(a,960,false);run(b,960,false);run(a,1);run(b,1);
- const at=x=>x.state().mods.find(z=>z.mod==='bmod:ally-mungchi-horn').left;
- assert.ok(Math.abs(at(a)-7)<1e-9);
- assert.ok(Math.abs(at(b)-7*(1+0.12*1.12))<1e-9);t.diagnostic(JSON.stringify({base:at(a),build:at(b)}));
+ const rate=supports=>{const b=make({...x,supports}),from=b.facts().hero.charge;run(b,300,false);return b.facts().hero.charge-from;};
+ const plain=rate([]),penguin=rate(['penguin']),both=rate(['penguin','cat']);
+ assert.ok(Math.abs(penguin/plain-1.15)<1e-6);assert.ok(Math.abs(both/plain-(1+0.15*1.325))<1e-6);t.diagnostic(JSON.stringify({plain,penguin,both}));
 });
 
 for(const h of ['mungchi','fox','nabi','penguin','sprite'])test('T actual production active deals damage: '+h,()=>{
@@ -332,7 +329,8 @@ test('E06-C flame shield reduces actual contact only; frozen medic retains heali
  grant(b,['enh:flame.legend']);run(a,64,false);run(b,64,false);
  const losses=x=>x.state().squad.ledger.byCause;
  assert.ok(losses(a).foe.lost>losses(b).foe.lost);
- assert.ok(losses(a).fire.lost>0);assert.equal(losses(a).fire.lost,losses(b).fire.lost);
+ // APPROVED-DIFF 2026-12-23: fire burns a share of the troops, so the squad the shield kept larger loses at most a soldier more; the shield itself takes nothing off.
+ assert.ok(losses(a).fire.lost>0);assert.ok(losses(b).fire.lost>=losses(a).fire.lost&&losses(b).fire.lost<=losses(a).fire.lost+1);
  const bare=make({stage:combat,specials:['medic']}),frost=make({stage:combat,specials:['medic'],ammo:[{id:'frost'}]});
  near(unit(frost,'medic').atk/unit(bare,'medic').atk,1.2);
  run(bare,180);run(frost,180);
@@ -410,8 +408,8 @@ test('E06 approved alternatives have bound content and replacement display descr
  assert.equal(productContentDescriptions['relic:boots'],undefined);
  assert.match(productContentDescriptions['relic:resonator'],/12%.*30%.*0.6초/);
  assert.match(productContentDescriptions['enh:flame.legend'],/15%.*지대 밖/);
- assert.match(productContentDescriptions['supply:revive'],/출격당 1회.*100%/);
- assert.match(productContentDescriptions['spevo2:medic'],/구간당 1회.*50%/);
+ assert.match(productContentDescriptions['supply:revive'],/전투 손실.*100%.*출격당 1번/);
+ assert.match(productContentDescriptions['spevo2:medic'],/전투 손실.*50%.*구간마다 1번/);
 });
 
 test('E06-C production guard on heavy loss: first three protected, then no extra draw or troop sacrifice',()=>{

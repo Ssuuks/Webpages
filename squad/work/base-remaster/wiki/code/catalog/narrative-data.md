@@ -13,7 +13,7 @@ C01 owner registration for approved future scene data
 | `enumOf` |  |  |  |
 | `list` |  |  |  |
 | `optional` |  |  |  |
-| `parseVNJSON` | 공개 |  | 이야기 편집기의 JSON을 검사해 장면으로 읽는다(잘못되면 몇 번째 컷인지 알린다) |
+| `parseVNJSON` | 공개 |  |  |
 | `ref` |  |  |  |
 | `vnSceneJSON` | 공개 | ⚠ 시험·도구만 | Portable VN content |
 

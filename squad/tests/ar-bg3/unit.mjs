@@ -183,6 +183,14 @@ test('BG3 HUD periodic recovery reads the actual pipeline without spending the p
   assert.equal(periodicHealRate({...sq,wiped:true},def,pipe),0);
   assert.equal(periodicHealRate(sq,def,{at:()=>[]}),0);
 });
+test('BG3 HUD shows the recovery rate now: a share of the lost troops slows down as they return',()=>{
+  const def={start:2000,nMax:9999},sq=createSquad(def);sq.n=1000;sq.recoveryByCause={contact:1000};sq.pool=1000;
+  const pipe={at:k=>k==='heal.periodic'?[{v:0.0515,e:{of:'lost'}}]:[]},first=periodicHealRate(sq,def,pipe);
+  assert.equal(first,51.5);
+  let back=0;for(let i=0;i<600;i++)back+=periodicHeal(sq,def,pipe,1/60);
+  assert.ok(back>380&&back<420,'about 40% of the lost troops in 10 s, not 515: '+back);
+  assert.ok(Math.abs(periodicHealRate(sq,def,pipe)-sq.pool*0.0515)<1e-9&&periodicHealRate(sq,def,pipe)<first);
+});
 test('BG3 HUD timed effects use real remaining duration and source targets',()=>{
   const mod={mod:'bmod:test',owner:'skill',src:'bhero:mungchi',left:3.21,effects:[
     {kind:'attack.mul',src:['body','special']},{kind:'attack.speed',src:['special'],targetIds:['bspecial:sniper']}]};
@@ -234,20 +242,22 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     update(s);assert.equal(root.hidden,false);assert.equal(root.classList.contains('live-hud-skill-intro'),false);
     update(s,true);assert.equal(root.classList.contains('live-hud-skill-intro'),true);
     update({...s,squad:{pool:31,recoveryRate:1.5}},true);
-    assert.equal(root.children[0].children[0].textContent,'회복 가능 31명');
+    assert.equal(root.children[0].children[0].textContent,'되살릴 병력 31명');
     update({...s,squad:{pool:31,recoveryRate:1.5}},false);
     assert.equal(root.classList.contains('live-hud-skill-intro'),false);
     update({...s,squad:{pool:31,recoveryRate:0}});
-    assert.equal(root.children[0].children[1].textContent,'자동 회복 없음');
+    assert.equal(root.children[0].children[1].textContent,'회복 수단 없음');
     update({...s,squad:{pool:31,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
     assert.equal(root.children[0].children[1].textContent,'의무병 회복');
     assert.equal(root.children[0].children[1].classList.contains('inactive'),false);
     update({...s,squad:{pool:31,recoveryRate:.3,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'+0.3명/s · 의무병');
+    assert.equal(root.children[0].children[1].textContent,'초당 0.3명 회복 · 의무병');
+    update({...s,squad:{pool:1000,recoveryRate:51.5}});
+    assert.equal(root.children[0].children[1].textContent,'초당 52명 회복');
     update({...s,squad:{pool:31,recoveryRate:0,sp:[]}});
-    assert.equal(root.children[0].children[1].textContent,'자동 회복 없음');
+    assert.equal(root.children[0].children[1].textContent,'회복 수단 없음');
     update({...s,squad:{pool:0,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'회복할 병력 없음');
+    assert.equal(root.children[0].children[1].textContent,'되살릴 병력 없음');
     update({...s,phase:'won'});assert.equal(root.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
@@ -449,4 +459,25 @@ test('HUD distinguishes real medic healing from periodic hero regeneration',asyn
  assert.equal(hud.medic,true);assert.equal(hud.rate,0);
  for(let i=0;i<120&&!b.result();i++)b.step({});
  assert.ok(b.state().squad.ledger.healed>0,'medic actually restores lost troops');
+});
+
+test('recovery line sits under the troop number: count and one-decimal rate, hidden when nobody can return',async()=>{
+  const {recoveryHudModel}=await import('../../assets/battle/hud-status.js');
+  const at=(pool,recoveryRate,phase='run',sp=[])=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp}});
+  assert.deepEqual(at(292.9,.8),{pool:'292명',rate:'+0.8/s'});
+  assert.deepEqual(at(3,0),{pool:'3명',rate:''});
+  assert.equal(at(3,.02).rate,'+0.1/s↓','a trickle is never rounded up');
+  assert.equal(at(3,.1).rate,'+0.1/s');
+  assert.equal(at(3,.19).rate,'+0.1/s','never overstated');
+  assert.equal(at(3,0,'run',[{k:'medic',lv:1}]).rate,'의무병 회복');
+  assert.equal(at(3,.3,'run',[{k:'medic',lv:1}]).rate,'+0.3/s · 의무병');
+  assert.equal(at(.4,.3),null);
+  assert.equal(at(30,.3,'won'),null);
+});
+
+test('a long effect name wraps instead of pushing its remaining time out of the plate',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const css=readFileSync(new URL('../../assets/battle/hud-status.css',import.meta.url),'utf8');
+  assert.match(css,/\.hud-side \.live-hud-effect>span\{[^}]*min-width:0;[^}]*white-space:normal/);
+  assert.match(css,/\.hud-side \.live-hud-effect>b\{flex:none;/);
 });

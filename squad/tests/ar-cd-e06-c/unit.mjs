@@ -158,7 +158,8 @@ test('C drum, roll, cart and boss drum share blast contract; near shot collatera
   assert.deepEqual(drum.death,roll.death);
   for(const id of ['cart','rolling-drum']){
     const d=C.battle.require('bfoe','bfoe:'+id).data;
-    assert.equal(d.contact.ability,drum.contact.ability);
+    // A drum rolling on the road touches like a standing one; a cart is a foe and hits with its own attack (2026-12-23).
+    assert.equal(d.contact.ability===drum.contact.ability,id==='rolling-drum',id);
     assert.equal(d.death[0].ability,drum.death.ability);
     assert.equal(d.death[0].attack,drum.death.attack);
     assert.equal(d.death[0].team,'ally');
@@ -448,7 +449,10 @@ test('C1 final forms have independent IDs: the named kit plus one combo, hitting
     assert.notEqual(normal.id,king.id);
     const n=normal.data,f=king.data,roles=d=>d.patterns.map(p=>p.role);
     assert.deepEqual(roles(f).slice(0,-1),roles(n),k);assert.equal(f.patterns.at(-1).kind,'combo',k);
-    for(const key of ['hp','halfX','depth','defense','style','stagger','gap'])assert.deepEqual(f[key],n[key],k+' '+key);
+    for(const key of ['hp','halfX','depth','defense','stagger','gap'])assert.deepEqual(f[key],n[key],k+' '+key);
+    // Same line and same advance; a king only leaves it later and less often, to keep room for its combo.
+    const at=s=>s.advance?{...s,advance:{...s.advance,first:0,every:0}}:s;
+    assert.deepEqual(at(f.style),at(n.style),k+' style');if(n.style.advance)assert.ok(f.style.advance.every>n.style.advance.every||k==='city',k);
     assert.ok(f.targetPriority>n.targetPriority&&f.attack>n.attack,k);
   }
 });

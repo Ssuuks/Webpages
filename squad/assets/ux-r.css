@@ -542,20 +542,8 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 #scrLevels .story-row .btn::before{width:20px;height:20px;margin-right:0}
 /* 모닥불의 인연 단계는 동료 화면과 같은 칸 */
 #scrSocial .ux-bond-stage{border:9px solid transparent;border-image:var(--product-assets-ux-r-art-ux-r-navy-panel-v01) 36 fill stretch;background:none;padding:4px 6px;min-height:50px;box-shadow:none;color:var(--std-text);font:700 14px/1.3 var(--body)}
-/* 마을 첫 화면의 기능 묶음 3개(작전본부 · 훈련소 · 모닥불): 같은 보조 버튼(48 · 16/700 · 가운데 · 한 줄).
-   아이콘 칸(40px)이 비어 글자가 좁은 첫 칸에 들어가 '작전본/부'로 꺾이던 것도 함께 해소. 출격 · 메뉴는 그대로. */
-#scrTown[data-static-village] #townFacilityList .town-service-button{
-  display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
-  min-height:48px;padding:4px 8px;border:solid transparent;border-width:10px 12px;border-radius:0;
-  border-image:var(--product-assets-ui-buttons-button-compact-navy) 10 12 fill / 10px 12px stretch;background:none;box-shadow:none;
-  font:700 16px/1.25 system-ui,-apple-system,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;color:#fff4db;white-space:nowrap;
-}
-#scrTown[data-static-village] #townFacilityList .town-service-button:disabled{border-image-source:var(--product-assets-ui-buttons-button-compact-disabled);color:#c3cde0;opacity:1}
-#scrTown[data-static-village] #townFacilityList{gap:8px}
-#scrTown[data-static-village] #townFacilityList [data-group="social"]:last-child{grid-column:1/-1}
-
 /* Preserve whole Korean navigation labels; wrap tabs, never split their words. */
-.village-tabs>b,.village-tab-list button,#townFacilityList .town-service-button{word-break:keep-all}
+.village-tabs>b,.village-tab-list button{word-break:keep-all}
 .village-tab-list button{white-space:nowrap;flex:1 1 auto;min-width:max-content}
 #scrLevels>.sheet>h2{word-break:keep-all}
 #scrLevels>.sheet>h2>.back{flex:none;white-space:nowrap}
@@ -584,16 +572,15 @@ body:has(:is(#scrLanding,#scrLevels,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLo
 .vn .vn-status{font-size:12px}
 
 /* Combat notices never sit over a boss warning; menu notices leave the heading visible. */
-#hud:not([hidden]):has(#bossBar:not([hidden])) ~ #toast:not([hidden]) {
-  top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 78px);
+#hud:not([hidden]):has(#hudLiveStatus:not([hidden])) ~ #toast:not([hidden]) {
+  top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 4px);
+}
+@media (max-height: 640px) {
+  #hud:not([hidden]):has(#hudLiveStatus:not([hidden])) ~ #toast:not([hidden]) { bottom: 6px; padding: 4px 12px; white-space: normal; }
 }
 body:has(:is(#scrLevels,#scrHero):not([hidden])) #toast:not([hidden]) {
   top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 60px);
 }
-#hudLiveStatus:not([hidden]), #bossName {
-  color: #fff5dc; background: #120e24ed; border-radius: 6px; padding: 2px 6px;
-}
-#hudLiveStatus .inactive { color: #e1d6bf; }
 #scrLog .log-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 2; background: var(--panel); }
 #scrLog #logClose { min-width: 48px; min-height: 48px; }
 #scrCard #cardQuestBack:not([hidden]) { min-height: 48px; }
@@ -604,9 +591,11 @@ body:has(:is(#scrLevels,#scrHero):not([hidden])) #toast:not([hidden]) {
 }
 
 /* Text remains readable while the authored border images are loading. */
-:is(#scrLanding,#scrPause) .btn.primary, #resumeCard .btn.primary, #scrResult #resPrimary {
+:is(#scrLanding,#scrPause) .btn.primary, #resumeCard .btn.primary {
   background-color: #dfbb75; background-clip: padding-box;
 }
+/* The gold button art has transparent top/bottom edges. Keep its loading fallback inside the gold face. */
+#scrResult #resPrimary{background:linear-gradient(#dfbb75,#dfbb75) center/100% calc(100% - 16px) no-repeat;background-clip:padding-box}
 
 /* 전투·정산 행동은 설정 메뉴와 같은 글꼴/굵기. 타이틀과 연출 문구는 제외. */
 #scrTown #btnPlay b{font-family:var(--ui-system-font);font-weight:700}

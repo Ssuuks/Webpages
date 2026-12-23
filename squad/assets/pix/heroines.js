@@ -518,6 +518,58 @@ function sheet(P, w = 16) {
 /* 스킬 장(11 · 12)은 맨 위가 빈 줄이라 머리는 1~7줄, 목 8줄, 어깨(몸 첫 줄) 9줄 — 덧그림 좌표는 그 기준 */
 const legs2 = ['.....LL..LL.....', '.....LL..LL.....'];
 
+/* 뭉치: 비뚤게 쓴 납작한 남색 장교 모자(금 단추 띠)가 머리보다 넓고, 그 아래 귤빛 단발, 목에 노랑 스카프(꼬리가 등으로 날린다),
+   금 견장 파랑 재킷 · 남색 치마, 오른손에 크림 · 주황 확성기(나팔 입구가 바깥). 스킬 = 확성기를 머리 위로 치켜들어 펌프질 */
+const MUN_HEAD = [
+  '.........nnnn...',
+  '..nnnnnnnnnnnnn.',
+  '...NNNNNNNNNNN..',
+  '....ccccyycc....',
+  '...hhHHHHhhhb...',
+  '...hhhhhhhhhb...',
+  '...bhbbhhbbhb...',
+];
+const MUN_NAPE = ['.....yyyyyy.....'];
+const MUN_SKIRT = ['...nnnnnnnnnn...', '...NnNnNnNnNN...'];
+const MUN_BODY = [
+  [
+    '...YcccyycccY...',
+    '..cccccydccccc..',
+    '..cCcccydcccCc..',
+    '..cCcccdycccCc.w',
+    '..cCccccycccCcew',
+    '..s.ccccyccc.sew',
+    '...nnnnnnnnnn.Ew',
+    '...NnNnNnNnNN..w',
+    ...legs2,
+  ],
+  [
+    '...YcccyycccY...',
+    '..ccccydcccccc..',
+    '..cCcydcccccCc..',
+    '..cCydccccccCc.w',
+    '..cCycccccccCcew',
+    '..s.cccccccc.sew',
+    '...nnnnnnnnnn.Ew',
+    '...NnNnNnNnNN..w',
+    ...legs2,
+  ],
+];
+const MUN_ACT = [
+  ['...YcccyycccYc..', '..cccccydcccc...', '..cCcccydcccC...', '..cCcccdycccC...', '..cCccccycccC...', '..s.ccccyccc....', ...MUN_SKIRT, ...legs2],
+  ['...YcccyycccYc..', '..ccccydccccc...', '..cCcydccccC....', '..cCydcccccC....', '..cCycccccccC...', '..s.cccccccc....', ...MUN_SKIRT, ...legs2],
+];
+/* 치켜든 확성기: 나팔 입구(크림)가 위, 손 · 팔이 어깨(9줄 13칸)까지 */
+const MUN_HORN = [
+  ['wwww', '.eeE', '.eE.', '.s..', '.cC.', '.cC.', '.cC.', '.cC.', '.cC.'],
+  ['....', 'wwww', '.eeE', '.eE.', '.s..', '.cC.', '.cC.', '.cC.', '.cC.'],
+];
+function munSheet() {
+  return sheet({
+    head: MUN_HEAD, nape: MUN_NAPE, bodies: MUN_BODY, act: MUN_ACT, look: [10, 4],
+    over: [[12, 0, MUN_HORN[0]], [12, 0, MUN_HORN[1]]],
+  });
+}
 
 /* 보리: 흰 간호모(분홍 하트), 관자놀이의 흰 리본에서 허리까지 내려오는 솜사탕빛 트윈테일(펄럭임 장에서 안으로 모인다),
    흰 원피스 등에 큰 분홍 하트 가방, 분홍 단. 스킬 = 커다란 주사기를 오른손으로 치켜든다(12장은 밀대를 눌러 한 칸 위로) */
@@ -712,6 +764,7 @@ const SPR_HEAD = [
   '.....bhhhhB.....',
 ];
 const SPR_NAPE = ['......shhs......'];
+const SPR_PANTS = ['...nnnnnnnnnn...', '...NnnnNNnnnN...'];
 const SPR_BODY = [
   ['.rRrrcchbcccc...', '.RrRRcchhccccw..', '.rRrcccbhccccw..', '..wcccchbcccCw..', '..wCcccbhcccCw..', '..s.ccchhccc.se.', '...nnnnbbnnnneeE', '...NnnnNNnnnN.E.', ...legs2],
   ['.rRrrccchbccc...', '.RrRRccchhcccw..', '.rRrccccbhcccw..', '..wccccchbccCw..', '..wCccccbhccCw..', '..s.ccccbhcc.s.e', '...nnnnnbbnnneeE', '...NnnnNNnnnN.E.', ...legs2],
@@ -801,6 +854,19 @@ function puppySheet() {
   return sheet({ head: PUP_HEAD, nape: PUP_NAPE, bodies: PUP_BODY, act: [PUP_ACT_BODY, PUP_ACT_BODY], look: [10, 4], over: [[12, 0, PUP_BELL[0]], [12, 0, PUP_BELL[1]]] });
 }
 
+export const HEROINE_PAL = { mungchi: MUNGCHI, bori: BORI, nabi: NABI, fox: FOX, penguin: PENGUIN, cat: CAT, sprite: SPRITE, newt: NEWT, puppy: PUPPY };
+/* 생김새 글(roster.js HEROES[id].look 과 같은 글 — 화면 글은 roster.js가 원본) */
+export const HEROINE_LOOK = {
+  mungchi: '별 달린 장교 모자를 비뚤게 쓴 귤빛 단발, 바람에 날리는 노랑 스카프, 몸만 한 확성기',
+  bori: '하트 간호모, 흰 리본으로 묶은 솜사탕빛 트윈테일, 몸보다 큰 하트 가방, 볼에 반창고',
+  nabi: '커다란 분홍 나비 리본으로 묶은 긴 민트빛 머리, 졸린 반달눈, 키 두 배의 총',
+  fox: '짧게 친 모래빛 머리에 이마 붕대, 빨간 권투 글러브, 소매를 걷은 앞치마',
+  penguin: '귀까지 덮는 하늘색 털모자와 헤드셋, 등에 멘 커다란 무전기, 털 달린 파카',
+  cat: '단정한 회색 단발에 동그란 안경, 귀에 꽂은 연필, 메모지가 잔뜩 붙은 서류철',
+  sprite: '하나로 땋아 늘인 짙은 붉은 머리, 어깨에 감은 밧줄, 차 주전자를 매단 감시원 조끼',
+  newt: '안전모를 비스듬히 쓴 주황 곱슬머리, 굵은 팔에 감은 수건, 등에 진 커다란 스패너',
+  puppy: '분홍 양갈래 머리에 매표소 모자, 목에 건 동전 지갑, 기념품이 주렁주렁 달린 앞치마',
+};
 /* 시트 이름: hero_<id> · face_<id>(HERO_ART가 가리킨다). 뒷모습 프레임 순서(FRAMES.hero · ANIM.hero):
    0~3 걷기 · 4~7 펄럭임 걷기 · 8~9 서기 · 10 기절 · 11~12 스킬 · 13 돌아보기 · 14 돌아본 채 눈 깜빡 */
 export const HEROINE_SHEETS = {

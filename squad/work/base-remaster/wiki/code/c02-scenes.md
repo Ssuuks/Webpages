@@ -10,7 +10,7 @@ Project the same authored frames as Test Lab into the persistent N01 scene queue
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `c02NarrativeDefinitions` | 공개 |  | 2회차 장면 원고를 카탈로그 정의(여는 조건 · 순서 · 대사)로 바꾼다 |
+| `c02NarrativeDefinitions` | 공개 |  |  |
 | `clear` |  |  |  |
 | `eq` |  |  |  |
 | `vnId` |  |  |  |

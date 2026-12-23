@@ -20,7 +20,6 @@ import { Raster, frameRaster, outline, downscale, silhouette, toRGBA, rgb } from
 const PAGE = 1024;
 const GPAGE = 256;
 
-/** 크기가 1 이상인 캔버스를 만든다. */
 export function mkCanvas(w, h) {
   const c = document.createElement('canvas');
   c.width = Math.max(1, w);
@@ -433,7 +432,6 @@ export function directBossRaster(name, i, variant = '') {
   return R;
 }
 
-/** 직접 그린 원본이 있으면 그것을, 없으면 기본 그림을 돌려준다. */
 export function sourceRaster(name, i, base, pal, variantPal, variant = '') {
   const boss = directBossRaster(name, i, variant);
   if (boss) {
@@ -562,7 +560,6 @@ export function hdSheetSource(name, src, sh = SHEETS[name]) {
   return src;
 }
 
-/** 도트 그림을 구워 큰 캔버스에 모아 두는 그림판을 만든다. */
 export function createAtlas(opt = {}) {
   const pages = [];
   let buffered = true;   // 준비가 끝나면(release) 바로 쓰기로 바꾼다

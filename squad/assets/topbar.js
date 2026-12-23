@@ -5,7 +5,6 @@ const RESOURCES = [['coins', '코인'], ['parts', '부품'], ['stars', '별']];
 const NO_WALLET = new Set(['scrSet', 'scrBackup', 'scrNotes']);
 const HEAD = ['h2', '.field-head', '.defense-head', '.log-head'].map((x) => ':scope > ' + x).join(',');
 
-/** 모든 화면이 함께 쓰는 위쪽 줄(뒤로 · 제목 · 자원)을 만든다. */
 export function createTopbar({ amounts, format }) {
   let wallet = null;   // 지금 보이는 화면의 자원 칸
   const make = (tag, cls) => { const node = document.createElement(tag); node.className = cls; return node; };

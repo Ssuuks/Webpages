@@ -80,7 +80,7 @@ export function createFortView(ctx) {
         ctx.toast(fixedText(res.value?.outcome || {}), 1800);
       } else if (!res.storage) {
         ctx.sfx.deny();
-        ctx.toast(res.why || '복구 상태가 바뀌었어요. 다시 확인해 주세요.', 2200);
+        ctx.toast(res.why || '수리 상태가 바뀌었어요. 다시 확인해 주세요.', 2200);
       }
     } catch (error) {
       console.warn('repair command failed', error);
@@ -114,7 +114,7 @@ export function createFortView(ctx) {
       s0.dataset.section='repair';
       const states = document.createElement('div');
       states.className = 'defense-status-row';
-      for (const id of fort.scar) states.append(defenseBadge('scar', `${FAC[id].name} 침식 · 가동 중단`));
+      for (const id of fort.scar) states.append(defenseBadge('scar', `${FAC[id].name} 고장`));
       if (fort.sleep > 0) states.append(defenseBadge('sleep', `홀린 주민 ${n(fort.sleep)}명`));
       s0.append(states);
       const rc = repairCost(d, B);
@@ -122,7 +122,7 @@ export function createFortView(ctx) {
       row.className = 'row2';
       const pay = document.createElement('button');
       pay.className = 'btn primary';
-      pay.textContent = '재화로 복구';
+      pay.textContent = '재화로 수리';
       const quote = document.createElement('small');
       quote.textContent = cost(rc.coin, rc.parts);
       pay.append(quote);
@@ -133,18 +133,18 @@ export function createFortView(ctx) {
       });
       const run = document.createElement('button');
       run.className = 'btn';
-      run.textContent = '복구 의뢰 · 무료';
+      run.textContent = '수리 의뢰 · 무료';
       run.disabled = purchasing;
       run.addEventListener('click', () => { ctx.sfx.click(); runFix(); });
       row.append(pay, run);
       s0.appendChild(row);
-      if (short) note(s0, `${short} 부족 · 복구 의뢰는 무료예요.`);
+      if (short) note(s0, `${short} 부족 · 수리 의뢰는 무료예요.`);
       note(s0, `한 번에 시설 하나를 고치고 홀린 주민을 모두 데려와요.`);
     }
     // 시설
     const slots = facSlots(d);
     const s1 = sec(body, `일반 시설 (${facCount(d)}/${slots}칸)`);
-    const dedicated = sec(body, '공격 시설 · 전용 슬롯 2칸');
+    const dedicated = sec(body, '공격 시설 (최대 2개)');
     s1.dataset.section='base';
     dedicated.dataset.section='attack';
     const alarm = !!raidDue(d);
@@ -155,8 +155,8 @@ export function createFortView(ctx) {
       const sc = scarred(d, F.id);
       const title = `${F.name}${lv ? ` ${lv}단계` : ''}`;
       let why = '';
-      if (!facUnlocked(d,F.id)) why = `레벨 ${FACILITY_UNLOCK[F.id]} 도달 시 해금`;
-      else if (sc) why = '침식부터 복구';
+      if (!facUnlocked(d,F.id)) why = `레벨 ${FACILITY_UNLOCK[F.id]} 도달 필요`;
+      else if (sc) why = '먼저 수리 필요';
       else if (!c) why = '최고 단계';
       else if (c.lv === 1 && !F.dedicated && facCount(d) >= slots) why = '시설 칸이 찼어요';
       else if (!c.bpOk) why = `${FAC[FACILITY_BP[F.id] || F.id].name} 설계도 필요`;
@@ -165,7 +165,7 @@ export function createFortView(ctx) {
         if (short) why = `${short} 부족`;
       }
       const btn = { label: c ? (lv ? `${c.lv}단계로` : '짓기') : '최고 단계', sub: c ? cost(c.coin, c.parts) : '', disabled: purchasing || alarm || !!why };
-      const effects={barricade:'충돌 손실 흡수 · 파손되면 멈춤',tower:'정찰 표식과 지원 사격',lamp:'범위 내 적 접근 지연',bell:'위기 시 예비 병력 복귀',magazine:'일시 사격 지원',infirmary:'제한된 병력 회복',mg_tower:'근거리 연속 사격',mortar:'지연 범위 포격'};
+      const effects={barricade:'충돌 손실을 대신 받음 (파손되면 멈춤)',tower:'정찰 표식과 지원 사격',lamp:'범위 안의 적을 느리게',bell:'위기 때 잃은 병력 일부 복귀 (1번)',magazine:'잠깐씩 사격 지원',infirmary:'잃은 병력을 조금씩 회복 (한도 있음)',mg_tower:'가까운 적에 연속 사격',mortar:'잠시 뒤 넓게 포격'};
       const eff = effects[F.id];
       const facility = card(F.dedicated ? dedicated : s1, title, eff, btn, () => purchase(F.id,lv,F.name), false, sc ? 'scar' : '');
       facility.dataset.facility = F.id;
@@ -175,17 +175,17 @@ export function createFortView(ctx) {
       art.style.cssText='width:34px;height:50px;object-fit:contain;image-rendering:pixelated;flex:none;opacity:'+(lv?1:.45);
       art.setAttribute('aria-hidden','true');head.prepend(art);
       if (F.dedicated) {
-        head.append(defenseBadge(lv?'fixed':'locked',lv?'전용 1/1':'전용 0/1'));
+        head.append(defenseBadge(lv?'fixed':'locked',lv?'보유 1/1':'보유 0/1'));
         const bpId=FACILITY_BP[F.id], bpIndex=BLUEPRINTS.findIndex(b=>b.id===bpId);
         if(bpIndex>=0){
           const bp=BLUEPRINTS[bpIndex];
-          note(facility,`2·3단계 강화에 ${bp.name} 설계도가 필요해요.`);
-          note(facility,d.guard?.bp?.[bpId]?'필요 설계도 보유 중':`미보유 · ${bpIndex+1}번째 행렬 직접 방어 승리로 획득`);
+          note(facility,`2·3단계: ${bp.name} 설계도 필요`);
+          note(facility,d.guard?.bp?.[bpId]?'설계도 보유 중':`설계도: ${bpIndex+1}번째 밤 행렬 직접 막기`);
         }
       }
-      if (!lv && !F.dedicated) head.append(defenseBadge('locked','미보유'));
-      if (sc) head.append(defenseBadge('scar', '침식'));
-      else if (fort.fixed?.[F.id]) head.append(defenseBadge('fixed', '복구됨'));
+      if (!lv && !F.dedicated) head.append(defenseBadge('locked','건설 전'));
+      if (sc) head.append(defenseBadge('scar', '고장'));
+      else if (fort.fixed?.[F.id]) head.append(defenseBadge('fixed', '수리됨'));
       else if (F.id === 'tower' && fort.gift && lv === 1) head.append(defenseBadge('fixed', '받은 시설'));
       if (why && (c || sc)) facility.append(defenseBadge(sc ? 'scar' : 'locked', why));
       else if (alarm && c) facility.querySelector('.buy').setAttribute('aria-describedby', F.dedicated ? 'ftAttackAlarm' : 'ftAlarm');
@@ -206,7 +206,7 @@ export function createFortView(ctx) {
     const opt = { ...guardReady(d), k: r.k, c: r.c, fix: 1, lead: d.deck && d.deck.lead ? { id: d.deck.lead } : null };
     const level = buildRaid(r.k, r.c, { fix: true });
     const st = newRaid(opt);
-    ctx.start(level, st, { c: r.c, k: r.k, n: st.squad.n, name: '복구 의뢰', label: `복구 의뢰 · 수비대 ${st.squad.n}명`, fix: true });
+    ctx.start(level, st, { c: r.c, k: r.k, n: st.squad.n, name: '수리 의뢰', label: `수리 의뢰 · 수비대 ${st.squad.n}명`, fix: true });
   }
   function finish(s,r) {
     const d = D();
@@ -214,7 +214,7 @@ export function createFortView(ctx) {
     const el = $('rrBody');
     el.textContent = '';
     const h = document.createElement('h3');
-    h.textContent = won ? '고친 것' : '복구 의뢰';
+    h.textContent = won ? '고친 것' : '수리 의뢰';
     const ul = document.createElement('ul');
     el.append(h, ul);
     const li = (t) => { ul.appendChild(dashText(document.createElement('li'), t)); };
@@ -226,7 +226,7 @@ export function createFortView(ctx) {
     } else {
       $('rrTitle').textContent = '밀렸어요';
       line($('rrLine'), raidLine('scar', d));
-      li('복구 의뢰는 무료예요 — 방어 시설에서 다시 해요 — 수비대는 다치지 않아요');
+      li('수리 의뢰는 무료예요 — 방어 시설에서 다시 해요 — 수비대는 다치지 않아요');
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
     $('rrAgain').hidden = true;

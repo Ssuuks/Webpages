@@ -10,7 +10,7 @@ C01: trusted owner schemas + inert data, no gameplay state or rule execution
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `CatalogError` | 공개 |  | 카탈로그의 어느 자료 · 칸이 잘못되었는지 담은 오류 |
+| `CatalogError` | 공개 |  |  |
 | `at` |  |  |  |
 | `canonical` |  |  |  |
 | `cmp` |  |  |  |

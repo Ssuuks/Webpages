@@ -16,7 +16,7 @@ M04: pure, catalog-backed balances
 | `canPay` | 공개 | ⚠ 시험·도구만 | Costs are positive magnitudes, not signed deltas; no implicit conversion or reward netting |
 | `checkedBalances` |  |  |  |
 | `count` |  |  |  |
-| `createWallet` | 공개 |  | 모든 재화를 처음 값으로 채운 지갑을 만든다 |
+| `createWallet` | 공개 |  |  |
 | `definition` |  |  |  |
 | `definitions` |  |  | These three namespaces are Wallet-owned |
 | `deltaEntry` |  |  |  |
@@ -27,5 +27,5 @@ M04: pure, catalog-backed balances
 | `planWalletChange` | 공개 |  | Ordered plan: each prefix must be payable; no netting a future credit against an earlier debit |
 | `record` |  |  |  |
 | `reduceWallet` | 공개 | ⚠ 시험·도구만 | Reducer result is provisional until A01/P01 commit |
-| `validateWallet` | 공개 |  | 지갑 잔액을 검사하고 정의 순서대로 정리한다 |
-| `walletBalance` | 공개 |  | 재화 하나의 잔액 |
+| `validateWallet` | 공개 |  |  |
+| `walletBalance` | 공개 |  |  |

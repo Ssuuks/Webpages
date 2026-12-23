@@ -1,4 +1,3 @@
-// 저장본 한 칸을 브라우저 IndexedDB에 읽고 쓴다.
 import { SAVE_NAMESPACE, SaveError, sameRaw } from './envelope.js';
 
 // One slot, one IDB readwrite transaction. Resolve only on transaction completion.

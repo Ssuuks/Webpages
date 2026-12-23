@@ -11,7 +11,7 @@ CD-BAL: targeted corrections for C02's imported routes; keys are stable C02 stag
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `c02BossHpMul` | 공개 |  |  |
-| `tuneC02Stage` | 공개 |  | 2회차 레벨에 게이트 · 적 · 보스 체력 보정값을 적용한다 |
+| `tuneC02Stage` | 공개 |  |  |
 
 ## 값
 

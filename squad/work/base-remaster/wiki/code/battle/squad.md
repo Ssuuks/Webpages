@@ -10,15 +10,15 @@ CD-E04/E05-A BS — squad troops N, movement, radius/shape, loss/gain/heal pipel
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `addSpecial` | 공개 |  | 특수병 한 명을 레벨 1로 더하고 그 순번을 돌려준다 |
-| `applyGain` | 공개 |  | 부대에 병력을 더하고 실제로 늘어난 수를 돌려준다 |
+| `addSpecial` | 공개 |  |  |
+| `applyGain` | 공개 |  |  |
 | `applyGate` | 공개 |  | Number gate (BF -› BS 'gate' path): applyGateOperation semantics, no reduction/evade/special death/pool |
 | `applyHeal` | 공개 |  | Port heal: fractional accumulator, returns at most the recovery pool (combat losses), cap nMax; after the… |
 | `applyLossUnit` | 공개 |  | Loss pipeline for ONE loss unit (§7.1), stages in fixed order: 1 reduction and 2 contact-only reduction… |
-| `beginRecoverySegment` | 공개 |  | 새 구간의 시작 병력과 최고 병력을 지금 병력으로 다시 잡는다 |
+| `beginRecoverySegment` | 공개 |  |  |
 | `bump` |  |  |  |
 | `chance` |  |  |  |
-| `createSquad` | 공개 |  | 부대의 처음 상태(병력 · 위치 · 손실 기록)를 만든다 |
+| `createSquad` | 공개 |  |  |
 | `escortCheck` | 공개 |  | Escort: below escortMin troops every special leaves (latest first) |
 | `evade` |  |  |  |
 | `gainAmount` | 공개 |  | Read-only: the troops a grant of 'amount' would add now (gain modifiers and the cap included) |
@@ -37,7 +37,7 @@ CD-E04/E05-A BS — squad troops N, movement, radius/shape, loss/gain/heal pipel
 | `residual` | 공개 |  | Residual product of the matching reductions of one point (each source's residual multiplies, §7.6 A1) |
 | `restoreLosses` | 공개 |  | Return outstanding losses with the consumer's own exclusion filter; never apply reinforcement modifiers |
 | `retireTroops` | 공개 |  | G02 population stays in the liberated village; not a combat loss or a healable injury |
-| `sameShape` | 공개 |  | 새로 계산한 부대 모양이 지금 엔진에 있는 모양과 같은지 본다 |
+| `sameShape` | 공개 |  |  |
 | `shapeOf` | 공개 |  | S1 squad hit shape: rowCircles(hitHalf(R), 0.55R, 3); a single circle becomes {r} |
 | `spendRecovery` |  |  | Deterministic cause order; all consumers debit the same ledger, never another consumer's private copy |
 | `syncPool` |  |  |  |

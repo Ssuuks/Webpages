@@ -9,13 +9,11 @@ let noiseBuf = null;
 let enabled = true;
 const lastAt = Object.create(null);
 
-/** 효과음 전체를 켜고 끈다. */
 export function setSoundOn(on) {
   enabled = !!on;
   if (master) master.gain.setTargetAtTime(enabled ? 0.55 : 0, ctx.currentTime, 0.02);
 }
 
-/** 첫 터치 때 소리 장치를 만들거나 멈춘 소리 장치를 다시 깨운다. */
 export function unlock() {
   try {
     if (ctx) { if (ctx.state !== 'running') ctx.resume().catch(() => {}); return; }

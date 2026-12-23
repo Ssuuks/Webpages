@@ -1,4 +1,3 @@
-// 저장본의 모양 · 검사값 · 영수증 기준을 정하고 검사한다.
 import { snapshotRng } from '../kernel/rng.js';
 import { hash } from '../kernel/hash.js';
 
@@ -8,19 +7,14 @@ export const COMMAND_RECEIPT_LIMIT = 64;
 export const SAVE_NAMESPACE = 'numbers-squad.ar.save.v1';
 const hex = /^[0-9a-f]{64}$/;
 const int = x => Number.isSafeInteger(x) && x >= 0;
-/** 저장할 수 있는 보통 객체인지 본다. */
 export const record = x => x !== null && typeof x === 'object' &&
   [Object.prototype, null].includes(Object.getPrototypeOf(x));
-/** 앞뒤 빈칸 없는 256자 이하의 ID인지 본다. */
 export const id = x => typeof x === 'string' && x.trim() === x && x.length > 0 && x.length <= 256;
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-/** 판 ID와 출처로 영수증 열쇠를 만든다. */
 export const receiptKey = (runId, source) => JSON.stringify([runId, source]);
-/** 저장 실패의 이유(code)를 담은 오류. */
 export class SaveError extends Error {
   constructor(code, message = code) { super(message); this.name = 'SaveError'; this.code = code; }
 }
-/** 조건이 거짓이면 저장 오류를 낸다. */
 export function check(ok, code = 'invalid-input', message) {
   if (!ok) throw new SaveError(code, message);
 }
@@ -35,7 +29,6 @@ const quoteKey = k => {
   if (q === undefined) { q = JSON.stringify(k) + ':'; if (keyJson.size < 4096) keyJson.set(k, q); }
   return q;
 };
-/** 같은 내용이면 늘 같은 글자가 되도록 값을 적는다(저장할 수 없는 값은 거절). */
 export function canonical(value, seen = new Set()) {
   if (value === null) return 'null';
   const t = typeof value;
@@ -74,7 +67,6 @@ export function canonical(value, seen = new Set()) {
   seen.delete(value);
   return out;
 }
-/** 저장할 수 있는 값인지 검사하며 복사한다. */
 export const copy = value => JSON.parse(canonical(value));
 
 // A damaged record can contain noncanonical JSON (undefined, holes, NaN, cycles).
@@ -115,19 +107,16 @@ export async function productIdentity(catalog, descriptor) {
 }
 
 export const envelopeChecksum = body => digest('squad-ar:save:1', body);
-/** 백업 파일이 바뀌지 않았는지 보는 검사값. */
 export const backupChecksum = envelope => digest('squad-ar:backup:1', envelope);
 const guardOf = ({ revision, writerEpoch, writerId, lineage, receipts }) =>
   ({ revision, writerEpoch, writerId, lineage, receipts });
 const guardDigest = guard => digest('squad-ar:receipt-floor:1', guard);
-/** 저장본에 복구 기준과 전체 내용의 검사값을 붙인다. */
 export async function seal(body) {
   const recoveryIntegrity = await guardDigest(guardOf(body));
   const guarded = { ...body, recoveryIntegrity };
   return { ...guarded, integrity: await envelopeChecksum(guarded) };
 }
 
-/** 망가진 저장본에서도 영수증 기준만은 믿을 수 있는지 검사한다. */
 export async function verifyRecoveryFloor(raw, identity) {
   const floor = recoveryFloorShape(raw, identity);
   check(raw.recoveryIntegrity === await guardDigest(floor), 'unverified-receipts');
@@ -147,7 +136,6 @@ function recoveryFloorShape(raw, identity) {
 }
 const keyOf = o => receiptKey(o.runId, o.source);
 
-/** 진행 중인 판 · 장면 · 정산 기록의 모양을 검사한다. */
 export function validActive(active) {
   if (active === null) return;
   check(record(active) && ['battle', 'scene', 'pending-settlement'].includes(active.kind) &&
@@ -172,7 +160,6 @@ export function validCommands(commands, revision) {
   }
 }
 
-/** 저장본의 모양과 검사값을 모두 확인한다. */
 export const verify = (envelope, identity) => verifyEnvelope(envelope, identity, true);
 /** Structural verify of an envelope this writer just produced with seal(): same checks as verify() except the two
  * digests, which seal() computed from this exact body a moment earlier (recomputing them only repeats the same

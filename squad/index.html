@@ -44,7 +44,7 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--ink); color: var(--text); }
-body { word-break: keep-all; overflow-wrap: break-word; }   /* 한글이 낱말 가운데서 끊기지 않게 */
+body { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }   /* 한글이 낱말 가운데서 끊기지 않게 */
 body {
   font-family: var(--body);
   -webkit-font-smoothing: antialiased;
@@ -520,9 +520,6 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 #rotate span { display: block; font-size: 48px; margin-bottom: 10px; }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { #rotate { display: grid; } }
 @keyframes tipIn { from { opacity: 0; transform: translate(-50%, -8px); } }
-body.has-sp #toast { top: calc(max(12px, env(safe-area-inset-top)) + 100px); }
-body.has-sp.sp-wrap #toast { top: calc(max(12px, env(safe-area-inset-top)) + 136px); }
-body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 172px); }
 #toast { position: fixed; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 64px); transform: translateX(-50%); width: max-content; max-width: min(420px, 90vw); text-align: center; z-index: 40; pointer-events: none; padding: 10px 16px; border-radius: 14px; background: var(--amber); color: var(--amber-ink); font-family: var(--display); font-size: 16px; border: 3px solid var(--edge); box-shadow: 0 4px 0 var(--edge); white-space: pre-line; }
 
 /* 46.3 특별 구간 끝 병력 증감: 분대 뒤쪽 빈 길(영웅 버튼 바로 위)에 큰 띠(늘면 파랑 · 줄면 빨강) — 앞 게이트를 가리지 않게 */
@@ -859,8 +856,6 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #scrSet[data-save-only] #setList, #scrSet[data-save-only] #setLog, #scrSet[data-save-only] #setStory { display: none; }
 #scrTown[data-static-village] .town-strip { max-height: 55dvh; overflow-y: auto; touch-action: pan-y; }
 #scrTown[data-static-village] #townFacilities { position: static; width: 100%; max-height: none; overflow: visible; padding: 4px; }
-#scrTown[data-static-village] #townFacilityList { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
-#scrTown[data-static-village] .town-service-button { min-height: 44px; font: 600 14px var(--body); }
 #scrTown[data-static-village] .town-service-heading { font: 600 14px var(--body); margin: 4px 0; }
 .village-tabs { display: grid; gap: 6px; margin-bottom: 12px; flex: none; }
 .village-tab-list { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -875,13 +870,20 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <div id="hud" class="live-hud-product" hidden>
   <div class="hud-top"><div class="hud-goal">
+    <div class="hud-stage"><div class="hud-lvl"><span id="hudLbl">레벨</span> <span id="hudL">1</span> <span id="hudTime" hidden role="timer"></span></div><span id="hudGoal" hidden></span></div>
     <div class="prog" aria-hidden="true"><i id="hudBar"></i></div>
     <div id="bossBar" hidden><span id="bossName">보스</span><span id="bossPats" class="boss-pats" aria-label="보스 패턴"></span><div class="bar"><b id="bossGhost"></b><i id="bossFill"></i></div><span id="bossEta" hidden role="timer"><span id="bossEtaT"></span></span></div>
   </div><button id="btnPause" aria-label="일시정지" title="일시정지 (Esc)"></button></div>
-  <div id="hudLiveStatus" hidden></div>
+  <!-- 위 = 주요 정보와 판 내내 가는 성장, 왼쪽 = 잠깐 가는 성장, 오른쪽 = 영웅, 아래 = 안 봐도 되는 것 -->
+  <div class="hud-perm"><div id="spChips" aria-label="무기와 함께하는 특수병"></div><div id="fxChips" aria-label="탄 효과와 유물"></div><div id="foeChips" aria-label="적 변이"></div></div>
+  <div class="hud-sides">
+    <div class="hud-side" id="hudSideL"><div id="hudLiveStatus" hidden></div><div id="hudEffects" hidden></div></div>
+    <div class="hud-side hud-side-r"><div id="hudHero" hidden></div><div class="hud-tally"><span id="hudKills" hidden></span><span id="hudDistance"></span></div></div>
+  </div>
   <div id="stageStartNotice" hidden role="status"></div>
   <div id="hudBossNear" hidden></div>
-  <div class="hud-bottom"><div class="hud-basic"><div class="hud-lvl"><span id="hudLbl">레벨</span> <span id="hudL">1</span> <span id="hudTime" hidden role="timer"></span></div><span id="hudRegion"></span><span class="hud-coins coinchip" id="hudCoins" role="img" aria-label="코인 0">0</span></div><div id="spChips" aria-label="함께하는 특수병"></div></div>
+  <div id="hudRecovery" hidden></div>
+  <div class="hud-bottom"><span id="hudRegion"></span><span class="hud-coins coinchip" id="hudCoins" role="img" aria-label="코인 0">0</span></div>
 </div>
 <button id="skillMode" type="button" hidden aria-label="대장 스킬 자동 발동" aria-pressed="false"><span id="skillModeText">수동</span></button>
 <button id="skillBtn" type="button" hidden aria-label="대장 스킬"><span class="face" id="skillFace"></span><span class="lbl" id="skillLbl">스킬</span></button>
@@ -950,7 +952,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     </div>
     <div class="town-facilities" id="townFacilities" hidden>
       <h2 class="town-service-heading">마을 메뉴</h2>
-      <div id="townFacilityList" class="town-facility-list"></div>
+      <nav id="townFacilityList" class="village-groups" aria-label="마을 기능군"></nav>
     </div>
     <div class="town-facilities" id="townMenu" hidden>
       <div class="town-facilities-head"><h2>메뉴</h2><button id="townMenuClose" type="button" aria-label="메뉴 닫기">×</button></div>
@@ -1016,7 +1018,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   <div class="sheet">
     <h2><span>지역 선택</span> <button id="levelsBack" class="back" data-back="title" data-focus>닫기</button></h2>
     <button id="mapSettlement" class="btn primary" hidden>이야기 계속</button>
-    <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 회차">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 회차">▶</button></div>
+    <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 장">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 장">▶</button></div>
     <div class="map-jumps" id="mapJumps">
       <select id="mapChapter" aria-label="지역 바로가기"></select>
       <button id="mapCurrent" type="button">현재 위치</button>
@@ -1064,7 +1066,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <button class="btn camp-roster" type="button">영웅 성장 · 편성</button><div id="upgList" class="stack"></div>
     <div id="upgAmmoBox">
     <h3>탄종 <small id="ammoStars" class="muted"></small></h3>
-    <p class="muted" style="font-size:13px;margin:0 0 8px">이야기를 진행하면 새 탄종이 열려요.</p>
+    <p class="muted" style="font-size:13px;margin:0 0 8px">새 탄종: 시나리오 진행 필요</p>
     <div id="ammoList" class="stack"></div>
     </div>
     <button id="upgBack" class="btn" data-back="title" data-focus>돌아가기</button>
@@ -1137,7 +1139,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <progress id="fieldQuestProgress"></progress>
         <p>2장의 선택 목표예요. 완료하면 현장 노트 1개를 얻어요.</p>
       </div>
-      <p id="fieldQuestAlert" class="field-notice" role="status" hidden>비상 — 게시판이 멈췄어요</p>
+      <p id="fieldQuestAlert" class="field-notice" role="status" hidden>밤 행렬을 막은 뒤 이용 가능</p>
       <div id="fieldQuestRegions" class="field-regions" role="group" aria-label="의뢰 지역"></div>
       <h3 id="fieldQuestChapter"></h3>
       <ol class="field-list" id="fieldQuestList" aria-labelledby="fieldQuestChapter"></ol>
@@ -1155,7 +1157,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="ld-window ld-list"><div id="fieldLabBody" class="field-body ssd-scroll">
       <div class="field-summary">
         <b id="fieldLabNotes"></b>
-        <p>단계마다 하나를 골라요. 원정에만 적용돼요.</p>
+        <p>단계별 1개 선택 · 원정 전용 (준비 중)</p>
       </div>
       <ol class="field-list" id="fieldLabRows" aria-label="연구 단계"></ol>
     </div></div>
@@ -1198,7 +1200,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="goal" id="cardGoal"></div>
     <div class="unit-tip" id="cardUnit" hidden></div>
     </div></div></div>
-    <button class="card-hero" id="cardHero" hidden></button>
+    <div class="card-prep-actions"><button class="card-hero" id="cardHero" hidden></button><button class="btn" id="cardUpg" hidden>강화</button></div>
     <button class="btn primary card-go off" id="cardGo">출격!</button>
     <button class="btn small" id="cardQuestBack" data-back="title" hidden>돌아가기</button>
   </div>
@@ -1273,7 +1275,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     </div>
     <div class="stack result-actions">
       <button id="resPrimary" class="btn primary" data-focus>다음 레벨</button>
-      <div class="row"><button id="resLoad" class="btn" hidden>출격 정비</button><button id="resUpg" class="btn">강화</button><button id="resMenu" class="btn" style="position:relative">마을로<i class="nudge" id="resDot" hidden></i></button></div>
+      <div class="row"><button id="resMenu" class="btn" style="position:relative">마을로<i class="nudge" id="resDot" hidden></i></button></div>
     </div>
   </div>
 </section>
@@ -1335,18 +1337,18 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="muted" id="logEmpty" hidden>이 버전에는 아직 플레이 기록이 없어요.</p>
     <h3 id="logRecent">최근 판</h3><ul id="logList" class="notes-list"></ul>
     <button id="logMore" class="btn small" aria-expanded="false" aria-controls="logList" hidden></button>
-    <h3>피해 몫 <small class="muted">무한모드 · 판마다 몫의 평균</small></h3><div id="logDmg" class="log-bars"></div>
-    <h3>총별 평균 보스</h3><div id="logGun" class="log-bars"></div>
-    <h3>주력(피해 1위)별 평균 보스</h3><div id="logMain" class="log-bars"></div>
-    <h3>총 + 가장 높은 탄 효과별 평균 보스</h3><div id="logBuild" class="log-bars"></div>
-    <h3>걸린 적 변이별 평균 보스</h3><div id="logMut" class="log-bars"></div>
-    <h3>전멸한 까닭</h3><div id="logDeath" class="log-bars"></div>
-    <h3>전멸한 구간</h3><div id="logBand" class="log-bars"></div>
-    <h3>병사를 잃은 까닭 <small class="muted">판마다 몫의 평균</small></h3><div id="logLost" class="log-bars"></div>
+    <h3>피해 순위 <small class="muted">무한모드 평균</small></h3><div id="logDmg" class="log-bars"></div>
+    <h3>총별 기록 <small class="muted">잡은 보스 평균</small></h3><div id="logGun" class="log-bars"></div>
+    <h3>주력 무기별 기록</h3><div id="logMain" class="log-bars"></div>
+    <h3>총 · 탄 조합별 기록</h3><div id="logBuild" class="log-bars"></div>
+    <h3>적 특성별 기록</h3><div id="logMut" class="log-bars"></div>
+    <h3>패배 원인</h3><div id="logDeath" class="log-bars"></div>
+    <h3>패배한 구간</h3><div id="logBand" class="log-bars"></div>
+    <h3>병력 손실 원인</h3><div id="logLost" class="log-bars"></div>
     <details id="logActions">
       <summary>기록 관리</summary>
       <p class="muted">최근 300판을 이 기기에 저장해요. 복사와 삭제는 모든 버전에 적용돼요.</p>
-      <div class="row"><button id="logCopy" class="btn small">JSON 복사</button><button id="logClear" class="btn small">전체 기록 삭제</button></div>
+      <div class="row"><button id="logCopy" class="btn small">기록 복사</button><button id="logClear" class="btn small">전체 기록 삭제</button></div>
       <textarea id="logRaw" aria-label="전체 기록 JSON" hidden readonly></textarea>
     </details>
     </div></div></div>
@@ -1399,7 +1401,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <span class="raid-odds" aria-hidden="true" hidden><i></i></span>
       </button>
       <button id="rdHire" class="raid-action">
-        <b>완전 위임</b><strong id="rdHireOdds"></strong>
+        <b>경비 고용</b><strong id="rdHireOdds"></strong>
         <small id="rdHireS"></small>
         <small id="rdHireReward" class="raid-payout"></small>
       </button>
@@ -1410,7 +1412,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     </details>
     <details class="raid-detail" id="rdConsBox">
       <summary>소모품 <span id="rdConsN"></span></summary>
-      <p>확률은 자동 방어에, 나머지 효과는 직접 방어에 들어요.</p>
+      <p>확률: 자동 방어용<br>나머지: 직접 방어용</p>
       <div class="rd-cons" id="rdCons"></div>
     </details>
     <details class="raid-detail" id="rdIntel">
@@ -1440,7 +1442,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <h2 id="gdTitle">수비대 막사</h2>
       <button id="gdBack" class="btn small" data-back="title" data-focus>마을로</button>
     </header>
-    <div class="defense-tabs" id="gdTabs" role="group" aria-label="막사 항목"><button type="button" data-panel="team" aria-controls="gdBody">병력</button><button type="button" data-panel="units" aria-controls="gdBody">병과</button><button type="button" data-panel="kits" aria-controls="gdBody">장비</button><button type="button" data-panel="plans" aria-controls="gdBody">설계도</button></div>
+    <div class="defense-tabs" id="gdTabs" role="group" aria-label="막사 항목"><button type="button" data-panel="team" aria-controls="gdBody">병력</button><button type="button" data-panel="units" aria-controls="gdBody">분대</button><button type="button" data-panel="kits" aria-controls="gdBody">장비</button><button type="button" data-panel="plans" aria-controls="gdBody">설계도</button></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="gdScroll"><div>
     <p class="raid-line" id="gdLine"></p>
     <div id="gdBody"></div>
@@ -1454,7 +1456,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <h2 id="ftTitle">방어 시설</h2>
       <button id="ftBack" class="btn small" data-back="title" data-focus>마을로</button>
     </header>
-    <div class="defense-tabs" id="ftTabs" role="group" aria-label="시설 항목"><button type="button" data-panel="repair" aria-controls="ftBody">복구</button><button type="button" data-panel="base" aria-controls="ftBody">일반 시설</button><button type="button" data-panel="attack" aria-controls="ftBody">공격 시설</button></div>
+    <div class="defense-tabs" id="ftTabs" role="group" aria-label="시설 항목"><button type="button" data-panel="repair" aria-controls="ftBody">수리</button><button type="button" data-panel="base" aria-controls="ftBody">일반 시설</button><button type="button" data-panel="attack" aria-controls="ftBody">공격 시설</button></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="ftScroll"><div>
     <p class="raid-line" id="ftLine"></p>
     <div id="ftBody"></div>

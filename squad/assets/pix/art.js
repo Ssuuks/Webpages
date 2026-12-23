@@ -15,6 +15,22 @@ import { HERO64 as CLICK_DOT } from './hero64/click.js';
 
 export const OUT = '#2B1D2E';
 
+/* 공용 색 램프(모든 지역 공통) */
+export const RAMP = {
+  outline: OUT,
+  white: '#FFFFFF',
+  skin: '#FFD2AE',
+  blush: '#FF8FA8',
+  team: ['#DDF3FF', '#6CC0FF', '#3E8BEA', '#2B5EB8', '#2D3D74'],
+  pack: ['#E2AE62', '#A8733C'],
+  gun: '#596277',
+  zgreen: ['#C9E36A', '#8FD16A', '#5E9E4B'],
+  zcloth: ['#9A73D1', '#6A4BA0', '#4A3D6E'],
+  danger: ['#FFC2B3', '#FF5D5D', '#E8384F', '#A92644'],
+  gold: ['#FFF09A', '#FFD84A', '#FFC93C', '#D08A12'],
+  wood: ['#F0C27E', '#C98A4E', '#8E5A30'],
+  grey: ['#E8ECF2', '#C9CED6', '#9AA2B0'],
+};
 
 /* 게이트·의미 색: 파랑 = 좋음, 빨강 = 나쁨. 땅·연석은 이 색들과 ΔE 20 이상 떨어져야 한다(테스트). */
 export const SEMANTIC = {
@@ -74,6 +90,20 @@ export const PAL = {
 
 /* ---------------- 분대 병사(뒷모습, 12×12 → 외곽선 포함 14×14) ---------------- */
 const B12 = '............';
+const SOL_HEAD = [
+  '..hhhhhh....',
+  '.hhHHhhhh...',
+  'hhHhhhhhhb..',
+  'hhhhhhhhbb.g',
+  'hhhhhhhbbb.g',
+  'sBBBBBBBBs.g',
+];
+const SOL_BODY = [
+  '.cOooooOc..g',
+  'ccOooooOcc.g',
+  'scOOOOOOcsg.',
+  '.nnnnnnnn...',
+];
 /* 통통 튀는 걸음 4프레임: 닿기(눌림, 다리 1줄) / 지나가기(늘어남, 한 발 듦) */
 const LEGS = [
   [B12, null, '..kk..kk....'],
@@ -99,6 +129,36 @@ function crowdFrames(head, body, w) {
   return [0, 1, 2, 3].map((f) => walk(head, body, f, w)).concat([walk(head, body, 0, w), idle2(head, body, w)]);
 }
 
+/* 의무병: 흰 철모 + 분홍 하트(빨간 십자 없음), 분홍 구급 가방, 총 없음 */
+const MED_HEAD = [
+  '..hHHhhh....',
+  '.hXXhXXhh...',
+  'hHXXXXXhhb..',
+  'hhhXXXhhbb..',
+  'hhhhXhhbbb..',
+  'sBBBBBBBBs..',
+];
+const MED_BODY = [
+  '.cOxxxxOc...',
+  'ccOxWWxOcc..',
+  'scOxxxxOcs..',
+  '.nnnnnnnn...',
+];
+/* 저격수: 챙 넓은 부시햇 + 어깨 위로 솟은 긴 총열 */
+const SNP_HEAD = [
+  '...........G',
+  '...hhhhh...g',
+  '..hHHhhhb..g',
+  '..hhhhhhbbGG',
+  'BBBBBBBBBBBg',
+  '.rrsrrrrsr.g',
+];
+const SNP_BODY = [
+  '.cOooooOc..g',
+  'ccOottoOcc.g',
+  'scOOOOOOcsg.',
+  '.nnnnnnnn...',
+];
 /* 로켓병: 주황 철모 + 머리 위로 솟은 올리브색 발사관 */
 const RKT_HEAD = [
   '..........EE',
@@ -148,9 +208,138 @@ const FLM_THROW = pad(['.........f..', '.........F..', '..hhhhhh.s..', '.hhHYhhh
    외곽선 포함 18×18 · 22×22 · 30×22(렌더러 TIER 표와 같다). 뒷모습, 발·궤도는 맨 아래 줄,
    어느 프레임이나 격자 폭 끝까지 채운다(닻 기준 왼쪽·오른쪽 반폭이 같게). 프레임: 걷기 0~3, 서기 4~5.
    muzzles = 프레임마다 총구 끝 칸(격자 좌표, 외곽선 빼고 — 병사 시트와 같은 약속), muzzle = 걷기 1 프레임의 것. */
+const blank = (w, h) => Array.from({ length: h }, () => '.'.repeat(w));
+const stack = (w, ...parts) => pad([].concat(...parts), w);
 
+/* 분대장(16×16): 금띠 + 금별 철모, 안테나 달린 무전기 배낭, 나무 손잡이 긴 소총 */
+const SQ10_TOP = [
+  '.Y..............',
+  '.g..hhhhh.......',
+  '.ghhHHhhhhh....G',
+  '.hHHhhyhhhhb...g',
+  'hHHhyyYyyhhbb..g',
+  'hHhhhyyyhhhbb..g',
+  'hhhhhyhyhhbbb.oO',
+  'hhhhhhhhhhbbb.oO',
+  'yyyyyyyyyyydd.gg',
+  'sBBBBBBBBBBBs.gg',
+  '.cOoooooooOc..gg',
+  'ccOooGoGooOccsoO',
+  'scOOOOOOOOOcc.OO',
+  '.nnnnnnnnnnn....',
+];
+const SQ10_LEGS = [
+  [true, null, '..kkk...kkk.....'],
+  [false, '..kkk...nnn.....', '........kkk.....'],
+  [true, null, '..kkk...kkk.....'],
+  [false, '..nnn...kkk.....', '..kkk...........'],
+];
+function sq10Walk(f) {
+  const [low, a, b] = SQ10_LEGS[f];
+  return stack(16, low ? blank(16, 1) : [], SQ10_TOP, a ? [a] : [], [b]);
+}
+function sq10Frames() {
+  // 숨쉬기: 배낭 윗줄을 눌러 머리가 1px 내려온다(병사와 같은 방식)
+  const idle2 = stack(16, blank(16, 2), SQ10_TOP.slice(0, 10), SQ10_TOP.slice(11), ['..kkk...kkk.....']);
+  return [0, 1, 2, 3].map(sq10Walk).concat([sq10Walk(0), idle2]);
+}
 
+/* 중장갑병(20×20): 금 테두리 큰 어깨 갑옷 + 팔뚝, 금 볏 철모(옆으로 새는 바이저 빛), 등의 동력 상자(빛나는 전지), 오른 어깨 위 개틀링(금 고리) */
+const HV_HELM = [
+  '..hhyhh..',
+  '.hHHyhhh.',
+  'hHHhyhhhb',
+  'hHhhyhhbb',
+  'vhhhyhhbv',
+  'vBBBBBBBv',
+];
+const HV_PAD_L = ['..yyy.', '.yhhhy', 'yhHhhb', 'yhhhbb', 'ybbbbB', '.BBBB.'];
+const HV_PAD_R = ['.yyy..', 'yhhhy.', 'hHhhby', 'hhhbby', 'bbbbBy', '.BBBB.'];
+const HV_ARM = ['bbB', 'bBB', 'gGg'];
+const HV_BACK = [
+  '..nnnnn..',
+  '..nvVvn..',
+  '..nvvvn..',
+  '.bnnnnnb.',
+  'bbbbbbbbB',
+  'yyyyyyyyd',
+  '.nnnnnnn.',
+];
+const HV_GUN = ['.GGG.', 'GgKgG', 'gGgGg', 'gGgGg', 'yyyyd', 'GgggG', 'gGggg', '.ggg.'];
+function hvTop() {
+  let r = blank(20, 15);
+  r = over(r, 4, 8, HV_BACK);
+  r = over(r, 1, 12, HV_ARM);
+  r = over(r, 13, 12, HV_ARM);
+  r = over(r, 0, 6, HV_PAD_L);
+  r = over(r, 11, 6, HV_PAD_R);
+  r = over(r, 4, 2, HV_HELM);
+  r = over(r, 15, 0, HV_GUN);
+  return r;
+}
+const HV_LEGS = [
+  [true, ['....bbb...bbb.......', '....hBb...hBb.......', '...nnnn..nnnn.......', '...gggg..gggg.......']],
+  [false, ['....bbb...bbb.......', '....hBb...hBb.......', '...nnnn...bBb.......', '...gggg..nnnn.......', '.........gggg.......']],
+  [true, ['....bbb...bbb.......', '....hBb...hBb.......', '...nnnn..nnnn.......', '...gggg..gggg.......']],
+  [false, ['....bbb...bbb.......', '....hBb...hBb.......', '....bBb..nnnn.......', '...nnnn..gggg.......', '...gggg............']],
+];
+function hvWalk(f, top = hvTop()) {
+  const [low, legs] = HV_LEGS[f];
+  return stack(20, low ? blank(20, 1) : [], top, legs);
+}
+function hvFrames() {
+  const top = hvTop();
+  const idle2 = stack(20, blank(20, 2), top.slice(0, 11), top.slice(12), HV_LEGS[0][1]);
+  return [0, 1, 2, 3].map((f) => hvWalk(f, top)).concat([hvWalk(0, top), idle2]);
+}
 
+/* 전차(28×20): 뒤에서 본 꼬마 전차 — 파란 차체, 납작한 포탑(뒤에 흰 별 — 분대장 철모의 금별과 다르게, 위에 해치), 앞(화면 위)으로 뻗은 포신, 포탑 높이까지 솟은 궤도 덮개(앞줄 뒤에 가려도 전차로 보이게), 움직이는 궤도, 배기관 연기, 주황 미등 */
+const TK_BARREL = ['gGGg', 'gggg', '.Gg.', '.Gg.', '.Gg.'];
+const TK_TURRET = [
+  '........gGg.',
+  '..hhhhhhBBBh',
+  '.hHHhhhhhhhb',
+  'hHhhhWhhhhbb',
+  'hhhWWWWWhhbb',
+  'hhhhWWWhhbbb',
+  'bbbbabaabbbB',
+  'BBBBBBBBBBBB',
+];
+const TK_HULL = [
+  '.hhhhhhhhhhhhhhhh.',
+  'hHhhhhhhhhhhhhhhhb',
+  'bbbbbbbbbbbbbbbbbB',
+  'beebbbbbbbbbbbbeeB',
+  'bbbbbbBBBBBBbbbbbB',
+  'BBBBBBBBBBBBBBBBBB',
+  '.BBBBBBBBBBBBBBBB.',
+];
+const TK_PIPE = ['Gg', 'gg', 'gg'];
+/* 궤도 발판: 4줄 주기, 걷기 프레임마다 1줄씩 위로 흐른다(뒤에서 보면 바닥에서 위로 감겨 올라간다) */
+const TK_CLEAT = ['qGGGGq', 'qggggq', 'qqqqqq', 'qqqqqq'];
+function tkTread(ph) {
+  const rows = ['.hhhh.', 'hHhhhb', 'BBBBBB'];
+  for (let j = 0; j < 9; j++) rows.push(TK_CLEAT[(j + ph) & 3]);
+  rows.push('.qqqq.');
+  return rows;
+}
+const TK_PUFF = [[20, 6, ['aa', 'Aa']], [21, 4, ['aa.', 'aaA', '.A.']]];
+function tkFrame(ph, dy, puff) {
+  let r = blank(28, 20);
+  // 포신 → 포탑 → 배기관 → 차체 → 궤도(앞에서 덮는다) → 연기
+  r = over(r, 12, dy, TK_BARREL);
+  r = over(r, 8, 3 + dy, TK_TURRET);
+  r = over(r, 20, 9 + dy, TK_PIPE);
+  r = over(r, 5, 11 + dy, TK_HULL);
+  r = over(r, 0, 7, tkTread(ph));
+  r = over(r, 22, 7, tkTread(ph));
+  if (puff) r = over(r, puff[0], puff[1] + dy, puff[2]);
+  return r;
+}
+function tankFrames() {
+  const [p0, p1] = TK_PUFF;
+  return [tkFrame(0, 1, p0), tkFrame(1, 0, p1), tkFrame(2, 1, p0), tkFrame(3, 0, p1), tkFrame(0, 1, null), tkFrame(0, 0, p0)];
+}
 
 /* 앞모습 병사(철창 속 포로·승리용): 손 흔들기 2프레임 + 우는 얼굴(감은 눈 아래 ㅠㅠ 눈물 줄기, 벌린 입).
    모자 5줄 + 얼굴 3줄 + 몸 5줄 = 13줄. 눈은 격자 x 2~3·8~9, y 5줄째(0부터) — 눈물 효과를 붙일 자리 */
@@ -733,7 +922,6 @@ for (const k of Object.keys(BIOME_PATCH)) Object.assign(BIOME[k], BIOME_PATCH[k]
 Object.assign(BIOME, BIOME_EXTRA);
 /* 지역 → 종류 → 시트(보스는 아래에서 SKIN[bid].boss를 더한다). 시트가 없으면 기본 종류 이름 */
 export const SKIN = FOE_SKIN;
-/** 지역 전용 그림이 있으면 그 이름을, 없으면 원래 이름을 돌려준다. */
 export const skinOf = (kind, bid) => (SKIN[bid] && SKIN[bid][kind]) || kind;
 /* 지역 기본 그림과 별도 페이지를 쓰는 회차 보스 — renderer.prepBiome이 쉬는 틈에 굽는다 */
 export function biomeSheets(bid) {
