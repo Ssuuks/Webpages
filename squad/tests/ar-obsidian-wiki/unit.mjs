@@ -321,3 +321,22 @@ test('Wording rules reject what goes stale by itself, and impact names hand-writ
   assert.ok(hit.includes(page));
   assert.ok(!hit.some(f=>f.includes('/objects/weapons/')),'generated pages are rebuilt, not reviewed');
 });
+
+test('Code map separates what the game runs from what only remains in the source',async()=>{
+  const {analyze}=await import('../../tools/code-map.mjs');
+  const {by,mods,loaded,items}=analyze(), use=k=>by.get('assets/'+k)?.use;
+  assert.ok(loaded.has('assets/battle/runtime.js')&&loaded.size>100);
+  // 게임이 실제로 지나가는 길
+  for(const k of ['main.js#pauseStats','domain/defense.js#reduceDefense','domain/roster.js#reduceRoster','persistence/repository.js#createRepository','battle/growth.js#createGrowth','store.js#capStage'])assert.equal(use(k),'사용',k);
+  // 이름만 남은 옛 길
+  for(const k of ['save.js#saveRun','store.js#save','defense.js#buildFac','mates.js#callMany'])assert.equal(use(k),'시험·도구',k);
+  assert.equal(by.get('assets/roster.js#AMMO').replaced.to,'assets/catalog/combat-tuning.js#AMMO_LIVE');
+  // 모든 함수가 자기 파일 문서에 한 번씩 있고, 게임이 안 쓰는 함수에는 경고가 있다.
+  for(const f of mods.keys()){
+    const page=readFileSync(new URL('code/'+f.slice(7).replace(/\.m?js$/,'.md'),root),'utf8');
+    for(const i of items.filter(i=>i.file===f&&i.kind!=='값')){
+      const rows=page.split('\n').filter(l=>l.startsWith('| `'+i.name+'` |'));
+      assert.equal(rows.length,1,i.key);assert.equal(rows[0].includes('⚠'),i.use!=='사용'||!!i.replaced,i.key);
+    }
+  }
+});

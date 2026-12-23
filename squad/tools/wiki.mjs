@@ -2,7 +2,8 @@
 //   node squad/tools/wiki.mjs                만들기: 모든 생성물과 문서 속 수치를 제품 코드에서 다시 채운다
 //   node squad/tools/wiki.mjs check          검사: 어긋난 곳을 한 번에 모두 보고한다(쓰지 않음)
 //   node squad/tools/wiki.mjs find <말…>     찾기: 이름·별칭·ID·코드 파일로 읽을 문서를 고른다
-//   node squad/tools/wiki.mjs impact [기준]  영향: 기준(기본 origin/main) 이후 바뀐 파일을 근거로 삼는 손글 문서와, 위키에 없는 새 코드 파일
+//   node squad/tools/wiki.mjs code <이름>    코드: 함수·값 하나의 위치, 게임 사용 여부, 부르는 곳과 부르는 것(그때 계산)
+//   node squad/tools/wiki.mjs impact [기준]  영향: 기준(기본 origin/main) 이후 바뀐 파일을 근거로 삼는 손글 문서와, 설명 문서가 없는 새 코드 파일
 import {execFileSync} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {posix as path} from 'node:path';
@@ -10,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)), W='squad/work/base-remaster/wiki';
 // 순서가 의미를 갖는다: 문서 목록과 이미지 색인은 Git에 올린 파일을 읽으므로 마지막.
-const GENERATORS=['build-obsidian-objects','build-obsidian-wiki','build-obsidian-combat-wiki','build-obsidian-narrative-links','build-product-image-wiki','build-obsidian-directory'];
+const GENERATORS=['build-code-map','build-obsidian-objects','build-obsidian-wiki','build-obsidian-combat-wiki','build-obsidian-narrative-links','build-product-image-wiki','build-obsidian-directory'];
 const read=p=>readFileSync(root+p,'utf8');
 const walk=d=>readdirSync(root+d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(d+'/'+x.name):x.name.endsWith('.md')?[d+'/'+x.name]:[]);
 const short=p=>p.slice(W.length+1);
@@ -65,7 +66,7 @@ const norm=s=>s.toLowerCase().replace(/[\s·_-]+/g,'');
 export function find(query,limit=5){
   const words=query.split(/\s+/).map(norm).filter(Boolean), whole=norm(query), out=[];
   for(const file of walk(W)){
-    if(/\/directory(?:-index\.md|\/)/.test(file))continue;
+    if(/\/directory(?:-index\.md|\/)|\/wiki\/code(?:-index\.md|-unused\.md|\/)/.test(file))continue;
     const p=page(file), names=p.names.map(norm), body=norm(p.text);
     const headings=[...p.text.matchAll(/^#{2,4} (.+)$/gm)].map(m=>m[1]);
     let score=names.includes(whole)?100:0;
@@ -91,6 +92,11 @@ export function impact(changed){
 
 async function build(check){
   const failures=[];
+  // 시스템 문서가 옛 경로가 섞인 파일을 ‘원본’으로 들면, 지금 쓰는 경로도 하나 이상 함께 들어야 한다.
+  await import('./code-map.mjs').then(({analyze})=>{const {replaced}=analyze();
+    for(const f of walk(W+'/objects/systems')){const t=new Set(linksOf(f,read(f)).map(l=>l.target.replace(/^squad\//,'')));
+      for(const [old,r] of replaced)if(t.has(old)&&!r.to.some(x=>t.has(x)))failures.push(short(f)+': '+old+'에는 옛 함수가 섞여 있습니다. 원본에 현재 경로도 넣으세요: '+r.to.join(', '));}
+  }).catch(e=>failures.push('코드 분석: '+e.message));
   const {fillFacts}=await import('./wiki-facts.mjs').catch(e=>{failures.push('수치 읽기: '+e.message);return {};});
   if(fillFacts)for(const file of walk(W)){
     const text=read(file);if(!text.includes('<!--fact:'))continue;
@@ -110,14 +116,40 @@ async function build(check){
 
 const inBase=(base,p)=>{try{execFileSync('git',['cat-file','-e',base+':'+p],{cwd:root,stdio:'ignore'});return true;}catch{return false;}};
 
+/** 함수·값·파일 하나를 지금 코드에서 바로 분석해 보여 준다. brief면 요약만. */
+async function showCode(query,brief=false){
+  const {analyze}=await import('./code-map.mjs'), {items,by,mods,replaced}=analyze();
+  const q=query.trim().replace(/^squad\//,''), nm=f=>f.replace(/^assets\//,'');
+  const doc=f=>W+'/code/'+nm(f).replace(/\.m?js$/,'.md'), warn={'사용':'게임에서 사용','시험·도구':'⚠ 게임은 쓰지 않음(시험·도구만)','미사용':'⚠ 아무 데서도 안 씀'};
+  const files=[...mods.keys()].filter(f=>f===q||nm(f)===q||/\.m?js$/.test(q)&&f.endsWith('/'+q));
+  for(const f of files){
+    const r=replaced.get(f), bad=items.filter(i=>i.file===f&&i.use!=='사용').length;
+    console.log('[파일] squad/'+f+(mods.get(f).role?' — '+mods.get(f).role:'')+'\n  함수 목록: '+doc(f)+(bad?'\n  ⚠ 게임이 쓰지 않는 이름 '+bad+'개':'')+(r?'\n  ⚠ '+r.why+' → '+r.to.map(nm).join(', '):''));
+  }
+  const [n,hint]=q.split('#').reverse(), found=items.filter(i=>i.name===n&&(!hint||i.file.endsWith(hint)));
+  // 게임이 실제로 쓰는 것부터 보여 준다. 같은 이름이 여러 파일에 있을 수 있다.
+  for(const i of found.sort((a,b)=>Number(b.use==='사용')-Number(a.use==='사용')||a.key.localeCompare(b.key)).slice(0,brief?4:20)){
+    console.log('['+i.kind+'] '+i.name+' — squad/'+i.file+':'+i.line+'\n  '+warn[i.use]+(i.doc?' · '+i.doc:''));
+    if(i.replaced)console.log('  ⚠ '+i.replaced.why+' → '+i.replaced.to.replace('assets/',''));
+    else if(i.use!=='사용'&&replaced.has(i.file))console.log('  현재 경로: '+replaced.get(i.file).to.map(nm).join(', '));
+    if(brief)continue;
+    const list=(label,keys)=>keys.length&&console.log('  '+label+': '+keys.slice(0,25).map(k=>nm(k)+(by.get(k)&&by.get(k).use!=='사용'?'(⚠)':'')).join(', ')+(keys.length>25?' 외 '+(keys.length-25)+'곳':''));
+    list('부르는 곳',i.callers);list('쓰는 것',i.calls);if(i.helpers.length)console.log('  시험·도구에서 같은 이름: '+i.helpers.slice(0,6).join(', ')+(i.helpers.length>6?' 외 '+(i.helpers.length-6)+'개':''));
+  }
+  return files.length+found.length>0;
+}
+
 async function main([cmd='build',...args]){
   if(cmd==='build'||cmd==='check'){
     const failures=await build(cmd==='check');
     for(const f of failures)console.error('✗ '+f);
     if(failures.length){console.error('\n'+failures.length+'건. 생성물·수치는 `node squad/tools/wiki.mjs`로 고치고, 나머지는 문서를 고친 뒤 다시 실행하세요.');process.exitCode=1;}
     else console.log(cmd==='check'?'WIKI OK':'위키 갱신 완료. 새 파일은 git add 뒤 한 번 더 실행하세요.');
+  }else if(cmd==='code'){
+    if(!await showCode(args.join(' '))){console.log('그런 이름의 함수·값·파일이 없습니다: '+args.join(' '));process.exitCode=1;}
   }else if(cmd==='find'){
-    const hits=find(args.join(' '));
+    const query=args.join(' '), code=/^[\w$./-]+$/.test(query)&&await showCode(query,true), hits=find(query,code?3:5);
+    if(!hits.length&&code)return;
     if(!hits.length){console.log('일치 문서 없음. '+W+'/index.md의 질문 표에서 시작하세요.');process.exitCode=1;return;}
     for(const h of hits)console.log(h.title+(h.id?' ('+h.id+')':'')+'\n  '+h.file+(h.heading?' → “'+h.heading.replace(/<!--.*?-->/g,'')+'”':'')+'\n  '+h.line);
   }else if(cmd==='impact'){
@@ -126,9 +158,9 @@ async function main([cmd='build',...args]){
     const rows=impact(changed);
     console.log(rows.length?'이 변경의 파일을 근거로 드는 손글 위키 '+rows.length+'개. 설명이 여전히 맞는지 읽고, 틀리면 같은 PR에서 고친다.':'영향받는 손글 위키 없음.');
     for(const r of rows)console.log('- '+short(r.file)+' ← '+r.hit.map(p=>p.replace(/^squad\/(?:assets\/)?/,'')).join(', '));
-    const cited=new Set(walk(W).flatMap(f=>linksOf(f,read(f)).map(l=>l.target)));
+    const cited=new Set(walk(W).filter(f=>!f.includes('/wiki/code')).flatMap(f=>linksOf(f,read(f)).map(l=>l.target)));
     const fresh=changed.filter(p=>/^squad\/assets\/(?!pix\/).+\.js$/.test(p)&&!/generated/.test(p)&&existsSync(root+p)&&!cited.has(p)&&!inBase(base,p));
-    if(fresh.length)console.log('\n새 코드 파일인데 위키에 없음. 해당 시스템 문서의 ‘원본’에 추가한다.\n'+fresh.map(p=>'- '+p).join('\n'));
-  }else{console.error('사용법: node squad/tools/wiki.mjs [build|check|find <말>|impact [기준]]');process.exitCode=2;}
+    if(fresh.length)console.log('\n새 코드 파일인데 이를 설명하는 시스템 문서가 없음. 해당 시스템 문서의 ‘원본’에 추가한다.\n'+fresh.map(p=>'- '+p).join('\n'));
+  }else{console.error('사용법: node squad/tools/wiki.mjs [build|check|find <말>|code <이름>|impact [기준]]');process.exitCode=2;}
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===(await import('node:fs')).realpathSync(process.argv[1]))await main(process.argv.slice(2));

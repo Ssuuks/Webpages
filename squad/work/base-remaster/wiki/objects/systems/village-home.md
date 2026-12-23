@@ -19,6 +19,7 @@ aliases: ["정착지", "SSD7", "HOME", "마을", "마을 소식", "소식", "알
 - [assets/settlementart.js](../../../../../assets/settlementart.js)
 - [assets/newsview.js](../../../../../assets/newsview.js)
 - [assets/domain/village.js](../../../../../assets/domain/village.js)
+- [assets/app/commands.js](../../../../../assets/app/commands.js)
 
 ## 관련 객체
 

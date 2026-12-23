@@ -18,6 +18,7 @@ aliases: ["원정 성장", "파견", "연구소", "연구", "유물"]
 - [assets/domain/progress.js](../../../../../assets/domain/progress.js)
 - [assets/townview.js](../../../../../assets/townview.js)
 - [assets/battle/endless-product.js](../../../../../assets/battle/endless-product.js)
+- [assets/app/commands.js](../../../../../assets/app/commands.js)
 
 ## 관련 객체
 

@@ -1,4 +1,4 @@
-// CG-01/02: V3 budgets are calculated here but are not installed as live attacks.
+// 전투 성장 V3의 공식과 계수. 새 본편 출격과 새 무한에서 forces.js·runtime.js가 읽어 실제 공격에 쓴다.
 export const WORLD_UNIT_MM = 1000;
 export const KILLS_PER_STEP = 100;
 export const DISTANCE_MM_PER_STEP = 10000;
