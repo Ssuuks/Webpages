@@ -21,7 +21,7 @@
 | 병과 | 전투 ID 및 능력 | 현행 출현 문턱 |
 | --- | --- | --- |
 | 의무병 | [`bspecial:medic` · `battle`](../../../../assets/catalog/battle-allies.js) · 회복 | 1회차 캠페인 <!--fact:special.medic-->L10<!--/fact--> |
-| 저격수 | [`bspecial:sniper`](../../../../assets/catalog/battle-allies.js) · 저격 | 1회차 캠페인 <!--fact:special.sniper-->L25<!--/fact--> |
+| 저격수 | [`bspecial:sniper`](../../../../assets/catalog/battle-allies.js) · 저격 | 1회차 캠페인 <!--fact:special.sniper-->L26<!--/fact--> |
 | 로켓병 | [`bspecial:rocket`](../../../../assets/catalog/battle-allies.js) · 범위 공격 | 1회차 캠페인 <!--fact:special.rocket-->L31<!--/fact--> |
 | 화염병 | [`bspecial:flame`](../../../../assets/catalog/battle-allies.js) · 화염 지대 | 무한 4단계(2회차 엔딩); 일반 캠페인 출현 없음 |
 

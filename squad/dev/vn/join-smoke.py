@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     expect(p.locator('#resPrimary')).to_have_text('다음 레벨')
     expect(p.locator('#resMenu')).to_be_hidden()
     assert p.locator('#cardGo').evaluate("el=>getComputedStyle(el,'::before').content") == 'none'
-    for selector in ('#resReplay','#resHelp','#resUpg'):
+    for selector in ('#resReplay','#resHelp'):
         expect(p.locator(selector)).to_be_hidden()
     track_screens = """() => {
         window.__sortieScreensShown=[];

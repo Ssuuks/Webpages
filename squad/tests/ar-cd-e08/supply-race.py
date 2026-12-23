@@ -12,12 +12,14 @@ with sync_playwright() as w:
    return p
  def click(p,s):p.locator(s).evaluate('e=>e.click()')
  a,b=page(),page()
- click(b,'#resUpg')
+ b.evaluate('__squad.startEndless()')
+ b.locator('#cardUpg').wait_for(state='visible')
+ click(b,'#cardUpg')
  a.evaluate('__squad.startEndless()')
  a.wait_for_function("__squad.mode==='card' && __squad.state?.endless")
  assert a.evaluate("__squad.state.squad.n")>12
  # A's card is already prepared. B buys normal +1 start for 40 coins in the real live UI.
- b.locator('#upgList .buy:not([disabled])').first.evaluate('e=>e.click()')
+ b.locator('#scrUpg .ssd-train button.ssd-item:enabled').first.evaluate('e=>e.click()')
  b.wait_for_function("JSON.parse(localStorage.getItem('squad.v1')).coins===260")
  click(a,'#cardGo')
  a.wait_for_function("__squad.mode==='title' || __squad.mode==='play' || __squad.mode==='pause'")

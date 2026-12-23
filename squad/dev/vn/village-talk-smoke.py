@@ -116,7 +116,14 @@ with sync_playwright() as pw:
         p.wait_for_function("window.__squad.mode==='title'");p.wait_for_timeout(1800)
         assert scene(p) is None,'the first village entry belongs to the guide';p.screenshot(path=shots/'a3-first-village.png')
         sortie(p,'#btnPlay');until(p,'c1p02_ep0');print('\n'.join(read(p,'a4-morning')))
+        until(p,'#cardGo');p.wait_for_function("!document.querySelector('#cardGo').classList.contains('off')")
+        tap(p,'#cardHero');until(p,'#ldOk');tap(p,'#ldOk');until(p,'#cardGo')
+        tap(p,'#cardUpg');until(p,'#upgBack')
+        assert p.locator('#scrUpg').get_attribute('data-ssd-train') is not None
+        tap(p,'#upgBack');until(p,'#cardGo')
+        assert p.evaluate("__squad.mode==='card' && __squad.state.L===16")
         outcome=battle(p);p.wait_for_timeout(2500);p.screenshot(path=shots/'a5-result.png')
+        assert p.locator('#scrResult .result-actions button:visible').all_inner_texts()==['다음 레벨' if outcome=='won' else '다시 도전','마을로']
         print('L16',outcome,p.locator('#scrResult').inner_text().replace('\n',' | ')[:500])
         tap(p,'#resMenu')
         p.wait_for_function("window.__squad.mode==='title'",timeout=9000)
@@ -127,8 +134,8 @@ with sync_playwright() as pw:
     p,errors=open_game(browser,16,False);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
     p.wait_for_timeout(2500);assert scene(p) is None,scene(p)
     # B. later saves: scene, then the matching notice in the same visit
-    for clear,want,title in () if 'b' not in parts else ((20,'c1_unlock_sniper','저격조'),(29,'c1_unlock_mg_tower','기관총탑'),(30,'c1_unlock_engineer','공병조'),(31,'c1p02_town_bell','종탑'),(35,'c1p02_town_lamp','조명등'),
-            (44,'c1_unlock_mortar','박격포'),(50,'c1_unlock_medic','의무조'),(60,'c1_unlock_scout','정찰조'),(66,'c1p04_infirmary_after','의무실')):
+    for clear,want,title in () if 'b' not in parts else ((30,'c1_unlock_sniper','저격조'),(29,'c1_unlock_mg_tower','기관총탑'),(31,'c1_unlock_engineer','공병조'),(32,'c1p02_town_bell','종탑'),(35,'c1p02_town_lamp','조명등'),
+            (40,'c1p02_town_crater','중화기조'),(44,'c1_unlock_mortar','박격포'),(50,'c1_unlock_medic','의무조'),(60,'c1_unlock_scout','정찰조'),(66,'c1p04_infirmary_after','의무실')):
         p,errors=open_game(browser,clear,True)
         g=p.evaluate("({due:window.__squad.data.guard?.open,seen:window.__squad.data.story.seen.filter(x=>/town|training|chief|familiar/.test(x))})");print(clear,g)
         p.evaluate('talkTest()');tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
@@ -156,17 +163,17 @@ with sync_playwright() as pw:
             if p.locator('#rrTown').is_visible():break
         print(clear,p.locator('#rrTitle').inner_text(),p.evaluate("window.__squad.data.guard.open"));return p,errors
     if 'd' in parts:
-        p,errors=defend(20);tap(p,'#rrTown');until(p,'c1_unlock_sniper');print('\n'.join(read(p,'d20')))
-        p.wait_for_timeout(1500);assert any('저격조' in x for x in p.locator('#scrNotice .notice-row').all_inner_texts());p.screenshot(path=shots/'d20-notice.png')
+        p,errors=defend(30);tap(p,'#rrTown');until(p,'c1_unlock_sniper');print('\n'.join(read(p,'d30')))
+        p.wait_for_timeout(1500);assert any('저격조' in x for x in p.locator('#scrNotice .notice-row').all_inner_texts());p.screenshot(path=shots/'d30-notice.png')
         assert not errors,errors
     # E. straight from the result to the barracks: hiring first still plays the scene, then the class is hired.
     if 'e' in parts:
-        p,errors=defend(20);tap(p,'#rrBarracks');p.wait_for_timeout(600)
+        p,errors=defend(30);tap(p,'#rrBarracks');p.wait_for_timeout(600)
         hire=p.locator('.upg',has_text='저격조').locator('button').first
         p.evaluate("[...document.querySelectorAll('[data-panel]')].filter(b=>!b.hidden&&/병과/.test(b.textContent)).forEach(b=>b.click())");p.wait_for_timeout(300)
         hire.scroll_into_view_if_needed();p.screenshot(path=shots/'e0-barracks.png');hire.tap();p.wait_for_timeout(500)
         assert scene(p)=='narrative-scene:c1_unlock_sniper',scene(p);assert p.evaluate("window.__squad.data.guard.units.length")==0
-        read(p,'e20',[7]);p.wait_for_timeout(1200);p.screenshot(path=shots/'e1-hired.png')
+        read(p,'e30',[7]);p.wait_for_timeout(1200);p.screenshot(path=shots/'e1-hired.png')
         print('hired',p.evaluate("window.__squad.data.guard.units.map(u=>u.cls)"));assert p.evaluate("window.__squad.data.guard.units.some(u=>u.cls==='sniper')")
         assert not errors,errors
         # and building first, after reopening the app in the village

@@ -4443,7 +4443,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_ep2",
-    "source": "lore/SCENARIO.md:342 #3db3027d2faa67e1",
+    "source": "lore/SCENARIO.md:342 #30841c12acbe467e",
     "data": {
       "title": "경계탑",
       "trigger": "card",
@@ -4570,7 +4570,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "“저 철창에도 긴 총 든 사람이 있어! 꺼내 주자!”",
+          "text": "“저기 경계탑으로 가 보자!”",
           "visual": {
             "background": "p02-outskirts",
             "actors": [
@@ -4589,7 +4589,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_ep2_after",
-    "source": "lore/SCENARIO.md:354 #791839e2ab56637e",
+    "source": "lore/SCENARIO.md:354 #d553b25115540270",
     "data": {
       "title": "경계 초소에서 나비를 만나다",
       "trigger": "after",
@@ -4803,7 +4803,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_nabi_training",
-    "source": "lore/SCENARIO.md:359 #6aded77cc7d69107",
+    "source": "lore/SCENARIO.md:359 #42adbfedd70620fe",
     "data": {
       "title": "과녁 두 개",
       "trigger": "event",
@@ -5464,7 +5464,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_arsenal",
-    "source": "lore/SCENARIO.md:388 #4501345bf9245bb1",
+    "source": "lore/SCENARIO.md:388 #b23e45b70ed00b13",
     "data": {
       "title": "무기고 앞",
       "trigger": "card",

@@ -140,7 +140,7 @@ const BOSS_WALK_DIST = BOSS_GAP - 2.5;
 /* 메커닉이 처음 나오는 레벨 */
 export const UNLOCK = {
   mul: 2, shoot: 2, wall: 3, summon: 3, hero: 2, crate: 4, runner: 4, spit: 5, cage: 10, medic: 10, saw: 6, brute: 7, div: 17,   // BT-C: ÷는 P02 L2(전역 17)
-  recruit: 10, sniper: 25, triple: 10, mul3: 10, rocket: 31,
+  recruit: 10, sniper: 26, triple: 10, mul3: 10, rocket: 31,
   toxic: 16, split: 36,   // 정예 좀비(SIM 10): 둘째·셋째 지역의 첫 레벨(BT-C 지역 배치)
 };
 
