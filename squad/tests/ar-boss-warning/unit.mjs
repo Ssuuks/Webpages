@@ -60,8 +60,8 @@ test('every boss attack shape can be left inside the road, and the catalog rejec
 test('the wide slam misses a full squad that leaves the middle for either edge',()=>{
   for(const id of ['city','lava','city-king','lava-king'])for(const side of [-1,1]){
     const s=arena(40,'bboss:'+id);let wide=0;
-    for(let i=0;i<60*20&&!s.result();i++){
-      const v=s.view(),w=v.telegraphs.find(t=>t.source==='boss'&&v.boss.patternRoles[t.pat]==='wide');
+    for(let i=0;i<60*60&&!wide&&!s.result();i++){ // until the wide slam comes up; it also leaves the close stomp to live that long
+      const v=s.view(),w=v.telegraphs.find(t=>t.source==='boss'&&['wide','crush'].includes(v.boss.patternRoles[t.pat]));
       s.step({tx:w?side*EDGE:0});
       const c=s.cues(),fired=c.find(x=>x.kind==='pattern'&&x.ok&&s.view().boss?.patternRoles[x.pat]==='wide');
       if(fired){wide++;assert.ok(!c.some(x=>x.kind==='loss'&&x.cause==='boss'),`${id} side ${side}`);}

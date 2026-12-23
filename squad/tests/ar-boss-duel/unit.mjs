@@ -39,7 +39,7 @@ test('six named bosses open different fights; each king keeps that fight and add
 
 test('every declared act really runs, with the shipped basics mixed in and an exposed window to win',()=>{
   for(const id of [...NAMED,...NAMED.map(x=>x+'-king')]){
-    const {cues}=play(id),seen=new Set(cues.filter(c=>c.kind==='pattern'&&c.ok).map(c=>roles(id)[c.pat]));
+    const {cues}=play(id,{seconds:75}),seen=new Set(cues.filter(c=>c.kind==='pattern'&&c.ok).map(c=>roles(id)[c.pat]));
     if(cues.some(c=>c.kind==='bossStagger'&&c.charge))seen.add('charge'); // a broken charge was still thrown
     for(const r of roles(id))assert.ok(seen.has(r),`${id} never used ${r}: ${[...seen]}`);
     if(id.endsWith('-king'))assert.ok(cues.some(c=>c.kind==='bossCombo'),id);
@@ -57,7 +57,7 @@ test('the exposed boss takes more damage from the same squad',()=>{
 });
 
 test('same input gives the same fight, and a checkpoint taken inside any act resumes it exactly',()=>{
-  for(const id of ['desert-king','snow-king','city-king','forest-king','lava-king','park-king','grand']){
+  for(const id of ['desert-king','snow-king','city-king','forest-king','lava-king','park-king','grand','mid-coal']){
     const o={seconds:30,hp:9000},a=play(id,o).s,b=play(id,{...o,each:(s,i)=>i%97===0&&!s.result()?restoreCampaignSession({content,checkpoint:clone(s.checkpoint())}):null}).s;
     assert.deepEqual(clone(b.checkpoint()),clone(a.checkpoint()),id);
   }
@@ -179,7 +179,9 @@ test('midbosses fight like their region boss, scaled down: same style and act, w
   const OWN={'mid-yeti':'snowball','mid-coal':'coal','mid-conductor':'march'}; // acts that belong to the body, not to the region boss
   for(const [mid,named] of pairs){
     const m=content.battle.require('bboss','bboss:'+mid).data,n=content.battle.require('bboss','bboss:'+named).data;
-    if(mid!=='mid-conductor')assert.deepEqual(m.style,n.style,mid); // the conductor stands back and conducts
+    const line=({advance,...s})=>s; // the same line to hold; a midboss leaves it sooner, for one blow instead of two
+    if(mid!=='mid-conductor')assert.deepEqual(line(m.style),line(n.style),mid); // the conductor stands back and conducts
+    if(m.style.advance){assert.ok(m.style.advance.first<=n.style.advance.first,mid);assert.ok((m.style.advance.strikes??0)<=1,mid);}
     assert.equal(m.patterns[0].role,OWN[mid]??n.patterns[0].role,mid);
     assert.ok(m.attack<n.attack&&m.gap>n.gap&&m.tier<n.tier,mid);
     assert.ok(m.patterns.length<=n.patterns.length&&!m.patterns.some(p=>p.kind==='combo'),mid);
@@ -237,6 +239,67 @@ test('the yeti rolls one snowball down the squad column: it grows with distance,
   assert.ok(hold.seen[0].r<.7&&hold.seen.every((b,i,a)=>!i||b.z>a[i-1].z||b.r>=a[i-1].r-1e-9),'grows while it rolls');
   assert.ok(hold.rest>=1,'broken ball opens the boss');
   assert.ok(Math.max(...leave.seen.map(b=>b.r))>1.35,'full size when it is not broken');assert.equal(leave.lost,0,'the other lane is safe');assert.ok(leave.rest>=1);
+});
+
+// 2026-12-23 user: bosses only drifted left and right at the far end; melee ones should come up and hit.
+const MELEE={snow:'sweep',city:'crush','mid-yeti':'stamp','mid-demolition':'stamp','mid-coal':'stamp',lava:'pound','snow-king':'sweep','city-king':'crush','lava-king':'pound'},STEPS=['forest','park','mid-mycelium','mid-conductor','forest-king','park-king'];
+test('every boss leaves its line: melee ones come up to the squad, strike and walk back; the others step in and out',()=>{
+  for(const id of [...Object.keys(MELEE),...STEPS]){
+    const gaps=[],style=content.battle.require('bboss','bboss:'+id).data.style;let strikes=0,tooFar=0;
+    play(id,{seconds:32,hp:2e5,troops:600,each:s=>{const v=s.view();if(!v.boss)return;const gap=v.boss.z-v.squad.z;gaps.push(gap);
+      for(const c of s.cues())if(c.kind==='pattern'&&c.ok&&roles(id)[c.pat]===MELEE[id]){strikes++;if(gap>6)tooFar++;}}});
+    const near=Math.min(...gaps),at=gaps.indexOf(near);
+    if(MELEE[id]){assert.ok(near<5.2,id+' came to '+near);assert.ok(strikes>=style.advance.strikes,id+' struck '+strikes);assert.equal(tooFar,0,id+' struck from afar');}
+    else assert.ok(near<=10.4,id+' came to '+near);
+    assert.ok(Math.max(...gaps.slice(at))>=Math.min(style.keep,13)-.5,id+' went back to '+Math.max(...gaps.slice(at)));
+  }
+});
+
+test('a close strike misses a squad that steps out of its warning, costs one that stays, and opens the boss only when it misses',()=>{
+  for(const id of ['snow','city','lava','mid-yeti','mid-demolition','mid-coal']){
+    const run=dodge=>{const {s}=arena(id,{troops:900,hp:9e5}),out={fired:0,lost:0,open:0,early:0};
+      for(let i=0;i<60*24&&!s.result();i++){const v=s.view(),w=v.telegraphs.find(t=>t.source==='boss'&&roles(id)[t.pat]===MELEE[id]);
+        s.step({tx:w&&dodge?(w.x>0?-4.4:4.4):0});const c=s.cues();
+        if(c.some(x=>x.kind==='pattern'&&x.ok&&roles(id)[x.pat]===MELEE[id])){out.fired++;out.lost+=c.filter(x=>x.kind==='loss'&&x.cause==='boss').reduce((n,x)=>n+x.amount,0);out.open+=c.some(x=>x.kind==='bossRest');}
+        else if(w&&w.judgeAt>v.t+.05&&c.some(x=>x.kind==='loss'&&x.cause==='boss')&&!v.telegraphs.some(t=>t!==w&&t.source==='boss'))out.early++;}
+      return out;};
+    const stay=run(false),leave=run(true);
+    assert.ok(stay.fired&&stay.lost>0,id+' '+JSON.stringify(stay));assert.ok(leave.fired&&leave.lost===0,id+' '+JSON.stringify(leave));
+    assert.equal(stay.open,0,id);assert.equal(leave.open,leave.fired,id);assert.equal(stay.early,0,id);
+  }
+});
+
+test('a boss never walks up behind something it threw: the strike and a rolling body do not come together',()=>{
+  for(const id of ['lava','lava-king','mid-coal']){
+    let visits=0;play(id,{seconds:60,hp:4e5,troops:90,each:s=>{const v=s.view();
+      if(s.cues().some(c=>c.kind==='bossAdvance')){visits++;assert.equal(v.foes.filter(f=>['bfoe:hot-drum','bfoe:hot-coal'].includes(f.def)&&f.z>v.squad.z-.5).length,0,id);}}});
+    assert.ok(visits>=1,id+' '+visits);
+  }
+});
+
+test('half HP lost during an advance never leaves the boss in the squad\'s face: it walks back before it calls anyone',()=>{
+  for(const id of ['snow','snow-king','grand']){
+    let during=0,called=0;
+    for(const hp of [5e3,7e3,9e3,12e3,16e3,2e4,25e3,3e4,4e4]){
+      const {s}=arena(id,{troops:300,hp});let visiting=false;
+      for(let i=0;i<60*40&&!s.result();i++){s.step({tx:0});const v=s.view();if(!v.boss)continue;const gap=v.boss.z-v.squad.z;
+        for(const c of s.cues()){if(c.kind==='bossPhase'&&visiting)during++;if(c.kind==='pattern'&&c.ok&&['rollcall','split'].includes(roles(id)[c.pat])){called++;assert.ok(gap>=9,`${id} hp ${hp} called from ${gap.toFixed(1)}`);}}
+        visiting=v.boss.duel.act==='sweep';}
+    }
+    assert.ok(called>=2&&(during>=1||id==='grand'),id+' '+JSON.stringify({during,called}));
+  }
+});
+
+test('a broken advance record is refused on restore, and a sound one continues the same',()=>{
+  const {s}=arena('snow',{hp:9e5,troops:600});let c=null;
+  for(let i=0;i<60*30&&!c;i++){s.step({tx:0});const x=s.checkpoint();if(x.battle.foes.boss?.duel.adv)c=clone(x);}
+  assert.ok(c,'saw an advance');
+  for(const adv of [{},{from:1,at:null},{from:1,at:'2',left:1},{from:1,at:null,left:-1},{from:1,at:null,left:1.5}]){
+    const bad=clone(c);bad.battle.foes.boss.duel.adv=adv;assert.throws(()=>restoreCampaignSession({content,checkpoint:bad}),JSON.stringify(adv));
+  }
+  const bad=clone(c);bad.battle.foes.boss.duel.nextAdv=null;assert.throws(()=>restoreCampaignSession({content,checkpoint:bad}));
+  const again=restoreCampaignSession({content,checkpoint:clone(c)});for(let i=0;i<600;i++){s.step({tx:0});again.step({tx:0});}
+  assert.deepEqual(clone(again.checkpoint()),clone(s.checkpoint()));
 });
 
 test('real stages: a midboss shows its act and an average squad clears it',()=>{

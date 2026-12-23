@@ -102,7 +102,7 @@ export const HEROES = {
     line: '목소리는 부대 최강, 용기는… 연습 중!',
     unlock: { type: 'clear', L: 1, text: '레벨 1을 깨면 합류' },
     num: { pump: [1.2, 1.4], dmg: [1.12, 1.25], guard: [0.1, 0.2] },
-    passive: { name: '돌격 대형', text: (lv) => `증원 게이트로 얻는 병력 +${pctOf(kitMod('mungchi-passive', 'gate.bonus', lv))}%` },
+    passive: { name: '돌격 대형', text: (lv) => `증원 게이트로 얻는 병력 +${Math.round(kitMod('mungchi-passive', 'gate.bonus', lv) * 1000) / 10}%` },
     skill: { name: '돌격 나팔', cd: 16, dur: 5, text: (lv) => `5초간 본대·특수병 공격력 +${pctOf(kitMod('mungchi-horn', 'attack.mul', lv) - 1)}%\n앞의 적을 밀치고 잠깐 멈춤` },
     /* 무한모드 개편 판(ENDGAME.md 46.7 — 게이트 대신 돌격): 패시브는 좀비에게 잃는 병사를 줄이고, 스킬은 게이트에 안 들고 불 때 충격파(HORN).
        캠페인·앞 단계 판은 위 그대로(보정표 caltable·cyctable과 지문이 그 규칙으로 잰 값) */
@@ -656,6 +656,11 @@ export const BOSS_PAT = {
   march: { name: '행진 지휘', do: '악대를 뚫어라', text: () => '지휘봉을 흔들면 악대가 박자에 맞춰 다가와요 — 다 뚫으면 빈틈이 생겨요' },
   snowball: { name: '눈덩이 굴리기', do: '눈덩이를 부숴라', text: () => '눈덩이가 구를수록 커져요 — 작을 때 부수거나 옆으로 비키면 빈틈이 생겨요' },
   hug: { name: '껴안기', do: '비켜라', text: () => '내가 선 자리로 뛰어들어요 — 비키면 엎어져서 빈틈이 생겨요' },
+  // 다가와 치기: 고유 싸움 사이에 앞으로 나와 가까이에서만 쓰는 공격
+  stamp: { name: '다가와 내려치기', do: '비켜라', text: () => '성큼 다가와 내려쳐요 — 붉은 원 밖으로 비키면 빈틈이 생겨요' },
+  pound: { name: '다가와 두 주먹', do: '비켜라', text: () => '성큼 다가와 두 주먹으로 내려쳐요 — 붉은 원 밖으로 비키면 빈틈이 생겨요' },
+  crush: { name: '다가와 밟기', do: '비켜라', text: () => '건물째 다가와 밟아요. 아주 아파요 — 붉은 원 밖으로 비키면 빈틈이 생겨요' },
+  sweep: { name: '다가와 휩쓸기', do: '비켜라', text: () => '미끄러지듯 다가와 앞을 휩쓸어요 — 옆으로 비키면 빈틈이 생겨요' },
   corner: { name: '몰아넣고 돌진', do: '빈 칸으로 — 돌진 대비', text: () => '한 칸으로 몰아넣은 뒤 곧바로 돌진해요' },
   patrol: { name: '교대 순찰', do: '빈 칸을 따라가라', text: () => '빈 칸이 한 칸씩 옮겨 가요 — 따라 걸으세요' },
   rewind: { name: '되감기', do: '순서를 거꾸로', text: () => '두 번 치고, 같은 자리를 거꾸로 한 번 더 쳐요' },

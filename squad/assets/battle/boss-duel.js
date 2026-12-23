@@ -3,20 +3,23 @@
 //   wave   summon pattern with `rest`: the boss is exposed once every summoned body is dead or behind the squad.
 //   wall   three moving walls, one weak (or one lane open); split  one or two decoys walk beside the real boss; throw  one body rolls from a lane;
 //          roll  one growing body down the squad's own column (a wave: broken or passed, the boss is exposed).
+//   advance (style.advance) between acts the boss leaves its line: a melee boss walks up and lands `strikes` close
+//          patterns, any other one steps in to `keep` for `stay` s and uses its `mix` basics there; then it walks back.
 //   pounce the boss jumps at a warned point and lies exposed; combo  an ordered list of lane warnings (kings).
 // Summoned bodies are sized by the time this squad needs to break them (`secs` of its measured fire), never more than
 // `share` of the boss HP: a weak squad is not walled off, a strong one tears through. Attacks follow the troops that
 // entered the arena (sublinear), so a hit means the same at 30 and at 800 soldiers.
 import { DT } from '../kernel/contracts.js';
 import { rand } from '../kernel/rng.js';
-import { EDGE } from './geometry.js';
+import { EDGE, hitHalf, radiusWithCap } from './geometry.js';
+import { SQUAD_R_CAP } from './content.js';
 import { aimStrike } from './strike-aim.js';
 
 export const LANES = Object.freeze([-10 / 3, 0, 10 / 3]);
 export const TROOP_REF = 80, TROOP_EXP = 0.75, TROOP_MIN = 0.35, TROOP_MAX = 8, SLOWEST_KILL = 60;
 /** The brawler stops this far in front of its contact distance so both bodies stay readable. */
 export const BRAWL_GAP = 2.2;
-const RETREAT = 12, SWING_WINDUP = 0.9, AFTER_REST = 0.4, MIX_GAP = 2.6, MIX_FIRST = 1;
+const RETREAT = 12, ARRIVED = 0.3, ADVANCE_MAX = 9,  SWING_WINDUP = 0.9, AFTER_REST = 0.4, MIX_GAP = 2.6, MIX_FIRST = 1;
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 
 export const troopScale = n => Math.min(TROOP_MAX, Math.max(TROOP_MIN, (Math.max(1, n) / TROOP_REF) ** TROOP_EXP));
@@ -26,8 +29,8 @@ function dealt(st) {
   for (const byDef of Object.values(st.stats.damage)) for (const [def, v] of Object.entries(byDef)) if (def.startsWith('bfoe:') || def.startsWith('bboss:')) sum += v;
   return sum;
 }
-export const createDuel = (ctx, walk) => ({ walk, k: troopScale(ctx.st.squad.n), t0: ctx.st.clock.t, dealt0: dealt(ctx.st), rest: 0, exposed: 1, back: null, swingAt: null, need: 0,
-  hop: null, nextHop: ctx.st.clock.t + 1.2, split: null, wave: null, combo: null, mixAt: 0 });
+export const createDuel = (ctx, walk, style) => ({ walk, k: troopScale(ctx.st.squad.n), t0: ctx.st.clock.t, dealt0: dealt(ctx.st), rest: 0, exposed: 1, back: null, swingAt: null, need: 0,
+  hop: null, nextHop: ctx.st.clock.t + 1.2, adv: null, nextAdv: ctx.st.clock.t + (style?.advance?.first ?? 0), split: null, wave: null, combo: null, mixAt: 0 });
 /** This squad's fire (HP per second) since the arena opened; a floor keeps a run that has not hit yet sane. */
 export function firepower(ctx, b, maxHp) {
   const t = Math.max(1, ctx.st.clock.t - b.duel.t0);
@@ -95,10 +98,49 @@ export function actUpdate(ctx, b, e, d) {
   }
   return u.wave ? 'mix' : null;
 }
+// ---------------- advance: the boss leaves its line, attacks from up close (or from nearer), walks back ----------------
+/** A boss whose advance is due lets the warnings on the road run out first. */
+export const advanceDue = (ctx, b, d) => !b.duel.adv && !!bossStyle(d, b)?.advance && ctx.st.clock.t + 1e-9 >= b.duel.nextAdv;
+/** Which patterns may start now: 'none' while it walks in (or is about to), 'close' / 'mix' once there, null = its own fight. */
+export function advanceOnly(ctx, b, d) {
+  const u = b.duel, a = bossStyle(d, b)?.advance;
+  if (!u.adv) return !advanceDue(ctx, b, d) ? null : ahead(ctx) ? 'mix' : 'none'; // something it threw is still on the road: it waits, basics go on
+  return u.adv.at === null || (a.strikes && u.adv.left <= 0) ? 'none' : a.strikes ? 'close' : 'mix';
+}
+/** A phase that keeps the same line keeps a running advance; another line calls the boss back to it first. */
+export function phaseAdvance(ctx, b, d) {
+  const u = b.duel, now = bossStyle(d, b), was = (b.phase > 1 ? d.phases[b.phase - 2].style : null) ?? d.style;
+  if (was.kind === now.kind && was.keep === now.keep) return;
+  if (u.adv && now.kind === 'hold') u.back = ctx.st.squad.z + now.keep;
+  u.adv = null; u.nextAdv = ctx.st.clock.t + (now.advance?.first ?? 0);
+}
+/** Start, arrival and end of an advance; called while no act, warning or repeat is running. */
+export function advanceTick(ctx, b, e, d) {
+  const u = b.duel, st = bossStyle(d, b), a = st?.advance, t = ctx.st.clock.t;
+  if (!a) return;
+  if (!u.adv) {
+    if (!advanceDue(ctx, b, d) || ahead(ctx)) return;
+    u.adv = { from: t, at: null, left: a.strikes ?? 0 };
+    ctx.cue({ kind: 'bossAdvance', melee: !!a.strikes });
+    return;
+  }
+  const v = u.adv;
+  if (v.at === null && e.z <= ctx.st.squad.z + a.keep + ARRIVED) { v.at = t; b.gapT = Math.min(b.gapT, t); }
+  const done = v.at !== null && (a.strikes ? v.left <= 0 && t + 1e-9 >= b.gapT - AFTER_REST : t >= v.at + a.stay);
+  if (!done && t < v.from + ADVANCE_MAX) return;
+  u.adv = null; u.nextAdv = t + a.every;
+  if (st.kind === 'hold') u.back = ctx.st.squad.z + st.keep;
+}
+/** A close strike opens the boss only when it hits nothing: the squad (at its real width) left the drawn shape. */
+export function closeMissed(ctx, x) {
+  const sq = ctx.st.squad, sh = ctx.content.l2.require('l2ability', x.ability).data.shape, body = hitHalf(radiusWithCap(sq.n, SQUAD_R_CAP));
+  return sh.kind === 'circle' ? Math.hypot(sq.x - x.x, sq.z - x.z) >= sh.radius.value + body
+    : Math.abs(sq.x - x.ox - (sq.z - x.oz) * x.dx / x.dz) >= sh.width.value / 2 + body;
+}
 /** Movement of a styled boss that is neither acting nor warning. Returns true when a hop started. */
 export function styleMove(ctx, b, e, d, reachZ) {
-  const u = b.duel, st = bossStyle(d, b), sq = ctx.st.squad, t = ctx.st.clock.t, pace = paceOf(b, e), step = st.speed * pace * (st.kind === 'hop' ? st.every + st.air : DT); // a hop covers the ground of its whole cycle
-  const goal = st.kind === 'brawl' ? reachZ + BRAWL_GAP : sq.z + st.keep;
+  const u = b.duel, st = bossStyle(d, b), sq = ctx.st.squad, t = ctx.st.clock.t, pace = paceOf(b, e), adv = u.adv ? st.advance : null, step = (adv ?? st).speed * pace * (st.kind === 'hop' ? st.every + st.air : DT); // a hop covers the ground of its whole cycle
+  const goal = st.kind === 'brawl' ? reachZ + BRAWL_GAP : sq.z + (adv ?? st).keep;
   const z = e.z > goal ? Math.max(goal, e.z - step) : st.kind === 'brawl' ? e.z : Math.min(goal, e.z + step);
   if (st.kind === 'hop') {
     if (t < u.nextHop || pace <= 0) return false;
@@ -107,7 +149,7 @@ export function styleMove(ctx, b, e, d, reachZ) {
     return true;
   }
   const dx = sq.x - e.x;
-  ctx.l2.move(b.l2, clampX(e.x + Math.sign(dx) * Math.min(Math.abs(dx), st.side * pace * DT)), z);
+  ctx.l2.move(b.l2, clampX(e.x + Math.sign(dx) * Math.min(Math.abs(dx), (adv?.side ?? st.side) * pace * DT)), z);
   return false;
 }
 export const inBrawl = (d, b, e, reachZ, slack = 0.2) => bossStyle(d, b)?.kind === 'brawl' && e.z <= reachZ + BRAWL_GAP + slack;
@@ -206,6 +248,7 @@ export function verifyDuel(need, d, boss, now) {
   need(!!u && fin(u.walk) && u.walk >= 0 && [u.k, u.t0, u.dealt0, u.rest, u.exposed, u.need, u.nextHop, u.mixAt].every(fin), at, 'duel clocks');
   need(u.k >= TROOP_MIN && u.k <= TROOP_MAX && u.t0 <= now + 1e-9 && u.exposed >= 1 && u.exposed <= 4 && (u.back === null || fin(u.back)) && (u.swingAt === null || fin(u.swingAt)), at, 'duel range');
   need(u.hop === null || (['r', 'air', 'x0', 'x1', 'z0', 'z1'].every(k => fin(u.hop[k])) && u.hop.air > 0 && u.hop.r >= 0 && u.hop.r <= 1 && (u.hop.strike === undefined || u.hop.strike === true)), at + '.hop', 'jump');
+  need(Number.isFinite(u.nextAdv) && (u.adv === null || (!!(boss.phase ? d.phases[boss.phase - 1]?.style ?? d.style : d.style).advance && fin(u.adv.from) && (u.adv.at === null || fin(u.adv.at)) && Number.isInteger(u.adv.left) && u.adv.left >= 0)), at + '.adv', 'advance');
   need(u.wave === null || (pat(u.wave.pat, p => p.kind === 'summon' && !!p.rest) && fin(u.wave.at)), at + '.wave', 'wave');
   need(u.split === null || (pat(u.split.pat, p => p.scene === 'split') && ['until', 'acc', 'find', 'z'].every(k => fin(u.split[k]))), at + '.split', 'split');
   need(u.combo === null || (pat(u.combo.pat, p => p.kind === 'combo' && Array.isArray(p.combo[u.combo.v])) && Number.isInteger(u.combo.i) && u.combo.i >= 0 && u.combo.i <= d.patterns[u.combo.pat].combo[u.combo.v].length && fin(u.combo.t0) && u.combo.k > 0), at + '.combo', 'combo');
@@ -215,7 +258,8 @@ export function verifyDuel(need, d, boss, now) {
 /** Read-only facts for the screen: what the boss is doing and what the player can do about it. */
 export function duelView(st, l2, def, b) {
   const u = b.duel, t = st.clock.t, d = def(b.def), role = i => d.patterns[i].role, slot = u.swingAt === null ? null : l2.slots(b.l2).find(s => s.ability === b.slots[d.clash]);
-  return { rest: u.rest > t ? u.rest - t : 0, act: u.split ? role(u.split.pat) : u.wave ? role(u.wave.pat) : u.combo ? role(u.combo.pat) : null,
+  const close = u.adv ? d.patterns.findIndex(p => p.close && b.slots[p.role] !== undefined) : -1;
+  return { rest: u.rest > t ? u.rest - t : 0, act: close >= 0 ? role(close) : u.split ? role(u.split.pat) : u.wave ? role(u.wave.pat) : u.combo ? role(u.combo.pat) : null,
     air: u.hop ? u.hop.r : null,
     swing: slot ? Math.max(u.swingAt, slot.next) - t : null, push: u.swingAt === null ? null : { damage: Math.min(b.acc, u.need), need: u.need } };
 }
