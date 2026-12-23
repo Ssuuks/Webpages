@@ -102,6 +102,26 @@ test('F27-03/04: daily plaza and camp query parity, stale day and invalid answer
   assert.deepEqual(relation(c,{...cmd,choice:0}).outcome,legacyAnswer);
   assert.equal(reduceRelationship(c.relationship,c,{...cmd,choice:0}).ok,false);
 });
+test('bond pace: thresholds, talk weight, support point and stages opened under the old thresholds stay open',()=>{
+  const c=context(),d=narrativeProjection(c);
+  d.bond={mungchi:{p:0,s:1,t:-1,q:0},fox:{p:0,s:1,t:-1,q:0}};
+  const m=d.bond.mungchi;
+  for(const [p,lv] of [[39,1],[40,2],[119,2],[120,3],[239,3],[240,4],[399,4],[400,5]]){m.p=p;assert.equal(B.bondLv(d,'mungchi'),lv,`p=${p}`);}
+  m.p=0;B.sortieBond(d,'mungchi',['fox']);
+  assert.deepEqual([m.p,d.bond.fox.p],[2,1]);
+  assert.equal(B.BOND.plaza,2);assert.deepEqual(B.BOND.camp,[4,8]);
+  Object.assign(m,{p:32,s:3});
+  assert.equal(B.bondLv(d,'mungchi'),3);
+  const news=[];B.syncBond(d,news);
+  assert.equal(m.s,3);assert.ok(!news.some(n=>n.id==='mungchi'));
+  const info=B.bondInfo(d,'mungchi');
+  assert.deepEqual([info.lv,info.next,info.ready,info.perks.deco],[3,240,false,'mate_mungchi']);
+});
+test('bond pace: support and campfire gains are shown only once they are open',()=>{
+  const d={maxL:6,cyc:{},endSeen:0,town:{place:{}}};
+  assert.deepEqual(B.bondGains(d),{lead:2,sup:0,talk:2,camp:null});
+  assert.deepEqual(B.bondGains({...d,maxL:16}).camp,[4,8]);
+});
 test('F27-05/06: pair, victory and shout read-only legacy parity',()=>{
   const c=context(),s={members:{'mate:mungchi':{p:100,s:5,t:-1,q:0},'mate:fox':{p:100,s:5,t:-1,q:0}},campDay:-1};
   const d=narrativeProjection({...c,relationship:s}),q=relationshipLines(s,c,['mate:mungchi','mate:fox']);

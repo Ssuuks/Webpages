@@ -167,6 +167,10 @@ export function createMatesView(ctx) {
     const episodes=el('section','ux-bond-stages');
     episodes.setAttribute('aria-label', '인연 이야기 1~5단계');
     episodes.append(el('h4','','인연 이야기'));
+    if(bond.next!==null){
+      const {lead,sup,talk,camp}=bond.gains;
+      episodes.append(el('p','',[`대장 출격 +${lead}`,sup&&`지원 출격 +${sup}`,`대화 +${talk}`,camp&&`특별 대화 +${camp[0]}~${camp[1]}`].filter(Boolean).join(' · ')));
+    }
     for(let lv=1;lv<=5;lv++){
       const unlocked=lv<=bond.lv;
       const episode=unlocked && ctx.bondEpisode?.(id,lv);
