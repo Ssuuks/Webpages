@@ -271,7 +271,7 @@ test('All 205 new story sorties and the five shipped map types are represented b
 });
 
 test('One command verifies every generated page, in-text value, link and wording rule',()=>{
-  const out=execFileSync(process.execPath,['--experimental-default-type=module','tools/wiki.mjs','check'],{cwd:squad,encoding:'utf8'});
+  const out=execFileSync(process.execPath,['tools/wiki.mjs','check'],{cwd:squad,encoding:'utf8'});
   assert.match(out,/WIKI OK/);
 });
 

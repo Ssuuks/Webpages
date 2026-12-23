@@ -104,7 +104,7 @@ async function build(check){
     catch(e){failures.push(e.message);}
   }
   for(const g of GENERATORS)try{
-    const out=execFileSync(process.execPath,['--experimental-default-type=module','squad/tools/'+g+'.mjs',...(check?['--check']:[])],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']});
+    const out=execFileSync(process.execPath,['squad/tools/'+g+'.mjs',...(check?['--check']:[])],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']});
     if(!check)console.log(out.trim().split('\n').at(-1));
   }catch(e){failures.push(g+': '+(String(e.stderr).match(/^\w*Error: (.+)$/m)?.[1]??e.message.split('\n')[0]));}
   for(const file of walk(W)){
