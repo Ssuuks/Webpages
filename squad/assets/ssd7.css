@@ -187,6 +187,10 @@ body #scrTown[data-static-village] .town-strip:has(>#townFacilities:not([hidden]
 }
 /* 전투 HUD의 .hud-coins 상자(테두리·바탕)가 코인 그림에 묻지 않게, 별은 옆 그림이 비치는 오른쪽 끝을 자른다 */
 i.hud-art.hud-coins{padding:0;border:0;border-radius:0;background-color:transparent}
+:is(.ssd-wallet,.town-res) i.hud-art{flex:none;background-image:var(--product-assets-town-hud-icons);background-size:400% 200%;background-repeat:no-repeat}
+:is(.ssd-wallet,.town-res) i.hud-coins{background-position:0 100%}
+:is(.ssd-wallet,.town-res) i.hud-parts{background-position:33.333% 100%}
+:is(.ssd-wallet,.town-res) i.hud-stars{background-position:66.667% 100%}
 i.hud-art.hud-stars{clip-path:inset(0 17% 0 0)}
 .ssd-wallet button[data-resource][hidden]{display:none}
 button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offset:1px;border-radius:8px}
@@ -1169,7 +1173,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrSet.ssd-frame.screen:not(#_)>.sheet .ssd-scroll .btn#resetAsk:not([hidden]){color:#ffb9ad;border-bottom:0}
 #scrSet.ssd-frame .sheet :is(.data-box,.data-box .row){display:block}
 #scrSet.ssd-frame .sheet #dataInfo{margin:10px 0 4px}
-#scrSet.ssd-frame .sheet .danger{margin:0;padding:0;border:0}
+#scrSet.ssd-frame .sheet .danger{margin:12px 0 0;padding:12px 0 0;border:0;border-top:1px solid #72505a}
 #scrSet.ssd-frame .sheet .danger .row,#scrBackup.ssd-frame .sheet .row{gap:8px}
 #scrBackup.ssd-frame .cmp{border-radius:0;background:none}
 #scrBackup.ssd-frame .cmp :is(td,th){border-bottom:1px solid #d9ecff30}

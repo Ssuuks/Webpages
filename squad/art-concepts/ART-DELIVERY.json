@@ -34895,12 +34895,6 @@
         "still": {
           "path": "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
           "sha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742"
-        },
-        "scene": {
-          "path": "assets/town/story-mungchi-join-motion.webp",
-          "sha256": "b9b647f8d54d95cd6b3936a3e68eae7f98aba4bf397caf795a6a533acbf71277",
-          "cut": 0,
-          "durationMs": 3000
         }
       },
       {
@@ -34908,13 +34902,6 @@
         "still": {
           "path": "art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
           "sha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359"
-        },
-        "scene": {
-          "path": "assets/town/story-moru-first-meeting-v10.webp",
-          "sha256": "a5fec2b9f654a78f9d373be3c645439efb920733286c4b6d795783a7e2280d5f",
-          "cut": 0.1875,
-          "durationMs": 3000,
-          "backdrop": "scene.c1-p01.join.fox.cg.motion-backdrop"
         }
       },
       {
@@ -34950,13 +34937,6 @@
         "still": {
           "path": "art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
           "sha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc"
-        },
-        "loop": {
-          "path": "art-concepts/br-character/sprite/sprite-idle-v01.webp",
-          "sha256": "2da5fd106a5a70fcc9b6cfd49b6cf408bd5f210aad90265417cd8ce226de7358",
-          "width": 720,
-          "height": 1280,
-          "durationMs": 3000
         }
       },
       {
@@ -34964,13 +34944,6 @@
         "still": {
           "path": "art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
           "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72"
-        },
-        "loop": {
-          "path": "art-concepts/br-character/newt/newt-idle-v01.webp",
-          "sha256": "6001427023020fa29acb2d6c7e029c663c2f10fb8e135dc4bb7193277d85cc84",
-          "width": 360,
-          "height": 640,
-          "durationMs": 2900
         }
       },
       {
@@ -35200,10 +35173,6 @@
       "source": "join:mate:newt:still"
     },
     {
-      "id": "product.art-concepts.br-character.newt.newt-idle-v01",
-      "source": "join:mate:newt:loop"
-    },
-    {
       "id": "product.art-concepts.br-character.newt.newt-vn-pose-happy-v01",
       "source": "delivery:fullbody.newt.vn.pose.happy.d6ecec51fc30"
     },
@@ -35282,10 +35251,6 @@
     {
       "id": "product.art-concepts.br-character.sprite.sprite-fullbody-v08-transparent",
       "source": "join:mate:sprite:still"
-    },
-    {
-      "id": "product.art-concepts.br-character.sprite.sprite-idle-v01",
-      "source": "join:mate:sprite:loop"
     },
     {
       "id": "product.art-concepts.br-character.sprite.sprite-vn-pose-happy-v01",
@@ -35966,14 +35931,6 @@
     {
       "id": "product.assets.town.story-mask",
       "source": "current:assets/town/story-mask.webp"
-    },
-    {
-      "id": "product.assets.town.story-moru-first-meeting-v10",
-      "source": "join:mate:fox:scene"
-    },
-    {
-      "id": "product.assets.town.story-mungchi-join-motion",
-      "source": "join:mate:mungchi:scene"
     },
     {
       "id": "product.assets.town.story-p01-dawn",
