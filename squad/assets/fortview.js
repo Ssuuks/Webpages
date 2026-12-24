@@ -157,7 +157,7 @@ export function createFortView(ctx) {
       const sc = scarred(d, F.id);
       const title = `${F.name}${lv ? ` ${lv}단계` : ''}`;
       let why = '';
-      if (!facUnlocked(d,F.id)) why = FACILITY_C02_REWARD[F.id] ? `2장 레벨 ${c02RewardLevel(FACILITY_C02_REWARD[F.id])} 승리 후` : `1장 레벨 ${FACILITY_UNLOCK[F.id]-1} 승리 후`;
+      if (!facUnlocked(d,F.id)) why = FACILITY_C02_REWARD[F.id] ? `2장 레벨 ${c02RewardLevel(FACILITY_C02_REWARD[F.id])} 클리어 필요` : `1장 레벨 ${FACILITY_UNLOCK[F.id]-1} 클리어 필요`;
       else if (sc) why = '먼저 수리 필요';
       else if (!c) why = '최고 단계';
       else if (c.lv === 1 && !F.dedicated && facCount(d) >= slots) why = '시설 칸이 찼어요';

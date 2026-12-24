@@ -119,7 +119,7 @@ const ammoRow = (id,name,text,scene) => ({id,cycle:2,L:c02RewardLevel(id),event:
 const featureRow = (feature,name,text,scene,facility,id=(facility?'fac-':'class-')+feature,cycle=1) => ({id,cycle,L:0,event:true,feature,facility,icon:facility?'gear':'crew',name,text,scene,
   label:facility?'방어 시설 보기':'수비대 보기',opens:facility?'fort':'guard'});
 export const MAJOR_UNLOCKS = Object.freeze([
-  {id:'watchtower',cycle:1,L:FACILITY_UNLOCK.tower-1,facility:true,icon:'gear',name:'감시탑',text:'자동 방어를 할 수 있어요',label:'방어 시설 보기',opens:'fort'},
+  {id:'watchtower',cycle:1,L:FACILITY_UNLOCK.tower-1,icon:'gear',name:'감시탑',text:'자동 방어를 할 수 있어요',label:'방어 시설 보기',opens:'fort'},
   featureRow('sniper','저격조','밤 행렬을 막을 때 저격수가 함께 나가요','c1_unlock_sniper',false),
   featureRow('heavy','중화기조','밤 행렬을 막을 때 로켓병이 함께 나가요','c1p02_town_crater',false),
   featureRow('engineer','공병조','길에 바리케이드를 세워 앞의 손실을 먼저 받아요','c1_unlock_engineer',false),

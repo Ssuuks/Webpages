@@ -207,7 +207,7 @@ function powerSummary(d, n, g, cons) {
 /* ---------- 무엇이 열렸나 · 값 ---------- */
 export const autoOpen = (d) => facOn(d, 'tower') > 0;
 /** 자동 방어를 못 쓰는 이유. */
-export const autoWhy = (d) => (facLv(d, 'tower') ? '감시탑 수리 필요' : '1장 3지역 클리어 필요 (감시탑)');
+export const autoWhy = (d) => (facLv(d, 'tower') ? '감시탑 수리 필요' : `1장 레벨 ${DEF.towerAt} 클리어 필요 (감시탑)`);
 /** 경비 고용(반드시 막는 방어)이 열렸는지 본다. */
 export const hireOpen = (d) => endedCycles(d) >= 1;
 /** 자동 방어 값(코인). */
