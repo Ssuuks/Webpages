@@ -360,6 +360,8 @@ test('real stages: an average squad that never moves loses to every named boss a
   assert.deepEqual(wins,[]);
   // C02 L15, L55 and L70 are won by a moving squad in ar-cd-bal, with their length and acts.
   for(const L of [25,40])assert.equal(runBossStage(content,L,{bot:'person1',chapter:2}).outcome,'won','2:'+L);
+  // L50 must remain winnable with a normal reaction delay and occasional missed warnings.
+  const city=runBossStage(content,50,{bot:'person1'});assert.equal(city.outcome,'won',JSON.stringify(city));
 });
 
 test('real stages: an average formation sees the fight and wins it; finals show their combo',()=>{
