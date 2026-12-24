@@ -14,6 +14,7 @@ Shared read-only HUD presentation; never queries or advances the battle session
 | `bossHudModel` | 공개 |  |  |
 | `centerIn` |  |  | The skill button is fixed in the same CSS coordinate space as the boss anchor |
 | `dot` |  |  |  |
+| `effectDescription` |  |  |  |
 | `growthStatusModel` | 공개 |  |  |
 | `hudStatusModel` | 공개 |  |  |
 | `leaderLevelEffect` | 공개 |  | Only the permanent level's base-attack increase: no in-run growth or temporary modifiers |
@@ -29,3 +30,4 @@ Shared read-only HUD presentation; never queries or advances the battle session
 | `setPair` |  |  | '처치 44' -› 이름은 작게, 값은 크게 |
 | `setText` |  |  |  |
 | `shortEffect` |  |  | 왼쪽 칸은 한 줄만: 등장 이름은 길 위 큰 글자가 이미 알리고, 여럿에게 걸린 효과는 대상 나열을 뺀다 |
+| `signedPct` |  |  |  |

@@ -223,11 +223,22 @@ test('BG3 HUD repeated read-only projection does not change the actual BR run',a
     a.session.step(input);b.session.step(input);
     syncCampaignView(a.screen,a.session,{events:true});
     const v=hudStatusModel(a.screen);bossHudModel(a.screen);
-    if(v.effects.some(e=>e.label.includes('피해 감소')))seen=true;
+    if(v.effects.some(e=>e.label==='피해 −35%'))seen=true;
   }
   assert.ok(seen,'Bori timed skill reached HUD from BR');
   assert.deepEqual(a.session.view(),b.session.view());
   assert.deepEqual(a.session.checkpoint(),b.session.checkpoint());
+});
+
+test('real timed hero effects show the exact catalog level, target and signed change',async()=>{
+  const {labContent,launchLab}=await import('../../testlab/encounter.js');
+  for(const [id,labels] of [['mungchi',['본대·특수병 화력 +12%']],['fox',['충돌 손실 −45%']],['newt',['특수병·영웅 화력 +25%','특수병·영웅 공격속도 +15%']]]){
+    const a=launchLab(labContent,{level:1,scenario:'empty',troops:50,hero:id,heroLevel:1,charged:true});
+    a.session.step({dir:0,skill:true});
+    syncCampaignView(a.screen,a.session,{events:true});
+    const v=hudStatusModel(a.screen);for(const label of labels)assert.ok(v.effects.some(e=>e.label===label),id+': '+JSON.stringify(v.effects));
+    assert.ok(a.screen.timedMods.some(m=>m.effects.some(e=>Number.isFinite(e.value))));
+  }
 });
 
 test('BG3 HUD suppresses only live status during skill cut-in and restores current values',()=>{

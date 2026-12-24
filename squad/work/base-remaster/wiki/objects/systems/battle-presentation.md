@@ -13,6 +13,8 @@ aliases: ["도트", "군집", "도로", "VFX", "이펙트", "대형", "렌더"]
 
 영웅의 타격·스킬과 공용 피격·폭발·쓰러짐·파워업 효과는 장면마다 새로 그린 도트를 한 번 구워 두고 순서대로 넘긴다. 색과 장면은 `hero-fx-clips.js`, 영웅별 순서는 `hero-vfx.js`의 `HERO_FX`, 공용 신호와 장면의 짝은 `common-fx.js`에 있다. 맞은 몸은 하얗게 지우지 않고 밝은 면만 달아오른다. 저사양 화질은 예전 그림을 쓴다.
 
+대장 레벨·기본 공격 증가분·전투 성장은 얼굴과 수동/자동 버튼 위에 함께 표시한다. 처치·거리는 상단에 유지한다. 일시 강화는 BR의 실제 효과값(지원 증폭 포함), 적용 대상과 남은 시간을 읽고, 무기 단계 화력은 기본 무기 대비 누적 증가율로 표시한다. 표시를 위해 전투/저장 수치를 바꾸지 않는다.
+
 ## 원본
 
 - [assets/render.js](../../../../../assets/render.js)
@@ -20,6 +22,8 @@ aliases: ["도트", "군집", "도로", "VFX", "이펙트", "대형", "렌더"]
 - [assets/pix/bg3-native-roster.js](../../../../../assets/pix/bg3-native-roster.js)
 - [assets/pix/hero-vfx.js](../../../../../assets/pix/hero-vfx.js)
 - [assets/pix/common-fx.js](../../../../../assets/pix/common-fx.js)
+- [assets/battle/hud-status.js](../../../../../assets/battle/hud-status.js)
+- [assets/battle/hud-status.css](../../../../../assets/battle/hud-status.css)
 - [assets/battle/projection.js](../../../../../assets/battle/projection.js)
 
 ## 관련 객체

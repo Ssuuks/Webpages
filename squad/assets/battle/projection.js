@@ -51,7 +51,7 @@ function fieldTelegraphs(st, ctxDef) {
   return out;
 }
 // growthPace: false without V3, else the mode's growth pace (growth.js GROWTH_PACE).
-export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false, troopPromotion=false, crowd=null, skillGain=0) {
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false, troopPromotion=false, crowd=null, skillGain=0, resolvedContributions) {
   const promotion=activeTroopPromotion(st.growth,st.clock.tick);
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
@@ -105,7 +105,12 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     rewards:(st.stats.rewards??[]).map(x=>({...x})),
     bodies,
     timedMods: ['run','arena','offer'].includes(st.clock.phase) ? [...st.mods.filter(m=>m.left!==null&&m.left>0).map(m=>({mod:m.mod,owner:m.owner,src:m.src,lv:m.lv,left:m.left,uses:m.uses,
-      effects:def(m.mod).effects.map(e=>({kind:e.kind,src:e.src?[...e.src]:[],targetIds:e.targetIds?[...e.targetIds]:[]}))})),
+      effects:def(m.mod).effects.map(e=>{
+        const actual=resolvedContributions?.(e.kind).find(c=>c.inst===m&&c.e===e)?.v ?? e.value?.[m.lv-1];
+        return {kind:e.kind,src:e.src?[...e.src]:[],targetIds:e.targetIds?[...e.targetIds]:[],
+          ...(Number.isFinite(actual)?{value:actual}:{}),...(e.of?{of:e.of}:{}),
+          ...(e.causes?.length?{causes:[...e.causes]}:{})};
+      })})),
       ...(promotion?[{mod:'troop-promotion',owner:'growth',src:'body',left:(st.growth.promotion.untilTick-st.clock.tick)*DT,
         promotion, effects:[{kind:'attack.mul',src:['body'],targetIds:[]}]}]:[])] : [],
     telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t))],

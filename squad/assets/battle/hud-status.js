@@ -32,8 +32,26 @@ const setPair=(el,text)=>{
   value.textContent=cut<0?'':text.slice(cut);el.replaceChildren(cut<0?text:text.slice(0,cut),value);
 };
 // 왼쪽 칸은 한 줄만: 등장 이름은 길 위 큰 글자가 이미 알리고, 여럿에게 걸린 효과는 대상 나열을 뺀다.
-const shortEffect=label=>label.replace(/^.* · /,'').replace(/^\S+·\S+ /,'');
+const shortEffect=label=>label.replace(/^.* · /,'');
 const number=n=>NUM0.format(Math.max(0,n));
+// Render individual real modifier values; don't add or multiply independent effects in the HUD.
+const MULTIPLIER_WORDS={
+  'attack.mul':'화력','attack.speed':'공격속도','heal.mul':'회복량','gain.mul':'증원 병력',
+  'facility.attack':'시설 화력','facility.dur':'시설 내구도','kit.charge':'스킬 충전',
+  'kit.duration':'스킬 지속','support.amp':'지원 효과','foe.move':'적 이동속도','boss.rate':'보스 공격속도'
+};
+const signedPct=v=>`${v<0?'−':'+'}${NUM1.format(Math.abs(v)*100)}%`;
+function effectDescription(e,fallback){
+  const v=e.value;if(!Number.isFinite(v))return fallback;
+  if(MULTIPLIER_WORDS[e.kind])return `${MULTIPLIER_WORDS[e.kind]} ${signedPct(v-1)}`;
+  if(e.kind==='loss.reduce')return `피해 −${NUM1.format(v*100)}%`;
+  if(e.kind==='loss.contact')return `충돌 손실 −${NUM1.format(v*100)}%`;
+  if(e.kind==='gate.reduce')return `게이트 손실 −${NUM1.format(v*100)}%`;
+  if(e.kind==='loss.evade')return `피해 회피 ${NUM1.format(v*100)}%`;
+  if(e.kind==='heal.periodic')return e.of==='lost'?`손실 병력 ${NUM1.format(v*100)}%/초 회복`:`초당 ${NUM1.format(v)}명 회복`;
+  if(e.kind==='gate.bonus')return e.of==='gain'?`게이트 증원 ${signedPct(v)}`:`게이트 증원 +${NUM1.format(v)}명`;
+  return fallback;
+}
 // Periodic hero regeneration and an active medic's separate L2 heal pulse are
 // different paths. Don't present the latter as a made-up per-second rate.
 // The regeneration is a share of the lost troops and slows down as they return, so only the rate now is true:
@@ -85,7 +103,7 @@ export function hudStatusModel(s){
       const def=EFFECTS[e.kind];if(!def)continue;
       const names=e.targetIds?.length?e.targetIds.map(id=>TARGETS(id)??ROLES[e.src?.[0]]??''): (e.src??[]).map(k=>ROLES[k]??'');
       const target=[...new Set(names.filter(Boolean))].join('·');
-      effects.push({key:JSON.stringify([m.mod,m.owner,m.src,i]),label:m.promotion?`${m.promotion.name} 등장! · 본대 화력 +${m.promotion.pct}%`:(target?target+' ':'')+def[0],icon:def[1],left:Math.ceil(m.left*10-(m.promotion?1e-8:0))/10});
+      effects.push({key:JSON.stringify([m.mod,m.owner,m.src,i]),label:m.promotion?`${m.promotion.name} 등장! · 본대 화력 +${m.promotion.pct}%`:(target?target+' ':'')+effectDescription(e,def[0]),icon:def[1],left:Math.ceil(m.left*10-(m.promotion?1e-8:0))/10});
     }
   }
   return {active,pool,rate,medic,effects};
@@ -234,7 +252,7 @@ const HUD_EDGE=8,HINT_TOP=124,HINT_RISE=64;
 const centerIn=(x,width,right)=>Math.min(right-width/2,Math.max(HUD_EDGE+width/2,x));
 
 /** 보스 머리 위 예고 · 남은 저지 피해 표시를 화면에 붙이고, 매 프레임 부를 갱신 함수를 돌려준다. */
-export function mountBossStatus(root,icon,skillButton,skillModeButton){
+export function mountBossStatus(root,icon,skillButton,skillModeButton,heroInfo){
   root.classList.add('live-hud-boss-near');
   let key='', sizing=null;
   return (s,anchor,intro=false)=>{
@@ -256,11 +274,11 @@ export function mountBossStatus(root,icon,skillButton,skillModeButton){
     let x=anchor.x;
     if(skillButton){
       const {innerWidth:w,innerHeight:h}=root.ownerDocument.defaultView;
-      const hidden=skillButton.hidden,extra=!!skillButton.querySelector?.('.live-hud-level-effect:not([hidden])'),sig=JSON.stringify([w,h,hidden,next,extra,skillModeButton&&!skillModeButton.hidden,skillButton.querySelector?.('#skillLbl')?.textContent]);
+      const hidden=skillButton.hidden,extra=!!skillButton.querySelector?.('.live-hud-level-effect:not([hidden])'),sig=JSON.stringify([w,h,hidden,next,extra,skillModeButton&&!skillModeButton.hidden,skillButton.querySelector?.('#skillLbl')?.textContent,heroInfo&&!heroInfo.hidden?heroInfo.textContent:'']);
       if(sizing?.sig!==sig||!sizing.width){
         const full=w-2*HUD_EDGE;
         root.style.maxWidth=full+'px';
-        const labels=[...(skillButton.querySelectorAll?.('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')??[]),...(skillModeButton&&!skillModeButton.hidden?[skillModeButton]:[])];
+        const labels=[...(skillButton.querySelectorAll?.('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')??[]),...(skillModeButton&&!skillModeButton.hidden?[skillModeButton]:[]),...(heroInfo&&!heroInfo.hidden?[heroInfo]:[])];
         const rects=labels.map(e=>e.getBoundingClientRect());
         const left=Math.min(skillButton.offsetLeft,...rects.map(r=>r.left));
         const right=hidden?w-HUD_EDGE:Math.max(2*HUD_EDGE,left-12);
