@@ -15,6 +15,7 @@
 | `canPaint` |  |  | 화소를 실제로 쓸 수 있는 화면인지 |
 | `clamp` | 공개 |  |  |
 | `createFxSheets` | 공개 |  | 도트 장면 그림판. 출격 준비 때 prepare로 미리 굽고, 전투 중에는 구워 둔 것만 꺼내 그린다 |
+| `drawGloveFallback` |  |  | 생성 몫이 소진된 순간에도 모루 장갑이 보이도록 작은 정본 도트를 직접 그린다 |
 | `hueRamp` |  |  | '#rrggbb'를 색 단계로 펼친다(얻은 것마다 색이 다른 파워업용) |
 | `later` |  |  |  |
 | `paintGlove` |  |  |  |

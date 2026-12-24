@@ -121,6 +121,30 @@ test('without preparation at most one scene is baked per frame, and the memory c
   assert.ok(g.n>0);
 }));
 
+test('cold gloves share the frame budget and remain visible even after it is spent',()=>withCanvas(async()=>{
+  const sheets=createFxSheets(),g=screen();let pixels=0;
+  g.fillRect=()=>{pixels++;};
+  sheets.frame(true);
+  assert.equal(sheets.play(g,'fox','punch',.01,50,50,16),true);
+  sheets.glove(g,50,50,16,true,0,true);
+  sheets.glove(g,50,50,18,false,.22,false);
+  assert.equal(sheets.stats().baked,1,'gloves cannot bypass the common budget');
+  assert.ok(pixels>0,'cold gloves still draw their original pixel silhouette');
+  sheets.frame(true);
+  const before=sheets.stats().baked,n=g.n;
+  sheets.glove(g,50,50,16,true,0,true);
+  assert.equal(sheets.stats().baked-before,1);
+  assert.equal(g.n,n+1,'next frame uses the baked glove');
+  const prep=sheets.rehearsal();
+  prep.glove(null,0,0,18,false,.22,false);await sheets.prepare(prep);
+  sheets.frame(true);
+  const ready=sheets.stats().baked,draws=g.n;
+  sheets.glove(g,50,50,17,true,0,true);
+  sheets.glove(g,50,50,19,false,.22,false);
+  assert.equal(sheets.stats().baked,ready,'nearby sizes reuse matching orientation and palette');
+  assert.equal(g.n,draws+2,'both cached silhouettes remain visible');
+}));
+
 test('a missing size borrows its nearest neighbour instead of baking',()=>withCanvas(async()=>{
   const sheets=createFxSheets(),g=screen(),rec=sheets.rehearsal();
   rec.play(null,'fox','punch',0,0,0,16);await sheets.prepare(rec);

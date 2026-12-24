@@ -1,5 +1,5 @@
 // 영웅 타격 연출용 도트 그림판(표시 전용). 효과의 한 장면 한 장면을 정수 픽셀·고정 색 단계로 한 번 구워 두고,
-// 전투 중에는 drawImage만 한다. 확대·투명도로 움직임을 흉내 내지 않고, 장면마다 모양이 실제로 달라진다.
+// 전투 중에는 구워 둔 그림을 우선 쓴다. 확대·투명도로 움직임을 흉내 내지 않고, 장면마다 모양이 실제로 달라진다.
 import {mkCanvas} from './atlas.js';
 import {FX_CLIPS, FX_RAMPS} from './hero-fx-clips.js';
 
@@ -158,7 +158,7 @@ export function createFxSheets(maxBytes = 24e6) {
   }
   function bake(j) {
     const have = touch(j.key); if (have) return have;
-    if (j.glove) return store(j.key, '', 0, { cv: paintGlove(j.W, j.H, j.flip, j.hot) });
+    if (j.glove) return store(j.key, j.group, j.S, { cv: paintGlove(j.W, j.H, j.flip, j.hot) });
     const clip = FX_CLIPS[j.name], m = Math.ceil(clip.box * j.S) + 2, r = new HeatRaster(m * 2 + 1, m * 2 + 1, m, m);
     clip.frames[j.k][1](r, j.S, j.a, j.v); return store(j.key, j.group, j.S, r.bake(FX_RAMPS[j.ramp] ?? hueRamp(j.ramp)));
   }
@@ -167,7 +167,7 @@ export function createFxSheets(maxBytes = 24e6) {
     const e = touch(j.key); if (e) return e;
     missed++;
     let best = null, d = .45;
-    for (const o of kin.get(j.group)?.values() ?? []) { const v = Math.abs(Math.log(o.S / j.S)); if (v < d) { d = v; best = o; } }
+    for (const o of kin.get(j.group)?.values() ?? []) { const v = Math.max(Math.abs(Math.log(o.S / j.S)), j.glove ? Math.abs(Math.log(o.cv.height / j.H)) : 0); if (v < d) { d = v; best = o; } }
     if (best) return best;
     if (budget < 1) return null;
     budget--; return bake(j);
@@ -189,11 +189,15 @@ export function createFxSheets(maxBytes = 24e6) {
     return true;
   }
   /* 장갑: 크기는 장면과 같은 단계로만. squash = 맞닿아 눌린 순간, hot = 달아오른 색 */
-  function gloveSpec(px, flip, squash, hot) { const n = size(px * DENSITY), W = n, H = Math.max(6, Math.round(n * (1 - squash))); return { glove: true, W, H, flip, hot, key: `glove|${W}|${H}|${flip}|${hot}` }; }
+  function gloveSpec(px, flip, squash, hot) { const n = size(px * DENSITY), W = n, H = Math.max(6, Math.round(n * (1 - squash))); return { glove: true, W, H, S: W, flip, hot, group: `glove|${flip}|${hot}`, key: `glove|${W}|${H}|${flip}|${hot}` }; }
   function glove(g, x, y, px, flip = false, squash = 0, hot = false) {
     if (!able) return;
-    const j = gloveSpec(px, flip, squash, hot), c = bake(j).cv;
-    g.drawImage(c, snap(x - j.W / DENSITY / 2), snap(y - j.H / DENSITY / 2), j.W / DENSITY, j.H / DENSITY);
+    const j = gloveSpec(px, flip, squash, hot), f = take(j);
+    // 처음 보는 장갑까지 공용 생성 몫을 지킨다. 몫이 없고 대체 장면도 없으면
+    // 한 프레임만 정본의 작은 도트로 바로 그려 주먹이 사라지지 않게 한다.
+    if (!f) { drawGloveFallback(g, j, x, y); return; }
+    const c = f.cv, W = c.width / DENSITY, H = c.height / DENSITY;
+    g.drawImage(c, snap(x - W / 2), snap(y - H / 2), W, H);
   }
   /** 실제 연출 코드를 그리지 않고 한 번 돌려 보며 쓸 장면을 모으는 가짜 그림판. plan = 아직 돌려 보지 않은 토막들, jobs = 모인 장면. 통째로 prepare에 넘긴다. */
   function rehearsal() {
@@ -233,12 +237,30 @@ export function createFxSheets(maxBytes = 24e6) {
     /** 시험·측정용: 구운 수, 전투 중 빠진 수, 메모리. */
     stats: () => ({ size: cache.size, bytes, baked, missed }), clear() { cache.clear(); kin.clear(); bytes = 0; run++; } };
 }
+const HOT_GLOVE_PAL = { ...GLOVE_PAL, d: '#e7443b', r: '#fa7a2c', h: '#ffe27a', w: '#fffbe6', c: '#fffbe6', t: '#ffb03a' };
+/* 생성 몫이 소진된 순간에도 모루 장갑이 보이도록 작은 정본 도트를 직접 그린다. */
+function drawGloveFallback(g, j, x, y) {
+  const ox = snap(x - j.W / DENSITY / 2), oy = snap(y - j.H / DENSITY / 2), pal = j.hot ? HOT_GLOVE_PAL : GLOVE_PAL;
+  g.save();
+  for (let row = 0; row < 16; row++) {
+    const top = Math.round(row * j.H / 16), bottom = Math.round((row + 1) * j.H / 16);
+    if (bottom === top) continue;
+    for (let col = 0; col < 16;) {
+      const ch = GLOVE[row][j.flip ? 15 - col : col]; let end = col + 1;
+      while (end < 16 && GLOVE[row][j.flip ? 15 - end : end] === ch) end++;
+      const left = Math.round(col * j.W / 16), right = Math.round(end * j.W / 16); col = end;
+      if (ch === '.' || right === left) continue;
+      g.fillStyle = pal[ch]; g.fillRect(ox + left / DENSITY, oy + top / DENSITY, (right - left) / DENSITY, (bottom - top) / DENSITY);
+    }
+  }
+  g.restore();
+}
 function paintGlove(W, H, flip, hot) {
   if (W >= 30) return bigGlove(W, H, flip, hot).cv;
   const cv = mkCanvas(W, H), q = cv.getContext('2d');
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const ch = GLOVE[Math.min(15, Math.floor((j + .5) * 16 / H))][Math.min(15, Math.floor((flip ? W - 1 - i + .5 : i + .5) * 16 / W))];
-    if (ch === '.') continue; q.fillStyle = hot && ch !== 'o' ? { d: '#e7443b', r: '#fa7a2c', h: '#ffe27a', w: '#fffbe6', c: '#fffbe6', t: '#ffb03a' }[ch] : GLOVE_PAL[ch]; q.fillRect(i, j, 1, 1);
+    if (ch === '.') continue; q.fillStyle = (hot ? HOT_GLOVE_PAL : GLOVE_PAL)[ch]; q.fillRect(i, j, 1, 1);
   }
   return cv;
 }
