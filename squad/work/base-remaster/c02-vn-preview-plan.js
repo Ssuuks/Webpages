@@ -22,7 +22,7 @@ const region = (title,mapId,count,rewardCandidates,scenes) => ({title,mapId,prov
 // Reward: [id, label, stage in region]. Without a stage it opens when the region is cleared.
 export const C02_VN_PLAN = {
   'C02-P01': region('모래 고개','desert',15,[
-    ['slot2','지원 2칸',10],['mg-tower','기관총탑 (실제 가용 시)'],
+    ['slot2','지원 2칸',10],['mg-tower','기관총탑'],
   ], [
     scene('prologue2','늦은 손님','entry',null,'town-plaza',[
       f('**출발.**','뭉치가 신입에게 무용담을 늘어놓고 있었다.','narr',null,show('mungchi')),
@@ -183,7 +183,7 @@ export const C02_VN_PLAN = {
       f('(쪽지는 대답 대신','쪽지는 대답 대신 들고 있던 서류철을 끌어안았다.','narr','town-plaza',show('cat:sad')),
     ]),
   ]),
-  'C02-P05': region('무너진 도시','city',15,[['burst','작렬탄',5],['mortar','박격포 (기존 방어시설 · 신규 해금 아님)']],[
+  'C02-P05': region('무너진 도시','city',15,[['burst','작렬탄',5],['mortar','박격포']],[
     scene('c02p05_depart','그날의 안내 방송','entry','c02p04_evidence','town-hq',[
       f('**출격 전 · 마을.**',0,'cat'), f('**출격 전 · 마을.**',1,'click'), f('**출격 전 · 마을.**',2,'cat'),
       f('**출격 전 · 마을.**',3,'click'), f('**출격 전 · 마을.**',4,'cat'),

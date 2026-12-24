@@ -51,9 +51,10 @@ test('one return plays one scene; the next one waits for the next return',async(
   assert.equal(r.ok,true);assert.deepEqual(r.scene.queue.map(x=>x.id),['narrative-scene:c1p01_town_soup']);
 });
 
-const FEATURES=['sniper','heavy','engineer','medic','scout','bell','lamp','infirmary','mg_tower','mortar'];
-const village=({L=36,seen=[],open=[],units=[],fac={},tips={}}={})=>{
+const FEATURES=['sniper','heavy','engineer','medic','scout','bell','lamp','infirmary','mg_tower','mortar','magazine'];
+const village=({L=36,C2=1,seen=[],open=[],units=[],fac={},tips={}}={})=>{
   const d={...defaults(),maxL:L,tips};
+  if(C2>1){d.maxL=116;d.endSeen=1;d.cyc={2:{maxL:C2}};}
   d.story={...d.story,seen:seen.map(id=>'narrative-scene:'+id)};
   d.guard={n:10,gun:1,armor:1,units,coins:0,parts:0,open,woke:0};
   d.fort={...d.fort,fac};
@@ -79,15 +80,17 @@ test('a feature is new from the moment it opens until it is hired or built',()=>
   assert.equal(featureNew(village({open:['sniper']}),'sniper'),true);
   assert.equal(featureNew(village({open:['sniper'],units:[{id:1,cls:'sniper'}]}),'sniper'),false,'already hired');
   assert.equal(featureNew(village(),'bell'),true);assert.equal(featureNew(village({fac:{bell:1}}),'bell'),false,'already built');
-  assert.equal(featureNew(village({L:29}),'mg_tower'),false);assert.equal(featureNew(village({L:30}),'mg_tower'),true);
-  assert.equal(featureNew(village({L:44}),'mortar'),false);assert.equal(featureNew(village({L:45}),'mortar'),true);
+  assert.equal(featureNew(village({L:116}),'mg_tower'),false);
+  assert.equal(featureNew(village({C2:15}),'mg_tower'),false);assert.equal(featureNew(village({C2:16}),'mg_tower'),true);
+  assert.equal(featureNew(village({C2:70}),'mortar'),false);assert.equal(featureNew(village({C2:71}),'mortar'),true);
+  for(const id of ['mg_tower','mortar'])assert.ok(facUnlocked(village({L:21,fac:{[id]:1}}),id),'legacy built facility remains available');
   // Story order: the bell comes with Bangul (L30), the lamp after the watch lights die (L35), the infirmary mid-forest (L66).
-  for(const [id,L] of [['bell',31],['lamp',36],['infirmary',67]]){
+  for(const [id,L] of [['bell',34],['lamp',36],['infirmary',67],['tower',25],['magazine',81]]){
     assert.equal(featureNew(village({L:L-1}),id),false,id);assert.equal(featureNew(village({L}),id),true,id);
     assert.equal(facUnlocked(village({L:21,fac:{[id]:1}}),id),true,id+' built earlier keeps working and upgrading');
     assert.equal(facUnlocked(village({L:21}),id),false,id);
   }
-  for(const id of ['barricade','tower','magazine'])assert.equal(facUnlocked(village({L:21}),id),true,id+' is open from the first night');
+  assert.equal(facUnlocked(village({L:21}),'barricade'),true);
   const before=village();before.guard=null;for(const id of FEATURES)assert.equal(featureNew(before,id),false,id+' before the guard exists');
 });
 test('winning the defence that opens a class makes its scene due, whatever the stage; one per return',async()=>{
@@ -103,7 +106,7 @@ test('winning the defence that opens a class makes its scene due, whatever the s
   const next=()=>reduceScene(g.scene,{...narrativeCtx(app.catalog,g,{active:null}),internal:true},{type:'enqueue-scenes',where:UNLOCK},app.catalog).scene.queue.map(x=>x.id);
   assert.deepEqual(next(),['narrative-scene:c1p02_town_crater']);
   g.scene.seen.push('narrative-scene:c1p02_town_crater');assert.deepEqual(next(),['narrative-scene:c1_unlock_engineer']);
-  g.progress.maxL=90;g.defense.guard.units=[{id:1,cls:'engineer'}];g.defense.fort.fac.mortar=1;
+  g.progress.maxL=90;g.defense.guard.units=[{id:1,cls:'engineer'}];g.defense.fort.fac.mortar=1;g.defense.fort.fac.magazine=1;
   assert.equal(sceneUpcoming(app.catalog,g,UNLOCK),false,'nothing new is left');
 });
 // User decision: Sniper now opens after Nabi (L25), at the third raid (L30). Scout is unchanged. Settle every stage and
@@ -135,7 +138,7 @@ for(const mode of ['read on return','hire or build at once'])test('sequential se
     }
     if(mode==='read on return'&&!raidDue(app.view()))await drain(UNLOCK);
   };
-  for(let L=1;L<=70;L++){
+  for(let L=1;L<=80;L++){
     const runId='seq-run-'+L;
     ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),day:{expectedDay:app.game().village.town.day}}));
     ok(await app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,{L}),ctx:campaignCtx}}));
@@ -145,13 +148,13 @@ for(const mode of ['read on return','hire or build at once'])test('sequential se
       ok(await app.dispatch({type:'defense.terminal',cmdId:'seq-raid-'+due.k,lineage:app.lineage,facts:{runId:'seq-raid-'+due.k,kind:'defense',fix:false,cycle:1,k:due.k,facilities:[],outcome:'won'},rec:{},rolls:[0.9],result:{won:true}}));
       await drain({kind:'after',safeVillage:true});await visit(L);
     }
-    if(L<30)assert.ok(!app.view().guard?.open?.includes('sniper'),'sniper not open before third defence');
-    if(L<40)assert.ok(!app.view().guard?.open?.includes('heavy'),'heavy not open before fourth defence');
+    if(L<28)assert.ok(!app.view().guard?.open?.includes('sniper'),'sniper not open before third defence');
+    if(L<43)assert.ok(!app.view().guard?.open?.includes('heavy'),'heavy not open before fourth defence');
     if(L===25)assert.ok(app.view().mates?.nabi,'Nabi acquired before sniper unlock');
   }
-  assert.equal(opened.get('sniper'),30);assert.equal(opened.get('heavy'),40);assert.equal(opened.get('scout'),60);
-  assert.deepEqual([...opened.keys()].sort(),[...FEATURES].sort());
-  for(const x of MAJOR_UNLOCKS.filter(x=>x.feature))assert.equal(seen.filter(id=>id==='narrative-scene:'+x.scene).length,1,x.scene);
+  assert.equal(opened.get('sniper'),28);assert.equal(opened.get('heavy'),43);assert.equal(opened.get('scout'),60);assert.equal(opened.get('engineer'),22);assert.equal(opened.get('bell'),33);assert.equal(opened.get('magazine'),80);
+  assert.deepEqual([...opened.keys()].sort(),FEATURES.filter(id=>!['mg_tower','mortar'].includes(id)).sort());
+  for(const x of MAJOR_UNLOCKS.filter(x=>x.feature&&x.cycle===1))assert.equal(seen.filter(id=>id==='narrative-scene:'+x.scene).length,1,x.scene);
 });
 test('the notice follows its scene only while the thing is really available and not yet taken',()=>{
   const rows=o=>majorNotices(village(o)).filter(x=>x.id!=='alarm').map(x=>x.id);
@@ -160,7 +163,7 @@ test('the notice follows its scene only while the thing is really available and 
   assert.deepEqual(rows({seen:['c1p02_town_bell'],fac:{bell:1}}),[],'already built');
   assert.deepEqual(rows({seen:['c1_unlock_sniper']}),[],'class still locked');
   assert.deepEqual(rows({seen:['c1_unlock_sniper'],open:['sniper']}),['class-sniper']);
-  assert.deepEqual(rows({seen:['c1_unlock_mg_tower']}),['mg_tower']);
+  assert.deepEqual(rows({C2:16,seen:['c1_unlock_mg_tower']}),['mg_tower']);
   assert.deepEqual(rows({seen:['c1p02_town_bell'],tips:{'open:fac-bell':1}}),[],'shown once');
 });
 
@@ -183,9 +186,9 @@ test('the return flow runs talk before the notice, only after a finished sortie'
 
 test('new guard formation cannot grant sniper before third raid is won; old unlocked soldiers remain',async()=>{
  const {formGuard,CLASS,syncRaid}=await import('../../assets/guard.js');
- assert.equal(CLASS.sniper.k,3);assert.equal(CLASS.heavy.k,4);
- for(const k of [1,2,3]){const g=formGuard(1,k);assert.ok(!g.open.includes('sniper'));assert.ok(!g.units.some(u=>u.cls==='sniper'));}
- assert.ok(formGuard(1,4).open.includes('sniper'));for(const k of [1,2,3,4])assert.ok(!formGuard(1,k).open.includes('heavy'));assert.ok(formGuard(1,5).open.includes('heavy'));
+ assert.equal(CLASS.sniper.k,2);assert.equal(CLASS.heavy.k,4);
+ for(const k of [1,2]){const g=formGuard(1,k);assert.ok(!g.open.includes('sniper'));assert.ok(!g.units.some(u=>u.cls==='sniper'));}
+ assert.ok(formGuard(1,3).open.includes('sniper'));for(const k of [1,2,3,4])assert.ok(!formGuard(1,k).open.includes('heavy'));assert.ok(formGuard(1,5).open.includes('heavy'));
  const existing=village({L:26,open:['sniper'],units:[{id:'u1',cls:'sniper',grade:1,lv:1,xp:10,hurt:0,kit:''}]});
  syncRaid(existing);assert.ok(existing.guard.open.includes('sniper'));assert.equal(existing.guard.units[0].cls,'sniper');
 });
@@ -199,4 +202,30 @@ test('C01 sniper and rocket cages follow their hero and precede the village squa
   }
   assert.equal(first.sniper,26);
   assert.equal(first.rocket,31);
+});
+
+test('C1 missed raids still unlock classes at the next alarm; guard and owned facilities are preserved',async()=>{
+ const {syncDefense,autoOpen}=await import('../../assets/defense.js');
+ const {raidDue,classReward}=await import('../../assets/guard.js');
+ const d=defaults();d.maxL=21;syncDefense(d);assert.equal(raidDue(d).k,1);
+ assert.equal(classReward(d,1).length,0);assert.equal(autoOpen(d),false);
+ d.maxL=23;syncDefense(d);assert.ok(d.guard.open.includes('engineer'));
+ d.maxL=25;syncDefense(d);assert.equal(autoOpen(d),true);
+ d.maxL=29;syncDefense(d);assert.equal(raidDue(d).k,2);assert.ok(!d.guard.open.includes('sniper'));assert.deepEqual(classReward(d,2).map(x=>x.id),['sniper']);
+ d.maxL=39;syncDefense(d);assert.equal(raidDue(d).k,3);assert.ok(d.guard.open.includes('sniper'));
+ d.maxL=44;syncDefense(d);assert.equal(raidDue(d).k,4);assert.ok(!d.guard.open.includes('heavy'));
+ d.maxL=51;syncDefense(d);assert.ok(d.guard.open.includes('heavy'));assert.equal(new Set(d.guard.open).size,d.guard.open.length);
+ const prior=structuredClone(d.guard.open);syncDefense(d);assert.deepEqual(d.guard.open,prior);
+});
+test('C02 attack facility story guards follow the actual reward level, not C1 progress',async()=>{
+ const {narrativeFacts}=await import('../../assets/domain/narrative-condition.js');
+ const d=defs.find(x=>bare(x)==='c1_unlock_mg_tower'),m=defs.find(x=>bare(x)==='c1_unlock_mortar');
+ for(const x of [d,m])assert.ok(rules(x).some(r=>r.metric?.kind==='ended-cycles'&&r.op==='gte'&&r.value===1));
+ for(const [id,L,def] of [['mg_tower',15,d],['mortar',70,m]]){
+   const check=C2=>{const v=village({C2});v.mates={nabi:{}};return conditionValue(def.data.condition,narrativeFacts(v,{event:TOWN_UNLOCK}));};
+   assert.equal(check(L),false);assert.equal(check(L+1),true);
+   assert.equal(featureNew(village({C2:L}),id),false);
+   assert.equal(featureNew(village({C2:L+1}),id),true);
+   assert.equal(featureNew(village({C2:L+1,fac:{[id]:1}}),id),false);
+ }
 });

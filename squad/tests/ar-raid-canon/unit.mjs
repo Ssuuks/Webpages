@@ -65,3 +65,20 @@ test('막사는 뭉치, 시설은 쪽지 — 쪽지가 합류하기 전에는 �
   }
   for (const line of Object.values(RAID_LINES).flat()) assert.ok(WHO[line.who] && !['goblin', 'helmet'].includes(line.who), line.text);
 });
+
+test('rescheduled third C01 alarm follows the city; C02 keeps its original snow encounter',async()=>{
+ const {raidLook}=await import('../../assets/core.js');
+ const {raidInfo}=await import('../../assets/guard.js');
+ assert.equal(raidLook(3,1),40);
+ assert.equal(raidLook(3,2),20);
+ assert.notEqual(raidInfo(1,3).region,raidInfo(2,3).region);
+});
+
+test('방어 해금 안내는 실제 시점과 표준 용어를 따른다',async()=>{
+ const {autoWhy}=await import('../../assets/defense.js');
+ const {MAJOR_UNLOCKS}=await import('../../assets/br.js');
+ assert.equal(autoWhy(defaults()),`1장 레벨 ${DEF.towerAt} 클리어 필요 (감시탑)`);
+ // 감시탑은 무료로 지어져 나오므로 '지을 수 있어요' 묶음에 넣지 않는다.
+ assert.ok(!MAJOR_UNLOCKS.find(x=>x.id==='watchtower').facility);
+ for(const p of ['assets/fortview.js','assets/raidview.js'])assert.doesNotMatch(shipped(p),/승리 후|방어 후/,p);
+});

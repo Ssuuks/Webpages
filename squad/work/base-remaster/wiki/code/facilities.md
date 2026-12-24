@@ -21,7 +21,8 @@ DR4–6 trial candidate: pure engine; final values require measured approval
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `FACILITY_BP` | 공개 |  |  |
+| `FACILITY_C02_REWARD` | 공개 |  |  |
 | `FACILITY_IDS` | 공개 |  | DR4–6 trial candidate: pure engine; final values require measured approval |
 | `FACILITY_TRIAL` | 공개 |  |  |
-| `FACILITY_UNLOCK` | 공개 |  | First stage (C1 maxL) where each can be built |
+| `FACILITY_UNLOCK` | 공개 |  | C01 maxL is the next stage, so 25 means after L24 victory |
 | `NEW_FACILITY_IDS` | 공개 |  |  |
