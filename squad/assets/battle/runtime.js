@@ -1053,7 +1053,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content, sqDef.start,
-      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind), cfg.mode.troopPromotion===true, crowdNow(), skillGain(), contributions),
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind), cfg.mode.troopPromotion===true, crowdNow(), skillGain(), contributions, ['run','arena'].includes(S.st.clock.phase)?BA.autoHealPulseRate(ctx):0),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     growth: () => Object.freeze(growthFacts(S.st.growth, S.st.squad, S.st.forces.hero?.def, growthPace(cfg.mode.kind), crowdNow())),
@@ -1344,6 +1344,7 @@ function runtime(cfg, content, st0, l20, ports) {
       need(canonical(boss.slots) === canonical(Object.fromEntries(slots.map(x => [x.role, x.ability]))), 'foes.boss.slots', 'slots differ from the boss phase');
       need(Array.isArray(boss.pats) && boss.pats.length === d.patterns.length, 'foes.boss.pats', 'pattern clocks');
       for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && (t.kind === (d.patterns[t.pat].kind ?? 'strike') || (d.patterns[t.pat].kind === 'combo' && ['lane', 'light', 'charge'].includes(t.kind))), 'foes.boss.tele', 'telegraph ability not installed');
+      for (const t of boss.tele) need(t.quick === (d.patterns[t.pat].quick !== undefined ? true : undefined), 'foes.boss.tele', 'quick throw');
       verifyDuel(need, d, boss, c.t);
       need(boss.rep === null || (!!d.patterns[boss.rep.pat]?.repeat && Number.isSafeInteger(boss.rep.left) && boss.rep.left >= 1), 'foes.boss.rep', 'repeat');
       need(Number.isFinite(boss.gapT), 'foes.boss.gapT', 'gap clock');
@@ -1362,7 +1363,7 @@ function runtime(cfg, content, st0, l20, ports) {
         // The boss holds still while a telegraph is pending: the drawn origin is the judged origin.
         const be = l2.entity(boss.l2);
         // Combo lanes start at the lane, not at the body.
-        for (const t of boss.tele) if (t.kind !== 'lane' && t.kind !== 'light' && t.kind !== 'pounce') need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
+        for (const t of boss.tele) if (t.kind !== 'lane' && t.kind !== 'light' && t.kind !== 'pounce' && !t.quick) need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
       } else need(!boss.tele.length && boss.rep === null, 'foes.boss', 'a downed boss keeps no telegraph');
     }
     // deferred / diagnostics

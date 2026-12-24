@@ -216,6 +216,30 @@ export function sync(ctx) {
   if(rev!==undefined)syncedAssembly.set(ctx,{exposed,st,rev,n,peak,step,reference,bodyCards,heroCards,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
 }
 
+/** Read-only automatic ally heal pulse capacity per second; same installed L2 slots, coefficient and effective stats.
+ *  Active skill bursts are not an automatic recovery rate. Actual returns still use the recovery ledger and cap. */
+export function autoHealPulseRate(ctx) {
+  const sq=ctx.st.squad;if(sq.wiped||sq.pool<=0||sq.n>=ctx.sqDef.nMax)return 0;
+  let rate=0;
+  for(const src of ctx.st.forces.sources){
+    const slots=ctx.l2.slots(src.l2)??[];
+    for(const slot of slots){
+      if(!slot.auto)continue;
+      const ability=ctx.content.l2.require('l2ability',slot.ability).data;
+      if(ability.filter!=='friendly')continue;
+      const stats=ctx.l2.body(src.l2,true);if(!stats?.alive||!stats.canAttack)continue;
+      const attack=slot.attack??stats.attack;
+      for(const id of ability.effects??[]){
+        const e=ctx.content.l2.require('l2effect',id).data,op=e.op;
+        if(e.trigger!=='hit'||e.to!=='target'||op?.kind!=='hp'||op.mode!=='heal')continue;
+        const amount=(op.basis==='unit'?attack*ability.coefficient:op.basis==='attack'?attack:1)*op.factor;
+        rate+=amount/Math.max(DT,ability.period.value/stats.attackSpeed);
+      }
+    }
+  }
+  return finiteProduct([rate,...ctx.at('heal.mul').map(c=>c.v)]);
+}
+
 // ---------- queues (R5) and allied activation (R6b) ----------
 function resolve(ctx, srcId) {
   const f = ctx.st.forces;

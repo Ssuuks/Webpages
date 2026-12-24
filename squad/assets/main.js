@@ -152,7 +152,7 @@ renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'),
   {kills:$('hudKills'),distance:$('hudDistance'),effects:$('hudEffects'),hero:$('hudHero')});
 const updateRecovery=mountRecovery($('hudRecovery'));
-const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'),$('skillMode'),$('hudHero'));
+const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'),$('skillMode'));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
 
@@ -683,7 +683,7 @@ function show(id) {
   $('btnPause').hidden = mode !== 'play' && mode !== 'pick';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   if(id==='scrCard')showHudCoins(data.coins);
-  if(!['play','pause','pick'].includes(mode)){$('hudBossNear').hidden=true;$('hudLiveStatus').hidden=true;}
+  if(!['play','pause','pick'].includes(mode)){$('hudBossNear').hidden=$('hudLiveStatus').hidden=$('hudHero').hidden=$('hudKills').hidden=$('hudEffects').hidden=true;}
   if(mode!=='play')clearStageStartNotice();
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
@@ -2565,7 +2565,7 @@ function startLevel(L, opts = {}) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
+  $('spChips').textContent = $('spLevelChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -2619,7 +2619,7 @@ function startRaid(level, st, meta) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
+  $('spChips').textContent = $('spLevelChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -3299,7 +3299,7 @@ function startEndless(opts = {}) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
+  $('spChips').textContent = $('spLevelChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -4647,7 +4647,7 @@ function handleEvents(ev) {
         break;
       case 'foeHit': sfx.hit(); break;
       case 'bossWarn': if (e.kind !== 'summon') sfx.slamWarn(e.warn); break;
-      case 'bossCast': sfx.bossCast(e.role); vibe(e.role === 'line' ? 20 : 45); break;
+      case 'bossCast': sfx.bossCast(e.role); vibe(e.role === 'jab' ? 10 : e.role === 'line' ? 20 : 45); break;
       case 'propBreak': sfx.crate(); break;
       case 'bossHit': sfx.bossHit(e.k); break;
       case 'bossBreak': sfx.bossBreak(); vibe(45); if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) slow(0.06, 70); break;   // 순간 멈춤
@@ -5342,7 +5342,7 @@ function updateHeroUi() {
     btn.classList.toggle('auto',auto);
     syncSkillMode();
     const skillLabel=$('skillLbl');
-    skillLabel.textContent=gain>0?name+' · +'+fmtN(gain)+'명':name;
+    skillLabel.textContent=gain>0?'+'+fmtN(gain)+'명':'';
     skillLabel.classList.toggle('has-gain',gain>0);
     btn.title = name;
     btn.setAttribute('aria-label',`${name} · ${auto?'자동':'수동'} · ${label}`);
@@ -5379,8 +5379,8 @@ function updateSpChips() {
   for (const id of muts) mix((MUT_IDS.indexOf(id) + 1) * 5 + mutLv(s, id));
   if (key === spKey) return;
   spKey = key;
-  const box = $('spChips'), side = $('fxChips'), foe = $('foeChips');   // 진행 막대 아래 한 줄: 무기·특수병 → 탄 효과·유물 → 적 변이
-  box.textContent = side.textContent = foe.textContent = '';
+  const box = $('spChips'), ranks=$('spLevelChips'), side = $('fxChips'), foe = $('foeChips');   // 진행 막대 아래 한 줄: 무기·특수병 → 탄 효과·유물 → 적 변이
+  box.textContent = ranks.textContent = side.textContent = foe.textContent = '';
   // 무기 단계(상자·카드로 얻은 총알 파워업): 1단계부터 칩으로 — 테두리·숫자는 그 단계의 총알 색
   if (tier > 0 || (Bg && Bg.gt)) {
     const chip = document.createElement('span');
@@ -5390,7 +5390,7 @@ function updateSpChips() {
     const gl = Bg && Bg.gt ? (Bg.gl && Bg.gl[Bg.gt]) || 1 : 0;
     const campaignRank=s&&!s.endless&&!s.raid&&tier>0;
     const rankPower=campaignRank?Math.round((WEAPON[tier]/WEAPON[0]-1)*100):0;
-    chipName(chip, campaignRank ? '무기 화력' : Bg && Bg.gt && GUNS[Bg.gt] ? GUNS[Bg.gt].name : '무기');
+    chipName(chip, campaignRank ? '공격력' : Bg && Bg.gt && GUNS[Bg.gt] ? GUNS[Bg.gt].name : '무기');
     if (gl > 1) chip.append(`${gl}`);
     chip.setAttribute('aria-label', campaignRank ? `무기 ${tier}단계 · 본대 화력 +${rankPower}%` : Bg && Bg.gt && GUNS[Bg.gt] ? `${GUNS[Bg.gt].name} Lv${LV(gl)} ★${tier + 1}` : '무기');
     const b = document.createElement('b');
@@ -5427,7 +5427,7 @@ function updateSpChips() {
     b.textContent = `${m.lv || 1}`;
     chip.appendChild(b);
     chip.setAttribute('aria-label', `${UNITS[m.k] ? UNITS[m.k].name : m.k} Lv${LV(m.lv || 1)}`);
-    box.appendChild(chip);
+    ranks.appendChild(chip);
   }
   // 39.9: 떠난 특수병(호위 부족 — 보스를 잡으면 돌아올 수 있다)은 흐린 칩으로
   for (const d of downSp) {
@@ -5439,7 +5439,7 @@ function updateSpChips() {
     b.textContent = `${d.lv || 1}`;
     chip.appendChild(b);
     chip.setAttribute('aria-label', `${UNITS[d.k] ? UNITS[d.k].name : d.k} Lv${LV(d.lv || 1)} — 떠났어요(보스를 잡으면 돌아와요)`);
-    box.appendChild(chip);
+    ranks.appendChild(chip);
   }
   // 탄 효과(무한모드 2단계): 특수병 칩과 같은 모양 — 탄종 색 테두리, 레벨은 늘(효과는 Lv1부터 센다), Lv3은 금빛
   if (fx) for (const a of AMMO_IDS2) {
@@ -5612,7 +5612,7 @@ function updateHud() {
   const region=s.raid?'':campaignBiome(s.L,s.endless?1:runCycle).name;
   if($('hudRegion').textContent!==region)$('hudRegion').textContent=region;
   updateLiveStatus(s,renderer.skillIntroActive);
-  const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}:${$('skillLbl').textContent}:${$('hudHero').textContent}`:'';
+  const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}:${$('skillLbl').textContent}`:'';
   if(skillKey!==skillAvoidLevelKey){skillAvoidLevelKey=skillKey;syncSkillAvoidRect();}
   updateNearBoss(s,renderer.bossHudAnchor,intro);
   updateRecovery(s,renderer.countHudAnchor);
@@ -5672,7 +5672,7 @@ function syncSkillAvoidRect() {
   if(button.hidden){renderer.setSkillAvoidRect(null);return;}
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
   const toggle=$('skillMode');
-  const labels=[...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])'),...(!toggle.hidden?[toggle]:[]),...(!$('hudHero').hidden?[$('hudHero')]:[])].map(el=>el.getBoundingClientRect());
+  const labels=[...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])'),...(!toggle.hidden?[toggle]:[])].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect());
   renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:Math.min(r.top,...labels.map(x=>x.top))-c.top,
     right:Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom:Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top});
 }

@@ -99,7 +99,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     screen.growth=p.growth;
     if(!events || p.tick<oldTick) screen.growthFlashUntil=0;
   }else if(screen.growth){delete screen.growth;delete screen.growthFlashUntil;}
-  Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,
+  Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,autoRecoveryRate:p.squad.autoRecoveryRate,
     vz:oldTick+1===p.tick?(p.squad.z-lastZ)/DT:p.phase==='run'?screen.speed:0,
     // Shot tier tracks troop count; only actual weapon crate upgrades drive this chip.
     tier:Math.max(0,Math.min(3,p.squad.weaponRank??0)),

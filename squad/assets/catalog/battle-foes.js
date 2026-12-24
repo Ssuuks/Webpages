@@ -67,6 +67,7 @@ export const l2 = [
   ab('pound', { ...point(2.3), coefficient: 1.8 }), // both iron fists
   ab('crush', { ...point(2.3), coefficient: 2.4 }), // a whole building's foot
   ab('sweep', { targeting: near('point'), range: M(40), shape: line(7.5, 4.4), coefficient: 2.2 }),
+  ab('jab', { ...point(1.25), coefficient: 0.32 }), // a light throw between the big ones
   ab('recoil', { attackType: 'l2attack:light', ...event(2), targetLabels: ['boss'] }),
   ab('firespray', { ...point(1.8, 0.3, 5, 0.5), coefficient: 0.45 }),
 ];
@@ -101,37 +102,42 @@ const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
 };
 // ---------------- Boss duels: own fight + shipped basics; kings add their combo ----------------
 // Sizes are seconds of the attacking squad's own fire, capped by a share of the boss HP (boss-duel.js).
+// The squad also dodges quick throws while these bodies come, so what must be shot down needs about 70% of the fire it did.
 const EXPOSED = (time, exposed) => ({ time, exposed });
 const STYLE = {
   brawl: { kind: 'brawl', speed: 5, side: 1.6, reach: 2.6 }, far: { kind: 'hold', keep: 19, side: 0.8, speed: 1.3 },
   // Walls and rows of soldiers need the road in front of them, so these bodies go back further.
-  rear: { kind: 'hold', keep: 24, side: 0.8, speed: 1.3 },
+  rear: { kind: 'hold', keep: 24, side: 0.8, speed: 1.3, trail: 14 },
   near: { kind: 'hold', keep: 13.5, side: 0.8, speed: 6 }, hop: { kind: 'hop', keep: 14, speed: 1.3, every: 1.7, air: 0.5 },
 };
-// Between acts a boss leaves its line. Melee bodies walk up to the squad and strike; the others step in and keep throwing.
+// Between acts a boss leaves its line and goes back and forth between middle and close distance, attacking at every stop.
+const MIDDLE = { keep: 12, hits: 1 }, STRIKE = { keep: 4.6, hits: 1, close: true }, NEAR = { keep: 7.5, hits: 1 };
 const ADVANCE = {
-  melee: { first: 7, every: 8, keep: 4.6, speed: 9, side: 3, strikes: 2 }, step: { first: 8, every: 11, keep: 10, speed: 6, side: 1.6, stay: 3.2 },
+  melee: { first: 6, every: 8, speed: 9, side: 3, routes: [[MIDDLE, STRIKE, MIDDLE, STRIKE], [STRIKE, MIDDLE, STRIKE, MIDDLE]] },
+  step: { first: 6, every: 8, speed: 7, side: 2, routes: [[NEAR, MIDDLE, NEAR], [MIDDLE, NEAR, MIDDLE]] },
   // Its walls are most of its fight: it leaves them less often.
-  heavy: { first: 14, every: 15, keep: 4.6, speed: 9, side: 3, strikes: 2 },
+  heavy: { first: 8, every: 11, speed: 9, side: 3, routes: [[MIDDLE, STRIKE, MIDDLE, STRIKE], [STRIKE, MIDDLE, STRIKE, MIDDLE]] },
 };
+// A midboss makes one short trip.
+const MID_ROUTES = { melee: [[MIDDLE, STRIKE], [STRIKE, MIDDLE]], step: [[NEAR, MIDDLE]] };
 // A king also needs room for its combo.
 const KING_ADVANCE = { first: 13, every: 14 };
 const safe = lane => [0, 1, 2].filter(x => x !== lane);
 /** `list` = the safe lane of each beat. */
 const beats = (list, beat, warn, from = 0) => list.map((lane, i) => ({ t: +(from + i * beat).toFixed(3), lanes: safe(lane), warn }));
-const combo = (role, variants, rest = EXPOSED(1.8, 1.6), extra = {}) => ({ role, kind: 'combo', every: 8, first: 6, warn: 1, weight: 5, tempo: 0.92, rest, combo: variants, ...extra });
+const combo = (role, variants, rest = EXPOSED(1.8, 1.6), extra = {}) => ({ role, kind: 'combo', every: 8, first: 6, warn: 1, weight: 12, tempo: 0.92, rest, combo: variants, ...extra });
 const basic = (key, every, first, extra = {}) => ({ ...pattern[key], every, first, mix: true, weight: 2, ...extra });
 const ACT = {
   // Own fights
   charge: { ...pattern.charge, every: 11, first: 9, weight: 6, rest: EXPOSED(1.6, 1.6) },
-  rollcall: { role: 'rollcall', weight: 6, every: 3.4, first: 1, warn: 0.9, kind: 'summon', foe: F('sentry'), count: 7, spread: 3.9, line: { gaps: 0, rows: 3, dz: 1.5 }, size: { secs: 0.18, share: 0.009 }, rest: EXPOSED(3.4, 1.8) },
-  split: { role: 'split', weight: 6, every: 3.5, first: 1.2, warn: 0.9, kind: 'summon', scene: 'split', foe: F('decoy'), size: { secs: 0.9, share: 0.036 }, life: 8, find: { secs: 2.2, share: 0.09 }, rest: EXPOSED(3, 1.8) },
-  wall: { role: 'wall', weight: 6, every: 3.4, first: 1, warn: 0.9, kind: 'summon', scene: 'wall', mix: false, foe: F('wall'), size: { secs: 14, share: 1 }, weak: { foe: F('wall-weak'), secs: 1.6, share: 0.075 }, rest: EXPOSED(2.8, 1.6) },
-  throw: { role: 'throw', weight: 6, every: 3.2, first: 1, warn: 0.6, kind: 'summon', scene: 'throw', foe: F('hot-drum'), size: { secs: 0.64, share: 0.0225 }, recoil: { ability: A('recoil'), share: 0.08, within: 12 } },
+  rollcall: { role: 'rollcall', weight: 6, every: 3.4, first: 1, warn: 0.9, kind: 'summon', foe: F('sentry'), count: 7, spread: 3.9, line: { gaps: 0, rows: 3, dz: 1.5 }, size: { secs: 0.13, share: 0.0065 }, rest: EXPOSED(3.4, 1.8) },
+  split: { role: 'split', weight: 6, every: 3.5, first: 1.2, warn: 0.9, kind: 'summon', scene: 'split', foe: F('decoy'), size: { secs: 0.9, share: 0.036 }, life: 8, find: { secs: 1.6, share: 0.066 }, rest: EXPOSED(3, 1.8) },
+  wall: { role: 'wall', weight: 6, every: 3.4, first: 1, warn: 0.9, kind: 'summon', scene: 'wall', mix: false, foe: F('wall'), size: { secs: 14, share: 1 }, weak: { foe: F('wall-weak'), secs: 1.25, share: 0.059 }, rest: EXPOSED(2.8, 1.6) },
+  throw: { role: 'throw', weight: 6, every: 3.2, first: 1, warn: 0.6, kind: 'summon', scene: 'throw', foe: F('hot-drum'), size: { secs: 0.45, share: 0.016 }, recoil: { ability: A('recoil'), share: 0.08, within: 12 } },
   // The coal worker shovels its own burning coal: the thrown-drum rules on a lump of coal.
-  coal: { role: 'coal', weight: 6, every: 3.2, first: 1, warn: 0.6, kind: 'summon', scene: 'throw', foe: F('hot-coal'), size: { secs: 0.64, share: 0.0225 }, recoil: { ability: A('recoil'), share: 0.08, within: 12 } },
+  coal: { role: 'coal', weight: 6, every: 3.2, first: 1, warn: 0.6, kind: 'summon', scene: 'throw', foe: F('hot-coal'), size: { secs: 0.45, share: 0.016 }, recoil: { ability: A('recoil'), share: 0.08, within: 12 } },
   // The conductor's band marches in on the beat.
-  march: { role: 'march', weight: 6, every: 3.4, first: 1, warn: 0.9, kind: 'summon', foe: F('band'), count: 4, spread: 3.3, line: { gaps: 0, rows: 2, dz: 2 }, size: { secs: 0.3, share: 0.016 }, rest: EXPOSED(2.4, 1.6) },
+  march: { role: 'march', weight: 6, every: 3.4, first: 1, warn: 0.9, kind: 'summon', foe: F('band'), count: 4, spread: 3.3, line: { gaps: 0, rows: 2, dz: 2 }, size: { secs: 0.17, share: 0.009 }, rest: EXPOSED(2.4, 1.6) },
   // One ball down the squad's own lane: break it while small, or leave the lane.
   snowball: { role: 'snowball', weight: 6, every: 3.2, first: 1, warn: 0.9, kind: 'summon', scene: 'roll', foe: F('snowball'), size: { secs: 3, share: 0.18 }, rest: EXPOSED(2, 1.5) },
   hug: { role: 'hug', weight: 6, every: 6.5, first: 4.5, warn: 1.6, mix: true, kind: 'pounce', rest: EXPOSED(2.2, 1.8) },
@@ -140,6 +146,8 @@ const ACT = {
   pound: { role: 'pound', every: 1, first: 0, warn: 1.3, close: true, rest: EXPOSED(1.1, 1.5) },
   crush: { role: 'crush', every: 1, first: 0, warn: 1.35, close: true, rest: EXPOSED(1.1, 1.5) },
   sweep: { role: 'sweep', every: 1, first: 0, warn: 1.2, close: true, rest: EXPOSED(1.1, 1.5) },
+  // Fills the time in which nothing else is warned: on the way in and out, and while walls and balls roll.
+  jab: { role: 'jab', every: 1.3, first: 1.2, warn: 0.95, quick: 0.35 },
   // Shipped basics
   slam: basic('slam', 3, 3), double: basic('double', 4.5, 3), volley: basic('volley', 4, 3), wide: basic('wide', 6, 5),
   line: basic('line', 8, 6, { mix: false, weight: 6, size: { secs: 0.2, share: 0.01 } }),
@@ -155,6 +163,7 @@ const STAGGER = { damage: 90, time: 1.2, push: 9, contactOnly: true, brawl: { se
 const slotsOf = roles => [...roles.map(role => ({ role, ability: A(role), auto: false })), { role: 'clash', ability: A('club'), auto: false }];
 /** acts: one per phase; a single act repeats faster below half HP. `lite` replaces parts of an act (midbosses). */
 const duel = (key, classification, label, hp, attack, acts, { lite = {}, advance = {}, ...extra } = {}) => {
+  acts = acts.map(act => ({ ...act, roles: [act.roles[0], 'jab', ...act.roles.slice(1)] })); // every duel boss throws while it walks
   const styleOf = act => ({ ...STYLE[act.style], ...(act.advance ? { advance: { ...ADVANCE[act.advance], ...advance } } : {}) });
   const phase = (act, below, rate) => ({ below, slots: slotsOf(act.roles), defense: 'large', depth: 0.8, rate, style: styleOf(act) });
   return d('bboss', key, { ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
@@ -162,6 +171,9 @@ const duel = (key, classification, label, hp, attack, acts, { lite = {}, advance
     phases: acts.length > 1 ? acts.slice(1).map((act, i) => phase(act, 1 - (i + 1) / acts.length, 1)) : [phase(acts[0], 0.5, 1.25)],
     patterns: [...new Set(acts.flatMap(act => act.roles))].map(role => Object.fromEntries(Object.entries({ ...ACT[role], ...lite[role] }).filter(([, v]) => v !== undefined))), ...extra });
 };
+// A brawler is in contact most of the time and a hopper already keeps the squad moving: both throw less often.
+const CALMER = { jab: { every: 2.6, quick: 0.8 } }, BUSIER = { jab: { every: 1.1, quick: 0.25 } };
+const NAMED_LITE = { desert: CALMER, park: CALMER, city: BUSIER };
 const DUELS = [
   ['desert', '우락이', 850, 8, 'brawl', ['charge', 'slam'], 'corner', ['tank', 'melee'], 85, 93],
   ['snow', '빙수', 950, 5.5, 'rear', ['rollcall', 'double', 'slam', 'sweep'], 'patrol', ['tank', 'melee', 'summon'], 86, 94, 'melee'],
@@ -170,15 +182,16 @@ const DUELS = [
   ['lava', '화르륵', 1200, 6.8, 'far', ['throw', 'slam', 'wide', 'pound'], 'overwork', ['tank', 'area', 'ranged'], 91, 99, 'melee'],
   ['park', '곰곰이', 1150, 6.2, 'hop', ['hug', 'slam', 'double'], 'spotlight', ['tank', 'melee', 'summon'], 90, 98, 'step'],
 ];
-const MID_BASICS = { slam: { every: 5, first: 4 }, double: { every: 7, first: 4 }, volley: { every: 6.5, first: 4 } };
+const MID_BASICS = { jab: { every: 1.9, quick: 0.6 }, slam: { every: 5, first: 4 }, double: { every: 7, first: 4 }, volley: { every: 6.5, first: 4 } };
+const LIGHTER = { every: 2.6, quick: 0.8 }; // their thrown bodies and bands already ask for aim
 const MIDS = [
   ['mid-lost-giant', '길 잃은 거인', 400, 4, 'brawl', ['charge', 'slam'], {}, ['tank', 'melee'], 77],
-  ['mid-yeti', '설인', 460, 4, 'rear', ['snowball', 'slam', 'stamp'], {}, ['tank', 'area', 'summon'], 78, 'melee'],
+  ['mid-yeti', '설인', 460, 4, 'rear', ['snowball', 'slam', 'stamp'], { snowball: { size: { secs: 2.2, share: 0.13 } }, jab: LIGHTER }, ['tank', 'area', 'summon'], 78, 'melee'],
   // Two walls and an open lane instead of a weak wall to break. Chapter one's main road brings thicker ones (c01-campaign MID_BODIES).
-  ['mid-demolition', '철거 작업자', 480, 5, 'rear', ['wall', 'slam', 'stamp'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 } } }, ['tank', 'area', 'summon'], 79, 'melee'],
+  ['mid-demolition', '철거 작업자', 480, 5, 'rear', ['wall', 'slam', 'stamp'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 } }, jab: { every: 1.35, quick: 0.35 } }, ['tank', 'area', 'summon'], 79, 'melee'],
   ['mid-mycelium', '균사 거인', 430, 4, 'near', ['split', 'volley'], { split: { every: 9, count: 1, life: 5 } }, ['tank', 'ranged', 'summon'], 80, 'step'],
-  ['mid-coal', '석탄 노동 거인', 500, 5, 'far', ['coal', 'slam', 'stamp'], { coal: { every: 4 } }, ['tank', 'ranged', 'melee'], 82, 'melee'],
-  ['mid-conductor', '악단 지휘자', 450, 4, 'far', ['march', 'slam'], { march: { every: 5 } }, ['tank', 'melee', 'summon'], 84, 'step'],
+  ['mid-coal', '석탄 노동 거인', 500, 5, 'far', ['coal', 'slam', 'stamp'], { coal: { every: 4 }, jab: LIGHTER }, ['tank', 'ranged', 'melee'], 82, 'melee'],
+  ['mid-conductor', '악단 지휘자', 450, 4, 'far', ['march', 'slam'], { march: { every: 5 }, jab: LIGHTER }, ['tank', 'melee', 'summon'], 84, 'step'],
 ];
 const NAMED_ATTACK = 1.6, KING_ATTACK = 1.9, MID_ATTACK = 1.2;
 const policy = (key, lossUnit, threat, cause) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause });
@@ -242,19 +255,19 @@ export const battle = [
   foe('band', { tier: 1, targetPriority: 21, tags: ['melee'], label: '행진 악대', speed: 6.4, moveScale: 1, beat: { go: 0.3, rest: 0.3 } }),
   // Grows as it rolls: r and attack go from the values here to `grow` over the first `over` metres.
   foe('snowball', { targetLabel: 'prop', tier: 2, targetPriority: 19, tags: ['obstacle'], label: '눈덩이', defense: 'building', hp: 100, r: 0.6, speed: 5, moveScale: 1, attack: 10, grow: { over: 12, r: 1.4, attack: 2.4 } }),
-  ...DUELS.map(([key, label, hp, attack, style, roles, , tags, priority, , advance]) => duel(key, { tier: 5, targetPriority: priority, tags }, label, hp, attack * NAMED_ATTACK, [{ style, roles, advance }])),
+  ...DUELS.map(([key, label, hp, attack, style, roles, , tags, priority, , advance]) => duel(key, { tier: 5, targetPriority: priority, tags }, label, hp, attack * NAMED_ATTACK, [{ style, roles, advance }], { lite: NAMED_LITE[key] })),
   // C02 finale uses a single positional mechanic and ordinary contact.
   boss('last-parade', { tier:5, targetPriority:100, tags:['tank','melee'] }, '마지막 퍼레이드 차', 1350, 5, [],
     {move:{speed:1.5,approach:1.3,sweep:{edge:3.5,halfX:.45,halfZ:.72,life:1.35,slow:.68}},phases:[]}),
   // C1 final forms: the named boss's fight plus its own combo, hitting harder.
-  ...DUELS.map(([key, label, hp, attack, style, roles, sign, tags, , priority, advance]) => duel(key + '-king', { tier: 5, targetPriority: priority, tags }, label, hp, attack * KING_ATTACK, [{ style, roles: [...roles, sign], advance }], { advance: KING_ADVANCE })),
+  ...DUELS.map(([key, label, hp, attack, style, roles, sign, tags, , priority, advance]) => duel(key + '-king', { tier: 5, targetPriority: priority, tags }, label, hp, attack * KING_ATTACK, [{ style, roles: [...roles, sign], advance }], { advance: KING_ADVANCE, lite: NAMED_LITE[key] })),
   // Endless great king (every sixth segment): three fights in one, changing at each third of its HP.
   duel('grand', { tier: 5, targetPriority: 75, tags: ['tank', 'melee', 'summon'] }, '대왕', 1200, 9.5, [
     { style: 'far', roles: ['rollcall', 'double', 'sweep', 'patrol'], advance: 'melee' }, { style: 'near', roles: ['split', 'volley', 'forget'], advance: 'step' }, { style: 'brawl', roles: ['charge', 'corner'] },
   ], { look: 'desert-king' }),
   // Regional midbosses.
   // The region boss's own fight, scaled down: smaller act, slower and weaker blows, no combo.
-  ...MIDS.map(([key, label, hp, attack, style, roles, lite, tags, priority, advance]) => duel(key, { tier: 4, targetPriority: priority, tags }, label, hp, attack * MID_ATTACK, [{ style, roles, advance }], { advance: advance === 'melee' ? { first: 3.5, strikes: 1 } : { first: 3.5 }, gap: 2.6, stagger: { ...STAGGER, damage: hp * 0.15 }, lite: { ...MID_BASICS, ...lite } })),
+  ...MIDS.map(([key, label, hp, attack, style, roles, lite, tags, priority, advance]) => duel(key, { tier: 4, targetPriority: priority, tags }, label, hp, attack * MID_ATTACK, [{ style, roles, advance }], { advance: { first: 3.5, routes: MID_ROUTES[advance] }, gap: 2.6, stagger: { ...STAGGER, damage: hp * 0.15 }, lite: { ...MID_BASICS, ...lite } })),
   policy('bite','hit','normal','foe'), policy('mycelium-bite','hit','normal','mycelium'),
   policy('spit','hit','normal','spit'), policy('toxic-pool','hit','normal','toxin'),
   policy('bomb-hostile','hit','normal','bomb'), policy('bomb-collateral','hit','normal','bomb'),
@@ -263,7 +276,7 @@ export const battle = [
   policy('clash','hit','normal','boss-clash'), policy('slam','activation','heavy','boss'), policy('volley','hit','normal','boss'),
   policy('charge','hit','normal','boss'), policy('wide','activation','heavy','boss'), policy('double','activation','heavy','boss'),
   policy('firespray','hit','normal','fire'),
-  ...COMBO_ROLES.map(key => policy(key, 'hit', 'normal', 'boss')), policy('club', 'hit', 'normal', 'boss-clash'), policy('hug', 'hit', 'normal', 'boss'), policy('stamp', 'hit', 'normal', 'boss'), policy('pound', 'hit', 'normal', 'boss'), policy('crush', 'hit', 'normal', 'boss'), policy('sweep', 'hit', 'normal', 'boss'),
+  ...COMBO_ROLES.map(key => policy(key, 'hit', 'normal', 'boss')), policy('club', 'hit', 'normal', 'boss-clash'), policy('hug', 'hit', 'normal', 'boss'), policy('stamp', 'hit', 'normal', 'boss'), policy('pound', 'hit', 'normal', 'boss'), policy('crush', 'hit', 'normal', 'boss'), policy('sweep', 'hit', 'normal', 'boss'), policy('jab', 'hit', 'normal', 'boss'),
 ];
 const bind = (namespace, keys, prefix) => Object.fromEntries(keys.map(key => [namespace + ':' + key, [prefix + key]]));
 export const bindings = {

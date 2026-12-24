@@ -140,6 +140,7 @@
 - `drawBlastZone`
 - `drawBoss`
 - `drawBossCut`
+- `drawBossThrows`
 - `drawBullets`
 - `drawCage`
 - `drawCageHead`
@@ -158,7 +159,6 @@
 - `drawFire`
 - `drawFireSkin`
 - `drawFixedRaidLine`
-- `drawFlag`
 - `drawFlies`
 - `drawFlips`
 - `drawFloats`

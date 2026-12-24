@@ -32,7 +32,7 @@ const FLAME_ABILITIES = new Set(['l2ability:ally-special-flame','l2ability:ally-
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
  *  Boss strike/charge: shape at the fixed point from the fixed origin (ox/oz). Summon: a marker only (no damage shape). */
 export function telegraphShape(content, t) {
-  const base = { source: t.source ?? 'boss', ...(Number.isInteger(t.pat) ? { pat: t.pat } : {}), kind: t.kind ?? 'strike', x: t.x, z: t.z, ox: t.ox, oz: t.oz, dx: t.dx, dz: t.dz, at: t.at, judgeAt: t.judgeAt ?? t.at, ...(t.hideAt ? { hideAt: t.hideAt } : {}) };
+  const base = { source: t.source ?? 'boss', ...(Number.isInteger(t.pat) ? { pat: t.pat } : {}), kind: t.kind ?? 'strike', x: t.x, z: t.z, ox: t.ox, oz: t.oz, dx: t.dx, dz: t.dz, at: t.at, judgeAt: t.judgeAt ?? t.at, ...(t.hideAt ? { hideAt: t.hideAt } : {}), ...(t.quick ? { quick: true } : {}) };
   if (!t.ability || t.kind === 'summon') return { ...base, shape: t.kind === 'summon' ? 'marker' : t.shape ?? 'marker', length: t.length };
   const sh = content.l2.require('l2ability', t.ability).data.shape;
   return { ...base, shape: sh.kind, radius: len(sh.radius), length: len(sh.length), width: len(sh.width), angle: sh.angleDeg };
@@ -51,7 +51,7 @@ function fieldTelegraphs(st, ctxDef) {
   return out;
 }
 // growthPace: false without V3, else the mode's growth pace (growth.js GROWTH_PACE).
-export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false, troopPromotion=false, crowd=null, skillGain=0, resolvedContributions) {
+export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, star3Troops, encounterHpScale=1, growthPace=false, troopPromotion=false, crowd=null, skillGain=0, resolvedContributions, autoHealPulseRate=0) {
   const promotion=activeTroopPromotion(st.growth,st.clock.tick);
   const bodies = [], byId=new Map();
   const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
@@ -83,7 +83,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     ...(troopPromotion?{troopPromotion:true}:{}),
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,
-    squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,recoveryRate,radius:radiusOf(sq.n),
+    squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,recoveryRate,autoRecoveryRate:Math.min(sq.pool,recoveryRate+autoHealPulseRate),radius:radiusOf(sq.n),
       shots:st.forces.body?.tier??0, weapon:st.forces.body?.weapon??null,
       weaponRank:st.mods.find(m=>m.mod==='bmod:campaign-crate-rank'&&m.owner==='cmd'&&m.src==='campaign:crate-rank')?.lv??0,
       specials:sq.sp.map(x=>({...x})) },

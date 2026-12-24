@@ -386,8 +386,6 @@ const ELITE_COL = {
 /* 가속 발판(46.1) 색: 판 = 짙은 호박색, 셰브런 = 노랑(흐르는 빛), 가속 길 가장자리 점선 */
 const PAD_COL = { base: '#7A4A12', chev: '#FFC83D', hot: '#FFF4B0', edge: '#FFB347' };
 const MAX_PARTS = 320;
-const FLAG_X = [0, -0.55, 0.55];
-const FLAG_X_LEAD = [-0.6, 0.55, -1];   // 대장이 앞에 서는 판: 깃발이 대장을 덮지 않게 가운데를 비운다
 
 function hashInt(n) {
   let h = (n | 0) * 2654435761;
@@ -3877,6 +3875,10 @@ export function createRenderer(cvs, opt = {}) {
   }
   /* 설인의 눈덩이: 구를수록 커지는 몸(f.r)을 화면 도트 크기 그대로 굽는다. 움푹한 자국은 공 표면의 점이라 앞으로 구르는 것이 보인다 */
   const snowCache = new Map(), SNOW_TURNS = 12, SNOW_TONES = ['#FFFFFF', '#DCEBFA', '#A9C6E8', '#7C9FCC'];
+  /* 빠른 던지기: 지역마다 던지는 것이 다르다. 눈덩이 · 석탄과 같은 공을 작게, 색만 바꿔 쓴다 */
+  const THROWN = { snow: 'snow', 'mid-yeti': 'snow', lava: 'coal', 'mid-coal': 'coal', city: 'brick', 'mid-demolition': 'brick', forest: 'spore', 'mid-mycelium': 'spore', park: 'candy', 'mid-conductor': 'candy' };
+  const THROW_TONES = { snow: SNOW_TONES, rock: ['#E9CFA0', '#C9A56E', '#977348', '#6B4E33'], brick: ['#D9DEE8', '#A9B1C2', '#79829A', '#525A72'], spore: ['#E8FFB8', '#A6DB62', '#5F9A45', '#3B6A3A'], candy: ['#FFE3F0', '#FF9CC6', '#D9609A', '#93407A'] };
+  const THROW_TRAIL = { snow: '#FFFFFF', coal: '#FFB347', rock: '#E9CFA0', brick: '#C6CCDA', spore: '#C8FF8A', candy: '#FFC4DE' }, THROW_WIND = 0.24;
   const SNOW_DENTS = [[0.1, 0.2], [0.55, 1.5], [-0.5, 2.4], [0.25, 3.4], [-0.3, 4.3], [0.6, 5.0], [-0.65, 5.6]];
   /* 석탄: 공 위의 열네 면(보로노이)이 각각 제 밝기를 갖고, 면 사이 틈이 달아올라 빛난다. 테두리도 면을 따라 각진다 */
   const COAL_FACES = Array.from({ length: 14 }, (_, i) => { const y = 1 - (i + 0.5) / 7, k = Math.sqrt(1 - y * y), a = i * 2.39996; return [y, Math.cos(a) * k, Math.sin(a) * k]; });
@@ -3903,8 +3905,8 @@ export function createRenderer(cvs, opt = {}) {
     snowCache.set(key, cv);
     return cv;
   }
-  function snowballSprite(R, turn) {
-    const key = R + ':' + turn, hit = snowCache.get(key);
+  function snowballSprite(R, turn, tones = SNOW_TONES, tag = '') {
+    const key = tag + R + ':' + turn, hit = snowCache.get(key);
     if (hit) return hit;
     const cv = document.createElement('canvas'), w = cv.width = cv.height = R * 2 + 3, g = cv.getContext('2d'), c = R + 1, spin = turn / SNOW_TURNS * Math.PI * 2;
     const dents = SNOW_DENTS.map(([x, a]) => { const k = Math.sqrt(1 - x * x); return [x, -Math.cos(a + spin) * k, Math.sin(a + spin) * k]; }).filter(p => p[2] > 0);
@@ -3916,7 +3918,7 @@ export function createRenderer(cvs, opt = {}) {
       let tone = lit > 0.62 ? 0 : lit > 0.18 ? 1 : lit > -0.25 ? 2 : 3;
       const near = Math.max(...dents.map(p => p[0] * nx + p[1] * ny + p[2] * nz), -1);
       if (near > 0.955) tone = Math.min(3, tone + 1); else if (near > 0.925 && tone) tone--;
-      g.fillStyle = SNOW_TONES[tone]; g.fillRect(x, y, 1, 1);
+      g.fillStyle = tones[tone]; g.fillRect(x, y, 1, 1);
     }
     if (snowCache.size > 400) snowCache.clear();
     snowCache.set(key, cv);
@@ -4254,8 +4256,10 @@ export function createRenderer(cvs, opt = {}) {
     if (b.air !== null) return 3;
     const { windup, blow } = bossActFrames(b.def);
     if (b.swing !== null) return b.swing > 0.95 ? blow : b.swing < 0.5 ? windup : 0;
-    if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss')) return windup;
-    if (!b.decoy && (s.bossPatternFired ?? []).some((t) => t > s.t)) return blow;
+    if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss' && !t.quick)) return windup;
+    const toss = b.decoy ? null : (s.newTelegraphs ?? []).find((t) => t.quick), at = toss && teleSeen.get(teleKey(toss));   // 던지기: 들고, 뿌리고, 바로 다시 걷는다
+    if (at) { const u = (s.t - at.t0) / Math.max(DT, judgedAt(toss) - at.t0); if (u < THROW_WIND) return windup; if (u < THROW_WIND + 0.2) return blow; }
+    if (!b.decoy && (s.bossPatternFired ?? []).some((t, i) => t > s.t && b.patternRoles?.[i] !== 'jab')) return blow;
     return [0, 1, 2, 7][((s.t * 8) | 0) & 3];
   }
   function drawBoss(s, b, lag, bio, chargePose) {
@@ -4870,16 +4874,6 @@ export function createRenderer(cvs, opt = {}) {
       const k=u.bg3Shot.key??bodyKey??'rifle';
       vfxApi.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y+by,time-u.bg3Shot.at,bg3Fx.bodyOptions(k,{scale:.28*scale,seed:u.id,casing:!lowFx()}));
     }
-  }
-  function drawFlag(s, i, qx, R, z) {
-    const x = qx + (s.hero?.offsetZ > 0 ? FLAG_X_LEAD : FLAG_X)[i] * R;
-    if (!project(view, x, 0, z)) return;
-    // 맨 앞줄에서 가장 키 큰 그림 위로 천이 보이게
-    let hf = 14;
-    if (fArr && fArr.rows.length) for (const t of fArr.rows[0]) hf = Math.max(hf, TIER[t].h);
-    let y = P.y - Math.max(12, hf * actorArtScale - 4);
-    if (s.phase === 'won') y -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
-    atlas.draw(ctx, 'flag', ((time * 3 + i * 0.5) | 0) & 1, P.x + 3, y);
   }
   /* 특수병 한 명의 이번 프레임 자세와 총구 자리. 병사와 같이 그리기 전에 한 번 잰다 */
   function specialPose(s, m, i, qx, R) {
@@ -6222,6 +6216,30 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 1 - k; teleEdge(h.poly); ctx.globalAlpha = 1;
     }
   }
+  /* 보스의 빠른 던지기: 예고 원이 차는 동안 보스가 선 자리에서 날아와, 다 찬 순간 원 한가운데에 떨어진다(판정은 예고가 정본) */
+  function drawBossThrows(s) {
+    if (!(s.boss?.hp > 0)) return;
+    const look = THROWN[(bossArtId(s.boss) ?? '').replace(/^bboss:|-king$/g, '')] ?? 'rock';
+    for (const t of s.newTelegraphs ?? []) {
+      if (!t.quick) continue;
+      const rec = teleSeen.get(teleKey(t)), due = judgedAt(t);
+      if (!rec || s.t >= due) continue;
+      const u = clamp((s.t - rec.t0) / Math.max(DT, due - rec.t0), 0, 1), v = (u - THROW_WIND) / (1 - THROW_WIND);
+      if (v < 0) continue;   // 던지려고 드는 동안
+      const x = t.ox + (t.x - t.ox) * v, z = t.oz - 1 + (t.z - t.oz + 1) * v, y = 4 * (1 - v) + 2.6 * Math.sin(Math.PI * v);
+      if (!project(view, x, 0, z)) continue;
+      const R = Math.max(3, Math.round(0.5 * P.s)), turn = Math.floor(v * 14) % SNOW_TURNS;
+      ctx.fillStyle = 'rgba(14,10,26,.28)'; ellipse(P.x, P.y, R * (0.5 + 0.5 * v), Math.max(1, R * 0.3 * (0.5 + 0.5 * v)));
+      const px = Math.round(P.x), py = Math.round(P.y - y * P.s);
+      if (!lowFx() && !reduce) for (let i = 1; i <= 3; i++) {   // 지나온 자리
+        const k = v - i * 0.05; if (k < 0 || !project(view, t.ox + (t.x - t.ox) * k, 0, t.oz - 1 + (t.z - t.oz + 1) * k)) continue;
+        ctx.globalAlpha = 0.5 - i * 0.12; ctx.fillStyle = THROW_TRAIL[look];
+        const d = Math.max(2, Math.round(R * (0.8 - i * 0.16))); ctx.fillRect(Math.round(P.x - d / 2), Math.round(P.y - (4 * (1 - k) + 2.6 * Math.sin(Math.PI * k)) * P.s - d / 2), d, d);
+      }
+      ctx.globalAlpha = 1;
+      ctx.drawImage(look === 'coal' ? coalSprite(R, turn) : snowballSprite(R, turn, THROW_TONES[look], look), px - R - 1, py - R - 1);
+    }
+  }
   function drawHitbox(s, qx, lag) {
     if(s.battleBodies){
       for(const b of s.battleBodies) {
@@ -7031,9 +7049,6 @@ export function createRenderer(cvs, opt = {}) {
       if (q.n > 0) for (const u of units) if (!unitHidden(u)) push(sq.z + u.z + Math.abs(u.x) * bias, 6, u);
       for (const gh of fading) push(sq.z + gh.z + Math.abs(gh.x) * bias, 12, gh);
     }
-    const flagsN = q.n >= 1000 ? 3 : q.n >= 500 ? 2 : q.n >= 200 ? 1 : 0;
-    // 깃발은 맨 앞줄 바로 뒤(먼 쪽)에 꽂아 앞줄 그림이 깃대 아래를 덮는다(가운데 대장 그림을 가리지 않게)
-    for (let i = 0; i < flagsN; i++) push(sq.z + Math.max(0, SQUAD_DEPTH * R - FORM_IN) + 0.06 + 0.01 * i, 9, null, i);
     const sp = sq.sp;
     if (q.n > 0) for (let i = 0; i < sp.length; i++) push(specialSlot(s, sq, i, R, qx).z, 7, sp[i], i);
     if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroDrawZ(s, sq, R), 8, s.hero);
@@ -7069,7 +7084,6 @@ export function createRenderer(cvs, opt = {}) {
         case 12: drawMember(s, it.o, qx, true); break;
         case 7: drawSpecial(s, it.o, it.i, qx, R); break;
         case 8: drawHero(s, it.o, qx, R); break;
-        case 9: drawFlag(s, it.i, qx, R, it.z); break;
         case 16:
           if (s.phase !== 'won' && s.phase !== 'lost' && Number.isFinite(shotPlane)) drawBullets(s, alpha, 'launch', shotPlane);
           break;
@@ -7093,6 +7107,7 @@ export function createRenderer(cvs, opt = {}) {
     if (s.divs) drawPeeks(s);   // 나침반(유물): 벽 위에 — 모든 소품 다음
 
     drawSpits(s, lag);
+    drawBossThrows(s);
     drawRockets(s, lag, qx, R);
     if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, 'air', shotPlane);   // 끝난 판의 총알은 멈춰 있으니 그리지 않는다
     for(const m of [bodyTracerOrigins,launchOrigins])for(const [id,o] of m)if(o.frame!==shotFrame)m.delete(id);

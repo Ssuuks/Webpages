@@ -1,5 +1,5 @@
 /* Shared product/Test Lab HUD: approved information hierarchy, existing dot art. */
-/* SSD: three information panels share one translucent surface, width, type and spacing. */
+/* SSD: two information panels share one translucent surface, width, type and spacing. */
 :root{--battle-hud-surface:rgba(13,20,30,.76);--battle-hud-ink:#f6f4ee;--battle-hud-muted:#d4e0ea;
   --battle-hud-accent:#ffe29a;--battle-hud-select:#a9ddff;--battle-hud-radius:6px;--battle-hud-inset:4px;
   --battle-hud-column:min(35vw,132px);--battle-hud-font:650 13px/1.35 var(--ui-system-font,system-ui,sans-serif)}
@@ -37,7 +37,7 @@
 #hud.live-hud-product #bossBar #bossEta{grid-column:2;font-size:12px;padding:1px 5px}
 #hud.live-hud-product.live-hud-boss-active .hud-goal>.prog{display:none}
 #hud.live-hud-product.boss-intro .hud-goal,#hud.live-hud-product.boss-intro #hudHero,#hud.live-hud-product.boss-intro .hud-sides,#hud.live-hud-product.boss-intro #hudBossNear{visibility:hidden}
-#skillBtn,#skillMode,#hudHero{--skill-size:80px;--skill-top:63%;--skill-right:max(10px,env(safe-area-inset-right))}
+#skillBtn,#skillMode{--skill-size:80px;--skill-top:63%;--skill-right:max(10px,env(safe-area-inset-right))}
 #skillBtn{left:auto;right:var(--skill-right);bottom:auto;top:var(--skill-top);transform:translateY(-50%);width:var(--skill-size);height:var(--skill-size);grid-template:minmax(0,1fr)/minmax(0,1fr)}
 /* Independent 48px touch area above the skill portrait; only the compact mode pill is painted. */
 #skillMode{position:fixed;z-index:11;right:var(--skill-right);top:calc(var(--skill-top) - var(--skill-size)/2 - 56px);width:var(--skill-size);height:48px;min-height:48px;padding:0;border:0;background:transparent;box-shadow:none;display:grid;place-items:center;touch-action:manipulation}
@@ -54,14 +54,14 @@
 #skillBtn.nope{animation:live-skill-nope .32s ease-in-out}
 @keyframes live-skill-ready{50%{transform:translateY(calc(-50% - 4px))}}
 @keyframes live-skill-nope{25%{transform:translate(-4px,-50%)}75%{transform:translate(4px,-50%)}}
-@media(max-height:600px){#skillBtn,#skillMode,#hudHero{--skill-top:61%;--skill-size:76px}}
+@media(max-height:600px){#skillBtn,#skillMode{--skill-top:61%;--skill-size:76px}}
 @media(prefers-reduced-motion:reduce){#skillBtn.ready,#skillBtn.ready .face,#skillBtn.nope{animation:none}}
 #skillBtn #skillLbl{left:auto;right:0;transform:none;width:max-content;min-width:76px;max-width:112px;text-align:center;box-sizing:border-box;white-space:normal}
 /* The ready reinforcement number stays next to the skill name, not inside the mode toggle. */
 #skillBtn #skillLbl.has-gain{max-width:min(180px,calc(100vw - 24px));white-space:nowrap}
 body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMode{visibility:hidden}
 @media(min-width:800px){
-  #skillBtn,#skillMode,#hudHero{--skill-right:max(10px,calc((100vw - 760px)/2),env(safe-area-inset-right))}
+  #skillBtn,#skillMode{--skill-right:max(10px,calc((100vw - 760px)/2),env(safe-area-inset-right))}
 }
 
 /* CG-06 preview: reuse the existing status stack and preserve the full cut-in hide rule. */
@@ -91,7 +91,7 @@ body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMo
 
 /* 전투 화면 배치(2026-12-23): 멀리 보이는 길은 가운데로 좁아지고 그 양옆은 빈 땅이다.
    위 = 주요 정보(구간·시간·진행·보스 체력).
-   왼쪽 = 무기·특수병·탄종과 잠깐 가는 강화(효과와 줄어드는 막대), 오른쪽 위 = 처치·거리·구간 최고·전투 중 기본 공격 증가, 대장 얼굴과 수동/자동 위 = 영웅 레벨·기본 공격 레벨 효과.
+   왼쪽 = 무기·특수병·탄종과 잠깐 가는 강화(효과와 줄어드는 막대), 오른쪽 위 = 영웅 고정 레벨 효과, 처치·거리·구간 최고, 전투 중 성장. 얼굴 위는 수동/자동만.
    아래 = 안 봐도 되는 것만 작은 글자 한 줄(지역·코인). 되살릴 병력은 부대 숫자 바로 밑. */
 #hud.live-hud-product{--hud-ol:0 -1px 0 #120e24,0 2px 0 #120e24,1px 0 0 #120e24,-1px 0 0 #120e24,1px 1px 0 #120e24,-1px 1px 0 #120e24}
 #hud.live-hud-product .hud-goal{position:relative}
@@ -112,7 +112,7 @@ body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMo
 .hud-sides{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:6px 0 0}
 #hud:has(.live-hud-skill-intro) :is(.hud-perm,.hud-sides,#hudHero),#hud.live-hud-product.boss-intro .hud-perm{visibility:hidden}
 .hud-side{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:var(--battle-hud-column);max-width:calc((100% - 8px)/2);min-width:0;box-sizing:border-box}
-.hud-side:has(.sp-chip,.live-hud-effects:not([hidden]),.hud-tally #hudKills:not([hidden]),#hudLiveStatus:not([hidden])),#hudHero{
+.hud-side:has(.sp-chip,.live-hud-effects:not([hidden]),.hud-tally #hudKills:not([hidden]),#hudLiveStatus:not([hidden]),#hudHero:not([hidden])){
   background:var(--battle-hud-surface);border-radius:var(--battle-hud-radius);padding:var(--battle-hud-inset);
   color:var(--battle-hud-ink);font:var(--battle-hud-font);font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #0006}
 .hud-side-r{align-items:stretch;text-align:right}
@@ -123,21 +123,34 @@ body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMo
 .hud-side :is(span,div)>b{font:inherit;font-weight:750}
 .hud-side #hudLiveStatus,.hud-side .live-hud-growth:not([hidden]){display:contents}
 .hud-side-r .live-hud-growth>span{padding-top:3px;border-top:1px solid #ffffff22}
-.hud-side-r .live-hud-growth>.live-hud-growth-bonus{color:var(--battle-hud-accent);gap:2px}
-.hud-side-r .live-hud-growth>.live-hud-growth-source{display:block;border-top:0;padding-top:0;font-size:12px;color:var(--battle-hud-muted);text-align:right;white-space:normal;word-break:keep-all}
+.hud-side-r .live-hud-growth>.live-hud-growth-bonus{color:var(--battle-hud-ink);gap:2px;border-top:0;padding-top:0}
+.hud-side-r .live-hud-growth>.live-hud-growth-bonus>b{color:var(--battle-hud-accent)}
+.hud-side-r .live-hud-growth>.live-hud-growth-source{display:block;border-top:1px solid #ffffff22;padding-top:3px;font-size:12px;color:var(--battle-hud-muted);text-align:left;white-space:normal;word-break:keep-all}
 .hud-side-r .live-hud-growth.growth-highlight>.live-hud-growth-bonus{color:var(--battle-hud-accent);box-shadow:inset 0 -2px #ffe29a99}
 .hud-side .growth-highlight span:last-child{background:none}
 .live-hud-product .growth-linked{color:var(--battle-hud-accent);text-decoration:none}
-.hud-side .live-hud-effects{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;max-width:100%;width:100%}
+.hud-side .live-hud-effects{display:flex;flex-direction:column;align-items:stretch;gap:3px;margin:0;max-width:100%;width:100%}
 .hud-perm:has(.sp-chip)+.live-hud-effects:not([hidden]){border-top:1px solid #ffffff22;padding-top:4px}
-.hud-side .live-hud-effect{position:relative;align-items:flex-start;gap:3px;padding:0 0 4px;color:var(--battle-hud-ink);overflow:hidden;font:inherit;width:100%;box-sizing:border-box}
-.hud-side .live-hud-effect .live-hud-dot{display:none!important} /* 좁은 정보판에서는 대상·효과 이름이 아이콘 역할을 한다. */
-.hud-side .live-hud-effect>span{flex:1;min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+/* One visual vocabulary for timed effects: effect/value first, progress/time second. */
+.live-hud-effect-heading{font-weight:750;color:var(--battle-hud-muted);line-height:1.15}
+.hud-side .live-hud-effect{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 4px;padding:0 0 2px;color:var(--battle-hud-ink);font:inherit;width:100%;min-width:0;box-sizing:border-box;border-bottom:1px solid #ffffff22}
+.hud-side .live-hud-effect:last-child{border-bottom:0;padding-bottom:0}
+.hud-side .live-hud-effect .live-hud-dot{display:none!important}
+.hud-side .live-hud-effect>span{grid-column:1;grid-row:1;min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.hud-side .live-hud-effect:has(.live-hud-effect-value[hidden])>span{grid-column:1/-1}
 .hud-side .live-hud-effect>b{flex:none;margin-left:auto;color:var(--battle-hud-accent);white-space:nowrap;font:inherit;font-weight:750}
-.hud-side .live-hud-effect::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--battle-hud-accent);opacity:.72;transform:scaleX(var(--left,1));transform-origin:left}
+.live-hud-effect-value{grid-column:2;grid-row:1}
+.live-hud-effect-time{grid-column:2;grid-row:2}
+.live-hud-effect-track{display:block;grid-column:1;grid-row:2;height:3px;background:#ffffff22;border-radius:2px;overflow:hidden}
+.live-hud-effect-track::after{content:"";display:block;width:100%;height:100%;background:var(--battle-hud-accent);border-radius:2px;transform:scaleX(var(--left,1));transform-origin:left}
 .hud-perm{display:flex;flex-wrap:wrap;gap:3px;margin:0;max-width:100%;width:100%}
 .hud-perm:not(:has(.sp-chip)){display:none}
 #hud.live-hud-product .hud-perm>div{display:contents}
+#hud.live-hud-product #spLevelChips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;gap:0;align-items:center}
+#hud.live-hud-product #spLevelChips:empty{display:none}
+#spLevelChips .sp-chip{min-width:0;width:100%;justify-content:center;gap:2px;padding:0;white-space:nowrap}
+#spLevelChips .sp-name,.hud-perm .fx-chip:not(.gun-chip) .sp-name{display:none!important}
+#spLevelChips:has(>:nth-child(4)) .sp-chip :is(canvas,.dot){width:13px!important;height:13px!important}
 .hud-perm .sp-chip{max-width:100%;box-sizing:border-box;gap:2px;padding:0 1px;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit;font:inherit}
 .hud-perm .sp-chip canvas,.hud-perm .sp-chip .dot{width:16px!important;height:16px!important}
 .hud-perm .sp-name{font:inherit;color:var(--battle-hud-muted)}
@@ -151,19 +164,14 @@ body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMo
   font:600 12px/18px system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .hud-bottom b{font:inherit}
 #hud.live-hud-product .hud-bottom .hud-coins{padding:0;min-height:0;background:none;border:0;box-shadow:none;font:inherit!important;color:inherit;text-shadow:inherit}
-/* Align the hero's read-only data with the portrait and keep the manual/auto touch area clear. */
-#hudHero{position:fixed;right:var(--skill-right);bottom:calc(100% - var(--skill-top) + var(--skill-size)/2 + 58px);
-  display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;white-space:nowrap;
-  box-sizing:border-box;width:var(--battle-hud-column);max-width:calc((100vw - 28px)/2);pointer-events:none}
-#hudHero[hidden],body:has(#skillBtn[hidden]) #hudHero{display:none!important}
-body:has(#guide:not([hidden])) #hudHero{visibility:hidden}
+/* Fixed-level information is the first group of the right panel, not a floating box. */
+#hudHero{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;padding-bottom:3px;border-bottom:1px solid #ffffff22;pointer-events:none;text-align:left}
+#hudHero[hidden]{display:none!important}
 #hudHero>span:not([hidden]){display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:3px;text-align:left;white-space:normal;word-break:keep-all}
-#hudHero>span>b{font:inherit;font-weight:750;white-space:nowrap}
-#hudHero .live-hud-leader-lv{font:750 14px/1.3 var(--ui-system-font,system-ui,sans-serif)}
-#hudHero .live-hud-level-effect{color:var(--battle-hud-muted)}
-#hudHero>span:last-child{color:var(--battle-hud-accent)}
-#hudHero.growth-highlight{box-shadow:inset 0 -2px var(--battle-hud-accent)}
-#hudHero .growth-max{color:var(--battle-hud-accent)}
+#hudHero>span>b{font:inherit;font-weight:750;white-space:nowrap;color:var(--battle-hud-accent)}
+#hudHero .live-hud-leader-lv{font:750 13px/1.3 var(--ui-system-font,system-ui,sans-serif)}
+#hudHero .live-hud-level-effect{color:var(--battle-hud-ink)}
+#skillBtn #skillLbl:not(.has-gain){display:none!important}
 #hudRecovery{position:fixed;left:0;top:0;display:grid;grid-template-columns:auto auto;align-items:center;gap:0 4px;white-space:nowrap;pointer-events:none;
   color:#b9f2bd;text-shadow:var(--hud-ol);font:700 13px/16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #hudRecovery[hidden]{display:none}
@@ -177,5 +185,12 @@ body:has(#guide:not([hidden])) #hudHero{visibility:hidden}
   padding:5px 10px;border-radius:8px;background:var(--amber);color:var(--amber-ink);
   font:700 13px/1.35 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
 @media(max-width:340px){:root{--battle-hud-font:650 12px/1.35 var(--ui-system-font,system-ui,sans-serif)}
+  .hud-side .live-hud-effect{grid-template-columns:auto minmax(0,1fr) auto}
+  .hud-side .live-hud-effect>span{grid-column:1/-1;grid-row:1}
+  .live-hud-effect-value{grid-column:1;grid-row:2}
+  .live-hud-effect-track{grid-column:2;grid-row:2}
+  .live-hud-effect:has(.live-hud-effect-value[hidden]) .live-hud-effect-track{grid-column:1/3}
+  .live-hud-effect-time{grid-column:3;grid-row:2}
+  #spChips .sp-chip :is(canvas,.dot){width:13px!important;height:13px!important}
   .hud-bottom{gap:9px!important}
   #hudHero .live-hud-leader-lv{font-size:13px}}

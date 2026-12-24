@@ -25,8 +25,8 @@ Shared read-only HUD presentation; never queries or advances the battle session
 | `mountRecovery` | 공개 |  | 되살릴 병력: 부대 숫자 칸 바로 밑, 부대 반대쪽 끝에 맞춘다(부대를 덮지 않게) |
 | `number` |  |  |  |
 | `patIcon` | 공개 |  | Pattern role -› 9x9 icon name; roles without their own picture share a sibling's |
-| `rateText` |  |  | Periodic hero regeneration and an active medic's separate L2 heal pulse are different paths |
-| `recoveryHudModel` | 공개 |  | 첫 줄 '292명', 둘째 줄 회복 수단 |
+| `rateText` |  |  | Actual current auto recovery capacity (periodic regeneration + auto heal pulses) |
+| `recoveryHudModel` | 공개 |  | 부대 아래 되살릴 병력과 현재 자동 회복량(명/초) |
 | `setPair` |  |  | '처치 44' -› 이름은 작게, 값은 크게 |
 | `setText` |  |  |  |
 | `shortEffect` |  |  | 왼쪽 칸은 한 줄만: 등장 이름은 길 위 큰 글자가 이미 알리고, 여럿에게 걸린 효과는 대상 나열을 뺀다 |

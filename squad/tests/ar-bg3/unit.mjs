@@ -241,7 +241,7 @@ test('real timed hero effects show the exact catalog level, target and signed ch
   }
 });
 
-test('live HUD shows the in-run basic attack increase above its growth type, separately from level growth',()=>{
+test('live HUD shows the in-run extra damage below its growth type, separately from fixed level growth',()=>{
   const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{add(){},toggle(){}},
     append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;}});
   const old=globalThis.document;globalThis.document={createElement:make};
@@ -249,16 +249,16 @@ test('live HUD shows the in-run basic attack increase above its growth type, sep
     const root=make(),portrait=make(),slots={hero:make(),kills:make(),distance:make(),effects:make()};portrait.id='skillFace';
     const update=mountLiveStatus(root,null,portrait,slots),state={phase:'run',squad:{n:1940,pool:0,z:104},hero:{id:'newt',lv:7},
       growth:{role:'defense',segmentPeak:1940,eligibleKills:20,distanceMm:104000,bonusPct:10,capped:false}};
-    update(state);const [peak,bonus,source]=root.children[0].children;
+    update(state);const [peak,source,bonus]=root.children[0].children;
     assert.equal(peak.dataset.pair,'구간 최고 1,940');
-    assert.equal(bonus.dataset.pair,'기본 공격력 +10%');assert.equal(source.textContent,'진군 성장');
-    assert.equal(slots.hero.children.length,2,'only permanent level info stays above the portrait');
+    assert.equal(bonus.dataset.pair,'추가 피해 +10%');assert.equal(source.textContent,'진군 성장');
+    assert.equal(slots.hero.children.length,2,'only fixed level info sits at the top of the right plate');
     for(const [id,role,name] of [['nabi','attack','처치 성장'],['mungchi','operations','병력 성장']]){
       update({...state,hero:{id,lv:7},growth:{...state.growth,role,bonusPct:15}});
-      assert.equal(bonus.dataset.pair,'기본 공격력 +15%');assert.equal(source.textContent,name);
+      assert.equal(bonus.dataset.pair,'추가 피해 +15%');assert.equal(source.textContent,name);
     }
     update({...state,growth:{...state.growth,bonusPct:100,capped:true}});
-    assert.equal(bonus.dataset.pair,'기본 공격력 +100%');assert.equal(source.textContent,'진군 성장 · 최대');
+    assert.equal(bonus.dataset.pair,'추가 피해 +100%');assert.equal(source.textContent,'진군 성장 · 최대');
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
 
@@ -278,18 +278,18 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     update({...s,squad:{pool:31,recoveryRate:1.5}},false);
     assert.equal(root.classList.contains('live-hud-skill-intro'),false);
     update({...s,squad:{pool:31,recoveryRate:0}});
-    assert.equal(root.children[0].children[1].textContent,'회복 수단 없음');
-    update({...s,squad:{pool:31,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'의무병 회복');
+    assert.equal(root.children[0].children[1].textContent,'0.0명/초');
+    update({...s,squad:{pool:31,recoveryRate:0,autoRecoveryRate:2.8,sp:[{k:'medic',lv:1}]}});
+    assert.equal(root.children[0].children[1].textContent,'2.8명/초');
     assert.equal(root.children[0].children[1].classList.contains('inactive'),false);
-    update({...s,squad:{pool:31,recoveryRate:.3,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'초당 0.3명 회복 · 의무병');
+    update({...s,squad:{pool:31,recoveryRate:.3,autoRecoveryRate:3.1,sp:[{k:'medic',lv:1}]}});
+    assert.equal(root.children[0].children[1].textContent,'3.1명/초');
     update({...s,squad:{pool:1000,recoveryRate:51.5}});
-    assert.equal(root.children[0].children[1].textContent,'초당 52명 회복');
+    assert.equal(root.children[0].children[1].textContent,'51.5명/초');
     update({...s,squad:{pool:31,recoveryRate:0,sp:[]}});
-    assert.equal(root.children[0].children[1].textContent,'회복 수단 없음');
+    assert.equal(root.children[0].children[1].textContent,'0.0명/초');
     update({...s,squad:{pool:0,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'되살릴 병력 없음');
+    assert.equal(root.children[0].children[1].textContent,'0.0명/초');
     update({...s,phase:'won'});assert.equal(root.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
@@ -486,23 +486,24 @@ test('HUD distinguishes real medic healing from periodic hero regeneration',asyn
  assert.equal(b.command({kind:'addSpecial',special:'bspecial:medic'}).ok,true);
  const p=b.view();
  assert.equal(p.squad.recoveryRate,0);
+ assert.ok(p.squad.autoRecoveryRate>0,'medic is included in numeric auto recovery rate');
  assert.ok(p.squad.specials.some(x=>x.kind==='bspecial:medic'));
- const hud=hudStatusModel({phase:p.phase,squad:{pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,sp:p.squad.specials.map(x=>({k:x.kind.split(':')[1]}))},timedMods:[]});
- assert.equal(hud.medic,true);assert.equal(hud.rate,0);
+ const hud=hudStatusModel({phase:p.phase,squad:{pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,autoRecoveryRate:p.squad.autoRecoveryRate,sp:p.squad.specials.map(x=>({k:x.kind.split(':')[1]}))},timedMods:[]});
+ assert.equal(hud.medic,true);assert.equal(hud.rate,p.squad.autoRecoveryRate); const checkpoint=b.checkpoint();b.view();assert.deepEqual(b.checkpoint(),checkpoint);
  for(let i=0;i<120&&!b.result();i++)b.step({});
  assert.ok(b.state().squad.ledger.healed>0,'medic actually restores lost troops');
 });
 
 test('recovery line sits under the troop number: count and one-decimal rate, hidden when nobody can return',async()=>{
   const {recoveryHudModel}=await import('../../assets/battle/hud-status.js');
-  const at=(pool,recoveryRate,phase='run',sp=[])=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp}});
-  assert.deepEqual(at(292.9,.8),{pool:'292명',rate:'+0.8/s'});
-  assert.deepEqual(at(3,0),{pool:'3명',rate:''});
-  assert.equal(at(3,.02).rate,'+0.1/s↓','a trickle is never rounded up');
-  assert.equal(at(3,.1).rate,'+0.1/s');
-  assert.equal(at(3,.19).rate,'+0.1/s','never overstated');
-  assert.equal(at(3,0,'run',[{k:'medic',lv:1}]).rate,'의무병 회복');
-  assert.equal(at(3,.3,'run',[{k:'medic',lv:1}]).rate,'+0.3/s · 의무병');
+  const at=(pool,recoveryRate,phase='run',sp=[],autoRecoveryRate)=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp,autoRecoveryRate}});
+  assert.deepEqual(at(292.9,.8),{pool:'292명',rate:'0.8명/초'});
+  assert.deepEqual(at(3,0),{pool:'3명',rate:'0.0명/초'});
+  assert.equal(at(3,.02).rate,'0.0명/초','a trickle is never rounded up');
+  assert.equal(at(3,.1).rate,'0.1명/초');
+  assert.equal(at(3,.19).rate,'0.1명/초','never overstated');
+  assert.equal(at(3,0,'run',[{k:'medic',lv:1}],2.8).rate,'2.8명/초');
+  assert.equal(at(3,.3,'run',[{k:'medic',lv:1}],3.1).rate,'3.1명/초');
   assert.equal(at(.4,.3),null);
   assert.equal(at(30,.3,'won'),null);
 });

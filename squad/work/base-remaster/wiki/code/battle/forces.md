@@ -12,6 +12,7 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | --- | --- | --- | --- |
 | `abilityOf` |  |  |  |
 | `aimOf` |  |  | Aim of one kit activation: null when the ability needs a target and none is eligible; {} for self/forward |
+| `autoHealPulseRate` | 공개 |  | Read-only automatic ally heal pulse capacity per second; same installed L2 slots, coefficient and effective… |
 | `base` |  |  |  |
 | `basicAuto` |  |  |  |
 | `bodyAbility` | 공개 |  | Installed body ability for (weapon, profile key, N) |
