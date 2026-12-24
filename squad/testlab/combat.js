@@ -59,7 +59,10 @@ function start(){try{
   if((bg3Boss && c1BossDef(Number($('level').value))!==selectedBoss)||needsShotgunSource(normalizeConfig(read()).weapon,pilotVfx)!==preparedShotgun){writeQuery();location.reload();return;}
   const next=launchLab(content,read());run=next;target=0;drag=null;keys.clear();skill=false;prevZ=run.screen.squad.z;
   renderer.reset();renderer.setHitbox($('hitbox').checked);renderer.prepBiome(run.mapId);
-  setPause($('hold').checked);for(const id of ['pause','step','skill'])$(id).disabled=false;
+  // 본편처럼 첫 장면과 타격 효과가 준비된 뒤에 움직인다
+  const hold=$('hold').checked,mine=run;setPause(true);
+  Promise.race([renderer.prepareEntryArt?.(run.screen),new Promise(r=>setTimeout(r,5000))]).then(()=>{if(run===mine&&!hold)setPause(false);});
+  for(const id of ['pause','step','skill'])$(id).disabled=false;
   $('bootHelp').hidden=true;$('status').classList.remove('error');$('status').textContent=(run.candidate?'C02 전투 초안 · '+run.candidate.id+' (원본 L'+run.candidate.sourceLevel+')':'실행: L'+run.level.L+' · '+run.config.scenario)+' · 게임 저장 없음';
   writeQuery();metrics();
 }catch(e){setPause(true);showError(e);}}

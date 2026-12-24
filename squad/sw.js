@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.139.0';
+const VERSION = 'squad-v2.139.1';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -243,7 +243,7 @@ const SHELL = [
   './assets/battle/geometry.js', './assets/battle/terrain.js',
   './assets/battle/gate.js',
   './assets/catalog/combat-tuning.js',
-  './assets/pix/bg3-vfx.js', './assets/pix/bg3-vfx-binding.js', './assets/pix/hero-vfx.js',
+  './assets/pix/bg3-vfx.js', './assets/pix/bg3-vfx-binding.js', './assets/pix/hero-vfx.js', './assets/pix/hero-fx-sheet.js', './assets/pix/hero-fx-clips.js', './assets/pix/common-fx.js',
   './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/hd.js', './assets/pix/hd-sheets.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js',
   './assets/audio.js', './assets/music.js', './assets/story-bgm.js', './assets/store.js', './assets/brstate.js', './assets/br.js', './assets/save.js', './assets/roster.js', './assets/c1.js', './assets/caltable.js', './assets/cyctable.js', './assets/insight.js', './assets/text-lines.js', './assets/patch.js', './assets/playlog.js', './assets/town.js', './assets/townview.js', './assets/townart.js', './assets/pix/townprops.js', './assets/mates.js', './assets/matesview.js', './assets/trainingview.js', './assets/training-guide.js', './assets/story.js', './assets/chronicle.js', './assets/storyview.js', './assets/scene-cover.js', './assets/guard.js', './assets/raidview.js', './assets/raidtable.js', './assets/defense.js', './assets/facilities.js', './assets/unlocks.js', './assets/fortview.js', './assets/village.js', './assets/newsview.js', './assets/bond.js', './assets/deco.js', './assets/send.js', './assets/town/atlas.webp',

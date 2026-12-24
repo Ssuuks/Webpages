@@ -23,6 +23,7 @@
 | [pix/bg3-infantry.js](code/pix/bg3-infantry.md) | `needsShotgunSource` | 시험·도구만 |
 | [pix/bg3-infantry.js](code/pix/bg3-infantry.md) | `shotgunPilotSheets` | 시험·도구만 |
 | [pix/bg3-vfx.js](code/pix/bg3-vfx.md) | `recoil` | 시험·도구만 |
+| [pix/hero-fx-sheet.js](code/pix/hero-fx-sheet.md) | `same` | 시험·도구만 |
 
 ## 값
 
