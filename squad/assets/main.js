@@ -81,7 +81,7 @@ const SKILL_FACE_CROP = Object.freeze({
   "click": [0.5, 0.043, 0.27]
 });
 import { upgState, heroLimitOf, townPop, townStageInfo } from './town.js';
-import { villageAlerts, prepAlerts, alertAt, markAlert, ALERT_LABEL } from './alerts.js';
+import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
 import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, HOME } from './townview.js';
 import { canSup, supLv, deckIds, resForRun, runSig, lapPick, sigLine, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView, joinCardQuote } from './matesview.js';
@@ -184,12 +184,14 @@ const marks = createMarks(app);
 const readView = () => marks.apply(app.view());
 let data = readView();
 let topbar = null;   // 공통 상단(topbar.js) — 저장이 바뀔 때마다 자원을 다시 쓴다
+let refreshAlerts = null;   // 알림 점 — 저장이 바뀔 때마다 보이는 메뉴의 점을 다시 쓴다(읽음 · 연구 선택 · 호출 · 수리 뒤 점이 남지 않게)
 const storageMode = () => storageModeOf(app);
 let ownedRunId = null;           // 이 탭이 지금 돌리는 판(체크포인트를 쓸 수 있는 판)
 const ownsRun = (id) => !!id && id === ownedRunId && !app.readOnly;
 app.subscribe(({ why }) => {
   data = readView();
   topbar?.refresh();
+  refreshAlerts?.();
   if (why === 'commit' || why === 'duplicate') return;   // 명령을 보낸 화면이 결과를 받아 다시 그린다
   onAppChange(why);
 });
@@ -895,6 +897,11 @@ const bondWaiting = (id, lv) => { const e = bondEpisode(id, lv); return !!e?.lin
 const waitingBonds = () => Object.keys(MATES).filter((id) => mateJoined(data, id)).flatMap((id) => [1, 2, 3, 4, 5].filter((lv) => bondWaiting(id, lv) && !bondEpisode(id, lv).wait).map((lv) => ({ id, lv })));
 /* 알림 점(alerts.js): 마을 메뉴의 길과 출격 준비의 길은 따로 센다 */
 const townAlerts = () => presettled() ? [] : villageAlerts(data, { ...townFlags(), bonds: waitingBonds() });
+/* 마을 홈은 renderTitle이 그린다. 여기서는 마을에서 연 기능 화면만 */
+refreshAlerts = () => {
+  const screen = townSceneVisible && screenId !== 'scrTown' && !presettled() ? $(screenId) : null;
+  if (screen?.dataset.villageGroup) paintMenuAlerts(screen, screen.dataset.villageGroup, townAlerts());
+};
 const sortieAlerts = () => presettled() ? [] : prepAlerts(data, BR.prepNews(data));
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
@@ -1018,12 +1025,11 @@ function renderVillageTabs(id,inTown) {
   nav.hidden=active==='daily';   // 모닥불은 탭이 하나라 화면 제목만 두고 아래 3묶음만 붙인다
   nav.setAttribute('aria-label',group.name+' 기능');nav.replaceChildren();
   const tabs=document.createElement('div');tabs.className='village-tab-list';
-  const alerts=townAlerts();
   // SSD7 훈련소 틀은 영웅·강화 화면만(연구소는 아직 시안이 없어 기존 모양 + 마을)
   const ssdFrame=group.id==='training'&&(id==='scrHero'||id==='scrUpg');
   for(const tab of group.tabs){
     const btn=document.createElement('button');btn.type='button';btn.className=records?'record-tab':id==='scrLevels'?'map-tab':ssdFrame?'ssd-tab':'btn small';
-    btn.dataset.villageTab=tab.id;btn.textContent=tab.name;markAlert(btn,alertAt(alerts,group.id,tab.id));
+    btn.dataset.villageTab=tab.id;btn.textContent=tab.name;
     btn.setAttribute('aria-current',tab.id===active?'page':'false');
     btn.addEventListener('click',()=>openBuilding(tab));tabs.append(btn);
   }
@@ -1034,7 +1040,8 @@ function renderVillageTabs(id,inTown) {
   if(records)return group.name;
   if(!groupsNav){groupsNav=document.createElement('nav');groupsNav.className='village-groups';sheet.append(groupsNav);}
   groupsNav.hidden=false;
-  fillBottomNav(groupsNav,[HOME,...villageGroups(data,townFlags())],group.id,g=>{if(g===HOME){sfx.click();goTitle();}else openBuilding({group:g.id});},g=>alertAt(alerts,g.id));
+  fillBottomNav(groupsNav,[HOME,...villageGroups(data,townFlags())],group.id,g=>{if(g===HOME){sfx.click();goTitle();}else openBuilding({group:g.id});});
+  paintMenuAlerts(sheet,group.id,townAlerts());
   if(ssdFrame)renderTraining(id);
   return group.name;
 }
@@ -1050,8 +1057,7 @@ function renderSocial(){
   const {who}=plazaInfo(data),info=campInfo(data),alerts=townAlerts();
   // 이름 옆 점 → 항목 점 → 이야기 줄 점. 점을 따라 들어왔으면 소식이 있는 동료부터 편다.
   const alertOf=(key,...rest)=>alertAt(alerts,'social','daily',key,...rest);
-  const nav=$('scrSocial').querySelector('.village-groups');
-  for(const b of nav?.children??[])markAlert(b,alertAt(alerts,b.dataset.navGroup));
+  paintMenuAlerts($('scrSocial'),'social',alerts);
   if(!ids.includes(campMate))campMate=info.id||ids.find(key=>alertOf(key)==='event')||who.find(v=>!v.tapped)?.id||ids[0];
   if(!campMate){list.textContent='아직 합류한 동료가 없어요.';return;}
   const id=campMate,name=MATES[id].name;

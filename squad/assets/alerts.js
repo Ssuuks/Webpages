@@ -67,3 +67,8 @@ export function markAlert(host, kind) {
   host.append(mark);
   return host;
 }
+/** 화면에 있는 마을 메뉴(기능군 탭 · 아래 줄)의 점을 지금 셈으로 고쳐 쓴다. 버튼은 그대로 두어 초점과 누름이 끊기지 않는다. */
+export function paintMenuAlerts(root, group, alerts) {
+  for (const tab of root.querySelectorAll('[data-village-tab]')) markAlert(tab, alertAt(alerts, group, tab.dataset.villageTab));
+  for (const item of root.querySelectorAll('[data-nav-group]')) markAlert(item, alertAt(alerts, item.dataset.navGroup));
+}

@@ -58,7 +58,7 @@
 | 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(수리 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
 | 마을을 열 때 | 알림 사슬의 `showTownNews`(장면 · 합류 · 엔딩 · 안내 다음) | `village.townNews(d, 1)` — 쌓인 알림을 하나 꺼내 지운다. `village.newsLeft(d)`가 남은 수를 낸다 |
 | 마을 소식을 확인할 때 | 띠의 × · 소식 목록을 열 때(갈 화면이 없는 소식만) · 그 소식의 화면(의뢰 · 파견 · 연구)을 열 때 · 인연 이야기를 본 뒤 | N03 `ack-news` — `br.newsRows(d)`의 token 하나를 확인(`confirm` · `move`)하거나 보여 준 token들만 한 번에 확인(`confirm-rows`)한다. 그 뒤에 온 소식은 남는다. 화면별 대응은 `newsview.newsSeenAt` · `newsReadByList` |
-| 알림 점을 그릴 때 | 아래 줄 · 탭 · 동료 이름 · 항목, 결과의 ‘마을로’, 출격 카드 | `alerts.villageAlerts(d, flags)` · `alerts.prepAlerts(d, rows)` — 저장 없이 지금 할 일을 `{ kind: 'event' \| 'growth', path }`로 낸다. 화면은 `alertAt(alerts, ...path)`만 묻는다. 일을 마치면 셈에서 빠져 꺼진다 |
+| 알림 점을 그릴 때 | 아래 줄 · 탭 · 동료 이름 · 항목, 결과의 ‘마을로’, 출격 카드 | `alerts.villageAlerts(d, flags)` · `alerts.prepAlerts(d, rows)` — 저장 없이 지금 할 일을 `{ kind: 'event' \| 'growth', path }`로 낸다. 화면은 `alertAt(alerts, ...path)`만 묻는다. 일을 마치면 셈에서 빠져 꺼지고, 열린 기능 화면의 탭과 아래 줄은 저장이 확정될 때마다 `paintMenuAlerts`로 다시 그린다 |
 | 광장 · 모닥불 | `talkToVisitor` · `openCamp` | `village.tapPlaza` · `village.answerCamp` — 오른 인연 단계를 바로 알리고 `gain` · `news`를 돌려준다 |
 | 원정 출발 | `prepareEndless` | `resForRun` → `opt.res` · `village.labOpt(d)` → `opt.lab` · `opt.dawn = 1`(8-E2b에서 연결) |
 

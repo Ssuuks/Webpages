@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {villageAlerts,prepAlerts,alertAt} from '../../assets/alerts.js';
+import {villageAlerts,prepAlerts,alertAt,paintMenuAlerts} from '../../assets/alerts.js';
 import {defaults} from '../../assets/store.js';
 const save=(o={})=>Object.assign(defaults(),{coins:0},o);
 const on={settled:true,guardOpen:true,petOpen:true};
@@ -62,4 +62,18 @@ test('the ammo scene plays on the sortie card and returns to it',()=>{
   assert.match(main,/focus\(\{ preventScroll: true \}\);\s*offerPrep\(\);/);
   assert.match(main,/const summary=\[[^\]]*'출격 준비'/,'the result names it above the folded details');
   assert.match(main,/showUnlocks\(BR\.prepNotices\(data\), refreshCard, \(row\) => openLoad\(row\.section\)\)/);
+});
+test('reading or finishing a job repaints the open menu in place, on every commit',t=>{
+  const old=globalThis.document;t.after(()=>{globalThis.document=old;});
+  globalThis.document={createElement:()=>({dataset:{},setAttribute(){},remove(){this.host.mark=null;}})};
+  const button=dataset=>({dataset,mark:null,querySelector(){return this.mark;},append(m){this.mark=m;m.host=this;}});
+  const quests=button({villageTab:'quests'}),pet=button({villageTab:'pet'}),ops=button({navGroup:'operations'});
+  const root={querySelectorAll:q=>q==='[data-village-tab]'?[quests,pet]:[ops]};
+  const kinds=()=>[quests,pet,ops].map(b=>b.mark?.dataset.alert??'');
+  const news=list=>villageAlerts(save({town:{...defaults().town,news:list}}),on);
+  const sent={k:'send',id:'fox',to:0,coin:1,sig:1,parts:0};
+  paintMenuAlerts(root,'operations',news([{k:'quest',L:4},sent]));assert.deepEqual(kinds(),['event','event','event']);
+  paintMenuAlerts(root,'operations',news([sent]));assert.deepEqual(kinds(),['','event','event'],'only the finished one goes out');
+  paintMenuAlerts(root,'operations',news([]));assert.deepEqual(kinds(),['','','']);
+  assert.match(read('main.js'),/topbar\?\.refresh\(\);\s*refreshAlerts\?\.\(\);\s*if \(why === 'commit'/);
 });

@@ -58,7 +58,11 @@ def run(browser,L):
             elif loc('#scrJoin').is_visible():
                 for b in ['#joinSkip','#joinMotionContinue','#joinConfirm']:
                     if loc(b).is_visible() and loc(b).is_enabled():tap(b);break
-            elif loc(sel).is_visible():return
+            elif loc(sel).is_visible():
+                if sel!='#btnPlay':return
+                # 마을 알림은 화면이 뜨고 0.6초 뒤에 나온다. 그 전에 누르면 알림이 누름을 가로막는다.
+                page.wait_for_timeout(900)
+                if not any(loc(x).is_visible() for x in ['#scrNotice','#scrJoin','#storyVN']):return
             else:page.wait_for_timeout(120)
         raise AssertionError((sel,loc('body').inner_text()[-600:],errors))
     url=base+'dev/ux-p/prime'
