@@ -1178,7 +1178,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrSet.ssd-frame.screen:not(#_)>.sheet .ssd-scroll .btn#resetAsk:not([hidden]){color:#ffb9ad;border-bottom:0}
 #scrSet.ssd-frame .sheet :is(.data-box,.data-box .row){display:block}
 #scrSet.ssd-frame .sheet #dataInfo{margin:10px 0 4px}
-#scrSet.ssd-frame .sheet .danger{margin:12px 0 0;padding:12px 0 0;border:0;border-top:1px solid #72505a}
+#scrSet.ssd-frame .sheet .danger{margin:16px 0 0;padding:0;border:0}
 #scrSet.ssd-frame .sheet .danger .row,#scrBackup.ssd-frame .sheet .row{gap:8px}
 #scrBackup.ssd-frame .cmp{border-radius:0;background:none}
 #scrBackup.ssd-frame .cmp :is(td,th){border-bottom:1px solid #d9ecff30}

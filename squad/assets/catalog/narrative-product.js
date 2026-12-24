@@ -17870,7 +17870,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep1",
-    "source": "lore/SCENARIO.md:1256 #c8e622f81899b588",
+    "source": "lore/SCENARIO.md:1256 #c60703d01754f97e",
     "data": {
       "title": "다시 켜진 불빛",
       "trigger": "card",
@@ -18081,7 +18081,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "그래서? 너희 둘만 보내게?",
+          "text": "그래서요? 둘만 보낼 줄 알았어요?",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -19289,7 +19289,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_shortcut_road",
-    "source": "lore/SCENARIO.md:1697 #7b5d87b8b1c6fe34",
+    "source": "lore/SCENARIO.md:1697 #503c9d16180f19ab",
     "data": {
       "title": "아는 지름길",
       "trigger": "card",
@@ -19460,7 +19460,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "그래, 가 보자. 틀리면 네 고기는 이슬이 거다.",
+          "text": "그래요, 가 봐요. 틀리면 뭉치 씨 고기는 이슬이 거예요.",
           "visual": {
             "background": "p06-entrance",
             "actors": [

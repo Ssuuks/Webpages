@@ -2324,7 +2324,7 @@ async function applyImportLocked() {
   pendingImport = null;
   data = readView();
   applySettings();
-  toast(same ? '백업으로 되돌렸어요.' : '진행을 옮겼어요. 설정의 되돌리기로 이전 진행을 살릴 수 있어요.', 3200);
+  toast(same ? '백업으로 되돌렸어요.' : '진행을 옮겼어요. 세이브 관리의 되돌리기로 이전 진행을 살릴 수 있어요.', 3200);
   if ($('setBack').dataset.back === 'landing') goLanding(); else goTitle();
 }
 function undoImport() {
@@ -5988,7 +5988,7 @@ on('resetYes', () => {
     clearRaidSettlement(loadRaidSettlement()?.id);
     applySettings();
     sfx.click();
-    toast('초기화했어요. 설정의 되돌리기로 한 번은 살릴 수 있어요.', 3000);
+    toast('초기화했어요. 세이브 관리의 되돌리기로 한 번은 살릴 수 있어요.', 3000);
     if ($('setBack').dataset.back === 'landing') goLanding(); else goTitle();
   });
 });
