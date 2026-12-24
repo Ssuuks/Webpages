@@ -197,7 +197,7 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
 #resourceHint{
   position:fixed;z-index:1000;width:min(254px,calc(100vw - 16px));box-sizing:border-box;
   padding:10px 14px;background:#101e34;color:#eff5ff;border:1px solid #dbbc82;border-radius:10px;
-  box-shadow:0 5px 16px #0008;font:500 14px/1.45 var(--ui-system-font);word-break:keep-all
+  box-shadow:0 5px 16px #0008;font:500 14px/1.45 var(--ui-system-font);word-break:keep-all;white-space:pre-line
 }
 #resourceHint strong{display:block;color:#ffda95;margin-bottom:3px}
 #resourceHint::before{
