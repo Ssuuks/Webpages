@@ -6,6 +6,13 @@ const PORTRAIT_SLOTS = ['mungchi', 'bori', 'nabi', 'fox', 'penguin', 'cat', 'spr
 export const PORTRAITS_SRC = productImage('product.assets.town.portraits');
 // First settlement plate (settlement.css --town-stage-art). Warmed on the title screen so the village paints at once.
 export const VILLAGE_ART = Object.freeze([productImage('product.assets.town.v1')]);
+// Existing SSD icon slots: four bottom tabs and three upgrade rows. Use the
+// product registry, never substitute a separate icon library or duplicate asset.
+export const VILLAGE_UI_ART = Object.freeze([
+  'icon-site-village-v01','icon-site-headquarters-v01','icon-site-training-v01','icon-menu-campfire',
+  'icon-roster-group-v01','icon-battle-attack','icon-wallet-coins-v01',
+].map(id=>productImage('product.assets.ui.icons.'+id)));
+
 // Background keys resolve to assets/town/story-<key>.webp.
 export const SCENE_ART = {
   prologue: 'camp',

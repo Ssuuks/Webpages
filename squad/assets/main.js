@@ -43,7 +43,7 @@ const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
-import { formationPortrait, paintedPortrait, VILLAGE_ART } from './settlementart.js';
+import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART } from './settlementart.js';
 import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
@@ -607,15 +607,26 @@ const stillScreen = () => !!data?.set?.low || autoLow || !!window.matchMedia?.('
 const cover = createSceneCover($('sceneCover'), { still: stillScreen });
 const ENTRY_WAIT = 3000, BATTLE_WAIT = 5000, COVER_AFTER = 180;
 /* 큰 그림이 있는 첫 화면은 처음 들어갈 때 한 번, 실제로 쓰는 그림이 올 때까지 덮어 둔다 */
-const ENTRY_LABEL = { scrLanding: '게임을 불러오는 중…', scrTown: '마을로 이동 중…', scrLevels: '지역을 불러오는 중…' };
+const ENTRY_LABEL = { scrLanding: '게임을 불러오는 중…', scrTown: '마을로 이동 중…', scrLevels: '지역을 불러오는 중…', scrUpg: '강화 화면을 불러오는 중…' };
 const entered = new Set();
+// CSS background URLs are absolute at paint time. Use the same cache keys
+// when warming registry paths; failed loads are retried upon a later visit.
+const villageUIImages = () => VILLAGE_UI_ART.map(src=>new URL(src,document.baseURI).href);
 function coverEntry(id) {
-  if (!Object.hasOwn(ENTRY_LABEL, id)) return;
+  const icons = townSceneVisible || id === 'scrUpg' ? villageUIImages() : [];
+  if (!Object.hasOwn(ENTRY_LABEL, id)) {
+    if (icons.length && !imagesWarm(icons)) void warmImages(icons, true);
+    return;
+  }
   const key = id === 'scrTown' ? `${id}:${$(id).dataset.tier}` : id;
-  if (entered.has(key)) return;
-  entered.add(key);
-  const art = screenImages($(id));
-  if (!imagesWarm(art)) void cover.during(warmImages(art, true), { label: ENTRY_LABEL[id], cap: ENTRY_WAIT });
+  const first = !entered.has(key);
+  if (first) entered.add(key);
+  const art = [...new Set([...(first ? screenImages($(id)) : []), ...icons])];
+  if (!art.length || imagesWarm(art)) return;
+  const ready = warmImages(art, true);
+  // Re-entry never blocks for a small icon. The first upgrade screen waits
+  // only if decoding takes visibly long, using the existing bounded cover.
+  if (first) void cover.during(ready, { label: ENTRY_LABEL[id], cap: ENTRY_WAIT, ...(id==='scrUpg'?{after:COVER_AFTER}:{}) });
 }
 /* 다음 이야기의 그림을 앞 화면에서 미리 받는다(데이터 절약 모드는 제외). 순서는 실제로 열리는 순서: 엔딩 → 깬 뒤 → 합류 → 마을 → 다음 판 카드 */
 const STORY_AHEAD = new Set(['scrLanding', 'scrTown', 'scrLevels', 'scrResult']);
@@ -668,11 +679,12 @@ function show(id) {
   town.style.zIndex = townUnderlay ? '19' : '';
   screenId = id;
   syncField();
-  coverEntry(id);
-  prepareStories(id);
   townView.setActive(id === 'scrTown');
   const groupName = renderVillageTabs(id, townSceneVisible);
   if (TOPBAR_SCREENS.has(id)) topbar.mount($(id), groupName); else topbar.leave();
+  // Discover actual art only after the new tab and topbar are mounted.
+  coverEntry(id);
+  prepareStories(id);
   readNewsAt(id);
   const scrollId={scrEnding:'endScroll',scrCard:'briefScroll',scrLevels:'mapScroll',scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll',scrPet:'petScroll',scrQuests:'fieldQuestBody',scrLab:'fieldLabBody',scrDawn:'fieldDawnBody'}[id];
   if(scrollId){
@@ -5226,13 +5238,13 @@ async function finishNow(onWriteFailure) {
   show('scrResult');
 }
 
-/* 진 판(또는 별을 다 못 받은 판)에서 '조금만 더' 보여 주기: 보스 남은 체력 막대, 몇 명만 더 있었으면, 가장 아까운 게이트 */
+/* 패배: 실제 보스 잔여 체력과 통과한 게이트 손실만 표시한다. */
 function renderNear(won) {
   const box = $('resNear');
   box.textContent = '';
   box.hidden = true;
   if (won) return;
-  const nm = nearMiss(s, run ? run.arenaN : 0);
+  const nm = nearMiss(s);
   const rows = [];
   if (nm && nm.pct > 0) {
     const bar = document.createElement('div');
@@ -5242,8 +5254,6 @@ function renderNear(won) {
     bar.querySelector('b').textContent = `${nm.pct}% 남음`;
     bar.setAttribute('aria-label', `보스 체력 ${nm.pct}% 남음`);
     box.appendChild(bar);
-    // 반 넘게 깎았을 때만(멀리 못 미친 판에 큰 숫자를 들이밀지 않게)
-    if (nm.more && nm.left <= 0.5) rows.push(['near-more', `${nm.more}명만 더 있었으면 잡았어요!`]);
   }
   if (run && run.worst) rows.push(['near-gate', `가장 아까운 게이트: ${run.worst.k}번째 줄 −${run.worst.m}명`]);
   for (const [cls, text] of rows) {
@@ -6028,7 +6038,7 @@ function start() {
   goLanding();
   $('bootStatus').hidden = true;
   if (!presettled() && !navigator.connection?.saveData) {
-    const warmVillage = () => { if (mode === 'landing') void warmImages(VILLAGE_ART); };
+    const warmVillage = () => { if (mode === 'landing') void warmImages([...VILLAGE_ART,...villageUIImages()]); };
     if (typeof requestIdleCallback === 'function') requestIdleCallback(warmVillage, {timeout:1500});
     else setTimeout(warmVillage, 400);
   }

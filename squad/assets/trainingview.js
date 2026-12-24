@@ -355,7 +355,10 @@ export function createTrainingView(ctx) {
           right: price(fin.cost), disabled: d.coins < fin.cost, onClick: () => ctx.buyFinal(u) }));
         continue;
       }
-      list.append(row({ lead: icon('upg-' + u.id), title: u.id === 'coin' ? '코인 보급' : u.name, desc: blocked ? `Lv.${lv} · ${u.effect(lv).split(' · ')[0]}` : `Lv.${lv} → ${lv + 1} · ${u.effect(lv + 1).split(' · ')[0]}`,
+      const condition=st.locked&&st.at ? `
+레벨 ${st.at} 클리어 필요` : '';
+      const desc=blocked ? `Lv.${lv} · ${u.effect(lv).split(' · ')[0]}${condition}` : `Lv.${lv} → ${lv + 1} · ${u.effect(lv + 1).split(' · ')[0]}`;
+      list.append(row({ lead: icon('upg-' + u.id), title: u.id === 'coin' ? '코인 보급' : u.name, desc, cls:condition?'ssd-upg-locked':'',
         right: st.maxed ? '최대' : st.locked ? '잠김' : price(cost), disabled: blocked || d.coins < cost,
         onClick: () => ctx.buyUpgrade(u) }));
     }

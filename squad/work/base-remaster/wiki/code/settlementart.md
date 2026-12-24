@@ -30,3 +30,4 @@
 | `SCENE_ART` | 공개 |  | Background keys resolve to assets/town/story-.webp |
 | `SCENE_CUTS` | 공개 |  | Cut at the original manuscript line index, before optional lines are filtered |
 | `VILLAGE_ART` | 공개 |  | First settlement plate (settlement.css --town-stage-art) |
+| `VILLAGE_UI_ART` | 공개 |  | Existing SSD icon slots: four bottom tabs and three upgrade rows |

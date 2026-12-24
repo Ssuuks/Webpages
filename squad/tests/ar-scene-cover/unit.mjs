@@ -216,3 +216,28 @@ test('leaving while the battle pictures load cancels the sortie before anything 
     assert.deepEqual(sent, leave ? [] : ['run.launch'], String(leave));
   }
 });
+
+
+test('town and upgrade entries warm the registered icons after mounting and retry without a new cover', async()=>{
+  const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  const art=readFileSync(new URL('../../assets/settlementart.js',import.meta.url),'utf8');
+  const registry=readFileSync(new URL('../../assets/product-image-art.generated.js',import.meta.url),'utf8');
+  const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
+  const ids=[...art.slice(art.indexOf('export const VILLAGE_UI_ART'),art.indexOf('// Background keys')).matchAll(/'((?:icon-)[^']+)'/g)].map(m=>m[1]);
+  assert.equal(ids.length,7);assert.equal(new Set(ids).size,7);
+  for(const id of ids){assert.ok(registry.includes('product.assets.ui.icons.'+id),id);assert.ok(sw.includes('./assets/ui/icons/'+id+'.png'),id);}
+  const begin=main.indexOf('const ENTRY_LABEL ='),end=main.indexOf('/* 다음 이야기',begin);
+  const calls=[], warm=new Set(), VILLAGE_UI_ART=ids.map(id=>'./assets/ui/icons/'+id+'.png');
+  const env={URL,document:{baseURI:'https://example.test/squad/'},VILLAGE_UI_ART,townSceneVisible:true,
+    $:()=>({dataset:{tier:'1'}}),screenImages:()=>['https://example.test/squad/town.webp'],
+    imagesWarm:xs=>xs.every(x=>warm.has(x)),warmImages:async(xs,urgent)=>{calls.push(['warm',xs,urgent]);for(const x of xs)warm.add(x);},
+    cover:{during:(_task,opts)=>calls.push(['cover',opts])},ENTRY_WAIT:3000,COVER_AFTER:180};
+  const entry=vm.runInNewContext(main.slice(begin,end)+'\ncoverEntry',env);
+  entry('scrTown');assert.equal(calls[0][1].length,8);assert.ok(calls[0][1].every(x=>x.startsWith('https://example.test/')));assert.equal(calls[1][0],'cover');
+  entry('scrTown');assert.equal(calls.length,2,'warm revisit does not show a cover');
+  warm.delete(calls[0][1].at(-1));entry('scrHero');assert.equal(calls.length,3,'retry missing icon on the next group screen');
+  entry('scrUpg');assert.equal(calls.length,3,'same already warm icons stay ready');
+  const show=main.slice(main.indexOf('function show(id) {'),main.indexOf('// Legacy internal'));
+  assert.ok(show.indexOf('renderVillageTabs(id, townSceneVisible)')<show.indexOf('coverEntry(id)'));
+  assert.ok(show.indexOf('topbar.mount')<show.indexOf('coverEntry(id)'));
+});

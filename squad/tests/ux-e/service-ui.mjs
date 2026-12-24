@@ -144,3 +144,16 @@ test('SSD7 sortie choices and deck slots never expose unjoined heroes',()=>{
  assert.deepEqual(pickIds(),['a','b']);
  assert.ok(walk(head).some(e=>e.textContent==='미합류 인물'));
 });
+
+test('locked upgrade shows the real progression level, without changing price or purchase eligibility',()=>{
+ const source=fromFile('trainingview.js'),body=source.slice(source.indexOf('  function upgrades(box)'),source.indexOf('  function render(screenId'));
+ const d={coins:500},rows=[],mk=()=>({append:(...items)=>rows.push(...items)}),
+ states={start:{lv:1,locked:false,maxed:false,at:0},fire:{lv:2,locked:true,maxed:false,at:21},coin:{lv:10,locked:false,maxed:true,at:0}};
+ const ctx={data:()=>d,UPGRADES:['start','fire','coin'].map(id=>({id,name:id,effect:lv=>'효과 '+lv})),upgInfo:u=>states[u.id],upgCost:()=>40,buyUpgrade:()=>{throw Error('test must not buy')}};
+ const draw=new Function('ctx','el','icon','row','price',body+';return upgrades')(ctx,mk,k=>k,x=>x,n=>n);
+ draw(mk());
+ const [start,fire,coin]=rows.filter(x=>x.title);
+ assert.equal(start.disabled,false);assert.equal(start.right,40);assert.ok(!start.desc.includes('클리어 필요'));
+ assert.equal(fire.disabled,true);assert.equal(fire.right,'잠김');assert.match(fire.desc,/레벨 21 클리어 필요/);
+ assert.equal(coin.disabled,true);assert.equal(coin.right,'최대');assert.ok(!coin.desc.includes('클리어 필요'));
+});
