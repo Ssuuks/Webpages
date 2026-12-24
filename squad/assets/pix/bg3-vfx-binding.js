@@ -80,7 +80,8 @@ export const SPECIAL_CUES=Object.freeze({
   rocket:Object.freeze({fire:'rocketFire',hit:'rocketHit'}),
   sniper:Object.freeze({fire:'snipeFire',hit:'snipeHit'}),
 });
-export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
+/** heroSheet: 영웅 타격을 영웅 그림판(hero-vfx.js)이 그리는 화면이면 공용 효과를 겹치지 않는다. sheet: 공용 신호를 도트 장면으로 그리는 그림판(common-fx.js). 없으면 원래 그림. */
+export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES,{heroSheet=false,sheet=null}={}){
   const options=(source,key,base)=>ownerVfxOptions(source,key,base,profiles);
   let seen=new Set(), born=new Map(), shots=new Map(), fx=[], hp=new Map(), lastHeal=null, lastGain=null, tick=-1;
   const cap=48; let volley=0, bodyVolleys=0, bodyTick=-99;
@@ -158,7 +159,7 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
     hp=nextHp;
     for(const e of events??[]){
       if(e.t==='heroBasicVfx'){
-        const key=heroBasicEffect(e);
+        const key=heroSheet?null:heroBasicEffect(e);   // 영웅 그림판이 있으면 타격을 통째로 그린다
         if(key)push(key,e.x,e.z,now,key==='heavyHit'?.25:.42,key==='heavyHit'?.85:.08,e);
       }
       if(e.t==='vfxCast'){
@@ -166,10 +167,10 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
         const key=projectileLook(e);
         if(key&&e.source==='special'&&e.sourceOrder!=null)shots.set('sp:'+e.sourceOrder,{at:now,key,seed:e.sourceId??0,source:e});
       }
-      if(e.t==='kill')push('death',e.x,e.z,now,.4);
+      if(e.t==='kill'&&!(sheet&&(events.some(b=>(b.t==='boom'||b.t==='blast')&&Math.hypot(b.x-e.x,b.z-e.z)<(b.r||2.2)+1))))push('death',e.x,e.z,now,.4);
       if(e.t==='bossDead')push('explosion',e.x,e.z,now,.65);
-      if(e.t==='boom'||e.t==='blast')push('explosion',e.x,e.z,now,.45);
-      if(e.t==='heroCast')push('buff',s.squad.x,s.squad.z,now,.45,.1,{source:'hero',sourceDef:e.id});
+      if((e.t==='boom'||e.t==='blast')&&!sheet)push('explosion',e.x,e.z,now,.45);
+      if(e.t==='heroCast'&&!heroSheet)push('buff',s.squad.x,s.squad.z,now,.45,.1,{source:'hero',sourceDef:e.id});
     }
     const healed=s.stats?.healed??0,gained=s.stats?.gained??0;
     if(lastHeal!=null&&healed>lastHeal&&!fx.some(o=>o.key==='heal'&&now-o.at<.35))push('heal',s.squad.x,s.squad.z,now,.45,.1);
@@ -185,10 +186,10 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES){
     gunMuzzle(g,shot.key,x,y,age,resolved);return true;
   }
   function world(g,projectPoint,now,body=null){
-    fx=fx.filter(o=>now-o.at<=o.duration);
+    fx=fx.filter(o=>now-o.at<=(sheet?.seconds(o.key)||o.duration));
     for(const o of fx){
-      if(o.boss){if(body)draw(g,o.key,body.x+o.u*body.half,body.foot-o.v*body.h,Math.max(0,(now-o.at)/o.duration),{...o.opt,radius:o.size*body.h,...(o.key==='explosion'?{scale:o.size*body.h/30*1.25}:{})});continue;}
-      const pt=projectPoint(o.x,o.y,o.z);if(pt)draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/o.duration),o.opt);}
+      if(o.boss){if(body&&sheet?.paint(g,o.key,body.x+o.u*body.half,body.foot-o.v*body.h,now-o.at,0,{...o.opt,heavy:o.size>.2},o.size*body.h*(o.key==='explosion'?.9:1.1)))continue;if(body)draw(g,o.key,body.x+o.u*body.half,body.foot-o.v*body.h,Math.max(0,(now-o.at)/o.duration),{...o.opt,radius:o.size*body.h,...(o.key==='explosion'?{scale:o.size*body.h/30*1.25}:{})});continue;}
+      const pt=projectPoint(o.x,o.y,o.z);if(pt&&!sheet?.paint(g,o.key,pt.x,pt.y,now-o.at,pt.s,o.opt))draw(g,o.key,pt.x,pt.y,Math.max(0,(now-o.at)/o.duration),o.opt);}
   }
   return {markShell:id=>shells.add(id),takeCues:()=>cues.splice(0),bodyVolley:()=>bodyVolleys,consume,muzzle,world,reset,options,bodyLook:shape=>projectileLook(shots.get('body')?.source??{source:'body'},shape),shotAge:(owner,now)=>shots.has(owner)?now-shots.get(owner).at:Infinity,bodyShotAge:now=>shots.has('body')?now-shots.get('body').at:Infinity,bodyOptions:(key,base)=>options(shots.get('body')?.source??{source:'body'},key,base),launchBlend:(id,now)=>born.has(id)?Math.max(0,Math.min(1,1-(now-born.get(id))/.20)):0};
 }

@@ -10,7 +10,7 @@ BG3-08 provisional presentation mapping
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `createVfxBinding` | 공개 |  |  |
+| `createVfxBinding` | 공개 |  | heroSheet: 영웅 타격을 영웅 그림판(hero-vfx.js)이 그리는 화면이면 공용 효과를 겹치지 않는다 |
 | `frac` |  |  |  |
 | `heroBasicEffect` | 공개 |  | Rule events provide the actual impact/area center; absence of a cue never invents a shot |
 | `ownerVfxOptions` | 공개 |  |  |
