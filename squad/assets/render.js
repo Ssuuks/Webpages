@@ -5,6 +5,7 @@ import {telegraphOutline,visibleTelegraph,telegraphFill,judgedAt} from './battle
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
 import {createHeroVfx,isSniperHit} from './pix/hero-vfx.js';
 import {createCommonFx} from './pix/common-fx.js';
+import {createFxSheets} from './pix/hero-fx-sheet.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
    가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
@@ -1142,15 +1143,16 @@ export function createRenderer(cvs, opt = {}) {
   const nativeHD3=opt.bg3Native===true||opt.bg3Pilot===true;
   const productVfx=opt.productVfx===true&&!opt.bg3Pilot;
   const vfxApi=opt.bg3Vfx??(productVfx?PRODUCT_VFX_API:null);
-  const commonFx=vfxApi?createCommonFx():null;   // 공용 피격·폭발·파워업 도트 장면. 저사양(bg3Fx 없음)은 원래 그림을 쓴다
+  const fxSheets=createFxSheets();   // 영웅·공용 효과가 함께 쓰는 도트 장면 창고(메모리 상한 하나)
+  const commonFx=vfxApi?createCommonFx(fxSheets):null;   // 공용 피격·폭발·파워업 도트 장면. 저사양(bg3Fx 없음)은 원래 그림을 쓴다
   const vfxBinding=vfxApi?.createVfxBinding(undefined,{heroSheet:true,sheet:commonFx})??null;
   let bg3Fx=opt.bg3Pilot?vfxBinding:null;
   let bg3Muzzles=0,productVfxCost=0;
-  const heroVfx=createHeroVfx();
+  const heroVfx=createHeroVfx(fxSheets);
   function selectVfx(s){
     if(!productVfx)return;
     const active=productVfxActive(s,quality)?vfxBinding:null;
-    if(active!==bg3Fx){vfxBinding?.reset();bg3Fx=active;if(active)commonFx.warm();}
+    if(active!==bg3Fx){vfxBinding?.reset();bg3Fx=active;}
   }
   /* 병종별 탄(표시 전용). 적 탄(자홍)·예고(빨강)·저격(하늘)·독침(연두)과 겹치지 않는 색만 쓴다.
      보병 = 노란 짧은 탄 · 기관총 = 주황 긴 예광탄 · 트랙터 = 민트 쌍발탄(흰색은 차선과 헷갈린다) · 전차 = 포탄 */
@@ -1382,12 +1384,36 @@ export function createRenderer(cvs, opt = {}) {
 
   /* 이 판의 첫 장면에 필요한 그림(지역 시트·지형 판·길가 원화·방어전 배경)이 다 준비되면 끝난다. 실패는 기존 대체 그림으로 두고 기다리지 않는다.
      새 목록이 아니라 렌더러가 이미 하는 준비를 모아 돌려준다. 대장 컷인은 첫 장면에 안 나와 받기만 시작한다 */
-  function prepareEntryArt(s) {
+  /* 이 판에서 나올 타격·폭발 장면을 출격 전에 굽는다. 첫 교전에 필요한 것(대장 연출·총알 피격·쓰러짐·폭발)만 기다리고,
+     보스전 카메라 크기와 드문 효과는 그 뒤 쉬는 틈에 굽는다. 같은 판을 다시 부르면 하던 준비를 돌려준다. quiet = 전투 프레임을 밀지 않는 틈에만 */
+  let fxT = 0, fxPrep = { key: '', done: Promise.resolve(0) };
+  function prepareFx(s, quiet = false) {
+    if (!commonFx || !fxSheets.able || !BW || !productVfxActive(s, quality) && !opt.bg3Pilot) return Promise.resolve(0);
+    const key = [s.hero?.id, VW, VH, s.mode === 'raid'].join();
+    if (fxPrep.key === key) return fxPrep.done;
+    const cam = (extra) => {
+      const v = makeView(); fitView(v, VW, VH, ROAD, extra, lensOpt(VW, VH, extra, s.mode === 'raid')); v.camZ = -v.back;
+      return (x, y, z) => project(v, x, y, z) ? { x: P.x, y: P.y, s: P.s } : null;
+    };
+    const near = cam(0), far = cam(1), at = (p, zs) => zs.map(z => p(0, 0, z)?.s).filter(Boolean), first = fxSheets.rehearsal(), rest = fxSheets.rehearsal();
+    if (s.hero?.id) { heroVfx.rehearse(s.hero.id, [near], first); heroVfx.rehearse(s.hero.id, [far], rest); }
+    commonFx.rehearse(first, ['hit', 'death'], at(near, [2, 5, 9, 14, 20]));
+    const boom = at(near, [3, 8, 15]); commonFx.rehearse(first, ['explosion'], boom.slice(0, 1), boom.flatMap(m => [m * 0.8, m * 1.4]), 2);
+    commonFx.rehearse(rest, ['hit', 'death', 'heavyHit', 'dustHit', 'armorHit', 'snipeHit', 'heal', 'reinforce'], at(near, [0, 6, 14]).concat(at(far, [6])), undefined, 2);
+    commonFx.rehearse(rest, ['bossImpact', 'snipeHit'], [12], [11, 18], 2); commonFx.rehearse(rest, ['explosion'], [12], [24], 1);
+    const done = fxSheets.prepare(first, quiet);
+    done.then(() => { if (fxPrep.key === key) fxSheets.prepare(rest, true); });
+    fxPrep = { key, done };
+    return done;
+  }
+
+  function prepareEntryArt(s, waitFx = true) {
     if (!s) return Promise.resolve([]);
     const bid = Object.hasOwn(BIOME, s.mapId) ? s.mapId : biomeOf(s.L || 1).id;
     const bio = BIOME[bid] || BIOME.desert;
     const tasks = [ready, prepBiome(bid), nativeCommon, wantEnv(bio), atlas.hdOn ? fieldScenery?.prepRegion(bio.terrainArt) : null];
     if (s.hero?.id) cutImage(s.hero.id);
+    const effects = prepareFx(s); if (waitFx) tasks.push(effects);
     if (s.mode === 'raid') for (const img of [raidAtlas, raidSky, paintedGates]) if (img?.src) tasks.push(img.decode?.());
     return Promise.allSettled(tasks);
   }
@@ -6882,7 +6908,8 @@ export function createRenderer(cvs, opt = {}) {
     selectVfx(s);
     if(productVfx)bg3Fx?.consume(s,[],time);
     prevTime = time;
-    time += rdt;
+    time += rdt; fxSheets.frame(s.t !== fxT); fxT = s.t;
+    if (bg3Fx) prepareFx(s, true);   // 준비 없이 들어왔거나 화면 크기가 바뀐 판: 쉬는 틈에만 이어서 굽는다
     f60 = (time * 60) | 0;      // 60Hz 시계(깜빡임·박자는 프레임 수가 아니라 이것으로, T8)
     selLbl.on = false;
     if (s.hero && s.hero.id) cutImage(s.hero.id);   // 첫 스킬 전에 대장 컷인 원화를 미리(한 번만 요청)

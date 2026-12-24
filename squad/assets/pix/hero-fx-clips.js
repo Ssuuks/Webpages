@@ -247,7 +247,7 @@ export const FX_CLIPS = Object.freeze({
     r.outline();
   }]) },
   /* 스패너: 방향마다 새로 깎는다(그림을 돌리면 도트가 뭉개진다). 원점 = 머리 */
-  spanner: { box: 1.75, frames: [[999, (r, S, a) => {
+  spanner: { box: 1.75, turn: .4, frames: [[999, (r, S, a) => {
     const sx = Math.sin(a), sy = -Math.cos(a), R = S * .34, L = S * 1.55;
     r.shape(L + R, L + R, (x, y) => {
       const u = x * sx + y * sy, q = x * -sy + y * sx, lit = q < 0;   // u: 머리 쪽 +, q: 옆

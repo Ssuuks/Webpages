@@ -4,7 +4,7 @@ import { createFxSheets, rnd, clamp } from './hero-fx-sheet.js';
 
 const TAU = Math.PI * 2;
 const near = s => clamp(s || 12, 6, 24);                 // 1m의 화면 칸 수. 먼 적의 효과는 작게, 바로 앞은 너무 크지 않게
-const pickV = seed => Math.abs(Math.round(seed || 0)) % 4;
+const pickV = seed => Math.abs(Math.round(seed || 0)) % 3;
 const mix = (c, z, k) => '#' + [1, 3, 5].map(i => { const a = parseInt(c.slice(i, i + 2), 16), b = parseInt(z.slice(i, i + 2), 16); return Math.round(a + (b - a) * k).toString(16).padStart(2, '0'); }).join('');
 
 /* 신호 → 장면. (p: 그리기, s: 1m의 화면 칸, r: 보스 몸에 맞춘 반지름, o: 옵션) */
@@ -23,8 +23,7 @@ const LOOK = {
 const LAST = { hit: .16, armorHit: .23, heavyHit: .17, snipeHit: .3, bossImpact: .33, explosion: .48, death: .32, dustHit: .32, heal: .67, reinforce: .43 };
 
 /** 공용 효과 그림판. render.js가 하나 만들어 bg3-vfx-binding.js의 world와 폭발·파워업 그리기에 넘긴다. */
-export function createCommonFx() {
-  const sheets = createFxSheets(220);
+export function createCommonFx(sheets = createFxSheets()) {
   /* 파워업 빛: 반투명 사각 기둥 대신, 분대 둘레에서 굵기가 다른 빛줄기가 차례로 솟았다 끊어진다. 네 단계 색만 쓴다 */
   function surge(g, x, y, s, R, sec, dur, color, big = false, soft = false) {
     const u = sec / dur; if (u < 0 || u >= 1) return;
@@ -54,8 +53,10 @@ export function createCommonFx() {
     /** 신호가 화면에 남는 시간(초). */
     seconds: key => LAST[key] ?? 0,
     surge,
-    /** 첫 교전에서 멈칫하지 않게 자주 나오는 장면을 짬이 날 때 미리 굽는다. */
-    warm() { sheets.warm([8, 10, 12, 14, 16].flatMap(s => [0, 1, 2, 3].flatMap(v => [['lead', 'chip', s * .64, 0, v], ['lead', 'poof', s * .68, 0, v]])).concat([10, 16].map(s => ['fire', 'blast', s, 0, 0]))); },
-    get size() { return sheets.size; },
+    /** 전투에서 나올 공용 장면을 rec(그림판의 rehearsal)에 모은다. scales = 1m의 화면 칸 수들, keys = 신호 이름, radii = 보스 몸·폭발 반경처럼 거리와 따로 정해지는 크기, variants = 모양 변형 수. */
+    rehearse(rec, keys, scales, radii = [undefined], variants = 3) {
+      for (const key of keys) for (const s of scales) for (const r of radii) for (let seed = 0; seed < variants; seed++) for (const heavy of [false, true])
+        LOOK[key]((ramp, clip, S, dx, dy, delay, v) => rec.play(null, ramp, clip, 0, 0, 0, S, 0, v), near(s), r, { seed, heavy });
+    },
   };
 }

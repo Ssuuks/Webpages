@@ -96,7 +96,7 @@ function tools(g, p, fx) {
 }
 
 /* ---------- 영웅별 연출. add(지속초, (도구, u, 지금 상황, 지난 초) => 그리기, 지연초) ----------
-   sheet: 공용 빛기둥·고리 대신 자기 연출만 쓴다 · clips: 전투 전에 미리 구울 장면(색, 이름, 크기 배율, 방향, 변형 수) */
+   sheet: 공용 빛기둥·고리 대신 자기 연출만 쓴다 · reach: 평타가 닿는 거리(m) */
 const at = (t, e, y = 1) => t.p(e.x, y, e.z);
 /* 권투 자세의 주먹 자리(왼쪽 −1 · 오른쪽 1)와, 거기서 표적을 보는 각도(0 = 화면 위) */
 const fist = (t, w, side) => t.p(w.hero.x + side * .36, .86, w.hero.z);
@@ -107,11 +107,11 @@ const bulletHit = (add, e, n, ramp, k, clip = 'shot') => add(.32, (t, u, w, sec)
 const shout = (add, text, c, delay = .1) => add(.6, (t, u, w) => { const q = t.p(w.hero.x, 3.6 + .3 * out(u), w.hero.z + 1.4); if (q && u < .92) t.word(text, q.x, q.y, q.s * (1.05 + 3 * Math.max(0, .15 - u)), c, 'Jua'); }, delay);
 /* 앞으로 달리는 물결 하나 */
 const wave = (add, at0, ramp, o) => add(o.T, (t, u, w, sec) => t.front(at0.x, at0.z, o.from + (o.to - o.from) * out(u), o.half, ramp, (o.h ?? .5) * (1 - u * .5), o.seed ?? 1, u < .35 ? (o.gap ?? .06) : (o.gap ?? .06) + (u - .35) * 1.25, o.bars ? sec : -1), o.delay ?? 0);
-/** 영웅 id별 타격·스킬 연출과 미리 구울 장면 목록. 새 영웅은 여기 한 벌을 더한다. */
+/** 영웅 id별 타격·스킬 연출. 미리 구울 장면은 이 연출을 그대로 돌려 보며 모으므로 따로 적지 않는다. 새 영웅은 여기 한 벌을 더한다. */
 export const HERO_FX = {
   /* 뭉치: 권총 + 돌격 확성기 */
   mungchi: {
-    sheet: true, clips: [['mungchi', 'shot', 1.25, [0, -.4, .4], 3], ['mungchi', 'dust', 1, [0], 3], ['mungchi', 'clang', 1.2, [0], 1]],
+    sheet: true,
     basic(e, add, n, fx) { if (e.phase === 'hit') { fx.recoil(e, .8); bulletHit(add, e, n, 'mungchi', 1.25); } },
     cast(add, at0, fx) {
       fx.later(.05, () => { fx.shake(.25); fx.push(at0, 6, .8); });
@@ -126,7 +126,7 @@ export const HERO_FX = {
   /* 모루: 원투 주먹 · 카운터 — 도트 그림판(hero-fx-sheet.js)으로 그리는 첫 영웅 */
   fox: {
     sheet: true,   // 공용 빛기둥·고리 대신 자기 연출만 쓴다
-    clips: [['fox', 'punch', 1, [0, -.4, .4], 3], ['fox', 'punch', 1.3, [0], 3], ['fox', 'graze', 1, [0, -.4, .4], 2], ['fox', 'dust', .8, [0], 3], ['fox', 'smash', 1, [0], 3], ['fox', 'comet', 1, [0], 1], ['fox', 'gather', 1.6, [0], 2], ['fox', 'dust', 1.1, [0], 3]],   // 미리 구울 장면: 이름 · 크기 배율 · 방향 · 변형 수
+    reach: 5,      // 닿는 거리(m). 미리 구울 크기를 이만큼만 잡는다(없으면 길 끝까지)
     basic(e, add, n, fx) {
       const side = n & 1 ? 1 : -1, heavy = fx.act % 3 === 0;
       if (e.phase === 'instant') { fx.strike(side); return; }
@@ -173,7 +173,7 @@ export const HERO_FX = {
   },
   /* 보리: 의무 기관단총 · 회복 */
   bori: {
-    sheet: true, clips: [['bori', 'shot', .85, [0, -.4, .4], 3], ['heal', 'cross', .55, [0], 1], ['bori', 'cross', .55, [0], 1], ['heal', 'cross', .8, [0], 1], ['bori', 'cross', .8, [0], 1]],
+    sheet: true,
     basic(e, add, n, fx) { if (e.phase === 'hit') { fx.recoil(e, .4); bulletHit(add, e, n, 'bori', .85); } },
     cast(add) {
       add(.55, (t, u, w) => t.front(w.squad.x, w.squad.z, w.R * .5 + 3.2 * out(u), Math.PI, 'heal', .34 * (1 - u * .5), 3, .1 + u * .8));
@@ -184,21 +184,21 @@ export const HERO_FX = {
   },
   /* 나비: 저격 */
   nabi: {
-    sheet: true, clips: [['nabi', 'pierce', 1.15, [0, -.4, .4], 3], ['nabi', 'pierce', 1.5, [0, -.4, .4], 3]],
+    sheet: true,
     basic(e, add, n, fx) { if (e.phase === 'hit') { fx.recoil(e, 1.3); snipe(add, e, n, 1.15); } },
     skill(e, add, n, fx) { if (e.phase !== 'hit') return; fx.recoil(e, 1.8); snipe(add, e, n, 1.5); fx.shake(.1); },
     cast(add) { add(.24, (t, u, w, sec) => { const q = t.p(w.hero.x, 1.1, w.hero.z + .4); if (q) t.fx.play(t.g, 'nabi', 'gather', sec, q.x, q.y, q.s * 1.3, 0, 0); }); },
   },
   /* 방울: 무전 포격 */
   penguin: {
-    sheet: true, clips: [['penguin', 'blast', 1.15, [0], 3], ['penguin', 'blast', 1.75, [0], 3], ['radio', 'signal', 1, [0], 1], ['steel', 'shell', 1.1, [0], 1], ['steel', 'shell', 1.35, [0], 1]],
+    sheet: true,
     basic(e, add, n, fx) { if (e.phase === 'pulse' || e.phase === 'instant') { shell(add, e, n, 1.15, 1.1); fx.later(.1, () => { fx.shake(.12); fx.blow(e, 1.7, 1.1); }); } },
     cast(add) { for (let k = 0; k < 2; k++) add(.33, (t, u, w, sec) => { const q = t.p(w.hero.x, 2.1, w.hero.z); if (q) t.fx.play(t.g, 'radio', 'signal', sec, q.x, q.y, q.s, 0, 0); }, k * .3); },
     skill(e, add, n, fx) { if (e.phase === 'pulse' || e.phase === 'instant') { shell(add, e, n, 1.75, 1.35); fx.later(.1, () => { fx.shake(.28); fx.blow(e, 2.6, 1.8); }); } },
   },
   /* 쪽지: 석궁 · 서류 */
   cat: {
-    sheet: true, clips: [['cat', 'shot', 1, [0, -.4, .4], 3], ['paper', 'paper', 1, [0], 2], ['paper', 'paper', .85, [0], 2], ['seal', 'seal', 1.15, [0], 1]],
+    sheet: true,
     basic(e, add, n, fx) {
       if (e.phase !== 'hit') return; fx.recoil(e, .7); bulletHit(add, e, n, 'cat', 1);
       if (fx.nth) return;
@@ -217,7 +217,7 @@ export const HERO_FX = {
   },
   /* 이슬: 뿌리 */
   sprite: {
-    sheet: true, clips: [['sprite', 'vine', .95, [0], 3], ['sprite', 'vine', 1.35, [0], 6]],
+    sheet: true,
     basic(e, add, n, fx) { if (e.phase === 'instant') { roots(add, e, n, 1, 4, .95); fx.blow(e, 1.3, .7); } },
     skill(e, add, n, fx) {
       if (e.phase !== 'instant') return;
@@ -227,7 +227,7 @@ export const HERO_FX = {
   },
   /* 영차: 스패너 · 노동요 */
   newt: {
-    sheet: true, clips: [['newt', 'clang', 1.05, [0, -.4, .4], 3], ['steel', 'spanner', 1.25, [-1.2, -.8, -.4, 0, .4, .8, 1.2], 1], ['newt', 'dust', .95, [0], 3], ['newt', 'note', .9, [0], 2], ['newt', 'smash', .75, [0], 1]],
+    sheet: true, reach: 6,
     basic(e, add, n, fx) {
       if (e.phase === 'hit') { const k = fx.nth ? .8 : 1.05; fx.recoil(e, 1.4, .06); add(.3, (t, u, w, sec) => { const q = at(t, e), o = t.p(w.hero.x, 1, w.hero.z); if (q && o) t.fx.play(t.g, 'newt', 'clang', sec, q.x, q.y, q.s * k, heading(o, q), n % 3); }, .06 + fx.nth * .03); return; }
       if (e.phase !== 'instant') return;
@@ -255,7 +255,7 @@ export const HERO_FX = {
   },
   /* 짤랑: 침식 덫 · 떨이 세일 */
   puppy: {
-    sheet: true, clips: [['puppy', 'snare', 1, [0], 2], ['coin', 'coin', .95, [0], 1], ['puppy', 'clang', .55, [0], 2]],
+    sheet: true,
     basic(e, add, n, fx) {
       if (e.phase !== 'pulse' && e.phase !== 'instant') return;
       add(.34, (t, u, w, sec) => { const q = t.p(e.x, .1, e.z); if (q) t.fx.play(t.g, 'puppy', 'snare', sec, q.x, q.y, q.s, 0, n & 1); });
@@ -277,7 +277,7 @@ export const HERO_FX = {
   },
   /* 으뜸: 충격탄 · 검증 가속 */
   eutteum: {
-    sheet: true, clips: [['eutteum', 'jolt', 1, [0], 3], ['eutteum', 'jolt', 1.7, [0], 1], ['eutteum', 'crackle', 1, [0], 3]],
+    sheet: true,
     basic(e, add, n, fx) { if (e.phase !== 'hit') return; const k = fx.nth ? .8 : 1; fx.recoil(e, 1.3, .034); add(.24, (t, u, w, sec) => { const q = at(t, e); if (q) t.fx.play(t.g, 'eutteum', 'jolt', sec, q.x, q.y, q.s * k, 0, n % 3); }); },
     cast(add, at0, fx) {
       add(.24, (t, u, w, sec) => { const q = t.p(w.hero.x, 1.2, w.hero.z); if (q) t.fx.play(t.g, 'eutteum', 'jolt', sec, q.x, q.y, q.s * 1.7, 0, 0); });
@@ -288,7 +288,7 @@ export const HERO_FX = {
   },
   /* 딸깍: 음파 · 클릭 — 물결이 음량 막대처럼 오르내린다 */
   click: {
-    sheet: true, clips: [['click', 'glitch', 1, [0], 3], ['click', 'clang', 1.3, [0], 1]],
+    sheet: true,
     basic(e, add, n, fx) {
       if (e.phase === 'instant') { for (let k = 0; k < 2; k++) wave(add, { x: e.x, z: e.z }, 'click', { from: 1.2, to: 11, half: .85, T: .4, h: .85 - k * .3, seed: n + k * 3, delay: k * .09, bars: true }); return; }
       if (e.phase !== 'hit') return; const k = fx.nth ? .8 : 1; fx.recoil(e, 1, .05);
@@ -330,10 +330,30 @@ function roots(add, e, n, radius, count, k) {
 export const isSniperHit = e => e?.t === 'shotHit' && e.source === 'special' && String(e.sourceDef ?? '').split(':').pop() === 'sniper';
 
 /** 영웅 스킬 효과를 모아 두고 시간에 맞춰 그리는 도구를 만든다. */
-export function createHeroVfx() {
+/* 전투에서 나올 장면 모으기: 영웅의 평타·스킬 연출을 거리·방향·순서를 바꿔 가며 그리지 않고 돌려 본다.
+   처음 0.12초는 주먹처럼 장면마다 그림이 달라 촘촘히 본다. projects = 카메라마다의 투영(평소·보스전). 목록을 손으로 적지 않아 연출을 고쳐도 어긋나지 않는다 */
+function rehearse(id, projects, rec) {
+  const def = HERO_FX[id]; if (!def) return;
+  const none = () => {}, g = new Proxy({}, { get: () => none, set: () => true }), runs = [];
+  const fx = { act: 0, nth: 0, arm: 1, shake: none, flash: none, later: none, recoil: none, blow: none, pull: none, push: none, strike(side) { fx.arm = side; } };
+  const add = (dur, paint) => runs.push([dur, paint]), hero = { x: 0, z: 2 };
+  const flush = (project, aura = false) => {
+    const t = { ...tools(g, project, rec), word: none, streak: none, rocks: none, gash: none, front: none, swipe: none, arcTo: none };
+    for (const R of [1.2, 2.4]) { const w = { id, act: 1, R, squad: { x: 0, z: 0 }, hero }; for (const [dur, paint] of runs) for (let sec = .001; sec < dur; sec += sec < .12 ? .016 : .06) paint(t, clamp(sec / dur), w, sec); if (aura) for (let i = 0; i < 12; i++) def.aura?.(t, w, i * .09); }
+    runs.length = 0;
+  };
+  for (const project of projects) {   // 한 거리씩 토막 내어, 준비하는 동안에도 화면이 멈추지 않게 한다
+    for (let z = 2.5; z <= 2 + (def.reach ?? 20); z += 1.5) for (const x of [-3, -.8, 0, .8, 3]) rec.plan.push(() => { for (let n = 0; n < 6; n++) {
+      fx.act = n; fx.nth = 0; fx.arm = n & 1 ? 1 : -1; const e = { x, z };
+      for (const paint of [def.basic, def.skill]) if (paint) { paint({ ...e, phase: 'instant' }, add, n, fx); paint({ ...e, phase: 'pulse' }, add, n, fx); for (fx.nth = 0; fx.nth < 3; fx.nth++) paint({ ...e, phase: 'hit' }, add, n, fx); fx.nth = 0; }
+    } flush(project); });
+    rec.plan.push(() => { def.cast?.(add, { x: 0, z: 2 }, fx); flush(project, true); });
+  }
+}
+export function createHeroVfx(sheets = createFxSheets()) {
   const CAP = 90;
-  let list = [], count = 0, acts = 0, lastAct = new Map(), pending = [], struck = null, warmed = '';
-  const jolts = new Map(), sheets = createFxSheets();
+  let list = [], count = 0, acts = 0, lastAct = new Map(), pending = [], struck = null;
+  const jolts = new Map();
   let now = 0, hooks = { shake() {}, flash() {} }, foes = [];
   const add = (dur, paint, delay = 0) => { if (list.length >= CAP) list.shift(); list.push({ born: now + delay, dur, paint }); };
   const jolt = (f, dx, dy, k, delay = .034) => { if (jolts.size > 64) jolts.delete(jolts.keys().next().value); jolts.set(f.id, { at: now + delay, dx, dy, k }); };
@@ -350,6 +370,8 @@ export function createHeroVfx() {
   return {
     reset() { list = []; count = acts = 0; lastAct.clear(); pending = []; jolts.clear(); struck = null; },
     get size() { return list.length; },
+    /** 이 영웅의 연출에 쓰이는 장면을 rec(그림판의 rehearsal)에 모은다. */
+    rehearse: (id, projects, rec) => rehearse(id, projects, rec),
     /** 이 영웅이 스킬 연출을 통째로 직접 그리는지(공용 빛기둥·고리를 겹치지 않게). */
     ownsCast: id => !!HERO_FX[id]?.sheet,
     /** 지금 내지르는 주먹 쪽(왼쪽 −1 · 오른쪽 1 · 없으면 0). 영웅의 기존 걷기 그림에서 그 주먹이 나온 장면을 고를 때 쓴다. */
@@ -382,8 +404,6 @@ export function createHeroVfx() {
     },
     draw(g, project, time, world) {
       now = time;
-      const clips = HERO_FX[world.id]?.clips;
-      if (clips && warmed !== world.id) { const q = project(world.hero.x, 0, world.hero.z + 3); if (q) { warmed = world.id; sheets.warm(clips.flatMap(([ramp, n, k, dirs, vs]) => dirs.flatMap(a => Array.from({ length: vs }, (_, v) => [ramp, n, q.s * k, a, v])))); } }
       if (pending.length) { const due = pending.filter(o => time >= o.at); pending = pending.filter(o => time < o.at); for (const o of due) o.run(); }
       if (!list.length && !(world.act > 0)) return;
       const t = tools(g, project, sheets);

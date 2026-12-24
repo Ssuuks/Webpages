@@ -9,6 +9,7 @@ import {HERO_FX,createHeroVfx} from '../../assets/pix/hero-vfx.js';
 import {Raster,heated,rgb} from '../../assets/pix/raster.js';
 
 const S=16*DENSITY;
+const cam=near=>(x,y,z)=>{const s=near*18/(18+z);return {x:97+x*s,y:300-(y+z*.5)*s,s};};
 const bake=(name,k,v=1)=>{const c=FX_CLIPS[name],m=Math.ceil(c.box*S)+2,r=new HeatRaster(m*2+1,m*2+1,m,m);c.frames[k][1](r,S,0,v);return r;};
 
 test('every clip is a real flipbook: each frame paints, differs from the one before it, and stays inside its box',()=>{
@@ -30,7 +31,11 @@ test('all eleven heroes use the pixel sheet, own their cast, and name only clips
   assert.equal(Object.keys(HERO_FX).length,11);
   for(const [id,h] of Object.entries(HERO_FX)){
     assert.equal(vfx.ownsCast(id),true,id);
-    for(const [ramp,clip] of h.clips){assert.ok(FX_RAMPS[ramp],`${id} ${ramp}`);assert.ok(FX_CLIPS[clip],`${id} ${clip}`);}
+    const rec=createFxSheets().rehearsal();vfx.rehearse(id,[cam(16)],rec);rec.plan.forEach(f=>f());
+    const jobs=[...rec.jobs.values()].filter(j=>!j.glove);
+    assert.ok(jobs.length>20&&jobs.length<400,`${id} ${jobs.length} scenes`);
+    for(const j of jobs){assert.ok(FX_RAMPS[j.ramp],`${id} ${j.ramp}`);assert.ok(FX_CLIPS[j.name].frames[j.k],`${id} ${j.name}`);}
+    assert.equal(h.sheet,true);
   }
 });
 
@@ -76,5 +81,62 @@ test('a struck body heats up but keeps its outline and shading',()=>{
 test('without a document (tests, server) the sheet draws nothing and never throws',()=>{
   const s=createFxSheets();
   assert.equal(s.play({},'fox','punch',.01,0,0,16),false);
-  assert.doesNotThrow(()=>s.warm([['fox','punch',16,0,0]]));
+  assert.doesNotThrow(()=>s.prepare(s.rehearsal()));
 });
+
+/* 화소를 받는 가짜 캔버스: 굽는 수를 센다 */
+async function withCanvas(run){
+  const had=globalThis.document;
+  globalThis.document={createElement:()=>({width:0,height:0,getContext(){return {createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){},fillRect(){},set fillStyle(v){}};}})};
+  try{return await run();}finally{if(had===undefined)delete globalThis.document;else globalThis.document=had;}
+}
+const screen=()=>({n:0,save(){},restore(){},translate(){},scale(){},drawImage(){this.n++;},fillRect(){},beginPath(){},measureText:()=>({width:0}),strokeText(){},fillText(){}});
+
+test('once a hero is prepared, a whole fight bakes nothing new for any hero',()=>withCanvas(async()=>{
+  for(const id of Object.keys(HERO_FX)){
+    const sheets=createFxSheets(1e9),vfx=createHeroVfx(sheets),project=cam(16.3),rec=sheets.rehearsal();
+    vfx.rehearse(id,[project],rec);await sheets.prepare(rec);
+    const ready=sheets.stats().baked,g=screen(),reach=HERO_FX[id].reach??18;
+    assert.equal(sheets.stats().missed,0);
+    for(let i=0,act=0;i<240;i++){
+      const t=i/60,ev=[];
+      if(i===30)ev.push({t:'heroCast',id,x:.4,z:2});
+      if(i%12===0){act++;const z=2.6+(i*.37)%(reach-1),x=((i*.71)%5)-2.5;for(const phase of ['instant','pulse','hit','hit'])for(const k of ['heroBasicVfx','heroSkillVfx'])ev.push({t:k,phase,act,x,z});}
+      sheets.frame(true);vfx.events({hero:{id},foes:[]},ev,t,{shake(){},flash(){}});
+      vfx.draw(g,project,t,{id,act:i>30?1:0,R:1.3+(i%60)/60,squad:{x:.2,z:0},hero:{x:.3,z:2}});
+    }
+    assert.ok(g.n>50,id+' draws');
+    assert.ok(sheets.stats().baked-ready<=1,`${id} baked ${sheets.stats().baked-ready} in battle`);
+  }
+}));
+
+test('without preparation at most one scene is baked per frame, and the memory cap holds',()=>withCanvas(async()=>{
+  const sheets=createFxSheets(2e5),g=screen();
+  for(let i=0;i<60;i++){
+    const before=sheets.stats().baked;sheets.frame(true);
+    for(const [ramp,clip] of [['fox','punch'],['nabi','pierce'],['fire','blast'],['lead','chip'],['lead','poof']])sheets.play(g,ramp,clip,(i%8)/60,50,50,8+i%9,0,i%3);
+    assert.ok(sheets.stats().baked-before<=1);
+    assert.ok(sheets.stats().bytes<=2e5);
+  }
+  assert.ok(g.n>0);
+}));
+
+test('a missing size borrows its nearest neighbour instead of baking',()=>withCanvas(async()=>{
+  const sheets=createFxSheets(),g=screen(),rec=sheets.rehearsal();
+  rec.play(null,'fox','punch',0,0,0,16);await sheets.prepare(rec);
+  const {baked}=sheets.stats();sheets.frame(true);
+  assert.equal(sheets.play(g,'fox','punch',.01,0,0,12),true);
+  assert.equal(sheets.stats().baked,baked);assert.equal(sheets.stats().missed,1);
+}));
+
+test('leftover preparation waits for idle time while the battle is moving',()=>withCanvas(async()=>{
+  const sheets=createFxSheets(),rec=sheets.rehearsal();for(const s of [8,12,16,22])rec.play(null,'fire','blast',0,0,0,s);
+  let idle=null;globalThis.requestIdleCallback=f=>{idle=f;};
+  try{
+    sheets.frame(true);const done=sheets.prepare(rec,true);
+    assert.equal(sheets.stats().baked,0);
+    idle({timeRemaining:()=>1});assert.equal(sheets.stats().baked,0,'no room, no baking');
+    for(let i=0;i<200&&sheets.stats().baked<rec.jobs.size;i++)idle({timeRemaining:()=>40});
+    assert.equal(await done,rec.jobs.size);
+  }finally{delete globalThis.requestIdleCallback;}
+}));
