@@ -30,3 +30,5 @@ aliases: ["정착지", "SSD7", "HOME", "마을", "마을 소식", "소식", "알
 [동료·편성·지원](formation-roster.md) · [마을 방어전](defense-raid.md) · [파견·연구·유물](dispatch-research.md) · [villages/v1](../villages/v1.md) · [villages/v2](../villages/v2.md) · [villages/v3](../villages/v3.md) · [villages/v4](../villages/v4.md)
 
 [시스템 조회](index.md) · [객체 조회](../../objects-index.md)
+
+- 2026-12-24 모닥불: 선택한 합류 영웅 한 명의 투명 animated WebP를 기존 초상 위치·크기로 지연 표시한다. 정지 초상을 먼저 보여 주며 저품질/동작 감소/로딩 실패는 기존 정지 초상 유지. 다른 화면의 정지 원화와 대화·인연·성장 동선은 불변. `assets/settlementart.js`의 `campfireActor`, `assets/main.js`의 `renderSocial`, `sw.js`의 `CAMP_MOTIONS`, ART-DELIVERY.runtimeImages.

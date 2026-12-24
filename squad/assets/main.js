@@ -43,7 +43,7 @@ const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
-import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART } from './settlementart.js';
+import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campfireActor } from './settlementart.js';
 import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
@@ -1076,10 +1076,7 @@ function renderSocial(){
   const unlocked=new Set(sceneNow(app.catalog,app.game()).past.map(entry=>entry.id));
   const bond=matesView.renderBond(data,id,unlocked);
   const pose=resolvePoseArt('pose:'+id+':happy');
-  if(pose){
-    const actor=new Image();
-    actor.alt='';actor.src=pose;scene.append(actor);
-  }
+  if(pose)scene.append(campfireActor(id,pose,stillScreen));
   const title=document.createElement('h3');
   title.textContent=name;scene.append(title);
   if(bond)scene.append(bond.progress);

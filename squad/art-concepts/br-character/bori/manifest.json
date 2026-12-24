@@ -274,6 +274,119 @@
         ]
       },
       "visibleMark": "각 images[].visibleGenerationMark의 프레임 합집합 확인 영역을 참조. 원점은 원본 왼쪽 위, 좌표는 [left, top, rightExclusive, bottomExclusive] px. 시각 확인용 여유 포함 범위이며 픽셀 마스크·공용 크롭 좌표·후처리 지시가 아니다."
+    },
+    "transparentDerivatives": [
+      {
+        "assetId": "br_a1_bori_notebook_green_v04_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "br_a1_bori_notebook_green_v04",
+          "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "f3821e003d895cd7fd42fcbe3898537a7c4364a0e9f1d11123f225fb7bf9a0a9",
+          "gitBlobSha": "e8128f60db38afe5a2ba0264826674f9bdb9ed01",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 2092406,
+        "sha256": "30fa01696d30e44542d2142d652fe3fbd9c58fa53210fbd57910bf291df8781c",
+        "gitBlobSha": "ac441ad058918af6f1e7603333e381fab979be2d",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            284,
+            564,
+            320,
+            602
+          ]
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.6695,
+          "markRegionMinNontransparentPixels": 320,
+          "productDisplay": "NOT_APPLIED; separate WebP product derivative below",
+          "originalFramingLimitations": null
+        }
+      }
+    ],
+    "campfireMotion": {
+      "assetId": "br_a1_bori_notebook_green_v04_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03-camp.webp",
+      "status": "ADOPTED",
+      "referenceOnly": false,
+      "productApplied": true,
+      "assetKeys": [
+        "product.campfire.motion.bori"
+      ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04.gif",
+        "originalSha256": "f3821e003d895cd7fd42fcbe3898537a7c4364a0e9f1d11123f225fb7bf9a0a9",
+        "approvedTransparentGif": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif",
+        "gifSha256": "30fa01696d30e44542d2142d652fe3fbd9c58fa53210fbd57910bf291df8781c",
+        "sourceUnchanged": true,
+        "derivation": "same v03 soft-alpha contour frames before GIF palette reduction (cat approved APNG master); WebP q90, method 3, alpha quality 100"
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1270666,
+      "sha256": "d9ad096351e75b344664901614cbd8ca11fab4d70c1efa1a336e9f3394998ee0",
+      "gitBlobSha": "5bd5e8940c7c93579889fda85c4f962864136d82",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "maxAlphaError": 0,
+        "opaquePixelPSNRdB": 32.22,
+        "representativeFrames": [
+          0,
+          15
+        ],
+        "lightAndDarkCompositeReview": "PASS",
+        "productDisplay": "INTEGRATION_PENDING_BROWSER_QA"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
     }
   }
 }
