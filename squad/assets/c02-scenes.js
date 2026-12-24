@@ -4,6 +4,8 @@ import {C02_REGIONS} from './c02.js';
 import {AMMO} from './roster.js';
 // Fired by the village screen itself, so it never delays the next sortie.
 export const TOWN_VISIT='town-visit';
+// Fired by the sortie card. Ammo is chosen there, so the scene that opens it plays there (2026-12-24 user decision).
+export const SORTIE_PREP='sortie-prep';
 // C1 village talk. One scene per return from a sortie; the main line never depends on it.
 export const TOWN_TALK='town-talk';
 // Village unlock scenes in both chapters. The condition is the unlock itself (feature-new), never a stage number.
@@ -27,7 +29,7 @@ export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
         ?[{kind:'any',children:[eq('trigger-event','join:'+scene.joins),{kind:'all',children:[eq('trigger-event',TOWN_VISIT),
           {kind:'fact',fact:{kind:'member-owned',id:'mate:'+scene.joins}},clear(L-1),{...clear(L),op:'lt'}]}]}]
         :scene.opens
-        ?[eq('trigger-event',TOWN_VISIT),clear(L),{kind:'compare',metric:{kind:'total-stars'},op:'gte',value:AMMO[scene.opens].stars}]
+        ?[eq('trigger-event',SORTIE_PREP),clear(L),{kind:'compare',metric:{kind:'total-stars'},op:'gte',value:AMMO[scene.opens].stars}]
         :[eq('trigger-cycle',2),card?eq('trigger-level',L):clear(L)];
       const batch=region.id+':'+trigger+':'+L;
       // Town talk belongs to its region: once the region is over it no longer queues up.

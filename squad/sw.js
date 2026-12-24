@@ -194,7 +194,7 @@ const SHELL = [
   './assets/vn-ui/record-card.svg', './assets/vn-ui/archive-seal.svg', './assets/vn-ui/completion-medal-v02.webp',
   './assets/vn-ui/dialogue-frame.svg', './assets/vn-ui/speaker-plate.svg', './assets/vn-ui/control-button.svg', './assets/vn-ui/divider.svg',
   './assets/join-ui/title-laurel.svg', './assets/join-ui/quote-frame.svg', './assets/join-ui/motion-frame.svg', './assets/join-ui/button-gold.svg', './assets/join-ui/button-navy.svg', './assets/join-ui/identity-plaque.svg', './assets/join-ui/sparkles.svg', './assets/town/join-backdrop-v01.webp', './assets/vn-player.css', './art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png',
-  './assets/main.js', './assets/topbar.js', './assets/bottomnav.js', './assets/core.js', './assets/render.js', './assets/view.js',
+  './assets/main.js', './assets/topbar.js', './assets/bottomnav.js', './assets/alerts.js', './assets/core.js', './assets/render.js', './assets/view.js',
   './assets/domain/progress.js', './assets/domain/settlement.js', './assets/domain/defense.js', './assets/domain/village.js', './assets/battle/campaign-quest-facts.js',
   './assets/domain/wallet.js', './assets/catalog/wallet-data.js',
   './assets/domain/narrative-context.js', './assets/domain/narrative-condition.js', './assets/domain/scene.js',

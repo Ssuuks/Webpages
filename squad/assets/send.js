@@ -106,5 +106,3 @@ export function newsText(n) {
   if (!n || n.k !== 'send' || !MATES[n.id] || !BIOMES[n.to]) return '';
   return `${MATES[n.id].name} 귀환 — ${BIOMES[n.to].name}: 코인 +${n.coin} · 신호 +${n.sig}${n.parts ? ` · 부품 +${n.parts}` : ''}`;
 }
-/* 마을 알림에 아직 안 본 파견 귀환이 있다 */
-export const sendDot = (d) => Array.isArray(d.town && d.town.news) && d.town.news.some((n) => n && n.k === 'send');

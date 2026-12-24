@@ -25,7 +25,7 @@ def settle(page):
             quiet += 1
             continue
         quiet = 0
-        title = page.locator("#noticeTitle").inner_text()
+        title = page.locator("#noticeTitle").inner_text().replace("\u00a0", " ")
         page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
 
 def home(page):
@@ -75,8 +75,8 @@ def scenario(page):
     count = page.evaluate("__squad.data.town.news.length")
     assert count > 0
     next_news = page.evaluate("""async () => {
-      const {newsText} = await import('/squad/assets/village.js');
-      return newsText(__squad.data.town.news[1]);
+      const {newsBand} = await import('/squad/assets/village.js');
+      return newsBand(__squad.data.town.news[1]);
     }""")
     assert next_news
     close.tap()
@@ -103,15 +103,16 @@ def primed(page):
     home(page)
     page.wait_for_timeout(700)
 
+KINDS = "__squad.data.town.news.map(n => n.k)"
+ROUTED = "__squad.data.town.news.length && __squad.data.town.news.every(n => ['bond','quest','send','lab'].includes(n.k))"
+
 def news_list(page):
-    """띠를 누르면 목록이 열리고 그 순간 읽음. 펼친 목록은 남아 줄로 이동하며, 닫으면 띠가 없다."""
+    """목록을 열면 갈 곳 없는 소식만 지워진다. 갈 곳이 있는 소식은 띠와 점에 남는다."""
     primed(page)
-    count = lambda: page.evaluate("__squad.data.town.news.length")
     opener, sheet = page.locator("#townNewsOpen"), page.locator("#scrNotice")
     box = opener.bounding_box()
     assert box["height"] >= 48 and page.locator("#townNewsClose").bounding_box()["height"] >= 48, box
-    assert count() >= 2
-    assert page.evaluate("__squad.data.town.news.every(n => n.k !== 'deco')")
+    assert "bond" in page.evaluate(KINDS)
     opener.tap()
     expect(sheet).to_be_visible()
     expect(page.locator("#noticeTitle")).to_have_text("마을 소식")
@@ -121,8 +122,7 @@ def news_list(page):
       return sheet.top>=0 && sheet.bottom<=innerHeight && list.scrollWidth<=list.clientWidth+1 &&
         list.parentElement.classList.contains('has-scroll')===(list.scrollHeight>list.clientHeight+1);
     }""")
-    page.wait_for_function("__squad.data.town.news.length === 0")
-    expect(page.locator("#townNews")).to_be_hidden()
+    page.wait_for_function(ROUTED)
     row = page.locator('#noticeRows button[data-news="bond"]').first
     name = row.locator("b").inner_text().split(" · ")[0]
     row.tap()
@@ -130,45 +130,61 @@ def news_list(page):
     expect(page.locator("#campScene h3")).to_have_text(name)
     page.locator("#scrSocial [data-back]").tap()
     settle(page)
-    expect(page.locator("#townNews")).to_be_hidden()
+    expect(page.locator("#townNews")).to_be_visible()
 
 def news_back(page):
-    """뒤로 가기로 닫아도 읽은 것은 되살아나지 않는다."""
+    """뒤로 가기로 닫아도 같다."""
     primed(page)
     page.locator("#townNewsOpen").tap()
-    page.wait_for_function("__squad.data.town.news.length === 0")
+    page.wait_for_function(ROUTED)
     page.evaluate("history.back()")
     expect(page.locator("#scrNotice")).to_be_hidden()
     expect(page.locator("#scrTown")).to_be_visible()
-    expect(page.locator("#townNews")).to_be_hidden()
+    expect(page.locator("#townNews")).to_be_visible()
 
-def news_visit(page):
-    """알림을 누르지 않고 모닥불에 가도, 거기서 본 동료의 소식만 지워진다."""
+def alert_path(page):
+    """아래 줄 → 이름 옆 → 이야기 줄로 점이 이어지고, 들어가기만 해서는 꺼지지 않는다. 이야기를 보면 그 동료의 점과 소식이 사라진다."""
     primed(page)
     bonds = "__squad.data.town.news.filter(n => n.k === 'bond').map(n => n.id)"
     before = page.evaluate(bonds)
+    event = '.alert-mark[data-alert="event"]'
+    expect(page.locator(f'#townFacilityList [data-group="social"] {event}')).to_have_count(1)
     page.locator('#townFacilityList [data-group="social"]').tap()
-    expect(page.locator("#scrSocial")).to_be_visible()
-    shown = page.locator('#campRoster [aria-pressed="true"]').get_attribute("data-mate")
-    other = next(x for x in before if x != shown)
-    page.wait_for_function(f"!{bonds}.includes('{shown}')")
-    assert other in page.evaluate(bonds)
-    page.locator(f'#campRoster [data-mate="{other}"]').tap()
-    page.wait_for_function(f"!{bonds}.includes('{other}')")
+    page.wait_for_timeout(400)
+    assert page.evaluate(bonds) == before
+    expect(page.locator(f'#scrSocial [data-nav-group="social"] {event}')).to_have_count(1)
+    ready = None
+    for mate in before:
+        face = page.locator(f'#campRoster [data-mate="{mate}"]')
+        if not face.count():
+            page.locator("#campRoster .camp-page").last.tap()
+        face.tap()
+        story = page.locator("#socialBody [data-bond]").filter(has=page.locator(event)).first
+        if story.count():
+            ready = mate
+            break
+        # 밤 행렬 등으로 지금 볼 수 없으면 까닭을 적고 점을 찍지 않는다.
+        expect(page.locator('#socialBody [data-bond="1"] span')).not_to_have_text("이야기 보기")
+    assert ready, before
+    expect(page.locator(f'#campRoster [data-mate="{ready}"] .camp-name {event}')).to_have_count(1)
+    story.tap()
+    page.locator('#storyVN [data-vn="skip"]').tap()
+    page.wait_for_function(f"!{bonds}.includes('{ready}')")
+    expect(page.locator(f"#socialBody [data-bond] {event}")).to_have_count(0)
 
 def bottom_home(page):
     """아래 줄의 홈은 어느 화면에서든 마을로. 타이틀은 톱니 메뉴에서."""
     primed(page)
     town = page.locator("#townFacilityList")
-    assert town.locator("button").all_inner_texts() == ["홈", "작전본부", "훈련소", "모닥불"]
-    expect(town.locator('[aria-current="page"]')).to_have_text("홈")
+    assert town.locator("button").all_inner_texts() == ["마을", "작전본부", "훈련소", "모닥불"]
+    expect(town.locator('[aria-current="page"]')).to_have_text("마을")
     def geometry(nav):
         return [nav.bounding_box()] + [item.bounding_box() for item in nav.locator("button, .village-group-icon").all()]
     home_geometry = geometry(town)
     for group in ("operations", "training", "social"):
         town.locator(f'[data-nav-group="{group}"]').tap()
         nav = page.locator(".screen:not([hidden]):not([inert]) .village-groups")
-        assert nav.locator("button").all_inner_texts() == ["홈", "작전본부", "훈련소", "모닥불"]
+        assert nav.locator("button").all_inner_texts() == ["마을", "작전본부", "훈련소", "모닥불"]
         for a, b in zip(home_geometry, geometry(nav)):
             assert all(abs(a[k] - b[k]) <= 1 for k in ("x", "y", "width", "height")), (group, a, b)
         box = nav.locator('[data-nav-group="home"]').bounding_box()
@@ -176,12 +192,12 @@ def bottom_home(page):
         nav.locator('[data-nav-group="home"]').tap()
         settle(page)
         expect(town).to_be_visible()
-        expect(nav).to_have_count(0)
+        expect(nav).to_have_count(1)   # 홈의 아래 줄도 같은 부품이다
     page.locator("#btnTownMenu").tap()
     page.locator("#btnLanding").tap()
     expect(page.locator("#scrLanding")).to_be_visible()
     page.locator("#landingPlay").tap()
     expect(page.locator("#scrTown[data-static-village]")).to_be_visible()
 
-for check in ((bottom_home,) if os.getenv("UXP_BOTTOM_NAV_ONLY") else (scenario, news_list, news_back, news_visit, bottom_home)):
+for check in ((bottom_home,) if os.getenv("UXP_BOTTOM_NAV_ONLY") else (scenario, news_list, news_back, alert_path, bottom_home)):
     run(check)

@@ -344,7 +344,7 @@ export const EGG = { price: 600, pNew: 0.4, pity: 5, shards: 3, pEndless: 0.15 }
    dmg: 한 발 피해 배수, range: 사거리(m, 없으면 기본 30), pierce: 좀비를 맞힌 뒤 바로 뒤 좀비 하나에 주는 몫,
    splash·r: 좀비에 맞으면 둘레 r(m)의 다른 좀비에 주는 몫, slow·T: 맞은 좀비가 T초 동안 느려지는 몫(보스는 안 느려진다) */
 /* 특수 탄종은 2장 이야기에서 으뜸이 만들며 열린다(2026-12-22 사용자 결정). 1·2장에서 모은 별이 문턱을 넘고 그 판(속사 L20 · 빙결 L30 ·
-   작렬 L60 · 전격 L75)을 이긴 뒤 마을에 오면 소개 장면과 함께 열린다(c02AmmoEvent · ammoEventReady). 문턱은 1장 만점 345보다 커서 2장에서만 열린다 */
+   작렬 L60 · 전격 L75)을 이긴 뒤 다음 출격 준비에서 소개 장면과 함께 열린다(c02AmmoEvent · ammoEventReady). 문턱은 1장 만점 345보다 커서 2장에서만 열린다 */
 export const AMMO = {
   pierce: { name: '관통탄', stars: 0, ...AMMO_NUM.pierce, color: '#F4F7FF' },
   burst: { name: '작렬탄', stars: 450, ...AMMO_NUM.burst, color: '#FFB347' },
