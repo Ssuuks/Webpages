@@ -12,7 +12,7 @@ export const MAP_FOES = Object.freeze({
   bomb:   {name:'자폭병', toughness:1.2, r:.55, spd:4.4, elite:true},
   cannon: {name:'대포병', toughness:1.7, r:.5,  spd:1.5, elite:true},
   ice:    {name:'얼음 좀비', toughness:1.9, r:.42, spd:2.2, elite:true},
-  cart:   {name:'수레 좀비', toughness:1.7, r:.55, spd:2.8, elite:true},
+  cart:   {name:'수레 좀비', toughness:1.7, r:.55, spd:4, elite:true},
   toxic:  {name:'오염 좀비', toughness:1.4, r:.42, spd:3.2, elite:true},
   mycelium:{name:'균사 좀비', toughness:1.4, r:.42, spd:3, elite:true},
   split:  {name:'분열 좀비', toughness:1.6, r:.42, spd:3.2, elite:true},

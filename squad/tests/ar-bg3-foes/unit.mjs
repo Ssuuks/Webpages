@@ -79,3 +79,70 @@ test('product spit exposes its actual pending hit, renders on the matching foe, 
 
 test('spit only starts a point attack in front; its committed impact survives crossing',async()=>{const {createProductBattleContent}=await import('../../assets/battle/product.js');const {createL2Session}=await import('../../assets/battle/l2/engine.js');const {unitSpec}=await import('../ar-cd-e01/fixtures.mjs');const content=await createProductBattleContent(),ability='l2ability:c-spit';function session(z,vz=0,frontOnly=true){const l2=createL2Session({catalog:content.l2,affinity:content.affinity,seed:7});const target=l2.spawn(unitSpec({label:'squad',team:'ally',x:0,z,hp:1000,maxHp:1000,abilities:[]}));const source=l2.spawn(unitSpec({label:'foe',team:'enemy',x:0,z:4,abilities:[{ability,auto:true}]}));const lead={id:target,ability,vz,scale:.3,frontOnly};l2.step(lead);return {l2,target,source,lead};}const old=session(5,0,false);assert.equal(old.l2.pendingFixedImpacts(ability).length,1);for(const z of [4,4.1,5]){const {l2,source}=session(z);assert.equal(l2.pendingFixedImpacts(ability).length,0,'rear/equal center '+z);assert.equal(l2.slots(source)[0].next,0);}const far=session(1,1);const [pending]=far.l2.pendingFixedImpacts(ability);assert.ok(Math.abs(pending.z-1.9)<1e-8);far.l2.move(far.target,0,5);const next=far.l2.slots(far.source)[0].next;for(let i=0;i<40;i++){far.l2.step(far.lead);assert.deepEqual(far.l2.pendingFixedImpacts(ability),[pending]);}for(let i=40;i<165;i++)far.l2.step(far.lead);assert.equal(far.l2.pendingFixedImpacts(ability).length,0);assert.equal(far.l2.slots(far.source)[0].next,next);const near=session(3.8,1);assert.equal(near.l2.pendingFixedImpacts(ability)[0].z,4);});
 test('campaign, endless and legacy product sessions suppress new rear spit but keep the first impact',async()=>{const {createProductBattleContent}=await import('../../assets/battle/product.js');const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');const content=await createProductBattleContent();const modes=[{win:'boss',kind:'campaign',level:5,spitLead:true},{win:'none',kind:'endless',spitLead:true},{win:'boss',kind:'campaign',level:5}];for(const mode of modes){const config={runId:'spit-front-only-'+mode.kind,seed:7,squad:'bsquad:main',stage:{speed:1,rows:[],props:[],foes:[{def:'bfoe:spit',x:4,z:-1,hp:5000,attack:10},{def:'bfoe:spit',x:4,z:.5,hp:5000,attack:10}],window:{ahead:96,back:4}},mode,initial:{troops:30},loadout:{specials:[],facilities:[],specialCap:4}};const bt=createBattle({config,content});bt.step({});assert.equal(bt.view().bodies.filter(b=>b.team==='enemy').length,2);const first=bt.view().spitFlights;assert.equal(first.length,1);assert.equal(first[0].oz,.5);assert.ok(Math.abs(first[0].z-(mode.spitLead?.5:bt.view().squad.z))<1e-8);const restored=restoreBattle({content,checkpoint:bt.checkpoint()});for(let i=0;i<40;i++){bt.step({});restored.step({});}assert.ok(bt.view().squad.z>.5);assert.deepEqual(bt.view().spitFlights,first);assert.equal(bt.digest(),restored.digest());for(let i=40;i<165;i++){bt.step({});restored.step({});}assert.equal(bt.view().spitFlights.length,0);assert.equal(bt.view().bodies.filter(b=>b.team==='enemy').length,2);assert.equal(bt.digest(),restored.digest());}});
+
+// Product BR, not a renderer mock: mobile allied shot admission and exactly-one
+// explosion cue, with ordinary contact/cull and checkpoint restores excluded.
+const qaContent = async()=> (await import('../../assets/battle/product.js')).createProductBattleContent();
+async function qaBattle(content,{foes=[],props=[],hero='bhero:mungchi',specials=[],mode={win:'none',kind:'endless'},speed=0}={}){
+  const {createBattle}=await import('../../assets/battle/runtime.js');
+  return createBattle({content,config:{runId:'ally-front-vfx',seed:7,squad:'bsquad:main',
+    stage:{speed,rows:[],props,foes,window:{ahead:96,back:8}},mode,initial:{troops:100},
+    loadout:{hero,specials,facilities:[],specialCap:4}}});
+}
+test('allied directed projectiles choose the front, not the closer rear enemy',async()=>{
+  const content=await qaContent(),rear={def:'bfoe:spit',x:4,z:-2,hp:5000,speed:0},front={...rear,z:12};
+  for(const mode of [{win:'boss',kind:'campaign',level:5},{win:'none',kind:'endless'}])
+  for(const hero of ['mungchi','bori','nabi','cat','eutteum']){
+    for(const foes of [[rear],[rear,front]]){
+      const bt=await qaBattle(content,{foes,hero:'bhero:'+hero,specials:['bspecial:sniper','bspecial:rocket'],mode});
+      bt.step({});
+      const shots=bt.view().projectiles.filter(o=>o.team==='ally'&&o.source!=='body');
+      assert.ok(shots.every(o=>o.dz>0),hero+' '+mode.kind);
+      assert.equal(shots.length,foes.length===1?0:3,hero+' '+mode.kind);
+    }
+  }
+});
+test('drum and bomb explosions bridge real kills and contact, without replay on restore',async()=>{
+  const content=await qaContent(),{newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const {restoreBattle}=await import('../../assets/battle/runtime.js');
+  for(const def of ['bprop:drum','bprop:roll','bfoe:bomb','bfoe:cart','bfoe:rolling-drum'])
+  for(const z of [0,12]){
+    const o={def,x:0,z,hp:z===0?100000:1,speed:0},bt=await qaBattle(content,{[def.startsWith('bprop:')?'props':'foes']:[o]});
+    const s=newCampaignDisplay({L:1,rows:[],speed:0});
+    const session={...bt,rewardInfo:()=>null};
+    syncCampaignView(s,session);
+    let count=0;
+    for(let i=0;i<80;i++){
+      bt.step({});syncCampaignView(s,session,{events:true});
+      const blast=s.ev.filter(e=>e.t==='blast'||e.t==='bomb');
+      if(!blast.length)continue;
+      count+=blast.length;
+      const c=bt.cues().find(c=>c.def===def&&['contact','kill'].includes(c.kind));
+      assert.ok(c);assert.equal(blast[0].x,c.x);assert.equal(blast[0].z,c.z);
+      assert.equal(blast[0].t,def==='bfoe:bomb'?'bomb':'blast');
+      syncCampaignView(s,session,{events:true});
+      assert.equal(s.ev.some(e=>e.t==='blast'||e.t==='bomb'),false);
+      const restored=restoreBattle({content,checkpoint:bt.checkpoint()});
+      const restoredScreen=syncCampaignView(newCampaignDisplay({L:1,rows:[],speed:0}),{...restored,rewardInfo:()=>null},{events:false});
+      assert.equal(restoredScreen.ev.some(e=>e.t==='blast'||e.t==='bomb'),false);
+    }
+    assert.equal(count,1,def+' '+z);
+  }
+  const passed=await qaBattle(content,{foes:[{def:'bfoe:bomb',x:4,z:-7.9,hp:100000,speed:6}],props:[{def:'bprop:roll',x:4,z:-7.9,hp:100000}]});
+  const s=newCampaignDisplay({L:1,rows:[],speed:0}),session={...passed,rewardInfo:()=>null};
+  syncCampaignView(s,session);
+  for(let i=0;i<40;i++){passed.step({});syncCampaignView(s,session,{events:true});assert.equal(s.ev.some(e=>e.t==='blast'||e.t==='bomb'),false);}
+  assert.equal(passed.view().foes.length+passed.view().field.props.length,0);
+});
+test('runner and cart actual movement speeds stand out, authored zero speed is preserved',async()=>{
+  const content=await qaContent();
+  const foes=['grunt','runner','cart'].map((key,i)=>({def:'bfoe:'+key,x:i-1,z:70,hp:50000}));
+  foes.push({def:'bfoe:cart',x:3,z:80,hp:50000,speed:0});
+  const bt=await qaBattle(content,{foes});
+  for(let i=0;i<60;i++)bt.step({});
+  const by=(def,x)=>bt.view().foes.find(o=>o.def==='bfoe:'+def&&(x===undefined||o.x===x));
+  assert.ok(Math.abs(70-by('grunt').z-2.56)<1e-6);
+  assert.ok(Math.abs(70-by('runner').z-6.2)<1e-6);
+  assert.ok(Math.abs(70-by('cart',1).z-4)<1e-6);
+  assert.equal(by('cart',3).z,80);
+});

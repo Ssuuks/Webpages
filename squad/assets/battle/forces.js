@@ -250,6 +250,17 @@ function hostiles(ctx) { return team(ctx, 'enemy'); }
 function team(ctx, t) { return ctx.l2.targetBodies(t); }
 const abilityOf = (ctx, ability) => ctx.content.l2.require('l2ability', ability).data;
 const rangeOf = (ctx, ability) => abilityOf(ctx, ability).range.value;
+// Mobile allies face forward. Only directed hostile projectiles are restricted;
+// healing, fixed zones, melee and separate facility targeting retain their contracts.
+const forwardShot = a => a.filter === 'hostile' && a.delivery.kind === 'projectile' &&
+  ['target','point'].includes(a.targeting.mode);
+const aheadOf = (ctx, origin, target) => !!origin && !!target && target.z > Math.max(origin.z, ctx.st.squad.z);
+const shotPool = (ctx, origin, a, pool) => forwardShot(a) ? pool.filter(e => aheadOf(ctx, origin, e)) : pool;
+function rearShot(ctx, src, ability, aim) {
+  if (!forwardShot(abilityOf(ctx, ability))) return false;
+  const target = aim?.targetId !== undefined ? ctx.l2.body(aim.targetId) : aim;
+  return target && !aheadOf(ctx, ctx.l2.body(src), target);
+}
 /** Kit target candidates follow the ability's own L2 filter (V1-07): hostile -> enemies, friendly -> live hittable
  *  allies (the squad body; L2 port heal/buff then reaches BS through the port path). No content branch. */
 const candidates = (ctx, ability, foes) => {
@@ -268,7 +279,8 @@ function aimOf(ctx, k, a, foes) {
     const front = body.z + (body.circles?.length ? Math.max(...body.circles.map(c=>c.z+c.r)) : body.r);
     pool = pool.filter(e=>e.z - ability.shape.radius.value >= front);
   }
-  const t = pickTarget(ctx.l2.body(k.l2), pool, ability.range.value, a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
+  const origin = ctx.l2.body(k.l2);
+  const t = pickTarget(origin, shotPool(ctx, origin, ability, pool), ability.range.value, a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
 }
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */
@@ -383,7 +395,8 @@ export function queueAllied(ctx, input) {
   const add = (srcId, l2, ability, policy, role) => {
     const mode = abilityOf(ctx, ability).targeting.mode;
     // Same point-centre / entity-body range admission as kit and facility selection (#334).
-    const t = pickTarget(ctx.l2.body(l2), candidates(ctx, ability, foes()), rangeOf(ctx, ability), policy, id => targetMetadata(ctx, id), mode);
+    const origin = ctx.l2.body(l2);
+    const t = pickTarget(origin, shotPool(ctx, origin, abilityOf(ctx, ability), candidates(ctx, ability, foes())), rangeOf(ctx, ability), policy, id => targetMetadata(ctx, id), mode);
     if (t) q.push({ kind: 'targeted', src: srcId, role, target: t.id, ...(mode === 'point' ? { x: t.x, z: t.z } : {}) });
   };
   if (w.aim !== undefined) add(f.body.id, f.body.l2, ctx.l2.slots(f.body.l2)[0].ability, w.aim, w.role);
@@ -434,14 +447,14 @@ export function runAllied(ctx, queue) {
   }
   for (const item of queue.filter(x => x.kind === 'basic')) {
     const k = f.hero?.id === item.src ? f.hero : null;
-    if (k) out.push({ ...item, ...ctx.l2.activate(k.l2, item.ability, item.aim) });
+    if (k) out.push({ ...item, ...(rearShot(ctx,k.l2,item.ability,item.aim) ? {ok:false,reason:'rear-target'} : ctx.l2.activate(k.l2, item.ability, item.aim)) });
   }
   for (const item of queue.filter(x => x.kind === 'targeted').sort((a, b) => a.src - b.src)) {
     const s = resolve(ctx, item.src);
     if (!s) { out.push({ ...item, ok: false, reason: 'removed' }); continue; }
     const mode = abilityOf(ctx, s.ability).targeting.mode;
     const aim = mode === 'point' ? { x: item.x, z: item.z } : mode === 'target' ? { targetId: item.target } : undefined;
-    const r = ctx.l2.activate(s.l2, s.ability, aim);
+    const r = rearShot(ctx,s.l2,s.ability,aim) ? {ok:false,reason:'rear-target'} : ctx.l2.activate(s.l2, s.ability, aim);
     out.push({ ...item, ability: s.ability, ...r });
   }
   return out;

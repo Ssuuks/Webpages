@@ -223,7 +223,7 @@ export const ENDLESS_ATTACK_GROWTH = Object.freeze({ share: 0.05, base: 3, from:
 export const endlessAttackMul = (seg, ref, g = ENDLESS_ATTACK_GROWTH, gradeMul = 1) => seg < g.from ? 1 : Math.max(1, g.share * gradeMul * ref / g.base);
 export const battle = [
   foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: PURSUIT.walker }),
-  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, r: 0.36, attack: 3, steer: PURSUIT.flanker }),
+  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, moveScale: 1, r: 0.36, attack: 3, steer: PURSUIT.flanker }),
   foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: PURSUIT.heavy }),
   foe('spit', { tier: 2, targetPriority: 60, tags: ['ranged', 'area'], speed: 0, r: 0.5, hp: 24, attack: 4, abilities: [A('spit')] }),
   foe('toxic', { tier: 2, targetPriority: 37, tags: ['melee', 'area'], hp: 35, steer: PURSUIT.mixed, death: [deathEvent('toxic-pool', 4)] }),
@@ -231,7 +231,7 @@ export const battle = [
   foe('shield', { tier: 3, targetPriority: 66, tags: ['melee', 'tank'], defense: 'shield', hp: 55, speed: 2.4, steer: PURSUIT.front }),
   foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 36, speed: 4.4, r: 0.55, steer: PURSUIT.hunter, contact: contact('bite', blast('bomb')), death: bombDeath }),
   // A walking foe that carries a drum: its body hits with its own attack; only drums on the road take a share of the squad.
-  foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 2.8, r: 0.55, attack: 4, steer: PURSUIT.slow, contact: crashContact, death: drumDeaths }),
+  foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 4, moveScale: 1, r: 0.55, attack: 4, steer: PURSUIT.slow, contact: crashContact, death: drumDeaths }),
   foe('leap', { tier: 2, targetPriority: 71, tags: ['fast', 'area'], hp: 45, attack: 5, move: { kind: 'leap', trigger: 8, warn: 1.1, ability: A('leap') } }),
   foe('healer', { tier: 3, targetPriority: 89, tags: ['support'], hp: 42, speed: 2, attack: 4, steer: PURSUIT.escort, abilities: [A('heal')] }),
   foe('thief', { tier: 2, targetPriority: 53, tags: ['drain'], hp: 36, speed: 0, drain: { reach: 4, frac: 0.35 } }),
