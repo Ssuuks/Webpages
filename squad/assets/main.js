@@ -642,7 +642,7 @@ function syncField() {
 function revealField() {
   const mine = fieldWait;
   if (!mine) return;
-  Promise.race([renderer.prepareEntryArt(s), new Promise((r) => setTimeout(r, BATTLE_WAIT))]).then(() => {
+  Promise.race([renderer.prepareEntryArt(s, false), new Promise((r) => setTimeout(r, BATTLE_WAIT))]).then(() => {
     if (fieldWait !== mine) return;
     fieldWait = null;
     syncField();

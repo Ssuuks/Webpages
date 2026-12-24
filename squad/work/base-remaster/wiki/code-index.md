@@ -191,11 +191,14 @@
 - [biomes.js](code/pix/biomes.md) — 새 지역 4곳(무너진 도시·버섯 숲·용암 협곡·한밤 놀이공원)의 땅·하늘 팔레트와 길가 소품 — DOM 없음, art.js를 가져오지 않는다
 - [boss-direct.js](code/pix/boss-direct.md) — B02: full replacement costume pixel-art cells for six bosses
 - [bosses.js](code/pix/bosses.md) — 지역 보스 6 + 정예·대왕 왕관 — 그래픽 업그레이드 2
+- [common-fx.js](code/pix/common-fx.md) — 공용 전투 효과(표시 전용): 총알 피격·쓰러짐·폭발·회복·합류·보스 피격과 파워업 솟구침을 도트 장면으로 그린다
 - [foes.js](code/pix/foes.md) — 지역별 좀비 옷(스킨) — 그래픽 업그레이드 2
 - [font.js](code/pix/font.md) — 도트 숫자 글꼴 — 숫자와 + − × ÷ 같은 기호만(한글은 게임 화면 안에 그리지 않는다)
 - [ground.js](code/pix/ground.md) — 땅 그리기 — 버퍼 한 장(Uint32)에 하늘·언덕·모래·도로·연석·안개를 한 번에 칠한다
 - [hd-sheets.js](code/pix/hd-sheets.md) — 생성 파일 — 손대지 말 것
 - [hd.js](code/pix/hd.md) — 전투 HD 원본 불러오기(BT-HD01) — hd-sheets.js(생성 레지스트리)의 제품 PNG를 한 번 내려받아 픽셀을 한 번 읽어 둔다
+- [hero-fx-clips.js](code/pix/hero-fx-clips.md) — 영웅 타격 연출의 색 단계와 장면 묶음(표시 전용)
+- [hero-fx-sheet.js](code/pix/hero-fx-sheet.md) — 영웅 타격 연출용 도트 그림판(표시 전용)
 - [hero-vfx.js](code/pix/hero-vfx.md) — 영웅별 전투 연출(표시 전용)
 - [heroines.js](code/pix/heroines.md) — 영웅 세 명(미소녀) — 뒷모습 16×20 시트와 얼굴 30×30
 - [matrix.js](code/pix/matrix.md) — Decode a fixed-size, preoutlined palette matrix once into the existing HD atlas source

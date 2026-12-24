@@ -266,6 +266,7 @@
 - `prepBoss`
 - `prepCut`
 - `prepareEntryArt`
+- `prepareFx`
 - `prepareMuzzles`
 - `previewBodyOf`
 - `previewBossPose`

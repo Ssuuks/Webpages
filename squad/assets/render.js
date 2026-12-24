@@ -4,6 +4,8 @@ import {TROOP_PROMOTION_TRIAL,troopPromotionTier} from './battle/growth.js';
 import {telegraphOutline,visibleTelegraph,telegraphFill,judgedAt} from './battle/telegraph-view.js';
 import {PRODUCT_VFX_API,productVfxActive,productProjectileVfxAllowed} from './pix/bg3-vfx-binding.js';
 import {createHeroVfx,isSniperHit} from './pix/hero-vfx.js';
+import {createCommonFx} from './pix/common-fx.js';
+import {createFxSheets} from './pix/hero-fx-sheet.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
    가로 약 190px의 논리 좌표를 유지하고 일반 품질은 2배 실제 버퍼에, 저사양은 1배 버퍼에 그린다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
@@ -1141,10 +1143,12 @@ export function createRenderer(cvs, opt = {}) {
   const nativeHD3=opt.bg3Native===true||opt.bg3Pilot===true;
   const productVfx=opt.productVfx===true&&!opt.bg3Pilot;
   const vfxApi=opt.bg3Vfx??(productVfx?PRODUCT_VFX_API:null);
-  const vfxBinding=vfxApi?.createVfxBinding()??null;
+  const fxSheets=createFxSheets();   // 영웅·공용 효과가 함께 쓰는 도트 장면 창고(메모리 상한 하나)
+  const commonFx=vfxApi?createCommonFx(fxSheets):null;   // 공용 피격·폭발·파워업 도트 장면. 저사양(bg3Fx 없음)은 원래 그림을 쓴다
+  const vfxBinding=vfxApi?.createVfxBinding(undefined,{heroSheet:true,sheet:commonFx})??null;
   let bg3Fx=opt.bg3Pilot?vfxBinding:null;
   let bg3Muzzles=0,productVfxCost=0;
-  const heroVfx=createHeroVfx();
+  const heroVfx=createHeroVfx(fxSheets);
   function selectVfx(s){
     if(!productVfx)return;
     const active=productVfxActive(s,quality)?vfxBinding:null;
@@ -1380,12 +1384,36 @@ export function createRenderer(cvs, opt = {}) {
 
   /* 이 판의 첫 장면에 필요한 그림(지역 시트·지형 판·길가 원화·방어전 배경)이 다 준비되면 끝난다. 실패는 기존 대체 그림으로 두고 기다리지 않는다.
      새 목록이 아니라 렌더러가 이미 하는 준비를 모아 돌려준다. 대장 컷인은 첫 장면에 안 나와 받기만 시작한다 */
-  function prepareEntryArt(s) {
+  /* 이 판에서 나올 타격·폭발 장면을 출격 전에 굽는다. 첫 교전에 필요한 것(대장 연출·총알 피격·쓰러짐·폭발)만 기다리고,
+     보스전 카메라 크기와 드문 효과는 그 뒤 쉬는 틈에 굽는다. 같은 판을 다시 부르면 하던 준비를 돌려준다. quiet = 전투 프레임을 밀지 않는 틈에만 */
+  let fxT = 0, fxPrep = { key: '', done: Promise.resolve(0) };
+  function prepareFx(s, quiet = false) {
+    if (!commonFx || !fxSheets.able || !BW || !productVfxActive(s, quality) && !opt.bg3Pilot) return Promise.resolve(0);
+    const key = [s.hero?.id, VW, VH, s.mode === 'raid'].join();
+    if (fxPrep.key === key) return fxPrep.done;
+    const cam = (extra) => {
+      const v = makeView(); fitView(v, VW, VH, ROAD, extra, lensOpt(VW, VH, extra, s.mode === 'raid')); v.camZ = -v.back;
+      return (x, y, z) => project(v, x, y, z) ? { x: P.x, y: P.y, s: P.s } : null;
+    };
+    const near = cam(0), far = cam(1), at = (p, zs) => zs.map(z => p(0, 0, z)?.s).filter(Boolean), first = fxSheets.rehearsal(), rest = fxSheets.rehearsal();
+    if (s.hero?.id) { heroVfx.rehearse(s.hero.id, [near], first); heroVfx.rehearse(s.hero.id, [far], rest); }
+    commonFx.rehearse(first, ['hit', 'death'], at(near, [2, 5, 9, 14, 20]));
+    const boom = at(near, [3, 8, 15]); commonFx.rehearse(first, ['explosion'], boom.slice(0, 1), boom.flatMap(m => [m * 0.8, m * 1.4]), 2);
+    commonFx.rehearse(rest, ['hit', 'death', 'heavyHit', 'dustHit', 'armorHit', 'snipeHit', 'heal', 'reinforce'], at(near, [0, 6, 14]).concat(at(far, [6])), undefined, 2);
+    commonFx.rehearse(rest, ['bossImpact', 'snipeHit'], [12], [11, 18], 2); commonFx.rehearse(rest, ['explosion'], [12], [24], 1);
+    const done = fxSheets.prepare(first, quiet);
+    done.then(() => { if (fxPrep.key === key) fxSheets.prepare(rest, true); });
+    fxPrep = { key, done };
+    return done;
+  }
+
+  function prepareEntryArt(s, waitFx = true) {
     if (!s) return Promise.resolve([]);
     const bid = Object.hasOwn(BIOME, s.mapId) ? s.mapId : biomeOf(s.L || 1).id;
     const bio = BIOME[bid] || BIOME.desert;
     const tasks = [ready, prepBiome(bid), nativeCommon, wantEnv(bio), atlas.hdOn ? fieldScenery?.prepRegion(bio.terrainArt) : null];
     if (s.hero?.id) cutImage(s.hero.id);
+    const effects = prepareFx(s); if (waitFx) tasks.push(effects);
     if (s.mode === 'raid') for (const img of [raidAtlas, raidSky, paintedGates]) if (img?.src) tasks.push(img.decode?.());
     return Promise.allSettled(tasks);
   }
@@ -1725,7 +1753,8 @@ export function createRenderer(cvs, opt = {}) {
     let slot = null;
     for (const f of fxs) if (!f.on) { slot = f; break; }
     if (!slot) return null;
-    slot.on = true; slot.kind = kind; slot.x = x; slot.y = y; slot.z = z; slot.t = 0; slot.dur = dur;
+    slot.on = true; slot.kind = kind; slot.x = x; slot.y = y; slot.z = z; slot.t = 0; slot.dur = slot.dur0 = dur; slot.seed = 0; slot.r = 0;
+    if (kind === 'boom' && bg3Fx) slot.dur = commonFx.seconds('explosion');   // 도트 폭발은 장면이 끝까지 나온다. dur는 크기로만 쓴다
     slot.k = null; slot.n = 0; slot.vx = 0; slot.vz = 0; slot.sheet = null; slot.step = 0; slot.col = null; slot.x0 = 0; slot.x1 = 0; slot.shield = false;
     if (o) Object.assign(slot, o);
     return slot;
@@ -1819,6 +1848,7 @@ export function createRenderer(cvs, opt = {}) {
       if (u >= 1) { g.on = false; continue; }
       if (!project(view, sq.x, 0, sq.z)) continue;
       const px = P.x, py = P.y, ps = P.s;
+      if (bg3Fx) { commonFx.surge(ctx, px, py, ps, R, g.t, SURGE_T, g.col, g.big, g.softSkill); continue; }
       const env = u < 0.12 ? u / 0.12 : 1 - (u - 0.12) / 0.88;     // 확 켜졌다가 천천히 가늘어진다
       const w = (1.3 * R + (g.big ? 1.2 : 0.5)) * ps * (0.25 + 0.75 * env);
       const top=py-(g.softSkill?6:g.big?14:9)*ps;
@@ -2290,7 +2320,7 @@ export function createRenderer(cvs, opt = {}) {
         case 'surge': surgeT = time; break;
         case 'clash': shake(0.3); break;
         case 'bossChargeWarn':   // 돌진 숨 고르기: 보스 발밑에 붉은 고리(개편 판 보스 패턴)
-          if (s.boss) { ring(s.boss.x, s.boss.z, 0.5, 4, e.warn || 0.8, '#FF7A45', { thick: 2 }); fx('glow', s.boss.x, 2, s.boss.z - 0.5, e.warn || 0.8, { col: '#FF5A3C', r: 5 }); }
+          if (s.boss) { ring(s.boss.x, s.boss.z, 0.5, 4, e.warn || 0.8, '#FF7A45', { thick: 2 }); fx('glow', s.boss.x, 2, s.boss.z - 0.5, e.warn || 0.8, { k: 'warn', col: '#FF5A3C', r: 5 }); }
           break;
         case 'bossCharge':   // 돌진: 먼지와 흔들림
           shake(0.25);
@@ -2504,8 +2534,8 @@ export function createRenderer(cvs, opt = {}) {
           // 잦은 로켓(높은 레벨·쌍발)은 화면을 덮지 않게: 0.35초 안에 또 터지거나 쌍발의 둘째면 빛·흔들림 없이 작은 펑과 고리만(33절)
           const busy = time - boomT < 0.35 || e.small;
           if (!busy) boomT = time;
-          fx('boom', e.x, 0.8, e.z, busy ? 0.24 : blv >= 3 ? 0.4 : 0.32);
-          if (!busy) fx('glow', e.x, 0.8, e.z, 0.24, { col: '#FFB347', r: Math.min(3.2, br * 1.1) });
+          fx('boom', e.x, 0.8, e.z, busy ? 0.24 : blv >= 3 ? 0.4 : 0.32, busy ? null : { r: br * 0.62 });
+          if (!busy && !bg3Fx) fx('glow', e.x, 0.8, e.z, 0.24, { col: '#FFB347', r: Math.min(3.2, br * 1.1) });
           ring(e.x, e.z, 0.3, br, 0.35, '#FFF4B0', { thick: busy ? 1 : 2 });
           burst(e.x, 0.8, e.z, busy ? 6 : blv === 1 ? 16 : blv === 2 ? 22 : 26, FX_COL.boom, blv >= 3 ? 6 : 5, 4, 0.6);
           if (busy) break;
@@ -2522,8 +2552,8 @@ export function createRenderer(cvs, opt = {}) {
           // 폭발 드럼통(무한모드 2단계): 큰 펑 셋 + 실제 반경(e.r)까지 번지는 불꽃 고리 두 겹 + 빨간 통 조각 + 오래 남는 그을음. 폭발은 분대를 안 다친다(붉은 번쩍임 없이 주황 — 닿아서 다친 몫은 'drumHit')
           const br = e.r || OBSTACLES.drum.r;
           lastBlast = { x: e.x, z: e.z, t: time };
-          fx('boom', e.x, 0.9, e.z, 0.45);
-          fx('glow', e.x, 0.9, e.z, 0.4, { col: '#FF9A4A', r: br * 1.4 });
+          fx('boom', e.x, 0.9, e.z, 0.45, { r: Math.min(2.2, br * 0.62) });
+          if (!bg3Fx) fx('glow', e.x, 0.9, e.z, 0.4, { col: '#FF9A4A', r: br * 1.4 });
           fx('boom', e.x - br * 0.3, 0.6, e.z + br * 0.15, 0.36);
           fx('boom', e.x + br * 0.3, 1.3, e.z - br * 0.1, 0.4);
           ring(e.x, e.z, 0.3, br, 0.4, '#FFF4B0', { thick: 2 });
@@ -2652,6 +2682,7 @@ export function createRenderer(cvs, opt = {}) {
           const arena = !!s.boss;
           if (!castRun || (arena && !castArena)) { cut = { t: 0, id: e.id }; castRun = true; if (arena) castArena = true; }
           const hz = heroDrawZ(s, q, R);
+          if (bg3Fx && heroVfx.ownsCast(e.id)) break;   // 자기 연출을 통째로 그리는 영웅은 공용 빛기둥·고리를 겹치지 않는다
           powerSurge(SKILL_LINE[e.id] || '#FFFFFF', true, !!bg3Fx || e.id==='mungchi');   // 영웅별 타격 연출이 나올 때만 옅은 기둥(가리지 않게). VFX 끔·저사양은 예전 그대로
           ring(q.x, q.z, 0.4, R + 2.2, 0.5, SKILL_LINE[e.id] || '#FFFFFF', { follow: 'sq', thick: 2 });
           if (e.id === 'bori') for (let i = 0; i < 10; i++) part(q.x + (Math.random() - 0.5) * 2 * R, 0.8 + Math.random(), q.z + (Math.random() - 0.5) * R, (Math.random() - 0.5) * 2, 2 + Math.random() * 2, 0, 1.1, '#FF6FA0', 1, 0, 'heart');
@@ -3930,7 +3961,8 @@ export function createRenderer(cvs, opt = {}) {
     const z = moving || approachingSpit ? f.z + f.spd * lag : f.z;
     const hop = f.lp === 2 ? Math.sin(Math.PI * clamp((s.t - f.lpT) / 0.35, 0, 1)) * 1.5 : 0;   // 뛰는 동안 포물선
     if (hop > 0 && project(view, f.x, 0, z)) { ctx.fillStyle = bio.shadow; ellipse(P.x, P.y, Math.max(2, f.r * P.s), Math.max(1, f.r * 0.36 * P.s)); }
-    if (!project(view, f.x, hop, z)) return;
+    const jolt = bg3Fx && !reduce ? heroVfx.joltOf(f.id, time) : null;   // 영웅 주먹에 맞은 몸이 밀렸다 돌아온다(그림만)
+    if (!project(view, f.x + (jolt?.x ?? 0), hop, z - (jolt?.y ?? 0))) return;
     const a = fadeIn(P.d) * (s.raid?.front ? clamp((s.raid.front.spawnZ - z) / 5, 0, 1) : 1);
     if (!a) return;
     const sk = skinOf(f.kind, curBid);
@@ -4652,12 +4684,12 @@ export function createRenderer(cvs, opt = {}) {
       if(f.land>=0){ // 착지: 병사는 바로 사라지고 먼지만 터진다
         const u=(f.t-f.land)/.34;
         if(u>=1){fallen.splice(i,1);continue;}
-        if(vfxApi&&project(view,f.x,0,f.z))vfxApi.draw(ctx,'dustHit',Math.round(P.x),Math.round(bodyDrawY(P.y))-1,u,{scale:.8,seed:f.seed});
+        if(vfxApi&&project(view,f.x,0,f.z)&&!(bg3Fx&&commonFx.paint(ctx,'dustHit',P.x,bodyDrawY(P.y)-1,f.t-f.land,P.s,{seed:f.seed})))vfxApi.draw(ctx,'dustHit',Math.round(P.x),Math.round(bodyDrawY(P.y))-1,u,{scale:.8,seed:f.seed});
         continue;
       }
       f.x+=f.vx*dt;f.z+=f.vz*dt;f.vy-=17*dt;f.y+=f.vy*dt;
       if(f.y<=0){f.y=0;f.land=f.t;continue;}
-      if(vfxApi&&f.t<.14&&project(view,f.x0,.9,f.z0+sq.vz*f.t))vfxApi.draw(ctx,'hit',Math.round(P.x),Math.round(P.y),f.t/.14,{scale:.95,seed:f.seed});
+      if(vfxApi&&f.t<.14&&project(view,f.x0,.9,f.z0+sq.vz*f.t)&&!(bg3Fx&&commonFx.paint(ctx,'heavyHit',P.x,P.y,f.t,P.s,{seed:f.seed})))vfxApi.draw(ctx,'hit',Math.round(P.x),Math.round(P.y),f.t/.14,{scale:.95,seed:f.seed});
       if(!project(view,f.x,0,f.z))continue;
       const gx=Math.round(P.x),gy=Math.round(bodyDrawY(P.y)),a=reduce?0:Math.floor(f.t/.045)*(Math.PI/6)*f.side;
       ctx.save();ctx.translate(gx,gy-Math.round(f.y*P.s)-8);ctx.rotate(a);
@@ -5034,6 +5066,8 @@ export function createRenderer(cvs, opt = {}) {
     else if (walking) {
       const walkFPS = aim?.walkFPS;
       fr = walkFPS ? HF.walk[((time * walkFPS) | 0) & 7] : HF.walk[(((time * 9) | 0) & 3) + 4 * (((time * 4 + 0.5) | 0) & 1)];
+      const punch = h.id === 'fox' && bg3Fx ? heroVfx.strike(time) : 0;   // 걷기 8장 중 주먹을 뻗은 장면을 때리는 순간에 맞춘다
+      if (punch && walkFPS) fr = HF.walk[punch < 0 ? 5 : 1];
       hb = bobY(walkBobDots(walkFPS ? ((time * walkFPS) | 0) & 7 : (((time * 9) | 0) & 3) * 2));
     }
     else {
@@ -5084,8 +5118,8 @@ export function createRenderer(cvs, opt = {}) {
     } else if (time - readyT < 0.5 && (f60 & 4)) atlas.draw(ctx, 'glint', 1, px + 7, topY + 2);
     // 스킬 중 효과(시간 기준 빈도: 고리 초당 60/26번, 하트 초당 6번)
     if (h.act > 0 && !lost) {
-      if (h.id === 'mungchi' && beats(60 / 26) > 0) ring(qx, z, 0.4, R + 2.5, 0.5, '#FFD84A', { follow: true, thick: 2 });
-      if (h.id === 'bori') for (let k = beats(6); k > 0; k--) part(qx + (Math.random() - 0.5) * 2 * R, 1 + Math.random(), q.z + (Math.random() - 0.5) * R, 0, 1.6, 0, 0.9, '#FF6FA0', 1, 0, 'heart');
+      if (h.id === 'mungchi' && !bg3Fx && beats(60 / 26) > 0) ring(qx, z, 0.4, R + 2.5, 0.5, '#FFD84A', { follow: true, thick: 2 });
+      if (h.id === 'bori' && !bg3Fx) for (let k = beats(6); k > 0; k--) part(qx + (Math.random() - 0.5) * 2 * R, 1 + Math.random(), q.z + (Math.random() - 0.5) * R, 0, 1.6, 0, 0.9, '#FF6FA0', 1, 0, 'heart');
     }
   }
 
@@ -5804,14 +5838,15 @@ export function createRenderer(cvs, opt = {}) {
         const hc = SKILL_LINE[s.hero.id] || '#FFFFFF';
         const left = s.hero.T > 0 ? Math.max(0, Math.min(1, s.hero.act / s.hero.T)) : 1;   // 남은 시간만큼 밝다(끝나 가면 옅어지고, 마지막 1초는 깜박)
         const blink = s.hero.act < 1 && (f60 & 4) ? 0.4 : 1;
-        glow(P.x, P.y, (R + 1.5) * P.s, (R + 1.5) * P.s * 0.42, hc, (0.18 + 0.32 * left + 0.12 * Math.sin(time * 9)) * blink);
+        const own = bg3Fx && heroVfx.ownsCast(s.hero.id);   // 자기 연출이 있는 영웅은 남은 시간 고리만 두고 번짐·퍼지는 고리는 뺀다
+        if (!own) glow(P.x, P.y, (R + 1.5) * P.s, (R + 1.5) * P.s * 0.42, hc, (0.18 + 0.32 * left + 0.12 * Math.sin(time * 9)) * blink);
         // 발밑 고리 게이지: 남은 시간만큼 고리가 이어진다(글자 없이)
         if (P.s > 2) {
           ctx.fillStyle = hc;
           const rx = (R + 1.1) * P.s, ry = rx * 0.4, n = 24, on = Math.ceil(n * left);
           for (let i = 0; i < on; i++) { const an = -Math.PI / 2 + (i / n) * 6.283; ctx.fillRect(Math.round(P.x + Math.cos(an) * rx), Math.round(P.y + Math.sin(an) * ry), 2, 1); }
         }
-        if (!reduce) for (let k = beats(2); k > 0; k--) ring(qx, q.z, 0.3, R + 1.3, 0.45, hc, { follow: 'sq' });
+        if (!own && !reduce) for (let k = beats(2); k > 0; k--) ring(qx, q.z, 0.3, R + 1.3, 0.45, hc, { follow: 'sq' });
         if (s.hero.id === 'mungchi' && !lowFx() && Math.random() < 0.25) part(qx + (Math.random() - 0.5) * 2 * R, 0.3, q.z + (Math.random() - 0.5) * R, 0, 1.8 + Math.random(), q.vz || 0, 0.6, GOLD_BULLET, 1, -0.5, 'star');
       }
       drawTroopBoost(s, qx, q, R);
@@ -6310,6 +6345,7 @@ export function createRenderer(cvs, opt = {}) {
         }
         case 'boom': {
           if (!project(view, f.x, f.y, f.z)) break;
+          if (bg3Fx) { commonFx.paint(ctx, 'explosion', P.x, P.y, f.t, P.s, { seed: Math.round(f.x * 7 + f.z) }, P.s * (f.r || clamp(f.dur0 * 2.6, 0.5, 1.4))); break; }
           const r = atlas.get('boomfx', u < 0.4 ? 0 : 1, P.s > 10 ? 0 : 1);
           atlas.blit(ctx, r, Math.round(P.x - r.w / 2), Math.round(P.y - r.h / 2));
           break;
@@ -6317,6 +6353,7 @@ export function createRenderer(cvs, opt = {}) {
         case 'glow': {
           // 번쩍임(더하기 합성): 반지름 f.r(m)까지 커지며 옅어진다 — 폭발·파워업·보스 충격
           if (!project(view, f.x, f.y, f.z)) break;
+          if (bg3Fx && f.k !== 'warn') { if (f.t < 0.07) glow(P.x, P.y, f.r * P.s * 0.7, f.r * P.s * 0.5, f.col || '#FFFFFF', 0.45); break; }   // 도트 화면에서는 네 프레임만 번쩍하고 끊는다(커지며 흐려지는 타원 없음). 보스 예고 빛은 그대로
           const rr = f.r * P.s * (0.55 + 0.45 * Math.sqrt(u));
           glow(P.x, P.y, rr, rr * 0.8, f.col || '#FFFFFF', 0.75 * (1 - u) * (1 - u));
           break;
@@ -6901,7 +6938,8 @@ export function createRenderer(cvs, opt = {}) {
     selectVfx(s);
     if(productVfx)bg3Fx?.consume(s,[],time);
     prevTime = time;
-    time += rdt;
+    time += rdt; fxSheets.frame(s.t !== fxT); fxT = s.t;
+    if (bg3Fx) prepareFx(s, true);   // 준비 없이 들어왔거나 화면 크기가 바뀐 판: 쉬는 틈에만 이어서 굽는다
     f60 = (time * 60) | 0;      // 60Hz 시계(깜빡임·박자는 프레임 수가 아니라 이것으로, T8)
     selLbl.on = false;
     if (s.hero && s.hero.id) cutImage(s.hero.id);   // 첫 스킬 전에 대장 컷인 원화를 미리(한 번만 요청)
@@ -7095,7 +7133,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const r of rings) if (r.on) { r.t += rdt; if (r.t >= r.dur) r.on = false; }
     for (const c of scorches) if (c.on) { c.t += rdt; if (c.t >= c.T) c.on = false; }
     drawFx(s, rdt, qx);
-    if(bg3Fx)bg3Fx.world(ctx,(x,y,z)=>project(view,x,y,z)?{x:P.x,y:P.y}:null,time,s.boss?hitBody:null);
+    if(bg3Fx)bg3Fx.world(ctx,(x,y,z)=>project(view,x,y,z)?{x:P.x,y:P.y,s:P.s}:null,time,s.boss?hitBody:null);
     drawSurges(rdt, R);
     drawFallen(rdt);
     drawHeroOver();
