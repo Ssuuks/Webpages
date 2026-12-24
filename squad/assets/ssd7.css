@@ -280,6 +280,7 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .ssd-gap{display:grid;gap:2px;flex:1;min-width:0}
 .ssd-gap>b{font-weight:700;overflow-wrap:anywhere}
 .ssd-gap>small{color:var(--ssd-muted);font:600 13px/1.35 var(--ui-system-font)}
+.ssd-upg-locked .ssd-gap>small{white-space:pre-line}
 /* 지원 이름 줄만 한 줄로 줄임(강화 효과 글은 두 줄까지 그대로) */
 .ssd-sup .ssd-gap>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ssd-end{flex:none;text-align:right;color:var(--ssd-accent);font:700 14px/1.2 var(--ui-system-font)}
@@ -962,7 +963,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 /* 화면 폭을 넘기는 장식 그림이 옆으로 밀리지 않게 */
 .ssd-scroll{overflow-x:hidden}
 /* 옛 둥근 글꼴은 굵기 400으로 제목을 냈다. 같은 자리를 시스템 글꼴의 제목 굵기로 */
-.sheet :is(h2,h3,h4),:is(.upg-head,.skill-box,.info-card,.cyc-bar,.pick-head,.pick-rest,.run-dmg) :is(b,h4),.lv b,.near-boss b,#resNear .near-more{font-weight:750}
+.sheet :is(h2,h3,h4),:is(.upg-head,.skill-box,.info-card,.cyc-bar,.pick-head,.pick-rest,.run-dmg) :is(b,h4),.lv b,.near-boss b{font-weight:750}
 :is(.field-screen,#scrPet){
   --amber:#ffdf91;--muted:#c7d9ed;--text:#edf5ff;
   --panel:#14233b;--panel2:#14233b;--edge:#45607c

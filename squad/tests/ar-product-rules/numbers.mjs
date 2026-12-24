@@ -132,3 +132,18 @@ test('전투 소품: 불 지대 타일이 범위를 빈틈없이 덮고, 갈림�
   assert.equal(laneAt({}, 7), null);
   assert.ok(radius(300) > radius(30));
 });
+
+// The result presentation no longer asks for or claims an extrapolated troop count.
+test('defeat shows measured boss HP and actual gate loss but not a guessed troop count',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+ const code=main.slice(main.indexOf('function renderNear(won)'),main.indexOf('/* 지금 살 수 있는 강화',main.indexOf('function renderNear(won)')));
+ const box={textContent:'',hidden:false,childNodes:[],appendChild(e){this.childNodes.push(e)}};
+ const mk=()=>({className:'',innerHTML:'',textContent:'',style:{},setAttribute(){},querySelector:()=>({style:{},textContent:''})});
+ const s={boss:{hp:190,max:1000}},run={arenaN:100,worst:{k:2,m:7}};
+ let asked=0;
+ const render=new Function('$','document','s','run','nearMiss',code+';return renderNear')(()=>box,{createElement:mk},s,run,(...args)=>{asked=args.length;return {...nearMiss(...args),more:166}});
+ render(false);assert.equal(asked,1,'do not compute an estimate from arena troops');
+ assert.equal(box.childNodes.length,2);assert.match(box.childNodes[1].textContent,/2번째 줄 −7명/);
+ assert.ok(box.childNodes.every(n=>!String(n.textContent).includes('166명')));
+});
