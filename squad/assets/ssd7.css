@@ -23,7 +23,7 @@ body #scrLanding{background-position:center,center calc(-1 * max(0px, min(138.5v
 /* ===== SSD7 마을 홈(#613 시안 → 제품, SSD §4·§6) — 정착 후 마을에만 적용 =====
    원화 가운데는 비우고 자원·마을 상태는 위, 행동은 엄지가 닿는 아래. 기능·id·핸들러는 그대로이고 배치만 바꾼다.
    위: 자원(오른쪽) + 메뉴 톱니 · 마을 이름과 날짜·주민 · 왼쪽 마을 소식/밤 행렬 · 오른쪽 방어·기록.
-   아래: 대장 얼굴과 다음 레벨 한 줄 → 지역 / 정비 / 출격(SSD7 출격 이미지) → 홈 · 작전본부 · 훈련소 · 모닥불. */
+   아래: 대장 얼굴과 다음 레벨 한 줄 → 지역 / 정비 / 출격(SSD7 출격 이미지) → 마을 · 작전본부 · 훈련소 · 모닥불. */
 #scrTown[data-static-village]{--ssd-deep:#030b16;--ssd-glass:#091a31c9;--ssd-text:#fffdfa;--ssd-muted:#cbd6e6;--ssd-gold:#ffda7c;--ssd-shade:0 2px 3px #010815,0 0 12px #010815c9}
 #scrTown[data-static-village] .town-head{
   position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"res res" "id id" "news side";
@@ -224,20 +224,22 @@ button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offs
   color:var(--ssd-muted,#cbd6e6);font:700 14px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:var(--ssd-shade)
 }
 .village-tab-list>.ssd-tab[aria-current="page"]{color:var(--ssd-accent,#9bdbff);border-bottom-color:currentColor;outline:0}
-/* 아래 네 칸(홈 · 작전본부 · 훈련소 · 모닥불): 마을 홈과 모든 기능군 화면이 이 규칙 하나를 쓴다.
+/* 아래 네 칸(마을 · 작전본부 · 훈련소 · 모닥불): 마을 홈과 모든 기능군 화면이 이 규칙 하나를 쓴다.
    높이 · 칸 · 아이콘 · 구분선을 화면별로 다시 적지 않는다. 현재 위치는 금색, 새 일은 점.
    :not(#_)는 화면마다 #id로 적힌 옛 규칙을 이기는 용도. */
 /* The same centered menu frame is used on phones and wide screens, even
-   when the town artwork occupies the full viewport. Insets use the menu width. */
+   when the town artwork occupies the full viewport. Insets use the menu width.
+   A cached pre-685 index.html still has an ID-specific two-column grid. The
+   active nav owns its layout even with that stale inline stylesheet. */
 :root{--ssd-menu-width:520px}
 body .screen:not(#_) .village-groups:not([hidden]){
   --ssd-nav-width:min(100vw,var(--ssd-menu-width));
-  order:99;position:sticky;bottom:0;z-index:3;flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  order:99;position:sticky;bottom:0;z-index:3;flex:none;display:flex!important;flex-flow:row nowrap;gap:4px!important;
   width:var(--ssd-nav-width);margin:auto calc((100% - var(--ssd-nav-width)) / 2) 0;
   padding:8px calc(var(--ssd-nav-width) * .0528) max(env(safe-area-inset-bottom),10px);border-top:1px solid #d9ecff30;background:linear-gradient(#081426,#030b16 60%)
 }
 body .screen:not(#_) .village-groups>button{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;height:62px;min-height:62px;padding:2px 0;margin:0;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1 1 0;width:0;min-width:0;height:62px;min-height:62px;padding:2px 0;margin:0;
   background:none;border:0;border-radius:0;box-shadow:none;color:#cbd6e6;font:700 14px/1.2 var(--ui-system-font);white-space:nowrap;text-shadow:0 2px 3px #010815,0 0 12px #010815c9
 }
 body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}

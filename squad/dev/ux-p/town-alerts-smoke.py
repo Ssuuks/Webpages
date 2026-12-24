@@ -176,15 +176,15 @@ def bottom_home(page):
     """아래 줄의 홈은 어느 화면에서든 마을로. 타이틀은 톱니 메뉴에서."""
     primed(page)
     town = page.locator("#townFacilityList")
-    assert town.locator("button").all_inner_texts() == ["홈", "작전본부", "훈련소", "모닥불"]
-    expect(town.locator('[aria-current="page"]')).to_have_text("홈")
+    assert town.locator("button").all_inner_texts() == ["마을", "작전본부", "훈련소", "모닥불"]
+    expect(town.locator('[aria-current="page"]')).to_have_text("마을")
     def geometry(nav):
         return [nav.bounding_box()] + [item.bounding_box() for item in nav.locator("button, .village-group-icon").all()]
     home_geometry = geometry(town)
     for group in ("operations", "training", "social"):
         town.locator(f'[data-nav-group="{group}"]').tap()
         nav = page.locator(".screen:not([hidden]):not([inert]) .village-groups")
-        assert nav.locator("button").all_inner_texts() == ["홈", "작전본부", "훈련소", "모닥불"]
+        assert nav.locator("button").all_inner_texts() == ["마을", "작전본부", "훈련소", "모닥불"]
         for a, b in zip(home_geometry, geometry(nav)):
             assert all(abs(a[k] - b[k]) <= 1 for k in ("x", "y", "width", "height")), (group, a, b)
         box = nav.locator('[data-nav-group="home"]').bounding_box()

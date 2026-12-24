@@ -60,7 +60,7 @@ export function villageGroups(d, flags = {}) {
   return groups;
 }
 /* 아래 줄의 첫 칸. 기능군과 같은 수준이고 탭은 없다. */
-export const HOME = {id:'home',name:'홈'};
+export const HOME = {id:'home',name:'마을'};
 // Records are a home shortcut, not an operations-center tab. Keep both routes in the unlock inventory.
 export const villageMenus=(d,flags)=>flags?.settled?[...villageGroups(d,flags).flatMap(g=>g.tabs),...recordTabs]:[];
 /** 마을 첫 화면(배경 · 소식 · 메뉴)을 만든다. */

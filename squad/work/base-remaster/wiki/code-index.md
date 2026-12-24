@@ -13,7 +13,7 @@
 - [alerts.js](code/alerts.md) — 알림 점 한곳. 무엇을 하면 되는지(kind)와 거기까지 가는 길(path)을 지금 저장에서 셈한다
 - [audio.js](code/audio.md) — 효과음 — 파일 없이 WebAudio로 합성한다
 - [bond.js](code/bond.md) — 인연(STORY.md 10.2 · lore/CHARACTERS.md 9절 — 6a-E2) — DOM 없는 셈
-- [bottomnav.js](code/bottomnav.md) — 전 화면 공통 하단 네 칸: 홈 · 작전본부 · 훈련소 · 모닥불
+- [bottomnav.js](code/bottomnav.md) — 전 화면 공통 하단 네 칸: 마을 · 작전본부 · 훈련소 · 모닥불
 - [br.js](code/br.md) — BR5/6/7 public read and acknowledgement contract
 - [brstate.js](code/brstate.md) — BR5/6 save-only metadata
 - [c02-scenes.js](code/c02-scenes.md) — Project the same authored frames as Test Lab into the persistent N01 scene queue

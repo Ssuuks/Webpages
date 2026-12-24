@@ -1019,7 +1019,7 @@ function renderVillageTabs(id,inTown) {
   nav.setAttribute('aria-label',group.name+' 기능');nav.replaceChildren();
   const tabs=document.createElement('div');tabs.className='village-tab-list';
   const alerts=townAlerts();
-  // SSD7 훈련소 틀은 영웅·강화 화면만(연구소는 아직 시안이 없어 기존 모양 + 마을 HOME)
+  // SSD7 훈련소 틀은 영웅·강화 화면만(연구소는 아직 시안이 없어 기존 모양 + 마을)
   const ssdFrame=group.id==='training'&&(id==='scrHero'||id==='scrUpg');
   for(const tab of group.tabs){
     const btn=document.createElement('button');btn.type='button';btn.className=records?'record-tab':id==='scrLevels'?'map-tab':ssdFrame?'ssd-tab':'btn small';
@@ -1028,7 +1028,7 @@ function renderVillageTabs(id,inTown) {
     btn.addEventListener('click',()=>openBuilding(tab));tabs.append(btn);
   }
   nav.append(tabs);
-  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을 HOME';home.hidden=ssdFrame||records||id==='scrLevels';
+  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을';home.hidden=ssdFrame||records||id==='scrLevels';
   home.addEventListener('click',()=>goTitle(true));if(!records)nav.append(home);
   screen.dataset.villageGroup=group.id;
   if(records)return group.name;
