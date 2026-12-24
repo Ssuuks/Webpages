@@ -1,4 +1,8 @@
 /* Shared product/Test Lab HUD: approved information hierarchy, existing dot art. */
+/* SSD: three information panels share one translucent surface, width, type and spacing. */
+:root{--battle-hud-surface:rgba(13,20,30,.76);--battle-hud-ink:#f6f4ee;--battle-hud-muted:#d4e0ea;
+  --battle-hud-accent:#ffe29a;--battle-hud-select:#a9ddff;--battle-hud-radius:6px;--battle-hud-inset:4px;
+  --battle-hud-column:min(42vw,168px);--battle-hud-font:650 13px/1.35 var(--ui-system-font,system-ui,sans-serif)}
 .live-hud-status[hidden],.live-hud-status [hidden],.live-hud-boss-near[hidden]{display:none!important}
 .live-hud-status{font:600 14px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none;color:#e6f7df;text-shadow:0 1px 3px #101713;margin-top:6px}
 .live-hud-status.live-hud-skill-intro{visibility:hidden}
@@ -38,8 +42,8 @@
 /* Independent 48px touch area above the skill portrait; only the compact mode pill is painted. */
 #skillMode{position:fixed;z-index:11;right:var(--skill-right);top:calc(var(--skill-top) - var(--skill-size)/2 - 56px);width:var(--skill-size);height:48px;min-height:48px;padding:0;border:0;background:transparent;box-shadow:none;display:grid;place-items:center;touch-action:manipulation}
 #skillMode[hidden]{display:none!important}
-#skillModeText{font:750 12px/1.3 system-ui,sans-serif;white-space:nowrap;border-radius:9px;color:#e1efff;background:#101d32;border:1px solid #6680a2;box-shadow:0 1px 3px #030b19;padding:4px 14px;pointer-events:none}
-#skillMode[aria-pressed=true] #skillModeText{background:#b6e5ff;color:#102442;border-color:#ecf8ff}
+#skillModeText{font:var(--battle-hud-font);white-space:nowrap;border-radius:var(--battle-hud-radius);color:var(--battle-hud-ink);background:var(--battle-hud-surface);border:1px solid #ffffff35;padding:3px 12px;pointer-events:none}
+#skillMode[aria-pressed=true] #skillModeText{color:var(--battle-hud-select);border-color:var(--battle-hud-select)}
 #skillMode:disabled{opacity:.7}
 #skillMode:focus-visible #skillModeText{outline:2px solid #ffe29a;outline-offset:3px}
 #skillBtn .face{position:relative;min-width:0;min-height:0}
@@ -104,35 +108,39 @@ body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMo
 #hud.live-hud-product #bossName{grid-column:1/-1;height:22px;line-height:22px;padding:0;background:none;text-shadow:var(--hud-ol);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:calc(100% - 112px)}
 .live-hud-boss-active .hud-stage{position:absolute;top:0;right:0}
 .live-hud-boss-active .hud-stage .hud-lvl{font-size:14px!important}
-.hud-sides{display:flex;justify-content:space-between;align-items:flex-start;margin:8px calc(-1*max(10px,env(safe-area-inset-right))) 0 calc(-1*max(10px,env(safe-area-inset-left)))}
+/* SSD: use space and one surface per information group, not a card for each number. */
+.hud-sides{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:6px 0 0}
 #hud:has(.live-hud-skill-intro) :is(.hud-perm,.hud-sides,#hudHero),#hud.live-hud-product.boss-intro .hud-perm{visibility:hidden}
-.hud-side{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:max-content;max-width:45vw}
-.hud-side-r{align-items:flex-end}
-.hud-side :is(.live-hud-growth>span,.live-hud-effect,#hudHero,.hud-tally){
-  box-sizing:border-box;max-width:100%;padding:3px 9px;color:#fff5dc;background:#120e24c7;border:0;border-radius:0 7px 7px 0;
-  font:700 13px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}
-.hud-side-r :is(.live-hud-growth>span,.hud-tally){border-radius:7px 0 0 7px}
-.hud-tally{display:flex;gap:9px;white-space:nowrap}
+.hud-side{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:var(--battle-hud-column);max-width:calc((100% - 8px)/2);min-width:0;box-sizing:border-box}
+.hud-side:has(.sp-chip,.live-hud-effects:not([hidden]),.hud-tally #hudKills:not([hidden]),#hudLiveStatus:not([hidden])),#hudHero{
+  background:var(--battle-hud-surface);border-radius:var(--battle-hud-radius);padding:var(--battle-hud-inset);
+  color:var(--battle-hud-ink);font:var(--battle-hud-font);font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #0006}
+.hud-side-r{align-items:stretch;text-align:right}
+.hud-side-r .hud-tally,.hud-side-r .live-hud-growth>span{display:flex;justify-content:space-between;align-items:baseline;gap:4px;white-space:nowrap;min-width:0}
 .hud-tally:not(:has(#hudKills:not([hidden]))){display:none!important}
 .hud-tally :empty{display:none}
-.hud-tally b{font:inherit!important}
 .hud-side [hidden],.hud-bottom [hidden]{display:none!important}
-.hud-side :is(span,div)>b{font:400 18px/1 var(--display)}
+.hud-side :is(span,div)>b{font:inherit;font-weight:750}
 .hud-side #hudLiveStatus,.hud-side .live-hud-growth:not([hidden]){display:contents}
-.live-hud-product .growth-linked{color:#ffe29a;text-decoration:none}
-.hud-side .live-hud-effects{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;max-width:100%}
-.hud-side .live-hud-effect{position:relative;align-items:flex-start;gap:5px;padding-bottom:6px;color:#ffe29a;overflow:hidden}
-/* 긴 이름은 두 줄로 접고, 남은 시간은 줄이거나 자르지 않는다 */
-.hud-side .live-hud-effect>span{min-width:0;white-space:normal;word-break:keep-all}
-.hud-side .live-hud-effect>b{flex:none;margin-left:auto;font-size:15px!important;line-height:1.2!important;color:#fff5dc;white-space:nowrap}
-.hud-side .live-hud-effect::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffc93c;transform:scaleX(var(--left,1));transform-origin:left}
-.hud-perm{display:flex;flex-wrap:wrap;gap:4px;margin:0;max-width:100%}
+.hud-side-r .live-hud-growth>span{padding-top:3px;border-top:1px solid #ffffff22}
+.hud-side .growth-highlight span:last-child{background:none;color:var(--battle-hud-accent)}
+.live-hud-product .growth-linked{color:var(--battle-hud-accent);text-decoration:none}
+.hud-side .live-hud-effects{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;max-width:100%;width:100%}
+.hud-perm:has(.sp-chip)+.live-hud-effects:not([hidden]){border-top:1px solid #ffffff22;padding-top:4px}
+.hud-side .live-hud-effect{position:relative;align-items:flex-start;gap:3px;padding:0 0 4px;color:var(--battle-hud-ink);overflow:hidden;font:inherit;width:100%;box-sizing:border-box}
+.hud-side .live-hud-effect .live-hud-dot{width:14px!important;height:14px!important}
+.hud-side .live-hud-effect>span{flex:1;min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.hud-side .live-hud-effect>b{flex:none;margin-left:auto;color:var(--battle-hud-accent);white-space:nowrap;font:inherit;font-weight:750}
+.hud-side .live-hud-effect::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--battle-hud-accent);opacity:.72;transform:scaleX(var(--left,1));transform-origin:left}
+.hud-perm{display:flex;flex-wrap:wrap;gap:3px;margin:0;max-width:100%;width:100%}
 .hud-perm:not(:has(.sp-chip)){display:none}
 #hud.live-hud-product .hud-perm>div{display:contents}
-.hud-perm .sp-chip{max-width:100%;box-sizing:border-box;padding:1px 5px 1px 3px;background:#120e24c7;font-size:14px}
-.hud-perm .sp-name{font:600 12px/1.3 system-ui,sans-serif}
-.hud-perm .sp-chip b{margin-left:0;font-size:15px}
-/* 총과 특수병이 넷이거나 탄 효과·유물·변이까지 붙으면 그림과 숫자만: 한 줄을 지킨다 */
+.hud-perm .sp-chip{max-width:100%;box-sizing:border-box;gap:2px;padding:0 2px;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit;font:inherit}
+.hud-perm .sp-chip canvas,.hud-perm .sp-chip .dot{width:18px!important;height:18px!important}
+.hud-perm .sp-name{font:inherit;color:var(--battle-hud-muted)}
+.hud-perm .sp-chip b{margin-left:0;font:inherit;font-weight:750;color:var(--battle-hud-ink)}
+.hud-perm .sp-chip:is(.gun-chip,.up,.lv3) b{color:var(--battle-hud-accent)}
+/* 총과 특수병이 넷이거나 탄 효과·유물·변이까지 붙으면 그림과 숫자만 */
 :is(.hud-perm:has(#spChips>:nth-child(4)),.hud-perm:has(#spChips>:nth-child(2)):has(#fxChips>*,#foeChips>*)) .sp-name{display:none}
 /* 아래 한 줄: 판도 테두리도 없이 작게 */
 #hud.live-hud-product .hud-bottom{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;white-space:nowrap;
@@ -142,16 +150,17 @@ body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMo
 #hud.live-hud-product .hud-bottom .hud-coins{padding:0;min-height:0;background:none;border:0;box-shadow:none;font:inherit!important;color:inherit;text-shadow:inherit}
 /* Align the hero's read-only data with the portrait and keep the manual/auto touch area clear. */
 #hudHero{position:fixed;right:var(--skill-right);bottom:calc(100% - var(--skill-top) + var(--skill-size)/2 + 58px);
-  display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right;white-space:nowrap;
-  box-sizing:border-box;width:max-content;max-width:48vw;padding:3px 7px;color:#fff5dc;background:#120e24c7;border-radius:7px;
-  font:700 13px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000;pointer-events:none}
+  display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;white-space:nowrap;
+  box-sizing:border-box;width:var(--battle-hud-column);max-width:calc((100vw - 28px)/2);pointer-events:none}
 #hudHero[hidden],body:has(#skillBtn[hidden]) #hudHero{display:none!important}
 body:has(#guide:not([hidden])) #hudHero{visibility:hidden}
-#hudHero .live-hud-leader-lv{font:400 15px/1.2 var(--display)}
-#hudHero .live-hud-level-effect{font-size:12px;color:#e6dcc4}
-#hudHero>span:last-child{color:#ffe29a}
-#hudHero.growth-highlight{background:#8a6414}
-#hudHero .growth-max::after{content:" 최대";font-size:12px}
+#hudHero>span:not([hidden]){display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:3px;text-align:left}
+#hudHero>span>b{font:inherit;font-weight:750;white-space:nowrap}
+#hudHero .live-hud-leader-lv{font:750 14px/1.3 var(--ui-system-font,system-ui,sans-serif)}
+#hudHero .live-hud-level-effect{color:var(--battle-hud-muted)}
+#hudHero>span:last-child{color:var(--battle-hud-accent)}
+#hudHero.growth-highlight{box-shadow:inset 0 -2px var(--battle-hud-accent)}
+#hudHero .growth-max{color:var(--battle-hud-accent)}
 #hudRecovery{position:fixed;left:0;top:0;display:grid;grid-template-columns:auto auto;align-items:center;gap:0 4px;white-space:nowrap;pointer-events:none;
   color:#b9f2bd;text-shadow:var(--hud-ol);font:700 13px/16px system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #hudRecovery[hidden]{display:none}
@@ -164,4 +173,6 @@ body:has(#guide:not([hidden])) #hudHero{visibility:hidden}
 #stageStartNotice{position:fixed;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px);width:max-content;max-width:90vw;box-sizing:border-box;
   padding:5px 10px;border-radius:8px;background:var(--amber);color:var(--amber-ink);
   font:700 13px/1.35 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
-@media(max-width:340px){.hud-perm{gap:3px}.hud-perm .sp-chip{gap:2px;padding:1px 2px}.hud-perm .sp-chip canvas,.hud-perm .sp-chip .dot{width:18px!important;height:18px!important}.hud-side{max-width:41vw;gap:3px}.hud-side .live-hud-effects{gap:3px}.hud-side .live-hud-effect{padding-block:1px 4px!important}.hud-side .live-hud-effect .live-hud-dot{display:none!important}.hud-side :is(.live-hud-growth>span,.live-hud-effect,#hudHero,.hud-tally){font-size:12px;padding-inline:7px}.hud-bottom{gap:9px!important}}
+@media(max-width:340px){:root{--battle-hud-font:650 12px/1.35 var(--ui-system-font,system-ui,sans-serif)}
+  .hud-side .live-hud-effect .live-hud-dot{display:none!important}.hud-bottom{gap:9px!important}
+  #hudHero .live-hud-leader-lv{font-size:13px}}

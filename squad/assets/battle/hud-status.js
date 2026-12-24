@@ -28,7 +28,7 @@ const NUM1=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1});
 // '처치 44' -> 이름은 작게, 값은 크게. 글자는 그대로 이어져 읽힌다.
 const setPair=(el,text)=>{
   if(el.dataset.pair===text)return;el.dataset.pair=text;
-  const cut=text.search(/[+\d—]/),value=document.createElement('b');
+  const cut=text.search(/Lv\.|[+\d—]/),value=document.createElement('b');
   value.textContent=cut<0?'':text.slice(cut);el.replaceChildren(cut<0?text:text.slice(0,cut),value);
 };
 // 왼쪽 칸은 한 줄만: 등장 이름은 길 위 큰 글자가 이미 알리고, 여럿에게 걸린 효과는 대상 나열을 뺀다.
@@ -145,12 +145,12 @@ export function mountLiveStatus(root,icon,portrait,slots){
     const leader=leaderStatusModel(s);
     growth.hidden=!leader;
     if(level){
-      level.hidden=!leader?.level;if(leader?.level)setText(level,slots?[HEROES[s.hero.id]?.name,leader.level].filter(Boolean).join(' '):leader.level);
+      level.hidden=!leader?.level;if(leader?.level){if(slots)setPair(level,[HEROES[s.hero.id]?.name,leader.level].filter(Boolean).join(' '));else setText(level,leader.level);}
       const nextLevel=leader?.level?`${s.hero.id}:${s.hero.lv}`:'';
       if(nextLevel!==levelKey){
         levelKey=nextLevel;
         const label=nextLevel?leaderLevelEffect(s.hero):'';
-        setText(levelEffect,label);levelEffect.hidden=!label;
+        if(slots)setPair(levelEffect,label);else setText(levelEffect,label);levelEffect.hidden=!label;
       }
     }
     const peakText=Number.isFinite(s?.growth?.segmentPeak)?g?.peak:'';
@@ -161,7 +161,7 @@ export function mountLiveStatus(root,icon,portrait,slots){
     if(slots){
       // 대장이 무엇으로 얼마나 컸는지는 영웅 칸에. 그 기준이 되는 숫자(처치·거리)는 늘 같은 자리에서 노랗게 표시한다.
       const lead=g?.bonus?GROWTH_LEAD[leader?.primary]:null;
-      setPair(bonus,lead?lead+' '+g.bonus.replace('최대 ',''):'');bonus.hidden=!lead;
+      setPair(bonus,lead?lead+' '+g.bonus:'');bonus.hidden=!lead;
       bonus.classList.toggle('growth-max',!!lead&&g.bonus.startsWith('최대'));
       if(peakText)setPair(peak,g.peak.replace(/명$/,''));
       growth.hidden=!peakText;
