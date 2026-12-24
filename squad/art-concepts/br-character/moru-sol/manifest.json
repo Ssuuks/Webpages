@@ -1914,6 +1914,240 @@
         "outsideIndicatorMaskRGBAExact": true,
         "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
-    }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "73b1302dd9bf27ec1041f74c02ad95e5754b780a",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-happy-gemini-v02.gif",
+            "format": "GIF",
+            "bytes": 2533211,
+            "sha256": "5c6f589d8eacdaa891db38520e4431e87975ac09fccef1e304d6a15d87c2d86e",
+            "gitBlobSha": "15edfca798d7a5054b8cd30f1ede919d70058d6c",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-happy-gemini-v02-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 2008885,
+            "sha256": "cc1af5ddaba308a20392eae0b91b839ab52d7489dea605af4c933ac79b1ce679",
+            "gitBlobSha": "6873601d0304367ef64d3800259607df155cf9e0",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              34,
+              30,
+              275,
+              640
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "1090bbd401b804e18b935c0d0402a88ca5044459",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-sad-gemini-v02.gif",
+            "format": "GIF",
+            "bytes": 2362454,
+            "sha256": "c61942b42e6f70e3cedeb60a261c3201a9cbb47c68834575cd44b0a9609002fd",
+            "gitBlobSha": "42f7096d9734d0db33fce2efaa5cbc99e2be46e5",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-sad-gemini-v02-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1958627,
+            "sha256": "d240858f0c5c07db016de9a0fc256d6219b8ee51291f372d5a1102272b451e93",
+            "gitBlobSha": "80df5d77aaf5427cf6760722210de79e45fa3682",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              53,
+              35,
+              259,
+              640
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "57853f0c4a7854f762158847158950a1b28a5a5a",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-serious-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 2672875,
+            "sha256": "5dcbd2ba3c0f742f2a25c0866f1880592ab2e88fdb04eb22c6d218ac210c9ca7",
+            "gitBlobSha": "d256032754c36c124573c01b2e3ff0c018914fbd",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-serious-gemini-v01-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1798732,
+            "sha256": "7f7079a8d4907dcb64902b9cb4d2527d3a6eb5624a9c52cd957675ce96483795",
+            "gitBlobSha": "9bc1df0300418c496e486b1dd9f8725738ff9c61",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              52,
+              40,
+              304,
+              629
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "fb1e43e785f25a6055c30aee895d72be9dcf966e",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-signature-gemini-v02.gif",
+            "format": "GIF",
+            "bytes": 2520444,
+            "sha256": "799210eb4c43b6134c0d44dc85a68e975cac23f6d1a7b635b74593bd051808f3",
+            "gitBlobSha": "7873199a4e2ab8c6d7441ec815723e344912d97d",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-signature-gemini-v02-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1994499,
+            "sha256": "9e7a59a34110191fb6903b7b8b4f4a7ba94e49913bb87ae3952dd9f2aacdd4b1",
+            "gitBlobSha": "126bad8961e16a2bd5ad21492b738043bd6d402a",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              45,
+              26,
+              313,
+              631
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      }
+    ]
   }
 }

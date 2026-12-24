@@ -620,7 +620,241 @@
         "outsideIndicatorMaskRGBAExact": false,
         "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
-    }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "4302c5d18e3edc772497e1829525e242f6c1f4f6",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04.gif",
+            "format": "GIF",
+            "bytes": 3211195,
+            "sha256": "0a0e8864f2b361dceb8a928e69113b762b3229fc95f1ddb352fa9e3355ba7a0a",
+            "gitBlobSha": "f627c5ab30d50dcf60f28df9f72b07d6bcdbda8f",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 2789780,
+            "sha256": "31e89c574615a596cf9275cbd9b35d85d174efe8567e3e89ffedf2d1b20deb7b",
+            "gitBlobSha": "a89d208492c701f2157365d4a885894ff442d515",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              1,
+              35,
+              336,
+              630
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "e9adc83b629f0e821a73e4556ecdd02f746d95c6",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 2694513,
+            "sha256": "8bb71556c963e618957dde881b4b02e9a0ddb8548499b0becd516a8c51e050e5",
+            "gitBlobSha": "df289d5c977b86351ef7b295651170d99129bd06",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 2502012,
+            "sha256": "80d1eefac0967e3cc1befbf2b5425c286698fd28e8a0345f1afcbe23a94293b4",
+            "gitBlobSha": "309ed2f719cec2588842a056b0025f2b93db0c6c",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              28,
+              58,
+              328,
+              640
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "086dee35ab1d0d189e6bbc73aae38bd88b40069a",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 3081065,
+            "sha256": "252bb2ec8a1a65fc2544b713bb6392149f63bbebe7df2d72091531677662c005",
+            "gitBlobSha": "f0f33de65b85ffba3f357c12b25ea3049d3c9714",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 2827379,
+            "sha256": "991835bcd6880ee2ae8c3c94fcb5e7026125e49c0d36d01e748abf7a4fc7f2e5",
+            "gitBlobSha": "8fda9e5a0c561259a3543c5ab91ba9407dfc6522",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              4,
+              36,
+              360,
+              625
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "07d86c6782d550c7bb5128027e80bb1bc83fed9f",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 2931722,
+            "sha256": "d448f79fe65eb8b9c59538e63ab57de95390a971f6bc6e676ed0cc00f482a4e7",
+            "gitBlobSha": "5ce515da23db15b4b732b62b765421d55769e379",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 2881081,
+            "sha256": "12893ab2d71eaf71d45acf27369993795922faad9a77544e55a1c4df2cdbe5c4",
+            "gitBlobSha": "12b7c88729cc6d27f072c42d2554d59b88d5e838",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              29,
+              26,
+              324,
+              635
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      }
+    ]
   },
   "runtimeCanvasNormalization": {
     "scope": "join and VN, no new art or character-specific display scale",

@@ -555,6 +555,240 @@
         "outsideIndicatorMaskRGBAExact": false,
         "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
-    }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "11afd336da556cbea34e63b81f0868358f9df986",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 2047913,
+            "sha256": "009ea3c8bf0cc49cf7622ff110b2d81ba598c2857a7ec239139b2c5c4efa50f3",
+            "gitBlobSha": "05fc72c3849b13838f077240ccbb0e6088d42f48",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1616109,
+            "sha256": "f95b475e416a99283d483ef17a1ed010d447d9ad5192f07f14e8d6fb5840e2be",
+            "gitBlobSha": "f4cf707c09085b66b4224795de97ff14714e2026",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              34,
+              29,
+              308,
+              602
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "9e3f2dd401298f402f9e9db420e5a1485ed1495a",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 2238169,
+            "sha256": "86f1b995a7fb1ace84ff8a4061ea4bbd83319c117b30a0450f64c5851b1d884c",
+            "gitBlobSha": "25960f80a55c74e12db536d87b4e463ec5e0496d",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1548733,
+            "sha256": "97d1a4b360f5c25fbc2267897459b1f940da29c376444d5f82d5c05b74cce155",
+            "gitBlobSha": "88c34de70416d2a67f63e8e1c54ba608cf347c67",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              111,
+              30,
+              304,
+              613
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "015010b33a40fe3138e50d02864f18f786275a4b",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-25 08:08~08:22 KST 진지 재제작 v02 전달 및 계속 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02.gif",
+            "format": "GIF",
+            "bytes": 2085105,
+            "sha256": "27027f2d8a5e6060e8dc61d70b4ce8bb7b5c218845646d9bd037a9b762873c3a",
+            "gitBlobSha": "46b717649aca2ce45a1911b58d4a503de7ec5187",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1711990,
+            "sha256": "9403207ab5205afa773bbcc61457ba58e125c8037f537628e3226fd50230b45e",
+            "gitBlobSha": "e25d81a1b27d01bd484e5c0afda9b8908c3e0524",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              72,
+              26,
+              302,
+              607
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "5a6477991b05759051992472c8133fe793ea97f3",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 2091790,
+            "sha256": "2fb3baffba08243ee95c601a8eea8de28ffdad3a41fbf709d96bb70509ef7bee",
+            "gitBlobSha": "5ca14b0e2ed49fafcfd83b5308ba49a441a183bf",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1672741,
+            "sha256": "117b3ad9ad63b35c540c390ef19fa25d3da082bf675e0f43e366a30eb5cfec44",
+            "gitBlobSha": "bebeaca82a974565f60861875614845e1e16ec86",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              43,
+              22,
+              320,
+              605
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      }
+    ]
   }
 }

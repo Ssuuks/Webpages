@@ -503,6 +503,180 @@
         ],
         "observedMotion": "웃는 얼굴·확성기 유지, 스카프 바람과 작은 자세 변화, 고정 전신",
         "verified": "원본/정리/표시용 모두 30프레임·3초 반복, 표시 영역 밖 동일 픽셀. 원본 생성 표시 보존. 제품 미연결."
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v02-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "25753905c21b1de6e6dfcd082890214221efa29b",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 2574474,
+            "sha256": "01f7fdb192b708c6d5d166608f6582b30ca331dd2abcf9b561460638d2f6886e",
+            "gitBlobSha": "9e8423edbb5d1a8a37f7ed025ae68b2fa5bcb14e",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-gemini-v01-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 2043403,
+            "sha256": "a395d0ff4e52df843a640cd314d6b777a0575bafebf0471215911a3e416670b2",
+            "gitBlobSha": "d0fbd1ea5eca2991b7c99c25ccfb6c55373c87db",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              24,
+              35,
+              325,
+              637
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v02-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "7869038ffe8571710e0d81e738190b229295d2e2",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 2825837,
+            "sha256": "f5fd2881ca2564fb6a2ab0dcb87a5d7f257454569a7c54962e9f22a18bcc9478",
+            "gitBlobSha": "420a404eada1e29d849fe722e33b693f59a8d0f7",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 2303761,
+            "sha256": "7d2bb1d594181bf86b23cb10b4cb4d5dcaecc7f25e9bb9261649b16ee1a95d6d",
+            "gitBlobSha": "267f1b864a30b04c474690541c11d734fb39714f",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              0,
+              25,
+              344,
+              625
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v02-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "d64e182d5ea9b82bc7c0de4ee91a7917a5f7aec0",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-signature-gemini-v04-user.gif",
+            "format": "GIF",
+            "bytes": 3040733,
+            "sha256": "91fc68900d642884ae9661f5d852ad89b2c2b29eb4d6cef53b78d0fed222ad04",
+            "gitBlobSha": "4c98228ed4c0ee35dbcfd7ca5730c1ee1d5240cc",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-signature-gemini-v04-user-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 2363244,
+            "sha256": "b4bc756aeb6c63076225be70bca6403f14e872e0ca2841de11243b876cb21493",
+            "gitBlobSha": "ad6ebe7473ea675a5abec26fecf8bb00b9846372",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              0,
+              43,
+              360,
+              632
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
       }
     ]
   }
