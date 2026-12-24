@@ -17870,7 +17870,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep1",
-    "source": "lore/SCENARIO.md:1256 #3487fe78e775d064",
+    "source": "lore/SCENARIO.md:1256 #c8e622f81899b588",
     "data": {
       "title": "다시 켜진 불빛",
       "trigger": "card",
@@ -18309,7 +18309,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "안내한다며. 밥 파는 데부터 알려 줘.",
+          "text": "안내한다면서요. 밥 파는 데부터 알려 줘요.",
           "visual": {
             "background": "p06-entrance",
             "actors": [
@@ -18439,7 +18439,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_gomgom_first",
-    "source": "lore/SCENARIO.md:1650 #43e87da32d810a95",
+    "source": "lore/SCENARIO.md:1650 #066b95cd3e981265",
     "data": {
       "title": "똑같이 도는 둘",
       "trigger": "card",
@@ -18533,7 +18533,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "…둘이 연습했어?",
+          "text": "…둘이 연습했어요?",
           "visual": {
             "background": "p06-entrance",
             "actors": [
@@ -19289,7 +19289,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_shortcut_road",
-    "source": "lore/SCENARIO.md:1697 #b363e28902469789",
+    "source": "lore/SCENARIO.md:1697 #7b5d87b8b1c6fe34",
     "data": {
       "title": "아는 지름길",
       "trigger": "card",
@@ -19376,7 +19376,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "너 여기 와 본 적 있어?",
+          "text": "뭉치 씨, 여기 와 본 적 있어요?",
           "visual": {
             "background": "p06-entrance",
             "actors": [

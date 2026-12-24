@@ -59,7 +59,9 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  const has=(who,text)=>assert.ok(frames.some(f=>f.who===who&&f.text.includes(text)),who+': '+text);
  assert.ok(frames.some(f=>f.who==='resident'&&f.text.includes('마을은 저희가 지킬게요.')));
  has('mungchi','오늘 안내를 맡은…');
- has('fox','안내한다며.');
+ has('fox','안내한다면서요. 밥 파는 데부터 알려 줘요.');
+ has('fox','…둘이 연습했어요?');
+ has('fox','뭉치 씨, 여기 와 본 적 있어요?');
  assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
  assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi','mungchi']);
  for(const f of frames)if(!closedDoor.includes(f)&&f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&f.visual.cg!=='prologue-awakening')assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
