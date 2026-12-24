@@ -987,71 +987,40 @@ test('C1 forest and volcano entry use their own first-card anchor with no effect
   }
 });
 
-test('join presentation binds only explicitly approved join clips and preserves the cropped ratio',async()=>{
+test('all join presentations use the approved stills without product WebP animation',async()=>{
   const {readFile}=await import('node:fs/promises');
-  const {JOIN_ART,JOIN_BACKDROP,joinCrop}=await import('../../assets/join-art.js');
-  assert.deepEqual(Object.keys(JOIN_ART).filter(id=>JOIN_ART[id].motion).sort(),['newt','sprite']);
-  assert.deepEqual(joinCrop(320,640),{width:320,height:520,bottom:120});
-  assert.deepEqual(joinCrop(360,640),{width:360,height:520,bottom:120});
-  assert.deepEqual(joinCrop(720,1280),{width:720,height:1040,bottom:240});
-  assert.throws(()=>joinCrop(0,640));
+  const {JOIN_ART,JOIN_BACKDROP,JOIN_SCENE_MOTION}=await import('../../assets/join-art.js');
+  assert.equal(Object.keys(JOIN_ART).length,9);
+  assert.ok(Object.values(JOIN_ART).every(v=>v.still&&!v.motion));
+  assert.deepEqual(JOIN_SCENE_MOTION,{});
   for(const id of ['sprite','newt']){
     const manifest=JSON.parse(await readFile(new URL(`../../art-concepts/br-character/${id}/manifest.json`,import.meta.url),'utf8'));
     const records=Object.values(manifest).flatMap(v=>Array.isArray(v)?v:[]);
-    const byPath=path=>records.find(item=>item?.file===path?.split('/').at(-1));
-    const visual=JOIN_ART[id],still=byPath(visual.still),motion=byPath(visual.motion);
+    const still=records.find(item=>item?.file===JOIN_ART[id].still.split('/').at(-1));
     assert.equal(still?.status,'ADOPTED');
     assert.deepEqual(still?.dimensions,[1024,1536]);
-    assert.equal(motion?.referenceOnly,true); // no unrelated portrait/battle promotion
-    assert.equal(motion?.joinPresentation?.status,'APPROVED');
-    assert.equal(motion?.joinPresentation?.scope,'join-only');
-    assert.equal(motion?.joinPresentation?.cropBottomAt640,120);
-    assert.deepEqual(motion?.dimensions,[visual.motionWidth,visual.motionHeight]);
-    assert.equal(motion?.animation?.durationMs,visual.durationMs);
-    const bytes=await readFile(new URL('../../'+visual.motion.slice(2),import.meta.url));
-    assert.equal(bytes.length,motion.bytes);
-    assert.ok(bytes.includes(Buffer.from('ANIM')));
   }
   const bg=await readFile(new URL('../../'+JOIN_BACKDROP.slice(2),import.meta.url));
-  assert.equal(bg.length,215360);
   assert.equal(bg.subarray(8,12).toString(),'WEBP');
 });
 
-test('join motion preview, replay, skip, error and reduced-motion fallback are presentation-only',async t=>{
-  const {createJoinPresentation}=await import('../../assets/join-art.js');
-  const beforeWindow=globalThis.window,beforeDocument=globalThis.document;
-  const classes=new Set(),frame={children:[],style:{setProperty(){}},replaceChildren(...x){this.children=x;}};
-  const modal={hidden:true},replay={hidden:true};
+test('join confirmation is revealed immediately and never fetches a retired clip',async t=>{
+  const {createJoinPresentation,JOIN_ART}=await import('../../assets/join-art.js');
+  const beforeWindow=globalThis.window;
+  const frame={replaceChildren(){}},modal={hidden:true},replay={hidden:true};
   const root={querySelector(id){return {'#joinMotion':modal,'#joinMotionFrame':frame,'#joinReplay':replay}[id];},
-    classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}};
-  let fetches=0,fail=false,reveals=0;
+    classList:{remove(){}}};
+  let fetches=0,reveals=0;
   globalThis.window={matchMedia:()=>({matches:false})};
-  globalThis.document={createElement:()=>({naturalWidth:360,naturalHeight:640})};
-  t.mock.method(globalThis,'fetch',async()=>{fetches++;return {ok:!fail,blob:async()=>new Blob(['fixture'])};});
-  let view;
+  t.mock.method(globalThis,'fetch',async()=>{fetches++;throw Error('Unexpected motion fetch');});
   try{
-    view=createJoinPresentation(root,{id:'newt',onReveal:()=>reveals++});
-    assert.equal(await view.play(),true);
-    assert.equal(view.playing,true);assert.equal(modal.hidden,false);
-    assert.ok(classes.has('join-playing'));assert.equal(replay.hidden,true);
-    const first=frame.children[0],firstURL=first.src;first.onload();
-    view.skip();assert.equal(view.playing,false);assert.equal(reveals,1);
-    assert.equal(modal.hidden,true);assert.equal(replay.hidden,false);assert.equal(frame.children.length,0);
-    assert.equal(await view.play(),true);assert.notEqual(frame.children[0].src,firstURL);
-    assert.equal(fetches,1);first.onload();assert.equal(view.playing,true); // stale callback
-    frame.children[0].onerror();assert.equal(view.playing,false);assert.equal(reveals,2);
-    fail=true;assert.equal(await view.play(),false);assert.equal(view.playing,false);assert.equal(reveals,3);
-    view.destroy();assert.equal(replay.hidden,true);
-    view=createJoinPresentation(root,{id:'newt',stillOnly:true,onReveal:()=>reveals++});
-    view.start();assert.equal(view.playing,false);assert.equal(replay.hidden,true);assert.equal(reveals,4);
-    view.destroy();
-    view=createJoinPresentation(root,{id:'mungchi',onReveal:()=>reveals++});
-    view.start();assert.equal(view.playing,false);assert.equal(replay.hidden,true);assert.equal(reveals,5);
-  }finally{
-    view?.destroy();
-    if(beforeWindow===undefined)delete globalThis.window;else globalThis.window=beforeWindow;
-    if(beforeDocument===undefined)delete globalThis.document;else globalThis.document=beforeDocument;
-  }
+    for(const id of Object.keys(JOIN_ART)){
+      const view=createJoinPresentation(root,{id,onReveal:()=>reveals++});
+      view.start();assert.equal(view.playing,false);assert.equal(replay.hidden,true);
+      assert.equal(modal.hidden,true);assert.equal(await view.play(),false);view.skip();view.destroy();
+    }
+    assert.equal(fetches,0);assert.equal(reveals,Object.keys(JOIN_ART).length);
+  }finally{if(beforeWindow===undefined)delete globalThis.window;else globalThis.window=beforeWindow;}
 });
 
 test('product ships no unapproved C2 scene, recording, or epilogue text',async()=>{

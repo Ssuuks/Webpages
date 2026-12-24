@@ -139,7 +139,7 @@ export function mountLiveStatus(root,icon,portrait,slots){
     // Hide only this row while the renderer actually displays a skill cut-in.
     // Keep updating the model so the latest values reappear on the first frame after it.
     root.classList.toggle('live-hud-skill-intro',!!skillIntro);
-    if(!slots){setText(pool,'되살릴 병력 '+number(v.pool)+'명');setText(rate,rateText(v.rate));rate.classList.toggle('inactive',!(v.rate>0));}
+    if(!slots){setText(pool,'되살릴 병력 '+number(v.pool)+'명');rate.hidden=!(v.rate>0);setText(rate,v.rate>0?rateText(v.rate):'');}
     const g=growthStatusModel(s);
     const leader=leaderStatusModel(s);
     growth.hidden=!leader;
@@ -207,7 +207,7 @@ export function mountLiveStatus(root,icon,portrait,slots){
 /** 부대 아래 되살릴 병력과 현재 자동 회복량(명/초). 인원 없으면 숨긴다. */
 export function recoveryHudModel(s){
   const v=hudStatusModel(s);if(!(v.pool>=1))return null;
-  return {pool:number(Math.floor(v.pool))+'명',rate:rateText(v.rate)};
+  return {pool:number(Math.floor(v.pool))+'명',rate:v.rate>0?rateText(v.rate):null};
 }
 /* 되살릴 병력: 부대 숫자 칸 바로 밑, 부대 반대쪽 끝에 맞춘다(부대를 덮지 않게). anchor는 렌더러가 그 프레임에 그린 칸 자리. */
 export function mountRecovery(root){
@@ -216,7 +216,7 @@ export function mountRecovery(root){
   let sig='',width=0,place='';
   return (s,anchor)=>{
     const v=anchor?recoveryHudModel(s):null;root.hidden=!v;if(!v)return;
-    setText(pool,v.pool);setText(rate,v.rate);
+    setText(pool,v.pool);rate.hidden=v.rate===null;setText(rate,v.rate??'');
     const next=(v.pool+'|'+v.rate).replace(/\d/g,'0');   // 숫자만 바뀌면 폭은 같다(고정폭 숫자)
     if(next!==sig||!width){sig=next;width=root.offsetWidth;}
     const w=root.ownerDocument.defaultView.innerWidth;

@@ -76,7 +76,7 @@
 #scrResult #resStars span.on{color:#edcd91;text-shadow:none}
 #scrResult .result-actions{background:#111e34;border-color:#b49a6955}
 #scrResult #resStats .res-reward{background:#edcd9112;border-color:#edcd9166}
-#scrResult .result-scroll{scrollbar-width:thin}
+/* 정산 본문은 SSD ld-window의 4px 위치 표시만 사용한다. */
  /* R03: keep #396 painted portrait rules; do not restyle VD-only facility screens. */
 #scrHero .hero-list{gap:6px}
 #scrHero .hero-pick,#scrHero .deck-slot{border-radius:8px;box-shadow:none}
