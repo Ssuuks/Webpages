@@ -142,7 +142,7 @@ test('runner and cart actual movement speeds stand out, authored zero speed is p
   for(let i=0;i<60;i++)bt.step({});
   const by=(def,x)=>bt.view().foes.find(o=>o.def==='bfoe:'+def&&(x===undefined||o.x===x));
   assert.ok(Math.abs(70-by('grunt').z-2.56)<1e-6);
-  assert.ok(Math.abs(70-by('runner').z-6.2)<1e-6);
-  assert.ok(Math.abs(70-by('cart',1).z-4)<1e-6);
+  assert.ok(Math.abs(70-by('runner').z-5.58)<1e-6);
+  assert.ok(Math.abs(70-by('cart',1).z-3.2)<1e-6);
   assert.equal(by('cart',3).z,80);
 });

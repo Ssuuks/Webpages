@@ -78,10 +78,10 @@ test('CD-BAL AI: runner approaches from its own side while far, converges and ru
   const far=fixture('runner',{x:1,z:20,squadX:0});far.step(1);assert.ok(far.body.x>1,'far: keeps to its flank (target 1.5 m out)');
   const nearF=fixture('runner',{x:1,z:12,squadX:0});nearF.step(1);assert.ok(nearF.body.x<1,'inside 16 m: cuts in');
   const burst=fixture('runner',{x:0,z:4,squadX:0});burst.step(1);
-  near(burst.body.z,4-6.2*1.2*DT);
+  near(burst.body.z,4-6.2*.9*1.2*DT);
   const ordinary=fixture('runner',{x:0,z:9,squadX:0});ordinary.step(1);
-  near(ordinary.body.z,9-6.2*DT);
-  const off=fixture('runner',{x:0,z:6,squadX:0,pursuit:false});off.step(1);near(off.body.z,6-6.2*DT);
+  near(ordinary.body.z,9-6.2*.9*DT);
+  const off=fixture('runner',{x:0,z:6,squadX:0,pursuit:false});off.step(1);near(off.body.z,6-6.2*.9*DT);
 });
 
 test('CD-BAL AI: escort support follows the lead foe ahead and holds a gap behind it',()=>{
@@ -112,14 +112,14 @@ test('CD-BAL AI: boss summon lines keep their authored formation; split children
 test('BT-AI-01 explicit pursuit-off comparison still uses reduced longitudinal speed',()=>{
   for(const key of ['grunt','runner','brute','bomb','healer']){
     const f=fixture(key,{pursuit:false});f.step(30);
-    near(f.body.x,-3);near(f.body.z,12-defs.get('bfoe:'+key).speed*(key==='runner'?1:.8)*.5);
+    near(f.body.x,-3);near(f.body.z,12-defs.get('bfoe:'+key).speed*(key==='runner'?.9:.8)*.5);
   }
 });
 
 test('BT-AI-01 all production foes receive the scale once at spawn, including stage speed overrides; prop is exempt',()=>{
   for(const [id,d] of defs){
     const key=id.slice(5), scale=d.moveScale??(d.targetLabel==='prop'?1:.8); // bodies a boss brings keep their authored speed
-    if(/sentry|decoy|wall|hot-drum|hot-coal|band|snowball|^runner$|^cart$/.test(key))assert.equal(scale,1);else assert.equal(scale,d.targetLabel==='prop'?1:.8);
+    if(key==='runner')assert.equal(scale,.9);else if(/sentry|decoy|wall|hot-drum|hot-coal|band|snowball|^cart$/.test(key))assert.equal(scale,1);else assert.equal(scale,d.targetLabel==='prop'?1:.8);
     near(fixture(key).body.moveSpeed,d.speed*scale);
     near(fixture(key,{speed:4}).body.moveSpeed,4*scale);
   }

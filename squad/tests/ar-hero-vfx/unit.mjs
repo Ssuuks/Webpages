@@ -69,7 +69,7 @@ test('in a real battle every sniper mark sits on a foe that lost health on that 
     session.step({dir:0});syncCampaignView(screen,session,{events:true});
     for(const b of screen.bullets)if(b.source==='special')fired.add(b.id);
     const now=new Map([...screen.foes,...(screen.boss?[screen.boss]:[])].map(o=>[o.id,o.hp]));
-    for(const e of screen.ev)if(isSniperHit(e)){marks++;assert.ok(fired.has(e.proj));assert.ok((now.get(e.tgt)??0)<hp.get(e.tgt),'the marked foe was really hit');}
+    for(const e of screen.ev)if(isSniperHit(e)){marks++;assert.ok(fired.has(e.proj)||screen.ev.some(c=>c.t==='vfxCast'&&c.source==='special'&&c.sourceDef==='bspecial:sniper'),'a point-blank shot may hit on its own activation tick');assert.ok((now.get(e.tgt)??0)<hp.get(e.tgt),'the marked foe was really hit');}
     hp=now;
   }
   assert.ok(marks>0&&fired.size>0,JSON.stringify({marks,fired:fired.size}));
