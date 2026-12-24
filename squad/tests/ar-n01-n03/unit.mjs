@@ -17,7 +17,7 @@ import {BOND_LINES,SCENES} from '../../assets/story.js';
 import {narrativeSceneId} from '../../assets/domain/scene.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 import {newsRows,newsHead,newsAction} from '../../assets/br.js';
-import {newsFeed,newsSeenAt} from '../../assets/newsview.js';
+import {newsFeed,newsSeenAt,newsReadByList} from '../../assets/newsview.js';
 
 function context(maxL=11,day=0,ids=['mungchi','fox']){
   const progress=structuredClone(createProgress()),roster=structuredClone(createRoster()),village=structuredClone(createVillage());
@@ -192,14 +192,19 @@ test('news of the removed decoration feature disappears from a save that already
   assert.deepEqual([head.news,head.remaining],[{k:'mig',n:2},0]);
   assert.deepEqual(notice(s,c,{type:'ack-news',token:head.token}).notice.news,[]);
 });
-test('opening a screen reads its own news only; bond news needs that companion',()=>{
+test('opening a screen reads its own news only; bond news stays until its story is watched',()=>{
   const rows=[{k:'quest',L:4},{k:'bond',id:'fox',lv:1},{k:'bond',id:'bori',lv:1},{k:'send',id:'fox',to:0},{k:'lab',coin:3},{k:'mig',n:1}].map((news,i)=>({token:'t'+i,news}));
   assert.deepEqual(newsSeenAt(rows,'scrQuests'),['t0']);
-  assert.deepEqual(newsSeenAt(rows,'scrSocial','fox'),['t1']);
-  assert.deepEqual(newsSeenAt(rows,'scrSocial'),[]);
+  assert.deepEqual(newsSeenAt(rows,'scrSocial'),[],'opening the campfire is not watching the story');
+  assert.deepEqual(newsSeenAt(rows,'scrSocial',id=>id!=='fox'),['t1']);
   assert.deepEqual(newsSeenAt(rows,'scrPet'),['t3']);
   assert.deepEqual(newsSeenAt(rows,'scrLab'),['t4']);
-  assert.deepEqual(newsSeenAt(rows,'scrHero'),[]);
+  assert.deepEqual(newsSeenAt(rows,'scrHero',()=>false),[]);
+});
+test('opening the news list reads only the rows that lead nowhere',()=>{
+  const rows=[{k:'quest',L:4},{k:'fest',parts:10},{k:'gone'},{k:'fest',parts:10},{k:'bond',id:'fox',lv:1}].map((news,i)=>({token:'t'+i,news}));
+  const feed=newsFeed(rows,t=>({destination:{t0:'quests',t4:'mate'}[t]??null}),()=>true);
+  assert.deepEqual(newsReadByList(rows,feed),['t1','t2','t3']);
 });
 test('news list rows: newest first, repeats folded with totals, only open screens are buttons',()=>{
   const rows=[{k:'quest',L:4},{k:'fest',parts:10},{k:'mig',n:2},{k:'bond',id:'fox',lv:1},{k:'gone'},

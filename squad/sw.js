@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.138.5';
+const VERSION = 'squad-v2.139.1';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -194,7 +194,7 @@ const SHELL = [
   './assets/vn-ui/record-card.svg', './assets/vn-ui/archive-seal.svg', './assets/vn-ui/completion-medal-v02.webp',
   './assets/vn-ui/dialogue-frame.svg', './assets/vn-ui/speaker-plate.svg', './assets/vn-ui/control-button.svg', './assets/vn-ui/divider.svg',
   './assets/join-ui/title-laurel.svg', './assets/join-ui/quote-frame.svg', './assets/join-ui/motion-frame.svg', './assets/join-ui/button-gold.svg', './assets/join-ui/button-navy.svg', './assets/join-ui/identity-plaque.svg', './assets/join-ui/sparkles.svg', './assets/town/join-backdrop-v01.webp', './assets/vn-player.css', './art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png',
-  './assets/main.js', './assets/topbar.js', './assets/bottomnav.js', './assets/core.js', './assets/render.js', './assets/view.js',
+  './assets/main.js', './assets/topbar.js', './assets/bottomnav.js', './assets/alerts.js', './assets/core.js', './assets/render.js', './assets/view.js',
   './assets/domain/progress.js', './assets/domain/settlement.js', './assets/domain/defense.js', './assets/domain/village.js', './assets/battle/campaign-quest-facts.js',
   './assets/domain/wallet.js', './assets/catalog/wallet-data.js',
   './assets/domain/narrative-context.js', './assets/domain/narrative-condition.js', './assets/domain/scene.js',

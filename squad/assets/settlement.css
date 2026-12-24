@@ -974,7 +974,6 @@
 .town-camp-shortcut { position: relative; }
 .town-camp-shortcut .nudge { position: absolute; top: 2px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: #ff9d87; box-shadow: 0 0 0 2px #241b30; }
 .town-camp-shortcut .nudge[hidden] { display: none; }
-.town-camp-shortcut.novel { color: #ffe1a4; background: #7c4c43; }
 .town-camp-shortcut > i:not(.hud-art) { color: #ffbd83; font: 19px/1 system-ui, sans-serif; }
 
 #scrHero .hero-pair { margin: 8px 0; padding: 9px 11px; border: 1px solid #aa7956; border-radius: 9px; background: #4a3437; color: #fff0d6; }
@@ -1026,9 +1025,6 @@
 .town-visit-list button.tapped::before { content: '✓'; color: #a8cdb3; }
 .town-news-count { display: block; margin-top: 5px; color: #ffcf8d; font-size: 11px; }
 .town-news-count[hidden] { display: none; }
-.town-shortcut.novel { position: relative; }
-.town-shortcut.novel:not(.town-camp-shortcut)::after { content: ''; position: absolute; right: 5px; top: 5px; width: 8px; height: 8px; border: 1px solid #231a2e; border-radius: 50%; background: #ffb77d; pointer-events: none; }
-.town-menu-action.novel b::after { content: ' •'; color: #ffb77d; }
 
 .town-growth-decor { color: var(--town-muted); font-size: 11px; margin: 0; line-height: 1.35; }
 

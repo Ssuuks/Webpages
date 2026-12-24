@@ -1,8 +1,7 @@
 /* Static village illustration + unlocked functional menus. No map engine,
    object placement, camera, geometry or new progress state. */
-import { BUILDINGS, townPopInfo, townDay, townDots, anyDot, townStageInfo, dayPhase } from './town.js';
-import { campInfo } from './bond.js';
-import { sendDot } from './send.js';
+import { BUILDINGS, townPopInfo, townDay, townStageInfo, dayPhase } from './town.js';
+import { alertAt, markAlert } from './alerts.js';
 import { labOpen } from './lab.js';
 import { boardOpen } from './fieldview.js';
 import { biomeOf, MATES } from './roster.js';
@@ -85,7 +84,7 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     $(id).addEventListener('click',()=>onOpen({opens}));
   $('townNewsOpen').addEventListener('click',()=>onNewsOpen?.());
   newsClose.addEventListener('click',()=>{news.hidden=true;if(onNewsClose?.())newsClose.focus({preventScroll:true});else $('btnPlay').focus({preventScroll:true});});
-  function render(d,flags={}){
+  function render(d,flags={},alerts=[]){
     settled=!!flags.settled;
     host.hidden=!settled;
     root.toggleAttribute('data-static-village',settled);
@@ -94,28 +93,23 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     $('townStage').textContent=settled?biomeOf(P01_END).name:'정착 전'; // 첫 정착지(P01 끝 지역) 이름
     $('townPop').textContent='주민 '+townPopInfo(d).total+'명';
     $('townDay').textContent=(townDay(d)+1)+'일째 · '+dayPhase(d).name;
-    const dots=townDots(d,flags);
-    dots.camp=!!(dots.camp||dots.forge||dots.depot||dots.armory);
-    dots.radio=!!(dots.radio||(flags.petOpen&&sendDot(d)));
-    dots.campfire=settled&&campInfo(d).due;
     const groups=villageGroups(d,flags);
-    const groupDot=g=>g.id==='training'?!!(dots.camp||dots.lodge||dots.lab):g.id==='social'?!!(dots.campfire||dots.grow):!!(dots.hq||dots.quests||(flags.guardOpen&&(dots.guard||dots.fort))||(flags.petOpen&&dots.radio));
+    const groupAlert=g=>alertAt(alerts,g.id);
     $('townNext').textContent=settled?'마을에서 이용할 장소를 선택하세요':'';
-    const key=groups.map(g=>g.id+':'+groupDot(g)).join('|');
+    const key=groups.map(g=>g.id+':'+groupAlert(g)).join('|');
     if(key!==menuKey){
       menuKey=key;
-      fillBottomNav(list,[HOME,...groups],HOME.id,group=>onOpen({group:group.id}),groupDot);
+      fillBottomNav(list,[HOME,...groups],HOME.id,group=>onOpen({group:group.id}),groupAlert);
       for(const b of list.children)b.dataset.group=b.dataset.navGroup;
     }
     $('btnFacilities').hidden=true;$('btnTownGuard').hidden=true;$('btnTownCamp').hidden=true;
     $('btnTownMates').hidden=settled;
     $('btnTownDefense').hidden=!(settled&&flags.guardOpen);
-    $('btnTownDefense').classList.toggle('novel',!!(dots.guard||dots.fort));
+    markAlert($('btnTownDefense').querySelector('b'),alertAt(alerts,'operations','guard')||alertAt(alerts,'operations','fort'));
     selectMenu(menuOpen);
-    return anyDot(dots);
   }
   return {
-    render,dotsOf:(d,flags)=>townDots(d,flags),
+    render,
     showFirstReturn(){if(settled)firstReturn.hidden=false;},
     showNews(text,remaining=0){news.hidden=false;newsText.textContent=text;newsCount.hidden=remaining<=0;newsCount.textContent=remaining>0?remaining+'개 더':'';newsClose.setAttribute('aria-label',remaining>0?'다음 마을 소식':'마을 소식 닫기');},
     hideNews(){news.hidden=true;},

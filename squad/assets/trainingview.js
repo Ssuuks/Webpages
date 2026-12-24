@@ -381,7 +381,7 @@ export function createTrainingView(ctx) {
     const scroll = box.querySelector('.ssd-scroll');
     if (scroll) scroll.scrollTop = top;
   }
-  return { render, sortie, track, growth, canGrow: (id) => !!levelUp(id)?.ready, resetSortie() { sortieSlot = 0; },
+  return { render, sortie, track, growth, resetSortie() { sortieSlot = 0; },
     setView(id, slot) {
       trainingSlot = slot ?? supportNumber(ctx.data(), id);
       view = id;

@@ -199,7 +199,7 @@ export const ammoOpenOf = (d, id) => ammoUnlockRegion(id)
   ? regionAmmoUnlocked(id, {endedCycles:endedCycles(d),currentCycle:d.cycle,endSeen:d.endSeen,cycle2MaxLevel:d.cyc?.[2]?.maxL})
   : c02AmmoEvent(id) ? !!d.story?.seen?.includes(c02AmmoEvent(id))
   : !!AMMO[id] && totalStars(d) >= AMMO[id].stars;
-/* 별과 진행을 모두 채워 마을에서 소개 장면을 기다리는 탄종 */
+/* 별과 진행을 모두 채워 출격 준비에서 소개 장면을 기다리는 탄종 */
 export const ammoEventReady = (d) => Object.keys(AMMO).filter((id) => c02AmmoEvent(id) && !ammoOpenOf(d, id)
   && c02AmmoUnlocked(id, d.cyc?.[2]?.maxL ?? 1) && totalStars(d) >= AMMO[id].stars);
 

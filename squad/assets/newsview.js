@@ -19,11 +19,16 @@ const FOLD = {
   mig: (list) => ({ title: '새 이주민', desc: `${list.reduce((sum, n) => sum + n.n, 0)}명이 마을에 왔어요` }),
 };
 
-/* 그 화면을 열면 이미 본 셈인 소식의 token. 인연은 그 동료의 모닥불을 열었을 때만. */
-const SEEN_AT = { quest: 'scrQuests', send: 'scrPet', lab: 'scrLab', bond: 'scrSocial' };
-/** 이 화면을 열면 본 것으로 치고 지울 소식들. */
-export const newsSeenAt = (rows, screen, mate = null) => rows
-  .filter(({ news }) => SEEN_AT[news.k] === screen && (news.k !== 'bond' || news.id === mate)).map((x) => x.token);
+/* 그 화면이 곧 도착지인 소식. 열어 보면 끝난 일이다. */
+const SEEN_AT = { quest: 'scrQuests', send: 'scrPet', lab: 'scrLab' };
+/** 이 화면을 열면 끝난 것으로 치고 지울 소식들. 인연 소식은 모닥불을 열기만 해서는 남고, 그 이야기를 봐야 지워진다(waiting: 아직 볼 이야기인지). */
+export const newsSeenAt = (rows, screen, waiting = () => true) => rows
+  .filter(({ news }) => news.k === 'bond' ? screen === 'scrSocial' && !waiting(news.id, news.lv) : SEEN_AT[news.k] === screen).map((x) => x.token);
+/** 목록을 여는 것만으로 다 본 소식들. 갈 화면이 있는 소식은 거기 갈 때까지 남긴다. */
+export const newsReadByList = (rows, feed) => {
+  const kept = new Set(feed.filter((x) => x.route).map((x) => x.token));
+  return rows.filter((x) => !kept.has(x.token)).map((x) => x.token);
+};
 
 /* 새 소식부터. 글이 없는 옛 소식은 뺀다(목록을 열면 함께 지워진다). */
 export function newsFeed(rows, actionOf, canOpen) {

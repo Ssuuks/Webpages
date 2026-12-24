@@ -3,8 +3,8 @@
    저장하는 것은 `town.day`(출격 날짜 — 출격 1번 = 하루)와 7-E1에서 더한 꾸미기 · 이주민 · 알림 칸이다.
    판 규칙(core.js)은 건드리지 않는다 — 여기서 core에서 가져오는 것은 레벨 태그와 상한 식을 읽기만 한다. */
 import { levelTag, upgCap } from './core.js';
-import { heroCapC, heroCost, finCost, LEAD_IDS, CALL, STAR_MAX, STAR_SIG, resCost } from './roster.js';
-import { capStage, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
+import { heroCapC } from './roster.js';
+import { capStage, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt } from './store.js';
 import { isWorldEnd, worldOf } from './c1.js';
 
 /* 새벽 지도(STORY.md 8.2 — 7-E1): 원정 최고 기록에서 셈한다 — 저장하지 않는다. */
@@ -96,7 +96,7 @@ export const DAY_PHASES = [
 /** 지금 마을의 시간대. */
 export const dayPhase = (d) => DAY_PHASES[townDay(d) % DAY_PHASES.length];
 
-/* ---------- 강화 · 영웅 상한의 상태(화면 main.js와 마을 점이 함께 읽는다) ---------- */
+/* ---------- 강화 · 영웅 상한의 상태(화면 main.js와 알림 점 alerts.js가 함께 읽는다) ---------- */
 /* 강화 하나 { lv, cap(지금 살 수 있는 끝), max(이 단계의 끝), canBuy, locked, maxed, at(더 올리려면 깨야 하는 레벨 — 1회차만), stage }.
    1회차는 진행에 따라 10단계까지(예전 그대로), 2회차가 열리면 진행 조건 없이 20단계, 최종(2회차 엔딩 · 올 별3) 30단계 */
 export function upgState(d, id) {
@@ -135,29 +135,3 @@ export const BUILDINGS = [
   { id: 'guard', name: '수비대 막사', who: '뭉치', opens: 'guard' },   // 단계 5: 첫 행렬(수비대 결성) 뒤에 열린다 — 병력 모집 · 공용 장비 · 병과 조 · 승급
   { id: 'fort', name: '방어 시설', who: '쪽지', opens: 'fort' },   // 단계 6: 첫 행렬 뒤 — 시설 칸 · 짓기 · 침식 흔적 · 복구
 ];
-
-/* 새 일이 있는 건물(점) — 살 수 있는 강화 · 새로 합류한 영웅 · 호출할 부품 · 올릴 성. opt: { newHero(합류 안내를 아직 안 본 영웅이 있다), petOpen(무전탑이 열렸다) } */
-export function townDots(d, opt = {}) {
-  const dots = {};
-  const buy = (id) => {
-    if (finOpenFor(d, id) && upgLv(d, id) >= upgMaxAt(capStage(d))) return d.coins >= finCost(finLv(d, id));
-    const st = upgState(d, id);
-    return st.canBuy && d.coins >= upgCost(st.lv);
-  };
-  dots.camp = buy('start');
-  dots.forge = buy('fire');
-  dots.depot = buy('coin');
-  const lim = heroLimitOf(d);
-  dots.lodge = !!opt.newHero;
-  dots.grow = LEAD_IDS.some((id) => { const l = heroLvOf(d, id); return l > 0 && l < lim.cap && d.coins >= heroCost(l); });
-  // 단계 3: 호출할 부품 · 줄 고르는 신호 · 올릴 수 있는 성/공명(신호가 다음 걸음만큼)
-  dots.radio = !!opt.petOpen && ((d.parts | 0) >= CALL.parts || (d.call && d.call.pick > 0) || Object.values(d.mates || {}).some((m) => (m.sig | 0) >= (m.star < STAR_MAX ? STAR_SIG[m.star - 1] : resCost(m.res | 0))));
-  dots.guard = !!opt.guardDot;
-  dots.fort = !!opt.fortDot;   // 단계 6: 고칠 곳(침식 흔적 · 잠든 주민)이 있다   // 단계 5: 밤 행렬이 와 있다(셈은 guard.js — main.js가 flags로 넘긴다)
-  return dots;
-}
-/** 새 소식 점이 하나라도 있는지 본다. */
-export const anyDot = (dots) => Object.values(dots).some(Boolean);
-
-// 정착 전 정산의 보조 버튼은 마을이 아니라 출격 준비로 간다.
-export const resultTownDot = (d, flags) => flags.settled === true && anyDot(townDots(d, flags));

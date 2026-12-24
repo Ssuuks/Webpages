@@ -70,26 +70,6 @@ test('마을 단계는 capStage 그대로이고, 하루의 때는 낮 → 노을
   assert.equal(T.townDay(d), 5);
 });
 
-test('새 일 점: 살 수 있는 강화 · 합류 영웅 · 호출할 부품 · 고르는 신호 · 올릴 성 · 수비대 · 방어 시설', () => {
-  const d = S.defaults(); d.coins = 0;
-  assert.equal(T.anyDot(T.townDots(d, {})), false);
-  d.coins = 1e6;
-  const dots = T.townDots(d, {});
-  assert.deepEqual([dots.camp, dots.forge, dots.depot], [true, true, true]);
-  assert.equal(T.townDots(S.defaults(), { newHero: true }).lodge, true);
-  const radio = (o, flags = { petOpen: true }) => T.townDots(Object.assign(S.defaults(), o), flags).radio;
-  assert.equal(radio({ parts: 10 }, { petOpen: false }), false);
-  assert.equal(radio({ parts: 10 }), true);
-  assert.equal(radio({ parts: 9 }), false);
-  assert.equal(radio({ parts: 9, call: { ...S.defaults().call, pick: 5 } }), true);
-  assert.equal(radio({ mates: { fox: { lv: 1, star: 2, sig: 9, res: 0 } } }), true);
-  assert.equal(radio({ mates: { fox: { lv: 1, star: 2, sig: 8, res: 0 } } }), false);
-  for (const [flag, id] of [['guardDot', 'guard'], ['fortDot', 'fort']]) {
-    assert.equal(T.townDots(S.defaults(), { [flag]: true })[id], true);
-    assert.equal(T.townDots(S.defaults(), {})[id], false);
-  }
-});
-
 test('강화 상한과 영웅 상한은 진행을 따른다', () => {
   const u = T.upgState(S.defaults(), 'start');
   assert.deepEqual([u.stage, u.max], [1, 10]);
