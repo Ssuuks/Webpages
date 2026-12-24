@@ -167,7 +167,7 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES,{heroSheet=false,s
         const key=projectileLook(e);
         if(key&&e.source==='special'&&e.sourceOrder!=null)shots.set('sp:'+e.sourceOrder,{at:now,key,seed:e.sourceId??0,source:e});
       }
-      if(e.t==='kill'&&!(sheet&&(events.some(b=>(b.t==='boom'||b.t==='blast')&&Math.hypot(b.x-e.x,b.z-e.z)<(b.r||2.2)+1))))push('death',e.x,e.z,now,.4);
+      if(e.t==='kill'&&!e.explosive&&!(sheet&&(events.some(b=>(b.t==='boom'||b.t==='blast')&&Math.hypot(b.x-e.x,b.z-e.z)<(b.r||2.2)+1))))push('death',e.x,e.z,now,.4);
       if(e.t==='bossDead')push('explosion',e.x,e.z,now,.65);
       if((e.t==='boom'||e.t==='blast')&&!sheet)push('explosion',e.x,e.z,now,.45);
       if(e.t==='heroCast'&&!heroSheet)push('buff',s.squad.x,s.squad.z,now,.45,.1,{source:'hero',sourceDef:e.id});

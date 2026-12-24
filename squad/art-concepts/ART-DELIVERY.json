@@ -36510,6 +36510,50 @@
     {
       "id": "product.art-concepts.br-character.mungchi.mungchi-vn-base-v02-standard",
       "source": "delivery:fullbody.mungchi.vn.base.e100dd560f42"
+    },
+    {
+      "id": "product.campfire.motion.bori",
+      "source": "current:art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.nabi",
+      "source": "current:art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.penguin",
+      "source": "current:art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.mungchi",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.fox",
+      "source": "current:art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.cat",
+      "source": "current:art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.sprite",
+      "source": "current:art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.newt",
+      "source": "current:art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.puppy",
+      "source": "current:art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.eutteum",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif"
+    },
+    {
+      "id": "product.campfire.motion.click",
+      "source": "current:art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif"
     }
   ]
 }

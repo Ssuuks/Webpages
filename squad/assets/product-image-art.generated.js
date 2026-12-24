@@ -379,7 +379,18 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.town.story-c02-p06-farewell": "./assets/town/story-c02-p06-farewell.webp",
   "product.assets.town.story-c02-p06-exit-morning": "./assets/town/story-c02-p06-exit-morning.webp",
   "product.art-concepts.br-character.urak.urak-fullbody-human-v01-transparent": "./art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png",
-  "product.art-concepts.br-character.mungchi.mungchi-vn-base-v02-standard": "./art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp"
+  "product.art-concepts.br-character.mungchi.mungchi-vn-base-v02-standard": "./art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp",
+  "product.campfire.motion.bori": "./art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif",
+  "product.campfire.motion.nabi": "./art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif",
+  "product.campfire.motion.penguin": "./art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif",
+  "product.campfire.motion.mungchi": "./art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif",
+  "product.campfire.motion.fox": "./art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif",
+  "product.campfire.motion.cat": "./art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif",
+  "product.campfire.motion.sprite": "./art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif",
+  "product.campfire.motion.newt": "./art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif",
+  "product.campfire.motion.puppy": "./art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif",
+  "product.campfire.motion.eutteum": "./art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif",
+  "product.campfire.motion.click": "./art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {

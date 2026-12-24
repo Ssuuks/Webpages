@@ -12,7 +12,8 @@ if (process.argv.length !== 3 || !outputArg) {
 const sw = await readFile(resolve(source, 'sw.js'), 'utf8');
 const shell = sw.match(/const SHELL = \[([\s\S]*?)\];/)?.[1];
 const plates = sw.match(/const TOWN_PLATES = new Set\(\[([\s\S]*?)\]\./)?.[1];
-if (!shell || !plates) throw new Error('Cannot resolve service-worker runtime lists');
+const campMotions = sw.match(/const CAMP_MOTIONS = new Set\(\[([\s\S]*?)\]\./)?.[1];
+if (!shell || !plates || !campMotions) throw new Error('Cannot resolve service-worker runtime lists');
 function entries(list) {
   list = list.replace(/\/\/[^\n]*/g, '');
   const paths = [...list.matchAll(/'(\.\/[^']*)'/g)].map(([, path]) => path.slice(2));
@@ -30,8 +31,8 @@ const join = Object.values(JOIN_ART).flatMap(({ still, motion }) => {
   }
   return [still, motion].filter(Boolean).map(path => path.slice(2));
 });
-const paths = [...new Set([...entries(shell), ...entries(plates), ...join, 'sw.js', 'assets/fonts/Jua-OFL.txt'])].sort();
-const permitted = /^(?:index\.html|manifest\.webmanifest|sw\.js|assets\/fonts\/Jua-OFL\.txt|assets\/(?:[\w-]+\/)*[\w.-]+\.(?:js|css|webp|png|svg|woff)|art-concepts\/common-emblem\/squad-emblem-formal-v01\.png|art-concepts\/br-character\/[\w/-]+\.(?:webp|png))$/;
+const paths = [...new Set([...entries(shell), ...entries(plates), ...entries(campMotions), ...join, 'sw.js', 'assets/fonts/Jua-OFL.txt'])].sort();
+const permitted = /^(?:index\.html|manifest\.webmanifest|sw\.js|assets\/fonts\/Jua-OFL\.txt|assets\/(?:[\w-]+\/)*[\w.-]+\.(?:js|css|webp|png|svg|woff)|art-concepts\/common-emblem\/squad-emblem-formal-v01\.png|art-concepts\/br-character\/[\w/-]+\.(?:webp|png)|art-concepts\/br-character\/[\w-]+\/[\w-]+-transparent-v03\.gif)$/;
 for (const path of paths) {
   if (path.split('/').some(part => part === '.' || part === '..') || !permitted.test(path)) throw new Error('Not a runtime file: ' + path);
   if (outputArg === '--list') continue;

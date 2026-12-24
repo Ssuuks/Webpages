@@ -261,7 +261,7 @@
 | `renderLoad` |  |  |  |
 | `renderLoadTabs` |  |  |  |
 | `renderLog` |  |  |  |
-| `renderNear` |  |  | 진 판(또는 별을 다 못 받은 판)에서 '조금만 더' 보여 주기: 보스 남은 체력 막대, 몇 명만 더 있었으면, 가장 아까운 게이트 |
+| `renderNear` |  |  | 패배: 실제 보스 잔여 체력과 통과한 게이트 손실만 표시한다 |
 | `renderNotes` |  |  | 패치 노트(assets/patch.js): 이번 판에 바뀐 것 — 타이틀의 버전 글씨로 새 코드가 불러와졌는지 본다 |
 | `renderPausePanes` |  |  | 개편 판 일시정지: 수치 표 → 적 변이 칩 줄 → 칸 셋(① 탄종 · ② 시너지 · ③ 유물) → 누른 칸의 설명(23.7) |
 | `renderPauseRestart` |  |  | 일시정지의 '처음부터 다시': 첫 게이트를 지났으면 진 판으로 센다고 알리고, 3번째면 지원 받고 다시도 고를 수 있게 |
@@ -405,6 +405,7 @@
 | `upgText` |  |  | 강화 효과 글: 무한모드 몫(' · ' 뒤)은 무한모드가 열렸을 때만(훈련소와 같다) |
 | `usableRun` |  |  |  |
 | `vibe` |  |  |  |
+| `villageUIImages` |  |  | CSS background URLs are absolute at paint time |
 | `waitingBonds` |  |  |  |
 | `wardText` |  |  | 57.6: 의무병 '방역'으로 안 받는 변이(받는 단계 0)의 글 — 독안개는 깔리지만(화면에 보인다) 병력이 안 준다 |
 | `watchTips` |  |  |  |

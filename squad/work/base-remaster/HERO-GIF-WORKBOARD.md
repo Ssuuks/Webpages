@@ -20,23 +20,23 @@
 
 보리·나비의 등록 여부는 #381 브랜치의 [보리 manifest](../../art-concepts/br-character/bori/manifest.json)와 [나비 manifest](../../art-concepts/br-character/nabi/manifest.json)에서 확인했다. **미확인**은 이 작업판에 근거가 아직 없다는 뜻이며, 이미 존재하는 GIF가 없다는 뜻이 아니다. 작업 전 해당 캐릭터가 승인 영웅 그룹에 속하는지와 등록된 기존 자료를 확인한다.
 
-## 2026-12-24 전신 투명 파생 11종 (제품 미연결)
+## 2026-12-24 전신 투명 파생 11종 (모닥불 전용)
 
-사용자가 승인한 쪽지 v03 수준의 분리·외곽선 보완을 나머지 단색 전신 원본에 일괄 적용했다. 원본과 배경 있는 연출은 보존한다. 전부 360×640, 30프레임, 100ms/프레임, 3초 반복. 제조용 기록이며 제품 애니메이션 재도입 또는 정지 원화 교체가 아니다.
+사용자가 승인한 쪽지 v03 수준의 분리·외곽선 보완을 나머지 단색 전신 원본에 일괄 적용했다. 원본과 배경 있는 연출은 보존한다. 전부 360×640, 30프레임, 100ms/프레임, 3초 반복. 18:13 사용자 승인: 모닥불 선택 동료 이미지에만 같은 크기로 GIF 적용, 그 외 정지 원화 정책 유지.
 
 | 영웅 | 투명 전신 GIF | 상태 |
 |---|---|---|
-| 보리 | [bori-gemini-notebook-green-v04-transparent-v03.gif](../../art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 나비 | [nabi-radio-key-green-v01-transparent-v03.gif](../../art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 방울 | [bangul-headset-loop-v01-transparent-v03.gif](../../art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 뭉치 | [mungchi-megaphone-loop-v01-transparent-v03.gif](../../art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 모루 | [moru-front-v11-transparent-v03.gif](../../art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 쪽지 | [jjokji-front-v01-transparent-v03.gif](../../art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 이슬 | [iseul-walk-cutout-v09-transparent-v03.gif](../../art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 영차 | [yeongcha-front-v08-transparent-v03.gif](../../art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 짤랑 | [jjallang-front-keygreen-v01-transparent-v03.gif](../../art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 으뜸 | [eutteum-front-keygreen-v02-transparent-v03.gif](../../art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
-| 딸깍 | [ddalkkak-front-peace-v03-transparent-v03.gif](../../art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 보리 | [bori-gemini-notebook-green-v04-transparent-v03.gif](../../art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 나비 | [nabi-radio-key-green-v01-transparent-v03.gif](../../art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 방울 | [bangul-headset-loop-v01-transparent-v03.gif](../../art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 뭉치 | [mungchi-megaphone-loop-v01-transparent-v03.gif](../../art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 모루 | [moru-front-v11-transparent-v03.gif](../../art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 쪽지 | [jjokji-front-v01-transparent-v03.gif](../../art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 이슬 | [iseul-walk-cutout-v09-transparent-v03.gif](../../art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 영차 | [yeongcha-front-v08-transparent-v03.gif](../../art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 짤랑 | [jjallang-front-keygreen-v01-transparent-v03.gif](../../art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 으뜸 | [eutteum-front-keygreen-v02-transparent-v03.gif](../../art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 딸깍 | [ddalkkak-front-peace-v03-transparent-v03.gif](../../art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
 
 ## 인연 컷
 

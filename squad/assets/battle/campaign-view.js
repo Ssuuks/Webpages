@@ -8,6 +8,14 @@ const normal = new Set(['grunt','runner','brute','spit']);
 // Bodies a boss brings into its own fight: walls draw as the shipped road wall, decoys as the boss itself.
 const DUEL_WALLS = new Set(['wall','wall-weak']), DUEL_LOOK = {sentry:{look:'sentry'},snowball:{look:'snowball'},'hot-coal':{look:'coal'},band:{look:'band'},'hot-drum':{elite:'rolling-drum'}};
 const DECOY = 'decoy';
+// Bridge authoritative destruction/contact cues to the existing renderer events.
+// Contact consumption is not a kill and never triggers a second damage event.
+const DRUMS = new Set(['bprop:drum','bprop:roll','bfoe:rolling-drum','bfoe:cart']);
+function explosionCue(c, touch=false) {
+  if (c.def === 'bfoe:bomb') return {t:'bomb',x:c.x,z:c.z,r:2.2,touch};
+  if (DRUMS.has(c.def)) return {t:'blast',x:c.x,z:c.z,r:touch?0.8:2.2,by:touch?'contact':'shot'};
+  return null;
+}
 /** Presentation facts of a styled boss (projection `boss.duel`); a boss without a duel keeps its shipped shape. */
 const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
 
@@ -235,12 +243,16 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       } else if(c.kind==='gateFlip'){
         const row=screen.rows[c.row],cell=row?.cells[c.cell];
         if(cell)ev.push({t:'flip',row:row.id,v:c.value,cap:c.cap,x:(cell.x0+cell.x1)/2,x0:cell.x0,x1:cell.x1,z:c.z});
+      } else if(c.kind==='contact'&&c.ok&&liveStep){
+        const explosion=explosionCue(c,true);if(explosion)ev.push(explosion);
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
         const id=tail(c.def);
         if(id==='hot-drum'||id==='hot-coal'||id==='snowball'||id===DECOY||DUEL_WALLS.has(id)){ev.push({t:'duelBreak',what:id,x:c.x,z:c.z});continue;}
-        ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z});
+        const explosion=explosionCue(c);if(explosion&&liveStep)ev.push(explosion);
+        ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z,...(explosion?{explosive:true}:{})});
       } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
-        ev.push({t:'propBreak',def:tail(c.def)});
+        const explosion=explosionCue(c);
+        if(explosion){if(liveStep)ev.push(explosion);}else ev.push({t:'propBreak',def:tail(c.def)});
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;

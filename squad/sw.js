@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.140.2';
+const VERSION = 'squad-v2.140.5';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -310,6 +310,20 @@ const TOWN_PLATES = new Set([
   './assets/town/story-bori-bond02-record.webp',
   './art-concepts/br-character/moru-sol/p01-rescue-cg-v01.webp',
 ].map((path) => new URL(path, self.registration.scope).href));
+// 모닥불 전신 모션은 선택한 동료만 요청한다. 초기 SHELL에는 넣지 않는다.
+const CAMP_MOTIONS = new Set([
+  './art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif',
+  './art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif',
+  './art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif',
+  './art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif',
+  './art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif',
+  './art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif',
+  './art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif',
+  './art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif',
+  './art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif',
+  './art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif',
+  './art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif',
+].map((path) => new URL(path, self.registration.scope).href));
 const DEV_VN = new URL('./dev/vn', self.registration.scope).pathname;
 const SHELL_PATHS = new Set(SHELL.map((path) => new URL(path, self.registration.scope).pathname));
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -367,7 +381,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (TOWN_PLATES.has(req.url)) {
+  if (TOWN_PLATES.has(req.url) || CAMP_MOTIONS.has(req.url)) {
     e.respondWith(townPlate(req.url).catch(() => Response.error()));
     return;
   }

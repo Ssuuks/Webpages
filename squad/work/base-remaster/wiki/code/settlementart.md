@@ -10,6 +10,7 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `campfireActor` | 공개 |  | Campfire only: keep the existing static portrait visible while the selected joined hero's GIF loads |
 | `dashText` | 공개 |  | '결과 — 덧붙이는 말'을 두 줄로: 앞은 그대로, 뒤는 아래 작은 줄 |
 | `defenseBadge` | 공개 |  | 방어시설 상태를 적은 작은 표시를 만든다 |
 | `formationClip` |  |  |  |
@@ -30,3 +31,4 @@
 | `SCENE_ART` | 공개 |  | Background keys resolve to assets/town/story-.webp |
 | `SCENE_CUTS` | 공개 |  | Cut at the original manuscript line index, before optional lines are filtered |
 | `VILLAGE_ART` | 공개 |  | First settlement plate (settlement.css --town-stage-art) |
+| `VILLAGE_UI_ART` | 공개 |  | Existing SSD icon slots: four bottom tabs and three upgrade rows |

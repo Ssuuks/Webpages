@@ -1036,10 +1036,12 @@
         "assetId": "br_a1_bangul_headset_loop_v01_transparent_v03",
         "role": "fullbody-transparent-motion-derivative",
         "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif",
-        "status": "REFERENCE_ONLY",
-        "referenceOnly": true,
-        "productApplied": false,
-        "assetKeys": [],
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "assetKeys": [
+          "product.campfire.motion.penguin"
+        ],
         "userApprovedBatchMethod": true,
         "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
         "source": {
@@ -1087,8 +1089,14 @@
           "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
           "transparentFraction": 0.7289,
           "markRegionMinNontransparentPixels": 196,
-          "productDisplay": "NOT_TESTED",
+          "productDisplay": "INTEGRATION_PENDING_BROWSER_QA",
           "originalFramingLimitations": null
+        },
+        "productBinding": {
+          "screen": "scrSocial",
+          "slot": "campScene",
+          "approval": "2026-12-24 18:13 KST 사용자: 모닥불 이미지를 이걸로 교체, 같은 크기로. VN/합류/편성에는 미연결.",
+          "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
         }
       }
     ]

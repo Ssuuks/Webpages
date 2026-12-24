@@ -54,6 +54,7 @@ export function install(){
     if(k==='querySelector')return s=>el(s);
     if(k==='createElement')return tag=>{const e=stub('<'+tag+'>');return e;};
     if(k==='addEventListener')return (type,fn)=>listeners.push([type,fn]);
+    if(k==='baseURI')return globalThis.location.href; // real document base for CSS/registry URL resolution
     if(k==='visibilityState')return 'visible';
     if(k==='hidden')return false;
     if(k==='fonts')return {ready:Promise.resolve(),load:()=>Promise.resolve()};

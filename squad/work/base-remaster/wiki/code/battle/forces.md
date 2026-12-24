@@ -11,6 +11,7 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `abilityOf` |  |  |  |
+| `aheadOf` |  |  |  |
 | `aimOf` |  |  | Aim of one kit activation: null when the ability needs a target and none is eligible; {} for self/forward |
 | `autoHealPulseRate` | 공개 |  | Read-only automatic ally heal pulse capacity per second; same installed L2 slots, coefficient and effective… |
 | `base` |  |  |  |
@@ -22,6 +23,7 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | `dropSpecial` | 공개 |  | Special died/left: remove its source in the same barrier (tombstone keeps attribution, §6.5) |
 | `followSquad` | 공개 |  | R2: companions follow the squad (BS is the position owner; one-way move) |
 | `forKind` |  |  | modifier reads (BA contribution points; BR supplies ctx.at(point) in declaration order) |
+| `forwardShot` |  |  | Mobile allies face forward |
 | `growthEncounterScale` | 공개 |  | 전투 성장 화력에 맞춰 적 체력 기준을 옮기는 배수 |
 | `hostiles` |  |  |  |
 | `kitDuration` | 공개 |  | 스킬 지속 시간에 배수를 곱하고 상한으로 자른다 |
@@ -33,12 +35,14 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | `queueAllied` | 공개 |  | R5: kit timers (act, cd, charge), skill items (manual input for the hero, auto conditions for any kit),… |
 | `rangeOf` |  |  |  |
 | `ready` | 공개 |  | Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition |
+| `rearShot` |  |  |  |
 | `resolve` |  |  | queues (R5) and allied activation (R6b) |
 | `ridersFor` | 공개 |  | attack.rider ids for a slot ability of a source kind, declaration order, no duplicate, BC-probed… |
 | `roleOfAny` |  |  | Role of a body ability across every weapon table (a weapon change swaps from the old weapon's ability) |
 | `runAllied` | 공개 |  | R6b (kit skills in loadout order, then targeted in source id order) |
 | `sameRiders` |  |  |  |
 | `sameSlots` | 공개 |  | Installed slots equal the desired ones (ability, auto policy and riders) |
+| `shotPool` |  |  |  |
 | `slot` |  |  |  |
 | `spawnBody` | 공개 |  | Body source. shape = BS squad shape for the current R |
 | `spawnHero` | 공개 |  | 출격 영웅을 전장에 세운다 |

@@ -1,11 +1,33 @@
 // 마을 · 이야기 배경 · 방어전 화면이 쓰는 그림을 고른다.
-import {productImage} from './product-image-art.generated.js';
+import {productImage, PRODUCT_IMAGE_ROLES} from './product-image-art.generated.js';
 import {VN_STILLS} from './vn-pose.js';
 import {JOIN_ART, JOIN_SCENE_MOTION, joinCrop} from './join-art.js';
 const PORTRAIT_SLOTS = ['mungchi', 'bori', 'nabi', 'fox', 'penguin', 'cat', 'sprite', 'newt', 'puppy'];
 export const PORTRAITS_SRC = productImage('product.assets.town.portraits');
 // First settlement plate (settlement.css --town-stage-art). Warmed on the title screen so the village paints at once.
 export const VILLAGE_ART = Object.freeze([productImage('product.assets.town.v1')]);
+// Existing SSD icon slots: four bottom tabs and three upgrade rows. Use the
+// product registry, never substitute a separate icon library or duplicate asset.
+export const VILLAGE_UI_ART = Object.freeze([
+  'icon-site-village-v01','icon-site-headquarters-v01','icon-site-training-v01','icon-menu-campfire',
+  'icon-roster-group-v01','icon-battle-attack','icon-wallet-coins-v01',
+].map(id=>productImage('product.assets.ui.icons.'+id)));
+
+// Campfire only: keep the existing static portrait visible while the selected
+// joined hero's GIF loads. No speculative requests or changes to the VN/join assets.
+export function campfireActor(id, pose, still = () => false) {
+  const actor = new Image();
+  actor.alt = ''; actor.src = pose;
+  const motion = PRODUCT_IMAGE_ROLES['product.campfire.motion.' + id];
+  if (!motion || still()) return actor;
+  const moving = new Image(); moving.alt = ''; moving.decoding = 'async';
+  moving.onload = () => {
+    if (actor.isConnected && !still()) actor.replaceWith(moving);
+  };
+  moving.src = motion;
+  return actor; // failed/offline GIF leaves the original still in place
+}
+
 // Background keys resolve to assets/town/story-<key>.webp.
 export const SCENE_ART = {
   prologue: 'camp',
