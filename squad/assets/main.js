@@ -5702,7 +5702,7 @@ if (typeof ResizeObserver !== 'undefined')
   new ResizeObserver(syncFormationHudTop).observe(document.querySelector('#hud .hud-bottom'));
   new ResizeObserver(syncCoinTarget).observe($('hudCoins'));   // HUD가 처음 보일 때와 금액 폭이 바뀔 때
   // 지원 동료 얼굴은 왼쪽 정보 묶음 바로 아래에 뜬다(칩이 늘면 따라 내려간다)
-  new ResizeObserver(() => { const r = $('hudSideL').getBoundingClientRect(); renderer.setSupportFaceTop(r.height ? r.bottom + 6 : null); }).observe($('hudSideL'));
+  new ResizeObserver(() => { const r = $('hudSideL').getBoundingClientRect(); renderer.setSupportFaceTop(!$('hud').hidden && r.top>0 ? r.bottom + 6 : null); }).observe($('hudSideL'));
 }
 (function watchDpr() {
   if (typeof matchMedia !== 'function') return;

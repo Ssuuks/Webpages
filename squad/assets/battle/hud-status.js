@@ -109,7 +109,7 @@ export function hudStatusModel(s){
   return {active,pool,rate,medic,effects};
 }
 function dot(name,icon){if(!Object.hasOwn(ICONS,name))return null;try{const el=icon?.(name,3);if(el){el.classList.add('live-hud-dot');el.setAttribute('aria-hidden','true');return el;}}catch{}return null;}
-/* slots(제품 전투 화면): 구간 최고는 root(왼쪽), 효과·영웅·처치·거리는 각자 자리로 보낸다.
+/* slots(제품 전투 화면): 구간 최고는 root(오른쪽), 효과·영웅·처치·거리는 각자 자리로 보낸다.
    없으면(Test Lab) 예전 한 묶음 그대로 쓴다. */
 export function mountLiveStatus(root,icon,portrait,slots){
   root.classList.add('live-hud-status');

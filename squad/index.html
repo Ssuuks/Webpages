@@ -874,11 +874,13 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
     <div class="prog" aria-hidden="true"><i id="hudBar"></i></div>
     <div id="bossBar" hidden><span id="bossName">보스</span><span id="bossPats" class="boss-pats" aria-label="보스 패턴"></span><div class="bar"><b id="bossGhost"></b><i id="bossFill"></i></div><span id="bossEta" hidden role="timer"><span id="bossEtaT"></span></span></div>
   </div><button id="btnPause" aria-label="일시정지" title="일시정지 (Esc)"></button></div>
-  <!-- 위 = 주요 정보와 판 내내 가는 성장, 왼쪽 = 잠깐 가는 성장, 오른쪽 = 영웅, 아래 = 안 봐도 되는 것 -->
-  <div class="hud-perm"><div id="spChips" aria-label="무기와 함께하는 특수병"></div><div id="fxChips" aria-label="탄 효과와 유물"></div><div id="foeChips" aria-label="적 변이"></div></div>
+  <!-- 왼쪽은 병력·무기 강화, 오른쪽은 영웅 성장 지표. -->
   <div class="hud-sides">
-    <div class="hud-side" id="hudSideL"><div id="hudLiveStatus" hidden></div><div id="hudEffects" hidden></div></div>
-    <div class="hud-side hud-side-r"><div class="hud-tally"><span id="hudKills" hidden></span><span id="hudDistance"></span></div></div>
+    <div class="hud-side" id="hudSideL">
+      <div class="hud-perm"><div id="spChips" aria-label="무기와 함께하는 특수병"></div><div id="fxChips" aria-label="탄 효과와 유물"></div><div id="foeChips" aria-label="적 변이"></div></div>
+      <div id="hudEffects" hidden></div>
+    </div>
+    <div class="hud-side hud-side-r"><div class="hud-tally"><span id="hudKills" hidden></span><span id="hudDistance"></span></div><div id="hudLiveStatus" hidden></div></div>
   </div>
   <div id="hudHero" hidden></div>
   <div id="stageStartNotice" hidden role="status"></div>
