@@ -99,7 +99,7 @@ test('the committed balance matrix is what the product plays now (sampled stages
   // Earlier matrices under work/combat-design are records of older rules and are not checked here.
   const {readFileSync}=await import('node:fs');
   const {runMatrix,summarize,parseArgs,line}=await import('../../tools/combat-balance-matrix.mjs');
-  const current=new URL('../../work/combat-design/cd-bal-boss-pressure-2026-12-24/',import.meta.url);
+  const current=new URL('../../work/combat-design/cd-bal-forward-shots-2026-12-24/',import.meta.url);
   const lines=readFileSync(new URL('matrix.jsonl',current),'utf8').trim().split('\n');
   assert.equal(lines.length,2*4*114*2);
   assert.equal(summarize(lines.map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',current),'utf8'));
