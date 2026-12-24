@@ -9,6 +9,8 @@ import {dodgeDistance,dodgeable} from '../../assets/battle/content.js';
 import {EDGE} from '../../assets/battle/geometry.js';
 import {aimStrike,strikeSpan} from '../../assets/battle/strike-aim.js';
 
+import {arenaBot} from '../../tools/boss-duel-check.mjs';
+
 const content=await createProductBattleContent();
 const EMPTY=['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones'];
 function arena(L,bossId,{troops=200,hp=60000}={}){
@@ -59,12 +61,16 @@ test('every boss attack shape can be left inside the road, and the catalog rejec
 
 test('the wide slam misses a full squad that leaves the middle for either edge',()=>{
   for(const id of ['city','lava','city-king','lava-king'])for(const side of [-1,1]){
-    const s=arena(40,'bboss:'+id);let wide=0;
-    for(let i=0;i<60*60&&!wide&&!s.result();i++){ // until the wide slam comes up; it also leaves the close stomp to live that long
-      const v=s.view(),w=v.telegraphs.find(t=>t.source==='boss'&&['wide','crush'].includes(v.boss.patternRoles[t.pat]));
-      s.step({tx:w?side*EDGE:0});
+    let wide=0;
+    for(const troops of [200,300,420,600,900]){const s=arena(40,'bboss:'+id,{troops}),steer=arenaBot({react:.2});let from=null; // several fights: the warning has to come while the squad stands in the middle
+    for(let i=0;i<60*90&&!wide&&!s.result();i++){ // until the wide slam comes up; a player that dodges the rest lives that long
+      const v=s.view(),w=v.telegraphs.find(t=>t.source==='boss'&&v.boss.patternRoles[t.pat]==='wide'),to=v.boss?steer(v):0;
+      if(!w)from=null;else from??=v.squad.x; // where the squad stood when the warning came
+      const leaves=w&&Math.abs(from)<1;
+      s.step({tx:leaves?side*EDGE:to});
       const c=s.cues(),fired=c.find(x=>x.kind==='pattern'&&x.ok&&s.view().boss?.patternRoles[x.pat]==='wide');
-      if(fired){wide++;assert.ok(!c.some(x=>x.kind==='loss'&&x.cause==='boss'),`${id} side ${side}`);}
+      if(fired&&leaves){wide++;assert.ok(!c.some(x=>x.kind==='loss'&&x.cause==='boss'),`${id} side ${side}`);}
+    }
     }
     assert.ok(wide>0,id+' must use the wide slam');
   }

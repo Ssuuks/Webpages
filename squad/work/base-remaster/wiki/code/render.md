@@ -140,6 +140,7 @@
 - `drawBlastZone`
 - `drawBoss`
 - `drawBossCut`
+- `drawBossThrows`
 - `drawBullets`
 - `drawCage`
 - `drawCageHead`
