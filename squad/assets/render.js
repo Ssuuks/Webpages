@@ -2131,6 +2131,7 @@ export function createRenderer(cvs, opt = {}) {
           break;
         case 'duelRecoil': fx('boom', e.x, 2.4, e.z - 0.5, 0.6); shake(0.35); break;   // 되받은 불통이 보스를 때렸다
         case 'kill': {
+          if(e.explosive)break; // the actual blast provides the death presentation
           const big = e.kind === 'brute';
           if ((big || e.elite) && !reduce && !lowFx()) {
             ring(e.x, e.z, 0.22, big ? 1.8 : 1.25, 0.24, s.mode === 'raid' ? '#D7A5DC' : '#F4D2A3', { thick: 1 });

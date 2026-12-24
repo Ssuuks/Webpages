@@ -202,7 +202,7 @@ const PURSUIT = Object.freeze({
   walker: steer(1.4, 26, { react: 0.4, spread: 0.9 }),
   flanker: steer(3.2, 30, { react: 0.25, flank: { dx: 1.5, until: 16 }, rush: { within: 5, mul: 1.2 } }),
   heavy: steer(0.8, 30, { react: 0.6 }),
-  hunter: steer(2.6, 32, { react: 0.2, rush: { within: 8, mul: 1.25 } }),
+  hunter: steer(2.6, 32, { react: 0.2, rush: { within: 8, mul: 1.6 } }),
   front: steer(1.0, 26, { react: 0.5, spread: 0.9 }),
   mixed: steer(1.2, 24, { react: 0.45, spread: 0.9 }),
   slow: steer(0.8, 24, { react: 0.6 }),
@@ -211,6 +211,13 @@ const PURSUIT = Object.freeze({
 // Mode defaults (CD-BAL-DESIGN §2): one engine, separate difficulty defaults. The campaign keeps story progression
 // smooth for a player who does not dodge (P01 L14/L15 same-seed check), endless keeps the full profile.
 // endlessV3: V3 성장 무한모드(CD-BAL 3단계). V3가 아닌 무한모드는 endless 0.7 그대로.
+// Generated/approved roads carry the pre-tuning absolute hp and speed. Apply
+// these ratios only at the product projection boundary, so route fingerprints
+// and authored pacing are preserved; default catalog bodies already have the new values.
+export const FOE_ROAD_TUNING = Object.freeze({
+  'bfoe:cart': Object.freeze({speed:4/3.2}),
+  'bfoe:bomb': Object.freeze({speed:3.5/4.4,hp:45/36}),
+});
 export const PURSUIT_MODE_SCALE = Object.freeze({ campaign: 0.7, endless: 0.7, endlessV3: 1, raid: 1 });
 // CD-BAL 4단계 — 무한모드 적 공격력 성장. 체력 위협처럼 공격력도 구간 기준 병력을 따라간다. 기준 병력 = min(구간 시작 병력, T(k)).
 // 일반병(공격 base)이 한 번 닿을 때 기준 병력의 share(5%. 길의 위험물이 비율 피해가 되면서 7%에서 낮춤, 2026-12-23)만큼 깎이도록 모든 적의 공격력에 같은 배수를 곱한다(유형 사이 비율은 그대로,
@@ -223,15 +230,15 @@ export const ENDLESS_ATTACK_GROWTH = Object.freeze({ share: 0.05, base: 3, from:
 export const endlessAttackMul = (seg, ref, g = ENDLESS_ATTACK_GROWTH, gradeMul = 1) => seg < g.from ? 1 : Math.max(1, g.share * gradeMul * ref / g.base);
 export const battle = [
   foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: PURSUIT.walker }),
-  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, r: 0.36, attack: 3, steer: PURSUIT.flanker }),
+  foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, moveScale: .9, r: 0.36, attack: 3, steer: PURSUIT.flanker }),
   foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: PURSUIT.heavy }),
   foe('spit', { tier: 2, targetPriority: 60, tags: ['ranged', 'area'], speed: 0, r: 0.5, hp: 24, attack: 4, abilities: [A('spit')] }),
   foe('toxic', { tier: 2, targetPriority: 37, tags: ['melee', 'area'], hp: 35, steer: PURSUIT.mixed, death: [deathEvent('toxic-pool', 4)] }),
   foe('split', { tier: 2, targetPriority: 42, tags: ['melee', 'summon'], hp: 45, steer: PURSUIT.mixed, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1 }] }),
   foe('shield', { tier: 3, targetPriority: 66, tags: ['melee', 'tank'], defense: 'shield', hp: 55, speed: 2.4, steer: PURSUIT.front }),
-  foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 36, speed: 4.4, r: 0.55, steer: PURSUIT.hunter, contact: contact('bite', blast('bomb')), death: bombDeath }),
+  foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 45, speed: 3.5, r: 0.55, steer: PURSUIT.hunter, contact: contact('bite', blast('bomb')), death: bombDeath }),
   // A walking foe that carries a drum: its body hits with its own attack; only drums on the road take a share of the squad.
-  foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 2.8, r: 0.55, attack: 4, steer: PURSUIT.slow, contact: crashContact, death: drumDeaths }),
+  foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 4, moveScale: 1, r: 0.55, attack: 4, steer: PURSUIT.slow, contact: crashContact, death: drumDeaths }),
   foe('leap', { tier: 2, targetPriority: 71, tags: ['fast', 'area'], hp: 45, attack: 5, move: { kind: 'leap', trigger: 8, warn: 1.1, ability: A('leap') } }),
   foe('healer', { tier: 3, targetPriority: 89, tags: ['support'], hp: 42, speed: 2, attack: 4, steer: PURSUIT.escort, abilities: [A('heal')] }),
   foe('thief', { tier: 2, targetPriority: 53, tags: ['drain'], hp: 36, speed: 0, drain: { reach: 4, frac: 0.35 } }),

@@ -22,7 +22,13 @@ test('E07 A: launch projection consumes existing generated campaign, learning an
     assert.equal(config.mode.arena.hp,lv.bossHp*(kind==='campaign'?c1BossHpMul(L,cycle):1));
     assert.equal(config.stage.rows.length,lv.rows.length);
     assert.equal(config.stage.foes.length,lv.foes.length);
-    assert.deepEqual(config.stage.foes.map(f=>f.hp).sort((a,b)=>a-b),lv.foes.map(f=>f.hp).sort((a,b)=>a-b));
+    // Resolved road HP/pace is preserved except the explicitly approved bomber
+    // durability/speed and cart speed multipliers at the product boundary.
+    const foeKind=f=>f.elite??f.kind;
+    const expectedHp=lv.foes.map(f=>f.hp*(foeKind(f)==='bomb'?1.25:1));
+    const expectedSpeed=lv.foes.map(f=>f.spd*(foeKind(f)==='cart'?1.25:foeKind(f)==='bomb'?3.5/4.4:1));
+    assert.deepEqual(config.stage.foes.map(f=>f.hp).sort((a,b)=>a-b),expectedHp.sort((a,b)=>a-b));
+    assert.deepEqual(config.stage.foes.map(f=>f.speed).sort((a,b)=>a-b),expectedSpeed.sort((a,b)=>a-b));
     assert.ok(Object.keys(b.checkpoint().rewards).every(k=>config.stage.props.some(p=>p.rewardKey===k)));
     if(L===30) signature.push(config.mode.arena.hp);
   }

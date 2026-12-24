@@ -229,8 +229,8 @@ test('방울 L32 regression: contextual timing equals the immediate press',async
     const imm=rows.find(r=>r.policy===policy&&r.skillTiming==='immediate');
     const ctx=rows.find(r=>r.policy===policy&&r.skillTiming==='contextual');
     assert.equal(imm.won,true,policy);
-    assert.equal(imm.stars,1,policy);
-    assert.equal(imm.troops,112,policy); // 129 before the L32 yeti rolled snowballs (v2.130.0), 122 before it walked up to strike (v2.135.0), 119 before it threw while it walks (v2.140.0)
+    assert.equal(imm.stars,2,policy);
+    assert.equal(imm.troops,157,policy); // Approved faster runner changes road timing. Immediate/contextual must still match exactly.
     assert.deepEqual({won:ctx.won,stars:ctx.stars,troops:ctx.troops,act:ctx.act},
       {won:imm.won,stars:imm.stars,troops:imm.troops,act:imm.act},policy);
   }

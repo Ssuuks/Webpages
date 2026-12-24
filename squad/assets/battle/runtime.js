@@ -706,8 +706,10 @@ function runtime(cfg, content, st0, l20, ports) {
     runDeferredNow();
     const contactEvents = [];
     for (const k of contacts) {
+      const source = st.registry[k.src], at = S.l2.body(k.src);
       const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 });
-      cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason });
+      cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason,
+        ...(r.ok && source && at ? {def:source.def,x:at.x,z:at.z} : {}) });
       if (r.ok && k.payloads?.length) contactEvents.push(...k.payloads);
     }
     // C1: distribute bites with their live source coordinates; then consume without kill credit before

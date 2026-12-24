@@ -10,7 +10,7 @@ import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
 import {hash} from '../kernel/hash.js';
 import {STAGE_ROUTES} from './stage-routes.js';
-import {PURSUIT_MODE_SCALE} from '../catalog/battle-foes.js';
+import {PURSUIT_MODE_SCALE,FOE_ROAD_TUNING} from '../catalog/battle-foes.js';
 import {bodySize} from './boss-duel.js';
 
 export const CAMPAIGN_SESSION_VERSION = 2;
@@ -95,8 +95,11 @@ export function projectCampaignStage(content, level, {scope='campaign',endless=f
     ...(c.step>0 && c.cap>c.v && (c.op==='add'||c.op==='mul') ?
       {shot:{per:c.step,step:1,cap:c.cap}}:{}),
   }))})).sort(byZ);
-  const foes=level.foes.map(f=>({def:get(content,'bfoe','bfoe:'+(f.elite??f.kind)).id,
-    x:f.x,z:f.z,hp:f.hp,speed:f.spd,...(f.at===undefined?{}:{at:f.at})})).sort(byZ);
+  const foes=level.foes.map(f=>{
+    const def=get(content,'bfoe','bfoe:'+(f.elite??f.kind)).id,tune=FOE_ROAD_TUNING[def];
+    return {def,x:f.x,z:f.z,hp:f.hp===undefined?undefined:f.hp*(tune?.hp??1),
+      speed:f.spd===undefined?undefined:f.spd*(tune?.speed??1),...(f.at===undefined?{}:{at:f.at})};
+  }).sort(byZ);
   const objects=level.props.map(p=>{
     const loc={x:(p.x0+p.x1)/2,z:p.z,hp:p.hp};
     if (p.kind==='crate'||p.kind==='cage') {
