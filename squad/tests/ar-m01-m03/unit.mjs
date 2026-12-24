@@ -165,7 +165,7 @@ test('M03 auto / hire charge the quoted price, pay the side reward and record ho
  }
 });
 test('M03 eight facility levels, dedicated slots, blueprint not spent, repair stale and failed costs',()=>{
- const ctx=ctxAt(67);let w=wallet({[C]:100000,[P]:1000,...Object.fromEntries(G.BLUEPRINTS.map(b=>['blueprint:'+b.id,1]))});
+ const ctx={...ctxAt(),progress:level(2,71)};let w=wallet({[C]:100000,[P]:1000,...Object.fromEntries(G.BLUEPRINTS.map(b=>['blueprint:'+b.id,1]))});
  let s=structuredClone(sync(ctx,w));let due=G.raidDue(flat(ctx,s,w));
  s.raid.done[due.L]='direct';
  for(const id of D.FACS.map(f=>f.id)){

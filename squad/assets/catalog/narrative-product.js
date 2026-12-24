@@ -6,7 +6,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p01_l05",
-    "source": "lore/SCENARIO.md:1457 #42721eed6d425740",
+    "source": "lore/SCENARIO.md:1464 #42721eed6d425740",
     "data": {
       "title": "C1-P01 네임드 조우 뒤",
       "trigger": "after",
@@ -198,7 +198,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p01_l10",
-    "source": "lore/SCENARIO.md:1468 #261aac8ccd3eb204",
+    "source": "lore/SCENARIO.md:1475 #261aac8ccd3eb204",
     "data": {
       "title": "C1-P01 네임드 조우 뒤",
       "trigger": "after",
@@ -306,7 +306,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p02_l05",
-    "source": "lore/SCENARIO.md:1475 #f99135737d925808",
+    "source": "lore/SCENARIO.md:1482 #f99135737d925808",
     "data": {
       "title": "C1-P02 네임드 조우 뒤",
       "trigger": "after",
@@ -405,7 +405,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p02_l10",
-    "source": "lore/SCENARIO.md:1481 #b1c028b7b7d1a73f",
+    "source": "lore/SCENARIO.md:1488 #b1c028b7b7d1a73f",
     "data": {
       "title": "C1-P02 네임드 조우 뒤",
       "trigger": "after",
@@ -483,7 +483,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p02_l15",
-    "source": "lore/SCENARIO.md:1486 #8c54ece5bc627b79",
+    "source": "lore/SCENARIO.md:1493 #8c54ece5bc627b79",
     "data": {
       "title": "C1-P02 네임드 조우 뒤",
       "trigger": "after",
@@ -561,7 +561,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p03_l05",
-    "source": "lore/SCENARIO.md:1491 #d368730b73640626",
+    "source": "lore/SCENARIO.md:1498 #d368730b73640626",
     "data": {
       "title": "C1-P03 네임드 조우 뒤",
       "trigger": "after",
@@ -639,7 +639,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p03_l10",
-    "source": "lore/SCENARIO.md:1496 #852d93d5b66dc448",
+    "source": "lore/SCENARIO.md:1503 #852d93d5b66dc448",
     "data": {
       "title": "C1-P03 네임드 조우 뒤",
       "trigger": "after",
@@ -777,7 +777,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:p03_l15_boss_encounter",
-    "source": "lore/SCENARIO.md:1503 #bc9667cac9829d31",
+    "source": "lore/SCENARIO.md:1510 #bc9667cac9829d31",
     "data": {
       "title": "와장창과 다시 맞서다",
       "trigger": "card",
@@ -972,7 +972,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p03_l15",
-    "source": "lore/SCENARIO.md:1503 #bc9667cac9829d31",
+    "source": "lore/SCENARIO.md:1510 #bc9667cac9829d31",
     "data": {
       "title": "C1-P03 네임드 조우 뒤",
       "trigger": "after",
@@ -1020,7 +1020,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p04_l05",
-    "source": "lore/SCENARIO.md:1513 #b5d9acec232d41e6",
+    "source": "lore/SCENARIO.md:1520 #b5d9acec232d41e6",
     "data": {
       "title": "C1-P04 네임드 조우 뒤",
       "trigger": "after",
@@ -1083,7 +1083,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p04_l10",
-    "source": "lore/SCENARIO.md:1517 #75f4ecf59dd4d09e",
+    "source": "lore/SCENARIO.md:1524 #75f4ecf59dd4d09e",
     "data": {
       "title": "C1-P04 네임드 조우 뒤",
       "trigger": "after",
@@ -1200,7 +1200,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p04_l16",
-    "source": "lore/SCENARIO.md:1523 #277978aeecd953a6",
+    "source": "lore/SCENARIO.md:1530 #277978aeecd953a6",
     "data": {
       "title": "C1-P04 네임드 조우 뒤",
       "trigger": "after",
@@ -1296,7 +1296,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p05_l05",
-    "source": "lore/SCENARIO.md:1528 #6150fb029732839d",
+    "source": "lore/SCENARIO.md:1535 #6150fb029732839d",
     "data": {
       "title": "C1-P05 네임드 조우 뒤",
       "trigger": "after",
@@ -1389,7 +1389,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p05_l10",
-    "source": "lore/SCENARIO.md:1534 #7c10d5837eab8bf6",
+    "source": "lore/SCENARIO.md:1541 #7c10d5837eab8bf6",
     "data": {
       "title": "C1-P05 네임드 조우 뒤",
       "trigger": "after",
@@ -1527,7 +1527,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p05_l16",
-    "source": "lore/SCENARIO.md:1541 #24f340cfc0f97625",
+    "source": "lore/SCENARIO.md:1548 #24f340cfc0f97625",
     "data": {
       "title": "C1-P05 네임드 조우 뒤",
       "trigger": "after",
@@ -1644,7 +1644,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p06_l05",
-    "source": "lore/SCENARIO.md:1547 #c2ebcbd521882277",
+    "source": "lore/SCENARIO.md:1554 #c2ebcbd521882277",
     "data": {
       "title": "C1-P06 네임드 조우 뒤",
       "trigger": "after",
@@ -1719,7 +1719,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p06_l11",
-    "source": "lore/SCENARIO.md:1551 #10761444d1d8d156",
+    "source": "lore/SCENARIO.md:1558 #10761444d1d8d156",
     "data": {
       "title": "C1-P06 네임드 조우 뒤",
       "trigger": "after",
@@ -1767,7 +1767,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p06_l15",
-    "source": "lore/SCENARIO.md:1554 #219d31e54dd854fe",
+    "source": "lore/SCENARIO.md:1561 #219d31e54dd854fe",
     "data": {
       "title": "C1-P06 네임드 조우 뒤",
       "trigger": "after",
@@ -4231,7 +4231,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_bingsu_first",
-    "source": "lore/SCENARIO.md:1561 #9511e0a7d88d9bdd",
+    "source": "lore/SCENARIO.md:1568 #9511e0a7d88d9bdd",
     "data": {
       "title": "교대인가?",
       "trigger": "card",
@@ -4630,7 +4630,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_nabi_bingsu",
-    "source": "lore/SCENARIO.md:1572 #689496b4416779ec",
+    "source": "lore/SCENARIO.md:1579 #689496b4416779ec",
     "data": {
       "title": "밤마다 한 바퀴",
       "trigger": "event",
@@ -5276,7 +5276,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_penguin_bingsu",
-    "source": "lore/SCENARIO.md:1581 #fe0927d0b94db1e6",
+    "source": "lore/SCENARIO.md:1588 #fe0927d0b94db1e6",
     "data": {
       "title": "문 앞의 눈",
       "trigger": "event",
@@ -7819,7 +7819,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_sniper",
-    "source": "lore/SCENARIO.md:539 #66e4eff25aa22a62",
+    "source": "lore/SCENARIO.md:541 #66e4eff25aa22a62",
     "data": {
       "title": "지붕에서 안 내려오는 사람",
       "trigger": "event",
@@ -8071,7 +8071,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_mg_tower",
-    "source": "lore/SCENARIO.md:566 #58cc5724dcc15ec4",
+    "source": "lore/SCENARIO.md:568 #58cc5724dcc15ec4",
     "data": {
       "title": "들고 뛸 사람",
       "trigger": "event",
@@ -8092,8 +8092,8 @@ export const productNarrativeDefinitions=()=>([
             "metric": {
               "kind": "ended-cycles"
             },
-            "op": "eq",
-            "value": 0
+            "op": "gte",
+            "value": 1
           },
           {
             "kind": "fact",
@@ -8332,7 +8332,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_engineer",
-    "source": "lore/SCENARIO.md:579 #990fa4b9dc1c00e1",
+    "source": "lore/SCENARIO.md:581 #990fa4b9dc1c00e1",
     "data": {
       "title": "식탁이 없다",
       "trigger": "event",
@@ -8539,7 +8539,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_mortar",
-    "source": "lore/SCENARIO.md:591 #4ae7c57dd0019be7",
+    "source": "lore/SCENARIO.md:593 #4ae7c57dd0019be7",
     "data": {
       "title": "굴뚝 아니고",
       "trigger": "event",
@@ -8560,8 +8560,8 @@ export const productNarrativeDefinitions=()=>([
             "metric": {
               "kind": "ended-cycles"
             },
-            "op": "eq",
-            "value": 0
+            "op": "gte",
+            "value": 1
           },
           {
             "kind": "fact",
@@ -8575,13 +8575,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:nabi"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "br_p02_chief"
             }
           }
         ]
@@ -8796,8 +8789,111 @@ export const productNarrativeDefinitions=()=>([
   },
   {
     "namespace": "narrative-scene",
+    "id": "narrative-scene:c1_unlock_magazine",
+    "source": "lore/SCENARIO.md:605 #61fa009a3d5ac215",
+    "data": {
+      "title": "한곳에 모아 두죠",
+      "trigger": "event",
+      "priority": 297,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "town-unlock"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "feature-new",
+              "id": "magazine"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "resident",
+          "text": "모루 씨, 탄약은 어디서 받아요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "이제 한곳에 모아 두죠. 필요할 때 바로 가져가게요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "resident",
+          "text": "그럼 출격 전에 챙겨 갈게요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "resident",
+                "slot": "right",
+                "art": "fullbody.resident.vn.base",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_medic",
-    "source": "lore/SCENARIO.md:603 #84c9eecc9dd0385f",
+    "source": "lore/SCENARIO.md:610 #84c9eecc9dd0385f",
     "data": {
       "title": "그저께 다친 팔",
       "trigger": "event",
@@ -9065,7 +9161,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_scout",
-    "source": "lore/SCENARIO.md:552 #a6d5c16ea9b07904",
+    "source": "lore/SCENARIO.md:554 #a6d5c16ea9b07904",
     "data": {
       "title": "안 물어보셨잖아요",
       "trigger": "event",
@@ -9358,7 +9454,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p03_city_entry",
-    "source": "lore/SCENARIO.md:694 #f5c702b4c227af28",
+    "source": "lore/SCENARIO.md:701 #f5c702b4c227af28",
     "data": {
       "title": "집을 지으러 가자",
       "trigger": "card",
@@ -9579,7 +9675,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep2",
-    "source": "lore/SCENARIO.md:711 #2722ac0c29ec160d",
+    "source": "lore/SCENARIO.md:718 #2722ac0c29ec160d",
     "data": {
       "title": "L10 건축 물자 완료",
       "trigger": "event",
@@ -9754,7 +9850,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep3",
-    "source": "lore/SCENARIO.md:722 #09d2c31258a67fff",
+    "source": "lore/SCENARIO.md:729 #09d2c31258a67fff",
     "data": {
       "title": "EP3 — L15 마을 행정부",
       "trigger": "after",
@@ -10222,7 +10318,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep4",
-    "source": "lore/SCENARIO.md:750 #3bde08bb0f274649",
+    "source": "lore/SCENARIO.md:757 #3bde08bb0f274649",
     "data": {
       "title": "L20 와장창",
       "trigger": "card",
@@ -10544,7 +10640,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep4_after",
-    "source": "lore/SCENARIO.md:764 #25d09ace0c2bb557",
+    "source": "lore/SCENARIO.md:771 #25d09ace0c2bb557",
     "data": {
       "title": "길과 표지판이 남았다",
       "trigger": "after",
@@ -10735,7 +10831,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep5",
-    "source": "lore/SCENARIO.md:778 #322fd50fedd95786",
+    "source": "lore/SCENARIO.md:785 #322fd50fedd95786",
     "data": {
       "title": "오래된 경위서",
       "trigger": "after",
@@ -10936,7 +11032,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_3",
-    "source": "lore/SCENARIO.md:793 #3341c5b9ca46406c",
+    "source": "lore/SCENARIO.md:800 #3341c5b9ca46406c",
     "data": {
       "title": "송신탑의 불",
       "trigger": "after",
@@ -11037,7 +11133,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep7",
-    "source": "lore/SCENARIO.md:800 #5f51991cd97475d3",
+    "source": "lore/SCENARIO.md:807 #4d9f2b17ad5dc9c1",
     "data": {
       "title": "이제 저희가 지키겠습니다",
       "trigger": "after",
@@ -11066,7 +11162,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "마을에 새 감시탑이 섰다.",
+          "text": "마을의 감시탑 아래 수비대가 모였다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -11081,7 +11177,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "수비대가 그 아래에서 막 훈련을 마쳤다.",
+          "text": "막 훈련을 마친 참이었다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -11382,7 +11478,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p04_forest_entry",
-    "source": "lore/SCENARIO.md:861 #bb1a165ba2dd3649",
+    "source": "lore/SCENARIO.md:868 #bb1a165ba2dd3649",
     "data": {
       "title": "숲으로",
       "trigger": "card",
@@ -11574,7 +11670,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_bogeul_first",
-    "source": "lore/SCENARIO.md:1602 #2abad9528a99b698",
+    "source": "lore/SCENARIO.md:1609 #2abad9528a99b698",
     "data": {
       "title": "토닥이는 버섯",
       "trigger": "card",
@@ -11765,7 +11861,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep2",
-    "source": "lore/SCENARIO.md:874 #dbbd75f4e34bd4e6",
+    "source": "lore/SCENARIO.md:881 #dbbd75f4e34bd4e6",
     "data": {
       "title": "이슬의 장보기",
       "trigger": "card",
@@ -12079,7 +12175,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_bogeul_basket",
-    "source": "lore/SCENARIO.md:1612 #4dce61d3f135bdb3",
+    "source": "lore/SCENARIO.md:1619 #4dce61d3f135bdb3",
     "data": {
       "title": "바구니 속 버섯",
       "trigger": "card",
@@ -12297,7 +12393,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep3",
-    "source": "lore/SCENARIO.md:891 #f787414b75c3d0c9",
+    "source": "lore/SCENARIO.md:898 #f787414b75c3d0c9",
     "data": {
       "title": "새로운 단골",
       "trigger": "event",
@@ -12707,7 +12803,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep4",
-    "source": "lore/SCENARIO.md:913 #bf40679e29cf001e",
+    "source": "lore/SCENARIO.md:920 #bf40679e29cf001e",
     "data": {
       "title": "자기 집을 잊은 사람",
       "trigger": "card",
@@ -13013,7 +13109,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_infirmary_after",
-    "source": "lore/SCENARIO.md:928 #dc2dd43088c00440",
+    "source": "lore/SCENARIO.md:935 #dc2dd43088c00440",
     "data": {
       "title": "바닥이 편해요",
       "trigger": "event",
@@ -13215,7 +13311,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep5",
-    "source": "lore/SCENARIO.md:939 #9762167481819d10",
+    "source": "lore/SCENARIO.md:946 #9762167481819d10",
     "data": {
       "title": "사라지는 이름",
       "trigger": "card",
@@ -13602,7 +13698,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_scout_after",
-    "source": "lore/SCENARIO.md:957 #1563c52dd1b2a3f4",
+    "source": "lore/SCENARIO.md:964 #1563c52dd1b2a3f4",
     "data": {
       "title": "숲길 지도",
       "trigger": "event",
@@ -13831,7 +13927,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_bogeul_last",
-    "source": "lore/SCENARIO.md:1623 #2f440a52275e987c",
+    "source": "lore/SCENARIO.md:1630 #2f440a52275e987c",
     "data": {
       "title": "이름 위에 웅크린",
       "trigger": "card",
@@ -14005,7 +14101,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep6",
-    "source": "lore/SCENARIO.md:970 #fdb56f773fc23a86",
+    "source": "lore/SCENARIO.md:977 #fdb56f773fc23a86",
     "data": {
       "title": "뽀글이",
       "trigger": "after",
@@ -14140,7 +14236,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_4",
-    "source": "lore/SCENARIO.md:980 #eab01aa79cf2fa21",
+    "source": "lore/SCENARIO.md:987 #eab01aa79cf2fa21",
     "data": {
       "title": "사상자 없음",
       "trigger": "after",
@@ -14449,7 +14545,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep8",
-    "source": "lore/SCENARIO.md:997 #21cd04508ecdbe57",
+    "source": "lore/SCENARIO.md:1004 #21cd04508ecdbe57",
     "data": {
       "title": "내일 또 오자",
       "trigger": "after",
@@ -14737,7 +14833,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p05_volcano_entry",
-    "source": "lore/SCENARIO.md:1048 #d0bf1526dcef9642",
+    "source": "lore/SCENARIO.md:1055 #d0bf1526dcef9642",
     "data": {
       "title": "불이 모자란 마을",
       "trigger": "card",
@@ -15011,7 +15107,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_hareuruk_first",
-    "source": "lore/SCENARIO.md:1631 #db27a921f713d5d4",
+    "source": "lore/SCENARIO.md:1638 #db27a921f713d5d4",
     "data": {
       "title": "뭐든 옮겨!",
       "trigger": "card",
@@ -15251,7 +15347,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep2",
-    "source": "lore/SCENARIO.md:1069 #63e29a9a90fe3311",
+    "source": "lore/SCENARIO.md:1076 #63e29a9a90fe3311",
     "data": {
       "title": "바쁘게 아무것도 안 하는 기계",
       "trigger": "card",
@@ -15705,7 +15801,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep3",
-    "source": "lore/SCENARIO.md:1092 #97ac523c34af9a81",
+    "source": "lore/SCENARIO.md:1099 #97ac523c34af9a81",
     "data": {
       "title": "힘을 아껴야 또 쓰지",
       "trigger": "after",
@@ -16032,7 +16128,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep3_l15",
-    "source": "lore/SCENARIO.md:1092 #97ac523c34af9a81",
+    "source": "lore/SCENARIO.md:1099 #97ac523c34af9a81",
     "data": {
       "title": "기술이 마을에 남는다",
       "trigger": "after",
@@ -16170,7 +16266,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep4",
-    "source": "lore/SCENARIO.md:1119 #458a80c7e8bdfdcf",
+    "source": "lore/SCENARIO.md:1126 #458a80c7e8bdfdcf",
     "data": {
       "title": "일보다 사람이 먼저",
       "trigger": "card",
@@ -16557,7 +16653,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep5",
-    "source": "lore/SCENARIO.md:1139 #ec00db555263a8d9",
+    "source": "lore/SCENARIO.md:1146 #ec00db555263a8d9",
     "data": {
       "title": "화르륵",
       "trigger": "card",
@@ -16843,7 +16939,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep6",
-    "source": "lore/SCENARIO.md:1154 #f80f4f2fd11b69b5",
+    "source": "lore/SCENARIO.md:1161 #f80f4f2fd11b69b5",
     "data": {
       "title": "발전소가 조용해졌다",
       "trigger": "after",
@@ -17038,7 +17134,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_5",
-    "source": "lore/SCENARIO.md:1165 #3e22a17eccf58c3f",
+    "source": "lore/SCENARIO.md:1172 #3e22a17eccf58c3f",
     "data": {
       "title": "오늘은 불을 켜고 밥을 먹자",
       "trigger": "after",
@@ -17774,7 +17870,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep1",
-    "source": "lore/SCENARIO.md:1249 #3487fe78e775d064",
+    "source": "lore/SCENARIO.md:1256 #3487fe78e775d064",
     "data": {
       "title": "다시 켜진 불빛",
       "trigger": "card",
@@ -18343,7 +18439,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_gomgom_first",
-    "source": "lore/SCENARIO.md:1643 #43e87da32d810a95",
+    "source": "lore/SCENARIO.md:1650 #43e87da32d810a95",
     "data": {
       "title": "똑같이 도는 둘",
       "trigger": "card",
@@ -18546,7 +18642,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_covered_road",
-    "source": "lore/SCENARIO.md:1657 #6dbbb8b2a5129383",
+    "source": "lore/SCENARIO.md:1664 #6dbbb8b2a5129383",
     "data": {
       "title": "끊긴 표식",
       "trigger": "card",
@@ -18779,7 +18875,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_cart_road",
-    "source": "lore/SCENARIO.md:1669 #4b1924a8a538034e",
+    "source": "lore/SCENARIO.md:1676 #4b1924a8a538034e",
     "data": {
       "title": "수레가 돌아 나오는 길",
       "trigger": "card",
@@ -18975,7 +19071,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_shutter_road",
-    "source": "lore/SCENARIO.md:1679 #3e798b91edd567fc",
+    "source": "lore/SCENARIO.md:1686 #3e798b91edd567fc",
     "data": {
       "title": "세기 전에 닫혔어",
       "trigger": "card",
@@ -19193,7 +19289,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_shortcut_road",
-    "source": "lore/SCENARIO.md:1690 #b363e28902469789",
+    "source": "lore/SCENARIO.md:1697 #b363e28902469789",
     "data": {
       "title": "아는 지름길",
       "trigger": "card",
@@ -19410,7 +19506,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep3",
-    "source": "lore/SCENARIO.md:1283 #56d7f5ac77a251eb",
+    "source": "lore/SCENARIO.md:1290 #56d7f5ac77a251eb",
     "data": {
       "title": "단골손님",
       "trigger": "after",
@@ -19644,7 +19740,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep4",
-    "source": "lore/SCENARIO.md:1299 #dc8a7a03df567d3c",
+    "source": "lore/SCENARIO.md:1306 #dc8a7a03df567d3c",
     "data": {
       "title": "손님 어디 계세요?",
       "trigger": "card",
@@ -19938,7 +20034,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_memory_before",
-    "source": "lore/SCENARIO.md:1318 #314d3c036dd7e13a",
+    "source": "lore/SCENARIO.md:1325 #314d3c036dd7e13a",
     "data": {
       "title": "함께 서 있던 사람",
       "trigger": "card",
@@ -20030,7 +20126,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_theatre_after",
-    "source": "lore/SCENARIO.md:1315 #f8a5237cd2ca37ab",
+    "source": "lore/SCENARIO.md:1322 #f8a5237cd2ca37ab",
     "data": {
       "title": "공연장 통로",
       "trigger": "after",
@@ -20071,7 +20167,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:confession",
-    "source": "lore/SCENARIO.md:1324 #c1ae14b06e999ad6",
+    "source": "lore/SCENARIO.md:1331 #c1ae14b06e999ad6",
     "data": {
       "title": "둘만의 약속",
       "trigger": "after",
@@ -20452,7 +20548,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p06_empty_costume",
-    "source": "lore/SCENARIO.md:1353 #823936abc3a487bc",
+    "source": "lore/SCENARIO.md:1360 #823936abc3a487bc",
     "data": {
       "title": "빈 탈",
       "trigger": "card",
@@ -20654,7 +20750,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_empty_costume_after",
-    "source": "lore/SCENARIO.md:1365 #9fbc6695c88fbc61",
+    "source": "lore/SCENARIO.md:1372 #9fbc6695c88fbc61",
     "data": {
       "title": "빈 탈",
       "trigger": "ending",
@@ -20893,7 +20989,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:ending1",
-    "source": "lore/SCENARIO.md:1381 #f57af563a17839b7",
+    "source": "lore/SCENARIO.md:1388 #f57af563a17839b7",
     "data": {
       "title": "우리가 해냈다",
       "trigger": "ending",
@@ -21428,7 +21524,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep9",
-    "source": "lore/SCENARIO.md:1409 #0169159c0fc37a42",
+    "source": "lore/SCENARIO.md:1416 #0169159c0fc37a42",
     "data": {
       "title": "이제는 맡길 수 있다",
       "trigger": "ending",
@@ -36101,7 +36197,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_jangchang_first",
-    "source": "lore/SCENARIO.md:1591 #5c03e037b2470f73",
+    "source": "lore/SCENARIO.md:1598 #5c03e037b2470f73",
     "data": {
       "title": "밤마다 벽을 쌓는 분",
       "trigger": "card",

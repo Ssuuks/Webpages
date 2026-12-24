@@ -174,7 +174,7 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `raidK` | 공개 |  | 방어전 단계를 1부터 마지막 단계 사이로 맞춘다 |
 | `raidL` | 공개 |  | 행렬 k의 경보 레벨(그 레벨이 처음 열리는 밤 — L5k−1 첫 클리어) |
 | `raidLearn` |  |  | 배운 적: 졸개 learnEvery마리에 하나를 차례로 그 적으로(자폭 = 달려오는 몸, 도약 = 체력 ×) |
-| `raidLook` | 공개 |  | 우두머리 그림의 레벨: 경보 레벨이 속한 지역의 정예(L10i+5), 마지막 행렬은 L60 대왕 |
+| `raidLook` | 공개 |  | 우두머리 그림의 레벨: 경보 레벨이 속한 지역의 정예(L10i+5), 마지막 행렬은 L60 대왕 C02 defense keeps its previous encounter anchors;… |
 | `raidMix` | 공개 |  | 행렬 k(회차 c)의 위협 청크 순서 |
 | `raidMutate` |  |  | 변이(1단계) — 무한모드 mutSeg와 같은 모양을 판을 만들 때 건다 |
 | `raidPlan` | 공개 |  | 방어전 단계에서 적 물결이 어떤 차례로 오는지 정한다 |

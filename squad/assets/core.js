@@ -2967,7 +2967,8 @@ export const raidK = (k) => clamp(Math.floor(k) || 1, 1, RAID.n);
 export const raidL = (k) => 5 * raidK(k);
 
 /* 우두머리 그림의 레벨: 경보 레벨이 속한 지역의 정예(L10i+5), 마지막 행렬은 L60 대왕 */
-export const raidLook = (k) => (raidK(k) >= RAID.n ? C1_LEVELS : worldStart(worldOf(RAID_AT[raidK(k) - 1])) + 4);   // BT-C: 행렬이 오는 지역의 정예(L5) · 마지막은 1회차 끝 대왕
+// C02 defense keeps its previous encounter anchors; only C01 alert dates move.
+export const raidLook = (k,c=1) => (raidK(k) >= RAID.n ? C1_LEVELS : worldStart(worldOf(c>1&&raidK(k)===3?30:RAID_AT[raidK(k)-1])) + 4);
 
 /* 방어전 표(raidtable.js) */
 const RAIDT = RAID_TABLE;
@@ -3118,7 +3119,7 @@ function buildRaid0(k0, c0, opt) {
   const k = raidK(k0), c = Math.max(1, Math.floor(c0) || 1);
   const fix = !!(opt && opt.fix);
   const row = raidRow(c, k);
-  const look = raidLook(k);
+  const look = raidLook(k,c);
   const p = levelParams(look);
   p.raid = k;
   p.maxMul = 1;   // 마지막 게이트 줄의 ×2 하나

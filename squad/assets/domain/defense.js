@@ -1,7 +1,7 @@
 // AR-I-M03: permanent defense owner. Legacy policy queries are reused over a
 // detached read projection; Wallet owns ALL balances, knowledge and kit stock.
 // No writer, no receipt journal, no battle simulation, no implicit RNG.
-import {GUARD,CLASS,CLASSES,BLUEPRINTS,raidDue,guardOn,unitSlots,unitLv,unitMax,
+import {GUARD,CLASS,classReward,BLUEPRINTS,raidDue,guardOn,unitSlots,unitLv,unitMax,
   classOpen,baseB,recruitCost,gearCost,unitCost,promoteCost,raidReward,loseRaid,healSortie,syncRaid,recordSettle} from '../guard.js';
 import {FAC,KIT,KITS,facLv,facCount,facSlots,facCost,facUnlocked,scarred,autoOpen,hireOpen,autoCalc,autoCost,
   hireCost,consFix,consCost,sideReward,applyLoss,hurtLess,syncDefense,needRepair,repairCost,repair,trainCost,trainedToday,
@@ -52,7 +52,7 @@ function xp(d,n){
   for(const u of d.guard.units)if(!(u.hurt>0)){u.xp+=n;u.lv=unitLv(u);}
 }
 function opens(d,k){
-  const ids=CLASSES.filter(x=>x.k===k&&!d.guard.open.includes(x.id)).map(x=>x.id);
+  const ids=classReward(d,k).map(x=>x.id);
   d.guard.open.push(...ids);return ids;
 }
 const validAlert=(d,cmd)=>{const a=raidDue(d);return a&&a.c===cmd.c&&a.k===cmd.k;};
