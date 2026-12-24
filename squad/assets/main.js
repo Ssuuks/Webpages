@@ -4592,7 +4592,7 @@ function handleEvents(ev) {
         break;
       case 'foeHit': sfx.hit(); break;
       case 'bossWarn': if (e.kind !== 'summon') sfx.slamWarn(e.warn); break;
-      case 'bossCast': sfx.bossCast(e.role); vibe(e.role === 'line' ? 20 : 45); break;
+      case 'bossCast': sfx.bossCast(e.role); vibe(e.role === 'jab' ? 10 : e.role === 'line' ? 20 : 45); break;
       case 'propBreak': sfx.crate(); break;
       case 'bossHit': sfx.bossHit(e.k); break;
       case 'bossBreak': sfx.bossBreak(); vibe(45); if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) slow(0.06, 70); break;   // 순간 멈춤

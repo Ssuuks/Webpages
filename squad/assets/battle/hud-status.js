@@ -205,7 +205,7 @@ export function mountRecovery(root){
     const alpha=anchor.alpha<1?anchor.alpha.toFixed(2):'';if(root.style.opacity!==alpha)root.style.opacity=alpha;
   };
 }
-const PAT_SAME={coal:'throw',double:'slam',drumroll:'slam',firespray:'slam'};
+const PAT_SAME={coal:'throw',jab:'volley',double:'slam',drumroll:'slam',firespray:'slam'};
 /** Pattern role -> 9x9 icon name; roles without their own picture share a sibling's. */
 export const patIcon=k=>'pat_'+(Object.hasOwn(ICONS,'pat_'+k)?k:PAT_SAME[k]??'slam');
 export function bossHudModel(s){

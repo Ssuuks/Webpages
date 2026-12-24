@@ -10,7 +10,7 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, inBrawl, laneStrike, mixOnly, noteMix, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
 /** 적과 보스가 없는 처음 상태를 만든다. */
 export function createFoes() { return { next: 0, active: [], boss: null }; }
@@ -365,7 +365,7 @@ function startTele(ctx, b, e, i) {
   const aim = kind === 'summon' ? sq : aimOf(ctx, b, e, i), dx = aim.x - e.x, dz = aim.z - e.z, l = Math.hypot(dx, dz) || 1;
   const delay = kind !== 'summon' && a.delivery.kind === 'area' ? a.delivery.delay.value : 0;
   if (kind === 'charge' && d.stagger?.contactOnly) b.acc = 0;
-  b.tele.push({ pat: i, role: p.role, kind, ability: ab, x: aim.x, z: aim.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay });
+  b.tele.push({ pat: i, role: p.role, kind, ability: ab, x: aim.x, z: aim.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay, ...(p.quick !== undefined ? { quick: true } : {}) });
   return true;
 }
 /** R4: HP-threshold phase (one way; healing never reverts) applies S2 -> S8 -> S1 in one tick; then movement (only while
@@ -413,10 +413,10 @@ export function bossUpdate(ctx) {
   if (t + 1e-9 < b.stun) return; // staggered: no movement, no pattern start (due patterns start when it ends)
   let act = null;
   if (b.duel) {
-    if (exposedNow(ctx, b)) return; // exposed: stands still, starts nothing
+    if (exposedNow(ctx, b)) { b.duel.calm = t; return; } // exposed: stands still, starts nothing
     act = actUpdate(ctx, b, e, d);
     if (act === 'hold') return;
-    if (!act && !b.tele.length && !b.rep && !b.duel.combo) {
+    if (!act && !holdsStill(b) && !b.rep && !b.duel.combo) {
       advanceTick(ctx, b, e, d);
       if (b.duel.back !== null || styleMove(ctx, b, e, d, bossReach(ctx, d, b))) return;
     }
@@ -443,7 +443,7 @@ export function bossUpdate(ctx) {
   const ee = ctx.l2.body(b.l2,true);
   if (b.duel && inBrawl(d, b, ee, bossReach(ctx, d, b))) {
     if (chargePending(b)) b.acc = 0;
-    b.tele = []; b.rep = null; b.duel.combo = null;
+    b.tele = b.tele.filter(x => x.quick); b.rep = null; b.duel.combo = null; // a throw in the air still lands
     const ability = b.slots[d.clash], slot = ctx.l2.slots(b.l2).find(s => s.ability === ability);
     if (brawlTick(ctx, b, ee, d) && ee.canAttack && slot && slot.next <= t + 1e-9) return { src: b.l2, ability, owner: 'boss', id: b.id };
     return;
@@ -464,25 +464,30 @@ export function bossUpdate(ctx) {
   if (b.rep && t + 1e-9 >= b.rep.next && !charging()) {
     if (startTele(ctx, b, ee, b.rep.pat) && --b.rep.left > 0) b.rep.next = t + d.patterns[b.rep.pat].repeat.gap; else b.rep = null;
   }
-  const join = b.duel ? mixOnly(ctx, b, d) ?? advanceOnly(ctx, b, d) : null; // while an act or an advance runs: only what may join it
-  if (join === 'none') return;
-  const due = d.patterns.map((p, i) => i).filter(i => (join ? d.patterns[i][join] : !d.patterns[i].close) && b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
-  if (!due.length || charging() || b.rep) return;
+  const join = act === 'back' ? 'none' : b.duel ? mixOnly(ctx, b, d) ?? advanceOnly(ctx, b, d) : null; // while an act or an advance runs: only what may join it
   const rate = bossRate(ctx, b);
+  // What is still in the air: a throw blocks nothing but the starts that need an empty road.
+  const waits = p => alone(p) && (p.close ? holdsStill(b) : b.tele.length > 0);
   const start = i => {
     const p = d.patterns[i];
     if (p.kind === 'combo') { if (!b.rep && !b.tele.length) { startCombo(ctx, b, i, rate); comboUpdate(ctx, b, ee, d); } return; }
-    if (b.rep || charging() || (alone(p) && b.tele.length) || !startTele(ctx, b, ee, i)) return;
+    if (b.rep || charging() || waits(p) || !startTele(ctx, b, ee, i)) return;
     if (p.kind === 'pounce') startPounce(ctx, b, ee, p);
-    if (b.duel) noteMix(ctx, b);
-    if (p.close) b.duel.adv.left--;
+    if (b.duel) { if (p.quick === undefined) noteMix(ctx, b); noteStop(b); }
     b.pats[i] = t + p.every / rate;
     if (p.repeat) b.rep = { pat: i, left: p.repeat.count - 1, next: t + p.repeat.gap };
   };
+  const due = join === 'none' ? [] : d.patterns.map((p, i) => i).filter(i => d.patterns[i].quick === undefined && (join ? d.patterns[i][join] : !d.patterns[i].close) && b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
+  const left = Math.max(0, b.gapT - t), turn = due.some(i => alone(d.patterns[i])) ? left : due.length && !left ? 0 : Infinity;
+  const quick = b.duel ? quickDue(ctx, b, d, turn) : -1;
+  if (quick >= 0) { start(quick); return; }
+  if (!due.length || charging() || b.rep) return;
   if (d.gap === undefined) { for (const i of due) start(i); return; }
   if (t + 1e-9 < b.gapT) return;
   // One start per gap: a weighted draw (ai stream) among the due patterns that can start now (charge: only alone).
-  const ok = due.filter(i => canStart(ctx, b, ee, i) && !(alone(d.patterns[i]) && b.tele.length));
+  // A due combo needs an empty road: the others hold back until it is, or they would keep its turn forever.
+  if (due.some(i => d.patterns[i].kind === 'combo') && b.tele.length) return;
+  const ok = due.filter(i => canStart(ctx, b, ee, i) && !waits(d.patterns[i]));
   if (!ok.length) return;
   const total = ok.reduce((sum, i) => sum + (d.patterns[i].weight ?? 1), 0);
   let r = rand(ctx.st.rng.ai) * total, pick = ok[ok.length - 1];

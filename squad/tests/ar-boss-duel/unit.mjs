@@ -180,9 +180,9 @@ test('midbosses fight like their region boss, scaled down: same style and act, w
   const OWN={'mid-yeti':'snowball','mid-coal':'coal','mid-conductor':'march'}; // acts that belong to the body, not to the region boss
   for(const [mid,named] of pairs){
     const m=content.battle.require('bboss','bboss:'+mid).data,n=content.battle.require('bboss','bboss:'+named).data;
-    const line=({advance,...s})=>s; // the same line to hold; a midboss leaves it sooner, for one blow instead of two
+    const line=({advance,...s})=>s; // the same line to hold; a midboss leaves it sooner, for one short trip
     if(mid!=='mid-conductor')assert.deepEqual(line(m.style),line(n.style),mid); // the conductor stands back and conducts
-    if(m.style.advance){assert.ok(m.style.advance.first<=n.style.advance.first,mid);assert.ok((m.style.advance.strikes??0)<=1,mid);}
+    if(m.style.advance){assert.ok(m.style.advance.first<=n.style.advance.first,mid);assert.ok(m.style.advance.routes.every(r=>r.length<=2&&r.filter(s=>s.close).length<=1),mid);}
     assert.equal(m.patterns[0].role,OWN[mid]??n.patterns[0].role,mid);
     assert.ok(m.attack<n.attack&&m.gap>n.gap&&m.tier<n.tier,mid);
     assert.ok(m.patterns.length<=n.patterns.length&&!m.patterns.some(p=>p.kind==='combo'),mid);
@@ -249,10 +249,10 @@ test('every boss leaves its line: melee ones come up to the squad, strike and wa
     const gaps=[],style=content.battle.require('bboss','bboss:'+id).data.style;let strikes=0,tooFar=0;
     play(id,{seconds:32,hp:2e5,troops:600,each:s=>{const v=s.view();if(!v.boss)return;const gap=v.boss.z-v.squad.z;gaps.push(gap);
       for(const c of s.cues())if(c.kind==='pattern'&&c.ok&&roles(id)[c.pat]===MELEE[id]){strikes++;if(gap>6)tooFar++;}}});
-    const near=Math.min(...gaps),at=gaps.indexOf(near);
-    if(MELEE[id]){assert.ok(near<5.2,id+' came to '+near);assert.ok(strikes>=style.advance.strikes,id+' struck '+strikes);assert.equal(tooFar,0,id+' struck from afar');}
-    else assert.ok(near<=10.4,id+' came to '+near);
-    assert.ok(Math.max(...gaps.slice(at))>=Math.min(style.keep,13)-.5,id+' went back to '+Math.max(...gaps.slice(at)));
+    const near=Math.min(...gaps),at=gaps.findIndex(g=>g<near+.5);
+    if(MELEE[id]){assert.ok(near<5.2,id+' came to '+near);assert.ok(strikes>=Math.min(...style.advance.routes.map(r=>r.filter(s=>s.close).length)),id+' struck '+strikes);assert.equal(tooFar,0,id+' struck from afar');}
+    else assert.ok(near<=8,id+' came to '+near);
+    assert.ok(Math.max(...gaps.slice(at))>=Math.min(style.keep,13)-1.5,id+' went back to '+Math.max(...gaps.slice(at)));
   }
 });
 
@@ -285,7 +285,7 @@ test('half HP lost during an advance never leaves the boss in the squad\'s face:
       const {s}=arena(id,{troops:300,hp});let visiting=false;
       for(let i=0;i<60*40&&!s.result();i++){s.step({tx:0});const v=s.view();if(!v.boss)continue;const gap=v.boss.z-v.squad.z;
         for(const c of s.cues()){if(c.kind==='bossPhase'&&visiting)during++;if(c.kind==='pattern'&&c.ok&&['rollcall','split'].includes(roles(id)[c.pat])){called++;assert.ok(gap>=9,`${id} hp ${hp} called from ${gap.toFixed(1)}`);}}
-        visiting=v.boss.duel.act==='sweep';}
+        visiting=gap<14&&!v.boss.duel.act;}
     }
     assert.ok(called>=2&&(during>=1||id==='grand'),id+' '+JSON.stringify({during,called}));
   }
@@ -295,12 +295,53 @@ test('a broken advance record is refused on restore, and a sound one continues t
   const {s}=arena('snow',{hp:9e5,troops:600});let c=null;
   for(let i=0;i<60*30&&!c;i++){s.step({tx:0});const x=s.checkpoint();if(x.battle.foes.boss?.duel.adv)c=clone(x);}
   assert.ok(c,'saw an advance');
-  for(const adv of [{},{from:1,at:null},{from:1,at:'2',left:1},{from:1,at:null,left:-1},{from:1,at:null,left:1.5}]){
+  const at={route:0,stop:0};
+  for(const adv of [{},{from:1,at:null,left:1},{...at,from:1,at:null},{...at,from:1,at:'2',left:1},{...at,from:1,at:null,left:-1},{...at,from:1,at:null,left:1.5},{route:9,stop:0,from:1,at:null,left:1},{route:0,stop:9,from:1,at:null,left:1}]){
     const bad=clone(c);bad.battle.foes.boss.duel.adv=adv;assert.throws(()=>restoreCampaignSession({content,checkpoint:bad}),JSON.stringify(adv));
   }
-  const bad=clone(c);bad.battle.foes.boss.duel.nextAdv=null;assert.throws(()=>restoreCampaignSession({content,checkpoint:bad}));
+  for(const k of ['nextAdv','calm']){const bad=clone(c);bad.battle.foes.boss.duel[k]=null;assert.throws(()=>restoreCampaignSession({content,checkpoint:bad}),k);}
   const again=restoreCampaignSession({content,checkpoint:clone(c)});for(let i=0;i<600;i++){s.step({tx:0});again.step({tx:0});}
   assert.deepEqual(clone(again.checkpoint()),clone(s.checkpoint()));
+});
+
+// 2026-12-24 user: the way in and out and the wall wait were free damage. The boss now throws whenever it has warned nothing.
+const asks=v=>v.telegraphs.some(t=>t.source==='boss'&&t.kind!=='summon'&&t.kind!=='light');
+// A body about to arrive asks for a place to stand by itself; anything else must be a warning.
+const arriving=v=>v.foes.some(f=>f.z-v.squad.z>-.5&&f.z-v.squad.z<8);
+test('no free time: walking in or out and rolling walls or balls, the boss asks the squad to move again within three seconds',()=>{
+  for(const id of [...NAMED,'mid-lost-giant','mid-yeti','mid-demolition','mid-mycelium','mid-coal','mid-conductor']){
+    let run=0,longest=0,seen=0,quiet=0;
+    play(id,{seconds:40,hp:9e4,troops:600,each:s=>{const v=s.view(),b=v.boss;if(!b)return;
+      if(b.duel.rest>0||b.duel.push||asks(v)||arriving(v)){run=0;}else{run++;quiet++;longest=Math.max(longest,run);}seen++;}});
+    assert.ok(longest<=60*3,id+' left '+(longest/60).toFixed(1)+' s free');assert.ok(quiet/seen<=.4,id+' free share '+(quiet/seen).toFixed(2));
+  }
+});
+test('a throw never traps the squad: none starts while a wall is too near to come back or still beside it, and dodging costs nothing',()=>{
+  for(const id of ['mid-demolition','city']){
+    const {s}=arena(id,{troops:900,hp:9e5}),steer=arenaBot({react:.2});let thrown=0,last=null,wall=0,jab=0;
+    for(let i=0;i<60*40&&!s.result();i++){const v=s.view(),t=v.telegraphs.find(t=>t.quick);
+      if(t&&t.at!==last){last=t.at;thrown++;for(const f of v.foes)if(f.def.startsWith('bfoe:wall')){const dz=f.z-v.squad.z,touch=f.r+1.3;assert.ok(dz<-touch||(dz-touch)/f.speed>=1.4,`${id} thrown with a wall at ${dz.toFixed(1)} m`);}}
+      s.step({tx:v.boss?steer(v):0});for(const c of s.cues())if(c.kind==='loss'){if(c.cause==='foe')wall+=c.amount;else jab+=c.amount;}}
+    assert.ok(thrown>=12,id+' threw '+thrown);if(id==='mid-demolition')assert.equal(wall+jab,0,id); // the city walls also ask for fire; ar-boss-warning checks every boss for a way out
+  }
+});
+test('the route goes back and forth: attacks from middle distance and from up close in one trip, and the boss walks while its throw is in the air',()=>{
+  for(const id of ['snow','city','lava']){
+    const {s}=arena(id,{troops:900,hp:9e4}),trips=[],steer=arenaBot({react:.35});let walked=0,z=null;
+    for(let i=0;i<60*60&&!s.result();i++){const v=s.view();s.step({tx:v.boss?steer(v):0});const n=s.view(),b=n.boss;if(!b)continue;const gap=b.z-n.squad.z;
+      for(const c of s.cues()){if(c.kind==='bossAdvance')trips.push([]);if(c.kind==='pattern'&&c.ok&&trips.length)trips.at(-1).push(gap<6?'near':gap<14?'mid':'far');}
+      if(z!==null&&Math.abs(b.z-z)>.05&&n.telegraphs.some(t=>t.quick))walked++;z=b.z;}
+    assert.ok(trips.length>=2,id);assert.ok(trips.slice(0,-1).every(t=>t.includes('near')&&t.includes('mid')),id+' '+JSON.stringify(trips));assert.ok(walked>60,id+' '+walked);
+  }
+});
+test('a king still gets its combo turn: throws and basics never take it',()=>{
+  for(const id of NAMED.map(x=>x+'-king')){const {cues}=play(id,{seconds:60,hp:9e4,troops:900});assert.ok(cues.some(c=>c.kind==='bossCombo'),id);}
+});
+test('a throw keeps its mark in a checkpoint, and only a throw may carry it',()=>{
+  const {s}=arena('city',{hp:9e5,troops:600});let c=null;
+  for(let i=0;i<60*20&&!c;i++){s.step({tx:0});const x=s.checkpoint();if(x.battle.foes.boss?.tele.some(t=>t.quick))c=clone(x);}
+  assert.ok(c);const bad=clone(c);delete bad.battle.foes.boss.tele.find(t=>t.quick).quick;assert.throws(()=>restoreCampaignSession({content,checkpoint:bad}));
+  const again=restoreCampaignSession({content,checkpoint:clone(c)});for(let i=0;i<600;i++){s.step({tx:0});again.step({tx:0});}assert.deepEqual(clone(again.checkpoint()),clone(s.checkpoint()));
 });
 
 test('real stages: a midboss shows its act and an average squad clears it',()=>{

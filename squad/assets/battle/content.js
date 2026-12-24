@@ -111,10 +111,11 @@ const bool = { type: 'boolean' };
 // Boss duel data (boss-duel.js). size: seconds of this squad's fire, capped at a share of the boss HP.
 const sizeRule = obj({ secs: pos(60), share: num({ min: 0.0001, max: 1 }) });
 const restRule = obj({ time: num({ min: 0.1, max: 10 }), exposed: num({ min: 1, max: 4 }) });
-// advance: every `every` s (first after `first`) the boss comes in to `keep` at `speed`: a melee one lands `strikes` close
-// patterns there, any other stays `stay` s with its `mix` basics; then it goes back to its own line.
-const advanceRule = obj({ first: num({ min: 0, max: 60 }), every: num({ min: 1, max: 60 }), keep: pos(40), speed: pos(30), side: opt(pos(30)), strikes: opt(num({ count: true, min: 1, max: 4 })), stay: opt(num({ min: 0.5, max: 20 })) });
-const styleRule = obj({ advance: opt(advanceRule), kind: enm(['brawl', 'hold', 'hop']), speed: pos(30), side: opt(pos(30)), reach: opt(pos(8)), keep: opt(pos(40)), every: opt(pos(30)), air: opt(pos(5)) });
+// advance: every `every` s (first after `first`) the boss leaves its line at `speed` along one of its `routes`: stops in
+// front of the squad, `hits` attacks at each (its close patterns at a `close` stop, basics elsewhere); then it goes back.
+// trail: while bodies it sent are on the road it follows them down to this distance.
+const advanceRule = obj({ first: num({ min: 0, max: 60 }), every: num({ min: 1, max: 60 }), speed: pos(30), side: opt(pos(30)), routes: arr(arr(obj({ keep: pos(40), hits: num({ count: true, min: 1, max: 4 }), close: opt(bool) }), 1, 6), 1, 4) });
+const styleRule = obj({ advance: opt(advanceRule), trail: opt(pos(40)), kind: enm(['brawl', 'hold', 'hop']), speed: pos(30), side: opt(pos(30)), reach: opt(pos(8)), keep: opt(pos(40)), every: opt(pos(30)), air: opt(pos(5)) });
 const comboStep = obj({ t: num({ min: 0, max: 20 }), warn: num({ min: 0.5, max: 5 }), lanes: opt(arr(num({ count: true, min: 0, max: 2 }), 1, 2)), aim: opt(bool), charge: opt(bool),
   light: opt(num({ count: true, min: 0, max: 2 })), show: opt(num({ min: 0.1, max: 5 })), feint: opt(num({ min: 0.1, max: 5 })) });
 const perLevel = arr(num({ min: 0, max: 1e6 }), 1, 10);
@@ -250,9 +251,11 @@ function semanticBoss(b, ctx) {
     if (!b.style) fail(at, 'REQUIRED', 'a phase style needs a boss style');
     if (s.advance) {
       const a = s.advance, slots = at === 'style' ? b.slots : b.phases[+at.split('.')[1]].slots, close = b.patterns.some(p => p.close && slots.some(x => x.role === p.role));
-      if (s.kind === 'brawl' || !(a.keep < s.keep)) fail(at + '.advance', 'RANGE', 'an advance comes nearer than the line the boss holds');
-      if ((a.strikes === undefined) === (a.stay === undefined) || close !== (a.strikes !== undefined)) fail(at + '.advance', 'REQUIRED', 'either strikes with a close pattern or a stay without one');
+      const stops = a.routes.flat();
+      if (s.kind === 'brawl' || !stops.every(x => x.keep <= s.keep)) fail(at + '.advance', 'RANGE', 'an advance comes nearer than the line the boss holds');
+      if (stops.some(x => x.close) !== close) fail(at + '.advance', 'REQUIRED', 'close stops exactly when the boss has a close pattern');
     }
+    if (s.trail && (s.kind !== 'hold' || !(s.trail < s.keep))) fail(at + '.trail', 'RANGE', 'only a boss that holds a line follows its bodies nearer');
     if (s.kind === 'brawl' ? !(s.side && s.reach && b.clash && b.stagger?.brawl) : s.kind === 'hold' ? !(s.side && s.keep) : !(s.keep && s.every && s.air)) fail(at, 'REQUIRED', 'missing numbers for ' + s.kind);
   }
   for (let i = 1; i < b.phases.length; i++) if (!(b.phases[i].below < b.phases[i - 1].below)) fail('phases.' + i + '.below', 'RANGE', 'phase thresholds strictly decrease');
@@ -265,7 +268,8 @@ function semanticBoss(b, ctx) {
       if (n && s.t < steps[n - 1].t) fail('patterns.' + i + '.combo.' + v + '.' + n + '.t', 'RANGE', 'steps are in time order');
       if (s.feint && n === steps.length - 1) fail('patterns.' + i + '.combo.' + v + '.' + n + '.feint', 'RANGE', 'the last step is real');
     }));
-    if (!b.style && (p.scene || p.kind === 'combo' || p.kind === 'pounce' || p.close || p.size)) fail('patterns.' + i, 'COMBINATION', 'acts need a boss style');
+    if (!b.style && (p.scene || p.kind === 'combo' || p.kind === 'pounce' || p.close || p.size || p.quick !== undefined)) fail('patterns.' + i, 'COMBINATION', 'acts need a boss style');
+    if (p.quick !== undefined && (p.kind || p.repeat || p.close || p.mix)) fail('patterns.' + i + '.quick', 'COMBINATION', 'a quick throw is a plain strike the boss adds by itself');
     if (p.scene && p.kind !== 'summon') fail('patterns.' + i + '.scene', 'RANGE', 'only a summon pattern has a scene');
     if ((p.scene || p.size) && !p.size) fail('patterns.' + i + '.size', 'REQUIRED', 'a scene sizes its bodies');
     if (p.scene === 'wall' && !p.rest) fail('patterns.' + i + '.rest', 'REQUIRED', 'a wall ends in a rest');
@@ -328,7 +332,8 @@ export const battleContracts = Object.freeze({
       patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }), kind: opt(enm(PATTERN_KINDS)),
         repeat: opt(obj({ count: num({ count: true, min: 2, max: 8 }), gap: num({ min: 0.05, max: 10 }) })), weight: opt(num({ min: 0.01, max: 100 })),
         // first: delay of the first start; mix: may join a running act; close: only from up close, during an advance; rest: exposed window after the act (combo, pounce, charge, wave).
-        first: opt(num({ min: 0, max: 60 })), mix: opt(bool), close: opt(bool), rest: opt(restRule), combo: opt(arr(arr(comboStep, 1, 12), 1, 8)), tempo: opt(num({ min: 0.5, max: 1 })),
+        // quick: thrown when the boss has warned nothing for this many seconds, also while it walks (a circle: its origin does not matter).
+        first: opt(num({ min: 0, max: 60 })), mix: opt(bool), close: opt(bool), quick: opt(num({ min: 0, max: 10 })), rest: opt(restRule), combo: opt(arr(arr(comboStep, 1, 12), 1, 8)), tempo: opt(num({ min: 0.5, max: 1 })),
         scene: opt(enm(SUMMON_SCENES)), size: opt(sizeRule), weak: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: num({ min: 0.0001, max: 1 }) })), life: opt(num({ min: 1, max: 30 })), find: opt(sizeRule),
         recoil: opt(obj({ ability: str, share: num({ min: 0.0001, max: 1 }), within: pos(40) })),
         foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)),
@@ -519,6 +524,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
         if (a.targeting.mode !== 'point' || !['circle', 'line', 'cone'].includes(a.shape.kind) || a.burst.count !== 1 || a.volley.count !== 1 || a.chain
           || !(d.kind === 'instant' || (d.kind === 'area' && d.anchor === 'fixed')))
           fail('bboss', x.id, 'patterns', 'pattern ability must be point / one shot / instant or fixed area / circle|line|cone: ' + id);
+        if (p.quick !== undefined && a.shape.kind !== 'circle') fail('bboss', x.id, 'patterns', 'a quick throw lands in a circle: ' + id);
         if (p.kind === 'charge' && a.shape.kind !== 'line') fail('bboss', x.id, 'patterns', 'charge pattern needs a line ability: ' + id);
         const warn = p.warn + (d.kind === 'area' ? d.delay.value : 0), need = fairWarn(dodgeDistance(a.shape), LANE_W);
         // A cone's dodge distance is its far-end width, so only constant-width shapes are checked against the road.

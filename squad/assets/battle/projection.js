@@ -32,7 +32,7 @@ const FLAME_ABILITIES = new Set(['l2ability:ally-special-flame','l2ability:ally-
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
  *  Boss strike/charge: shape at the fixed point from the fixed origin (ox/oz). Summon: a marker only (no damage shape). */
 export function telegraphShape(content, t) {
-  const base = { source: t.source ?? 'boss', ...(Number.isInteger(t.pat) ? { pat: t.pat } : {}), kind: t.kind ?? 'strike', x: t.x, z: t.z, ox: t.ox, oz: t.oz, dx: t.dx, dz: t.dz, at: t.at, judgeAt: t.judgeAt ?? t.at, ...(t.hideAt ? { hideAt: t.hideAt } : {}) };
+  const base = { source: t.source ?? 'boss', ...(Number.isInteger(t.pat) ? { pat: t.pat } : {}), kind: t.kind ?? 'strike', x: t.x, z: t.z, ox: t.ox, oz: t.oz, dx: t.dx, dz: t.dz, at: t.at, judgeAt: t.judgeAt ?? t.at, ...(t.hideAt ? { hideAt: t.hideAt } : {}), ...(t.quick ? { quick: true } : {}) };
   if (!t.ability || t.kind === 'summon') return { ...base, shape: t.kind === 'summon' ? 'marker' : t.shape ?? 'marker', length: t.length };
   const sh = content.l2.require('l2ability', t.ability).data.shape;
   return { ...base, shape: sh.kind, radius: len(sh.radius), length: len(sh.length), width: len(sh.width), angle: sh.angleDeg };

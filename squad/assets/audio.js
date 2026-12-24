@@ -281,6 +281,7 @@ export const sfx = {
     if (role === 'line' || role === 'drumroll' || role === 'summon') sfx.roar();
     else if (role === 'charge') sfx.stomp();
     else if (role === 'volley' || role === 'firespray') sfx.boom();
+    else if (role === 'jab') { tone(190, 0.12, { type: 'triangle', vol: 0.2, slide: 0.5, attack: 0.002 }); noise(0.1, { vol: 0.2, freq: 1100, q: 0.6, slide: 0.4 }); }   // 자주 나니 짧고 가볍게
     else {
       sfx.slam();
       if (ready('slamMid', 120)) { // 저음만으로는 폰 스피커에서 묻힌다
