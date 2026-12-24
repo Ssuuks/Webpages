@@ -49,7 +49,7 @@ export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false
     const id=def??(L===region.end?'bboss:'+region.mapId:c1BossDef(levelAt(BIOMES.findIndex(b=>b.id===region.mapId),1),1));
     const mid=midBossLabel(id);
     if(mid)return {name:mid,kind:'중간보스',title:'지역 수문장',line:''};
-    if(L===region.end&&region.mapId==='park')return {name:'마지막 퍼레이드 차',title:'놀이공원의 마지막 행렬',line:''};
+    if(L===region.end&&region.mapId==='park')return {name:'마지막 퍼레이드 차',title:'놀이공원의 마지막 행렬',line:'마지막 퍼레이드가 시작됩니다~'};
     return BIOMES.find(b=>b.id===region.mapId)?.boss??null;
   }
   const authored = outsideCampaign ? null : c1BossDef(L,cycle);

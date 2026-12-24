@@ -247,6 +247,10 @@ const TAG_INFO = {
 /** 난이도 표시(어려움 · 매우 어려움 등)의 이름과 보상 배수. */
 export const levelTagInfo=tag=>({...TAG_INFO[Object.hasOwn(TAG_INFO,tag)?tag:'']});
 
+/** 지금 판의 보스 등급. 본편은 판이 정한 등급, 무한모드는 구간 등급이다(구간의 가상 레벨 번호로 셈하면 대왕 구간이 정예로 나온다).
+ * 둘 다 없으면 undefined — 부르는 쪽이 levelTag로 채운다 */
+export const liveBossTag = (s) => s.battleTag ?? (s.endless ? s.params?.tag : undefined);
+
 /* BT-C(2026-12-14): 1회차는 지역 끝(c1.js — L15 · 35 · 55 · 75 · 95 · 115)이 대왕(매우 어려움)이고, 지역 안 5의 배수가 정예(어려움)다.
    2회차부터(cyctable.js — 60판 · 10판 장)는 예전처럼 10의 배수가 대왕. 판 구성 · 표시 · 코인 · 구조 · 별이 모두 이 등급을 쓴다 */
 export function levelTag(L, cycle = 1) {

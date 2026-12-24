@@ -6,7 +6,7 @@ import {
   progress, radius, newEndless, segInfo, expectAt,
   CARD, WEAPON, offerOf, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   relicsOf, mutLv, mutRaw, enhN, tierMax, spMax, spEscort, fxCan,
-  fmtN, bldSpeed, MILESTONE, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, comboParts, comboList, LANES, segMood, petsOf,
+  fmtN, bldSpeed, MILESTONE, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, comboParts, comboList, LANES, segMood, petsOf, liveBossTag,
 } from './core.js';
 import { RELIC_COL, WTIER, troopBoost } from './render.js';
 import { troopPromotionTier } from './battle/growth.js';
@@ -1010,7 +1010,7 @@ function renderVillageTabs(id,inTown) {
   nav.hidden=active==='daily';   // 모닥불은 탭이 하나라 화면 제목만 두고 아래 3묶음만 붙인다
   nav.setAttribute('aria-label',group.name+' 기능');nav.replaceChildren();
   const tabs=document.createElement('div');tabs.className='village-tab-list';
-  // SSD7 훈련소 틀은 영웅·강화 화면만(연구소는 아직 시안이 없어 기존 모양 + 마을 HOME)
+  // SSD7 훈련소 틀은 영웅·강화 화면만(연구소는 아직 시안이 없어 기존 모양 + 마을)
   const ssdFrame=group.id==='training'&&(id==='scrHero'||id==='scrUpg');
   for(const tab of group.tabs){
     const btn=document.createElement('button');btn.type='button';btn.className=records?'record-tab':id==='scrLevels'?'map-tab':ssdFrame?'ssd-tab':'btn small';
@@ -1019,7 +1019,7 @@ function renderVillageTabs(id,inTown) {
     btn.addEventListener('click',()=>openBuilding(tab));tabs.append(btn);
   }
   nav.append(tabs);
-  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을 HOME';home.hidden=ssdFrame||records||id==='scrLevels';
+  const home=document.createElement('button');home.type='button';home.className='btn small village-home';home.textContent='마을';home.hidden=ssdFrame||records||id==='scrLevels';
   home.addEventListener('click',()=>goTitle(true));if(!records)nav.append(home);
   screen.dataset.villageGroup=group.id;
   if(records)return group.name;
@@ -4454,7 +4454,7 @@ async function resumeOwned() {
   tutorial = false;
   lastSaveT = s.t;
   setHudLevel();
-  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, s.battleTag??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, liveBossTag(s)??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
   prepBiome(lv.L, s.cyc, s.mode);
   $('bossBar').hidden = !(s.boss && !s.boss.dead);   // 무한모드: 쓰러진 보스(다음 구간·3택 1을 기다리는 중)의 빈 막대는 띄우지 않는다
   $('bossBar').classList.toggle('rage', !!(s.boss && s.boss.enraged));
@@ -4775,7 +4775,7 @@ function handleEvents(ev) {
       case 'boss':
         sfx.bossIn((s.battleTag??tagOf(lv.L).tag) === 'super');
         bossQ = 4;
-        { const band = bossBand(cyc, lv.L, s.battleTag??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+        { const band = bossBand(cyc, lv.L, liveBossTag(s)??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
         setBossPats();
         showBossBarLater();
         if (run) run.arenaN = s.squad.n;

@@ -1,4 +1,4 @@
-/* 전 화면 공통 하단 네 칸: 홈 · 작전본부 · 훈련소 · 모닥불.
+/* 전 화면 공통 하단 네 칸: 마을 · 작전본부 · 훈련소 · 모닥불.
    마을 홈과 기능군 화면이 같은 마크업 · 같은 CSS(.village-groups)를 써서 크기와 위치가 같다(상단 topbar.js와 같은 방식). */
 export function fillBottomNav(nav, groups, current, onPick, hasNews = () => false) {
   nav.classList.add('village-groups');

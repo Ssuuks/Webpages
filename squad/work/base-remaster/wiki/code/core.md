@@ -122,6 +122,7 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `levelParams` |  |  | 레벨 기준값 |
 | `levelTag` | 공개 |  | BT-C(2026-12-14): 1회차는 지역 끝(c1.js — L15 · 35 · 55 · 75 · 95 · 115)이 대왕(매우 어려움)이고, 지역 안 5의 배수가 정예(어려움)다 |
 | `levelTagInfo` | 공개 |  | 난이도 표시(어려움 · 매우 어려움 등)의 이름과 보상 배수 |
+| `liveBossTag` | 공개 |  | 지금 판의 보스 등급. 본편은 판이 정한 등급, 무한모드는 구간 등급이다(구간의 가상 레벨 번호로 셈하면 대왕 구간이 정예로 나온다) |
 | `logX` |  |  |  |
 | `lxAdd` |  |  |  |
 | `lxAt` |  |  |  |
