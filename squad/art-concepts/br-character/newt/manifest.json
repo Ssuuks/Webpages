@@ -507,15 +507,63 @@
       }
     ],
     "campfireMotion": {
-      "assetId": "yeongcha_front_v08_transparent_v03_camp_webp",
+      "assetId": "yeongcha_front_v08_transparent_v03_camp_webp_display",
       "role": "campfire-selected-hero-motion",
-      "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp.webp",
+      "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
         "product.campfire.motion.newt"
       ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
+        "originalSha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
+        "previousCampfireWebP": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "640e0d3d63661bbc30314a813c5cc057c38df7fe2dc90591ebc61f2e2b18dc9d",
+        "displayGif": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-display.gif",
+        "displayGifSha256": "585611c99fdb62e06ae9ea79c6b1919724c8794567810e7bd5b7d9baa010511a",
+        "sourceUnchanged": true,
+        "derivation": "v03 display derivative; separate indicator component alpha cleared; original VP8 color bitstream retained and decoded outside-mask RGBA exactly identical."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1483078,
+      "sha256": "71d6386b0ababee977248c8c6906fee88291af88a98317d1bbcb04ac89cab14e",
+      "gitBlobSha": "6bb5dd535ddf8c320af7b36e3374019e26085d80",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "yeongcha_front_v08_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
         "originalSha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
@@ -556,6 +604,46 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "yeongcha_front_v08_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 2269068,
+      "sha256": "585611c99fdb62e06ae9ea79c6b1919724c8794567810e7bd5b7d9baa010511a",
+      "gitBlobSha": "44b3531b78acc60dd33815121056923487251776",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
+        "rawOriginalSha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
+        "retainedTransparentGif": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif",
+        "retainedTransparentSha256": "59aeef52e9a1a59a1ac05a23db2a6b81516629fbcc268af1426d6c891101ef0c",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v03 display derivative; separate indicator component alpha cleared; original VP8 color bitstream retained and decoded outside-mask RGBA exactly identical.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": true,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
     }
   }

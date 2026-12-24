@@ -337,15 +337,63 @@
       }
     ],
     "campfireMotion": {
-      "assetId": "ddalkkak_front_peace_v03_transparent_v03_camp_webp",
+      "assetId": "ddalkkak_front_peace_v03_transparent_v03_camp_webp_display",
       "role": "campfire-selected-hero-motion",
-      "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03-camp.webp",
+      "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
         "product.campfire.motion.click"
       ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03.gif",
+        "originalSha256": "ba7e2db5ce4b53c774fcba43e4d3bca8731d5f7e44a6d9f0324d76e7e1dcd592",
+        "previousCampfireWebP": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "6e0acd165643444b1e785d680e1b9d1871908aba938b22a94475f16e0888a348",
+        "displayGif": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-display.gif",
+        "displayGifSha256": "a7293acbba96082af78413a61dfab6166958a0cd39398ceb9ae39cf70068e0ca",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1285450,
+      "sha256": "7b640f2cd7e6801ed1d0827c5a896234a2d1931dc361f0c8242acf42ce641920",
+      "gitBlobSha": "9222a0e95927f0b1ff813aa2a82f4f80b9bd910f",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "ddalkkak_front_peace_v03_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03.gif",
         "originalSha256": "ba7e2db5ce4b53c774fcba43e4d3bca8731d5f7e44a6d9f0324d76e7e1dcd592",
@@ -386,6 +434,46 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "ddalkkak_front_peace_v03_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 1985040,
+      "sha256": "a7293acbba96082af78413a61dfab6166958a0cd39398ceb9ae39cf70068e0ca",
+      "gitBlobSha": "d65542035ae24b4704a8c9804c97f965ddf97b43",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03.gif",
+        "rawOriginalSha256": "ba7e2db5ce4b53c774fcba43e4d3bca8731d5f7e44a6d9f0324d76e7e1dcd592",
+        "retainedTransparentGif": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif",
+        "retainedTransparentSha256": "1e77253cee489515e3fcab0d5db87dc36805ae72e6795c628d6fc334031a6b6f",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
     }
   }

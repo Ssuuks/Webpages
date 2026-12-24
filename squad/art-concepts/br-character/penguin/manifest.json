@@ -1093,15 +1093,63 @@
       }
     ],
     "campfireMotion": {
-      "assetId": "br_a1_bangul_headset_loop_v01_transparent_v03_camp_webp",
+      "assetId": "br_a1_bangul_headset_loop_v01_transparent_v03_camp_webp_display",
       "role": "campfire-selected-hero-motion",
-      "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03-camp.webp",
+      "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
         "product.campfire.motion.penguin"
       ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01.gif",
+        "originalSha256": "4f9fc98dbb612022ec8008cf8cf4ab1fed2f351e4ea257ca1583d3ce00bb03f6",
+        "previousCampfireWebP": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "1e6352d61de4d59395b53882bffb54bfbf739a8542f6718b3038cabe681464c3",
+        "displayGif": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-display.gif",
+        "displayGifSha256": "bf6ce07ec7624fbeaf478636d78352403dc21adc9df2863e573305cb15bfcd65",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 946532,
+      "sha256": "2db6e4980effddf484e83b34c5fe3588cd4a9cbcd678a6e09bebbd1ad91d4c3f",
+      "gitBlobSha": "28733507fa7341c54096587b1aa1d6fb88c9058a",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "br_a1_bangul_headset_loop_v01_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01.gif",
         "originalSha256": "4f9fc98dbb612022ec8008cf8cf4ab1fed2f351e4ea257ca1583d3ce00bb03f6",
@@ -1142,6 +1190,46 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "br_a1_bangul_headset_loop_v01_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 1437802,
+      "sha256": "bf6ce07ec7624fbeaf478636d78352403dc21adc9df2863e573305cb15bfcd65",
+      "gitBlobSha": "07ba2fa6c3013a32c63b54b12eaad365d2e894e6",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01.gif",
+        "rawOriginalSha256": "4f9fc98dbb612022ec8008cf8cf4ab1fed2f351e4ea257ca1583d3ce00bb03f6",
+        "retainedTransparentGif": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif",
+        "retainedTransparentSha256": "6cbd245e953fab18ba2caec262fd3f6412942125f1261e49734890da2527e9c1",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
     }
   }

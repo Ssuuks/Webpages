@@ -424,15 +424,63 @@
       }
     ],
     "campfireMotion": {
-      "assetId": "br_a1_sprite_walk_cutout_v09_transparent_v03_camp_webp",
+      "assetId": "br_a1_sprite_walk_cutout_v09_transparent_v03_camp_webp_display",
       "role": "campfire-selected-hero-motion",
-      "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03-camp.webp",
+      "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
         "product.campfire.motion.sprite"
       ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif",
+        "originalSha256": "34886aae180921231335a6ec52886203995983539806e5c49c82ca59b1ec4248",
+        "previousCampfireWebP": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "d7f7cb1f86b82de6742736e9078f057f036e6d94e1ea24aefc2f30ef83767306",
+        "displayGif": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-display.gif",
+        "displayGifSha256": "a03162930fe4915accb101e5e3f7b9ca1269f4831a1c81a94a338a2c418dbf9a",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1063410,
+      "sha256": "8ff3b9d494a6c9ed5518233302a8096d438b81629a74de79fce74bbc3afbb4d2",
+      "gitBlobSha": "b6a7d6df0351b22e85110477d81c1776a20201b8",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "16 frames indicator overlaps boots; only detached and unambiguously mint pixels removed; small residual preserved to avoid damaging boot.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "br_a1_sprite_walk_cutout_v09_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif",
         "originalSha256": "34886aae180921231335a6ec52886203995983539806e5c49c82ca59b1ec4248",
@@ -473,6 +521,46 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "br_a1_sprite_walk_cutout_v09_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 1745046,
+      "sha256": "a03162930fe4915accb101e5e3f7b9ca1269f4831a1c81a94a338a2c418dbf9a",
+      "gitBlobSha": "66cdbfdf254e37bb572827801e1d165633b34c7c",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif",
+        "rawOriginalSha256": "34886aae180921231335a6ec52886203995983539806e5c49c82ca59b1ec4248",
+        "retainedTransparentGif": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif",
+        "retainedTransparentSha256": "844b28aa931393e64e441cc6b2d52e2a28ee44583eb16f9abf6ba7f061b30b33",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "16 frames indicator overlaps boots; only detached and unambiguously mint pixels removed; small residual preserved to avoid damaging boot.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
     }
   }

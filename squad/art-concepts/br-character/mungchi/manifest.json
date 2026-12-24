@@ -298,15 +298,63 @@
       }
     ],
     "campfireMotion": {
-      "assetId": "br_a1_mungchi_megaphone_loop_v01_transparent_v03_camp_webp",
+      "assetId": "br_a1_mungchi_megaphone_loop_v01_transparent_v03_camp_webp_display",
       "role": "campfire-selected-hero-motion",
-      "path": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03-camp.webp",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
         "product.campfire.motion.mungchi"
       ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01.gif",
+        "originalSha256": "a77c4932bca8c974005784bebb01170e6bc2f61f573c3015fc553a1ca3b9cfff",
+        "previousCampfireWebP": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "bc6940c9d55dc50cc8ffd1b40bafe816669539cacae1375d2a627541b3288c30",
+        "displayGif": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-display.gif",
+        "displayGifSha256": "886f93c480d417d0bf1826a91d6ccf668d17d7049d2e52039232de76a90ac1f3",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1329178,
+      "sha256": "b489416eb8948931e057a6c1158137da604afc4edcb866f963e2d4596cd78cdb",
+      "gitBlobSha": "f5bc44b1e61580025775f5c6ef82a33b30c2e4bf",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "br_a1_mungchi_megaphone_loop_v01_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01.gif",
         "originalSha256": "a77c4932bca8c974005784bebb01170e6bc2f61f573c3015fc553a1ca3b9cfff",
@@ -347,7 +395,115 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "br_a1_mungchi_megaphone_loop_v01_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 1869609,
+      "sha256": "886f93c480d417d0bf1826a91d6ccf668d17d7049d2e52039232de76a90ac1f3",
+      "gitBlobSha": "fdf19590588ff514f282f76188db4a02d3c8ebd6",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01.gif",
+        "rawOriginalSha256": "a77c4932bca8c974005784bebb01170e6bc2f61f573c3015fc553a1ca3b9cfff",
+        "retainedTransparentGif": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif",
+        "retainedTransparentSha256": "8fcfc1b9e455904c3bd916d1f7c44afed9ec3a370aeaa5aff595499782888a09",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
-    }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v02-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24 18:47 KST 원본 채택, 18:52 잔색 추가 보정, 18:57 표시용 파생 일괄 사용자 승인",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-gemini-v01.gif",
+            "format": "GIF",
+            "bytes": 2635312,
+            "sha256": "2d2e9a9200656197449bd4c6ad4e2d5cd34a2fe2f9fade9c917e7b0fb3bfc5d0",
+            "gitBlobSha": "3a91a9d4fb0abd550859d26168ec1542b6fcf6bc",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": []
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-gemini-v01-transparent-v04.gif",
+            "format": "GIF",
+            "bytes": 1932499,
+            "sha256": "63f92381e658af66ec15d59eb9c1f7cdb317ad404a5a543144948b717adbf92a",
+            "gitBlobSha": "9bd4a2adbb9397ec565b11f2b460112f64c5940c",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": []
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-gemini-v01-transparent-display.gif",
+            "format": "GIF",
+            "bytes": 1929881,
+            "sha256": "e4e49c10a0c2bfe85464e5a07158efc467a24a9ec1026e4b906843e64de64347",
+            "gitBlobSha": "0459e869f1e47248f31a30abd926347b9a17b442",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": []
+          }
+        ],
+        "observedMotion": "웃는 얼굴·확성기 유지, 스카프 바람과 작은 자세 변화, 고정 전신",
+        "verified": "원본/정리/표시용 모두 30프레임·3초 반복, 표시 영역 밖 동일 픽셀. 원본 생성 표시 보존. 제품 미연결."
+      }
+    ]
   }
 }

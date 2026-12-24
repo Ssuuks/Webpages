@@ -337,15 +337,63 @@
       }
     ],
     "campfireMotion": {
-      "assetId": "br_a1_bori_notebook_green_v04_transparent_v03_camp_webp",
+      "assetId": "br_a1_bori_notebook_green_v04_transparent_v03_camp_webp_display",
       "role": "campfire-selected-hero-motion",
-      "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03-camp.webp",
+      "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
         "product.campfire.motion.bori"
       ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04.gif",
+        "originalSha256": "f3821e003d895cd7fd42fcbe3898537a7c4364a0e9f1d11123f225fb7bf9a0a9",
+        "previousCampfireWebP": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "d9ad096351e75b344664901614cbd8ca11fab4d70c1efa1a336e9f3394998ee0",
+        "displayGif": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-display.gif",
+        "displayGifSha256": "38d0ca5eb12d2942257353c8d34c93d871bd92a9585519ab74ea81a45a983b44",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1218920,
+      "sha256": "66f90d76635d344817eaa90f18f30403ec598b0801919208cfcf75f2b406b5ae",
+      "gitBlobSha": "de3107a9984c33517528f1bcea6e14c1b0094d03",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "br_a1_bori_notebook_green_v04_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04.gif",
         "originalSha256": "f3821e003d895cd7fd42fcbe3898537a7c4364a0e9f1d11123f225fb7bf9a0a9",
@@ -386,6 +434,46 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "br_a1_bori_notebook_green_v04_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 2033785,
+      "sha256": "38d0ca5eb12d2942257353c8d34c93d871bd92a9585519ab74ea81a45a983b44",
+      "gitBlobSha": "cfb862839eee70b7e48002841c9ddb7897d56f9d",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04.gif",
+        "rawOriginalSha256": "f3821e003d895cd7fd42fcbe3898537a7c4364a0e9f1d11123f225fb7bf9a0a9",
+        "retainedTransparentGif": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif",
+        "retainedTransparentSha256": "30fa01696d30e44542d2142d652fe3fbd9c58fa53210fbd57910bf291df8781c",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
     }
   }

@@ -1776,15 +1776,63 @@
       }
     ],
     "campfireMotion": {
-      "assetId": "br_a1_fox_front_v11_transparent_v03_camp_webp",
+      "assetId": "br_a1_fox_front_v11_transparent_v03_camp_webp_display",
       "role": "campfire-selected-hero-motion",
-      "path": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp.webp",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
         "product.campfire.motion.fox"
       ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/moru-sol/moru-front-v11.gif",
+        "originalSha256": "27d1b1d30c36f685392ca4da6d55429effa71390f37b871396b44c1efbfd707a",
+        "previousCampfireWebP": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "2ae52d35bc75bf5a59eda542332d2e566c90c4f2d202c6901c15fd295f1f872e",
+        "displayGif": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-display.gif",
+        "displayGifSha256": "e8cce97fa0c243a9bb9b9b12efeb38ae69122da6d1e1cb9553fedd9914d75766",
+        "sourceUnchanged": true,
+        "derivation": "v03 display derivative; separate indicator component alpha cleared; original VP8 color bitstream retained and decoded outside-mask RGBA exactly identical."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1090556,
+      "sha256": "3e47507899010d9870d067b18577ef9c13f873aa360603d43764e34fb12183df",
+      "gitBlobSha": "6193feb373f2e774d9f917359c66e9506f0e2af7",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "br_a1_fox_front_v11_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/moru-sol/moru-front-v11.gif",
         "originalSha256": "27d1b1d30c36f685392ca4da6d55429effa71390f37b871396b44c1efbfd707a",
@@ -1825,6 +1873,46 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "br_a1_fox_front_v11_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 1694741,
+      "sha256": "e8cce97fa0c243a9bb9b9b12efeb38ae69122da6d1e1cb9553fedd9914d75766",
+      "gitBlobSha": "e94b193712461f5d0b86b1d499d4e6d23978e599",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/moru-sol/moru-front-v11.gif",
+        "rawOriginalSha256": "27d1b1d30c36f685392ca4da6d55429effa71390f37b871396b44c1efbfd707a",
+        "retainedTransparentGif": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif",
+        "retainedTransparentSha256": "8c7bc93a47ec2ff05607aee8ad21b45ee9c1ce025aeaad26c4c9d9042ef0ab8b",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v03 display derivative; separate indicator component alpha cleared; original VP8 color bitstream retained and decoded outside-mask RGBA exactly identical.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": true,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
     }
   }
