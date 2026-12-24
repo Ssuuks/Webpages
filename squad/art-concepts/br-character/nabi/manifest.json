@@ -425,12 +425,10 @@
         "assetId": "br_a1_nabi_radio_key_green_v01_transparent_v03",
         "role": "fullbody-transparent-motion-derivative",
         "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif",
-        "status": "ADOPTED",
-        "referenceOnly": false,
-        "productApplied": true,
-        "assetKeys": [
-          "product.campfire.motion.nabi"
-        ],
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
         "userApprovedBatchMethod": true,
         "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
         "source": {
@@ -478,17 +476,63 @@
           "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
           "transparentFraction": 0.6185,
           "markRegionMinNontransparentPixels": 203,
-          "productDisplay": "INTEGRATION_PENDING_BROWSER_QA",
+          "productDisplay": "NOT_APPLIED; separate WebP product derivative below",
           "originalFramingLimitations": null
-        },
-        "productBinding": {
-          "screen": "scrSocial",
-          "slot": "campScene",
-          "approval": "2026-12-24 18:13 KST 사용자: 모닥불 이미지를 이걸로 교체, 같은 크기로. VN/합류/편성에는 미연결.",
-          "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
         }
       }
-    ]
+    ],
+    "campfireMotion": {
+      "assetId": "br_a1_nabi_radio_key_green_v01_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03-camp.webp",
+      "status": "ADOPTED",
+      "referenceOnly": false,
+      "productApplied": true,
+      "assetKeys": [
+        "product.campfire.motion.nabi"
+      ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01.gif",
+        "originalSha256": "2fddda18f18f8c4120ffc65653440e496ed7d05b2813f916262761dc7488b470",
+        "approvedTransparentGif": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif",
+        "gifSha256": "392ee97c1280e88455bb6e2c833d9d6bcb33d0372376f9a5a48637cc2e16e4ec",
+        "sourceUnchanged": true,
+        "derivation": "same v03 soft-alpha contour frames before GIF palette reduction (cat approved APNG master); WebP q90, method 3, alpha quality 100"
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1312672,
+      "sha256": "ffa750d292a18387eea6b5d3cf1cb216213701243c5caf6c35d683c9d46c4161",
+      "gitBlobSha": "318c91a760952a138fd7d51a157082feaea57c75",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "maxAlphaError": 0,
+        "opaquePixelPSNRdB": 34.03,
+        "representativeFrames": [
+          0,
+          15
+        ],
+        "lightAndDarkCompositeReview": "PASS",
+        "productDisplay": "INTEGRATION_PENDING_BROWSER_QA"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    }
   },
   "runtimeCanvasNormalization": {
     "scope": "join and VN, no new art or character-specific display scale",

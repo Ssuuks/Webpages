@@ -1036,12 +1036,10 @@
         "assetId": "br_a1_bangul_headset_loop_v01_transparent_v03",
         "role": "fullbody-transparent-motion-derivative",
         "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif",
-        "status": "ADOPTED",
-        "referenceOnly": false,
-        "productApplied": true,
-        "assetKeys": [
-          "product.campfire.motion.penguin"
-        ],
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
         "userApprovedBatchMethod": true,
         "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
         "source": {
@@ -1089,16 +1087,62 @@
           "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
           "transparentFraction": 0.7289,
           "markRegionMinNontransparentPixels": 196,
-          "productDisplay": "INTEGRATION_PENDING_BROWSER_QA",
+          "productDisplay": "NOT_APPLIED; separate WebP product derivative below",
           "originalFramingLimitations": null
-        },
-        "productBinding": {
-          "screen": "scrSocial",
-          "slot": "campScene",
-          "approval": "2026-12-24 18:13 KST 사용자: 모닥불 이미지를 이걸로 교체, 같은 크기로. VN/합류/편성에는 미연결.",
-          "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
         }
       }
-    ]
+    ],
+    "campfireMotion": {
+      "assetId": "br_a1_bangul_headset_loop_v01_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03-camp.webp",
+      "status": "ADOPTED",
+      "referenceOnly": false,
+      "productApplied": true,
+      "assetKeys": [
+        "product.campfire.motion.penguin"
+      ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01.gif",
+        "originalSha256": "4f9fc98dbb612022ec8008cf8cf4ab1fed2f351e4ea257ca1583d3ce00bb03f6",
+        "approvedTransparentGif": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif",
+        "gifSha256": "6cbd245e953fab18ba2caec262fd3f6412942125f1261e49734890da2527e9c1",
+        "sourceUnchanged": true,
+        "derivation": "same v03 soft-alpha contour frames before GIF palette reduction (cat approved APNG master); WebP q90, method 3, alpha quality 100"
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1036864,
+      "sha256": "1e6352d61de4d59395b53882bffb54bfbf739a8542f6718b3038cabe681464c3",
+      "gitBlobSha": "64cb0325c540d2ebfd28d33ec2a4b80313849f77",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "maxAlphaError": 0,
+        "opaquePixelPSNRdB": 32.78,
+        "representativeFrames": [
+          0,
+          15
+        ],
+        "lightAndDarkCompositeReview": "PASS",
+        "productDisplay": "INTEGRATION_PENDING_BROWSER_QA"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    }
   }
 }

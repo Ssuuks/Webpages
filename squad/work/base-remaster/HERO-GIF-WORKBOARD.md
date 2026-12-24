@@ -22,21 +22,21 @@
 
 ## 2026-12-24 전신 투명 파생 11종 (모닥불 전용)
 
-사용자가 승인한 쪽지 v03 수준의 분리·외곽선 보완을 나머지 단색 전신 원본에 일괄 적용했다. 원본과 배경 있는 연출은 보존한다. 전부 360×640, 30프레임, 100ms/프레임, 3초 반복. 18:13 사용자 승인: 모닥불 선택 동료 이미지에만 같은 크기로 GIF 적용, 그 외 정지 원화 정책 유지.
+사용자가 승인한 쪽지 v03 수준의 분리·외곽선 보완을 나머지 단색 전신 원본에 일괄 적용했다. 원본과 배경 있는 연출은 보존한다. 전부 360×640, 30프레임, 100ms/프레임, 3초 반복. 18:13 사용자 승인: 모닥불 선택 동료 이미지에만 같은 크기로 모션 적용. 18:23 사용자 승인에 따라 제품용은 animated WebP(q90, 알파 품질 100)로 경량화하고, GIF는 제작용으로 보존한다.
 
 | 영웅 | 투명 전신 GIF | 상태 |
 |---|---|---|
-| 보리 | [bori-gemini-notebook-green-v04-transparent-v03.gif](../../art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 나비 | [nabi-radio-key-green-v01-transparent-v03.gif](../../art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 방울 | [bangul-headset-loop-v01-transparent-v03.gif](../../art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 뭉치 | [mungchi-megaphone-loop-v01-transparent-v03.gif](../../art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 모루 | [moru-front-v11-transparent-v03.gif](../../art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 쪽지 | [jjokji-front-v01-transparent-v03.gif](../../art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 이슬 | [iseul-walk-cutout-v09-transparent-v03.gif](../../art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 영차 | [yeongcha-front-v08-transparent-v03.gif](../../art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 짤랑 | [jjallang-front-keygreen-v01-transparent-v03.gif](../../art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 으뜸 | [eutteum-front-keygreen-v02-transparent-v03.gif](../../art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
-| 딸깍 | [ddalkkak-front-peace-v03-transparent-v03.gif](../../art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif) | 파생 등록·검수, 모닥불 전용 |
+| 보리 | [bori-gemini-notebook-green-v04-transparent-v03.gif](../../art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 나비 | [nabi-radio-key-green-v01-transparent-v03.gif](../../art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 방울 | [bangul-headset-loop-v01-transparent-v03.gif](../../art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 뭉치 | [mungchi-megaphone-loop-v01-transparent-v03.gif](../../art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 모루 | [moru-front-v11-transparent-v03.gif](../../art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 쪽지 | [jjokji-front-v01-transparent-v03.gif](../../art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 이슬 | [iseul-walk-cutout-v09-transparent-v03.gif](../../art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 영차 | [yeongcha-front-v08-transparent-v03.gif](../../art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 짤랑 | [jjallang-front-keygreen-v01-transparent-v03.gif](../../art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 으뜸 | [eutteum-front-keygreen-v02-transparent-v03.gif](../../art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
+| 딸깍 | [ddalkkak-front-peace-v03-transparent-v03.gif](../../art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif) | GIF 정본·WebP 모닥불 전용 |
 
 ## 인연 컷
 

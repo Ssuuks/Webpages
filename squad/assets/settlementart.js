@@ -14,7 +14,7 @@ export const VILLAGE_UI_ART = Object.freeze([
 ].map(id=>productImage('product.assets.ui.icons.'+id)));
 
 // Campfire only: keep the existing static portrait visible while the selected
-// joined hero's GIF loads. No speculative requests or changes to the VN/join assets.
+// joined hero's animated WebP loads. No speculative requests or changes to the VN/join assets.
 export function campfireActor(id, pose, still = () => false) {
   const actor = new Image();
   actor.alt = ''; actor.src = pose;
@@ -25,7 +25,7 @@ export function campfireActor(id, pose, still = () => false) {
     if (actor.isConnected && !still()) actor.replaceWith(moving);
   };
   moving.src = motion;
-  return actor; // failed/offline GIF leaves the original still in place
+  return actor; // failed/offline motion leaves the original still in place
 }
 
 // Background keys resolve to assets/town/story-<key>.webp.

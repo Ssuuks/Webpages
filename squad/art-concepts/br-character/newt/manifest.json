@@ -450,12 +450,10 @@
         "assetId": "yeongcha_front_v08_transparent_v03",
         "role": "fullbody-transparent-motion-derivative",
         "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif",
-        "status": "ADOPTED",
-        "referenceOnly": false,
-        "productApplied": true,
-        "assetKeys": [
-          "product.campfire.motion.newt"
-        ],
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
         "userApprovedBatchMethod": true,
         "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
         "source": {
@@ -503,16 +501,62 @@
           "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
           "transparentFraction": 0.6469,
           "markRegionMinNontransparentPixels": 476,
-          "productDisplay": "INTEGRATION_PENDING_BROWSER_QA",
+          "productDisplay": "NOT_APPLIED; separate WebP product derivative below",
           "originalFramingLimitations": null
-        },
-        "productBinding": {
-          "screen": "scrSocial",
-          "slot": "campScene",
-          "approval": "2026-12-24 18:13 KST 사용자: 모닥불 이미지를 이걸로 교체, 같은 크기로. VN/합류/편성에는 미연결.",
-          "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
         }
       }
-    ]
+    ],
+    "campfireMotion": {
+      "assetId": "yeongcha_front_v08_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp.webp",
+      "status": "ADOPTED",
+      "referenceOnly": false,
+      "productApplied": true,
+      "assetKeys": [
+        "product.campfire.motion.newt"
+      ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
+        "originalSha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
+        "approvedTransparentGif": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif",
+        "gifSha256": "59aeef52e9a1a59a1ac05a23db2a6b81516629fbcc268af1426d6c891101ef0c",
+        "sourceUnchanged": true,
+        "derivation": "same v03 soft-alpha contour frames before GIF palette reduction (cat approved APNG master); WebP q90, method 3, alpha quality 100"
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1488148,
+      "sha256": "640e0d3d63661bbc30314a813c5cc057c38df7fe2dc90591ebc61f2e2b18dc9d",
+      "gitBlobSha": "93fa1962bbe7fa48550c8217a3a5dd942299c7d7",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "maxAlphaError": 0,
+        "opaquePixelPSNRdB": 31.92,
+        "representativeFrames": [
+          0,
+          15
+        ],
+        "lightAndDarkCompositeReview": "PASS",
+        "productDisplay": "INTEGRATION_PENDING_BROWSER_QA"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    }
   }
 }
