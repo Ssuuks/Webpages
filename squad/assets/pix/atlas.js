@@ -15,7 +15,7 @@ import {BG3_HERO_FORMAT} from './matrix.js';
      두 칸은 같은 접지점(anchor)과 같은 논리 내용 크기를 갖는다. HD 원본이 없거나 규격이 안 맞으면 그 시트는 예전 그대로 굽는다. */
 import { SHEETS, PAL, OUT, ICONS, ICON_PAL_EXPORT } from './art.js';
 import { BOSS_DIRECT } from './boss-direct.js';
-import { Raster, frameRaster, outline, downscale, silhouette, toRGBA, rgb } from './raster.js';
+import { Raster, frameRaster, outline, downscale, heated, toRGBA, rgb } from './raster.js';
 
 const PAGE = 1024;
 const GPAGE = 256;
@@ -708,7 +708,7 @@ export function createAtlas(opt = {}) {
           per.push(put(R, pk));
           if (!vn && sh.flash) {
             if (!rec.white[i]) rec.white[i] = [];
-            rec.white[i].push(put(silhouette(R), pk));
+            rec.white[i].push(put(heated(R), pk));
           }
           yield;
           if (pk.dead) return;   // 굽는 사이 그 묶음을 비웠다(evict) — 버린 페이지에 더 굽지 않는다
@@ -753,7 +753,7 @@ export function createAtlas(opt = {}) {
       per.push(lo);
       if (white) {
         if (!white[i]) white[i] = [];
-        const wl = put(silhouette(Lr), pk), wh = s === 1 ? wl : put(silhouette(Hr), pk);
+        const wl = put(heated(Lr), pk), wh = s === 1 ? wl : put(heated(Hr), pk);
         wl.ax = lo.ax; wl.ay = lo.ay; wl.mx = lo.mx; wl.my = lo.my;
         wl.hd = { ...lo.hd, img: wh.img, sx: wh.sx, sy: wh.sy };
         white[i].push(wl);

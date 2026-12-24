@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHeroVfx,isSniperHit} from '../../assets/pix/hero-vfx.js';
+import './sheet.mjs';
 import {battle} from '../../assets/catalog/battle-allies.js';
 
 const heroes=battle.filter(d=>d.namespace==='bhero').map(d=>d.id.split(':')[1]);

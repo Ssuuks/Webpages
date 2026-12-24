@@ -11,11 +11,15 @@ aliases: ["도트", "군집", "도로", "VFX", "이펙트", "대형", "렌더"]
 
 화면의 부대 그림은 실제 병력 수·판정과 별개다. 전차와 트랙터가 앞줄에 겹치지 않게 서고 병사가 사이를 채우며, 부대는 멈춰 있을 때도 걷는다. 특수병과 대장의 탄은 병사 탄 위에 그리고, 등장 강화 중에는 탄이 금빛으로 바뀐다. 승인된 SD 원화가 곧 화면 연결을 뜻하지는 않는다.
 
+영웅의 타격·스킬과 공용 피격·폭발·쓰러짐·파워업 효과는 장면마다 새로 그린 도트를 한 번 구워 두고 순서대로 넘긴다. 색과 장면은 `hero-fx-clips.js`, 영웅별 순서는 `hero-vfx.js`의 `HERO_FX`, 공용 신호와 장면의 짝은 `common-fx.js`에 있다. 맞은 몸은 하얗게 지우지 않고 밝은 면만 달아오른다. 저사양 화질은 예전 그림을 쓴다.
+
 ## 원본
 
 - [assets/render.js](../../../../../assets/render.js)
 - [assets/pix/bg3-source.js](../../../../../assets/pix/bg3-source.js)
 - [assets/pix/bg3-native-roster.js](../../../../../assets/pix/bg3-native-roster.js)
+- [assets/pix/hero-vfx.js](../../../../../assets/pix/hero-vfx.js)
+- [assets/pix/common-fx.js](../../../../../assets/pix/common-fx.js)
 - [assets/battle/projection.js](../../../../../assets/battle/projection.js)
 
 ## 관련 객체

@@ -148,13 +148,20 @@ export function outline(R, color) {
   return out;
 }
 
-/** 그림의 모양만 한 색으로 채운다. */
-export function silhouette(R, color = '#FFFFFF') {
-  const out = new Raster(R.w, R.h);
-  for (let i = 0; i < R.a.length; i++) if (R.a[i]) out.a[i] = color;
+/** 맞는 순간 달아오른 몸: 외곽과 어두운 선은 남기고 밝은 면만 크림빛으로 올린다. 몸을 통째로 하얗게 지우지 않는다. */
+export function heated(R) {
+  const out = new Raster(R.w, R.h), seen = new Map();
+  for (let i = 0; i < R.a.length; i++) {
+    const c = R.a[i]; if (!c) continue;
+    let v = seen.get(c);
+    if (!v) {
+      const [r, g, b] = rgb(c), l = (r * .3 + g * .59 + b * .11) / 255, k = l < .13 ? .1 : l < .3 ? .5 : .76;
+      v = '#' + [[r, 255], [g, 243], [b, 214]].map(([a, z]) => Math.round(a + (z - a) * k).toString(16).padStart(2, '0')).join(''); seen.set(c, v);
+    }
+    out.a[i] = v;
+  }
   return out;
 }
-
 
 /* RGBA 바이트로 */
 const hexCache = new Map();
