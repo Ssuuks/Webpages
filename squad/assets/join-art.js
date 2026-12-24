@@ -21,36 +21,16 @@ export const JOIN_ART = Object.freeze({
     "still": "./art-concepts/br-character/cat/cat-fullbody-v14-transparent.png"
   },
   "sprite": {
-    "still": "./art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
-    "motion": "./art-concepts/br-character/sprite/sprite-idle-v01.webp",
-    "motionWidth": 720,
-    "motionHeight": 1280,
-    "durationMs": 3000
+    "still": "./art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png"
   },
   "newt": {
-    "still": "./art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
-    "motion": "./art-concepts/br-character/newt/newt-idle-v01.webp",
-    "motionWidth": 360,
-    "motionHeight": 640,
-    "durationMs": 2900
+    "still": "./art-concepts/br-character/newt/newt-fullbody-v08-transparent.png"
   },
   "puppy": {
     "still": "./art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png"
   }
 });
-export const JOIN_SCENE_MOTION = Object.freeze({
-  "mungchi": {
-    "clip": "./assets/town/story-mungchi-join-motion.webp",
-    "cut": 0,
-    "durationMs": 3000
-  },
-  "fox": {
-    "clip": "./assets/town/story-moru-first-meeting-v10.webp",
-    "cut": 0.1875,
-    "durationMs": 3000,
-    "backdrop": "scene.c1-p01.join.fox.cg.motion-backdrop"
-  }
-});
+export const JOIN_SCENE_MOTION = Object.freeze({});
 export const JOIN_BACKDROP = './assets/town/join-backdrop-v01.webp';
 // join-art:end
 

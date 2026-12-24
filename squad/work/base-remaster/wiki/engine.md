@@ -117,7 +117,7 @@ N은 현재 병력, P는 해당 구간의 최고 병력이다. 아래 식은 기
 | 화면에서 읽는 것 | 실제 런타임 → 표시 | 언제 보이나 / 검증 |
 | --- | --- | --- |
 | **현재 병력** · Canvas 숫자판 | [투영의 `n`](../../../assets/battle/projection.js) → [`syncCampaignView`](../../../assets/battle/campaign-view.js)의 `squad.n` → [숫자판 배치](../../../assets/render.js). 같은 값에 부대 그림의 실제 좌우·앞·뒤 경계를 붙인다. | 본대 옆 우선, 여유 없으면 아래 또는 기존 자리. 스킬 DOM과 게이트 숫자를 피한다. 게이트에 가까우면 희미해질 수 있다. [숫자판 배치 단위](../../../tests/ar-bg3/squad-count-badge.mjs). |
-| **되살릴 병력·자동 회복 속도** · 부대 숫자 밑 DOM | [`runtime.view`](../../../assets/battle/runtime.js)의 주기 회복 계산 + 분대 `pool` → [보기 투영 · `buildView`](../../../assets/battle/projection.js) → [`recoveryHudModel`](../../../assets/battle/hud-status.js). 자리는 렌더러가 그 프레임에 그린 숫자판 앵커(`countHudAnchor`)를 따른다. | `run/arena/offer`에서 사용. 자동 회복률은 엔진이 `run/arena`에 넘기고, 잔여 풀이 없으면 줄 전체를 숨긴다. 의무병 수가 아니라 실제 초당 회복량이다. 제품은 [`setLiveHud(true)`](../../../assets/main.js)로 구형 Canvas 잔여 회복 뱃지를 중복 표시하지 않는다. |
+| **되살릴 병력·자동 회복 속도** · 부대 숫자 밑 DOM | [`runtime.view`](../../../assets/battle/runtime.js)의 주기 회복 계산 + 분대 `pool` → [보기 투영 · `buildView`](../../../assets/battle/projection.js) → [`recoveryHudModel`](../../../assets/battle/hud-status.js). 자리는 렌더러가 그 프레임에 그린 숫자판 앵커(`countHudAnchor`)를 따른다. | `run/arena/offer`에서 사용. 자동 회복률은 엔진이 `run/arena`에 넘기고, 잔여 풀이 없으면 줄 전체를 숨긴다. 실제 자동 회복률이 양수일 때만 초당 회복 속도를 표시한다. 제품은 [`setLiveHud(true)`](../../../assets/main.js)로 구형 Canvas 잔여 회복 뱃지를 중복 표시하지 않는다. |
 | **일시 강화·남은 시간** · 왼쪽 위 DOM | [`timedMods`](../../../assets/battle/projection.js) → [대상 이름·시간 모델 · `hudStatusModel`](../../../assets/battle/hud-status.js). 모드 ID·대상 및 초를 읽되 영구 효과, 만료 효과나 등록되지 않은 효과는 표시하지 않는다. | 실제 스킬 컷인 동안 좌우 위 칸과 무기·특수병 줄만 가리고 최신 값은 계속 갱신한다. 진행 바와 보스 체력은 별도다. [회복·효과·컷인 회귀](../../../tests/ar-bg3/unit.mjs). |
 | **진행률·보스 체력** · 상단 DOM / **예고·발동·저지** · 보스 옆 DOM | [진행률·HP · `updateHud`](../../../assets/main.js)는 진행 계산/보스 `hp/max`를 읽는다. 보스 옆은 [전투 보기에서 보스 상태 · `syncCampaignView`](../../../assets/battle/campaign-view.js) → [Canvas에서 산출한 CSS 앵커](../../../assets/render.js) → [보스 패턴 DOM · `bossHudModel`](../../../assets/battle/hud-status.js). | 예고·발동·경직·저지는 HP 자체가 아니라 패턴 상태와 실제 저지 누적치를 읽는다. 보스 옆은 살아 있는 아레나 보스·유효한 앵커·상태가 있어야 표시하며 등장 컷인 때 숨긴다. 상단 패턴은 [별도 DOM · `bossPatternUiKey`](../../../assets/main.js). [보스 표시 시험](../../../tests/ar-bg3-boss/unit.mjs)과 [실시간 패턴 시험](../../../tests/ar-bg3/unit.mjs). |
 | **영웅 스킬 준비** · 터치 HUD 버튼 | [세션 `facts().hero.ready` · `skillState`](../../../assets/main.js)를 우선 사용하고, 읽기 자료가 없으면 충전·재사용·발동 시간으로 판단한다. | 제품 전투에서 터치와 영웅이 있어야 [이 버튼](../../../assets/main.js)이 보인다. ‘준비!’/‘발동 중’/‘재사용 대기’는 버튼 표시 상태이며, PC 입력·원본 수치와 별개다. |
@@ -235,7 +235,7 @@ N은 현재 병력, P는 해당 구간의 최고 병력이다. 아래 식은 기
 
 ### 첫 출시 VN 연출: 정지 삽화 우선
 
-**2026-12-20 범위 검토안.** 신규 애니메이션 WebP 제작은 보류한다. 정지 WebP 삽화·컷 효과·전투 도트 모션은 대상이 아니다. Astra 의견은 기존 모션의 일괄 제거에도 반대다. 모루 L5 원투는 모션이 어색하다는 디렉터 판단에 따라 [#612](https://github.com/Ssuuks/Webpages/pull/612)에서 기존 정지 삽화와 짧은 흔들림·번쩍임으로 전환한다. 다른 장면의 연결과 원본 에셋은 일괄 제거하지 않는다.
+**2026-12-24 사용자 결정.** 제품에서 애니메이션 WebP를 제거한다. VN·합류·편성은 승인된 정지 원화를 사용하고 기존 모션 파일들은 제작 이력으로 보존한다. 정지 WebP 삽화·컷 효과·전투 도트 모션은 대상이 아니다.
 
 ### 본편 VN: 원고 → 실행 가능한 장면 → 저장 → 화면
 
@@ -266,7 +266,7 @@ N은 현재 병력, P는 해당 구간의 최고 병력이다. 아래 식은 기
 
 | 결정·원고 | 제품 연결 ID와 조건 | 플레이어가 보게 되는 것 |
 | --- | --- | --- |
-| [뭉치 합류](../cast/mungchi.md) | `join_mungchi`: `join:mungchi` 이벤트와 동료 보유 조건 | `p01-pass`, 기본 뭉치. VN 9프레임. 카드와 영상 표시 조건은 [합류 아트 연결](../../../assets/join-art.js)·[VN 플레이어](../../../assets/vn-player.js)에서 별도 확인. |
+| [뭉치 합류](../cast/mungchi.md) | `join_mungchi`: `join:mungchi` 이벤트와 동료 보유 조건 | `p01-pass`, 기본 뭉치. VN 9프레임. 카드 표시 조건은 [합류 아트 연결](../../../assets/join-art.js)·[VN 플레이어](../../../assets/vn-player.js)에서 별도 확인. |
 | [우락이 초반 출현](urak.md) | `boss_p01_l05` / `boss_p01_l10`: C01 각 레벨 승리 뒤 | 휴게소 / 보건소 배경, 일반형 초상. 각각 3프레임. |
 | [우락이 진보스·퇴장](urak.md) | `p01_boss`: 첫 L15 진입, L14까지 클리어. `dawn1_1`: 첫 L15 승리 뒤 | 왕 형태 키의 초상과 셔틀/새벽 배경. 퇴장 지문 이후는 해당 프레임에서 배우가 제거되는지 확인하며, 전투용 도트는 별도 경로다. |
 | [첫 정착 에필로그](../../../lore/SCENARIO.md) | `p01_settlement`: C01 L15 승리 뒤. `dawn1_1` 우선순위 0 → 에필로그 1로 큐의 순서를 정하며 별도 열람 조건은 없다 | `town-plaza`에서 주민·할머니·모루·보리·뭉치가 나오는 17프레임. 정착 후 메뉴 해금은 위 마을 경로에서 별도 검수. |

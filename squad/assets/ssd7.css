@@ -187,13 +187,17 @@ body #scrTown[data-static-village] .town-strip:has(>#townFacilities:not([hidden]
 }
 /* 전투 HUD의 .hud-coins 상자(테두리·바탕)가 코인 그림에 묻지 않게, 별은 옆 그림이 비치는 오른쪽 끝을 자른다 */
 i.hud-art.hud-coins{padding:0;border:0;border-radius:0;background-color:transparent}
+:is(.ssd-wallet,.town-res) i.hud-art{flex:none;background-image:var(--product-assets-town-hud-icons);background-size:400% 200%;background-repeat:no-repeat}
+:is(.ssd-wallet,.town-res) i.hud-coins{background-position:0 100%}
+:is(.ssd-wallet,.town-res) i.hud-parts{background-position:33.333% 100%}
+:is(.ssd-wallet,.town-res) i.hud-stars{background-position:66.667% 100%}
 i.hud-art.hud-stars{clip-path:inset(0 17% 0 0)}
 .ssd-wallet button[data-resource][hidden]{display:none}
 button[data-resource][aria-expanded=true]{outline:1px solid #f1ce89;outline-offset:1px;border-radius:8px}
 #resourceHint{
   position:fixed;z-index:1000;width:min(254px,calc(100vw - 16px));box-sizing:border-box;
   padding:10px 14px;background:#101e34;color:#eff5ff;border:1px solid #dbbc82;border-radius:10px;
-  box-shadow:0 5px 16px #0008;font:500 14px/1.45 var(--ui-system-font);word-break:keep-all
+  box-shadow:0 5px 16px #0008;font:500 14px/1.45 var(--ui-system-font);word-break:keep-all;white-space:pre-line
 }
 #resourceHint strong{display:block;color:#ffda95;margin-bottom:3px}
 #resourceHint::before{
@@ -374,10 +378,15 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .ssd-supports .ssd-slot{flex:1}
 .ssd-pick.ssd-preview{border-color:#9bdbff;color:#9bdbff;background:#173458}
 /* 일반 메뉴의 기본 세로 스크롤바. 위치 표시가 따로 있는 목록은 이중 표시하지 않는다. */
-:where(.screen,.screen *){scrollbar-color:#9dc6e4 #b3dafa25;scrollbar-width:thin}
+:where(.screen,.screen *),#scrHero:not([data-village-group])>.sheet,#scrHero #heroList{scrollbar-color:#9dc6e4 #b3dafa25;scrollbar-width:thin}
 :where(.screen,.screen *)::-webkit-scrollbar{width:4px}
 :where(.screen,.screen *)::-webkit-scrollbar-thumb{background:#9dc6e4;border-radius:4px}
 :where(.screen,.screen *)::-webkit-scrollbar-track{background:#b3dafa25}
+/* Chromium/WebKit에서는 표준 thin보다 SSD의 기존 4px 막대를 우선한다.
+   정착 전 동료 화면에만 적용; ld-window 목록은 자체 위치 표시를 사용한다. */
+@supports selector(::-webkit-scrollbar){
+  #scrHero:not([data-village-group])>.sheet,#scrHero #heroList{scrollbar-width:auto;scrollbar-color:auto}
+}
 /* 출격 카드 정비 — 탭과 완료 버튼 사이에서만 목록을 스크롤한다. */
 #scrLoad.screen:not(.field-screen)>.sheet{
   display:flex;flex-direction:column;overflow:hidden;gap:8px
@@ -1169,7 +1178,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrSet.ssd-frame.screen:not(#_)>.sheet .ssd-scroll .btn#resetAsk:not([hidden]){color:#ffb9ad;border-bottom:0}
 #scrSet.ssd-frame .sheet :is(.data-box,.data-box .row){display:block}
 #scrSet.ssd-frame .sheet #dataInfo{margin:10px 0 4px}
-#scrSet.ssd-frame .sheet .danger{margin:0;padding:0;border:0}
+#scrSet.ssd-frame .sheet .danger{margin:16px 0 0;padding:0;border:0}
 #scrSet.ssd-frame .sheet .danger .row,#scrBackup.ssd-frame .sheet .row{gap:8px}
 #scrBackup.ssd-frame .cmp{border-radius:0;background:none}
 #scrBackup.ssd-frame .cmp :is(td,th){border-bottom:1px solid #d9ecff30}

@@ -392,6 +392,7 @@
 | `undoImportLocked` |  |  |  |
 | `unlockedBy` |  |  | 정산 앞뒤의 해금(store.endlessUnlocks)을 비교해 새로 열린 것의 이름들: 단계(2 탄 효과·…, 3 유물)와 그 뒤 하나씩 열리는 유물 |
 | `updateBossPatternUi` |  |  |  |
+| `updateCampaignGoal` |  |  | 출격 카드와 전투는 동일한 현재 판의 목표를 사용한다 |
 | `updateEta` |  |  |  |
 | `updateHeroUi` |  |  |  |
 | `updateHud` |  |  |  |

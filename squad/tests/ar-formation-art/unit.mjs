@@ -12,7 +12,7 @@ function element(tag){
     addEventListener(t,f){this.events[t]=f;},remove(){this.removed=true;}};
 }
 
-test('formation thumbnails and details read the same adopted still; only detail can start a clip',()=>{
+test('formation thumbnails and details read the same adopted still; including retired motion details',()=>{
   const oldDoc=globalThis.document,oldWin=globalThis.window;
   try {
     globalThis.document={createElement:element};
@@ -24,8 +24,8 @@ test('formation thumbnails and details read the same adopted still; only detail 
       assert.equal(thumb.children[1].src,JOIN_ART[id].still);
       assert.equal(thumb.events.click,undefined);
       assert.equal(detail.children[1].src,thumb.children[1].src);
-      assert.equal(detail.tag,'button');
-      assert.equal(typeof detail.events.click,'function');
+      assert.equal(detail.tag,'span');
+      assert.equal(detail.events.click,undefined);
       assert.equal(thumb.children[1].hidden,true);
       thumb.children[1].onload();
       assert.equal(thumb.children[1].hidden,false);
@@ -39,8 +39,7 @@ test('formation thumbnails and details read the same adopted still; only detail 
     assert.equal(formationPortrait('mungchi',3,element('canvas'),{detail:true}).tag,'span');
     const fallback=element('canvas');
     assert.equal(formationPortrait('unregistered',1,fallback),fallback);
-    assert.match(JOIN_SCENE_MOTION.mungchi.clip,/story-mungchi-join-motion\.webp$/);
-    assert.match(JOIN_SCENE_MOTION.fox.clip,/story-moru-first-meeting-v10\.webp$/);
+    assert.deepEqual(JOIN_SCENE_MOTION,{});
   } finally {globalThis.document=oldDoc;globalThis.window=oldWin;}
 });
 

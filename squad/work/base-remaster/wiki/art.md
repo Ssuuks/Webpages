@@ -9,7 +9,7 @@
 | 새 UX에서 손볼 곳 | 먼저 참조할 제품 정본 | 새로 결정할 것 |
 | --- | --- | --- |
 | 첫 화면·첫 정착 전 메뉴 | [브랜드 실제 연결](#저장소-전체-이미지와-제품-적용-범위): `brand.title.composite`, `brand.troop.formal`, `hero.mungchi.presettle` | 배치·크기·대비. Drive에만 있는 별도 로고·약식 마크를 출시본으로 가정하지 않는다. |
-| 동료·출격 편성·합류 | [동료 ID별 등록표](#합류와-편성이-참조하는-캐릭터-id) 및 [VN 정지 초상](../../../assets/vn-pose.js) | 썸네일은 기존 초상의 머리 크롭, 상세는 같은 정지 초상의 전신. 기존 모션만 사용하고 없는 영상은 만들었다고 간주하지 않는다. |
+| 동료·출격 편성·합류 | [동료 ID별 등록표](#합류와-편성이-참조하는-캐릭터-id) 및 [VN 정지 초상](../../../assets/vn-pose.js) | 썸네일은 기존 초상의 머리 크롭, 상세는 같은 정지 초상의 전신. 애니메이션 WebP는 제품에서 제외한다. |
 | 전투 HUD·철창·보상 | [특수병 ID별 머리·몸·전투 시트](#전장-특수병-도트-소비처--실제-소스-지도) | 같은 병과 머리를 재사용하고 위치·가독성을 조정한다. 철창 안 전신과 전투 도트는 HUD 머리의 대체재가 아니다. |
 | 공통 버튼·시설·아이콘 | [현행 UX CSS](../../../assets/ux-r.css), [UI 어셋 목록](../../../assets/ui/manifest.json) | 재사용 가능한 CSS/어셋을 먼저 찾는다. 목록의 디자인 채택과 실제 제품 연결 상태를 따로 확인한다. |
 | VN 배경과 장면 연출 | [현재 장면 및 컷별 배경](../../../assets/settlementart.js), [VN 집필·편집 규격](../VN-P01.md) | 기존 장면·인물·배경을 보존한다. 서사 발동과 어셋 승인 변경은 별도로 합의한다. |
@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | 타이틀·홈·정착 · brand.title.composite, brand.troop.formal | assets/ux-r-art/ux-r-title-mungchi-v01.webp, art-concepts/common-emblem/squad-emblem-formal-v01.png | 기존 합성 로고 전체 폭과 정식 문장 재사용. 별도 CI·깃발 원본 변경 없음 |
 | 홈·모닥불·지역·VN · product.assets.town.* | assets/town/town-b-v1.webp, story-town-campfire.webp, story-p01-pass.webp 등 [등록부](../../../assets/product-image-art.generated.js) | 기존 배경과 VN_POSE_ART 원화를 장면별로 표시. SSD6의 v1.webp는 모닥불 장면에서만 변경 |
-| 훈련소·정비·합류·스킬 · mate:&lt;id&gt; | SSD6 assets/town/portraits.webp → [JOIN_ART.still](../../../assets/join-art.js)의 개별 원본 | [face](../../../testlab/ssd7/components.js)와 [인물별 크롭](../../../testlab/ssd7/components.css)으로 정지 초상 파생 표시. 원화 파일 불변. 합류는 전체 화면, 기존 영상은 상세에서만 선택 |
+| 훈련소·정비·합류·스킬 · mate:&lt;id&gt; | SSD6 assets/town/portraits.webp → [JOIN_ART.still](../../../assets/join-art.js)의 개별 원본 | [face](../../../testlab/ssd7/components.js)와 [인물별 크롭](../../../testlab/ssd7/components.css)으로 정지 초상 파생 표시. 원화 파일 불변. 합류는 전체 화면 정지 원화 |
 | 자원·메뉴·승패 · icon.wallet.*, result.victory.blank, result.defeat.blank | [UI manifest](../../../assets/ui/manifest.json)의 icons/, results/result-*-blank-v01.png | [art.js](../../../testlab/ssd7/art.js)에서 #445 자원과 기능 아이콘 재사용. 승패 제목은 배너 중앙에 DOM 텍스트. 제품 미채택 항목은 계속 후보 |
 | 출격·주요 행동·공통 조작 · SSD7 sortie, button.primary.gold | #613의 CSS 그라데이션 → [출격 SVG](../../../testlab/ssd7/sortie.svg) 및 assets/ui/buttons/button-primary-gold.png | 출격은 기존 주황 시안을 다듬어 남색 테두리와 금색 월계수를 적용한 벡터 후보. 주요 버튼은 기존 금색 월계수 이미지의 좌우를 보존하고 가운데만 확장한다. [뒤로·닫기·이어하기](../../../testlab/ssd7/art.js)는 1:1 벡터 후보. 제품 교체 없음 |
 | 탄종·총기 · ordnance.svg#round0…7, #gun0…2 | 기존 assets/main.js의 색점과 [roster](../../../assets/roster.js) 명칭·색상 참조. 원본 아이콘 없음 | [신규 SVG](../../../testlab/ssd7/ordnance.svg) 한 파일에 탄종 8종·총기 3종. 작렬·빙결·치료 등의 표식과 총신 길이로 작은 칸에서 구별. SSD7 정비 전용 검토 후보, 전역 교체 없음 |
@@ -39,7 +39,7 @@
 
 현재 조회 예시: [영웅 SD/HD3](heroes-index.md), [적·보스 HD3](combat-index.md), [우락이의 VN·전투 아트 구분](urak.md).
 
-**모루 L5:** 기존 v10 WebP의 [원투 컷](../../../assets/storyview.js)에서만 [승인 삽화](../../../art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json)를 영상 뒤에 표시한다. 영상이 꺼지거나 실패하면 기존 정지 화면, 삽화만 실패하면 기존 크기의 영상으로 표시한다. 이 승인은 합류 카드·기본 원화 교체가 아니다.
+**모루 L5:** [승인 삽화](../../../art-concepts/br-character/moru-sol/p01-rescue-cg-v01.json)를 정지 장면으로 사용한다. 합류 카드·기본 원화 교체가 아니다.
 
 - [인·아웃라인 전수 비교판](../../../testlab/bg3-lines.html): 현재 등록된 비영웅 도트 44종의 원본·후보를 같은 프레임으로 비교한다. 우측은 기본 전투와 같은 로더·배율. 도약·굴착·도둑·화염 좀비는 Refined, 균사 거인은 수작업선, 나머지는 Previous pass. 영웅은 변경하지 않는다.
 
@@ -53,13 +53,13 @@
 
 ### 동료·출격 편성 초상
 - 동료 편성의 슬롯·목록과 출격 카드/함께 출격은 [승인 전신 스틸](../../../assets/vn-pose.js)을 같은 방식으로 표시한다. 위 두 줄/빠른 선택은 머리 위주 정지 썸네일, 하단 상세는 전체 정본을 쓴다. 예전 마을 초상 아틀라스와 전투 HD3 도트는 교체 범위 밖.
-- 하단에서만 눌러 [승인된 합류 영상](../../../assets/join-art.js)을 1회 재생하고 정지 초상으로 돌아온다. 영상 없는 인물, 저사양·동작 줄이기·로딩 실패에서는 정지 초상이 기본이다. 초상이 없으면 기존 제품 도트/이름으로 대체한다.
+- 상세도 승인된 정지 초상만 표시한다. 초상이 없으면 기존 제품 도트/이름으로 대체한다.
 - [편성 저장 계약과 두 화면 차이](engine.md#동료-편성과-함께-출격).
 
 <!-- product-image-registry:begin -->
 ### 저장소 전체 이미지와 제품 적용 범위
 
-[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2355개**. 제품 내보내기 목록 **349개**, 제품 폴더 내 내보내기 미등록 **187개**, 아트 원본·시안 폴더(제품 목록 제외) **1673개**, 그 외 저장소 이미지 **146개**.
+[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2355개**. 제품 내보내기 목록 **345개**, 제품 폴더 내 내보내기 미등록 **189개**, 아트 원본·시안 폴더(제품 목록 제외) **1675개**, 그 외 저장소 이미지 **146개**.
 
 바이트가 같은 그룹 **71개**, 추가 복사본 **71개**. 제품 내보내기 목록 안에서 같은 이미지가 두 경로에 들어 있는 그룹은 **0개**. 이는 제거 후보 수이지 삭제 승인이나 실제 용량 절감량이 아니다.
 
@@ -79,18 +79,18 @@
 
 ### 합류와 편성이 참조하는 캐릭터 ID
 
-공개 중인 합류 아트만 `characterJoinArt`에 등록한다. 합류의 끝 정지컷과 이미 연결된 선택 영상은 [생성된 합류 등록부](../../../assets/join-art.js)를 읽는다. 편성·출격의 머리 크롭과 상세 전신은 같은 VN 정지 초상 원천을 사용하되, 승인된 [VN 표현 레지스트리](../../../assets/vn-pose-registry.js)의 개별 우선순위는 유지한다. 영상 길이·크롭·재생 가드와 이름·합류/해금 조건은 바꾸지 않는다.
+공개 중인 합류 정지 아트만 `characterJoinArt`에 등록한다. 애니메이션 WebP는 제품에서 제외하고 제작 이력으로 보존한다. [생성된 합류 등록부](../../../assets/join-art.js)를 읽는다. 편성·출격의 머리 크롭과 상세 전신은 같은 VN 정지 초상 원천을 사용하되, 승인된 [VN 표현 레지스트리](../../../assets/vn-pose-registry.js)의 개별 우선순위는 유지한다. 이름·합류/해금 조건은 바꾸지 않는다.
 
 | 동료 ID | 합류 정지컷 | 기존 반복 모션 | 기존 서사 클립 |
 | --- | --- | --- | --- |
-| `mate:mungchi` | [제품 정지컷](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) | 없음 | [기존 클립](../../../assets/town/story-mungchi-join-motion.webp) |
-| `mate:fox` | [제품 정지컷](../../../art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png) | 없음 | [기존 클립](../../../assets/town/story-moru-first-meeting-v10.webp) |
+| `mate:mungchi` | [제품 정지컷](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) | 없음 | 없음 |
+| `mate:fox` | [제품 정지컷](../../../art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png) | 없음 | 없음 |
 | `mate:bori` | [제품 정지컷](../../../art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png) | 없음 | 없음 |
 | `mate:nabi` | [제품 정지컷](../../../art-concepts/br-character/nabi/nabi-fullbody-v23-transparent-standard.png) | 없음 | 없음 |
 | `mate:penguin` | [제품 정지컷](../../../art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png) | 없음 | 없음 |
 | `mate:cat` | [제품 정지컷](../../../art-concepts/br-character/cat/cat-fullbody-v14-transparent.png) | 없음 | 없음 |
-| `mate:sprite` | [제품 정지컷](../../../art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png) | [기존 모션](../../../art-concepts/br-character/sprite/sprite-idle-v01.webp) | 없음 |
-| `mate:newt` | [제품 정지컷](../../../art-concepts/br-character/newt/newt-fullbody-v08-transparent.png) | [기존 모션](../../../art-concepts/br-character/newt/newt-idle-v01.webp) | 없음 |
+| `mate:sprite` | [제품 정지컷](../../../art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png) | 없음 | 없음 |
+| `mate:newt` | [제품 정지컷](../../../art-concepts/br-character/newt/newt-fullbody-v08-transparent.png) | 없음 | 없음 |
 | `mate:puppy` | [제품 정지컷](../../../art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png) | 없음 | 없음 |
 
 방울·쪽지 등 새 UI가 화면을 바꿔도 같은 ID를 참조한다. 이 표는 새 승인이나 노출을 뜻하지 않는다. VN 표정의 기존 승인 레지스트리를 보존하고 비공개 원화에는 제품 ID를 발급하지 않는다.
@@ -103,13 +103,13 @@
 | 화면·기능 | 실제 등록부와 소비처 | 범위 |
 | --- | --- | --- |
 | 타이틀·마을 메뉴·로고 | [브랜드 CSS](../../../assets/product-brand-art.generated.css), [제품 HTML](../../../index.html), [앱 아이콘 manifest](../../../manifest.webmanifest) | 타이틀에는 합성 WebP만 쓴다. 별도 정식 부대마크는 정착 전 로비의 제목 위에만 바인딩돼 있다. 현행 본편 동선에서는 정착 전 지도·정착 후 마을을 열므로 그 로비는 노출되지 않는다. 약식 마크와 Drive의 개별 CI는 미연결. 설치 아이콘은 브라우저가 정적 URL을 읽는다. |
-| 편성·합류·VN | [합류 등록부](../../../assets/join-art.js), [VN 표정 정본](../../../assets/vn-pose-registry.js), [배경·클립 실제 연결](../../../assets/storyview.js) | 등록부는 기존 승인, 크롭, 재생과 대체 조건을 유지. 장면 순서는 [서사 인덱스](narrative-links.md)를 본다. |
+| 편성·합류·VN | [합류 등록부](../../../assets/join-art.js), [VN 표정 정본](../../../assets/vn-pose-registry.js), [배경 실제 연결](../../../assets/storyview.js) | 등록부는 기존 승인, 크롭과 대체 조건을 유지. 장면 순서는 [서사 인덱스](narrative-links.md)를 본다. |
 | 마을·설정·공용 UI | [마을 정본 소비처](../../../assets/settlementart.js), [화면 CSS](../../../assets/ux-r.css), [서사 표면 CSS](../../../assets/vn-surfaces.css) | 제품에서 표시하는 경로와 UI 키트/검수 시안을 분리한다. 작은 등급 기호와 결과 별은 문자이며 파일 어셋이 아니다. |
 | 전투·방어 | [HD3 도트](../../../assets/pix/bg3-native-roster.js), [지형](../../../assets/pix/bg3-source.js), [장애물](../../../assets/pix/bg3-field-art.js), [경관·시설](../../../assets/pix/bg3-field-scenery.js), [탄·철창·컷인 소비처](../../../assets/render.js), [구형 HD 선택지](../../../assets/pix/hd.js) | 전투 엔진·판정 불변. 파일 없는 픽셀 매트릭스와 절차 VFX는 기존 코드가 정본. 구형 선택지의 저장소 전용 35개는 독립 배포에 추가하지 않는다. |
 | Lab·검수본 | [픽셀 Lab 어댑터](../../../testlab/pixel-grid/adapter.js), [UI 키트 manifest](../../../assets/ui/manifest.json) | 제품 도트 검수는 같은 파일 ID에서 읽는다. 고유 워커·디자인 키트·검수 시안은 배포하지 않으며 이미 채택된 제품 어셋으로 간주하지 않는다. |
 
 - **정착 전 로비:** [배경과 뭉치 전신 슬롯](../../../index.html)의 `data-product-image`를 [메인 화면 초기화](../../../assets/main.js)에서 공용 등록부로 해석한다. 편성의 정지컷은 [합류 등록부](../../../assets/join-art.js)의 같은 승인 원본을 재사용한다. [전투 스킬 얼굴 · `SKILL_FACE_SOURCE`](../../../assets/main.js)은 별도 `SKILL_FACE_SOURCE` 슬롯으로, 뭉치 본편 전신이 아닌 `mungchi-vn-serious-v01` 표정을 쓴다.
-- **뭉치 합류 영상:** [합류 영상 등록 · `JOIN_SCENE_MOTION`](../../../assets/join-art.js)을 VN에서는 [`VN_ART`의 `mungchi-join-motion`](../../../assets/storyview.js)에서 읽고, [편성 상세 · `formationClip`](../../../assets/settlementart.js)에서는 사용자가 눌러 1회 재생한다. 합류 카드의 기본 정지컷과 별개다.
+- **뭉치 합류:** [정지 초상](../../../assets/vn-pose.js)을 사용한다. 이전 영상은 제작 이력이며 제품에서 재생하지 않는다.
 - **부대마크 원본과 UI 키트:** [실제 정식 마크 바인딩](../../../assets/product-brand-art.generated.css)은 디자인 원본을 읽는다. [UI 키트의 정식 마크 복사본](../../../assets/ui/ornaments/ornament-emblem-formal.png)은 [UI 목록](../../../assets/ui/manifest.json)에 채택 기록만 있으며 제품 연결은 없다. 공통 문장 제작 manifest의 `productApplied: false`는 모바일 검수·머지 전 승인 상태이므로 유지한다. 바인딩 유무와 플레이어에게 보이는지는 별개다. [실제 화면 선택](../../../assets/main.js) 참고.
 
 구형 HD2 보스의 HOLD 기록은 현행 HD3 보스 시트와 같은 파일이 아니다. 과거 전장 시트 제작 manifest 중 장애물·보급·방어시설 A/B 네 장은 현행 바이트와 달라 후보/이전 제작 이력으로 취급한다. 현행 매핑만 기록했으며 과거 해시나 승인을 덮어쓰지 않는다.

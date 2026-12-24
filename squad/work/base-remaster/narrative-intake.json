@@ -15456,7 +15456,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "3487fe78e775d064"
+        "fingerprint": "c60703d01754f97e"
       },
       "runtime": {
         "title": "다시 켜진 불빛",
@@ -15905,7 +15905,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "43e87da32d810a95"
+        "fingerprint": "066b95cd3e981265"
       },
       "runtime": {
         "title": "똑같이 도는 둘",
@@ -16567,7 +16567,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "b363e28902469789"
+        "fingerprint": "503c9d16180f19ab"
       },
       "runtime": {
         "title": "아는 지름길",
@@ -18643,9 +18643,7 @@
               "art": "clean:mungchi",
               "expression": "normal"
             }
-          ],
-          "cgMotion": "mungchi-join-motion",
-          "cgMotionPresentation": "inset"
+          ]
         },
         {
           "background": "p01-pass",

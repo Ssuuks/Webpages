@@ -2186,7 +2186,8 @@ function renderSet(fresh=false) {
   $('resetYes').textContent = restartFresh?'새 게임 시작':separateStart?(hasFreshSlot()?'이어하기':'새 게임 시작'):'지우기';
   $('resetMessage').textContent = restartFresh ? RESTART_FRESH_TEXT : separateStart
     ? (hasFreshSlot()?'기존 저장은 그대로 두고, 새로 시작했던 진행을 이어가요.':'기존 저장은 그대로 두고, 별도의 저장으로 처음부터 시작해요.')
-    : "레벨·별·코인·강화·동료가 모두 지워져요. 설정의 '되돌리기'로 한 번은 살릴 수 있어요.";
+    : freshSave ? "새 게임 저장만 초기화해요. 기존 저장은 그대로 둬요. 세이브 관리의 '되돌리기'로 한 번 살릴 수 있어요."
+    : "레벨·별·코인·강화·동료가 모두 지워져요. 세이브 관리의 '되돌리기'로 한 번은 살릴 수 있어요.";
   $('resetConfirm').hidden = true;
 }
 
@@ -2323,7 +2324,7 @@ async function applyImportLocked() {
   pendingImport = null;
   data = readView();
   applySettings();
-  toast(same ? '백업으로 되돌렸어요.' : '진행을 옮겼어요. 설정의 되돌리기로 이전 진행을 살릴 수 있어요.', 3200);
+  toast(same ? '백업으로 되돌렸어요.' : '진행을 옮겼어요. 세이브 관리의 되돌리기로 이전 진행을 살릴 수 있어요.', 3200);
   if ($('setBack').dataset.back === 'landing') goLanding(); else goTitle();
 }
 function undoImport() {
@@ -2557,6 +2558,8 @@ function startLevel(L, opts = {}) {
   $('cardQuestBack').dataset.back = opts.back || 'title';
   $('cardQuestBack').textContent = hasQuest ? '돌아가기' : '지역 선택으로';
   $('cardGoal').textContent = '준비 중…';
+  $('hudGoal').hidden=true;
+  $('hudGoal').classList.remove('met');
   $('cardHero').hidden = $('cardUpg').hidden = true;
   $('cardGo').classList.add('off');
   $('hudL').textContent = L;
@@ -2615,6 +2618,7 @@ function startRaid(level, st, meta) {
   $('hudLbl').textContent = meta.fix ? '수리 의뢰' : '직접 방어';
   $('hudL').textContent = meta.fix ? '' : meta.k;
   $('hudTime').hidden = true;
+  $('hudGoal').hidden=true;
   $('bossBar').hidden = true;
   $('bossBar').classList.remove('rage');
   hideEta();
@@ -2714,6 +2718,7 @@ function prepareRun(L) {
   renderer.reset();
   const g = starGoals(par, lv);
   $('cardGoal').textContent = support ? `지원 병력 +${support}명 (별 최대 1개)` : `★★★ 보스 격파 · ${g.three}명 이상 생존`;
+  updateCampaignGoal();
   cardChip(hero, pet, runCycle > 1 || L >= UNLOCK.hero);
   seen(data, 'biome', campaignBiome(L,runCycle).id);
 }
@@ -3293,6 +3298,8 @@ function startEndless(opts = {}) {
   $('cardUnit').hidden = !nx;
   $('cardUnit').textContent = nx;
   $('cardGoal').textContent = '준비 중…';
+  $('hudGoal').hidden=true;
+  $('hudGoal').classList.remove('met');
   $('cardHero').hidden = $('cardUpg').hidden = true;
   $('cardGo').classList.add('off');
   $('bossBar').hidden = true;
@@ -5604,6 +5611,13 @@ function showHudCoins(amount) {
   $('hudCoins').textContent = compact(amount);
   $('hudCoins').setAttribute('aria-label', `코인 ${amount.toLocaleString('ko')}`);
 }
+// 출격 카드와 전투는 동일한 현재 판의 목표를 사용한다.
+function updateCampaignGoal() {
+  const goal=s&&!s.endless&&!s.raid&&!support&&lv?starGoals(par,lv).three:0,goalEl=$('hudGoal');
+  goalEl.hidden=!goal;
+  if(goal){const text=`★★★ ${goal}명`;if(goalEl.textContent!==text)goalEl.textContent=text;goalEl.classList.toggle('met',s.squad.n>=goal);}
+  else goalEl.classList.remove('met');
+}
 function updateHud() {
   const intro=renderer.bossIntroActive;
   $('hud').classList.toggle('boss-intro',intro);
@@ -5616,10 +5630,7 @@ function updateHud() {
   if(skillKey!==skillAvoidLevelKey){skillAvoidLevelKey=skillKey;syncSkillAvoidRect();}
   updateNearBoss(s,renderer.bossHudAnchor,intro);
   updateRecovery(s,renderer.countHudAnchor);
-  // 캠페인 별 셋 기준 병력: 시작 알림이 사라진 뒤에도 남기고, 넘기면 금색
-  const goal=!s.endless&&!s.raid&&!support&&lv?starGoals(par,lv).three:0,goalEl=$('hudGoal');
-  if(goalEl.hidden!==!goal)goalEl.hidden=!goal;
-  if(goal){const text=`★★★ ${goal}명`;if(goalEl.textContent!==text)goalEl.textContent=text;goalEl.classList.toggle('met',s.squad.n>=goal);}
+  updateCampaignGoal();
   updateBossPatternUi();
   const p = s.boss ? 1 : progress(s);
   $('hudBar').style.transform = `scaleX(${p})`;
@@ -5977,7 +5988,7 @@ on('resetYes', () => {
     clearRaidSettlement(loadRaidSettlement()?.id);
     applySettings();
     sfx.click();
-    toast('초기화했어요. 설정의 되돌리기로 한 번은 살릴 수 있어요.', 3000);
+    toast('초기화했어요. 세이브 관리의 되돌리기로 한 번은 살릴 수 있어요.', 3000);
     if ($('setBack').dataset.back === 'landing') goLanding(); else goTitle();
   });
 });

@@ -278,18 +278,18 @@ test('BG3 HUD suppresses only live status during skill cut-in and restores curre
     update({...s,squad:{pool:31,recoveryRate:1.5}},false);
     assert.equal(root.classList.contains('live-hud-skill-intro'),false);
     update({...s,squad:{pool:31,recoveryRate:0}});
-    assert.equal(root.children[0].children[1].textContent,'0.0명/초');
+    assert.equal(root.children[0].children[1].hidden,true);assert.equal(root.children[0].children[1].textContent,'');
     update({...s,squad:{pool:31,recoveryRate:0,autoRecoveryRate:2.8,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'2.8명/초');
+    assert.equal(root.children[0].children[1].hidden,false);assert.equal(root.children[0].children[1].textContent,'2.8명/초');
     assert.equal(root.children[0].children[1].classList.contains('inactive'),false);
     update({...s,squad:{pool:31,recoveryRate:.3,autoRecoveryRate:3.1,sp:[{k:'medic',lv:1}]}});
     assert.equal(root.children[0].children[1].textContent,'3.1명/초');
     update({...s,squad:{pool:1000,recoveryRate:51.5}});
     assert.equal(root.children[0].children[1].textContent,'51.5명/초');
     update({...s,squad:{pool:31,recoveryRate:0,sp:[]}});
-    assert.equal(root.children[0].children[1].textContent,'0.0명/초');
+    assert.equal(root.children[0].children[1].hidden,true);assert.equal(root.children[0].children[1].textContent,'');
     update({...s,squad:{pool:0,recoveryRate:0,sp:[{k:'medic',lv:1}]}});
-    assert.equal(root.children[0].children[1].textContent,'0.0명/초');
+    assert.equal(root.children[0].children[1].hidden,true);assert.equal(root.children[0].children[1].textContent,'');
     update({...s,phase:'won'});assert.equal(root.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
@@ -494,11 +494,11 @@ test('HUD distinguishes real medic healing from periodic hero regeneration',asyn
  assert.ok(b.state().squad.ledger.healed>0,'medic actually restores lost troops');
 });
 
-test('recovery line sits under the troop number: count and one-decimal rate, hidden when nobody can return',async()=>{
+test('recovery line sits under the troop number: count and positive one-decimal rate, hidden when nobody can return',async()=>{
   const {recoveryHudModel}=await import('../../assets/battle/hud-status.js');
   const at=(pool,recoveryRate,phase='run',sp=[],autoRecoveryRate)=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp,autoRecoveryRate}});
   assert.deepEqual(at(292.9,.8),{pool:'292명',rate:'0.8명/초'});
-  assert.deepEqual(at(3,0),{pool:'3명',rate:'0.0명/초'});
+  assert.deepEqual(at(3,0),{pool:'3명',rate:null});
   assert.equal(at(3,.02).rate,'0.0명/초','a trickle is never rounded up');
   assert.equal(at(3,.1).rate,'0.1명/초');
   assert.equal(at(3,.19).rate,'0.1명/초','never overstated');
