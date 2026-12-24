@@ -311,7 +311,7 @@ test('TARGET05 special, hero, support and facility select actual value target wi
     const base=cfg(targetStage);
     const bt=createBattle({config:{...base,loadout:{...base.loadout,...loadout}},content:C});
     run(bt,12,{skill:true});
-    assert.ok(targetHp(bt,'bomb')<36,JSON.stringify(loadout));
+    assert.ok(targetHp(bt,'bomb')<C.battle.require('bfoe','bfoe:bomb').data.hp,JSON.stringify(loadout));
     assert.equal(targetHp(bt,'brute'),90);
   }
 });

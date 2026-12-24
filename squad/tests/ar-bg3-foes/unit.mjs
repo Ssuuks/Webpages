@@ -143,6 +143,22 @@ test('runner and cart actual movement speeds stand out, authored zero speed is p
   const by=(def,x)=>bt.view().foes.find(o=>o.def==='bfoe:'+def&&(x===undefined||o.x===x));
   assert.ok(Math.abs(70-by('grunt').z-2.56)<1e-6);
   assert.ok(Math.abs(70-by('runner').z-5.58)<1e-6);
-  assert.ok(Math.abs(70-by('cart',1).z-3.2)<1e-6);
+  assert.ok(Math.abs(70-by('cart',1).z-4)<1e-6);
   assert.equal(by('cart',3).z,80);
+});
+
+test('cart and heavy bomber tuning preserves authored map pacing and raises only bomb HP',async()=>{
+  const content=await qaContent(),{projectCampaignStage}=await import('../../assets/battle/campaign-session.js');
+  const level={speed:5,arenaZ:100,rows:[],props:[],foes:[
+    {kind:'grunt',elite:'cart',x:0,z:20,spd:3.2,hp:100},
+    {kind:'runner',elite:'bomb',x:1,z:21,spd:4.4,hp:120},
+    {kind:'grunt',elite:'bomb',x:2,z:22,spd:0,hp:80},
+    {kind:'runner',elite:'bomb',x:3,z:23,spd:6.6,hp:120},
+    {kind:'grunt',x:4,z:24,spd:3.2,hp:100}
+  ]};
+  const {stage}=projectCampaignStage(content,level);
+  assert.deepEqual(stage.foes.map(f=>[Math.round(f.speed*100)/100,f.hp]),[[4,100],[3.5,150],[0,100],[5.25,150],[3.2,100]]);
+  const bomber=content.battle.require('bfoe','bfoe:bomb').data;
+  assert.equal(bomber.hp,45);assert.ok(Math.abs(bomber.speed*bomber.moveScale-2.8)<1e-8);
+  assert.ok(Math.abs(bomber.speed*bomber.moveScale*bomber.steer.rush.mul-4.48)<1e-8);
 });

@@ -47,7 +47,8 @@ CD-E06-C production enemy definitions
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `ENDLESS_ATTACK_GROWTH` | 공개 |  | CD-BAL 4단계 — 무한모드 적 공격력 성장 |
-| `PURSUIT_MODE_SCALE` | 공개 |  | Mode defaults (CD-BAL-DESIGN §2): one engine, separate difficulty defaults |
+| `FOE_ROAD_TUNING` | 공개 |  | Mode defaults (CD-BAL-DESIGN §2): one engine, separate difficulty defaults |
+| `PURSUIT_MODE_SCALE` | 공개 |  |  |
 | `battle` | 공개 |  |  |
 | `bindings` | 공개 |  |  |
 | `l2` | 공개 |  |  |
