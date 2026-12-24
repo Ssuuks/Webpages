@@ -21,7 +21,7 @@ Shared read-only HUD presentation; never queries or advances the battle session
 | `leaderStatusModel` | 공개 |  |  |
 | `live` |  |  |  |
 | `mountBossStatus` | 공개 |  | 보스 머리 위 예고 · 남은 저지 피해 표시를 화면에 붙이고, 매 프레임 부를 갱신 함수를 돌려준다 |
-| `mountLiveStatus` | 공개 |  | slots(제품 전투 화면): 구간 최고는 root(오른쪽), 효과·영웅·처치·거리는 각자 자리로 보낸다 |
+| `mountLiveStatus` | 공개 |  | slots(제품 전투 화면): 구간 최고와 전투 중 기본 공격 증가는 root(오른쪽), 효과·영웅·처치·거리는 각자 자리로 보낸다 |
 | `mountRecovery` | 공개 |  | 되살릴 병력: 부대 숫자 칸 바로 밑, 부대 반대쪽 끝에 맞춘다(부대를 덮지 않게) |
 | `number` |  |  |  |
 | `patIcon` | 공개 |  | Pattern role -› 9x9 icon name; roles without their own picture share a sibling's |

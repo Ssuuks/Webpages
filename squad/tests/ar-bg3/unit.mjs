@@ -241,6 +241,27 @@ test('real timed hero effects show the exact catalog level, target and signed ch
   }
 });
 
+test('live HUD shows the in-run basic attack increase above its growth type, separately from level growth',()=>{
+  const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{add(){},toggle(){}},
+    append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;}});
+  const old=globalThis.document;globalThis.document={createElement:make};
+  try{
+    const root=make(),portrait=make(),slots={hero:make(),kills:make(),distance:make(),effects:make()};portrait.id='skillFace';
+    const update=mountLiveStatus(root,null,portrait,slots),state={phase:'run',squad:{n:1940,pool:0,z:104},hero:{id:'newt',lv:7},
+      growth:{role:'defense',segmentPeak:1940,eligibleKills:20,distanceMm:104000,bonusPct:10,capped:false}};
+    update(state);const [peak,bonus,source]=root.children[0].children;
+    assert.equal(peak.dataset.pair,'구간 최고 1,940');
+    assert.equal(bonus.dataset.pair,'기본 공격력 +10%');assert.equal(source.textContent,'진군 성장');
+    assert.equal(slots.hero.children.length,2,'only permanent level info stays above the portrait');
+    for(const [id,role,name] of [['nabi','attack','처치 성장'],['mungchi','operations','병력 성장']]){
+      update({...state,hero:{id,lv:7},growth:{...state.growth,role,bonusPct:15}});
+      assert.equal(bonus.dataset.pair,'기본 공격력 +15%');assert.equal(source.textContent,name);
+    }
+    update({...state,growth:{...state.growth,bonusPct:100,capped:true}});
+    assert.equal(bonus.dataset.pair,'기본 공격력 +100%');assert.equal(source.textContent,'진군 성장 · 최대');
+  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
+});
+
 test('BG3 HUD suppresses only live status during skill cut-in and restores current values',()=>{
   const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{
     values:new Set(),add(k){this.values.add(k);},toggle(k,v){if(v)this.values.add(k);else this.values.delete(k);},contains(k){return this.values.has(k);}

@@ -18,7 +18,7 @@ const EFFECTS={
   'support.amp':['지원 효과 강화','star'],'field.cross':['통과 보너스','star'],
   'foe.move':['적 이동 속도 변화','star'],'boss.rate':['보스 공격 속도 변화','star']
 };
-const GROWTH_LEAD={operations:'병력 성장',attack:'처치 성장',defense:'진군 성장'};
+const GROWTH_CAUSE={operations:'병력 성장',attack:'처치 성장',defense:'진군 성장'};
 const ROLES={body:'본대',special:'특수병',hero:'영웅',support:'지원'};
 const TARGETS=id=>{const k=id.slice(id.indexOf(':')+1);return id.startsWith('bspecial:')?UNITS[k]?.name:id.startsWith('bhero:')?HEROES[k]?.name:id.startsWith('bsupport:')?PETS[k]?.name:undefined;};
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
@@ -109,7 +109,7 @@ export function hudStatusModel(s){
   return {active,pool,rate,medic,effects};
 }
 function dot(name,icon){if(!Object.hasOwn(ICONS,name))return null;try{const el=icon?.(name,3);if(el){el.classList.add('live-hud-dot');el.setAttribute('aria-hidden','true');return el;}}catch{}return null;}
-/* slots(제품 전투 화면): 구간 최고는 root(오른쪽), 효과·영웅·처치·거리는 각자 자리로 보낸다.
+/* slots(제품 전투 화면): 구간 최고와 전투 중 기본 공격 증가는 root(오른쪽), 효과·영웅·처치·거리는 각자 자리로 보낸다.
    없으면(Test Lab) 예전 한 묶음 그대로 쓴다. */
 export function mountLiveStatus(root,icon,portrait,slots){
   root.classList.add('live-hud-status');
@@ -122,14 +122,15 @@ export function mountLiveStatus(root,icon,portrait,slots){
   const level=portrait?.id==='skillFace' ? document.createElement('span') : null;
   const levelEffect=level?document.createElement('span'):null;
   if(level){level.className='live-hud-leader-lv';level.hidden=true;levelEffect.className='live-hud-level-effect';levelEffect.hidden=true;if(!slots){portrait.after(level);portrait.after(levelEffect);}}
-  const bonus=document.createElement('span'),peak=document.createElement('span');
+  const bonus=document.createElement('span'),peak=document.createElement('span'),source=document.createElement('span');
+  bonus.className='live-hud-growth-bonus';source.className='live-hud-growth-source';source.hidden=true;
   const chips=['operations','attack','defense'].map(role=>{
     const el=document.createElement('span');el.dataset.growthRole=role;return el;
   });
   if(slots){
     root.classList.add('live-hud-side');
-    growth.append(peak);root.replaceChildren(growth);
-    slots.hero.replaceChildren(...[level,levelEffect,bonus].filter(Boolean));
+    growth.append(peak,bonus,source);root.replaceChildren(growth);
+    slots.hero.replaceChildren(...[level,levelEffect].filter(Boolean));
   }else{
     growth.append(...chips,peak,bonus);root.replaceChildren(recovery,effects,growth);
   }
@@ -150,7 +151,7 @@ export function mountLiveStatus(root,icon,portrait,slots){
       if(nextLevel!==levelKey){
         levelKey=nextLevel;
         const label=nextLevel?leaderLevelEffect(s.hero):'';
-        if(slots)setPair(levelEffect,label);else setText(levelEffect,label);levelEffect.hidden=!label;
+        if(slots)setPair(levelEffect,label.replace('기본 공격 ','기본 공격력 '));else setText(levelEffect,label);levelEffect.hidden=!label;
       }
     }
     const peakText=Number.isFinite(s?.growth?.segmentPeak)?g?.peak:'';
@@ -159,14 +160,15 @@ export function mountLiveStatus(root,icon,portrait,slots){
     growth.classList.toggle('growth-highlight',flash);
     portrait?.classList.toggle('growth-highlight',flash);
     if(slots){
-      // 대장이 무엇으로 얼마나 컸는지는 영웅 칸에. 그 기준이 되는 숫자(처치·거리)는 늘 같은 자리에서 노랗게 표시한다.
-      const lead=g?.bonus?GROWTH_LEAD[leader?.primary]:null;
-      setPair(bonus,lead?lead+' '+g.bonus:'');bonus.hidden=!lead;
-      bonus.classList.toggle('growth-max',!!lead&&g.bonus.startsWith('최대'));
+      // 전투 중 기본 공격의 증가분은 기준 수치 바로 아래에서 결과와 원인을 함께 읽는다.
+      const cause=g?.bonus?GROWTH_CAUSE[leader?.primary]:null,lead=!!cause;
+      setPair(bonus,lead?'기본 공격력 '+g.bonus.replace('최대 ',''):'');bonus.hidden=!lead;
+      setText(source,lead?cause+(g.bonus.startsWith('최대')?' · 최대':''):'');source.hidden=!lead;
+      bonus.classList.toggle('growth-max',lead&&g.bonus.startsWith('최대'));
       if(peakText)setPair(peak,g.peak.replace(/명$/,''));
-      growth.hidden=!peakText;
-      slots.hero.hidden=!leader?.level&&!lead;
-      slots.hero.classList.toggle('growth-highlight',flash);
+      growth.hidden=!peakText&&!lead;
+      slots.hero.hidden=!leader?.level;
+      slots.hero.classList.toggle('growth-highlight',false);
       setPair(slots.kills,leader?.kills??'');slots.kills.hidden=!leader;
       slots.kills.classList.toggle('growth-linked',!!lead&&leader.primary==='attack');
       slots.distance.classList.toggle('growth-linked',!!lead&&leader.primary==='defense');
