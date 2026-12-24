@@ -419,6 +419,67 @@
           "subjectOverlap": "APPARENT_COAT_OVERLAP"
         }
       }
+    ],
+    "transparentDerivatives": [
+      {
+        "assetId": "br_a1_nabi_radio_key_green_v01_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "br_a1_nabi_radio_key_green_v01",
+          "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "2fddda18f18f8c4120ffc65653440e496ed7d05b2813f916262761dc7488b470",
+          "gitBlobSha": "4d4627ecadb13cd1069aac8dac085276b7677ba8",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 2479691,
+        "sha256": "392ee97c1280e88455bb6e2c833d9d6bcb33d0372376f9a5a48637cc2e16e4ec",
+        "gitBlobSha": "f1c35e57c2312cfdde1054475f977282086a1d4d",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            283,
+            563,
+            316,
+            601
+          ]
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.6185,
+          "markRegionMinNontransparentPixels": 203,
+          "productDisplay": "NOT_TESTED",
+          "originalFramingLimitations": null
+        }
+      }
     ]
   },
   "runtimeCanvasNormalization": {

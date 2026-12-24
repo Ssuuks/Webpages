@@ -1713,6 +1713,67 @@
           "note": "제품 파생은 별도 검수; 전신 발 보존."
         }
       }
+    ],
+    "transparentDerivatives": [
+      {
+        "assetId": "br_a1_fox_front_v11_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "br_a1_fox_front_v11",
+          "path": "squad/art-concepts/br-character/moru-sol/moru-front-v11.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "27d1b1d30c36f685392ca4da6d55429effa71390f37b871396b44c1efbfd707a",
+          "gitBlobSha": "3b4e45b621ce0e65935c2773acb6df32a3fb00b7",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 1697512,
+        "sha256": "8c7bc93a47ec2ff05607aee8ad21b45ee9c1ce025aeaad26c4c9d9042ef0ab8b",
+        "gitBlobSha": "f33f294263d77c19bab3c4219c17c535448b49cf",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            283,
+            560,
+            319,
+            599
+          ]
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.7079,
+          "markRegionMinNontransparentPixels": 206,
+          "productDisplay": "NOT_TESTED",
+          "originalFramingLimitations": null
+        }
+      }
     ]
   }
 }

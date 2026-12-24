@@ -1030,6 +1030,67 @@
           "subjectOverlap": "문틀/배경 위. 원본 하단의 코트·손 보존 검토 필요."
         }
       }
+    ],
+    "transparentDerivatives": [
+      {
+        "assetId": "br_a1_bangul_headset_loop_v01_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "br_a1_bangul_headset_loop_v01",
+          "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "4f9fc98dbb612022ec8008cf8cf4ab1fed2f351e4ea257ca1583d3ce00bb03f6",
+          "gitBlobSha": "2b1ba623958a137d0a36bb5b20e8af66b424de86",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 1500347,
+        "sha256": "6cbd245e953fab18ba2caec262fd3f6412942125f1261e49734890da2527e9c1",
+        "gitBlobSha": "7f673315b0120f9579add2873702ccd27ce95149",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            282,
+            562,
+            319,
+            601
+          ]
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.7289,
+          "markRegionMinNontransparentPixels": 196,
+          "productDisplay": "NOT_TESTED",
+          "originalFramingLimitations": null
+        }
+      }
     ]
   }
 }

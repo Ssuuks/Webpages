@@ -174,6 +174,8 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 
 ### 애니메이션 제작용 후처리 — 2026-12-14 사용자 결정
 
+**2026-12-24 17:59 사용자 승인:** 이미 채택·등록된 11인 단색 전신 GIF에 한해 쪽지 v03 비교 시안 수준의 배경 분리 및 약 1.4px 얇은 온갈색 외곽 보완을 일괄 적용·등록한다. 원본은 덮어쓰지 않고 별도 `*-transparent-v03.gif`와 개별 `motionPilot.transparentDerivatives`에 원본·결과 해시/프레임/검수·미적용 상태를 기록한다([작업판](HERO-GIF-WORKBOARD.md#2026-12-24-전신-투명-파생-11종-제품-미연결)). 배경 일체형 영상·제품 슬롯 제외. 앞선 자동 처리 HOLD와 제품 정지 원화 정책은 다른 대상에 그대로 유지한다. 기존 채택 원본의 구도나 프레임을 재생성·변경하지 않는다.
+
 **2026-12-14 사용자 승인 갱신:** 쪽지 `jjokji_medium_plus_outline.webp` 및 `jjokji_blend_verified.webp`, 보리 `bori_air_noise_clean.webp`가 시각 품질 기준이다. 투명 애니메이션의 허공 저알파 잔상 제거 `air_noise.py`는 승인된 최종 단계로 사용한다. #370 미채택 자동 변환 및 원본 GIF→중간본 전체 자동화의 일괄 적용 HOLD는 유지한다. 이미 채택된 모션은 재처리하지 않는다.
 
 - 신규/사용자 제공 단색 배경 GIF의 투명 WebP 전환 및 외곽선·점·머리 외곽 보정은 [animated-webp-cleaner Skill](../../../.agents/skills/animated-webp-cleaner/SKILL.md)의 단계별 승인 절차를 사용한다. 승인된 최종 허공 잔상 제거는 기존 투명 후보에 적용하고, 미검증 원본 자동 변환은 HOLD로 둔다. 승인된 medium-plus 외곽선, 머리 볼륨 유지, 점 제거, 지글거림 완화가 기준이다. 기존 승인본을 자동 재처리하거나 ImageGen으로 후처리하지 않는다.

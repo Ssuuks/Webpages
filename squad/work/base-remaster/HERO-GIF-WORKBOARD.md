@@ -10,15 +10,33 @@
 | 나비 | 등록: 전신 무전 v01 | 등록: 창가 나비핀 v02 | 기본 2종 완료. 기지 무전 대안은 미등록 |
 | 방울 | 전신 헤드셋 루프 참고 원본 등록 | 정면 첫 등장·광장 공지·머그·초기 무전실 문가 4편 참고 원본 등록 | 제품 미연결. 첫 등장 기준은 정면 v04, 나머지는 용도별 후보. 다음 영웅 진행 |
 | 뭉치 | 등록: 확성기 구령 전신 v01 (참고 원본) | 등록: 확성기 줌인 v02 (대표 참고 원본) | 기본 2종 완료. 저녁 순찰은 미등록 후보. 제품 적용 전 잘림 검토 |
-| 모루 | 전면 v11 채택·등록 | 첫 만남 v10 채택·등록 | 기본 2종 확보. 제품 연결 및 투명 파생 분리 |
-| 쪽지 | 전신 크로마키 v01 채택·등록 | 보고서 줌인 v05 채택·등록 | 기본 2종 확보. 투명 파생·게임 연결 별도 |
-| 이슬 | 전신 민트 보행 v09 채택·등록 | 버섯 터치 v08 메인 채택·등록 | 기본 2종 확보. 숲길 v05 별도 보존. 투명 파생·게임 연결 별도 |
-| 영차 | 전신 렌치·웃음 v08 채택·등록 | 작업대 첫 만남 v01 채택·등록 | 기본 2종 확보. 투명 파생·게임 연결 별도 |
-| 짤랑 | 전신 크로마키 v01 채택·등록 | 매표소 첫 만남 v02 채택·등록 | 기본 2종 확보. 투명 파생·게임 연결 별도 |
+| 모루 | 전면 v11 채택·등록 | 첫 만남 v10 채택·등록 | 기본 2종 확보. 투명 파생 v03 등록, 제품 연결 별도 |
+| 쪽지 | 전신 크로마키 v01 채택·등록 | 보고서 줌인 v05 채택·등록 | 기본 2종 확보. 투명 파생 v03 등록, 게임 연결 별도 |
+| 이슬 | 전신 민트 보행 v09 채택·등록 | 버섯 터치 v08 메인 채택·등록 | 기본 2종 확보. 숲길 v05 별도 보존. 투명 파생 v03 등록, 게임 연결 별도 |
+| 영차 | 전신 렌치·웃음 v08 채택·등록 | 작업대 첫 만남 v01 채택·등록 | 기본 2종 확보. 투명 파생 v03 등록, 게임 연결 별도 |
+| 짤랑 | 전신 크로마키 v01 채택·등록 | 매표소 첫 만남 v02 채택·등록 | 기본 2종 확보. 투명 파생 v03 등록, 게임 연결 별도 |
 | 으뜸 | 전신 수첩 v02 채택·등록 | 정지 시안 기반 작업장 합류 v08 등록 | 기본 2종 확보. 별도 특수탄 연출 후보 미포함, 게임 연결 별도 |
-| 딸깍 | 전신 크로마키 브이 v03 채택·등록 | 피난 캠프 전투 합류 v03 채택·등록 | 기본 2종 확보. 투명 파생·게임 연결 별도 |
+| 딸깍 | 전신 크로마키 브이 v03 채택·등록 | 피난 캠프 전투 합류 v03 채택·등록 | 기본 2종 확보. 투명 파생 v03 등록, 게임 연결 별도 |
 
 보리·나비의 등록 여부는 #381 브랜치의 [보리 manifest](../../art-concepts/br-character/bori/manifest.json)와 [나비 manifest](../../art-concepts/br-character/nabi/manifest.json)에서 확인했다. **미확인**은 이 작업판에 근거가 아직 없다는 뜻이며, 이미 존재하는 GIF가 없다는 뜻이 아니다. 작업 전 해당 캐릭터가 승인 영웅 그룹에 속하는지와 등록된 기존 자료를 확인한다.
+
+## 2026-12-24 전신 투명 파생 11종 (제품 미연결)
+
+사용자가 승인한 쪽지 v03 수준의 분리·외곽선 보완을 나머지 단색 전신 원본에 일괄 적용했다. 원본과 배경 있는 연출은 보존한다. 전부 360×640, 30프레임, 100ms/프레임, 3초 반복. 제조용 기록이며 제품 애니메이션 재도입 또는 정지 원화 교체가 아니다.
+
+| 영웅 | 투명 전신 GIF | 상태 |
+|---|---|---|
+| 보리 | [bori-gemini-notebook-green-v04-transparent-v03.gif](../../art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 나비 | [nabi-radio-key-green-v01-transparent-v03.gif](../../art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 방울 | [bangul-headset-loop-v01-transparent-v03.gif](../../art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 뭉치 | [mungchi-megaphone-loop-v01-transparent-v03.gif](../../art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 모루 | [moru-front-v11-transparent-v03.gif](../../art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 쪽지 | [jjokji-front-v01-transparent-v03.gif](../../art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 이슬 | [iseul-walk-cutout-v09-transparent-v03.gif](../../art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 영차 | [yeongcha-front-v08-transparent-v03.gif](../../art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 짤랑 | [jjallang-front-keygreen-v01-transparent-v03.gif](../../art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 으뜸 | [eutteum-front-keygreen-v02-transparent-v03.gif](../../art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
+| 딸깍 | [ddalkkak-front-peace-v03-transparent-v03.gif](../../art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif) | 파생 등록·검수, 제품 미연결 |
 
 ## 인연 컷
 

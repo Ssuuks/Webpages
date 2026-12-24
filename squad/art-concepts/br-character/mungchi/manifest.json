@@ -235,6 +235,67 @@
           "production": "NOT_TESTED"
         }
       }
+    ],
+    "transparentDerivatives": [
+      {
+        "assetId": "br_a1_mungchi_megaphone_loop_v01_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "br_a1_mungchi_megaphone_loop_v01",
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "a77c4932bca8c974005784bebb01170e6bc2f61f573c3015fc553a1ca3b9cfff",
+          "gitBlobSha": "6bd3e15a06641144c48c10929f6f2229b6656eb3",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 1931119,
+        "sha256": "8fcfc1b9e455904c3bd916d1f7c44afed9ec3a370aeaa5aff595499782888a09",
+        "gitBlobSha": "7dd6acc24485f04a0e08ae862bc722e33b106f48",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            282,
+            562,
+            319,
+            601
+          ]
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.6654,
+          "markRegionMinNontransparentPixels": 197,
+          "productDisplay": "NOT_TESTED",
+          "originalFramingLimitations": "일부 프레임에서 우측 스카프 끝이 프레임 밖으로 잘림."
+        }
+      }
     ]
   }
 }
