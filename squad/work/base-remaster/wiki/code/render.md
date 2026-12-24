@@ -159,7 +159,6 @@
 - `drawFire`
 - `drawFireSkin`
 - `drawFixedRaidLine`
-- `drawFlag`
 - `drawFlies`
 - `drawFlips`
 - `drawFloats`

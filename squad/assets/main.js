@@ -683,7 +683,7 @@ function show(id) {
   $('btnPause').hidden = mode !== 'play' && mode !== 'pick';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   if(id==='scrCard')showHudCoins(data.coins);
-  if(!['play','pause','pick'].includes(mode)){$('hudBossNear').hidden=true;$('hudLiveStatus').hidden=true;}
+  if(!['play','pause','pick'].includes(mode)){$('hudBossNear').hidden=$('hudLiveStatus').hidden=$('hudHero').hidden=$('hudKills').hidden=$('hudEffects').hidden=true;}
   if(mode!=='play')clearStageStartNotice();
   const touch = mode === 'play';
   $('skillBtn').hidden = !(touch && s && s.hero);
@@ -2565,7 +2565,7 @@ function startLevel(L, opts = {}) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
+  $('spChips').textContent = $('spLevelChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -2619,7 +2619,7 @@ function startRaid(level, st, meta) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
+  $('spChips').textContent = $('spLevelChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -3299,7 +3299,7 @@ function startEndless(opts = {}) {
   $('bossBar').classList.remove('rage');
   hideEta();
   $('hudBar').style.transform = 'scaleX(0)';
-  $('spChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
+  $('spChips').textContent = $('spLevelChips').textContent = $('fxChips').textContent = $('foeChips').textContent = '';
   spKey = 0;
   hudCache = '';
   drag.clear();
@@ -5342,7 +5342,7 @@ function updateHeroUi() {
     btn.classList.toggle('auto',auto);
     syncSkillMode();
     const skillLabel=$('skillLbl');
-    skillLabel.textContent=gain>0?name+' · +'+fmtN(gain)+'명':name;
+    skillLabel.textContent=gain>0?'+'+fmtN(gain)+'명':'';
     skillLabel.classList.toggle('has-gain',gain>0);
     btn.title = name;
     btn.setAttribute('aria-label',`${name} · ${auto?'자동':'수동'} · ${label}`);
@@ -5379,8 +5379,8 @@ function updateSpChips() {
   for (const id of muts) mix((MUT_IDS.indexOf(id) + 1) * 5 + mutLv(s, id));
   if (key === spKey) return;
   spKey = key;
-  const box = $('spChips'), side = $('fxChips'), foe = $('foeChips');   // 진행 막대 아래 한 줄: 무기·특수병 → 탄 효과·유물 → 적 변이
-  box.textContent = side.textContent = foe.textContent = '';
+  const box = $('spChips'), ranks=$('spLevelChips'), side = $('fxChips'), foe = $('foeChips');   // 진행 막대 아래 한 줄: 무기·특수병 → 탄 효과·유물 → 적 변이
+  box.textContent = ranks.textContent = side.textContent = foe.textContent = '';
   // 무기 단계(상자·카드로 얻은 총알 파워업): 1단계부터 칩으로 — 테두리·숫자는 그 단계의 총알 색
   if (tier > 0 || (Bg && Bg.gt)) {
     const chip = document.createElement('span');
@@ -5388,11 +5388,13 @@ function updateSpChips() {
     chip.style.setProperty('--acc', WTIER[Math.min(WTIER.length - 1, tier)]);
     chip.appendChild(iconEl('gun', 2));
     const gl = Bg && Bg.gt ? (Bg.gl && Bg.gl[Bg.gt]) || 1 : 0;
-    chipName(chip, Bg && Bg.gt && GUNS[Bg.gt] ? GUNS[Bg.gt].name : '무기');
+    const campaignRank=s&&!s.endless&&!s.raid&&tier>0;
+    const rankPower=campaignRank?Math.round((WEAPON[tier]/WEAPON[0]-1)*100):0;
+    chipName(chip, campaignRank ? '공격력' : Bg && Bg.gt && GUNS[Bg.gt] ? GUNS[Bg.gt].name : '무기');
     if (gl > 1) chip.append(`${gl}`);
-    chip.setAttribute('aria-label', Bg && Bg.gt && GUNS[Bg.gt] ? `${GUNS[Bg.gt].name} Lv${LV(gl)} ★${tier + 1}` : '무기');
+    chip.setAttribute('aria-label', campaignRank ? `무기 ${tier}단계 · 본대 화력 +${rankPower}%` : Bg && Bg.gt && GUNS[Bg.gt] ? `${GUNS[Bg.gt].name} Lv${LV(gl)} ★${tier + 1}` : '무기');
     const b = document.createElement('b');
-    b.textContent = s && bldOf(s) ? '★' + (tier + 1) : tier + '단계';
+    b.textContent = campaignRank ? '+'+rankPower+'%' : s && bldOf(s) ? '★' + (tier + 1) : tier + '단계';
     chip.appendChild(b);
     box.appendChild(chip);
   }
@@ -5425,7 +5427,7 @@ function updateSpChips() {
     b.textContent = `${m.lv || 1}`;
     chip.appendChild(b);
     chip.setAttribute('aria-label', `${UNITS[m.k] ? UNITS[m.k].name : m.k} Lv${LV(m.lv || 1)}`);
-    box.appendChild(chip);
+    ranks.appendChild(chip);
   }
   // 39.9: 떠난 특수병(호위 부족 — 보스를 잡으면 돌아올 수 있다)은 흐린 칩으로
   for (const d of downSp) {
@@ -5437,7 +5439,7 @@ function updateSpChips() {
     b.textContent = `${d.lv || 1}`;
     chip.appendChild(b);
     chip.setAttribute('aria-label', `${UNITS[d.k] ? UNITS[d.k].name : d.k} Lv${LV(d.lv || 1)} — 떠났어요(보스를 잡으면 돌아와요)`);
-    box.appendChild(chip);
+    ranks.appendChild(chip);
   }
   // 탄 효과(무한모드 2단계): 특수병 칩과 같은 모양 — 탄종 색 테두리, 레벨은 늘(효과는 Lv1부터 센다), Lv3은 금빛
   if (fx) for (const a of AMMO_IDS2) {
@@ -5670,7 +5672,7 @@ function syncSkillAvoidRect() {
   if(button.hidden){renderer.setSkillAvoidRect(null);return;}
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
   const toggle=$('skillMode');
-  const labels=[...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])'),...(!toggle.hidden?[toggle]:[])].map(el=>el.getBoundingClientRect());
+  const labels=[...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])'),...(!toggle.hidden?[toggle]:[])].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect());
   renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:Math.min(r.top,...labels.map(x=>x.top))-c.top,
     right:Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom:Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top});
 }
@@ -5700,7 +5702,7 @@ if (typeof ResizeObserver !== 'undefined')
   new ResizeObserver(syncFormationHudTop).observe(document.querySelector('#hud .hud-bottom'));
   new ResizeObserver(syncCoinTarget).observe($('hudCoins'));   // HUD가 처음 보일 때와 금액 폭이 바뀔 때
   // 지원 동료 얼굴은 왼쪽 정보 묶음 바로 아래에 뜬다(칩이 늘면 따라 내려간다)
-  new ResizeObserver(() => { const r = $('hudSideL').getBoundingClientRect(); renderer.setSupportFaceTop(r.height ? r.bottom + 6 : null); }).observe($('hudSideL'));
+  new ResizeObserver(() => { const r = $('hudSideL').getBoundingClientRect(); renderer.setSupportFaceTop(!$('hud').hidden && r.top>0 ? r.bottom + 6 : null); }).observe($('hudSideL'));
 }
 (function watchDpr() {
   if (typeof matchMedia !== 'function') return;

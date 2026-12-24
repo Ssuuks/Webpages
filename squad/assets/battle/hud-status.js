@@ -18,31 +18,44 @@ const EFFECTS={
   'support.amp':['지원 효과 강화','star'],'field.cross':['통과 보너스','star'],
   'foe.move':['적 이동 속도 변화','star'],'boss.rate':['보스 공격 속도 변화','star']
 };
-const GROWTH_LEAD={operations:'병력 성장',attack:'처치 성장',defense:'진군 성장'};
+const GROWTH_CAUSE={operations:'병력 성장',attack:'처치 성장',defense:'진군 성장'};
 const ROLES={body:'본대',special:'특수병',hero:'영웅',support:'지원'};
 const TARGETS=id=>{const k=id.slice(id.indexOf(':')+1);return id.startsWith('bspecial:')?UNITS[k]?.name:id.startsWith('bhero:')?HEROES[k]?.name:id.startsWith('bsupport:')?PETS[k]?.name:undefined;};
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
 // 서식기는 한 번만 만든다(toLocaleString은 부를 때마다 새로 만든다 — 같은 ECMA-402 서식이라 글자는 같다)
 const NUM0=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
 const NUM1=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1});
+const RATE=new Intl.NumberFormat('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
 // '처치 44' -> 이름은 작게, 값은 크게. 글자는 그대로 이어져 읽힌다.
 const setPair=(el,text)=>{
   if(el.dataset.pair===text)return;el.dataset.pair=text;
-  const cut=text.search(/[+\d—]/),value=document.createElement('b');
+  const cut=text.search(/Lv\.|[+\d—]/),value=document.createElement('b');
   value.textContent=cut<0?'':text.slice(cut);el.replaceChildren(cut<0?text:text.slice(0,cut),value);
 };
 // 왼쪽 칸은 한 줄만: 등장 이름은 길 위 큰 글자가 이미 알리고, 여럿에게 걸린 효과는 대상 나열을 뺀다.
-const shortEffect=label=>label.replace(/^.* · /,'').replace(/^\S+·\S+ /,'');
+const shortEffect=label=>label.replace(/^.* · /,'');
 const number=n=>NUM0.format(Math.max(0,n));
-// Periodic hero regeneration and an active medic's separate L2 heal pulse are
-// different paths. Don't present the latter as a made-up per-second rate.
-// The regeneration is a share of the lost troops and slows down as they return, so only the rate now is true:
-// never multiply it into a longer window (1,000 lost at 5.15%/s returns about 400 in 10 s, not 515).
-const rateText=(n,pool,medic)=>{
-  if(pool<=0)return '되살릴 병력 없음';
-  const regen=n>0?(n<.1?'조금씩 회복 중':'초당 '+(n<10?NUM1:NUM0).format(n)+'명 회복'):'회복 수단 없음';
-  return medic?(n>0?regen+' · 의무병':'의무병 회복'):regen;
+// Render individual real modifier values; don't add or multiply independent effects in the HUD.
+const MULTIPLIER_WORDS={
+  'attack.mul':'화력','attack.speed':'공격속도','heal.mul':'회복량','gain.mul':'증원 병력',
+  'facility.attack':'시설 화력','facility.dur':'시설 내구도','kit.charge':'스킬 충전',
+  'kit.duration':'스킬 지속','support.amp':'지원 효과','foe.move':'적 이동속도','boss.rate':'보스 공격속도'
 };
+const signedPct=v=>`${v<0?'−':'+'}${NUM1.format(Math.abs(v)*100)}%`;
+function effectDescription(e,fallback){
+  const v=e.value;if(!Number.isFinite(v))return fallback;
+  if(MULTIPLIER_WORDS[e.kind])return `${MULTIPLIER_WORDS[e.kind]} ${signedPct(v-1)}`;
+  if(e.kind==='loss.reduce')return `피해 −${NUM1.format(v*100)}%`;
+  if(e.kind==='loss.contact')return `충돌 손실 −${NUM1.format(v*100)}%`;
+  if(e.kind==='gate.reduce')return `게이트 손실 −${NUM1.format(v*100)}%`;
+  if(e.kind==='loss.evade')return `피해 회피 ${NUM1.format(v*100)}%`;
+  if(e.kind==='heal.periodic')return e.of==='lost'?`손실 병력 ${NUM1.format(v*100)}%/초 회복`:`초당 ${NUM1.format(v)}명 회복`;
+  if(e.kind==='gate.bonus')return e.of==='gain'?`게이트 증원 ${signedPct(v)}`:`게이트 증원 +${NUM1.format(v)}명`;
+  return fallback;
+}
+// Actual current auto recovery capacity (periodic regeneration + auto heal pulses).
+// The one-decimal display rounds down, and does not predict total recovery over a future duration.
+const rateText=n=>RATE.format(Math.floor(Math.max(0,n)*10+1e-9)/10)+'명/초';
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
 export function growthStatusModel(s){
   const g=live(s)&&s.growth;
@@ -76,7 +89,8 @@ export function leaderLevelEffect(hero){
 
 export function hudStatusModel(s){
   const active=live(s),pool=active&&Number.isFinite(s.squad?.pool)?s.squad.pool:0;
-  const rate=pool>0&&Number.isFinite(s.squad.recoveryRate)?Math.max(0,s.squad.recoveryRate):0;
+  const raw=s?.squad?.autoRecoveryRate??s?.squad?.recoveryRate;
+  const rate=pool>0&&Number.isFinite(raw)?Math.max(0,raw):0;
   const medic=pool>0&&(s.squad.sp??[]).some(u=>u.k==='medic');
   const effects=[];
   if(active)for(const m of s.timedMods??[]){
@@ -85,13 +99,13 @@ export function hudStatusModel(s){
       const def=EFFECTS[e.kind];if(!def)continue;
       const names=e.targetIds?.length?e.targetIds.map(id=>TARGETS(id)??ROLES[e.src?.[0]]??''): (e.src??[]).map(k=>ROLES[k]??'');
       const target=[...new Set(names.filter(Boolean))].join('·');
-      effects.push({key:JSON.stringify([m.mod,m.owner,m.src,i]),label:m.promotion?`${m.promotion.name} 등장! · 본대 화력 +${m.promotion.pct}%`:(target?target+' ':'')+def[0],icon:def[1],left:Math.ceil(m.left*10-(m.promotion?1e-8:0))/10});
+      effects.push({key:JSON.stringify([m.mod,m.owner,m.src,i]),label:m.promotion?`${m.promotion.name} 등장! · 본대 화력 +${m.promotion.pct}%`:(target?target+' ':'')+effectDescription(e,def[0]),icon:def[1],left:Math.ceil(m.left*10-(m.promotion?1e-8:0))/10});
     }
   }
   return {active,pool,rate,medic,effects};
 }
 function dot(name,icon){if(!Object.hasOwn(ICONS,name))return null;try{const el=icon?.(name,3);if(el){el.classList.add('live-hud-dot');el.setAttribute('aria-hidden','true');return el;}}catch{}return null;}
-/* slots(제품 전투 화면): 구간 최고는 root(왼쪽), 효과·영웅·처치·거리는 각자 자리로 보낸다.
+/* slots(제품 전투 화면): 구간 최고와 전투 중 기본 공격 증가는 root(오른쪽), 효과·영웅·처치·거리는 각자 자리로 보낸다.
    없으면(Test Lab) 예전 한 묶음 그대로 쓴다. */
 export function mountLiveStatus(root,icon,portrait,slots){
   root.classList.add('live-hud-status');
@@ -104,17 +118,20 @@ export function mountLiveStatus(root,icon,portrait,slots){
   const level=portrait?.id==='skillFace' ? document.createElement('span') : null;
   const levelEffect=level?document.createElement('span'):null;
   if(level){level.className='live-hud-leader-lv';level.hidden=true;levelEffect.className='live-hud-level-effect';levelEffect.hidden=true;if(!slots){portrait.after(level);portrait.after(levelEffect);}}
-  const bonus=document.createElement('span'),peak=document.createElement('span');
+  const bonus=document.createElement('span'),peak=document.createElement('span'),source=document.createElement('span');
+  bonus.className='live-hud-growth-bonus';source.className='live-hud-growth-source';source.hidden=true;
   const chips=['operations','attack','defense'].map(role=>{
     const el=document.createElement('span');el.dataset.growthRole=role;return el;
   });
   if(slots){
     root.classList.add('live-hud-side');
-    growth.append(peak);root.replaceChildren(growth);
-    slots.hero.replaceChildren(...[level,levelEffect,bonus].filter(Boolean));
+    growth.append(peak,source,bonus);root.replaceChildren(growth);
+    slots.hero.replaceChildren(...[level,levelEffect].filter(Boolean));
   }else{
     growth.append(...chips,peak,bonus);root.replaceChildren(recovery,effects,growth);
   }
+  const effectHeading=slots?document.createElement('span'):null;
+  if(effectHeading){effectHeading.className='live-hud-effect-heading';effectHeading.textContent='일시 강화';}
   const spans=new Map();   // 효과마다 처음 본 남은 시간 = 막대의 가득 찬 길이
   let key='',levelKey='';
   return (s,skillIntro=false)=>{
@@ -122,17 +139,17 @@ export function mountLiveStatus(root,icon,portrait,slots){
     // Hide only this row while the renderer actually displays a skill cut-in.
     // Keep updating the model so the latest values reappear on the first frame after it.
     root.classList.toggle('live-hud-skill-intro',!!skillIntro);
-    if(!slots){setText(pool,'되살릴 병력 '+number(v.pool)+'명');setText(rate,rateText(v.rate,v.pool,v.medic));rate.classList.toggle('inactive',!(v.rate>0||v.medic));}
+    if(!slots){setText(pool,'되살릴 병력 '+number(v.pool)+'명');setText(rate,rateText(v.rate));rate.classList.toggle('inactive',!(v.rate>0));}
     const g=growthStatusModel(s);
     const leader=leaderStatusModel(s);
     growth.hidden=!leader;
     if(level){
-      level.hidden=!leader?.level;if(leader?.level)setText(level,slots?[HEROES[s.hero.id]?.name,leader.level].filter(Boolean).join(' '):leader.level);
+      level.hidden=!leader?.level;if(leader?.level){if(slots)setPair(level,[HEROES[s.hero.id]?.name,leader.level].filter(Boolean).join(' '));else setText(level,leader.level);}
       const nextLevel=leader?.level?`${s.hero.id}:${s.hero.lv}`:'';
       if(nextLevel!==levelKey){
         levelKey=nextLevel;
         const label=nextLevel?leaderLevelEffect(s.hero):'';
-        setText(levelEffect,label);levelEffect.hidden=!label;
+        if(slots)setPair(levelEffect,label.replace('기본 공격 ','기본 공격력 '));else setText(levelEffect,label);levelEffect.hidden=!label;
       }
     }
     const peakText=Number.isFinite(s?.growth?.segmentPeak)?g?.peak:'';
@@ -141,14 +158,16 @@ export function mountLiveStatus(root,icon,portrait,slots){
     growth.classList.toggle('growth-highlight',flash);
     portrait?.classList.toggle('growth-highlight',flash);
     if(slots){
-      // 대장이 무엇으로 얼마나 컸는지는 영웅 칸에. 그 기준이 되는 숫자(처치·거리)는 늘 같은 자리에서 노랗게 표시한다.
-      const lead=g?.bonus?GROWTH_LEAD[leader?.primary]:null;
-      setPair(bonus,lead?lead+' '+g.bonus.replace('최대 ',''):'');bonus.hidden=!lead;
-      bonus.classList.toggle('growth-max',!!lead&&g.bonus.startsWith('최대'));
+      // 영웅 레벨의 고정 효과는 위쪽, 전투 중 기본 공격 피해 증가는 성장 이름 아래에 둔다.
+      const cause=g?.bonus?GROWTH_CAUSE[leader?.primary]:null,lead=!!cause;
+      bonus.title='이번 전투에서 성장으로 추가되는 영웅 기본 공격 피해';
+      setPair(bonus,lead?'추가 피해 '+g.bonus.replace('최대 ',''):'');bonus.hidden=!lead;
+      setText(source,lead?cause+(g.bonus.startsWith('최대')?' · 최대':''):'');source.hidden=!lead;
+      bonus.classList.toggle('growth-max',lead&&g.bonus.startsWith('최대'));
       if(peakText)setPair(peak,g.peak.replace(/명$/,''));
-      growth.hidden=!peakText;
-      slots.hero.hidden=!leader?.level&&!lead;
-      slots.hero.classList.toggle('growth-highlight',flash);
+      growth.hidden=!peakText&&!lead;
+      slots.hero.hidden=!leader?.level;
+      slots.hero.classList.toggle('growth-highlight',false);
       setPair(slots.kills,leader?.kills??'');slots.kills.hidden=!leader;
       slots.kills.classList.toggle('growth-linked',!!lead&&leader.primary==='attack');
       slots.distance.classList.toggle('growth-linked',!!lead&&leader.primary==='defense');
@@ -171,22 +190,24 @@ export function mountLiveStatus(root,icon,portrait,slots){
     const next=JSON.stringify(v.effects);if(key===next)return;key=next;
     const existing=new Map([...effects.children].map(el=>[el.dataset.key,el]));
     const children=v.effects.map(e=>{
-      let el=existing.get(e.key);if(!el){el=document.createElement('span');el.className='live-hud-effect';el.dataset.key=e.key;const img=dot(e.icon,icon);if(img)el.append(img);const label=document.createElement('span');el.append(label);if(slots)el.append(document.createElement('b'));}
+      let el=existing.get(e.key);if(!el){el=document.createElement('span');el.className='live-hud-effect';el.dataset.key=e.key;const img=dot(e.icon,icon);if(img)el.append(img);const label=document.createElement('span');el.append(label);if(slots){const value=document.createElement('b'),track=document.createElement('i'),time=document.createElement('b');value.className='live-hud-effect-value';track.className='live-hud-effect-track';time.className='live-hud-effect-time';el.append(value,track,time);}}
       if(slots){
-        const time=el.lastElementChild;setText(time.previousElementSibling,shortEffect(e.label));setText(time,Math.ceil(e.left)+'초');
+        const time=el.lastElementChild,label=el.querySelector(':scope > span'),value=el.querySelector('.live-hud-effect-value');
+        const desc=shortEffect(e.label).replace('특수병·영웅','특수·영웅').replace('공격속도','공속'),suffix=desc.match(/\s([+−-]?\d[\d.,]*%)$/);
+        setText(label,suffix?desc.slice(0,suffix.index):desc);setText(value,suffix?suffix[1]:'');value.hidden=!suffix;
+        el.title=e.label;setText(time,Math.ceil(e.left)+'초');
         el.style.setProperty('--left',(e.left/spans.get(e.key)).toFixed(3));
       }else setText(el.lastElementChild,e.label+' · '+e.left.toFixed(1)+'초');
       return el;
     });
+    if(effectHeading&&children.length)children.unshift(effectHeading);
     if(children.length!==effects.children.length||children.some((el,i)=>effects.children[i]!==el))effects.replaceChildren(...children);
   };
 }
-/** 첫 줄 '292명', 둘째 줄 회복 수단. 되살릴 병력이 없으면 null — 줄 자체를 숨긴다.
-    초당 회복은 주기 회복만 센다. 의무병은 따로 되살리므로 숫자에 더하지 않고 이름으로 알린다. 0.1 미만은 올려 적지 않는다. */
+/** 부대 아래 되살릴 병력과 현재 자동 회복량(명/초). 인원 없으면 숨긴다. */
 export function recoveryHudModel(s){
   const v=hudStatusModel(s);if(!(v.pool>=1))return null;
-  const regen=v.rate>0?(v.rate<.1?'+0.1/s↓':'+'+(Math.floor(v.rate*10+1e-9)/10).toFixed(1)+'/s'):'';
-  return {pool:number(Math.floor(v.pool))+'명',rate:v.medic?(regen?regen+' · 의무병':'의무병 회복'):regen};
+  return {pool:number(Math.floor(v.pool))+'명',rate:rateText(v.rate)};
 }
 /* 되살릴 병력: 부대 숫자 칸 바로 밑, 부대 반대쪽 끝에 맞춘다(부대를 덮지 않게). anchor는 렌더러가 그 프레임에 그린 칸 자리. */
 export function mountRecovery(root){
@@ -261,7 +282,7 @@ export function mountBossStatus(root,icon,skillButton,skillModeButton){
         const full=w-2*HUD_EDGE;
         root.style.maxWidth=full+'px';
         const labels=[...(skillButton.querySelectorAll?.('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])')??[]),...(skillModeButton&&!skillModeButton.hidden?[skillModeButton]:[])];
-        const rects=labels.map(e=>e.getBoundingClientRect());
+        const rects=labels.filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
         const left=Math.min(skillButton.offsetLeft,...rects.map(r=>r.left));
         const right=hidden?w-HUD_EDGE:Math.max(2*HUD_EDGE,left-12);
         const half=hidden?0:skillButton.offsetHeight/2;

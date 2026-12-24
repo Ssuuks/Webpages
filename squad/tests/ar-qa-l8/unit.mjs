@@ -62,20 +62,20 @@ test('formation informational toast never carries onto a sortie card or battle H
 
 test('skill mode is a separate sibling button, gauge stays visual and statuses stay accessible',()=>{
  assert.match(html,/<button id="skillMode"[^>]*aria-pressed="false"[^>]*>[\s\S]*?<\/button>\s*<button id="skillBtn"/);
- const nodes=new Map(),progress=[];const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',style:{setProperty:(k,v)=>progress.push(v)},classList:{toggle(){}},setAttribute(k,v){this[k]=v;}});return nodes.get(id)};
+ const nodes=new Map(),progress=[];const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',style:{setProperty:(k,v)=>progress.push(v)},classList:{values:new Set(),toggle(k,v){if(v)this.values.add(k);else this.values.delete(k);},contains(k){return this.values.has(k);}},setAttribute(k,v){this[k]=v;}});return nodes.get(id)};
  const h={id:'fox',charge:.12,act:0,cd:0};const g=vm.createContext({$,s:{hero:h},mode:'play',brFor:()=>null,data:{set:{autoSkill:false}},HEROES:{fox:{skill:{name:'Counter'}}}});
  vm.runInContext(slice("let skillState = ''","function updateSpChips()"),g);const update=()=>g.updateHeroUi();update();
  assert.equal($('skillModeText').textContent,'수동');assert.equal($('skillMode')['aria-pressed'],'false');assert.match($('skillBtn')['aria-label'],/충전 중/);assert.equal(progress.at(-1),'0.120');
  h.charge=.78;update();assert.equal(progress.at(-1),'0.780');assert.equal($('skillModeText').textContent,'수동');assert.doesNotMatch($('skillBtn')['aria-label'],/%/);
  h.charge=1;update();assert.match($('skillBtn')['aria-label'],/준비!/);assert.equal($('skillModeText').textContent,'수동');
  g.data.set.autoSkill=true;update();assert.equal($('skillModeText').textContent,'자동');assert.equal($('skillMode')['aria-pressed'],'true');assert.match($('skillBtn')['aria-label'],/자동 대기/);
- h.act=3;update();assert.equal($('skillModeText').textContent,'자동');assert.match($('skillBtn')['aria-label'],/발동 3초/);h.act=0;h.cd=7;update();assert.equal($('skillModeText').textContent,'자동');assert.match($('skillBtn')['aria-label'],/대기 7초/);assert.equal($('skillLbl').textContent,'Counter');
- // 딸깍: 숫자는 준비 상태일 때만 이름에 붙고, 조작 모드 버튼은 독립적으로 유지한다.
+ h.act=3;update();assert.equal($('skillModeText').textContent,'자동');assert.match($('skillBtn')['aria-label'],/발동 3초/);h.act=0;h.cd=7;update();assert.equal($('skillModeText').textContent,'자동');assert.match($('skillBtn')['aria-label'],/대기 7초/);assert.equal($('skillLbl').textContent,'');assert.equal($('skillBtn').title,'Counter');assert.match($('skillBtn')['aria-label'],/^Counter · 자동 · 대기 7초$/);assert.equal($('skillLbl').classList.contains('has-gain'),false);
+ // 딸깍: 실제 증원 숫자만 표시. 이름과 상태는 버튼의 접근성 이름·제목에 유지한다.
  Object.assign(h,{cd:0,skillGain:96});g.fmtN=String;g.data.set.autoSkill=false;update();
- assert.equal($('skillModeText').textContent,'수동');assert.equal($('skillLbl').textContent,'Counter · +96명');
- h.skillGain=120;update();assert.equal($('skillLbl').textContent,'Counter · +120명');assert.match($('skillBtn')['aria-label'],/120명/);
- g.data.set.autoSkill=true;update();assert.equal($('skillModeText').textContent,'자동');assert.equal($('skillLbl').textContent,'Counter · +120명');
- h.charge=.3;update();assert.equal($('skillLbl').textContent,'Counter');
+ assert.equal($('skillModeText').textContent,'수동');assert.equal($('skillLbl').textContent,'+96명');assert.equal($('skillLbl').classList.contains('has-gain'),true);assert.match($('skillBtn')['aria-label'],/^Counter · 수동 · \+96명$/);
+ h.skillGain=120;update();assert.equal($('skillLbl').textContent,'+120명');assert.match($('skillBtn')['aria-label'],/120명/);
+ g.data.set.autoSkill=true;update();assert.equal($('skillModeText').textContent,'자동');assert.equal($('skillLbl').textContent,'+120명');
+ h.charge=.3;update();assert.equal($('skillLbl').textContent,'');assert.equal($('skillLbl').classList.contains('has-gain'),false);assert.match($('skillBtn')['aria-label'],/^Counter · 자동 · 충전 중$/);
 });
 
 test('mode toggle uses committed settings command, ignores repeat while pending, handles rejection without casting',async()=>{
@@ -86,8 +86,17 @@ test('mode toggle uses committed settings command, ignores repeat while pending,
  assert.match(source,/on\('skillMode', e => \{e\.stopPropagation\(\);toggleSkillMode\(\);\}\);/);assert.match(source,/on\('skillBtn', \(\) => pressSkill\(\)\);/);assert.match(source,/e\.target===\$\('skillMode'\).*Space/);
 });
 
-test('renderer skill avoidance rect includes independent mode toggle above portrait and level labels below',()=>{
- const box=(left,top,right,bottom)=>({left,top,right,bottom});let reserved;const el={skillBtn:{hidden:false,getBoundingClientRect:()=>box(230,300,310,380),querySelectorAll:()=>[{getBoundingClientRect:()=>box(220,390,312,408)}]},skillMode:{hidden:false,getBoundingClientRect:()=>box(230,244,310,292)}};const g=vm.createContext({$:id=>el[id],cvs:{getBoundingClientRect:()=>box(0,0,320,568)},renderer:{setSkillAvoidRect:r=>reserved=r}});vm.runInContext(slice('function syncSkillAvoidRect()','function syncFormationHudTop()'),g);g.syncSkillAvoidRect();assert.equal(reserved.top,244);assert.equal(reserved.bottom,408);assert.equal(reserved.left,220);assert.equal(reserved.right,312);el.skillBtn.hidden=true;g.syncSkillAvoidRect();assert.equal(reserved,null);
+test('renderer reserves the portrait, independent mode toggle and only the visible gain label',()=>{
+ const box=(left,top,right,bottom)=>({left,top,right,bottom});let reserved,shown=false;
+ const gain={getClientRects:()=>shown?[box(220,390,312,408)]:[],getBoundingClientRect:()=>{assert.ok(shown,'hidden label must never enter the avoidance rectangle');return box(220,390,312,408)}};
+ const el={skillBtn:{hidden:false,getBoundingClientRect:()=>box(230,300,310,380),querySelectorAll:()=>[gain]},skillMode:{hidden:false,getClientRects:()=>[box(230,244,310,292)],getBoundingClientRect:()=>box(230,244,310,292)},hudHero:{hidden:false,getBoundingClientRect:()=>{assert.fail('fixed top-right information is not part of the nearby skill avoidance rect')}}};
+ const g=vm.createContext({$:id=>el[id],cvs:{getBoundingClientRect:()=>box(0,0,320,568)},renderer:{setSkillAvoidRect:r=>reserved=r}});
+ vm.runInContext(slice('function syncSkillAvoidRect()','function syncFormationHudTop()'),g);
+ g.syncSkillAvoidRect();assert.equal(reserved.top,244);assert.equal(reserved.bottom,380);assert.equal(reserved.left,230);assert.equal(reserved.right,310);
+ shown=true;g.syncSkillAvoidRect();assert.equal(reserved.top,244);assert.equal(reserved.bottom,408);assert.equal(reserved.left,220);assert.equal(reserved.right,312);
+ el.skillBtn.hidden=true;g.syncSkillAvoidRect();assert.equal(reserved,null);
+ assert.match(html,/<div class="hud-side hud-side-r"><div id="hudHero" hidden>/);
+ assert.match(readFileSync(new URL('../../assets/battle/hud-status.css',import.meta.url),'utf8'),/#skillBtn #skillLbl:not\(\.has-gain\)\{display:none!important\}/);
 });
 
 test('all eleven playable leaders use registered cached serious portraits rather than permanent pixel fallback',async()=>{const {LEAD_IDS}=await import('../../assets/roster.js');const {productImage}=await import('../../assets/product-image-art.generated.js');const map=slice('const SKILL_FACE_SOURCE = Object.freeze({','});');const entries=[...map.matchAll(/"([a-z]+)": productImage\('([^']+)'\)/g)];const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');assert.equal(LEAD_IDS.length,11);assert.deepEqual(entries.map(m=>m[1]).sort(),[...LEAD_IDS].sort());for(const [,id,art] of entries){const path=productImage(art);assert.ok(path.endsWith('.webp')&&path.includes('serious'),id);assert.ok(sw.includes("'"+path+"'"),id+' offline source');}assert.equal(productImage(entries.find(m=>m[1]==='eutteum')[2]),'./art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp');assert.equal(productImage(entries.find(m=>m[1]==='click')[2]),'./art-concepts/br-character/click/click-vn-pose-serious-v01.webp');});

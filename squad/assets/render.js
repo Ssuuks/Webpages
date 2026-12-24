@@ -386,8 +386,6 @@ const ELITE_COL = {
 /* 가속 발판(46.1) 색: 판 = 짙은 호박색, 셰브런 = 노랑(흐르는 빛), 가속 길 가장자리 점선 */
 const PAD_COL = { base: '#7A4A12', chev: '#FFC83D', hot: '#FFF4B0', edge: '#FFB347' };
 const MAX_PARTS = 320;
-const FLAG_X = [0, -0.55, 0.55];
-const FLAG_X_LEAD = [-0.6, 0.55, -1];   // 대장이 앞에 서는 판: 깃발이 대장을 덮지 않게 가운데를 비운다
 
 function hashInt(n) {
   let h = (n | 0) * 2654435761;
@@ -4877,16 +4875,6 @@ export function createRenderer(cvs, opt = {}) {
       vfxApi.gunMuzzle(ctx,k,px+u.bg3Shot.x,y+u.bg3Shot.y+by,time-u.bg3Shot.at,bg3Fx.bodyOptions(k,{scale:.28*scale,seed:u.id,casing:!lowFx()}));
     }
   }
-  function drawFlag(s, i, qx, R, z) {
-    const x = qx + (s.hero?.offsetZ > 0 ? FLAG_X_LEAD : FLAG_X)[i] * R;
-    if (!project(view, x, 0, z)) return;
-    // 맨 앞줄에서 가장 키 큰 그림 위로 천이 보이게
-    let hf = 14;
-    if (fArr && fArr.rows.length) for (const t of fArr.rows[0]) hf = Math.max(hf, TIER[t].h);
-    let y = P.y - Math.max(12, hf * actorArtScale - 4);
-    if (s.phase === 'won') y -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
-    atlas.draw(ctx, 'flag', ((time * 3 + i * 0.5) | 0) & 1, P.x + 3, y);
-  }
   /* 특수병 한 명의 이번 프레임 자세와 총구 자리. 병사와 같이 그리기 전에 한 번 잰다 */
   function specialPose(s, m, i, qx, R) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
@@ -7061,9 +7049,6 @@ export function createRenderer(cvs, opt = {}) {
       if (q.n > 0) for (const u of units) if (!unitHidden(u)) push(sq.z + u.z + Math.abs(u.x) * bias, 6, u);
       for (const gh of fading) push(sq.z + gh.z + Math.abs(gh.x) * bias, 12, gh);
     }
-    const flagsN = q.n >= 1000 ? 3 : q.n >= 500 ? 2 : q.n >= 200 ? 1 : 0;
-    // 깃발은 맨 앞줄 바로 뒤(먼 쪽)에 꽂아 앞줄 그림이 깃대 아래를 덮는다(가운데 대장 그림을 가리지 않게)
-    for (let i = 0; i < flagsN; i++) push(sq.z + Math.max(0, SQUAD_DEPTH * R - FORM_IN) + 0.06 + 0.01 * i, 9, null, i);
     const sp = sq.sp;
     if (q.n > 0) for (let i = 0; i < sp.length; i++) push(specialSlot(s, sq, i, R, qx).z, 7, sp[i], i);
     if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroDrawZ(s, sq, R), 8, s.hero);
@@ -7099,7 +7084,6 @@ export function createRenderer(cvs, opt = {}) {
         case 12: drawMember(s, it.o, qx, true); break;
         case 7: drawSpecial(s, it.o, it.i, qx, R); break;
         case 8: drawHero(s, it.o, qx, R); break;
-        case 9: drawFlag(s, it.i, qx, R, it.z); break;
         case 16:
           if (s.phase !== 'won' && s.phase !== 'lost' && Number.isFinite(shotPlane)) drawBullets(s, alpha, 'launch', shotPlane);
           break;
