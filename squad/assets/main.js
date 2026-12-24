@@ -4700,7 +4700,7 @@ function handleEvents(ev) {
         break;
       case 'bomb':
         sfx.boom(); vibe(e.touch || e.near ? 40 : 15);
-        tip('bomb', '빨간 고리는 자폭 좀비예요 — 멀리서 쏘면 좀비만 다쳐요');
+        tip('bomb', '빨간 고리는 터지는 좀비예요 — 멀리서 쏘면 좀비만 다쳐요');
         break;
       case 'leapWarn': tip('leap', '노란 고리 좀비는 웅크렸다 뛰어들어요 — 웅크리면 옆으로 비켜요'); break;
       case 'drain': tip('thief', '분홍 고리 좀비는 게이트 숫자를 빼앗아요 — 먼저 쏴서 잡으세요'); break;
