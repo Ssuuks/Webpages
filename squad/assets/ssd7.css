@@ -378,10 +378,15 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .ssd-supports .ssd-slot{flex:1}
 .ssd-pick.ssd-preview{border-color:#9bdbff;color:#9bdbff;background:#173458}
 /* 일반 메뉴의 기본 세로 스크롤바. 위치 표시가 따로 있는 목록은 이중 표시하지 않는다. */
-:where(.screen,.screen *){scrollbar-color:#9dc6e4 #b3dafa25;scrollbar-width:thin}
+:where(.screen,.screen *),#scrHero:not([data-village-group])>.sheet,#scrHero #heroList{scrollbar-color:#9dc6e4 #b3dafa25;scrollbar-width:thin}
 :where(.screen,.screen *)::-webkit-scrollbar{width:4px}
 :where(.screen,.screen *)::-webkit-scrollbar-thumb{background:#9dc6e4;border-radius:4px}
 :where(.screen,.screen *)::-webkit-scrollbar-track{background:#b3dafa25}
+/* Chromium/WebKit에서는 표준 thin보다 SSD의 기존 4px 막대를 우선한다.
+   정착 전 동료 화면에만 적용; ld-window 목록은 자체 위치 표시를 사용한다. */
+@supports selector(::-webkit-scrollbar){
+  #scrHero:not([data-village-group])>.sheet,#scrHero #heroList{scrollbar-width:auto;scrollbar-color:auto}
+}
 /* 출격 카드 정비 — 탭과 완료 버튼 사이에서만 목록을 스크롤한다. */
 #scrLoad.screen:not(.field-screen)>.sheet{
   display:flex;flex-direction:column;overflow:hidden;gap:8px
