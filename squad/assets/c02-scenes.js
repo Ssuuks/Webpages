@@ -6,7 +6,7 @@ import {AMMO} from './roster.js';
 export const TOWN_VISIT='town-visit';
 // C1 village talk. One scene per return from a sortie; the main line never depends on it.
 export const TOWN_TALK='town-talk';
-// C1 unlock scenes. The condition is the unlock itself (feature-new), never a stage number.
+// Village unlock scenes in both chapters. The condition is the unlock itself (feature-new), never a stage number.
 export const TOWN_UNLOCK='town-unlock';
 const vnId=id=>'narrative-scene:'+id;
 const eq=(kind,value)=>({kind:'compare',metric:{kind},op:'eq',value});

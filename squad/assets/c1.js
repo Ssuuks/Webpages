@@ -93,7 +93,7 @@ export const GROWTH_V3_CAMPAIGN_END = Object.freeze({1: C1_LEVELS, 2: C02_LEVELS
 /** 전투 성장 규칙을 쓰는 캠페인 레벨인지 본다. */
 export const growthV3Stage = (L, cycle = 1) => Number.isSafeInteger(L) && L >= 1 && L <= (GROWTH_V3_CAMPAIGN_END[cycle] ?? 0);
 /* 1회차 방어 행렬 k(1~12)의 경보가 오는 레벨: 이 레벨을 처음 깨면(첫 경보 = P02 L5 승리 뒤). 마지막(대왕 행렬)은 P06 L15 */
-export const RAID_AT = Object.freeze([20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 105, 110]);
+export const RAID_AT = Object.freeze([20, 28, 38, 43, 50, 60, 70, 80, 90, 100, 105, 110]);
 
 /* P01 opens only when the existing N01 ending is durably read or skipped. */
 export function firstSettlementComplete(maxL, scene) {

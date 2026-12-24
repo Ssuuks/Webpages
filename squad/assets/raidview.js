@@ -7,7 +7,7 @@ import { isSeen } from './chronicle.js';
 import { townStageInfo } from './town.js';
 import { RAID_GATES, dashText, defenseBadge, raidGateTile, speakerLine } from './settlementart.js';
 import {
-  RAID_AT, GUARD, CLASSES, CLASS, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
+  RAID_AT, GUARD, CLASSES, CLASS, classReward, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
   bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, raidReward,
 } from './guard.js';
 import {
@@ -178,7 +178,7 @@ export function createRaidView(ctx) {
     else if (rw.bp === 'chance') li(ru, `설계도: ${Math.round(100 * GUARD.reward.bpAgain)}% 확률로 새 설계도`);
     if (rw.bp) li(ru, '설계도는 직접 막아야 받아요');
     if (rw.woke) li(ru, `새 주민 +${rw.woke}명 — 밤 행렬에 홀린 사람 구조`);
-    const open = CLASSES.filter((x) => x.k === r.k && !classOpen(d, x.id));
+    const open = classReward(d, r.k);
     if (open.length) li(ru, `새 분대: ${open.map((x) => x.name).join(' · ')}`);
     fillSide(r);
     dashText($('rdNote'), '패배해도 병력 유지 — 부상은 출격 2번 뒤 회복');
@@ -512,7 +512,7 @@ export function createRaidView(ctx) {
     for (const C of CLASSES) {
       if (g.units.some((u) => u.cls === C.id)) continue;
       const open = classOpen(d, C.id);
-      const eff = open ? C.what : `${C.k}번째 밤 행렬 방어 성공 필요`;
+      const eff = open ? C.what : C.afterL ? `1장 레벨 ${C.afterL} 클리어 필요` : `${C.k}번째 밤 행렬 방어 성공 필요 (놓치면 다음 경보 때)`;
       const btn = !open ? { label: '잠김', disabled: true } : full ? { label: '칸 없음', disabled: true } : { label: costText(uc), sub: `모집 · ${partsText(uc)}`, disabled: !can(d, uc) };
       card(s3, C.name, eff, btn, () => act({ type: 'hire-unit', id: C.id }, `${C.name} 합류!`), !open);
     }

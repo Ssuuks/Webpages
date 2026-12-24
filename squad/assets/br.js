@@ -1,3 +1,4 @@
+import { FACILITY_UNLOCK } from './facilities.js';
 /* BR5/6/7 public read and acknowledgement contract. DOM-free. */
 import { MATES, MATE_IDS, HEROES, PETS } from './roster.js';
 import { heroLvOf, endedCycles, maxCycle } from './store.js';
@@ -114,10 +115,11 @@ export function newsAction(d,token=null) {
 /* 주요 알림: 새로 열린 것과 밤 행렬 경보만 한 번 자동으로 띄운다. 나머지 소식은 마을 알림 띠(newsAction)가 맡는다.
    그 판을 이긴 직후에만 나오므로 이미 지나온 저장에는 몰려 나오지 않는다. 별로 여는 탄종과 마을 기능(event)은 판과 상관없이 소개 장면 뒤에 나온다. scene이 있으면 소개 장면을 본 뒤에 나온다. */
 const ammoRow = (id,name,text,scene) => ({id,cycle:2,L:c02RewardLevel(id),event:c02AmmoEvent(id)!==null,icon:'fx_'+id,name,text,scene,label:'탄종 고르기',opens:'upg',only:'ammo'});
-/* 1장 마을 기능: 열리면(featureNew) 해금 장면이 나오고 바로 뒤에 이 안내가 이어진다. 장면과 안내가 같은 판정을 읽는다. */
-const featureRow = (feature,name,text,scene,facility,id=(facility?'fac-':'class-')+feature) => ({id,cycle:1,L:0,event:true,feature,facility,icon:facility?'gear':'crew',name,text,scene,
+/* 1·2장 마을 기능: 열리면(featureNew) 해금 장면이 나오고 바로 뒤에 이 안내가 이어진다. 장면과 안내가 같은 판정을 읽는다. */
+const featureRow = (feature,name,text,scene,facility,id=(facility?'fac-':'class-')+feature,cycle=1) => ({id,cycle,L:0,event:true,feature,facility,icon:facility?'gear':'crew',name,text,scene,
   label:facility?'방어 시설 보기':'수비대 보기',opens:facility?'fort':'guard'});
 export const MAJOR_UNLOCKS = Object.freeze([
+  {id:'watchtower',cycle:1,L:FACILITY_UNLOCK.tower-1,icon:'gear',name:'감시탑',text:'자동 방어를 할 수 있어요',label:'방어 시설 보기',opens:'fort'},
   featureRow('sniper','저격조','밤 행렬을 막을 때 저격수가 함께 나가요','c1_unlock_sniper',false),
   featureRow('heavy','중화기조','밤 행렬을 막을 때 로켓병이 함께 나가요','c1p02_town_crater',false),
   featureRow('engineer','공병조','길에 바리케이드를 세워 앞의 손실을 먼저 받아요','c1_unlock_engineer',false),
@@ -126,8 +128,9 @@ export const MAJOR_UNLOCKS = Object.freeze([
   featureRow('bell','종탑','행렬을 막다 위험해지면 예비 병력이 돌아와요','c1p02_town_bell',true),
   featureRow('lamp','조명등','불빛 안으로 들어온 적이 느려져요','c1p02_town_lamp',true),
   featureRow('infirmary','의무실','행렬을 막다 다친 병력 일부가 회복해요','c1p04_infirmary_after',true),
-  featureRow('mg_tower','기관총탑','마을 방어 시설로 지을 수 있어요','c1_unlock_mg_tower',true,'mg_tower'),
-  featureRow('mortar','박격포','마을 방어 시설로 지을 수 있어요','c1_unlock_mortar',true,'mortar'),
+  featureRow('mg_tower','기관총탑','마을 방어 시설로 지을 수 있어요','c1_unlock_mg_tower',true,'mg_tower',2),
+  featureRow('mortar','박격포','마을 방어 시설로 지을 수 있어요','c1_unlock_mortar',true,'mortar',2),
+  featureRow('magazine','탄약고','탄약을 두 개까지 챙기고 값을 아껴요','c1_unlock_magazine',true),
   {id:'pierce',cycle:2,L:0,icon:'fx_pierce',name:'관통탄',text:'좀비를 뚫고 뒤까지 맞혀요',label:'탄종 고르기',opens:'upg',only:'ammo'},
   {id:'slot1',cycle:2,L:0,icon:'crew',name:'지원 동료 1명',text:'대장과 함께 출격할 동료를 골라요',label:'편성하기',opens:'hero'},
   {id:'quests',cycle:2,L:1,icon:'map',name:'현장 의뢰',text:'지역마다 조건을 채우고 보상을 받아요',label:'의뢰 보기',opens:'quests'},
@@ -145,7 +148,7 @@ export const MAJOR_UNLOCKS = Object.freeze([
 export function majorNotices(d) {
   const cleared=c=>((c===1?d.maxL:d.cyc?.[2]?.maxL)??1)-1;
   const rows=MAJOR_UNLOCKS.filter(x=>!d.tips?.['open:'+x.id]&&(x.event||cleared(x.cycle)===x.L)&&(x.cycle===1||(d.endSeen|0)>=1)
-    &&(!x.feature||featureNew(d,x.feature))&&(!x.scene||isSeen(d,'narrative-scene:'+x.scene))).map(x=>({...x,tip:'open:'+x.id}));
+    &&(x.id!=='watchtower'||(d.fort?.fac?.tower??0)>0)&&(!x.feature||featureNew(d,x.feature))&&(!x.scene||isSeen(d,'narrative-scene:'+x.scene))).map(x=>({...x,tip:'open:'+x.id}));
   const a=guardOn(d)?raidDue(d):null, tip=a&&'alarm:'+a.c+':'+a.k;
   if(a&&!d.tips?.[tip])rows.push({id:'alarm',tip,icon:'alarm',name:'밤 행렬 경보',text:'좀비 무리가 마을로 오고 있어요',label:'막을 준비하기',opens:'alarm'});
   return rows;

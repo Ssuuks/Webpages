@@ -16,7 +16,7 @@ BR5/6/7 public read and acknowledgement contract
 | `ammoRow` |  |  | 주요 알림: 새로 열린 것과 밤 행렬 경보만 한 번 자동으로 띄운다 |
 | `bondEpisode` | 공개 |  | 열린 인연 이야기의 대사를 고른다(긴 이야기, 짧은 이야기, 원래 대사 순) |
 | `confirmSettlement` | 공개 |  | 동료의 마을 정착을 확인 처리한다(경보 중이거나 파견 중이면 미룬다) |
-| `featureRow` |  |  | 1장 마을 기능: 열리면(featureNew) 해금 장면이 나오고 바로 뒤에 이 안내가 이어진다 |
+| `featureRow` |  |  | 1·2장 마을 기능: 열리면(featureNew) 해금 장면이 나오고 바로 뒤에 이 안내가 이어진다 |
 | `info` |  |  |  |
 | `knownMate` |  |  |  |
 | `lifeSnapshot` | 공개 |  | 마을의 지금 모습(단계 · 시간대 · 경보 · 동료 · 시설)을 한 번에 모은다 |

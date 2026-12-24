@@ -7207,7 +7207,7 @@
         "path": "lore/SCENARIO.md",
         "heading": "##### UNLOCK-MG-TOWER",
         "until": "##### UNLOCK-ENGINEER",
-        "regionId": "C1-P02",
+        "regionId": "C2-P01",
         "excludeLines": [
           ""
         ],
@@ -7233,8 +7233,8 @@
               "metric": {
                 "kind": "ended-cycles"
               },
-              "op": "eq",
-              "value": 0
+              "op": "gte",
+              "value": 1
             },
             {
               "kind": "fact",
@@ -7616,8 +7616,8 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "##### UNLOCK-MORTAR",
-        "until": "##### UNLOCK-MEDIC",
-        "regionId": "C1-P02",
+        "until": "##### UNLOCK-MAGAZINE",
+        "regionId": "C2-P05",
         "excludeLines": [
           ""
         ],
@@ -7643,8 +7643,8 @@
               "metric": {
                 "kind": "ended-cycles"
               },
-              "op": "eq",
-              "value": 0
+              "op": "gte",
+              "value": 1
             },
             {
               "kind": "fact",
@@ -7658,13 +7658,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:nabi"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "br_p02_chief"
               }
             }
           ]
@@ -7832,6 +7825,108 @@
               "slot": "right",
               "art": "clean:mungchi",
               "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c1_unlock_magazine",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### UNLOCK-MAGAZINE",
+        "until": "##### UNLOCK-MEDIC",
+        "regionId": "C1-P05",
+        "excludeLines": [
+          ""
+        ],
+        "fingerprint": "61fa009a3d5ac215"
+      },
+      "runtime": {
+        "title": "한곳에 모아 두죠",
+        "trigger": "event",
+        "priority": 297,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "town-unlock"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "magazine"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
             }
           ]
         }
@@ -9763,7 +9858,7 @@
           "**첫 적·기믹 안내 — 기존 출격 전/결과 안내에 포함.** L5 자폭 적: 뭉치 “저 녀석, 가까이 오기 전에 막자!” L6~9 수레 적: 쪽지(전투 미소유 시 마을 출격 준비 또는 뭉치 대체) “수레가 다니는 길을 조심하세요!” L10 폭발 드럼통: 뭉치 “저 통, 그냥 상자는 아닌 것 같은데!” L11~14 굴림 드럼통: 모루 “저게 굴러온다! 조심해요!” L16~19 톱날: 쪽지 “회전하는 날을 피할 길부터 보세요!” 각 구간의 실제 최초 체험에서만, 새 정확 판 번호·효과를 확정하지 않는다."
         ],
         "regionId": "C1-P03",
-        "fingerprint": "5f51991cd97475d3"
+        "fingerprint": "4d9f2b17ad5dc9c1"
       },
       "runtime": {
         "title": "이제 저희가 지키겠습니다",

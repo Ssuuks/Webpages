@@ -118,7 +118,7 @@ test('첫 경보는 P02 L5(전역 20) 승리 뒤, 그 전에는 방어가 오지
   const d = save(21); syncDefense(d);
   const due = raidDue(d);
   assert.ok(due); assert.equal(due.k, 1); assert.equal(due.c, 1);
-  assert.deepEqual(W.RAID_AT.slice(0, 3), [20, 25, 30]);
+  assert.deepEqual(W.RAID_AT.slice(0, 3), [20, 28, 38]);
 });
 
 test('1회차 끝은 L115 승리: 그 전에는 끝난 회차가 없다', () => {

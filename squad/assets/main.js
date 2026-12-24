@@ -1575,7 +1575,7 @@ function openMajor(row) {
 }
 /* 별을 채워 여는 탄종과, 이미 합류해 있던 동료의 합류 장면은 마을에 왔을 때 보여 준다. 아직 못 본 본편 장면이 남아 있으면 그 장면을 앞세우고 다음 방문에 나온다. */
 const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ kind: 'event', event: TOWN_VISIT });
-/* 1장 마을 장면: 출격이나 방어를 마치고 돌아올 때마다 하나만. 새로 열린 기능의 장면(TOWN_NEW)이 일상 장면(TALK)보다 먼저다.
+/* 1·2장 마을 장면: 출격이나 방어를 마치고 돌아올 때마다 하나만. 새로 열린 기능의 장면(TOWN_NEW)이 일상 장면(TALK)보다 먼저다.
    이어지는 안내(offerMajorNotices)는 새 탄 소개와 같은 길을 쓴다. */
 const TOWN_NEW = Object.freeze({ kind: 'event', event: TOWN_UNLOCK, limit: 1 });
 const TALK = Object.freeze({ kind: 'event', event: TOWN_TALK, limit: 1 });
