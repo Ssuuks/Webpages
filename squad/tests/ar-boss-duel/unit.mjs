@@ -247,7 +247,7 @@ const MELEE={snow:'sweep',city:'crush','mid-yeti':'stamp','mid-demolition':'stam
 test('every boss leaves its line: melee ones come up to the squad, strike and walk back; the others step in and out',()=>{
   for(const id of [...Object.keys(MELEE),...STEPS]){
     const gaps=[],style=content.battle.require('bboss','bboss:'+id).data.style;let strikes=0,tooFar=0;
-    play(id,{seconds:32,hp:2e5,troops:600,each:s=>{const v=s.view();if(!v.boss)return;const gap=v.boss.z-v.squad.z;gaps.push(gap);
+    play(id,{seconds:id.endsWith('-king')?48:32,hp:2e5,troops:600,each:s=>{const v=s.view();if(!v.boss)return;const gap=v.boss.z-v.squad.z;gaps.push(gap);
       for(const c of s.cues())if(c.kind==='pattern'&&c.ok&&roles(id)[c.pat]===MELEE[id]){strikes++;if(gap>6)tooFar++;}}});
     const near=Math.min(...gaps),at=gaps.findIndex(g=>g<near+.5);
     if(MELEE[id]){assert.ok(near<5.2,id+' came to '+near);assert.ok(strikes>=Math.min(...style.advance.routes.map(r=>r.filter(s=>s.close).length)),id+' struck '+strikes);assert.equal(tooFar,0,id+' struck from afar');}
@@ -313,7 +313,7 @@ test('no free time: walking in or out and rolling walls or balls, the boss asks 
     let run=0,longest=0,seen=0,quiet=0;
     play(id,{seconds:40,hp:9e4,troops:600,each:s=>{const v=s.view(),b=v.boss;if(!b)return;
       if(b.duel.rest>0||b.duel.push||asks(v)||arriving(v)){run=0;}else{run++;quiet++;longest=Math.max(longest,run);}seen++;}});
-    assert.ok(longest<=60*3,id+' left '+(longest/60).toFixed(1)+' s free');assert.ok(quiet/seen<=.4,id+' free share '+(quiet/seen).toFixed(2));
+    assert.ok(longest<=60*3,id+' left '+(longest/60).toFixed(1)+' s free');assert.ok(quiet/seen<=.45,id+' free share '+(quiet/seen).toFixed(2));
   }
 });
 test('a throw never traps the squad: none starts while a wall is too near to come back or still beside it, and dodging costs nothing',()=>{

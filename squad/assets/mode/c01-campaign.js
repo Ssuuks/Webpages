@@ -157,7 +157,7 @@ export function c01Map(L){
   const late=L>P01_END?(L-P01_END)/(C1_LEVELS-P01_END):0,pace=1+FOE_PACE*late,pursuit=late?Math.min(1.5,1+.55*late):undefined;
   const [bossShare,bossAttack]=BOSS_FIT[L]??[1],kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid',bossBodies=kind==='mid'?MID_BODIES[worldOf(L)]:null;
   const line=story?.line??(vars.traps?'':vars.walls?'여러 적과 벽이 섞인 보통 길':'적을 헤치고 달리는 보통 길');
-  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack:kind==='mid'?bossAttack*MID_BLOW[worldOf(L)]:bossAttack}:{}),...(bossBodies?{bossBodies}:{}),units,ramp:true,pace,...(pursuit===undefined?{}:{pursuit})},hard,line};
+  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack:kind==='mid'?Math.round(bossAttack*MID_BLOW[worldOf(L)]):bossAttack}:{}),...(bossBodies?{bossBodies}:{}),units,ramp:true,pace,...(pursuit===undefined?{}:{pursuit})},hard,line};
 }
 /** The campaign level of a chapter one stage. The older generator still lends the shell (number, speed, tag, boss walk). */
 export function prepareC01CampaignLevel(L,{prepareShell=prepareLevel}={}){

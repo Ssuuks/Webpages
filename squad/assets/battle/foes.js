@@ -465,11 +465,10 @@ export function bossUpdate(ctx) {
     if (startTele(ctx, b, ee, b.rep.pat) && --b.rep.left > 0) b.rep.next = t + d.patterns[b.rep.pat].repeat.gap; else b.rep = null;
   }
   const join = act === 'back' ? 'none' : b.duel ? mixOnly(ctx, b, d) ?? advanceOnly(ctx, b, d) : null; // while an act or an advance runs: only what may join it
-  const rate = bossRate(ctx, b);
   // What is still in the air: a throw blocks nothing but the starts that need an empty road.
   const waits = p => alone(p) && (p.close ? holdsStill(b) : b.tele.length > 0);
   const start = i => {
-    const p = d.patterns[i];
+    const p = d.patterns[i], rate = bossRate(ctx, b);
     if (p.kind === 'combo') { if (!b.rep && !b.tele.length) { startCombo(ctx, b, i, rate); comboUpdate(ctx, b, ee, d); } return; }
     if (b.rep || charging() || waits(p) || !startTele(ctx, b, ee, i)) return;
     if (p.kind === 'pounce') startPounce(ctx, b, ee, p);
