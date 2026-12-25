@@ -281,11 +281,12 @@ test('E07: fourth special is gated by the adopted roster entitlement and persist
 });
 test('E07: high-damage gate saturates without walking billions of increments',async()=>{
   const {onPort}=await import('../../assets/battle/field.js');
-  const g={l2:1,row:0,cell:0,v:0,acc:0};
-  const ctx={st:{field:{gates:[g]}},stage:{rows:[{cells:[{shot:{per:.5,step:1,cap:10_000_000_000}}]}]}};
+  const g={l2:1,row:0,cell:0,v:0,acc:0},closed=[];
+  const ctx={l2:{setHittable:(id,v)=>closed.push([id,v])},st:{field:{gates:[g]}},stage:{rows:[{cells:[{shot:{per:.5,step:1,cap:10_000_000_000}}]}]}};
   assert.ok(onPort(ctx,{tgt:1,amount:1e12}));
   assert.equal(g.v,10_000_000_000);
   assert.equal(g.acc,0);
+  assert.deepEqual(closed,[[1,false]],'a full cell lets later shots through');
 });
 test('E07: campaign gun/lucky crates claim their combat and coin rewards once across reload',async()=>{
   const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
