@@ -144,7 +144,7 @@ test('departure and boss approach land before their battles; pending extra confe
 });
 
 test('early field beats are chapter cards, without adding hard dependencies to later outcomes',()=>{
-  for(const [id,L] of [['c02p01_roadblock',15],['c02p02_relay',16],['c02p03_approach',26],['c02p03_trace',40]]){
+  for(const [id,L] of [['c02p01_roadblock',15],['c02p02_relay',16],['c02p02_rollcall',25],['c02p03_approach',26],['c02p03_trace',40]]){
     const {data}=publishedCatalog.require('narrative-scene','narrative-scene:'+id);
     assert.equal(data.trigger,'card');
     assert.deepEqual(data.condition.children.slice(0,2).map(x=>x.value),[2,L]);
@@ -152,9 +152,12 @@ test('early field beats are chapter cards, without adding hard dependencies to l
   assert.equal(byId('dawn2_1').after,'c02p01_crossing');
   assert.equal(byId('dawn2_2').after,'br_click_discover');
   assert.equal(byId('c02p03_trace').after,'dawn2_2');
-  // The captain is mentioned before she is found, but nothing here ties her to Bingsu.
-  assert.match(text('c02p02_relay'),/우리 대장님도/);
-  assert.doesNotMatch(text('c02p02_relay'),/빙수/);
+  // 2026-12-25 user decision: the squad now hopes Bingsu is a person too, but nobody ties that person to the captain
+  // until the face shows after the battle.
+  assert.match(text('c02p02_relay'),/우락이도 사람이었잖아요\. 그럼 빙수도…\?.*우리 대장님도/);
+  assert.ok(byId('c02p02_relay').frames.every(f=>!(/빙수/.test(f.text)&&/대장님/.test(f.text))));
+  assert.match(text('c02p02_rollcall'),/점호!! 하나!!.*저 안에 사람 있어.*이번엔 꺼내러 가자/);
+  assert.doesNotMatch(text('c02p02_rollcall'),/대장님/);
   assert.match(text('c02p03_approach'),/따라와/);
   assert.doesNotMatch(text('c02p03_trace'),/따라와/);
   // 이슬 talks casually with the squad in both chapters; the one formal line is her running joke.
@@ -212,16 +215,21 @@ test('C02 main line keeps its reasons and stages approved boss forms and effects
   assert.match(text('c02p04_evidence'),/화르륵의 불도 꺼졌다\. 다시 켜지지 않았다/);
   assert.match(text('c02p05_hq_approach'),/이미 끝났어.*책임자님\?.*네 상사였어/);
   assert.doesNotMatch(text('c02p05_hq_approach'),/제가 쳤/);
-  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*……언니\?/);
-  assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*……대장님.*……점호\. 하나\..*둘\..*셋!.*교대 왔습니다.*문 앞 눈은 이제 제가.*살아 있었다/);
+  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*……언니\?.*언니도 돌아올 수 있지\? 기사님처럼/);
+  // Discovery: nobody knows he is a person before the sand falls, and 모루 recognizes him only from his face.
+  assert.doesNotMatch(scenes.slice(0,scenes.indexOf(byId('dawn2_1'))).flatMap(s=>s.frames).map(f=>f.text).join(' '),/기사님|사람이었/);
+  assert.match(text('dawn2_1'),/데려가야 해!!.*다 왔다니까! 봐, 한 명도 안 빠졌어!.*그 안에서 사람이 나왔다.*사람이었어\?!.*으응\?\?.*사람들은 괜찮나.*셔틀 기사님\?.*우리 가게로 다 왔어요/);
+  assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*……대장님.*……점호\. 하나\..*둘\..*셋!.*내가 남으라고 했지.*교대 왔습니다.*문 앞 눈은 이제 제가.*살아 있었다/);
   assert.match(text('deulkkak'),/없던 걸로 하면 됐어/);
   assert.ok(scenes.flatMap(s=>s.frames).every(f=>f.who!=='narr'||!/지휘관|부대[가는]/.test(f.text)));
   const art=id=>byId(id).frames.flatMap(f=>f.visual.actors??[]).map(a=>a.art);
   assert.ok(art('c02p01_roadblock').includes('fullbody.urak.vn.king'));
-  // The boss form may fall on the first beat only; once a person lies there it never returns.
-  for(const [id,who] of [['dawn2_1','urak'],['dawn2_2','bingsu']]){
-    const at=byId(id).frames.map(f=>(f.visual.actors??[]).some(x=>x.who===who));
-    assert.deepEqual(at.flatMap((shown,i)=>shown?[i]:[]),[0],id);
+  // Once a person appears the boss form never returns.
+  for(const [id,who,person] of [['dawn2_1','urak','그 안에서 사람이 나왔다.'],['dawn2_2','bingsu','얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.']]){
+    const {frames}=byId(id), turn=frames.findIndex(f=>f.text===person), king=f=>(f.visual.actors??[]).some(x=>x.who===who);
+    assert.ok(turn>0,id);
+    assert.ok(king(frames[0]),id);
+    assert.ok(frames.slice(turn).every(f=>!king(f)),id);
   }
   const shock=byId('br_eutteum_progress_c2_03').frames;
   assert.deepEqual(shock.filter(f=>/으악/.test(f.text)).map(f=>f.effects.map(e=>e.type)),[['flash','shake'],['flash','shake']]);

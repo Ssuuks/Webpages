@@ -125,7 +125,7 @@ git push
 
 - **저장될 파일:** `squad/art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png`
 - **참조:** `squad/art-concepts/br-boss/urak/urak-human-v01.webp` (승인된 사람 모습. 디자인을 새로 하지 않는다)
-- **나오는 대사 (자동으로 연결됨):** `c02p01_meal`의 "곱빼기 달란 말도 안 했는데.", "계산은 다음에……", "기사님이 빈 그릇을 두 손으로 내밀었다."
+- **나오는 대사 (자동으로 연결됨):** `c02p01_meal`의 "배고파서 못 눕겠어.", "곱빼기 달란 말도 안 했는데.", "…내가 사람들 앞길을 막았다며.", "계산은 다음에……", "기사님이 빈 그릇을 두 손으로 내밀었다."
 
 **생성 요청**
 
@@ -139,7 +139,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p01-driver-rescue.webp`
 - **참조:** 우락이 `squad/art-concepts/br-boss/urak/urak-human-v01.webp`, 보리 `squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png`, 장소 `squad/assets/town/story-p01-shuttle.webp`
-- **나오는 대사 (자동으로 연결됨):** `dawn2_1`의 "그 자리에 사람이 누워 있었다.", "……다 탔어? 사람들 말이야.", "기사님은 다른 사람부터 보내려고 했다."
+- **나오는 대사 (자동으로 연결됨):** `dawn2_1`의 "그 안에서 사람이 나왔다.", "……으응?? 어떻게 된 거지?", "사람들은? 사람들은 괜찮나???"
 
 **생성 요청**
 
@@ -153,7 +153,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p02-captain-relief.webp`
 - **참조:** 빙수 `squad/art-concepts/br-boss/bingsu/bingsu-human-board-v01.webp`(왼쪽 전신과 오른쪽 얼굴만 참고, 글자와 색상표는 무시), 나비 `squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png`, 방울 `squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png`, 장소 `squad/assets/town/story-p02-watchtower.webp`
-- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……점호. 하나.", "……다 있군. 많이 기다렸지. 미안하다."
+- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……점호. 하나.", "……다 있군.", "내가 남으라고 했지. ……많이 기다렸다. 미안하다."
 
 **생성 요청**
 
