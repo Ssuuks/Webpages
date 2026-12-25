@@ -19385,7 +19385,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_shortcut_road",
-    "source": "lore/SCENARIO.md:1707 #503c9d16180f19ab",
+    "source": "lore/SCENARIO.md:1707 #11f0a20188e6515e",
     "data": {
       "title": "아는 지름길",
       "trigger": "card",
@@ -19592,6 +19592,48 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "right",
                 "art": "clean:mungchi",
                 "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "맞으면 네 고기 내 거다!",
+          "visual": {
+            "background": "p06-entrance",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……이슬은 이 일을 기억할 것입니다.",
+          "visual": {
+            "background": "p06-entrance",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
               }
             ]
           }
@@ -39946,7 +39988,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_discover",
-    "source": "work/base-remaster/cast/sprite.md:48 #c4719c369f5f2a20",
+    "source": "work/base-remaster/cast/sprite.md:48 #99b3293874159938",
     "data": {
       "title": "br_sprite_discover",
       "trigger": "after",
@@ -40067,8 +40109,29 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
+          "who": "sprite",
+          "text": "근데 그건 뭐야?",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
           "who": "mungchi",
-          "text": "푸하하! 자다가?",
+          "text": "이거? 귀에 대면 바다 소리 나.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40083,6 +40146,118 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "right",
                 "art": "clean:sprite",
                 "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "진짜?",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 확성기에 귀를 바짝 댔다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "돌겨어어억!!",
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ],
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "signature"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 뒤로 발라당 넘어졌다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "푸하하! 진짜 갖다 댔어!",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "serious"
               }
             ]
           }
@@ -40109,50 +40284,23 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "mungchi",
-          "text": "어? 말투가 왜 그래?",
+          "who": "fox",
+          "text": "뭉치 씨, 애 놀리지 마요.",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
-                "who": "sprite",
-                "slot": "right",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "sprite",
-          "text": "뭐가?",
-          "visual": {
-            "background": "p04-forest",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
-                "who": "sprite",
-                "slot": "right",
-                "art": "clean:sprite",
-                "expression": "normal"
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "fox",
-          "text": "혹시 먹을 거 많이 나는 데 알아?",
+          "text": "이슬아, 혹시 먹을 거 많이 나는 데 알아?",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -42278,6 +42426,89 @@ export const productNarrativeDefinitions=()=>([
   },
   {
     "namespace": "narrative-scene",
+    "id": "narrative-scene:br_sprite_daily_15",
+    "source": "work/base-remaster/cast/sprite.md:719 #7d1aa9b383c95c98",
+    "data": {
+      "title": "br_sprite_daily_15",
+      "trigger": "event",
+      "priority": 240,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:sprite"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:sprite"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_sprite_daily_14"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level"
+            },
+            "op": "gte",
+            "value": 75
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "sprite",
+          "text": "으악! …너 방금 일부러 놀래켰지?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……이슬은 이 일을 기억할 것입니다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_16",
     "source": "work/base-remaster/cast/sprite.md:745 #75dcbfbdd00b457e",
     "data": {
@@ -42306,7 +42537,7 @@ export const productNarrativeDefinitions=()=>([
             "kind": "fact",
             "fact": {
               "kind": "scene-seen",
-              "id": "narrative-scene:br_sprite_daily_14"
+              "id": "narrative-scene:br_sprite_daily_15"
             }
           },
           {

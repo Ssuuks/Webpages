@@ -13,7 +13,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,341);
+ assert.equal(defs.length,342);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -41,9 +41,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 341 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 342 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,341);
+ assert.equal(manifest.entries.length,342);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -114,7 +114,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1762);
+ assert.equal(frames.length,1771);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -273,7 +273,7 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  const forest=definitions.filter(d=>/^narrative-scene:(boss_p04_|c1p04_|br_p04_|br_sprite_discover|join_sprite)/.test(d.id));
  assert.equal(forest.length,18);
  for(const d of forest)assert.doesNotMatch(d.data.frames.map(f=>f.text).join('\n'),/이름|돌아오지 못한|퍼레이드|추모|언니|사상자/,d.id);
- // 이슬's catchphrase starts at the first meeting and always answers someone who just made fun of her.
+ // 이슬's catchphrase starts at the first meeting, after she falls for a prank and gets teased for it.
  for(const id of ['br_sprite_discover','c1p04_ep2','boss_p04_l10']){
   const fs=s(id).frames,at=fs.findIndex(f=>f.text==='……이슬은 이 일을 기억할 것입니다.');
   assert.ok(at>0&&fs[at-1].who==='mungchi'&&/푸하하/.test(fs[at-1].text),id);
@@ -345,7 +345,7 @@ test('daily continuations use the published save identity and keep their gamepla
  const facts=(c)=>[...(c.kind==='fact'?[c.fact]:[]),...(c.children??[]).flatMap(facts),...(c.child?facts(c.child):[])];
  const daily=defs.filter(d=>/^narrative-scene:br_[a-z]+_daily_\d+$/.test(d.id));
  const edges=daily.flatMap(d=>facts(d.data.condition).filter(f=>f.kind==='scene-seen'&&/_daily_\d+$/.test(f.id)));
- assert.equal(edges.length,150);
+ assert.equal(edges.length,151);
  assert.ok(edges.every(f=>f.id.startsWith('narrative-scene:')&&byId.has(f.id)));
  const second=byId.get('narrative-scene:br_mungchi_daily_02').data;
  assert.ok(facts(second.condition).some(f=>f.id==='narrative-scene:br_mungchi_daily_01'));

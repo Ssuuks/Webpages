@@ -235,3 +235,64 @@ test('BR toxic warning and active outline project the actual world radius, with 
     assert.equal(c.ctx.globalAlpha,1);assert.equal(c.ctx.strokeStyle,'before');assert.equal(c.state.length,0);
   }
 });
+
+test('fire zombie trail and death use the exact hostile pulse areas, separate from allied flame',async()=>{
+  const {launchLab,labContent}=await import('../../testlab/encounter.js');
+  const {syncCampaignView,newCampaignDisplay}=await import('../../assets/battle/campaign-view.js');
+  const {restoreBattle}=await import('../../assets/battle/runtime.js');
+  const {restoreCampaignSession}=await import('../../assets/battle/campaign-session.js');
+  const {hitShapes}=await import('../../assets/core.js');
+  const content=await qaContent();
+  const trail=await qaBattle(content,{foes:[{def:'bfoe:firez',x:0,z:1.5,hp:50000,speed:0,attack:10}]});
+  const level={L:60,speed:0,rows:[]},trailScreen=newCampaignDisplay(level);
+  const death=launchLab(labContent,{scenario:'foe',level:60,foe:'firez',foeCount:5,troops:80,fire:5});
+  for(const [kind,session,screen,map,restore,radius,delay,span] of [
+    ['fire-trail',trail,trailScreen,level,()=>restoreBattle({content,checkpoint:trail.checkpoint()}),.8,.1,1.5],
+    ['fire-death',death.session,death.screen,death.level,()=>restoreCampaignSession({content:labContent,checkpoint:death.session.checkpoint()}),1.2,.2,2],
+  ]){
+    const seen=new Map();let warning=false,active=false,expired=false,restored=false;
+    for(let i=0;i<350&&!session.result();i++){
+      session.step({tx:0});const v=session.view(),digest=session.checkpoint();
+      syncCampaignView(screen,session,{events:true});
+      assert.deepEqual(session.checkpoint(),digest);
+      assert.deepEqual(screen.enemyFireZones,v.enemyFireZones??[]);
+      assert.equal(screen.battleFlameZones.length,0);
+      assert.ok(!screen.ev.some(e=>e.t==='flame'),'no allied bottle animation');
+      const areas=screen.enemyFireZones.filter(a=>a.kind===kind);
+      for(const a of areas){
+        assert.equal(a.radius,radius);assert.equal(a.warning,delay);assert.ok(Math.abs(a.until-a.from-span)<1e-8);
+        const prev=seen.get(a.id);if(prev)assert.deepEqual(a,prev);else seen.set(a.id,a);
+        if(v.t<a.from)warning=true;
+        else if(v.t<=a.until){active=true;assert.ok(hitShapes(screen).some(h=>h.k==='fire'&&h.ell&&h.x0===a.x-radius&&h.x1===a.x+radius&&h.z0===a.z-radius&&h.z1===a.z+radius));}
+      }
+      if([...seen.values()].some(a=>a.until<v.t&&!areas.some(b=>b.id===a.id)))expired=true;
+      if(active&&!restored&&areas.length){
+        const copy=restore(),fresh=newCampaignDisplay(map);syncCampaignView(fresh,copy);
+        assert.deepEqual(fresh.enemyFireZones,screen.enemyFireZones);
+        assert.equal(fresh.ev.length,0);restored=true;
+      }
+    }
+    assert.ok(warning&&active&&expired&&restored,kind);
+    assert.ok(session.view().losses.fire>0,kind);
+  }
+});
+
+test('hostile fire shows true warning and active world circle even in low quality',async()=>{
+  const {drawBattleEnemyFire,lensOpt}=await import('../../assets/render.js');
+  const {makeView,fitView,project,P}=await import('../../assets/view.js');
+  const {ROAD}=await import('../../assets/core.js');
+  for(const [w,h] of [[320,568],[360,640],[390,844]])for(const radius of [.8,1.2])for(const reduce of [false,true]){
+    const view=makeView();fitView(view,w,h,ROAD,0,lensOpt(w,h,0));view.camX=.2;view.camZ=100-view.back;
+    const area={id:42,x:1,z:104,radius,from:1,until:3,warning:.2};
+    const draws=[],pixels=[];let path=[],saved=0;
+    const ctx={save(){saved++;},restore(){saved--;},beginPath(){path=[];},moveTo(x,y){path=[[x,y]];},lineTo(x,y){path.push([x,y]);},closePath(){},fill(){draws.push({k:'fill',path:[...path]});},stroke(){draws.push({k:'stroke',path:[...path],color:this.strokeStyle});},fillRect(...a){pixels.push(a);}};
+    for(const t of [.9,1,2.9,3.1]){
+      draws.length=pixels.length=0;drawBattleEnemyFire(ctx,view,area,t,reduce);assert.equal(saved,0);
+      if(t>area.until){assert.equal(draws.length,0);assert.equal(pixels.length,0);continue;}
+      const rim=draws.find(d=>d.k==='stroke');assert.equal(rim.path.length,40);
+      assert.ok(['#FF7347','#FF5A36'].includes(rim.color));
+      for(let i=0;i<4;i++){const a=i*Math.PI/2;assert.ok(project(view,area.x+radius*Math.cos(a),.02,area.z+radius*Math.sin(a)));assert.ok(Math.abs(rim.path[i*10][0]-P.x)<1e-7);assert.ok(Math.abs(rim.path[i*10][1]-P.y)<1e-7);}
+      assert.equal(pixels.length,t<area.from?0:9);
+    }
+  }
+});

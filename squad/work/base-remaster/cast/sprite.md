@@ -62,7 +62,7 @@ location: "버섯 숲의 안전한 길목"
 cast: ["narr","sprite","mungchi","fox"]
 purpose: "너도 덮였네"
 conflictActionDecision: ["하얗게 덮인 길","먹을 것이 많은 데로 앞장섬","새 사람에 대한 호기심"]
-lines: [{"who":"narr","text":"머리 위에서 웃음소리가 났다."},{"who":"sprite","text":"푸하하! 너도 덮였네!"},{"who":"narr","text":"붉은 머리 아이가 밧줄을 타고 내려왔다."},{"who":"mungchi","text":"넌 누구야?"},{"who":"sprite","text":"난 이슬! 여기 살아! 난 어제 자다가 덮였어."},{"who":"mungchi","text":"푸하하! 자다가?"},{"who":"sprite","text":"……이슬은 이 일을 기억할 것입니다."},{"who":"mungchi","text":"어? 말투가 왜 그래?"},{"who":"sprite","text":"뭐가?"},{"who":"fox","text":"혹시 먹을 거 많이 나는 데 알아?"},{"who":"sprite","text":"알지! 콧수염 나무 옆에 엄청 많아! 따라와!"},{"who":"mungchi","text":"콧수염… 뭐?"}]
+lines: [{"who":"narr","text":"머리 위에서 웃음소리가 났다."},{"who":"sprite","text":"푸하하! 너도 덮였네!"},{"who":"narr","text":"붉은 머리 아이가 밧줄을 타고 내려왔다."},{"who":"mungchi","text":"넌 누구야?"},{"who":"sprite","text":"난 이슬! 여기 살아! 난 어제 자다가 덮였어."},{"who":"sprite","text":"근데 그건 뭐야?"},{"who":"mungchi","text":"이거? 귀에 대면 바다 소리 나."},{"who":"sprite","text":"진짜?"},{"who":"narr","text":"이슬이 확성기에 귀를 바짝 댔다."},{"who":"mungchi","text":"돌겨어어억!!"},{"who":"narr","text":"이슬이 뒤로 발라당 넘어졌다."},{"who":"mungchi","text":"푸하하! 진짜 갖다 댔어!"},{"who":"sprite","text":"……이슬은 이 일을 기억할 것입니다."},{"who":"fox","text":"뭉치 씨, 애 놀리지 마요."},{"who":"fox","text":"이슬아, 혹시 먹을 거 많이 나는 데 알아?"},{"who":"sprite","text":"알지! 콧수염 나무 옆에 엄청 많아! 따라와!"},{"who":"mungchi","text":"콧수염… 뭐?"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -720,7 +720,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_sprite_daily_15"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["2026-12-25: user asked for the catchphrase here; opens between daily 14 and 16 instead of the provisional C2-P01 candidate."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -733,7 +733,7 @@ location: "광장"
 cast: ["sprite"]
 purpose: "장난"
 conflictActionDecision: ["일상","자기 취향/행동 표현"]
-lines: [{"who":"sprite","text":"으악! …너 방금 일부러 놀래켰지? 다음엔 내가 이긴다!"}]
+lines: [{"who":"sprite","text":"으악! …너 방금 일부러 놀래켰지?"},{"who":"sprite","text":"……이슬은 이 일을 기억할 것입니다."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -1553,8 +1553,8 @@ originalLine: "### 후보 C — 영차: 견습공 (P05 이후)\n영차가 안전
 **핵심:** 이슬은 숲의 주인이나 지킴이가 아니라 거기 사는 평범한 소녀다. 자기가 살던 데가 덮이는 게 싫어서 부대와 같이 싸운다. 숲에선 누구보다 능숙하지만 마을 관습과 생활 상식에는 빈틈이 있다. 처음 듣는 관습은 “그래요?” 하고 일단 받아들인다. 둔하거나 판단력이 낮은 게 아니라, 모르는 분야에서 동료를 믿는 쪽이다.
 
 - **가짜 마을 상식.** 뭉치 같은 동료가 “마을에선 원래 ○○하는 거야”라고 사소한 생활 규칙을 꾸며낸다. 또는 평범한 물건이나 관습을 태연하게 틀린 뜻으로 알려 준다. 이슬은 “그래요?” 하고 실제로 해 보고, 제삼자가 짧게 바로잡거나 이슬이 다른 데서 그대로 써서 처음 꾸며낸 사람이 수습한다. ‘숲소녀’라는 호칭 자체로 놀리거나 이슬을 우스운 사람으로 만들지 않는다.
-- **말버릇 “이슬은 이 일을 기억할 것입니다.” (2026-12-25 사용자 결정)** 본편과 일상에서 계속 쓰는 이슬의 말버릇이다. **놀림당하거나 속거나 빼앗긴 바로 뒤에** 정색하고 한다. 설명 없이 불쑥 나오지 않고, 앞에 놀리는 말이나 행동이 있어야 한다. 본편에서는 첫 만남부터 쓴다: C1-P04 L5 첫 만남(자다가 덮였다고 웃음을 샀을 때, 본인은 말투가 이상한 줄 모른다) → L6 도시락(뭉치의 가짜 경례 예절) → L10. L10에서는 뽀글이가 “잊어~”로 받아 말싸움이 된다. 뽀글이와의 말싸움은 1장에서만 웃기게 쓴다. 비석, C2-P03의 잔재와 추모, 가족 상실 장면에는 붙이지 않는다. 대사·지문에 원작명은 쓰지 않는다.
+- **말버릇 “이슬은 이 일을 기억할 것입니다.” (2026-12-25 사용자 결정)** 본편과 일상에서 계속 쓰는 이슬의 말버릇이다. **장난에 속아 넘어가거나 골탕 먹은 바로 뒤에** 정색하고 한다. 이슬이 순진하게 믿고 해 본다 → 당한다 → 놀림받는다 → 말버릇 순서다. 그냥 웃음을 산 것만으로는 하지 않는다. 본편에서는 첫 만남부터 쓴다: C1-P04 L5 첫 만남(바다 소리가 난다는 말에 뭉치의 확성기에 귀를 댔을 때) → L6 도시락(뭉치의 가짜 경례 예절) → L10. L10에서는 뽀글이가 “잊어~”로 받아 말싸움이 된다. 뽀글이와의 말싸움은 1장에서만 웃기게 쓴다. 비석, C2-P03의 잔재와 추모, 가족 상실 장면에는 붙이지 않는다. 대사·지문에 원작명은 쓰지 않는다.
 - 장난은 귀여워서 하는 가벼운 것만 쓴다. 따돌림·위험한 장난, 술자리 참여는 쓰지 않는다(16세).
 - **보조 버릇 — 직업을 불법적으로 말하기:** 이슬이 **남을 묘사할 때** 천연으로 작동할 때만 쓴다. 놀리려는 의도는 없고, 듣는 사람만 오해한다. 예: “보리는 사람 몸속 들여다보는 걸 제일 좋아해.” 잠깐 정적. “…청진기로.” / “영차는 밤마다 불 지르러 다녀.” “…발전소에.” 2026년 국내 밈 ‘자기 직업 불법적으로 말하기’의 구조만 빌린다.
 - **보조 버릇 — 숲 단위:** 정말 뜬금없어서 웃긴 수준일 때만 쓰고, 반드시 누가 받아친다. 예: “3년 된 물푸레나무만 했어.” / 뭉치 “그걸 누가 알아!”, “칡덩굴만큼 질겨.” 평범한 비유 수준이면 쓰지 않는다.
-- **지금 나오는 곳:** C1-P04 L5 첫 만남, L6 도시락, L10 뽀글이, C1-P05 EP7 견습공 숙제, C2 파견 첫 접수. C2-P03 본편에서는 언니의 “잊어~”만 회수하고 이슬은 “……안 잊을게, 언니.”라고 보통 말로 답한다.
+- **지금 나오는 곳:** C1-P04 L5 첫 만남, L6 도시락, L10 뽀글이, C1-P05 EP7 견습공 숙제, C1-P06 L10 지름길, 마을 일상 15, C2 파견 첫 접수. C2-P03 본편에서는 언니의 “잊어~”만 회수하고 이슬은 “……안 잊을게, 언니.”라고 보통 말로 답한다.

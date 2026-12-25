@@ -197,6 +197,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   if(p.hero)screen.stats.heroUses=p.hero.uses;
   const priorFlameZones=screen.battleFlameZones??[];
   screen.battleFlameZones=p.flameZones??[];
+  // Fire-zombie trail/death ground hazards are hostile, not allied bottles.
+  screen.enemyFireZones=p.enemyFireZones??[];
   // BR owns the actual toxic area and scheduled pulses. Draw its exact radius
   // and onset/expiry even on a restored screen; do not resurrect old areas.
   const priorPools=new Set((screen.pools??[]).map(z=>z.id));
