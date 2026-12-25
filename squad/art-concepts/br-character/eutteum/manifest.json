@@ -831,8 +831,8 @@
         "sourceStillGitBlobSha": "025c97f72736b90ddd5a76912889d2a91a1d0ab9",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -856,9 +856,11 @@
               333,
               380
             ],
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
+            "referenceOnly": false,
+            "productApplied": true,
+            "assetKeys": [
+              "product.bust.eutteum.base.motion"
+            ],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -956,7 +958,24 @@
             "entry": "squad/art-concepts/br-character/eutteum/eutteum-base-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-base-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 28456,
+          "sha256": "98aa3423fab7a3a74a77270d623b1bcbcb96e18cb304bab50566fc385c64d04a",
+          "gitBlobSha": "a48a34b061595cafcc4f24ab5c1d6ce9cae51d3f",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        }
       },
       {
         "expression": "happy",
@@ -966,8 +985,8 @@
         "sourceStillGitBlobSha": "11afd336da556cbea34e63b81f0868358f9df986",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -991,9 +1010,11 @@
               378,
               380
             ],
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
+            "referenceOnly": false,
+            "productApplied": true,
+            "assetKeys": [
+              "product.bust.eutteum.happy.motion"
+            ],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1091,7 +1112,24 @@
             "entry": "squad/art-concepts/br-character/eutteum/eutteum-happy-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 29042,
+          "sha256": "7e2f71b6f6c9d15eaeeb5f5a8ef04c3e60f384f59c2379971691d71409a8ee02",
+          "gitBlobSha": "65de4016e403355cbc9b4eee8f7fb14c2bf60205",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        }
       },
       {
         "expression": "sad",
@@ -1101,8 +1139,8 @@
         "sourceStillGitBlobSha": "9e3f2dd401298f402f9e9db420e5a1485ed1495a",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1126,9 +1164,11 @@
               312,
               380
             ],
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
+            "referenceOnly": false,
+            "productApplied": true,
+            "assetKeys": [
+              "product.bust.eutteum.sad.motion"
+            ],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1226,7 +1266,24 @@
             "entry": "squad/art-concepts/br-character/eutteum/eutteum-sad-v01-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 24420,
+          "sha256": "cc5eff96493d0ca59e8852b5b2dc464d1457e0c8e4033dad090ba881eb002613",
+          "gitBlobSha": "841115ff4f8df8d9fc23dc9a9da104192a5bdc90",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        }
       },
       {
         "expression": "serious",
@@ -1236,8 +1293,8 @@
         "sourceStillGitBlobSha": "015010b33a40fe3138e50d02864f18f786275a4b",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1261,9 +1318,11 @@
               313,
               380
             ],
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
+            "referenceOnly": false,
+            "productApplied": true,
+            "assetKeys": [
+              "product.bust.eutteum.serious.motion"
+            ],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1361,7 +1420,24 @@
             "entry": "squad/art-concepts/br-character/eutteum/eutteum-serious-v01-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 27244,
+          "sha256": "d6a073b908b91f6b9b718ea3d85e125b2ba285cff130108a73809fdef3f710e6",
+          "gitBlobSha": "ac81da8c8c831fe614c01e688f10a4c03feaa504",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        }
       },
       {
         "expression": "signature",
@@ -1511,8 +1587,14 @@
       ],
       "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
       "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
-      "productApplied": false,
-      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
     }
   }
 }

@@ -306,7 +306,6 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .ssd-ability p{margin:4px 0 0;color:var(--ssd-text);font:500 14px/1.45 var(--ui-system-font)}
 /* 영웅 편성: 고른 인물 전신(오른쪽으로 비켜) · 글은 왼쪽 아래 */
 .ssd-gallery{position:relative;isolation:isolate;display:flex;align-items:flex-end;height:clamp(190px,38dvh,340px);margin:0 -6%;padding:12px 6%;overflow:hidden;text-shadow:var(--ssd-shade)}
-.ssd-actor{position:absolute;z-index:-2;top:0;left:22%;width:84%;height:225%;object-fit:contain;object-position:50% 0;pointer-events:none}
 .ssd-gallery::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ssd-ink),transparent 40%),linear-gradient(90deg,#05142999,transparent 55%)}
 .ssd-gallery-text{max-width:62%}
 .ssd-kicker{color:var(--ssd-gold);font:700 13px/1.3 var(--ui-system-font)}
@@ -358,7 +357,7 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .ssd-choice-info button{flex:none;min-width:44px}
 .ssd-fixed .ssd-gallery{height:clamp(114px,20dvh,184px);padding-block:3px}
 .ssd-fixed .ssd-gallery-text{align-self:center}
-.ssd-fixed .ssd-actor{left:35%;width:70%}
+.ssd-fixed .ssd-actor{--bust-size:1.2;z-index:-2;left:auto;right:0}
 .ssd-assign{position:absolute;bottom:6px;right:6%;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #e5c180;background:#152440ee;color:var(--ssd-gold);font:700 14px var(--ui-system-font)}
 .ssd-assign:disabled{opacity:.55}
 @media(max-height:650px){
@@ -529,10 +528,13 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
   background:linear-gradient(#08142333,#09162866 17%,#091628 40%),var(--result-scene) center top/cover no-repeat,#091628;
   color:#f5f8ff;font-family:var(--ui-system-font)
 }
-#scrResult .result-head{position:relative;isolation:isolate;display:flex;flex:none;align-items:center;justify-content:flex-end;
+:is(#scrResult,#scrRaidRes) .result-head{position:relative;isolation:isolate;display:flex;flex:none;align-items:center;justify-content:flex-end;
   flex-direction:column;height:clamp(175px,39dvh,340px);padding-bottom:6px;gap:3px}
-#scrResult #resActor{position:absolute;z-index:-1;top:0;width:100%;height:123%;object-fit:contain;object-position:center top;
-  mask-image:linear-gradient(black 35%,transparent 72%);pointer-events:none}
+/* 영웅 상반신: 원본마다 다른 머리 위 빈칸(--bust-top)을 빼서 머리끝을 틀 위에 맞춘다. --bust-size는 틀 높이 대비 인물 높이 */
+.bust{position:absolute;z-index:-1;top:calc(-100%*var(--bust-size,1)*var(--bust-top,0)/(1 - var(--bust-top,0)));height:calc(100%*var(--bust-size,1)/(1 - var(--bust-top,0)));
+  width:auto;max-width:none;aspect-ratio:1;pointer-events:none}
+.bust[hidden]{display:none}
+.result-head .bust{--bust-size:.86;left:50%;transform:translateX(-50%);mask-image:linear-gradient(black 66%,transparent 96%)}
 #scrResult #resTitle::before{content:none}
 #scrResult.screen .sheet #resTitle,#scrRaidRes.screen .sheet #rrTitle,#scrPick.rest #pickRest #restHead{
   display:flex;align-items:center;justify-content:center;flex:none;width:min(92%,280px);aspect-ratio:720/209;height:auto;min-height:0;
@@ -569,7 +571,7 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 #scrResult .result-actions .row:has(>button[hidden]){grid-template-columns:1fr}
 #scrResult .result-extra:not(:has(button:not([hidden]))){display:none}
 #scrRaidRes{--result-scene:var(--product-assets-town-story-town-lit)}
-#scrRaidRes.screen .sheet #rrTitle{margin-top:clamp(24px,10dvh,100px)}
+#scrRaidRes .result-head{height:clamp(150px,34dvh,300px)}
 #scrRaidRes .sheet #rrBody,#scrRaidRes .sheet #rrLine{background:none;border:0;overflow:visible;padding:8px 0}
 #scrRaidRes .sheet #rrBody li{margin-bottom:6px}
 #scrRaidRes .sheet #rrBody ul{padding-left:20px}
@@ -578,10 +580,10 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
   #scrResult .result-head{height:38dvh}
   #scrResult.screen .sheet #resTitle{width:min(84%,235px)}
   #scrResult #resStars span{width:22px;height:22px}
-  #scrRaidRes.screen .sheet #rrTitle{margin-top:6px}
+  #scrRaidRes .result-head{height:30dvh}
 }
 
-#scrResult .result-head:has(#resActor[hidden]){height:auto;padding-top:clamp(18px,6dvh,60px)}
+.result-head:has(>img[hidden]){height:auto!important;padding-top:clamp(18px,6dvh,60px)}
 #scrResult.screen .sheet #resTitle[data-endless]{font-size:20px}
 #scrResult #resDetails summary:focus-visible{outline-offset:-3px}
 #scrRaidRes .sheet #rrTitle{position:static}
@@ -1022,11 +1024,16 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 .field-choice:disabled:not([aria-pressed=true]) :is(b,.field-effect){color:#b0bfd2}
 
 /* 호출·파견 */
-#scrPet .pet-egg{margin:0}
-#scrPet .pet-egg .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#scrPet .pet-egg .row .btn{min-width:0;min-height:56px;padding-inline:4px}
-#scrPet .pet-egg>.btn{display:block}
-#scrPet .pet-egg .btn .coinchip{margin:0;font:inherit;color:#ffdf91}
+#scrPet .pet-egg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px 8px;align-items:center;margin:0;padding:6px 0 10px}
+#scrPet .pet-egg[hidden]{display:none}
+#scrPet.ssd-frame.screen:not(#_#_)>.sheet .pet-egg .btn{min-width:0;min-height:54px;padding:0;border-width:10px 8px;font-size:14px;white-space:nowrap}
+#scrPet .pet-egg>p{grid-column:1/-1;margin:0;letter-spacing:-.03em;white-space:pre}
+#scrPet .pet-egg>.pet-pack{order:1}
+.pet-pack{display:grid;justify-items:end;align-content:center;min-height:48px;margin:0;padding:0;border:0;background:none;color:var(--ssd-accent);text-align:right}
+.pet-pack b{font:700 14px/1.3 var(--ui-system-font)}
+.pet-pack small{display:flex;align-items:center;font:500 12px/1.3 var(--ui-system-font);color:#c7d9ed;white-space:pre}
+.pet-pack .coinchip{margin:0;font:inherit;color:#ffdf91}
+.pet-pack:disabled b{color:#b0bfd2}
 #scrPet .pet-egg .btn small{font:500 13px/1.3 var(--ui-system-font)}
 #scrPet .btn.glow{border-color:#ffda7c;color:#ffda7c}
 #scrPet .muted{color:#c7d9ed;font:500 13px/1.45 var(--ui-system-font)}
@@ -1036,16 +1043,27 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrPet .hero-pick small{color:#c7d9ed;font:500 12px/1.3 var(--ui-system-font)}
 #scrPet .hero-pick small.mate-dia{color:#ffda7c;font-size:10px}
 #scrPet .hero-pick .mate-shout{display:none}
-#scrPet .hero-top{padding:8px 0;border:0;border-top:1px solid #d9ecff30;border-radius:0;background:none}
-#scrPet .hero-top .portrait{border:1px solid #45607c;border-radius:9px;background:#14233b;box-shadow:none}
-#scrPet .hero-name{font:800 18px/1.25 var(--ui-system-font);color:#fff}
-#scrPet .hero-role{padding:0;border:0;background:none;color:#9bdbff;font:600 13px/1.3 var(--ui-system-font)}
-#scrPet .hero-line{font:600 13px/1.4 var(--ui-system-font)}
-#scrPet .send-board{margin:0;padding:8px 0 0;border:0;border-top:1px solid #d9ecff30;border-radius:0;background:none}
+#scrPet .send-board{margin:0;padding:0;border:0;border-radius:0;background:none}
 #scrPet .send-out{padding:6px 0;border-radius:0;background:none;color:#edf5ff;font-size:13px}
 #scrPet .send-land{border-color:#45607c;border-radius:9px;background:#14233b}
 #scrPet .send-land b{color:#ffdf91;font-size:14px}
 #scrPet .send-land small{color:#c7d9ed;font-size:12px}
+/* 낮은 화면: 무대와 호출 줄을 줄여 동료 목록이 한 줄 이상 보이게 한다 */
+@media(max-height:700px){
+  #scrPet .pet-egg{gap:4px;padding:2px 0 6px}
+  #scrPet .pet-egg>p{font-size:12px;line-height:1.35}
+  #scrPet.ssd-frame.screen:not(#_#_)>.sheet .pet-egg .btn{min-height:48px;border-width:8px 6px;padding:0;font-size:13px}
+  #scrPet .guide-stage{min-height:100px}
+  #scrPet .radio-info{grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline;padding:4px 0}
+  #scrPet .radio-info>:is(p,.btn){grid-column:1/-1}
+  #scrPet.ssd-frame.screen:not(#_#_)>.sheet .radio-info .btn{min-height:44px;margin-top:2px;border-block-width:6px}
+  #scrPet .defense-tabs{margin-bottom:0}
+  .result-head .bust{--bust-size:.76}
+}
+@media(max-height:620px){
+  #scrResult .bust{--bust-size:.66}
+  .ssd-fixed .ssd-actor{--bust-size:1.05;right:17%}
+}
 
 .village-tab-list>button[data-village-tab][type]:focus-visible{outline:2px solid #9bdbff !important;outline-offset:-2px}
 .village-tab-list>.ssd-tab{min-width:44px}
@@ -1123,12 +1141,33 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 }
 #scrSocial.ssd-frame .ssd-scroll{padding-bottom:8px}
 
+/* 안내 인물 무대: 왼쪽 글, 오른쪽 상반신. 목록 위에 고정한다(수비대 · 방어 시설 · 호출 · 파견).
+   말하는 사람이 주민이면 무대 없이 얼굴과 대사만 남는다. */
+.guide-stage{position:relative;isolation:isolate;display:flex;align-items:center}
+.guide-stage[hidden],.guide-stage~[hidden]{display:none}
+.guide-stage:is([data-bust],[data-mate]){min-height:clamp(104px,18dvh,156px);margin:0 -6%;padding:0 6%;overflow:hidden;border-bottom:1px solid var(--ssd-hair)}
+.guide-stage:is([data-bust],[data-mate])::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ssd-ink),transparent 32%)}
+.guide-bust.bust{z-index:-2;right:4%;--bust-size:1.08}
+.guide-stage[data-bust]>.raid-line{max-width:56%}
+.guide-stage[data-bust]>.raid-line .speaker-words{font:600 14px/1.45 var(--ui-system-font);color:var(--ssd-text);text-shadow:var(--ssd-shade)}
+.radio-info{display:grid;justify-items:start;gap:2px;width:52%;padding:6px 0;text-shadow:var(--ssd-shade)}
+#scrPet .radio-info h3{margin:0;color:var(--ssd-text);font:800 20px/1.25 var(--ui-system-font)}
+.radio-info>small{color:var(--ssd-accent);font:600 13px/1.3 var(--ui-system-font)}
+.radio-info>.mate-dia{margin:0;color:var(--ssd-gold);font:600 14px/1.3 var(--ui-system-font)}
+#scrPet.ssd-frame.screen:not(#_#_)>.sheet .radio-info .btn{flex-direction:column;gap:1px;width:100%;margin-top:4px;font-size:14px}
+.radio-info .btn small{font:600 12px/1.3 var(--ui-system-font);color:#c7d9ed}
+
 /* 밤 행렬: 침입 정보 · 수비대 수 · 방어 방식 줄. 금색 면은 직접 막기 하나 */
 #scrRaid .sheet>.raid-banner-art.raid-banner-art{margin:0;min-height:clamp(72px,12dvh,104px);padding:0;background:none;border:0}
 #scrRaid .raid-banner-art canvas{mask-image:linear-gradient(90deg,transparent 10%,#000 55% 80%,transparent)}
 #scrRaid .raid-banner-art{overflow:visible}
 #scrRaid .raid-banner-art::after{display:none}
 #scrRaid .raid-banner-copy{padding:8px 0}
+#scrRaid .raid-banner-art[data-bust].raid-banner-art{isolation:isolate;overflow:hidden;min-height:clamp(112px,18dvh,150px)}
+#scrRaid .raid-banner-art[data-bust] canvas{z-index:-3;right:22%;opacity:.55}
+#scrRaid .raid-banner-art[data-bust] .raid-banner-copy{max-width:60%;padding:6px 0}
+#scrRaid .raid-banner-art[data-bust] .bust{right:-2%;mask-image:linear-gradient(black 72%,transparent 98%)}
+#scrRaid .raid-banner-copy .raid-line .speaker-words{color:var(--ssd-text);font:600 13px/1.4 var(--ui-system-font)}
 #scrRaid .raid-banner-copy h2{color:#fffdfa;text-shadow:0 2px 3px #010815}
 #scrRaid .raid-banner-copy p{color:#ffda7c;font:600 13px/1.4 var(--ui-system-font)}
 #scrRaid .raid-readiness{gap:0;padding:6px 0;border-block:1px solid #d9ecff30}

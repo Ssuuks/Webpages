@@ -896,8 +896,8 @@
         "sourceStillGitBlobSha": "fb858ae88f44de1fb55900507d754545bb9745b1",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
@@ -921,9 +921,11 @@
               371,
               380
             ],
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
+            "referenceOnly": false,
+            "productApplied": true,
+            "assetKeys": [
+              "product.bust.nabi.base.motion"
+            ],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1023,7 +1025,24 @@
             "entry": "squad/art-concepts/br-character/nabi/nabi-base-bust-square-v02-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-base-bust-square-v02-still.webp",
+          "format": "WEBP",
+          "bytes": 27276,
+          "sha256": "c8c15fe29e5b0008e662dea88c55b01e5dbef1b71d409cfe583aedbc36185437",
+          "gitBlobSha": "378bc15d1fc6db6de2cf1ab795534dcd4d99f56d",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        }
       },
       {
         "expression": "happy",
@@ -1033,8 +1052,8 @@
         "sourceStillGitBlobSha": "2f7780dbc7b1330365d4f1322626deab7473b413",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
@@ -1058,9 +1077,11 @@
               371,
               380
             ],
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
+            "referenceOnly": false,
+            "productApplied": true,
+            "assetKeys": [
+              "product.bust.nabi.happy.motion"
+            ],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1160,7 +1181,24 @@
             "entry": "squad/art-concepts/br-character/nabi/nabi-happy-bust-square-v01-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-happy-bust-square-v01-still.webp",
+          "format": "WEBP",
+          "bytes": 26544,
+          "sha256": "2e745fb6cadb38028177106c5b1af8edae778dad12271f7b93109cb318781ab5",
+          "gitBlobSha": "f606a104a095993b583e218a3e1b8d9d09fbd481",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        }
       },
       {
         "expression": "sad",
@@ -1170,8 +1208,8 @@
         "sourceStillGitBlobSha": "159a17df30e8f3480f9483927951fa7edcd61864",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
@@ -1195,9 +1233,11 @@
               371,
               380
             ],
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
+            "referenceOnly": false,
+            "productApplied": true,
+            "assetKeys": [
+              "product.bust.nabi.sad.motion"
+            ],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1297,7 +1337,24 @@
             "entry": "squad/art-concepts/br-character/nabi/nabi-sad-bust-square-v02-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-sad-bust-square-v02-still.webp",
+          "format": "WEBP",
+          "bytes": 28746,
+          "sha256": "f3d8204afe3f4366137885c5849b7eeda6a6292ae637fefd48fcbeb166294576",
+          "gitBlobSha": "1fdb5693caec7d1edf23d9e12d0275d3aaa1b798",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        }
       },
       {
         "expression": "serious",
@@ -1307,8 +1364,8 @@
         "sourceStillGitBlobSha": "3173f87a80d83082379353b9165c51a18c982ece",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
@@ -1332,9 +1389,11 @@
               380,
               380
             ],
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
+            "referenceOnly": false,
+            "productApplied": true,
+            "assetKeys": [
+              "product.bust.nabi.serious.motion"
+            ],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1434,7 +1493,24 @@
             "entry": "squad/art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-still.webp",
+          "format": "WEBP",
+          "bytes": 26164,
+          "sha256": "a2c3de88ea4c1cafccdfd21d23298d109dd3f826327f3410178a5a78b0f460c3",
+          "gitBlobSha": "3d78f7e067cf2ecf98831233238a5f28e2ff3c52",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        }
       },
       {
         "expression": "signature",
@@ -1586,8 +1662,14 @@
       ],
       "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
       "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
-      "productApplied": false,
-      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
     }
   },
   "runtimeCanvasNormalization": {

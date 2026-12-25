@@ -28,6 +28,42 @@ export function campfireActor(id, pose, still = () => false) {
   return actor; // failed/offline motion leaves the original still in place
 }
 
+/* 영웅 상반신(#707 정본): 정지 컷을 먼저 놓고, 보이는 한 장만 모션으로 바꾼다.
+   저사양 · 동작 줄이기 · 불러오기 실패에는 정지 컷이 그대로 남는다. 같은 그림을 다시 부르면 처음부터 다시 재생하지 않는다. */
+const BUST_MOODS = ['base', 'happy', 'sad', 'serious'];
+/* 원본에서 머리 위에 빈 칸(높이 비율). 화면마다 머리 높이를 맞추는 데 쓴다(ssd7.css .bust) */
+export const BUST_TOP = {
+  mungchi: [.14, .12, .1, .08], fox: [.24, .14, .21, .21], bori: [.17, .13, .11, .22], nabi: [.21, .27, .17, .22],
+  penguin: [.13, .13, .09, .1], cat: [.12, .11, .12, .12], sprite: [.17, .16, .16, .09], newt: [.16, .15, .13, .15],
+  puppy: [.12, .11, .13, .13], eutteum: [.08, .09, .1, .09], click: [.16, .17, .13, .1],
+};
+const BUST_WAIT = 250;   // 동료를 빠르게 넘기는 동안에는 큰 모션을 받지 않는다
+const bustSeen = new Set();
+/** 그림 요소에 상반신을 그린다. 그릴 그림이 없으면 숨기고 false. */
+export function paintBust(img, id, mood = 'base', still = () => false) {
+  const key = `product.bust.${id}.${mood}`, poster = PRODUCT_IMAGE_ROLES[key + '.still'], motion = PRODUCT_IMAGE_ROLES[key + '.motion'];
+  img.hidden = !poster;
+  if (!poster) { delete img.dataset.bust; img.removeAttribute('src'); return false; }
+  const frozen = still();
+  if (img.dataset.bust === key && !frozen) return true;
+  img.dataset.bust = key;
+  img.alt = '';
+  img.classList.add('bust');
+  img.style.setProperty('--bust-top', BUST_TOP[id][BUST_MOODS.indexOf(mood)]);
+  if (frozen || !motion) { img.src = poster; return true; }
+  if (bustSeen.has(key)) { img.src = motion; return true; }
+  img.src = poster;
+  const current = () => img.dataset.bust === key && img.isConnected && !still();
+  setTimeout(() => {
+    if (!current()) { if (img.dataset.bust === key) delete img.dataset.bust; return; }
+    const moving = new Image();
+    moving.decoding = 'async';
+    moving.onload = () => { bustSeen.add(key); if (current()) img.src = motion; };
+    moving.src = motion;
+  }, BUST_WAIT);
+  return true;
+}
+
 // Background keys resolve to assets/town/story-<key>.webp.
 export const SCENE_ART = {
   prologue: 'camp',
@@ -164,17 +200,30 @@ function speakerFace(who) {
   return frame;
 }
 /* 대사 한 줄: 얼굴 · 이름 · 말. 그림이 없는 화자는 이름과 말만 */
-export function speakerLine(el, line, name = '') {
+export function speakerLine(el, line, name = '', withFace = true) {
   el.textContent = '';
   el.hidden = !line;
   if (!line) return;
-  const face = speakerFace(line.who);
+  const face = withFace && speakerFace(line.who);
   const words = document.createElement('span');
   words.className = 'speaker-words';
   const b = document.createElement('b');
   b.textContent = name;
   words.append(b, line.text);
   if (face) el.append(face, words); else el.append(words);
+}
+/* 방어 화면 안내 인물: 말하는 사람이 합류한 영웅이면 상반신을 세우고, 주민이면 얼굴과 대사만 */
+export function guideLine(el, bust, line, name, { joined = false, still } = {}) {
+  const shown = !!line && joined && paintBust(bust, line.who, line.mood, still);
+  bust.hidden = !shown;
+  bust.parentElement?.toggleAttribute('data-bust', shown);
+  speakerLine(el, line, name, !shown);
+}
+/* 방어 결과: 말하는 영웅을 세우고, 주민이 말하면 그 판을 맡은 영웅(actor)을 승패 표정으로 세운다 */
+export function resultGuide(el, bust, line, name, { joined = false, actor = '', won = false, still } = {}) {
+  const who = joined ? line.who : actor;
+  bust.hidden = !(who && paintBust(bust, who, (joined && line.mood) || (won ? 'happy' : 'sad'), still));
+  speakerLine(el, line, name, bust.hidden || who !== line.who);
 }
 /* '결과 — 덧붙이는 말'을 두 줄로: 앞은 그대로, 뒤는 아래 작은 줄 */
 export function dashText(el, text) {

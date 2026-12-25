@@ -284,8 +284,8 @@ export function createTrainingView(ctx) {
     if (!id) { box.append(el('p', 'ssd-hint', '아직 합류한 동료가 없어요.')); return; }
     const isLead = d.deck.lead === id, inSup = d.deck.sup.includes(id), away = ctx.isAway(d, id);
     const gallery = el('div', 'ssd-gallery');
-    const pose = ctx.poseOf(id);
-    if (pose) { const a = el('img', 'ssd-actor'); a.src = pose; a.alt = ''; a.decoding = 'async'; gallery.append(a); }
+    const actor = el('img', 'ssd-actor');
+    if (ctx.paintBust(actor, id)) gallery.append(actor);
     const text = el('div', 'ssd-gallery-text');
     const growth = ctx.HEROES[id] && ctx.growthOf(id);
     text.append(el('div', 'ssd-kicker', `${isLead ? '대장' : inSup ? '지원' : '동료'} · ${growth ? growth[0] : M[id].kind}`));

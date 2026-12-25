@@ -1,6 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {formationPortrait} from '../../assets/settlementart.js';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {BUST_TOP,formationPortrait,guideLine,paintBust,resultGuide} from '../../assets/settlementart.js';
+import {PRODUCT_IMAGE_ROLES} from '../../assets/product-image-art.generated.js';
+import {RAID_LINES} from '../../assets/story.js';
 import {VN_STILLS} from '../../assets/vn-pose.js';
 import {LEAD_IDS} from '../../assets/roster.js';
 import {JOIN_ART,JOIN_SCENE_MOTION} from '../../assets/join-art.js';
@@ -80,3 +84,68 @@ test('shipped join artwork and animation parameters are the projection of ART-DE
     assert.equal(JOIN_SCENE_MOTION[role]?.clip,row.scene&&'./'+row.scene.path);
   }
 });
+
+/* 영웅 상반신(결과 · 편성 · 무전탑 · 방어 화면) */
+const MOODS=['base','happy','sad','serious'];
+const FOLDER={fox:'moru-sol'};
+test('every hero has a registered bust per mood: stills ship in the shell, motions load on demand, headroom matches the art manifest',()=>{
+  const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
+  const shell=sw.slice(sw.indexOf('const SHELL ='),sw.indexOf('const TOWN_PLATES'));
+  const lazy=sw.slice(sw.indexOf('const BUST_ART ='),sw.indexOf('const DEV_VN'));
+  assert.deepEqual(Object.keys(BUST_TOP).sort(),[...LEAD_IDS].sort());
+  for(const id of LEAD_IDS){
+    const manifest=JSON.parse(readFileSync(new URL(`../../art-concepts/br-character/${FOLDER[id]??id}/manifest.json`,import.meta.url)));
+    MOODS.forEach((mood,i)=>{
+      const still=PRODUCT_IMAGE_ROLES[`product.bust.${id}.${mood}.still`],motion=PRODUCT_IMAGE_ROLES[`product.bust.${id}.${mood}.motion`];
+      assert.ok(shell.includes(`'${still}'`)&&!shell.includes(`'${motion}'`)&&lazy.includes(`'${motion}'`),id+mood);
+      const entry=manifest.motionPilot.bustExpressionMotions.find(e=>e.expression===mood),art=entry.images[0];
+      assert.equal('./'+art.path.replace('squad/',''),motion);
+      assert.equal('./'+entry.productStill.path.replace('squad/',''),still);
+      const bytes=readFileSync(new URL('../../'+still.slice(2),import.meta.url));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.productStill.sha256);
+      assert.ok(Math.abs(BUST_TOP[id][i]-art.visibleFrameUnionBBox[1]/art.dimensions[1])<.006,id+mood+' 머리 위 빈칸');
+    });
+  }
+});
+
+function bustStage(run){
+  const oldImage=globalThis.Image,oldTimer=globalThis.setTimeout,loads=[],timers=[];
+  globalThis.Image=class{constructor(){loads.push(this);}};
+  globalThis.setTimeout=fn=>{timers.push(fn);return timers.length;};
+  const img=()=>({dataset:{},hidden:true,isConnected:true,classList:{add(){}},style:{setProperty(){}},removeAttribute(){this.src=undefined;}});
+  try{return run({img,loads,wait:()=>timers.splice(0).forEach(f=>f())});}
+  finally{globalThis.Image=oldImage;globalThis.setTimeout=oldTimer;}
+}
+const role=(id,mood,kind)=>PRODUCT_IMAGE_ROLES[`product.bust.${id}.${mood}.${kind}`];
+test('a bust shows its still first, swaps only the visible hero, and stays still when asked or when the file fails',()=>bustStage(({img,loads,wait})=>{
+  const a=img();
+  assert.ok(paintBust(a,'bori','base'));assert.equal(a.src,role('bori','base','still'));
+  paintBust(a,'nabi','base');wait();
+  assert.deepEqual(loads.map(x=>x.src),[role('nabi','base','motion')],'넘긴 동료의 모션은 받지 않는다');
+  assert.equal(a.src,role('nabi','base','still'),'다 받기 전·실패 때는 정지 컷');
+  paintBust(a,'cat','base');loads[0].onload();
+  assert.equal(a.src,role('cat','base','still'),'늦게 온 모션이 다른 동료를 덮지 않는다');
+  wait();loads[1].onload();assert.equal(a.src,role('cat','base','motion'));
+  a.src='playing';paintBust(a,'cat','base');assert.equal(a.src,'playing','같은 그림은 처음부터 다시 재생하지 않는다');
+  paintBust(a,'cat','base',()=>true);assert.equal(a.src,role('cat','base','still'),'저사양을 켜면 정지 컷으로 돌아온다');
+  const n=loads.length,b=img();paintBust(b,'click','sad',()=>true);wait();
+  assert.equal(b.src,role('click','sad','still'));assert.equal(loads.length,n);
+  assert.equal(paintBust(b,'folk','base'),false);assert.equal(b.hidden,true);
+}));
+
+test('defense guides show only joined speakers; results stand the speaker or the acting hero with the outcome mood',()=>bustStage(({img})=>{
+  const oldDoc=globalThis.document;globalThis.document={createElement:element};
+  try{
+    const line=()=>({textContent:'',hidden:false,children:[],append(...x){this.children=x;}});
+    const still=()=>true,flags=[],bust=()=>Object.assign(img(),{parentElement:{toggleAttribute:(k,v)=>flags.push(v)}});
+    let el=line(),b=bust();
+    guideLine(el,b,RAID_LINES.fort,'쪽지',{still,joined:false});assert.equal(b.hidden,true);assert.equal(b.src,undefined);
+    guideLine(el,b,RAID_LINES.fort,'쪽지',{still,joined:true});assert.equal(b.src,role('cat','base','still'));assert.equal(el.children.length,1,'상반신이 있으면 작은 얼굴은 뺀다');
+    assert.deepEqual(flags,[false,true]);
+    el=line();b=img();resultGuide(el,b,RAID_LINES.won,'주민',{still,actor:'nabi',won:true});
+    assert.equal(b.src,role('nabi','happy','still'));assert.equal(el.children.length,2,'주민 대사에는 주민 얼굴');
+    b=img();resultGuide(el,b,RAID_LINES.lost,'보리',{still,joined:true,actor:'nabi'});assert.equal(b.src,role('bori','sad','still'));
+    b=img();resultGuide(el,b,RAID_LINES.hurt,'주민',{still,actor:''});assert.equal(b.hidden,true);
+    for(const L of Object.values(RAID_LINES))if(L.mood)assert.ok(role(L.who,L.mood,'motion'),L.who+L.mood);
+  }finally{globalThis.document=oldDoc;}
+}));

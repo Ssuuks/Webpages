@@ -44,7 +44,7 @@ const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
-import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campfireActor } from './settlementart.js';
+import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campfireActor, paintBust } from './settlementart.js';
 import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
@@ -999,7 +999,8 @@ const upgText = (u, lv) => endlessMapOpen() ? u.effect(lv) : u.effect(lv).split(
 let heroTab = 'hero';
 function openHero(tab = 'hero', id = data.deck.lead, slot) { const reopening=mode!=='hero'; sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, slot); renderHero(); show('scrHero'); if(reopening){const screen=$('scrHero');for(const pane of screen.querySelectorAll('.sheet,.ssd-scroll'))pane.scrollTop=0;} armHistory(); }
 function openUpg(only = '') { if (presettled()) { sfx.deny(); toast('첫 마을 정착 필요'); return; } sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
-function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
+// 파견 소식을 보러 왔으면 파견 탭을 먼저 연다
+function openPet() { sfx.click(); mode = 'pet'; matesView.setRadioTab(BR.newsRows(data).some((x) => x.news.k === 'send') ? 'send' : 'call'); renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
 function presettled() { return topCycle() <= 1 && !firstVillageUnlocked(); }
 const PRESETTLE_OPENS = ['levels', 'hero'];
@@ -1206,7 +1207,6 @@ function faceEl(id, scale, cls = 'fallback') {
 }
 const townFaceEl = (id, scale) => paintedPortrait(id, scale, faceEl(id, scale));
 // SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄
-const heroPoseOf = id => resolvePoseArt(`pose:${id}:serious`);
 const formationFaceEl = (id, scale, detail = false) => formationPortrait(id, scale, faceEl(id, scale), {
   detail, motion:!data.set.low&&!autoLow, name:MATES[id]?.name??id,
 });
@@ -1294,6 +1294,7 @@ function showBondScene(id,lv) {
 }
 const matesView = createMatesView({
   data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, growthOf: heroGrowthForPlayer, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  paintBust: (img, id, mood) => paintBust(img, id, mood, stillScreen),
   petOpen: () => petOpen(), endlessOpen: endlessMapOpen, pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   bondEpisode,
@@ -1305,7 +1306,7 @@ const trainingView = createTrainingView({
   HEROES, MATES, MATE_IDS: TRAIN_MATE_IDS, PET_SLOTS, UPGRADES,
   heroLv: (d, id) => heroLvOf(d, id), heroCost, canLead: mateCanLead, canSup, isAway: mateAway, joined: mateJoined,
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
-  faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthForPlayer,
+  faceEl: formationFaceEl, paintBust: (img, id) => paintBust(img, id, 'serious', stillScreen), growthOf: heroGrowthForPlayer,
   combatNotes: (d, id, lv) => trainingCombatNotes(id, lv || heroLvOf(d, id), supLv(d, id)), withNextValues,
   basicPower: (d, id, lv) => { const s = heroBasicStats(id, lv || heroLvOf(d, id)); return s ? statFormat.format(s.power) : ''; },
   upgInfo, upgCost,
@@ -1383,7 +1384,7 @@ function defensePanels(prefix) {
   return sync;
 }
 const raidView = createRaidView({
-  panels:defensePanels('gd'),
+  panels:defensePanels('gd'), still: stillScreen,
   data: () => data, defense: async (c) => { if (c.type === 'hire-unit') await storyFirst(c.id); return ownerAct('M03', c); }, notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), returnTown: () => goTitle(false, false, true), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
@@ -1400,7 +1401,7 @@ async function purchaseFacility(id, expectedLv) {
   return { ok: true, ...(r.value?.outcome || {}) };
 }
 const fortView = createFortView({
-  panels:defensePanels('ft'),
+  panels:defensePanels('ft'), still: stillScreen,
   data: () => data, defense: (c) => ownerAct('M03', c), purchaseFacility, sfx, toast, compact, goTitle: () => goTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   start: (level, st, meta) => startRaid(level, st, meta),
@@ -2823,9 +2824,7 @@ function renderResultStats(lines,{stage,region,won,hero,stars=0}){
   const screen=$('scrResult'),actor=$('resActor');
   screen.style.setProperty('--result-scene','var(--product-assets-town-story-'+resultRegions[region%resultRegions.length]+')');
   $('resStage').textContent=stage;
-  const pose=hero&&resolvePoseArt('pose:'+hero+':'+(won?'happy':'sad'));
-  actor.hidden=!pose;
-  if(pose)actor.src=pose;else actor.removeAttribute('src');
+  paintBust(actor,hero,won?'happy':'sad',stillScreen);
   $('resStars').setAttribute('aria-label', '별 '+stars+'개');
   const rewards=$('resRewards'),stats=$('resStats');
   rewards.replaceChildren();stats.replaceChildren();

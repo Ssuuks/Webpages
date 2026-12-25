@@ -20,13 +20,15 @@
 - `cost`
 - `finish`
 - `fixedText`
-- `line`
+- `joined`
 - `missing`
 - `n`
+- `nameOf`
 - `note`
 - `open`
 - `purchase`
 - `render`
 - `repair`
+- `result`
 - `runFix`
 - `sec`

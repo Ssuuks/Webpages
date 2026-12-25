@@ -114,7 +114,7 @@
 | `flameFresh` |  |  |  |
 | `followNews` |  |  |  |
 | `forgetMungchiSortie` |  |  |  |
-| `formationFaceEl` |  |  |  |
+| `formationFaceEl` |  |  | SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄 |
 | `frame` |  |  | 루프 |
 | `fxName` |  |  | 탄 효과 이름(무한모드 2단계): 탄종 이름에서 '탄'을 뺀 것 — '관통'·'작렬'·'속사'·'빙결' |
 | `fxT` |  |  |  |
@@ -133,7 +133,6 @@
 | `heroCount` |  |  |  |
 | `heroForRun` |  |  | 2회차부터는 영웅이 L1부터 함께 간다 |
 | `heroLimit` |  |  |  |
-| `heroPoseOf` |  |  | SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄 |
 | `hideEta` |  |  |  |
 | `hudBox` |  |  | 지금 보이는 HUD 줄들을 함께 싸는 네모 |
 | `iconEl` |  |  |  |
@@ -196,7 +195,7 @@
 | `openLevels` |  |  |  |
 | `openLoad` |  |  |  |
 | `openMajor` |  |  |  |
-| `openPet` |  |  |  |
+| `openPet` |  |  | 파견 소식을 보러 왔으면 파견 탭을 먼저 연다 |
 | `openPick` |  |  | 카드를 띄운다('offer' 이벤트, 또는 이어하기·일시정지 뒤 아직 떠 있는 카드) |
 | `openSaveSlot` |  |  |  |
 | `openSocial` |  |  | back: 편성에서 왔으면 뒤로가 편성(고르던 칸 그대로)으로 간다 |

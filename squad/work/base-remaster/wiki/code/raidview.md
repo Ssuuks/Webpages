@@ -31,9 +31,12 @@
 - `fillSide`
 - `finish`
 - `go`
+- `guide`
+- `joined`
 - `launch`
 - `li`
 - `line`
+- `nameOf`
 - `openBarracks`
 - `openSheet`
 - `partsText`
@@ -43,6 +46,7 @@
 - `renderBand`
 - `renderBarracks`
 - `restart`
+- `result`
 - `sec`
 - `showNews`
 - `showNewsList`

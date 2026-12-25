@@ -15,8 +15,11 @@
 | `defenseBadge` | 공개 |  | 방어시설 상태를 적은 작은 표시를 만든다 |
 | `formationClip` |  |  |  |
 | `formationPortrait` | 공개 |  | Same approved still for both formation screens; optional explicit play only in the detail pane |
+| `guideLine` | 공개 |  | 방어 화면 안내 인물: 말하는 사람이 합류한 영웅이면 상반신을 세우고, 주민이면 얼굴과 대사만 |
+| `paintBust` | 공개 |  | 그림 요소에 상반신을 그린다 |
 | `paintedPortrait` | 공개 |  | 동료 얼굴 그림 칸을 만든다(불러오기 전이나 실패하면 대신할 그림) |
 | `raidGateTile` | 공개 |  | 방어전 문 그림에서 단계별로 잘라 쓸 자리 |
+| `resultGuide` | 공개 |  | 방어 결과: 말하는 영웅을 세우고, 주민이 말하면 그 판을 맡은 영웅(actor)을 승패 표정으로 세운다 |
 | `sceneBackground` | 공개 |  | 장면의 이 대사에서 보여 줄 배경 이름 |
 | `speakerFace` |  |  |  |
 | `speakerLine` | 공개 |  | 대사 한 줄: 얼굴 · 이름 · 말 |
@@ -25,6 +28,7 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `BUST_TOP` | 공개 |  | 원본에서 머리 위에 빈 칸(높이 비율) |
 | `PORTRAITS_SRC` | 공개 |  |  |
 | `RAID_BACKDROP` | 공개 |  |  |
 | `RAID_GATES` | 공개 |  |  |
