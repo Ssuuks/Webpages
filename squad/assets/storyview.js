@@ -10,6 +10,7 @@ import { gravesListed, gravesTotal, lastLine, bandOf, cardLine, rollList, STORY_
 import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
+import { PAST_TYPES } from './townview.js';
 import { parseVNJSON } from './catalog/narrative-data.js';
 import { fetchAhead, imagesWarm, mountVN, visualClip, visualImages, visualMotions, warmImages } from './vn-player.js';
 import { cueAt } from './story-bgm.js';
@@ -601,18 +602,29 @@ export function createStoryView(ctx) {
   });
 
   /* ---------- 지난 이야기 ---------- */
+  let pastType='story';
   function renderPast() {
-    const d = D();
-    const box = $('pastList');
-    box.textContent = '';
-    const catalogPast=ctx.scene.catalogPast?.() ?? [];
-    for(const entry of catalogPast){
-      const sc=ctx.scene.definition?.(entry.id);
-      if(!sc?.lines?.length)continue;
-      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.dataset.unread=String(!entry.seen); b.textContent=(ctx.scene.recordTitle?.(sc.title,entry.id)??sc.title)+(entry.seen?'':' · 새 이야기');
-      b.addEventListener('click',()=>play([sc],()=>{},{replay:true})); box.appendChild(b);
+    const box = $('pastList'), tabs=$('pastTypes')??document.createElement('div');
+    if(!tabs.id){tabs.id='pastTypes';tabs.setAttribute('aria-label','이야기 유형');$('pastMeta').before(tabs);}
+    box.textContent = ''; tabs.textContent='';
+    const groups=ctx.scene.recordGroups(ctx.scene.catalogPast?.() ?? []);
+    for(const {id,label} of PAST_TYPES) {
+      const tab=document.createElement('button');tab.type='button';tab.className='ssd-tab';
+      tab.textContent=label;tab.dataset.pastType=id;tab.setAttribute('aria-pressed',String(pastType===id));
+      tab.addEventListener('click',()=>{if(pastType===id)return;ctx.sfx.click();pastType=id;renderPast();tabs.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});});
+      tabs.append(tab);
     }
-    $('pastMeta').textContent = catalogPast.length ? '지금까지의 이야기' : '아직 들려줄 이야기가 없어요.';
+    let count=0;
+    for(const group of groups[pastType]??[]) {
+      const h=document.createElement('h3');h.textContent=group.title;box.append(h);
+      for(const entry of group.entries){
+        const sc=ctx.scene.definition?.(entry.id);
+        if(!sc?.lines?.length)continue;
+        const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.dataset.unread=String(!entry.seen); b.textContent=(ctx.scene.recordTitle?.(sc.title,entry.id)??sc.title)+(entry.seen?'':' · 새 이야기');
+        b.addEventListener('click',()=>play([sc],()=>{},{replay:true})); box.appendChild(b);count++;
+      }
+    }
+    $('pastMeta').textContent = count ? '지금까지의 이야기 · '+count+'편' : '아직 들려줄 이야기가 없어요.';
     box.parentElement.scrollTop = 0;
   }
   function openPast() { ctx.sfx.click(); renderPast(); ctx.open('past', 'scrPast'); }

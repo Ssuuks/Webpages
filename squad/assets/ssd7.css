@@ -292,7 +292,9 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .ssd-icon-upg-fire{background-image:var(--product-assets-ui-icons-icon-battle-attack)}
 .ssd-icon-upg-coin{background-image:var(--product-assets-ui-icons-icon-wallet-coins-v01)}
 /* 얼굴: 승인 편성 초상(formationPortrait)을 둥글게 */
-.ssd-face{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#304965;box-shadow:0 0 0 1px var(--ssd-gold)}
+/* 목록의 스크롤 경계에 닿아도 1px 금색 원이 잘리지 않도록 안쪽에 그린다. */
+.ssd-face{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#304965}
+.ssd-face::after{content:"";position:absolute;inset:0;border:1px solid var(--ssd-gold);border-radius:inherit;pointer-events:none;z-index:1}
 /* 부대 현황: 출발 조건 두 칸, 대장 효과 */
 .ssd-metrics{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;margin:8px 0 0;padding:12px 0;border-top:1px solid var(--ssd-hair)}
 .ssd-metrics dt{color:var(--ssd-muted);font:600 14px/1.3 var(--ui-system-font)}
@@ -1205,6 +1207,14 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 /* 동료 · 지원 상세 */
 #scrPet .mate-details{border:0;border-top:1px solid #d9ecff30;border-radius:0;background:none}
 
+/* 지난 이야기 유형은 상단에 고정하고, 장·지역 제목 아래 장면만 세로 스크롤한다. */
+#scrPast #pastTypes{display:flex;gap:0;margin-bottom:6px}
+#scrPast #pastTypes>.ssd-tab{flex:1;min-height:44px;color:var(--ssd-muted);border-bottom:2px solid var(--ssd-hair);text-align:center;padding:0}
+#scrPast #pastTypes>.ssd-tab[aria-pressed="true"]{color:var(--ssd-accent);border-bottom-color:currentColor}
+#pastList h3{color:var(--ssd-gold);margin:14px 0 4px;padding:0 2px}
+#pastList h3:first-child{margin-top:4px}
+#socialBody .camp-past{margin-top:8px;border-top:1px solid var(--ssd-hair)}
+#socialBody .camp-past>summary{box-sizing:border-box;min-height:52px;padding:16px 2px;color:var(--ssd-gold);font:700 14px/1.35 var(--ui-system-font);cursor:pointer}
 /* 설정 · 백업 · 지난 이야기: 스위치와 이동은 모두 같은 줄. 줄 전체를 누른다 */
 #scrSet.ssd-frame .ssd-scroll>div{padding:0}
 #scrSet.ssd-frame .sheet .set-row{min-height:56px;border-bottom:1px solid #d9ecff30}
