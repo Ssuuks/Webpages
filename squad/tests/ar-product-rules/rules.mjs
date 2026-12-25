@@ -59,9 +59,22 @@ test('주민 수는 레벨마다의 합이고 1 · 2회차만 센다', () => {
   assert.equal(T.townPop(d), sum(3) * 2);
 });
 
-test('마을 단계는 capStage 그대로이고, 하루의 때는 낮 → 노을 → 밤 → 새벽 → 낮', () => {
+test('마을은 자재를 얻은 L45, 전기가 들어온 L95, 2장 엔딩에 커지고 상한 · 칸은 따로 간다', () => {
+  const at = (won) => { const d = S.defaults(); d.maxL = won + 1; return d; };
+  assert.deepEqual([0, 15, 44, 45, 94, 95, LAST].map((L) => T.townStageInfo(at(L)).tier), ['tent', 'tent', 'tent', 'wood', 'wood', 'stone', 'stone']);
+  const end2 = at(LAST); end2.cyc = { 2: { maxL: S.cycLevels(2) + 1, cur: 1, stars: {}, best: {}, fails: {} } };
+  assert.equal(T.townStageInfo(end2).tier, 'steel');
+  // 별을 다 모아도 겉모습은 그대로고, 커진 마을이 1장의 상한과 칸을 올리지 않는다
+  assert.equal(T.townStage(cleared(1)), T.townStage(cleared(3)));
+  for (const L of [45, 95]) {
+    assert.equal(S.capStage(at(L)), 1);
+    assert.equal(D.facSlots(at(L)), D.facSlots(at(15)));
+    assert.equal(G.unitSlots(at(L)), G.unitSlots(at(15)));
+  }
+});
+
+test('하루의 때는 낮 → 노을 → 밤 → 새벽 → 낮', () => {
   assert.equal(T.townStageInfo(S.defaults()).tier, 'tent');
-  for (const d of [S.defaults(), cleared(1), cleared(3)]) assert.equal(T.townStageInfo(d).n, S.capStage(d));
   const d = S.defaults(); delete d.town;
   assert.equal(T.townDay(d), 0);
   const ids = [];
