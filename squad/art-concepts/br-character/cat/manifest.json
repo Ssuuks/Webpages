@@ -520,25 +520,6 @@
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06.gif",
-            "format": "GIF",
-            "bytes": 1538842,
-            "sha256": "4f9724dc53de134113b8cccfac3352d5f556db46a7d9663203ed519f504cf6a2",
-            "gitBlobSha": "0ddf10ff49421630bf01d052aa217bb6f98bd064",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
-          {
             "path": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-display.gif",
             "format": "GIF",
             "bytes": 1422466,
@@ -566,7 +547,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1538842,
+          "sha256": "4f9724dc53de134113b8cccfac3352d5f556db46a7d9663203ed519f504cf6a2",
+          "gitBlobSha": "0ddf10ff49421630bf01d052aa217bb6f98bd064",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "sad",
@@ -577,25 +585,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04.gif",
-            "format": "GIF",
-            "bytes": 1976495,
-            "sha256": "a984ea272596c41e2e1728f7cdc3fd507ed8efbe774df0515cb6bbaf8fd86933",
-            "gitBlobSha": "3d5a26d4062f5c3a647379e03c7477162d87a71c",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04-transparent-v04-display.gif",
             "format": "GIF",
@@ -624,7 +613,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1976495,
+          "sha256": "a984ea272596c41e2e1728f7cdc3fd507ed8efbe774df0515cb6bbaf8fd86933",
+          "gitBlobSha": "3d5a26d4062f5c3a647379e03c7477162d87a71c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "serious",
@@ -635,25 +651,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02.gif",
-            "format": "GIF",
-            "bytes": 2021310,
-            "sha256": "d3292bee653085db6d3acd8452eec82c0fabe3356ddddc28ab7fa27a38741147",
-            "gitBlobSha": "c6de556bac7afafe563aa4b8fc8c6eecb2f1ba05",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02-transparent-v04-display.gif",
             "format": "GIF",
@@ -682,7 +679,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2021310,
+          "sha256": "d3292bee653085db6d3acd8452eec82c0fabe3356ddddc28ab7fa27a38741147",
+          "gitBlobSha": "c6de556bac7afafe563aa4b8fc8c6eecb2f1ba05",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "signature",
@@ -693,25 +717,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02.gif",
-            "format": "GIF",
-            "bytes": 1939705,
-            "sha256": "def6fe1d987f66523e8b3e3c970b48e3d95f9017b8fd68e4d5e6431df8160539",
-            "gitBlobSha": "b3852781388d1e913d6076c97e91d61e759950de",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02-transparent-v04-display.gif",
             "format": "GIF",
@@ -740,7 +745,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1939705,
+          "sha256": "def6fe1d987f66523e8b3e3c970b48e3d95f9017b8fd68e4d5e6431df8160539",
+          "gitBlobSha": "b3852781388d1e913d6076c97e91d61e759950de",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       }
     ]
   },

@@ -487,25 +487,6 @@
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/bori/bori-happy-gemini-v01.gif",
-            "format": "GIF",
-            "bytes": 2380692,
-            "sha256": "ae90d33568b744b4e75a8a5fcfaaa8b63ec2f4dcaabe2766b5a9526ea1396909",
-            "gitBlobSha": "3c78c25b7c6c066df81d4b695d4a6e8e8c34a041",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
-          {
             "path": "squad/art-concepts/br-character/bori/bori-happy-gemini-v01-transparent-v04-display.gif",
             "format": "GIF",
             "bytes": 2010428,
@@ -533,7 +514,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2380692,
+          "sha256": "ae90d33568b744b4e75a8a5fcfaaa8b63ec2f4dcaabe2766b5a9526ea1396909",
+          "gitBlobSha": "3c78c25b7c6c066df81d4b695d4a6e8e8c34a041",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/bori/bori-happy-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/bori/bori-happy-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "sad",
@@ -544,25 +552,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/bori/bori-sad-gemini-v01.gif",
-            "format": "GIF",
-            "bytes": 2329949,
-            "sha256": "46cd66adf245011f2a287341287e0362a9bdfca900d37607e116dd21bdb50fd0",
-            "gitBlobSha": "6a451ec83c1cef934a55a3d806af910914230a4b",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/bori/bori-sad-gemini-v01-transparent-v04-display.gif",
             "format": "GIF",
@@ -591,7 +580,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2329949,
+          "sha256": "46cd66adf245011f2a287341287e0362a9bdfca900d37607e116dd21bdb50fd0",
+          "gitBlobSha": "6a451ec83c1cef934a55a3d806af910914230a4b",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/bori/bori-sad-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/bori/bori-sad-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "serious",
@@ -602,25 +618,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/bori/bori-serious-gemini-v02.gif",
-            "format": "GIF",
-            "bytes": 2523068,
-            "sha256": "c2d9c9c5f0cefdd3c963d0b1f75b181e9119e6bf66116863a462ed3ae6904f4e",
-            "gitBlobSha": "6f3f4e2030207cf54c3257af42b698c7af2863a8",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/bori/bori-serious-gemini-v02-transparent-v04-display.gif",
             "format": "GIF",
@@ -649,7 +646,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2523068,
+          "sha256": "c2d9c9c5f0cefdd3c963d0b1f75b181e9119e6bf66116863a462ed3ae6904f4e",
+          "gitBlobSha": "6f3f4e2030207cf54c3257af42b698c7af2863a8",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/bori/bori-serious-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/bori/bori-serious-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "signature",
@@ -660,25 +684,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-25 08:23 KST 사용자 기존 보리 대표도 일단 넣어두라고 승인. 임시 참조 등록.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/bori/bori-signature-gemini-v02.gif",
-            "format": "GIF",
-            "bytes": 2737447,
-            "sha256": "702121121bea3bb64e245c5cede23a8e72db3970f0c05d8f2a6e253a279d428e",
-            "gitBlobSha": "356aa6f551a01d69e34ddb548d5c85c173c8860e",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/bori/bori-signature-gemini-v02-transparent-v04-display.gif",
             "format": "GIF",
@@ -708,7 +713,34 @@
         ],
         "observedMotion": "HOLD_FOR_SOURCE_FIX: 원화 수첩 형상 보완 필요(2026-12-24 사용자 확인). 기존 GIF v02를 임시 등록; 새 정본 채택이나 제품 적용 금지.",
         "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
-        "reviewStatus": "HOLD_FOR_SOURCE_FIX"
+        "reviewStatus": "HOLD_FOR_SOURCE_FIX",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2737447,
+          "sha256": "702121121bea3bb64e245c5cede23a8e72db3970f0c05d8f2a6e253a279d428e",
+          "gitBlobSha": "356aa6f551a01d69e34ddb548d5c85c173c8860e",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/bori/bori-signature-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/bori/bori-signature-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       }
     ],
     "bustExpressionMotions": [
@@ -753,25 +785,6 @@
         "userApproval": "2026-12-25 10:11 KST 1차 마무리 범위, 지적된 기본·기쁨·진지와 구분해 참조 등록; 제품 승인 아님.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/bori/bori-sad-bust-v01.gif",
-            "format": "GIF",
-            "bytes": 2003745,
-            "sha256": "a7a4c7f39c7cf72a03c3dedbddecc0edc2f71fc764f9f960d572a10611c3942e",
-            "gitBlobSha": "0f3e4c7721e388d256900c60c0240e48dc85ffcc",
-            "dimensions": [
-              640,
-              360
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
-          {
             "path": "squad/art-concepts/br-character/bori/bori-sad-bust-square-v01-display.gif",
             "format": "GIF",
             "bytes": 1510424,
@@ -797,7 +810,34 @@
               380
             ]
           }
-        ]
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2003745,
+          "sha256": "a7a4c7f39c7cf72a03c3dedbddecc0edc2f71fc764f9f960d572a10611c3942e",
+          "gitBlobSha": "0f3e4c7721e388d256900c60c0240e48dc85ffcc",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/bori/bori-sad-bust-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/bori/bori-sad-bust-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "serious",
@@ -826,25 +866,6 @@
         "userApproval": "2026-12-25 10:11 KST 1차 마무리 범위, 지적된 기본·기쁨·진지와 구분해 참조 등록; 제품 승인 아님.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/bori/bori-signature-bust-v01.gif",
-            "format": "GIF",
-            "bytes": 2486306,
-            "sha256": "eb613c607c96e96a4b1d385f15257cf5fb505703e868105a7416f6054146042e",
-            "gitBlobSha": "10457662d852eed5f4de524f061b125a5690a397",
-            "dimensions": [
-              640,
-              360
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
-          {
             "path": "squad/art-concepts/br-character/bori/bori-signature-bust-square-v01-display.gif",
             "format": "GIF",
             "bytes": 1524030,
@@ -870,7 +891,34 @@
               380
             ]
           }
-        ]
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2486306,
+          "sha256": "eb613c607c96e96a4b1d385f15257cf5fb505703e868105a7416f6054146042e",
+          "gitBlobSha": "10457662d852eed5f4de524f061b125a5690a397",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/bori/bori-signature-bust-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/bori/bori-signature-bust-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       }
     ]
   }

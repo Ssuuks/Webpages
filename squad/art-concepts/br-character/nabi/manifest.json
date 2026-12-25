@@ -632,25 +632,6 @@
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04.gif",
-            "format": "GIF",
-            "bytes": 3211195,
-            "sha256": "0a0e8864f2b361dceb8a928e69113b762b3229fc95f1ddb352fa9e3355ba7a0a",
-            "gitBlobSha": "f627c5ab30d50dcf60f28df9f72b07d6bcdbda8f",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
-          {
             "path": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-display.gif",
             "format": "GIF",
             "bytes": 2789780,
@@ -678,7 +659,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 3211195,
+          "sha256": "0a0e8864f2b361dceb8a928e69113b762b3229fc95f1ddb352fa9e3355ba7a0a",
+          "gitBlobSha": "f627c5ab30d50dcf60f28df9f72b07d6bcdbda8f",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "sad",
@@ -689,25 +697,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01.gif",
-            "format": "GIF",
-            "bytes": 2694513,
-            "sha256": "8bb71556c963e618957dde881b4b02e9a0ddb8548499b0becd516a8c51e050e5",
-            "gitBlobSha": "df289d5c977b86351ef7b295651170d99129bd06",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01-transparent-v07-display.gif",
             "format": "GIF",
@@ -736,7 +725,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2694513,
+          "sha256": "8bb71556c963e618957dde881b4b02e9a0ddb8548499b0becd516a8c51e050e5",
+          "gitBlobSha": "df289d5c977b86351ef7b295651170d99129bd06",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "serious",
@@ -747,25 +763,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01.gif",
-            "format": "GIF",
-            "bytes": 3081065,
-            "sha256": "252bb2ec8a1a65fc2544b713bb6392149f63bbebe7df2d72091531677662c005",
-            "gitBlobSha": "f0f33de65b85ffba3f357c12b25ea3049d3c9714",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01-transparent-v07-display.gif",
             "format": "GIF",
@@ -794,7 +791,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 3081065,
+          "sha256": "252bb2ec8a1a65fc2544b713bb6392149f63bbebe7df2d72091531677662c005",
+          "gitBlobSha": "f0f33de65b85ffba3f357c12b25ea3049d3c9714",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "signature",
@@ -805,25 +829,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01.gif",
-            "format": "GIF",
-            "bytes": 2931722,
-            "sha256": "d448f79fe65eb8b9c59538e63ab57de95390a971f6bc6e676ed0cc00f482a4e7",
-            "gitBlobSha": "5ce515da23db15b4b732b62b765421d55769e379",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01-transparent-v07-display.gif",
             "format": "GIF",
@@ -852,7 +857,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2931722,
+          "sha256": "d448f79fe65eb8b9c59538e63ab57de95390a971f6bc6e676ed0cc00f482a4e7",
+          "gitBlobSha": "5ce515da23db15b4b732b62b765421d55769e379",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       }
     ],
     "bustExpressionMotions": [
@@ -868,25 +900,6 @@
         "productApplied": false,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/nabi/nabi-base-bust-v02.gif",
-            "format": "GIF",
-            "bytes": 2603357,
-            "sha256": "7c969bf5c8510f739ba320f0c354f2383fafdeb6290452f6c8b1d75f25a635e6",
-            "gitBlobSha": "40a926e3244168e826c2e31450ce9da191784ad7",
-            "dimensions": [
-              640,
-              360
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/nabi/nabi-base-bust-square-v02-display.gif",
             "format": "GIF",
@@ -913,7 +926,34 @@
               380
             ]
           }
-        ]
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2603357,
+          "sha256": "7c969bf5c8510f739ba320f0c354f2383fafdeb6290452f6c8b1d75f25a635e6",
+          "gitBlobSha": "40a926e3244168e826c2e31450ce9da191784ad7",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-base-bust-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-base-bust-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "happy",
@@ -927,25 +967,6 @@
         "productApplied": false,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/nabi/nabi-happy-bust-v01.gif",
-            "format": "GIF",
-            "bytes": 2324911,
-            "sha256": "0b7fa32f8539fdf174ef46c053bdab26d1ac247148b131dc2619c43f6af3c08c",
-            "gitBlobSha": "bd0967850b04a36828689f3ac03f6aaeb764e235",
-            "dimensions": [
-              640,
-              360
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/nabi/nabi-happy-bust-square-v01-display.gif",
             "format": "GIF",
@@ -972,7 +993,34 @@
               380
             ]
           }
-        ]
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2324911,
+          "sha256": "0b7fa32f8539fdf174ef46c053bdab26d1ac247148b131dc2619c43f6af3c08c",
+          "gitBlobSha": "bd0967850b04a36828689f3ac03f6aaeb764e235",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-happy-bust-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-happy-bust-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "sad",
@@ -986,25 +1034,6 @@
         "productApplied": false,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/nabi/nabi-sad-bust-v02.gif",
-            "format": "GIF",
-            "bytes": 2107471,
-            "sha256": "1a59193e21d117e65b0b8b0281c69bdef8619a46495ef03d8107df0fc071f0ef",
-            "gitBlobSha": "c4bf71d0c0d78c8ca7b5b29164358cea835d4267",
-            "dimensions": [
-              640,
-              360
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/nabi/nabi-sad-bust-square-v02-display.gif",
             "format": "GIF",
@@ -1031,7 +1060,34 @@
               380
             ]
           }
-        ]
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2107471,
+          "sha256": "1a59193e21d117e65b0b8b0281c69bdef8619a46495ef03d8107df0fc071f0ef",
+          "gitBlobSha": "c4bf71d0c0d78c8ca7b5b29164358cea835d4267",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-sad-bust-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-sad-bust-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "serious",
@@ -1045,25 +1101,6 @@
         "productApplied": false,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/nabi/nabi-serious-bust-v05.gif",
-            "format": "GIF",
-            "bytes": 2444708,
-            "sha256": "997d27bebdd16af83b7669fead7d239ee19816b679ba66728ee2432ebd30069e",
-            "gitBlobSha": "85840a954199ce3c8f3599689c3d6fd08763faf0",
-            "dimensions": [
-              640,
-              360
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-display.gif",
             "format": "GIF",
@@ -1090,7 +1127,34 @@
               380
             ]
           }
-        ]
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2444708,
+          "sha256": "997d27bebdd16af83b7669fead7d239ee19816b679ba66728ee2432ebd30069e",
+          "gitBlobSha": "85840a954199ce3c8f3599689c3d6fd08763faf0",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-serious-bust-v05.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-serious-bust-v05.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "signature",
@@ -1104,25 +1168,6 @@
         "productApplied": false,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/nabi/nabi-signature-bust-v02.gif",
-            "format": "GIF",
-            "bytes": 2222796,
-            "sha256": "3b51b4a1aed0006793a286aad63d380e5cb9806570690426897fe574f200e67b",
-            "gitBlobSha": "3d1c999688e2d894ef51368c18f593beedf4e2ab",
-            "dimensions": [
-              640,
-              360
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/nabi/nabi-signature-bust-square-v02-display.gif",
             "format": "GIF",
@@ -1149,7 +1194,34 @@
               380
             ]
           }
-        ]
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2222796,
+          "sha256": "3b51b4a1aed0006793a286aad63d380e5cb9806570690426897fe574f200e67b",
+          "gitBlobSha": "3d1c999688e2d894ef51368c18f593beedf4e2ab",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-signature-bust-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-signature-bust-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       }
     ]
   },

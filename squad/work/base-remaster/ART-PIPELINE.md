@@ -391,3 +391,8 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 ## BG3 영웅 전투 도트 원본 인계
 
 [BG3-04 영웅 11인 제작 원본과 판정](../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md). 개별 cast/SD 참조와 정면·공격·후면 8프레임을 연결한다. 디자인 채택과 엔진 납품/바인딩은 구분하며, 생성 바이트 및 프레임 순서를 manifest에 보존한다.
+
+
+### Gemini 표정 모션 원본 보존 분리 (2026-12-25 사용자 결정)
+
+새 Gemini raw GIF는 지정 프로젝트 Google Drive에 byte-exact 보존한다. 정규 GitHub manifest의 `archivedOriginal`은 Drive archive 파일 ID·이름·SHA-256·entry와 개별 원본 바이트 수·SHA-256·기존 Git blob/경로를 기록하고, GitHub 현행 트리의 파일은 검수된 투명 표시용 GIF 또는 승인 제품 WebP 중심으로 유지한다. 원본 저장 전 ZIP 무결성·개별 해시 및 Drive 메타데이터의 바이트 수/해시를 반드시 확인한다. 외부 공유 권한 변경, 기존 승인 원화·제품 소스 제거, Git history 재작성은 별도 승인 없이 하지 않는다. 제작 원본이 제품 내보내기·빌드·CI에 필요하도록 연결하지 않는다.

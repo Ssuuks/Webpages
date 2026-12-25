@@ -542,25 +542,6 @@
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02.gif",
-            "format": "GIF",
-            "bytes": 2114336,
-            "sha256": "e7ee0440df5e1fa436df7d72f721deb3e4b59615bcd169d31bd689f327c56d7d",
-            "gitBlobSha": "6ad335ac0f2d6b523fc83f6af4372d2ccfcdf20f",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
-          {
             "path": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-display.gif",
             "format": "GIF",
             "bytes": 1625855,
@@ -588,7 +569,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2114336,
+          "sha256": "e7ee0440df5e1fa436df7d72f721deb3e4b59615bcd169d31bd689f327c56d7d",
+          "gitBlobSha": "6ad335ac0f2d6b523fc83f6af4372d2ccfcdf20f",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "sad",
@@ -599,25 +607,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02.gif",
-            "format": "GIF",
-            "bytes": 2241521,
-            "sha256": "cfed45de361e95fbc26c71b29eded38df1996da1ba4c6584d1934b764ae832ed",
-            "gitBlobSha": "516659996903616265df479a5b19453e8920847c",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-display.gif",
             "format": "GIF",
@@ -646,7 +635,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2241521,
+          "sha256": "cfed45de361e95fbc26c71b29eded38df1996da1ba4c6584d1934b764ae832ed",
+          "gitBlobSha": "516659996903616265df479a5b19453e8920847c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "serious",
@@ -657,25 +673,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01.gif",
-            "format": "GIF",
-            "bytes": 2434775,
-            "sha256": "2953ce4328d78b3e35a1dbb4563c9e21f782acecd9af93c5598edaf8b590b579",
-            "gitBlobSha": "9f5030fc80995fb0bc83386548b11c4c4bf31e49",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-display.gif",
             "format": "GIF",
@@ -704,7 +701,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2434775,
+          "sha256": "2953ce4328d78b3e35a1dbb4563c9e21f782acecd9af93c5598edaf8b590b579",
+          "gitBlobSha": "9f5030fc80995fb0bc83386548b11c4c4bf31e49",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "signature",
@@ -715,25 +739,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01.gif",
-            "format": "GIF",
-            "bytes": 2341285,
-            "sha256": "b0562ed88515587e1cedab383edff20973f6cbfd32e5f9e1911911f57873817a",
-            "gitBlobSha": "b7b74fb30d0a29b2edbe37936dca8558e28f8ca3",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-display.gif",
             "format": "GIF",
@@ -762,7 +767,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2341285,
+          "sha256": "b0562ed88515587e1cedab383edff20973f6cbfd32e5f9e1911911f57873817a",
+          "gitBlobSha": "b7b74fb30d0a29b2edbe37936dca8558e28f8ca3",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       }
     ]
   }

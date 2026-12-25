@@ -1243,25 +1243,6 @@
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/penguin/bangul-happy-gemini-v02.gif",
-            "format": "GIF",
-            "bytes": 2299038,
-            "sha256": "0b1134a792e657bd9f3ce9f5c8b59baf44ff29c0b0fa34773e72cc07f0f2fe9f",
-            "gitBlobSha": "1e1fe2efbf26240824e42fd88cf3feb0c23eca42",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
-          {
             "path": "squad/art-concepts/br-character/penguin/bangul-happy-gemini-v02-transparent-v05-display.gif",
             "format": "GIF",
             "bytes": 1731727,
@@ -1289,7 +1270,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2299038,
+          "sha256": "0b1134a792e657bd9f3ce9f5c8b59baf44ff29c0b0fa34773e72cc07f0f2fe9f",
+          "gitBlobSha": "1e1fe2efbf26240824e42fd88cf3feb0c23eca42",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/penguin/bangul-happy-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/penguin/bangul-happy-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "sad",
@@ -1300,25 +1308,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/penguin/bangul-sad-gemini-v01.gif",
-            "format": "GIF",
-            "bytes": 1726528,
-            "sha256": "ba5e3627823157f83224c09c1e11ae08556f6e0920399b78b9ac95d4763d1ee3",
-            "gitBlobSha": "d72ead043973acd6e64690c5ed8161d88abfce72",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/penguin/bangul-sad-gemini-v01-transparent-v04-display.gif",
             "format": "GIF",
@@ -1347,7 +1336,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1726528,
+          "sha256": "ba5e3627823157f83224c09c1e11ae08556f6e0920399b78b9ac95d4763d1ee3",
+          "gitBlobSha": "d72ead043973acd6e64690c5ed8161d88abfce72",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/penguin/bangul-sad-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/penguin/bangul-sad-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "serious",
@@ -1358,25 +1374,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/penguin/bangul-serious-gemini-v02.gif",
-            "format": "GIF",
-            "bytes": 2103731,
-            "sha256": "29de1b4dc4a3b82592c289d0433db4dfc652f6c84ad16c3640cf4bca80929b53",
-            "gitBlobSha": "e4dbdc4ac8319f7cf559dfc09d0c9195c9422a86",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/penguin/bangul-serious-gemini-v02-transparent-v04-display.gif",
             "format": "GIF",
@@ -1405,7 +1402,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2103731,
+          "sha256": "29de1b4dc4a3b82592c289d0433db4dfc652f6c84ad16c3640cf4bca80929b53",
+          "gitBlobSha": "e4dbdc4ac8319f7cf559dfc09d0c9195c9422a86",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/penguin/bangul-serious-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/penguin/bangul-serious-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       },
       {
         "expression": "signature",
@@ -1416,25 +1440,6 @@
         "status": "REFERENCE_ONLY",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
-          {
-            "path": "squad/art-concepts/br-character/penguin/bangul-signature-gemini-v01.gif",
-            "format": "GIF",
-            "bytes": 2117186,
-            "sha256": "d2039563a513e34201cd88ed6af6f56cd7008efb4d2e49b0a086f75f0a67e43b",
-            "gitBlobSha": "629c9152f573ce86d1b0d7f253f144925f5c7fc1",
-            "dimensions": [
-              360,
-              640
-            ],
-            "frameCount": 30,
-            "frameDurationMs": 100,
-            "durationMs": 3000,
-            "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "unalteredGeminiOriginal"
-          },
           {
             "path": "squad/art-concepts/br-character/penguin/bangul-signature-gemini-v01-transparent-v04-display.gif",
             "format": "GIF",
@@ -1463,7 +1468,34 @@
           }
         ],
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
-        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2117186,
+          "sha256": "d2039563a513e34201cd88ed6af6f56cd7008efb4d2e49b0a086f75f0a67e43b",
+          "gitBlobSha": "629c9152f573ce86d1b0d7f253f144925f5c7fc1",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/penguin/bangul-signature-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/penguin/bangul-signature-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
       }
     ]
   }
