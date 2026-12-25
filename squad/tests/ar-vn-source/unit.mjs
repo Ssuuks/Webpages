@@ -114,7 +114,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1746);
+ assert.equal(frames.length,1748);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -219,7 +219,7 @@ test('P03 L15 stages the approved encounter before the battle and outcome before
  assert.equal(encounter.trigger,'card');
  assert.deepEqual(encounter.condition,condition(eq('trigger-cycle',1),eq('trigger-level',50),eq('max-cleared-level',49)));
  assert.equal(encounter.frames[0].text,'방어 장비를 실으려는데 와장창이 또 나타났다.');
- assert.equal(encounter.frames.at(-1).text,'공사 중! 싹 다 밀어 버린다!');
+ assert.equal(encounter.frames.at(-1).text,'없던 거!! 다 뽑아!! 원래대로!!');
  assert.ok(encounter.frames.some(f=>f.who==='cat'),'the quarrel is with Jjokji');
  assert.ok(encounter.frames.every(f=>f.visual.actors.some(a=>a.art==='fullbody.jangchang.vn.general')));
  for(const post of [outcome,returnScene]){

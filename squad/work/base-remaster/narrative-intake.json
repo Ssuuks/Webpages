@@ -41,7 +41,7 @@
         "heading": "##### AP-BOSS-P01-L05",
         "until": "##### AP-BOSS-P01-L10",
         "regionId": "C1-P01",
-        "fingerprint": "42721eed6d425740"
+        "fingerprint": "62183cbce74b18db"
       },
       "runtime": {
         "title": "C1-P01 네임드 조우 뒤",
@@ -205,7 +205,7 @@
         "heading": "##### AP-BOSS-P01-L10",
         "until": "##### AP-BOSS-P02-L05",
         "regionId": "C1-P01",
-        "fingerprint": "261aac8ccd3eb204"
+        "fingerprint": "366abc86d37c510a"
       },
       "runtime": {
         "title": "C1-P01 네임드 조우 뒤",
@@ -301,7 +301,7 @@
         "heading": "##### AP-BOSS-P02-L05",
         "until": "##### AP-BOSS-P02-L10",
         "regionId": "C1-P02",
-        "fingerprint": "f99135737d925808"
+        "fingerprint": "4b7f8f2fb9d06cc3"
       },
       "runtime": {
         "title": "C1-P02 네임드 조우 뒤",
@@ -392,7 +392,7 @@
         "heading": "##### AP-BOSS-P02-L10",
         "until": "##### AP-BOSS-P02-L15",
         "regionId": "C1-P02",
-        "fingerprint": "b1c028b7b7d1a73f"
+        "fingerprint": "b0718a08ebbdda4e"
       },
       "runtime": {
         "title": "C1-P02 네임드 조우 뒤",
@@ -466,7 +466,7 @@
         "heading": "##### AP-BOSS-P02-L15",
         "until": "##### AP-BOSS-P03-L05",
         "regionId": "C1-P02",
-        "fingerprint": "8c54ece5bc627b79"
+        "fingerprint": "33ed427c3887ab32"
       },
       "runtime": {
         "title": "C1-P02 네임드 조우 뒤",
@@ -540,7 +540,7 @@
         "heading": "##### AP-BOSS-P03-L05",
         "until": "##### AP-BOSS-P03-L10",
         "regionId": "C1-P03",
-        "fingerprint": "6a94870e9d206bc7"
+        "fingerprint": "e0d116e72525d231"
       },
       "runtime": {
         "title": "C1-P03 네임드 조우 뒤",
@@ -632,7 +632,7 @@
         "heading": "##### AP-BOSS-P03-L10",
         "until": "##### AP-BOSS-P03-L15",
         "regionId": "C1-P03",
-        "fingerprint": "d0078755bad32d88"
+        "fingerprint": "be1c2fd4bc4629c1"
       },
       "runtime": {
         "title": "C1-P03 네임드 조우 뒤",
@@ -719,6 +719,23 @@
               "who": "cat",
               "slot": "left",
               "art": "clean:cat",
+              "expression": "normal"
+            },
+            {
+              "who": "jangchang",
+              "slot": "right",
+              "art": "fullbody.jangchang.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-street",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
               "expression": "serious"
             },
             {
@@ -775,7 +792,7 @@
         "heading": "##### AP-BOSS-P03-L15",
         "until": "##### AP-BOSS-P04-L05",
         "regionId": "C1-P03",
-        "fingerprint": "318a048223f45072",
+        "fingerprint": "1780c73857433266",
         "excludeLines": [
           "",
           "방어 장비를 챙겼다. 와장창은 도시 안쪽으로 물러났다."
@@ -950,7 +967,7 @@
         "heading": "##### AP-BOSS-P03-L15",
         "until": "##### AP-BOSS-P04-L05",
         "regionId": "C1-P03",
-        "fingerprint": "318a048223f45072",
+        "fingerprint": "1780c73857433266",
         "excludeLines": [
           "",
           "방어 장비를 실으려는데 와장창이 또 나타났다.",
@@ -960,7 +977,7 @@
           "와장창이 우리 뒤에 있던 표지판을 쑥 뽑았다.",
           "- 뭉치: …다섯 개 됐다.",
           "- 쪽지: 제 표지판 내놓으세요!",
-          "- 와장창: 공사 중! 싹 다 밀어 버린다!"
+          "- 와장창: 없던 거!! 다 뽑아!! 원래대로!!"
         ]
       },
       "runtime": {
@@ -1225,7 +1242,7 @@
         "heading": "##### AP-BOSS-P04-L16",
         "until": "##### AP-BOSS-P05-L05",
         "regionId": "C1-P04",
-        "fingerprint": "484c139229b1d024"
+        "fingerprint": "2bc88f30509551e6"
       },
       "runtime": {
         "title": "C1-P04 네임드 조우 뒤",
@@ -1317,7 +1334,7 @@
         "heading": "##### AP-BOSS-P05-L05",
         "until": "##### AP-BOSS-P05-L10",
         "regionId": "C1-P05",
-        "fingerprint": "6150fb029732839d"
+        "fingerprint": "2ca66c5b4884005b"
       },
       "runtime": {
         "title": "C1-P05 네임드 조우 뒤",
@@ -1402,7 +1419,7 @@
         "heading": "##### AP-BOSS-P05-L10",
         "until": "##### AP-BOSS-P05-L16",
         "regionId": "C1-P05",
-        "fingerprint": "7c10d5837eab8bf6"
+        "fingerprint": "91b57e8c45567d0b"
       },
       "runtime": {
         "title": "C1-P05 네임드 조우 뒤",
@@ -1528,7 +1545,7 @@
         "heading": "##### AP-BOSS-P05-L16",
         "until": "##### AP-BOSS-P06-L05",
         "regionId": "C1-P05",
-        "fingerprint": "24f340cfc0f97625"
+        "fingerprint": "77b9b47fb7b65cee"
       },
       "runtime": {
         "title": "C1-P05 네임드 조우 뒤",
@@ -2145,7 +2162,7 @@
         "until": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이는 한참 빈 길을 보더니, 방망이를 내리고 길옆으로 물러섰다.",
         "headingProsePrefix": "**L15 대왕전 — 기존 최종 출격 직전.**",
         "regionId": "C1-P01",
-        "fingerprint": "e18dbcbf105ee2ff",
+        "fingerprint": "137814de75ee0f34",
         "excludeLines": [
           "",
           "누구를 기다리는지 및 과거 인간 정체는 공개하거나 새로 확정하지 않는다.",
@@ -2302,7 +2319,7 @@
         "until": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 모래 길이 끝나고 풀밭이 나왔다. 물소리가 들렸다.",
         "headingProsePrefix": "**dawn1_1 — L15 승리 뒤 / MAIN.**",
         "regionId": "C1-P01",
-        "fingerprint": "c82fb82ede5710c4",
+        "fingerprint": "0e6108d4f5674e50",
         "excludeLines": [
           ""
         ]
@@ -3947,7 +3964,7 @@
           ""
         ],
         "regionId": "C1-P02",
-        "fingerprint": "9511e0a7d88d9bdd"
+        "fingerprint": "e031069b00c4bfc1"
       },
       "runtime": {
         "title": "교대인가?",
@@ -5464,7 +5481,7 @@
         "heading": "#### EP4 — dawn1_2 / L20 대왕 빙수, 여명",
         "until": "#### EP4 후반 — dawn1_2 / 교대와 여명",
         "regionId": "C1-P02",
-        "fingerprint": "6fcaeeb323910909",
+        "fingerprint": "2c2542609913f5f3",
         "excludeLines": [
           "L16~19 기존 요소를 충분히 조합하고 갈림길을 경험. 빈 초소와 같은 방향으로 돌아가는 레이더, 경계등, 교대 근무표가 지나간다(기존 배경/소품 재사용 우선; 신규 아트 후보). 마지막 출격 전 지휘 본부. 눈 쌓인 보초들이 얼어붙은 채 같은 방향을 바라본다. 방울이 비어 있는 근무표의 교대 표시란을 확인한다."
         ]
@@ -9246,7 +9263,7 @@
           ""
         ],
         "regionId": "C1-P03",
-        "fingerprint": "7fbf52f6658140f7"
+        "fingerprint": "51543497653213cc"
       },
       "runtime": {
         "title": "L20 와장창",
@@ -9490,7 +9507,7 @@
           ""
         ],
         "regionId": "C1-P03",
-        "fingerprint": "99fb589fb6c4ec7c"
+        "fingerprint": "1d5a3d12195eac4c"
       },
       "runtime": {
         "title": "길과 표지판이 남았다",
@@ -12197,7 +12214,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "d36c76dff12c0ba0"
+        "fingerprint": "4c3d1c13554eb5ee"
       },
       "runtime": {
         "title": "이번엔 안 진다",
@@ -13051,7 +13068,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "db27a921f713d5d4"
+        "fingerprint": "65673b425fd16e3b"
       },
       "runtime": {
         "title": "뭐든 옮겨!",
@@ -13241,7 +13258,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "63e29a9a90fe3311"
+        "fingerprint": "5451a310d52d3a7f"
       },
       "runtime": {
         "title": "바쁘게 아무것도 안 하는 기계",
@@ -14052,7 +14069,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "458a80c7e8bdfdcf"
+        "fingerprint": "3bc1a3fe61bd5ca9"
       },
       "runtime": {
         "title": "일보다 사람이 먼저",
@@ -14362,7 +14379,7 @@
           "전투: 화르륵과 맞선다."
         ],
         "regionId": "C1-P05",
-        "fingerprint": "ec00db555263a8d9"
+        "fingerprint": "b738f4c0c2af3710"
       },
       "runtime": {
         "title": "화르륵",
@@ -31870,7 +31887,7 @@
           ""
         ],
         "regionId": "C1-P03",
-        "fingerprint": "f967fa3027c937f6"
+        "fingerprint": "7256d780f65c5bd4"
       },
       "runtime": {
         "title": "나 방금 치워진 거야?",
@@ -31973,6 +31990,23 @@
               "slot": "right",
               "art": "clean:mungchi",
               "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "jangchang",
+              "slot": "left",
+              "art": "fullbody.jangchang.vn.general",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
             }
           ]
         },
