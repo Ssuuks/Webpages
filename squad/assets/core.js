@@ -3453,6 +3453,7 @@ export function hitShapes(s) {
   if (s.pools) for (const p of s.pools) if (p.t <= 0 && !p.hit) {
     const r=p.radius??POOL_R;out.push({ k: 'pool', x0: p.x-r, x1: p.x+r, z0: p.z-r, z1: p.z+r, ell: true });
   }
+  for (const a of s.enemyFireZones??[]) if(s.t>=a.from&&s.t<=a.until) out.push({k:'fire',x0:a.x-a.radius,x1:a.x+a.radius,z0:a.z-a.radius,z1:a.z+a.radius,ell:true});
   // 불 지대(화염병 — 4단계): 가운데가 이 네모 안인 좀비가 탄다(보스는 몸통 폭이 걸치면). 분대는 안 다친다
   if (s.flames) for (const zn of s.flames) out.push({ k: 'fire', x0: zn.x - zn.w / 2, x1: zn.x + zn.w / 2, z0: zn.z - zn.len / 2, z1: zn.z + zn.len / 2 });
   const b = s.boss;
