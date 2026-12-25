@@ -366,6 +366,7 @@
 | `startLevel` |  |  | opts.support: 지원 병력 |
 | `startRaid` |  |  | 밤 행렬 방어전(단계 5 — raidview.js가 판을 만들어 넘긴다): 카드 없이 바로 |
 | `statOf` |  |  |  |
+| `stillCampfire` |  |  | 모닥불 캐릭터 모션에만 사용자가 명시적으로 기기의 동작 감소를 재정의할 수 있다 |
 | `stillScreen` |  |  | 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 |
 | `storageMode` |  |  |  |
 | `storageText` |  |  |  |
