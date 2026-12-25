@@ -752,8 +752,8 @@
         "sourceStillGitBlobSha": "94c3e8d9d6a87b8ba611fad02176e91bd344c1ea",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -877,7 +877,44 @@
             "entry": "squad/art-concepts/br-character/bori/bori-base-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/bori/bori-base-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 25034,
+          "sha256": "7efbe362b3ffc91ed2b172eb05358bef3d3a49c15d8a0ec6878801f55eae9c2a",
+          "gitBlobSha": "c2f32de1a1a24e940f9d67c3530f50aa83907325",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.bori.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/bori/bori-base-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 515052,
+          "sha256": "b9e23ec69b72202f258706a8c3e8f87af9fb949f6d902b4b712b5a512d22c9b8",
+          "gitBlobSha": "6925356a31aca75c14e04291917d7eb48ec29abb",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.bori.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "b12622985188149ce5a861e2ec5afc21d08bedc2d11210909a5563feb62b5490",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "happy",
@@ -887,8 +924,8 @@
         "sourceStillGitBlobSha": "343450215f9fc1c93aaed5293173e60e502c4994",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1012,7 +1049,44 @@
             "entry": "squad/art-concepts/br-character/bori/bori-happy-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/bori/bori-happy-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 30542,
+          "sha256": "c12e3bb554b30e6e52b3a89cdf6c37e36bca7acc03ae19068f3b2d1d6b53f85c",
+          "gitBlobSha": "7a8d02aa161778920b178ac584eb4503d6846119",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.bori.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/bori/bori-happy-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 619120,
+          "sha256": "dd3ca1d25b917a11b310a512d3b1c1a15b89efef628ec51b03b6c503e57012c7",
+          "gitBlobSha": "00c6fbc059026e1be945890e23e875e4b2d27226",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.bori.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "3b4033f7b1fe678f2c2199b15adac3cd8444f5533d99f15e9222b41016bdcc98",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "sad",
@@ -1022,8 +1096,8 @@
         "sourceStillGitBlobSha": "6e4ff65c83f6f9ef8a81667ff3a5a18e49dc96eb",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1147,7 +1221,44 @@
             "entry": "squad/art-concepts/br-character/bori/bori-sad-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/bori/bori-sad-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 24262,
+          "sha256": "86d1870c0dfa86120b2dda66d48033fb12581062885f0c2ba548ff450fba4d61",
+          "gitBlobSha": "1edda6c96f1dc72ab30c62d387cde75c33f53a3e",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.bori.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/bori/bori-sad-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 501176,
+          "sha256": "2becf456614ea4d48b00c6750b4ddfb3283b892f9482e85b34fb3894e9552042",
+          "gitBlobSha": "14948d49187938ad3cdb3cbc4e0b6c7a9e159574",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.bori.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "6ff5e93ddff1cf242f259b4a2818f6cd58d5ab63331d6250195c3479ba16956d",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "serious",
@@ -1157,8 +1268,8 @@
         "sourceStillGitBlobSha": "9c29ed149762cee4c0b32a2d3cf539e49e0ed7ab",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1282,7 +1393,44 @@
             "entry": "squad/art-concepts/br-character/bori/bori-serious-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/bori/bori-serious-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 25980,
+          "sha256": "649bd901355280e554de136370a71b9dcb109c429272bd55f1488b1ea69e01e6",
+          "gitBlobSha": "08fa5f56dadc5c67b0a5c55db74bff3e8f127022",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.bori.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/bori/bori-serious-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 547600,
+          "sha256": "32a481e5c6e8d9c513922a6f7a40743b3dc61a727fe5d75c391b11e365633899",
+          "gitBlobSha": "bf1e92fa88e45b9a7a677214306d52ba2ae11ebf",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.bori.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "1bdeef5bd1a1ac7a576c04d4c49d89512889471325cc1a1959d9a1354fb01f91",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "signature",
@@ -1568,8 +1716,14 @@
       ],
       "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
       "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
-      "productApplied": false,
-      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
     }
   }
 }

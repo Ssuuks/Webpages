@@ -408,7 +408,12 @@ test('endless: launch, save and quit, then end the run from the title settles on
   await pump(60 * 25);
   sq.auto = false;
   t.diagnostic('endless mode ' + sq.mode + ' seg ' + sq.state?.endless?.seg);
-  if (sq.mode === 'result') { await toTown(); }
+  if (sq.mode === 'result') {
+    // 전멸하면 화면 상태가 먼저 result가 되고 정산 저장은 그 뒤에 끝난다. 정산이 끝나야 결과 메뉴가 열리므로 그때까지 기다린다
+    for (let i = 0; i < 40 && el('resMenu').hidden; i++) await settle(120);
+    assert.equal(el('resMenu').hidden, false, 'the endless result opens once its settlement is saved');
+    await toTown();
+  }
   else {
     click('pSaveQuit');
     await settle(400);

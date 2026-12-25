@@ -401,20 +401,21 @@ export const ROLL = {
 };
 
 /* ---------- 밤 행렬(STORY.md 7 · lore/SCENARIO.md 5 · lore/CHARACTERS.md 4.4 · 6) — 방어 시트 · 막사 · 결과 한 줄 ---------- */
+// mood: 말하는 영웅이 합류해 있을 때 세우는 상반신 표정(settlementart.js guideLine · resultGuide)
 export const RAID_LINES = {
-  sheet: { who: 'mungchi', text: '마을 문 앞이다! 한 명도 못 데려가!' },
+  sheet: { who: 'mungchi', mood: 'serious', text: '마을 문 앞이다! 한 명도 못 데려가!' },
   won: { who: 'folk', text: '북소리에 홀려 따라왔대요. 이제 정신이 들었어요!' },
-  lost: { who: 'bori', text: '홀린 분들 이름을 불러 주세요. 대답할 때까지요.' },
+  lost: { who: 'bori', mood: 'sad', text: '홀린 분들 이름을 불러 주세요. 대답할 때까지요.' },
   hurt: { who: 'folk', text: '괜찮아요, 두 밤만 쉬면 돼요. 보리 선생님이 그랬어요.' },
-  barracks: { who: 'mungchi', text: '우리 수비대, 백 명 몫은 한다! …그래도 집엔 꼭 들어가!' },
+  barracks: { who: 'mungchi', mood: 'serious', text: '우리 수비대, 백 명 몫은 한다! …그래도 집엔 꼭 들어가!' },
   recruit: { who: 'mungchi', text: '또 늘었다! 이러다 금방 천 명 되겠는데?' },
   auto: { who: 'folk', text: '마을은 저희가 지킬게요. 다녀오세요!' },
   hire: { who: 'puppy', text: '확실 경비 불렀어요, 단골님. 비싸요. 대신 확실해요. 아무도 안 구하고 쫓아내기만 하지만요.' },
-  hired: { who: 'puppy', text: '확실 경비 왔다 갔어요. 아무도 안 구하고 쫓아내기만 했어요. 확실하죠?' },
+  hired: { who: 'puppy', mood: 'happy', text: '확실 경비 왔다 갔어요. 아무도 안 구하고 쫓아내기만 했어요. 확실하죠?' },
   // before: 쪽지가 합류하기 전에는 주민이 말한다(raidLine)
-  scar: { who: 'cat', text: '덩굴부터 걷고 판자를 대죠. 복구 회의는… 걷으면서 하겠습니다!', before: { who: 'folk', text: '덩굴부터 걷어요. 판자는 저희 집에 남은 게 있어요.' } },
-  fixed: { who: 'cat', text: '복구 끝났습니다! 고친 자리도 빠짐없이 적어 두겠습니다.', before: { who: 'folk', text: '다 고쳤어요! 판자 자국은 남았지만 튼튼해요.' } },
-  fort: { who: 'cat', text: '시설 배치 건으로 회의를… 아, 지휘관님만 오셨네요. 바로 정하시죠!', before: { who: 'folk', text: '울타리부터 세워요. 여긴 저희 집이잖아요.' } },
+  scar: { who: 'cat', mood: 'serious', text: '덩굴부터 걷고 판자를 대죠. 복구 회의는… 걷으면서 하겠습니다!', before: { who: 'folk', text: '덩굴부터 걷어요. 판자는 저희 집에 남은 게 있어요.' } },
+  fixed: { who: 'cat', mood: 'happy', text: '복구 끝났습니다! 고친 자리도 빠짐없이 적어 두겠습니다.', before: { who: 'folk', text: '다 고쳤어요! 판자 자국은 남았지만 튼튼해요.' } },
+  fort: { who: 'cat', mood: 'base', text: '시설 배치 건으로 회의를… 아, 지휘관님만 오셨네요. 바로 정하시죠!', before: { who: 'folk', text: '울타리부터 세워요. 여긴 저희 집이잖아요.' } },
   tower: { who: 'folk', text: '감시탑이 섰어요! 이제 저희끼리도 막아 볼게요.' },
   // 지역(0 모래 고개 ~ 5 놀이공원)의 수문장(중간보스)이 앞장선다 — 지역 보스는 제자리를 지킨다. 말은 살피고 온 주민이 한다
   boss: [

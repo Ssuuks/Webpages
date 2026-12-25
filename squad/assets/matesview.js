@@ -193,14 +193,14 @@ export function createMatesView(ctx) {
   }
 
   /* 동료 카드(아홉 칸) */
-  function card(id, cur, onPick, sub, formation = false) {
+  function card(id, cur, onPick, sub) {
     const d = D(), m = mateOf(d, id);
     const away = isAway(d, id);
     const currentShout = HEROES[id]?.skill?.shout || HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
     const b = el('button', 'hero-pick' + (id === cur ? ' sel' : '') + (m ? '' : ' locked') + (away ? ' away' : ''));
     b.setAttribute('aria-pressed', String(id === cur));
     if (away) b.setAttribute('aria-label', `${MATES[id].name} · 파견 중`);
-    b.appendChild(formation ? formationFace(id, 2) : face(id, 2));
+    b.appendChild(formationFace(id, 2));
     b.appendChild(el('span', '', MATES[id].name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     b.appendChild(el('small', 'mate-dia', m ? dia(m.star) + (m.res ? ` 공명 ${m.res}` : '') : MATES[id].joinText));
     if (m && sub) b.appendChild(el('small', '', sub(id, m)));
@@ -318,40 +318,39 @@ export function createMatesView(ctx) {
     const list = document.getElementById('heroList');
     const offset = list.scrollLeft;
     list.textContent = '';
-    for (const x of available) list.appendChild(card(x, view, (v) => { view = v; renderHouse(); }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind), true));
+    for (const x of available) list.appendChild(card(x, view, (v) => { view = v; renderHouse(); }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind)));
     list.scrollLeft = offset;
   }
 
   /* ---------- 무전탑: 호출 · 천장 · 확률 · 성 올리기 · 공명 · 고르는 신호 · 부품 꾸러미 ---------- */
+  let radioTab = 'call', radioMood = 'base';
+  /* 위 무대: 고른 동료의 상반신과 이름 · 성. 같은 그림 요소를 다시 써서 모션이 끊기지 않는다 */
+  function stage(box, id, mood) {
+    const m = mateOf(D(), id), bust = box.querySelector('.guide-bust') || el('img', 'guide-bust');
+    const info = el('div', 'radio-info');
+    info.append(el('h3', '', MATES[id].name), el('small', '', MATES[id].kind), el('p', 'mate-dia', `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''}`));
+    ctx.paintBust?.(bust, id, mood);
+    box.replaceChildren(info, bust);
+    return info;
+  }
+  function pickRadio(id, mood = 'base') { radioView = id; radioMood = mood; }
   function renderRadio() {
     const d = D();
     const radioIds = radioMemberIds(d).filter(x => joined(d,x));
-    if (!radioIds.includes(radioView)) radioView = radioIds[0] || '';
+    if (!radioIds.includes(radioView)) pickRadio(radioIds[0] || '');
     const id = radioView, M = MATES[id], m = mateOf(d, id);
-    const box = document.getElementById('petDetail');
+    const box = document.getElementById('petDetail'), traits = document.getElementById('petTraits');
     if (m) {
-      const detailsOpen = box.dataset.mate === id && !!box.querySelector('details[open]');
+      const detailsOpen = box.dataset.mate === id && !!traits.querySelector('.mate-details')?.open;
       box.dataset.mate = id;
-      box.textContent = '';
-      const top = el('div', 'hero-top');
-      const pf = el('div', 'portrait');
-      pf.appendChild(face(id, 3));
-      const info = el('div');
-      info.appendChild(el('div', 'hero-name', M.name));
-      info.appendChild(el('span', 'hero-role', M.kind));
-      info.appendChild(el('p', 'hero-line mate-dia', `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''} · 신호 ${m.sig}`));
-      top.append(pf, info);
-      box.appendChild(top);
-
-      const act = el('div', 'stack');
-      act.style.marginTop = '12px';
+      const info = stage(box, id, radioMood);
       const s = nextStep(m), left = sigLeft(m);
       const up = el('button', 'btn' + (left ? '' : ' glow'));
       up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 무한모드 전용 (준비 중)</small>`;
       up.classList.add('pet-up');
       up.disabled = busy || left > 0;
-      up.addEventListener('click', () => { send(ctx.roster, { type: 'raise-star', id: mate(id) }, renderRadio).then((r) => { if (!r.ok) return; const o = r.value?.outcome || {}; done(); renderRadio(); afterStep(id, { k: o.kind, to: o.to, star5: !!o.star5 }); }); });
-      act.appendChild(up);
+      up.addEventListener('click', () => { send(ctx.roster, { type: 'raise-star', id: mate(id) }, renderRadio).then((r) => { if (!r.ok) return; const o = r.value?.outcome || {}; done(); if (radioView === id) radioMood = 'happy'; renderRadio(); afterStep(id, { k: o.kind, to: o.to, star5: !!o.star5 }); }); });
+      info.append(up);
       if (d.call.pick > 0) {
         const g = el('button', 'btn glow');
         g.textContent = `고르는 신호 ${d.call.pick}개를 ${M.name}에게`;
@@ -360,28 +359,26 @@ export function createMatesView(ctx) {
           send(ctx.roster, { type: 'give-pick', id: mate(id) }, renderRadio).then((res) => {
           if (!res.ok) return;
           const r = res.value?.outcome || { n: 0, first: false };
-          ctx.sfx.join(); done(); renderRadio();
+          ctx.sfx.join(); done(); if (radioView === id) radioMood = 'happy'; renderRadio();
           ctx.toast(`${M.name} 신호 +${r.n}`, 1600);
           if (r.first) ctx.notice(`${M.name} 응답!`, firstLines([id]), [{ label: '좋아요!', primary: true }]);
           });
         });
-        act.appendChild(g);
+        info.append(g);
       }
-      box.appendChild(act);
-      addRoleDetails(box, id, m, detailsOpen);
+      traits.replaceChildren();
+      addRoleDetails(traits, id, m, detailsOpen);
     } else {
       box.replaceChildren(el('p', 'muted', '아직 합류한 동료가 없어요.'));
+      traits.replaceChildren();
       delete box.dataset.mate;
     }
     const list = document.getElementById('petList');
-    const offset = list.scrollLeft;
     list.textContent = '';
-    for (const x of radioIds) list.appendChild(card(x, radioView, (v) => { radioView = v; renderRadio(); }, (i, mm) => (sigLeft(mm) ? `신호 ${mm.sig}/${nextStep(mm).cost}` : '올릴 수 있어요')));
-    list.scrollLeft = offset;
+    for (const x of radioIds) list.appendChild(card(x, radioView, (v) => { pickRadio(v); renderRadio(); }, (i, mm) => (sigLeft(mm) ? `신호 ${mm.sig}/${nextStep(mm).cost}` : '올릴 수 있어요')));
     // 호출
     const call = document.getElementById('petEgg');
     call.textContent = '';
-    const row = el('div', 'row');
     const one = el('button', 'btn' + (d.parts >= CALL.parts ? ' glow' : ''));
     one.innerHTML = `<span class="lines">호출하기<small>부품 ${CALL.parts}</small></span>`;
     one.disabled = busy || d.parts < CALL.parts;
@@ -390,22 +387,38 @@ export function createMatesView(ctx) {
     ten.innerHTML = `<span class="lines">10번 호출<small>부품 ${CALL.parts * 10}</small></span>`;
     ten.disabled = busy || d.parts < CALL.parts * 10;
     ten.addEventListener('click', () => doCall(10));
-    row.append(one, ten);
-    call.appendChild(row);
-    const pk = el('button', 'btn');
-    pk.style.cssText = 'width:100%;margin-top:8px';
+    const pk = el('button', 'pet-pack');
+    pk.type = 'button';
     const pl = packLeft(d);
-    pk.innerHTML = `<span class="lines">부품 꾸러미 +${CALL.pack.parts}<small><span class="coinchip">${ko(CALL.pack.coins)}</span> · 남은 구매 ${pl}/${CALL.pack.per}</small></span>`;
+    pk.innerHTML = `<b>부품 꾸러미 +${CALL.pack.parts}</b><small><span class="coinchip">${ko(CALL.pack.coins)}</span> · 남은 구매 ${pl}/${CALL.pack.per}</small>`;
     pk.disabled = busy || pl <= 0 || d.coins < CALL.pack.coins;
     pk.addEventListener('click', () => { send(ctx.roster, { type: 'buy-pack' }, renderRadio).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderRadio(); }); });
-    call.appendChild(pk);
     const odds = el('p', 'muted');
     const pct = (callOdds(d) * 100).toFixed(1);
     const pity = pityOf(d);
     odds.textContent = `1회당 신호 ${CALL.sig}개 · 동료별 확률 ${pct}%\n` +
       `${pity - d.call.pity}번 더 호출하면 동료 직접 선택`;
-    call.appendChild(odds);
+    call.append(odds, pk, one, ten);
     renderSend();
+    showRadioTab();
+  }
+
+  /* 호출(성 올리기)과 파견은 탭으로 나눈다. 무대와 확정 버튼은 고정하고 목록만 넘긴다 */
+  function showRadioTab() {
+    const calling = radioTab === 'call';
+    for (const id of ['petDetail', 'petList', 'petTraits', 'petEgg']) document.getElementById(id).hidden = !calling;
+    document.getElementById('sendBoard').hidden = calling;
+    document.getElementById('sendStage').hidden = calling || !document.getElementById('sendStage').dataset.mate;
+    for (const b of document.getElementById('petTabs').children) {
+      b.setAttribute('aria-pressed', String(b.dataset.panel === radioTab));
+      b.onclick = () => {
+        if (radioTab === b.dataset.panel) return;
+        ctx.sfx.click();
+        radioTab = b.dataset.panel;
+        document.getElementById('petScroll').scrollTop = 0;
+        showRadioTab();
+      };
+    }
   }
 
   let sendMate = '';
@@ -425,8 +438,13 @@ export function createMatesView(ctx) {
       board.append(out);
     }
     if (info.why) board.append(el('p', 'field-notice', info.why));
+    const scene = document.getElementById('sendStage');
+    const ready = info.open && info.lands.length && info.can.length;
+    if (ready && !info.can.includes(sendMate)) sendMate = info.can[0];
+    if (ready) { scene.dataset.mate = sendMate; stage(scene, sendMate, 'base'); }
+    else { delete scene.dataset.mate; scene.replaceChildren(); }
+    scene.hidden = radioTab !== 'send' || !ready;
     if (!info.open || !info.lands.length) return;
-    if (!info.can.includes(sendMate)) sendMate = info.can[0] || '';
     if (!info.can.length) {
       board.append(el('p', 'muted', '파견할 수 있는 동료가 없어요. 덱 밖 동료가 필요해요.'));
       return;
@@ -472,7 +490,7 @@ export function createMatesView(ctx) {
     const r = { n: o.n | 0, sig, pick: o.pick | 0, first: (o.first || []).map(legacyId) };
     if (!r.n) { ctx.sfx.deny(); return; }
     const ids = Object.keys(r.sig);
-    if (ids.length === 1) radioView = ids[0];
+    if (ids.length === 1) pickRadio(ids[0], 'happy');
     done();
     renderRadio();
     ctx.sfx.join();
@@ -482,5 +500,5 @@ export function createMatesView(ctx) {
     if (r.first.length) body.push(firstLines(r.first));
     ctx.notice(r.n > 1 ? `호출 ${r.n}번 — 응답했어요!` : `${MATES[ids[0]].name}${ctx.ga ? ctx.ga(MATES[ids[0]].name) : '이'} 응답했어요!`, body.join('\n'), [{ label: '좋아요!', primary: true }]);
   }
-  return { renderBond: bondProgress, renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
+  return { renderBond: bondProgress, renderHouse, renderRadio, renderJoinDetails, setView: (id) => { view = id; }, setRadio: (id) => { pickRadio(id); }, setRadioTab: (tab) => { radioTab = tab; radioMood = 'base'; } };
 }

@@ -4,7 +4,7 @@ import { buildRaid, newRaid } from './core.js';
 import { WHO, raidLine } from './story.js';
 import { RAID_AT, GUARD, BLUEPRINTS, guardOn, guardReady, baseB, raidDue } from './guard.js';
 import { FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repairRun, syncDefense } from './defense.js';
-import { dashText, defenseBadge, speakerLine } from './settlementart.js';
+import { dashText, defenseBadge, guideLine, resultGuide } from './settlementart.js';
 import { FACILITY_UNLOCK, FACILITY_C02_REWARD, FACILITY_BP } from './facilities.js';
 import { c02RewardLevel } from './c02.js';
 import { facilityRaster } from './pix/townprops.js';
@@ -16,7 +16,9 @@ const $ = (id) => document.getElementById(id);
 export function createFortView(ctx) {
   /* ctx: { data(), defense(command) → M03 명령, purchaseFacility(id, lv), sfx, toast(t, ms), open(mode, screenId), goTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();
-  const line = (el, L) => speakerLine(el, L, (L && WHO[L.who] && WHO[L.who].name) || '');
+  const nameOf = (L) => (L && WHO[L.who] && WHO[L.who].name) || '';
+  const joined = (id) => !!D().mates?.[id];
+  const result = (L, won, actor) => resultGuide($('rrLine'), $('rrActor'), L, nameOf(L), { joined: joined(L.who), actor: joined(actor) ? actor : D().deck?.lead, won, still: ctx.still });
   const sec = (body, title) => {
     const s = document.createElement('div');
     s.className = 'gd-sec';
@@ -107,7 +109,8 @@ export function createFortView(ctx) {
     const body = $('ftBody');
     body.textContent = '';
     const fort = d.fort || { scar: [], sleep: 0 };
-    line($('ftLine'), needRepair(d) && fort.scar.length ? raidLine('scar', d) : raidLine('fort', d));
+    const L = needRepair(d) && fort.scar.length ? raidLine('scar', d) : raidLine('fort', d);
+    guideLine($('ftLine'), $('ftBust'), L, nameOf(L), { joined: joined(L?.who), still: ctx.still });
     if (!guardOn(d)) { note(body, `레벨 ${RAID_AT[0]}을 클리어하고 첫 밤 행렬이 끝나면 시설을 지을 수 있어요.`); return; }
     const B = baseB(d);
     // 고칠 곳
@@ -222,12 +225,12 @@ export function createFortView(ctx) {
     const li = (t) => { ul.appendChild(dashText(document.createElement('li'), t)); };
     if (won) {
       $('rrTitle').textContent = '고쳤어요!';
-      line($('rrLine'), raidLine('fixed', d));
+      result(raidLine('fixed', d), true, s.hero?.id);
       li(r.ok ? fixedText(r) : '고칠 곳이 없었어요');
       if (needRepair(d)) li('아직 고칠 곳이 있어요 — 방어 시설에서 또 해요');
     } else {
       $('rrTitle').textContent = '밀렸어요';
-      line($('rrLine'), raidLine('scar', d));
+      result(raidLine('scar', d), false, s.hero?.id);
       li('수리 의뢰는 무료예요 — 방어 시설에서 다시 해요 — 수비대는 다치지 않아요');
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');

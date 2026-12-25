@@ -1342,12 +1342,15 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
 <section id="scrPet" class="screen dim ssd-frame" hidden>
   <div class="sheet">
     <h2><span>무전탑</span></h2>
+    <div class="defense-tabs" id="petTabs" role="group" aria-label="무전탑 항목"><button type="button" data-panel="call" aria-controls="petList">호출</button><button type="button" data-panel="send" aria-controls="sendBoard">파견</button></div>
+    <div id="petDetail" class="guide-stage"></div>
+    <div id="sendStage" class="guide-stage" hidden></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="petScroll"><div>
-    <div id="petEgg" class="pet-egg"></div>
     <div class="hero-list" id="petList" aria-label="동료 선택"></div>
-    <div id="petDetail"></div>
-    <section id="sendBoard" class="send-board" aria-labelledby="sendTitle"></section>
+    <div id="petTraits"></div>
+    <section id="sendBoard" class="send-board" aria-labelledby="sendTitle" hidden></section>
     </div></div></div>
+    <div id="petEgg" class="pet-egg"></div>
     <button id="petBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
@@ -1358,7 +1361,9 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
       <div class="raid-banner-copy">
         <p id="rdArrival"></p>
         <h2 id="rdTitle">밤 행렬</h2>
+        <p class="raid-line" id="rdLine"></p>
       </div>
+      <img class="guide-bust" id="rdBust" alt="" hidden>
       <button class="back" id="rdBack" data-back="title">닫기</button>
     </div>
     <div class="raid-readiness" role="group" aria-label="수비대 현황">
@@ -1429,8 +1434,8 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
       <button id="gdBack" class="btn small" data-back="title" data-focus>마을로</button>
     </header>
     <div class="defense-tabs" id="gdTabs" role="group" aria-label="막사 항목"><button type="button" data-panel="team" aria-controls="gdBody">병력</button><button type="button" data-panel="units" aria-controls="gdBody">분대</button><button type="button" data-panel="kits" aria-controls="gdBody">장비</button><button type="button" data-panel="plans" aria-controls="gdBody">설계도</button></div>
+    <div class="guide-stage"><p class="raid-line" id="gdLine"></p><img class="guide-bust" id="gdBust" alt="" hidden></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="gdScroll"><div>
-    <p class="raid-line" id="gdLine"></p>
     <div id="gdBody"></div>
     </div></div></div>
   </div>
@@ -1443,8 +1448,8 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
       <button id="ftBack" class="btn small" data-back="title" data-focus>마을로</button>
     </header>
     <div class="defense-tabs" id="ftTabs" role="group" aria-label="시설 항목"><button type="button" data-panel="repair" aria-controls="ftBody">수리</button><button type="button" data-panel="base" aria-controls="ftBody">일반 시설</button><button type="button" data-panel="attack" aria-controls="ftBody">공격 시설</button></div>
+    <div class="guide-stage"><p class="raid-line" id="ftLine"></p><img class="guide-bust" id="ftBust" alt="" hidden></div>
     <div class="ld-window ld-list"><div class="ssd-scroll" id="ftScroll"><div>
-    <p class="raid-line" id="ftLine"></p>
     <div id="ftBody"></div>
     </div></div></div>
   </div>
@@ -1452,7 +1457,10 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
 
 <section id="scrRaidRes" class="screen dim" aria-labelledby="rrTitle" hidden>
   <div class="sheet stack raid-sheet">
-    <h2 id="rrTitle" class="raid-title">막았어요!</h2>
+    <header class="result-head">
+      <img id="rrActor" alt="" hidden>
+      <h2 id="rrTitle" class="raid-title">막았어요!</h2>
+    </header>
     <div class="ld-window ld-list">
       <div class="ssd-scroll" id="rrScroll" tabindex="0" aria-label="방어 결과 상세">
         <div class="result-body">

@@ -286,14 +286,14 @@
   border-radius: 15px;
   box-shadow: 0 8px 32px #130e20bc;
 }
-#scrHero .hero-top, #scrPet .hero-top {
+#scrHero .hero-top {
   align-items: center;
   background: linear-gradient(110deg, #754e475c, #32283946);
   border: 1px solid #d7b18150;
   border-radius: 11px;
   padding: 9px;
 }
-#scrHero .hero-top .portrait, #scrPet .hero-top .portrait { background: #271d2e; border-color: #ac7f68; border-radius: 9px; }
+#scrHero .hero-top .portrait { background: #271d2e; border-color: #ac7f68; border-radius: 9px; }
 #scrHero .deck-slot, #scrHero .hero-pick, #scrPet .hero-pick { background: #443447; border: 1px solid #bb95685e; }
 #scrHero .hero-pick.sel, #scrPet .hero-pick.sel { border-color: #ffc386; background: #71513f; }
 @media (max-width: 440px) {
