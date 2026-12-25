@@ -389,3 +389,8 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 ## BG3 영웅 전투 도트 원본 인계
 
 [BG3-04 영웅 11인 제작 원본과 판정](../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md). 개별 cast/SD 참조와 정면·공격·후면 8프레임을 연결한다. 디자인 채택과 엔진 납품/바인딩은 구분하며, 생성 바이트 및 프레임 순서를 manifest에 보존한다.
+
+
+## 보관 전용 이미지 — 2026-12-25 사용자 결정
+
+제품·Test Lab·승인 Master/Clean·현행 디자인 참조는 GitHub에 유지한다. 미채택·대체 완료 원화와 이전 비교 캡처는 정확한 Drive 백업을 확인한 뒤 현행 트리에서 제외할 수 있다. [IMAGE-ARCHIVE.json](../../art-concepts/IMAGE-ARCHIVE.json)은 원래 경로·고정 Git SHA·바이트 지문·Drive 파일/ZIP 항목으로 복원 가능한 보관 기록이다. 역사적 manifest의 원래 경로는 당시 기록이며 보관 목록을 먼저 확인한다. 아카이브는 제품·빌드의 Drive 의존을 만들지 않는다. 재사용할 경우 원본을 복원하고 해시를 확인한 뒤 별도 승인한다.

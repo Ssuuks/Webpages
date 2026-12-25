@@ -5,7 +5,7 @@
 | 캐릭터 | 대표 원화 후보 | 대화용 초상 | 인연 CG 추천/대안/재사용/미제작 |
 |---|---|---|---|
 | [뭉치](mungchi/README.md) | ![뭉치 대표 원화](mungchi/mungchi-hero-v01.webp) | ![뭉치 초상](mungchi-base-v02.webp) | 0 / 1 / 0 / 4 |
-| [모루](moru/README.md) | ![모루 대표 원화](moru-sol/moru-fullbody-sol-v04.webp)<br>대안: [moru-keyart-v01.webp](moru/moru-keyart-v01.webp) | ![모루 초상](fox-base-v02.webp) | 1 / 1 / 0 / 3 |
+| [모루](moru/README.md) | ![모루 대표 원화](moru-sol/moru-fullbody-sol-v04.webp)<br>대안: [moru-keyart-v01.webp](moru/moru-keyart-v01.webp) | ![모루 초상](https://raw.githubusercontent.com/Ssuuks/Webpages/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/fox-base-v02.webp) | 1 / 1 / 0 / 3 |
 | [보리](bori/README.md) | ![보리 대표 원화](bori/bori-rework-fullbody-v01.webp) | ![보리 초상](bori/bori-rework-listen-v01.webp) | 3 / 0 / 0 / 2 |
 | [방울](penguin/README.md) | ![방울 대표 원화](penguin/penguin-fullbody-v01.webp) | ![방울 초상](penguin/penguin-portrait-v01.webp) | 5 / 0 / 0 / 0 |
 | [나비](nabi/README.md) | 미제작 | ![나비 초상](nabi-base-v02.webp) | 0 / 1 / 0 / 4 |

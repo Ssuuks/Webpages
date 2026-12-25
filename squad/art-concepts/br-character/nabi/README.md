@@ -28,7 +28,7 @@
 
 ## 기타 행동·대안·백업
 
-- **BACKUP** · [nabi-watch-v01.webp](../nabi-watch-v01.webp) — 직업 행동 후보.
+- **BACKUP** · [nabi-watch-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/nabi-watch-v01.webp) — 직업 행동 후보.
 
 ## 검수 상태
 

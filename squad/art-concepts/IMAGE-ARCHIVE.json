@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Recoverable archival inventory for deliberately removed non-current images. Do not treat archived records as local or runtime assets. Restore and verify exact bytes before reuse.",
+  "driveProjectFolderId": "1bkXlnOLHR3pKP7QyUkSHKOAycx-jO8r8",
+  "records": [
+    {
+      "formerGitPath": "squad/art-concepts/remaster/batches/UX-A-02/comparison.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "bf93300169a3db4bd7e854b28e069197c97c1c91",
+      "bytes": 345835,
+      "reason": "historical comparison/evidence only",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_ARCHIVE",
+        "fileId": "1MorFLalSCNOn4PduXPjsJ9OoyOCGCWB0",
+        "name": "UX-A02-generated-assets.zip",
+        "entry": "comparison.png",
+        "sha256": "33dc508ae200240db3a40311c23cba1b1a56e45e28a90fb718e020c90f01b01b"
+      }
+    },
+    {
+      "formerGitPath": "squad/work/village-design/layer-study-02/V4.jpg",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "a60e086ff9426c430612abbced3ad6e7abf4626b",
+      "bytes": 483752,
+      "reason": "historical comparison/evidence only",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_ARCHIVE",
+        "fileId": "1BCBBEqsT5i5bIgdEEV7BFJaJQJPVskFe",
+        "name": "VD02-VD02.zip",
+        "entry": "v2/V4.jpg",
+        "sha256": "c4f65a85a0788da04999745129e52836d4404f29b8cd11215eede591b42739f1"
+      }
+    },
+    {
+      "formerGitPath": "squad/work/village-design/layer-study-04/route.jpg",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "ed95a4618277a71ed0d08619f79c43cb9240249c",
+      "bytes": 871764,
+      "reason": "historical comparison/evidence only",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_ARCHIVE",
+        "fileId": "1uPPzUdCmMHOXeA_UQsi6aDNICBMePh2k",
+        "name": "VD04-VD04.zip",
+        "entry": "vd4/route.jpg",
+        "sha256": "d9cda3d0a8aa091be0cedf7120fd191ebc2c863800bf4fdb62df8bb859085ddd"
+      }
+    },
+    {
+      "formerGitPath": "squad/work/village-design/layer-study-04/town.jpg",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "d79897fd288cc1a1fdb6f63f8a8030a7007b6c15",
+      "bytes": 654548,
+      "reason": "historical comparison/evidence only",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_ARCHIVE",
+        "fileId": "1uPPzUdCmMHOXeA_UQsi6aDNICBMePh2k",
+        "name": "VD04-VD04.zip",
+        "entry": "vd4/town.jpg",
+        "sha256": "97a353aecfc51f4571e39e1d66e8381f34bb982b80b7c42aabb7c467494ef164"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/bori-base-v02.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "b10174b5db19e2a7c54035448bbd662156dcd6b4",
+      "bytes": 56514,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1gEw9iqrPrxbZbPT6z8n_GnoRMRwuvrZV",
+        "name": "bori-base-v02.webp",
+        "driveRelativePath": "BR-A1/bori-base-v02.webp",
+        "sha256": "661d3f5f4927e4a01dea2a3abaff69a33a43b8270675bad810b66fcd1f4c882c"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/bori-medic-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "6dfa69968a48219c2f02d62b4e62931ab9d429f9",
+      "bytes": 59948,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1S9WcKXnbk6CN3psOvUAWWo__j9F8hLp4",
+        "name": "bori-medic-v01.webp",
+        "driveRelativePath": "BR-A1/bori-medic-v01.webp",
+        "sha256": "6178ddd42abd72eef9a73a484f340a517d2265a1b0f28d58886b26a8dca4b9a9"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/bori-research-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "8a7564be4384711e240ea9f0cf62bee0938b3747",
+      "bytes": 66872,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1zKN7YjYj895mFCq3eOWKBVcqtHoUDdQH",
+        "name": "bori-research-v01.webp",
+        "driveRelativePath": "BR-A1/bori-research-v01.webp",
+        "sha256": "88b45de94a4115175b559c9d15955208d71d7501569c3d60ae59667afd8810e2"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/cast-reference-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "0b6cc06045543e98a7c4057a34ca9ba99a50f83b",
+      "bytes": 338546,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1IcJll_FfUo40kGEsx1R9R_p48lV0AN0I",
+        "name": "cast-reference-v01.webp",
+        "driveRelativePath": "BR-A1/cast-reference-v01.webp",
+        "sha256": "02e4c604d5b3193eb20a3d4169cf8bcaff3c57fed388007625d90f0b7583de49"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/cast-reference-v02.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "e2a064d0a73c56fce4363b0f7b39df9bd49307b9",
+      "bytes": 419342,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "13jKBvGlWcHsG3uIPq7f9h_q3BFeIUQND",
+        "name": "cast-reference-v02.webp",
+        "driveRelativePath": "BR-A1/cast-reference-v02.webp",
+        "sha256": "34a61fb3a1fddc12f2247a68407ddfbdf64662f51bcc054744bcf2ed65820f1a"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "aa6a26404ff49d8481b31a6fe37af93787993a61",
+      "bytes": 340760,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1xdiz-5-sbjuPGkLFToujFnzui5CYxpj-",
+        "name": "core-trio-poses-v01.webp",
+        "driveRelativePath": "BR-A1/core-trio-poses-v01.webp",
+        "sha256": "7a15969e2deb602e0d5886726983b34951606fb49f2eee3dafa20bd90f1bb145"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/fox-base-v02.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+      "bytes": 47788,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1QLXL2M_0Hdy6TUnSFIl43R_VlcSiwooR",
+        "name": "fox-base-v02.webp",
+        "driveRelativePath": "BR-A1/fox-base-v02.webp",
+        "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/fox-bear-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "065b6249d6699a341eabceddbbd9e7e571f14cc7",
+      "bytes": 114132,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1H-ENRqUs7WWMhQTFBbRNEDYXrvZyLZnD",
+        "name": "fox-bear-v01.webp",
+        "driveRelativePath": "BR-A1/fox-bear-v01.webp",
+        "sha256": "de807b10d969b81c74e02adff55d3b2d30d403f2a92646657c6c0eae47df73d5"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/fox-guard-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+      "bytes": 85544,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "12-bEV5iL_4wdSU-T1p9IDDCtt_Ja613q",
+        "name": "fox-guard-v01.webp",
+        "driveRelativePath": "BR-A1/fox-guard-v01.webp",
+        "sha256": "24d3947054525d4d7d0e77ccfd407da09591269fbbea149bffb8093f91c6c9b6"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/fox-poses-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "113785741466e52c50c876087ed1858676be3922",
+      "bytes": 197026,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1_kGKGnitRxlDk9K2A_gwk8A_LkaTugIU",
+        "name": "fox-poses-v01.webp",
+        "driveRelativePath": "BR-A1/fox-poses-v01.webp",
+        "sha256": "37b8e50929f987124a3006916527664236314aab0ff1ac4547b3d67bc79b6ae4"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v01.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "d137c2b85517266f33dd3e4845bf835033d57f9c",
+      "bytes": 2596988,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1LkD1h0IF2FBWK8widYRPBZCRmdSq4cTV",
+        "name": "moru-bond-02-sol-v01.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-02-sol-v01.png",
+        "sha256": "83c881f9f1587f2c8ab20b9810f17eb6441ed98a7d70cfc3a3a7fa5b22faf4f8"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v05.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "8cb378277ebccf0409c31b0f946607c12afcc884",
+      "bytes": 2452941,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1yFk_zN6p6Uylf4Tzd2oOzsn0nKRUdHFG",
+        "name": "moru-bond-02-sol-v05.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-02-sol-v05.png",
+        "sha256": "ea5767f2848b8f3f4b2fd067fca389994470186224b68de5246561045bac6f94"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v06.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "165100af1d0f4c3a9968f8d0b247cc8a279e2b32",
+      "bytes": 2589729,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1VGE4vR1mGsW3O_EhSCcMtc230O-ZrwcM",
+        "name": "moru-bond-02-sol-v06.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-02-sol-v06.png",
+        "sha256": "feffd233a8542163b2e5d504d3df25025dc18c1d818f037773bcc67cd412b38c"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v01.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "6547b274f4bf6bb25a8c717d8b4452ab5fb682f7",
+      "bytes": 2483479,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1F7Ge_w2G2b8wLbZDNToKsK4Xa_-0yVSq",
+        "name": "moru-bond-03-sol-v01.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-03-sol-v01.png",
+        "sha256": "a3857996fec2ed6922f9c4875c7a805a01d754579dbf89e9b39a3d568fe69ceb"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v02.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "5790a1af57e260d1814880246e30265eaeeebaae",
+      "bytes": 2865223,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1dbVKQHuNeFwogO0D4Dt4MlZ72xkyCBj6",
+        "name": "moru-bond-03-sol-v02.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-03-sol-v02.png",
+        "sha256": "1ed2a609913eb1342744499037694bf77250b16cb6ea613b702a93ada9a83587"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v03.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "f4f4f1759ccf7a519b6a880a4f3299a585140434",
+      "bytes": 2674053,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1U1VS-3xnsAYhjQJNWrXTxzLp2rxmFgxF",
+        "name": "moru-bond-03-sol-v03.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-03-sol-v03.png",
+        "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v04.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "0654effc53907fc9f51b0efefc38c61e14769398",
+      "bytes": 3079985,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1kPDyWGM61Kl_UrChm36m2W8jnqQacg2m",
+        "name": "moru-bond-03-sol-v04.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-03-sol-v04.png",
+        "sha256": "32f0ea90b7de2c6d6b746a39b46f8ebd07dec5f7550ddadec288b92507ac73aa"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v05.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "9e75600a6c16ca3dc6eb1bbb08d428c3236535f5",
+      "bytes": 3122729,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1qOvte10BGtilNqdQtWxBzJfqJYhepJEj",
+        "name": "moru-bond-03-sol-v05.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-03-sol-v05.png",
+        "sha256": "e8fc0b5997862b735ab35003fde896d2fa3b04a9a402fda3490c9fa945e19107"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-04-sol-v01.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "22ec0dcdd3b44299ceecf63c70b0fa9f700c9f38",
+      "bytes": 2145704,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1usjwgVP37qMVxYq7NPnievBje2GwSyqP",
+        "name": "moru-bond-04-sol-v01.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-04-sol-v01.png",
+        "sha256": "9e055eabf038f979e983377b20a90a51dba410c05dba1938cf8c40a49a52cb79"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-05-sol-v01.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "f122a06e07f8e46e956e721cdb62dcf35ad264dd",
+      "bytes": 2816474,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1IY27Su5OWHUPqO_C79d-L2xle93j0rHI",
+        "name": "moru-bond-05-sol-v01.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-bond-05-sol-v01.png",
+        "sha256": "a80149f07db2d0ceba1495dc77a1697d224b3aa88873dc23c8227da0cc3bd5a6"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v01.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "cb77450231f54f2e7a75fa67ca353650d54f5ddf",
+      "bytes": 2854601,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1JEhG9Lk83H4gIwnUqAQA16XLqXRUBMwp",
+        "name": "moru-fullbody-sol-v01.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-fullbody-sol-v01.png",
+        "sha256": "a1fd7e7af5d5699a335c5688ce49fd0000433a5d5f64c5312a155a9f5ca91374"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v02.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "ee46df6d7cc56d16147a9bb3aef8e5057211055e",
+      "bytes": 2632489,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1AQHs-oIS44iH5WFvIEoyaF_i9m2K5BZS",
+        "name": "moru-fullbody-sol-v02.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-fullbody-sol-v02.png",
+        "sha256": "cfe19f528ce71476ba6bdb15a72952e69239227c14c1dae678cccc8072003fc4"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v04.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "9ddee2ecf465ab3e1db6e40986b43940f0059720",
+      "bytes": 2740767,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1-4IE-PwAf-WF4ajNa3DeSOh8tW37sKZN",
+        "name": "moru-fullbody-sol-v04.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-fullbody-sol-v04.png",
+        "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v01.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "a8b1b017bb050cd3c5f7f26a7f0065087d5f0133",
+      "bytes": 2683759,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1CkLSh7Xv-h9iCkYuS5LKo9zUJ830SpfD",
+        "name": "moru-serving-sol-v01.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-serving-sol-v01.png",
+        "sha256": "6c515794ceab534bb6527b91ad41765c9a1bd1bb26b4c5dbc2a785f49b69119c"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v02.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "0540b75103269bef5b570c19f7371aff3ac85f48",
+      "bytes": 2527974,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1M2rLEK5SfBx4cxAu0p7ftbUqw0QSlhpS",
+        "name": "moru-serving-sol-v02.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-serving-sol-v02.png",
+        "sha256": "0e673e5001456ff00ec4428072fc685a3f782535d926869f38089f7cedf1b008"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v03.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "855c61af6457a55e3ee2ea4cd8c10179818ace5f",
+      "bytes": 2353208,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "17Fuf1JmfwWEPmxdGEmGM-qQmcbogZU_f",
+        "name": "moru-serving-sol-v03.png",
+        "driveRelativePath": "BR-A1/moru-sol/moru-serving-sol-v03.png",
+        "sha256": "3e43938f884e95b61556ffdfbe1f1c03b7fd62bf2dc39fde41a6ea670615999f"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-01.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "24dba7dd1750cc280153f608f1ed820af4c9f8d7",
+      "bytes": 2741987,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1kdUh4UBrXBK1ri-Ft_cXD69QSZ5JJhK7",
+        "name": "br-fox-bond-01.png",
+        "driveRelativePath": "BR-A1/moru/br-fox-bond-01.png",
+        "sha256": "86706abf6a220242ba1762fbf9d16a3337211f35c47cb95c64cc217819229d94"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-02.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "19814867379efd483a699b37a5d34666978a5645",
+      "bytes": 2492803,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1T8BucKmyVkKftwrMaZ29qe_HBoLNla9V",
+        "name": "br-fox-bond-02.png",
+        "driveRelativePath": "BR-A1/moru/br-fox-bond-02.png",
+        "sha256": "e1b2db75fa6284ed1b08d059f3fdf687ee4e13b2dc615ea83e389bbde9de60a0"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-03.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "8a218116ae069cf948394eb55fcff898424f509d",
+      "bytes": 2530497,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "18nHFboLR8xHki9bSD5IO33ZEwau-mOP9",
+        "name": "br-fox-bond-03.png",
+        "driveRelativePath": "BR-A1/moru/br-fox-bond-03.png",
+        "sha256": "88da73d71e8efc643c4d00ad2539d389cb22a45ea2d031158ebf556d7296580d"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-04.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "d873af713eecaf4d31c903aba51f4a2c6a276e4b",
+      "bytes": 2272082,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1IXJm4B2sDhnsUiWjE2BdQLawtyrdwJB3",
+        "name": "br-fox-bond-04.png",
+        "driveRelativePath": "BR-A1/moru/br-fox-bond-04.png",
+        "sha256": "5081f04618934baf77fdae3ab888932cee638cc6196a14952cf4c4d6c46b3251"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-05.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "4490d7275fc1a2ae1c4289975bf034d7a30f59aa",
+      "bytes": 2560858,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1QBnesUycqEpLQL9kPirVw00NkFFqlnlP",
+        "name": "br-fox-bond-05.png",
+        "driveRelativePath": "BR-A1/moru/br-fox-bond-05.png",
+        "sha256": "77d86b3861fa366e2d8970c6295ab411e6a1ce330963a074cf07038c1f581a85"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
+      "bytes": 2667848,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1PtZwmWDWjbe8ZGGgeo20OvESmmoH_hET",
+        "name": "moru-keyart-v01.png",
+        "driveRelativePath": "BR-A1/moru/moru-keyart-v01.png",
+        "sha256": "002cceb6c9d3ae5ad33967a005e68d3aaa9b8425a6d981421dc8c2346a0f735d"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/mungchi-command-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "87792c010f22a9fc86eb88e0b259bda7cf51b303",
+      "bytes": 48062,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "11A7UDMQcZ97I-SSn3c0jsvab_aoKTC-z",
+        "name": "mungchi-command-v01.webp",
+        "driveRelativePath": "BR-A1/mungchi-command-v01.webp",
+        "sha256": "f26821b1da4245e1589715414d049e694e365c5fdd75a47c4c3e3faaf521e43e"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/mungchi-rest-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "08fe7d751f80a9fde9eb8c33166d342e1a924a29",
+      "bytes": 54770,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1QDXwnOY1BB_fOu7A0fwEZ9xHmDPpMnft",
+        "name": "mungchi-rest-v01.webp",
+        "driveRelativePath": "BR-A1/mungchi-rest-v01.webp",
+        "sha256": "92c64207cd63efd2763b4f493b178dafec8d12689183cb3fb20234e099aea7dc"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-bond-02-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "2106b4ac88c0571da301901dd1d739186813676d",
+      "bytes": 230616,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1n4Z1-RDu2tstMaRD828SaAHPmuHsmBv_",
+        "name": "mungchi-bond-02-v01.webp",
+        "driveRelativePath": "BR-A1/mungchi/mungchi-bond-02-v01.webp",
+        "sha256": "3f382ed560669d4ea7c996cf99962425f193d71a4f67d5d868162444d080c428"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "3d01ed978b6a5d4366222c7e3e862fbf0ffcc8b9",
+      "bytes": 170866,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1pfJINg6vFtoanahcOzgFr3QtQBtXuRY9",
+        "name": "mungchi-bond-03-v01.webp",
+        "driveRelativePath": "BR-A1/mungchi/mungchi-bond-03-v01.webp",
+        "sha256": "5d642d1751dafffd69adb04b50eec2ab93020930e935e479b58afa5416c798ab"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-bond-04-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "fa7e4394095678e8dcc3b62698adcf4c675486b6",
+      "bytes": 202796,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1dTWQb3mlTWTosm1rakTQa0CfwWuNgNVq",
+        "name": "mungchi-bond-04-v01.webp",
+        "driveRelativePath": "BR-A1/mungchi/mungchi-bond-04-v01.webp",
+        "sha256": "aaaa8444733c09e66e4ef44f8b3f937c1afc1f9177cea3713bca898c1eef1b3e"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-bond-05-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "07770ff5883a74c806b853f20e93fc2017f66e30",
+      "bytes": 253802,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1GloFzZqfmuA6x5zpP2Av_jbt1rZmBb-k",
+        "name": "mungchi-bond-05-v01.webp",
+        "driveRelativePath": "BR-A1/mungchi/mungchi-bond-05-v01.webp",
+        "sha256": "a8aa6739293cc27b7077c51aa9d59ebe312ebc4adec6b56485dcf3c7bf8a1525"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-breakfast-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "a3c3d396dc01ae391c6fc09439a5392c5b711674",
+      "bytes": 278642,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1zkVfx-ZTcF_4otz-fndHjPTbjh0eHEFw",
+        "name": "mungchi-breakfast-v01.webp",
+        "driveRelativePath": "BR-A1/mungchi/mungchi-breakfast-v01.webp",
+        "sha256": "19a558d67ca7c01df34c4f406647ef925bd2fb28bfe18158acc29ad9450297c3"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-command-cg-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "593c86922704400da52da6dad42b1e41f6fec165",
+      "bytes": 213534,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "13VCizh5wTwOIjO_D8rD72vtbEWWpYnJ-",
+        "name": "mungchi-command-cg-v01.webp",
+        "driveRelativePath": "BR-A1/mungchi/mungchi-command-cg-v01.webp",
+        "sha256": "f56e39abc13994bc9cf66b0b0e4dc624f3b394371b1ea91a104f33f7b7516c92"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/nabi-watch-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "b6f998b121f338e188d84d238b0fa181cb8d94c8",
+      "bytes": 53736,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1-y4dliESI8GMrOYwZ4N18PR4q9ccukxw",
+        "name": "nabi-watch-v01.webp",
+        "driveRelativePath": "BR-A1/nabi-watch-v01.webp",
+        "sha256": "ab7017276b4e85936350ee805ce87b02adc1b80d88e013ae516f1080dd945899"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/penguin-base-v02.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "74e16af1d1af20f7885e493815fb636b5236afbe",
+      "bytes": 49742,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1apfTJEwcYah_0PS72eNfvQd3vHw9ZOAo",
+        "name": "penguin-base-v02.webp",
+        "driveRelativePath": "BR-A1/penguin-base-v02.webp",
+        "sha256": "8cb9acd7f8907d4b51e70c3e6113b09f423be04f38afeea98ed7bec9cc59b567"
+      }
+    },
+    {
+      "formerGitPath": "squad/art-concepts/br-character/penguin-radio-v01.webp",
+      "sourceCommit": "c7c506364a2bd731533cd0ed4e4a80b041a1d7a8",
+      "gitBlobSha": "c0cc8ef5785b43fbe2d95016e2b6c71ddc5a4fa1",
+      "bytes": 129866,
+      "reason": "legacy manifest: not_a_current_selection",
+      "backup": {
+        "storage": "GOOGLE_DRIVE_FILE",
+        "fileId": "1wDYiDr1jMDX4FeoiP0ZVll0OvdFsHb6U",
+        "name": "penguin-radio-v01.webp",
+        "driveRelativePath": "BR-A1/penguin-radio-v01.webp",
+        "sha256": "51968610959431be491e6f94527dfc4db1090b8bb1bf30ca4e03fa7face41305"
+      }
+    }
+  ]
+}
