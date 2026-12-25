@@ -344,7 +344,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.bori"
+        "product.campfire.bori.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04.gif",
@@ -384,6 +384,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 40658,
+        "sha256": "05860573c0789876d77b5c2072d83608697fc90c14ce71a95c12a86b4ad68055",
+        "gitBlobSha": "e6a04410e78bd286d44ed204108f065215102503",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.bori.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -483,7 +499,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "343450215f9fc1c93aaed5293173e60e502c4994",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -541,6 +557,44 @@
             "entry": "squad/art-concepts/br-character/bori/bori-happy-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/bori/bori-happy-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 36094,
+          "sha256": "b414788160616b32fdb5e21da0d28a2d97689b243466aedb45b445a468f79ff8",
+          "gitBlobSha": "7d9cc99ada114dff7a32d60e24f812affebf6b42",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.bori.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/bori/bori-happy-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 731344,
+          "sha256": "b172d0f6d8f64e057ff1e54030d00ca7bf13447eac352c69e1abae8d5158692c",
+          "gitBlobSha": "45139fd1d3893ce814ded59cdca8e23888981d35",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.bori.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "b9daff5fa35a62c7ad04bf93b0b23e134a07fe0ed50424b057929a3bca6cd4f4",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -549,7 +603,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "6e4ff65c83f6f9ef8a81667ff3a5a18e49dc96eb",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -607,6 +661,44 @@
             "entry": "squad/art-concepts/br-character/bori/bori-sad-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/bori/bori-sad-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 28234,
+          "sha256": "5feef16c433825dceae24a9ca00bca762d42037e9a73518c576b9968d096f52b",
+          "gitBlobSha": "d976097fddb6c1945e2f7a3009becc37ae73091e",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.bori.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/bori/bori-sad-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 571148,
+          "sha256": "39b9b07d81aa3a92eeef0be5c2fad2d87bea7c205233391d551c1bf203e7daa9",
+          "gitBlobSha": "5be3e02215deb9112f10971aff141aceb7efebd9",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.bori.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "71c6ffb06fb91d3c3fe395e5a2ac5b4b61f2f85179ed96e90f62095f9fced5f0",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -615,7 +707,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "9c29ed149762cee4c0b32a2d3cf539e49e0ed7ab",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -673,6 +765,44 @@
             "entry": "squad/art-concepts/br-character/bori/bori-serious-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/bori/bori-serious-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 34294,
+          "sha256": "9f9676a1d5a3eaaf2981c02d3ab018f0a33161765b313dddb4bbc7d9eaeb7925",
+          "gitBlobSha": "9ea3b1ebc812b5da6006efe8589d1d89b3d5670e",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.bori.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/bori/bori-serious-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 693230,
+          "sha256": "d80a9414d6c914186bb48a5cd760ee3f1b89dffa0ff8f34839fbb7c3562d677f",
+          "gitBlobSha": "8ed6a46ad68283d5e09864bdccaa2d719ddeeceb",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.bori.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "c78ccce18406d4f4bc722aefdac55b614a7bb165702b4dc6f7f58fe6a2e5c246",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -681,7 +811,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "f117519c2a6583efd3cc6a8227b6260a15662545",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-25 08:23 KST 사용자 기존 보리 대표도 일단 넣어두라고 승인. 임시 참조 등록.",
         "images": [
           {
@@ -740,6 +870,44 @@
             "entry": "squad/art-concepts/br-character/bori/bori-signature-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/bori/bori-signature-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 34946,
+          "sha256": "17bbc37089b82d6555a8924b674653b7ec1f2cbc5dd4e006cb9fd5fd2af3a96f",
+          "gitBlobSha": "2d38ec441abb4f740ad36c1b48ef3251d7661688",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.bori.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/bori/bori-signature-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 715902,
+          "sha256": "8383df54825a25560bcbd0a8392461bd6ecfd96ec0d84ab8382ffbc61b7c5a65",
+          "gitBlobSha": "ff4c886f666b6a177a84f0e2fb16228ad8d15c52",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.bori.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "e1ed30fb95abb09ce66a86762e90b0fd205f5aac414bf1887ecbb49ce1b1e6b6",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],

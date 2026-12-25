@@ -31,4 +31,4 @@ aliases: ["정착지", "SSD7", "HOME", "마을", "마을 소식", "소식", "알
 
 [시스템 조회](index.md) · [객체 조회](../../objects-index.md)
 
-- 2026-12-24 모닥불: 선택한 합류 영웅 한 명의 투명 animated WebP를 기존 초상 위치·크기로 지연 표시한다. 정지 초상을 먼저 보여 주며 저품질/동작 감소/로딩 실패는 기존 정지 초상 유지. 다른 화면의 정지 원화와 대화·인연·성장 동선은 불변. `assets/settlementart.js`의 `campfireActor`, `assets/main.js`의 `renderSocial`, `sw.js`의 `CAMP_MOTIONS`, ART-DELIVERY.runtimeImages.
+- 2026-12-24 모닥불: 선택한 합류 영웅 한 명의 투명 animated WebP를 기존 초상 위치·크기로 지연 표시한다. 모션의 첫 프레임인 정지 컷을 먼저 보여 주며 저품질/동작 감소/로딩 실패는 정지 컷 유지. 표정은 동료의 상황으로 고른다(2026-12-25). 다른 화면의 정지 원화와 대화·인연·성장 동선은 불변. `assets/settlementart.js`의 `paintCamp`·`campMood`, `assets/main.js`의 `renderSocial`, `sw.js`의 `HERO_MOTIONS`, ART-DELIVERY.runtimeImages. [모닥불 전신](../../art.md#모닥불-전신).

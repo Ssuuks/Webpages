@@ -377,7 +377,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.cat"
+        "product.campfire.cat.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/cat/jjokji-front-v01.gif",
@@ -417,6 +417,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 22576,
+        "sha256": "8303353399355ae0e3a6ad8b1de5394d39f9004435a083881b9a7d997bde5346",
+        "gitBlobSha": "500544788ab1685ddfc6dc2b47954f5b7fdfff49",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.cat.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -516,7 +532,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "03ac61f32ab60ae7ab6c9210d18556b2769ec6c6",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -574,6 +590,44 @@
             "entry": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 22870,
+          "sha256": "17379d77c18d77f05731a70c9919ae2e77f76c63930409000a90a393a64e333f",
+          "gitBlobSha": "0f082de1ea231456823d6761592b4a7b76d8768b",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 446964,
+          "sha256": "f65e5f37a720de168e2972913bee9a273c4669be71d0aa153ecccc3786ad32fd",
+          "gitBlobSha": "8e7cac6fc8f3d1d6a3febe129bff60e06c45687f",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "7b249f04514631edff97aedd0324d728179814a251997e9225344dd7a8c31808",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -582,7 +636,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "5cba8abd1a74b0c190e4a81c6edacd99dd787c73",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -640,6 +694,44 @@
             "entry": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 17300,
+          "sha256": "1912939f63bd203c6493537a60761885433f94e7aed9ebedfb72ce3b06620e11",
+          "gitBlobSha": "accc7760f61f1d9e6d2661418d03e619ba680110",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 332080,
+          "sha256": "b029b38193e642778adb92034ad8acf943663653500aa88c22e724a8949684b6",
+          "gitBlobSha": "77d1ed75658c41260fa9d839957dbc1b4efd2bf1",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "48ff4ebfce596da3ee253519b4564ca82bf974c03aad7b2638ed12bbee64e4be",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -648,7 +740,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "a0d6735dea7da0c95aec9da8a10cdc2dc58b71dc",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -706,6 +798,44 @@
             "entry": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 21036,
+          "sha256": "0ea9009cbae0bd17f40d4383a6867649e51f4b7685503d2235e6941135469067",
+          "gitBlobSha": "7148f4a5d90f4627cc90c856f3daff1e93d9d622",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 400334,
+          "sha256": "5ba97e8ad03aa65399998ee82dd717093bb312ade3edad37d16a38ce5521c1af",
+          "gitBlobSha": "a09f48d21d6861d0f9d530de7ec54c1e3c35d140",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "4a9d174c19e86cc07823f057a45450b2081b3357f6375bbc5622454755697186",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -714,7 +844,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "1a26d7c755d182ce7e584f4bf6e429dcb1a054a7",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -772,6 +902,44 @@
             "entry": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 20548,
+          "sha256": "5a71b38bf33aa20189bf6af5b00eb1113098081a9ebb9f497be87b6ed04e2193",
+          "gitBlobSha": "e47407ef559d19eca18fcadf1520d988b1e38585",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 402026,
+          "sha256": "9f93214b2873d3f525aa2d1580410de03739a073654e528cb2f488b314766915",
+          "gitBlobSha": "c94172aad4dafc5c93e8fdcc8007db59d8cea751",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "f1b34049a7b795c748ea225bffbb16d5aca2631f53786cac18dc767e17474ad7",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],

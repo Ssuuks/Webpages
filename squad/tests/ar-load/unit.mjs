@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {createOrigin, createCacheStorage, install} from '../../tools/sw-sim.mjs';
 
 const real = fs.readFileSync(new URL('../../sw.js', import.meta.url), 'utf8');
@@ -68,4 +69,20 @@ test('town plates already cached by the old version are carried over after reval
   await install(sw, {origin, storage, version: 'squad-t3'});
   assert.equal(origin.stats.bodies, 1);
   assert.equal(await text(storage, 'squad-t3', 'town/plate.webp'), 'plate-v2');
+});
+
+test('hero motions already received are kept across updates by content, even when the server changes every ETag', async () => {
+  const {origin, storage, sw: base} = setup();
+  const url = name => 'https://example.test/squad/motion/' + name, sha = body => createHash('sha256').update(body).digest('hex').slice(0, 16);
+  const withMotions = map => base.replace(/const HERO_MOTIONS = new Map\(\[[\s\S]*?\]\.map/, 'const HERO_MOTIONS = new Map([\n' + Object.entries(map).map(([n, b]) => `  ['./motion/${n}', '${sha(b)}'],\n`).join('') + '].map');
+  const v1 = withMotions({'same.webp': 'same', 'changed.webp': 'old', 'unseen.webp': 'unseen'});
+  assert.notEqual(v1, base);
+  await install(v1, {origin, storage, version: 'squad-t1'});
+  const cache = await storage.caches.open('squad-t1');
+  for (const [n, b] of [['same.webp', 'same'], ['changed.webp', 'old'], ['gone.webp', 'gone']]) await cache.put(url(n), new Response(b, {headers: {ETag: '"deploy-1"'}}));
+  origin.reset();
+  assert.equal((await install(withMotions({'same.webp': 'same', 'changed.webp': 'new', 'unseen.webp': 'unseen'}), {origin, storage, version: 'squad-t2'})).ok, true);
+  assert.equal(origin.stats.requests, 5, 'only the shell is re-checked; no motion is requested');
+  assert.equal(await text(storage, 'squad-t2', 'motion/same.webp'), 'same');
+  for (const n of ['changed.webp', 'unseen.webp', 'gone.webp']) assert.equal(await text(storage, 'squad-t2', 'motion/' + n), undefined, n);
 });
