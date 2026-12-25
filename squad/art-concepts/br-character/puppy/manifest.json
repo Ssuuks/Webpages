@@ -796,6 +796,333 @@
           }
         }
       }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+        "sourceStillGitBlobSha": "007b30b3cc586e740497aa440171d32ef739a924",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1991966,
+            "sha256": "3f19b9018689ca0773e834f65ec4778225bf751e5acb93a51baafe470834f92e",
+            "gitBlobSha": "6203c7c77ea07b3df9023245d6624339349ea858",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              29,
+              45,
+              352,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2381509,
+          "sha256": "f217f4c3278cafd54a9951d303f7637a3f202ff28b6e29783cc03b5654ec83d4",
+          "gitBlobSha": "3be158501d23c45a0b7f994f3da6393a98320480",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-base-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-happy-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "127a470eabaf648b3bbcef3dda7292bf113f993b2a79733f65a9040c2bcad106",
+        "sourceStillGitBlobSha": "b65e16ad2e191a2087bbbbc35446b1ed535408c2",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1968637,
+            "sha256": "54fa54566ee923240ed1289a84053dd808cf9e659ba94a6d9fd859ec70a1bdd9",
+            "gitBlobSha": "a68ee3c56b830e6230baa370078c828171082c3c",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              31,
+              41,
+              350,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2746423,
+          "sha256": "3df5225eae7b10d7014a05369fa246837660c1b57fc5e7223a600185c9c670f1",
+          "gitBlobSha": "1985593f61d5cf56c082488ffab8ef0b32e95d64",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-happy-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-sad-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "e562cc36934d168b5926cad0f28642777fa0741c27da24ea1f43415358581223",
+        "sourceStillGitBlobSha": "639fffcaa19d5396627d634fac2dbd487d075cd0",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-display.gif",
+            "format": "GIF",
+            "bytes": 1863962,
+            "sha256": "4937eb75777d0bcc4c45cb0a8aeb7cc1c04831c7550ec13e1e4e58b202ce6dc2",
+            "gitBlobSha": "8229b0922c9473c6b5760e46d5d143f6077d7d86",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              44,
+              50,
+              337,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1939534,
+          "sha256": "728221832450a600a6bec5b5ad4d20d853ca2124c1412d271d646e73b24b44ae",
+          "gitBlobSha": "3915fc4adfa33e6e9ad068702f5dfebfe38a810b",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-sad-v05-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-serious-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "0e76b71b547870752128962c823a05c6df54d913cc9791cfe72f78d2a346d617",
+        "sourceStillGitBlobSha": "da7a577e380fdf0dfdbc2a370baeb46e3701a8b6",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-display.gif",
+            "format": "GIF",
+            "bytes": 1715927,
+            "sha256": "1ac24e003aa1dc7c01476e89abb91a040d190994e81fcc82d53d631537da2cd2",
+            "gitBlobSha": "22c89d06bbc3d51a7abf3ba57628994c6d0af9f7",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              49,
+              49,
+              332,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2348870,
+          "sha256": "e7fdf39334cfe9c7557205f84f792b8276196a57f884ef375b53e3d681d15177",
+          "gitBlobSha": "c9f1b6994b8d024f1f7bc3b8ac3e9a1b32bddefc",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-serious-v02-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-signature-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "6cd9fb7bfb67c711d8ea8cf19f7c0573eed4b88e044d8bb9a13981e1ce593994",
+        "sourceStillGitBlobSha": "9741d9629556039b60e499ce688148ed53954097",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-signature-v03-square-display.gif",
+            "format": "GIF",
+            "bytes": 2413356,
+            "sha256": "88f59c06b4578a8a8712a7c84d484ab1033db396e9e79db2c822461bb9591935",
+            "gitBlobSha": "88735764e380f58932067132a563a98afc5e369a",
+            "dimensions": [
+              400,
+              400
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              8,
+              46,
+              392,
+              400
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2720140,
+          "sha256": "68c6a37dbb4cfb2d4ad5cc897088c74e13e574cbbcecdbdd2bfa93467f35e458",
+          "gitBlobSha": "428c913c2063109987f543d4047cfc5bfff87b65",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-signature-v03-raw.gif"
+          }
+        }
+      }
     ]
   }
 }

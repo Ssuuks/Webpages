@@ -821,6 +821,333 @@
           }
         }
       }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+        "sourceStillGitBlobSha": "025c97f72736b90ddd5a76912889d2a91a1d0ab9",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-base-v02-square-display.gif",
+            "format": "GIF",
+            "bytes": 1596907,
+            "sha256": "7e9fd1e9379bfdbabbb1473aa0a2e335682df43fd864ec3987da414aaf31f71c",
+            "gitBlobSha": "efa0a49d4f6ab1866308aae15d0e63e89dd67ef2",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              47,
+              30,
+              333,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2111808,
+          "sha256": "04c0c3c9cd9457b25537c93a144f02af6a5e8ca430110e483142303397d36183",
+          "gitBlobSha": "904b784f07e9cf70de15e2a0b2844f332e4771c4",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-base-v02-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-happy-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "c1f0f92b6b0cadb1140839bbf9efae418e12d80acd1306d4a363eadb1023317d",
+        "sourceStillGitBlobSha": "11afd336da556cbea34e63b81f0868358f9df986",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-v02-square-display.gif",
+            "format": "GIF",
+            "bytes": 1561179,
+            "sha256": "b56eb4d4c465043ebdc396a4b006ea2c96df977f0094c6634afa3083646d3fca",
+            "gitBlobSha": "306c06b348651df74c49bb154f466ebfd1b66e7c",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              3,
+              35,
+              378,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2373830,
+          "sha256": "1312e1f150c995636198b5d653185fecccda129215798d871da2656458278b88",
+          "gitBlobSha": "a23fb9ed06c891a5181ad92f9ce3942510f08c24",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-happy-v02-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-sad-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "4614a620e0badbd00c4e996c0d2ba3a3b6c9191aa31788540e9037d19cf12ce2",
+        "sourceStillGitBlobSha": "9e3f2dd401298f402f9e9db420e5a1485ed1495a",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1407549,
+            "sha256": "313a8565afda0991e18656af5624b86c500caa5066ad1a643798680213235fe3",
+            "gitBlobSha": "581c0e986ebbaaf0b728929876ea08698c6af4fb",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              68,
+              39,
+              312,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2341811,
+          "sha256": "1009a495f170b875410e4ac9ca5549c0a9ad72d510c75f292df39c5ebbbf38b3",
+          "gitBlobSha": "d1bb539ac1b129a23d43f0cccad8a1b601741ac9",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-sad-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "9464e67052afac0076a84bbb5c1b0ddc8f28594f4b19bc9d9032726bf600ea2a",
+        "sourceStillGitBlobSha": "015010b33a40fe3138e50d02864f18f786275a4b",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1493331,
+            "sha256": "6766d551cd161cabced801e9fb629f688badb1d1d108ecc8939c69a58a8523b4",
+            "gitBlobSha": "739db12c11842d47973266134310fa3e39834f5b",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              67,
+              35,
+              313,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1887224,
+          "sha256": "380a08ae173d8e3fe2b7e6eda6122cc314c9267be669c9d99d90a53e76bc12eb",
+          "gitBlobSha": "8c48459535facbd20415fef16ab160eee0901c66",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-serious-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-signature-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "c56e3cb4e21eb3e2e309d0458f90b749d5374e99b4442e78b8f93fa58ab75be4",
+        "sourceStillGitBlobSha": "5a6477991b05759051992472c8133fe793ea97f3",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-v02-square-display.gif",
+            "format": "GIF",
+            "bytes": 1551180,
+            "sha256": "f724debe252f43dffd79e8b1e80304264d6ea52bdaf485cde17e52def87629af",
+            "gitBlobSha": "da154808d2403ff0de8297e54c320164cd1a9633",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              13,
+              28,
+              368,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2642188,
+          "sha256": "e2e286525bb6e05480c6b08484bd74697f1c6b0144e21ced2952cc023c8425cb",
+          "gitBlobSha": "ae550cbdc92c060da1b7b2d25346ef3f52172045",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-signature-v02-raw.gif"
+          }
+        }
+      }
     ]
   }
 }

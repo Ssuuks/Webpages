@@ -747,31 +747,330 @@
       {
         "expression": "base",
         "sourceStill": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
-        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
         "sourceStillSha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
         "sourceStillGitBlobSha": "94c3e8d9d6a87b8ba611fad02176e91bd344c1ea",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "HOLD_FOR_EXPRESSION_REWORK",
+        "status": "REFERENCE_ONLY",
         "productApplied": false,
-        "userApproval": "2026-12-25 10:10 KST 사용자 보완 지시; 후보 원본은 비공개 보관, GitHub 및 제품 미등록.",
-        "images": [],
-        "nextWork": "기본은 기쁨과 달리 차분한 닫힌 입 미소로 재제작."
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/bori/bori-base-v02-square-display.gif",
+            "format": "GIF",
+            "bytes": 1463033,
+            "sha256": "29c6df4d978ccf2efff44ec959f9f052162367f2b1456a1bb75c52845aa01c52",
+            "gitBlobSha": "bfd006058d43634a2227161aee7fdb4abb1c2fab",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              51,
+              63,
+              327,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2332210,
+          "sha256": "f8aaf32b60cfd9e31b865cef3d05aa23a3d1f7b5b5ce22382e1cfab5c1eda8bd",
+          "gitBlobSha": "138d6cc413395eccd6ff62672aeffced7059779c",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "bori/bori-base-v02-raw.gif"
+          }
+        }
       },
       {
         "expression": "happy",
         "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp",
-        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
         "sourceStillSha256": "3627405f324bdecc4bad44194f7538531d272422f9c93275dbe7fbdd5cb1afc5",
         "sourceStillGitBlobSha": "343450215f9fc1c93aaed5293173e60e502c4994",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "HOLD_FOR_EXPRESSION_REWORK",
+        "status": "REFERENCE_ONLY",
         "productApplied": false,
-        "userApproval": "2026-12-25 10:10 KST 사용자 보완 지시; 후보 원본은 비공개 보관, GitHub 및 제품 미등록.",
-        "images": [],
-        "nextWork": "기본 미소와 분리해 활발하게 웃는 눈·입으로 재제작."
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/bori/bori-happy-v02-square-display.gif",
+            "format": "GIF",
+            "bytes": 1612193,
+            "sha256": "90742cbacebd992eb2829fbab6fbb0b90d458f28965c7e165652e235522365a6",
+            "gitBlobSha": "cdd2c015fe944d855e729f7b954a27ab6f6bd696",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              1,
+              49,
+              359,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2358165,
+          "sha256": "e0b4b72e6e3361324ea556b097b71471fec92c9a2ea96dec8bac8be05d98afbb",
+          "gitBlobSha": "e854d15894c962dca27581794e83145ce101f731",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "bori/bori-happy-v02-raw.gif"
+          }
+        }
       },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-sad-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "4d271a1aea1a597d2434232c24e2436e9b9f06ac15d2aee111827bda4fb50211",
+        "sourceStillGitBlobSha": "6e4ff65c83f6f9ef8a81667ff3a5a18e49dc96eb",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/bori/bori-sad-v02-square-display.gif",
+            "format": "GIF",
+            "bytes": 1530025,
+            "sha256": "bb08c24071d4a762125c7745073e60c929d87cceffa8ba2b20af106ad9e94efb",
+            "gitBlobSha": "604f92a63e24ca5f4aa8db6f877bf42ad23d89d3",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              68,
+              40,
+              313,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1986758,
+          "sha256": "83b061542123571e14b8f31b074016042279229a253fc96d5345457c2e3bd273",
+          "gitBlobSha": "0d12286f4fe766a62eddeab8e1f37d83ea4eb114",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "bori/bori-sad-v02-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-serious-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "09e9f0929ec3589ab77dbabe616899017d87b036de6c3d5b1c596fea5ef52ea9",
+        "sourceStillGitBlobSha": "9c29ed149762cee4c0b32a2d3cf539e49e0ed7ab",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/bori/bori-serious-v02-square-display.gif",
+            "format": "GIF",
+            "bytes": 1557010,
+            "sha256": "0f236501387ac98a6cf5c55206ff6c57dd42c210bc12cacd93ccfb321c50c0c4",
+            "gitBlobSha": "48d16bb7432e0f02994187589e78259a9325330b",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              43,
+              85,
+              347,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2079830,
+          "sha256": "12236c63dc59f08706e4b3c6028c773dc11b31c4863e5a3ba3ac5604a8bbfe94",
+          "gitBlobSha": "b6c5f518786805d1f468e6858049d3b4f1b6b2d3",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "bori/bori-serious-v02-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "94e3250a01515273c5254d7d519240e8833d8cd03694a987e92d28093ec33ff6",
+        "sourceStillGitBlobSha": "f117519c2a6583efd3cc6a8227b6260a15662545",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/bori/bori-signature-v02-square-display.gif",
+            "format": "GIF",
+            "bytes": 1957230,
+            "sha256": "d89ad50845e0b6b7943f0f6de67700f5b830bde59c682770054bf7d4a83697f4",
+            "gitBlobSha": "77e2076560fc119d4a4312f808b6dc976e2965f2",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              17,
+              29,
+              365,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2685058,
+          "sha256": "4d22a5d0676e2fe4a89918c3804be26bdaae07c095ee926960b688a114d05c0e",
+          "gitBlobSha": "b9c5c78275a55c7e351709f2f46d4506ed48ef85",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "bori/bori-signature-v02-raw.gif"
+          }
+        }
+      }
+    ],
+    "bustExpressionMotionsSuperseded": [
       {
         "expression": "sad",
         "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-sad-v01.webp",
@@ -838,20 +1137,6 @@
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
         }
-      },
-      {
-        "expression": "serious",
-        "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-serious-v01.webp",
-        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
-        "sourceStillSha256": "09e9f0929ec3589ab77dbabe616899017d87b036de6c3d5b1c596fea5ef52ea9",
-        "sourceStillGitBlobSha": "9c29ed149762cee4c0b32a2d3cf539e49e0ed7ab",
-        "generator": "Google Gemini",
-        "framing": "BUST_1_1",
-        "status": "HOLD_FOR_EXPRESSION_REWORK",
-        "productApplied": false,
-        "userApproval": "2026-12-25 10:10 KST 사용자 보완 지시; 후보 원본은 비공개 보관, GitHub 및 제품 미등록.",
-        "images": [],
-        "nextWork": "슬픔 인상 대신 단호한 시선과 다문 입. 새 세션으로 감정 분리."
       },
       {
         "expression": "signature",

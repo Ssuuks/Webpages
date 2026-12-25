@@ -828,6 +828,334 @@
           }
         }
       }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc",
+        "sourceStillGitBlobSha": "15e77b2e4e850ad09d0127342f85129ba36782a9",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-base-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1878372,
+            "sha256": "67748690b1e3ca2b8ee5046aa2c1d73a55946cd51e9429fa08d309d522db437a",
+            "gitBlobSha": "9f150c7b6f2dfe34ab2a7b5303836437c3d0c6d4",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              14,
+              64,
+              366,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1973706,
+          "sha256": "c5f0c8563f90da7dd265176bd7636aa3452f91d0e0f764ab97d73295474951f3",
+          "gitBlobSha": "b36b9763769f5e3b993a42cf8d4ff5235077f11c",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "sprite/sprite-base-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/sprite/sprite-vn-pose-happy-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "71f6a9777ebaf4c5642c1970801ca0768b73d857aa6dcd478de175465a7ab7ab",
+        "sourceStillGitBlobSha": "54e03b1f4bbd788e4768f33dececb886fec3524e",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-happy-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1766252,
+            "sha256": "0e5e1c8b1b82076d0dfd92bc25c2d5823ffcee6cd38dddd7bffafde1b0323769",
+            "gitBlobSha": "8967caa9fc67ed3d8737287930a2421345dd1bb8",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              17,
+              61,
+              363,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2459669,
+          "sha256": "5b85788be621dd9abe8007f3c6a9861d1f190ec8491be2e14f5e4829a065ec55",
+          "gitBlobSha": "54737a16195d195c4f4b63ff7f25953128031c47",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "sprite/sprite-happy-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/sprite/sprite-vn-pose-sad-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "d7dc3eea470a67e1d2dcac5ef351f4425e0f8bc3003a38004c4099ce9353106e",
+        "sourceStillGitBlobSha": "3c54d210080a48f6a0f095f03c7d670cc7a3e86c",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-sad-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1708689,
+            "sha256": "416e5f6162a1eaa6ceb267412ecff0f94fa6032e1f3c7171d1118d010f6f8523",
+            "gitBlobSha": "4766c863d933d738e8f8583fcc4b55b9d49e53fe",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              54,
+              60,
+              327,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2237032,
+          "sha256": "1d940faa4d997dae040941769b538da9b97dfca1caf51d45cefe04636683a06b",
+          "gitBlobSha": "bbf7e76f536e7229b6f6964446649d1f10873319",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "sprite/sprite-sad-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/sprite/sprite-vn-pose-serious-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "9d30311c55be60fde6a63cf89658bc55871e7d4a9815a0b16a7863cfd0aea457",
+        "sourceStillGitBlobSha": "042d700bddb58ed41ac07926f52a5f4208d08bad",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-serious-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 2151976,
+            "sha256": "0baf81d64b1409501b1428a85628a8852073b5bef54465f0c32a2e31d63b2740",
+            "gitBlobSha": "0c64f6c05d07d5045ceb138c7bf47a1e0ed7ced3",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              25,
+              33,
+              356,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2418277,
+          "sha256": "01829c770cfd0c4f9a8c255d326a022fd79468b9e1160425a72ee83082716338",
+          "gitBlobSha": "a77bea6b1231bcd78fee331e94cc14a9b5fd3b33",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "sprite/sprite-serious-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/sprite/sprite-vn-pose-signature-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "f1a151e00a648461171f5349aef87696d9a14762379ce848e9724c32f64c32a6",
+        "sourceStillGitBlobSha": "aebbd347706f4bdbeb431f7b201c7b944d15e3cf",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-signature-v03-square-display.gif",
+            "format": "GIF",
+            "bytes": 1366163,
+            "sha256": "a015b62aa812104833edc95de940e10ebd9f6534da320c4e095719f37237db8d",
+            "gitBlobSha": "94dc6b4b3926bbf48be9cd7e77ee6ba9b88f1c22",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 22,
+            "frameDurationMs": null,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              15,
+              56,
+              365,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1980213,
+          "sha256": "f2bec71b47392137870bf7a5ba6e9c4e8b40ccd08f2f558936f47fce9a836dfb",
+          "gitBlobSha": "3199d7c23b23b57748d5d95a8ae20b58cf61a7ad",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "sprite/sprite-signature-v02-raw.gif"
+          }
+        },
+        "observedMotion": "원본 버섯 잎 깜박임 해결을 위해 표시용에서 처음 8프레임 제외; 22 고유 프레임, 재생 3초, 원본 30프레임 별도 보존."
+      }
     ]
   }
 }

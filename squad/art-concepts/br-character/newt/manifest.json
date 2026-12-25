@@ -911,6 +911,411 @@
           }
         }
       }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
+        "sourceStillGitBlobSha": "5eb7cf1a28fa26ef505f66d931c42d7d02d06476",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-base-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1629558,
+            "sha256": "63ba7e1decbeab8360ebe4e552c5c14cc7e82c3a2b0fa4674db41cbd590d98a6",
+            "gitBlobSha": "15df6d6119fc0a0398f3f72591e19097782338de",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              29,
+              61,
+              351,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1825110,
+          "sha256": "ac9cf311f7dbcb729bcc35cda3916fbfa92aa96cf11a5f151adfe09fef80501d",
+          "gitBlobSha": "2b675b4bd0780f8bb7845170932f5a82e491612b",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "newt/newt-base-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "d6ecec51fc30258a8d39000f11f01501190af709ed64d80bbe030215c01affcf",
+        "sourceStillGitBlobSha": "fd02b9e3a218ddf55b398449b48c7d94bb7f6893",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "PROVISIONAL_CROP_REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 17:26 KST 사용자가 일단 되는 표정으로 등록 지시. 기존 채택 전신 GIF에서 자른 임시 상반신; 신규 상반신 확정/제품 승인 아님.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-happy-v01-existing-motion-crop.gif",
+            "format": "GIF",
+            "bytes": 1293684,
+            "sha256": "7569a07155d4d5bd6efceed88980ce8f8b746f08cb85f4e60a6afa857a94d000",
+            "gitBlobSha": "dd5f3d59716844bdba418b158a901687f2383aa0",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              22,
+              69,
+              310,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "derivedFrom": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-display.gif",
+          "sha256": "ced598f1d2a3c2de26c2063d56c2fb67575348050ce54a363c8a2b2f52a2da17",
+          "gitBlobSha": "620cc999d05ac8bd7b927c205ff89c870c527062",
+          "role": "existingApprovedFullbodyDisplay"
+        },
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2421739,
+          "sha256": "b9f2cd555bf37a76f532030c3740b0893f957e93b1d092d510386a1da384de73",
+          "gitBlobSha": "2057580ed58cf0d7070ae1d809fae8e043d04a76",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "alternatePortraitCandidate": {
+          "status": "HOLD_FRAMING",
+          "format": "GIF",
+          "bytes": 2814676,
+          "sha256": "a8298e714160f3a9bb6f9877df320a09ca7ffdbc665d54145cced26173f59e81",
+          "gitBlobSha": "5a5490265190675d2f3a36a6cb13f93ee1ef8263",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": false,
+          "visibleFrameUnionBBox": [
+            0,
+            0,
+            640,
+            360
+          ],
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "newt/portrait-candidates/newt-happy-v02-raw.gif"
+          },
+          "review": "alternate face-only framing; happy clips helmet; sad tighter face; not default"
+        },
+        "nextWork": "기존 원화에 맞는 동일 상반신 구도 재제작 후 사용자 검수. 얼굴 초상화는 기쁨 모자 일부 잘림, 슬픔 상체 부족으로 기본 참조로 채택하지 않음."
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "b7ce5f0ae88346d14782291c55216c1cc6714b49e31632b186205ce3daa2a714",
+        "sourceStillGitBlobSha": "a54964ddf098723777163563b1fa1f8fc89a3f06",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "PROVISIONAL_CROP_REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 17:26 KST 사용자가 일단 되는 표정으로 등록 지시. 기존 채택 전신 GIF에서 자른 임시 상반신; 신규 상반신 확정/제품 승인 아님.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-sad-v01-existing-motion-crop.gif",
+            "format": "GIF",
+            "bytes": 1078961,
+            "sha256": "59853c2c49510284fcb35f61ed58925f8fa39f26c3156ea4c1d3178afb194d42",
+            "gitBlobSha": "08a5b4af98270e05ab4746d892497581caf256f0",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              113,
+              63,
+              277,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "derivedFrom": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-display.gif",
+          "sha256": "34aa8bd7e537c6754b0dd7b327fcc174151e21e88cb61c3a4b2be6a971ca6478",
+          "gitBlobSha": "aecb58beef3c6ad6a2a41ebe4a5a883e3a6bb747",
+          "role": "existingApprovedFullbodyDisplay"
+        },
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2009971,
+          "sha256": "c606dd4f0f915a7d6fa15cbe7917bb7571f6c5b741c6ae2014a5b107c066e90f",
+          "gitBlobSha": "197a2be8fdabf706b6f3ecb9e3604f6391951620",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "alternatePortraitCandidate": {
+          "status": "HOLD_FRAMING",
+          "format": "GIF",
+          "bytes": 2676076,
+          "sha256": "f5ccec95717eb07b6aa7d981d32043535a7013cad1086392a11658046db8873c",
+          "gitBlobSha": "cfb201c4c7688ce2e38507a93cf2332f899d0267",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": false,
+          "visibleFrameUnionBBox": [
+            0,
+            0,
+            640,
+            360
+          ],
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "newt/portrait-candidates/newt-sad-v02-raw.gif"
+          },
+          "review": "alternate face-only framing; happy clips helmet; sad tighter face; not default"
+        },
+        "nextWork": "기존 원화에 맞는 동일 상반신 구도 재제작 후 사용자 검수. 얼굴 초상화는 기쁨 모자 일부 잘림, 슬픔 상체 부족으로 기본 참조로 채택하지 않음."
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "7920edc57f22c006368143fc2a05486692f4e8f08139f55cd776588844f41396",
+        "sourceStillGitBlobSha": "496eec036600318700bba46b48956993a81fe269",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-serious-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1562413,
+            "sha256": "8c823b4ccd4fabd5196b4cf4b695480f59eea469a27e76a5ff8f9baba6df41f2",
+            "gitBlobSha": "d87f322bac34454714888027fe74bffea3d4bb07",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              38,
+              58,
+              342,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1596540,
+          "sha256": "cfb7d7c57bd926755de00b0d1662df2661119226711387e40c90f571bd66423b",
+          "gitBlobSha": "d5f202e9b330629510915caf7e47b2a98f477aef",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "newt/newt-serious-v01-raw.gif"
+          }
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "3ebf4c3e0983a28397c3949a13d5a71ba9ba04b8317043a1c3b2f66e4365e6cf",
+        "sourceStillGitBlobSha": "db70fb6a8bd5e816eaff295ddd6c8ccfef32c817",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
+            "format": "GIF",
+            "bytes": 1503753,
+            "sha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00",
+            "gitBlobSha": "62c4c7be7b19ba661ee5ad638b4d855fa49174af",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              15,
+              55,
+              366,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2674164,
+          "sha256": "40c06ad438db01323d2e01e55876adb7c9d9469edf26294f06014ba44de95204",
+          "gitBlobSha": "7249a41f04faf279b5cb9cd742f41d6159ba4da7",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "newt/newt-signature-v01-raw.gif"
+          }
+        }
+      }
     ]
   }
 }
