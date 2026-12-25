@@ -42,7 +42,7 @@ test('내부 셈(R · 몫 · 배율 · 위협)은 방어 화면에 나오지 않
   assert.match(strong.edge, /우세/);
   assert.match(weak.edge, /열세/);
   assert.deepEqual([0.98, 0.93, 0.8, 0.7, 0.6, 0.45, 0.3, 0.1, 0].map(raidEdge),
-    ['아군 압도적 우세', '아군 우세', '아군 우세', '아군 소폭 우세', '아군 소폭 우세', '백중세', '아군 소폭 열세', '아군 열세', '아군 열세']);
+    ['아군 우세', '아군 우세', '아군 우세', '아군 소폭 우세', '아군 소폭 우세', '백중세', '아군 소폭 열세', '아군 열세', '아군 열세']);
   for (const c of [strong, weak]) assert.doesNotMatch(c.edge + c.summary, SYSTEM);
 });
 

@@ -1,4 +1,4 @@
-/* SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · 영웅 편성 · 부대 강화)의 표시 계층.
+/* SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · 동료 편성 · 부대 강화)의 표시 계층.
    상태는 읽기만 하고, 바꾸는 일은 기존 명령(M02 raise-lead · set-lead · set-support · buy-slot, 강화 구매)과
    기존 화면 이동(openBuilding)으로만 한다. 새 저장 · 규칙 · 라우터 없음. 바깥 글자는 textContent로만 넣는다. */
 import { keepTogether } from './text-lines.js';
@@ -127,8 +127,8 @@ export function createTrainingView(ctx) {
     const up = levelUp(id), list = el('div', 'ssd-list'), notes = abilities(id, up && up.cost != null ? up.lv + 1 : 0), out = [];
     if (up) {
       list.append(up.cost == null
-        ? row({ lead: icon('up'), title: '레벨업', desc: `Lv.${up.lv} · 지금 단계 최대`, right: '' })
-        : row({ lead: icon('up'), title: '레벨업', desc: `Lv.${up.lv} → ${up.lv + 1}`, right: price(up.cost), disabled: !up.ready, onClick: () => act({ type: 'raise-lead', id: 'mate:' + id }) }));
+        ? row({ lead: icon('up'), title: '레벨업', desc: `Lv${up.lv} · 지금 단계 최대`, right: '' })
+        : row({ lead: icon('up'), title: '레벨업', desc: `Lv${up.lv} → ${up.lv + 1}`, right: price(up.cost), disabled: !up.ready, onClick: () => act({ type: 'raise-lead', id: 'mate:' + id }) }));
       out.push(list);
     }
     if (notes.childElementCount) out.push(notes);
@@ -141,7 +141,7 @@ export function createTrainingView(ctx) {
     const list = el('div', 'ssd-list');
     if (lead && M[lead]) {
       const growth = ctx.growthOf(lead);
-      list.append(row({ lead: face(lead), title: `${M[lead].name}　Lv.${ctx.heroLv(d, lead)}`, desc: '대장 · ' + (growth ? growth[0] : M[lead].kind), right: '상세', onClick: () => ctx.openGrowth(lead) }));
+      list.append(row({ lead: face(lead), title: `${M[lead].name}　Lv${ctx.heroLv(d, lead)}`, desc: '대장 · ' + (growth ? growth[0] : M[lead].kind), right: '상세', onClick: () => ctx.openGrowth(lead) }));
     }
     const n = ctx.slots();
     if (n) {
@@ -211,7 +211,7 @@ export function createTrainingView(ctx) {
       const notes = ctx.combatNotes(d, x);
       const skill = notes?.skillName;
       const heading = el('span', 'ssd-candidate-title');
-      heading.append(el('b', '', ctx.MATES[x].name), el('span', '', 'Lv.' + ctx.heroLv(d, x) + (skill ? ' · ' + skill : '')));
+      heading.append(el('b', '', ctx.MATES[x].name), el('span', '', 'Lv' + ctx.heroLv(d, x) + (skill ? ' · ' + skill : '')));
       const summary = slot ? '★' + d.mates[x].star + ' · ' + twoLines(notes?.supportSummary || '지원') : notes?.leadSummary || ctx.MATES[x].kind;
       info.append(heading, el('small', '', keepTogether(summary)));
       const state = reason || (x === current ? '편성 중' : '선택');
@@ -357,7 +357,7 @@ export function createTrainingView(ctx) {
       }
       const condition=st.locked&&st.at ? `
 레벨 ${st.at} 클리어 필요` : '';
-      const desc=blocked ? `Lv.${lv} · ${u.effect(lv).split(' · ')[0]}${condition}` : `Lv.${lv} → ${lv + 1} · ${u.effect(lv + 1).split(' · ')[0]}`;
+      const desc=blocked ? `Lv${lv} · ${u.effect(lv).split(' · ')[0]}${condition}` : `Lv${lv} → ${lv + 1} · ${u.effect(lv + 1).split(' · ')[0]}`;
       list.append(row({ lead: icon('upg-' + u.id), title: u.id === 'coin' ? '코인 보급' : u.name, desc, cls:condition?'ssd-upg-locked':'',
         right: st.maxed ? '최대' : st.locked ? '잠김' : price(cost), disabled: blocked || d.coins < cost,
         onClick: () => ctx.buyUpgrade(u) }));

@@ -142,7 +142,7 @@ export const MAJOR_UNLOCKS = Object.freeze([
   ammoRow('burst','작렬탄','맞은 자리 둘레까지 터져요','br_eutteum_progress_c2_05'),
   {id:'slot3',cycle:2,L:c02RewardLevel('slot3'),icon:'crew',name:'지원 동료 3명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',section:'ldHeroWrap',scene:'c02p04_slot3'},
   ammoRow('shock','전격탄','옆 좀비에게 번개가 튀어요','br_eutteum_progress_c2_03'),
-  {id:'research',cycle:2,L:c02RewardLevel('research'),icon:'lab',name:'연구소',text:'현장 노트로 원정 능력을 골라요',label:'연구소 가기',opens:'lab',scene:'c02p05_research'},
+  {id:'research',cycle:2,L:c02RewardLevel('research'),icon:'lab',name:'연구소',text:'현장 노트로 무한모드 능력을 골라요',label:'연구소 가기',opens:'lab',scene:'c02p05_research'},
 ].map(Object.freeze));
 /* 알리는 자리: section(출격 정비 창의 항목)이 있으면 출격 준비에서, 없으면 마을에서 알린다. 한쪽에서 바꿀 수 없는 것을 그쪽에 띄우지 않는다. */
 function openNotices(d) {

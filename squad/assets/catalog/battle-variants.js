@@ -203,7 +203,7 @@ export const descriptions = {
   'enh:execute.rare': `본대가 처치하면 ${around(T.chain.power,T.chain.r)}`,
   'enh:execute.legend': `본대가 처치하면 ${around(T.cull.power,T.cull.r)}`,
   'enh:rifle.rare': `기관단총 공격 속도 +${pct(T.rifle-1)}`,
-  'enh:rifle.legend': `기관단총이 보스·거대형 적에게 주는 피해 +${pct(focusPower)}`,
+  'enh:rifle.legend': `기관단총이 보스·거구에게 주는 피해 +${pct(focusPower)}`,
   'enh:shotgun.rare': `산탄총 공격력 +${pct(T.shotgun-1)}`,
   'enh:shotgun.legend': `산탄총으로 처치하면 ${around(killBurst.power,killBurst.r)}`,
   'enh:marksman.rare': `소총 공격력 +${pct(T.marksman-1)}`,

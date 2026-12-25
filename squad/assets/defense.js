@@ -193,7 +193,7 @@ export function autoCalc(d, c, k, pick = {}, facilityConfig = FACILITY_TRIAL) {
 }
 /* 방어 시트에 보이는 전력 비교 — 내부 셈(R · 몫 · 배율 · 위협)은 쓰지 않는다 */
 /* 전세 — 막을 확률로 정해 화면의 %와 늘 같은 말을 한다 */
-export const RAID_EDGE = [[0.95, '아군 압도적 우세'], [0.8, '아군 우세'], [0.6, '아군 소폭 우세'], [0.4, '백중세'], [0.25, '아군 소폭 열세'], [0, '아군 열세']];
+export const RAID_EDGE = [[0.8, '아군 우세'], [0.6, '아군 소폭 우세'], [0.4, '백중세'], [0.25, '아군 소폭 열세'], [0, '아군 열세']];
 /** 막을 확률을 유리 · 불리 같은 말로 바꾼다. */
 export const raidEdge = (p) => (RAID_EDGE.find(([min]) => Math.round(100 * p) >= Math.round(100 * min)) || RAID_EDGE[RAID_EDGE.length - 1])[1];
 function powerSummary(d, n, g, cons) {

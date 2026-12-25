@@ -24,13 +24,13 @@ const NAMES=Object.freeze({
   wind:'옆바람',fork:'갈림길',drum:'폭발 드럼통',roll:'굴러오는 드럼통',saw:'톱날',rock:'낙석',fire:'길 위의 불',
   wall:'바리케이드',door:'장갑문',shutter:'셔터',
   men:'보급 상자',medic:'철창 속 의무병',gun:'무기 상자',coin:'코인 상자',sniper:'철창 속 저격수',rocket:'철창 속 로켓병',lucky:'행운 상자',
-  mul:'×2 게이트',minus:'쏴서 올리는 마이너스 게이트',shoot:'길을 가로막은 사격 게이트',div:'÷2 게이트',trio:'세 갈래 게이트',
+  mul:'×2 게이트',minus:'마이너스 게이트',shoot:'사격 게이트',div:'÷2 게이트',trio:'세 갈래 게이트',
 });
 /** Sortie card text for the first things of a stage, or ''. Read from the placement, so it never announces what is not there. */
 export function c01News(L){
   if(L===1)return '화면을 누른 채 옆으로 끌어 큰 숫자 게이트로!';
   const list=Object.values(C01_FIRST).flatMap(rows=>Object.keys(rows).filter(k=>rows[k]===L)).map(k=>NAMES[k]).sort((a,b)=>a.length-b.length);
-  if(L===2)list.push('뭉치 대장과 함께 출격');
+  if(L===2)list.push('뭉치 대장 합류');
   return list.length?'새로 나와요: '+list.join(', '):'';
 }
 // What the plain stages of a region mix, on top of the order above.

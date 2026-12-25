@@ -123,7 +123,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
     if (a.kind === 'timedModifier' && same(next)) return [`${a.duration}초간 ${lines([a, next], leadLevel).join(', ')}`];
     if (a.kind === 'timedModifier') return [`${a.duration}초간 ${lines([a], leadLevel).join(' 및 ')}`];
     if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `${a.of === 'current' ? '지금 병력' : '기준 병력'}의 ${pct(atLevel(a.fractionByLevel, leadLevel))} 즉시 합류`];
-    if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '다음 사격 게이트 최대로' : `앞 ${a.dist}m 함정 제거`];
+    if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '다음 사격 게이트 최대로' : `앞 ${a.dist}m 길의 위험물 제거`];
     if (a.kind !== 'l2Activate') return [];
     const b = alliedAbilities.get(a.ability);
     if (!b) return [];
@@ -194,14 +194,17 @@ export function heroGrowthForPlayer(id) {
 function summarizeActions(actions) {
   return actions.map(a => {
     if (a.kind === 'grantTroops') return '병력 즉시 합류';
-    if (a.kind === 'fieldAction') return ({gatePull:'게이트 강화', pathGuard:'함정 제거'})[a.field];
+    if (a.kind === 'fieldAction') return ({gatePull:'게이트 강화', pathGuard:'길의 위험물 제거'})[a.field];
     if (a.kind === 'timedModifier') {
       const effects = modsById.get(a.mod)?.effects ?? [];
       const has = kind => effects.some(e => e.kind === kind);
       if (has('loss.contact')) return '충돌 손실 감소';
       if (has('loss.reduce')) return '병력 손실 감소';
       if (has('attack.mul') && has('attack.speed')) return effects.some(e => e.src?.includes('hero')) ? '대장·특수병 공격 강화' : '특수병 공격 강화';
-      if (has('attack.mul')) return '아군 공격 강화';
+      if (has('attack.mul')) {
+        const who = [...new Set(effects.filter(e => e.kind === 'attack.mul').flatMap(e => e.src ?? []))].map(k => ({body:'본대', special:'특수병', hero:'대장'})[k]).filter(Boolean);
+        return (who.join('·') || '부대') + ' 공격 강화';
+      }
       if (has('attack.speed')) return '본대 공격 속도 강화';
       if (has('attack.rider')) return '특수병 충격탄 추가';
     }
