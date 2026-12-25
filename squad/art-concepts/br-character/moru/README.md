@@ -14,9 +14,9 @@
 
 ## 대화용 초상
 
-![모루 초상](../fox-base-v02.webp)
+![모루 초상](https://raw.githubusercontent.com/Ssuuks/Webpages/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/fox-base-v02.webp)
 
-분류: **REFERENCE** · [fox-base-v02.webp](../fox-base-v02.webp)
+분류: **REFERENCE** · [fox-base-v02.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/fox-base-v02.webp)
 
 ## 인연1~5 — 최신 sceneID 기준
 
@@ -32,18 +32,18 @@
 
 ## 기타 행동·대안·백업
 
-- **REFERENCE** · [fox-bear-v01.webp](../fox-bear-v01.webp) — 공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.
-- **REFERENCE** · [fox-guard-v01.webp](../fox-guard-v01.webp) — 공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.
-- **REFERENCE** · [fox-poses-v01.webp](../fox-poses-v01.webp) — 공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.
-- **REFERENCE** · [representative-fox-bori-nabi-v01.png](../representative-fox-bori-nabi-v01.png) — 공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.
-- **SUPERSEDED** · [br-fox-bond-02.webp](br-fox-bond-02.webp) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
-- **SUPERSEDED** · [br-fox-bond-03.webp](br-fox-bond-03.webp) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
-- **SUPERSEDED** · [br-fox-bond-04.webp](br-fox-bond-04.webp) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
-- **SUPERSEDED** · [br-fox-bond-05.webp](br-fox-bond-05.webp) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
-- **REFERENCE** · [br-fox-bond-01.png](originals/br-fox-bond-01.png) — 후보 보존; 장면 직접 매핑 없음.
-- **SUPERSEDED** · [br-fox-bond-02.png](originals/br-fox-bond-02.png) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
-- **SUPERSEDED** · [br-fox-bond-03.png](originals/br-fox-bond-03.png) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
-- **SUPERSEDED** · [br-fox-bond-04.png](originals/br-fox-bond-04.png) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
+- **REFERENCE** · [fox-bear-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/fox-bear-v01.webp) — 공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.
+- **REFERENCE** · [fox-guard-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/fox-guard-v01.webp) — 공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.
+- **REFERENCE** · [fox-poses-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/fox-poses-v01.webp) — 공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.
+- **REFERENCE** · [representative-fox-bori-nabi-v01.png](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/representative-fox-bori-nabi-v01.png) — 공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.
+- **SUPERSEDED** · [br-fox-bond-02.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/moru/br-fox-bond-02.webp) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
+- **SUPERSEDED** · [br-fox-bond-03.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/moru/br-fox-bond-03.webp) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
+- **SUPERSEDED** · [br-fox-bond-04.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/moru/br-fox-bond-04.webp) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
+- **SUPERSEDED** · [br-fox-bond-05.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/moru/br-fox-bond-05.webp) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
+- **REFERENCE** · [br-fox-bond-01.png](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/moru/originals/br-fox-bond-01.png) — 후보 보존; 장면 직접 매핑 없음.
+- **SUPERSEDED** · [br-fox-bond-02.png](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/moru/originals/br-fox-bond-02.png) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
+- **SUPERSEDED** · [br-fox-bond-03.png](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/moru/originals/br-fox-bond-03.png) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
+- **SUPERSEDED** · [br-fox-bond-04.png](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/moru/originals/br-fox-bond-04.png) — 구 원고 기반 인연 그림; 최신 장면과 불일치.
 
 ## 검수 상태
 
