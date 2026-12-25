@@ -79,7 +79,7 @@ def scenario(page):
     expect(growing).to_have_text("성장")
     expect(camp.locator("#campScene h3")).to_have_text("모루")
     notes = camp.locator(".ssd-abilities")
-    for text in ["적 5마리마다", "45% 감소", "5% 확률", "지원일 때", "공격력 +13.5%"]:
+    for text in ["5처치마다", "−45% → −47.8%", "5% 확률", "지원일 때", "공격력 +13.5%"]:
         expect(notes).to_contain_text(text)
     camp.locator("[data-back]").tap()
     expect(hero.locator('[data-village-tab="status"][aria-current="page"]')).to_be_visible()
@@ -89,9 +89,9 @@ def scenario(page):
     hero.get_by_role("button", name=re.compile("상세 · 레벨업")).tap()
     before = page.evaluate("[__squad.data.coins, __squad.data.heroes.lv.mungchi]")
     up = camp.locator("#socialBody .ssd-item")
-    expect(up).to_contain_text("Lv.1 → 2")
+    expect(up).to_contain_text("Lv1 → 2")
     up.tap()
-    expect(up).to_contain_text("Lv.2 → 3")
+    expect(up).to_contain_text("Lv2 → 3")
     after = page.evaluate("[__squad.data.coins, __squad.data.heroes.lv.mungchi]")
     assert after[1] == before[1] + 1 and after[0] < before[0], (before, after)
     expect(camp.locator('[data-resource="coins"] b')).to_have_text(f"{after[0]:,}")
@@ -144,7 +144,7 @@ def loadout(page):
     assert tabs.evaluate("el => el.scrollWidth <= el.clientWidth")
     bori = page.locator('#ldHero [data-mate="bori"]')
     check_candidate_rows(panel)
-    expect(bori.locator(".ssd-candidate-title")).to_contain_text("Lv.1 · 괜찮아 주사")
+    expect(bori.locator(".ssd-candidate-title")).to_contain_text("Lv1 · 괜찮아 주사")
     expect(bori.locator(".ssd-pick-state")).to_have_text("선택")
     assert page.locator("#ldHero").evaluate("""el => [...el.children].every((row, i) =>
         row.scrollWidth <= row.clientWidth && (!i || row.offsetTop >= el.children[i-1].offsetTop + el.children[i-1].offsetHeight))""")

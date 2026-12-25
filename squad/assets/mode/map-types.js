@@ -45,13 +45,13 @@ export const MAP_VARS = Object.freeze({
 const type = (name, line, vars, mix, form, fits) => Object.freeze({name, line, vars:Object.freeze({boxes:0, guard:0, troops:130, ...vars}), mix, form, fits:Object.freeze({guns:[], ammo:[], heroes:[], ...fits})});
 /** The presets. `crates` = its crates carry the growth together with the gates, so `troops` counts them (elsewhere a crate is a bonus). `fits` is what bots did clearly better with (CD-BAL-DESIGN §3.10); the sortie card shows the part the player owns. */
 export const MAP_TYPES = Object.freeze({
-  basic: type('기본', '여러 적과 벽, 함정이 고루 섞인 보통 길',
+  basic: type('기본', '여러 적과 벽, 위험물이 고루 섞인 보통 길',
     {length:440, crowd:8,  waves:6, walls:1, traps:1, supply:4, tough:170}, {grunt:6, runner:1, shield:2, brute:1, spit:1, bomb:1}, {wide:1, deep:1, ball:1}, {}),
   swarm: type('대량발생', '길을 꽉 채운 적이 쉬지 않고 밀려와요',
     {length:440, crowd:20, waves:7, walls:0, traps:0, supply:4, tough:170}, {grunt:8, runner:2}, {wide:1}, {guns:['shotgun'], ammo:['pierce','shock','acid'], heroes:['click','sprite','fox']}),
   elite: type('정예 등장', '수는 적지만 방패병과 거구가 길을 막아요',
     {length:440, crowd:5,  waves:6, walls:0, traps:0, supply:4, tough:205}, {shield:5, brute:4, grunt:1}, {deep:1}, {guns:['marksman'], ammo:['burst'], heroes:['penguin','nabi']}),
-  rough: type('험난한 길', '멀고, 막히고, 함정이 많아요',
+  rough: type('험난한 길', '멀고, 막히고, 길의 위험물이 많아요',
     {length:600, crowd:6,  waves:5, walls:3, traps:5, supply:3, tough:190}, {grunt:8, bomb:2}, {ball:1}, {guns:[], ammo:[], heroes:['sprite','puppy']}),
   trick: type('변칙 공격', '멀리서 쏘고, 달려들어 터져요',
     {length:440, crowd:6,  waves:7, walls:0, traps:0, supply:4, tough:160}, {cannon:4, spit:3, bomb:3}, {wide:1}, {guns:['shotgun'], ammo:['acid'], heroes:['click','sprite','nabi']}),

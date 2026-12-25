@@ -47,7 +47,7 @@ export function villageGroups(d, flags = {}) {
   const tab=(id,name,screen)=>({id,name,opens:id,screen});
   const groups=[
     {id:'operations',name:'작전본부',tabs:[tab('levels','지역 선택','scrLevels')]},
-    {id:'training',name:'훈련소',tabs:[tab('status','부대 현황','scrHero'),tab('hero','영웅 편성','scrHero'),{...tab('upg','부대 강화','scrUpg'),only:''},{...tab('ammo','탄종','scrUpg'),only:'ammo',opens:'upg'}]},
+    {id:'training',name:'훈련소',tabs:[tab('status','부대 현황','scrHero'),tab('hero','동료 편성','scrHero'),{...tab('upg','부대 강화','scrUpg'),only:''},{...tab('ammo','탄종','scrUpg'),only:'ammo',opens:'upg'}]},
     {id:'social',name:'모닥불',tabs:[tab('daily','대화','scrSocial')]},
   ];
   const [ops,training]=groups;

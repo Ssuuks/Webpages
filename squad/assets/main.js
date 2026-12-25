@@ -49,7 +49,7 @@ import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
 import { isImmediateAuto } from './battle/hero-auto.js';
-import { heroGrowthForPlayer, trainingCombatNotes, withNextValues, heroBasicStats, statFormat } from './training-guide.js';
+import { heroGrowthForPlayer, trainingCombatNotes, withNextValues, heroBasicStats, powerFormat } from './training-guide.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": productImage('product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01'),
@@ -108,11 +108,11 @@ import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
-import { keepTogether, effectLines, packLines, fillLines, summaryLines } from './text-lines.js';
+import { josa, cardNews, keepTogether, effectLines, packLines, fillLines, summaryLines } from './text-lines.js';
 import { C1_LEVELS, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, BUILD, RARITY, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
+  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, BUILD, RARITY, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, oneDecimal, lvShow, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -488,7 +488,7 @@ function vibe(p) {
 
 /* ---------- 알림 ---------- */
 const resourceHelp = {
-  coins: ['코인', '부대 강화와 영웅 성장에 써요.'],
+  coins: ['코인', '부대 강화와 동료 성장에 써요.'],
   parts: ['부품', '마을 방어 보상 등으로 얻어요. 방어 시설을 강화할 때 써요.'],
   stars: ['별', '병력을 많이 남기면 더 받아요. 써도 줄지 않아요.'],
 };
@@ -1312,7 +1312,7 @@ const trainingView = createTrainingView({
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
   faceEl: formationFaceEl, paintBust: (img, id) => paintBust(img, id, 'serious', stillHero), growthOf: heroGrowthForPlayer,
   combatNotes: (d, id, lv) => trainingCombatNotes(id, lv || heroLvOf(d, id), supLv(d, id)), withNextValues,
-  basicPower: (d, id, lv) => { const s = heroBasicStats(id, lv || heroLvOf(d, id)); return s ? statFormat.format(s.power) : ''; },
+  basicPower: (d, id, lv) => { const s = heroBasicStats(id, lv || heroLvOf(d, id)); return s ? powerFormat.format(s.power) : ''; },
   upgInfo, upgCost,
   // 최종 강화(최종 단계를 찍은 칸이 +N으로 이어짐, 무한모드 효과) — 후반에도 같은 줄 모양으로
   finalOf: (u) => { if (!(finOpenFor(data, u.id) && FINALS[u.id])) return null; const F = FINALS[u.id], n = finLv(data, u.id); return { name: F.name, n, cost: finCost(n), what: F.what, now: F.v(n), next: F.v(n + 1) }; },
@@ -1729,7 +1729,7 @@ function showStoryNote() {
   markTip('story');
   // 단계 2: 새 플레이어는 프롤로그 장면이 대신한다. 이미 진행한 저장은 지난 장면을 본 것으로 치고 이 안내만 한 번
   if (!((data.plays | 0) > 0 || data.maxL > 1)) return false;
-  notice('마을과 이야기가 생겼어요', '구한 사람들이 마을에 모여요\n지난 장면: 정착 후 ‘기록’', [{ label: '알겠어요', primary: true }]);
+  notice('마을과 이야기가 생겼어요', '구한 사람들이 마을에 모여요\n지난 이야기: 정착 후 ‘기록’', [{ label: '알겠어요', primary: true }]);
   return true;
 }
 /* 엔드게임이 생긴 것을 기존 플레이어(아직 엔딩 전)에게 한 번 알린다 */
@@ -2436,7 +2436,7 @@ function tryStart(L, opts = {}) {
     ]);
     return;
   }
-  notice('진행 중인 판이 있어요', `${runName(r)}${eul(r.L)} 포기하고 ${lvName(L, cyc)}${eul(L)} 시작할까요?${counts ? ' 포기한 판은 진 판으로 기록돼요.' : ''}`, [
+  notice('진행 중인 판이 있어요', `${runName(r)}${eul(r.L)} 포기하고\n${lvName(L, cyc)}${eul(L)} 시작할까요?${counts ? '\n포기한 판은 진 판으로 기록돼요.' : ''}`, [
     { label: '포기하고 시작', primary: true, fn: () => withRunSettlement(async()=>{if(await abandonRun(r))startLevel(L,opts);}) },
     { label: '취소' },
   ]);
@@ -2553,10 +2553,10 @@ function fillCard(L) {
   $('cardStory').textContent = cl;
   $('cardRescue').hidden = true;
   $('cardRescue').textContent = '';
-  $('cardNew').textContent = (runCycle===1?c01News(L):'') || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
+  $('cardNew').textContent = cardNews(runCycle===1?c01News(L):'') || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = runCycle===1?UNIT_IDS.find((k) => UNITS[k].unlock === L):null;
   const bb = b.boss;
-  { const band = bb ? bossBand(runCycle, L, tg.tag, runCycle===2 ? c02StageAt(L).bossId : null) : null; $('cardBoss').textContent = band ? band.title === '지역 수문장' ? `보스: ${band.name}` : `보스: ${band.name} — ${band.title}` : ''; }
+  { const band = bb ? bossBand(runCycle, L, tg.tag, runCycle===2 ? c02StageAt(L).bossId : null) : null; $('cardBoss').textContent = band ? band.title === '지역 수문장' ? `보스: ${band.name}` : `보스: ${band.name} — ${band.title.replace(/ /g, '\u00a0')}` : ''; }
   $('cardUnit').hidden = !newUnit;
   $('cardUnit').textContent = newUnit ? `${UNITS[newUnit].name}: ${UNITS[newUnit].desc}` : '';
   return tg;
@@ -3289,7 +3289,7 @@ function tryEndless() {
     return;
   }
   const counts = savedRestartCounts(r);
-  notice('진행 중인 판이 있어요', `레벨 ${r.L}${eul(r.L)} 포기하고 무한모드를 시작할까요?${counts ? ' 포기한 판은 진 판으로 기록돼요.' : ''}`, [
+  notice('진행 중인 판이 있어요', `레벨 ${r.L}${eul(r.L)} 포기하고\n무한모드를 시작할까요?${counts ? '\n포기한 판은 진 판으로 기록돼요.' : ''}`, [
     { label: '포기하고 시작', primary: true, fn: () => withRunSettlement(async()=>{if(await abandonRun(r))startEndless();}) },
     { label: '취소' },
   ]);
@@ -3506,7 +3506,7 @@ let pickAt = 0;           // 카드가 뜬 시각(performance.now)
 let pickArm = null;       // 카드 위에서 새로 누른 손가락 { id, i }
 let pickSel = -1;         // 키보드로 고른 카드(-1: 아직)
 /* 유물의 좋은 점·대신 쪽 글 — 개편 판에서 달라진 것(넓은 탄낭: 슬롯 BUILD.pouch, 증원 카드가 없어 대신 쪽도 없다) */
-const relicGood = (id) => ENDLESS_DEFERRED_RELICS.includes(id) ? '효과는 원정 개편에서 재검토해요. 획득·보유 기록은 유지돼요.' : productContentDescriptions['relic:'+id] ?? (id === 'pouch' && bldOf(s) ? `탄 효과를 ${FX_SLOTS}개 → ${BUILD.pouch}개까지 가질 수 있어요` : RELICS[id].text());
+const relicGood = (id) => ENDLESS_DEFERRED_RELICS.includes(id) ? '지금은 효과가 없어요. 획득 기록은 남아요.' : productContentDescriptions['relic:'+id] ?? (id === 'pouch' && bldOf(s) ? `탄 효과를 ${FX_SLOTS}개 → ${BUILD.pouch}개까지 가질 수 있어요` : RELICS[id].text());
 /* 유물 카드의 '지금 이 판에서는' 한 줄 — 무엇이 실제로 바뀌는지(설명만으로는 감이 안 오는 유물) */
 function relicNow(id) {
   if (!s || !s.endless) return '';
@@ -3545,7 +3545,6 @@ function spPowText(u, lv) {
   return u === 'medic' ? ` · 좀비·보스에게 잃는 병사 −${pct(1 - 1 / (1 + BUILD.med * lv))}%, 회복 +${50 * lv}%` : '';
 }
 /* 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음'). 탄 효과는 전투 수치표(ammoLiveText), 특수병은 간격·범위·위력 */
-const r2 = (x) => Math.round(x * 100) / 100;
 function statOf(k, id, lv) {
   if (!lv) return '없음';
   if (k === 'fx') {
@@ -3554,9 +3553,9 @@ function statOf(k, id, lv) {
   }
   const L = Math.min(lv, BUILD.evo), a = awk(lv), P = BUILD.sp[id];
   const pow = P ? ` · 위력 ×${(P.dmg * (1 + P.lv * (L - 1)) * a).toFixed(1)}` : '';
-  if (id === 'sniper') return `${unitVal('sniper', 'every', L)}초마다${pow}`;
-  if (id === 'rocket') return `${r2(unitVal('rocket', 'every', L) * BUILD.rocket.cd)}초마다 · 반경 ${unitVal('rocket', 'r', L)}m${pow}`;
-  if (id === 'flame') return `${unitVal('flame', 'every', L)}초마다 · 폭 ${unitVal('flame', 'w', L)}m${pow}`;
+  if (id === 'sniper') return `${oneDecimal(unitVal('sniper', 'every', L))}초마다${pow}`;
+  if (id === 'rocket') return `${oneDecimal(unitVal('rocket', 'every', L) * BUILD.rocket.cd)}초마다 · 반경 ${unitVal('rocket', 'r', L)}m${pow}`;
+  if (id === 'flame') return `${oneDecimal(unitVal('flame', 'every', L))}초마다 · 폭 ${unitVal('flame', 'w', L)}m${pow}`;
   if (id === 'medic') return `되살림 ${pct(unitVal('medic', 'share', lv))}% · 잃는 병사 −${pct(1 - 1 / (1 + BUILD.med * lv))}%`;
   return `Lv${lv}`;
 }
@@ -3572,10 +3571,10 @@ function spUp(u, lv) {
   if (u === 'medic' && bldOf(s)) return `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', lv))}%가 돌아와요 · 돌아오는 속도 ×${1 + 0.5 * Math.min(lv, BUILD.evo)}`;   // 55절: 개편 판은 좀비 · 보스 피해만 · 94절: 레벨마다 빨라지는 것도(core specialsUpdate 1 + 0.5 × Lv)
   if (u !== 'rocket' || !bldOf(s)) return UNITS[u].up(lv);
   const L = Math.min(lv, BUILD.evo);
-  return `${Math.round(unitVal('rocket', 'every', L) * BUILD.rocket.cd * 100) / 100}초마다 로켓 · 반경 ${unitVal('rocket', 'r', L)}m · 벽 먼저`;
+  return `${oneDecimal(unitVal('rocket', 'every', L) * BUILD.rocket.cd)}초마다 로켓 · 반경 ${unitVal('rocket', 'r', L)}m · 벽 먼저`;
 }
 const spDesc = (u) => (u === 'rocket' && bldOf(s) ? '벽을 먼저, 없으면 큰 무리를 폭격해요'
-  : u === 'medic' && bldOf(s) ? `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', 1))}%가 돌아와요 — 함정에 잃은 병사는 못 살려요` : UNITS[u].desc);   // 55절 · 94절: 어디에 보이나
+  : u === 'medic' && bldOf(s) ? `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', 1))}%가 돌아와요 — 길의 위험물에 잃은 병사는 못 살려요` : UNITS[u].desc);   // 55절 · 94절: 어디에 보이나
 const spRole = (u) => (u === 'medic' && bldOf(s) ? '좀비·보스에게 잃은 병사를 되살려요' : UNITS[u].role);
 function cardText(c) {
   if(c.k==='growth-body')return {kind:'본대 강화',lead:'기본 화력',from:'',to:'+10%',det:'본대 총알이 더 세져요.',col:'#6CC0FF',icon:'gun'};
@@ -4292,7 +4291,7 @@ function renderPausePanes(box) {
     const on = !miss.length;
     if (!on && miss.length > 1) continue;
     syn.push({ icon: C.need.find((x) => AMMO[x]) ? 'fx_' + C.need.find((x) => AMMO[x]) : C.need[0], short: C.name, syn: true, name: `시너지 ${C.name}${on ? '' : ' (꺼짐)'}`,
-      lines: [comboLine(id), `재료: ${C.need.map(partName).join(' + ')}`, ...(on ? [] : [`${partName(miss[0])}이(가) 있으면 켜져요`])], need: on ? '' : `${partName(miss[0])} 필요`, cls: on ? '' : 'dim' });
+      lines: [comboLine(id), `재료: ${C.need.map(partName).join(' + ')}`, ...(on ? [] : [`${josa(partName(miss[0]), '이', '가')} 있으면 켜져요`])], need: on ? '' : `${partName(miss[0])} 필요`, cls: on ? '' : 'dim' });
   }
   const g2 = pane('② 시너지');
   if (syn.length) for (const it of syn) cell(g2, it);
@@ -4334,7 +4333,7 @@ function pauseSkill(box) {
   button.type='button';
   button.id='pauseSkill';
   const title=document.createElement('b'), detail=document.createElement('span');
-  title.textContent=`${hero.name} Lv.${h.lv}`;
+  title.textContent=`${hero.name} Lv${h.lv}`;
   detail.textContent=hero.skill.name;
   const modeLabel=document.createElement('strong');
   button.setAttribute('aria-label',`대장 ${hero.name} · ${hero.skill.name} 설명`);
@@ -4715,7 +4714,7 @@ function handleEvents(ev) {
       case 'bomb':
         sfx.boom(); vibe(e.touch || e.near ? 40 : 15);
         break;
-      case 'fxSwap': toast(`${fxName(e.from)} Lv${LV(e.fromLv)}을 버리고 ${fxName(e.a)}(으)로 바꿨어요`, 2200); break;   // 44절
+      case 'fxSwap': toast(`${fxName(e.from)} Lv${LV(e.fromLv)}을 버리고 ${josa(fxName(e.a), '으로', '로')} 바꿨어요`, 2200); break;   // 44절
       case 'fxUp':
         // 탄 효과를 얻었다(카드·탄종 상자 — 소리·알림은 그쪽 이벤트가 낸다)
         tip('fx', '같은 탄 효과를 또 얻으면 레벨이 올라요');
@@ -4804,7 +4803,7 @@ function handleEvents(ev) {
       case 'revive': if (e.id === 'supply') { sfx.heal(); vibe([40, 60, 40]); toast(`불굴 보급! ${fmtN(e.n)}명으로 되살아났어요`, 2200); } break;
       case 'stomp': sfx.stomp(); vibe(30); break;
       case 'field': sfx.power(1); vibe(25); toast('야전 병원 · 치료된 병사가 손실을 막았어요 (구간마다 한 번)', 1800); break;   // 24절 치료 + 의무병
-      case 'bossPhase': setBossPats(); toast(`대왕이 ${e.fresh.map((k) => patName(k)).join(' · ')}을(를) 꺼내요`, 1400); break;   // 대왕 문턱(23.4): 새 패턴 아이콘이 밝아진다
+      case 'bossPhase': setBossPats(); toast(`대왕이 ${josa(e.fresh.map((k) => patName(k)).join(' · '), '을', '를')} 꺼내요`, 1400); break;   // 대왕 문턱(23.4): 새 패턴 아이콘이 밝아진다
       case 'enrage': $('bossBar').classList.add('rage'); sfx.enrage(); vibe([30, 40, 30, 40, 60]); if (music) music.setMood(1, true); break;
       case 'bossDead':
         // 격파: 연쇄 폭발 → 큰 폭발 → 팡파르(sfx.bossDead, 3초 남짓). 보스 곡은 그동안 낮췄다가, 무한모드는 다음 구간 곡으로·캠페인은 결과 화면 곡으로 넘어간다
@@ -5147,7 +5146,7 @@ async function showCampaignResult(rec, live = null) {
   if (live) fillResDmg(false); else $('resDmg').textContent = '';   // 39.3: 캠페인은 위 셋만
   renderNear(won);
   const cause = won ? null : !anyInput
-    ? ['한 번도 움직이지 않았어요', FINE ? '마우스를 누른 채 옆으로 끌어 큰 숫자 게이트로 가세요' : '화면을 누른 채 옆으로 끌어 큰 숫자 게이트로 가세요']
+    ? ['한 번도 움직이지 않았어요', FINE ? '마우스를 누른 채 옆으로 끌어 큰\u00a0숫자\u00a0게이트로 가세요' : '화면을 누른 채 옆으로 끌어 큰\u00a0숫자\u00a0게이트로 가세요']
     : CAUSE[s.cause] || CAUSE.foe;
   $('resCause').hidden = won;
   $('resCause').innerHTML = won ? '' : `<b>${cause[0]}</b><span>${cause[1]}</span>`;
