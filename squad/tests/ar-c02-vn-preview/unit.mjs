@@ -153,8 +153,11 @@ test('early field beats are chapter cards, without adding hard dependencies to l
   assert.equal(byId('dawn2_2').after,'br_click_discover');
   assert.equal(byId('c02p03_trace').after,'dawn2_2');
   assert.doesNotMatch(text('c02p02_relay'),/빙수|대장님/);
-  assert.match(text('c02p03_approach'),/따라오세요/);
-  assert.doesNotMatch(text('c02p03_trace'),/따라오세요/);
+  assert.match(text('c02p03_approach'),/따라와/);
+  assert.doesNotMatch(text('c02p03_trace'),/따라와/);
+  // 이슬 talks casually with the squad in both chapters; the one formal line is her running joke.
+  const formal=scenes.flatMap(s=>s.frames).filter(f=>f.who==='sprite'&&/(요|니다|세요)[.?!]?$/.test(f.text)).map(f=>f.text);
+  assert.deepEqual(formal,['……이슬은 이 일을 기억할 것입니다.']);
 });
 
 import {labOpen} from '../../assets/lab.js';
@@ -167,7 +170,7 @@ test('P05 unlock reactions reuse authored lines and play one at a time between t
   assert.equal(byId('chief56').after,'lastline');
   assert.ok(shock.frames.some(f=>f.who==='fox'&&f.text.includes('이리 줘')));
   assert.ok(shock.frames.some(f=>f.who==='narr'&&f.visual.background==='black'));
-  assert.match(text(research.id),/연구소까지.*내 천재성을.*내 설계도.*내일은 걷어드릴게요/);
+  assert.match(text(research.id),/연구소까지.*내 천재성을.*내 설계도.*내일은 걷어 줄게/);
   assert.equal(byId('parade').after,'chief56');
   for(const [s,L,previous] of [[shock,75,'chief56'],[research,80,'chief56']]){
     const def=publishedCatalog.require('narrative-scene','narrative-scene:'+s.id).data;
@@ -200,7 +203,12 @@ test('Eutteum introduces applicable research in the next region, after the event
 
 test('C02 main line keeps its reasons and stages approved boss forms and effects',()=>{
   assert.match(text('c02p02_relay'),/확인 못 한 초소/);
-  assert.match(text('c02p03_approach'),/비석에 새겨진 이름/);
+  assert.match(text('c02p03_approach'),/사상자 없음.*비석에 새겨진 이름/);
+  // Chapter one no longer explains these, so chapter two has to introduce each link before it pays off.
+  assert.match(text('c02p03_trace'),/바구니 뺏어 가 놓고, 더 채워서 돌려줬어.*뽀글이가, 언니였구나/);
+  assert.match(text('c02p04_shutdown'),/그 말버릇.*하나 더/);
+  assert.match(text('c02p05_hq_approach'),/이미 끝났어.*책임자님\?.*네 상사였어/);
+  assert.doesNotMatch(text('c02p05_hq_approach'),/제가 쳤/);
   assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*뽀글이가, 언니였구나/);
   assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*……대장님.*살아 있었다/);
   assert.ok(scenes.flatMap(s=>s.frames).every(f=>f.who!=='narr'||!/지휘관|부대[가는]/.test(f.text)));

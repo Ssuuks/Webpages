@@ -6,7 +6,7 @@ battle_row: "전열"
 v3_growth_role: "공격형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 62
+c01_scene_count: 68
 c02_regions: ["C02-P01","C02-P04","C02-P05","C02-P06"]
 c02_scene_count: 7
 join_kind: "clear"
@@ -50,8 +50,8 @@ hd3_status: "제품 HD3 등록"
 
 - C1-P01 (27장면) · `join_fox` · [원고](../../cast/fox.md)
 - C1-P02 (8장면) · `br_p02_roof` · [원고](../../../../lore/SCENARIO.md)
-- C1-P03 (4장면) · `br_p03_city_entry` · [원고](../../../../lore/SCENARIO.md)
-- C1-P04 (9장면) · `br_fox_daily_15` · [원고](../../cast/fox.md)
+- C1-P03 (5장면) · `br_p03_city_entry` · [원고](../../../../lore/SCENARIO.md)
+- C1-P04 (14장면) · `br_sprite_discover` · [원고](../../cast/sprite.md)
 - C1-P05 (6장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
 - C1-P06 (8장면) · `br_p06_empty_costume` · [원고](../../../../lore/SCENARIO.md)
 
