@@ -4,7 +4,7 @@
 import { buildRaid, newRaid, RAID } from './core.js';
 import { WHO, RAID_LINES, SCENES, raidLine } from './story.js';
 import { isSeen } from './chronicle.js';
-import { townStageInfo } from './town.js';
+import { townPop, townStageInfo } from './town.js';
 import { RAID_GATES, dashText, defenseBadge, raidGateTile, speakerLine } from './settlementart.js';
 import {
   RAID_AT, GUARD, CLASSES, CLASS, classReward, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
@@ -28,7 +28,7 @@ const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt
 
 /** 밤 행렬 경보 · 수비대 막사 · 방어 결과 화면을 만든다. */
 export function createRaidView(ctx) {
-  /* ctx: { data(), defense(command) → M03, notice(command) → N03, sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
+  /* ctx: { data(), defense(command) → M03, notice(command) → N03, sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), returnTown() 전투를 마치고 돌아가기, renderTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();
   let drumFor = '';       // 북소리를 이미 울린 경보(c:k — 한 세션에 한 번)
   let cur = null;         // 지금 시트의 행렬 { c, k, L }
@@ -68,6 +68,8 @@ export function createRaidView(ctx) {
     el.append(h, ul);
     return ul;
   };
+  /* 주민 수는 방어 화면에만 보인다(2026-12-25 사용자 결정): 하는 일이 병력 상한 하나라 상한과 함께 적는다 */
+  const popText = (d) => `주민 ${fmt(townPop(d))}명 · 10명마다 최대 병력 +1명`;
   const due = () => { const d = D(); return guardOn(d) ? raidDue(d) : null; };
 
   /* ---------- 마을 비상: 보랏빛 · 띠 · 북소리 ---------- */
@@ -162,6 +164,7 @@ export function createRaidView(ctx) {
     const ready = guardReady(d);
     const rw = raidReward(d, r.c, r.k);
     $('rdGoReward').textContent = `이기면 ${rewardText(rw)}`;
+    $('rdPop').textContent = popText(d);
     $('rdTotal').textContent = fmt(g.n);
     $('rdReady').textContent = fmt(ready.n);
     $('rdHurt').textContent = fmt(hurtN(d));
@@ -311,12 +314,19 @@ export function createRaidView(ctx) {
       if (L.blocked) li(ul, '공병조가 덩굴을 막았어요');
       if (L.hurt) li(ul, `다친 수비대 ${L.hurt}명이 쉬어요`);
       if (!L.scar && !L.hurt && res.R >= DEF.deep) li(ul, '크게 밀리지는 않아서 시설과 수비대는 무사해요');
-      li(ul, '비상은 끝났어요 — 막든 지든 행렬은 지나가요');
+      li(ul, `${info.name} 행렬은 아직 마을 앞에 있어요 — 다시 막을 수 있어요`);
+      recruitHint(ul, d);
     }
     $('rrTitle').className = 'raid-title ' + (res.won ? 'won' : 'lost');
-    $('rrAgain').hidden = true;
+    again = openSheet;   // 자동 방어로 졌으면 준비 화면에서 방법과 소모품을 다시 고른다
+    $('rrAgain').hidden = res.won || !due();
     $('rrScroll').scrollTop=0;
     ctx.open('result', 'scrRaidRes');
+  }
+  /* 졌을 때 다음에 할 일: 병력 상한이 남았으면 모집을 권한다(상한은 주민 수가 정한다 — guard.guardCap) */
+  function recruitHint(ul, d) {
+    const cap = guardCap(d);
+    if (d.guard && d.guard.n < cap) li(ul, `수비대 막사에서 병력 모집 가능 — 지금 ${fmt(d.guard.n)}명, 최대 ${fmt(cap)}명 (주민 ${fmt(townPop(d))}명)`);
   }
   function go() {
     if(sideBusy)return;
@@ -454,7 +464,7 @@ export function createRaidView(ctx) {
     const rc = recruitCost(d, B);
     const cap = guardCap(d);
     const hurt = hurtN(d);
-    const squadCard = card(s1, `출전 가능 ${fmt(guardReady(d).n)}명`, `수비대 ${fmt(g.n)}/${fmt(cap)}명${hurt ? ` — 부상은 출격 ${g.heal}번 뒤 회복` : ''}`,
+    const squadCard = card(s1, `출전 가능 ${fmt(guardReady(d).n)}명`, `수비대 ${fmt(g.n)}/${fmt(cap)}명 — ${popText(d)}${hurt ? `. 부상은 출격 ${g.heal}번 뒤 회복` : ''}`,
       rc ? { label: costText(rc), sub: `+${rc.n}명`, disabled: !can(d, rc) } : { label: '최대', disabled: true },
       () => act({ type: 'recruit' }, RAID_LINES.recruit.text), !rc);
     if (hurt) squadCard.querySelector('.upg-head').append(defenseBadge('hurt', `부상 ${fmt(hurt)}명`));
@@ -512,7 +522,7 @@ export function createRaidView(ctx) {
     for (const C of CLASSES) {
       if (g.units.some((u) => u.cls === C.id)) continue;
       const open = classOpen(d, C.id);
-      const eff = open ? C.what : C.afterL ? `1장 레벨 ${C.afterL} 클리어 필요` : `${C.k}번째 밤 행렬 방어 성공 필요 (놓치면 다음 경보 때)`;
+      const eff = open ? C.what : C.afterL ? `1장 레벨 ${C.afterL} 클리어 필요` : `${C.k}번째 밤 행렬 방어 성공 필요 (실패하면 다음 경보 때)`;
       const btn = !open ? { label: '잠김', disabled: true } : full ? { label: '칸 없음', disabled: true } : { label: costText(uc), sub: `모집 · ${partsText(uc)}`, disabled: !can(d, uc) };
       card(s3, C.name, eff, btn, () => act({ type: 'hire-unit', id: C.id }, `${C.name} 합류!`), !open);
     }
@@ -577,6 +587,7 @@ export function createRaidView(ctx) {
       li(ul, g && g.hurt > 0 ? `수비대는 줄지 않아요 — ${g.hurt}명이 다쳐 출격 ${g.heal}번 쉬어요` : '수비대는 줄지 않아요');
       if (res.unit) { const u = d.guard.units.find((x) => x.id === res.unit); if (u) li(ul, `${CLASS[u.cls].name}도 쉬어요(출격 ${u.hurt}번)`); }
       li(ul, `${info.name} 행렬은 아직 마을 앞에 있어요 — 다시 막을 수 있어요`);
+      recruitHint(ul, d);
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
     const stats=getFacilityResultStats(s);
@@ -592,10 +603,12 @@ export function createRaidView(ctx) {
         li(list,FAC[f.id].name+' Lv'+f.level+' · '+(items.join(' · ')||'작동 기록 없음')+(f.state==='BROKEN'?' · 파손 (다음 방어전 자동 복구)':f.state==='INACTIVE'?' · 고장 (수리 필요)':''));
       }
     }
+    again = restart;
     $('rrAgain').hidden = won || !due();
     $('rrScroll').scrollTop=0;
     ctx.open('result', 'scrRaidRes');
   }
+  let again = restart;   // 결과 화면의 '다시 막기'가 할 일
   function restart() {
     const r = due();
     if (r) start(r); else ctx.goTitle();
@@ -622,9 +635,9 @@ export function createRaidView(ctx) {
   });
   $('rdAuto').addEventListener('click', () => { ctx.sfx.click(); side('auto'); });
   $('rdHire').addEventListener('click', () => { ctx.sfx.click(); side('hire'); });
-  $('rrAgain').addEventListener('click', () => { ctx.sfx.click(); restart(); });
+  $('rrAgain').addEventListener('click', () => { ctx.sfx.click(); again(); });
   $('rrBarracks').addEventListener('click', () => openBarracks('result'));
-  $('rrTown').addEventListener('click', () => { ctx.sfx.click(); ctx.goTitle(); });
+  $('rrTown').addEventListener('click', () => { ctx.sfx.click(); ctx.returnTown(); });
 
   return {
     renderBand, openSheet, openBarracks, finish, restart,

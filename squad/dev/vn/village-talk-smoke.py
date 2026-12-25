@@ -112,8 +112,9 @@ with sync_playwright() as pw:
     if 'a' in parts:
         p,errors=open_game(browser,14,False)
         tap(p,'#landingPlay');sortie(p,'#levelGrid .cur');until(p,'p01_boss');read(p,'a0-boss',[1])
-        assert battle(p)=='won';tap(p,'#resPrimary');until(p,'dawn1_1');read(p,'a1-dawn',[4])
+        assert battle(p)=='won';until(p,'dawn1_1');assert p.locator('#scrResult').is_hidden();read(p,'a1-dawn',[4])
         until(p,'p01_settlement');print('\n'.join(read(p,'a2-settle')))
+        until(p,'#scrResult');assert p.locator('#scrResult .result-actions button:visible').all_inner_texts()==['마을로'];p.screenshot(path=shots/'a2-result.png');tap(p,'#resPrimary')
         p.wait_for_function("window.__squad.mode==='title'");p.wait_for_timeout(1800)
         assert scene(p) is None,'the first village entry belongs to the guide';p.screenshot(path=shots/'a3-first-village.png')
         sortie(p,'#btnPlay');until(p,'c1p02_ep0');print('\n'.join(read(p,'a4-morning')))
@@ -123,7 +124,7 @@ with sync_playwright() as pw:
         assert p.locator('#scrUpg').get_attribute('data-ssd-train') is not None
         tap(p,'#upgBack');until(p,'#cardGo')
         assert p.evaluate("__squad.mode==='card' && __squad.state.L===16")
-        outcome=battle(p);p.wait_for_timeout(2500);p.screenshot(path=shots/'a5-result.png')
+        outcome=battle(p);until(p,'#scrResult');p.wait_for_timeout(1500);p.screenshot(path=shots/'a5-result.png')
         assert p.locator('#scrResult .result-actions button:visible').all_inner_texts()==['다음 레벨' if outcome=='won' else '다시 도전','마을로']
         print('L16',outcome,p.locator('#scrResult').inner_text().replace('\n',' | ')[:500])
         tap(p,'#resMenu')
@@ -164,12 +165,12 @@ with sync_playwright() as pw:
             if p.locator('#rrTown').is_visible():break
         print(clear,p.locator('#rrTitle').inner_text(),p.evaluate("window.__squad.data.guard.open"));return p,errors
     if 'd' in parts:
-        p,errors=defend(30);tap(p,'#rrTown');until(p,'c1_unlock_sniper');print('\n'.join(read(p,'d30')))
+        p,errors=defend(28);tap(p,'#rrTown');until(p,'c1_unlock_sniper');print('\n'.join(read(p,'d30')))
         p.wait_for_timeout(1500);assert any('저격조' in x for x in p.locator('#scrNotice .notice-row').all_inner_texts());p.screenshot(path=shots/'d30-notice.png')
         assert not errors,errors
     # E. straight from the result to the barracks: hiring first still plays the scene, then the class is hired.
     if 'e' in parts:
-        p,errors=defend(30);tap(p,'#rrBarracks');p.wait_for_timeout(600)
+        p,errors=defend(28);tap(p,'#rrBarracks');p.wait_for_timeout(600)
         hire=p.locator('.upg',has_text='저격조').locator('button').first
         p.evaluate("[...document.querySelectorAll('[data-panel]')].filter(b=>!b.hidden&&/병과/.test(b.textContent)).forEach(b=>b.click())");p.wait_for_timeout(300)
         hire.scroll_into_view_if_needed();p.screenshot(path=shots/'e0-barracks.png');hire.tap();p.wait_for_timeout(500)
@@ -199,5 +200,5 @@ with sync_playwright() as pw:
         p,errors=open_game(browser,clear,True);tap(p,'#landingPlay');p.wait_for_function("window.__squad.mode==='title'",timeout=15000)
         p.evaluate('window.talkTroops=400');sortie(p,'#btnPlay');outcome=battle(p);print('##',clear+1,outcome)  # extra soldiers: this checks the scene, not the balance
         assert outcome=='won',outcome
-        tap(p,'#resPrimary');until(p,want);print('\n'.join(read(p,f'c{clear+1}-join')));assert not errors,errors;p.context.close()
+        until(p,want);assert p.locator('#scrResult').is_hidden();print('\n'.join(read(p,f'c{clear+1}-join')));until(p,'#scrResult');assert not errors,errors;p.context.close()
     browser.close()

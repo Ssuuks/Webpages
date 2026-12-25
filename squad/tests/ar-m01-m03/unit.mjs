@@ -158,9 +158,14 @@ test('M03 auto / hire charge the quoted price, pay the side reward and record ho
   const rw=won?D.sideReward(d,due.c,due.k,how):{coin:0,parts:0,woke:0};
   assert.equal(a.wallet.balances[C],d.coins-(auto?D.autoCost(d):D.hireCost(d,due.k))-fee.coin+rw.coin);
   assert.equal(a.wallet.balances[P],d.parts-fee.parts+(rw.parts??0));
-  assert.equal(a.defense.raid.done[due.L],won?how:'lost');assert.equal(a.defense.raid.woke,s.raid.woke+(rw.woke??0));
+  assert.equal(a.defense.raid.done[due.L],won?how:undefined);assert.equal(a.defense.raid.woke,s.raid.woke+(rw.woke??0));
   if(won)assert.deepEqual(a.defense.fort,s.fort);
-  else assert.ok(a.outcome.loss&&(a.defense.fort.sleep>s.fort.sleep||a.defense.fort.scar.length>s.fort.scar.length),JSON.stringify(a.outcome));
+  else { // a loss keeps the alarm: the same raid can be tried again until it is stopped (2026-12-25 user decision)
+   assert.ok(a.outcome.loss);const after=flat(ctx,a.defense,w);
+   assert.deepEqual(G.raidDue(after),due);assert.equal(G.raidBlocks(after,due.c,1e3),true);assert.equal(D.autoOpen(after),true);
+   const again=must(reduceDefense(a.defense,ctx,{...cmd,rolls:[0,0.2]},port(w)));
+   assert.equal(again.outcome.won,true);assert.equal(G.raidDue(flat(ctx,again.defense,w)),null);
+  }
   assert.equal(reduceDefense(s,ctx,cmd,port(wallet())).ok,false);
  }
 });

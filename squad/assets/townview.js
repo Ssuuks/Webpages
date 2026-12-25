@@ -1,7 +1,7 @@
 /* Static village illustration + unlocked functional menus. No map engine,
    object placement, camera, geometry or new progress state. */
-import { BUILDINGS, townPopInfo, townDay, townStageInfo, dayPhase } from './town.js';
-import { alertAt, markAlert } from './alerts.js';
+import { BUILDINGS, townDay, townStageInfo, dayPhase } from './town.js';
+import { alertAt } from './alerts.js';
 import { labOpen } from './lab.js';
 import { boardOpen } from './fieldview.js';
 import { biomeOf, MATES } from './roster.js';
@@ -80,7 +80,7 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){e.stopPropagation();selectMenu(false,true);}});
   $('btnTownMates').addEventListener('click',()=>onOpen(BUILDINGS.find(b=>b.id==='lodge')));
   // SSD7 home: same openers as the group tabs (existing openBuilding checks unlocks).
-  for(const [id,opens] of [['btnTownLevels','levels'],['btnTownGear','hero'],['btnTownLog','past'],['btnTownDefense','guard']])
+  for(const [id,opens] of [['btnTownLevels','levels'],['btnTownGear','hero'],['btnTownLog','past']])
     $(id).addEventListener('click',()=>onOpen({opens}));
   $('townNewsOpen').addEventListener('click',()=>onNewsOpen?.());
   newsClose.addEventListener('click',()=>{news.hidden=true;if(onNewsClose?.())newsClose.focus({preventScroll:true});else $('btnPlay').focus({preventScroll:true});});
@@ -91,7 +91,6 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     root.dataset.tier=settled?townStageInfo(d).tier:'tent';
     root.dataset.phase=dayPhase(d).id;
     $('townStage').textContent=settled?biomeOf(P01_END).name:'정착 전'; // 첫 정착지(P01 끝 지역) 이름
-    $('townPop').textContent='주민 '+townPopInfo(d).total+'명';
     $('townDay').textContent=(townDay(d)+1)+'일째 · '+dayPhase(d).name;
     const groups=villageGroups(d,flags);
     const groupAlert=g=>alertAt(alerts,g.id);
@@ -104,8 +103,6 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     }
     $('btnFacilities').hidden=true;$('btnTownGuard').hidden=true;$('btnTownCamp').hidden=true;
     $('btnTownMates').hidden=settled;
-    $('btnTownDefense').hidden=!(settled&&flags.guardOpen);
-    markAlert($('btnTownDefense').querySelector('b'),alertAt(alerts,'operations','guard')||alertAt(alerts,'operations','fort'));
     selectMenu(menuOpen);
   }
   return {
