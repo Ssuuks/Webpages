@@ -8,7 +8,8 @@ import {createProductBattleContent} from '../../assets/battle/product.js';
 import {createRaidSession} from '../../assets/battle/raid-session.js';
 import {syncCampaignView} from '../../assets/battle/campaign-view.js';
 import {planFolk} from '../../assets/mode/defense.js';
-import {folkRaster,FOLK_LOOKS,FOLK_FRAMES} from '../../assets/pix/folk.js';
+import {readFileSync} from 'node:fs';
+import {folkCell,FOLK_SHEET,FOLK_LOOKS,FOLK_FRAMES,FOLK_CELL} from '../../assets/pix/folk.js';
 
 const content=await createProductBattleContent();
 const ALL=['barricade','tower','lamp','bell','magazine','infirmary','mg_tower','mortar'];
@@ -82,10 +83,16 @@ test('시설이 한 일이 화면 이벤트로 나온다',()=>{
   assert.ok(Number.isFinite(shell.hitX)&&Number.isFinite(shell.hitZ)&&shell.impactTick>0);
 });
 
-test('주민 도트는 모습마다 두 걸음이고 빈칸이 아니다',()=>{
-  for(let i=0;i<FOLK_LOOKS;i++){
-    const two=Array.from({length:FOLK_FRAMES},(_,f)=>folkRaster(i,f));
-    assert.ok(two.every(r=>r.a.some(Boolean)));
-    assert.notDeepEqual(two[0].a,two[1].a);
+test('주민 그림은 제품 캐시에 들어 있고 모든 칸이 시트 안에 있다',()=>{
+  const bytes=readFileSync(new URL('../../'+FOLK_SHEET,import.meta.url)),at=bytes.indexOf('VP8L')+9,bits=bytes.readUInt32LE(at);
+  assert.deepEqual([(bits&0x3fff)+1,((bits>>14)&0x3fff)+1],[FOLK_CELL*FOLK_FRAMES,FOLK_CELL*FOLK_LOOKS]);
+  assert.match(readFileSync(new URL('../../sw.js',import.meta.url),'utf8'),/'\.\/assets\/pix\/folk-walk\.webp'/);
+  const seen=new Set();
+  for(let g=0;g<4;g++)for(let i=0;i<3;i++)for(let t=0;t<FOLK_FRAMES;t++){
+    const {sx,sy}=folkCell(g,i,t);
+    assert.ok(sx>=0&&sx<FOLK_CELL*FOLK_FRAMES&&sy>=0&&sy<FOLK_CELL*FOLK_LOOKS);
+    seen.add(sx+','+sy);
   }
+  assert.equal(seen.size,FOLK_LOOKS*FOLK_FRAMES);
+  assert.equal(new Set([0,1,2].map(i=>folkCell(0,i,0).sy)).size,3,'한 무리의 세 사람은 서로 다르게 생겼다');
 });

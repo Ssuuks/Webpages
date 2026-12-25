@@ -25,7 +25,7 @@ import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-
 import { SPECIAL_ART, SPECIAL_CAPTIVE_SHEET, specialArt, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { Raster, frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS } from './pix/townprops.js';
-import { folkRaster, FOLK_LOOKS, FOLK_FRAMES } from './pix/folk.js';
+import { folkCell, FOLK_SHEET, FOLK_CELL, FOLK_FOOT, FOLK_TALL } from './pix/folk.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
@@ -1293,8 +1293,6 @@ export function createRenderer(cvs, opt = {}) {
     const key=id+':'+lv;
     facilityArt.set(key,atlas.rasterRec('facility:'+key,()=>facilityRaster(id,lv),true));
   }
-  const folkArt = Array.from({length:FOLK_LOOKS*FOLK_FRAMES},(_,i)=>
-    atlas.rasterRec('folk:'+i,()=>folkRaster(Math.floor(i/FOLK_FRAMES),i%FOLK_FRAMES),true));
   atlas.flush();
   const font = createFont(atlas);
   const ground = createGround();
@@ -6991,22 +6989,28 @@ export function createRenderer(cvs, opt = {}) {
     if (raidFacilities.magazine) shown('magazine', 'crates', ROAD * 0.78, z + 17, 1.35);
   }
 
-  /* 홀린 주민 한 무리: 셋까지 그리고 머리 위에 합류하는 사람 수를 적는다. 등불 빛으로 밤길에서 먼저 눈에 띈다. */
+  /* 홀린 주민 한 무리: 셋까지 그리고 머리 위에 합류하는 사람 수를 적는다. 등불 빛으로 밤길에서 먼저 눈에 띈다.
+     그림은 방어전에서 처음 쓸 때 받는다. 받는 동안에는 등불 빛과 숫자만 보인다. */
   const folkLabels = [];
+  let folkArt = null;
   function drawFolk(s, g, lag) {
-    const z = g.z + s.raid.front.folkRule.speed * lag, step = reduce ? 0 : Math.floor(s.t * 5), shown = Math.min(3, g.n);
+    if (!folkArt && typeof Image === 'function') { folkArt = new Image(); folkArt.decoding = 'async'; folkArt.onload = () => { dirty = true; }; folkArt.src = new URL(FOLK_SHEET, new URL('../', import.meta.url)).href; }
+    const z = g.z + s.raid.front.folkRule.speed * lag, step = reduce ? 0 : Math.floor(s.t * 9), shown = Math.min(3, g.n);
     let top = null;
-    for (let i = shown - 1; i >= 0; i--) {
-      const dx = (i - (shown - 1) / 2) * 0.8, dz = i === 1 ? 0.5 : 0;
+    for (const i of [1, 0, 2]) {   // 가운데 사람이 한 걸음 뒤
+      if (i >= shown) continue;
+      const dx = (i - (shown - 1) / 2) * 0.95, dz = i === 1 && shown > 2 ? 0.7 : 0;
       if (!project(view, g.x + dx, 0, z + dz)) continue;
-      const art = folkArt[((g.id + i) % FOLK_LOOKS) * FOLK_FRAMES + (step + i) % FOLK_FRAMES], h = Math.max(5, Math.round(1.45 * P.s)), w = Math.round(h * art.w / art.h);
-      const x = Math.round(P.x - w / 2), y = Math.round(P.y - h);
-      shadowAt(g.x + dx, z + dz, 0.34, 'rgba(20,12,28,.35)');
-      ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#FFD36B'; ellipse(x + w * 0.82, y + h * 0.75, w * 0.42, h * 0.27); ctx.restore();
-      ctx.drawImage(art.img, art.sx, art.sy, art.w, art.h, x, y, w, h);
-      top = Math.min(top ?? y, y);
+      const k = 1.7 * P.s / FOLK_TALL, size = Math.max(6, Math.round(FOLK_CELL * k)), x = Math.round(P.x - size / 2), y = Math.round(P.y - FOLK_FOOT * k), cell = folkCell(g.id, i, step), label = P.y - FOLK_TALL * k;
+      shadowAt(g.x + dx, z + dz, 0.4, 'rgba(20,12,28,.35)');
+      ctx.save();
+      ctx.globalAlpha = 0.16; ctx.fillStyle = '#FFD36B'; ellipse(x + size * 0.68, y + FOLK_FOOT * k, size * 0.24, size * 0.08);
+      ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = k < 1;
+      if (folkArt?.naturalWidth) ctx.drawImage(folkArt, cell.sx, cell.sy, FOLK_CELL, FOLK_CELL, x, y, size, size);
+      ctx.restore();
+      top = Math.min(top ?? Infinity, label);
     }
-    if (top !== null && project(view, g.x, 0, z)) folkLabels.push({ text: '+' + g.n, x: P.x, y: top - 7 });   // 총알에 가리지 않게 맨 위에서
+    if (top !== null && project(view, g.x, 0, z)) folkLabels.push({ text: '+' + g.n, x: P.x, y: Math.round(top) - 8 });   // 총알에 가리지 않게 맨 위에서
   }
 
   function drawFacilityFx(s){
