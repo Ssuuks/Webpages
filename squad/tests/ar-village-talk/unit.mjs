@@ -2,6 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {newsRows} from '../../assets/brstate.js';
+import {newsSeenAt} from '../../assets/newsview.js';
 import {boot} from '../ar-a01/fixtures.mjs';
 import {sceneUpcoming} from '../../assets/app/commands.js';
 import {TOWN_TALK,TOWN_UNLOCK} from '../../assets/c02-scenes.js';
@@ -180,7 +183,9 @@ test('the return flow runs talk before the notice, only after a finished sortie'
   assert.match(main,/goTitle\(true, false, true\);/,'the village scene opens on arrival, before the menu shows');
   assert.match(main,/let townTalked = true;/,'opening the app never covers the village menu');
   assert.match(main,/if \(paid\) townTalked = false;/);
-  assert.match(main,/story\.hasDue\(TOWN_NEW\) \? TOWN_NEW : story\.hasDue\(TALK\)/,'unlock scenes come first');
+  assert.match(main,/\(!townTalked \|\| unlockOwed\) && story\.hasDue\(TOWN_NEW\) \? TOWN_NEW : !townTalked && story\.hasDue\(TALK\)/,
+    'unlock scenes come first and survive a restart; daily talk stays return-only');
+  assert.match(main,/let unlockOwed = true;/);
   assert.match(main,/clearRaidSettlement\(p\.id\);townTalked=false;/,'a defence win counts as a return');
   assert.equal(conditionValue({kind:'fact',fact:{kind:'feature-new',id:'heavy'}},()=>undefined),undefined);
 });
@@ -244,4 +249,27 @@ test('a pending raid blocks only levels that are not cleared yet, and every way 
  const start=main.slice(main.indexOf('function tryStart('),main.indexOf('const withRunSettlement'));
  assert.match(start,/if \(!opts\.sceneRoute && raidBlocks\(data, cyc, L\)\) \{ openForcedRaid\(\); return; \}/);
  assert.ok(start.indexOf('raidBlocks')<start.indexOf('startLevel('),'checked before any battle starts');
+});
+
+
+test('a fast inbox shortcut still acknowledges the destination while the read mark is saving',async()=>{
+  const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  const code=main.slice(main.indexOf('function readNewsAt(screen)'),main.indexOf('let renderingSceneRoute = false;'));
+  assert.ok(code.includes('async function settleNews'));
+  const data={town:{news:[{k:'quest',L:1},{k:'send',id:'mungchi'}],newsIds:[7,8],newsSerial:8}};
+  const questToken=newsRows(data)[0].token;
+  let release;const mark=new Promise(resolve=>release=resolve),calls=[];
+  const app={readOnly:false};
+  const fixture={mode:'quest',newsWritePending:false,shownTownNews:null,app,data,
+    BR:{newsRows},newsSeenAt,bondWaiting:()=>true,renderTitle(){},showTownNews(){},toast(){},
+    brActions:{confirmNewsRows(tokens){calls.push([...tokens]);return mark;}}};
+  const api=vm.runInNewContext(code+';({readNewsAt,settleNews})',fixture);
+  const saving=api.settleNews(()=>mark);
+  assert.equal(fixture.newsWritePending,true);
+  api.readNewsAt('scrQuests');
+  assert.deepEqual(calls,[[questToken]],'queue only the quest row even if marking the inbox read is still pending');
+  app.readOnly=true;api.readNewsAt('scrPet');
+  assert.equal(calls.length,1,'read-only tabs cannot acknowledge rows');
+  release({ok:true});await saving;
+  assert.equal(fixture.newsWritePending,false);
 });

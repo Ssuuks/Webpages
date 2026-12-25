@@ -11,7 +11,7 @@ import { NEWS_MAX } from './brstate.js';
 export { NEWS_MAX };   // 마을 알림 보관 수(ENGINE.md 2절)
 export { labOpt };
 /* 알림 하나의 화면 글 */
-export function newsText(n) { return n && n.k === 'bond' ? bondText(n) : n && n.k === 'quest' ? questText(n) : n && n.k === 'send' ? sendText(n) : n && n.k === 'lab' ? labText(n) : decoText(n); }
+export function newsText(n) { return n && n.k === 'unlock' ? `${n.name} — ${n.text}` : n && n.k === 'bond' ? bondText(n) : n && n.k === 'quest' ? questText(n) : n && n.k === 'send' ? sendText(n) : n && n.k === 'lab' ? labText(n) : decoText(n); }
 /* 마을 띠(두 줄)의 짧은 글. 자세한 내용은 띠를 눌러 여는 목록에 있다 */
 export function newsBand(n) {
   const text = newsText(n);

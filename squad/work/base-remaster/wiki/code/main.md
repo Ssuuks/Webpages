@@ -83,7 +83,7 @@
 | `deferSettlement` |  |  |  |
 | `deltaOf` |  |  |  |
 | `discardUnusable` |  |  | 다시 이을 수 없는 battle 기록(규칙 변경 · 손상)은 정산 없이 비운다 — 진 판으로 세지 않는다(기존 정책) |
-| `dismissTownNews` |  |  |  |
+| `dismissTownNews` |  |  | ×: 띠에 보이는 소식 하나를 봤다고 표시한다 |
 | `endTutorial` |  |  |  |
 | `endlessBest` |  |  |  |
 | `endlessMapOpen` |  |  | BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만) |
@@ -199,7 +199,7 @@
 | `openPick` |  |  | 카드를 띄운다('offer' 이벤트, 또는 이어하기·일시정지 뒤 아직 떠 있는 카드) |
 | `openSaveSlot` |  |  |  |
 | `openSocial` |  |  | back: 편성에서 왔으면 뒤로가 편성(고르던 칸 그대로)으로 간다 |
-| `openTownNews` |  |  | 알림 띠를 누르면 쌓인 소식을 모두 연다 |
+| `openTownNews` |  |  | 알림 띠를 누르면 알림함을 연다 |
 | `openUpg` |  |  |  |
 | `openVillagePast` |  |  |  |
 | `ownLoadout` |  |  | 이 저장이 실제로 들고 가는 강화(3패 지원 크기: 기대 강화보다 모자라면 그만큼 더 준다) |
@@ -207,7 +207,7 @@
 | `ownerAct` |  |  |  |
 | `ownsRun` |  |  |  |
 | `pSpMore` |  |  | 일시정지와 이어하기 모두 목록 맨 위에서 공통 스크롤 표시를 갱신한다 |
-| `paintTownNews` |  |  | 띠 그리기만. 읽지 않은 소식이 있으면 마을에 있는 동안 늘 보인다(renderTitle) |
+| `paintTownNews` |  |  | 띠 그리기만. 알림함에 남은 것이 있으면 마을에 있는 동안 늘 보인다(renderTitle) |
 | `partName` |  |  |  |
 | `patIcons` |  |  | 보스 이름 옆 패턴 아이콘(23.5): 일반 보스 1개, 대왕은 다섯 — 켜짐(on)·지나감(past)·아직(next) |
 | `pause` |  |  |  |
