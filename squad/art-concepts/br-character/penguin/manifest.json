@@ -1100,7 +1100,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.penguin"
+        "product.campfire.penguin.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01.gif",
@@ -1140,6 +1140,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 27572,
+        "sha256": "4c2abed55e082c1f7ec9c0d237d8b8d6a9a43e7f4df14d6d6a9a03266d9afa76",
+        "gitBlobSha": "37fde1ce4807f2099e7f051831ae44b19db421a4",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.penguin.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -1239,7 +1255,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "6d0886534144f2e2eafe18b3070d281ad76f62b2",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -1297,6 +1313,44 @@
             "entry": "squad/art-concepts/br-character/penguin/bangul-happy-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/penguin/bangul-happy-gemini-v02-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 27462,
+          "sha256": "ce9c4c945f55eae292b62227c3339ec4ffe021749c90aeac421f352353414796",
+          "gitBlobSha": "1675333cc15ea4aaeb1824489a128f8a2feaf6f4",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.penguin.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/penguin/bangul-happy-gemini-v02-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 534394,
+          "sha256": "de868635359cc9144ba7930747f6a27f7bca1dfcd183a87ed2a8a67a52d0788a",
+          "gitBlobSha": "9389eddf0255496f8a4eee367bd9a20c110b1931",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.penguin.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "88b81bd8b24a8a27158406c593be7fb0d13b36e6f1156440a62323fa42053e8b",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -1305,7 +1359,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "d6e34deaef7ea482d34fbfb8700ea11b8bada920",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -1363,6 +1417,44 @@
             "entry": "squad/art-concepts/br-character/penguin/bangul-sad-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/penguin/bangul-sad-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 24482,
+          "sha256": "871285ca3e37a508a59c9756140d7187bdfa08c3f4a52dd7b3fe276533071370",
+          "gitBlobSha": "9a739da044696b4425fc776022537cccbc07f6a8",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.penguin.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/penguin/bangul-sad-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 490682,
+          "sha256": "6cb941a738659e0292bbd37ca78e5d4c0dc3674766a8966166b3cdb27f6171a8",
+          "gitBlobSha": "119cc9e611beb19dc59ebdd5a52a3f4a13e6bf90",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.penguin.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "23390558d8f4a97088a3dcd3d4a5b9557b31150981e398190d357a72a1a2f8e1",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -1371,7 +1463,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "a37a8994b9d5969553e8594f9dbd198fa02bdce3",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -1429,6 +1521,44 @@
             "entry": "squad/art-concepts/br-character/penguin/bangul-serious-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/penguin/bangul-serious-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 29484,
+          "sha256": "d00cff8378b3032faabf7d7fdc7c46b2ce4f2b1c5d50f9c7fedda435f24d2341",
+          "gitBlobSha": "84b5bd6f206f7c8809991f18058edb41a37ea998",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.penguin.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/penguin/bangul-serious-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 563810,
+          "sha256": "f5d43c062ff683016b5e0e8cd8a1e86be2df678c100058a64b32d6c38bc6c3bd",
+          "gitBlobSha": "5b94593d85b02c4b48ee6096b7f5817b95d4b872",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.penguin.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "8933dc3c3b468d8e505e77958cfd3925209c6c86cf52f5c2d9a05ccfe1b22bee",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -1437,7 +1567,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "5b099454ff18908d9bb2f76dd6d196c225a41631",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -1495,6 +1625,44 @@
             "entry": "squad/art-concepts/br-character/penguin/bangul-signature-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/penguin/bangul-signature-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 25498,
+          "sha256": "b3d627f1aa4856b800b9e58c239ede966786a2d9115cb71504f7e54481be88bf",
+          "gitBlobSha": "0a38a5b7c6c7613cb047327c5313965fc55e0bd3",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.penguin.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/penguin/bangul-signature-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 513012,
+          "sha256": "913b5172a633c0e7dbc3bb37a50f2a049d15e08e3ea9e542994583c25c04dd3b",
+          "gitBlobSha": "06c27e0fd8ed1aff6302dfdeb1ed1a65a9270ba4",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.penguin.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "4b82391d8d3204351efd00f124c9d3bdc6847b29404dd60451ee073bfd4917f8",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],

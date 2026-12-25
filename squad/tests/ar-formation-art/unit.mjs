@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {BUST_TOP,disposeBust,formationPortrait,guideLine,paintBust,resultGuide,warmBusts} from '../../assets/settlementart.js';
+import {BUST_TOP,campMood,paintCamp,disposeMotion,formationPortrait,guideLine,paintBust,resultGuide,warmBusts} from '../../assets/settlementart.js';
 import {PRODUCT_IMAGE_ROLES} from '../../assets/product-image-art.generated.js';
 import {RAID_LINES} from '../../assets/story.js';
 import {VN_STILLS} from '../../assets/vn-pose.js';
@@ -91,7 +91,7 @@ const FOLDER={fox:'moru-sol'};
 test('every hero has a registered bust per mood: stills ship in the shell, motions load on demand, headroom matches the art manifest',()=>{
   const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
   const shell=sw.slice(sw.indexOf('const SHELL ='),sw.indexOf('const TOWN_PLATES'));
-  const lazy=sw.slice(sw.indexOf('const BUST_ART ='),sw.indexOf('const DEV_VN'));
+  const lazy=sw.slice(sw.indexOf('const HERO_MOTIONS ='),sw.indexOf('const DEV_VN'));
   assert.deepEqual(Object.keys(BUST_TOP).sort(),[...LEAD_IDS].sort());
   for(const id of LEAD_IDS){
     const manifest=JSON.parse(readFileSync(new URL(`../../art-concepts/br-character/${FOLDER[id]??id}/manifest.json`,import.meta.url)));
@@ -148,7 +148,7 @@ test('a bust shows its still first, swaps only the visible hero, and stays still
   wait();await done(1);assert.equal(a.src,role('cat','base','motion'));
   a.src='playing';paintBust(a,'cat','base');assert.equal(a.src,'playing','같은 그림은 처음부터 다시 재생하지 않는다');
   paintBust(a,'cat','base',()=>true);assert.equal(a.src,role('cat','base','still'),'저사양을 켜면 정지 컷으로 돌아온다');
-  paintBust(a,'cat','base');wait();await done(2);assert.equal(a.src,role('cat','base','motion'),'다시 끄면 같은 그림도 움직인다');
+  paintBust(a,'cat','base');assert.equal(a.src,role('cat','base','motion'),'다시 끄면 같은 그림도 움직인다. 받아 둔 모션은 정지 컷을 거치지 않는다');assert.equal(loads.length,2);
   const f=img();paintBust(f,'fox','sad');wait();await done(-1,false);assert.equal(f.src,role('fox','sad','still'));paintBust(f,'fox','sad');wait();
   assert.equal(loads.filter(x=>x.src===role('fox','sad','motion')).length,2,'못 받은 모션은 다음에 다시 받는다');
   const n=loads.length,b=img();paintBust(b,'click','sad',()=>true);wait();
@@ -169,7 +169,7 @@ test('a hidden tab or a screen left early downloads nothing, and the motion star
   const before=count(), requests=loads.length;
   for(let i=0;i<100;i++){
     const removed=img();paintBust(removed,'fox','serious');see();
-    disposeBust(removed);removed.isConnected=false; // 훈련소 재렌더
+    disposeMotion(removed);removed.isConnected=false; // 훈련소 재렌더
   }
   const detached=img();paintBust(detached,'fox','serious');see();
   detached.isConnected=false;detached.onScreen=false;wait();
@@ -177,20 +177,50 @@ test('a hidden tab or a screen left early downloads nothing, and the motion star
   assert.equal(loads.length,requests,'없어진 그림의 모션은 받지 않는다');
 }));
 
+test('campfire heroes keep a still cut from the same motion for every mood, registered with the shipped bytes',()=>{
+  const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
+  const shell=sw.slice(sw.indexOf('const SHELL ='),sw.indexOf('const TOWN_PLATES')),lazy=sw.slice(sw.indexOf('const HERO_MOTIONS ='),sw.indexOf('const DEV_VN'));
+  const read=path=>readFileSync(new URL('../../'+path.replace(/^(?:squad|\.)\//,''),import.meta.url)),sha=path=>createHash('sha256').update(read(path)).digest('hex');
+  for(const id of LEAD_IDS){
+    const folder={fox:'moru-sol'}[id]||id,pilot=JSON.parse(read(`art-concepts/br-character/${folder}/manifest.json`)).motionPilot;
+    for(const mood of ['base','happy','sad','serious','signature']){
+      const still=PRODUCT_IMAGE_ROLES[`product.campfire.${id}.${mood}.still`],motion=PRODUCT_IMAGE_ROLES[`product.campfire.${id}.${mood}.motion`];
+      const entry=mood==='base'?pilot.campfireMotion:pilot.expressionMotions.find(x=>x.expression===mood),made=mood==='base'?entry:entry.productMotion;
+      assert.equal('squad/'+still.slice(2),entry.productStill.path);assert.equal('squad/'+motion.slice(2),made.path);
+      assert.equal(sha(still),entry.productStill.sha256);assert.equal(sha(motion),made.sha256);
+      assert.deepEqual([entry.productStill.dimensions,made.dimensions,made.frameCount,made.durationMs],[[360,640],[360,640],30,3000]);
+      assert.ok(shell.includes(`'${still}'`)&&!shell.includes(`'${motion}'`),id+mood);
+      assert.ok(lazy.includes(`['${motion}', '${made.sha256.slice(0,16)}']`),'업데이트 때 내용을 가리는 해시: '+id+mood);
+    }
+  }
+});
+
+test('the campfire hero starts from the first frame, keeps playing across redraws, and changes with the situation',()=>bustStage(async({img,loads,done,wait})=>{
+  const camp=(id,mood,kind)=>PRODUCT_IMAGE_ROLES[`product.campfire.${id}.${mood}.${kind}`],a=img();
+  assert.ok(paintCamp(a,'bori','base'));assert.equal(a.src,camp('bori','base','still'));
+  wait();assert.deepEqual(loads.map(x=>x.src),[camp('bori','base','motion')]);await done(0);assert.equal(a.src,camp('bori','base','motion'));
+  a.src='playing';paintCamp(a,'bori','base');assert.equal(a.src,'playing','탭을 바꿔 다시 그려도 처음부터 다시 재생하지 않는다');
+  paintCamp(a,'bori','happy');assert.equal(a.src,camp('bori','happy','still'));wait();await done(-1,false);assert.equal(a.src,camp('bori','happy','still'),'못 받으면 정지 컷');
+  const n=loads.length;paintCamp(a,'bori','sad',()=>true);wait();assert.equal(a.src,camp('bori','sad','still'));assert.equal(loads.length,n,'저사양 · 동작 줄이기');
+  assert.equal(paintCamp(a,'folk','base'),false);assert.equal(a.hidden,true);
+  assert.deepEqual([campMood(),campMood({hurt:true}),campMood({hurt:true,alarm:true}),campMood({alarm:true,talked:true}),campMood({talked:true,story:true})],['base','sad','serious','happy','signature']);
+}));
+
 test('result motions are fetched one at a time during battle, and stop when stilled or no longer needed',()=>bustStage(async({img,loads,done,wait})=>{
   let live=true;const all=warmBusts('newt',['happy','sad'],()=>false,()=>live);
   assert.deepEqual(loads.map(x=>x.src),[role('newt','happy','motion')]);assert.equal(loads[0].fetchPriority,'low');
   await done(0);assert.equal(loads[1].src,role('newt','sad','motion'));await done(1);await all;
   const n=loads.length;await warmBusts('newt',['happy','sad']);assert.equal(loads.length,n,'받은 것은 다시 받지 않는다');
-  const a=img();paintBust(a,'newt','happy');wait();await done(-1);assert.equal(a.src,role('newt','happy','motion'),'미리 받은 모션이 결과 화면에서 움직인다');
+  const a=img();paintBust(a,'newt','happy');assert.equal(a.src,role('newt','happy','motion'),'미리 받은 모션이 결과 화면에서 움직인다');
   const left=warmBusts('puppy',['happy','sad'],()=>false,()=>live);live=false;const m=loads.length;await done(-1);await left;assert.equal(loads.length,m);
   await warmBusts('sprite',['happy'],()=>true);assert.equal(loads.length,m,'저사양 · 동작 줄이기에서는 받지 않는다');
 }));
 
 test('the hero-motion setting reaches every bust screen, not only the campfire',()=>{
   const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
-  const calls=main.match(/(?:paintBust|campfireActor)\((?:[^()]|\([^()]*\))*\)/g).filter(c=>!c.startsWith('paintBust(id'));
-  assert.equal(calls.length,4);for(const c of calls)assert.match(c,/stillHero\)$/);
+  const calls=main.match(/paintBust\((?:[^()]|\([^()]*\))*\)/g).filter(c=>!c.startsWith('paintBust(id'));
+  assert.match(main,/paintCamp\(campActor,id,.*,stillHero\)/);
+  assert.equal(calls.length,3);for(const c of calls)assert.match(c,/stillHero\)$/);
   assert.equal(main.match(/still: stillHero,\n  data:/g).length,2,'수비대 · 방어 시설 화면');
 });
 

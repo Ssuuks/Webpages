@@ -305,7 +305,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.mungchi"
+        "product.campfire.mungchi.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01.gif",
@@ -345,6 +345,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 34858,
+        "sha256": "3f0e61f2b898b85df6716de253fedad3e21aad5890497ea70e3457e3768267b0",
+        "gitBlobSha": "e91cd8a912fa7d674d3c5f7470b832543a973ce8",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.mungchi.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -443,7 +459,7 @@
         "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v02-standard.webp",
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24 18:47 KST 원본 채택, 18:52 잔색 추가 보정, 18:57 표시용 파생 일괄 사용자 승인",
         "images": [
           {
@@ -511,6 +527,44 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-happy-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-gemini-v01-transparent-still.webp",
+          "format": "WEBP",
+          "bytes": 35718,
+          "sha256": "8a3b8b39e732251427b673b0cc9a454bf8be5fa1392de0c830307405312d4d8c",
+          "gitBlobSha": "ba5e2b3fbae7bc71529021eb27c2852dacece6f3",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.mungchi.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-gemini-v01-transparent-product.webp",
+          "format": "WEBP",
+          "bytes": 724228,
+          "sha256": "487942959f26286faf48a8d7163e6d6bedaaf305e57d5fc5dad600e23ff84bb4",
+          "gitBlobSha": "3ef5da42c871a53dacf011994e365dc719eed3fc",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.mungchi.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "e4e49c10a0c2bfe85464e5a07158efc467a24a9ec1026e4b906843e64de64347",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -519,7 +573,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "25753905c21b1de6e6dfcd082890214221efa29b",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -577,6 +631,44 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-sad-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 36396,
+          "sha256": "1005e56b22961ee1fb128c66ec8e5c1485d38c5e1607d1b66652b45f67d5e8ac",
+          "gitBlobSha": "a8353840e4691431ca76a918738fd09724678710",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.mungchi.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 744162,
+          "sha256": "301a7c3f692f55e0e82a7523d0a8f3b255530da30b2549e1740eb35afaac2842",
+          "gitBlobSha": "be6a4498a675895104d0dee3da41ead1f7b1d0c2",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.mungchi.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "a395d0ff4e52df843a640cd314d6b777a0575bafebf0471215911a3e416670b2",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -585,7 +677,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "7869038ffe8571710e0d81e738190b229295d2e2",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -643,6 +735,44 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-serious-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 42950,
+          "sha256": "befeaac9869bb1a3c560dc7c0de89cc769870079c1fbcc09b47aa4bfcfa34790",
+          "gitBlobSha": "a17fd0090748f2875726fb021ac7557d9e9b1f88",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.mungchi.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 888716,
+          "sha256": "2c2f7f96b5ce7566cf7c9c894e32b2a784ae2dcab8d1b39e1a9167ddb4382cb2",
+          "gitBlobSha": "9c3e2be9ad6a7dab690cda3d001be3c417e97cea",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.mungchi.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "7d2bb1d594181bf86b23cb10b4cb4d5dcaecc7f25e9bb9261649b16ee1a95d6d",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -651,7 +781,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "d64e182d5ea9b82bc7c0de4ee91a7917a5f7aec0",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -709,6 +839,44 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-signature-gemini-v04-user.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-signature-gemini-v04-user-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 46832,
+          "sha256": "4b895c7f00610cc338c982f6378875ed73caaa0781442ef6aae685a0b4af319c",
+          "gitBlobSha": "e1120befecfa8bc9375a214879d620ea8f293c20",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.mungchi.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-signature-gemini-v04-user-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 933662,
+          "sha256": "e9b15645977dc8c3f9a054d2a06b1be8f43a546b0061b859f29a17e98f49de70",
+          "gitBlobSha": "1018fbf2a646355f602680780cb2ea42c278361e",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.mungchi.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "b4bc756aeb6c63076225be70bca6403f14e872e0ca2841de11243b876cb21493",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],

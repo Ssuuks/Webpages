@@ -80,7 +80,7 @@ export async function install(swSource, {origin, storage, version}) {
   class SwRequest extends Request { constructor(input, init) { super(typeof input === 'string' ? new URL(input, SCOPE).href : input, init); } }
   const swFetch = (input, init) => origin.fetch(typeof input === 'string' ? new URL(input, SCOPE).href : input, init);
   storage.bindFetch(swFetch);
-  const ctx = vm.createContext({self, caches: storage.caches, fetch: swFetch, Request: SwRequest, Response, Headers, URL, Promise, Set, Map, Array, Object, TypeError, console});
+  const ctx = vm.createContext({self, caches: storage.caches, fetch: swFetch, Request: SwRequest, Response, Headers, URL, Promise, Set, Map, Array, Object, Uint8Array, TypeError, console, crypto: crypto.webcrypto});
   vm.runInContext(src, ctx, {filename: 'sw.js'});
   const run = async type => { const waits = []; handlers[type]?.({waitUntil: p => waits.push(p)}); await Promise.all(waits); };
   const v = src.match(/const VERSION = '([^']*)'/)[1];

@@ -514,7 +514,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.newt"
+        "product.campfire.newt.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
@@ -554,6 +554,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 45024,
+        "sha256": "90dacdce958434df337a0b221601e2d705959589d934bc02b1e6ab4fcb13c3ca",
+        "gitBlobSha": "4a8fdbeb1365e49335e4fd608a089cbb4df487b5",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.newt.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -653,7 +669,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "fd02b9e3a218ddf55b398449b48c7d94bb7f6893",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -711,6 +727,44 @@
             "entry": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 36260,
+          "sha256": "bffbb59e2d26fb0bba00247f1365b99ca41d95da591b6387bd7f0659387742ff",
+          "gitBlobSha": "ef9063b8fb3d0ca9afb882e270a71b7f0c2b2877",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 740978,
+          "sha256": "c529747c0b702b76431b99d6e0ab2e16c28d6b166751e739515e4c9f8948f80f",
+          "gitBlobSha": "e34b6c3e1ae22446e51f54538e8491bf9b9706bc",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "ced598f1d2a3c2de26c2063d56c2fb67575348050ce54a363c8a2b2f52a2da17",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -719,7 +773,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "a54964ddf098723777163563b1fa1f8fc89a3f06",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-25 07:52~07:54 KST 사용자가 직접 Gemini에서 생성 성공, 투명본 확인 후 다음 캐릭터 진행 승인.",
         "images": [
           {
@@ -777,6 +831,44 @@
             "entry": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 30434,
+          "sha256": "a7b169c306ce1822531f8ffa2d71f2ac0064ca4b59863a440c3cad2e5e2c3b3a",
+          "gitBlobSha": "c6ae0dfc1c57c4818d0e55eea242ec0cb4462787",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 610966,
+          "sha256": "cdb31139e100b5a9d42dd104e9fcfed7c2f15102ce99bfe3899abfde3cd0574e",
+          "gitBlobSha": "9fa700a3c3f12bfeec3281b0639dda4874abf68c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "34aa8bd7e537c6754b0dd7b327fcc174151e21e88cb61c3a4b2be6a971ca6478",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -785,7 +877,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "496eec036600318700bba46b48956993a81fe269",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -843,6 +935,44 @@
             "entry": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 38802,
+          "sha256": "4056505e09534fff40f1c2ed9f861a19f0802fd9be71e1778fca79a89b4935fd",
+          "gitBlobSha": "f63fbb0c22f0e58d134ffe883047226cd79af3c9",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 781796,
+          "sha256": "f1575a503b0a72d83b9182e77137668afa649252458126670e6e0ad5c79e1a85",
+          "gitBlobSha": "dd4e51383f8d8a9d25a066697ea45ce4b9818136",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "0e94d855b99733e1ce839ab5cc1af28ffdaacf2812e729d62c127e626be6c355",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -851,7 +981,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "db70fb6a8bd5e816eaff295ddd6c8ccfef32c817",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -909,6 +1039,44 @@
             "entry": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 37732,
+          "sha256": "0cd72d1c286210ab193372fdadf3961677223310437c5e016b03ede2aac771e4",
+          "gitBlobSha": "7bf6a89e8495da826e617aa97028efae7953d48c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 784562,
+          "sha256": "9ff37ca76062b208e84a96add765faf0365405e0bf7cf914ebc48da9a1e8d6c8",
+          "gitBlobSha": "fbaf744806179e1bd0469957387eb097dd96d42d",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "e2609df34e030a99363f6968a0a2decedfddf1913d9feb9841ac3c866c9482d5",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],

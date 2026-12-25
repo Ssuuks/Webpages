@@ -424,7 +424,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.eutteum"
+        "product.campfire.eutteum.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02.gif",
@@ -464,6 +464,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 34156,
+        "sha256": "b7467697ce8bfc04d4d31207a61810e738384c4c99016095d36266998362f2fd",
+        "gitBlobSha": "50a654c2756b1aca1d010fb9adfa7b7a2bc77fc9",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.eutteum.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -563,7 +579,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "11afd336da556cbea34e63b81f0868358f9df986",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -621,6 +637,44 @@
             "entry": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 29218,
+          "sha256": "fed07af674f56e6fdc58778fd101ff23b6e8d606cde4218731c6fe3967a2df2e",
+          "gitBlobSha": "1f0f110cd36da0922d03d123dd00a24136802e72",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 598120,
+          "sha256": "bf034eada9af87f27c4215a785ba6f735ccace23ca594cbe0f7ee7f0427e0d36",
+          "gitBlobSha": "6d058a6ea45c78ffd832279793472103061a75f5",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "f95b475e416a99283d483ef17a1ed010d447d9ad5192f07f14e8d6fb5840e2be",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -629,7 +683,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "9e3f2dd401298f402f9e9db420e5a1485ed1495a",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -687,6 +741,44 @@
             "entry": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 26678,
+          "sha256": "c94bc5ccb7b41dba4581db71d2969c42690993626da7d96a724620daea2e8e92",
+          "gitBlobSha": "ce6a0eaf5ef567b5f55e5e848fc2fbca58ebb3ab",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 541206,
+          "sha256": "3aba6c79e91ced4f3b9f8e7e0a97218b9daeab0b85c19838f6790d755229db31",
+          "gitBlobSha": "d6a4854e44fbf46a49be39337e11a57b0ab4da03",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "97d1a4b360f5c25fbc2267897459b1f940da29c376444d5f82d5c05b74cce155",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -695,7 +787,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "015010b33a40fe3138e50d02864f18f786275a4b",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-25 08:08~08:22 KST 진지 재제작 v02 전달 및 계속 진행 승인.",
         "images": [
           {
@@ -753,6 +845,44 @@
             "entry": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 30754,
+          "sha256": "6580e9459a27d2b9730e43b18171ef67af36d3f5fcd1d82233857e17c75ec88c",
+          "gitBlobSha": "a0d28b93144d296ebf8aee9b49c7ea85f5f198b2",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 624220,
+          "sha256": "2735be259f5a62d6791a5c0ec3a2b9d4e2d4bd83b5d2f2ced4f2e0235ebec43f",
+          "gitBlobSha": "aed975c464e2ce35aec2908566a4ef76b9dc9ee4",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "9403207ab5205afa773bbcc61457ba58e125c8037f537628e3226fd50230b45e",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -761,7 +891,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "5a6477991b05759051992472c8133fe793ea97f3",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -819,6 +949,44 @@
             "entry": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 31440,
+          "sha256": "44cddd13657fed66dcc9f7f6eb7b866135de4e149dc3b1adb08145dc096adfb0",
+          "gitBlobSha": "16e1fa935c9dd2e4b1da31801aed91a8a5597ea2",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 655234,
+          "sha256": "3ffdc72d78596ff14a58927055aa1027dabddf79d607b3204aa1e55de339c593",
+          "gitBlobSha": "1fb3acb82380883230c8ababe7153b7f832a9110",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "117b3ad9ad63b35c540c390ef19fa25d3da082bf675e0f43e366a30eb5cfec44",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],
