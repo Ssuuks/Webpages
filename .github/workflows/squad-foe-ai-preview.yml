@@ -1,0 +1,68 @@
+name: squad-foe-ai-preview
+# 적 추적 AI(CD-BAL AI) 실제 Test Lab 렌더링 전후 캡처(360px). 기준 커밋(before)과 PR(after)을 같은 틱에 찍는다.
+on:
+  pull_request:
+    paths:
+      - 'squad/assets/battle/foes.js'
+      - 'squad/assets/catalog/battle-foes.js'
+      - 'squad/dev/foe-ai/ai-preview.py'
+      - 'squad/dev/foe-ai/endless-preview.py'
+      - 'squad/assets/battle/endless-product.js'
+      - '.github/workflows/squad-foe-ai-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  foe-ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: _base
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser (test-only dependency, outside the product)
+        run: |
+          python -m pip install pillow playwright
+          python -m playwright install chromium --with-deps
+          sudo apt-get install -y fonts-wqy-zenhei >/dev/null
+      - name: Before (base) / after (PR) captures, 360 wide
+        run: |
+          set -euo pipefail
+          python -m http.server 8062 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8062/squad/ >/dev/null && break; sleep 1; done
+          python squad/dev/foe-ai/ai-preview.py http://127.0.0.1:8062/ "$RUNNER_TEMP/foe-ai" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Endless before/after (real game, seeded, auto-play)
+        run: |
+          set -euo pipefail
+          python -m http.server 8063 --bind 127.0.0.1 > "$RUNNER_TEMP/http2.log" 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8063/squad/ >/dev/null && break; sleep 1; done
+          python squad/dev/foe-ai/endless-preview.py http://127.0.0.1:8063/ "$RUNNER_TEMP/foe-ai" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Print captures as base64 (for review sessions that cannot download artifacts)
+        if: always()
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/foe-ai"
+          [ -d "$dir" ] || exit 0
+          echo "FOE_AI_CAPTURE_BEGIN"
+          tar -C "$dir" -czf - $(cd "$dir" && ls sheet.png results.json endless-sheet.png endless-results.json *-t15.png *boot-fail.png 2>/dev/null) | base64 -w 0 | fold -w 16000
+          echo
+          echo "FOE_AI_CAPTURE_END"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foe-ai-preview
+          path: ${{ runner.temp }}/foe-ai/
+          if-no-files-found: warn
+          retention-days: 14

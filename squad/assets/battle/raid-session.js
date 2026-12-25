@@ -4,7 +4,9 @@ import {createBattle} from './runtime.js';
 import {productRequiredAhead,bossGrade} from './product.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {DT} from '../kernel/contracts.js';
+import {midBossOf} from '../c1.js';
 import {MAX_N} from './geometry.js';
+import {PURSUIT_MODE_SCALE} from '../catalog/battle-foes.js';
 
 // Terminal-only projection. Index, not definition, distinguishes two barricades.
 export function raidSettlementFacts(result,sources,raid) {
@@ -20,6 +22,7 @@ export function raidSettlementFacts(result,sources,raid) {
     townFacilities:Object.freeze(facilities.filter(f=>f.scope==='town')),runOnlyFacilities:Object.freeze(facilities.filter(f=>f.scope==='run-only'))});
 }
 
+/** 몰려오는 적과 마을 방어시설로 방어전 한 판을 만든다. */
 export function createRaidSession({content,level,screen,runId,biome,bossGap,armorPerLevel}) {
   const front=screen.raid.front;
   const layout=screen.raid.facilities??[];
@@ -39,12 +42,12 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const {stage,rewards}=projectCampaignStage(content,source);
   if(front)delete stage.arenaZ;
   stage.window.ahead=productRequiredAhead(content,stage,{facilityMaxZ:Math.max(0,...facilities.map(f=>f.z))});
-  const boss='bboss:'+biome, arena={kind:'enterArena',boss,dz:bossGap,hp:screen.bossHp,speed:level.params.bossWalk};
+  const boss=midBossOf(biome)??'bboss:'+biome, arena={kind:'enterArena',boss,dz:bossGap,hp:screen.bossHp,speed:level.params.bossWalk};
   content.battle.require('bboss',boss);
   const start=screen.squad.n, hero=screen.hero?'bhero:'+screen.hero.id:undefined;
   const specials=screen.squad.sp.map(f=>'bspecial:'+f.k);
   const config={runId,seed:level.seed>>>0,squad:'bsquad:main',stage,
-    mode:{win:'boss',kind:screen.raid.fix?'repair':'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag)},
+    mode:{win:'boss',kind:screen.raid.fix?'repair':'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.raid},
     initial:{troops:start,cap:MAX_N,attackMul:1+.05*screen.fireLv,lossMul:1/(1+armorPerLevel*screen.raid.armor),
       ...(hero?{heroCharge:35}:{})},
     loadout:{specialCap:3,specials,specialLevels:Object.fromEntries(screen.squad.sp.map(f=>['bspecial:'+f.k,f.lv])),facilities,

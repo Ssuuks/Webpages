@@ -329,6 +329,1487 @@
         },
         "cropStatus": "HOLD_NOT_SET"
       }
-    ]
+    ],
+    "transparentDerivatives": [
+      {
+        "assetId": "jjallang_front_keygreen_v01_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "jjallang_front_keygreen_v01",
+          "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "21c6e4f30d76c7ef41ede5964a8fea189f04b3572c14a438f84f2b3b3d38ba5a",
+          "gitBlobSha": "8cd7b0474fb53f1d39d221e9fef95db83e2a902b",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 2054403,
+        "sha256": "3c8704c43891a6dbade2739f0377d3321849c7f09c2ac8c244726ef2a4794d2e",
+        "gitBlobSha": "b17e3593488ddd5e64adc286cf2e883567c65648",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            270,
+            550,
+            328,
+            620
+          ]
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.6791,
+          "markRegionMinNontransparentPixels": 203,
+          "productDisplay": "NOT_APPLIED; separate WebP product derivative below",
+          "originalFramingLimitations": null
+        }
+      }
+    ],
+    "campfireMotion": {
+      "assetId": "jjallang_front_keygreen_v01_transparent_v03_camp_webp_display",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-display.webp",
+      "status": "ADOPTED",
+      "referenceOnly": false,
+      "productApplied": true,
+      "assetKeys": [
+        "product.campfire.puppy.base.motion"
+      ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01.gif",
+        "originalSha256": "21c6e4f30d76c7ef41ede5964a8fea189f04b3572c14a438f84f2b3b3d38ba5a",
+        "previousCampfireWebP": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "6993bc71b57a07a35c768ad1d7b1b2d6b47985ee6f08fd2946458ae671a45377",
+        "displayGif": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-display.gif",
+        "displayGifSha256": "63759f942df472dd25d7479b72518a5c7b814daee3bfc8b5c031e396b269076f",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1207262,
+      "sha256": "8b20dbe3fe5b72d7653330012b953ade693ff1ef08f00f9e3501f7c392c2f10c",
+      "gitBlobSha": "df03ab583cc7538a81a015cceaf1b562f002d86d",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 36906,
+        "sha256": "a8f3a8511c648668ac5e3c28ee538ae03f0bbacb17021aa3fcbb9294f009a466",
+        "gitBlobSha": "2c52c83fde0eca5940e7b2ea6adccd40795904e6",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.puppy.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "jjallang_front_keygreen_v01_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01.gif",
+        "originalSha256": "21c6e4f30d76c7ef41ede5964a8fea189f04b3572c14a438f84f2b3b3d38ba5a",
+        "approvedTransparentGif": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif",
+        "gifSha256": "3c8704c43891a6dbade2739f0377d3321849c7f09c2ac8c244726ef2a4794d2e",
+        "sourceUnchanged": true,
+        "derivation": "same v03 soft-alpha contour frames before GIF palette reduction (cat approved APNG master); WebP q90, method 3, alpha quality 100"
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1179944,
+      "sha256": "6993bc71b57a07a35c768ad1d7b1b2d6b47985ee6f08fd2946458ae671a45377",
+      "gitBlobSha": "4095071490c0dc5e50b6d506fbf191a26c05aa46",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "maxAlphaError": 0,
+        "opaquePixelPSNRdB": 31.95,
+        "representativeFrames": [
+          0,
+          15
+        ],
+        "lightAndDarkCompositeReview": "PASS",
+        "productDisplay": "INTEGRATION_PENDING_BROWSER_QA"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "jjallang_front_keygreen_v01_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 2011183,
+      "sha256": "63759f942df472dd25d7479b72518a5c7b814daee3bfc8b5c031e396b269076f",
+      "gitBlobSha": "ac1bbd129ec0917f6b104820b67f851ff6407bf3",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01.gif",
+        "rawOriginalSha256": "21c6e4f30d76c7ef41ede5964a8fea189f04b3572c14a438f84f2b3b3d38ba5a",
+        "retainedTransparentGif": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03.gif",
+        "retainedTransparentSha256": "3c8704c43891a6dbade2739f0377d3321849c7f09c2ac8c244726ef2a4794d2e",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
+      }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "b65e16ad2e191a2087bbbbc35446b1ed535408c2",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 1625855,
+            "sha256": "07ca7d8f266bd95a29d3d1d4cfc45c5b5fc6acdb64a76fc0f6630110e04fd4c9",
+            "gitBlobSha": "28691f6d6d55430cb328ab2b9773bfe0f6b12b13",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              51,
+              7,
+              293,
+              633
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2114336,
+          "sha256": "e7ee0440df5e1fa436df7d72f721deb3e4b59615bcd169d31bd689f327c56d7d",
+          "gitBlobSha": "6ad335ac0f2d6b523fc83f6af4372d2ccfcdf20f",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 29976,
+          "sha256": "f65d4bf92a33b8971b5b168c5dcf021a5423483a7d6654c073125ca058abe407",
+          "gitBlobSha": "e61d3c0a29b8c3f07141f2fcc31373caf3a31db8",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 607204,
+          "sha256": "86b7da8a392b25aa99211e56223a73f41e31b83fbed1a84da522df341612c6e7",
+          "gitBlobSha": "f6128b69418998976a6b209cf5a462d9dbf05ac2",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "07ca7d8f266bd95a29d3d1d4cfc45c5b5fc6acdb64a76fc0f6630110e04fd4c9",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "639fffcaa19d5396627d634fac2dbd487d075cd0",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 1738483,
+            "sha256": "579e5d3b3f96fcd5c7868b48bb4b479ef0ee18bc61fa4c35dcb8ec07705f3036",
+            "gitBlobSha": "5d950e673fa610de0675d3481a364744e5ad4d7c",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              66,
+              24,
+              281,
+              629
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2241521,
+          "sha256": "cfed45de361e95fbc26c71b29eded38df1996da1ba4c6584d1934b764ae832ed",
+          "gitBlobSha": "516659996903616265df479a5b19453e8920847c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 28350,
+          "sha256": "b0cc5cb2cde4d62f37e212e5b4007afdc4ce51544430e1a06c8f43515d32a612",
+          "gitBlobSha": "4f35c8570a537e2b2af31b57cce5a665f7095c55",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 568532,
+          "sha256": "7eb37c2bf4eecae2b26f96e2ebea571be2aa4cf10e44db224f89069dc907b9ad",
+          "gitBlobSha": "d19a175c74bb391cd037a3afca8029fe34ca76a5",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "579e5d3b3f96fcd5c7868b48bb4b479ef0ee18bc61fa4c35dcb8ec07705f3036",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "da7a577e380fdf0dfdbc2a370baeb46e3701a8b6",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 1809318,
+            "sha256": "5b7c1bb19b4711dab8f323391ce54acabb55b28351fbaf442869f10d4b513052",
+            "gitBlobSha": "470f16ad28de7383af4784b2d188df41f8d840ef",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              50,
+              45,
+              294,
+              620
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2434775,
+          "sha256": "2953ce4328d78b3e35a1dbb4563c9e21f782acecd9af93c5598edaf8b590b579",
+          "gitBlobSha": "9f5030fc80995fb0bc83386548b11c4c4bf31e49",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 31008,
+          "sha256": "676d404d14280a3d7fbd3e46baba81a910db742fc18aabbd83a524359996377e",
+          "gitBlobSha": "7bb81b91d938be86e26ad158c23b7fc357fc9440",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 625432,
+          "sha256": "3fe9e306a8c47ba36ac9c166e13f3793d030df292d1b8073a0134b9cf5270049",
+          "gitBlobSha": "2ba1cc69401f1cf09d58aa1de1c96ebfaf648cc7",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "5b7c1bb19b4711dab8f323391ce54acabb55b28351fbaf442869f10d4b513052",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "9741d9629556039b60e499ce688148ed53954097",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 1596667,
+            "sha256": "9307913d130814ba0b9cc92cd536abcf780a268547a792b7abc0dcda9b005426",
+            "gitBlobSha": "9ccb28d5b25450552da91126a6486f11550c412d",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              49,
+              39,
+              293,
+              609
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2341285,
+          "sha256": "b0562ed88515587e1cedab383edff20973f6cbfd32e5f9e1911911f57873817a",
+          "gitBlobSha": "b7b74fb30d0a29b2edbe37936dca8558e28f8ca3",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 29138,
+          "sha256": "8c16570cf2b2e6e0a9b7478f172f718615661f3731c9b21d047eb49e5018c6ec",
+          "gitBlobSha": "1748cbed33b401a6231f806d0ff2f77d8989a90e",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 582012,
+          "sha256": "f5b7f2fcaa85a8495c0d9cf39e933b6e9595b608d996c8283bc7f7f196e93473",
+          "gitBlobSha": "a378e177f8f5edd4f3d69401700423e49307165c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "9307913d130814ba0b9cc92cd536abcf780a268547a792b7abc0dcda9b005426",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+        "sourceStillGitBlobSha": "007b30b3cc586e740497aa440171d32ef739a924",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1617596,
+            "sha256": "dd87e9168a3bd4a33b8180fa15ba7bef10457173abbd6dbf3af91763017e9b44",
+            "gitBlobSha": "8fb9750f4fde23361f9a744c812f7883a33ed07f",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              29,
+              45,
+              352,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2381509,
+          "sha256": "f217f4c3278cafd54a9951d303f7637a3f202ff28b6e29783cc03b5654ec83d4",
+          "gitBlobSha": "3be158501d23c45a0b7f994f3da6393a98320480",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-base-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1991966,
+          "sha256": "3f19b9018689ca0773e834f65ec4778225bf751e5acb93a51baafe470834f92e",
+          "gitBlobSha": "6203c7c77ea07b3df9023245d6624339349ea858",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            29,
+            45,
+            352,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 32920,
+          "sha256": "6da13abb68a78d49f5f8399196a7d35c302ce4aa3f8c7388d86e3cf83964eb1b",
+          "gitBlobSha": "1f80ee9773ac374671ce52f7ad313962cfe6348a",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 691042,
+          "sha256": "07496847f107350dcadcc2117aab0fc4d3fd7b9a0d80e5f729c5917d5a5a103a",
+          "gitBlobSha": "0d5c2e020c9cefc9ce433c2c0ab94f580ff66a18",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "dd87e9168a3bd4a33b8180fa15ba7bef10457173abbd6dbf3af91763017e9b44",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-happy-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "127a470eabaf648b3bbcef3dda7292bf113f993b2a79733f65a9040c2bcad106",
+        "sourceStillGitBlobSha": "b65e16ad2e191a2087bbbbc35446b1ed535408c2",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1603068,
+            "sha256": "4a4bff65b10c1d21509607cbcd97e63f76bbe329eb70852f1e5c776e5ba306f0",
+            "gitBlobSha": "f326bda753523879717f8de9a9922b4ca2db4ef2",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              31,
+              41,
+              350,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2746423,
+          "sha256": "3df5225eae7b10d7014a05369fa246837660c1b57fc5e7223a600185c9c670f1",
+          "gitBlobSha": "1985593f61d5cf56c082488ffab8ef0b32e95d64",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-happy-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1968637,
+          "sha256": "54fa54566ee923240ed1289a84053dd808cf9e659ba94a6d9fd859ec70a1bdd9",
+          "gitBlobSha": "a68ee3c56b830e6230baa370078c828171082c3c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            31,
+            41,
+            350,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 33828,
+          "sha256": "220e387e63456922b845e4c252fa1890f34975ff6494e85c78ce38b824ff1936",
+          "gitBlobSha": "5f786c2d9a6b475c4ecb39ea00b921fbf91fb807",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 697464,
+          "sha256": "27de472ca25c21a5fd8c77807acf9fb8f1d6a5c47de782a22fd53c19d29c9775",
+          "gitBlobSha": "69794132e5e37ddd58efc229e0499eafa62b29e7",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "4a4bff65b10c1d21509607cbcd97e63f76bbe329eb70852f1e5c776e5ba306f0",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-sad-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "e562cc36934d168b5926cad0f28642777fa0741c27da24ea1f43415358581223",
+        "sourceStillGitBlobSha": "639fffcaa19d5396627d634fac2dbd487d075cd0",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1513506,
+            "sha256": "9686a918af77f0a0bbabe1156474948ead813bc36d600c1225a787baa92294e9",
+            "gitBlobSha": "d2b46ff7405998eccda3ada8f99da17dd9a2988f",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              44,
+              50,
+              337,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1939534,
+          "sha256": "728221832450a600a6bec5b5ad4d20d853ca2124c1412d271d646e73b24b44ae",
+          "gitBlobSha": "3915fc4adfa33e6e9ad068702f5dfebfe38a810b",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-sad-v05-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1863962,
+          "sha256": "4937eb75777d0bcc4c45cb0a8aeb7cc1c04831c7550ec13e1e4e58b202ce6dc2",
+          "gitBlobSha": "8229b0922c9473c6b5760e46d5d143f6077d7d86",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            44,
+            50,
+            337,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-still.webp",
+          "format": "WEBP",
+          "bytes": 30162,
+          "sha256": "84d90ed305c4ad9bf340a265d0abab43920abad94bda79873b16ae92f607d3f4",
+          "gitBlobSha": "38a8cf207fdf06790f88e53bc43a775f39f038bf",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-product.webp",
+          "format": "WEBP",
+          "bytes": 594620,
+          "sha256": "0d19b24dca06059f287a99d2104bf995151940ed59832e199a02ad034266214a",
+          "gitBlobSha": "ae1d015635eef3caa4c7d5dcad89b480cdf066a0",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "9686a918af77f0a0bbabe1156474948ead813bc36d600c1225a787baa92294e9",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-serious-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "0e76b71b547870752128962c823a05c6df54d913cc9791cfe72f78d2a346d617",
+        "sourceStillGitBlobSha": "da7a577e380fdf0dfdbc2a370baeb46e3701a8b6",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1398706,
+            "sha256": "290838eaf741982617b3b2495cf1f21ef4a13ab65af099102dbf75b221d18747",
+            "gitBlobSha": "58ffdea0688cc8a9fa6599a83ece4fdfb9ddebb9",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              49,
+              49,
+              332,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2348870,
+          "sha256": "e7fdf39334cfe9c7557205f84f792b8276196a57f884ef375b53e3d681d15177",
+          "gitBlobSha": "c9f1b6994b8d024f1f7bc3b8ac3e9a1b32bddefc",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-serious-v02-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1715927,
+          "sha256": "1ac24e003aa1dc7c01476e89abb91a040d190994e81fcc82d53d631537da2cd2",
+          "gitBlobSha": "22c89d06bbc3d51a7abf3ba57628994c6d0af9f7",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            49,
+            49,
+            332,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 28802,
+          "sha256": "2051ddb1d210f93e942a8753a114581ec3ac45d335f4158370816155c3cccbed",
+          "gitBlobSha": "32f6c7e3e1f179a93906a93d3a0a7576a9fd0640",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 583606,
+          "sha256": "81908babaf3e6824526af5468b66ee854fd1aa08976269e06888ca39a9fb7bb3",
+          "gitBlobSha": "52ed6484063fe4d5ad2d68223cdc1e8a799b3b65",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "290838eaf741982617b3b2495cf1f21ef4a13ab65af099102dbf75b221d18747",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/puppy/puppy-vn-pose-signature-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "6cd9fb7bfb67c711d8ea8cf19f7c0573eed4b88e044d8bb9a13981e1ce593994",
+        "sourceStillGitBlobSha": "9741d9629556039b60e499ce688148ed53954097",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-signature-v03-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1943866,
+            "sha256": "4ea75d9afa6f2817aa0a7f956dbfa6b7c9138ca6e780b1612608190e8c6bb173",
+            "gitBlobSha": "15a03ab1c03f3896ec34f8c796aaf8f36030836f",
+            "dimensions": [
+              400,
+              400
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              8,
+              46,
+              392,
+              400
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2720140,
+          "sha256": "68c6a37dbb4cfb2d4ad5cc897088c74e13e574cbbcecdbdd2bfa93467f35e458",
+          "gitBlobSha": "428c913c2063109987f543d4047cfc5bfff87b65",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "puppy/puppy-signature-v03-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 2413356,
+          "sha256": "88f59c06b4578a8a8712a7c84d484ab1033db396e9e79db2c822461bb9591935",
+          "gitBlobSha": "88735764e380f58932067132a563a98afc5e369a",
+          "dimensions": [
+            400,
+            400
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            8,
+            46,
+            392,
+            400
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-signature-v03-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-signature-v03-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+      }
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
+    }
   }
 }

@@ -3,8 +3,8 @@
 // under the same admitted revision/receipt; events are NOT published here.
 import {CARD,MILESTONE,starsFor,coinsFor,endlessCoins} from '../core.js';
 import {campaignParts,bossSig,lapPick,KING_EVERY} from '../mates.js';
-import {CALL,MATES,AMMO,AMMO_IDS2,GUNS,GUN_IDS} from '../roster.js';
-import {chapterUnlocks,endedCycles,endlessUnlocks,totalStars,allStars,cycLevels} from '../store.js';
+import {CALL,MATES,AMMO_IDS2,GUNS,GUN_IDS} from '../roster.js';
+import {ammoOpenOf,endedCycles,endlessUnlocks,totalStars,allStars,cycLevels} from '../store.js';
 import {WALLET_IDS as W} from '../catalog/wallet-data.js';
 import {deepFreeze} from './roster.js';
 import {editCycle,levelValid,count,positive,reject,progressFacts} from './progress.js';
@@ -79,8 +79,8 @@ export function planCampaignSettlement(progress,f,ctx){
     p.cycle=Math.max(p.cycle,c);
   }else{P.fails[L]=(P.fails[L]??0)+1;if(!count(P.fails[L]))return reject('OVERFLOW');}
   addStats(p,f,ctx.activity,won?1:0,won);
-  const seen=p.ammoSeen,starsNow=totalStars(p),chapterAmmo=chapterUnlocks(p).ammo;
-  const newAmmo=AMMO_IDS2.filter(id=>AMMO[id].stars>seen&&starsNow>=AMMO[id].stars&&!chapterAmmo.includes(id));
+  const seen=p.ammoSeen,starsNow=totalStars(p);
+  const newAmmo=AMMO_IDS2.filter(id=>!ammoOpenOf(progress,id)&&ammoOpenOf(p,id));
   const newGun=GUN_IDS.filter(id=>GUNS[id].stars>0&&GUNS[id].stars>seen&&starsNow>=GUNS[id].stars);
   p.ammoSeen=Math.max(seen,starsNow);
   if(ctx.anyInput&&L===1)p.moved=true;
@@ -162,9 +162,6 @@ export function planEndlessSettlement(progress,f,ctx){
   event(events,'RunEnded',f,{...result,facts:clone(f)});
   event(events,'ProgressChanged',f,{facts:progressFacts(p)});
   return finish(f,p,steps,events,result);
-}
-export function planSettlement(progress,f,ctx){
-  return f?.kind==='endless'?planEndlessSettlement(progress,f,ctx):planCampaignSettlement(progress,f,ctx);
 }
 
 /** First ending gift is awarded when the ending is acknowledged, not at L60

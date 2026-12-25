@@ -1,0 +1,41 @@
+/* Lab-only editor; the product VN UI retains its own layout. */
+#labToolbar{position:fixed;z-index:10000;inset:0;overflow:auto;max-width:700px;margin:auto;padding:12px;background:#172333;color:#eef5ff}
+#labToolbar h1{font:700 18px system-ui;margin:0 0 8px}
+#labToolbar [hidden]{display:none!important}
+#labToolbar nav,#labToolbar .actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#labToolbar button,#labToolbar a,#labToolbar select,#labToolbar textarea{font:14px system-ui;min-height:48px;padding:8px;box-sizing:border-box}
+#labToolbar button,#labToolbar a{background:#283a50;color:#eff6ff;border:1px solid #455e7a;border-radius:6px;text-decoration:none}
+#labToolbar #play,#labToolbar #sequence,#labToolbar #addNote{background:#d2e6ff;color:#162538;font-weight:700}
+#labToolbar label{display:flex;flex-direction:column;gap:4px;margin:6px 0;color:#eef5ff;font-size:12px}
+#labToolbar select,#labToolbar textarea{display:block;width:100%;max-width:100%;background:#101923;color:#f2f5fc;border:1px solid #4b5f77;border-radius:6px}
+#labToolbar textarea{resize:vertical;min-height:76px}
+#labToolbar .panel{margin:10px 0;padding:12px;background:#1d2938;border:1px solid #364960;border-radius:8px}
+#labToolbar p,#labToolbar pre{font:12px/1.5 system-ui;color:#b8c4d5;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+#labToolbar .change{border-top:1px solid #455e7a;padding:8px 0;overflow-wrap:anywhere}
+#labToolbar .change button{margin:4px 8px 4px 0}
+#labToolbar .error{color:#ffb7b7}
+#labToolbar[data-playing]{inset:max(.5rem,env(safe-area-inset-top)) auto auto .5rem;width:max-content;max-width:calc(100% - 1rem);max-height:none;overflow:visible;margin:0;padding:0;background:none}
+#labToolbar[data-playing] :is(h1,nav,#labControls){display:none!important}
+#labToolbar[data-playing] #playControls{margin:0;gap:6px}
+#labToolbar[data-playing] button{min-height:44px;font-size:12px;background:none;border:0;box-shadow:none;text-shadow:0 1px 4px black;color:white}
+#direction{min-width:0;margin:.5rem 0;border:1px solid #56718b}#direction .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:.6rem 0}#direction input{width:100%;box-sizing:border-box}
+#labToolbar[data-playing]{top:max(1rem,env(safe-area-inset-top))}
+#jsonEditor{margin:auto;box-sizing:border-box;width:min(96vw,720px);max-height:94dvh;padding:14px;background:#152233;color:white;border:1px solid #526684;border-radius:10px;overflow:auto}
+#jsonEditor::backdrop{background:#050c17cc}
+#labToolbar #jsonSource{height:45dvh;min-height:150px;font:14px/1.5 ui-monospace,monospace;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
+#labToolbar #jsonEditor button{font-size:13px;min-height:44px}
+#labToolbar #jsonApply{background:#cae6ff;color:#12243b;font-weight:700}
+#labToolbar #jsonMessage.error{color:#ffb7b7}
+#batch summary,#historyPanel summary{cursor:pointer;line-height:2;font-weight:700}
+#batch .checklist{display:flex;flex-wrap:wrap;gap:0 12px;max-height:14rem;overflow:auto}
+#batch .checklist label,#batch label.check{flex-direction:row;align-items:center;min-height:32px;margin:0}
+#batch input[type=checkbox]{width:17px;height:17px}
+#batchRange{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+#batchRange input{min-width:0;width:100%;box-sizing:border-box;background:#101923;color:white;border:1px solid #526684;padding:8px}
+#batch #batchText{font:13px/1.45 monospace;white-space:pre;overflow:auto}
+#batch #batchLive,#historyPanel #liveCurrent{background:#c9eaff;color:#122236}
+#batch #batchCount{color:#94dcff;font-weight:700}
+#gitPanel summary{cursor:pointer;font-weight:700;line-height:2}
+#gitPanel input{padding:10px;background:#101923;color:white;border:1px solid #526684;min-width:0}
+#gitPanel a{display:inline-flex;align-items:center}
+body:has(#storyVN .vn-log:not([hidden])) #labToolbar[data-playing]{visibility:hidden}

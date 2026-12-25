@@ -5,6 +5,7 @@ import { hash } from '../kernel/hash.js';
 const own = (o,k) => Object.hasOwn(o,k);
 const record = v => v !== null && typeof v === 'object' && (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null);
 const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+/** 카탈로그의 어느 자료 · 칸이 잘못되었는지 담은 오류. */
 export class CatalogError extends ValidationError {
   constructor(ctx, code, message) {
     super(ctx.field, message);

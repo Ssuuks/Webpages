@@ -354,6 +354,1487 @@
         "observed": "가로 캡슐에 스포이트 한 방울이 떨어진다. 액체만 보라색에서 청록색으로 바뀌고, 으뜸의 양쪽 눈에 큰 금빛 +가 표시된다.",
         "cropStatus": "HOLD_NOT_SET"
       }
-    ]
+    ],
+    "transparentDerivatives": [
+      {
+        "assetId": "eutteum_front_keygreen_v02_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "eutteum_front_keygreen_v02",
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "70e249efbfa460fb6d7392a04f253c245b72e9f5962ec1b1f06ea2d993f5dadb",
+          "gitBlobSha": "56d66aefc62e242fe475f215bce0c94867d3d554",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 1890766,
+        "sha256": "1fc6453d01bf204f355b60eb02afd29db5ad05a3959df356ee82844ee2faf98f",
+        "gitBlobSha": "a9cd760cffc81ca1b632a91b54c8a70613d2cb45",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            270,
+            550,
+            328,
+            620
+          ]
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.7049,
+          "markRegionMinNontransparentPixels": 590,
+          "productDisplay": "NOT_APPLIED; separate WebP product derivative below",
+          "originalFramingLimitations": null
+        }
+      }
+    ],
+    "campfireMotion": {
+      "assetId": "eutteum_front_keygreen_v02_transparent_v03_camp_webp_display",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-display.webp",
+      "status": "ADOPTED",
+      "referenceOnly": false,
+      "productApplied": true,
+      "assetKeys": [
+        "product.campfire.eutteum.base.motion"
+      ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02.gif",
+        "originalSha256": "70e249efbfa460fb6d7392a04f253c245b72e9f5962ec1b1f06ea2d993f5dadb",
+        "previousCampfireWebP": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "90d260dcb4e36e8d1ecaf1f804162761742d1f5e082a31ce866b1e0dd773b58f",
+        "displayGif": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-display.gif",
+        "displayGifSha256": "728db5d3b1de3f49da8048cb0d6825f059d8d47a7980ed03e2bc18964800daf7",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1187092,
+      "sha256": "3d6dc93faf480a39315d21c8ef712ebfbc314f1d5862aa9a23bf75e7b879e66d",
+      "gitBlobSha": "58f8824d02199aa6b2e3432206ca8033396ec999",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 34156,
+        "sha256": "b7467697ce8bfc04d4d31207a61810e738384c4c99016095d36266998362f2fd",
+        "gitBlobSha": "50a654c2756b1aca1d010fb9adfa7b7a2bc77fc9",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.eutteum.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "eutteum_front_keygreen_v02_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02.gif",
+        "originalSha256": "70e249efbfa460fb6d7392a04f253c245b72e9f5962ec1b1f06ea2d993f5dadb",
+        "approvedTransparentGif": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif",
+        "gifSha256": "1fc6453d01bf204f355b60eb02afd29db5ad05a3959df356ee82844ee2faf98f",
+        "sourceUnchanged": true,
+        "derivation": "same v03 soft-alpha contour frames before GIF palette reduction (cat approved APNG master); WebP q90, method 3, alpha quality 100"
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1153396,
+      "sha256": "90d260dcb4e36e8d1ecaf1f804162761742d1f5e082a31ce866b1e0dd773b58f",
+      "gitBlobSha": "59fa04b994ec42e3d722c287c9fa6406d0bd0d8d",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "maxAlphaError": 0,
+        "opaquePixelPSNRdB": 32.57,
+        "representativeFrames": [
+          0,
+          15
+        ],
+        "lightAndDarkCompositeReview": "PASS",
+        "productDisplay": "INTEGRATION_PENDING_BROWSER_QA"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "eutteum_front_keygreen_v02_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 1843471,
+      "sha256": "728db5d3b1de3f49da8048cb0d6825f059d8d47a7980ed03e2bc18964800daf7",
+      "gitBlobSha": "fac1be43d9b6a5207c361598e0099fc7cab76728",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02.gif",
+        "rawOriginalSha256": "70e249efbfa460fb6d7392a04f253c245b72e9f5962ec1b1f06ea2d993f5dadb",
+        "retainedTransparentGif": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03.gif",
+        "retainedTransparentSha256": "1fc6453d01bf204f355b60eb02afd29db5ad05a3959df356ee82844ee2faf98f",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
+      }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "11afd336da556cbea34e63b81f0868358f9df986",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1616109,
+            "sha256": "f95b475e416a99283d483ef17a1ed010d447d9ad5192f07f14e8d6fb5840e2be",
+            "gitBlobSha": "f4cf707c09085b66b4224795de97ff14714e2026",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              34,
+              29,
+              308,
+              602
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2047913,
+          "sha256": "009ea3c8bf0cc49cf7622ff110b2d81ba598c2857a7ec239139b2c5c4efa50f3",
+          "gitBlobSha": "05fc72c3849b13838f077240ccbb0e6088d42f48",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 29218,
+          "sha256": "fed07af674f56e6fdc58778fd101ff23b6e8d606cde4218731c6fe3967a2df2e",
+          "gitBlobSha": "1f0f110cd36da0922d03d123dd00a24136802e72",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 598120,
+          "sha256": "bf034eada9af87f27c4215a785ba6f735ccace23ca594cbe0f7ee7f0427e0d36",
+          "gitBlobSha": "6d058a6ea45c78ffd832279793472103061a75f5",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "f95b475e416a99283d483ef17a1ed010d447d9ad5192f07f14e8d6fb5840e2be",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "9e3f2dd401298f402f9e9db420e5a1485ed1495a",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1548733,
+            "sha256": "97d1a4b360f5c25fbc2267897459b1f940da29c376444d5f82d5c05b74cce155",
+            "gitBlobSha": "88c34de70416d2a67f63e8e1c54ba608cf347c67",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              111,
+              30,
+              304,
+              613
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2238169,
+          "sha256": "86f1b995a7fb1ace84ff8a4061ea4bbd83319c117b30a0450f64c5851b1d884c",
+          "gitBlobSha": "25960f80a55c74e12db536d87b4e463ec5e0496d",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 26678,
+          "sha256": "c94bc5ccb7b41dba4581db71d2969c42690993626da7d96a724620daea2e8e92",
+          "gitBlobSha": "ce6a0eaf5ef567b5f55e5e848fc2fbca58ebb3ab",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 541206,
+          "sha256": "3aba6c79e91ced4f3b9f8e7e0a97218b9daeab0b85c19838f6790d755229db31",
+          "gitBlobSha": "d6a4854e44fbf46a49be39337e11a57b0ab4da03",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "97d1a4b360f5c25fbc2267897459b1f940da29c376444d5f82d5c05b74cce155",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "015010b33a40fe3138e50d02864f18f786275a4b",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-25 08:08~08:22 KST 진지 재제작 v02 전달 및 계속 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1711990,
+            "sha256": "9403207ab5205afa773bbcc61457ba58e125c8037f537628e3226fd50230b45e",
+            "gitBlobSha": "e25d81a1b27d01bd484e5c0afda9b8908c3e0524",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              72,
+              26,
+              302,
+              607
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2085105,
+          "sha256": "27027f2d8a5e6060e8dc61d70b4ce8bb7b5c218845646d9bd037a9b762873c3a",
+          "gitBlobSha": "46b717649aca2ce45a1911b58d4a503de7ec5187",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 30754,
+          "sha256": "6580e9459a27d2b9730e43b18171ef67af36d3f5fcd1d82233857e17c75ec88c",
+          "gitBlobSha": "a0d28b93144d296ebf8aee9b49c7ea85f5f198b2",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 624220,
+          "sha256": "2735be259f5a62d6791a5c0ec3a2b9d4e2d4bd83b5d2f2ced4f2e0235ebec43f",
+          "gitBlobSha": "aed975c464e2ce35aec2908566a4ef76b9dc9ee4",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "9403207ab5205afa773bbcc61457ba58e125c8037f537628e3226fd50230b45e",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "5a6477991b05759051992472c8133fe793ea97f3",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1672741,
+            "sha256": "117b3ad9ad63b35c540c390ef19fa25d3da082bf675e0f43e366a30eb5cfec44",
+            "gitBlobSha": "bebeaca82a974565f60861875614845e1e16ec86",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              43,
+              22,
+              320,
+              605
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2091790,
+          "sha256": "2fb3baffba08243ee95c601a8eea8de28ffdad3a41fbf709d96bb70509ef7bee",
+          "gitBlobSha": "5ca14b0e2ed49fafcfd83b5308ba49a441a183bf",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 31440,
+          "sha256": "44cddd13657fed66dcc9f7f6eb7b866135de4e149dc3b1adb08145dc096adfb0",
+          "gitBlobSha": "16e1fa935c9dd2e4b1da31801aed91a8a5597ea2",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 655234,
+          "sha256": "3ffdc72d78596ff14a58927055aa1027dabddf79d607b3204aa1e55de339c593",
+          "gitBlobSha": "1fb3acb82380883230c8ababe7153b7f832a9110",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.eutteum.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "117b3ad9ad63b35c540c390ef19fa25d3da082bf675e0f43e366a30eb5cfec44",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+        "sourceStillGitBlobSha": "025c97f72736b90ddd5a76912889d2a91a1d0ab9",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-base-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1296408,
+            "sha256": "d7a0fcf5cb5b238c1b6cfff6fa48a1335589b3a2f222eec05e86ff54421d48cd",
+            "gitBlobSha": "ef44875f9527a8eb258bf2ca82b29a7ab7ceac71",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              47,
+              30,
+              333,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2111808,
+          "sha256": "04c0c3c9cd9457b25537c93a144f02af6a5e8ca430110e483142303397d36183",
+          "gitBlobSha": "904b784f07e9cf70de15e2a0b2844f332e4771c4",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-base-v02-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1596907,
+          "sha256": "7e9fd1e9379bfdbabbb1473aa0a2e335682df43fd864ec3987da414aaf31f71c",
+          "gitBlobSha": "efa0a49d4f6ab1866308aae15d0e63e89dd67ef2",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            47,
+            30,
+            333,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/eutteum/eutteum-base-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/eutteum/eutteum-base-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-base-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 28456,
+          "sha256": "98aa3423fab7a3a74a77270d623b1bcbcb96e18cb304bab50566fc385c64d04a",
+          "gitBlobSha": "a48a34b061595cafcc4f24ab5c1d6ce9cae51d3f",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-base-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 587700,
+          "sha256": "904ad75eb389f0398e8c6f910e162d9649b38be5b1f1e85459222c658981cf61",
+          "gitBlobSha": "97f58a813b03e17f4e56ddd01636d2d689338d73",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "d7a0fcf5cb5b238c1b6cfff6fa48a1335589b3a2f222eec05e86ff54421d48cd",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-happy-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "c1f0f92b6b0cadb1140839bbf9efae418e12d80acd1306d4a363eadb1023317d",
+        "sourceStillGitBlobSha": "11afd336da556cbea34e63b81f0868358f9df986",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1272194,
+            "sha256": "6b91882b5845c6d833531bf89af7fa9d8dd25205553aee0cd7ccc03db39137df",
+            "gitBlobSha": "716ee414c93dfdbd1d684482c088570c057f7c6d",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              3,
+              35,
+              378,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2373830,
+          "sha256": "1312e1f150c995636198b5d653185fecccda129215798d871da2656458278b88",
+          "gitBlobSha": "a23fb9ed06c891a5181ad92f9ce3942510f08c24",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-happy-v02-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1561179,
+          "sha256": "b56eb4d4c465043ebdc396a4b006ea2c96df977f0094c6634afa3083646d3fca",
+          "gitBlobSha": "306c06b348651df74c49bb154f466ebfd1b66e7c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            3,
+            35,
+            378,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/eutteum/eutteum-happy-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/eutteum/eutteum-happy-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 29042,
+          "sha256": "7e2f71b6f6c9d15eaeeb5f5a8ef04c3e60f384f59c2379971691d71409a8ee02",
+          "gitBlobSha": "65de4016e403355cbc9b4eee8f7fb14c2bf60205",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 603270,
+          "sha256": "b258e888d1eb927189375a17c6e0cfea3e86ba30d322e9a8b8a8ea739a9e8aea",
+          "gitBlobSha": "d71e1098d70df8a03d5913e96475ff1a26aa5f37",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "6b91882b5845c6d833531bf89af7fa9d8dd25205553aee0cd7ccc03db39137df",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-sad-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "4614a620e0badbd00c4e996c0d2ba3a3b6c9191aa31788540e9037d19cf12ce2",
+        "sourceStillGitBlobSha": "9e3f2dd401298f402f9e9db420e5a1485ed1495a",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1142190,
+            "sha256": "37f889f518962e93e390afb31f46e1b3ac2a0a8a346a6169d0598f7a82d5886d",
+            "gitBlobSha": "cd4b67d03e80e45718bb0909f65110b5faff1810",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              68,
+              39,
+              312,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2341811,
+          "sha256": "1009a495f170b875410e4ac9ca5549c0a9ad72d510c75f292df39c5ebbbf38b3",
+          "gitBlobSha": "d1bb539ac1b129a23d43f0cccad8a1b601741ac9",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-sad-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1407549,
+          "sha256": "313a8565afda0991e18656af5624b86c500caa5066ad1a643798680213235fe3",
+          "gitBlobSha": "581c0e986ebbaaf0b728929876ea08698c6af4fb",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            68,
+            39,
+            312,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/eutteum/eutteum-sad-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/eutteum/eutteum-sad-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 24420,
+          "sha256": "cc5eff96493d0ca59e8852b5b2dc464d1457e0c8e4033dad090ba881eb002613",
+          "gitBlobSha": "841115ff4f8df8d9fc23dc9a9da104192a5bdc90",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 512178,
+          "sha256": "60884d597dbaad3c84fa0961a367d846cdbfe42ae5b359f6ae80dfe013a27727",
+          "gitBlobSha": "6087c60a2d6e7ea4299986a9d7642a1fec70970c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "37f889f518962e93e390afb31f46e1b3ac2a0a8a346a6169d0598f7a82d5886d",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "9464e67052afac0076a84bbb5c1b0ddc8f28594f4b19bc9d9032726bf600ea2a",
+        "sourceStillGitBlobSha": "015010b33a40fe3138e50d02864f18f786275a4b",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1208372,
+            "sha256": "2f2b746cfc1fa4b786c12a25ea99333a31e4ac02cdd61604535a21caaa686f88",
+            "gitBlobSha": "4f2032c8a61a43732c009b821f9b57ed5b10af02",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              67,
+              35,
+              313,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1887224,
+          "sha256": "380a08ae173d8e3fe2b7e6eda6122cc314c9267be669c9d99d90a53e76bc12eb",
+          "gitBlobSha": "8c48459535facbd20415fef16ab160eee0901c66",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-serious-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1493331,
+          "sha256": "6766d551cd161cabced801e9fb629f688badb1d1d108ecc8939c69a58a8523b4",
+          "gitBlobSha": "739db12c11842d47973266134310fa3e39834f5b",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            67,
+            35,
+            313,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/eutteum/eutteum-serious-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/eutteum/eutteum-serious-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 27244,
+          "sha256": "d6a073b908b91f6b9b718ea3d85e125b2ba285cff130108a73809fdef3f710e6",
+          "gitBlobSha": "ac81da8c8c831fe614c01e688f10a4c03feaa504",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 557094,
+          "sha256": "bb898990d3d1d065ad4af1663b59ea20730d6cdcda685cb26b981061527209de",
+          "gitBlobSha": "82627fea230186e6e1ac18b5df74fa5af7234509",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.eutteum.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "2f2b746cfc1fa4b786c12a25ea99333a31e4ac02cdd61604535a21caaa686f88",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-signature-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "c56e3cb4e21eb3e2e309d0458f90b749d5374e99b4442e78b8f93fa58ab75be4",
+        "sourceStillGitBlobSha": "5a6477991b05759051992472c8133fe793ea97f3",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1267790,
+            "sha256": "f7ac0751bb3466de10287fe064172f21978ab083c404c5f89b872560845b5be7",
+            "gitBlobSha": "3e3c6d4cf5743f61bc12fc3985cfcebdce6be785",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              13,
+              28,
+              368,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2642188,
+          "sha256": "e2e286525bb6e05480c6b08484bd74697f1c6b0144e21ced2952cc023c8425cb",
+          "gitBlobSha": "ae550cbdc92c060da1b7b2d25346ef3f52172045",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "eutteum/eutteum-signature-v02-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1551180,
+          "sha256": "f724debe252f43dffd79e8b1e80304264d6ea52bdaf485cde17e52def87629af",
+          "gitBlobSha": "da154808d2403ff0de8297e54c320164cd1a9633",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            13,
+            28,
+            368,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/eutteum/eutteum-signature-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/eutteum/eutteum-signature-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+      }
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
+    }
   }
 }

@@ -1,12 +1,11 @@
 /* 플레이 기록(ENDGAME.md 32절): 판이 끝날 때마다 한 줄 — 버전, 무엇으로 싸웠나(총·탄 효과·특수병·강화·유물), 출처별 피해·처치,
-   무엇에 병사를 잃었나, 어디서 전멸했나. 이 기기(localStorage)에만 쌓인다 — 설정 → '플레이 기록'에서 요약을 보고 JSON으로 복사한다.
-   화면 밖 순수 함수(entryOf·summarize)는 tests/endgame.mjs가 본다 */
+   무엇에 병사를 잃었나, 어디서 전멸했나. 이 기기(localStorage)에만 쌓인다 — 설정 → '플레이 기록'에서 요약을 보고 JSON으로 복사한다. */
 export const LOG_KEY = 'squad-playlog';
 export const LOG_MAX = 300;
 
 /* 출처 이름(core hitFoe의 by · hitBossBonus의 by) */
 /* 39.10(기록 v2): 탄 효과를 나눠 센다 — pierce 관통 · splash 작렬 둘레 · burst 유폭 · shock 전격 사슬 · pop Lv10 터짐 · ember 불씨 폭발 불. 옛 기록의 chain은 전격·유폭·터짐이 섞인 값 */
-export const SRC_NAME = { squad: '본대', gun: '총', pierce: '관통', splash: '작렬 둘레', burst: '유폭', shock: '전격', pop: '터짐(Lv10)', ember: '불씨 폭발', sniper: '저격수', rocket: '로켓병', flame: '화염병', chain: '전격·유폭(옛 기록)', acid: '부식', boom: '폭발(옛 기록)', hero: '영웅', drum: '드럼통', bomb: '자폭 좀비 폭발', pet: '펫', card: '카드', cure: '치료', saw: '톱날(좀비를 갈아요)', rock: '낙석', fire: '길의 불', mine: '지뢰', shell: '대포 포탄', charge: '폭약 배낭(벽 폭발)', resonator: '공명기', '?': '기타' };   // 90절: 길의 것이 좀비에게(규칙 · 함정)
+export const SRC_NAME = { squad: '본대', gun: '총', pierce: '관통', splash: '작렬 둘레', burst: '유폭', shock: '전격', pop: '터짐(Lv10)', ember: '불씨 폭발', sniper: '저격수', rocket: '로켓병', flame: '화염병', chain: '전격·유폭(옛 기록)', acid: '부식', boom: '폭발(옛 기록)', hero: '대장', drum: '드럼통', bomb: '자폭 좀비 폭발', pet: '펫', card: '카드', cure: '치료', saw: '톱날(좀비를 갈아요)', rock: '낙석', fire: '길의 불', mine: '지뢰', shell: '대포 포탄', charge: '폭약 배낭(벽 폭발)', resonator: '공명기', '?': '기타' };   // 90절: 길의 것이 좀비에게(규칙 · 함정)
 /* 병사를 잃은 까닭(core lose의 cause[:sub]) */
 export const LOSS_NAME = {
   foe: '좀비에 닿음', brute: '거구', runner: '질주 좀비', gate: '게이트', wall: '벽에 부딪힘', saw: '톱날', spit: '독침', pool: '웅덩이',
@@ -72,20 +71,10 @@ export function entryOf(s, o = {}) {
   };
 }
 
+/** 저장된 플레이 기록을 읽는다(망가졌으면 빈 목록). */
 export function loadLog(ls = globalThis.localStorage) {
   try { const a = JSON.parse(ls.getItem(LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
 }
-export function addLog(entry, ls = globalThis.localStorage) {
-  const a = loadLog(ls);
-  a.push(entry);
-  while (a.length > LOG_MAX) a.shift();
-  for (let i = 0; i < a.length - LOG_DETAIL_KEEP; i++) if (a[i] && a[i].x) delete a[i].x;
-  for (let tries = 0; tries < 4; tries++) {
-    try { ls.setItem(LOG_KEY, JSON.stringify(a)); return a.length; } catch { a.splice(0, Math.ceil(a.length / 3)); }   // 저장 공간이 모자라면 오래된 것부터 덜어 낸다
-  }
-  return 0;
-}
-export function clearLog(ls = globalThis.localStorage) { try { ls.removeItem(LOG_KEY); } catch { /* 무시 */ } }
 
 const band = (seg) => { const a = Math.floor((Math.max(1, seg) - 1) / 6) * 6 + 1; return `${a}~${a + 5}`; };
 
@@ -141,7 +130,7 @@ export function summarize(log, ver = '') {
 export const PARTS_LOG_KEY = 'squad-partslog';
 export const PARTS_LOG_MAX = 600;
 let partsObserver = null;
-export function setPartsObserver(fn) { partsObserver = typeof fn === 'function' ? fn : null; }
+/** 부품이 늘거나 준 이유를 기록 쪽에 알린다. */
 export function partsEvent(d, reason, delta, meta = {}) {
   if (!partsObserver || !Number.isInteger(delta) || !delta) return;
   try { partsObserver({ reason, delta, balance: d.parts | 0, cycle: d.cycle | 0, day: d.town?.day | 0, ...meta }); } catch { /* 진단 실패는 놀이를 막지 않는다 */ }
@@ -164,17 +153,11 @@ function uniqueParts(events) {
     seen.add(key); return true;
   });
 }
+/** 저장된 부품 기록을 겹치지 않게 읽는다. */
 export function loadPartsLog(ls) {
   try { const a = JSON.parse((ls ?? globalThis.localStorage).getItem(PARTS_LOG_KEY) || '[]'); return Array.isArray(a) ? uniqueParts(a) : []; } catch { return []; }
 }
-export function addPartsLog(event, ls) {
-  try {
-    ls ??= globalThis.localStorage;
-    const a = loadPartsLog(ls);
-    a.push({ ...event, at: Date.now() });
-    ls.setItem(PARTS_LOG_KEY, JSON.stringify(uniqueParts(a).slice(-PARTS_LOG_MAX)));
-  } catch { /* 저장 공간 부족/차단: 진단만 생략 */ }
-}
+/** 부품 기록을 이유별로 얻은 수 · 쓴 수로 모은다. */
 export function summarizeParts(events) {
   const out = new Map();
   for (const e of uniqueParts(events)) {
@@ -184,4 +167,18 @@ export function summarizeParts(events) {
     row.n++; row.in += Math.max(0, e.delta); row.out += Math.max(0, -e.delta); row.net += e.delta;
   }
   return Object.fromEntries(out);
+}
+
+// Integer display only: group the remaining sources without reassigning their damage.
+export function recentDamageShares(damage) {
+  const rows = Object.entries(damage ?? {}).filter(([, v]) => Number.isFinite(v) && v > 0).sort((a, b) => b[1] - a[1]);
+  if (!rows.length) return [];
+  const total = rows.reduce((sum, [,v]) => sum + v, 0);
+  const shown = rows.slice(0, 2);
+  if (rows.length > 2) shown.push([null, rows.slice(2).reduce((sum, [,v]) => sum + v, 0)]);
+  const scaled = shown.map(([,v]) => 100 * v / total);
+  const rounded = scaled.map(Math.floor);
+  const order = scaled.map((v,i) => ({i, rest:v-rounded[i]})).sort((a,b) => b.rest-a.rest);
+  for (let left = 100 - rounded.reduce((a,b) => a+b, 0), i=0; i<left; i++) rounded[order[i].i]++;
+  return shown.map(([k], i) => [k, rounded[i]]);
 }

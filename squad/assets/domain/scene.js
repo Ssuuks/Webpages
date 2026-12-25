@@ -5,11 +5,13 @@ import {endedCycles,maxCycle,cycLevels} from '../store.js';
 import {reject,count,positive} from './progress.js';
 import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
 import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
+/** 장면 기록(본 장면 · 대기 줄 · 이력)의 빈 상태를 만든다. */
 export const createScene=()=>frozen({seen:[],queue:[],history:{}});
 // Catalog replacements retain the existing semantic scene ID (progress/guards).
 // A new catalog-only scene keeps its namespaced ID. A replacement owns both
 // its trigger and frames; the old entry is never a second candidate or fallback.
 const catalogEntries=catalog=>catalog?.list('narrative-scene')??[];
+/** 카탈로그 장면이 옛 장면을 대신하면 옛 ID를, 새 장면이면 자기 ID를 쓴다. */
 export function narrativeSceneId(def){
   const key=def.id.slice('narrative-scene:'.length);
   return C.sceneById(key)?key:def.id;
@@ -19,10 +21,11 @@ function definition(id,catalog){
   const current=catalogEntry(id,catalog);
   return current?.data??null;
 }
+/** 장면을 재생할 제목 · 대사 · 배경음악을 꺼낸다(없으면 null). */
 export function catalogScenePresentation(id,catalog){
   const def=catalogEntry(id,catalog);
   if(!def)return null;
-  return {id,title:def.data.title,lines:def.data.frames,catalogVisual:true};
+  return {id,title:def.data.title,lines:def.data.frames,catalogVisual:true,...(def.data.bgm?{bgm:def.data.bgm}:{})};
 }
 export function scenePresentationList(catalog){
   return catalogEntries(catalog).map(x=>catalogScenePresentation(narrativeSceneId(x),catalog));
@@ -31,9 +34,9 @@ function whereValid(w,d){
   if(!record(w))return false;
   switch(w.kind){
     case 'first':case 'after':return true;
-    case 'card':return positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=cycLevels(w.cycle)&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
+    case 'card':return (w.cycle!==2||d.endSeen>=1)&&positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=cycLevels(w.cycle)&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
     case 'ending':return positive(w.cycle)&&w.cycle<=endedCycles(d);
-    case 'event':return token(w.event);
+    case 'event':return token(w.event)&&(w.limit===undefined||positive(w.limit))&&(w.only===undefined||token(w.only));
     default:return false;
   }
 }
@@ -48,6 +51,7 @@ function pending(d,s,where,catalog){
   const out=[];
   for(const def of defs){
     const id=narrativeSceneId(def);
+    if(where.only!==undefined&&id!==where.only)continue;   // one named scene of this event
     if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,read(d,where,catalog)))
       out.push(entry(id,where,def.data.priority));
   }
@@ -103,11 +107,15 @@ function activeValid(a){
     a.frames.every((f,i)=>record(f)&&(!f.options?.length||i>=a.cursor||own(a.choices,String(i))))&&
     Object.entries(a.choices).every(([i,id])=>String(Number(i))===i&&a.frames[Number(i)]?.options?.some(o=>o.id===id));
 }
-export function sceneHasUpcoming(s,ctx,catalog,where){
+/** Read-only: the scenes this trigger would open now, in play order. Nothing is queued or marked seen. */
+export function sceneUpcomingIds(s,ctx,catalog,where){
   const d=narrativeProjection({...ctx,scene:s});
-  return whereValid(where,d) && pending(d,s,where,catalog).length>0;
+  return whereValid(where,d) ? pending(d,s,where,catalog).map(e=>e.id) : [];
 }
+/** 이 계기(where)로 지금 열릴 장면이 하나라도 있는지 본다. */
+export const sceneHasUpcoming=(s,ctx,catalog,where)=>sceneUpcomingIds(s,ctx,catalog,where).length>0;
 
+/** 화면이 읽는 장면 현황(대기 줄 · 다시보기 · 재생 중인 장면 · 기록)을 만든다. */
 export function sceneQuery(s,ctx,catalog=null){
   const d=narrativeProjection({...ctx,scene:s}),a=ctx.active;
   const others=catalogEntries(catalog), owned=new Set(others.map(narrativeSceneId));
@@ -126,6 +134,7 @@ export function sceneQuery(s,ctx,catalog=null){
     records:[1,2].filter(c=>c<=maxCycle(d)).map(c=>({cycle:c,roll:C.rollList(d,c),graves:C.gravesListed(d,c),total:C.gravesTotal(c)})),
     lastLine:C.lastLine(d)});
 }
+/** 장면 명령(대기 · 시작 · 넘기기 · 끝내기 등)을 처리해 새 상태를 돌려준다. */
 export function reduceScene(state,ctx,cmd,catalog=null){
   if(!accepted(ctx,cmd)||!record(state)||!Array.isArray(state.seen)||!Array.isArray(state.queue)||!record(state.history))return reject('INVALID_COMMAND');
   const s=copy(state),d=narrativeProjection({...ctx,scene:s}),events=[],steps=[];
@@ -141,7 +150,7 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       const head=s.queue.find(e=>runnable(queuePolicy(e,d,catalog,cmd.where)));
       if(head&&pendingRoute(s)&&!sameWhere(head.where,cmd.where))return reject('QUEUE_BUSY');
       const queued=new Set(s.queue.map(x=>x.id));
-      const next=pending(d,s,cmd.where,catalog).filter(e=>!queued.has(e.id)&&!state.seen.includes(e.id));
+      const next=pending(d,s,cmd.where,catalog).filter(e=>!queued.has(e.id)&&!state.seen.includes(e.id)).slice(0,cmd.where.limit??Infinity);
       const c=cmd.where.kind==='ending'?{kind:'ending-ack',cycle:cmd.where.cycle}:cmd.continuation??null;
       // Respect the caller's continuation; a recall does not override the requested destination.
       const follow=c;

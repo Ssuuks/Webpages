@@ -3,3 +3,4 @@ travel-data/
 travel-data-bundle.json
 *.secret.json
 Handoff.md
+__pycache__/

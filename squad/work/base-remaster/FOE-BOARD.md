@@ -27,6 +27,12 @@
 | 대포 / elite:cannon | 원거리 예고 포탄·범위 폭발 | 미결 (P02 배치 후보, §5) | 미등록 / 채택 #321 박격포병: 큰 포신·탄약 배낭·낮은 자세, 착탄 표식 별도 | F05-13 |
 | 얼음 / elite:ice | 총격 저항·사망 주변 적 둔화, 구 엔진 폭발 취약 | P02 L11 | ice / 채택 #321 v02: 얼어붙은 옷·살, 비대칭 동결 덩어리·고드름, 얼음 전사 갑옷 아님 | F05-14 |
 
+**BT-AI-01 (#490, 2026-12-17):** 현행 후보는 일반·질주·거구·자폭형에 제한 횡추적을 복원하고, 모든 모드의 일반 적 기본 이동(판별 속도 override 포함)을 0.8배로 조정한다. 보스·굴러오는 드럼통·특수 공격 패턴·접촉 판정은 유지. 수치 원본은 `assets/catalog/battle-foes.js`, 실행은 `assets/battle/foes.js`. 실제 제품 반영은 PR 머지 기준이며 후속 전술 이동/근접전은 별도 백로그 #493에 보존한다.
+
+**CD-BAL AI P0·P1 (2026-12-19):** 걸어오는 근접·지원 적 13종에 공통 추적 프로필(반응 지연·측면 접근·근거리 가속·호위·군집 분리)을 적용한다. 수치 원본은 `assets/catalog/battle-foes.js`의 `PURSUIT` 표, 모드 기본값은 `PURSUIT_MODE_SCALE`(캠페인·무한 0.7, 방어 1). 고정·원거리 정지·도약·땅굴·장애물과 보스 소환 줄은 기존 이동을 유지한다. 설계: [CD-BAL 전체 설계](../combat-design/CD-BAL-DESIGN.md).
+
+**CD-BAL 3·4단계 (2026-12-20, v2.116.0):** V3 성장 무한모드만 — 1구간 보스 체력 배수 0.7(다른 보스 0.85), 추적 세기 1, 2구간부터 적 공격력 성장(모든 적 같은 배수, 일반병 한 번 닿을 때 min(구간 시작 병력, T(k)=4×B(k))의 7%). 수치 원본 `ENDLESS_ATTACK_GROWTH`. 캠페인·방어 불변. 설계 §3.5. v2.117.0: 새 무한 출격이 V3 기본, 정예·대왕 구간 공격력 성장은 `endlessAttackGrade`(0.79·0.59)로 낮춤(설계 §3.6).
+
 ## 2. 무너진 도시 — 자폭 vs 수레
 
 - 자폭: 기존 FOE2.bomb 및 bombBlast. 자체 폭발, 접촉과 사망의 손실 조건 구분. 빠른 접근을 읽을 실루엣. 외부 드럼통을 필수로 하지 않는다.
@@ -40,7 +46,7 @@
 | P01 모래 고개 | 기본/질주/거구 | [#316 manifest](../../art-concepts/br-world/c1-p01/manifest.json): 길 잃은 거인 중간보스 채택·설계 인계 §5 | 공통 3종 채택 원화 |
 | P02 눈보라 기지 | 방패·얼음; 의무병/박격포병/장교 배치 후보 | [#321 manifest](../../art-concepts/br-world/c1-p02/manifest.json): 방패·얼음·설인·의무병·박격포병·장교 채택, 미결 §5 | 공통 적 팔레트 |
 | P03 무너진 도시 | 자폭·수레 | 자폭·수레 채택 완료 [#319 manifest](../../art-concepts/br-world/c1-p03/manifest.json); 중간보스 ID 미정 | 공통 적 팔레트 |
-| P04 버섯 숲 | 독침·오염·분열 | 오염·분열 외형 채택; 균사 좀비·중간보스 신규 후보(§5) | [P04 manifest](../../art-concepts/br-world/c1-p04/manifest.json), 독침 채택 원화 및 공통 적 팔레트 |
+| P04 버섯 숲 | 독침·오염·분열 | 오염·분열 외형 채택; 균사 좀비는 C1 L70~75 배치(2026-12-23 사용자 승인), 중간보스 신규 후보(§5) | [P04 manifest](../../art-concepts/br-world/c1-p04/manifest.json), 독침 채택 원화 및 공통 적 팔레트 |
 | P05 용암 협곡 | 불; 굴착 배치 후보 | [P05 manifest](../../art-concepts/br-world/c1-p05/manifest.json): 불·굴착·석탄 노동 거인 외형 채택, 미결 §5 | 공통 적 팔레트 |
 | P06 놀이공원 | 신규 첫 적 미확인; 게이트 도둑 배치 후보 | [P06 manifest](../../art-concepts/br-world/c1-p06/manifest.json): 지휘자 중간보스·게이트 도둑 외형 채택, 미결 §5 | 방패·거구·질주 등 |
 
@@ -68,7 +74,7 @@
 | 설인 / P02 | 미정 | 중간보스 외형 채택, 빙수와 별개, 패턴·등록·assetKey 미정 | P02 중간보스 방향 채택, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [#321 manifest: yeti](../../art-concepts/br-world/c1-p02/manifest.json) |
 | 철거 작업자 / P03 | 미정 | 중간보스 외형 채택, 패턴·등록·assetKey 미정 | P03 중간보스 방향 채택, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [#319 manifest](../../art-concepts/br-world/c1-p03/manifest.json) |
 | 균사 거인 / P04 | 미정 | 중간보스 외형 채택, 패턴·등록·assetKey 미정 | P04 중간보스 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P04 manifest: miniboss](../../art-concepts/br-world/c1-p04/manifest.json) |
-| 균사 좀비 / P04 | 미정 (가칭 elite:mycelium) | **분대 접촉 후 균사 부착·지속 피해 신규 기능 방향 채택**; 외형 채택, 미구현/assetKey 미등록, 지속시간·틱·피해 및 원천별 중첩 미정 | P04 후보, 레벨 미정 | CD-E05 접촉 효과·상태이상 조합 지원 확인, CD-E06 상세 계약/등록, G01·서사 배치, AP/U02 납품 | [P04 manifest: mycelium](../../art-concepts/br-world/c1-p04/manifest.json) |
+| 균사 좀비 / P04 | elite:mycelium | 분대 접촉 후 균사 부착·지속 피해: 구현·등록 완료(수치 정본 `assets/catalog/battle-foes.js`), 외형 채택, `battle.foe.mycelium.default` 연결 | **C1 L70 첫 등장, L70~75 버섯 숲만 (2026-12-23 사용자 승인)** | 완료. 수량·비중은 [CD-BAL §3.14](../combat-design/CD-BAL-DESIGN.md) 최종 밸런싱에서 조정 | [P04 manifest: mycelium](../../art-concepts/br-world/c1-p04/manifest.json) |
 | 석탄 노동 거인 / P05 | 미정 | 중간보스 외형 채택; 삽으로 석탄 퍼 던지기·내려찍기 후보, 패턴·등록·assetKey 미정 | P05 중간보스 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P05 manifest: miniboss](../../art-concepts/br-world/c1-p05/manifest.json) |
 | 굴착 좀비 / P05 | elite:mole | 기존 지하 접근·출현 예고·돌출 타격 재사용, 외형 채택, assetKey 미등록 | P05 후보, 레벨 미정 | CD-E06 기존 ID 이관 확인, G01·서사 배치, AP/U02 요구 등록 | [P05 manifest: mole](../../art-concepts/br-world/c1-p05/manifest.json) |
 | 악단 지휘자 / P06 | 미정 | 중간보스 외형 채택; 지휘봉 내려찍기·휘두르기 후보, 패턴·등록·assetKey 미정 | P06 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P06 manifest: miniboss](../../art-concepts/br-world/c1-p06/manifest.json) |
@@ -110,7 +116,8 @@
 
 | 대상 | 판정 및 다음 게이트 |
 |---|---|
-| 장교 P02 / 균사 좀비 P04 | bfoe:officer/mycelium 등록 인수, 무단 신규 배치 보류. ST-03R/서사 owner 등장 조건 승인 → BR10/AP/U02 |
+| 장교 P02 | bfoe:officer 등록 인수, 무단 신규 배치 보류. ST-03R/서사 owner 등장 조건 승인 → BR10/AP/U02 |
+| 균사 좀비 P04 | bfoe:mycelium, C1 L70~75 배치 완료(2026-12-23 사용자 승인). 남은 게이트 없음 |
 | 의무병 / 박격포병 / 굴착 좀비 / 게이트 도둑 | bfoe:healer/cannon/mole/thief 기존 배치 재사용, 신규 월드별 등장 미승인. D8 게이트 없는 전선 도둑의 grunt 전환 유지. ST-03R/서사 → BR10/AP/U02 |
 | 길 잃은 거인 / 설인 / 철거 작업자 / 균사 거인 / 석탄 노동 거인 / 악단 지휘자 | §5.2 bboss:mid-* 6종 등록 인수. 일반/정예/대왕 슬롯 대체·추가 배치 보류, ST-03R/서사·총괄 승인 → BR10/AP/U02 |
 
@@ -119,6 +126,14 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 ### 5.4 S2 G02 배치 인수
 
 §5/5.2의 12행 및 S1 인수 결과 확인. 현행 도로·정예/대왕 arena 등급 및 변이(도둑·굴착 포함) 배치 유지. 장교·균사 및 중간보스 6종의 새 원정 등장/슬롯 미승인으로 보류. 의무병·박격포·굴착·도둑은 기존 등록·배치 정책만 재사용. SCENARIO/ST-03R 및 총괄 등장 승인 → BR10/AP/U02, 수치는 CD-BAL. [S2 인수](br-c-functional-analysis/AR-G02-HANDOFF.md).
+
+### 5.5 밤 행렬 배치 — 2026-12-22 사용자 결정
+
+중간보스 5종(설인·철거 작업자·균사 거인·석탄 노동 거인·악단 지휘자)을 밤 행렬의 우두머리로 배치한다. 지역은 기존 행렬 표(`guard.raidInfo`)를 따르고 체력은 행렬 표 값을 그대로 쓴다. 길 잃은 거인은 모래 고개 행렬이 없어 정의만 연결한다. 기존 등록·그림을 재사용하며 신규 패턴·원정 배치는 없다.
+
+### 5.6 보스가 데려오는 몸 — 2026-12-22 사용자 결정
+
+얼어붙은 보초(`bfoe:sentry`, 빙수) · 분신(`bfoe:decoy`, 뽀글이) · 밀려오는 벽 / 금 간 벽(`bfoe:wall`, `bfoe:wall-weak`, 와장창) · 불붙은 드럼통(`bfoe:hot-drum`, 화르륵) · 눈덩이(`bfoe:snowball`, 설인) · 불붙은 석탄(`bfoe:hot-coal`, 석탄 노동 거인) · 행진 악대(`bfoe:band`, 악단 지휘자)는 보스전에서만 나온다. 길 배치에는 쓰지 않는다. 그림은 기존 방패 좀비(실행 중 얼음 색), 보스 자신, 길의 벽, 드럼통을 재사용한다. 눈덩이·석탄·악대의 모자와 북은 `render.js`가 그리며 새 이미지 파일은 없다. 길 잃은 거인·철거 작업자·균사 거인은 지역 보스의 몸을 적은 수로 쓰고, 설인·석탄 노동 거인·악단 지휘자는 제 몸을 쓴다(2026-12-23). 규칙과 결과는 [보스 대결](../combat-design/boss-duel-2026-12-22/README.md).
 
 ## 6. 적 티어·전술 유형·표적 우선순위 (CD-TARGET, 사용자 승인)
 
@@ -145,17 +160,26 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 | bfoe:officer | T3 | 95 | support |
 | bfoe:mycelium | T2 | 49 | melee, control |
 | bfoe:rolling-drum | T2 | 55 | fast, explosive, obstacle |
-| bboss:desert | T5 | 85 | tank, melee, summon |
+| bfoe:sentry | T1 | 11 | melee |
+| bfoe:decoy | T2 | 16 | melee |
+| bfoe:wall | T2 | 17 | obstacle |
+| bfoe:wall-weak | T2 | 14 | obstacle |
+| bfoe:hot-drum | T2 | 15 | explosive, obstacle |
+| bfoe:snowball | T2 | 19 | obstacle |
+| bfoe:hot-coal | T2 | 20 | explosive, obstacle |
+| bfoe:band | T1 | 21 | melee |
+| bboss:desert | T5 | 85 | tank, melee |
 | bboss:snow | T5 | 86 | tank, melee, summon |
 | bboss:city | T5 | 87 | tank, melee, area, summon |
 | bboss:forest | T5 | 88 | tank, ranged, summon |
 | bboss:lava | T5 | 91 | tank, area, ranged |
 | bboss:park | T5 | 90 | tank, melee, summon |
+| bboss:grand (무한모드 대왕) | T5 | 75 | tank, melee, summon |
 | bboss:mid-lost-giant | T4 | 77 | tank, melee |
-| bboss:mid-yeti | T4 | 78 | tank, melee |
+| bboss:mid-yeti | T4 | 78 | tank, area, summon |
 | bboss:mid-demolition | T4 | 79 | tank, area, summon |
 | bboss:mid-mycelium | T4 | 80 | tank, ranged, summon |
 | bboss:mid-coal | T4 | 82 | tank, ranged, melee |
-| bboss:mid-conductor | T4 | 84 | tank, area |
+| bboss:mid-conductor | T4 | 84 | tank, melee, summon |
 
 파괴 가능한 환경 물체는 적 티어가 아닌 T0 취급, 별도 targetPriority([battle-field.js](../../assets/catalog/battle-field.js)). 점수 없음/분류 없음은 0, 비피격 개체는 후보에서 제외. 현재 모든 등록 적/보스 및 피격 가능 prop 점수는 서로 다름. 같은 개체 종류가 여러 마리인 경우 거리 및 L2 id로 결정론적 동점 처리. highestTier / valueTarget 공통 선택 지원, 기존 highestHp 유지. 동적 상황 점수·AI 모드 UI는 #332 미래 후보.

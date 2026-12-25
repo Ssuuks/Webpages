@@ -1,0 +1,121 @@
+{
+  "id": "mid-mycelium",
+  "subjectId": "bboss:mid-mycelium",
+  "name": "균사 거인",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/bosses/04-bogeul-v2.png (정면 중간보스 왼쪽)",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 223395,
+      "sha256": "1edd49452dad6bbc05d89170b0cfa0259d98001c853b0d63b81adaef2e2fa83f",
+      "gitBlobSha": "7f87d959dde8a948120b12d17df66f1683596055",
+      "size": [
+        362,
+        369
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 246644,
+      "sha256": "beddcbd75dafe08e3fb234162063a4ec168f7a8f3ac80b70f2deb78326f662e8",
+      "gitBlobSha": "60a1e7affce46bd13278a6a1bb6e7c2dae0404f0",
+      "size": [
+        381,
+        369
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 3453890,
+      "sha256": "4e3a4cf9072c8cd032c72891301c6c29902b2c3a5d56f92de3271174072214c2",
+      "gitBlobSha": "303963582df67ef481202398f1866ac8c868a6a8",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      362,
+      349
+    ],
+    [
+      362,
+      0,
+      725,
+      349
+    ],
+    [
+      725,
+      0,
+      1085,
+      349
+    ],
+    [
+      1085,
+      0,
+      1448,
+      349
+    ],
+    [
+      0,
+      349,
+      366,
+      717
+    ],
+    [
+      366,
+      349,
+      734,
+      717
+    ],
+    [
+      734,
+      349,
+      1091,
+      717
+    ],
+    [
+      1091,
+      349,
+      1448,
+      717
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 25,
+  "reviewNote": "정면 모션 후보. 실제 판정·타격 시점·게임 내 크기는 미연동.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

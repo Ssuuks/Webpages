@@ -1,20 +1,14 @@
 name: squad-ar-light
 on:
+  # 경로로 거르지 않는다. 필수 검사(merge-gate)가 모든 PR에서 결과를 내야 게임과 무관한 PR이 막히지 않는다.
+  # 무엇을 돌릴지는 아래 scope가 바뀐 파일을 보고 정한다.
   pull_request:
+  # PR끼리는 초록이어도 합쳐지면 위키가 어긋날 수 있어 main에서도 wiki만 확인한다.
+  push:
+    branches: [main]
     paths:
-      - 'squad/lore/SCENARIO.md'
-      - 'squad/work/base-remaster/cast/*.md'
-      - 'squad/work/base-remaster/narrative-intake.json'
-      - 'squad/tools/build-narrative.mjs'
-      - 'squad/assets/**/*.js'
-      - 'squad/assets/**/*.mjs'
-      - 'squad/tests/**/*.js'
-      - 'squad/tests/**/*.mjs'
-      - 'squad/tests/ar-t01/baseline.json'
-      - 'squad/RULES.md'
-      - 'squad/sw.js'
-      - 'squad/index.html'
-      - '.github/workflows/squad-ar-light.yml'
+      - 'squad/**'
+      - 'AGENTS.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,9 +16,50 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  light:
+  scope:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    outputs:
+      wiki: ${{ steps.pick.outputs.wiki }}
+      light: ${{ steps.pick.outputs.light }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: pick
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then echo 'wiki=true' >> "$GITHUB_OUTPUT"; echo 'light=true' >> "$GITHUB_OUTPUT"; exit 0; fi
+          files=$(git -c core.quotepath=off diff --name-only HEAD^1 HEAD)
+          pick() { if grep -qE "$2" <<< "$files"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
+          pick wiki '^(squad/|AGENTS\.md$|CLAUDE\.md$|\.github/workflows/squad-ar-light\.yml$)'
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then echo 'light=false' >> "$GITHUB_OUTPUT"
+          else pick light '^(squad/.*\.(js|mjs|md)$|squad/(index\.html|tests/ar-t01/baseline\.json|art-concepts/ART-DELIVERY\.json|work/base-remaster/narrative-intake\.json)$|squad/tools/|AGENTS\.md$|\.github/workflows/squad-ar-light\.yml$)'; fi
+  # PR 단독이 아니라 최신 main과 합친 결과(기본 checkout = merge ref)를 본다. 몇 초면 끝난다.
+  wiki:
+    needs: scope
+    if: needs.scope.outputs.wiki == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Hand-written wiki pages citing the changed files
+        run: node --experimental-default-type=module squad/tools/wiki.mjs impact HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Wiki matches the product after merging with main
+        run: node --experimental-default-type=module squad/tools/wiki.mjs check
+  light:
+    needs: scope
+    if: needs.scope.outputs.light == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,9 +92,11 @@ jobs:
           printf 'Syntax checked: %s file(s)\n' "$count" >> "$GITHUB_STEP_SUMMARY"
       - name: Approved MD to runtime narrative drift check
         run: node --experimental-default-type=module squad/tools/build-narrative.mjs --check
+      - name: C02 authored scenes and region drift check
+        run: node squad/tools/build-c02-vn.mjs --check
       - name: Core import smoke
         run: node --experimental-default-type=module --input-type=module -e 'await import("./squad/assets/core.js")'
-      - name: Fast AR package unit and import contracts
+      - name: Automatic tests (every unit.mjs and the UX-E checks)
         shell: bash
         run: |
           set -euo pipefail
@@ -71,7 +108,6 @@ jobs:
             printf 'Unit entry points: %s\n' "${tests[*]}" >> "$GITHUB_STEP_SUMMARY"
             node --experimental-default-type=module --test "${tests[@]}"
           fi
-          echo 'Legacy full, browser and oracle parity suites are manual/DEFERRED unless required by the package.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build standalone join UI review (changed join presentation only)
         id: join_review
@@ -140,6 +176,14 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install chromium --with-deps
+      - name: Verify product dialogue tap and desktop click
+        if: steps.vn_review.outputs.created == 'true'
+        run: |
+          python -m http.server 8024 --bind 127.0.0.1 > "$RUNNER_TEMP/vn-tap-http.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for _ in {1..30}; do curl -fsS http://127.0.0.1:8024/squad/ >/dev/null 2>&1 && break; sleep .2; done
+          python squad/dev/vn/tap-smoke.py
       - name: Capture actual C1 scenes on mobile
         if: always() && steps.vn_scenes.outputs.created == 'true'
         env:
@@ -161,3 +205,18 @@ jobs:
           path: ${{ runner.temp }}/vn-shots/*.png
           retention-days: 7
           if-no-files-found: warn
+
+  # GitHub의 필수 검사로 지정할 단 하나의 이름. 대상이 아니라 건너뛴 작업은 통과, 실패·취소는 막는다.
+  merge-gate:
+    needs: [scope, wiki, light]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          SCOPE: ${{ needs.scope.result }}
+          WIKI: ${{ needs.wiki.result }}
+          LIGHT: ${{ needs.light.result }}
+        run: |
+          echo "scope=$SCOPE wiki=$WIKI light=$LIGHT"
+          [[ "$SCOPE" == success && "$WIKI" =~ ^(success|skipped)$ && "$LIGHT" =~ ^(success|skipped)$ ]]

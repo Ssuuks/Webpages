@@ -1,0 +1,131 @@
+{
+  "id": "bomb",
+  "subjectId": "bfoe:bomb",
+  "name": "자폭형",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/revision-v4/enemy/03-front-v4.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 151312,
+      "sha256": "df6afb1fac991e61392d3bc3f168ab1df8718823d1e6eef01b5760bfe368c3ad",
+      "gitBlobSha": "825275236184876226464c24daa699b3822f781e",
+      "size": [
+        444,
+        444
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 134239,
+      "sha256": "5e8be3f18d073127fe7f0048fffb184c806505e5e85d06f0cfb01787ed6439e1",
+      "gitBlobSha": "57d0d39e985456526dcc19c7326c0c17af90aee8",
+      "size": [
+        444,
+        444
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1139490,
+      "sha256": "e2f9e6436c7143d3f2ae42a73feadc99acf0efdac60dedf17ab239ec106b5eee",
+      "gitBlobSha": "cb7466ea3709a3de43d6fddf375d398d78152fab",
+      "size": [
+        3552,
+        444
+      ]
+    },
+    "generatedOriginal": {
+      "path": "generated-layout-original.png",
+      "bytes": 1245850,
+      "sha256": "8941bb8fda0170ac18897da59585807ee1f842d26c54b809839aa2b944be391c",
+      "gitBlobSha": "7753a5b197d65f4416845f7f92f836d592138b42",
+      "size": [
+        1774,
+        887
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    8,
+    1
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      444,
+      444
+    ],
+    [
+      444,
+      0,
+      888,
+      444
+    ],
+    [
+      888,
+      0,
+      1332,
+      444
+    ],
+    [
+      1332,
+      0,
+      1776,
+      444
+    ],
+    [
+      1776,
+      0,
+      2220,
+      444
+    ],
+    [
+      2220,
+      0,
+      2664,
+      444
+    ],
+    [
+      2664,
+      0,
+      3108,
+      444
+    ],
+    [
+      3108,
+      0,
+      3552,
+      444
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": null,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 16,
+  "reviewNote": null,
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

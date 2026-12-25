@@ -1,11 +1,13 @@
 // N01 evaluation for C01's validated inert conditions; unknown is not false.
-import {endedCycles} from '../store.js';
+import {endedCycles,totalStars} from '../store.js';
 import {SCENES} from '../story.js';
 import {raidDue,firstRaidSafeReturn} from '../guard.js';
+import {VILLAGE_FEATURES,featureNew} from '../unlocks.js';
 import {isAway} from '../mates.js';
 import {townStage} from '../town.js';
 import {legacyMate,own} from './narrative-context.js';
 const scalar=x=>typeof x==='string'||typeof x==='boolean'||typeof x==='number'&&Number.isFinite(x);
+/** 장면 조건을 참 · 거짓으로 계산한다(판단할 수 없으면 undefined). */
 export function conditionValue(c,read,depth=0){
   if(!c||depth>=32)return undefined;
   if(c.kind==='always')return true;
@@ -27,7 +29,9 @@ export function conditionValue(c,read,depth=0){
   }
   return undefined;
 }
+/** 조건이 확실히 참인지 본다. */
 export const eligible=(c,read)=>conditionValue(c,read)===true;
+/** 장면 조건이 묻는 사실과 수치를 저장 상태에서 찾아 주는 함수를 만든다. */
 export function narrativeFacts(d,extra={}){
   return (type,f)=>{
     if(!f)return undefined;
@@ -39,6 +43,7 @@ export function narrativeFacts(d,extra={}){
         case 'member-present':return key?own(d.mates,key)&&!isAway(d,key):undefined;
         case 'no-alarm':return !raidDue(d);
         case 'guard-formed':return !!(d.guard&&d.guard.n>0);
+        case 'feature-new':return VILLAGE_FEATURES.includes(f.id)?featureNew(d,f.id):undefined;
         case 'first-raid-safe-return':return extra.safeVillage===true&&d.story.seen.includes('raid_form')&&firstRaidSafeReturn(d);
         default:return undefined;
       }
@@ -47,6 +52,7 @@ export function narrativeFacts(d,extra={}){
       switch(f.kind){
         case 'max-cleared-level':{const c=f.cycle??1;if(!Number.isInteger(c)||c<1)return undefined;return Math.max(0,(c===1?d.maxL:d.cyc?.[c]?.maxL??1)-1);}
         case 'ended-cycles':return endedCycles(d);
+        case 'total-stars':return totalStars(d);
         case 'village-day':return d.town.day;
         case 'village-stage':return townStage(d);
         case 'bond-points':return key&&own(d.mates,key)?d.bond[key]?.p??0:undefined;

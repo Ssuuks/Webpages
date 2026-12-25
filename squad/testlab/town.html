@@ -9,5 +9,4 @@ const page = new DOMParser().parseFromString(await (await fetch('./index.html'))
 document.head.append(...page.head.querySelectorAll('meta,style,link[rel=stylesheet]'));
 document.body.replaceChildren(...page.body.children);
 await import('./assets/main.js');
-if (['vd04', 'vd04-close'].includes(new URLSearchParams(location.search).get('map'))) await import('./testlab/town-vd04.js');
 </script></body></html>

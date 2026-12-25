@@ -1,0 +1,56 @@
+{
+  "scope": "특수 적",
+  "roster": [
+    {
+      "id": "bomb",
+      "name": "자폭형",
+      "link": "bomb/manifest.json"
+    },
+    {
+      "id": "cart",
+      "name": "운반차",
+      "link": "cart/manifest.json"
+    },
+    {
+      "id": "cannon",
+      "name": "포격형",
+      "link": "cannon/manifest.json"
+    },
+    {
+      "id": "toxic",
+      "name": "오염형",
+      "link": "toxic/manifest.json"
+    },
+    {
+      "id": "split",
+      "name": "분열형",
+      "link": "split/manifest.json"
+    },
+    {
+      "id": "mycelium",
+      "name": "균사형",
+      "link": "mycelium/manifest.json"
+    },
+    {
+      "id": "firez",
+      "name": "화염형",
+      "link": "firez/manifest.json"
+    },
+    {
+      "id": "mole",
+      "name": "굴착형",
+      "link": "mole/manifest.json"
+    },
+    {
+      "id": "thief",
+      "name": "도둑형",
+      "link": "thief/manifest.json"
+    },
+    {
+      "id": "leap",
+      "name": "도약형",
+      "link": "leap/manifest.json"
+    }
+  ],
+  "runtimeApplied": false
+}

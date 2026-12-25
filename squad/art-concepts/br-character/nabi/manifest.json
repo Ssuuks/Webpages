@@ -419,6 +419,1577 @@
           "subjectOverlap": "APPARENT_COAT_OVERLAP"
         }
       }
+    ],
+    "transparentDerivatives": [
+      {
+        "assetId": "br_a1_nabi_radio_key_green_v01_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "br_a1_nabi_radio_key_green_v01",
+          "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "2fddda18f18f8c4120ffc65653440e496ed7d05b2813f916262761dc7488b470",
+          "gitBlobSha": "4d4627ecadb13cd1069aac8dac085276b7677ba8",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 2479691,
+        "sha256": "392ee97c1280e88455bb6e2c833d9d6bcb33d0372376f9a5a48637cc2e16e4ec",
+        "gitBlobSha": "f1c35e57c2312cfdde1054475f977282086a1d4d",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            283,
+            563,
+            316,
+            601
+          ]
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.6185,
+          "markRegionMinNontransparentPixels": 203,
+          "productDisplay": "NOT_APPLIED; separate WebP product derivative below",
+          "originalFramingLimitations": null
+        }
+      }
+    ],
+    "campfireMotion": {
+      "assetId": "br_a1_nabi_radio_key_green_v01_transparent_v03_camp_webp_display",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-display.webp",
+      "status": "ADOPTED",
+      "referenceOnly": false,
+      "productApplied": true,
+      "assetKeys": [
+        "product.campfire.nabi.base.motion"
+      ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01.gif",
+        "originalSha256": "2fddda18f18f8c4120ffc65653440e496ed7d05b2813f916262761dc7488b470",
+        "previousCampfireWebP": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "ffa750d292a18387eea6b5d3cf1cb216213701243c5caf6c35d683c9d46c4161",
+        "displayGif": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-display.gif",
+        "displayGifSha256": "02216e79980b0c23e646a0d5ac644d980bb71335689b620a980707bfd3840d7f",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1321666,
+      "sha256": "3a7d0089c930604a0d674f1c09b4a3a948556b4676fd20d282b8bdc22500f63e",
+      "gitBlobSha": "c088687896dbf0fc411d331814220489424e9ccf",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 39434,
+        "sha256": "8edfa280390ff3fe838caa653c8fc0f307373cf2cc706251e2d450919af736dc",
+        "gitBlobSha": "781f77c906b8f2ee30bd35d3b4c9a7d100ca01b0",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.nabi.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "br_a1_nabi_radio_key_green_v01_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01.gif",
+        "originalSha256": "2fddda18f18f8c4120ffc65653440e496ed7d05b2813f916262761dc7488b470",
+        "approvedTransparentGif": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif",
+        "gifSha256": "392ee97c1280e88455bb6e2c833d9d6bcb33d0372376f9a5a48637cc2e16e4ec",
+        "sourceUnchanged": true,
+        "derivation": "same v03 soft-alpha contour frames before GIF palette reduction (cat approved APNG master); WebP q90, method 3, alpha quality 100"
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1312672,
+      "sha256": "ffa750d292a18387eea6b5d3cf1cb216213701243c5caf6c35d683c9d46c4161",
+      "gitBlobSha": "318c91a760952a138fd7d51a157082feaea57c75",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "maxAlphaError": 0,
+        "opaquePixelPSNRdB": 34.03,
+        "representativeFrames": [
+          0,
+          15
+        ],
+        "lightAndDarkCompositeReview": "PASS",
+        "productDisplay": "INTEGRATION_PENDING_BROWSER_QA"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "br_a1_nabi_radio_key_green_v01_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 2443730,
+      "sha256": "02216e79980b0c23e646a0d5ac644d980bb71335689b620a980707bfd3840d7f",
+      "gitBlobSha": "c5156ba54bb3e7faf3ef74c2c7eeba32e4b2d37a",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01.gif",
+        "rawOriginalSha256": "2fddda18f18f8c4120ffc65653440e496ed7d05b2813f916262761dc7488b470",
+        "retainedTransparentGif": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03.gif",
+        "retainedTransparentSha256": "392ee97c1280e88455bb6e2c833d9d6bcb33d0372376f9a5a48637cc2e16e4ec",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
+      }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "4302c5d18e3edc772497e1829525e242f6c1f4f6",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 2789780,
+            "sha256": "31e89c574615a596cf9275cbd9b35d85d174efe8567e3e89ffedf2d1b20deb7b",
+            "gitBlobSha": "a89d208492c701f2157365d4a885894ff442d515",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              1,
+              35,
+              336,
+              630
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 3211195,
+          "sha256": "0a0e8864f2b361dceb8a928e69113b762b3229fc95f1ddb352fa9e3355ba7a0a",
+          "gitBlobSha": "f627c5ab30d50dcf60f28df9f72b07d6bcdbda8f",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 45674,
+          "sha256": "739de60dde1d74938f9bbccaa4d6c727d9c9c2ba667dc69a8a64d2e863910ae8",
+          "gitBlobSha": "9872bd746cc536fbb8084a302a3f10ced86e630b",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 899698,
+          "sha256": "909107592ae748b64171f7b154a87a7291cf7fed91d616375a833839375878ec",
+          "gitBlobSha": "6ae71d20d830a6594938896beb25ff3e55781190",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "31e89c574615a596cf9275cbd9b35d85d174efe8567e3e89ffedf2d1b20deb7b",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "e9adc83b629f0e821a73e4556ecdd02f746d95c6",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 2502012,
+            "sha256": "80d1eefac0967e3cc1befbf2b5425c286698fd28e8a0345f1afcbe23a94293b4",
+            "gitBlobSha": "309ed2f719cec2588842a056b0025f2b93db0c6c",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              28,
+              58,
+              328,
+              640
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2694513,
+          "sha256": "8bb71556c963e618957dde881b4b02e9a0ddb8548499b0becd516a8c51e050e5",
+          "gitBlobSha": "df289d5c977b86351ef7b295651170d99129bd06",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 36494,
+          "sha256": "ce510df3037d2288cee2b515b503389721f9b7719f23d6dbdc55f89172825e81",
+          "gitBlobSha": "c47fb8547f43394afee9f6661c1a15881b3b67e9",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 755424,
+          "sha256": "ec4f726d980892f3898b7d5acaa207905936056ba9922c47e48cac305e603f87",
+          "gitBlobSha": "b2dc75d22258e4a4e9f5bfeb7c66e6716356dfae",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "80d1eefac0967e3cc1befbf2b5425c286698fd28e8a0345f1afcbe23a94293b4",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "086dee35ab1d0d189e6bbc73aae38bd88b40069a",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 2827379,
+            "sha256": "991835bcd6880ee2ae8c3c94fcb5e7026125e49c0d36d01e748abf7a4fc7f2e5",
+            "gitBlobSha": "8fda9e5a0c561259a3543c5ab91ba9407dfc6522",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              4,
+              36,
+              360,
+              625
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 3081065,
+          "sha256": "252bb2ec8a1a65fc2544b713bb6392149f63bbebe7df2d72091531677662c005",
+          "gitBlobSha": "f0f33de65b85ffba3f357c12b25ea3049d3c9714",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 46036,
+          "sha256": "ff01917dc9506d327d5c225f50b5f5313284e0b61f535f56df46fd2996713081",
+          "gitBlobSha": "060d313c074ef757508bf999301deca0dc07eec0",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 901186,
+          "sha256": "1925aef05c23db05b27e294c9bceabadd5caf8ee1eb685073ad359e620b489f3",
+          "gitBlobSha": "fd0c40968fe2caee48ae9525e04d0c4a80de81a2",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "991835bcd6880ee2ae8c3c94fcb5e7026125e49c0d36d01e748abf7a4fc7f2e5",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "07d86c6782d550c7bb5128027e80bb1bc83fed9f",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01-transparent-v07-display.gif",
+            "format": "GIF",
+            "bytes": 2881081,
+            "sha256": "12893ab2d71eaf71d45acf27369993795922faad9a77544e55a1c4df2cdbe5c4",
+            "gitBlobSha": "12b7c88729cc6d27f072c42d2554d59b88d5e838",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              29,
+              26,
+              324,
+              635
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2931722,
+          "sha256": "d448f79fe65eb8b9c59538e63ab57de95390a971f6bc6e676ed0cc00f482a4e7",
+          "gitBlobSha": "5ce515da23db15b4b732b62b765421d55769e379",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 42870,
+          "sha256": "7bf22e05fea441e24eab447d367459141fdeac385ae035d483135004c8198961",
+          "gitBlobSha": "15b3c1da687155c13f646f852fdef74512c0e762",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 822546,
+          "sha256": "ef12abd6e49f41133a928991786182b273a6ed34a18eebb2407e9a9c2850acb8",
+          "gitBlobSha": "fe6526304751e2b78e76d81d7ed97e4c7afdd2f8",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "12893ab2d71eaf71d45acf27369993795922faad9a77544e55a1c4df2cdbe5c4",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+        "sourceStillGitBlobSha": "fb858ae88f44de1fb55900507d754545bb9745b1",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-base-bust-square-v02-display.webp",
+            "format": "WEBP",
+            "bytes": 1578234,
+            "sha256": "eeae54df1e8e951599cbb546ffe1ff8500b020f06b80e8d09c9aa0aedcf4c378",
+            "gitBlobSha": "58a5f817cdf5432d4921ad80cc5a4173fc307489",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              10,
+              78,
+              371,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2603357,
+          "sha256": "7c969bf5c8510f739ba320f0c354f2383fafdeb6290452f6c8b1d75f25a635e6",
+          "gitBlobSha": "40a926e3244168e826c2e31450ce9da191784ad7",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-base-bust-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-base-bust-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 2033819,
+          "sha256": "1a4033ef9cf2410e63c5e5ff27c8db340fd34030c9e7f92caaee12a58ce85865",
+          "gitBlobSha": "0d46e77a2ea2ea79810d517a71e2ede5d9ee6a1f",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            10,
+            78,
+            371,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-base-bust-square-v02-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-base-bust-square-v02-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-base-bust-square-v02-still.webp",
+          "format": "WEBP",
+          "bytes": 27276,
+          "sha256": "c8c15fe29e5b0008e662dea88c55b01e5dbef1b71d409cfe583aedbc36185437",
+          "gitBlobSha": "378bc15d1fc6db6de2cf1ab795534dcd4d99f56d",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-base-bust-square-v02-product.webp",
+          "format": "WEBP",
+          "bytes": 540170,
+          "sha256": "7ad87bd2d74296d31c0b31df9ba3e0f92d2a5efcfb0a5f518cfd44efc2b68be4",
+          "gitBlobSha": "a237e803c6a1180c56245632a5af78f2b3f054eb",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "eeae54df1e8e951599cbb546ffe1ff8500b020f06b80e8d09c9aa0aedcf4c378",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "13d7dd792aa3d8d1ab2691527b8e9ba5192ecdce97cc99993999a697e05b01e6",
+        "sourceStillGitBlobSha": "2f7780dbc7b1330365d4f1322626deab7473b413",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-happy-bust-square-v01-display.webp",
+            "format": "WEBP",
+            "bytes": 1482904,
+            "sha256": "925cd4436d5bf08fc3dbe1dec55c3217f01d38567f45b59e895cba7f9711096c",
+            "gitBlobSha": "f817d5185410604ec9c9a67d9280264efd310c4c",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              9,
+              102,
+              371,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2324911,
+          "sha256": "0b7fa32f8539fdf174ef46c053bdab26d1ac247148b131dc2619c43f6af3c08c",
+          "gitBlobSha": "bd0967850b04a36828689f3ac03f6aaeb764e235",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-happy-bust-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-happy-bust-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1902506,
+          "sha256": "8e1622c4e36fe60b1e930bd8aefbe384b828bb493d061dea908860f6cc114189",
+          "gitBlobSha": "f50a19358c8ad5d3317a8fcd54555301d872533a",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            9,
+            102,
+            371,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-happy-bust-square-v01-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-happy-bust-square-v01-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-happy-bust-square-v01-still.webp",
+          "format": "WEBP",
+          "bytes": 26544,
+          "sha256": "2e745fb6cadb38028177106c5b1af8edae778dad12271f7b93109cb318781ab5",
+          "gitBlobSha": "f606a104a095993b583e218a3e1b8d9d09fbd481",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-happy-bust-square-v01-product.webp",
+          "format": "WEBP",
+          "bytes": 547524,
+          "sha256": "1a0357e77ff5aac8188c6171eb93c08ce16e17b0fd23a3939d2b25e359ef56d1",
+          "gitBlobSha": "68b06215853ed7ad23d1acb324e1a7b5a0238304",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "925cd4436d5bf08fc3dbe1dec55c3217f01d38567f45b59e895cba7f9711096c",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "a8f3884d06968ab0a14b040eead6256014fbf02fd12843b9dbac6fbc74ea42f6",
+        "sourceStillGitBlobSha": "159a17df30e8f3480f9483927951fa7edcd61864",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-sad-bust-square-v02-display.webp",
+            "format": "WEBP",
+            "bytes": 1683916,
+            "sha256": "8f730a73ce4d68198d9ef02b68af208c420fabb9d81f897f579f223a3419620f",
+            "gitBlobSha": "db61b26a9221eac9090dbb0828154e201effbc08",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              9,
+              66,
+              371,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2107471,
+          "sha256": "1a59193e21d117e65b0b8b0281c69bdef8619a46495ef03d8107df0fc071f0ef",
+          "gitBlobSha": "c4bf71d0c0d78c8ca7b5b29164358cea835d4267",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-sad-bust-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-sad-bust-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 2165050,
+          "sha256": "67a3e559cb167081c22b0f4b5958fe3848a25d81e8daac87830850e7d67468ab",
+          "gitBlobSha": "94c7e62f28ffb858acb391ca622062b1ae199723",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            9,
+            66,
+            371,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-sad-bust-square-v02-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-sad-bust-square-v02-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-sad-bust-square-v02-still.webp",
+          "format": "WEBP",
+          "bytes": 28746,
+          "sha256": "f3d8204afe3f4366137885c5849b7eeda6a6292ae637fefd48fcbeb166294576",
+          "gitBlobSha": "1fdb5693caec7d1edf23d9e12d0275d3aaa1b798",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-sad-bust-square-v02-product.webp",
+          "format": "WEBP",
+          "bytes": 577330,
+          "sha256": "a62ce471fb70898ec7e744498c3a4849750d68e5149b2aed1359725f78a22963",
+          "gitBlobSha": "1e684981f47c0ef73d043c5ae4c83cce4fd4c47c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "8f730a73ce4d68198d9ef02b68af208c420fabb9d81f897f579f223a3419620f",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "42a4f043ea162b3bf53a47dcd7c281450daf1f979ff6c8030492fa3c94ab5854",
+        "sourceStillGitBlobSha": "3173f87a80d83082379353b9165c51a18c982ece",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-display.webp",
+            "format": "WEBP",
+            "bytes": 1639362,
+            "sha256": "d8b4df5d729573b5ff2ef6571f6fb9dc96cd43a7f41cedb895fc29b3a370e49f",
+            "gitBlobSha": "8107bd9a671b168ba19ab6a56bf0e4a42bc9715e",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              0,
+              82,
+              380,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2444708,
+          "sha256": "997d27bebdd16af83b7669fead7d239ee19816b679ba66728ee2432ebd30069e",
+          "gitBlobSha": "85840a954199ce3c8f3599689c3d6fd08763faf0",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-serious-bust-v05.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-serious-bust-v05.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 2092968,
+          "sha256": "63c174c63adfeda252f9e19448ee7127a1fe598734379d5ffc65444d4a6dce56",
+          "gitBlobSha": "d59f073c57546d2990f8ec76fc1b59b42689fb57",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            0,
+            82,
+            380,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-still.webp",
+          "format": "WEBP",
+          "bytes": 26164,
+          "sha256": "a2c3de88ea4c1cafccdfd21d23298d109dd3f826327f3410178a5a78b0f460c3",
+          "gitBlobSha": "3d78f7e067cf2ecf98831233238a5f28e2ff3c52",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-product.webp",
+          "format": "WEBP",
+          "bytes": 514106,
+          "sha256": "2766941b675567ccfc46ae7f629b7058aac0e006fca4c491f0349d96ea257423",
+          "gitBlobSha": "a8470378020e1eb06d804445f64ae11e79c11541",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.nabi.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "d8b4df5d729573b5ff2ef6571f6fb9dc96cd43a7f41cedb895fc29b3a370e49f",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "6a49c13060d993aa3d01a06cb7d12b4883d2cb228420265e9825f7113ca95eb6",
+        "sourceStillGitBlobSha": "4496d0b6de70ee44fcd1d102d6e42d5272573fa6",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-signature-bust-square-v02-display.webp",
+            "format": "WEBP",
+            "bytes": 1611034,
+            "sha256": "a430bda879cefdc236f93365a62147d394154b2c60a5c57b189896308fd45e07",
+            "gitBlobSha": "5a45c1eae489e89c56f8df37e67c96c1283da977",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              9,
+              80,
+              371,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2222796,
+          "sha256": "3b51b4a1aed0006793a286aad63d380e5cb9806570690426897fe574f200e67b",
+          "gitBlobSha": "3d1c999688e2d894ef51368c18f593beedf4e2ab",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-signature-bust-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1eQWtDDCkU2MjOaWzUDInUPqchyn5GJ1Z",
+            "filename": "PR697-upperbody-17-raw-GIFs.zip",
+            "archiveSha256": "a5a70b0f4b312e49edc75c944977a0a0ef8af21066a995975110d83282ca7340",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-signature-bust-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 2070365,
+          "sha256": "f95187125660d216c2e7b3775fd396f656947d5a013bcc5df9ecf75e648a21bf",
+          "gitBlobSha": "d0096e196407e96cb27e08cf182b9765209c483d",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            9,
+            80,
+            371,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/nabi/nabi-signature-bust-square-v02-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/nabi/nabi-signature-bust-square-v02-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+      }
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
+    }
+  },
+  "runtimeCanvasNormalization": {
+    "scope": "join and VN, no new art or character-specific display scale",
+    "sourceCanvas": [
+      970,
+      1622
+    ],
+    "productCanvas": [
+      1024,
+      1536
+    ],
+    "method": "proportional Lanczos contain, transparent centered margins; artwork masters preserved",
+    "entries": [
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+        "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+        "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent-standard.png",
+        "mime": "image/png",
+        "bytes": 1240694,
+        "sha256": "ab0f6d10e6ee5ece23547e0e29ccec87ff3646f6e088cd8d42f90d4b671b5f79",
+        "gitBlobSha": "1b53933679681a271d74e883762057ca99e38a80",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
+        "sourceSha256": "1d7f5b71315b1960b75f99f97890c016ae8f4f171a98e02c3646ad591d4ecb11",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 886752,
+        "sha256": "13d7dd792aa3d8d1ab2691527b8e9ba5192ecdce97cc99993999a697e05b01e6",
+        "gitBlobSha": "2f7780dbc7b1330365d4f1322626deab7473b413",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
+        "sourceSha256": "5bf411bb435b27cfef093becf06eb986bf94bcccda517bb3429ee6853c68de56",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 725274,
+        "sha256": "a8f3884d06968ab0a14b040eead6256014fbf02fd12843b9dbac6fbc74ea42f6",
+        "gitBlobSha": "159a17df30e8f3480f9483927951fa7edcd61864",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
+        "sourceSha256": "d958b43be169351fa88539455f7b1230fcc5e554468f333d2f582e740f47a130",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 908512,
+        "sha256": "42a4f043ea162b3bf53a47dcd7c281450daf1f979ff6c8030492fa3c94ab5854",
+        "gitBlobSha": "3173f87a80d83082379353b9165c51a18c982ece",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
+        "sourceSha256": "b8c3dbcb577f0c99e79c6578a2c59361cc116ed215099212dd24c43ce1de949e",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 787360,
+        "sha256": "6a49c13060d993aa3d01a06cb7d12b4883d2cb228420265e9825f7113ca95eb6",
+        "gitBlobSha": "4496d0b6de70ee44fcd1d102d6e42d5272573fa6",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-serious-v01.webp",
+        "sourceSha256": "920efc32fcdb77f24ad197d7df7d9eb026aa8b3266c1f19bb72c67136693b182",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-serious-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 756238,
+        "sha256": "ae76fa52d8043eeb82431cfb4b3607c9bdc8a10f62b2375e738507796a331d6a",
+        "gitBlobSha": "ac9a25c94226008a794c82251c8d4fb87a6e61e7",
+        "width": 1024,
+        "height": 1536
+      }
     ]
   }
 }

@@ -19,10 +19,16 @@ test('E07 A: launch projection consumes existing generated campaign, learning an
     const b=launch(L,cycle,{kind});
     const {config}=b.checkpoint().battle;
     assert.equal(config.mode.kind,kind);
-    assert.equal(config.mode.arena.hp,lv.bossHp);
+    assert.equal(config.mode.arena.hp,lv.bossHp*(kind==='campaign'?c1BossHpMul(L,cycle):1));
     assert.equal(config.stage.rows.length,lv.rows.length);
     assert.equal(config.stage.foes.length,lv.foes.length);
-    assert.deepEqual(config.stage.foes.map(f=>f.hp).sort((a,b)=>a-b),lv.foes.map(f=>f.hp).sort((a,b)=>a-b));
+    // Resolved road HP/pace is preserved except the explicitly approved bomber
+    // durability/speed and cart speed multipliers at the product boundary.
+    const foeKind=f=>f.elite??f.kind;
+    const expectedHp=lv.foes.map(f=>f.hp*(foeKind(f)==='bomb'?1.25:1));
+    const expectedSpeed=lv.foes.map(f=>f.spd*(foeKind(f)==='cart'?1.25:foeKind(f)==='bomb'?3.5/4.4:1));
+    assert.deepEqual(config.stage.foes.map(f=>f.hp).sort((a,b)=>a-b),expectedHp.sort((a,b)=>a-b));
+    assert.deepEqual(config.stage.foes.map(f=>f.speed).sort((a,b)=>a-b),expectedSpeed.sort((a,b)=>a-b));
     assert.ok(Object.keys(b.checkpoint().rewards).every(k=>config.stage.props.some(p=>p.rewardKey===k)));
     if(L===30) signature.push(config.mode.arena.hp);
   }
@@ -36,7 +42,7 @@ test('E07 A: actual starting quantity, weapon, fire bonus, specials, charge and 
   assert.equal(b.squad.n,55);
   assert.equal(b.squad.ledger.gained,0);
   assert.equal(b.forces.body.weapon,'bweapon:shotgun');
-  assert.equal(b.forces.body.atk/a.forces.body.atk,1.2);
+  assert.ok(Math.abs(b.forces.body.atk/a.forces.body.atk-1.2)<1e-12);
   assert.equal(b.forces.hero.charge,35);
   assert.equal(b.squad.sp[0].lv,2);
   const resumed=restore(boosted);
@@ -222,7 +228,9 @@ test('E07 product: real G02 generated road, boss, exact existing offer, reload a
   const {newEndless}=await import('../../assets/core.js');
   const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
   const {campaignBotInput}=await import('../../assets/battle/campaign-view.js');
-  const screen=newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']});
+  // First admission after C1 L115: trained leader + permanent upgrades; stage 1 offers.
+  // This exercises offer/restore/choose, not winning with a hero-less stage 3 stress build.
+  const screen=newEndless({seed:531,start:32,fire:10,hero:{id:'mungchi',lv:5},build:2,unl:1,gun:'rifle',ammoOpen:['pierce','rapid','frost']});
   const p=makeEndlessProduct({content,screen,runId:'real-g02'});
   // #375: basic SMG now has large ×1.0 rather than rifle ×1.2. This is a
   // bounded offer/reload integration test, not the old time-to-kill benchmark.
@@ -257,17 +265,6 @@ test('E07 product: real G02 generated road, boss, exact existing offer, reload a
   for(let i=0;i<120;i++)restored.step(campaignBotInput(restored.screen));
   assert.ok(restored.view().squad.z>before);
 });
-test('E07 settlement receipts survive a later distinct run and save normalization',async()=>{
-  const {normalize,rememberRunSettlement,runWasSettled}=await import('../../assets/store.js');
-  const d=normalize({});
-  assert.equal(rememberRunSettlement(d,'run-older'),true);
-  assert.equal(rememberRunSettlement(d,'run-newer'),true);
-  const r=normalize(JSON.parse(JSON.stringify(d)));
-  assert.equal(r.lastRunId,'run-newer');
-  assert.ok(runWasSettled(r,'run-older'));
-  assert.equal(rememberRunSettlement(r,'run-older'),false);
-  assert.equal(rememberRunSettlement(r,'run-distinct'),true);
-});
 test('E07: fourth special is gated by the adopted roster entitlement and persists after restore',async()=>{
   const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
   const b=createBattle({content,config:{runId:'g02-slots',seed:10,squad:'bsquad:main',mode:{win:'none',kind:'endless'},
@@ -284,11 +281,12 @@ test('E07: fourth special is gated by the adopted roster entitlement and persist
 });
 test('E07: high-damage gate saturates without walking billions of increments',async()=>{
   const {onPort}=await import('../../assets/battle/field.js');
-  const g={l2:1,row:0,cell:0,v:0,acc:0};
-  const ctx={st:{field:{gates:[g]}},stage:{rows:[{cells:[{shot:{per:.5,step:1,cap:10_000_000_000}}]}]}};
+  const g={l2:1,row:0,cell:0,v:0,acc:0},closed=[];
+  const ctx={l2:{setHittable:(id,v)=>closed.push([id,v])},st:{field:{gates:[g]}},stage:{rows:[{cells:[{shot:{per:.5,step:1,cap:10_000_000_000}}]}]}};
   assert.ok(onPort(ctx,{tgt:1,amount:1e12}));
   assert.equal(g.v,10_000_000_000);
   assert.equal(g.acc,0);
+  assert.deepEqual(closed,[[1,false]],'a full cell lets later shots through');
 });
 test('E07: campaign gun/lucky crates claim their combat and coin rewards once across reload',async()=>{
   const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
@@ -382,7 +380,7 @@ test('E07 review P1-05: G02 real weapon crate rank raises rifle damage with no t
   const restored=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(crate.checkpoint())),runId:'g02-review-rank'});
   assert.equal(rankOf(restored),1);
 });
-import { isWorldEnd } from '../../assets/c1.js';
+import { isWorldEnd, c1BossHpMul } from '../../assets/c1.js';
 test('E07 T: table-backed campaign 240 layouts and normal/elite/king launch grades survive cutover',()=>{
   const grades=new Map();
   for(let c=1;c<=4;c++)for(let L=1;L<=60;L++){
@@ -395,67 +393,6 @@ test('E07 T: table-backed campaign 240 layouts and normal/elite/king launch grad
     if(c===2&&[4,5,10].includes(L))grades.set(grade,m.arena.hp);
   }
   assert.ok(grades.get('normal')<grades.get('elite')&&grades.get('elite')<grades.get('king'));
-});
-
-test('E07 P1-06: an active writer fences a second tab; release admits the newest owner',async()=>{
-  const {createRunWriter}=await import('../../assets/save.js');
-  let held=false;
-  const locks={request:async(name,opt,enter)=>{
-    assert.equal(name,'squad.v1:settlement');assert.equal(opt.ifAvailable,true);
-    if(held)return enter(null);
-    held=true;try{return await enter({name});}finally{held=false;}
-  }};
-  const blocked=[];
-  const a=createRunWriter({locks,onBlocked:why=>blocked.push(why)});
-  const b=createRunWriter({locks,onBlocked:why=>blocked.push(why)});
-  a.withLock(()=>a.claim('original'));
-  assert.ok(a.owns('original'));
-  b.withLock(()=>assert.fail('second writer admitted'));
-  assert.deepEqual(blocked,['busy']);
-  a.withLock(()=>assert.throws(()=>a.claim('other'),/already owns/));
-  a.release();
-  await new Promise(r=>setImmediate(r));
-  b.withLock(()=>b.claim('successor'));
-  assert.ok(b.owns('successor'));assert.equal(a.owns('original'),false);
-  b.rotate('successor',()=>b.withLock(()=>b.claim('restart')));
-  assert.equal(b.owns('successor'),false);assert.ok(b.owns('restart'));
-  a.withLock(()=>assert.fail('restart released the shared lock'));
-  b.release();
-  assert.equal(b.owns('successor'),false);
-});
-test('E07 P1-06: no unlocked persistent fallback when Web Locks are unavailable or rejected',async()=>{
-  const {createRunWriter}=await import('../../assets/save.js');
-  const blocked=[];
-  createRunWriter({onBlocked:why=>blocked.push(why)}).withLock(()=>assert.fail('unsafe persistent fallback'));
-  createRunWriter({locks:{request:()=>Promise.reject(new Error('blocked'))},onBlocked:why=>blocked.push(why)})
-    .withLock(()=>assert.fail('unsafe rejection fallback'));
-  await new Promise(r=>setImmediate(r));
-  assert.deepEqual(blocked,['unsupported','lock-error']);
-});
-test('E07 P1-07: snapshot authority is durable bytes, not Date.now or storage event delivery',async()=>{
-  const {load,save,progressIsCurrent,progressIsIsolated}=await import('../../assets/store.js');
-  const old=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
-  const entries=new Map();
-  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
-    getItem:key=>entries.get(key)??null,setItem:(key,value)=>entries.set(key,value),
-  }});
-  const now=Date.now;Date.now=()=>123;
-  try{
-    const a=load(),b=load();
-    assert.equal(progressIsIsolated(),false);
-    assert.ok(progressIsCurrent(a)&&progressIsCurrent(b));
-    a.coins=214;a.stats.wins=1;a.settledRuns=['run'];
-    save(a);
-    const c=load();
-    assert.equal(c.updated,123);assert.ok(progressIsCurrent(a)&&progressIsCurrent(c));
-    assert.equal(progressIsCurrent(b),false);
-    a.set.sound=false;save(a);
-    assert.equal(load().updated,123);assert.equal(progressIsCurrent(c),false);
-    assert.deepEqual(load().settledRuns,['run']);
-  }finally{
-    Date.now=now;
-    if(old)Object.defineProperty(globalThis,'localStorage',old);else delete globalThis.localStorage;
-  }
 });
 
 test('body weapon restoration: all three real campaign and endless launches, crate receipt, deterministic resume',async()=>{
@@ -518,7 +455,9 @@ test('body continuous fire: every product body profile shoots without targets; o
       assert.equal(v.foes.length,0);
       for(const p of v.projectiles) {
         assert.equal(p.source,'body','specials must not shoot into empty space');
-        assert.ok(Math.abs(p.dx)<1e-9&&p.dz>0,'forward only');
+        // 산탄총은 부대 앞에서 바깥으로 퍼지는 부채꼴(12°), 나머지는 정면. 모였다 퍼지는 탄은 없다.
+        if(weapon==='shotgun') assert.ok(Math.abs(p.dx)<=Math.sin(6*Math.PI/180)+1e-9&&p.dz>0&&p.dx*p.x>=-1e-9,'outward fan');
+        else assert.ok(Math.abs(p.dx)<1e-9&&p.dz>0,'forward only');
         seen.add(p.act);
       }
     };
@@ -583,7 +522,7 @@ test('Generated supply width is shared by actual collision bodies, screen and re
 test('Boss warning and judgement use widened catalog attack geometry',async()=>{
   const {telegraphShape}=await import('../../assets/battle/projection.js');
   const {telegraphOutline}=await import('../../assets/battle/telegraph-view.js');
-  for(const [role,width] of [['slam',3.3],['charge',3.3],['double',3.3],['wide',6.6]]){
+  for(const [role,width] of [['slam',3.3],['charge',3.3],['double',3.3],['wide',5.2]]){
     const ability='l2ability:c-'+role;
     const t=telegraphShape(content,{ability,x:0,z:0,ox:0,oz:20,dx:0,dz:-1});
     assert.equal(t.width,width);
@@ -603,7 +542,7 @@ test('BT-C: real C1 campaign launches the selected bosses; non-campaign modes re
   for(const [L,id] of cases){
     const b=launch(L,1,{kind:'campaign'});
     assert.equal(b.checkpoint().battle.config.mode.arena.boss,'bboss:'+id,'L'+L);
-    assert.equal(b.checkpoint().battle.config.mode.arena.hp,prepareLevel(L,1).bossHp);
+    assert.equal(b.checkpoint().battle.config.mode.arena.hp,prepareLevel(L,1).bossHp*c1BossHpMul(L));
   }
   assert.equal(launch(1,1,{kind:'attract'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');
   assert.equal(launch(1,2,{kind:'learning'}).checkpoint().battle.config.mode.arena.boss,'bboss:desert');
@@ -615,12 +554,12 @@ test('BT-C: real C1 campaign launches the selected bosses; non-campaign modes re
   assert.equal(b.view().boss?.def,'bboss:mid-lost-giant');
 });
 
-// Suppress only the presentation event, not terminal battle or settlement facts.
-test('BT-C: non-final named wins omit death animation/audio; midboss and final wins keep it',async()=>{
+// The approved boss burst is presentation-only; verify actual terminal and settlement facts too.
+test('BT-C: a real boss defeat emits one presentation cue including non-final named wins',async()=>{
   const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
-  const cases=[[1,1,'campaign',true],[5,1,'campaign',false],[10,1,'campaign',false],[15,1,'campaign',true],
-    [71,1,'campaign',false],[106,1,'campaign',false],[5,1,'attract',true],[5,2,'learning',true]];
-  for(const [L,cycle,kind,death] of cases){
+  const cases=[[1,1,'campaign'],[5,1,'campaign'],[10,1,'campaign'],[15,1,'campaign'],
+    [71,1,'campaign'],[106,1,'campaign'],[5,1,'attract'],[5,2,'learning']];
+  for(const [L,cycle,kind] of cases){
     const base=prepareLevel(L,cycle);
     const level={...base,arenaZ:0,bossHp:1,rows:[],foes:[],props:[],saws:[],rocks:[],mines:[],divs:[],lanes:[],pads:[],winds:[],fires:[]};
     const b=createCampaignSession({content,runId:'boss-ending:'+L+':'+cycle+':'+kind,level,kind,biome:biomeOf(L).id,bossGap:6,start:300});
@@ -635,7 +574,10 @@ test('BT-C: non-final named wins omit death animation/audio; midboss and final w
     // The terminal runtime removes the defeated entity; the presentation retains its identity.
     if(L===15&&cycle===1&&kind==='campaign')assert.equal(screen.boss?.def,'bboss:desert-king');
     assert.equal(b.settlementFacts()?.outcome,'won','settlement L'+L);
-    assert.equal(deathEvents,death?1:0,'presentation L'+L+' '+kind);
+    assert.equal(b.view().cause,'boss','terminal cause L'+L+' '+kind);
+    assert.equal(deathEvents,1,'presentation L'+L+' '+kind);
+    syncCampaignView(screen,b,{events:true});
+    assert.equal(screen.ev.filter(e=>e.t==='bossDead').length,0,'re-sync L'+L+' '+kind);
     assert.equal(screen.phase,'won');
   }
 });

@@ -1,3 +1,4 @@
+import {C02_LEVELS} from '../c02.js';
 // AR-I-A01 command/query contract. The UI may only send the commands listed
 // here; internal owner commands (replace-progress, grant-resolved, terminal,
 // project-events, ...) are reachable only from A01 handlers and settlers.
@@ -5,7 +6,7 @@ import {prepareSummon} from '../domain/roster.js';
 import {planCampaignSettlement,planEndlessSettlement,planEnding} from '../domain/settlement.js';
 import {WALLET_IDS as W} from '../catalog/wallet-data.js';
 import {rosterFactsOf,narrativeCtx} from './owners.js';
-import {sceneQuery,sceneHasUpcoming} from '../domain/scene.js';
+import {sceneQuery,sceneHasUpcoming,sceneUpcomingIds} from '../domain/scene.js';
 import {defaults} from '../store.js';
 import {walletPort,SUPPLY_EMPTY} from './game.js';
 
@@ -13,7 +14,7 @@ import {walletPort,SUPPLY_EMPTY} from './game.js';
 export const UI_OWNER_COMMANDS=Object.freeze({
   M01:Object.freeze(['select-cycle']),
   M02:Object.freeze(['raise-upgrade','raise-final','raise-lead','raise-star','buy-pack','summon','give-pick',
-    'set-lead','toggle-support','buy-slot','set-ammo','set-gun']),
+    'set-lead','set-support','toggle-support','buy-slot','set-ammo','set-gun']),
   M03:Object.freeze(['recruit','gear','hire-unit','promote','train','craft-kit','equip-kit','build-facility',
     'repair-pay','auto','hire','direct-cons','sync-defense']),
   M05:Object.freeze(['buy-decor','dispatch','choose-research']),
@@ -32,7 +33,11 @@ const uint32=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 
 /** N01 read model over one game (queue head, active session, past list). */
 export const sceneNow=(catalog,g)=>sceneQuery(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog);
+/** 이 자리(where)에서 지금 열릴 장면이 하나라도 있는지 본다. */
 export const sceneUpcoming=(catalog,g,where)=>sceneHasUpcoming(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog,where);
+/** 이 자리(where)에서 지금 열릴 장면 ID를 재생 순서대로 돌려준다. */
+export const scenesAhead=(catalog,g,where)=>sceneUpcomingIds(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog,where);
+/** 플레이어가 낼 수 있는 명령(소유자 명령 · 전투 · 장면 · 정산)의 처리기 묶음을 만든다. */
 export function createCommands({catalog}){
   function keepRoute(tx,route){
     if(route)tx.patchApp(a=>{a.sceneRoute={id:tx.newId(),route};});
@@ -87,11 +92,12 @@ export function createCommands({catalog}){
     'campaign.ending'(tx,{cycle}){
       const plan=planEnding(tx.game.progress,cycle);if(!plan.ok)return plan;
       // The gift and ending access are after the existing durable N01 outcome.
-      if(cycle===1){
-        const h=tx.game.scene.history.ending1;
+      if(cycle===1||cycle===2){
+        const h=tx.game.scene.history[cycle===1?'ending1':'narrative-scene:ending2'];
         if(!h||h.omitted||!(h.read||h.skipped))return reject('ENDING_SCENE_PENDING');
       }
       tx.plan(plan.steps);for(const e of plan.events)tx.event('M01',e);
+      if(cycle===2)tx.run('M02',{type:'join-progress'},{internal:true});
       return {value:plan.result};
     },
     /** Idempotent boot reconciliation (legacy syncDefense/onBoot/scene reconcile). */
@@ -99,6 +105,7 @@ export function createCommands({catalog}){
       // A never-written game has nothing to reconcile; P01 creates the save on the first real command.
       if(!tx.created)return {commit:'none'};
       const before=tx.game;
+      if(tx.game.progress.cyc[2]?.maxL>C02_LEVELS)tx.run('M02',{type:'join-progress'},{internal:true});
       tx.run('M03',{type:'sync-defense'},{internal:true});
       tx.run('M05',{type:'boot-village'},{internal:true});
       if(!tx.game.app.sceneSession && !tx.game.app.sceneRoute)keepRoute(tx,tx.run('N01',{type:'reconcile-scenes'},{internal:true})?.continuation);
@@ -115,10 +122,16 @@ export function createCommands({catalog}){
         if(changes.length)tx.plan([{owner:'M04',command:{type:'wallet.change',changes},reason:'endless-supply',meta:{runId}}]);
         tx.patchApp(a=>{a.supply={...SUPPLY_EMPTY};});
       }
+      if(tx.game.app.result)tx.patchApp(a=>{a.result=null;});
       if(day)tx.run('M05',{type:'advance-day',mode,expectedDay:day.expectedDay,runId},{internal:true});
       if(firstSortie)tx.patchApp(a=>{Object.assign(a.tips,{townStory:1,story:1,endgame:1});});
       if(count(seenSim))tx.patchApp(a=>{a.seenSim=Math.max(a.seenSim,seenSim);});
       return {commit:'start',active,value:{runId}};
+    },
+    /** The win result has been shown: a later reload has nothing left to show. */
+    'result.shown'(tx,{runId}){
+      if(typeof runId!=='string'||tx.game.app.result?.runId!==runId)return {commit:'none'};
+      tx.patchApp(a=>{a.result=null;});return {};
     },
     /** A checkpoint that can no longer be restored (rules changed): drop it unpaid. */
     'run.discard'(tx,{runId,source}){
@@ -174,10 +187,13 @@ export function createCommands({catalog}){
     },
   };
   const settlers={
-    campaign(tx,{facts,ctx,result}){
+    campaign(tx,{facts,ctx,result,view}){
       const plan=planCampaignSettlement(tx.game.progress,facts,{...ctx,receipt:false});
       if(!plan.ok)return plan;
       tx.plan(plan.steps);for(const e of plan.events)tx.event('M01',e);
+      // The story plays before the result screen. Keep what that screen shows in the same commit as the reward,
+      // so a reload in the middle of the story still ends on it (cleared by result.shown).
+      if(facts.outcome==='won'&&record(view))tx.patchApp(a=>{a.result={runId:facts.runId,cycle:facts.cycle,level:facts.level,value:structuredClone(plan.result),view:structuredClone(view)};});
       return {value:{...plan.result,outcome:facts.outcome},run:{facts,result,context:ctx.telemetry??{}}};
     },
     endless(tx,{facts,ctx,result}){

@@ -5,7 +5,7 @@
      moon: true / stars: true                          해 대신 초승달, 하늘 위쪽에 별
      crack: '#rrggbb'                                   도로 금 색(용암: 빛나는 금)
      weather: { kind, col[], n, low, vy, sway, swayF, big, flicker? }   화면 날씨(눈 입자 풀을 같이 쓴다; vy < 0이면 위로)
-   땅·도로·연석 색은 의미 색(SEMANTIC good/bad)과 ΔE ≥ 20, 도로 L*은 30~39(외곽선이 읽히게) — tests/art.mjs·tests/skins.mjs.
+   땅·도로·연석 색은 의미 색(SEMANTIC good/bad)과 ΔE ≥ 20, 도로 L*은 30~39(외곽선이 읽히게) — tests/ar-product-rules/art.mjs·tests/ar-product-rules/region-art.mjs.
    소품: 격자 ≤ 16×20, 약 7.5px/m(WORLD_H = 줄 수 / 7.5), 빨강(#FF5D5D 계열) 없음. */
 
 const OUT = '#2B1D2E';
@@ -360,12 +360,3 @@ export const PROP_SHEETS = {
 /* 세계 높이(m): 줄 수 / 7.5 */
 export const PROP_WORLD_H = Object.fromEntries(Object.entries(PROP_SHEETS).map(([k, s]) => [k, +(s.frames[0].length / 7.5).toFixed(2)]));
 
-/* 언덕 모양 설명(ground.js가 그린다) */
-export const HILLS = {
-  dunes: '모래 언덕(지금 모양: 사인 두 겹)',
-  blocks: '무너진 건물 스카이라인(납작한 지붕·부서진 꼭대기, 노란 창 몇 개) + 가까운 잔해 더미',
-  domes: '둥근 나무 꼭대기가 겹친 숲 + 가까운 덤불',
-  peaks: '뾰족한 화산 봉우리(꼭대기에 용암 빛) + 가까운 톱니 능선',
-  fair: '천막 지붕과 대관람차(전구 테두리) + 가까운 울타리',
-};
-export const WEATHER = Object.fromEntries(Object.entries({ ...BIOME_EXTRA, ...BIOME_PATCH }).filter(([, b]) => b.weather).map(([k, b]) => [k, b.weather]));

@@ -306,6 +306,1498 @@
           "note": "투명 파생·게임 연결 별도."
         }
       }
-    ]
+    ],
+    "transparentDerivatives": [
+      {
+        "assetId": "br_a1_cat_front_v01_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "br_a1_cat_front_v01",
+          "path": "squad/art-concepts/br-character/cat/jjokji-front-v01.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "e0a2f807f3092f3b7b5ca0fcee463cfe423d356f6089a4e22eda1a234255fe7c",
+          "gitBlobSha": "3df64739dad170e1908bd7cd5363e09468b34f4f",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 1491091,
+        "sha256": "41b5a20630fa05f3577f9b14105bce9b32d5c0ccf6244fb1910a6c1094f001eb",
+        "gitBlobSha": "879bf0b7a9a796b7c9d3eb69736dab7658b7842d",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            280,
+            556,
+            318,
+            601
+          ],
+          "exactApprovedBytesReused": true
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.7537,
+          "markRegionMinNontransparentPixels": 205,
+          "productDisplay": "NOT_APPLIED; separate WebP product derivative below",
+          "originalFramingLimitations": null
+        }
+      }
+    ],
+    "campfireMotion": {
+      "assetId": "br_a1_cat_front_v01_transparent_v03_camp_webp_display",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-display.webp",
+      "status": "ADOPTED",
+      "referenceOnly": false,
+      "productApplied": true,
+      "assetKeys": [
+        "product.campfire.cat.base.motion"
+      ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/cat/jjokji-front-v01.gif",
+        "originalSha256": "e0a2f807f3092f3b7b5ca0fcee463cfe423d356f6089a4e22eda1a234255fe7c",
+        "previousCampfireWebP": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "00342e09cce9ae89350e5c0d8f7b10dc8aed1e99c372f7bceda275065e6c852a",
+        "displayGif": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-display.gif",
+        "displayGifSha256": "d7e92cc7dbda75d8421b9c436ba6725919c92b9caa6a9a7fbfb4c8b819a29441",
+        "sourceUnchanged": true,
+        "derivation": "v03 display derivative; separate indicator component alpha cleared; original VP8 color bitstream retained and decoded outside-mask RGBA exactly identical."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 735190,
+      "sha256": "7d0e11e08394cd9324de0a5dff0ac8697aada1af37a7e7265d2b415e14160fce",
+      "gitBlobSha": "e65c52a3c131bbb6daffa1fbc41ed9c7100b1d81",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 22576,
+        "sha256": "8303353399355ae0e3a6ad8b1de5394d39f9004435a083881b9a7d997bde5346",
+        "gitBlobSha": "500544788ab1685ddfc6dc2b47954f5b7fdfff49",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.cat.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "br_a1_cat_front_v01_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/cat/jjokji-front-v01.gif",
+        "originalSha256": "e0a2f807f3092f3b7b5ca0fcee463cfe423d356f6089a4e22eda1a234255fe7c",
+        "approvedTransparentGif": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif",
+        "gifSha256": "41b5a20630fa05f3577f9b14105bce9b32d5c0ccf6244fb1910a6c1094f001eb",
+        "sourceUnchanged": true,
+        "derivation": "same v03 soft-alpha contour frames before GIF palette reduction (cat approved APNG master); WebP q90, method 3, alpha quality 100"
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 740620,
+      "sha256": "00342e09cce9ae89350e5c0d8f7b10dc8aed1e99c372f7bceda275065e6c852a",
+      "gitBlobSha": "880eba3ee7c77341fdbc727ea435207f663bce59",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "maxAlphaError": 0,
+        "opaquePixelPSNRdB": 35.19,
+        "representativeFrames": [
+          0,
+          15
+        ],
+        "lightAndDarkCompositeReview": "PASS",
+        "productDisplay": "INTEGRATION_PENDING_BROWSER_QA"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "br_a1_cat_front_v01_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 1488689,
+      "sha256": "d7e92cc7dbda75d8421b9c436ba6725919c92b9caa6a9a7fbfb4c8b819a29441",
+      "gitBlobSha": "b731db62892c6b255749dca8589bd174cee9068f",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/cat/jjokji-front-v01.gif",
+        "rawOriginalSha256": "e0a2f807f3092f3b7b5ca0fcee463cfe423d356f6089a4e22eda1a234255fe7c",
+        "retainedTransparentGif": "squad/art-concepts/br-character/cat/jjokji-front-v01-transparent-v03.gif",
+        "retainedTransparentSha256": "41b5a20630fa05f3577f9b14105bce9b32d5c0ccf6244fb1910a6c1094f001eb",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v03 display derivative; separate indicator component alpha cleared; original VP8 color bitstream retained and decoded outside-mask RGBA exactly identical.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": true,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
+      }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "03ac61f32ab60ae7ab6c9210d18556b2769ec6c6",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1422466,
+            "sha256": "7b249f04514631edff97aedd0324d728179814a251997e9225344dd7a8c31808",
+            "gitBlobSha": "4535507787eeaf534967b006c42bca3335ef15f0",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              37,
+              3,
+              274,
+              621
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1538842,
+          "sha256": "4f9724dc53de134113b8cccfac3352d5f556db46a7d9663203ed519f504cf6a2",
+          "gitBlobSha": "0ddf10ff49421630bf01d052aa217bb6f98bd064",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 22870,
+          "sha256": "17379d77c18d77f05731a70c9919ae2e77f76c63930409000a90a393a64e333f",
+          "gitBlobSha": "0f082de1ea231456823d6761592b4a7b76d8768b",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 446964,
+          "sha256": "f65e5f37a720de168e2972913bee9a273c4669be71d0aa153ecccc3786ad32fd",
+          "gitBlobSha": "8e7cac6fc8f3d1d6a3febe129bff60e06c45687f",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "7b249f04514631edff97aedd0324d728179814a251997e9225344dd7a8c31808",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/cat/cat-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "5cba8abd1a74b0c190e4a81c6edacd99dd787c73",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1244663,
+            "sha256": "48ff4ebfce596da3ee253519b4564ca82bf974c03aad7b2638ed12bbee64e4be",
+            "gitBlobSha": "8761ab04e1b72f6cabe66af10c13d85fd62c1776",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              115,
+              30,
+              232,
+              630
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1976495,
+          "sha256": "a984ea272596c41e2e1728f7cdc3fd507ed8efbe774df0515cb6bbaf8fd86933",
+          "gitBlobSha": "3d5a26d4062f5c3a647379e03c7477162d87a71c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 17300,
+          "sha256": "1912939f63bd203c6493537a60761885433f94e7aed9ebedfb72ce3b06620e11",
+          "gitBlobSha": "accc7760f61f1d9e6d2661418d03e619ba680110",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-sad-gemini-v04-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 332080,
+          "sha256": "b029b38193e642778adb92034ad8acf943663653500aa88c22e724a8949684b6",
+          "gitBlobSha": "77d1ed75658c41260fa9d839957dbc1b4efd2bf1",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "48ff4ebfce596da3ee253519b4564ca82bf974c03aad7b2638ed12bbee64e4be",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/cat/cat-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "a0d6735dea7da0c95aec9da8a10cdc2dc58b71dc",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1399957,
+            "sha256": "4a9d174c19e86cc07823f057a45450b2081b3357f6375bbc5622454755697186",
+            "gitBlobSha": "f2f85c43ed985e95380895441da0df0d338ca889",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              75,
+              36,
+              284,
+              627
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2021310,
+          "sha256": "d3292bee653085db6d3acd8452eec82c0fabe3356ddddc28ab7fa27a38741147",
+          "gitBlobSha": "c6de556bac7afafe563aa4b8fc8c6eecb2f1ba05",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 21036,
+          "sha256": "0ea9009cbae0bd17f40d4383a6867649e51f4b7685503d2235e6941135469067",
+          "gitBlobSha": "7148f4a5d90f4627cc90c856f3daff1e93d9d622",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-serious-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 400334,
+          "sha256": "5ba97e8ad03aa65399998ee82dd717093bb312ade3edad37d16a38ce5521c1af",
+          "gitBlobSha": "a09f48d21d6861d0f9d530de7ec54c1e3c35d140",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "4a9d174c19e86cc07823f057a45450b2081b3357f6375bbc5622454755697186",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/cat/cat-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "1a26d7c755d182ce7e584f4bf6e429dcb1a054a7",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1378748,
+            "sha256": "f1b34049a7b795c748ea225bffbb16d5aca2631f53786cac18dc767e17474ad7",
+            "gitBlobSha": "828755c63b28835b517d1ef59ac944322c74db7a",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              92,
+              27,
+              282,
+              625
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1939705,
+          "sha256": "def6fe1d987f66523e8b3e3c970b48e3d95f9017b8fd68e4d5e6431df8160539",
+          "gitBlobSha": "b3852781388d1e913d6076c97e91d61e759950de",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 20548,
+          "sha256": "5a71b38bf33aa20189bf6af5b00eb1113098081a9ebb9f497be87b6ed04e2193",
+          "gitBlobSha": "e47407ef559d19eca18fcadf1520d988b1e38585",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/jjokji-signature-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 402026,
+          "sha256": "9f93214b2873d3f525aa2d1580410de03739a073654e528cb2f488b314766915",
+          "gitBlobSha": "c94172aad4dafc5c93e8fdcc8007db59d8cea751",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.cat.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "f1b34049a7b795c748ea225bffbb16d5aca2631f53786cac18dc767e17474ad7",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+        "sourceStillGitBlobSha": "9e4ee3743ad664f280b532505678af64c5f98f53",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-base-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1171176,
+            "sha256": "ac4daa8b985eb7ef6a0444d2c2a940df35cd38a71064507abeb9cd5b3cc147b5",
+            "gitBlobSha": "13d614c20513c37082058f2008e32a1d631acc1a",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              69,
+              45,
+              311,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2098385,
+          "sha256": "a62041b412e0c954ec554060c9c9109a291f1ffb0b6b75135d439883c2d1bdba",
+          "gitBlobSha": "a018e31ffb6a1582e1da4f71921c643d0020001e",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "cat/cat-base-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1462286,
+          "sha256": "201ca778793862234df02b4f03de93481df8150f3a73345c66b58b53fea3cff7",
+          "gitBlobSha": "91ca0892d656dc97f99b6f1cb80f69b9f6fd1bc3",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            69,
+            45,
+            311,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/cat/cat-base-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/cat/cat-base-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/cat-base-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 22812,
+          "sha256": "b6dd4855df3d074c43d3b445631d42cb1c9ed085ce6f5c709ac84aa580a5446a",
+          "gitBlobSha": "d60e97649d154e8567c0f383eab1d0d9da235dce",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.cat.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/cat-base-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 462694,
+          "sha256": "da08d9595c4708bbcee812f6ecd8cfba70b94d9a8bb8959908b18e6492fda38a",
+          "gitBlobSha": "80270825cec08a5a3d399d1f442ef935d9dceaca",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.cat.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "ac4daa8b985eb7ef6a0444d2c2a940df35cd38a71064507abeb9cd5b3cc147b5",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "35a4e16df410f01ed6d5e39d9f5fda80fd8f1fcac39b35c1f9e5377e915f3606",
+        "sourceStillGitBlobSha": "03ac61f32ab60ae7ab6c9210d18556b2769ec6c6",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-happy-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1340124,
+            "sha256": "e208ccb240099eaffc1d5e46040eccf0edf99d5b57a7b819198afcf70a63cb44",
+            "gitBlobSha": "ed2532798b6ce2525738457286123389a11e2364",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              9,
+              41,
+              372,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2359605,
+          "sha256": "627071a6c9f774149ad0a3fd2e74aac8470d81661f42936dd34f575c6ef9ccdb",
+          "gitBlobSha": "bcfeaec13f6b40e784476dde769eb3535e1a28a3",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "cat/cat-happy-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1658315,
+          "sha256": "0c1b3ed9ff53a4bff527d4e6f3be5b584aaf9707362b92ffdcfb38af9051af52",
+          "gitBlobSha": "a871688062b12b9f4ff8300b9f1a81c7f5872c43",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            9,
+            41,
+            372,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/cat/cat-happy-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/cat/cat-happy-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/cat-happy-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 26144,
+          "sha256": "c6b7f3b03ce0825b20839b27ffca74c616a20da1e64287e9ad9ffd9020032341",
+          "gitBlobSha": "536b5663898ca8c25f13e41941a0b8a9d8692579",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.cat.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/cat-happy-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 511628,
+          "sha256": "857bd37aed1e53825d647667bb4f5ca772340e65da64de3bae1bc2edb04794ba",
+          "gitBlobSha": "b478f6c4c4b3620600ceda341f60ec24db8b06b9",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.cat.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "e208ccb240099eaffc1d5e46040eccf0edf99d5b57a7b819198afcf70a63cb44",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/cat/cat-vn-pose-sad-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "ba89a91c3afd7a607a1c5beec6d289206b58d3df11a739430a6d85e9f2f8ac28",
+        "sourceStillGitBlobSha": "5cba8abd1a74b0c190e4a81c6edacd99dd787c73",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-sad-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1040862,
+            "sha256": "ea933486c8849f337f4c78c5ddec0ac56da5bff0cb1b9a3231255a0fe76212f5",
+            "gitBlobSha": "7adb140edc3c6fbf7f3d1e4180b58b8b52a70c51",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              104,
+              45,
+              277,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1897643,
+          "sha256": "2cbe71f13ef7c9b5bbb8c9d62aa91c15e086814014528c94810e7b291d15275d",
+          "gitBlobSha": "e9ef3855b05c673c4f3a5d607f50bd0e7ce8a4ac",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "cat/cat-sad-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1306810,
+          "sha256": "890049a6ee12bd0375f54c26eed3f977ca85a0b7fed7d721213e1e4845bd3a75",
+          "gitBlobSha": "82171c756be15997e271e2b0087137930f424917",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            104,
+            45,
+            277,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/cat/cat-sad-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/cat/cat-sad-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/cat-sad-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 18938,
+          "sha256": "ab958c170176e126d8474ecead0d7290ead76f5bbc55e8e0b5a5b20bfb130944",
+          "gitBlobSha": "2008e63729a7a74038524e855700d5e32aa410b6",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.cat.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/cat-sad-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 401450,
+          "sha256": "5e9b3a8583c711b69718489a71f7560d92b09d4b043fe1106adc90c2b484c993",
+          "gitBlobSha": "feb5a142b060f842d76de64d596993c372938a9e",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.cat.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "ea933486c8849f337f4c78c5ddec0ac56da5bff0cb1b9a3231255a0fe76212f5",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/cat/cat-vn-pose-serious-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "3cb222edc8609a3b75944363cec0e7f5ffc07902e37ca6b2223e718a3455139b",
+        "sourceStillGitBlobSha": "a0d6735dea7da0c95aec9da8a10cdc2dc58b71dc",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-serious-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1070916,
+            "sha256": "0ffbf5661cf2b6066f911dcab68a38edd17693459b117d2d1e45ffc10537054c",
+            "gitBlobSha": "23b1e76396abff66780763922be861d0f67398f9",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              65,
+              46,
+              316,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2004618,
+          "sha256": "9f736aea53d9bf2379fba635d63aacd48be5d4be20366c66f6fe9f5819522d08",
+          "gitBlobSha": "fe613f2d95ff08ef1f50420cf9d04a431f1b3b01",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "cat/cat-serious-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1333069,
+          "sha256": "f6e70a87fcfc2853c36dc937ef582284725ca387657ac8de6d3ae8d2d7c9a51c",
+          "gitBlobSha": "75fe2f147c3fef4f1f2335ac7063bbb2727bf096",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            65,
+            46,
+            316,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/cat/cat-serious-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/cat/cat-serious-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/cat/cat-serious-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 20830,
+          "sha256": "685c3ebf49fa8fa3947788bb95857a920da3882118c54323d8349a2f68c12c3a",
+          "gitBlobSha": "891cc8f283d83eb8b34e12cab0810f9e6c42f35c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.cat.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/cat/cat-serious-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 414706,
+          "sha256": "c8f84f69461dd923b0d5231982f3232e770143c7afac4c97f9a828b9825af3ac",
+          "gitBlobSha": "6a7edbd12fb9910b2d425927cc52cb203b9a707f",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.cat.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "0ffbf5661cf2b6066f911dcab68a38edd17693459b117d2d1e45ffc10537054c",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/cat/cat-vn-pose-signature-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "919faacf1df8b2459d4a1de074273cb0fcb6561ea106ab726540470269e6549f",
+        "sourceStillGitBlobSha": "1a26d7c755d182ce7e584f4bf6e429dcb1a054a7",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-signature-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1169096,
+            "sha256": "6a952143b7ecadba862e054c3d7ce3fb99a87c1e6e2ec146cea45917554b8700",
+            "gitBlobSha": "dc000331cbdb5b46b25b1099485b922ccc75b2a5",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              54,
+              47,
+              327,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1923817,
+          "sha256": "2452bc55096e7d30fc2be463bff41b89514f20a365a700261b29eb0c5a69fe9c",
+          "gitBlobSha": "30cb9e678fea211cbf66f7460c580e3ef43ae825",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "cat/cat-signature-v02-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1446107,
+          "sha256": "f2b0fd8c63497acd2bea8f3d665b8ccf67a0dc1c5ac1d4a7bf61488912be43b6",
+          "gitBlobSha": "2ae8eae6f2a13426cd76e363cbf8ce676064eb98",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            54,
+            47,
+            327,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/cat/cat-signature-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/cat/cat-signature-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+      }
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
+    }
+  },
+  "bg3DotProductionReference": {
+    "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/manifest.json",
+    "recordId": "cat",
+    "approvedFront": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-action.png",
+    "neutralDerivative": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-neutral.png",
+    "adoption": "APPROVED_SD_PIXELIZATION_INPUT",
+    "approvedDate": "2026-12-18",
+    "productApplied": false,
+    "note": "석궁 전투 정면의 얼굴·머리통이 도트 정본. 후면 8프레임을 포함한 최신 3종 SD 세트가 도트화 입력. 기존 투명 Master/Clean의 다른 용도 및 제품 연결은 유지."
   }
 }

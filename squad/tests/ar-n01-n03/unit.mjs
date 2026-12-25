@@ -4,15 +4,20 @@ import {createProgress} from '../../assets/domain/progress.js';
 import {createRoster} from '../../assets/domain/roster.js';
 import {createDefense} from '../../assets/domain/defense.js';
 import {createVillage} from '../../assets/domain/village.js';
-import {createScene,reduceScene,sceneQuery,catalogScenePresentation,scenePresentationList} from '../../assets/domain/scene.js';
-import {createRelationship,reduceRelationship,relationshipQuery,relationshipLines,bondProjection} from '../../assets/domain/relationship.js';
-import {createNotice,reduceNotice,noticeQuery} from '../../assets/domain/notice.js';
+import {createScene,reduceScene,sceneQuery,catalogScenePresentation} from '../../assets/domain/scene.js';
+import {createRelationship,reduceRelationship,bondProjection} from '../../assets/domain/relationship.js';
+import {createNotice,reduceNotice} from '../../assets/domain/notice.js';
 import {narrativeProjection} from '../../assets/domain/narrative-context.js';
 import {conditionValue,narrativeFacts} from '../../assets/domain/narrative-condition.js';
 import {compileCatalog} from '../../assets/catalog/compile.js';
 import {narrativeContracts} from '../../assets/catalog/narrative-data.js';
 import * as C from '../../assets/chronicle.js';
 import * as B from '../../assets/bond.js';
+import {BOND_LINES,SCENES} from '../../assets/story.js';
+import {narrativeSceneId} from '../../assets/domain/scene.js';
+import {appCatalog} from '../../assets/app/catalog.js';
+import {newsRows,newsHead,newsAction} from '../../assets/br.js';
+import {newsFeed,newsSeenAt,newsReadByList} from '../../assets/newsview.js';
 
 function context(maxL=11,day=0,ids=['mungchi','fox']){
   const progress=structuredClone(createProgress()),roster=structuredClone(createRoster()),village=structuredClone(createVillage());
@@ -33,6 +38,8 @@ function relation(c,cmd){
   assert.equal(out.ok,true,JSON.stringify(out));c.relationship=out.relationship;return out;
 }
 const entry=(owner,event)=>({owner,event});
+// The first unread village news as the town screen reads it.
+function headOf(s){const d={...narrativeProjection(context(1,0)),town:{news:s.news,newsIds:s.newsIds,newsSerial:s.newsSerial}};const head=newsHead(d);return {...head,action:newsAction(d)};}
 function notice(s,c,cmd){const x=reduceNotice(s,c,cmd);assert.equal(x.ok,true,JSON.stringify(x));return x;}
 test('F26-01/02/03: no catalog-less legacy dialogue queue; state stays immutable',()=>{
   const fresh=context(1,0,[]);
@@ -51,7 +58,6 @@ test('F26-04/05/06: recording text is retired while records and graves stay quer
   const d=narrativeProjection(c),q=sceneQuery(c.scene,c);
   assert.deepEqual(q.records.map(x=>x.roll),q.records.map(x=>C.rollList(d,x.cycle)));
   assert.deepEqual(q.records.map(x=>x.graves),q.records.map(x=>C.gravesListed(d,x.cycle)));
-  assert.equal(C.tapeNoisy(d,1),false);
   scene(c,{type:'enqueue-scenes',where:{kind:'ending',cycle:1}});
   assert.deepEqual(c.scene.queue,[]);
 });
@@ -80,33 +86,61 @@ test('F27-01/02: sortie, quest and defense points, owner-only commands and recei
   assert.deepEqual(bondProjection(c.relationship),e.bond);
   assert.deepEqual(synced.events.filter(x=>x.type==='VillageNotice').map(x=>x.item),news);
 });
-test('F27-03/04: daily plaza and camp query parity, stale day and invalid answer',()=>{
+test('F27-03/04: daily plaza and camp answer score once; stale day, repeat and invalid answer are refused',()=>{
   const c=context(11,0);relation(c,{type:'init-camp'});
   c.village.town.day=5;
   relation(c,{type:'village-day',runId:'r5',day:5});
-  const d=narrativeProjection(c),q=relationshipQuery(c.relationship,c);
-  assert.deepEqual(q.plaza,B.plazaInfo(d));assert.deepEqual(q.camp,B.campInfo(d));
+  const d=narrativeProjection(c),plaza=B.plazaInfo(d),camp=B.campInfo(d);
   assert.equal(reduceRelationship(c.relationship,c,{type:'tap-plaza',id:'mate:mungchi',day:4}).ok,false);
-  assert.ok(q.plaza.who.length);
-  const visit={type:'tap-plaza',id:'mate:'+q.plaza.who[0].id,day:5};
-  const legacyTap=B.tapPlaza(d,q.plaza.who[0].id);
-  assert.deepEqual(relation(c,visit).outcome,legacyTap);
+  assert.ok(plaza.who.length);
+  const who=plaza.who[0].id,visit={type:'tap-plaza',id:'mate:'+who,day:5},before=B.peekBond(d,who).p;
+  assert.equal(relation(c,visit).ok,true);
+  assert.equal(B.peekBond(narrativeProjection(c),who).p,before+B.BOND.plaza);
   assert.equal(reduceRelationship(c.relationship,c,visit).ok,false);
-  assert.ok(q.campToken);
-  const cmd={type:'answer-camp',...q.campToken,choice:999};
+  assert.ok(camp.due);
+  const cmd={type:'answer-camp',day:5,id:'mate:'+camp.id,index:B.peekBond(narrativeProjection(c),camp.id).q,choice:999};
   assert.equal(reduceRelationship(c.relationship,c,cmd).ok,false);
-  const beforeAnswer=narrativeProjection(c);
-  const legacyAnswer=B.answerCamp(beforeAnswer,0);
-  assert.deepEqual(relation(c,{...cmd,choice:0}).outcome,legacyAnswer);
+  const asked=B.peekBond(narrativeProjection(c),camp.id);
+  assert.equal(relation(c,{...cmd,choice:0}).ok,true);
+  const told=B.peekBond(narrativeProjection(c),camp.id);
+  assert.ok(B.BOND.camp.includes(told.p-asked.p));assert.equal(told.q,asked.q+1);
   assert.equal(reduceRelationship(c.relationship,c,{...cmd,choice:0}).ok,false);
 });
-test('F27-05/06: pair, victory and shout read-only legacy parity',()=>{
-  const c=context(),s={members:{'mate:mungchi':{p:100,s:5,t:-1,q:0},'mate:fox':{p:100,s:5,t:-1,q:0}},campDay:-1};
-  const d=narrativeProjection({...c,relationship:s}),q=relationshipLines(s,c,['mate:mungchi','mate:fox']);
-  assert.deepEqual(q.pair,B.pairLine(d,['mungchi','fox']));
-  assert.deepEqual(q.wins['mate:mungchi'],B.winLine(d,'mungchi'));
-  assert.deepEqual(q.shouts['mate:fox'],B.shoutOf(d,'fox'));
-  assert.deepEqual(relationshipQuery(s,c).members['mate:mungchi'],B.bondInfo(d,'mungchi'));
+test('bond pace: thresholds, talk weight, support point and stages opened under the old thresholds stay open',()=>{
+  const c=context(),d=narrativeProjection(c);
+  d.bond={mungchi:{p:0,s:1,t:-1,q:0},fox:{p:0,s:1,t:-1,q:0}};
+  const m=d.bond.mungchi;
+  for(const [p,lv] of [[39,1],[40,2],[119,2],[120,3],[239,3],[240,4],[399,4],[400,5]]){m.p=p;assert.equal(B.bondLv(d,'mungchi'),lv,`p=${p}`);}
+  m.p=0;B.sortieBond(d,'mungchi',['fox']);
+  assert.deepEqual([m.p,d.bond.fox.p],[2,1]);
+  assert.equal(B.BOND.plaza,2);assert.deepEqual(B.BOND.camp,[4,8]);
+  Object.assign(m,{p:32,s:3});
+  assert.equal(B.bondLv(d,'mungchi'),3);
+  const news=[];B.syncBond(d,news);
+  assert.equal(m.s,3);assert.ok(!news.some(n=>n.id==='mungchi'));
+  const info=B.bondInfo(d,'mungchi');
+  assert.deepEqual([info.lv,info.next,info.ready,info.perks.deco],[3,240,false,'mate_mungchi']);
+});
+test('bond spoiler gates: points alone never open them, and every gate is a scene the product can show',()=>{
+  const ids=new Set([...SCENES.map(x=>x.id),...appCatalog.list('narrative-scene').map(narrativeSceneId)]);
+  const gates=[['cat',3,'narrative-scene:deulkkak'],['newt',4,'narrative-scene:c02p04_evidence'],['puppy',4,'narrative-scene:lastline'],['mungchi',4,'confession'],['sprite',4,'dawn1_4']];
+  for(const [id,lv,need] of gates){
+    assert.ok(ids.has(need),need);assert.equal(BOND_LINES[id][lv-1].need,need);
+    const d={mates:{[id]:{lv:1,star:1,sig:0,res:0}},bond:{[id]:{p:9999,s:0,t:-1,q:0}},town:{place:{}},story:{seen:[]},maxL:116,cyc:{},endSeen:1};
+    B.syncBond(d,[]);assert.equal(d.bond[id].s,lv-1,id);
+    assert.equal(B.bondInfo(d,id).wait,need);
+    d.story.seen.push(need);B.syncBond(d,[]);assert.equal(d.bond[id].s,5,id);
+    // Points stay required once the scene has been seen.
+    d.bond[id]={p:B.BOND.need[lv-1]-1,s:0,t:-1,q:0};B.syncBond(d,[]);assert.equal(d.bond[id].s,lv-1,id);
+    // A stage that was already open is never taken back.
+    d.story.seen=[];d.bond[id]={p:0,s:lv,t:-1,q:0};assert.equal(B.bondInfo(d,id).lv,lv);
+  }
+  for(const id of ['fox','penguin'])assert.ok(BOND_LINES[id].every(x=>!x.need),id);
+});
+test('bond pace: support and campfire gains are shown only once they are open',()=>{
+  const d={maxL:6,cyc:{},endSeen:0,town:{place:{}}};
+  assert.deepEqual(B.bondGains(d),{lead:2,sup:0,talk:2,camp:null});
+  assert.deepEqual(B.bondGains({...d,maxL:16}).camp,[4,8]);
 });
 test('F28-01/02: acquisition and settlement are separate; no reward or repeated lead selection',()=>{
   const c=context(1,0),initial=createNotice(),cmd={type:'project-events',receiptId:'r1',events:[
@@ -125,16 +159,65 @@ test('F28-01/02: acquisition and settlement are separate; no reward or repeated 
   assert.equal(s.acquisitions[0].settled,true);
   assert.equal(notice(s,c,{type:'ack-settlement',token,presented:true}).already,true);
 });
-test('F28-03/04: ordered bounded FIFO, exact head, read-only query and duplicate event receipt',()=>{
+test('F28-03/04: ordered bounded FIFO, exact head and duplicate event receipt',()=>{
   const c=context(1,0),cmd={type:'project-events',receiptId:'v1',events:Array.from({length:18},(_,i)=>entry('M05',{type:'VillageNotice',item:{k:'mig',n:i+1}}))};
   let s=notice(createNotice(),c,cmd).notice;
   assert.equal(s.news.length,16);assert.deepEqual(s.news.map(x=>x.n),Array.from({length:16},(_,i)=>i+3));
-  const snapshot=JSON.stringify(s),q=noticeQuery(s,c);
-  assert.equal(JSON.stringify(s),snapshot);assert.ok(q.head);
+  const token=headOf(s).token;
   assert.equal(reduceNotice(s,c,{type:'ack-news',token:'stale'}).ok,false);
-  s=notice(s,c,{type:'ack-news',token:q.head.token,action:{kind:'confirm'}}).notice;
+  s=notice(s,c,{type:'ack-news',token,action:{kind:'confirm'}}).notice;
   assert.equal(s.news.length,15);assert.equal(notice(s,c,cmd).already,true);
   assert.equal(reduceNotice(s,c,{type:'project-events',receiptId:'bad',events:[entry('M05',{type:'VillageNotice',item:{k:'invalid'}})]}).ok,false);
+});
+
+test('N03 news list: any shown row can be read, and confirm-rows leaves later news unread',()=>{
+  const c=context(1,0),add=(id,list)=>({type:'project-events',receiptId:id,events:list.map(item=>entry('M05',{type:'VillageNotice',item}))});
+  let s=notice(createNotice(),c,add('l1',[{k:'mig',n:1},{k:'joy',lv:1},{k:'mig',n:3}])).notice;
+  const tokens=()=>newsRows({town:{news:s.news,newsIds:s.newsIds,newsSerial:s.newsSerial}}).map(x=>x.token);
+  const [first,middle,last]=tokens();
+  assert.equal(headOf(s).token,first);
+  s=notice(s,c,{type:'ack-news',token:middle,action:{kind:'move',opened:true,destination:'town',targetId:null}}).notice;
+  assert.deepEqual(tokens(),[first,last]);
+  assert.equal(reduceNotice(s,c,{type:'ack-news',token:middle}).ok,false);
+  s=notice(s,c,add('l2',[{k:'mig',n:4}])).notice;
+  const shown={type:'ack-news',token:last,action:{kind:'confirm-rows',tokens:[first,middle,last]}};   // middle은 이미 읽었다
+  s=notice(s,c,shown).notice;
+  assert.deepEqual(s.news,[{k:'mig',n:4}]);
+  assert.equal(reduceNotice(s,c,shown).ok,false);
+  assert.equal(reduceNotice(s,c,{type:'ack-news',token:tokens()[0],action:{kind:'confirm-rows'}}).ok,false);
+});
+test('news of the removed decoration feature disappears from a save that already queued it',()=>{
+  const c=context(1,0),s={...createNotice(),news:[{k:'deco',id:'desert_s1'},{k:'mig',n:2},{k:'deco',id:'desert_s2'}],newsIds:[1,2,3],newsSerial:3};
+  const head=headOf(s);
+  assert.deepEqual([head.news,head.remaining],[{k:'mig',n:2},0]);
+  assert.deepEqual(notice(s,c,{type:'ack-news',token:head.token}).notice.news,[]);
+});
+test('opening a screen reads its own news only; bond news stays until its story is watched',()=>{
+  const rows=[{k:'quest',L:4},{k:'bond',id:'fox',lv:1},{k:'bond',id:'bori',lv:1},{k:'send',id:'fox',to:0},{k:'lab',coin:3},{k:'mig',n:1}].map((news,i)=>({token:'t'+i,news}));
+  assert.deepEqual(newsSeenAt(rows,'scrQuests'),['t0']);
+  assert.deepEqual(newsSeenAt(rows,'scrSocial'),[],'opening the campfire is not watching the story');
+  assert.deepEqual(newsSeenAt(rows,'scrSocial',id=>id!=='fox'),['t1']);
+  assert.deepEqual(newsSeenAt(rows,'scrPet'),['t3']);
+  assert.deepEqual(newsSeenAt(rows,'scrLab'),['t4']);
+  assert.deepEqual(newsSeenAt(rows,'scrHero',()=>false),[]);
+});
+test('opening the news list reads only the rows that lead nowhere',()=>{
+  const rows=[{k:'quest',L:4},{k:'fest',parts:10},{k:'gone'},{k:'fest',parts:10},{k:'bond',id:'fox',lv:1}].map((news,i)=>({token:'t'+i,news}));
+  const feed=newsFeed(rows,t=>({destination:{t0:'quests',t4:'mate'}[t]??null}),()=>true);
+  assert.deepEqual(newsReadByList(rows,feed),['t1','t2','t3']);
+});
+test('news list rows: newest first, repeats folded with totals, only open screens are buttons',()=>{
+  const rows=[{k:'quest',L:4},{k:'fest',parts:10},{k:'mig',n:2},{k:'bond',id:'fox',lv:1},{k:'gone'},
+    {k:'fest',parts:10},{k:'mig',n:3},{k:'lab',coin:3}].map((news,i)=>({token:'t'+i,news}));
+  const to={t0:'quests',t3:'mate',t7:'lab'};   // t7: 연구소가 아직 메뉴에 없다
+  const feed=newsFeed(rows,t=>({destination:to[t]??null}),opens=>opens!=='lab');
+  assert.deepEqual(feed.map(x=>[x.token,x.kind,x.route?.opens??null]),
+    [['t7','lab',null],['t6','mig',null],['t5','fest',null],['t3','bond','daily'],['t0','quest','quests']]);
+  assert.deepEqual([feed[1].title,feed[1].desc],['새 이주민','5명이 마을에 왔어요']);
+  assert.deepEqual([feed[2].title,feed[2].desc],['마을 축제 2번','부품 +20']);
+  assert.match(feed[3].title,/인연 1단계$/);assert.equal(feed[3].mate,'fox');
+  assert.equal(newsFeed(rows.slice(0,1),()=>({destination:'town',reason:'alarm'}),()=>true)[0].route.opens,'quests');
+  assert.ok(feed.every(x=>x.title&&!x.title.includes(' — ')));
 });
 
 function fixtureCatalog(){
@@ -198,10 +281,9 @@ test('F28-02/04: real route acknowledgement, defer, stale target and acquisition
   let s=notice(createNotice(),c,{type:'project-events',receiptId:'route1',events:[
     entry('M02',{type:'MemberAcquired',id:'mate:fox',source:'call'}),
     entry('N02',{type:'VillageNotice',item:{k:'joy',lv:1}})]}).notice;
-  const q=noticeQuery(s,c);
-  assert.equal(q.acquisitions[0].id,'fox');
-  assert.equal(q.head.action.destination,'town');
-  const token=q.head.token;
+  assert.equal(s.acquisitions[0].id,'fox');
+  const {token,action}=headOf(s);
+  assert.equal(action.destination,'town');
   const later=notice(s,c,{type:'ack-news',token,action:{kind:'later'}});
   assert.deepEqual(later.notice,s);assert.equal(later.already,true);
   for(const action of [
@@ -280,7 +362,7 @@ test('catalog replacement owns trigger, text and replay identity; no legacy dupl
       title:'NEW',trigger:'event',priority:0,condition:{kind:'always'},frames:[{who:'mungchi',text:'NEW',expression:'happy',visual:{background:'camp',actors:[{who:'mungchi',slot:'center',art:'clean:mungchi',expression:'happy'}]}}]
     }}]},narrativeContracts);
   assert.equal(catalogScenePresentation(id,catalog).lines[0].text,'NEW');
-  assert.equal(scenePresentationList(catalog).filter(x=>x.id===id).length,1);
+  assert.deepEqual(catalog.list('narrative-scene').map(narrativeSceneId),[id]);
   scene(fresh,{type:'enqueue-scenes',where:{kind:'first'}},catalog);
   assert.ok(!fresh.scene.queue.some(x=>x.id===id));
   scene(fresh,{type:'enqueue-scenes',where:{kind:'event',event:'fixture'}},catalog);

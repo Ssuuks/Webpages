@@ -1,0 +1,131 @@
+{
+  "id": "firez",
+  "subjectId": "bfoe:firez",
+  "name": "화염형",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/revision-v4/enemy/05-front-v4.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 143693,
+      "sha256": "644bc6219fdda06d6a0bf9662c2c12d69cf9ab4159f54b71fa1ca2b284c528e6",
+      "gitBlobSha": "fe45f22b86c7fabcfb4f43caef980d11674200f1",
+      "size": [
+        444,
+        444
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 140286,
+      "sha256": "bf1a4667953448595a65ff4cadae913537255dd1a182d2d72bab4f3ebaf1b331",
+      "gitBlobSha": "5d7a149b0b3fc5701a3a4d72207e17198ea41983",
+      "size": [
+        444,
+        444
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1138339,
+      "sha256": "680a6ba97b787fa245623cb880eaa8fa0b106e3f527614091cae8a056a794497",
+      "gitBlobSha": "72c81a52c8911e20df541cb95822c71842a3051a",
+      "size": [
+        3552,
+        444
+      ]
+    },
+    "generatedOriginal": {
+      "path": "generated-layout-original.png",
+      "bytes": 1324856,
+      "sha256": "50b733721ba03042f5352cb24ffb9a48f1f722aa5bf01349e8d40489483a2548",
+      "gitBlobSha": "56b854cbbcd0d1d621d4d8db79977a99e3b318da",
+      "size": [
+        1774,
+        887
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    8,
+    1
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      444,
+      444
+    ],
+    [
+      444,
+      0,
+      888,
+      444
+    ],
+    [
+      888,
+      0,
+      1332,
+      444
+    ],
+    [
+      1332,
+      0,
+      1776,
+      444
+    ],
+    [
+      1776,
+      0,
+      2220,
+      444
+    ],
+    [
+      2220,
+      0,
+      2664,
+      444
+    ],
+    [
+      2664,
+      0,
+      3108,
+      444
+    ],
+    [
+      3108,
+      0,
+      3552,
+      444
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": null,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 18,
+  "reviewNote": null,
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

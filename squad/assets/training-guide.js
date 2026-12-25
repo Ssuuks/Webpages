@@ -1,0 +1,222 @@
+// 훈련소·출격 정비와 LLM 위키가 함께 사용하는 표시 원본. 전투 계산과 저장은 하지 않는다.
+import { HEROES, PETS, tidy } from './roster.js';
+import { heroGrowthRole, GROWTH_PACE, MAX_GROWTH_BONUS_PCT, WORLD_UNIT_MM } from './battle/growth.js';
+import { battle as alliedBattle, l2 as alliedL2 } from './catalog/battle-allies.js';
+
+// Show the battle catalog's neutral, per-hit value, not live damage after
+// troop scaling, damage affinity, armor, or temporary attack modifiers.
+const heroKits = new Map(alliedBattle.filter(row => row.namespace === 'bhero').map(row => [row.id, row.data]));
+const alliedEffects = new Map(alliedL2.filter(row => row.namespace === 'l2effect').map(row => [row.id, row.data]));
+const alliedSupports = new Map(alliedBattle.filter(row => row.namespace === 'bsupport').map(row => [row.id, row.data]));
+const alliedAbilities = new Map(alliedL2.filter(row => row.namespace === 'l2ability').map(row => [row.id, row.data]));
+/** 대장의 레벨별 기본 공격 수치(피해 · 간격 · 사거리)를 셈한다. */
+export function heroBasicStats(id, level) {
+  const kit = heroKits.get('bhero:' + id), attack = alliedAbilities.get(kit?.basic?.ability);
+  if (!attack || attack.filter !== 'hostile' || !attack.attackType || !(attack.period.value > 0)) return null;
+  const curve = kit.power?.attackScale;
+  const i = Math.min(Math.max(1, Math.trunc(level) || 1), curve?.length ?? 1) - 1;
+  return { power: attack.coefficient * (curve?.[i] ?? 1), period: attack.period.value, range: attack.range.value };
+}
+// 화면의 수치는 소수 한 자리까지. 공격력만 두 자리다 — 0.29 → 0.32 같은 레벨 차이가 '0.3 → 0.3'으로 사라진다.
+const rounded = digits => { const f = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: digits }); return { format: v => f.format(tidy(v)) }; };
+export const statFormat = rounded(1);
+export const powerFormat = rounded(2);
+const modsById = new Map(alliedBattle.filter(row => row.namespace === 'bmod').map(row => [row.id, row.data]));
+const atLevel = (values, lv) => values[Math.min(Math.max(1, Math.trunc(lv) || 1), values.length) - 1];
+// 해당 타격 피해의 100% 추가 = 피해 2배
+const hitBonus = factor => factor === 1 ? '피해 2배' : `피해 +${statFormat.format(factor * 100)}%`;
+// 레벨 · 성마다 달라지는 값이 보이게 소수 한 자리까지
+const per10 = perSecond => Math.round(tidy(perSecond * 100)) / 10;
+// 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%'
+const sameTarget = texts => texts.map((t, i) => { const who = t.match(/^(\S+) 공격/)?.[1]; return who && texts[i - 1]?.startsWith(who + ' 공격') ? t.slice(who.length + 1).replace(/^공격 속도/, '속도') : t; });
+const oneLine = text => text.replaceAll('\n', ' · ');
+// These join cards describe the current sortie kit, not its retired legacy skill.
+export function joinCombatNotes(id, lv, supportLv = 1) {
+  if (id !== 'sprite' && id !== 'puppy' && id !== 'fox') return null;
+  const kit = heroKits.get('bhero:' + id);
+  const passive = modsById.get(kit.passive[0].mod).effects[0];
+  const percent = value => statFormat.format(value * 100);
+  if (id === 'fox') {
+    const counter = kit.actions.find(x => x.kind === 'timedModifier');
+    const contact = modsById.get(counter.mod).effects.find(e => e.kind === 'loss.contact');
+    const critical = alliedEffects.get(passive.ids[0]);
+    const support = alliedSupports.get('bsupport:fox');
+    const attack = modsById.get(support.passive[0].mod).effects.find(e => e.kind === 'attack.mul');
+    return {
+      skill: `앞의 적 밀치기 · ${counter.duration}초간 충돌 손실 −${percent(atLevel(contact.value, lv))}% · 스킬 충전 ${kit.cd}초`,
+      passive: `명중 시 ${percent(critical.chance)}% 확률로 ${hitBonus(critical.op.factor)}`,
+      supportName: '대장 화력',
+      support: `대장 공격력 +${percent(atLevel(attack.value, supportLv) - 1)}%`
+    };
+  }
+  if (id === 'sprite') {
+    return {
+      skill: `${oneLine(HEROES.sprite.skill.text(lv))} · 스킬 충전 ${kit.cd}초`,
+      passive: `길의 위험물에 잃는 병력 −${percent(atLevel(passive.value, lv))}%`,
+      support: '길의 위험물 손실 감소'
+    };
+  }
+  const grant = kit.actions.find(x => x.kind === 'grantTroops');
+  return {
+    skill: `지금 병력의 ${percent(atLevel(grant.fractionByLevel, lv))}% 즉시 합류 · 스킬 충전 ${kit.cd}초`,
+    passive: `상자에서 얻는 병력 +${percent(atLevel(passive.value, lv) - 1)}%`,
+    support: '상자 병력 증가 · 코인 2배 기회'
+  };
+}
+
+
+// Display projection of the current standard sortie kit, without roster-era values or runtime writes.
+export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
+  const kit = heroKits.get('bhero:' + id);
+  if (!kit) return null;
+  const n = value => statFormat.format(value);
+  const pct = value => n(value * 100) + '%';
+  function lines(mods, level, compact = false) {
+    const all = (mods ?? []).flatMap(m => modsById.get(m.mod)?.effects ?? []);
+    return (mods ?? []).flatMap(m => (modsById.get(m.mod)?.effects ?? []).flatMap(e => {
+      // 같은 탑승 효과를 본대와 저격수에 함께 거는 경우 한 줄로 묶는다.
+      const twin = x => x !== e && x.kind === 'attack.rider' && x.ids.join() === e.ids.join();
+      if (e.kind === 'attack.rider' && e.targetIds && all.some(x => twin(x) && !x.targetIds)) return [];
+      const shared = e.kind === 'attack.rider' && !e.targetIds && all.some(x => twin(x) && x.targetIds?.[0] === 'bspecial:sniper');
+      const lv = m.scaleWithLevel ? level : 1;
+      const v = e.value && atLevel(e.value, lv);
+      const key = e.targetIds?.length === 1 && e.targetIds[0];
+      const target = ({'bspecial:medic':'의무병','bspecial:sniper':'저격수','bspecial:rocket':'로켓병'})[key]
+        ?? (e.src?.includes('special') ? (e.src.includes('body') ? '본대·특수병' : e.src.includes('hero') ? '대장·특수병' : '특수병') : e.src?.includes('body') ? '본대' : '대장');
+      if (compact) {
+        switch (e.kind) {
+          case 'heal.periodic': return [e.of === 'lost' ? `전투 손실 초당 ${pct(v)} 회복` : `10초에 ${per10(v)}명 회복`];
+          case 'gate.bonus': return [e.of === 'gain' ? `증원 게이트 병력 +${pct(v)}` : `증원 게이트 +${Math.floor(v)}명`];
+          case 'kit.charge': return [`스킬 충전 +${pct(v - 1)}`];
+          case 'kit.duration': return [`스킬 지속 +${pct(v - 1)}`];
+          case 'support.amp': return [`다른 지원 +${pct(v - 1)}`];
+          case 'gain.mul': return [`${e.causes?.includes('skill') ? '상자·스킬' : '상자'} 병력 +${pct(v - 1)}`];
+          case 'gate.reduce': return [`게이트 손실 −${pct(v)}`];
+          case 'loss.contact': return [`충돌 손실 −${pct(v)}`];
+          case 'loss.reduce': return [`${e.causes ? '길의 위험물' : '병력'} 손실 −${pct(v)}`];
+        }
+      }
+      switch (e.kind) {
+        case 'attack.mul': return [`${target} ${key === 'bspecial:medic' ? '회복 효과' : '공격력'} +${pct(v - 1)}`];
+        case 'attack.speed': return [`${target} 공격 속도 +${pct(v - 1)}`];
+        case 'attack.rider': {
+          const a = alliedEffects.get(atLevel(e.ids, lv));
+          if (a?.op.kind === 'hp') return [`${m.scaleWithLevel && target === '본대' ? '본대 ' : ''}명중 시 ${pct(a.chance ?? 1)} 확률로 ${a.op.basis === 'unit' ? hitBonus(a.op.factor) : '추가 피해'}`];
+          if (a?.op.kind === 'displace') return [`${shared ? '본대·저격수' : target} 명중 시 ${pct(a.chance ?? 1)} 확률로 적 밀치기`];
+          return [];
+        }
+        case 'loss.contact': return [`충돌로 잃는 병력 −${pct(v)}`];
+        case 'loss.reduce': return [`${e.causes ? '길의 위험물에 ' : ''}잃는 병력 −${pct(v)}`];
+        case 'death.guard': return [`특수병 손실을 ${pct(v)} 확률로 방지`];
+        case 'heal.periodic': return [e.of === 'lost' ? `전투 손실 초당 ${pct(v)} 회복` : `전투 손실 10초에 ${per10(v)}명 회복`];
+        case 'gate.bonus': return [e.of === 'gain' ? `증원 게이트로 얻는 병력 +${pct(v)}` : `증원 게이트마다 병력 +${Math.floor(v)}명`];
+        case 'gate.reduce': return [`게이트 손실 −${pct(v)}`];
+        case 'gain.mul': return [`${e.causes?.includes('skill') ? '상자·스킬' : '상자'} 병력 +${pct(v - 1)}`];
+        case 'kit.duration': return [`대장 스킬 지속 시간 +${pct(v - 1)}`];
+        case 'kit.charge': return [`대장 스킬 충전 속도 +${pct(v - 1)}`];
+        case 'support.amp': return [`다른 지원 효과 +${pct(v - 1)} (밀치기 · 코인 · 정비 제외)`];   // 수치 효과만 커진다: runtime.js supportMultipliers · supportAbsolute
+        default: return [];
+      }
+    }));
+  }
+  const active = kit.actions.flatMap((a, i) => {
+    // 같은 시간 동안 함께 걸리는 효과는 시간을 한 번만 쓰고 한 문장으로 잇는다
+    const prev = kit.actions[i - 1], next = kit.actions[i + 1], same = x => x?.kind === 'timedModifier' && x.duration === a.duration;
+    if (a.kind === 'timedModifier' && same(prev)) return [];
+    if (a.kind === 'timedModifier' && same(next)) return [`${a.duration}초간 ${lines([a, next], leadLevel).join(', ')}`];
+    if (a.kind === 'timedModifier') return [`${a.duration}초간 ${lines([a], leadLevel).join(' 및 ')}`];
+    if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `${a.of === 'current' ? '지금 병력' : '기준 병력'}의 ${pct(atLevel(a.fractionByLevel, leadLevel))} 즉시 합류`];
+    if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '다음 사격 게이트 최대로' : `앞 ${a.dist}m 길의 위험물 제거`];
+    if (a.kind !== 'l2Activate') return [];
+    const b = alliedAbilities.get(a.ability);
+    if (!b) return [];
+    if (b.filter === 'friendly') return ['전투 손실 일부 즉시 회복'];
+    if (b.delivery.kind === 'area') return [`앞쪽에 범위 공격 ${b.delivery.pulses}회`];
+    if (b.shape.kind === 'circle') return [oneLine(HEROES[id].skill.text(leadLevel))];
+    if (b.shape.kind === 'cone') {
+      const stun = b.effects.some(key => alliedEffects.get(key)?.op.attack);
+      return [stun ? '앞의 적을 밀치고 잠깐 멈춤' : '앞의 적 밀치기'];
+    }
+    return [`사거리 ${b.range.value}m에서 ${b.burst.count > 1 ? b.burst.count + '회 연속 공격' : '적 공격'}`];
+  });
+  const supportMods = alliedSupports.get('bsupport:' + id)?.passive;
+  const supportEffects = (supportMods ?? []).flatMap(m => modsById.get(m.mod)?.effects ?? []);
+  return {
+    skillName: HEROES[id]?.skill?.name, passiveName: HEROES[id]?.passive?.name,
+    cd: kit.cd, skill: active.join(' · '), passive: [id === 'eutteum' ? '기본 공격으로 일반 적 밀치기' : '', lines(kit.passive, leadLevel).join(' · ')].filter(Boolean).join(' · ') || (id === 'click' ? oneLine(HEROES.click.passive.text(leadLevel)) : ''),
+    // 코인 두 배는 전투 효과가 아니라 판 끝 보상이라 전투 카탈로그에 없다.
+    support: supportMods ? [...lines(supportMods, supportLevel), ...(PETS[id]?.fx === 'coin' ? [PETS[id].text(supportLevel)] : [])].join(' · ') : PETS[id]?.stay ? PETS[id].text(supportLevel) : '지원 편성 불가',
+    leadSummary: summarizeActions(kit.actions),
+    supportSummary: !supportMods ? (PETS[id]?.stay ? '무한모드 정비 후 병력 유지' : '지원 편성 불가') : sameTarget(lines(supportMods, supportLevel, true)).join(' · '),
+  };
+}
+
+/* 레벨업 미리보기: 같은 문장의 지금·다음 레벨에서 숫자만 비교한다. 글은 문자열, 달라지는 숫자는 [지금, 다음].
+   문장 틀이 달라지면 지금 문장을 그대로 둔다. */
+export function withNextValues(now, next) {
+  const NUM = /[+−]?\d+(?:,\d{3})*(?:\.\d+)?%?/g;
+  const a = String(now ?? ''), b = String(next ?? a);
+  if (a.replace(NUM, '#') !== b.replace(NUM, '#')) return [a];
+  const after = b.match(NUM) ?? [], out = [];
+  let at = 0;
+  [...a.matchAll(NUM)].forEach((m, i) => {
+    if (m[0] === after[i]) return;
+    out.push(a.slice(at, m.index), [m[0], after[i]]);
+    at = m.index + m[0].length;
+  });
+  out.push(a.slice(at));
+  return out;
+}
+
+export function heroGrowthOf(id) {
+  const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign, e = GROWTH_PACE.default;
+  const crowd = heroKits.get('bhero:' + id)?.crowd;
+  return role === 'operations' ? ['운영형', '병력이 많을수록 대장의 기본 공격이 세져요' + (crowd ? ` · 부대가 커질수록 최대 +${crowd.bonusPct}% 더` : '')]
+    : role === 'attack' ? ['공격형', `캠페인: 적 ${p.kills}마리마다 +${p.pct}% · 무한모드: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : role === 'defense' ? ['방어형', `캠페인: ${p.mm / WORLD_UNIT_MM}m마다 +${p.pct}% · 무한모드: ${e.mm / WORLD_UNIT_MM}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : null;
+}
+
+// Product screens use the same growth data without internal engine/version jargon.
+// Keep the canonical role labels in heroGrowthOf for the generated design wiki.
+export function heroGrowthForPlayer(id) {
+  const growth=heroGrowthOf(id);
+  if(!growth)return null;
+  // 본편과 무한모드는 기준이 다르므로 한 줄씩 따로 쓴다
+  const p=GROWTH_PACE.campaign, e=GROWTH_PACE.default, crowd=heroKits.get('bhero:'+id)?.crowd;
+  const max=`최대 +${MAX_GROWTH_BONUS_PCT}%`;
+  const both=step=>[['본편',p],['무한모드',e]].map(([mode,x])=>`${mode} ${step(x)}마다 +${x.pct}%`).join('\n');
+  return {
+    '운영형':['병력 비례','본편·무한모드 모두 병력이 많을수록 강화'+(crowd?`\n기준 병력의 ${crowd.fullRatio}배에서 추가로 최대 +${crowd.bonusPct}%`:''),'병력만큼 강해짐'],
+    '공격형':['처치 성장',both(x=>x.kills+'처치'),'처치할수록 강해짐',max],
+    '방어형':['진군 성장',both(x=>x.mm/WORLD_UNIT_MM+'m 전진'),'전진할수록 강해짐',max],
+  }[growth[0]]??[growth[0],growth[1],growth[1]];
+}
+
+// 영웅 이름이나 상세 문구에 의존하지 않고 실제 행동과 효과 종류로 목록 문구를 고른다.
+function summarizeActions(actions) {
+  return actions.map(a => {
+    if (a.kind === 'grantTroops') return '병력 즉시 합류';
+    if (a.kind === 'fieldAction') return ({gatePull:'게이트 강화', pathGuard:'길의 위험물 제거'})[a.field];
+    if (a.kind === 'timedModifier') {
+      const effects = modsById.get(a.mod)?.effects ?? [];
+      const has = kind => effects.some(e => e.kind === kind);
+      if (has('loss.contact')) return '충돌 손실 감소';
+      if (has('loss.reduce')) return '병력 손실 감소';
+      if (has('attack.mul') && has('attack.speed')) return effects.some(e => e.src?.includes('hero')) ? '대장·특수병 공격 강화' : '특수병 공격 강화';
+      if (has('attack.mul')) {
+        const who = [...new Set(effects.filter(e => e.kind === 'attack.mul').flatMap(e => e.src ?? []))].map(k => ({body:'본대', special:'특수병', hero:'대장'})[k]).filter(Boolean);
+        return (who.join('·') || '부대') + ' 공격 강화';
+      }
+      if (has('attack.speed')) return '본대 공격 속도 강화';
+      if (has('attack.rider')) return '특수병 충격탄 추가';
+    }
+    const ability = alliedAbilities.get(a.ability);
+    if (!ability) return '';
+    if (ability.filter === 'friendly') return '즉시 회복';
+    if (ability.delivery.kind === 'area') return '범위 연속 공격';
+    if (ability.shape.kind === 'circle') return '범위 공격·이동 속박';
+    if (ability.shape.kind === 'cone') return '적 밀치기';
+    return ability.burst.count > 1 ? '연속 저격' : '단일 공격';
+  }).filter(Boolean).join(' · ');
+}

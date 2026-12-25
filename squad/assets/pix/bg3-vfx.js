@@ -5,8 +5,9 @@ const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const rand=n=>{const v=Math.sin(n*91.173+17.23)*43758.5453;return v-Math.floor(v)};
 const defs={
  pistol:['권총탄','투사체',.45],rifle:['소총탄','투사체',.38],heavy:['중기관총탄','투사체',.4],pellet:['샷건 화염구','투사체',.60],sniper:['저격 예광탄','투사체',.22],rocket:['로켓','투사체',.8],grenade:['유탄','투사체',.75],shell:['전차·박격포탄','투사체',.65],
+ bolt:['석궁 볼트','투사체',.38],impactBolt:['충격탄','투사체',.38],roots:['가시 뿌리','지속',.48],trapRing:['침식 트랩','지속',.4],
  muzzle:['총구 폭발','발사',.105],shotgunFlash:['샷건 발사 폭발','발사',.16],heavyFlash:['중화기 발사 폭발','발사',.15],casing:['탄피 배출','발사',.55],thrust:['추진 화염','발사',.15],smoke:['추진·잔류 연기','발사',.8],
- hit:['일반 피격','피격',.18],armorHit:['장갑 피격','피격',.25],heavyHit:['중화기 피격','피격',.3],dustHit:['지형 피격','피격',.5],explosion:['폭발','피격',.75],death:['적 사망 먼지','피격',.6],shockwave:['충격파','피격',.42],
+ hit:['일반 피격','피격',.18],armorHit:['장갑 피격','피격',.25],heavyHit:['중화기 피격','피격',.3],dustHit:['지형 피격','피격',.5],snipeHit:['저격 관통','피격',.30],bossImpact:['보스 피격','피격',.26],explosion:['폭발','피격',.75],death:['적 사망 먼지','피격',.6],shockwave:['충격파','피격',.42],
  flame:['화염 분사','지속',.7],fireArea:['화염 지대','지속',1.5],poison:['독성 구름','지속',1.5],electric:['전격','지속',.28],frost:['냉기','지속',.55],
  heal:['회복','지원',.8],buff:['강화','지원',.7],shield:['보호막','지원',1],reinforce:['증원','지원',.65],execute:['처형 발동','지원',.35]
 };
@@ -31,9 +32,29 @@ function tintRamp(base,opt){
   const core=coreColor??base.at(-1);
   return base.map((c,i)=>{const t=i/(base.length-1);return t<=.6?mix(dark,main,t/.6):mix(main,core,(t-.6)/.4);});
 }
+/** 효과가 이어지는 시간(초). */
 function effectDuration(key,opt={}){return Number.isFinite(opt.duration)&&opt.duration>0?opt.duration:defs[key]?.[2]??0;}
+/* Muzzle-flash shape cache (performance only). The non-tank flash body and embers depend only on
+ * (key, phase, seed, palette), not on continuous age, so the per-pixel lobe search runs once per shape and
+ * later frames replay the very same fillRect calls (same integers, colours and order) under the live transform.
+ * Continuous parts (residual puffs, rotation, position, alpha) are still drawn every frame. */
+const FLASH_SHAPES=new Map(), FLASH_SHAPES_MAX=384;
+function flashShape(id,pal,build){
+  let e=FLASH_SHAPES.get(id);
+  if(e){FLASH_SHAPES.delete(id);FLASH_SHAPES.set(id,e);return e;}
+  const xy=[],ci=[];let ok=true;
+  build((x,y,w,h,c)=>{const i=pal.indexOf(c);if(i<0)ok=false;xy.push(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));ci.push(i);});
+  if(!ok)return null;
+  e={xy:Int16Array.from(xy),ci:Uint8Array.from(ci)};
+  if(FLASH_SHAPES.size>=FLASH_SHAPES_MAX)FLASH_SHAPES.delete(FLASH_SHAPES.keys().next().value);
+  FLASH_SHAPES.set(id,e);
+  return e;
+}
+function replayShape(g,e,pal){const {xy,ci}=e;let last=-1;for(let i=0,j=0;j<ci.length;i+=4,j++){const c=ci[j];if(c!==last){g.fillStyle=pal[c];last=c;}g.fillRect(xy[i],xy[i+1],xy[i+2],xy[i+3]);}}
+/** 이름으로 고른 효과의 한 순간(p는 0~1)을 그린다. */
 function draw(g,key,x,y,p=0,opt={}){if(!defs[key]||p<0||p>1)return;const C=semanticColors(opt);let k=opt.scale??1,seed=opt.seed??0;g.save();g.translate(Math.round(x+(opt.offsetX??0)),Math.round(y+(opt.offsetY??0)));g.rotate(opt.angle??0);g.scale(k,k);g.globalAlpha*=opt.alpha??1;
-const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
+let sink=null;
+const rect=(x,y,w,h,c)=>{if(sink){sink(x,y,w,h,c);return;}g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
 const poly=(points,c)=>{g.fillStyle=c;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(Math.round(x),Math.round(y)):g.moveTo(Math.round(x),Math.round(y)));g.closePath();g.fill()};
 // scanline disks keep the stepped pixel silhouette at native resolution
 const disk=(x,y,r,c,sy=1)=>{r=Math.max(1,Math.round(r));for(let j=-r;j<=r;j++){let w=Math.floor(Math.sqrt(r*r-j*j));rect(x-w,y+j*sy,2*w+1,Math.max(1,sy),c)}};
@@ -48,6 +69,11 @@ const puff=(x,y,r,age)=>{disk(x,y,r+1,C.dark,.75);disk(x,y,r,age<.45?'#9c9a87':C
 switch(key){
 case'pistol':rect(-1,-1,2,2,C.yellow);rect(0,-1,1,1,C.white);break;
 case'rifle':rect(-1,-1,3,3,C.yellow);rect(-1,-1,2,2,C.white);break;
+case'bolt':line(0,-8,0,8,'#ad7749',2);poly([[-3,-4],[0,-9],[3,-4]],'#ddd0a5');rect(-2,4,4,3,'#826e56');break;
+case'impactBolt':rect(-2,-3,4,7,'#784bb1');rect(-1,-4,2,5,'#fff1bd');rect(0,4,1,5,'#e89cff');break;
+case'roots':for(let i=-2;i<=2;i++){const x=i*6,h=Math.max(1,Math.sin(p*Math.PI)*(15-Math.abs(i)*3));line(x,4,x+i*2,-h,'#565a2b',2);poly([[x+i*2-3,-h+3],[x+i*2,-h-4],[x+i*2+2,-h+2]],'#a6b75c');}break;
+case'trapRing':{const r=19-p*12;ring(r,'#554271',.55,1);ring(r-3,'#a989dc',.55,1);
+ for(let i=0;i<6;i++){const a=i*Math.PI/3+seed;line(Math.cos(a)*r,Math.sin(a)*r*.55,Math.cos(a)*(r-5),Math.sin(a)*(r-5)*.55,'#c4acdb',1);}break;}
 case'heavy':{ // Arcade tracer: bright rounded head, perfectly straight tail.
   const L=opt.length??24, w=opt.width??5;
   const palette=tintRamp(['#9c451f','#d06d2c','#f39d42','#ffd06c','#fff0b7','#fffce6'],opt);
@@ -162,6 +188,7 @@ case'muzzle':case'shotgunFlash':case'heavyFlash':{
   const m=wide?1.55:heavy?1.45:1, spread=wide?1.38:heavy?.88:.72;
   const phase=Math.min(5,Math.floor(p*6)), R=(wide?17:heavy?22:15);
   const pal=tintRamp(['#a53b20','#ed6724','#ffa234','#ffe05e','#fff3b0','#fffef1'],opt);
+  const body=()=>{
   const paths=[];
   const count=wide?8:heavy?7:5;
   for(let i=0;i<count;i++){
@@ -203,6 +230,9 @@ case'muzzle':case'shotgunFlash':case'heavyFlash':{
     let col=pal[Math.max(0,Math.min(5,5-phase+Math.floor(rand(i*21+seed)*2)))];
     line(xx,yy,xx-Math.sin(a)*(phase<4?3:1),yy+Math.cos(a)*(phase<4?3:1),col,1);
   }}
+  };
+  const shape=flashShape(key+'|'+phase+'|'+seed+'|'+pal.join(),pal,emit=>{sink=emit;try{body();}finally{sink=null;}});
+  if(shape)replayShape(g,shape,pal);else body();
   // Torn gas front leaves small dark puffs, which continue in gunMuzzle's residual smoke.
   if(phase>=3){for(let i=0;i<4;i++){
     let a=(rand(seed*11+i*13)-.5)*2, d=R*(.22+rand(i*7+seed)*.5)*p;
@@ -219,6 +249,22 @@ case'casing':{ // Eject from receiver; tumble, bounce once, then lie on the grou
 case'thrust':poly([[-3,0],[0,10+6*rand(seed+Math.floor(p*30))],[3,0]],C.red);poly([[-2,0],[0,10],[2,0]],C.yellow);rect(-1,0,2,5,C.white);break;
 case'smoke':for(let i=0;i<6;i++){let a=rand(seed+i)*6.28,r=2+p*(8+rand(i)*6);puff(Math.cos(a)*r*.8,Math.sin(a)*r*.5+p*8,3+p*4,p)}break;
 case'hit':case'armorHit':case'heavyHit':{let R=key==='hit'?8:key==='armorHit'?11:16;let cc=hex(opt.color)??(key==='armorHit'?'#f8eac5':C.yellow); if(p<.65){star(0,0,R*(.55+.45*Math.sin(p*Math.PI)),key==='armorHit'?C.orange:C.red,.18,6);star(0,0,R*.72,cc,.22,7);star(0,0,R*.35,C.white,.25,6)}sparks(key==='hit'?4:8,R*2,cc,key==='heavyHit'?2:1,3);break}
+case'snipeHit':{ // 가늘고 긴 십자 섬광 + 탄이 뚫고 나가는 위쪽 불꽃
+  const R=Math.max(6,opt.radius??14),e=1-Math.pow(1-p,3);
+  if(p<.55){const L=R*(1.5-p*1.3),w=p<.22?2:1;
+    rect(-w,-L*1.25,w*2,L*2.2,C.cyan);rect(-L*.8,-w/2,L*1.6,w,C.cyan);rect(-w/2,-L,w,L*1.8,C.white);disk(0,0,R*(p<.22?.30:.16),C.white);}
+  for(let i=0;i<9;i++){const a=-Math.PI/2+(rand(i+seed)-.5)*1.5,v=R*(1+1.7*rand(i*3+seed))*e,l=5*(1-p);
+    if(p<.9)line(Math.cos(a)*v,Math.sin(a)*v+R*p*p,Math.cos(a)*(v-l),Math.sin(a)*(v-l)+R*p*p,i%2?C.cyan:C.white,p<.4?2:1);}
+  break}
+case'bossImpact':{ // Native pixel size: opt.radius is measured from the drawn boss, never a shrunken common hit.
+  const R=Math.max(4,opt.radius??9), turn=rand(seed+5)*6.283;
+  const burst=(r,c,inner,n)=>{const pts=[];for(let i=0;i<n*2;i++){const a=turn+i*Math.PI/n,rr=i%2?r*inner:r*(.72+.42*rand(i+seed));pts.push([Math.cos(a)*rr,Math.sin(a)*rr])}poly(pts,c)};
+  if(p<.20){burst(R*1.25,C.orange,.42,8);burst(R*.98,C.yellow,.46,8);disk(0,0,R*.36,C.white);}
+  else if(p<.42){burst(R*1.12,C.red,.34,8);burst(R*.84,C.orange,.40,8);disk(0,0,R*.34,C.yellow);disk(0,0,R*.16,C.white);}
+  else if(p<.62){for(let i=0;i<5;i++){const a=turn+i*1.257;fire(Math.cos(a)*R*.42,Math.sin(a)*R*.36,R*.20,.55+p*.4)}}
+  for(let i=0;i<7;i++){const a=turn+i*.898+rand(i+seed)*.5,v=R*(1.0+1.5*rand(i*3+seed)),e=1-Math.pow(1-p,2);
+    const xx=Math.cos(a)*v*e,yy=Math.sin(a)*v*e*.8+R*1.1*p*p,l=(1-p)*4;if(p<.85)line(xx,yy,xx-Math.cos(a)*l,yy-Math.sin(a)*l,p<.4?C.white:i%2?C.yellow:C.orange,p<.45?2:1);}
+  break}
 case'dustHit':case'death':{let R=key==='death'?19:13;for(let i=0;i<7;i++){let a=rand(i+seed)*6.28;let r=R*p*(.45+rand(i+1)*.55);disk(Math.cos(a)*r,Math.sin(a)*r*.55,2+p*3,'#6e6651',.7);disk(Math.cos(a)*r-1,Math.sin(a)*r*.55-1,2+p*2,'#b8a17b',.7)}sparks(7,R*1.5,'#c4ad86',2,10);break}
 case'explosion':{let R=5+25*Math.sin(Math.PI*Math.min(.96,p*.85+.12));if(p<.22){star(0,0,R*1.4,C.orange,.33,10);star(0,0,R,C.white,.45,9)}for(let i=0;i<11;i++){let a=i*2.39996+seed,rr=R*(.25+.48*rand(i+seed));let x=Math.cos(a)*rr,y=Math.sin(a)*rr*.7;let r=R*(.28+.16*rand(i+5));if(p<.62)fire(x,y,r,p);else puff(x,y+(p-.6)*4,r,p)}if(p<.3)disk(0,0,R*.4,C.white,.8);if(p<.65)sparks(10,R*1.6,C.yellow,2,8);break}
 case'shockwave':{let R=6+p*32;for(let i=0;i<40;i++){let a=-2.8+i*2.45/39;rect(Math.cos(a)*R,Math.sin(a)*R,2,2,p<.5?C.white:C.orange);if(p<.75)rect(Math.cos(a)*(R-4),Math.sin(a)*(R-4),1,2,C.yellow)}break}
@@ -265,6 +311,7 @@ function tankMuzzle(g,x,y,age,opt={}){
   g.restore();
   function puffDust(x,y,r,s){draw(g,'smoke',x,y,.25,{scale:r/10,seed:s});}
 }
+/** 총구의 불꽃 · 연기 · 탄피를 그린다. */
 function gunMuzzle(g,key,x,y,age,opt={}){let [flash,smoke,size]=gunProfiles[key]??gunProfiles.rifle;let seed=opt.seed??0,k=opt.scale??1,rot=opt.angle??0;
   x+=opt.offsetX??0;y+=opt.offsetY??0;
   if(Number.isFinite(opt.duration)&&opt.duration>0){

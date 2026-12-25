@@ -2,8 +2,9 @@
 사용자 2026-12-15 승인. 별도 페이지에서 즉시 검수하며 제품 기능을 복제하지 않는다.
 
 - `/squad/testlab/`: 실제 G01 레벨과 BR/L2 전투 세션, campaign-view, render. C1 1~115, 병력·화력·무기·탄·영웅·지원·특수병, 단독 상황, 배속, 봇, 일시정지/1틱, 충돌 표시, 조건 URL. 단독 상황의 배치는 검수용 입력일 뿐 제품 수치나 SSOT를 고치지 않는다.
-- 마을은 [첫 마을 체험](town.html)에서 P01 정착을 마친 메모리 저장으로 제품을 실행한다. 새로고침하면 초기화된다. [VD04](../vd04-preview.html)는 기존 V1~V4 지도 레이어 검수용이다.
-- `/squad/testlab/vn.html`: 제품 index의 장면 UI·CSS와 `storyview.play(...,{replay:true})`를 재사용한다. `scenePresentationList(appCatalog)`에서 선택 목록을 자동 생성해 런타임에 연결된 C1 장면을 제품 렌더러로 재생한다. 저장·점수·제품 `main.js`는 사용하지 않으며 미승인 원고와 미연결 장면은 노출하지 않는다.
+- 마을은 [첫 마을 체험](town.html)에서 P01 정착을 마친 메모리 저장으로 제품을 실행한다. CD-BAL V3 표준 무한 출격(64명·화력 10)은 `town.html?endless=1&unl=3&v3=1`로 이 메모리 프로필에서만 연다(제품 페이지는 `?v3=1` 무시, 정산은 메모리에만). 새로고침하면 초기화된다. 옛 V1~V4 지도 레이어(VD04)는 [아카이브](../archive/README.md)로 옮겼다.
+- `/squad/testlab/vn.html`: 제품 index의 장면 UI·CSS와 `storyview.play(...,{replay:true})`를 재사용한다. 제품 카탈로그의 trigger/condition/priority 및 로스터 해금 조건으로 메인/조건부/인연/일상/모닥불 목록을 자동 분류하고 연속 재생한다. 직접 수정·수정 지시·JSON 누적은 [VN 편집 검수 계약](VN-EDITOR.md) 참조. 본편 저장·점수·제품 `main.js`는 사용하지 않으며 미승인 원고와 미연결 장면은 노출하지 않는다.
+- [C02 VN·전투 초안](vn-c02.html): C02 지역 순서로 C01의 보정된 실제 전투판(도로·적·게이트·장애물)을 89판 이관해 BR/L2에서 실행한다. 원본 L과 C02 판 ID를 분리하고, 지역 마지막은 승인된 기존 네임드 보스 5종을 쓴다. 놀이공원 최종전은 별도 보스 바인딩 대기. 난이도·전용 아트·제품 진도/보상은 미확정이며 C01과 구 2회차 잠금을 그대로 둔다.
 - `/squad/testlab/art.html`: ART-DELIVERY.json의 assets 배열 직접 읽기. 원본/1×/2×/4×, 픽셀 필터, 재로드, URL. 미등록 아트·아틀라스 개별 프레임 추출은 후속.
 - `/squad/testlab/hd.html` (BT-HD04): 실제 아틀라스로 예전 도트와 지금(고해상도 원본 있는 시트만 HD)을 프레임·먼 단계·변형·접지선으로 비교. 시트는 `pix/hd-sheets.js`(ART-DELIVERY 승인 binding 생성물)와 `pix/art.js` SHEETS에서 자동 발견. 전투 탭의 「고해상도 도트」「저사양 화질」은 실제 전투에서 즉시 전환(섞인 부대·원근·많은 적 확인용).
 - `/squad/testlab/sprites.html` (BT-S03): 전투 스프라이트 제작 표준(`art-concepts/battle/sprite-standard/`) 검수. 시트·프레임·동작·fps·접지·총구·관절은 표준 `manifest.json`에서 자동 발견(ID 목록 없음). 전 프레임(칸·접지선·anchor·총구·뼈대), 실제 아틀라스(createAtlas HD 경로)로 예전 도트·지금 제품·표준 정속·표준 ×0.25 나란히 재생, 한 프레임 넘기기, 확대, 밝은/어두운 바탕, 고화질/저사양. 전투 탭 「표준 스프라이트」(`?std=1`)는 표준을 실제 전투에 겹쳐 그린다(Test Lab 안에서만, 제품 저장·binding 불변).
@@ -12,7 +13,7 @@
 - [#445 실행 코드 레퍼런스](ux-reference.html#stage), [성장](ux-reference.html#growth), [V1 Pilot](ux-reference.html#village), [수비대 밀도](ux-reference.html?guard=1#village). [사용 계약](../work/product-design/ux-reference/README.md). 승인 시안 기반 표현 예제이며 제품 엔진/저장과 격리. 실제 마을 검증은 기존 town.html 및 제품 경로로 수행. QA-08 실제 제품 before/after 비교 필수.
 
 ## 안전 경계
-별도 페이지와 메모리 전투 세션; app.boot/dispatch, main.js, IndexedDB/LocalStorage/세이브/보상 정산, SW 등록 없음. 메인 제품 파일 수정 없음. 제품 SW가 이미 설치된 브라우저에서는 scope에 포함될 수 있으므로 온라인에서 최신 파일을 확인한다. 실제 저장 격리 브라우저 증거는 독립검증 필수. 개발 도구는 GitHub Pages 공개 경로이므로 출시 시 접근/배포 정책 별도 결정(비밀 보호 수단 아님).
+별도 페이지와 메모리 전투 세션; app.boot/dispatch, main.js, 제품 IndexedDB/LocalStorage/세이브/보상 정산, SW 등록 없음. VN 편집만 별도 localStorage 키에 검수 변경사항을 저장한다. 메인 제품 파일 수정 없음. 제품 SW가 이미 설치된 브라우저에서는 scope에 포함될 수 있으므로 온라인에서 최신 파일을 확인한다. 실제 저장 격리 브라우저 증거는 독립검증 필수. 개발 도구는 GitHub Pages 공개 경로이므로 출시 시 접근/배포 정책 별도 결정(비밀 보호 수단 아님).
 
 ## 인수 게이트
 `node --test squad/tests/ar-testlab/unit.mjs`에서 입력·레벨 캐시 격리·6개 실제 세션 반복·등록 ID admission 검증. 브라우저 390×844에서 각 페이지 로드, 전투 실행/정지/재시작/게이트·적·보스 표시, V1~4, 실제 장면 재생/닫기, 정본 이미지 표시·확대, URL 재현, 일반 게임 저장 전후 동일 여부를 확인한다. 실패 시 HOLD. 성장/경제·방어전·전체 UI 갤러리, 보스 개별 패턴 강제 발동·무적·실시간 적 삽입은 후속 TL02. 신규 런타임 명령을 추가하거나 제품 규칙을 변경하지 않는다.
@@ -22,11 +23,11 @@
 
 | 영역 | 자동 발견 원본 | 현재 범위 / 완료 조건 |
 |---|---|---|
-| 전투 레벨 | c1.js C1_LEVELS, core.prepareLevel | 새 C1 레벨은 제품 생성기에서 실제 실행 |
+| 전투 레벨 | c1.js C1_LEVELS, mode/c01-campaign.js | 1장 레벨은 본편과 같은 생성기 길로 실제 실행 |
 | 적·영웅·지원·특수병 | createProductBattleContent().battle.list(namespace) | 전체 등록 ID 표시. 제품 로스터 미연결 항목은 이유 표시 및 선택 금지; 제품 연결이 완료되면 자동 활성화 |
 | 무기·탄 효과 | productBindings의 weapon:/ammo: | 모든 binding을 제품 projectWeaponModifiers 및 실제 세션 admission으로 자동 시험. 진화 등 아직 미지원 입력 축은 TL02 |
 | 스킬 | 실제 영웅/특수병 키트 | 기존 키트에 연결된 새 스킬은 같은 제품 런타임을 통해 실행. 개별 스킬 강제 발동 UI는 별도 |
-| 서사 | story.js SCENES와 storyview replay | 런타임에 등록된 장면 자동 노출. 새 원고만 작성하고 미이행인 것은 런타임 장면으로 가장하지 않음 |
+| 서사 | appCatalog narrative-scene과 storyview replay | 런타임에 등록된 장면 자동 노출. 새 원고만 작성하고 미이행인 것은 런타임 장면으로 가장하지 않음 |
 | 어셋 | ART-DELIVERY.json assets | 등록된 지원 이미지 파일 자동 노출; 상태/파일 실패 표시. 실제 제품 바인딩 여부와 파일 열람은 구분 |
 | 마을·성장·경제·UI | 제품 시설/건물/성장/화면 정의와 query/command | VD06 첫 마을에서 제품 화면과 명령을 사용한다. TL02 및 이후 유형별 범용 어댑터 1회 구축, 이후 ID별 연결 금지 |
 
@@ -64,3 +65,12 @@
 - 독립 시각 fixture이며 실제 BR 세션/제품 저장/보상과 연결하지 않는다. 시연 탄속·사격 간격·병력별 수량은 제품 규칙이 아니다. 특히 단독 샷건 1발은 시각 승인 예외이며 기존 본대의 실제 N발 규칙을 변경하지 않았다. Test Lab 실제 전투 및 제품 화면에서의 VFX 전환은 미완료. #485의 동일 파일 작업을 피하기 위해 현 PR에서 index.html 메뉴는 변경하지 않는다.
 - 후속 BG3-08 실제 연결: projection의 ability/source/좌표를 사용하고 발사 주체별 총구와 실제 피해/착탄/회복/영역 이벤트를 연결한다. 전투엔진이 N·탄속·충돌·수치를 소유하고 VFX는 좌표·정규화 시간·크기·방향·색상만 소비한다. 시연용 산포·가속·교차 경로를 계산에 이식하지 않는다. 보병 스프라이트에 이미 포함된 화염·탄피·반동은 중복 렌더하지 않는다. 실제 Test Lab의 공통 경로에서 검증하고 BG3-11 승인 전에 제품 기본 렌더러를 전환하지 않는다.
 - 검증: 승인 단일 HTML 및 동일 모듈을 data URL로 불러온 ESM 재생기에서 Chromium 320×568 / 360×640 / 390×844, 31개 효과/8개 총기, 샷건 1명 1발/100명 12발, 소총·중기관총·정밀소총 전환, JS 오류 없음 확인. 파일 URL과 임의 테스트 도메인 탐색은 실행환경 정책으로 차단되어 GitHub Pages 상대경로 실배포는 미검증. 실제 제품 A/B·FPS·Galaxy·독립검수 별도.
+
+## BG3-09 — 본편/검수 공통 실시간 HUD (2026-12-17 사용자 지시)
+- 기준 main `9e01611`, #487 `3d6563f`의 승인 배치·스킬 크기·도트 표현을 선별 인수. 본 PR이 #487을 대체하므로 중복 머지하지 않는다. #460/#490/#491과 병행: 특히 main.js/render.js/testlab/combat.js/runtime.js는 병행 작업 머지 시 재정합화 필요.
+- [P01 통합 HUD 검수](index.html?pilot=1&bg3ux=1&bg3Ranks=1&bg3Heroes=1&bg3foe=1&bg3boss=1&bg3Field=1&level=15&hero=bori&special=medic&troops=50&hold=1), `bg3ux=0` 대조. 실제 본편 `squad/index.html`과 동일한 status 표시 모듈을 사용한다. 그래픽 엔진의 BG3-11 전체 전환은 별개.
+- 회복 가능 병력: 기존 `squad.pool` → projection → campaign-view. 자동 회복속도: squad.js의 periodicRate/healAmount 공용 계산, runtime.view → projection.squad.recoveryRate. 읽기만 하며 applyHeal을 호출하지 않는다. 풀 0/상한/전멸/비활성 phase에서 0. 즉발 회복·시설의 별도 복귀·증원과 누적량은 합산하지 않는다.
+- 시간제 효과: state.mods 중 left>0의 기존 catalog effect.kind/src/targetIds 및 left를 projection으로 전달. HUD는 효과명/대상/남은 시간만 표시. 영구 패시브 제외. 신규 수치/저장/상태 원장 없음.
+- 보스: 실제 telegraph/pattern fired/staggerUntil을 활용한다. 렌더러의 실제 보스 발 위치/카메라에서 CSS anchor를 얻어 도트+이름을 표시한다. 기존 컷인 상태를 따른다. 확대 없는 발광과 일시정지, 보스 격파·취소 시 제거. 기존 본대 풀 표시 및 상단 보스 패턴 표시 중복 제거. 상단 보스 체력은 유지.
+- 제외: main 및 #490에서 b.acc는 일반 경직 누적량이며 돌진 저지 전용 판정/진행률이 확인되지 않아 별도 게이지를 만들지 않았다. 기존 경직 별 연출은 유지. 효과 배율은 임의 계산하지 않는다.
+- 검증: 저장소 readback 기반 실제 함수 본문 단독 실행 17개 확인 통과(회복/조회 무변경/만료/재발동/대상/예고·발동·취소·경직·격파). `node --test squad/tests/ar-bg3/unit.mjs`에 실제 BR 동일 입력/반복 조회 체크포인트 일치 포함 회귀시험을 추가했다. 전체 ESM·실제 Chromium 320/360/390, 본편 캡처, 실기 및 CI는 미실행/미확인. 머지 전 독립검증 HOLD.

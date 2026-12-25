@@ -1,0 +1,36 @@
+{
+  "scope": "중간보스",
+  "roster": [
+    {
+      "id": "mid-lost-giant",
+      "name": "길 잃은 거인",
+      "link": "mid-lost-giant/manifest.json"
+    },
+    {
+      "id": "mid-yeti",
+      "name": "설인",
+      "link": "mid-yeti/manifest.json"
+    },
+    {
+      "id": "mid-demolition",
+      "name": "철거 작업자",
+      "link": "mid-demolition/manifest.json"
+    },
+    {
+      "id": "mid-mycelium",
+      "name": "균사 거인",
+      "link": "mid-mycelium/manifest.json"
+    },
+    {
+      "id": "mid-coal",
+      "name": "석탄 노동 거인",
+      "link": "mid-coal/manifest.json"
+    },
+    {
+      "id": "mid-conductor",
+      "name": "악단 지휘자",
+      "link": "mid-conductor/manifest.json"
+    }
+  ],
+  "runtimeApplied": false
+}

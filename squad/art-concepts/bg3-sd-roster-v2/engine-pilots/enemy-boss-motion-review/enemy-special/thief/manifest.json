@@ -1,0 +1,121 @@
+{
+  "id": "thief",
+  "subjectId": "bfoe:thief",
+  "name": "도둑형",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/revision-v4/enemy/05-front-v4.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 117237,
+      "sha256": "9bf2290cf3cc227a5ef381ce2654703da2142c5ce4eb9b3a00fa5d9ccf843c30",
+      "gitBlobSha": "b0bd12caa79f15163e64a0b0d91b6e41c5f57d9c",
+      "size": [
+        375,
+        367
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 126073,
+      "sha256": "3e9e0b6b55468df0f45548725d92e7f1b28d633873627b3c5af68fcaeeccb522",
+      "gitBlobSha": "e8afdc3ac94e38054f8a47de1ef43b8b68b0a6c3",
+      "size": [
+        365,
+        367
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1452635,
+      "sha256": "bf7935087e2762b1fb0fd6e4d40ae65582a88a356689833fe47325bae6cf93fa",
+      "gitBlobSha": "bc17166d88c2a6962e20e1fb773579d11d64c608",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      380,
+      359
+    ],
+    [
+      380,
+      0,
+      718,
+      359
+    ],
+    [
+      718,
+      0,
+      1070,
+      359
+    ],
+    [
+      1070,
+      0,
+      1448,
+      359
+    ],
+    [
+      0,
+      359,
+      376,
+      719
+    ],
+    [
+      376,
+      359,
+      721,
+      719
+    ],
+    [
+      721,
+      359,
+      1073,
+      719
+    ],
+    [
+      1073,
+      359,
+      1448,
+      719
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 14,
+  "reviewNote": null,
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

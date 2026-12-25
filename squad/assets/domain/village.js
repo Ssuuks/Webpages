@@ -20,10 +20,12 @@ const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const dayMax=0x7fffffff; // existing townDay is a signed integer projection.
 const shops=D.DECOS.filter(x=>x.kind==='shop');
 const bad=(code,why)=>Object.freeze({ok:false,code,...(why?{why}:{})});
+/** 마을 · 파견 · 의뢰 · 연구의 처음 값을 만든다. */
 export function createVillage(){
   return deepFreeze({town:{day:0,place:{},found:{},mig:0,wait:0,fest:-1},
     send:[],quest:{},lab:[]});
 }
+/** 다른 소유자가 읽는 마을 요약(날짜 · 시간대 · 파견 중인 동료 등). */
 export function villageFacts(state){
   const {town,quest,send}=state;
   return deepFreeze(clone({town,quest,day:town.day,phase:T.DAY_PHASES[town.day%T.DAY_PHASES.length].id,
@@ -54,15 +56,6 @@ function projection(state,ctx,wallet){
 function snapshot(d){
   const town=clone(d.town);delete town.buy;
   return {town,send:d.send.map(x=>({...x,id:stable(x.id)})),quest:d.quest,lab:d.lab};
-}
-export function villageQuery(state,ctx,wallet,{cycle=1,level=1,dots={}}={}){
-  const d=projection(state,ctx,wallet);
-  return deepFreeze(clone({facts:villageFacts(state),
-    population:T.townPopInfo(d),stage:T.townStageInfo(d),nextStage:T.nextStage(d),
-    day:T.townDay(d),phase:T.dayPhase(d),buildings:T.BUILDINGS,dots:T.townDots(d,dots),
-    decor:D.decoInfo(d),decoDot:D.decoDot(d),joy:D.joyInfo(d),dawn:D.dawnMap(d),
-    dispatch:S.sendInfo(d),quest:Q.questInfo(d,cycle,level),notes:Q.notesInfo(d),
-    research:L.labInfo(d),labOpt:L.labOpt(d),joyPct:D.coinPct(d),scars:D.scarList(d)}));
 }
 
 /** Active quest predicates use only terminal metrics; absent facts are not zero. */
@@ -98,13 +91,6 @@ function questState(q,f){
     default:return null;
   }
   return st;
-}
-/** Adapter for a complete legacy/oracle end view. Requires actual metrics,
- * does not fabricate zeros. */
-export function questFactsFromLegacy(s){
-  return deepFreeze(clone({end:s?.squad?.n,peak:s?.squad?.peak,specials:s?.squad?.sp?.length,
-    flips:s?.stats?.flips,crates:s?.stats?.crates,treasure:s?.stats?.treasure,luck:s?.stats?.luck,
-    kills:s?.stats?.kills,...(s?.questFacts??{})}));
 }
 export function questDecision(state,ctx,cmd,wallet){
   const q=own(Q.QUESTS,cmd.L)?Q.QUESTS[cmd.L]:null;

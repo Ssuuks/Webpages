@@ -7,14 +7,13 @@
 // become visible (view, listeners, broadcast) and P02 receive a diagnostic copy.
 // Any rejection, stale token, or storage failure discards the candidate whole.
 import {createRepository} from '../persistence/repository.js';
-import {appCatalog,appIdentity} from './catalog.js';
+import {appCatalog,appIdentity,PRE_C02_ROSTER_IDENTITY,PRE_PUPPY_RETIMING_IDENTITY,PRE_SUPPORT_V3_IDENTITY} from './catalog.js';
 import {createGame,validGame,legacyView} from './game.js';
 import {execute,executePlan,projectNotices,freezeGame,StepError} from './owners.js';
 import {createWriterLock} from './writer.js';
 
 export const DAMAGED_CODES=Object.freeze(['corrupt','incompatible-schema','incompatible-rules','incompatible-catalog',
   'unverified-receipts','invalid-input','invalid-game']);
-const UNAVAILABLE_CODES=new Set(['unavailable','permission','incompatible-storage','storage-blocked','storage-error']);
 const plain=v=>v===undefined?null:JSON.parse(JSON.stringify(v));
 const randomId=()=>globalThis.crypto?.randomUUID?.()??('id-'+Math.random().toString(36).slice(2)+Date.now().toString(36));
 
@@ -26,8 +25,9 @@ const randomId=()=>globalThis.crypto?.randomUUID?.()??('id-'+Math.random().toStr
 export async function createApp({adapter,catalog=appCatalog,identity=null,writerId=randomId(),
   lock=createWriterLock(),channel=null,telemetry=null,clock=()=>Date.now(),newId=randomId,
   handlers={},settlers={},freezeView=false,log=globalThis.console}={}){
+  const productIdentity=identity===null;
   identity??=await appIdentity();
-  const repo=createRepository({adapter,identity,writerId});
+  const repo=createRepository({adapter,identity,writerId,priorIdentities:productIdentity?[PRE_C02_ROSTER_IDENTITY,PRE_PUPPY_RETIMING_IDENTITY,PRE_SUPPORT_V3_IDENTITY]:[]});
   let env=null,token=null,game=null,view=null;
   let status='booting',code=null,readOnly=true,fresh=false,saveFault=null;
   const listeners=new Set();
@@ -284,6 +284,22 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
           if(r.ok&&adopt(r)){recovered=true;broadcast('commit');emit('restore');return {ok:true};}
           return r.ok?{ok:false,code:'invalid-game'}:r;
         }finally{if(!recovered)lock.release?.();}
+      });
+    },
+    /** explicit new game over an unreadable slot; the unreadable record is quarantined */
+    restartDamaged({confirm}={}){
+      return queue(async()=>{
+        if(status!=='damaged')return {ok:false,code:'recovery-conflict'};
+        if(confirm!=='discard-current-progress')return {ok:false,code:'confirmation-required'};
+        if(!await lock.acquire())return {ok:false,code:'read-only'};
+        let restarted=false;
+        try{
+          const r=await repo.restartDamaged(createGame(catalog),{confirm,validateGame:g=>validGame(catalog,g)});
+          if(r.ok&&adopt(r)){restarted=true;broadcast('commit');emit('restore');return {ok:true};}
+          // Another tab repaired or restarted this slot first: show that save instead.
+          if(r.code==='recovery-conflict')await refresh('stale');
+          return r.ok?{ok:false,code:'invalid-game'}:r;
+        }finally{if(!restarted)lock.release?.();}
       });
     },
     restoreDamaged(t,text,{confirm}={}){return queue(async()=>{const r=await repo.restoreDamaged(t,text,{confirm,validateGame:g=>validGame(catalog,g)});if(r.ok){adopt(r);emit('restore');}return r;});},

@@ -1,5 +1,7 @@
 # BR4 뭉치(mungchi) 독립 집필 원고 — 사용자 승인 리워크
 
+> **2026-12-17 사용자 승인 — 전투 기본 공격 리워크(설계 정본, 제품 구현 전):** 기본 공격은 권총 단발. 일반 병사와 다른 색상의 탄환/피격 표현을 사용한다. 기존 확성기는 지휘·돌격 나팔 필살기·일상 상징으로 유지하며 기본 음파 공격만 폐기한다. [CD-HR2 전투 스펙](../../combat-design/CD-HR2-HERO-REWORK.md)이 아래 과거 기본 공격 기술 및 전투 아트 요구와 충돌할 경우 우선한다. 인물의 과거·인연·대사·해금은 변경하지 않는다.
+
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 29/당시 26세. 사고 뒤 공원 퍼레이드 진행 업무를 계속하며 하루·실종자 수색, 폐쇄 뒤 반년 수색, 대침식 이후 생존자 구조. 확성기 계속 사용. 공연과 구조 경험으로 리더십 형성. 하루 생사 확신 없음. 대침식 이후 하루의 이름·둘만의 약속과 당시 사건의 구체 기억은 흐려졌지만 찾고 싶다는 감정과 공연 습관은 남았다. P01 표지판/P04 추모비를 거쳐 P05 복구된 공원 조명에서 곰곰이라는 이름이 무의식적으로 떠오른다. 이유를 모르면서도 찾아가야 한다고 느껴 지휘관과 자발적으로 귀환한다. P06 L1의 무의식적 안내 습관과 본인의 당황, L5 짤랑과 옛 동료의 친근함, L10 공연 호흡의 단편, L11 곰곰이의 몸짓과 자동 반응, L15 직전 함께하던 사람의 감각을 거쳐 승리 뒤 이름·관계·약속·사고 기억이 연결된다. L15 고백은 누구를 찾았는지 깨닫는 순간이며 L20까지 생사·탈의 실제 상태는 알지 못한다. 고백 전까지 의도적으로 하루를 숨긴 것이 아니며 전면 기억 상실/완전 회복·진명 공개 아님; 실제 장면은 SCENARIO 소유. 진명 상실로 지휘관 즉시 인식 못함. confession 및 인연4/5 가드 유지. 폐쇄 후 생계·거처 HOLD. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 - 2026-12-10 C1-P01 사용자 승인: 15레벨(5×3), 프롤로그 L1 전, 뭉치 L1/모루 L5/보리 L10 발견, L15 우락이 격파 뒤 마을·영구 성장·정착. 첫 방어 P02 이후. 기존 레벨 표기는 제품/이력이며 이 배치가 우선. 모든 마을 기반 장면은 공통 town_open(P01 정착 완료) 이후; 인연 5개 원문/조건/순번/보상 불변. 신규 플레이 기준, 기존 권리 회수 금지.
@@ -13,7 +15,7 @@
 
 ## A. 인물의 목소리 및 공개 잠금
 
-29세 성인 여성, 운영, 퍼레이드 진행 요원→경비대 대장. 귤빛 단발·장교 모자·노랑 스카프·확성기. 목소리는 부대 최강, 용기는 연습 중. 겁날수록 목소리가 커지지만 도망가지는 않는다. 문장을 짧게 끊고 안내 방송처럼 앞말을 던진 뒤 작은 실수를 인정한다. 모든 줄에 느낌표나 '지휘관!'을 붙이지 않는다. 대사는 상황과 행동의 인과가 성립하고 실제 사람이 말할 법한 문장이어야 한다. 감정을 설명하기 위해 뜻 모호한 비유나 억지 말장난을 사용하지 않는다. 첫 독해로 행동의 이유와 상대에게 원하는 바가 전달되는지 확인한다. 농담은 자신에게 향하고 구조 대상/상실을 희화화하지 않는다. 평상시에는 쇼맨십·자기애·장난기·귀여운 허세·식탐·털털함을 드러내며 부대원에게 사랑받는다. 퍼레이드는 즐겁고 행복했던 직업이다. 평상시 행동은 줄 정리, 소품 확인, 작은 음량 시험, 사람을 기다리는 일; 보리의 치료·방울의 통신·짤랑의 거래를 대신하지 않는다.
+29세 성인 여성, 운영, 퍼레이드 진행 요원→경비대 대장. 귤빛 단발·장교 모자·노랑 스카프·확성기. 목소리는 부대 최강, 용기는 연습 중. 겁날수록 목소리가 커지지만 도망가지는 않는다. 문장을 짧게 끊고 안내 방송처럼 앞말을 던진 뒤 작은 실수를 인정한다. 모든 줄에 느낌표나 '지휘관!'을 붙이지 않는다. 대사는 상황과 행동의 인과가 성립하고 실제 사람이 말할 법한 문장이어야 한다. 감정을 설명하기 위해 뜻 모호한 비유나 억지 말장난을 사용하지 않는다. 첫 독해로 행동의 이유와 상대에게 원하는 바가 전달되는지 확인한다. 농담은 자신에게 향하고 구조 대상/상실을 희화화하지 않는다. 평상시에는 쇼맨십·자기애·장난기·귀여운 허세·식탐·털털함을 드러내며 부대원에게 사랑받는다. 퍼레이드는 즐겁고 행복했던 직업이다. 평상시 행동은 줄 정리, 소품 확인, 작은 음량 시험, 사람을 기다리는 일; 보리의 치료·방울의 통신·짤랑의 거래를 대신하지 않는다. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 
 편집자 전용 사실(플레이어 표시 금지): 가족처럼 서로 가장 믿었던 하루의 부탁으로 사람들을 이끌어 살렸지만 하루를 두고 왔다. 구한 인원수는 모른다. confession 이전에는 평범한 옛 직업만, 하루 이름·약속·탈출/구체 사고·생사 언급 금지. confession 이후에도 사고 인과는 tape5, 지휘관 정체는 lastline, 촌장 공개 자인은 chief56, 마지막 배웅/아침은 ending2까지 잠근다. 41명과 하루를 합산하지 않고 지휘관 실명/새 대사/하루의 새 얼굴과 대사를 만들지 않는다. 친밀도는 우정·신뢰. 인연4/5와 캠프3은 기존 need:confession 유지; 선행 점수만으로 열지 않는다.
 
@@ -82,7 +84,7 @@ location: "고갯길 집결지, 실제 결과 뒤"
 cast: ["mungchi","cmd","folk"]
 purpose: "구조된 사람을 함께 맞이하며 사람을 부르는 뭉치와 세는 지휘관의 호흡을 확인하고 합류"
 conflictActionDecision: ["귀환한 사람이 줄 끝에서 머뭇거림","뭉치가 먼저 사람을 부르고 지휘관이 그 사람까지 셈","각자 잘하는 일을 함께하고 뭉치가 앞장서기로 선택"]
-lines: [{"who":"narr","text":"전투가 끝나고 사람들이 모인다. 뭉치가 출발하려는데 지휘관이 손을 들어 멈춰 세운다."},{"who":"narr","text":"조금 떨어진 곳에서 뒤늦게 돌아오는 사람이 보인다."},{"who":"mungchi","text":"어? 한 명 더 있었어?"},{"who":"mungchi","text":"거기! 이리 와! 여기 자리 있어!"},{"who":"narr","text":"마지막 사람이 부대에 합류한다. 지휘관이 그 사람까지 포함해 숫자를 센다."},{"who":"mungchi","text":"오, 너 이런 거 잘한다?"},{"who":"mungchi","text":"좋아! 앞으로 너는 숫자를 세고, 내가 사람들을 부를게."},{"who":"mungchi","text":"아무도 빠뜨리지 말고 가자!"},{"who":"mungchi","text":"봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!"}]
+lines: [{"who":"narr","text":"뭉치가 출발하려기에 손을 들었다."},{"who":"narr","text":"저 멀리 한 사람이 뛰어왔다."},{"who":"mungchi","text":"어? 한 명 더 있었어?"},{"who":"mungchi","text":"거기! 이리 와! 여기 자리 있어!"},{"who":"narr","text":"마지막 한 명이 줄에 섰다. 다시 숫자를 셌다."},{"who":"mungchi","text":"오, 너 이런 거 잘한다?"},{"who":"mungchi","text":"좋아! 앞으로 너는 숫자를 세고, 내가 사람들을 부를게."},{"who":"mungchi","text":"아무도 빠뜨리지 말고 가자!"},{"who":"mungchi","text":"봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!"}]
 cue: "먼저 다가가는 뭉치와 숫자를 세는 지휘관의 자연스러운 협업; 확성기를 들어 앞장섬"
 estimatedReadingSeconds: 25
 skipReplay: "기존 scene seen은 시작/스킵 포함; 지급과 별도. 지난 이야기 읽기 전용; 카드 확인은 별도 큐 요청"
@@ -134,7 +136,7 @@ location: "광장 벤치 또는 실제 열린 캠프 휴식 자리"
 cast: ["mungchi","cmd"]
 purpose: "빵을 나누는 친근함과 참지 못하는 식탐"
 conflictActionDecision: ["빵을 반 나눔","큰 쪽에서 떼어 먹다가 양쪽이 작아짐","지휘관에게 먼저 고르라고 함"]
-lines: [{"who":"narr","text":"광장 벤치에서 빵을 먹으려던 뭉치가 지휘관을 발견한다."},{"who":"mungchi","text":"지휘관! 마침 잘 왔다. 이거 반 나눠 줄게."},{"who":"narr","text":"뭉치가 빵을 두 조각으로 나눈다."},{"who":"mungchi","text":"어라? 이쪽이 좀 더 크네."},{"who":"narr","text":"큰 조각에서 조금 떼어 먹는다."},{"who":"mungchi","text":"음…… 이번엔 이쪽이 더 큰데?"},{"who":"narr","text":"다른 조각에서도 조금 떼어 먹는다. 잠시 후, 뭉치가 한참 작아진 두 조각을 내려다본다."},{"who":"mungchi","text":"……아하하! 미안, 미안!"},{"who":"mungchi","text":"자, 얼른 골라! 더 먹기 전에!"}]
+lines: [{"who":"narr","text":"광장 벤치에 앉아 빵을 꺼낸 뭉치와 눈이 마주쳤다."},{"who":"mungchi","text":"지휘관! 마침 잘 왔다. 이거 반 나눠 줄게."},{"who":"narr","text":"뭉치가 빵을 두 조각으로 나눴다."},{"who":"mungchi","text":"어라? 이쪽이 좀 더 크네."},{"who":"narr","text":"뭉치가 큰 쪽에서 한 입 떼어 먹었다."},{"who":"mungchi","text":"음…… 이번엔 이쪽이 더 큰데?"},{"who":"narr","text":"이번엔 반대쪽에서 한 입. 뭉치가 작아진 두 조각을 내려다봤다."},{"who":"mungchi","text":"……아하하! 미안, 미안!"},{"who":"mungchi","text":"자, 얼른 골라! 더 먹기 전에!"}]
 cue: "단일 CG: 양손에 작아진 빵 조각을 들고 웃으며 지휘관에게 내미는 뭉치. 입가 빵 부스러기, 기존 제복/모자. 방울 인연5 빵 일화와 일치."
 estimatedReadingSeconds: 25
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -161,9 +163,9 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 캠프의 안전한 자리"
 cast: ["mungchi","cmd","folk"]
-purpose: "퍼레이드의 즐거운 기억, 쇼맨십과 부대원의 인기, 지휘관만의 특별한 사진"
-conflictActionDecision: ["부대원들이 빌린 옛 사진을 보고 포즈를 요청","뭉치가 즐겁게 요청을 들어주고 함께 웃음","지휘관 사진에만 사인"]
-lines: [{"who":"narr","text":"광장에 모인 부대원들이 뭉치에게 빌린 옛날 사진을 돌려 보고 있다."},{"who":"narr","text":"사진 속 뭉치는 화려한 퍼레이드 복장을 입고 환하게 웃고 있다."},{"who":"mungchi","text":"어때? 지금이랑은 좀 다르지?"},{"who":"mungchi","text":"나 저때도 인기 엄청 많았다니까!"},{"who":"narr","text":"한 부대원이 사진 속의 포즈를 흉내 내 달라고 부탁한다."},{"who":"mungchi","text":"오, 그거? 잘 봐!"},{"who":"narr","text":"뭉치가 모자를 고쳐 쓰고 능숙하게 팔을 펼친다."},{"who":"mungchi","text":"자, 여러분! 오늘도 신나게 놀다 가세요!"},{"who":"narr","text":"부대원들이 환호하며 박수를 보낸다. 뭉치도 신이 나서 몇 번 더 포즈를 취한다."},{"who":"mungchi","text":"아하하! 오랜만에 하니까 재밌네!"},{"who":"narr","text":"지휘관도 사진 한 장을 건네받는다."},{"who":"mungchi","text":"어? 지휘관도 하나 받았어?"},{"who":"mungchi","text":"잠깐만. 네 건 특별히 사인도 해 줄게."},{"who":"narr","text":"뭉치가 사진 뒷면에 큼지막하게 사인을 하고 돌려준다."},{"who":"mungchi","text":"잘 간직해! 나중에 내가 더 유명해지면 귀해지는 거야!"}]
+purpose: "옛 사진을 보고 따라 하는 쇼맨십, 부대원들의 환호, 지휘관만의 특별한 사진. 공연의 구체 기억은 P06까지 드러내지 않는다."
+conflictActionDecision: ["부대원들이 빌린 옛 사진을 보고 포즈를 요청","뭉치가 사진을 다시 보고 자세를 흉내 내며 함께 웃음","지휘관 사진에만 사인"]
+lines: [{"who":"narr","text":"낡은 사진 한 장이 눈앞에 불쑥 들어왔다."},{"who":"narr","text":"반짝이는 푸른 옷. 사진 속 뭉치는 무대 위에서 브이를 하며 웃고 있었다."},{"who":"mungchi","text":"이게 언제였는진 모르겠어. 근데 나, 이렇게 화려했어?"},{"who":"mungchi","text":"사진만 보면 나, 꽤 인기 있었겠는데?"},{"who":"narr","text":"부대원 하나가 사진 속 포즈를 보여 달라고 했다."},{"who":"mungchi","text":"잠깐. 사진 좀 다시 보자!"},{"who":"narr","text":"사진을 흘끗 보더니 한 손으로 브이를 하고, 다른 손바닥을 활짝 폈다."},{"who":"mungchi","text":"자, 여러분! 오늘도 신나게 놀다 가세요!"},{"who":"narr","text":"박수가 터졌다. 뭉치가 신이 나서 브이를 더 높이 들었다."},{"who":"mungchi","text":"아하하! 사진이랑 비슷했어?"},{"who":"narr","text":"사진을 다시 내밀었다."},{"who":"mungchi","text":"어? 지휘관도 웃었네?"},{"who":"mungchi","text":"잠깐만. 네 건 특별히 사인도 해 줄게."},{"who":"narr","text":"뭉치가 사진을 뒤집었다. 뒷면에 사인이 큼직하게 남았다."},{"who":"mungchi","text":"잘 간직해! 나중에 내가 더 유명해지면 귀해지는 거야!"}]
 cue: "단일 CG: 사인한 사진을 내밀며 자신만만하게 웃는 뭉치, 뒤편 박수 치는 부대원들. 사진 앞면은 퍼레이드 당시 뭉치 단독, 사인은 지문으로 전달해도 됨. 하루/사고/새 과거 인물 없음. 현재 제품 외형 유지, 옛 복장은 연출 후보."
 estimatedReadingSeconds: 42
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -171,7 +173,7 @@ variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저�
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond"]
 originalLine: "광장에서 확성기 연습 할 건데 같이 할래? 너는 숫자만 세. 내가 크게 외칠게!"
-compactFallback: [{"who":"narr","text":"부대원들의 요청에 옛 퍼레이드 포즈를 재현하고 신이 난 뭉치가 지휘관의 사진에만 사인한다."},{"who":"mungchi","text":"네 건 특별히 사인도 해 줄게. 잘 간직해! 나중에 내가 더 유명해지면 귀해지는 거야!"}]
+compactFallback: [{"who":"narr","text":"뭉치가 사진을 보고 자세를 따라 한 뒤 지휘관의 사진에만 사인한다."},{"who":"mungchi","text":"네 건 특별히 사인도 해 줄게. 잘 간직해! 나중에 내가 더 유명해지면 귀해지는 거야!"}]
 title: "대장님의 친필 사인"
 ```
 
@@ -192,7 +194,7 @@ location: "캠프/마을 안쪽의 안전한 순찰 동선"
 cast: ["mungchi","cmd"]
 purpose: "위험할지도 모르는 소리에 먼저 나서는 대장, 뒤늦게 드러나는 겁과 갭 모에"
 conflictActionDecision: ["순찰 중 어두운 곳에서 수상한 소리를 들음","뭉치가 위험 여부를 확인하려고 먼저 접근","갑자기 굴러오는 양동이에 놀라 매달리고 안심한 뒤 다시 앞장섬"]
-lines: [{"who":"narr","text":"지휘관과 함께 야간 순찰을 돌던 뭉치가 갑자기 걸음을 멈춘다."},{"who":"narr","text":"어두운 골목에서 무언가 긁히는 소리가 들린다."},{"who":"mungchi","text":"쉿. 잠깐만."},{"who":"narr","text":"뭉치의 표정이 진지해진다."},{"who":"mungchi","text":"저쪽에 뭐가 있는 것 같아. 내가 먼저 볼게."},{"who":"narr","text":"손전등을 들어 조심스럽게 다가가는 뭉치. 그때 빈 양동이가 요란한 소리를 내며 발치로 굴러온다."},{"who":"mungchi","text":"꺄아아악!"},{"who":"narr","text":"뭉치가 반사적으로 지휘관에게 매달린다."},{"who":"narr","text":"손전등 불빛에 데굴데굴 굴러가는 양동이가 보인다."},{"who":"mungchi","text":"……뭐야. 양동이였어?"},{"who":"narr","text":"뭉치가 안도의 한숨을 내쉰다."},{"who":"mungchi","text":"아으…… 진짜 무서웠다."},{"who":"narr","text":"지휘관이 웃음을 터뜨리자 그제야 자신이 매달려 있다는 사실을 깨닫는다."},{"who":"mungchi","text":"아, 웃지 마! 깜짝 놀랐단 말이야!"},{"who":"narr","text":"뭉치가 지휘관을 놓고 모자를 고쳐 쓰며 다시 앞장선다."},{"who":"mungchi","text":"자! 순찰 계속한다!"},{"who":"narr","text":"몇 걸음 걷다가 슬쩍 뒤를 돌아본다."},{"who":"mungchi","text":"……좀 가까이 붙어서 와."}]
+lines: [{"who":"narr","text":"같이 야간 순찰을 돌다가 뭉치가 걸음을 멈췄다."},{"who":"narr","text":"어두운 골목에서 뭔가 긁히는 소리가 났다."},{"who":"mungchi","text":"쉿. 잠깐만."},{"who":"narr","text":"뭉치의 표정이 굳었다."},{"who":"mungchi","text":"저쪽에 뭐가 있는 것 같아. 내가 먼저 볼게."},{"who":"narr","text":"뭉치가 손전등을 들고 다가갔다. 빈 양동이가 발치로 요란하게 굴러왔다."},{"who":"mungchi","text":"꺄아아악!"},{"who":"narr","text":"뭉치가 내 팔에 매달렸다."},{"who":"narr","text":"손전등 불빛 너머로 양동이가 데굴데굴 굴렀다."},{"who":"mungchi","text":"……뭐야. 양동이였어?"},{"who":"narr","text":"뭉치가 길게 숨을 내쉬었다."},{"who":"mungchi","text":"아으…… 진짜 무서웠다."},{"who":"narr","text":"웃음이 터졌다. 뭉치가 그제야 내 팔을 내려다봤다."},{"who":"mungchi","text":"아, 웃지 마! 깜짝 놀랐단 말이야!"},{"who":"narr","text":"뭉치가 팔을 놓고 모자를 고쳐 쓰더니 앞장섰다."},{"who":"mungchi","text":"자! 순찰 계속한다!"},{"who":"narr","text":"몇 걸음 가더니 슬쩍 돌아봤다."},{"who":"mungchi","text":"……좀 가까이 붙어서 와."}]
 cue: "단일 CG: 지휘관 팔에 매달린 채 양동이임을 알아차리고 안도하는 뭉치. 놀람·안도·머쓱함, 비뚤어진 모자, 굴러간 양동이와 손전등. 지휘관 얼굴/정체 미노출. 실제 경보·적·전투 없음."
 estimatedReadingSeconds: 46
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -221,7 +223,7 @@ location: "캠프/마을 입구의 조용한 벤치"
 cast: ["mungchi","cmd"]
 purpose: "귀환을 기다리는 걱정에서 서로의 닮은 책임감을 알아보고 무사 귀환을 약속"
 conflictActionDecision: ["귀환하는 지휘관을 걱정하며 기다림","걱정 섞인 잔소리 끝에 자신도 같은 행동을 해왔음을 스스로 깨달음","하루 이후의 불안과 지휘관을 기다리는 마음을 털어놓고 먼저 손을 잡으며 상호 귀환 약속"]
-lines: [{"who":"narr","text":"늦은 저녁. 귀환하는 부대원들이 하나둘 숙소로 돌아간다."},{"who":"narr","text":"뭉치는 마을 입구를 서성이고 있다. 마지막으로 지휘관의 모습이 보이자 다급하게 달려간다."},{"who":"mungchi","text":"지휘관!"},{"who":"mungchi","text":"야, 왜 이렇게 늦었어! 어디 다친 데는 없어?"},{"who":"narr","text":"지휘관이 괜찮다는 듯 고개를 젓는다."},{"who":"mungchi","text":"다들 먼저 보내고 너는 맨날 마지막에 오고! 그러다가 무슨 일이라도 생기면……."},{"who":"narr","text":"말을 하던 뭉치가 잠시 멈춘다."},{"who":"mungchi","text":"……하하. 내가 할 말은 아니네."},{"who":"narr","text":"뭉치가 벤치에 앉는다. 지휘관도 그 옆에 앉는다."},{"who":"mungchi","text":"하루를 두고 온 뒤로는 좀 그렇더라."},{"who":"mungchi","text":"쉬고 있으면 자꾸 그날 생각이 나. 내가 조금만 더 버텼으면 어땠을까 싶고."},{"who":"narr","text":"뭉치가 모자를 벗어 무릎 위에 올려놓는다."},{"who":"mungchi","text":"그래서 차라리 내가 나가 있는 게 마음은 편했어."},{"who":"narr","text":"잠시 침묵이 흐른다."},{"who":"mungchi","text":"……근데 오늘 네가 안 오니까, 별생각이 다 들더라."},{"who":"mungchi","text":"나…… 너까지 기다리는 건 너무 힘들어."},{"who":"narr","text":"뭉치가 지휘관의 손을 잡는다."},{"who":"mungchi","text":"그러니까 꼭 돌아와. 알았지?"},{"who":"narr","text":"지휘관이 뭉치의 손을 마주 잡고 고개를 끄덕인다."},{"who":"mungchi","text":"……응. 나도."},{"who":"mungchi","text":"나도 꼭 돌아올게."}]
+lines: [{"who":"narr","text":"늦은 저녁, 먼저 돌아온 부대원들이 하나둘 숙소로 향했다."},{"who":"narr","text":"입구를 서성이던 뭉치가 나를 보자마자 뛰어왔다."},{"who":"mungchi","text":"지휘관!"},{"who":"mungchi","text":"야, 왜 이렇게 늦었어! 어디 다친 데는 없어?"},{"who":"narr","text":"고개를 저었다."},{"who":"mungchi","text":"다들 먼저 보내고 너는 맨날 마지막에 오고! 그러다가 무슨 일이라도 생기면……."},{"who":"narr","text":"뭉치가 말을 멈췄다."},{"who":"mungchi","text":"……하하. 내가 할 말은 아니네."},{"who":"narr","text":"뭉치가 벤치에 앉았다. 그 옆에 앉았다."},{"who":"mungchi","text":"하루를 두고 온 뒤로는 좀 그렇더라."},{"who":"mungchi","text":"쉬고 있으면 자꾸 그날 생각이 나. 내가 조금만 더 버텼으면 어땠을까 싶고."},{"who":"narr","text":"뭉치가 모자를 벗어 무릎에 올려뒀다."},{"who":"mungchi","text":"그래서 차라리 내가 나가 있는 게 마음은 편했어."},{"who":"narr","text":"한동안 둘 다 말이 없었다."},{"who":"mungchi","text":"……근데 오늘 네가 안 오니까, 별생각이 다 들더라."},{"who":"mungchi","text":"나…… 너까지 기다리는 건 너무 힘들어."},{"who":"narr","text":"뭉치가 내 손을 잡았다."},{"who":"mungchi","text":"그러니까 꼭 돌아와. 알았지?"},{"who":"narr","text":"뭉치의 손을 마주 잡고 고개를 끄덕였다."},{"who":"mungchi","text":"……응. 나도."},{"who":"mungchi","text":"나도 꼭 돌아올게."}]
 cue: "단일 CG: 밤 입구 벤치, 모자를 무릎에 둔 뭉치가 먼저 지휘관 손을 잡고 바라보는 모습. 평소와 달리 여리고 진지한 표정, 눈가 약간의 물기, 따뜻한 마을 조명. 지휘관 얼굴/하루 회상 금지."
 estimatedReadingSeconds: 57
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -250,7 +252,7 @@ location: "열린 동료 숙소 또는 안전한 캠프 휴식 자리(숙소 CG 
 cast: ["mungchi","cmd"]
 purpose: "함께 이룬 마을과 성장한 동료들을 믿고 둘 다 편하게 쉴 수 있는 관계"
 conflictActionDecision: ["사복으로 쉬는 뭉치를 찾아옴","성장한 부대원과 마을을 함께 돌아봄","서로 역할을 내려놓고 쉬기를 권하며 식탐으로 마무리"]
-lines: [{"who":"narr","text":"모처럼의 휴일. 뭉치의 숙소를 찾아간 지휘관."},{"who":"narr","text":"뭉치가 헐렁한 티셔츠와 짧은 반바지 차림으로 침대 위에 누워 있다."},{"who":"mungchi","text":"어, 지휘관 왔어?"},{"who":"narr","text":"뭉치가 몸을 일으킨다. 지휘관이 평소와 다른 모습을 빤히 바라본다."},{"who":"mungchi","text":"아하하! 왜? 나도 이런 옷 입는다고!"},{"who":"mungchi","text":"오늘 아침에도 모자 쓰고 나가려는데 애들이 쉬라고 하더라."},{"who":"mungchi","text":"자기들이 알아서 할 테니까 대장님은 들어가시라고!"},{"who":"narr","text":"뭉치가 창밖을 바라보며 웃는다."},{"who":"mungchi","text":"참, 언제 이렇게 컸는지."},{"who":"narr","text":"창밖으로 부대원들이 인사를 나누며 지나간다."},{"who":"mungchi","text":"우리 처음 만났을 때 생각나?"},{"who":"mungchi","text":"그땐 사람들 데려와도 어디서 재워야 하나부터 걱정했잖아."},{"who":"mungchi","text":"이젠 우리가 좀 쉬겠다고 해도 다들 자기 할 일 알아서 하고."},{"who":"narr","text":"뭉치가 흐뭇한 표정으로 마을을 바라본다."},{"who":"mungchi","text":"하하! 우리 꽤 잘해 냈지?"},{"who":"narr","text":"뭉치가 지휘관을 바라본다."},{"who":"mungchi","text":"너랑 같이하길 잘했다. 정말로."},{"who":"narr","text":"뭉치가 침대 옆자리를 톡톡 두드린다."},{"who":"mungchi","text":"자, 이리 와. 너도 좀 쉬어."},{"who":"mungchi","text":"오늘은 나도 대장 안 할 거니까 너도 지휘관 하지 마!"},{"who":"narr","text":"지휘관이 옆에 앉는다. 뭉치가 편안하게 몸을 늘어뜨린다."},{"who":"mungchi","text":"……아, 그러고 보니 뭐 먹을 거 안 가져왔어?"}]
+lines: [{"who":"narr","text":"모처럼 쉬는 날. 뭉치의 숙소를 찾았다."},{"who":"narr","text":"뭉치는 헐렁한 티셔츠에 짧은 반바지 차림으로 침대에 누워 있었다."},{"who":"mungchi","text":"어, 지휘관 왔어?"},{"who":"narr","text":"뭉치가 몸을 일으켰다. 낯선 차림에 눈길이 갔다."},{"who":"mungchi","text":"아하하! 왜? 나도 이런 옷 입는다고!"},{"who":"mungchi","text":"오늘 아침에도 모자 쓰고 나가려는데 애들이 쉬라고 하더라."},{"who":"mungchi","text":"자기들이 알아서 할 테니까 대장님은 들어가시라고!"},{"who":"narr","text":"뭉치가 창밖을 보며 웃었다."},{"who":"mungchi","text":"참, 언제 이렇게 컸는지."},{"who":"narr","text":"창밖으로 부대원들이 인사를 나누며 지나갔다."},{"who":"mungchi","text":"우리 처음 만났을 때 생각나?"},{"who":"mungchi","text":"그땐 사람들 데려와도 어디서 재워야 하나부터 걱정했잖아."},{"who":"mungchi","text":"이젠 우리가 좀 쉬겠다고 해도 다들 자기 할 일 알아서 하고."},{"who":"narr","text":"뭉치는 한참 말없이 마을을 바라봤다."},{"who":"mungchi","text":"하하! 우리 꽤 잘해 냈지?"},{"who":"narr","text":"뭉치와 눈이 마주쳤다."},{"who":"mungchi","text":"너랑 같이하길 잘했다. 정말로."},{"who":"narr","text":"뭉치가 침대 옆자리를 톡톡 두드렸다."},{"who":"mungchi","text":"자, 이리 와. 너도 좀 쉬어."},{"who":"mungchi","text":"오늘은 나도 대장 안 할 거니까 너도 지휘관 하지 마!"},{"who":"narr","text":"옆에 앉았다. 뭉치가 다시 몸을 늘어뜨렸다."},{"who":"mungchi","text":"……아, 그러고 보니 뭐 먹을 거 안 가져왔어?"}]
 cue: "단일 CG: 헐렁한 티셔츠와 돌핀팬츠, 모자 벗은 귤빛 단발, 침대에 편하게 기대어 한쪽 무릎을 세우고 옆자리를 두드리며 웃는 뭉치. 제복/장교 모자/확성기는 배경, 햇살. 꾸민 외출복·홍조·포옹 중심 금지."
 estimatedReadingSeconds: 59
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
@@ -307,7 +309,7 @@ location: "모닥불"
 cast: ["mungchi","cmd"]
 purpose: "허세 속 겁을 가볍게 드러냄"
 conflictActionDecision: ["뭉치의 질문","지휘관 기존 답 둘 중 선택","각 답에 기존 반응"]
-lines: [{"who":"mungchi","text":"확성기 없으면 내 목소리 작아 보여?"}]
+lines: [{"who":"mungchi","text":"이 확성기 끄면 내 목소리 작게 들려?"}]
 cue: "확성기 스위치를 끔"
 estimatedReadingSeconds: 12
 skipReplay: "답 선택 전 닫아도 기존 due 유지; 선택 후 기존 answerCamp 한 번만, 다시보기 무보상"
@@ -389,7 +391,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"확성기 건전지 갈았어! 이제 마을 끝까지 들려! …너무 들리나?"}]
+lines: [{"who":"mungchi","text":"이거 봐, 확성기 건전지 갈았어! 이제 마을 끝에서도 다 들려! …너무 잘 들리나?"}]
 cue: "스위치 토글"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -649,7 +651,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "복장"
 conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
-lines: [{"who":"mungchi","text":"모자 벗으면 못 알아보는 사람도 있더라. 얼굴도 좀 기억해 달라고!"}]
+lines: [{"who":"mungchi","text":"모자 벗으니까 나 못 알아보는 사람도 있더라. 얼굴도 좀 기억해 달라고!"}]
 cue: "스카프 정리"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -831,7 +833,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "주민"
 conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
-lines: [{"who":"mungchi","text":"새로 온 사람한테 어디서 쉬면 되는지 알려 줬어. 처음 오면 헤맬 수 있잖아."}]
+lines: [{"who":"mungchi","text":"새로 온 사람한테 쉴 곳 알려 줬어. 처음 오면 헤맬 수 있잖아."}]
 cue: "캠프 방향 안내"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -870,7 +872,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 
 ```yaml
 sceneID: "br_mungchi_pair_penguin_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."],"firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","2026-12-21 사용자 승인: 본편 승격(SCENARIO C1-P02 EP3). 원문 비교용으로 보존하며 별도 선택 장면으로 재생하지 않는다."],"firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "신규 생활 pair station 후보; PAIR_LINES 기존 5쌍에 자동 삽입하지 않음"
@@ -1130,7 +1132,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.ending1","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_09"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -1500,3 +1502,33 @@ BR4 manifest 요청: 인연 확장형 5개는 공통 가이드 분량 예외 후
 - 사용자 재검토 승인 반영: 인연 1~5의 확장/compact/CG 지시 정돈. 2는 부대원 요청과 즐거운 호응, 3은 안도 후 머쓱함, 4는 자신도 같은 행동을 했음을 스스로 알아차리고 먼저 손을 잡음, 5는 초기 숙소 걱정과 성장한 마을을 대비. 인연4 엔딩 이후 회상 가드는 유지. 인연5는 엔딩 완료나 지휘관 대리 책임을 전제하지 않음.
 - 일상 07/08/10/15/18/20 교정, 02/06 확성기 및 09 '진짜 하네?' 원문 유지. daily_01/03/04는 현행 제품 문구와 다르므로 correction으로 분류. 발견·정착·모닥불·기존 직접 방어/3성/5성/불꽃 보존. 합류 핵심 원문 '봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!' 유지. 방울 pair2는 방송 연습 후보; 실제 시설/현장 조건은 총괄 검수. 보리 progress02는 개인 과거를 가정하지 않는 현장 대사로 교체.
 - 서사·아트 총괄은 최신 cast 기준 반영. 기존 #185 이미지 자동 채택/폐기 금지; 인연3·4 표정과 행동이 최신 원고와 맞는지 재검수. 신규 에셋 제작·제품 적용·CI 검증은 본 문서 PR 범위 밖.
+
+## BG3 도트 제작용 장비 외형 참조
+
+[뭉치 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/01-mungchi.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 남색·금색 권총. 확성기는 캐릭터 원화의 별도 소품. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[뭉치 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#mungchi) · [승인 투명 원화](../../../art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/mungchi/basic-v05.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/heroes/mungchi/gear-v05.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/mungchi/combat-v05.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[뭉치의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-mungchi). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 남색·금색 권총 / 왼손 빨간 확성기 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+
+## 본편 캐릭터성·코미디 운용 (2026-12-20 사용자 방향)
+
+공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
+
+**핵심:** “내가 숫자부대 돌격대장 뭉치야아아!” 먼저 나서서 이름을 외치고 장담하는 허세 대장. 겁날수록 목소리가 커지지만, 정말 위험해지면 확성기를 내리고 짧고 단호해진다.
+
+- 허세는 안전한 순간에, 단호함은 위기에. 이 대비가 있어야 허세가 밉지 않다. 받는 쪽은 한 명이면 충분하다.
+- 이미 있는 씨앗을 이어받는다: join_mungchi “이제 내가 앞장선다!”, C1-P02 EP1 “경비대! 앞으로 나와!” → “아, 우리 아직 경비대 없지?”, C1-P06 EP1 “나 저거 눈 감고도… 어, 나 저걸 타 봤나?”
+- C02에서 허세가 돌아오는 순간은 ‘아직 우리 부대’라는 신호다. confession, 빈 탈, ending2와 그 직후의 여운에는 넣지 않는다.
+- **보조 버릇:** 장담은 큰 숫자로 하고, 지휘관이 정확한 숫자 하나로 받는다. 숫자 츠코미는 허세와 한 묶음이다(“방금 백 명은 지나갔다!” / 지휘관 “…일곱.” / “…일곱도 많지!”, AP-BOSS-P01-L05 반영). 이슬은 액면 그대로 받아 주고(“백 명 다 오면 내가 세어 줄까?”), 짤랑의 돈 자랑에는 한술 더 뜬다(“분명 불법적인 일을 하고 있을 거야.”). 모루 가격 개그의 단골 손님이다.
+
+## 방어 화면 대사 (2026-12-22 사용자 요청)
+
+옛 안내 이름(꼬마 도깨비·안전모)을 대신한다. 실행 위치는 `story.js`의 `RAID_LINES`.
+
+- **수비대 막사:** “우리 수비대, 백 명 몫은 한다! …그래도 집엔 꼭 들어가!”
+- **모집 알림:** “또 늘었다! 이러다 금방 천 명 되겠는데?”

@@ -7,6 +7,8 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),"../../..");
 const git=(...a)=>execFileSync("git",a,{cwd:root,encoding:"utf8",maxBuffer:32*1024*1024});
 const path="squad/art-concepts/br-character/manifest.json",head=git("rev-parse","HEAD").trim();
 const manifest=JSON.parse(git("show",head+":"+path));
+const archive=JSON.parse(git("show",head+":squad/art-concepts/IMAGE-ARCHIVE.json"));
+const archived=new Map(archive.records.map(a=>[a.formerGitPath,a]));
 const tree=new Map(git("ls-tree","-r","-l","-z",head,"squad").split("\0").filter(Boolean).map(row=>{
   const tab=row.indexOf("\t"),[mode,type,sha,size]=row.slice(0,tab).trim().split(/\s+/);
   return [row.slice(tab+1),{mode,type,sha,size:Number(size)}];
@@ -22,10 +24,15 @@ try{
   const assets=allAssets.filter(a=>!args.length||(args[0]==="--character"?a.character===args[1]:selectedPaths.has(a.path)||a.sceneIds?.includes(args[1])));
   const chars=manifest.characters.filter(c=>!args.length||(args[0]==="--character"?c.id===args[1]:scenes.some(s=>s.character===c.id)));
   if(args.length&&!assets.length&&!scenes.length&&!chars.length)throw Error("No matched manifest rows");
+  const archivedAssets=[];
   const issues=[],add=(kind,id,detail)=>issues.push({kind,id,detail});
   for(const a of assets){
     const t=tree.get(a.path),decl=a.source?.gitBlobSha;
-    if(!t||t.type!=="blob")add("path-missing",a.path,"not in committed tree");
+    if(!t||t.type!=="blob"){
+      const saved=archived.get(a.path);
+      if(saved && a.userAdoption==="not_a_current_selection" && ["BACKUP","REFERENCE","SUPERSEDED"].includes(a.status) && !selectedPaths.has(a.path) && saved.gitBlobSha===decl && saved.bytes===a.byteSize && /^[a-f0-9]{64}$/.test(saved.backup?.sha256??"") && saved.backup?.fileId) archivedAssets.push(a.path);
+      else add("path-missing",a.path,"not in committed tree (or invalid archive record)");
+    }
     else{
       if(!decl)add("blob-unknown",a.path,"no source.gitBlobSha");
       else if(t.sha!==decl)add("blob-mismatch",a.path,"manifest "+decl+" != HEAD "+t.sha);
@@ -43,7 +50,7 @@ try{
   }
   for(const c of chars)if(!tree.has(c.castPath)||tree.get(c.castPath).sha!==c.castBlobSha)add("character-source-changed",c.id,c.castPath);
   const report={head,manifestPath:path,scope:args.length?args.join(" "):"all metadata",assets:assets.length,bondScenes:scenes.length,characters:chars.length,
-    assetStatus:counts(assets,"status"),assetAdoption:counts(assets,"userAdoption"),sceneStatus:counts(scenes,"status"),sceneAdoption:counts(scenes,"userAdoption"),
+    archivedAssets,assetStatus:counts(assets,"status"),assetAdoption:counts(assets,"userAdoption"),sceneStatus:counts(scenes,"status"),sceneAdoption:counts(scenes,"userAdoption"),
     duplicateAssetPaths:allAssets.length-known.size,issueCounts:counts(issues,"kind"),issueExamples:issues.slice(0,12),omittedIssues:Math.max(0,issues.length-12),
     status:"METADATA_AUDIT_ONLY",limitation:"HEAD committed tree compared with committed manifest. No pixel inspection, byte hash recalculation, inferred adoption, or runtime readiness. Source changed means re-review. Nonzero issues are reported, not a release gate."};
   console.log(JSON.stringify(report,null,2));

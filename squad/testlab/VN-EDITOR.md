@@ -1,0 +1,9 @@
+# VN Test Lab 편집 검수 계약 (2026-12-18)
+
+> [C02 서사 프리뷰](vn-c02.html)는 읽기 전용이다. C02 원고의 여섯 지역을 실제 VN 재생기로 확인하되 본편 해금·진행·저장에 연결하지 않는다. 원고 수정 시 `node squad/tools/build-c02-vn.mjs`로 프리뷰를 다시 생성한다.
+- 제품 카탈로그의 scene 정의, 조건 DSL, priority, 로스터 joinAt/joinKind, C1 월드 구간에서 자동 발견한다. 메인 고정 앵커는 첫 출격 → 카드 → 승리 후 priority/카탈로그 순서 → 합류 안내 → 엔딩 순서. 실제 플레이에서 미열람 장면이 지연될 수 있으며, 별/방어/인연/일상/모닥불은 고정하지 않고 별도 분류한다. 연속 재생은 선택한 목록의 검수 경로이며 실제 전투/조건 엔진 실행 추적은 아니다.
+- 원본은 변경하지 않는다. 실제 storyview replay를 사용하며 수정안은 복제본만 전달한다. 본편 세이브/보상/원고와 격리된 localStorage 키 numbers-squad:testlab:vn-review:v1 한 개만 사용. 다른 탭 변경 또는 저장 실패 시 덮어쓰지 않고 경고, JSON 내보내기 지원. 브라우저 간 자동 동기화 없음.
+- 직접 수정: 화자/대사/배경/기존 제품에서 발견한 인물·표정·아트/위치, 대사 추가·삭제·이동·원복, 모닥불 선택지/응답. 발생 유형/조건 DSL/우선순위는 직접 변경안을 저장하며 제품 compileCatalog 스키마로 검증한다. 실제 순서 목록은 현재 제품 기준, 변경안 실행/해금 검증은 담당 PR. CG 신규 등록은 미지원. 캠프의 프레임 수는 기존 choice 계약 때문에 잠금.
+- JSON schema 1: entries는 scene catalog ID, source(원고 경로 및 fingerprint), base(product version, catalogHash), original(원본 정의 전체), frames(안정된 b번호/신규 nID와 변경 프레임), camp, placement(trigger/priority/condition). notes는 고유 ID, scope, target(장면/원본 참조/프레임 키·스냅샷·연결 대상 등), text, base. 변경하지 않은 entry는 내보내지 않는다. 같은 ID의 충돌 import는 전체 거부, 원본 변경 감지 시 미리보기는 현 제품 원문을 사용하고 편집 잠금. 제품 버전/카탈로그 hash/원본이 기준이며 정적 페이지에서 배포 Git SHA를 신뢰성 있게 제공하지 않아 SHA는 기록하지 않는다.
+- 전달: JSON을 Codex 또는 서사 담당에게 전달. entries의 frames/camp/placement와 original을 비교하고 승인된 MD와 narrative-intake.json만 편집, build-narrative.mjs 실행 및 CI. 직접 수정은 사용자 제안 확정값, notes는 해석이 필요한 지시. 원고와 연출/트리거/해금 충돌은 보고. 생성 narrative-product.js 직접 수정 금지. 반영된 값과 PR 확인 후에만 목록 제거. GitHub 인증/자동 PR/자동 적용 없음.
+- 검증: node --test squad/tests/ar-vn-editor/unit.mjs. 제품 등록 전체 누락/중복, 고정/조건부 분류, 현재 합류 조건, 원본 격리, 충돌, import 테스트. 브라우저 필수: 320/360/390px 실제 재생, 재생 도중 현재 대사 수정, 새로고침/JSON roundtrip, 연속 재생 및 모닥불, 제품 save 전후 동일. 실측 및 독립 리뷰 전 머지 HOLD.

@@ -10,17 +10,17 @@
   "slots": {
     "happy": {
       "assetKey": "fullbody.nabi.vn.pose.happy",
-      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
-      "sha256": "1d7f5b71315b1960b75f99f97890c016ae8f4f171a98e02c3646ad591d4ecb11",
-      "bytes": 277560,
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
+      "sha256": "13d7dd792aa3d8d1ab2691527b8e9ba5192ecdce97cc99993999a697e05b01e6",
+      "bytes": 886752,
       "dimensions": [
-        970,
-        1622
+        1024,
+        1536
       ],
       "expression": "happy",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1595
+        "y": 1510
       },
       "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
       "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
@@ -31,17 +31,17 @@
     },
     "sad": {
       "assetKey": "fullbody.nabi.vn.pose.sad",
-      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
-      "sha256": "5bf411bb435b27cfef093becf06eb986bf94bcccda517bb3429ee6853c68de56",
-      "bytes": 228692,
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp",
+      "sha256": "a8f3884d06968ab0a14b040eead6256014fbf02fd12843b9dbac6fbc74ea42f6",
+      "bytes": 725274,
       "dimensions": [
-        970,
-        1622
+        1024,
+        1536
       ],
       "expression": "sad",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1595
+        "y": 1510
       },
       "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
       "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
@@ -52,17 +52,17 @@
     },
     "serious": {
       "assetKey": "fullbody.nabi.vn.pose.serious",
-      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
-      "sha256": "d958b43be169351fa88539455f7b1230fcc5e554468f333d2f582e740f47a130",
-      "bytes": 289738,
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp",
+      "sha256": "42a4f043ea162b3bf53a47dcd7c281450daf1f979ff6c8030492fa3c94ab5854",
+      "bytes": 908512,
       "dimensions": [
-        970,
-        1622
+        1024,
+        1536
       ],
       "expression": "serious",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1595
+        "y": 1510
       },
       "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
       "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
@@ -73,17 +73,17 @@
     },
     "signature": {
       "assetKey": "fullbody.nabi.vn.pose.signature",
-      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
-      "sha256": "b8c3dbcb577f0c99e79c6578a2c59361cc116ed215099212dd24c43ce1de949e",
-      "bytes": 245858,
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp",
+      "sha256": "6a49c13060d993aa3d01a06cb7d12b4883d2cb228420265e9825f7113ca95eb6",
+      "bytes": 787360,
       "dimensions": [
-        970,
-        1622
+        1024,
+        1536
       ],
       "expression": "signature",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1595
+        "y": 1510
       },
       "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
       "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
@@ -92,5 +92,65 @@
       "review": "VISUAL_80_SELF_REVIEW",
       "product": "vn-pose-registry"
     }
+  },
+  "runtimeCanvasNormalization": {
+    "sourceCanvas": [
+      970,
+      1622
+    ],
+    "productCanvas": [
+      1024,
+      1536
+    ],
+    "entries": [
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01.webp",
+        "sourceSha256": "1d7f5b71315b1960b75f99f97890c016ae8f4f171a98e02c3646ad591d4ecb11",
+        "assetId": "fullbody.nabi.vn.pose.happy.13d7dd792aa3",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 886752,
+        "sha256": "13d7dd792aa3d8d1ab2691527b8e9ba5192ecdce97cc99993999a697e05b01e6",
+        "gitBlobSha": "2f7780dbc7b1330365d4f1322626deab7473b413",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01.webp",
+        "sourceSha256": "5bf411bb435b27cfef093becf06eb986bf94bcccda517bb3429ee6853c68de56",
+        "assetId": "fullbody.nabi.vn.pose.sad.a8f3884d0696",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 725274,
+        "sha256": "a8f3884d06968ab0a14b040eead6256014fbf02fd12843b9dbac6fbc74ea42f6",
+        "gitBlobSha": "159a17df30e8f3480f9483927951fa7edcd61864",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01.webp",
+        "sourceSha256": "d958b43be169351fa88539455f7b1230fcc5e554468f333d2f582e740f47a130",
+        "assetId": "fullbody.nabi.vn.pose.serious.42a4f043ea16",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 908512,
+        "sha256": "42a4f043ea162b3bf53a47dcd7c281450daf1f979ff6c8030492fa3c94ab5854",
+        "gitBlobSha": "3173f87a80d83082379353b9165c51a18c982ece",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01.webp",
+        "sourceSha256": "b8c3dbcb577f0c99e79c6578a2c59361cc116ed215099212dd24c43ce1de949e",
+        "assetId": "fullbody.nabi.vn.pose.signature.6a49c13060d9",
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp",
+        "mime": "image/webp",
+        "bytes": 787360,
+        "sha256": "6a49c13060d993aa3d01a06cb7d12b4883d2cb228420265e9825f7113ca95eb6",
+        "gitBlobSha": "4496d0b6de70ee44fcd1d102d6e42d5272573fa6",
+        "width": 1024,
+        "height": 1536
+      }
+    ]
   }
 }

@@ -1,12 +1,15 @@
+// 동료 · 강화 · 편성 · 호출의 상태와 규칙을 소유한다.
+import {c02WorldUnlocks,c02AmmoUnlocked,c02AmmoEvent} from '../c02.js';
 import { ValidationError, requireCount, requireUint32 } from '../kernel/contracts.js';
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
 
-import { BASIC_UPGRADE_PRICE } from '../catalog/roster-legacy-data.js';
-import { worldOf, settledBy } from '../c1.js';
+import { BASIC_UPGRADE_PRICE, progressOnlyJoin } from '../catalog/roster-legacy-data.js';
+import { worldOf, settledBy, ammoUnlockRegion, regionAmmoUnlocked } from '../c1.js';
 
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
 const owns=(o,k)=>Object.hasOwn(o,k);
 const plain=x=>x!==null&&typeof x==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
+/** 안쪽까지 모두 바꿀 수 없게 얼린다. */
 export function deepFreeze(value) {
   if (value && typeof value==='object') { Object.values(value).forEach(deepFreeze); Object.freeze(value); }
   return value;
@@ -27,21 +30,29 @@ const err=code=>Object.freeze({ok:false,code});
 export const rulesOf=c=>c.require('roster-rules','roster-rules:standard').data;
 const member=(c,id)=>stable(id,'mate')?c.get('mate',id)?.data:null;
 const ordered=c=>[...c.list('mate')].sort((a,b)=>a.data.order-b.data.order);
+const callMembers=(c,s)=>ordered(c).filter(x=>!progressOnlyJoin(x.data.joinKind)||owns(s?.members??{},x.id));
+function progressJoinOpen(a,f){
+  if(a.joinKind==='stars')return f.stars>=a.joinAt;
+  if(a.joinKind==='c02-clear')return f.cycle2MaxLevel>a.joinAt;
+  if(a.joinKind==='c02-ending')return f.endSeen>=2 && f.cycle2MaxLevel>a.joinAt;
+  if(a.joinKind==='c01-c02-perfect')return f.bothStoryCampaignsPerfect===true;
+  return f.maxLevel>a.joinAt;
+}
 const defaultMember=()=>({level:1,star:1,resonance:0});
 const upgradeIds=['start','fire','coin'];
 const levelSet=()=>({start:0,fire:0,coin:0});
+/** 동료 · 강화 · 편성 · 장비의 처음 값을 만든다. */
 export function createRoster() {
   return freeze({members:{},upgrades:levelSet(),finals:levelSet(),deck:{lead:null,support:[]},
     ownedSlots:1,gear:{campaign:null,endless:null,gun:null},
     call:{pity:0,packDay:null,packCount:0},firstSignal:{}});
 }
-const chapter=f=>Math.min(5,Math.floor(Math.max(0,f.cycle2MaxLevel-1)/10));
-export const supportSlotCount=(c,s,f)=>Math.max(s.ownedSlots,...rulesOf(c).chapters.slice(0,chapter(f)));
+export const supportSlotCount=(c,s,f)=>Math.max(s.ownedSlots,c02WorldUnlocks(f.cycle2MaxLevel).slots);
 const supportsOpen=f=>f.endedCycles>=1;
 const stage=f=>f.endedCycles<1?1:f.endedCycles>=2?4:f.perfectCycle?3:2;
 const heroCap=l=>Math.min(5,2+worldOf(l));   // BT-C: 지역마다 +1(roster.heroCap과 같다)
 const score=(r,l)=>r.upgCapByLevel[Math.min(r.upgCapByLevel.length,Math.max(1,l))-1];
-export const UPG_CYCLE_K=BASIC_UPGRADE_PRICE.bandGain;
+/** 다음 강화의 코인 가격(레벨과 구간이 오를수록 비싸진다). */
 export const upgradePrice=(l,{base,grow,levelsPerBand,bandGain}=BASIC_UPGRADE_PRICE)=>
   Math.round(base*Math.pow(grow,l%levelsPerBand)*(1+bandGain*Math.floor(l/levelsPerBand)));
 export const leaderPrice=(c,l)=>{
@@ -73,13 +84,13 @@ export const pityLimit=(c,f)=>{
   return pity-(supportsOpen(f)&&f.radioDecor>=r.decorRequired?r.discount:0);
 };
 export const packLeft=(c,s,f)=>rulesOf(c).packLimit-(s.call.packDay===f.day?s.call.packCount:0);
-export function summonOdds(c) {
-  const defs=ordered(c),total=defs.reduce((n,d)=>n+d.data.weight,0);
-  return freeze(Object.fromEntries(defs.map(d=>[d.id,d.data.weight/total])));
-}
 export function ammoUnlocked(c,id,f,endless=false) {
   const a=stable(id,'roster-ammo')?c.get('roster-ammo',id)?.data:null;
-  return !!a&&(endless||!a.endlessOnly)&&(f.stars>=a.stars||a.chapter>0&&chapter(f)>=a.chapter);
+  if (!a) return false;
+  const key=id.slice('roster-ammo:'.length);
+  if(!endless&&a.endlessOnly&&!(['acid','shock'].includes(key)&&c02AmmoUnlocked(key,f.cycle2MaxLevel)))return false;
+  const event=c02AmmoEvent(key);
+  return ammoUnlockRegion(key) ? regionAmmoUnlocked(key,f) : event ? !!f.scenesSeen?.includes(event) : f.stars>=a.stars;
 }
 export function gunUnlocked(c,id,f) {
   const g=stable(id,'roster-gun')?c.get('roster-gun',id)?.data:null;
@@ -93,22 +104,24 @@ function factCheck(f) {
   if(!['maxLevel','cycle2MaxLevel','endedCycles','stars','day','radioDecor'].every(k=>isCount(f[k])))return false;
   return f.maxLevel>=1;
 }
-export function rosterFacts(c,s) {
-  return freeze(Object.fromEntries(ordered(c).map(({id})=>[id,s.members[id]
-    ?{owned:true,...s.members[id]}:{owned:false}])));
-}
+/** 동료 · 편성 상태가 카탈로그 규칙에 맞는지 본다. */
 export function validateRoster(c,s) {
   try { return validRoster(c,s); }
   catch(e) { if(e instanceof ValidationError)return false; throw e; }
 }
 function validRoster(c,s) {
   if (!shape(s,['members','upgrades','finals','deck','ownedSlots','gear','call','firstSignal'])||
-    !mapData(s.members)||!shape(s.deck,['lead','support'])||
+    !mapData(s.members)||(!shape(s.deck,['lead','support'])&&!shape(s.deck,['lead','support','positions']))||
     !shape(s.gear,['campaign','endless','gun'])||!mapData(s.firstSignal)||
     !shape(s.call,['pity','packDay','packCount'])||
     !shape(s.upgrades,upgradeIds)||!shape(s.finals,upgradeIds)) return false;
   if (![1,2,3].includes(s.ownedSlots)||!sequence(s.deck.support)||s.deck.support.length>3||
     new Set(s.deck.support).size!==s.deck.support.length||s.deck.support.includes(s.deck.lead)) return false;
+  if(owns(s.deck,'positions')) {
+    const positions=s.deck.positions;
+    if(!sequence(positions)||positions.length!==s.deck.support.length||
+      positions.some((slot,i)=>!isCount(slot)||slot>=s.ownedSlots||(i>0&&slot<=positions[i-1])))return false;
+  }
   for(const [id,m] of Object.entries(s.members)) {
     if(!member(c,id)||!shape(m,['level','star','resonance'])||u(m.level)<1||m.level>99||u(m.star)<1||m.star>5) return false;
     u(m.resonance); if(m.star<5&&m.resonance!==0) return false;
@@ -124,7 +137,6 @@ function validRoster(c,s) {
   return true;
 }
 
-export const summonTarget=(c,v)=>draw(ordered(c),v);
 function draw(defs, v) {
   const sum=defs.reduce((n,d)=>n+d.data.weight,0);
   if(!Number.isSafeInteger(sum)||sum<=0||typeof v!=='number'||v<0||v>=1||!Number.isFinite(v))
@@ -159,6 +171,22 @@ function validTape(command) {
   catch(e) { if(e instanceof ValidationError)return false;throw e; }
   for(const x of command.draws) if(rand(cursor)!==x)return false;
   return snapshotRng(cursor).rs===command.after.rs;
+}
+
+// 전투·정산에는 기존의 밀집 배열을 전달한다. 중간에 빈 칸이 있을 때만 실제 칸 번호를 저장한다.
+function supportSlots(deck) {
+  const slots=[null,null,null];
+  deck.support.forEach((id,i)=>{slots[deck.positions?.[i]??i]=id;});
+  return slots;
+}
+function writeSlots(deck,slots) {
+  deck.support=slots.filter(Boolean);
+  const positions=slots.flatMap((id,i)=>id?[i]:[]);
+  if(positions.some((slot,i)=>slot!==i))deck.positions=positions;
+  else delete deck.positions;
+}
+function removeSupport(deck,id) {
+  if(deck.support.includes(id))writeSlots(deck,supportSlots(deck).map(x=>x===id?null:x));
 }
 
 const grantSources=Object.freeze({'battle-settlement':'boss',dispatch:'signal','other-approved':'signal'});
@@ -202,8 +230,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
     next.ownedSlots=supportSlotCount(c,state,f);
     const origin=progressOrigin(command.origin);
     for(const x of ordered(c)) {
-      const a=x.data, open=a.joinKind==='stars'?f.stars>=a.joinAt:f.maxLevel>a.joinAt;
-      if(open&&join(x.id,'progress',origin))outcome.push(x.id);
+      if(progressJoinOpen(x.data,f)&&join(x.id,'progress',origin))outcome.push(x.id);
     }
     // Legacy paid campaign settlement auto-fills an empty leader choice.
     if(command.autoLead&&!next.deck.lead) {
@@ -212,7 +239,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
       const first=ordered(c).find(x=>x.data.lead&&next.members[x.id])?.id;
       if(first&&!f.away.includes(first)) {
         next.deck.lead=first;
-        next.deck.support=next.deck.support.filter(x=>x!==first);
+        removeSupport(next.deck,first);
       }
     }
     break;
@@ -259,7 +286,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
     const n=admittedCalls(c,command.count,current.parts);
     if(n===0)return err('INSUFFICIENT');
     if(n!==command.draws.length)return err('STALE_DRAW_PLAN');
-    const defs=ordered(c), sig={},first=[],drawn=[];
+    const defs=callMembers(c,state), sig={},first=[],drawn=[];
     let picks=0;
     for(const v of command.draws) {
       const hit=draw(defs,v); add(parts,-r.parts);
@@ -280,7 +307,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
   }
   case 'grant-resolved': {
     if(!owns(grantSources,command.source)||!sequence(command.signals)||
-      command.signals.some(x=>!mapData(x)||!member(c,x.id)||!isCount(x.count)||x.count===0)||
+      command.signals.some(x=>!mapData(x)||!member(c,x.id)||(progressOnlyJoin(member(c,x.id).joinKind)&&!owns(state.members,x.id))||!isCount(x.count)||x.count===0)||
       !isCount(command.pick??0))return err('INVALID_GRANT');
     outcome={first:[]};
     for(const x of command.signals) if(credit(x.id,x.count,grantSources[command.source]))outcome.first.push(x.id);
@@ -289,16 +316,35 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
   case 'set-lead':
     if(!m?.lead||!own)return err('UNOWNED');
     if(f.away.includes(id))return err('AWAY');
-    next.deck.lead=id;next.deck.support=next.deck.support.filter(x=>x!==id);break;
+    next.deck.lead=id;removeSupport(next.deck,id);break;
+  case 'set-support': {
+    const {slot,previous}=command, slots=supportSlots(next.deck);
+    if(!supportsOpen(f))return err('LOCKED');
+    const capacity=supportSlotCount(c,state,f);
+    if(!isCount(slot)||slot>=capacity)return err('INVALID_SLOT');
+    if(slots[slot]!==previous)return err('STALE_SLOT');
+    if(id!==null) {
+      if(!m?.support||!own)return err('UNOWNED');
+      if(next.deck.lead===id)return err('ALREADY_LEADING');
+      if(f.away.includes(id))return err('AWAY');
+      if(slots.includes(id))return err('ALREADY_SUPPORTING');
+    } else if(!previous)return err('INVALID_SLOT');
+    next.ownedSlots=capacity;
+    slots[slot]=id;
+    writeSlots(next.deck,slots);
+    break;
+  }
   case 'toggle-support': {
     if(!m?.support||!own)return err('UNOWNED');
     if(next.deck.lead===id)return err('ALREADY_LEADING');
-    const pos=next.deck.support.indexOf(id);
-    if(pos>=0){next.deck.support.splice(pos,1);break;}
+    if(next.deck.support.includes(id)){removeSupport(next.deck,id);break;}
     if(!supportsOpen(f))return err('LOCKED');
     if(f.away.includes(id))return err('AWAY');
     if(next.deck.support.length>=supportSlotCount(c,state,f))return err('FULL');
-    next.deck.support.push(id);break;
+    const slots=supportSlots(next.deck);
+    slots[slots.indexOf(null)]=id;
+    writeSlots(next.deck,slots);
+    break;
   }
   case 'buy-slot': {
     if(!supportsOpen(f))return err('LOCKED');
@@ -313,7 +359,7 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
     next.gear[command.mode]=id;break;
   }
   case 'set-gun':
-    if(!supportsOpen(f)||!gunUnlocked(c,id,f))return err('LOCKED');
+    if(!gunUnlocked(c,id,f))return err('LOCKED');
     next.gear.gun=id;break;
   default:return err('UNKNOWN_COMMAND');
   }

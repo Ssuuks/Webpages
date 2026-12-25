@@ -10,7 +10,7 @@ import { worldStart, worldEnd, settledBy } from './c1.js';
 import { townStage, townDay, BUILDINGS, dawnLoops, dawnPop, DAWN } from './town.js';
 import { guardOn, raidDue } from './guard.js';
 import { pityOf } from './mates.js';
-import { DEF, FAC, scarred } from './defense.js';
+import { DEF, scarred } from './defense.js';
 import { bondLv } from './bond.js';
 import { JOY_LINES } from './story.js';
 
@@ -97,6 +97,7 @@ function progressOwned(d) {
   if (allStars(d)) for (const x of DECOS) if (x.kind === 'gold') add(x.id);
   return out;
 }
+/** 진행 · 상점 · 파견으로 얻은 수집품과 개수를 모은다. */
 export function decoOwned(d) {
   const out = progressOwned(d);
   const t = d.town || {};
@@ -129,6 +130,7 @@ export function freeOf(d, id, owned = decoOwned(d)) {
   for (const bid of PLACES) n -= placedOf(d, bid).filter((x) => x === id).length;
   return Math.max(0, n);
 }
+/** 수집품을 건물 칸에 놓는다. */
 export function place(d, bid, id) {
   if (!placeOpen(d, bid)) return { ok: false, why: '아직 열리지 않은 건물이에요' };
   if (!PLACES.includes(bid)) return { ok: false, why: '거기에는 놓을 수 없어요' };
@@ -141,6 +143,7 @@ export function place(d, bid, id) {
   d.town.place[bid].push(id);
   return { ok: true };
 }
+/** 건물 칸의 수집품을 뺀다. */
 export function unplace(d, bid, i) {
   const p = d.town && d.town.place && d.town.place[bid];
   if (!Array.isArray(p) || !Number.isInteger(i) || i < 0 || i >= p.length) return { ok: false, why: '' };
@@ -148,10 +151,11 @@ export function unplace(d, bid, i) {
   return { ok: true, id };
 }
 export const shopOpen = (d) => endedCycles(d) >= 1;
+/** 상점에서 수집품을 코인으로 산다. */
 export function buy(d, id) {
-  if (!shopOpen(d)) return { ok: false, why: '1회차 엔딩 뒤에 열려요' };
+  if (!shopOpen(d)) return { ok: false, why: '1장 엔딩 필요' };
   if (raidDue(d)) return { ok: false, why: '비상이에요 — 행렬을 막은 뒤에 열려요' };
-  if (scarred(d, 'shop')) return { ok: false, why: '침식 흔적 — 방어 시설에서 고치면 다시 열려요' };
+  if (scarred(d, 'shop')) return { ok: false, why: '방어 시설에서 수리 필요' };
   const x = DECO_BY_ID[id];
   if (!x || x.kind !== 'shop') return { ok: false, why: '상점에 없는 꾸미기예요' };
   const n = (d.town && d.town.buy && d.town.buy[id]) | 0;
@@ -179,23 +183,26 @@ export function joyStage(d, owned = decoOwned(d)) {
   const score = joyScore(d, owned);
   return DECO.joy.filter((n) => score >= n).length;
 }
+/** 만족도와 놓은 수집품으로 받는 캠페인 코인 보너스(%). */
 export function coinPct(d, owned = decoOwned(d)) {
   return DECO.joyCoin[joyStage(d, owned) - 1] + DECO.depot * placedN(d, 'depot');
 }
-export const decoCoins = (d, base) => Math.max(0, Math.round(base * coinPct(d) / 100));
+/** 만족도 점수 · 단계 · 생활 시설 · 보너스를 모은다. */
 export function joyInfo(d) {
   const owned = decoOwned(d), score = joyScore(d, owned), stage = joyStage(d, owned);
   return { score, stage, name: JOY_NAMES[stage], next: stage >= 3 ? null : DECO.joy[stage], shops: lifeInfo(d, owned), coin: coinPct(d, owned), mig: DECO.joyMig[stage - 1], fest: stage === 3 && endedCycles(d) >= 1 };
 }
+/** 여명의 지도(무한모드로 되찾은 지역과 이주민)를 셈한다. */
 export function dawnMap(d) {
   const e = d.endless || {}, best = Math.max(0, e.best | 0);
   return { best, kings: e.kings | 0, mig: dawnPop(d), lands: BIOMES.map((b, i) => { const loops = dawnLoops(d, i); return { biome: b.id, name: b.name, loops, mon: DAWN.mon.filter((n) => loops >= n).length, sp: `${b.id}_sp` }; }) };
 }
+/** 가진 수집품 · 놓은 자리 · 상점 상태를 모은다. */
 export function decoInfo(d) {
   const owned = decoOwned(d), progress = progressOwned(d), t = d.town || {};
   const placed = {};
   for (const bid of PLACES) placed[bid] = placedOf(d, bid);
-  const shopWhy = !shopOpen(d) ? '1회차 엔딩 뒤에 열려요' : raidDue(d) ? '비상이에요 — 행렬을 막은 뒤에 열려요' : scarred(d, 'shop') ? '침식 흔적 — 방어 시설에서 고치면 다시 열려요' : '';
+  const shopWhy = !shopOpen(d) ? '1장 엔딩 필요' : raidDue(d) ? '비상이에요 — 행렬을 막은 뒤에 열려요' : scarred(d, 'shop') ? '방어 시설에서 수리 필요' : '';
   return {
     owned: DECOS.filter((x) => owned[x.id] > 0).map((x) => ({ id: x.id, name: x.name, kind: x.kind, biome: x.biome, mate: x.mate, n: owned[x.id], placed: PLACES.reduce((n, bid) => n + placed[bid].filter((id) => id === x.id).length, 0), from: x.kind !== 'shop' && t.found && t.found[x.id] && !progress[x.id] ? FROM.found : FROM[x.kind] })),
     slots: Object.fromEntries(PLACES.map((bid) => [bid, slotsOf(d, bid)])), place: placed,
@@ -203,35 +210,23 @@ export function decoInfo(d) {
     fx: { coin: coinPct(d, owned), pity: pityOf(d), train: DEF.trainDeco.cut * Math.min(DEF.trainDeco.max, placedN(d, 'guard')) * 100, lodge: placedN(d, 'lodge') },
   };
 }
-export const SCAR_NAMES = { shop: '꾸미기 상점', quests: '의뢰 게시판' };
-/* 지금 난 침식 흔적 전부(방어 시설 먼저) — 화면이 이름만 그린다 */
-export function scarList(d) {
-  const f = d.fort || {};
-  const name = (id) => (FAC[id] ? FAC[id].name : SCAR_NAMES[id] || (LIFE.find((x) => x.id === id) || {}).name || id);
-  return (Array.isArray(f.scar) ? f.scar : []).map((id) => ({ id, name: name(id), fac: !!FAC[id] }));
-}
-/* 놓지 않은 꾸미기가 있고 놓을 칸이 남았다 */
-export function decoDot(d) {
-  const owned = decoOwned(d);
-  const free = DECOS.some((x) => freeOf(d, x.id, owned) > 0);
-  return free && PLACES.some((bid) => slotsOf(d, bid) > placedOf(d, bid).length);
-}
 const townOf = (d) => {
   if (!d.town || typeof d.town !== 'object' || Array.isArray(d.town)) d.town = { day: 0 };
   return d.town;
 };
+/* 꾸미기 화면과 알림은 없앴다. 얻은 것의 효과(정산 코인 · 이주민)와 기록만 남아 조용히 맞춘다. */
 export function syncDeco(d, news = []) {
   const t = townOf(d), owned = decoOwned(d);
   let changed = false;
-  const progress = progressOwned(d);
   if (!t.got || typeof t.got !== 'object' || Array.isArray(t.got)) { t.got = Object.fromEntries(Object.keys(owned).map((id) => [id, 1])); changed = true; }
-  else for (const x of DECOS) if (owned[x.id] && !t.got[x.id]) { if (x.kind !== 'shop') news.push({ k: 'deco', id: x.id, from: t.found && t.found[x.id] && !progress[x.id] ? FROM.found : FROM[x.kind] }); t.got[x.id] = 1; changed = true; }
+  else for (const x of DECOS) if (owned[x.id] && !t.got[x.id]) { t.got[x.id] = 1; changed = true; }
   const stage = joyStage(d, owned);
   if (t.joy == null) { t.joy = stage; changed = true; }
   else if (stage > t.joy) { for (let lv = t.joy + 1; lv <= stage; lv++) news.push({ k: 'joy', lv }); t.joy = stage; changed = true; }
   if (t.wait > 0 && !raidDue(d)) { const n = t.wait; t.mig = (t.mig | 0) + n; news.push({ k: 'mig', n }); t.wait = 0; changed = true; }
   return changed;
 }
+/** 하루가 지날 때 만족도 이주민과 축제 부품을 더하고 알림을 남긴다. */
 export function dayDeco(d, news = [], grantParts = (n) => { d.parts = (d.parts | 0) + n; partsEvent(d, 'festival', n); }) {
   const t = townOf(d), stage = joyStage(d);
   const n = Math.max(0, Math.min(DECO.joyMig[stage - 1], DECO.migMax - (t.mig | 0) - (t.wait | 0)));
@@ -240,10 +235,10 @@ export function dayDeco(d, news = [], grantParts = (n) => { d.parts = (d.parts |
     grantParts(DECO.festParts); t.fest = townDay(d); news.push({ k: 'fest', parts: DECO.festParts });
   }
 }
+/** 만족도 · 이주민 · 축제 알림 한 줄의 글. */
 export function newsText(n) {
   if (!n) return '';
-  if (n.k === 'deco') { const x = DECO_BY_ID[n.id]; return x ? `새 꾸미기: ${x.name} — ${n.from || FROM[x.kind]}` : ''; }
-  if (n.k === 'joy') { const ln = JOY_LINES[n.lv]; return ln ? `마을이 ${JOY_NAMES[n.lv]}! ${ln.who}: ${ln.text}` : ''; }
+  if (n.k === 'joy') { const ln = JOY_LINES[n.lv]; return ln ? `마을 분위기 ‘${JOY_NAMES[n.lv]}’ — ${ln.who}: ${ln.text}` : ''; }
   if (n.k === 'mig') return `이주민 ${n.n}명이 한꺼번에 왔어요`;
   if (n.k === 'fest') return `축제! 부품 +${n.parts}`;
   return '';

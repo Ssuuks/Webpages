@@ -22,8 +22,9 @@ const SETTINGS=Object.freeze(defaults().set);
 export const SUPPLY_EMPTY=Object.freeze({men:false,legend:false,revive:false,relic:''});
 export function createAppSlice(){
   return deepFreeze({set:{...SETTINGS},tips:{},codex:{foe:[],unit:[],hero:[],biome:[]},seenHeroes:[],
-    seenSim:0,nagged:0,backupAt:0,supply:{...SUPPLY_EMPTY},sceneSession:null,sceneRoute:null});
+    seenSim:0,nagged:0,backupAt:0,supply:{...SUPPLY_EMPTY},sceneSession:null,sceneRoute:null,result:null});
 }
+/** 새 게임의 저장 상태를 소유자별 처음 값으로 만든다. */
 export function createGame(catalog){
   return deepFreeze({progress:copy(createProgress()),roster:copy(createRoster()),wallet:copy(createWallet(catalog)),
     defense:copy(createDefense()),village:copy(createVillage()),relationship:copy(createRelationship()),
@@ -39,6 +40,8 @@ export function validGame(catalog,game){
   return record(a.set)&&record(a.tips)&&record(a.codex)&&Array.isArray(a.seenHeroes)&&record(a.supply)&&
     Number.isSafeInteger(a.seenSim)&&Number.isSafeInteger(a.nagged)&&Number.isSafeInteger(a.backupAt)&&
     (a.sceneSession===null||record(a.sceneSession)) &&
+    (a.result==null||(record(a.result)&&typeof a.result.runId==='string'&&!!a.result.runId&&record(a.result.value)&&record(a.result.view)&&
+      [a.result.cycle,a.result.level].every(n=>Number.isSafeInteger(n)&&n>0))) &&
     (a.sceneRoute==null || (record(a.sceneRoute) && typeof a.sceneRoute.id==='string' &&
       record(a.sceneRoute.route) && ['hub','card','ending-ack'].includes(a.sceneRoute.route.kind) &&
       (a.sceneRoute.route.kind==='hub'||(Number.isSafeInteger(a.sceneRoute.route.cycle)&&a.sceneRoute.route.cycle>0)) &&
@@ -55,6 +58,7 @@ export function legacyView(catalog,game,{freeze=false}={}){
   const w=walletPort(catalog,game.wallet),r=game.roster,p=game.progress,a=game.app;
   const d=narrativeProjection({progress:p,roster:r,defense:game.defense,village:game.village,
     relationship:game.relationship,scene:game.scene,wallet:w});
+  if(r.deck.positions)d.deck.positions=copy(r.deck.positions);
   d.v=defaults().v;
   guardStock(d.guard,w);   // M03 keeps no blueprint/kit counts: the screens read them from M04
   const lv=(k)=>r.upgrades[k];

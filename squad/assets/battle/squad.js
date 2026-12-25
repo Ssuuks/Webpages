@@ -17,11 +17,13 @@ export function shapeOf(R) {
   const c = rowCircles(hitHalf(R), SQUAD_DEPTH * R, 3);
   return c.length === 1 ? { r: c[0].r } : { circles: c };
 }
+/** 새로 계산한 부대 모양이 지금 엔진에 있는 모양과 같은지 본다. */
 export function sameShape(a, entity) {
   if (a.r !== undefined) return entity.circles === null && entity.r === a.r;
   const b = entity.circles;
   return !!b && b.length === a.circles.length && a.circles.every((c, i) => c.x === b[i].x && c.z === b[i].z && c.r === b[i].r);
 }
+/** 부대의 처음 상태(병력 · 위치 · 손실 기록)를 만든다. */
 export function createSquad(def, x = 0, z = 0) {
   // shapeN: the N the current L2 shape was derived from (restore recomputes the shape from it, §10).
   // recoveryByCause is the single outstanding combat-loss ledger. pool is its derived ordinary-heal subtotal.
@@ -35,16 +37,17 @@ export const STOP = 100;
 /** R2 movement: input {dir:-1|0|1, tx?:number}. Forward speed `fwd` (0 in arena). Returns nothing; owns x/vx/z.
  *  tx (finger/mouse drag): follow a retained target with the original B01 gain (12/s) and 16m/s cap.
  *  dir (keyboard hold): accelerate to fixed VMAX (TURN when reversing), brake with STOP on release. */
-export function moveSquad(sq, input, fwd) {
+export function moveSquad(sq, input, fwd, lateral=1) {
   if (input && Number.isFinite(input.tx)) {
     const tx = Math.max(-EDGE, Math.min(EDGE, input.tx));
-    sq.vx = Math.max(-16, Math.min(16, (tx - sq.x) * 12));
+    sq.vx = Math.max(-16, Math.min(16, (tx - sq.x) * 12)) * lateral;
     sq.x = Math.max(-EDGE, Math.min(EDGE, sq.x + sq.vx * DT));
     sq.z += fwd * DT;
     return;
   }
   const want = input && (input.dir === 1 || input.dir === -1) ? input.dir : 0;
-  const target = want * VMAX, a = sq.vx && Math.sign(sq.vx) !== Math.sign(target) && target ? TURN : target ? ACCEL : STOP;
+  if(lateral!==1)sq.vx=Math.max(-VMAX*lateral,Math.min(VMAX*lateral,sq.vx));
+  const target = want * VMAX*lateral, a = sq.vx && Math.sign(sq.vx) !== Math.sign(target) && target ? TURN : target ? ACCEL : STOP;
   if (sq.vx < target) sq.vx = Math.min(target, sq.vx + a * DT); else if (sq.vx > target) sq.vx = Math.max(target, sq.vx - a * DT);
   let x = sq.x + sq.vx * DT;
   if (x > EDGE) { x = EDGE; sq.vx = 0; } else if (x < -EDGE) { x = -EDGE; sq.vx = 0; }
@@ -80,6 +83,7 @@ const chance = (p, rng) => p >= 1 || (p > 0 && rand(rng) < p);
  *  contributions (same stage or later stages, same unit or later units) do not apply (V1-03). */
 const live = c => c.inst.uses === null || c.inst.uses > 0;
 const markPeak = sq => { sq.peak=Math.max(sq.peak,sq.n);sq.segmentPeak=Math.max(sq.segmentPeak,sq.n); };
+/** 새 구간의 시작 병력과 최고 병력을 지금 병력으로 다시 잡는다. */
 export function beginRecoverySegment(sq) {sq.segmentStart=sq.n;sq.segmentPeak=sq.n;}
 function recoveryBasis(basis,sq,def,pipe){
   switch(basis){
@@ -189,19 +193,31 @@ export function restoreLosses(sq, amount, why, def, exclude = []) {
   return n;
 }
 /** Gain pipeline (reinforcement, never the loss ledger): gain.mul contributions, cap nMax; ignored once wiped. */
-export function applyGain(sq, amount, why, def, pipe) {
+/** Read-only: the troops a grant of `amount` would add now (gain modifiers and the cap included). */
+export function gainAmount(sq, amount, why, def, pipe) {
   if (sq.wiped || !(amount > 0)) return 0;
   const x = finiteProduct([amount, ...(pipe?.at('gain.mul') ?? []).filter(c => !c.e.causes || c.e.causes.includes(why)).map(c => c.v)]);
+  return Math.max(0, Math.min(def.nMax - sq.n, Math.floor(x)));
+}
+/** 부대에 병력을 더하고 실제로 늘어난 수를 돌려준다. */
+export function applyGain(sq, amount, why, def, pipe) {
+  if (sq.wiped || !(amount > 0)) return 0;
   const before = sq.n;
-  sq.n = Math.min(def.nMax, sq.n + Math.floor(x));
+  sq.n += gainAmount(sq, amount, why, def, pipe);
   markPeak(sq);
   bump(sq, why, 'gained', sq.n - before);
   return sq.n - before;
 }
+const healAmount = (amount, pipe) => finiteProduct([amount, ...(pipe?.at('heal.mul') ?? []).map(c => c.v)]);
+const periodicRate = (sq, pipe) => { let rate = 0; for (const c of pipe.at('heal.periodic')) rate += c.e?.of === 'lost' ? c.v * sq.pool : c.v; return rate; };
+/** Read-only effective periodic recovery capacity per second. Never calls applyHeal. */
+export function periodicHealRate(sq, def, pipe) {
+  return sq.wiped || sq.pool <= 0 || sq.n >= def.nMax ? 0 : healAmount(periodicRate(sq, pipe), pipe);
+}
 /** Port heal: fractional accumulator, returns at most the recovery pool (combat losses), cap nMax; after the
  *  barrier's losses and only when not wiped. An empty pool keeps no accumulator (no banked heal). */
 export function applyHeal(sq, amount, def, pipe) {
-  amount = finiteProduct([amount, ...(pipe?.at('heal.mul') ?? []).map(c => c.v)]);
+  amount = healAmount(amount, pipe);
   if (sq.wiped || !(amount > 0)) return 0;
   if (sq.pool <= 0) { sq.healAcc = 0; return 0; }
   const v = amount + sq.healAcc, whole = Math.min(Math.floor(v), sq.pool);
@@ -210,8 +226,7 @@ export function applyHeal(sq, amount, def, pipe) {
 }
 /** R5 periodic recovery (heal.periodic, soldiers per second): the same pool/accumulator as port heal. */
 export function periodicHeal(sq, def, pipe, dt) {
-  let rate = 0;
-  for (const c of pipe.at('heal.periodic')) rate += c.v;
+  const rate = periodicRate(sq, pipe);
   return rate > 0 ? applyHeal(sq, rate * dt, def, pipe) : 0;
 }
 /** Number gate (BF -> BS 'gate' path): applyGateOperation semantics, no reduction/evade/special death/pool. Its own
@@ -230,4 +245,5 @@ export function applyGate(sq, op, value, def, pipe) {
 }
 // G02 population stays in the liberated village; not a combat loss or a healable injury.
 export function retireTroops(sq,n){sq.n-=n;bump(sq,'settled','lost',n);}
+/** 특수병 한 명을 레벨 1로 더하고 그 순번을 돌려준다. */
 export function addSpecial(sq, kind) { const order = sq.nextOrder++; sq.sp.push({ kind, lv: 1, order }); return order; }

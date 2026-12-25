@@ -1,0 +1,184 @@
+import {sendOpen} from '../../assets/send.js';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {C02_LEVELS,C02_REGIONS,c02RegionAt,c02ChaptersCleared,c02Playable} from '../../assets/c02.js';
+import {c02BalanceIds,c02BossHpMul,C02_MAP_TYPES} from '../../assets/mode/c02-balance.js';
+import {prepareC02CampaignLevel,c02StageAt} from '../../assets/mode/c02-campaign.js';
+import {createCampaignSession,mainStoryLevel,projectCampaignStage} from '../../assets/battle/campaign-session.js';
+import {createProductBattleContent} from '../../assets/battle/product.js';
+import {newCampaignDisplay} from '../../assets/battle/campaign-view.js';
+import {prepareDonorLevel,prepareLevel} from '../../assets/core.js';
+
+test('C02 independent region indices and a separate final boss',()=>{
+  assert.equal(C02_LEVELS,90);
+  assert.deepEqual(C02_REGIONS.map(r=>[r.mapId,r.start,r.end]),[
+    ['desert',1,15],['snow',16,25],['forest',26,40],['lava',41,55],['city',56,70],['park',71,90],
+  ]);
+  assert.equal(c02RegionAt(26).mapId,'forest');
+  assert.equal(c02RegionAt(91),undefined);
+  assert.equal(c02ChaptersCleared(15),0);
+  assert.equal(c02ChaptersCleared(16),1);
+  assert.equal(c02ChaptersCleared(90),5);
+  assert.equal(c02Playable(89),true);
+  assert.equal(c02Playable(90),true);
+  assert.equal(prepareC02CampaignLevel(90).bossId,'bboss:last-parade');
+  assert.throws(()=>prepareC02CampaignLevel(91),/Unknown C02 stage/);
+});
+
+test('90 real G01/BR sessions retain donor routes but have C02 stage identity',async()=>{
+  const content=await createProductBattleContent();
+  for(let L=1;L<=C02_LEVELS;L++){
+    const profile=c02StageAt(L), level=prepareC02CampaignLevel(L);
+    const donor=mainStoryLevel(prepareDonorLevel(profile.sourceLevel));
+    if(!c02BalanceIds.includes(profile.id)&&!C02_MAP_TYPES[profile.id]){
+      assert.deepEqual(level.foes,donor.foes);
+      assert.deepEqual(level.rows,donor.rows);
+    }
+    // APPROVED-DIFF (2026-12-22/23, user): twelve stages are drawn by map type instead of a donor road (ar-map-types).
+    if(!C02_MAP_TYPES[profile.id]){
+      // APPROVED-DIFF (2026-12-22): V3 covers all of C02, so every boss is fitted by one per-stage table.
+      assert.equal(level.bossHp,Math.max(1,Math.round(donor.bossHp*c02BossHpMul(L))));
+      assert.deepEqual(level.foes.map(x=>[x.id,x.x,x.z,x.kind]),donor.foes.map(x=>[x.id,x.x,x.z,x.kind]));
+      assert.deepEqual(level.rows.map(x=>[x.id,x.z,x.cells.length]),donor.rows.map(x=>[x.id,x.z,x.cells.length]));
+      assert.deepEqual(level.props,donor.props);
+    }
+    assert.equal(newCampaignDisplay(level).mapId,profile.mapId);
+    const session=createCampaignSession({level,content,runId:'c02-test',bossGap:8,start:30,biome:level.mapId});
+    const mode=session.checkpoint().battle.config.mode;
+    assert.equal(mode.level,L);
+    assert.equal(mode.cycle,2);
+    assert.equal(mode.arena.boss,profile.bossId);
+    session.step({dir:0});
+    assert.equal(session.view().tick,1);
+  }
+});
+
+test('C02 targeted tuning changes only declared encounters and preserves donor geometry',()=>{
+  const expected={20:21,38:69,41:76,44:79,45:81,85:110,90:115};
+  assert.deepEqual([...c02BalanceIds].sort(),Object.keys(expected).map(L=>c02StageAt(+L).id).sort());
+  for(const [L,source] of Object.entries(expected)){
+    const level=prepareC02CampaignLevel(+L),base=mainStoryLevel(prepareLevel(source,1));
+    assert.equal(level.sourceLevel,source);
+    assert.equal(level.arenaZ,base.arenaZ);
+    assert.equal(level.foes.length,base.foes.length);
+    assert.equal(level.rows.length,base.rows.length);
+    if(+L===44)assert.ok(level.foes.some((f,i)=>f.hp<base.foes[i].hp));
+  }
+  assert.equal(prepareLevel(110,1).bossHp,10596);
+});
+
+import {totalStars} from '../../assets/store.js';
+import {createProgress,levelValid} from '../../assets/domain/progress.js';
+import {planCampaignSettlement,planEnding} from '../../assets/domain/settlement.js';
+import {ammoOpenOf,chapterUnlocks} from '../../assets/store.js';
+import {campaignCtx,campaignFacts} from '../ar-a01/fixtures.mjs';
+import {publishedCatalog} from '../../assets/app/catalog.js';
+import {narrativeSceneId} from '../../assets/domain/scene.js';
+import {c02NarrativeDefinitions} from '../../assets/c02-scenes.js';
+test('actual settlement owner unlocks the next C02 level, pays once and never skips a region',()=>{
+  let p=structuredClone(createProgress());
+  p.maxL=116;p.endSeen=1;p.cycle=2;
+  for(let L=1;L<=90;L++){
+    assert.equal(levelValid(p,2,L),true);
+    assert.equal(levelValid(p,2,L+1),false);
+    const id='c02-test-'+L, facts=campaignFacts(id,{L,cycle:2});
+    const result=planCampaignSettlement(p,facts,{...campaignCtx,receipt:false});
+    assert.equal(result.ok,true);
+    assert.equal(result.progress.cyc[2].maxL,L+1);
+    assert.equal(planCampaignSettlement(result.progress,facts,{receipt:true}).already,true);
+    if(L===10)assert.equal(chapterUnlocks(result.progress).slots,2);
+    if(L===27||L===28)assert.equal(sendOpen(result.progress),L===28);
+    if(L===44)assert.equal(ammoOpenOf(result.progress,'acid'),false);
+    if(L===45)assert.equal(ammoOpenOf(result.progress,'acid'),true);
+    if(L===50)assert.equal(chapterUnlocks(result.progress).slots,3);
+    assert.deepEqual(chapterUnlocks(result.progress).ammo,L>=45?['acid']:[]);
+    p=result.progress;
+  }
+  assert.equal(levelValid(p,2,91),false);
+  assert.equal(p.cyc[2].maxL,91);
+  assert.equal(planEnding(p,2).ok,true);
+});
+test('the product receives the compiled C02 introductions and ending without an extra set of frames',()=>{
+  const defs=c02NarrativeDefinitions();
+  for(const def of defs)assert.ok(publishedCatalog.get('narrative-scene',def.id),narrativeSceneId(def));
+  const start=defs.find(x=>x.id.endsWith(':prologue2'));
+  assert.deepEqual(start.data.condition.children.map(x=>x.value),[2,1]);
+  const last=defs.find(x=>x.id.endsWith(':ending2'));
+  assert.deepEqual(last.data.condition.children.slice(0,2).map(x=>x.value),[2,90]);
+});
+
+test('C02 grade controls BR, renderer data, and exact coin multipliers',async()=>{
+  const {c02StageTag}=await import('../../assets/mode/c02-campaign.js');
+  const {coinsFor}=await import('../../assets/core.js');
+  const content=await createProductBattleContent();
+  const noBonus={stats:{kills:0,coins:0},squad:{sp:[]}};
+  assert.equal(coinsFor({L:10,cycle:1,tag:''},noBonus,true,1),53);
+  assert.equal(coinsFor({L:10,cycle:3,tag:''},noBonus,true,1),70);
+  for(let L=1;L<=C02_LEVELS;L++){
+    const lv=prepareC02CampaignLevel(L);
+    const tag=c02StageTag(L);
+    assert.equal(lv.tag,tag.tag);
+    assert.equal(lv.tag==='super',L===C02_LEVELS);
+    assert.equal(newCampaignDisplay(lv).battleTag,lv.tag);
+    assert.equal(coinsFor(lv,noBonus,true,1),Math.round((15+2*L)*tag.coinMul));
+    const {mode}=createCampaignSession({level:lv,content,runId:'tag-test',bossGap:8,start:30,biome:lv.mapId}).checkpoint().battle.config;
+    assert.equal(mode.grade,tag.tag==='super'?'king':tag.tag==='hard'?'elite':'normal');
+  }
+  for(const L of [15,25,40,55,70])assert.equal(c02StageTag(L).tag,'hard');
+});
+
+test('old cycle2 L60 never substitutes the parade skin on a reordered C02 stage',async()=>{
+  const {bossLookOf,PARADE_BOSS}=await import('../../assets/pix/bosses.js');
+  assert.equal(bossLookOf({cyc:2,L:60},'city'),PARADE_BOSS);
+  assert.notEqual(bossLookOf({cyc:2,L:60,mapId:'city'},'city'),PARADE_BOSS);
+});
+
+test('P02 frost subject is a single actual BR roadside foe, not more enemies or a C01 change',async()=>{
+  const base=mainStoryLevel(prepareLevel(21,1)), frost=prepareC02CampaignLevel(20);
+  assert.equal(base.foes.find(f=>f.id===4).elite,'toxic');
+  assert.deepEqual(frost.foes,base.foes.map(f=>f.id===4?{...f,elite:'ice'}:f));
+  const content=await createProductBattleContent();
+  const {stage}=projectCampaignStage(content,frost);
+  assert.equal(stage.foes.filter(f=>f.def==='bfoe:ice').length,1);
+  assert.ok(stage.foes.find(f=>f.def==='bfoe:ice').z<stage.arenaZ);
+});
+
+test('C02 completion ranks above arriving at L90 without admitting a third campaign',async()=>{
+  const {campaignReach,endedCycles,maxCycle}=await import('../../assets/store.js');
+  const {appCatalog}=await import('../../assets/app/catalog.js');
+  const {createGame,legacyView,validGame}=await import('../../assets/app/game.js');
+  const {levelValid,reduceProgress}=await import('../../assets/domain/progress.js');
+  const game=structuredClone(createGame(appCatalog));
+  const p=game.progress;
+  p.maxL=116;
+  p.endSeen=1;
+  p.cyc[2]={maxL:90,cur:90,stars:{},best:{},fails:{},roll:{}};
+  const before=campaignReach(p);
+  assert.deepEqual(before,{cycle:2,level:90,complete:false,rank:2090});
+  p.cyc[2].maxL=91;
+  assert.ok(validGame(appCatalog,game));
+  const view=legacyView(appCatalog,game);
+  assert.equal(endedCycles(p),2);
+  assert.equal(maxCycle(p),2);
+  assert.equal(view.cyc[3],undefined);
+  assert.deepEqual(campaignReach(view),{cycle:2,level:90,complete:true,rank:2091});
+  assert.equal(levelValid(p,2,90),true);
+  assert.equal(levelValid(p,2,91),false);
+  assert.equal(levelValid(p,3,1),false);
+  assert.equal(reduceProgress(p,{type:'select-cycle',cycle:3}).ok,false);
+  assert.equal(reduceProgress(p,{type:'select-cycle',cycle:1}).ok,true);
+});
+
+test('a stage keeps only its best star record: at most three, and replays add only the improvement',()=>{
+  let p=structuredClone(createProgress()),n=0;
+  p.maxL=116;p.endSeen=1;p.cycle=2;
+  const play=(L,end,cycle=2)=>{const r=planCampaignSettlement(p,campaignFacts('star-'+(++n),{L,cycle,end,peak:500}),{...campaignCtx,receipt:false});assert.equal(r.ok,true);p=r.progress;return [r.result.stars,r.result.newStars,totalStars(p)];};
+  const low=[1,5,10,20,30,40].find(end=>planCampaignSettlement(p,campaignFacts('probe-'+end,{L:1,cycle:2,end,peak:500}),{...campaignCtx,receipt:false}).result.stars===1);
+  assert.deepEqual(play(1,low),[1,1,1]);
+  assert.deepEqual(play(1,low),[1,0,1],'the same record adds nothing');
+  assert.deepEqual(play(1,500),[3,2,3],'a better record adds only the difference');
+  for(let i=0;i<5;i++)assert.deepEqual(play(1,500),[3,0,3]);
+  assert.deepEqual(play(1,low),[1,0,3],'a worse replay never lowers the record');
+  assert.deepEqual(play(2,500),[3,3,6]);
+  assert.deepEqual(play(1,500,1),[3,3,9],'chapter one keeps its own record');
+});

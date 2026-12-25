@@ -7,7 +7,7 @@ export const TRAP3 = {
   // 81절(67.2 둘째 · 셋째 묶음): 치유 좀비 · 불 좀비 · 지뢰 줄 · 옆바람 판 · 대포 좀비 · 얼음 좀비 · 겹침
   heal: { from: 11, r: 3, v: 0.15 },
   firez: { from: 14, p: 0.25, every: 0.6, w: 1.4, len: 1.6, T: 2 },
-  mine: { from: 17, p: 0.5, gap: 2.8, step: 1.1, r: 2, hit: 0.08 },
+  mine: { from: 17, p: 0.5, gap: 3.6, step: 1.1, r: 2, hit: 0.08 },
   wind: { from: 19, p: 0.4, v: 4, len: 18 },
   cannon: { from: 20, n: 1, ahead: 35, cd: 2.5, T: 1.2, r: 2, hit: 0.1 },
   ice: { from: 23, gun: 0.7, slow: 1.5, r: 1.5 },
@@ -45,6 +45,39 @@ export const AMMO_NUM = {
   acid: { acid: 0.03 },
   cure: { cure: 0.1 },
 };
+
+// Live ammo numbers for both modes, one row per tier: [base, first evolution, second evolution].
+// The catalogs build the effects from this table and `ammoLiveText` writes the player text from it, so text and
+// battle cannot drift. AMMO_NUM above is the archived rule's data (oracle hashes read it) and is not used in battle.
+export const AMMO_LIVE = {
+  pierce: [{ hits: 2, retain: 0.8 }, { hits: 3, retain: 0.8 }, { hits: 4, retain: 0.8 }],
+  burst: [{ share: 0.35, r: 1 }, { share: 0.42, r: 1.5 }, { share: 0.52, r: 2 }],
+  rapid: [{ rate: 1.2, power: 1 }, { rate: 1.35, power: 1.05 }, { rate: 1.5, power: 1.12 }],
+  frost: [{ slow: 0.7, time: 2 }, { slow: 0.75, time: 2.4 }, { slow: 0.8, time: 2.8 }],   // ordinary foes; bosses keep 25% 0.8s / 31% 1.05s / 38% 1.35s
+  shock: [{ share: 0.4, r: 2, arcs: 1 }, { share: 0.46, r: 2.7, arcs: 1 }, { share: 0.38, r: 2.3, arcs: 3 }],
+  acid: [{ dps: 10, time: 3 }, { dps: 13, time: 4 }, { dps: 16, time: 5 }],   // dps = base attacks each second: 기관단총 10 rounds, 산탄총 5, 소총 4 (GUN_ROUND)
+};
+/** Damage of one round of each body gun, in units of the soldier's base attack (roster keys). On-hit ammo effects (burst, shock, acid)
+ *  read the base attack, not the round, so with a heavier round the same effect is a smaller part of that round. */
+export const GUN_ROUND = Object.freeze({ rifle: 1, shotgun: 2, marksman: 2.5 });
+/** Guns that pierce without pierce ammo: `hits` bodies per round, each next one taking `retain`. Pierce ammo adds on top.
+ *  산탄총 is the area gun: strong through a crowd, weak on one body (growth.js BODY_WEAPON_TUNING). 2026-12-23 user decision. */
+export const GUN_PIERCE = Object.freeze({ shotgun: Object.freeze({ hits: 3, retain: 0.8 }) });
+/** Player text of one ammo tier (0 base, 1·2 evolutions) for the gun in use. `cure` keeps its own text in main.js. */
+export function ammoLiveText(id, tier = 0, gun = 'rifle') {
+  const v = AMMO_LIVE[id]?.[tier], pc = x => Math.round(x * 100);
+  if (!v) return '';
+  const key = Object.hasOwn(GUN_ROUND, gun) ? gun : 'rifle', round = GUN_ROUND[key];
+  if (id === 'pierce') {
+    const n = v.hits - 1 + (GUN_PIERCE[key]?.hits ?? 1) - 1, each = Array.from({ length: n }, (_, i) => pc(v.retain ** (i + 1)) + '%');
+    return n > 1 ? `뒤의 좀비 ${n}마리까지 관통 (관통 피해 ${each.join(' → ')})` : `뒤의 좀비 1마리까지 관통 (관통 피해 ${each[0]})`;
+  }
+  if (id === 'burst') return `맞은 자리 주변 ${v.r}m에 ${pc(v.share / round)}% 피해`;
+  if (id === 'rapid') return `연사 속도 +${pc(v.rate - 1)}%${v.power > 1 ? ` · 총알 피해 +${pc(v.power - 1)}%` : ''}`;
+  if (id === 'frost') return `맞은 좀비가 ${v.time}초 동안 ${pc(v.slow)}% 느려져요 (보스는 조금만)`;
+  if (id === 'shock') return `가까운 좀비 ${v.arcs}마리${v.arcs > 1 ? '까지' : '에'} ${pc(v.share / round)}% 피해 전이`;
+  return `${v.time}초간 지속 피해 (초당 ${Math.round(v.dps / round * 10) / 10}발분)`;
+}
 
 // G02-FUT-REVIVE: provisional balance inputs shared by catalog and roster descriptions.
 // The basis/method/threshold contracts live in battle-growth; these values can be tuned without engine changes.

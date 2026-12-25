@@ -114,9 +114,11 @@ test('T approach: production Eutteum role, exclusive rider dedup and fast runner
  const b=make(x), shot=b.l2view().slots(b.state().forces.body.l2)[0];
  assert.equal(shot.riders.filter(x=>x==='l2effect:ally-knockback').length,1);
  assert.equal(b.command({kind:'setMods',add:[{mod:'bmod:ally-eutteum-knockback',src:'offer'}]}).reason,'kit-only-mod');
- const id=b.state().foes.active[0].l2; run(b,100);
- const distance=b.l2view().entity(id).z;assert.ok(distance<32);
- t.diagnostic(JSON.stringify({start:32,after100ticks:distance}));
+ // CD-BAL AI: the runner now cuts into the fire lane, so it may die before tick 100; track its last live position.
+ const id=b.state().foes.active[0].l2; let distance=32;
+ for(let i=0;i<100;i++){run(b,1);const e=b.l2view().entity(id);if(e?.alive===false||!e)break;distance=e.z;}
+ assert.ok(distance<32);
+ t.diagnostic(JSON.stringify({start:32,lastLiveZ:distance}));
 });
 test('T toxic: Iseul DOT plus flame and acid are not a separate elemental system',(t)=>{
  const x={hero:'sprite',supports:['fox','nabi','eutteum'],specials:['flame'],ammo:[{id:'acid'}]};
@@ -125,23 +127,20 @@ test('T toxic: Iseul DOT plus flame and acid are not a separate elemental system
  assert.ok(attacks(b,unit(b,'flame'))>0);assert.ok(log.statusDamage>0);
  t.diagnostic(JSON.stringify({heroDot:log.statusDamage,flame:attacks(b,unit(b,'flame'))}));
 });
-test('T large troop build: party boosts reinforcement on fixed baseline; restore does not reapply',(t)=>{
+test('T large troop build: reinforcement is a share of the troops now, 짤랑 support leaves it alone; restore does not reapply',(t)=>{
  const x={hero:'click',supports:['puppy','penguin','cat'],referenceTroops:100,stage:{foes:[]}};
  const a=make({...x,start:0}),b=make({...x,start:350});const before=[a.state().squad.n,b.state().squad.n];
  run(a,1280,false);run(b,1280,false);
  run(a,1);run(b,1);const delta=[a.state().squad.n-before[0],b.state().squad.n-before[1]];
- assert.equal(delta[0],delta[1]);assert.ok(delta[0]>12);
+ assert.equal(delta[0],1,'at least one');assert.equal(delta[1],Math.floor(before[1]*0.08),'8% of the troops, crates only for the support');
  const r=restoreBattle({content:C,checkpoint:structuredClone(b.checkpoint())});
  run(b,90);run(r,90);assert.equal(r.digest(),b.digest());t.diagnostic(JSON.stringify({delta}));
 });
-test('T skill-focused: charge larger, duration longer with one pass from original support strengths',(t)=>{
+test('T skill-focused: 방울 charges faster and 쪽지 amplifies it once from the original strength',(t)=>{
  const x={hero:'mungchi',stage:{foes:[]},ammo:[{id:'rapid'}]};
- const a=make(x),b=make({...x,supports:['penguin','newt','cat']});
- run(a,360,false);run(b,360,false);assert.ok(b.facts().hero.charge>a.facts().hero.charge);
- run(a,960,false);run(b,960,false);run(a,1);run(b,1);
- const at=x=>x.state().mods.find(z=>z.mod==='bmod:ally-mungchi-horn').left;
- assert.ok(Math.abs(at(a)-7)<1e-9);
- assert.ok(Math.abs(at(b)-7*(1+0.12*1.12))<1e-9);t.diagnostic(JSON.stringify({base:at(a),build:at(b)}));
+ const rate=supports=>{const b=make({...x,supports}),from=b.facts().hero.charge;run(b,300,false);return b.facts().hero.charge-from;};
+ const plain=rate([]),penguin=rate(['penguin']),both=rate(['penguin','cat']);
+ assert.ok(Math.abs(penguin/plain-1.15)<1e-6);assert.ok(Math.abs(both/plain-(1+0.15*1.325))<1e-6);t.diagnostic(JSON.stringify({plain,penguin,both}));
 });
 
 for(const h of ['mungchi','fox','nabi','penguin','sprite'])test('T actual production active deals damage: '+h,()=>{
@@ -330,7 +329,8 @@ test('E06-C flame shield reduces actual contact only; frozen medic retains heali
  grant(b,['enh:flame.legend']);run(a,64,false);run(b,64,false);
  const losses=x=>x.state().squad.ledger.byCause;
  assert.ok(losses(a).foe.lost>losses(b).foe.lost);
- assert.ok(losses(a).fire.lost>0);assert.equal(losses(a).fire.lost,losses(b).fire.lost);
+ // APPROVED-DIFF 2026-12-23: fire burns a share of the troops, so the squad the shield kept larger loses at most a soldier more; the shield itself takes nothing off.
+ assert.ok(losses(a).fire.lost>0);assert.ok(losses(b).fire.lost>=losses(a).fire.lost&&losses(b).fire.lost<=losses(a).fire.lost+1);
  const bare=make({stage:combat,specials:['medic']}),frost=make({stage:combat,specials:['medic'],ammo:[{id:'frost'}]});
  near(unit(frost,'medic').atk/unit(bare,'medic').atk,1.2);
  run(bare,180);run(frost,180);
@@ -408,8 +408,8 @@ test('E06 approved alternatives have bound content and replacement display descr
  assert.equal(productContentDescriptions['relic:boots'],undefined);
  assert.match(productContentDescriptions['relic:resonator'],/12%.*30%.*0.6초/);
  assert.match(productContentDescriptions['enh:flame.legend'],/15%.*지대 밖/);
- assert.match(productContentDescriptions['supply:revive'],/출격당 1회.*100%/);
- assert.match(productContentDescriptions['spevo2:medic'],/구간당 1회.*50%/);
+ assert.match(productContentDescriptions['supply:revive'],/전투 손실.*100%.*출격당 1번/);
+ assert.match(productContentDescriptions['spevo2:medic'],/전투 손실.*50%.*구간마다 1번/);
 });
 
 test('E06-C production guard on heavy loss: first three protected, then no extra draw or troop sacrifice',()=>{
@@ -431,7 +431,7 @@ test('E06-C production guard on heavy loss: first three protected, then no extra
 });
 
 const uniqueRiders=(mods,role,def)=>[...new Set(mods.flatMap(m=>m.effects
-  .filter(e=>e.kind==='attack.rider'&&attackSourceMatches(e,role,def)).flatMap(e=>e.ids)))];
+  .filter(e=>e.kind==='attack.rider'&&attackSourceMatches(e,role,def)).map(e=>e.ids.at(-1))))];   // an installed modifier contributes the one id of its level (ids[lv-1])
 const modData=ids=>ids.map(id=>C.battle.require('bmod',id).data);
 const stageReview={...stageEmpty,foes:[{def:'bfoe:brute',x:0,z:7}]};
 const bodySlot=b=>b.l2view().slots(b.state().forces.body.l2)[0];
@@ -449,7 +449,7 @@ test('E06 review P1-1: nine allowed effects including Focus all survive installa
  const ammo=[{id:'frost'},{id:'acid'}], opts={ammo,stage:stageReview,start:0};
  const plain=make(opts),active=make(opts);
  grant(plain,crowd);grant(active,[...crowd,'enh:rifle.legend']);
- assert.equal(bodySlot(active).riders.length,9);
+ assert.equal(bodySlot(active).riders.length,10);   // APPROVED-DIFF 2026-12-22: frost = boss slow + foe-only deep slow
  assert.ok(bodySlot(active).riders.includes(E('var','rifle-focus')));
  run(active,2,false); run(plain,2,false);
  assert.ok(active.l2view().ledger()[active.state().forces.body.l2].shots>0);
@@ -484,11 +484,11 @@ test('E06 review P1-1: all 3-slot ammo tier selections fit, even with all other 
  for(const [role,ns] of [['special','bspecial'],['hero','bhero'],['support','bsupport']]){
   for(const {id} of C.battle.list(ns)) assert.ok(uniqueRiders(all,role,id).length<=MAX_RIDERS,id);
  }
- // Exercise a conservative 23-rider full runtime slice (all non-ammo grants, not a new acquisition rule).
+ // Exercise a conservative 24-rider full runtime slice (all non-ammo grants, not a new acquisition rule).
  const b=make({hero:'eutteum',stage:stageReview,start:0,ammo:[{id:'frost',tier:1},{id:'acid',tier:2},{id:'execute',tier:1}]});
  const defs=extra.filter(x=>!x.data.kitOnly&&uniqueRiders([x.data],'body','bweapon:smg').length);
  assert.ok(b.command({kind:'setMods',add:defs.map(x=>({mod:x.id,src:x.id}))}).ok);
- assert.equal(bodySlot(b).riders.length,23);
+ assert.equal(bodySlot(b).riders.length,24);   // APPROVED-DIFF 2026-12-22: frost carries two riders
  assert.ok(bodyHit(b,2)>0);
  const copy=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
  run(b,120,false);run(copy,120,false);assert.equal(b.digest(),copy.digest());
@@ -504,13 +504,14 @@ test('E06 review P1-2: frost rare increases real second-hit damage on all three 
 });
 
 // #375: verify production affinity, not just the standalone L2 fixture.
-test('body-role restore: all 20 product affinity cells and evolved body profiles',()=>{
- const expected={light:[1.1,.9,1,1],rifle:[1,1.2,1.2,1],shotgun:[1.5,.7,1,1.5],heavy:[.8,1.2,1.5,1.5],sniper:[1.2,1.5,1.3,.5]};
+test('body-role restore: all 28 product affinity cells and evolved body profiles',()=>{
+ // APPROVED-DIFF 2026-12-22 (user): the squad's own 소총 shield/large 1.2 -> 1.35 and 산탄총 human 1.5 -> 1.7, as separate rows; the shared rows heroes use are unchanged.
+ const expected={light:[1.1,.9,1,1],rifle:[1,1.2,1.2,1],shotgun:[1.5,.7,1,1.5],'body-rifle':[1,1.35,1.35,1],'body-shotgun':[1.7,.7,1,1.5],heavy:[.8,1.2,1.5,1.5],sniper:[1.2,1.5,1.3,.5]};
  const defenses=['human','shield','large','building'];
  const rows=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
- assert.equal(rows.length,5);
+ assert.equal(rows.length,7);
  for(const row of rows)assert.deepEqual(defenses.map(d=>row[d]),expected[row.attack.split(':')[1]]);
- const roles={rifle:'light',shotgun:'shotgun',marksman:'rifle'};
+ const roles={rifle:'light',shotgun:'body-shotgun',marksman:'body-rifle'};
  for(const [key,type] of Object.entries(roles)){
    const def=C.battle.require('bweapon',bodyWeaponId(key)).data;
    assert.equal(def.aim,undefined);

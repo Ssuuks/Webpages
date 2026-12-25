@@ -1,5 +1,10 @@
 # BR 아트 제작 운영 — 아트 총괄 및 전담 세션 (2026-12-09)
 
+> **BG3 영웅 도트화 입력 잠금 (2026-12-18 사용자 확정):** [영웅 11인 최종 SD 정본과 도트화 인수](../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md)의 manifest에 승인된 기본 정면·공격 정면·후면 8프레임만 제작 입력으로 사용한다. 명시 경로 및 SHA-256이 맞지 않으면 해당 작업을 HOLD하고, 기존 v5·투명 원화·지난 PR/Library 비교·2×2 방향 연구·구 도트로 대체하지 않는다. 기존 Clean 기본 입력 규칙에 대한 **BG3-04 도트화 한정 예외**이며 제품·VN·서사 정본은 유지한다.
+
+
+> **2026-12-18 사용자 채택 — 전투 도트 제작:** [BG3 2단계 제작 표준](../product-design/BG3-SPRITE-PRODUCTION-STANDARD.md)의 4방향 정지 스프라이트 V3 → 확정 후면 전진 사격 8프레임 V1을 신규 전투 도트의 제작 순서로 적용한다. 승인 원화·장비 참조, 적/비인간형 예외, 기술 납품 및 실제 전투 검수 경계를 따른다.
+
 > **무기 아이콘·총기 아트(#375):** 본대 무기 표준은 SMG(기관단총), Shotgun(산탄총), Rifle(소총) 3종이다. 본대용 지정사수/저격총 아이콘을 별도 요구로 등록하지 않는다. 전용 저격수·중화기 특수병, 영웅 무기는 유지. 저장 키 `rifle`/`shotgun`/`marksman`과 전투 ID `bweapon:smg`/`bweapon:shotgun`/`bweapon:rifle`을 구분하며 제품 납품 demand는 현행 전투 계약과 U02 확정 규격을 확인한다. [복구 계약](../combat-design/CD-BODY-WEAPON-RESTORE.md). 이 메모는 신규 아트 생성/납품 완료를 의미하지 않는다.
 
 [콘텐츠 총괄 운영](BR4-CONTENT-DIRECTORS.md)의 아트 실행 계약. 이 문서는 아트 운영·소유권·공급 기준이며 세계관/레벨/합류/능력/런타임 변경 승인이 아니다. 최신 승인 cast, [현재 시나리오](../../lore/SCENARIO.md) 및 승인된 페이즈 명세가 콘텐츠 기준이다. 30→80, P0/P1 우선, P2 이연. G1은 실제 마을 적용/확대, G2는 출시 승인으로 유지한다.
@@ -152,6 +157,14 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 
 #### GIF 사용처와 로딩 결정
 
+**2026-12-24 18:13 사용자 결정:** 모닥불의 선택 동료 전신에 #696 투명 모션 11종을 기존 이미지 크기·배치 그대로 사용한다. 18:23 사용자 승인으로 제품용은 투명 animated WebP(q90, 알파 품질 100)로 경량화하고, 투명 GIF는 제작용 정본으로 보존한다. 해당 모닥불에서 선택한 합류 동료 1명만 지연 로딩하고, 정지 초상으로 먼저 표시한 뒤 로드 성공 시 교체한다. 저품질·동작 감소·실패 시 정지 초상 유지. **2026-12-25 사용자 결정:** 게임 설정의 ‘동료 모션 항상 재생’(기본 켜짐 — 2026-12-25 사용자 결정으로 변경, 직접 끈 저장은 꺼진 채 유지. 저장 키 `campfireMotion`)이 켜져 있으면 기기의 동작 감소 설정에도 모닥불 동료와 아래 상반신 모션(전투 결과·훈련소·무전탑·방어 화면)을 재생한다. 저사양(자동 포함)과 파일 로딩 실패에서는 기존 정지 대체 유지. 화면 전환·VN·합류·전투의 동작 감소 정책과 조작은 바꾸지 않는다. VN·합류의 정지 정책 및 인연·해금·대화 동선 불변.
+
+**2026-12-25 사용자 결정:** #707 상반신 WebP를 전투 결과(승리 happy·패배 sad), 훈련소 영웅 편성 상단(serious), 무전탑(base, 성을 올리거나 응답하면 happy), 방어 화면(밤 행렬·수비대 막사·방어 시설·방어 결과)에 쓴다. 제품에는 base·happy·sad·serious 4표정만 등록하고 signature는 참조로 둔다. 제품에는 무손실 정본을 싣지 않고 품질 80으로 재압축한 파일(`-product.webp`, 크기·프레임·시간 동일)을 쓴다. 모션 첫 프레임을 뽑은 정지 컷을 먼저 표시하고 실제로 화면에 나온 그림만 0.25초 뒤 받아 교체한다(숨은 탭과 그 전에 떠난 화면은 받지 않음). 예외로 전투 중에는 그 판 대장의 결과 표정(승리·패배, 무한모드는 패배만)을 시작 5초 뒤 낮은 우선순위로 미리 받는다(데이터 절약 모드 제외). 저사양·동작 감소(‘동료 모션 항상 재생’이 켜져 있으면 예외)·실패 시 정지 컷 유지. 합류하지 않은 영웅은 세우지 않는다. 정지 컷·재압축·등록은 `tools/hero-motions.py`, 표시는 `settlementart.js`의 `paintBust`가 맡는다.
+
+**2026-12-25 사용자 지시(모닥불):** 모든 동료 모션은 그 모션의 첫 프레임을 정지 컷으로 먼저 보여 끊김 없이 잇는다. 모닥불도 VN 원화 대신 첫 프레임 정지 컷을 쓴다. 이미 받은 모션은 정지 컷을 거치지 않고 바로 재생한다. 모닥불 전신은 base(기존 q90 파일 그대로)에 더해 승인된 전신 표정 GIF의 happy·sad·serious·signature를 품질 80 WebP로 쓴다. 표정은 `campMood`가 고른다: 특별 대화·인연 이야기가 있으면 signature → 오늘 대화를 마쳤으면 happy → 밤 행렬 경보면 serious → 방어 시설에 고칠 곳이 있으면 sad → 그 밖에는 base. 제품 ID는 `product.campfire.<동료>.<표정>.still|motion`. 받아 둔 모션은 업데이트 때 `sw.js`의 내용 해시로 가려 같으면 이어 쓴다. 생성·등록은 `tools/hero-motions.py`.
+
+**2026-12-24 사용자 결정 (편성은 위 12-25 결정으로 대체):** VN·합류에는 애니메이션 WebP를 쓰지 않고 승인된 정지 원화만 사용한다. 모닥불과 위 상반신을 뺀 기존 모션 파일은 제작 이력으로만 보존한다. 아래 영상 활용 계획은 보류하며 전투 도트 프레임·게임 VFX는 이 결정의 대상이 아니다.
+
 - **배경을 분리한 전신 모션:** 부대 편성 등의 캐릭터 표시용. 머리부터 발끝까지 보존하고 조용한 반복이 가능하도록 제작한다. 승인된 투명 파생과 제품 표시 규격은 U02/ART-DELIVERY에서 따로 확정한다.
 - **배경 일체형 연출 컷:** 아직 미구현인 **인연 조회 화면**에 사용할 후보. 캐릭터별 인연 **0~5성의 핵심 순간** 위주로 확보하며, 모든 성급에 1개씩 채우거나 에셋을 미리 양산하는 요구는 아니다. 전신 반복 모션과 다른 장면으로 만든다. 해금된 컷을 누르면 자동으로 **한 번** 재생하고 마지막 화면을 유지하는 방향이라, 원본의 첫·끝이 달라도 제작 단계 결함으로 보지 않는다. 제작 GIF의 loop 값과 실제 제품 재생 제어는 구분한다.
 - **미해금 컷은 노출하지 않는다.** 목록, 자물쇠/빈칸, 썸네일에 표시하지 않고 파일도 미리 요청하지 않는다. 성급별 배정·해금 조건은 승인된 인연/서사 데이터에서 가져오며, 미결 컷의 성급을 아트 담당이 임의로 붙이지 않는다.
@@ -166,6 +179,10 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 - **인수 주의:** 이런 장면은 기존 소품을 먼저 활용하되 전신용의 필수 조건(발 보존, 배경 분리)과 혼동하지 않는다. 재첨부 성공·실패는 사례별 기록일 뿐 보장하지 않는다. 이 예시는 개발 방법론의 검증이며 실제 원본·채택 상태는 등록된 캐릭터 manifest에서만 확정한다.
 
 ### 애니메이션 제작용 후처리 — 2026-12-14 사용자 결정
+
+**2026-12-24 18:57~19:05 사용자 추가 결정:** 전원 투명 모션 표시용 파생본에서 우하단 생성 표시와 잔여 키색을 정리한다. 원본 GIF·승인된 투명 v03·이전 WebP 및 생성 출처는 별도 파일/manifest에 그대로 보존한다. 표시가 인물과 겹치면 복원·크롭·삭제를 강행하지 않고 안전한 부분만 정리한다(이슬 신발 16프레임). 강한 녹색 배경은 채도·색 차이 기반 재분리하되 나비의 회녹색 머리, 이슬의 올리브 옷 같은 실제 색은 보존한다. 11명 모닥불 전용 WebP만 새 표시용 파일에 연결하고 VN·합류·편성·전투는 변경하지 않는다. 모든 승인 표정의 Gemini GIF 확보 목표를 신규 표정 제작에 적용하되, 별도 제품 연결은 승인 후에만 한다.
+
+**2026-12-24 17:59 사용자 승인:** 이미 채택·등록된 11인 단색 전신 GIF에 한해 쪽지 v03 비교 시안 수준의 배경 분리 및 약 1.4px 얇은 온갈색 외곽 보완을 일괄 적용·등록한다. 원본은 덮어쓰지 않고 별도 `*-transparent-v03.gif`와 개별 `motionPilot.transparentDerivatives`에 원본·결과 해시/프레임/검수·제품 적용 범위를 기록한다([작업판](HERO-GIF-WORKBOARD.md#2026-12-24-전신-투명-파생-11종-모닥불-전용)). 배경 일체형 영상 제외. 모닥불 슬롯은 이후 18:13 승인 범위만 연결. 앞선 자동 처리 HOLD와 제품 정지 원화 정책은 다른 대상에 그대로 유지한다. 기존 채택 원본의 구도나 프레임을 재생성·변경하지 않는다.
 
 **2026-12-14 사용자 승인 갱신:** 쪽지 `jjokji_medium_plus_outline.webp` 및 `jjokji_blend_verified.webp`, 보리 `bori_air_noise_clean.webp`가 시각 품질 기준이다. 투명 애니메이션의 허공 저알파 잔상 제거 `air_noise.py`는 승인된 최종 단계로 사용한다. #370 미채택 자동 변환 및 원본 GIF→중간본 전체 자동화의 일괄 적용 HOLD는 유지한다. 이미 채택된 모션은 재처리하지 않는다.
 
@@ -353,9 +370,9 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 - 세션: 외형 혼입 방지를 위해 신규 제작은 기본 1~2인 단위. 각 인물의 승인 Clean과 필요한 DESIGN/cast만 입력하고 동일 인물 Master/승인 상태 참조는 필요할 때 보조로 사용한다. AP1 대표 및 투명 제작 원본 확보 완료; AP2 대표 준비 및 별도 기술 납품 진행. 총괄은 전담 실물/파일/해시 증거 인수, 직접 전수 재검수 없음. 공통 문서는 필요한 범위만 갱신한다.
 - AP2: E06 [#337](https://github.com/Ssuuks/Webpages/pull/337) 및 E07 [#340](https://github.com/Ssuuks/Webpages/pull/340) 머지 확인. 실제 제품 v2.102.1, PLAN §0의 E08 #343 머지(`2b172c1`) GO 및 AR 재개 계획 인수. AR-I-U02는 A01/C01 등 선행 계약/착수 게이트 보류로 기술 납품은 여전히 후속. [E06-T 결과](../combat-design/CD-E06-T-RESULT.md) 최신 재등록/후속 이관과 production catalog를 기준으로 대표 디자인 범위 확정 가능. A20 기본병·v13 soldier/sq10/sq100/sq1000, medic/sniper/rocket/flame 등 기존 재고 우선, 밀리터리 조형·최대 좌우폭 유지/중앙 상위 병력 교체, 도트 식별성. sq100 총구 가림 및 sq1000 세로 원본은 표현 계약에 맞춰 판단. 11 대장 데이터와 실제 공개/소유는 별개. 구 9인 rear 후보는 전체 시트 아님. 시설 D1/T 인수, 효과/수치/ID 변경 및 기술 납품은 아트 대표 디자인 범위 밖.
 - **AP2 대표 디자인 선행 제작 (2026-12-14):** 사용자 채택 1 일반병(청색)·10 장교(적색)·100 기계화보병(올리브 6륜 장갑차)·1000 전차(남색/금색 궤도). 부대 공통 황금 날개별(기존 첨부 로고 이력), 축소 시 단순 별. 2026-12-15 이후 [공통 부대 문장 정본](../../art-concepts/common-emblem/README.md)의 약식 참조. 특수병 4종 사용자 채택: 의무병 백/분홍 대형 가방, 저격병 올리브 길리슈트/장총 V02, 로켓병 황갈색 오른어깨 거치·우측 후면 3/4 보행·과장 발사관 V06(V01~V05 비교 이력 보존), 화염병 적갈색 후드/대형 병. 장비 과장·색과 실루엣 구분. A20~A25, A01/A03 기존 제작 manifest `ap2Representative`가 각 원본/검수/채택 이력을 소유. 원본 및 구 후보 보존. 특수병은 저격병 길리슈트 V02 및 AP2-S03 로켓병 V06 사용자 최종 채택으로 종결; 기술 납품은 별도; 실제 병력 크기, 최대 좌우폭/중앙 교체, anchor/clip/총구/시트·제품 binding은 U02 이후. catalog `bsquad:main`의 표현용 티어로만 관리, 신규 전투 ID/수치/규칙/READY 없음.
-- **AP4-A01 무기·탄종 대표/아이콘 사용자 검토 후보 (2026-12-14):** #375 기준 본대 SMG·Shotgun·Rifle의 실제 총기 대표 원화 3종은 ImageGen 생성 차단으로 HOLD; 대신 역할 상징 3종은 별도 검토 후보(원화로 승격 금지). 탄종 관통·작렬·속사·빙결·전격·부식·소멸 7종의 독립 1254×1254 RGBA 후보 확보(속사는 속도계 상징, 소멸은 파편·공허; cure 제외). 기존 [A56 제작 manifest](../../art-concepts/remaster/batches/A56/manifest.json)의 ap4A01이 제작 원본·catalog ID·Drive/Git blob·검수 및 사용자 미채택 상태를 기록한다. [밝은 비교판](../../art-concepts/remaster/batches/A56/ap4-a01/comparison-light.png) / [어두운 비교판](../../art-concepts/remaster/batches/A56/ap4-a01/comparison-dark.png)에서 72/36/18px 축소 검수; 18px에서 유사 탄종의 작은 실루엣 한계 및 무기 아이콘의 상징성은 U02/사용자 판단으로 이관. 제품 규격·assetKey·READY·binding·전투 코드·ART-DELIVERY 변경 없음. 실제 원화 3종 HOLD이며 사용자 채택·납품 완료가 아니다.
-- **AP4-A01 V02 사용자 방향 반영 (2026-12-14):** 위 V01 기록은 역사 이력. 속사탄 속도계와 무기 역할 상징 3종은 사용자 의견으로 미채택·대체. 속사탄은 얇고 길쭉한 판타지 탄 형상, 본대 무기 3종은 실물 재현이 아닌 간결한 총 모양의 게임 픽토그램으로 재제작(4장 모두 1254×1254 RGBA 원본). 10개 현재 후보 확보, 무기 icon-form 대표 마스터 결손 해소(채택은 별도). [V02 밝은 비교판](../../art-concepts/remaster/batches/A56/ap4-a01/comparison-light-v02.png) / [V02 어두운 비교판](../../art-concepts/remaster/batches/A56/ap4-a01/comparison-dark-v02.png). 속사 18px 가독성 및 실제 제품 36/18px 규격은 U02로 이관. V01 파일 및 비교판 보존, 제품 코드/ART-DELIVERY/READY/binding 불변.
-- **AP4-A01 V03 탄종 공통 캡슐·기호 분리 실험 (2026-12-14):** 사용자 방향: 공통 탄 원화 1장 + 원형 문장 슬롯 위 7개 기호 합성; 미니 HUD는 동일 기호만 사용. [밝은 비교판](../../art-concepts/remaster/batches/A56/ap4-a01/common-v03/ammo-common-preview-light-v03.png) / [어두운 비교판](../../art-concepts/remaster/batches/A56/ap4-a01/common-v03/ammo-common-preview-dark-v03.png), 48/24/18px 개념 비교. A56 제작 manifest의 commonAmmoV03에 원본 1장, 독립 기호 7개, 비교판 2개와 합성 위치/크기(비교용) 기록. V02 개별 원화 및 무기 후보 보존, V03 사용자 채택 대기, 실제 제품 크기·연결·READY·runtime 불변.
+- **AP4-A01 무기·탄종 대표/아이콘 사용자 검토 후보 (2026-12-14):** #375 기준 본대 SMG·Shotgun·Rifle의 실제 총기 대표 원화 3종은 ImageGen 생성 차단으로 HOLD; 대신 역할 상징 3종은 별도 검토 후보(원화로 승격 금지). 탄종 관통·작렬·속사·빙결·전격·부식·소멸 7종의 독립 1254×1254 RGBA 후보 확보(속사는 속도계 상징, 소멸은 파편·공허; cure 제외). 기존 [A56 제작 manifest](../../art-concepts/remaster/batches/A56/manifest.json)의 ap4A01이 제작 원본·catalog ID·Drive/Git blob·검수 및 사용자 미채택 상태를 기록한다. [밝은 비교판](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/remaster/batches/A56/ap4-a01/comparison-light.png) / [어두운 비교판](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/remaster/batches/A56/ap4-a01/comparison-dark.png)에서 72/36/18px 축소 검수; 18px에서 유사 탄종의 작은 실루엣 한계 및 무기 아이콘의 상징성은 U02/사용자 판단으로 이관. 제품 규격·assetKey·READY·binding·전투 코드·ART-DELIVERY 변경 없음. 실제 원화 3종 HOLD이며 사용자 채택·납품 완료가 아니다.
+- **AP4-A01 V02 사용자 방향 반영 (2026-12-14):** 위 V01 기록은 역사 이력. 속사탄 속도계와 무기 역할 상징 3종은 사용자 의견으로 미채택·대체. 속사탄은 얇고 길쭉한 판타지 탄 형상, 본대 무기 3종은 실물 재현이 아닌 간결한 총 모양의 게임 픽토그램으로 재제작(4장 모두 1254×1254 RGBA 원본). 10개 현재 후보 확보, 무기 icon-form 대표 마스터 결손 해소(채택은 별도). [V02 밝은 비교판](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/remaster/batches/A56/ap4-a01/comparison-light-v02.png) / [V02 어두운 비교판](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/remaster/batches/A56/ap4-a01/comparison-dark-v02.png). 속사 18px 가독성 및 실제 제품 36/18px 규격은 U02로 이관. V01 파일 및 비교판 보존, 제품 코드/ART-DELIVERY/READY/binding 불변.
+- **AP4-A01 V03 탄종 공통 캡슐·기호 분리 실험 (2026-12-14):** 사용자 방향: 공통 탄 원화 1장 + 원형 문장 슬롯 위 7개 기호 합성; 미니 HUD는 동일 기호만 사용. [밝은 비교판](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/ammo-common-preview-light-v03.png) / [어두운 비교판](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/remaster/batches/A56/ap4-a01/common-v03/ammo-common-preview-dark-v03.png), 48/24/18px 개념 비교. A56 제작 manifest의 commonAmmoV03에 원본 1장, 독립 기호 7개, 비교판 2개와 합성 위치/크기(비교용) 기록. V02 개별 원화 및 무기 후보 보존, V03 사용자 채택 대기, 실제 제품 크기·연결·READY·runtime 불변.
 - **AP4-A01 사용자 제공 원화 등록 (2026-12-14):** 사용자 첨부 기관단총·산탄총·소총 3종을 우선 디자인 원본으로 채택(제품 적용 승인 아님), V02 단순 총기 아이콘은 미채택 이력 보존. 외부 제작 속사탄·전격탄 원화 2종도 개별 탄종 참고 원본으로 보존. [A56 제작 manifest](../../art-concepts/remaster/batches/A56/manifest.json) userUploadedOriginals 및 candidates에 실제 5개 PNG(1024×1024 RGBA), 원본 Library/Drive/Git 해시 연결. 우하단 흰색 별 모양 표식 포함 원본 그대로 보관, 제품 기술 검수(U02) 전 READY 금지. 기존 개별 탄종 원화, V03 공통 캡슐·기호 모두 보존. 제품 코드/카탈로그/assetKey/binding/ART-DELIVERY 불변.
 - AP4 잔여: #160 기존 천막·목재·3인 행동 후보(open draft, 브라우저/실기기·접지/가림 미검증), town atlas 및 시설 8종×Lv1~3 재사용 선별. watchtower/wood-house REQUESTED(목조 주택 P03 이전 금지). 석조/강철·시설 성장 신규 원화는 실제 결손/승인 필요 시만. 미러는 C1 6지역의 기억·침식 변주 우선, C2-P01 진입 배경 HOLD 및 C2 상세 원고 후 차이 선별. 빙수 요양 NPC HOLD.
 - AP5/6: 기존 인연 55 장면의 역사 후보 분류(추천 9/대안 5/초상+지문 14/미제작 27)는 신규 CG 의무량 아님. 대표 외형 확정 뒤 승인 원고와 기존 후보 정합 선별. C1 시작 뭉치 초상+지문 대체 승인 유지, 빈 탈/승리 파티 등 핵심 독립 CG 필요성 검토. C2 메인 CG 7 demand HOLD, 상세 원고/공개 앵커 확정 전 생성 금지.
@@ -366,3 +383,31 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 - #160 BR8의 GitHub 등록 자료 21개를 원래 `art-concepts/br-representative/` 경로에 원본 blob 그대로 보존한다. 구형 마을의 건축/소품 atlas, 3인 행동 overlay, 비교 SVG 및 제작 manifest는 **Historical / reference-only / HOLD**. 현재 마을 지도 VD04(#407 머지)와 VD05(#411 진행)가 우선이며, 이 자료의 자동 제품 적용·READY·신규 제작 지시는 없다. 당시 로컬에만 있던 고해상도 생성 원본은 인수 대상에 존재하지 않아 확보했다고 주장하지 않는다.
 - #258의 AP0 검수 기록은 [ART-V0-INTAKE-REVIEW](ART-V0-INTAKE-REVIEW.md)의 역사 증거로 인수한다. 기존 네 어셋 재사용 근거와 당시 일반 보스 후보 방향은 보존하지만 현행 요구/규격을 덮어쓰지 않는다. #394 설계는 최신 [BT 작업판](../product-design/BT-COMBAT-PRODUCT-PLAN.md)에서 이미 대체되었다.
 - #381 승인 GIF 10개 및 #409 원장 최신화, #410 기술 규격 승계는 main 인수 완료. #390은 종료. 제품 적용과 신규 납품 검수는 계속 각 담당이 소유한다. 새 SSOT·제품 변경 없음.
+
+## BG3 영웅 SD 무기·공구 원화
+
+[7종 장비 제작 참조](../../art-concepts/bg3-sd-roster-v2/weapons/README.md). BG3 영웅 SD 장비의 외관·색·윤곽을 찾는 진입점. 제품 납품·승인 바인딩 정본은 ART-DELIVERY를 유지한다.
+
+## BG3 영웅별 SD 캐릭터 원화
+
+[영웅 11인 원화 입력·승인 상태](../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#영웅별-도트-제작-입력과-승인-상태)에서 개인별 참조와 시트 안 위치를 먼저 확인한다. 장비 외형, 정면 SD 후보, 기존 Master/Clean, 제품 스프라이트와 바인딩은 별개다.
+
+## BG3 영웅 전투 도트 원본 인계
+
+[BG3-04 영웅 11인 제작 원본과 판정](../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md). 개별 cast/SD 참조와 정면·공격·후면 8프레임을 연결한다. 디자인 채택과 엔진 납품/바인딩은 구분하며, 생성 바이트 및 프레임 순서를 manifest에 보존한다.
+
+
+## 보관 전용 이미지 — 2026-12-25 사용자 결정
+
+제품·Test Lab·승인 Master/Clean·현행 디자인 참조는 GitHub에 유지한다. 미채택·대체 완료 원화와 이전 비교 캡처는 정확한 Drive 백업을 확인한 뒤 현행 트리에서 제외할 수 있다. [IMAGE-ARCHIVE.json](../../art-concepts/IMAGE-ARCHIVE.json)은 원래 경로·고정 Git SHA·바이트 지문·Drive 파일/ZIP 항목으로 복원 가능한 보관 기록이다. 역사적 manifest의 원래 경로는 당시 기록이며 보관 목록을 먼저 확인한다. 아카이브는 제품·빌드의 Drive 의존을 만들지 않는다. 재사용할 경우 원본을 복원하고 해시를 확인한 뒤 별도 승인한다.
+
+**2026-12-25 보관 정리:** 2026-12-25 추가 정리: 과거 v13, 이전 SD 제작안, 미채택 캐릭터 후보 및 임시 검수 캡처의 추가 352개는 5개 Drive ZIP으로 보관 후 현행 Git에서 제외하고, 인물 설정의 참조 원화 및 PLAN 검수 증거 20개는 유지한다. 승인 원화·현재 제품/실험실·현행 제작 입력은 유지하며, 원본 재사용 전 SHA-256과 Git blob을 대조한다. [보관 원장](../../art-concepts/IMAGE-ARCHIVE.json).
+
+### Gemini 표정 모션 원본 보존 분리 (2026-12-25 사용자 결정)
+
+새 Gemini raw GIF는 지정 프로젝트 Google Drive에 byte-exact 보존한다. 정규 GitHub manifest의 `archivedOriginal`은 Drive archive 파일 ID·이름·SHA-256·entry와 개별 원본 바이트 수·SHA-256·기존 Git blob/경로를 기록하고, GitHub 현행 트리의 파일은 검수된 투명 표시용 GIF 또는 승인 제품 WebP 중심으로 유지한다. 원본 저장 전 ZIP 무결성·개별 해시 및 Drive 메타데이터의 바이트 수/해시를 반드시 확인한다. 외부 공유 권한 변경, 기존 승인 원화·제품 소스 제거, Git history 재작성은 별도 승인 없이 하지 않는다. 제작 원본이 제품 내보내기·빌드·CI에 필요하도록 연결하지 않는다.
+
+
+### 2026-12-25 상반신 표시용 모션 경량화 (#707)
+
+상반신 11명 × 5종 제작 정본을 확정하고 무손실 애니메이션 WebP를 GitHub 표시용으로 유지한다. `motionPilot.bustExpressionCanon.status=APPROVED_CANONICAL_ART_REFERENCE`와 개별 `artCanonStatus`가 명시된 55종을 후속 세션의 우선 정본으로 사용한다. 이 승인과 제품 적용 승인은 독립이며 `productApplied=false`를 유지한다. 기존 승인 투명 GIF는 원래 바이트 그대로 Drive에 보존하며, 생성 raw와는 별개인 archivedDisplayGif에 ZIP·SHA-256·entry·이전 Git 경로·blob을 기록한다. 변환 시 모든 프레임의 보이는 RGBA·알파·크기·재생 시간·반복·프레임 수 동일 검증이 필수다. 제품 아트 연결 및 전신 모션 기존 정책은 그대로이며 이력 재작성은 하지 않는다.

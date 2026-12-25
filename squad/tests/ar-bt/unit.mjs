@@ -8,10 +8,10 @@ import * as W from '../../assets/c1.js';
 import { prepareLevel, levelTag, UNLOCK } from '../../assets/core.js';
 import { reduceRoster, createRoster, growthLimit } from '../../assets/domain/roster.js';
 import { catalog, facts, wallet, port } from '../ar-m02/fixtures.mjs';
-import { normalize, endedCycles, cycLevels } from '../../assets/store.js';
+import { defaults, endedCycles, cycLevels, sceneReached } from '../../assets/store.js';
 import { syncDefense } from '../../assets/defense.js';
 import { raidDue } from '../../assets/guard.js';
-import { settleDue, gravesListed, cardLine } from '../../assets/chronicle.js';
+import { gravesListed, cardLine, sceneById } from '../../assets/chronicle.js';
 import { placeOpen, decoOwned, star3 } from '../../assets/deco.js';
 import { coinsFor } from '../../assets/core.js';
 
@@ -21,7 +21,7 @@ const join = (maxLevel, stars = 0) => {
   assert.equal(r.ok, true, JSON.stringify(r));
   return r.outcome;
 };
-const save = (maxL) => normalize({ plays: 1, coins: 100, maxL, story: { seen: [] }, stars: Object.fromEntries(Array.from({ length: maxL - 1 }, (_, i) => [i + 1, 1])) });
+const save = (maxL) => ({ ...defaults(), plays: 1, coins: 100, maxL, story: { seen: [] }, stars: Object.fromEntries(Array.from({ length: maxL - 1 }, (_, i) => [i + 1, 1])) });
 
 test('C1 지역 배치: 15 · 20 · 20 · 20 · 20 · 20 = 115, 모든 판이 보정표 행으로 열린다', () => {
   assert.deepEqual(W.C1_WORLDS, [15, 20, 20, 20, 20, 20]);
@@ -34,7 +34,7 @@ test('C1 지역 배치: 15 · 20 · 20 · 20 · 20 · 20 = 115, 모든 판이 �
     assert.equal(lv.L, L);
     assert.ok(lv.bossHp > 0 && lv.rows.length > 0, 'L' + L);
   }
-  assert.equal(cycLevels(1), 115); assert.equal(cycLevels(2), 60);
+  assert.equal(cycLevels(1), 115); assert.equal(cycLevels(2), 90); assert.equal(cycLevels(3), 60);
 });
 
 test('대왕 등급: 1회차는 지역 끝(15 · 35 · 55 · 75 · 95 · 115)만 매우 어려움, 지역 안 5의 배수는 어려움 — 판 · 코인이 같은 등급을 쓴다', () => {
@@ -108,8 +108,9 @@ test('첫 정착 전에는 영구 성장이 없다(강화 0단계 · 대장 Lv1)
 });
 
 test('첫 정착 장면(dawn1_1)은 L15 승리 뒤에만 차례가 된다', () => {
-  assert.equal(settleDue(save(15)), false);
-  assert.equal(settleDue(save(16)), true);
+  const { when } = sceneById('dawn1_1');
+  assert.equal(sceneReached(save(15), when), false);
+  assert.equal(sceneReached(save(16), when), true);
 });
 
 test('첫 경보는 P02 L5(전역 20) 승리 뒤, 그 전에는 방어가 오지 않는다', () => {
@@ -117,7 +118,7 @@ test('첫 경보는 P02 L5(전역 20) 승리 뒤, 그 전에는 방어가 오지
   const d = save(21); syncDefense(d);
   const due = raidDue(d);
   assert.ok(due); assert.equal(due.k, 1); assert.equal(due.c, 1);
-  assert.deepEqual(W.RAID_AT.slice(0, 3), [20, 25, 30]);
+  assert.deepEqual(W.RAID_AT.slice(0, 3), [20, 28, 38]);
 });
 
 test('1회차 끝은 L115 승리: 그 전에는 끝난 회차가 없다', () => {

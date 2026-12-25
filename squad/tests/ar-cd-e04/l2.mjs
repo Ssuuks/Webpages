@@ -462,7 +462,8 @@ test('E04-33 lane: parallel origins within ±(bodyHalfX + pad), deterministic, r
   assert.doesNotThrow(comp(bad[0]));
   assert.throws(comp(bad[0], { targeting: { mode: 'point', select: 'nearest' } }), /forward or target/);
   assert.throws(comp(bad[0], { delivery: instant, shape: { kind: 'line', length: M(5), width: M(1), maxTargets: 3 } }), /projectile/);
-  assert.throws(comp({ count: 3, spreadDeg: 5, lane: { from: 'body', pad: 0.4, jitter: 0.5 } }), /exclusive/);
+  // 2026-12-23 user decision (산탄총): a lane may fan out, outward from the shooter's centre line.
+  assert.doesNotThrow(comp({ count: 3, spreadDeg: 5, lane: { from: 'body', pad: 0.4, jitter: 0.5 } }));
 });
 
 test('E04-38 lane data range: jitter, pad/half by source, unknown key, point, spread rejected at compile, session create and restore', () => {
@@ -502,4 +503,23 @@ test('E04-39 lane + burst > 1: setShape after activation -> checkpoint -> restor
   assert.ok(later.length >= 3 && later.some(p => Math.abs(p[1]) > 0.3 + 1e-9), 'queued shots spread over the new width (2.0)');
   assert.ok(later.every(p => Math.abs(p[1]) <= 2 + 1e-9));
   for (const [id, x] of a.first) { const now = ta[0].find(p => p[0] === id); if (now) assert.equal(now[1], +x.toFixed(9), 'flying shots unchanged'); }
+});
+
+test('CG-03 L2 slot attack snapshots projectiles independently of source base and kept cooldowns',()=>{
+  const s=session({affinity:'l2affinity:e4'});
+  const shot={...slot('e4-shot',false),attack:23};
+  const active=slot('e4-zap',false);
+  const src=shooter(s,'e4-shot',{abilities:[shot,active]});
+  const target=spawnAt(s,{x:0,z:10,moveSpeed:0,hp:150,maxHp:150});
+  fire(s,src,'e4-shot');
+  const next=s.slots(src)[0].next;
+  s.setAbilities(src,{abilities:[{...shot,attack:67},active],reactions:[]});
+  assert.equal(s.slots(src)[0].next,next);
+  fire(s,src,'e4-zap',{targetId:target});
+  const before=s.drainEvents();
+  const copy=restoreL2Session({catalog:CAT,snapshot:s.snapshot()});
+  const after=stepN(s,25);
+  assert.deepEqual(stepN(copy,25),after);
+  assert.deepEqual([...before,...after].filter(e=>e.type==='damage').map(e=>e.amount),[10,23]);
+  assert.throws(()=>s.setAbilities(src,{abilities:[{...shot,attack:-1}],reactions:[]}),/attack/);
 });

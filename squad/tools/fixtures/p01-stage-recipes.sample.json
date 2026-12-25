@@ -1,0 +1,13 @@
+{
+  "difficultyProfiles": {
+    "test-light": {"enemyHpMul": 0.9, "bossHpMul": 1}
+  },
+  "stages": [
+    {"stageId": 4, "storyGoal": "휴게소로 가는 길에서 부대를 모은다", "type": "T4", "difficulty": "original", "variables": {"distanceM": 155}},
+    {"stageId": 5, "storyGoal": "기존 휴게소 사건과 우락이전을 보존한다", "type": "T0", "difficulty": "original"},
+    {"stageId": 7, "storyGoal": "기존 톱날이 있는 구간에서 우회 선택을 비교한다", "type": "T3", "difficulty": "original", "variables": {"trapCount": 2}},
+    {"stageId": 12, "storyGoal": "길을 점령한 적 무리를 상대한다", "type": "T1", "difficulty": "test-light", "variables": {"foeCount": 60, "density": 0.55}},
+    {"stageId": 14, "storyGoal": "떨어진 장소까지 긴 진군 효과를 비교한다", "type": "T2", "difficulty": "original", "variables": {"distanceM": 720}},
+    {"stageId": 15, "storyGoal": "기존 대왕 우락이전과 첫 정착을 보존한다", "type": "T0", "difficulty": "original"}
+  ]
+}

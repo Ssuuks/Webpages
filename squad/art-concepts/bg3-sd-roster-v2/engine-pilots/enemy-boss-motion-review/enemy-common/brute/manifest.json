@@ -1,0 +1,121 @@
+{
+  "id": "brute",
+  "subjectId": "bfoe:brute",
+  "name": "거구 좀비",
+  "designRef": "https://github.com/Ssuuks/Webpages/blob/1658b1d7ce0defc9e085f284e75822f10edc8931/squad/art-concepts/bg3-sd-roster-v2/front-review/enemy-common-front-v2.png",
+  "designRefCommit": "1658b1d7ce0defc9e085f284e75822f10edc8931",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 156407,
+      "sha256": "b4c182970951e4a8b4cfaa29c68a04879ab5c5941df844c5ebd9ca224bdb2577",
+      "gitBlobSha": "3cb64a1926e3c35457fb90445fcd361e0d7e02e9",
+      "size": [
+        372,
+        365
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 147978,
+      "sha256": "eeff81ff2c3c6b2f217d8f3963e8d31034a5837fb15a494614ced3987ed42555",
+      "gitBlobSha": "99d7c8e71c12a066869a7f8c9bcd95757bf352f6",
+      "size": [
+        347,
+        365
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1992091,
+      "sha256": "77e3a53890fef3f7b3f1dfdefeab6d98483ae388fac6076b55668c2205312d17",
+      "gitBlobSha": "f9ae6ea462473dd72e634cfc61ddd6d8946bf0f7",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      372,
+      359
+    ],
+    [
+      372,
+      0,
+      721,
+      359
+    ],
+    [
+      721,
+      0,
+      1066,
+      359
+    ],
+    [
+      1066,
+      0,
+      1448,
+      359
+    ],
+    [
+      0,
+      359,
+      376,
+      721
+    ],
+    [
+      376,
+      359,
+      724,
+      721
+    ],
+    [
+      724,
+      359,
+      1074,
+      721
+    ],
+    [
+      1074,
+      359,
+      1448,
+      721
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 23,
+  "reviewNote": "큰 주먹을 들어 예고하고 앞으로 내리치는 컷으로 교체. 타격 효과·판정은 별도.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

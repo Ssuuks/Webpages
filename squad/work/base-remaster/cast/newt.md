@@ -1,12 +1,14 @@
 # BR3 영차(newt) — 일할 땐 반장, 쉴 땐 영차
 
+> **2026-12-17 사용자 승인 — 전투 기본 공격 리워크(설계 정본, 제품 구현 전):** 기본 공격은 보유 공구인 몽키스패너를 느리고 묵직하게 내리치는 근거리 범위 타격과 강한 넉백. 투사체 없음. 2026-12-18 사용자 정정: 기존 빠루 표기는 부정확한 명칭이며 일상 소품과 전투용 장비 모두 몽키스패너를 사용한다. 기존 현장 공구 관련 일상 소품/대사는 유지한다. 모루와 달리 단발 강타. 특수병 보호·화력 강화 유지. [CD-HR2 전투 스펙](../../combat-design/CD-HR2-HERO-REWORK.md)이 아래 과거 기본 공격 기술 및 전투 아트 요구와 충돌할 경우 우선한다. 인물의 과거·인연·대사·해금은 변경하지 않는다.
+
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 39/당시 36세. 점검 연기 도장·비번 뒤 발전소 정상 근무 및 안전 점검. 대침식 뒤 설비·인원 보호. 사고 전체 C2-P05 공개(기존 tape5 ID 이행 검증), 쉬지 못한 과거 기존 가드. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 기준 main `0e733c352508e9095ddf5c0ef994d5dfedf21c34`. #164·167·168 머지 확인, #165 영차 후속 연구 `5f7502e56fd18530eabfb6ca3907bf1713df6865` 별도 열린 백로그. 사용자 39세 변경 및 털털한 아줌마→현장 장인/포용력→인연 후반의 드문 쑥스러움, 직접 밈을 인연3·5에 집중, 망치 개그와 사건 중심 코미디, 인연4의 눈물과 인연5의 포옹을 반영한 사용자 승인 방향으로 재설계. 문서 한 파일만; 제품 구현 승인 아님.
 
 ## A. 인물·연기·관계
 
-- 현재 39세 성인 여성(기존 lore 52세, BR2 후속 43세를 최신 사용자 결정으로 대체; 사고 당시 36세). 협곡 발전소 작업반장, 방어형. BR4 C1-P05 내부 L5 발견·승리 지급(레거시 L43은 제품 이행 비교용). 주황색 곱슬머리, 비스듬한 안전모, 팔 수건, 커다란 스패너와 구수한 반말(허허, ~일세, ~하게, 영차), 노동요, 아재 개그, 촌장에게만 존댓말 유지.
+- 현재 39세 성인 여성(기존 lore 52세, BR2 후속 43세를 최신 사용자 결정으로 대체; 사고 당시 36세). 협곡 발전소 작업반장, 방어형. BR4 C1-P05 내부 L5 발견·승리 지급(레거시 L43은 제품 이행 비교용). 주황색 곱슬머리, 비스듬한 안전모, 팔 수건, 커다란 스패너와 구수한 반말(허허, ~일세, ~하게, 영차), 노동요, 아재 개그, 촌장에게만 존댓말 유지. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 - **C1-P05 사용자 승인 (2026-12-11):** 대침식 이후 발전소 외곽의 안전한 설비와 남은 공급 경로를 지켜 주변 거주지에 조금이나마 전력을 보내 왔다. 혼자 힘으로는 침식된 내부 설비에 접근하기 어려워 정상 공급을 회복하지 못했다. 구조를 기다리는 사람이 아니라 이미 일하고 있는 반장. 부대와 L5에 협력·전투 합류하여 내부의 가동 악몽을 해결하고 마을에도 기술을 보탠다. 정확한 공급량·지역 수·배전 기술·3년 내 상세 동선은 미확정. 사고 당시 개인 책임의 공개 가드와 기존 인연은 불변.
 - 처음에는 정말 털털하고 유쾌한 동네 아줌마 같다. 밥은 먹었는지 묻고, 제 농담에 제일 크게 웃으며, 일을 마친 동료에게 잔을 건넨다. 안전에는 단호하되 사소한 실패는 너그럽게 받아 준다. 누구든 잘하던 것을 보여 주면 칭찬한다. 기술을 가르치고, 남의 힘을 어떻게 아낄지 안다. 공구 자랑이 길고 아재 개그를 수첩에 모아 다니는 인간적 허점. 흔들리는 술상을 웃으며 함께 고치고 아낀다. 수첩·술상·꽃은 장면 소품, 신규 제작/수집/재화 없음. 주점 운영 설정 없음.
 - 애주가의 즐거움은 퇴근, 성취, 동료와의 대화. 음주 강요/취중 작업/취중 전투/위험 미화 금지. 지휘관의 성별·나이 미확정, 음주 잔은 차 또는 중립 음료. 평소에도 술 없는 상황에서 독립적으로 매력적이어야 한다.
@@ -84,7 +86,7 @@ location: "발전소 외곽 안전 작업장 또는 늦은 표시 회상"
 cast: ["narr","newt","mungchi","penguin"]
 purpose: "남아 있던 전력의 주인과 공동 작업 시작"
 conflictActionDecision: ["영차가 외곽 전력을 유지 중","주민에게 불이 들어온 것을 확인","부대와 내부 설비 복구 협력"]
-lines: [{"who":"narr","text":"낡은 작업장 창에 작은 전등이 켜졌다. 공구를 내려놓은 주황 곱슬머리의 작업반장이 벽 너머의 불빛을 살핀다."},{"who":"newt","text":"하나, 둘…… 됐군! 저쪽 집도 불이 들어왔네."},{"who":"mungchi","text":"어? 여기서 전기를 보내고 있었어요?"},{"who":"newt","text":"허허! 누군가는 해야지 않겠나. 멀쩡한 데만 골라 살려 놓았네."},{"who":"penguin","text":"그럼 우리 마을 무전탑도 살릴 수 있어요?"},{"who":"newt","text":"마을까지 제대로 보내려면 안쪽 설비를 되찾아야 하네. 저 안은 혼자 들어갔다간 공구 상자만 남겠어."},{"who":"mungchi","text":"그럼 같이 갑시다! 저희가 길을 열게요."},{"who":"newt","text":"오호! 그럼 일손이 왔구먼. 어깨 좀 빌려 주게."},{"who":"narr","text":"영차가 공구 상자 양쪽의 손잡이를 가리킨다. 지휘관과 함께 옮긴다."},{"who":"newt","text":"하나, 둘, 영차! …허리야. 허허!"},{"who":"newt","text":"자네들, 밥은 먹었나? 일도 다 먹고살자고 하는 짓인데!"}]
+lines: [{"who":"narr","text":"낡은 작업장 창에 작은 전등이 켜졌다."},{"who":"narr","text":"주황 곱슬머리의 작업반장이 벽 너머 불빛을 살폈다."},{"who":"newt","text":"하나, 둘…… 됐군! 저쪽 집도 불이 들어왔네."},{"who":"mungchi","text":"어? 여기서 전기를 보내고 있었어요?"},{"who":"newt","text":"허허! 누군가는 해야지 않겠나."},{"who":"newt","text":"멀쩡한 데만 골라 살려 놓았네."},{"who":"penguin","text":"그럼 우리 마을 무전탑도 살릴 수 있어요?"},{"who":"newt","text":"마을까지 제대로 보내려면 안쪽 설비를 되찾아야 하네."},{"who":"newt","text":"저 안은 혼자 들어갔다간 공구 상자만 남겠어."},{"who":"mungchi","text":"그럼 같이 갑시다! 저희가 길을 열게요."},{"who":"newt","text":"오호! 그럼 일손이 왔구먼. 난 영차일세."},{"who":"newt","text":"어깨 좀 빌려 주게."},{"who":"narr","text":"영차가 공구 상자 손잡이를 가리켰다. 반대쪽을 잡았다."},{"who":"newt","text":"하나, 둘, 영차! …허리야. 허허!"},{"who":"newt","text":"자네들, 밥은 먹었나? 일도 다 먹고살자고 하는 짓인데!"}]
 cue: "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
 estimatedReadingSeconds: 45
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
@@ -888,7 +890,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_newt_pair_fox_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","2026-12-21 사용자 승인: 본편 승격(SCENARIO C1-P05 EP3). 원문 비교용으로 보존하며 별도 선택 장면으로 재생하지 않는다."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 교류; newt owner, fox 교차 검수"
@@ -1098,15 +1100,15 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_newt_progress_cycle2"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P05_entry","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P04_entry","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
 event: "progress_cycle2"
-condition: "joined(newt) AND seen(ending1) AND 2회차 실제 협곡 출격 전(2/41~50); 엔딩 후 현재형 금지"
+condition: "joined(newt) AND seen(ending1) AND C2-P04 실제 협곡 출격 전(판수 미확정); 엔딩 후 현재형 금지"
 requiredJoins: ["newt"]
 requiredSeen: ["ending1"]
-cycleLStars: "2회차 실제 협곡 출격 전(2/41~50); 엔딩 후 현재형 금지"
+cycleLStars: "C2-P04 실제 협곡 출격 전(판수 미확정); 엔딩 후 현재형 금지"
 location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]
 purpose: "다시 가는 협곡"
@@ -1129,10 +1131,10 @@ owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
 event: "progress_tape5"
-condition: "joined(newt) AND C2-P05 발전소 기록과 사고 인과 실제 공개 AND seen(dawn2_5); 책임 선언 원문 별도"
+condition: "joined(newt) AND C2-P04 발전소 기록 확보 및 C2-P05 도시에서 사고 인과 실제 공개 AND seen(dawn2_5); 책임 선언 원문 별도"
 requiredJoins: ["newt"]
 requiredSeen: ["dawn2_5"]
-cycleLStars: "C2-P05 발전소 기록과 사고 인과 실제 공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도"
+cycleLStars: "C2-P04 발전소 기록 확보 및 C2-P05 도시에서 사고 인과 실제 공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도"
 location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]
 purpose: "발전소 기록"
@@ -1473,3 +1475,26 @@ originalLine: "밤. 진짜 불꽃놀이. 영차가 노래를 멈추고 지휘관
 - 기존 원문 보존: 모닥불 3(답/순서/big), 호출, 5성, WIN/SHOUT, FIRE_LINES, 노동요/촌장 꽃/불씨 광장 대사, 합류의 첫인상, 인연4 고백. 교정 후보: join_newt 확장, BOND_LINES 1~5, PLAZA_LINES[1] 망치 개그, townworld newt 작업 말투 해요체→구수한 반말. 신규 후보: 발견·정착·고인연 생활·진행·공동 생활·스킬/귀환. 폐기 후보: 아줌마 반복 호칭, 연애/비밀 관계, 외모 자조, 취중 작업, 사고 추가 비극, 실제 결과를 단정하는 대사. 기존 좋은 대사는 대체 형태가 정해지기 전 삭제하지 않음.
 - BR5/7/10: sceneID와 기존 배열 매핑, 새 guard/표시·queue/replay·skip/늦은 해금, 이전 저장 s/q/seen, 중복 지급 0, 경보 우선, 390×844 확인. 기존 런타임에 없는 생활 행동·개별 희귀 대사 선택·정착 큐·소품·표정은 구현 HOLD. 테스트 시 원문/compact/확장 동시 출력 금지. 새 조건은 기존 저장/인연/경제/결정론 계약을 보존할 때만 도입.
 - 원고 자체 검수: 53개 블록; 고유 ID 및 인연 5/캠프 3/공동 소유 2 확인. 각 사건에 구체 소품/행동/반응을 두고 추상적 교훈·연령 반복 제거. 직접 밈은 인연3·5 두 장면에 집중(각각 대체 형태 택일), 인연4 눈물/손잡기 및 인연5 포옹은 초상+지문 우선, 고인연 생활 후보 기존 조건 보존. 직접 밈은 원고의 해당 두 장면에서만 재생. 사고 도장 개인 고백은 인연4 잠금, 기록 반응은 tape5+dawn2_5 잠금. 외부 계정 멘션 없음. 실제 제품/브라우저/통계 시험 미실행; 문서 변경만. 독립 총괄/상대 작가 검수는 미완료, 제품 구현 HOLD.
+
+## BG3 도트 제작용 장비 외형 참조
+
+[영차 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 승인 투명 원화의 몽키스패너. CD-HR2 기본 공격에도 같은 공구를 사용한다. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[영차 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#newt) · [승인 투명 원화](../../../art-concepts/br-character/newt/newt-fullbody-v08-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/newt/basic-v05.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/weapons/07-yeongcha.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/newt/combat-v05-canon.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[영차의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-newt). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 세 번째 컷 들기 → 네·다섯 번째 컷 전방 휘두르기 → 회수. 빠루·발사체 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+
+## 본편 캐릭터성·코미디 운용 (2026-12-20 사용자 방향)
+
+공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
+
+**핵심:** 호탕하고 술 좋아하고 “라떼는 말일세…”를 외치는 아저씨 같은 작업반장. 일에선 믿음직하고 안전엔 단호하다. 안쪽에는 인연을 기대하는 여성스러운 면이 있고, 그건 인연에서만 드러난다.
+
+- 본편에서는 술(“한잔하세.” / “여기서 또 술타령이네.”), 라떼 무용담, 작업 능력, 안전 앞의 “가만있게!”(C1-P05 EP4 기존)를 쓴다.
+- “아줌마를 놀리면 안 돼.”와 쑥스러워하는 면은 인연 전용이다. 본편에서 쓰지 않는다.
+- A절의 ‘초반 나이 자조 금지’ 가운데 ‘라떼는’식 자랑만 이 방향이 대체한다(2026-12-20 사용자 방향). 외모 자조는 계속 금지다. 음주 강요·취중 작업 미화 금지와 지휘관 잔은 차나 중립 음료라는 A절 가드는 유지한다.
+- **보조 버릇:** 덜컹거리는 술상·식탁 앞에서 ‘오늘만큼은 이런 걸로 피곤하고 싶지 않았는데’ 하면서도 결국 고치는 건 영차다(ending1 반영). “나는 술이 달아.” 무거운 걸 들 때 “영차!” 하면 부대가 따라 외친다. 막내 이슬에게 견습공 숙제를 내는 장난(C1-P05 EP7 반영). C02에서 무용담을 늘어놓으면 짤랑이 값을 매긴다(“침식으로 길이 다 바뀌었잖아요. 그런 소리는 진짜 한 푼도 가치가 없네요.” / “허허, 그래도 술값은 쳐 주게!”, C2-P04 출발 반영).

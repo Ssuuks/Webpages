@@ -2,20 +2,18 @@
 import { ROAD } from './core.js';
 import { BIOMES } from './roster.js';
 import { maxCycle } from './store.js';
-import { questInfo, notesInfo, QUEST } from './quest.js';
-import { labInfo, labOpen, LAB_OPEN } from './lab.js';
+import { questInfo, notesInfo, QUEST, QUEST_REGIONS } from './quest.js';
+import { labInfo, labOpen, LAB_LOCK } from './lab.js';
 import { newsText } from './village.js';
-import { DECO_BY_ID, dawnMap } from './deco.js';
+import { dawnMap } from './deco.js';
 import { BIOME, SHEETS } from './pix/art.js';
 import { createGround } from './pix/ground.js';
 import { frameRaster } from './pix/raster.js';
 import { fitView, makeView } from './view.js';
 
+/** 현장 의뢰 게시판이 열렸는지 본다. */
 export const boardOpen = (d) => maxCycle(d) >= QUEST.cycle;
-export const BOARD_LOCK = '1회차 엔딩 뒤에 열려요';
-export const LAB_LOCK = `2회차 ${LAB_OPEN}장을 끝내면 열려요`;
-const PAUSE = '비상 — 게시판이 멈췄어요';
-const CHAPTER_SIZE = 10;
+const PAUSE = '밤 행렬을 막은 뒤 이용 가능';
 const LANDMARKS = ['cactus', 'pine', 'rubble', 'shroom', 'vent', 'booth'];
 const artCache = new Map();
 const ground = createGround();
@@ -70,6 +68,7 @@ function regionTile(i) {
   return tile;
 }
 
+/** 현장 의뢰 · 연구소 · 여명의 지도 화면을 만든다. */
 export function createFieldView({ data, village, open, startQuest, startExpedition, sfx, toast }) {
   const $ = (id) => document.getElementById(id);
   const boardRegions = $('fieldQuestRegions');
@@ -78,7 +77,7 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
   let region = 0;
   let researchBusy = false;
 
-  const tabs = BIOMES.map((_, i) => {
+  const tabs = QUEST_REGIONS.map((_, i) => {
     const button = el('button', 'field-region-button');
     button.type = 'button';
     button.addEventListener('click', () => {
@@ -94,8 +93,8 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
     const d = data();
     const { n, of, list } = notesInfo(d);
     const max = d.cyc?.[QUEST.cycle]?.maxL || 1;
-    const start = region * CHAPTER_SIZE;
-    const chapter = list.slice(start, start + CHAPTER_SIZE);
+    const inRegion = (i) => list.filter(({ L }) => QUEST_REGIONS[i].levels.includes(L));
+    const chapter = inRegion(region);
     $('fieldQuestCount').textContent = `현장 노트 ${n} / ${of}`;
     $('fieldQuestProgress').max = of;
     $('fieldQuestProgress').value = n;
@@ -104,12 +103,12 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
     lab.disabled = !labOpen(d);
     lab.textContent = lab.disabled ? `연구소 · ${LAB_LOCK}` : '연구소 열기';
     tabs.forEach((tab, i) => {
-      const levels = list.slice(i * CHAPTER_SIZE, (i + 1) * CHAPTER_SIZE);
+      const levels = inRegion(i);
       const count = levels.filter(({ done }) => done).length;
       tab.setAttribute('aria-pressed', String(i === region));
-      tab.replaceChildren(regionTile(i), el('small', '', `${count}/${levels.length}`));
+      tab.replaceChildren(regionTile(QUEST_REGIONS[i].biome), el('small', '', `${count}/${levels.length}`));
     });
-    $('fieldQuestChapter').textContent = BIOMES[region].name;
+    $('fieldQuestChapter').textContent = BIOMES[QUEST_REGIONS[region].biome].name;
     boardList.replaceChildren();
     for (const { L } of chapter) {
       const info = questInfo(d, QUEST.cycle, L);
@@ -118,9 +117,9 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       button.type = 'button';
       button.disabled = L > max || info.shut;
       const top = el('span', 'field-row-head');
-      top.append(el('b', '', `레벨 ${L}`), el('span', 'field-state', locked ? '잠김' : info.done ? '✓ 완료' : info.shut ? '중지' : '미완료'));
+      top.append(el('b', '', `레벨 ${L}`), el('span', 'field-state', locked ? '잠김' : info.done ? '✓ 완료' : info.shut ? '행렬 뒤 가능' : '미완료'));
       button.dataset.state = locked ? 'locked' : info.done ? 'done' : info.shut ? 'paused' : 'available';
-      button.append(top, el('span', 'field-effect', locked ? '이 레벨을 열면 의뢰가 보여요.' : `${info.name} · ${info.text}`));
+      button.append(top, el('span', 'field-effect', locked ? '이전 레벨 클리어 필요' : `${info.name} · ${info.text}`));
       button.addEventListener('click', () => { sfx.click(); startQuest(L, QUEST.cycle); });
       const item = el('li');
       item.append(button);
@@ -139,7 +138,7 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       const top = el('div', 'field-row-head');
       const title = el('h3', '', `${row.n + 1}단계`);
       title.id = `fieldResearch-${row.n}`;
-      top.append(regionArt(row.n), title, el('span', 'field-state', `노트 ${row.need}개${row.can ? '' : ' · 잠김'}`));
+      top.append(regionArt(row.n), title, el('span', 'field-state', `노트 ${row.need}개${row.can ? '' : ' 필요'}`));
       const choices = el('div', 'field-choices');
       choices.setAttribute('role', 'group');
       choices.setAttribute('aria-labelledby', title.id);
@@ -192,10 +191,6 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       const item = el('li', 'field-land');
       item.dataset.state = land.loops ? 'done' : 'locked';
       item.append(regionTile(i), el('span', 'field-state', land.loops ? `✓ 새벽 ${land.loops}바퀴 · 기념비 ${land.mon}단계` : '아직 새벽이 오지 않았어요'));
-      if (land.loops) {
-        const deco = DECO_BY_ID[land.sp];
-        item.append(el('small', 'field-land-deco', `특산 꾸미기 · ${deco ? deco.name : '새벽의 기념품'}`));
-      }
       return item;
     }));
   }
@@ -217,7 +212,8 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       sfx.click();
       if (reset) {
         const max = data().cyc?.[QUEST.cycle]?.maxL || 1;
-        region = Math.min(BIOMES.length - 1, Math.floor((max - 1) / CHAPTER_SIZE));
+        const at = QUEST_REGIONS.findIndex(({ levels }) => max <= levels.at(-1));
+        region = at < 0 ? QUEST_REGIONS.length - 1 : at;
       }
       renderBoard();
       open('quests', 'scrQuests');

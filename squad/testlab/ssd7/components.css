@@ -1,0 +1,557 @@
+html,
+body {
+  margin: 0;
+  background: #030b16;
+}
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+.ssd {
+  background: var(--ink);
+  position: relative;
+  isolation: isolate;
+  width: min(100vw, 460px);
+  height: min(100dvh, 960px);
+  overflow: hidden;
+  color: var(--text);
+  box-shadow: 0 0 65px #0008;
+}
+.ssd #view,
+.ssd .shell {
+  height: 100%;
+}
+.ssd .shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  padding: var(--top) var(--pad) var(--bottom);
+}
+.ssd .art,
+.ssd .veil {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+}
+.ssd .veil {
+  z-index: -1;
+  background: linear-gradient(
+    var(--veil),
+    #03112882 18%,
+    transparent 37%,
+    transparent 49%,
+    var(--veil) 74%,
+    var(--deep) 95%
+  );
+}
+.ssd .inside .veil {
+  background: linear-gradient(#09182add, #071527ed 43%, var(--deep));
+}
+.ssd .rail,
+.ssd .lineup,
+.ssd button,
+.ssd .spread,
+.ssd .stack {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+}
+.ssd .spread,
+.ssd .rail {
+  justify-content: space-between;
+}
+.ssd .stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+.ssd .gap {
+  flex: 1;
+}
+.ssd .scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding: var(--md) 0;
+}
+.ssd button {
+  padding: 0;
+  justify-content: center;
+  min-height: var(--touch);
+  min-width: var(--touch);
+  transition: filter var(--ease);
+  touch-action: manipulation;
+}
+.ssd button:focus-visible {
+  outline-offset: -2px;
+}
+.ssd button:active {
+  filter: brightness(0.72);
+}
+.ssd .gold {
+  color: var(--gold);
+}
+.ssd .ice {
+  color: var(--accent);
+}
+.ssd .danger {
+  color: var(--hot);
+}
+.ssd .primary {
+  color: var(--ink);
+  border-radius: var(--radius);
+  background: linear-gradient(110deg, #ffe29a, var(--sun));
+  min-height: 56px;
+  font-weight: 820;
+  font-size: var(--lead);
+  box-shadow:
+    inset 0 2px #fff7,
+    0 3px #ad6823;
+  width: 100%;
+  padding: 0 var(--md);
+  margin-bottom: 4px;
+}
+.ssd .pad {
+  margin: var(--lg) 0;
+}
+.ssd .glass {
+  border-radius: var(--radius);
+  background: var(--glass);
+  padding: var(--md);
+}
+.ssd .face {
+  width: var(--size, 44px);
+  height: var(--size, 44px);
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--gold);
+  background-size: var(--zoom, 210%);
+  background-position: var(--focus, 50% 5%);
+  background-color: #304965;
+}
+.ssd .item {
+  width: 100%;
+  text-align: left;
+  gap: var(--md);
+  min-height: 64px;
+  padding: var(--sm) 0;
+  font-weight: 600;
+}
+.ssd .item small {
+  display: block;
+  margin-top: 2px;
+}
+.ssd .item > span:last-child {
+  text-align: right;
+  color: var(--accent);
+  font-size: var(--label);
+  flex: none;
+}
+.ssd .list {
+  display: grid;
+  gap: var(--sm);
+}
+.ssd .tabs {
+  display: flex;
+  gap: var(--lg);
+  margin: var(--sm) 0;
+  color: var(--muted);
+}
+.ssd .tabs button {
+  border-bottom: 2px solid transparent;
+  font-size: var(--label);
+}
+.ssd [aria-pressed='true'] {
+  color: var(--gold);
+}
+.ssd .tabs [aria-pressed='true'] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.ssd nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sm);
+  margin-top: var(--md);
+  color: var(--muted);
+}
+.ssd nav button {
+  flex-direction: column;
+  gap: var(--xs);
+  min-height: 62px;
+  font-size: var(--label);
+  position: relative;
+}
+.ssd nav [aria-pressed='true']:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 2px;
+  background: currentColor;
+}
+.ssd nav svg {
+  width: 25px;
+  height: 25px;
+}
+.ssd dialog {
+  position: absolute;
+  inset: auto 0 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  max-height: 88%;
+  border: none;
+  padding: var(--md) var(--pad) calc(var(--bottom) + var(--md));
+  background: linear-gradient(var(--soft), var(--ink));
+  color: var(--text);
+  border-radius: 22px 22px 0 0;
+  z-index: var(--popup);
+  box-shadow: 0 0 0 110vmax #010915a8;
+  overscroll-behavior: contain;
+}
+.ssd dialog p {
+  margin: var(--md) 0 var(--xl);
+  color: var(--muted);
+}
+.ssd output:not(:empty) {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  background: var(--ink);
+  border-radius: var(--radius);
+  padding: var(--md) var(--lg);
+  font-size: var(--label);
+  pointer-events: none;
+  z-index: var(--feedback);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ssd * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.ssd input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--sm);
+  margin-bottom: var(--md);
+  border: 1px solid var(--hair);
+  background: var(--deep);
+  color: var(--text);
+  font: inherit;
+  border-radius: var(--sm);
+}
+.ssd .glyph,
+.ssd .ordnance,
+.ssd .building {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex: none;
+  filter: var(--lift);
+}
+.ssd .building {
+  background-size: 200%;
+  width: 46px;
+  height: 46px;
+  image-rendering: pixelated;
+}
+.ssd .ordnance {
+  height: 42px;
+  width: 42px;
+}
+.ssd .item > span:last-child,
+.ssd .spread > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--xs);
+}
+.ssd .item span .glyph,
+.ssd .spread span .glyph,
+.ssd .funds .glyph {
+  width: 21px;
+  height: 21px;
+}
+.ssd nav .glyph {
+  height: 36px;
+  width: 36px;
+}
+.ssd nav button {
+  padding-top: var(--xs);
+}
+.ssd nav [aria-pressed='true'] {
+  background: linear-gradient(#ffbe4526, transparent);
+}
+.ssd nav [aria-pressed='true']:before {
+  width: 64%;
+}
+.ssd nav button:not([aria-pressed='true']) .glyph {
+  filter: saturate(0.64) brightness(0.89);
+}
+.ssd .primary {
+  background: linear-gradient(175deg, #ffeaa6, #ffbd41 70%, #ffae34);
+  box-shadow:
+    inset 0 2px #fff8,
+    inset 0 -2px #ffda80,
+    0 3px #a65a22,
+    0 4px 18px #0005;
+  color: #33210f;
+}
+.ssd .rail h1,
+.ssd .rail h2,
+.ssd .summary,
+.ssd .page .rail,
+.ssd .page .scroll {
+  text-shadow: var(--shade);
+}
+.ssd .item {
+  border-bottom: 1px solid #d9ecff19;
+}
+.ssd .item:last-child {
+  border: 0;
+}
+.ssd .item + .item,
+.ssd .item + .primary,
+.ssd .list + .primary,
+.ssd .stack > .primary:first-child {
+  margin-top: var(--sm);
+}
+.ssd .list > .item {
+  margin: 0;
+}
+.ssd .list {
+  gap: var(--sm);
+}
+.ssd dialog {
+  border-top: 1px solid var(--hair);
+  background: linear-gradient(155deg, #203857, var(--ink) 56%);
+  overflow-y: auto;
+}
+.ssd dialog > .primary {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+.ssd .rail > .gap {
+  min-width: 0;
+}
+.ssd .face {
+  background-repeat: no-repeat;
+}
+.ssd .page .art {
+  bottom: 47%;
+  background-position: 50% 40%;
+}
+.ssd .page .veil {
+  background: linear-gradient(#030c1af5, #05132655 18%, var(--ink) 49%, var(--deep));
+}
+.ssd .page > .scroll {
+  margin-top: clamp(72px, 15dvh, 156px);
+  mask-image: linear-gradient(transparent, #000 12px, #000 97%, transparent);
+}
+.ssd .page > .scroll:has(.summary) {
+  margin-top: clamp(36px, 9dvh, 108px);
+}
+.ssd .page .scroll > .summary {
+  padding-bottom: var(--md);
+}
+.ssd .page .item,
+.ssd .page .spread,
+.ssd .page .kicker {
+  position: relative;
+  isolation: isolate;
+}
+.ssd .page .scroll:before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(transparent 13%, #071427aa 27%, transparent 50%);
+  z-index: -1;
+}
+.ssd .switch {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+}
+.ssd .switch:after {
+  content: '';
+  width: 46px;
+  height: 26px;
+  background: center/contain no-repeat url(../../assets/ui/controls/control-toggle-off.png);
+}
+.ssd .switch[data-on='true']:after {
+  background-image: url(../../assets/ui/controls/control-toggle-on.png);
+}
+.ssd .switch[data-on='false'] {
+  color: var(--muted);
+}
+.ssd .thumb {
+  width: 68px;
+  height: 50px;
+  border-radius: var(--sm);
+  background: center/cover;
+}
+.ssd .rail + .scroll {
+  flex: 1;
+}
+.ssd .item:active {
+  background: #85cfff22;
+}
+/* Circular crops of the JOIN_ART stills, centered on the eyes. */
+.ssd .face {
+  --zoom: 318%;
+  --focus: 50% 12%;
+}
+.ssd .fox {
+  --zoom: 285%;
+  --focus: 44% 3%;
+}
+.ssd .bori {
+  --zoom: 258%;
+  --focus: 47% 3%;
+}
+.ssd .nabi {
+  --zoom: 280%;
+  --focus: 51% 3%;
+}
+.ssd .penguin {
+  --focus: 47% 4%;
+}
+.ssd .cat {
+  --focus: 47% 2%;
+}
+.ssd .sprite {
+  --zoom: 270%;
+  --focus: 44% 4%;
+}
+.ssd .newt {
+  --focus: 52% 8%;
+}
+.ssd .puppy {
+  --zoom: 250%;
+  --focus: 49% 3%;
+}
+.ssd dialog:has(.tabs) {
+  overflow: hidden;
+  display: none;
+}
+.ssd dialog[open]:has(.tabs) {
+  display: flex;
+  flex-direction: column;
+}
+.ssd dialog:has(.tabs) .list {
+  overflow: auto;
+  min-height: 0;
+}
+.ssd dialog:has(.tabs) > .primary {
+  position: relative;
+  flex: none;
+}
+.ssd dialog .tabs {
+  flex: none;
+}
+.ssd dialog:has(.history) {
+  max-height: 80%;
+}
+.ssd button[aria-label] {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.ssd button[aria-label] .glyph {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.ssd .primary:not(.sortie) {
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+  isolation: isolate;
+  color: #321f0a;
+}
+.ssd .primary:not(.sortie)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: solid transparent;
+  border-width: 0 42px;
+  border-image: url(../../assets/ui/buttons/button-primary-gold.png) 0 65 fill stretch;
+  filter: var(--lift);
+}
+.ssd .primary.sortie {
+  background: transparent url(sortie.svg) center/contain no-repeat;
+  color: #fffce0;
+  text-shadow:
+    0 2px 1px #9a3600,
+    0 0 4px #b22d08;
+  box-shadow: none;
+  filter: var(--lift);
+  width: 100%;
+  aspect-ratio: 2.5;
+  min-height: 48px;
+  margin: 0;
+}
+.ssd dialog.equipment[open] {
+  height: min(78%, 610px);
+  max-height: 78%;
+}
+.ssd dialog.equipment > .rail {
+  flex: none;
+}
+.ssd dialog.equipment .list {
+  display: block;
+  flex: 1;
+}
+.ssd .ability {
+  padding-block: var(--sm);
+  border-top: 1px solid var(--hair);
+  text-align: left;
+}
+.ssd .ability b {
+  color: var(--gold);
+}
+.ssd .ability small {
+  float: right;
+}
+.ssd .ability p {
+  font-size: var(--label);
+  margin-top: var(--xs);
+}
+.ssd :is(.scroll, dialog, .equipment .list, .dossier, .roster) {
+  scrollbar-width: none;
+}
+.ssd .scrollHint {
+  position: absolute;
+  z-index: var(--feedback);
+  pointer-events: none;
+  border-radius: 4px;
+  width: 3px;
+  background: #b9d6ff30;
+}
+.ssd .scrollHint[hidden] {
+  display: none;
+}
+.ssd .scrollHint.horizontal {
+  height: 3px;
+}
+.ssd .scrollHint i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  border-radius: inherit;
+  box-shadow: 0 0 4px #051329;
+}

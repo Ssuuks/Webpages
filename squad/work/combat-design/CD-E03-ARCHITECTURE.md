@@ -137,7 +137,7 @@ A01(현행 main.js) ─ G01/G02/G03(현행 core.js 모드 생성·카드·전선
 ```js
 createBattle({ config, content })          // → BattleSession
 restoreBattle({ checkpoint, content })     // 버전·identity·참조·유한성 불일치는 거절(자동 초기화 없음)
-session.step(input)                        // input {dir, tx, skill:boolean} — 기존 입력 형태 유지
+session.step(input)                        // input {dir, tx, skill?:boolean, autoSkill?:boolean} — 수동은 그대로, 옵트인 자동만 추가
 session.command(cmd)                       // typed mode/loadout 명령(§4.3). 거절 시 상태 불변, {ok:false,reason}
 session.view()      // 읽기 전용 projection(BP). session.cues() — tick의 표현 cue(legacy `t` 형태 포함)
 session.facts()     // 모드·UI용 읽기 전용 사실(N, phase, segment, boss, offer, hero 버튼 …)

@@ -150,13 +150,13 @@ function admitSlots(abilities, reactions, plans, guided, prefix, allowFrom) {
   const seen = new Set();
   const slots = abilities.map((a, i) => {
     const f = prefix + 'abilities.' + i;
-    if (!a || Object.keys(a).some(k => k !== 'ability' && k !== 'auto' && k !== 'riders' && !(allowFrom && k === 'from'))) bad(f, allowFrom ? 'ability/auto/from/riders only' : 'ability/auto/riders only');
+    if (!a || Object.keys(a).some(k => k !== 'ability' && k !== 'auto' && k !== 'riders' && k !== 'attack' && !(allowFrom && k === 'from'))) bad(f, allowFrom ? 'ability/auto/from/riders/attack only' : 'ability/auto/riders/attack only');
     const p = plans.abilities.get(a.ability);
     if (!p) bad(f, 'unknown ability ' + a.ability);
     if (seen.has(a.ability)) bad(f, 'duplicate ability slot');
     guided([a.ability], f);
     seen.add(a.ability);
-    return { ab: a.ability, auto: bool(a.auto, f + '.auto'), next: 0, rd: admitRiders(a.riders, p, plans, guided, f + '.riders'), from: a.from };
+    return { ab: a.ability, auto: bool(a.auto, f + '.auto'), next: 0, ...(a.attack === undefined ? {} : { atk: bounded(a.attack, MAX_MAGNITUDE, f + '.attack') }), rd: admitRiders(a.riders, p, plans, guided, f + '.riders'), from: a.from };
   });
   const reacts = reactions.map((a, i) => {
     if (!a || Object.keys(a).some(k => k !== 'on' && k !== 'ability')) bad(prefix + 'reactions.' + i, 'on/ability only');
@@ -216,6 +216,7 @@ export function createL2Session({ catalog, affinity, seed }) {
   };
   return runtime(catalog, plans, state);
 }
+/** 저장한 전투 엔진 상태를 카탈로그와 맞는지 검사한 뒤 되살린다. */
 export function restoreL2Session({ catalog, snapshot }) {
   if (!snapshot || snapshot.v !== L2_STATE_VERSION) bad('snapshot.v', 'unsupported L2 state version');
   if (snapshot.catalogHash !== catalog.contentHash || snapshot.rulesVersion !== catalog.rulesVersion || snapshot.schemaVersion !== catalog.schemaVersion)
@@ -237,7 +238,7 @@ export function restoreL2Session({ catalog, snapshot }) {
     if (!DEFENSE_TYPES.includes(e.defense)) bad(f + '.defense', 'unknown defense type');
     admitTargetMeta(e.targetMeta, f + '.targetMeta');
     const guided = guidanceCheck(plans, e.guidance, f + '.');
-    admitSlots(e.slots.map(x => ({ ability: x.ab, auto: x.auto, riders: x.rd })), e.reactions.map(r => ({ on: r.on, ability: r.ab })), plans, guided, f + '.', false);
+    admitSlots(e.slots.map(x => ({ ability: x.ab, auto: x.auto, riders: x.rd, attack: x.atk })), e.reactions.map(r => ({ on: r.on, ability: r.ab })), plans, guided, f + '.', false);
     for (const s of e.st) if (!plans.effects.has(s.e)) bad('snapshot.status', 'unknown effect ' + s.e);
   }
   if (shapeTotal > MAX_SHAPE_CIRCLES) bad('snapshot.shape', 'shape budget exceeded');
@@ -300,8 +301,8 @@ function runtime(catalog, plans, state) {
   }
   function candidates(minX, minZ, maxX, maxZ) { ensureGrid(); return grid.query(minX, minZ, maxX, maxZ).map(i => gridList[i]); }
 
-  function stats(e) {
-    let attack = e.base.attack, attackSpeed = e.base.attackSpeed, moveSpeed = e.base.moveSpeed, canMove = true, canAttack = true;
+  function stats(e, baseAttack = e.base.attack) {
+    let attack = baseAttack, attackSpeed = e.base.attackSpeed, moveSpeed = e.base.moveSpeed, canMove = true, canAttack = true;
     // Saturate after every factor (E02-07R): never Infinity, so a later 0 factor yields 0, not NaN.
     const mul = (v, m) => Math.min(v * m, MAX_DERIVED);
     for (const s of e.st) {
@@ -448,9 +449,14 @@ function runtime(catalog, plans, state) {
       case 'stat': case 'restrict': addStatus(rec, f, ctx, 0); break;
       case 'displace': {
         if (!rec.displaceable) break;
-        const [ux, uz] = unit(rec.x - ctx.ox, rec.z - ctx.oz, ctx.dx, ctx.dz);
-        rec.x = rec.px = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.x + ux * op.distance));
-        rec.z = rec.pz = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.z + uz * op.distance)); gridDirty = true;
+        const rx = rec.x - ctx.ox, rz = rec.z - ctx.oz;
+        const [ux, uz] = unit(rx, rz, ctx.dx, ctx.dz);
+        // Pull is relative to the actual hit/area origin, never past its center.
+        const pull = op.direction === 'pull', dist = pull ? Math.hypot(rx, rz) : op.distance;
+        if (pull && dist <= EPS) break;
+        const delta = pull ? -Math.min(dist, op.distance) : op.distance;
+        rec.x = rec.px = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.x + ux * delta));
+        rec.z = rec.pz = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.z + uz * delta)); gridDirty = true;
         emit({ type: 'displace', tgt: rec.id, src: ctx.src, ab: ctx.ab, x: rec.x, z: rec.z });
         break;
       }
@@ -560,10 +566,11 @@ function runtime(catalog, plans, state) {
     for (const c of e.sh) if (test({ x: q.x + c.x, z: q.z + c.z, r: c.r })) return true;
     return false;
   }
-  function autoAim(src, p) {
+  function autoAim(src, p, lead) {
     // Continuous forward projectiles do not depend on an eligible target; collision still resolves normally.
     if (p.autoTrigger === 'continuous') return {};
     const R = p.range, fz = facing(src);
+    const frontOnly = lead?.frontOnly === true && p.mode === 'point' && p.id === lead.ability;
     // Aiming only reads candidates; no nested grid query before iteration ends.
     ensureGrid();
     const ids = grid.query(src.x - R, src.z - R, src.x + R, src.z + R);
@@ -571,7 +578,8 @@ function runtime(catalog, plans, state) {
     for (const ix of ids) {
       const e=gridList[ix];
       if (!eligible(src.team, src.id, p, e) || !inRange(src, p, e)) continue;
-      if (p.mode === 'forward' && (e.z - src.z) * fz < 0) continue;
+      const forward = (e.z - src.z) * fz;
+      if ((p.mode === 'forward' && forward < 0) || (frontOnly && forward <= 0)) continue;
       if (p.select === 'mostInjured' && (e.vitals !== 'hp' || e.hp >= e.maxHp)) continue;
       // Untargeted slots need only proof that an eligible body is present;
       // the selected id/position never becomes part of this activation.
@@ -584,15 +592,25 @@ function runtime(catalog, plans, state) {
     }
     if (!best) return null;
     if (p.mode === 'target') return { targetId: best.id };
-    if (p.mode === 'point') return { x: best.x, z: best.z };
+    if (p.mode === 'point') {
+      // Optional per-run lead uses the full warning time and is committed once.
+      const predicts = best.id === lead?.id && p.id === lead.ability &&
+        p.delivery.kind === 'area' && p.delivery.anchor === 'fixed' && lead.vz > 0;
+      if (predicts) {
+        let z = best.z + lead.vz * p.delivery.delay;
+        if (frontOnly && (z - src.z) * fz < 0) z = src.z;
+        return {x:best.x,z,scale:lead.scale};
+      }
+      return {x:best.x,z:best.z};
+    }
     return {};
   }
-  function activate(src, p, aim, depth, rd = []) {
-    const st = stats(src), fz = facing(src);
+  function activate(src, p, aim, depth, rd = [], slotAttack) {
+    const st = stats(src, slotAttack), fz = facing(src);
     let dx = 0, dz = fz, px = src.x, pz = src.z, tgt = null;
     if (p.mode === 'target') { const e = index.get(aim.targetId); tgt = e.id; px = e.x; pz = e.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
     else if (p.mode === 'point') { px = aim.x; pz = aim.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
-    const unitAmount = st.attack * p.coef; // per projectile / pulse / instant application; never divided by shot count
+    const unitAmount = st.attack * p.coef * (aim.scale ?? 1); // per projectile / pulse / instant application; never divided by shot count
     if (!Number.isFinite(unitAmount)) bad('activation', 'non-finite damage'); // unreachable: bounded admission + saturation
     const id = state.nextId++;
     // S7 root: a fresh activation is its own root; S3: the slot riders are snapshotted on the act (act.rd).
@@ -631,14 +649,22 @@ function runtime(catalog, plans, state) {
     const [bx, bz] = p.mode === 'point' ? unit(act.px - src.x, act.pz - src.z, act.dx, act.dz) : [act.dx, act.dz];
     // S9 (§6.15-2): parallel origins across the source width read from the CURRENT shape at shot creation.
     const lane = p.lane, w = lane ? (lane.from === 'body' ? bodyHalfX(src.r, src.sh) + lane.pad : lane.half) : 0;
+    // A swept lane fires each activation from one sector of the width in turn. The turn is this source's own activation
+    // count in the ledger (saved with the run), so a restored run keeps the beat.
+    const sweep = lane?.sweep ?? 1, fired = sweep > 1 ? ledgerOf(src.id)?.byAbility[p.id]?.activations ?? 1 : 1;
+    const half = w / sweep, mid = -w + (2 * ((fired - 1) % sweep) + 1) * half;
     for (let i = 0; i < p.volley; i++) {
-      const [dx, dz] = rotate(bx, bz, fanAngle(i, p.volley, p.spread));
+      let u = 0;
+      if (lane) {
+        const j = frac(act.id * 0.618034 + i * 0.381966) - 0.5;
+        u = mid - half + ((i + 0.5 + lane.jitter * j) / p.volley) * 2 * half;
+      }
+      // With a lane, the fan opens away from the shooter's centre line (the left side leans left): never converge, then spread.
+      const angle = sweep > 1 ? (w > 0 ? -p.spread / 2 * (u / w) : 0) : (lane ? -1 : 1) * fanAngle(i, p.volley, p.spread);
+      const [dx, dz] = rotate(bx, bz, angle);
       credit(src.id, null, 'shots', 1);
       let sx = src.x, sz = src.z;
-      if (lane) {
-        const j = frac(act.id * 0.618034 + i * 0.381966) - 0.5, u = -w + ((i + 0.5 + lane.jitter * j) / p.volley) * 2 * w;
-        sx += u * bz; sz -= u * bx; // perpendicular to the base direction (forward ally: +x)
-      }
+      if (lane) { sx += u * bz; sz -= u * bx; } // perpendicular to the base direction (forward ally: +x)
       if (d.kind === 'projectile') {
         // Point mode: travel to the committed point; a circle impact detonates there if nothing is struck first.
         const toPoint = p.mode === 'point' ? Math.hypot(act.px - src.x, act.pz - src.z) : Infinity;
@@ -650,6 +676,7 @@ function runtime(catalog, plans, state) {
         for (const f of p.onProjectile) applyEffect(ctx, f, src);
       } else if (d.kind === 'instant') {
         const [ox, oz] = shapeOrigin(act, p, src);
+        if (p.shape.kind !== 'single') emit({ type: 'shapeFx', phase: 'instant', src: act.src, ab: act.ab, act: act.id, x: ox, z: oz, dx, dz });
         applyShape(act, p, ox, oz, dx, dz, act.unit);
       } else {
         // One compressed record per area: pulse k fires at t0 + k*interval (E02-V3-01: records per area = 1, not pulses).
@@ -670,6 +697,7 @@ function runtime(catalog, plans, state) {
         if (act.halt || !src || !src.alive || !stats(src).canAttack) { state.work--; haltAct(act); release(act); return; }
         [ox, oz] = shapeOrigin(act, p, src);
       }
+      emit({ type: 'shapeFx', phase: 'pulse', src: act.src, ab: act.ab, act: act.id, x: ox, z: oz, dx: item.dx, dz: item.dz, pulse: item.k });
       applyShape(act, p, ox, oz, item.dx, item.dz, act.unit);
       item.k++;
       item.at = item.t0 + item.k * p.delivery.interval; // same schedule as uncompressed pulses: (t + delay) + k*interval
@@ -696,14 +724,15 @@ function runtime(catalog, plans, state) {
       if (inside) hits.push([e === opt.must ? -1 : nearOf(ox, oz, e, q), e]);
     }
     hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
-    for (let i = 0; i < hits.length && i < sh.maxTargets; i++) hitTarget(act, p, hits[i][1], amount, ox, oz, dx, dz);
+    for (let i = 0; i < hits.length && i < sh.maxTargets; i++) hitTarget(act, p, hits[i][1], amount, ox, oz, dx, dz, opt.proj ?? null);
   }
-  function hitTarget(act, p, e, amount, ox, oz, dx, dz) {
+  /** proj: id of the projectile that really touched (direct or its own blast); chain and follow-up hits have none. */
+  function hitTarget(act, p, e, amount, ox, oz, dx, dz, proj = null) {
     if (!eligible(act.team, act.src, p, e)) return false;
     const hostile = p.filter === 'hostile';
     credit(act.src, act.ab, 'hits', 1);
     const hitId = ++state.hitSeq; // S7: own counter, never nextId (entity/act/projectile ids unchanged)
-    if (hostile) emit({ type: 'hit', tgt: e.id, src: act.src, ab: act.ab, act: act.id, root: act.root, hitId, amount });
+    if (hostile) emit({ type: 'hit', tgt: e.id, src: act.src, ab: act.ab, act: act.id, root: act.root, hitId, amount, x: e.x, z: e.z, ...(proj === null ? {} : { proj, cx: ox, cz: oz }) });
     const ctx = ctxOf(act, p, amount, ox, oz, dx, dz);
     ctx.hitId = hitId;
     ctx.hitTarget = e;
@@ -818,8 +847,8 @@ function runtime(catalog, plans, state) {
       let done = false;
       for (const [s, e] of hits) {
         const cx = pr.x + (x1 - pr.x) * s, cz = pr.z + (z1 - pr.z) * s;
-        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg, { must: e, s: s * f }); done = true; break; }
-        if (!hitTarget(act, p, e, pr.dmg, cx, cz, pr.dx, pr.dz)) continue;
+        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg, { must: e, s: s * f, proj: pr.id }); done = true; break; }
+        if (!hitTarget(act, p, e, pr.dmg, cx, cz, pr.dx, pr.dz, pr.id)) continue;
         runChain(act, p, e, pr.dmg, pr.dx, pr.dz);
         pr.hits.push(e.id); pr.pierce--; pr.dmg *= d.retain;
         if (pr.pierce === 0) { done = true; break; }
@@ -828,7 +857,7 @@ function runtime(catalog, plans, state) {
         pr.x = x1; pr.z = z1; pr.left -= step;
         if (pr.left <= EPS) {
           done = true;
-          if (pr.det) { emit({ type: 'detonate', proj: pr.id, src: pr.src, ab: pr.ab, x: pr.x, z: pr.z }); applyShape(act, p, pr.x, pr.z, pr.dx, pr.dz, pr.dmg, { s: f }); } // judged at arrival time f (E02-V4-01)
+          if (pr.det) { emit({ type: 'detonate', proj: pr.id, src: pr.src, ab: pr.ab, x: pr.x, z: pr.z }); applyShape(act, p, pr.x, pr.z, pr.dx, pr.dz, pr.dmg, { s: f, proj: pr.id }); } // judged at arrival time f (E02-V4-01)
           else emit({ type: 'expire', proj: pr.id, src: pr.src, ab: pr.ab });
         }
       }
@@ -848,16 +877,16 @@ function runtime(catalog, plans, state) {
       if (q.kind === 'shot') { state.work--; shot(act, p); release(act); } else runPulse(q, act, p);
     }
   }
-  function autoFire() {
+  function autoFire(lead) {
     for (const e of state.entities) {
       if (!e.alive || !e.slots.length) continue;
       for (const slot of e.slots) {
         if (!e.alive || !slot.auto || slot.next > state.t + EPS || firedNow(e, slot.ab)) continue;
         const st = stats(e);
         if (!st.canAttack) break;
-        const p = plan(slot.ab), aim = autoAim(e, p);
+        const p = plan(slot.ab), aim = autoAim(e, p, lead);
         if (!aim || saturated(e, p)) continue;
-        activate(e, p, aim, 0, slot.rd);
+        activate(e, p, aim, 0, slot.rd, slot.atk);
         markFired(e, slot.ab);
         const period = periodOf(p, st);
         slot.next = slot.next + period > state.t ? slot.next + period : state.t + period;
@@ -972,9 +1001,9 @@ function runtime(catalog, plans, state) {
       const fired = {};
       e.slots = slots.map(sl => {
         const was = old.get(sl.ab);
-        if (was) { if (own(e.fired, sl.ab)) fired[sl.ab] = e.fired[sl.ab]; return { ab: sl.ab, auto: sl.auto, next: was.next, rd: sl.rd }; }
-        if (sl.from !== undefined) return { ab: sl.ab, auto: sl.auto, next: old.get(sl.from).next, rd: sl.rd };
-        return { ab: sl.ab, auto: sl.auto, next: state.t, rd: sl.rd };
+        if (was) { if (own(e.fired, sl.ab)) fired[sl.ab] = e.fired[sl.ab]; return { ab: sl.ab, auto: sl.auto, next: was.next, rd: sl.rd, ...(sl.atk === undefined ? {} : { atk: sl.atk }) }; }
+        if (sl.from !== undefined) return { ab: sl.ab, auto: sl.auto, next: old.get(sl.from).next, rd: sl.rd, ...(sl.atk === undefined ? {} : { atk: sl.atk }) };
+        return { ab: sl.ab, auto: sl.auto, next: state.t, rd: sl.rd, ...(sl.atk === undefined ? {} : { atk: sl.atk }) };
       });
       e.fired = fired;
       e.reactions = reactions;
@@ -1014,17 +1043,17 @@ function runtime(catalog, plans, state) {
         a = { x: aim.x, z: aim.z };
       } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
       if (saturated(e, p)) return { ok: false, reason: 'saturated' };
-      const act = activate(e, p, a, 0, slot.rd);
+      const act = activate(e, p, a, 0, slot.rd, slot.atk);
       markFired(e, abilityId);
       slot.next = state.t + periodOf(p, st);
       return { ok: true, act };
     },
     /** One fixed step (kernel DT). Order: clock, statuses, scheduled shots/pulses, auto activations, projectiles, contacts, cleanup. */
-    step() {
+    step(lead) {
       state.tick++; state.t += DT;
       tickStatuses();
       runQueue();
-      autoFire();
+      autoFire(lead);
       moveProjectiles();
       contacts();
       if (state.entities.some(e => !e.alive)) {
@@ -1059,7 +1088,35 @@ function runtime(catalog, plans, state) {
     },
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, act: p.act, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
     /** S4-like read-only slot view (CD-E03 §6.11 S4 is conditional; E04 tests and BA read slots through this). */
-    slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]) })) : undefined; },
+    slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]), ...(x.atk === undefined ? {} : { attack: x.atk }) })) : undefined; },
+    /** Read-only fixed circular areas; bounds are the first and final scheduled pulses. */
+    fixedCircleAreas(abilities) {
+      const out = [];
+      for (const q of state.queue) {
+        if (q.kind !== 'pulse' || !q.fixed) continue;
+        const act = state.acts[q.act];
+        if (!abilities.has(act.ab)) continue;
+        const p = actPlan(act);
+        if (p.shape.kind !== 'circle') continue;
+        out.push({ id:act.id, x:q.ox, z:q.oz, radius:p.shape.radius,
+          from:q.t0, until:q.t0+(q.n-1)*p.delivery.interval });
+      }
+      return out;
+    },
+    /** Read-only presentation of a fixed, already-fired area travelling to its first impact. */
+    pendingFixedImpacts(ability) {
+      const out = [];
+      for (const q of state.queue) {
+        if (q.kind !== 'pulse' || !q.fixed || q.k !== 0) continue;
+        const act = state.acts[q.act];
+        if (act.ab !== ability) continue;
+        const src = index.get(act.src);
+        const delay = actPlan(act).delivery.delay;
+        out.push({id:q.act, src:act.src, x:q.ox, z:q.oz, at:q.at, launchAt:q.at-delay,
+          ox:src?.x ?? null, oz:src?.z ?? null});
+      }
+      return out;
+    },
     pending() { return state.queue.map(q => Object.freeze({ at: q.at, kind: q.kind, act: q.act, ab: state.acts[q.act].ab, remaining: q.kind === 'pulse' ? q.n - q.k : 1 })); },
     /** Scheduled work counted against MAX_PENDING: queued records + live projectiles + shots not yet fired. */
     load() { return state.work; },

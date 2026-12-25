@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareLevel} from '../../assets/core.js';
+import {prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
 import {productBindings,projectWeaponModifiers} from '../../assets/battle/product.js';
 import {C1_LEVELS} from '../../assets/c1.js';
 import {HEROES,PETS,UNITS} from '../../assets/roster.js';
@@ -11,9 +12,9 @@ test('Test Lab input clamps and rejects unregistered IDs',()=>{
   assert.equal(c.level,C1_LEVELS);assert.equal(c.troops,1);assert.equal(c.hero,'');assert.equal(c.scenario,'stage');assert.equal(c.foeCount,60);assert.equal(c.weapon,'rifle');
 });
 test('actual level is an isolated copy, all scenario presets leave cached product level unchanged',()=>{
-  const original=structuredClone(prepareLevel(15,1));
+  const original=structuredClone(prepareLevel(15,1)),product=prepareC01CampaignLevel(15);
   for(const scenario of SCENARIOS){const lv=createLabLevel({level:15,scenario});assert.notEqual(lv,prepareLevel(15,1));assert.equal(lv.L,15);}
-  assert.deepEqual(createLabLevel({level:15,scenario:'stage'}),original);assert.deepEqual(prepareLevel(15,1),original);
+  assert.deepEqual(createLabLevel({level:15,scenario:'stage'}),product);assert.deepEqual(prepareLevel(15,1),original);
 });
 test('all presets execute actual production BR ticks and deterministic repeat',()=>{
   for(const scenario of SCENARIOS){
@@ -59,4 +60,13 @@ test('every discovered weapon and ammo uses the production modifier path and sta
 test('unconnected catalog entries cannot silently be selected as playable',()=>{
   for(const [field,list] of [['hero',HERO_LIST],['support',SUPPORT_LIST],['special',SPECIAL_LIST]])
     for(const x of list.filter(x=>!x.available))assert.equal(normalizeConfig({[field]:x.id})[field],'');
+});
+test('the lab plays the chapter one map the game plays, and display and battle share it',()=>{
+  for(const level of [10,14,30]){
+    const map=prepareC01CampaignLevel(level),run=launchLab(content,{level,troops:12,hero:'mungchi',v3:true});
+    const stage=run.session.checkpoint().battle.config.stage;
+    assert.deepEqual(run.level,map);assert.equal(run.level.mapType,map.mapType);
+    assert.deepEqual(stage.foes.map(f=>f.z),map.foes.map(f=>f.z));
+    assert.deepEqual(stage.rows.map(r=>r.cells.map(c=>c.value)),run.screen.rows.map(r=>r.cells.map(c=>c.v)));
+  }
 });

@@ -11,8 +11,8 @@
   4. 세계 단위 크기(f배)의 2배(DPR 2)로 줄여(premultiplied — 테두리가 검어지지 않게) 한 장에 담는다.
      원본보다 크게 늘리지는 않는다(늘림은 그리는 쪽이 한다).
 
-SPEC의 f = 세계 단위 / 원본 픽셀. 세계는 너비 400 단위(townworld.js WORLD_W).
-새 시트를 더하면: art-src/town/에 넣고 SPEC에 줄을 더한 뒤 다시 돌린다. townworld.js는 이름으로 찾는다(없는 이름은 그리지 않는다).
+SPEC의 f = 세계 단위 / 원본 픽셀. 세계는 너비 400 단위(archive/assets/townworld.js WORLD_W).
+새 시트를 더하면: art-src/town/에 넣고 SPEC에 줄을 더한 뒤 다시 돌린다. 옛 마을 지도(archive/assets/townworld.js)는 이름으로 찾는다(없는 이름은 그리지 않는다).
 """
 import json, os, sys
 from collections import deque

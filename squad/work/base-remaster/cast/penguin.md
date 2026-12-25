@@ -1,5 +1,7 @@
 # BR3 방울(penguin) 독립 시나리오 원고
 
+> **2026-12-17 사용자 승인 — 전투 기본 공격 리워크(설계 정본, 제품 구현 전):** 기본 공격은 무전으로 포격을 호출하여 지정 지점에 범위 피해를 준다. 직접 포탄을 손으로 발사하지 않는 표현을 우선한다. 기존 집중 포격·로켓병 공속·충전 지원 유지. [CD-HR2 전투 스펙](../../combat-design/CD-HR2-HERO-REWORK.md)이 아래 과거 기본 공격 기술 및 전투 아트 요구와 충돌할 경우 우선한다. 인물의 과거·인연·대사·해금은 변경하지 않는다.
+
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 24/당시 21세. 사고 뒤 정상 통신 근무. 대침식 뒤 별도 통신 시설에서 자발적으로 방송하며 응답을 기다림. 사흘 무응답 경험 유지, 총 고립 기간 HOLD. 일상 방송은 밤 방송 아님. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 **P02 최신 사용자 승인:** 아무도 없는 통신 시설에서 떠날 수 있었으나 스스로 방송을 계속하며 응답을 기다렸다. 나비와 같은 부대, 별도 근무 시설. 살아 있는 방울의 일상 통신은 초자연적 밤 방송과 별개. 사흘 무응답의 구체 과거는 기존 인연4/캠프3 공개 유지, 현재 혼자 있던 총기간 미확정. 부대 책임자=빙수 정체는 C2 공개. C1에서는 나비와 방울 모두 설인의 정체를 모른다. C2 교대 인계·생환·요양은 [메인 원고](../../../lore/SCENARIO.md) 소유; 떠난 세부 이유 HOLD.
@@ -11,7 +13,7 @@
 
 ## A. 인물과 연기
 
-24세 성인 여성. 눈보라 기지 막내 통신병, 공격형. 하늘색 털모자·헤드셋·큰 무전기·털 파카 유지. 밝은 해요체, 지휘관님/나비 언니. 일할 때는 간명한 무전어, 평소에는 해요체의 길고 신나는 이야기. 밝은 소녀계는 연기 유형이지 연령 변경이 아니다. 사람들을 좋아하고 사소한 하루를 즐긴다. 다른 사람의 소소한 행복을 발견하고 좋은 소식을 나누는 것이 핵심. 관심이 앞서거나 대답을 기다리는 작은 생활 버릇은 매력의 일부이지 인연을 통해 교정해야 할 성장 목표가 아니다. 누구에게나 친절하며 지휘관에게는 함께한 시간이 특별하다는 마음을 솔직히 표현한다. 딸깍의 자기애·놀이·갸루식 밝음과 달리 타인의 행복과 평범한 일상 자체를 즐긴다. 메가데레·포격 덕후·군인 과몰입으로 전환하지 않는다. 취향은 다른 사람 말투 흉내, 노래, 모자 아래 눌린 머리 같은 작은 생활 디테일. 억지 팬서비스나 과장된 미성년 연기 금지. 소식통이지 공식 기록 담당(쪽지)이 아니며 무전 장비 연구가 취미인 것도 아니다. 비극은 기존 사흘 무응답만 인연4/캠프3 공개 경로로 유지.
+24세 성인 여성. 눈보라 기지 막내 통신병, 공격형. 하늘색 털모자·헤드셋·큰 무전기·털 파카 유지. 밝은 해요체, 지휘관님/나비 언니. 일할 때는 간명한 무전어, 평소에는 해요체의 길고 신나는 이야기. 밝은 소녀계는 연기 유형이지 연령 변경이 아니다. 사람들을 좋아하고 사소한 하루를 즐긴다. 다른 사람의 소소한 행복을 발견하고 좋은 소식을 나누는 것이 핵심. 관심이 앞서거나 대답을 기다리는 작은 생활 버릇은 매력의 일부이지 인연을 통해 교정해야 할 성장 목표가 아니다. 누구에게나 친절하며 지휘관에게는 함께한 시간이 특별하다는 마음을 솔직히 표현한다. 딸깍의 자기애·놀이·갸루식 밝음과 달리 타인의 행복과 평범한 일상 자체를 즐긴다. 메가데레·포격 덕후·군인 과몰입으로 전환하지 않는다. 취향은 다른 사람 말투 흉내, 노래, 모자 아래 눌린 머리 같은 작은 생활 디테일. 억지 팬서비스나 과장된 미성년 연기 금지. 소식통이지 공식 기록 담당(쪽지)이 아니며 무전 장비 연구가 취미인 것도 아니다. 비극은 기존 사흘 무응답만 인연4/캠프3 공개 경로로 유지. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 
 표정: 기본 활짝 웃음, 신난 표정, 들켜 당황, 소식에서 빠졌을 때 입 삐죽, 일할 때 집중한 표정, 드물게 편안한 미소. 긴 설명보다 대사의 속도·길이 차이로 전문성을 표현. 지휘관 신규 발화·실명 없음. 무전 응답은 기존 신호나 지문/기존 캠프 답으로 표현한다.
 
@@ -70,7 +72,7 @@ location: "눈보라 기지 통신실 안, 짧은 회상형 컷"
 cast: ["penguin"]
 purpose: "통신실 밖의 발소리"
 conflictActionDecision: ["무전 응답 부재","문 밖 실제 발소리 인지","문으로 달려가 위치 알림"]
-lines: [{"who":"narr","text":"텅 빈 통신 시설. 방울이 헤드셋을 쓰고 마이크 앞에 앉아 있다."},{"who":"penguin","text":"여기는 눈보라 기지입니다! 오늘도 눈이 많이 내리고 있어요."},{"who":"penguin","text":"밖에 계신 분들은 따뜻하게 입으세요!"},{"who":"narr","text":"잠시 기다리지만 아무런 응답이 없다."},{"who":"penguin","text":"혹시 듣고 계신 분 있으면 대답해 주세요. 오버!"},{"who":"narr","text":"잡음만 들린다."},{"who":"penguin","text":"……오늘도 안 들리나?"},{"who":"narr","text":"그때 문밖에서 사람들의 목소리가 들린다."},{"who":"penguin","text":"어?"},{"who":"narr","text":"방울이 헤드셋을 벗고 달려간다."},{"who":"penguin","text":"여기 사람 있어요! 여기요!"}]
+lines: [{"who":"narr","text":"통신실 창 너머로 한 사람이 보였다."},{"who":"narr","text":"헤드셋을 쓰고 마이크 앞에 앉아 있었다."},{"who":"penguin","text":"여기는 눈보라 기지입니다! 오늘도 눈이 많이 내리고 있어요."},{"who":"penguin","text":"밖에 계신 분들은 따뜻하게 입으세요!"},{"who":"narr","text":"대답하는 사람은 없었다."},{"who":"penguin","text":"혹시 듣고 계신 분 있으면 대답해 주세요. 오버!"},{"who":"narr","text":"지지직. 잡음만 돌아왔다."},{"who":"penguin","text":"……오늘도 안 들리나?"},{"who":"narr","text":"문을 두드렸다."},{"who":"penguin","text":"어?"},{"who":"narr","text":"그 사람이 헤드셋을 벗고 달려왔다."},{"who":"penguin","text":"여기 사람 있어요! 여기요!"}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 27
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
@@ -96,7 +98,7 @@ location: "기지 통신실, 기존 합류 회상"
 cast: ["penguin"]
 purpose: "진짜 사람이 왔어요"
 conflictActionDecision: ["해당 실제 조건 또는 생활 상황 확인","방울이 반응","다음 행동 또는 관계의 의미 표현"]
-lines: [{"who":"narr","text":"통신 시설 앞. 방울이 실제로 들어온 사람들을 보고 헤드셋을 벗는다."},{"who":"penguin","text":"수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!"},{"who":"penguin","text":"다들 어디서 오셨어요? 그쪽에도 사람이 많아요?"},{"who":"narr","text":"방울이 무전기를 등에 멘다."},{"who":"penguin","text":"저도 같이 가면 안 돼요? 통신은 제가 맡을게요. 잘해요, 저!"}]
+lines: [{"who":"narr","text":"문이 열렸다. 그 사람이 우리를 한 명씩 쳐다봤다."},{"who":"penguin","text":"수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!"},{"who":"penguin","text":"다들 어디서 오셨어요? 그쪽에도 사람이 많아요?"},{"who":"narr","text":"그 사람이 커다란 무전기를 등에 멨다."},{"who":"penguin","text":"저 방울이라고 해요! 같이 가면 안 돼요?"},{"who":"penguin","text":"통신은 제가 맡을게요. 잘해요, 저!"}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 19
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
@@ -956,7 +958,7 @@ originalLine: "나비 언니, 표적 좌표 불러 드릴까요? 오버! / …�
 
 ```yaml
 sceneID: "br_penguin_pair_cat_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."],"firstOfferCandidate":"P03 L11~14"}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","2026-12-21 사용자 승인: 본편 승격(SCENARIO C1-P03 EP3). 원문 비교용으로 보존하며 별도 선택 장면으로 재생하지 않는다."],"firstOfferCandidate":"P03 L11~14"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.penguin[3] 소재 확장; 신규 공동 장면 후보"
@@ -1026,7 +1028,7 @@ lines: [{"who":"narr","text":"방울이 휴대 무전기를 내려놓고 잠시 
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 8
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn1_2","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1052,7 +1054,7 @@ lines: [{"who":"penguin","text":"송신탑에 불이 켜졌네요. 불이 켜졌
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn1_3","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1078,7 +1080,7 @@ lines: [{"who":"penguin","text":"오늘은 주민들 이름을 하나씩 불러 
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn1_4","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1104,7 +1106,7 @@ lines: [{"who":"penguin","text":"기계가 멈추니까 주변 소리가 들려�
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn1_5","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1130,7 +1132,7 @@ lines: [{"who":"penguin","text":"무전탑 개통! 이제 트럭에서도 무전
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 메인 원문 자체는 그대로, 중복 출력하지 않음."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 메인 원문 자체는 그대로, 중복 출력하지 않음."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.ending1","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1156,7 +1158,7 @@ lines: [{"who":"penguin","text":"저 방송이 나오고 나서 사람들이 멈
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.prologue2","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1182,7 +1184,7 @@ lines: [{"who":"penguin","text":"대장님이 돌아오셔서 다행이에요. �
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.dawn2_2","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1191,7 +1193,7 @@ canonRefs: ["story.js SCENES.dawn2_2","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_08"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1208,7 +1210,7 @@ lines: [{"who":"penguin","text":"…지금 하시는 말씀은 끝까지 듣고 
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.deulkkak","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1234,7 +1236,7 @@ lines: [{"who":"penguin","text":"먼 곳에 다녀오는 동료도 있겠죠. �
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.band2_2","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1260,7 +1262,7 @@ lines: [{"who":"penguin","text":"오늘은 사람들이 기다리라는 방송 �
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
+variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.ending2","TIMELINE.md","SCENARIO.md"]
 ```
@@ -1548,3 +1550,21 @@ originalLine: "밤. 진짜 불꽃놀이. 방울이 무전기를 끄고 지휘관
 - 교차 검수: 뭉치 소유 br_mungchi_pair_penguin_01/02 직접 대조 완료(01 우선, 02 선별 권고; 원고 미수정). 나비/쪽지 작가에게 각각 소유 공동 장면 검수 요청. 나비 3번째는 기존 PAIR_LINES[2]의 결과형이므로 별도 배열 추가 금지. 두 나비 합류 순서 및 쪽지 L23 가드 유지. 상대 원고 미완료로 독립 교차 승인 미확보.
 - 자체 점검: ID 중복/모든 블록 필드/화자/원문·fallback·late-unlock/공개 조건/참여/시설/성장 수치를 문서 수준에서 검토. 아래 수치와 조건은 소스 정적 분석이며 실제 전투/모바일/CI 실행을 대신하지 않는다. 실제 구현 및 독립 테스트는 BR4/5 이후. 제품 코드·정본·다른 cast·수치·버전·저장·보상·엔딩 변경 없음. 외부 계정 멘션 없음.
 - 남은 검토: 인연5 뭉치·모루 일화의 실제 소유/공개 가드와 타 인물 원고 교차 검수, 마을 장면 및 CG/compact 표시. 대사와 지문은 사용자 승인 방향에 따른 최종 집필이며, 실제 제품 구현·아트 채택은 별도 총괄 승인. 신규 캐릭터 연구 메모는 별도 문서.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[방울 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#penguin) · [승인 투명 원화](../../../art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/penguin/basic-v05.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/heroes/penguin/gear-radio-v05.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/penguin/combat-v05.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[방울의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-penguin). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 걸으면서 송수화기에 대고 말함. 직접 사격하지 않음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+
+## 본편 캐릭터성·코미디 운용 (2026-12-20 사용자 방향)
+
+공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
+
+**핵심:** 별것 아닌 일도 “앗, 속보입니다! …라고 합니다!”로 중계하는 막내 통신병. 일할 때는 짧은 무전어로 바뀐다.
+
+- C01에서는 방울이 **직접 보고 발견한** 작은 미담을 전하고, C02에서는 바로 옆 말다툼을 실황 중계한다(“갈등이 격화되고 있다고 합니다!” / 둘이 동시에 “안 싸워.”). 남이 방금 한 말을 복창하지 않는다.
+- 출격 중 안내, 기록의 빈자리, C2-P02 점호·교대·생환 같은 순간에는 쓰지 않는다.
+- **보조 버릇:** 세 번째 단계는 정정 보도다(“…정정합니다. 한 번 드셨다고 합니다.”, C1-P03 EP3 반영). 순서는 C1-P02 귀환 첫 속보(직접 본 미담) → C1-P03 게시판 오독과 정정 → C2-P01 말다툼 실황이다. 휴대 무전기 시험에서 뭉치의 고함을 받는 것도 방울이다(C1-P02 EP3). C02에서는 딸깍과 방송 짝이 될 수 있다(마지막 귀가 방송 전까지 가볍게).

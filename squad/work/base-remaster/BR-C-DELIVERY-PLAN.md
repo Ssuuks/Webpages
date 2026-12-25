@@ -34,7 +34,7 @@ C00~C02 인수 입력: [개발 자산 인벤토리](BR-C-ASSET-INVENTORY.md) 및
 
 ### 0.2 공통 코드 계약 사전 준비 인수 (2026-12-11)
 
-사용자 후속 "계속해줘"를 직전 제안의 공통 계약/실행 테스트 명세 사전 작성 승인으로 한정 해석. [신규 앱 인수](../../../squad-next/AGENTS.md), [요구사항-코드 탐색 맵](../../../squad-next/requirements-map.json), [검증 및 한계](../../../squad-next/README.md). V0-01 검증 도구만, V0-02 최소 계약/validator, V0-05 A01 일부 함수. V0-03/04 실제 compiler/adapter와 V0-06~13은 미구현; V01~22 HOLD. 실제 게임 코드/빌드/배포 착수 승인과 구분하며 S-DONE/A-DONE 전체 통합 기준 유지.
+사용자 후속 "계속해줘"를 직전 제안의 공통 계약/실행 테스트 명세 사전 작성 승인으로 한정 해석. [신규 앱 인수](../../archive/squad-next/AGENTS.md), [요구사항-코드 탐색 맵](../../archive/squad-next/requirements-map.json), [검증 및 한계](../../archive/squad-next/README.md). V0-01 검증 도구만, V0-02 최소 계약/validator, V0-05 A01 일부 함수. V0-03/04 실제 compiler/adapter와 V0-06~13은 미구현; V01~22 HOLD. 실제 게임 코드/빌드/배포 착수 승인과 구분하며 S-DONE/A-DONE 전체 통합 기준 유지.
 
 ### 0.3 전체 제품 상세설계 (2026-12-11)
 

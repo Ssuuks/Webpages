@@ -1,5 +1,6 @@
+// 저장본 읽기 · 쓰기 · 복구를 맡는다(쓰는 탭 하나, 지급 영수증 보존).
 import { SAVE_SCHEMA_VERSION, COMMAND_RECEIPT_LIMIT, SaveError, check, canonical, copy, id, record, receiptKey,
-  validActive, seal, verify, verifyRecoveryFloor, backupChecksum, sameRaw } from './envelope.js';
+  validActive, seal, verify, verifySealed, verifyRecoveryFloor, backupChecksum, sameRaw } from './envelope.js';
 
 const keyOf = x => receiptKey(x.runId, x.source);
 export const saveToken = save => Object.freeze({
@@ -17,7 +18,8 @@ function errorResult(e) {
   return fail(code ?? 'storage-error');
 }
 
-export function createRepository({ adapter, identity, writerId, newLineage = () => crypto.randomUUID() }) {
+/** 저장본을 읽고 쓰고 고치는 저장소를 만든다(쓰는 탭 하나, 영수증 보존). */
+export function createRepository({ adapter, identity, writerId, priorIdentities=[], newLineage = () => crypto.randomUUID() }) {
   check(id(writerId) && Number.isSafeInteger(identity?.rulesVersion) && identity.rulesVersion >= 0 &&
     /^[0-9a-f]{8}$/.test(identity.catalogHash) && /^[0-9a-f]{64}$/.test(identity.catalogDigest));
   identity = Object.freeze({ rulesVersion: identity.rulesVersion,
@@ -25,9 +27,15 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
   const safely = fn => async (...args) => {
     try { return await fn(...args); } catch (err) { return errorResult(err); }
   };
+  // Only exact, explicitly declared additive predecessor catalogs are admitted.
+  // Read-only tabs can inspect them; the next CAS by the writer seals under
+  // the new identity while retaining the game, receipt floor and lineage.
+  const acceptedIdentity=v=>priorIdentities.find(i=>v?.rulesVersion===i.rulesVersion&&
+    v.catalogHash===i.catalogHash&&v.catalogDigest===i.catalogDigest)??identity;
+  const verifyActive=v=>verify(v,acceptedIdentity(v));
   const get = async () => {
     const v = await adapter.read();
-    return v === undefined ? v : verify(v, identity);
+    return v === undefined ? v : verifyActive(v);
   };
   async function getForRepair() {
     const v = await adapter.read();
@@ -46,10 +54,10 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
       commands: current?.commands ?? [], ...fields,
     });
     const next = await seal(body);
-    await verify(next, identity);
+    await verifySealed(next, identity);
     const result = await adapter.compareAndSwap(current, next, { signal, preservePrevious, preserveQuarantine, rawMatch: preserveQuarantine });
     if (!result.applied) {
-      if (result.current !== undefined) await verify(result.current, identity);
+      if (result.current !== undefined) await verifyActive(result.current);
       return stale(result.current);
     }
     return expose(next);
@@ -80,7 +88,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     try { parsed = JSON.parse(backup); } catch { throw new SaveError('corrupt-backup'); }
     check(record(parsed) && typeof parsed.checksum === 'string' && record(parsed.envelope), 'corrupt-backup');
     check(parsed.checksum === await backupChecksum(parsed.envelope), 'corrupt-backup');
-    return verify(parsed.envelope, identity);
+    return verifyActive(parsed.envelope);
   }
   async function damaged(raw) {
     check(raw !== undefined, 'missing');
@@ -93,10 +101,10 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     throw new SaveError('verified-history'); // use normal receipt-preserving repair
   }
   async function getVerifiedRepair(raw) {
-    try { return await verify(raw, identity); }
+    try { return await verifyActive(raw); }
     catch (e) {
       if (e.code !== 'corrupt') throw e;
-      return verifyRecoveryFloor(raw, identity);
+      return verifyRecoveryFloor(raw,acceptedIdentity(raw));
     }
   }
   async function replaceDamaged(token, game, source, {signal, confirm} = {}) {
@@ -106,6 +114,10 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     const raw = await adapter.read();
     if (!sameRaw(expected, raw)) return fail('recovery-conflict');
     await damaged(raw);
+    return swapDamaged(raw, game, source, signal);
+  }
+  // `raw` must be the exact snapshot the caller judged unreadable: the CAS replaces that snapshot or nothing.
+  async function swapDamaged(raw, game, source, signal) {
     const lineage = newLineage();
     check(id(lineage) && lineage !== raw?.lineage && lineage !== source?.lineage, 'invalid-lineage');
     // Never reactivate old pending work when the receipt floor cannot be trusted.
@@ -224,7 +236,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     exportPreviousBackup: safely(async () => {
       const prior = await adapter.readPrevious();
       if (prior === undefined) return fail('missing');
-      await verify(prior, identity);
+      await verifyActive(prior);
       return { ok: true, backup: canonical({ envelope: prior, checksum: await backupChecksum(prior) }) };
     }),
     restoreBackup: safely(async (backup, token = null, { signal, repairRaw, validateGame } = {}) => {
@@ -236,13 +248,13 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
       if(repair){
         if(!sameRaw(repairRaw,current))return fail('recovery-conflict');
         // This explicit path is only for a damaged body with a verified receipt floor.
-        try{await verify(current,identity);return fail('recovery-conflict');}catch(e){if(e.code!=='corrupt')throw e;}
+        try{await verifyActive(current);return fail('recovery-conflict');}catch(e){if(e.code!=='corrupt')throw e;}
       }
       if (current && (!same(token, current) || (!repair && current.writerId !== writerId))) return stale(current);
       if (!current && token !== null) return stale(undefined);
       let preservePrevious = false, preserveQuarantine = false;
       if (current) {
-        try { await verify(current, identity); preservePrevious = true; }
+        try { await verifyActive(current); preservePrevious = true; }
         catch (e) { if (e.code !== 'corrupt') throw e; preserveQuarantine = true; }
         check(current.lineage === source.lineage, 'lineage-mismatch');
         const present = new Map(source.receipts.map(x => [keyOf(x), canonical(x)]));
@@ -292,6 +304,19 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     resetDamaged: safely(async (token, game, options) => {
       game = copy(game); check(record(game));
       return replaceDamaged(token, game, null, options);
+    }),
+    // The player gave up an unreadable slot and starts over: same new lineage and
+    // quarantine as resetDamaged, but a verified receipt floor does not block it.
+    // One read: the snapshot proven unreadable here is the only one the CAS may replace.
+    restartDamaged: safely(async (game, { signal, confirm, validateGame } = {}) => {
+      check(confirm === 'discard-current-progress', 'confirmation-required');
+      game = copy(game); check(record(game));
+      const raw = await adapter.read();
+      check(raw !== undefined, 'missing');
+      let readable = false;
+      try { await verifyActive(raw); readable = validateGame ? !!validateGame(raw.game) : true; }
+      catch (e) { if (!(e instanceof SaveError) || e.code === 'unavailable') throw e; }
+      return readable ? fail('recovery-conflict') : swapDamaged(raw, game, null, signal);
     }),
     restoreDamaged: safely(async (token, backup, options) => {
       const source = await parseBackup(backup);

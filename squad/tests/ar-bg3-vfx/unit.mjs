@@ -9,7 +9,8 @@ test('R11 provisional looks use projected owner and weapon',()=>{
   assert.equal(projectileLook({source:'special',sourceDef:'bspecial:rocket'}),'rocket');
   assert.equal(projectileLook({source:'special',sourceDef:'bspecial:sniper'}),'sniper');
   assert.equal(projectileLook({source:'body',sourceDef:'bweapon:shotgun'}),'pellet');
-  assert.equal(projectileLook({source:'body',sourceDef:'bweapon:rifle'},3),'shell');
+  assert.equal(projectileLook({source:'body',sourceDef:'bweapon:smg'},3),'shell');
+  assert.equal(projectileLook({source:'body',sourceDef:'bweapon:rifle'},3),'sniper');
   assert.equal(projectileLook({source:'support'}),null);
 });
 test('launch uses observation time, expires, resets and does not mutate view',()=>{
@@ -121,4 +122,44 @@ test('production VFX uses BR projections, preserving legacy screens and low qual
   assert.equal(productProjectileVfxAllowed({...hero,c:true}),false);
   assert.equal(PRODUCT_VFX_API.createVfxBinding,createVfxBinding);
   assert.equal(PRODUCT_VFX_API.projectileLook,projectileLook);
+});
+
+test('HD3 hero basics reuse real projectile / non-projectile categories',async()=>{
+  const {heroBasicEffect}=await import('../../assets/pix/bg3-vfx-binding.js');
+  for(const [visualKey,key] of Object.entries({pistolShot:'pistol',smgBurst:'rifle',longRifle:'sniper',crossbowBolt:'bolt',impactShot:'impactBolt'}))
+    assert.equal(projectileLook({source:'hero',visualKey}),key);
+  for(const visualKey of ['boxingHit','radioBarrage','rootSnare','spannerSlam','erosionTrap','sonicWave'])
+    assert.equal(projectileLook({source:'hero',visualKey}),null);
+  assert.equal(heroBasicEffect({visualKey:'radioBarrage',phase:'hit'}),null);
+  assert.equal(heroBasicEffect({visualKey:'radioBarrage',phase:'pulse'}),'explosion');
+  assert.equal(heroBasicEffect({visualKey:'rootSnare',phase:'instant'}),'roots');
+  const binding=createVfxBinding(),t={tick:1,squad:{x:0,z:0}};
+  binding.consume(t,[{t:'heroBasicVfx',visualKey:'erosionTrap',phase:'pulse',x:2,z:19}],2);
+  const rec=recordingContext(),coords=[];
+  binding.world(rec.g,(x,y,z)=>{coords.push([x,z]);return {x:10,y:11};},2.1);
+  assert.deepEqual(coords,[[2,19]]);
+  assert.ok(rec.colors.length>0);
+  assert.equal(binding.shotAge('hero',2.1),Infinity,'a target effect never becomes a muzzle');
+  binding.reset();
+  const crossbow={id:3,source:'hero',sourceId:2,visualKey:'crossbowBolt'};
+  binding.consume({...t,bullets:[crossbow]},[],3);
+  assert.equal(binding.shotAge('hero',3),Infinity,'a bow must not use powder muzzle/casing');
+  assert.equal(binding.launchBlend(3,3),1);
+});
+
+test('body tracer begins at an actual visible muzzle and rejoins the untouched projected line',async()=>{
+  const {bodyTracerOrigin,bodyTracerPoint}=await import('../../assets/render.js');
+  const anchors=Object.freeze([Object.freeze({x:20,y:95,t:0}),Object.freeze({x:80,y:92,t:1})]);
+  const left=bodyTracerOrigin(anchors,3,103,11,10,true);
+  assert.equal(left.rank,0);
+  assert.deepEqual(bodyTracerPoint(left,3,103,11,10),{x:20,y:94,blend:1});
+  assert.deepEqual(bodyTracerPoint(left,3,103,16,10),{x:3,y:103,blend:0});
+  const right=bodyTracerOrigin(anchors,105,103,11,10,true);
+  assert.equal(right.rank,1);
+  assert.deepEqual(bodyTracerPoint(right,105,103,11,10),{x:80,y:91,blend:1});
+  const far=bodyTracerOrigin(anchors,105,40,60,5,false);
+  assert.deepEqual(bodyTracerPoint(far,105,40,60,5),{x:105,y:40,blend:0});
+  const missing=bodyTracerOrigin([],105,103,11,10,true);
+  assert.deepEqual(bodyTracerPoint(missing,105,103,11,10),{x:105,y:103,blend:0});
+  assert.equal(missing.rank,0);
 });

@@ -14,7 +14,7 @@ const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 /* 레벨 태그: { tag: '' | 'hard' | 'super' | 'rest', label, coinMul }.
    core.levelTag가 없으면 태그도 없다(시뮬레이션에 없는 난이도를 화면에 약속하지 않는다). */
 export function tagOf(L, core = C) {
-  const f = fn(core, 'levelTag');
+  const f = fn(core, 'stageTag') || fn(core, 'levelTag');
   if (f) {
     try {
       const t = f(L);
@@ -25,42 +25,18 @@ export function tagOf(L, core = C) {
   }
   return { tag: '', label: '', coinMul: 1 };
 }
+/** 엔진이 레벨 난이도 표시를 제공하는지 본다. */
 export const hasTags = (core = C) => !!fn(core, 'levelTag');
 /* 코인 배수 글자: 1.5 → '×1.5', 2 → '×2' */
 export const mulText = (m) => '×' + (Math.round(m * 100) / 100);
 
-/* 지금 진행(maxL)에서 새로 살 수 있는 강화 단계 상한. core.upgCap → store.upgCap → u.max.
-   이미 산 단계는 줄이지 않는다(상한은 새 구매만 막는다). */
-export function upgLimit(maxL, u, core = C, store = null) {
-  const f = fn(core, 'upgCap') || fn(store, 'upgCap');
-  if (f) {
-    try {
-      const c = f(maxL, u.id);
-      if (finite(c)) return Math.max(0, Math.min(u.max, Math.floor(c)));
-    } catch { /* 상한 없음 */ }
-  }
-  return u.max;
-}
-/* lvU 단계 위로 더 사려면 깨야 하는 레벨(그 레벨을 깨면 maxL = 그 레벨 + 1). 없으면 0 */
-export function unlockAt(maxL, u, lvU, core = C, store = null) {
-  if (lvU >= u.max) return 0;
-  for (let m = maxL + 1; m <= maxL + 400; m++) if (upgLimit(m, u, core, store) > lvU) return m - 1;
-  return 0;
-}
-/* 강화 하나의 상태: { lv, cap, canBuy, locked(상한에 걸림), maxed, at(깨야 하는 레벨) } */
-export function upgState(data, u, core = C, store = null) {
-  const lv = (data.upg && data.upg[u.id]) | 0;
-  const cap = upgLimit(data.maxL, u, core, store);
-  const maxed = lv >= u.max;
-  const locked = !maxed && lv >= cap;
-  return { lv, cap, maxed, locked, canBuy: !maxed && !locked, at: locked ? unlockAt(data.maxL, u, lv, core, store) : 0 };
-}
 
 /* 보스가 분대에 닿기까지 남은 초. 보스가 없거나 이미 맞붙었으면 null.
    core.bossEta가 없으면 지금 보스 규칙(따라오는 거리·걷는 속도·격앙 ×1.25)으로 어림한다. */
 export function bossEtaOf(s, core = C) {
   const b = s && s.boss;
   if (!b || !(b.hp > 0) || (s.phase && s.phase !== 'arena')) return null;
+  if (b.rest !== undefined) return null;   // 보스 대결(boss-duel): 걸어오는 시간이 정해져 있지 않다 — 할 일은 보스 곁 안내가 알린다
   const f = fn(core, 'bossEta');
   if (f) {
     try {
@@ -160,28 +136,12 @@ export function nearMiss(s, arenaN, core = C) {
   return { left, pct, more };
 }
 
-/* 이 레벨을 맞춘 '기대 강화'(core.expectAt)보다 시작 병력·화력이 낮은가. 진 판에서 '강화하고 다시'를 권할 때 쓴다.
-   { below: 강화 이름 목록, gap: 모자란 단계 합 }. core.expectAt이 없으면 빈 목록 */
-export function gearGap(data, L, upgrades, core = C) {
-  const f = fn(core, 'expectAt');
-  const out = { below: [], gap: 0 };
-  if (!f || !data || !data.upg) return out;
-  let e;
-  try { e = f(L); } catch { return out; }
-  if (!e) return out;
-  for (const u of upgrades || []) {
-    if (u.id !== 'start' && u.id !== 'fire') continue;   // 보급(코인)은 판 난이도와 상관없다
-    const want = e[u.id] | 0;
-    const have = data.upg[u.id] | 0;
-    if (have < want) { out.below.push(u.name); out.gap += want - have; }
-  }
-  return out;
-}
 
 /* 39.2 카드 글: 풀이(' · '로 나뉜 항목)를 고르기 전·후 레벨로 견준다 — 바뀐 항목(숫자는 '전→후')·새 항목은 밝은 줄(hi), 그대로인 항목은 기본 글씨(lo). 같은 말은 한 번만 */
 const NUM_RE = /[+\-−×]?\d+(?:\.\d+)?/g;
 const partKey = (t) => t.replace(/\(최대\)/g, '').replace(NUM_RE, '#').trim();
 const partsOf = (txt) => String(txt || '').split(' · ').map((x) => x.trim()).filter(Boolean);
+/** 효과 글 두 개를 견줘 바뀐 부분(hi)과 그대로인 부분(lo)으로 나눈다. */
 export function diffParts(fromTxt, toTxt) {
   const A = partsOf(fromTxt), B = partsOf(toTxt), hi = [], lo = [];
   const byKey = new Map(A.map((t) => [partKey(t), t]));

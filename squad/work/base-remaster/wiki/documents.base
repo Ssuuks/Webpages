@@ -1,0 +1,48 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - or:
+        - 'file.inFolder("squad")'
+        - 'file.path == "AGENTS.md"'
+        - 'file.path == "CLAUDE.md"'
+        - 'file.path == "AGENTS-ARCHIVE-20261211.md"'
+    - not:
+        - 'file.inFolder("squad/work/base-remaster/wiki")'
+views:
+  - type: table
+    name: 기존 문서 전체 · 검색용
+    order: [file.name, file.folder]
+    groupBy:
+      property: file.folder
+      direction: ASC
+  - type: table
+    name: 개발 계획·운영 경로
+    filters:
+      or:
+        - 'file.path == "AGENTS.md"'
+        - 'file.path == "CLAUDE.md"'
+        - 'file.path == "AGENTS-ARCHIVE-20261211.md"'
+        - 'file.path == "squad/PLAN.md"'
+        - 'file.inFolder("squad/work")'
+        - 'file.inFolder("squad/testlab")'
+    order: [file.name, file.folder]
+  - type: table
+    name: 서사·세계관·인물
+    filters:
+      or:
+        - 'file.inFolder("squad/lore")'
+        - 'file.path == "squad/work/base-remaster/BR4-NARRATIVE-INDEX.md"'
+        - 'file.path == "squad/work/base-remaster/CANON.md"'
+        - 'file.inFolder("squad/work/base-remaster/world-rules")'
+        - 'file.inFolder("squad/work/base-remaster/cast")'
+        - 'file.inFolder("squad/work/base-remaster/key-characters")'
+        - 'file.inFolder("squad/work/base-remaster/bosses")'
+    order: [file.name, file.folder]
+  - type: table
+    name: 아트 문서
+    filters:
+      or:
+        - 'file.inFolder("squad/art-concepts")'
+        - 'file.inFolder("squad/art-src")'
+        - 'file.path == "squad/work/base-remaster/ART-PIPELINE.md"'
+    order: [file.name, file.folder]

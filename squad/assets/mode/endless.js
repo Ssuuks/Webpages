@@ -1,7 +1,42 @@
 // G02 generation and build policies. Explicit ports preserve existing core primitives, RNG and ordering.
 // No Runtime imports, storage, or permanent rewards.
-import {AMMO_IDS2} from '../roster.js';
 
+import { heroGrowthRole } from '../battle/growth.js';
+
+const growthHero = s => heroGrowthRole(s.hero?.id ? 'bhero:'+s.hero.id : null);
+/** 전투 성장 카드(본대 · 영웅)인지 본다. */
+export const growthOfferCard = kind => kind === 'growth-body' || kind === 'growth-hero';
+/** 전투 성장 규칙에 맞게 카드 후보를 바꾼다(본대 성장 카드는 늘 넣는다). */
+export function growthOffer(s, legacy, count, maxSpecial) {
+  if (!s.endless.growthV3) return legacy;
+  // The original generator returns a dedicated relic-only offer, never a mixed pool.
+  // A stray relic record cannot replace a normal growth offer.
+  if (legacy.length && legacy.every(c=>c.k==='relic')) return legacy;
+  const retained=legacy.flatMap(c=>{
+    if (c.k==='men' || c.k==='relic' || growthOfferCard(c.k)) return [];
+    if (c.k!=='unit') return [c];
+    const existing=s.squad.sp.find(x=>x.k===c.u);
+    if (existing && existing.lv>=Math.min(10,maxSpecial)) return [];
+    return [{k:'unit',u:c.u,n:1}];
+  });
+  const body={k:'growth-body'};
+  const hero=growthHero(s) ? {k:'growth-hero'} : null;
+  // Always offer a body pick; give the special its own place before older bonuses.
+  const unit=retained.find(c=>c.k==='unit');
+  const old=retained.filter(c=>c!==unit);
+  // On alternating offers, keep an existing ammo/upgrade choice in rotation.
+  const secondary=[...(unit?[unit]:[]),...(hero?[hero]:[])];
+  if (count>=3 && old.length && secondary.length===2 && (s.endless.seg+(s.endless.bld?.rrn??0))%2===0)
+    secondary.splice(1,0,old.shift());
+  return [body,...secondary,...old].slice(0,count);
+}
+/** 지금 규칙에서 고를 수 있는 카드인지 본다. */
+export function allowGrowthOfferCard(s,k) {
+  if (!s.endless.growthV3) return !growthOfferCard(k);
+  return k!=='men' && (k!=='growth-hero' || growthHero(s)!==null);
+}
+
+/** 무한모드 판의 처음 상태와 첫 구간을 만든다. */
 export function modeNewEndless(opt,{START_N,CARD,learnList,buildSegment,FLAME_ON,bldFe,newGame,AMMO,FX_BASE_LV,relicList,RELICS,BUILD,RELIC,newBld,GUNS,LAB_RUN,LAB,lvNext,tierMax,LV_SANE,finFireLv,relicSeg,resOf}) {
   const seed = (opt.seed >>> 0) || 1;
   const unl = Math.max(0, Math.min(CARD.stageMax, Math.floor(Number(opt.unl) || 0)));
@@ -67,6 +102,7 @@ export function modeNewEndless(opt,{START_N,CARD,learnList,buildSegment,FLAME_ON
   return s;
 }
 
+/** 대왕을 잡은 뒤 다음 구간부터 붙을 적 변이를 하나 뽑는다. */
 export function modeMutRoll(s,{MUT_IDS,MUT_NEED,knS,hash,VERSION,rand,emit,mutRaw,mutLv}) {
   const e = s.endless;
   if (!e.mut) e.mut = [];
@@ -79,6 +115,7 @@ export function modeMutRoll(s,{MUT_IDS,MUT_NEED,knS,hash,VERSION,rand,emit,mutRa
   emit(s, { t: 'mutation', id, lv: mutRaw(s, id), eff: mutLv(s, id), seg: e.seg + 1 });   // eff: 의무병 '방역'으로 낮춘 단계(55절 — 0이면 안 받는다)
 }
 
+/** 쌓인 변이를 이번 구간의 적과 장애물에 적용한다. */
 export function modeMutSeg(s,{MUTATIONS,hash,VERSION,mutLv,FOE2,rand,U,ROAD,dps,FOE_BASE,laneC,TRAP3}) {
   const M = MUTATIONS, e = s.endless, q = s.squad;
   const g = { rs: hash(VERSION, 'mutSeg', e.seed >>> 0, e.seg) };
@@ -127,6 +164,7 @@ export function modeMutSeg(s,{MUTATIONS,hash,VERSION,mutLv,FOE2,rand,U,ROAD,dps,
   if (fr) for (let i = 0; i < M.fireroad.n[fr - 1]; i++) { const r = pickRow(); if (!r) break; const side = rand(g) < 0.5 ? -1 : 1; (s.flames || (s.flames = [])).push({ id: s.nextId++, x: side * ROAD / 2, z: r.z + 10, w: ROAD, len: TRAP3.fire.len, d: 0, t: 1e9, T: 1e9, lv: 0, src: 'road', road: 1 }); }
 }
 
+/** 어려운 보스 뒤에 보여 줄 유물 후보를 고른다(나올 때가 아니면 null). */
 export function modeRelicOfferB(s,{BUILD,segInfo,relicFits,hash,VERSION,shuffle,RELIC_REGION,RELICS,RELIC,RELIC_IDS}) {
   const e = s.endless, B = e.bld;
   if (!e.relics || e.seg < BUILD.relicFrom || !segInfo(e.seg).tag || e.relics.length >= BUILD.relicMax) return null;
@@ -144,6 +182,7 @@ export function modeRelicOfferB(s,{BUILD,segInfo,relicFits,hash,VERSION,shuffle,
   return RELIC_IDS.filter((id) => show.includes(id)).map((r) => ({ k: 'relic', r }));
 }
 
+/** 보스 뒤에 고를 카드 묶음을 가중치로 뽑는다. */
 export function modeMakeOffer3(s,{hash,VERSION,segInfo,cardCount,BUILD,tierMax,gunLvCan,spKindsOf,spMax,spEscort,ammoIds,fxCan,fxFull,rand,rarityOf,relicOn,RELICS,combosBy,MOOD}) {
   const e = s.endless, B = e.bld, q = s.squad;
   const g = { rs: hash(VERSION, 'card3', e.seed >>> 0, e.seg, B.pi, B.rrn) };
@@ -192,6 +231,7 @@ export function modeMakeOffer3(s,{hash,VERSION,segInfo,cardCount,BUILD,tierMax,g
   return out;
 }
 
+/** 횟수를 하나 쓰고 카드를 다시 뽑는다. */
 export function modeRerollCards(s,{bldOf,makeOffer}) {
   const B = bldOf(s);
   if (!B || !s.endless.offer || B.rr <= 0) return false;
@@ -203,9 +243,11 @@ export function modeRerollCards(s,{bldOf,makeOffer}) {
   return true;
 }
 
+/** 고른 카드의 효과를 적용하고 다음 카드나 다음 구간으로 넘긴다. */
 export function modePickCardB(s,i,opt,{clamp,cardInfo,tierMax,addSpecial,enhAdd,manualPick,spLv,spLvMax,fxFull,fxDropOf,fxReplace,fxCan,fxAdd,relicCan,relicAdd,lvNext,pickName,emit,makeOffer,startSegmentB,BUILD}) {
   const e = s.endless, B = e.bld, q = s.squad;
   const c = e.offer[clamp(Math.floor(Number(i) || 0), 0, e.offer.length - 1)];
+  if (!allowGrowthOfferCard(s,c.k)) return false;
   if (e.sup && e.sup.legend > 0 && e.offer.some((o) => o.sup)) e.sup.legend--;   // 전설 보급은 그 카드를 띄운 묶음에서 쓴 것으로
   s.ev.length = 0;
   e.offer = null;
@@ -213,7 +255,10 @@ export function modePickCardB(s,i,opt,{clamp,cardInfo,tierMax,addSpecial,enhAdd,
   const n = Math.max(1, c.n | 0);
   let again = false;
   if (c.k === 'gun') q.tier = Math.min(tierMax(s), q.tier + n);   // 총 ★ +n(상한까지)
-  else if (c.k === 'unit') { addSpecial(s, c.u, 'card', q.x, q.z); enhAdd(B, c.u, n); manualPick(s, B, c.u, () => { if ((spLv(q, c.u) || 0) < spLvMax(s)) addSpecial(s, c.u, 'card', q.x, q.z); }); }   // 레벨 +1, 희귀·전설이면 강화(등급은 레벨 수가 아니라 강화)
+  else if (c.k === 'unit') {
+    addSpecial(s, c.u, 'card', q.x, q.z);
+    if (!e.growthV3) { enhAdd(B, c.u, n); manualPick(s, B, c.u, () => { if ((spLv(q, c.u) || 0) < spLvMax(s)) addSpecial(s, c.u, 'card', q.x, q.z); }); }
+  }   // 레벨 +1, 희귀·전설이면 강화(등급은 레벨 수가 아니라 강화)
   else if (c.k === 'fx') { if (fxFull(s, c.a)) { const d = fxDropOf(s, opt && opt.drop); if (d) fxReplace(s, d, c.a); }   // 44절: 칸이 찼으면 opt.drop(없으면 가장 낮은 레벨)과 바꾼다
     if (fxCan(s, c.a)) fxAdd(s, c.a, 'card', q.x, q.z); enhAdd(B, c.a, n); manualPick(s, B, c.a, () => { if (fxCan(s, c.a)) fxAdd(s, c.a, 'card', q.x, q.z); }); }
   else if (c.k === 'curse') { B.curse = BUILD.curse.mul; B.more += BUILD.curse.more; }
@@ -231,26 +276,30 @@ export function modePickCardB(s,i,opt,{clamp,cardInfo,tierMax,addSpecial,enhAdd,
   return true;
 }
 
-export function modeTrimB(s,{trimT,segSupply,gain,BUILD,segCoins,emit,segInfo}) {
+/** 보스 뒤 정비: 보급을 받고 넘치는 병력을 코인으로 바꾼다. */
+export function modeTrimB(s,{trimT,segSupply,gain,BUILD,segCoins,emit,segInfo,stay=0}) {
   const e = s.endless, q = s.squad;
   if (!e || !e.bld || e.trimAt === e.bosses) return;
   e.trimAt = e.bosses;
   const T = trimT(e.seg), n0 = q.n, add = segSupply(e.seg);
   gain(s, add, q.x, q.z, 'supply');
   const n = q.n;
-  let keep = n, coin = 0;
+  let keep = n, coin = 0, extra = 0;
   if (n > T) {
-    keep = Math.max(1, Math.round(T + BUILD.trim.keep * (n - T)));
+    const base = Math.max(1, Math.round(T + BUILD.trim.keep * (n - T)));
+    keep = stay > 0 ? Math.max(base, Math.round(T + (BUILD.trim.keep + stay) * (n - T))) : base;   // 딸깍 지원: 정착할 병사 일부가 더 남는다. 다음 구간 위협 · 적 공격은 T까지만 보므로 그대로
+    extra = keep - base;
     coin = Math.max(0, Math.round(segCoins(e.seg) * Math.log2(n / T)));
     q.n = keep;
     e.bank += coin;
     s.stats.trimN = (s.stats.trimN || 0) + (n - keep);
     s.stats.trimC = (s.stats.trimC || 0) + coin;
   }
-  e.trim = { T, n0, add: n - n0, n, keep, cut: n - keep, coin };
+  e.trim = { T, n0, add: n - n0, n, keep, cut: n - keep, coin, ...(extra > 0 ? { stay: extra } : {}) };
   emit(s, { t: 'rest', seg: e.seg, tag: segInfo(e.seg).tag, ...e.trim, x: q.x, z: q.z });
 }
 
+/** 카드 고르기를 마치고 다음 구간을 시작한다. */
 export function modeStartSegmentB(s,{segSupply,nextSegment,gain,emit,crateSync,relicSeg}) {
   const e = s.endless, B = e.bld, q = s.squad;
   const old = e.trim && e.trim.add == null ? segSupply(e.seg) : 0;   // 93절 전에 저장한 이어하기(정리만 하고 카드에서 멈춘 판): 예전처럼 여기서 보급
@@ -263,6 +312,7 @@ export function modeStartSegmentB(s,{segSupply,nextSegment,gain,emit,crateSync,r
   if (e.relics) relicSeg(s);
 }
 
+/** 다음 구간의 길 · 적 · 상자를 만들어 이어 붙인다. */
 export function modeNextSegment(s,{trimThreat,buildSegment,segOpt,bldThreat,bldFe,relicOn,RELICS,mutLv,MUTATIONS,ENDLESS,mutSeg,emit}) {
   const q = s.squad;
   const e = s.endless;
@@ -305,6 +355,7 @@ export function modeNextSegment(s,{trimThreat,buildSegment,segOpt,bldThreat,bldF
   emit(s, { t: 'segStart', seg: e.seg, L: s.L });
 }
 
+/** 무한모드 상자를 열어 나온 보상을 부대에 준다. */
 export function modeApplyEndlessCratePolicy(s,reward,id,{crateNow,gain,addSpecial,tierMax,fxAdd,upgradeBuildGun,relicOn,clamp,RELICS,LANES,emit}) {
   s.ev=[];
   const p={id,lg:reward.group,treasure:reward.treasure,reward};
@@ -341,6 +392,7 @@ export function modeApplyEndlessCratePolicy(s,reward,id,{crateNow,gain,addSpecia
   return s;
 }
 
+/** 무한모드 보스를 잡은 뒤 코인 · 기록 · 카드 · 다음 구간을 처리한다. */
 export function modeFinishEndlessBoss(s,b,first,{ENDLESS,segAcc,fx2Val,gain,FX_NEW,emit,relicOn,RELICS,mutRoll,BUILD,rerollBase,segCoins,trimB,spBack,makeOffer,startSegmentB,nextSegment,fxCrates,relicSeg,DT}) {
   const q=s.squad, p=s.params;
       const e = s.endless;
@@ -386,20 +438,3 @@ export function modeFinishEndlessBoss(s,b,first,{ENDLESS,segAcc,fx2Val,gain,FX_N
       }
 }
 
-function localId(id,prefix){
-  if(typeof id!=='string'||!id.startsWith(prefix)||id.length===prefix.length)throw new TypeError('Invalid M02 ID');
-  return id.slice(prefix.length);
-}
-export function endlessOptionsFromRoster(snapshot,admission={}){
-  if(snapshot?.mode!=='endless'||!Array.isArray(snapshot.supports)||!Array.isArray(snapshot.ammoAvailable))throw new TypeError('Invalid endless roster projection');
-  const h=snapshot.hero, final=snapshot.final??{};
-  // Admission chooses actual supply-adjusted starting count, all in-run ammo offer rights,
-  // learning/unlock flags and owned relics; the M02 snapshot supplies only permanent roster facts.
-  const {start=snapshot.start,ammoOpen=AMMO_IDS2.slice(),...rights}=admission;
-  return {...rights,start,fire:snapshot.fire,hero:h?{id:localId(h.id,'mate:'),lv:h.level,...(h.star?{star:h.star}:{})}:null,
-    pets:snapshot.supports.map(p=>({id:localId(p.id,'mate:'),lv:p.level})),
-    ammo:snapshot.ammo?localId(snapshot.ammo,'roster-ammo:'):'',
-    ammoStar:snapshot.ammoAvailable.map(id=>localId(id,'roster-ammo:')),ammoOpen,
-    gun:snapshot.gun?localId(snapshot.gun,'roster-gun:'):'rifle',fin:{fire:final.fire??0,def:final.def??0},
-    sdef:final.startDefenseLevel??0,res:Object.fromEntries(Object.entries(snapshot.resonance??{}).map(([id,n])=>[localId(id,'mate:'),n])),build:2};
-}

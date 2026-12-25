@@ -1,0 +1,28 @@
+---
+wiki_kind: "squad-object"
+object_id: "system:defense-raid"
+object_kind: "systems"
+aliases: ["습격", "수비대", "방어전", "밤 행렬"]
+---
+
+# 마을 방어전
+
+제품 조회 — 실제 구현의 소유권은 아래 파일에 있다.
+
+C01 <!--fact:c01.raid-->L20<!--/fact--> 승리 뒤 첫 방어가 온다. 시설과 수비대가 돕는 독립 경로이며 캠페인·무한의 V3 성장을 쓰지 않는다. 특수 시설 해금은 <!--fact:facility.special-->기관총탑 C02 L15, 박격포 C02 L70<!--/fact-->이고, 이야기에 맞춰 여는 시설은 <!--fact:facility.story-->감시탑 C01 L24, 종탑 C01 L33, 조명등 C01 L35, 의무실 C01 L66, 탄약고 C01 L80<!--/fact--> 승리 뒤다. 그 전에 지은 저장은 그대로 쓴다. 해금과 보유·배치는 다르다.
+
+C01 경보는 L20·28·38·43·50·60·70·80·90·100·105·110 승리 뒤 순차 발생. 공병조는 L22 승리 뒤, 저격조·중화기조·의무조·정찰조는 각각 2·4·5·6차 방어 성공 뒤(실패한 경우 다음 경보 때 따라잡음). 경보 중에는 `raidBlocks`가 아직 깨지 않은 레벨의 출격을 막고 방어 준비를 연다. 깬 레벨과 무한모드는 나갈 수 있다. 직접 막기든 자동 방어든 지면 경보가 남아 이길 때까지 다시 막는다. 거듭 져도 고장은 한 곳, 쉬는 분대는 하나이고 감시탑은 고장 나지 않는다(`applyLoss`). 주민 수는 수비대 병력이 아니라 병력 상한(`guardCap`)을 정하며 방어 준비와 막사에만 보인다. C02 경보와 방어 정산 수치·비용·슬롯은 변경하지 않는다.
+
+## 원본
+
+- [assets/defense.js](../../../../../assets/defense.js)
+- [assets/guard.js](../../../../../assets/guard.js)
+- [assets/domain/defense.js](../../../../../assets/domain/defense.js)
+- [assets/battle/raid-session.js](../../../../../assets/battle/raid-session.js)
+- [assets/battle/facilities.js](../../../../../assets/battle/facilities.js)
+
+## 관련 객체
+
+[마을 홈](village-home.md) · [전투 실행](battle-runtime.md) · [facilities/barricade](../facilities/barricade.md) · [facilities/tower](../facilities/tower.md) · [facilities/lamp](../facilities/lamp.md) · [facilities/bell](../facilities/bell.md) · [facilities/magazine](../facilities/magazine.md) · [facilities/infirmary](../facilities/infirmary.md) · [facilities/mg_tower](../facilities/mg_tower.md) · [facilities/mortar](../facilities/mortar.md)
+
+[시스템 조회](index.md) · [객체 조회](../../objects-index.md)

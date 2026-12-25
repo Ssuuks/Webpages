@@ -12,8 +12,8 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 12;
-export const L2_SCHEMA_VERSION = 8;
+export const L2_RULES_VERSION = 13;
+export const L2_SCHEMA_VERSION = 9;
 /** S1 hit shapes (CD-E03 §6.12-11): sub-circles per entity, session-wide sub-circle total of multi-circle entities,
  *  max |offset| per axis. Hard L2 safety caps; product admission (BC) is narrower. Provisional values. */
 export const MAX_SUBCIRCLES = 8;
@@ -23,7 +23,7 @@ export const MAX_SHAPE_OFFSET = 16;
  * Keep 24 as a bounded technical limit; no changes to queued-work, recursion or shape budgets. */
 export const MAX_RIDERS = 24;
 /** S9 parallel lane origins (CD-E03 §6.15-2): fixed keys per lane source. */
-export const LANE_KEYS = Object.freeze({ body: Object.freeze(['from', 'pad', 'jitter']), fixed: Object.freeze(['from', 'half', 'jitter']) });
+export const LANE_KEYS = Object.freeze({ body: Object.freeze(['from', 'pad', 'jitter', 'sweep']), fixed: Object.freeze(['from', 'half', 'jitter']) });
 /** Time quantum: every repeating interval/period must be >= one fixed step (no sub-tick loops). */
 export const MIN_INTERVAL = DT;
 /** Upper bound for data coefficients/factors; keeps every derived value finite (E02-07). */
@@ -34,6 +34,7 @@ export const MAX_LENGTH = 1e4;
 export const FULL_TURN_DEG_PER_SEC = 180 / DT;
 /** Guidance level of an ability, derived from data only: none < limited < full. */
 export const GUIDANCE = Object.freeze(['none', 'limited', 'full']);
+/** 능력의 유도 세기(없음 · 약함 · 완전). */
 export function guidanceOf(ability) {
   const h = ability?.delivery?.kind === 'projectile' ? ability.delivery.homing : undefined;
   return !h ? 'none' : h.turnRateDeg >= FULL_TURN_DEG_PER_SEC ? 'full' : 'limited';
@@ -139,9 +140,11 @@ export function laneProblem(a) {
   if (l.from === 'body' && !(n(l.pad) && l.pad >= 0 && l.pad <= MAX_LENGTH)) return ['RANGE', 'lane.pad 0..' + MAX_LENGTH + ' required'];
   if (l.from === 'fixed' && !(n(l.half) && l.half > 0 && l.half <= MAX_LENGTH)) return ['RANGE', 'lane.half (0,' + MAX_LENGTH + '] required'];
   if (!(n(l.jitter) && l.jitter >= 0 && l.jitter <= 1)) return ['RANGE', 'lane.jitter 0..1 required'];
+  // sweep: the width is cut into equal sectors and each activation fires from the next one (left, right, ...).
+  if (l.sweep !== undefined && !(Number.isSafeInteger(l.sweep) && l.sweep >= 2 && l.sweep <= 8)) return ['RANGE', 'lane.sweep 2..8'];
+  if (l.sweep !== undefined && a.burst.count !== 1) return ['COMBINATION', 'lane.sweep turns per activation: burst.count 1 only'];
   if (a.delivery.kind !== 'projectile') return ['COMBINATION', 'lane needs projectile delivery'];
   if (a.targeting.mode !== 'forward' && a.targeting.mode !== 'target') return ['COMBINATION', 'lane needs forward or target mode'];
-  if (a.volley.spreadDeg !== 0) return ['COMBINATION', 'lane and spreadDeg are exclusive'];
   return null;
 }
 
@@ -156,7 +159,8 @@ function semanticAbility(a, { get, fail }) {
   if (a.autoTrigger === 'continuous' && (mode !== 'forward' || d !== 'projectile'))
     fail('autoTrigger', 'COMBINATION', 'continuous fire requires a forward projectile');
   if (a.filter === 'self' && mode !== 'self') fail('filter', 'COMBINATION', 'self filter requires self targeting');
-  if (a.volley.count === 1 && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'single volley has no spread');
+  // A body lane template carries its fan before the shot table sets the count.
+  if (a.volley.count === 1 && a.volley.spreadDeg !== 0 && !a.volley.lane) fail('volley.spreadDeg', 'COMBINATION', 'single volley has no spread');
   if (Object.hasOwn(a.volley, 'lane')) { const why = laneProblem(a); if (why) fail('volley.lane', why[0], why[1]); }
   // Point mode commits one ground point; every shot of every burst goes to that point (E02-V3-03), so no fan spread.
   if (mode === 'point' && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'point targeting has no spread (all shots land on the committed point)');
@@ -238,7 +242,7 @@ export const l2Contracts = Object.freeze({
         targetLabels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
         // S9 (rules 6): lane is checked by laneProblem (fixed keys/ranges) so the same rule serves compile and restore.
         volley: obj({ count: countMax(64), spreadDeg: num({ min: 0, max: 180 }), lane: opt({ type: 'object', fields: {
-          from: enm(['body', 'fixed']), pad: opt(num({ min: -1e9, max: 1e9 })), half: opt(num({ min: -1e9, max: 1e9 })), jitter: num({ min: -1e9, max: 1e9 }) } }) }),
+          from: enm(['body', 'fixed']), pad: opt(num({ min: -1e9, max: 1e9 })), half: opt(num({ min: -1e9, max: 1e9 })), jitter: num({ min: -1e9, max: 1e9 }), sweep: opt(num({ min: -1e9, max: 1e9 })) } }) }),
         burst: obj({ count: countMax(64), interval: q('Sec') }),
         delivery: rule('l2delivery'), shape: rule('l2shape'),
         effects: { type: 'array', min: 1, max: 16, items: { type: 'ref', namespace: 'l2effect' } },
@@ -265,7 +269,7 @@ export const l2Contracts = Object.freeze({
       hp: { mode: enm(['damage', 'heal']), basis: enm(['unit', 'attack', 'flat']), factor },
       stat: { stat: enm(STATS), multiplier: num({ min: 0, max: 100 }) },
       restrict: { move: { type: 'boolean' }, attack: { type: 'boolean' } },
-      displace: { distance: len() },
+      displace: { distance: len(), direction: opt(enm(['push', 'pull'])) },
       execute: {},
       cast: { ability: { type: 'ref', namespace: 'l2ability' } },
     },
@@ -285,6 +289,7 @@ export function compileL2Catalog({ profile, definitions }) {
   assertAffinityCoverage(c);
   return c;
 }
+/** 상성표가 모든 공격 종류를 빠짐없이 다루는지 검사한다. */
 export function assertAffinityCoverage(c) {
   const classes = c.list('l2attack').map(d => d.id);
   for (const t of c.list('l2affinity')) {

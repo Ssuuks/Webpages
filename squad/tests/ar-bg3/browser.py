@@ -36,6 +36,9 @@ with sync_playwright() as pw:
                 assert start["mode"]==mode and start["paused"],start
                 assert start["view"]["n"]==count,start
                 assert start["display"]["n"]==count,start
+                # Native product art is authored at scale 1; legacy/pilot comparison retains 1.5.
+                expected_size=1 if mode=="product" else 1.5
+                assert start["info"]["squad"]["displayScale"]==expected_size,start["info"]
                 if mode=="bg3-code":
                     assert not start["hd"]["enabled"] and not start["hd"]["on"],start["hd"]
                     assert not start["hd"]["sheets"] and not start["hd"]["loaded"],start["hd"]
@@ -46,7 +49,6 @@ with sync_playwright() as pw:
                     assert start["info"]["pixelScale"]==3,start["info"]
                     assert start["info"]["bg3Frames"]==8 and start["info"]["bg3Loop"]["mode"]=="advance-fire",start["info"]
                     assert start["info"]["bg3Loop"]["phaseGroups"]==4,start["info"]
-                    assert start["info"]["squad"]["displayScale"]==1,start["info"]
                     formation=start["info"]["bg3Formation"]
                     assert formation["kind"]=="square-loose",formation
                     assert len(formation["slots"])==start["info"]["squad"]["units"],formation
@@ -60,6 +62,7 @@ with sync_playwright() as pw:
                 end=page.evaluate("window.__bg3Lab()")
                 assert end["paused"] and end["view"]["tick"]==start["view"]["tick"]+60,end
                 assert end["display"]["tick"]==end["view"]["tick"],end
+                assert end["info"]["squad"]["displayScale"]==expected_size,end["info"]
                 ink=page.locator("#cv").evaluate("""c=>{
                     const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
                     const colors=new Set(); for(let i=0;i<d.length;i+=64)
@@ -73,7 +76,6 @@ with sync_playwright() as pw:
                 if mode=="bg3-pilot":
                     assert end["hd"]["baked"]==["soldier"],end["hd"]
                     assert end["info"]["bg3Frames"]==8,end["info"]
-                    assert end["info"]["squad"]["displayScale"]==1,end["info"]
                     assert end["info"]["bg3Formation"]["kind"]=="square-loose",end["info"]
                     assert end["info"]["lateBakes"]==start["info"]["lateBakes"],end["info"]
                     page.locator("#pause").click()

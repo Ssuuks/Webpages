@@ -2,6 +2,12 @@
 // settlement, notices and post-commit telemetry over the real P01 repository.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {serialize,deserialize} from 'node:v8';
+import {fileURLToPath} from 'node:url';
 import {boot,lockHub,channelHub,storage,campaignFacts,campaignCtx,battleActive,createMemoryAdapter} from './fixtures.mjs';
 import {createTelemetry} from '../../assets/domain/telemetry.js';
 import {UI_OWNER_COMMANDS} from '../../assets/app/commands.js';
@@ -50,6 +56,26 @@ test('fresh boot writes nothing until the first command; view is a frozen legacy
   ok(await app.dispatch({type:'app.settings',key:'sound',value:false}));
   assert.equal(app.fresh,false);assert.equal(app.view().set.sound,false);
   assert.equal((await adapter.read()).game.app.set.sound,false);
+});
+
+test('hero motion is on by default, also for saves from before the setting; turning it off persists without altering other preferences or progress', async()=>{
+  const adapter=createMemoryAdapter();
+  const app=await boot({adapter});
+  assert.equal(app.view().set.campfireMotion,true);
+  const before=app.game();
+  const oldSave=structuredClone(before);delete oldSave.app.set.campfireMotion;
+  const {validGame,legacyView}=await import('../../assets/app/game.js');
+  assert.equal(validGame(appCatalog,oldSave),true);
+  assert.equal(legacyView(appCatalog,oldSave).set.campfireMotion,true);
+  ok(await app.dispatch({type:'app.settings',key:'campfireMotion',value:false}));
+  assert.equal(app.view().set.campfireMotion,false);
+  assert.deepEqual({...app.game().app.set,campfireMotion:true},before.app.set);
+  for(const key of ['progress','roster','wallet','defense','village','relationship','scene','notice'])
+    assert.deepEqual(app.game()[key],before[key]);
+  const reopened=await boot({adapter});
+  assert.equal(reopened.view().set.campfireMotion,false);
+  ok(await reopened.dispatch({type:'app.settings',key:'campfireMotion',value:true}));
+  assert.equal(reopened.view().set.campfireMotion,true);
 });
 
 test('UI cannot reach internal owner commands; rejection discards the whole candidate',async()=>{
@@ -240,6 +266,12 @@ test('P01 Moru: L5 card discovery is skippable; L5 victory alone recruits once',
   assert.equal(win.events.filter(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id).length,1);
   assert.ok(app.game().roster.members[id]);
   assert.equal(sceneNow(app.catalog,app.game()).nextId,null);
+  assert.equal(sceneUpcoming(app.catalog,app.game(),card),false,'first discovery cannot replay after victory');
+  ok(await app.dispatch({type:'scene.enqueue',where:after}));
+  assert.equal(await skipScenesUntil(app,'narrative-scene:boss_p01_l05','moru-after'),'narrative-scene:boss_p01_l05');
+  await finishScene(app,'narrative-scene:boss_p01_l05','moru-aftermath',false);
+  assert.match(productFrames('boss_p01_l05')[0].text,/밀려났다/);
+  assert.notEqual(sceneNow(app.catalog,app.game()).nextId,discover);
   const join={kind:'event',event:'join:fox'};
   assert.equal(sceneUpcoming(app.catalog,app.game(),join),true);
   ok(await app.dispatch({type:'scene.enqueue',where:join}));
@@ -266,7 +298,11 @@ test('P01 Bori: infirmary discovery is independent of battle ownership; owner aw
   ok(await earn(app,'bori-infirmary',{L:10}));
   assert.ok(sceneUpcoming(app.catalog,app.game(),after));
   ok(await app.dispatch({type:'scene.enqueue',where:after}));
-  assert.equal(await skipScenesUntil(app,discover,'bori-after'),discover);
+  assert.equal(await skipScenesUntil(app,'narrative-scene:boss_p01_l10','bori-after'),'narrative-scene:boss_p01_l10');
+  await finishScene(app,'narrative-scene:boss_p01_l10','bori-boss-skip',false);
+  // SKIP closes the boss aftermath occurrence, then the separate Bori scene is due.
+  assert.equal(app.game().scene.history['narrative-scene:boss_p01_l10'].skipped,true);
+  assert.equal(await skipScenesUntil(app,discover,'bori-after-next'),discover);
   await finishScene(app,discover,'bori-discovery',false);
   assert.equal(sceneUpcoming(app.catalog,app.game(),join),false);
   assert.equal(app.game().roster.members[id],undefined);
@@ -357,7 +393,7 @@ test('screen ports: every ctx.story.* a view calls exists on the story view API'
   const src=f=>readFileSync(new URL('../../assets/'+f,import.meta.url),'utf8');
   const story=src('storyview.js');
   const api=story.slice(story.lastIndexOf('return {'));
-  for(const f of ['raidview.js','fortview.js','fieldview.js','matesview.js','decoview.js','townview.js']){
+  for(const f of ['raidview.js','fortview.js','fieldview.js','matesview.js','townview.js']){
     for(const [,name] of src(f).matchAll(/ctx\.story\.([A-Za-z]+)/g))
       assert.match(api,new RegExp('\\b'+name+'\\b'),f+' uses story.'+name);
   }
@@ -573,6 +609,112 @@ test('damaged recovery requires confirmation and preserves a verified run receip
   assert.deepEqual(await adapter.readQuarantine(),raw);
 });
 
+test('v2.128 saves keep their progress across the #645 support values',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {createGame}=await import('../../assets/app/game.js');
+  const {appIdentity,PRE_SUPPORT_V3_IDENTITY}=await import('../../assets/app/catalog.js');
+  const adapter=createMemoryAdapter();
+  const old=createRepository({adapter,identity:PRE_SUPPORT_V3_IDENTITY,writerId:'before',newLineage:()=>'v2128'});
+  const game=structuredClone(createGame(appCatalog));game.progress.maxL=6;game.progress.cur=6;
+  ok(await old.create(game));
+  const app=await boot({adapter,writerId:'after'});
+  assert.equal(app.status,'ready');assert.deepEqual(app.game(),game);
+  assert.equal((await adapter.read()).catalogDigest,(await appIdentity()).catalogDigest);
+});
+
+// Any change to wallet/roster definitions changes the save identity, and every existing save then opens as damaged.
+// When this fails: add the OLD value below as a PRE_*_IDENTITY in app/catalog.js, admit it in app/app.js, then update the pin.
+test('the permanent save identity changes only together with a declared predecessor',async()=>{
+  const {appIdentity}=await import('../../assets/app/catalog.js');
+  assert.deepEqual({...await appIdentity()},{rulesVersion:1,catalogHash:'74c07c75',
+    catalogDigest:'bad59f926c19ec11801ecf78c48803c4d0dc7b2840c099fd6a7d43db65d4cf98'});
+});
+
+test('an unreadable slot can always start over: unknown catalog, damaged body with receipts, invalid game',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {createGame}=await import('../../assets/app/game.js');
+  const {appIdentity}=await import('../../assets/app/catalog.js');
+  const identity=await appIdentity(),confirm='discard-current-progress';
+  const cases={
+    async 'incompatible-catalog'(adapter){
+      ok(await createRepository({adapter,writerId:'old',identity:{...identity,catalogHash:'00000000'}}).create(createGame(appCatalog)));
+    },
+    async corrupt(adapter){
+      ok(await earn(await boot({adapter}),'paid'));
+      const prior=await adapter.read();
+      await adapter.compareAndSwap(prior,{...prior,game:{...prior.game,app:{...prior.game.app,backupAt:876}}});
+    },
+    async 'invalid-game'(adapter){
+      ok(await createRepository({adapter,writerId:'old',identity}).create({broken:true}));
+    },
+  };
+  for(const [code,damage] of Object.entries(cases)){
+    const adapter=createMemoryAdapter();await damage(adapter);
+    const raw=await adapter.read(),app=await boot({adapter,writerId:'new'});
+    assert.equal(app.status,'damaged',code);assert.equal(app.code,code);
+    assert.equal((await app.restartDamaged()).code,'confirmation-required');
+    assert.deepEqual(await adapter.read(),raw);
+    ok(await app.restartDamaged({confirm}));
+    assert.equal(app.status,'ready');assert.equal(app.readOnly,false);
+    assert.deepEqual(app.game(),createGame(appCatalog));
+    assert.deepEqual(await adapter.readQuarantine(),raw);
+    assert.notEqual((await adapter.read()).lineage,raw.lineage);
+    assert.equal((await app.restartDamaged({confirm})).code,'recovery-conflict');
+    ok(await earn(app,'after-restart'));
+    assert.equal((await boot({adapter,writerId:'reload'})).status,'ready');
+  }
+  // A second tab that still shows the damaged notice must not wipe the restarted game.
+  const adapter=createMemoryAdapter();await cases['incompatible-catalog'](adapter);
+  const a=await boot({adapter,writerId:'a'}),b=await boot({adapter,writerId:'b'});
+  ok(await a.restartDamaged({confirm}));const saved=await adapter.read();
+  assert.equal((await b.restartDamaged({confirm})).code,'recovery-conflict');
+  assert.deepEqual(await adapter.read(),saved);
+});
+
+test('start over never replaces a save another tab repaired at any point of the operation',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {createGame}=await import('../../assets/app/game.js');
+  const {appIdentity}=await import('../../assets/app/catalog.js');
+  const identity=await appIdentity(),confirm='discard-current-progress';
+  const level12=structuredClone(createGame(appCatalog));level12.progress.maxL=12;level12.progress.cur=12;
+  const source=createMemoryAdapter();
+  ok(await createRepository({adapter:source,identity,writerId:'other-tab'}).create(level12));
+  const repaired=await source.read();
+  const damage={
+    'incompatible-catalog':v=>({...v,catalogHash:'00000000'}),
+    corrupt:v=>({...v,game:{...v.game,app:{...v.game.app,backupAt:876}}}),
+    'unknown-shape':()=>({unknown:'record'}),
+  };
+  for(const [name,make] of Object.entries(damage)){
+    let swept=0;
+    // Repair just before the n-th storage call of start over, then sweep n past the last call.
+    for(let n=1;;n++){
+      const base=createMemoryAdapter(),raw=make(repaired);
+      await base.compareAndSwap(undefined,raw);
+      let armed=false,calls=0,applied=false;
+      const step=async()=>{
+        if(armed&&++calls===n)applied=(await base.compareAndSwap(raw,repaired,{rawMatch:true,preserveQuarantine:true})).applied;
+      };
+      const adapter={...base,read:async()=>{await step();return base.read();},
+        compareAndSwap:async(...a)=>{await step();return base.compareAndSwap(...a);}};
+      const app=await boot({adapter,writerId:'restarting-tab'});
+      assert.equal(app.status,'damaged',name);
+      armed=true;
+      const r=await app.restartDamaged({confirm});
+      armed=false;
+      if(calls<n){ok(r);assert.equal((await base.read()).game.progress.maxL,createGame(appCatalog).progress.maxL);break;}
+      if(applied){
+        assert.equal(r.code,'recovery-conflict',name+' repaired before call '+n);
+        assert.deepEqual(await base.read(),repaired,name+' repaired before call '+n);
+        assert.deepEqual(await base.readQuarantine(),raw);
+        assert.equal(app.status,'ready');assert.equal(app.view().maxL,12);
+        swept++;
+      }
+    }
+    assert.ok(swept>=2,name+' sweep must cover the check and the swap');
+  }
+});
+
 test('a replaced scene never leaves an unfinishable save-retry overlay or calls the old route',async t=>{
   const {app,view,el,wait}=await storyHarness(t,null);
   let callbacks=0;
@@ -634,6 +776,8 @@ test('C1 P02 L15: discovery may be skipped, only L30 victory grants radio compan
   assert.equal(has(join),true);
   ok(await app.dispatch({type:'scene.enqueue',where:join}));
   await finishScene(app,'narrative-scene:br_penguin_join','radio-join',true);
+  await finishScene(app,'narrative-scene:c1p02_ep3','radio-training',true);
+  await finishScene(app,'narrative-scene:c1p02_penguin_bingsu','radio-snow',true);
   assert.equal(has(join),false);
   const replay=ok(await earn(app,'radio-replay',{L}));
   assert.ok(!replay.events.some(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id));
@@ -659,7 +803,7 @@ test('P02 appointment waits for a settled first defense and safe town, never a s
 test('P02 boss aftermath: record gap is mandatory at L35 and absent speakers are replaced',async()=>{
   assert.equal(productScene('dawn1_2').data.trigger,'after');
   assert.equal(conditionFor('dawn1_2','max-cleared-level').value,35);
-  assert.ok(productFrames('dawn1_2').some(x=>x.who==='penguin'&&x.text.includes('이상해요. 교대한 표시가 하나도 없어요.')));
+  assert.ok(productFrames('c1p02_bingsu_before').some(x=>x.who==='penguin'&&x.text.includes('이상해요. 교대한 표시가 하나도 없어요.')));
   assert.ok(productFrames('dawn1_2').some(x=>x.who==='bingsu'));
   assert.ok(productFrames('dawn1_2').some(x=>x.who==='nabi'));
 });
@@ -737,6 +881,9 @@ test('C1 115 victory and original ending ID are the only owner path to the endin
   assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'ENDING_SCENE_PENDING');
   assert.equal(app.view().parts,parts);
   ok(await app.dispatch({type:'scene.enqueue',where:ending}));
+  const empty='narrative-scene:c1p06_empty_costume_after';
+  assert.equal(sceneNow(app.catalog,app.game()).nextId,empty);
+  await finishScene(app,empty,'empty-after-victory',true);
   assert.equal(sceneNow(app.catalog,app.game()).nextId,'ending1');
   const id='ending1',sessionId='c1-real-ending';
   ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
@@ -816,6 +963,21 @@ test('C01 product City Entry is admitted on C1 L36, resumed by N01, archived onc
   assert.equal(coins(a),c0);assert.deepEqual(a.game().roster.members,members);
 });
 
+test('rocket troop scene plays once before L31, the level where rocket troops first appear in cycle 1',async()=>{
+  const {sceneNow,sceneUpcoming}=await import('../../assets/app/commands.js');
+  const {UNLOCK}=await import('../../assets/core.js');
+  const a=await boot(),id='narrative-scene:c1p02_arsenal',card={kind:'card',cycle:1,L:UNLOCK.rocket};
+  assert.equal(UNLOCK.rocket,31);
+  for(let L=1;L<=30;L++){assert.equal(sceneUpcoming(a.catalog,a.game(),card),false);ok(await earn(a,'rocket-pre-'+L,{L}));}
+  assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,cycle:2}),false);
+  assert.equal(sceneUpcoming(a.catalog,a.game(),card),true);
+  ok(await a.dispatch({type:'scene.enqueue',where:card}));
+  assert.equal(sceneNow(a.catalog,a.game()).nextId,id);
+  ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId:'rocket'}}));
+  ok(await a.dispatch({type:'scene.finish',id,sessionId:'rocket',read:false}));
+  assert.equal(sceneUpcoming(a.catalog,a.game(),card),false);
+});
+
 test('C1 forest and volcano entry use their own first-card anchor with no effect or C2 unlock',async()=>{
   const {sceneNow,sceneUpcoming}=await import('../../assets/app/commands.js');
   const {FOREST_ENTRY,VOLCANO_ENTRY}=await import('../../assets/catalog/narrative-product.js');
@@ -823,7 +985,7 @@ test('C1 forest and volcano entry use their own first-card anchor with no effect
   for(const L of [56,76]) assert.equal(sceneUpcoming(a.catalog,a.game(),{kind:'card',cycle:1,L}),false);
   for(let L=1;L<=75;L++){
     ok(await earn(a,'vn-region-pre-'+L,{L}));
-    const entry=L===55?[56,FOREST_ENTRY,'푸른 숲']:L===75?[76,VOLCANO_ENTRY,'희미한 전등']:null;
+    const entry=L===55?[56,FOREST_ENTRY,'도시를 벗어나자 숲']:L===75?[76,VOLCANO_ENTRY,'전등이 깜빡이다']:null;
     if(!entry)continue;
     const [next,id,line]=entry, card={kind:'card',cycle:1,L:next};
     assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,L:next-1}),false);
@@ -845,71 +1007,40 @@ test('C1 forest and volcano entry use their own first-card anchor with no effect
   }
 });
 
-test('join presentation binds only explicitly approved join clips and preserves the cropped ratio',async()=>{
+test('all join presentations use the approved stills without product WebP animation',async()=>{
   const {readFile}=await import('node:fs/promises');
-  const {JOIN_ART,JOIN_BACKDROP,joinCrop}=await import('../../assets/join-art.js');
-  assert.deepEqual(Object.keys(JOIN_ART).filter(id=>JOIN_ART[id].motion).sort(),['newt','sprite']);
-  assert.deepEqual(joinCrop(320,640),{width:320,height:520,bottom:120});
-  assert.deepEqual(joinCrop(360,640),{width:360,height:520,bottom:120});
-  assert.deepEqual(joinCrop(720,1280),{width:720,height:1040,bottom:240});
-  assert.throws(()=>joinCrop(0,640));
+  const {JOIN_ART,JOIN_BACKDROP,JOIN_SCENE_MOTION}=await import('../../assets/join-art.js');
+  assert.equal(Object.keys(JOIN_ART).length,9);
+  assert.ok(Object.values(JOIN_ART).every(v=>v.still&&!v.motion));
+  assert.deepEqual(JOIN_SCENE_MOTION,{});
   for(const id of ['sprite','newt']){
     const manifest=JSON.parse(await readFile(new URL(`../../art-concepts/br-character/${id}/manifest.json`,import.meta.url),'utf8'));
     const records=Object.values(manifest).flatMap(v=>Array.isArray(v)?v:[]);
-    const byPath=path=>records.find(item=>item?.file===path?.split('/').at(-1));
-    const visual=JOIN_ART[id],still=byPath(visual.still),motion=byPath(visual.motion);
+    const still=records.find(item=>item?.file===JOIN_ART[id].still.split('/').at(-1));
     assert.equal(still?.status,'ADOPTED');
     assert.deepEqual(still?.dimensions,[1024,1536]);
-    assert.equal(motion?.referenceOnly,true); // no unrelated portrait/battle promotion
-    assert.equal(motion?.joinPresentation?.status,'APPROVED');
-    assert.equal(motion?.joinPresentation?.scope,'join-only');
-    assert.equal(motion?.joinPresentation?.cropBottomAt640,120);
-    assert.deepEqual(motion?.dimensions,[visual.motionWidth,visual.motionHeight]);
-    assert.equal(motion?.animation?.durationMs,visual.durationMs);
-    const bytes=await readFile(new URL('../../'+visual.motion.slice(2),import.meta.url));
-    assert.equal(bytes.length,motion.bytes);
-    assert.ok(bytes.includes(Buffer.from('ANIM')));
   }
   const bg=await readFile(new URL('../../'+JOIN_BACKDROP.slice(2),import.meta.url));
-  assert.equal(bg.length,215360);
   assert.equal(bg.subarray(8,12).toString(),'WEBP');
 });
 
-test('join motion preview, replay, skip, error and reduced-motion fallback are presentation-only',async t=>{
-  const {createJoinPresentation}=await import('../../assets/join-art.js');
-  const beforeWindow=globalThis.window,beforeDocument=globalThis.document;
-  const classes=new Set(),frame={children:[],style:{setProperty(){}},replaceChildren(...x){this.children=x;}};
-  const modal={hidden:true},replay={hidden:true};
+test('join confirmation is revealed immediately and never fetches a retired clip',async t=>{
+  const {createJoinPresentation,JOIN_ART}=await import('../../assets/join-art.js');
+  const beforeWindow=globalThis.window;
+  const frame={replaceChildren(){}},modal={hidden:true},replay={hidden:true};
   const root={querySelector(id){return {'#joinMotion':modal,'#joinMotionFrame':frame,'#joinReplay':replay}[id];},
-    classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)}};
-  let fetches=0,fail=false,reveals=0;
+    classList:{remove(){}}};
+  let fetches=0,reveals=0;
   globalThis.window={matchMedia:()=>({matches:false})};
-  globalThis.document={createElement:()=>({naturalWidth:360,naturalHeight:640})};
-  t.mock.method(globalThis,'fetch',async()=>{fetches++;return {ok:!fail,blob:async()=>new Blob(['fixture'])};});
-  let view;
+  t.mock.method(globalThis,'fetch',async()=>{fetches++;throw Error('Unexpected motion fetch');});
   try{
-    view=createJoinPresentation(root,{id:'newt',onReveal:()=>reveals++});
-    assert.equal(await view.play(),true);
-    assert.equal(view.playing,true);assert.equal(modal.hidden,false);
-    assert.ok(classes.has('join-playing'));assert.equal(replay.hidden,true);
-    const first=frame.children[0],firstURL=first.src;first.onload();
-    view.skip();assert.equal(view.playing,false);assert.equal(reveals,1);
-    assert.equal(modal.hidden,true);assert.equal(replay.hidden,false);assert.equal(frame.children.length,0);
-    assert.equal(await view.play(),true);assert.notEqual(frame.children[0].src,firstURL);
-    assert.equal(fetches,1);first.onload();assert.equal(view.playing,true); // stale callback
-    frame.children[0].onerror();assert.equal(view.playing,false);assert.equal(reveals,2);
-    fail=true;assert.equal(await view.play(),false);assert.equal(view.playing,false);assert.equal(reveals,3);
-    view.destroy();assert.equal(replay.hidden,true);
-    view=createJoinPresentation(root,{id:'newt',stillOnly:true,onReveal:()=>reveals++});
-    view.start();assert.equal(view.playing,false);assert.equal(replay.hidden,true);assert.equal(reveals,4);
-    view.destroy();
-    view=createJoinPresentation(root,{id:'mungchi',onReveal:()=>reveals++});
-    view.start();assert.equal(view.playing,false);assert.equal(replay.hidden,true);assert.equal(reveals,5);
-  }finally{
-    view?.destroy();
-    if(beforeWindow===undefined)delete globalThis.window;else globalThis.window=beforeWindow;
-    if(beforeDocument===undefined)delete globalThis.document;else globalThis.document=beforeDocument;
-  }
+    for(const id of Object.keys(JOIN_ART)){
+      const view=createJoinPresentation(root,{id,onReveal:()=>reveals++});
+      view.start();assert.equal(view.playing,false);assert.equal(replay.hidden,true);
+      assert.equal(modal.hidden,true);assert.equal(await view.play(),false);view.skip();view.destroy();
+    }
+    assert.equal(fetches,0);assert.equal(reveals,Object.keys(JOIN_ART).length);
+  }finally{if(beforeWindow===undefined)delete globalThis.window;else globalThis.window=beforeWindow;}
 });
 
 test('product ships no unapproved C2 scene, recording, or epilogue text',async()=>{
@@ -920,16 +1051,76 @@ test('product ships no unapproved C2 scene, recording, or epilogue text',async()
   assert.ok(s.SCENES.every(sc=>!sc.lines?.length),'legacy scene narration is retired');
   assert.ok(productDefinitions.every(sc=>sc.data.condition?.children?.every(c=>c.metric?.kind!=='trigger-cycle'||c.value===1)??true));
   assert.ok(productDefinitions.every(sc=>sc.data.frames.every(l=>!l.tape&&!l.fire&&!/\bC2\b/.test(l.text))));
-  assert.deepEqual(s.TAPES,[]);
   assert.equal(s.CARD_LINES[2],undefined);
   assert.equal(s.GRAVES[2],undefined);
-  assert.deepEqual(k.linesOf({lines:[{tape:1}]}),[]);
-  assert.equal(k.nightBoss(2,60),false);
-  assert.equal(k.arenaLine(2,10,'hard'),null);
   assert.equal(k.lastLine(app.view()),null);
   for(const where of [{kind:'card',cycle:2,L:1},{kind:'ending',cycle:2}]){
     const refused=await app.dispatch({type:'scene.enqueue',where});
     assert.equal(refused.code,'INVALID_TRIGGER');
     assert.deepEqual(app.game().scene.queue,[]);
   }
+});
+
+
+test('product: first sortie waits for prologue completion, skip and resumed cursor even on immediate level taps',async t=>{
+  const {execFileSync}=await import('node:child_process');
+  const {mkdtempSync,rmSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const dir=mkdtempSync(join(tmpdir(),'a01-first-sortie-'));
+  try{
+    for(const mode of ['rapid','normal','reload']){
+      const out=execFileSync(process.execPath,[new URL('./first-sortie-phase.mjs',import.meta.url).pathname,mode,join(dir,mode)],
+        {encoding:'utf8',timeout:30000});
+      assert.match(out,new RegExp('PASS '+mode));
+    }
+  }catch(error){
+    if(error.code==='EPERM')t.skip('sandbox blocks child-process spawning; CI runner executes this check');
+    else throw error;
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+
+test('damaged landing reopens the recovery choice without modifying the original save',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'a01-damaged-landing-'));
+  const file=join(dir,'storage.bin');
+  const raw={corrupt:true};
+  const ns='numbers-squad.ar.save.v1';
+  writeFileSync(file,serialize({idb:{[ns]:{current:raw}},ls:{}}));
+  try{
+    const code=`
+      import assert from 'node:assert/strict';
+      import {install} from './dom-stub.mjs';
+      import {installPersistentStorage} from './idb-stub.mjs';
+      install();installPersistentStorage(process.argv[1]);
+      const el=id=>document.getElementById(id);
+      const buttons=[];
+      el('noticeBtns').appendChild=b=>{buttons.push(b);return b;};
+      await import('../../assets/main.js');
+      for(let n=0;n<80&&el('scrNotice').hidden;n++)await new Promise(r=>setTimeout(r,20));
+      assert.equal(globalThis.__squad.app.status,'damaged');
+      assert.equal(el('scrNotice').hidden,false);
+      assert.equal(el('bootStatus').hidden,true);
+      assert.equal(buttons[0].textContent,'새 게임 시작');
+      assert.match(buttons[0].className,/primary/);
+      buttons.find(b=>b.textContent==='닫기').__fire('click');
+      assert.equal(el('scrNotice').hidden,true);
+      el('landingPlay').__fire('click');
+      assert.equal(el('scrNotice').hidden,false);
+      assert.equal(buttons.at(-3).textContent,'새 게임 시작');
+      process.exit(0);
+    `;
+    execFileSync(process.execPath,['--input-type=module','-e',code,file],{cwd:fileURLToPath(new URL('.',import.meta.url)),timeout:20000});
+    assert.deepEqual(deserialize(readFileSync(file)).idb[ns].current,raw);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('first-sortie drag guidance is informational and the pause icon has its own non-image fallback',()=>{
+  const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../../assets/ux-r.css',import.meta.url),'utf8');
+  assert.match(html,/<div id="tut" hidden><span class="drag-guide" aria-hidden="true">/);
+  assert.match(html,/#tut\s*\{[^}]*pointer-events:\s*none/);
+  assert.match(html,/@media\(prefers-reduced-motion:reduce\)\s*\{\s*#tut \.drag-track::after\s*\{\s*animation:none/);
+  assert.match(css,/#hud #btnPause::before\{display:block;[^}]*border-left:[^}]*border-right:/);
+  assert.match(css,/#hud #btnPause::after\{[^}]*pointer-events:none;[^}]*--product-assets-ux-r-art-ux-r-pause-v01/);
 });

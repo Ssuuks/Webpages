@@ -1,0 +1,25 @@
+---
+wiki_kind: "squad-object"
+object_id: "system:hero-automation"
+object_kind: "systems"
+aliases: ["hero-auto", "수동/자동", "자동 스킬", "스킬 버튼", "수동", "자동"]
+---
+
+# 대장 스킬 자동 발동
+
+제품 조회 — 실제 구현의 소유권은 아래 파일에 있다.
+
+수동과 자동은 발동 시점만 다르고 효과는 같다. 전투 중 얼굴 위 버튼으로 바로 바꾼다. 자동은 대장별 조건이 맞을 때 쓰고, 방울만 충전되는 즉시 쓴다. 조건은 아래 `hero-auto.js`가 정하고 실제 발동 가능 여부는 전투 엔진이 다시 확인한다.
+
+## 원본
+
+- [assets/battle/hero-auto.js](../../../../../assets/battle/hero-auto.js)
+- [assets/battle/forces.js](../../../../../assets/battle/forces.js)
+- [assets/training-guide.js](../../../../../assets/training-guide.js)
+- [assets/catalog/battle-allies.js](../../../../../assets/catalog/battle-allies.js)
+
+## 관련 객체
+
+[동료·편성·지원](formation-roster.md) · [전투 HUD](battle-hud.md) · [전투 실행](battle-runtime.md)
+
+[시스템 조회](index.md) · [객체 조회](../../objects-index.md)

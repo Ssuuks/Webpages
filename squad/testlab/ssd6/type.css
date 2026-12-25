@@ -1,0 +1,60 @@
+.ux445.ssd {
+  --caption: 13px;
+  --label: 14px;
+  --body: 16px;
+  --lead: 18px;
+  --title: 23px;
+  --display: clamp(32px, 9vw, 42px);
+  font:
+    400 var(--body)/1.48 system-ui,
+    'Noto Sans CJK KR',
+    sans-serif;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ssd :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.ssd :is(h1, h2) {
+  font-size: var(--title);
+  font-weight: 780;
+  line-height: 1.26;
+  letter-spacing: -0.045em;
+}
+.ssd h3,
+.ssd .lead {
+  font-size: var(--lead);
+  font-weight: 700;
+}
+.ssd :is(.meta, small) {
+  font-size: var(--caption);
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.ssd .minor {
+  font-size: var(--label);
+}
+.ssd .large {
+  font-size: var(--display);
+  font-weight: 850;
+  line-height: 1.18;
+}
+.ssd .number {
+  font-weight: 750;
+  letter-spacing: 0;
+}
+.ssd .kicker {
+  color: var(--gold);
+  font-size: var(--caption);
+  letter-spacing: 0.08em;
+  font-weight: 750;
+}
+.ssd button {
+  font: inherit;
+  letter-spacing: inherit;
+  font-weight: 620;
+  white-space: normal;
+}

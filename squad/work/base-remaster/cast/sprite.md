@@ -1,15 +1,19 @@
 # BR3 이슬(sprite) — 숲에서 만난 가족
 
+> **2026-12-17 사용자 승인 — 전투 기본 공격 리워크(설계 정본, 제품 구현 전):** 기본 공격은 적 발밑에 가시 뿌리를 발현하여 직접 피해와 짧은 속박을 가하는 자연계 이능. 날아가는 독성 투사체 대신 지면 발현. 기존 독성·환경 대응·필살기 역할 유지. 숲 출신·가족 관계 원문 불변. [CD-HR2 전투 스펙](../../combat-design/CD-HR2-HERO-REWORK.md)이 아래 과거 기본 공격 기술 및 전투 아트 요구와 충돌할 경우 우선한다. 인물의 과거·인연·대사·해금은 변경하지 않는다.
+
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 16/당시 13세 미성년자(#225). 사고 이전부터 산에서 가족과 생활. #222 젊은 이웃 삼림감시원 뽀글이와 친자매처럼 지내고 가족 상실 뒤 41명 추모비 함께 기록·건립·관리. 뽀글이 실종 뒤 외로움/혼자 관리, 정확한 시점 HOLD. 모루의 딸 같은 돌봄, 영차의 P05 이후 이모 같은 교류 후보, 밝음·독립성·선택한 가족·가드 유지. 연애/성적 표현 없음. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 
 **BR4 P04 최신 사용자 방향 (2026-12-10):** 16세 미성년자, 사고 당시 13세(3년 방향). 사고 전부터 산에서 가족과 생활, 젊은 삼림감시원 뽀글이와 친자매 같은 이웃. 둘 다 기존 손님41명 범위 가족 상실, 공동 추모비 건립·관리. 뽀글이 실종 뒤 외로움. 모루는 딸처럼 아끼되 능력과 의지를 존중, 영차와 이모-조카 같은 교류는 P05 이후 후보. 지휘관과 선택 가족, 연애/성적 표현 없음. 기존 인연5·조건·보상 유지. 16세의 시각·전투 적합성 후속 검수. 
 
 ## A. 캐릭터와 연기
-16세 미성년자 소녀(BR4 최신 방향). 짙은 붉은 땋은 머리, 밧줄, 주전자를 매단 기존 조끼는 유지 우선(사냥/채집 용도); 직업은 숲의 채집꾼·사냥꾼 겸 추모비 관리. 외형 연령 변화는 별도 아트 검토. 숲에서는 능숙하고 마을의 관습에는 익숙하지 않다. 호기심이 생기면 먼저 달려가고 발견한 것을 자랑하며, 좋아하는 것에는 솔직하다. 짧고 경쾌한 반말, 주민에게 자연스러운 해요체. 무조건 소리 지르거나 유아처럼 말하지 않는다. 신기한 생물, 비, 나무, 탐험, 야생 요리, 이름 붙이기를 좋아한다. 버섯·독은 가상의 게임 소재이며 현실 채집/식독 판별법·제조법 없음. 위험에는 판단이 빠르고, 소중한 것을 건드리면 단호해진다. 타인을 모르는 게 아니라 생활 경험이 다르다. 모르는 것은 질문하고 마을 생활도 즐긴다.
+16세 미성년자 소녀(BR4 최신 방향). 짙은 붉은 땋은 머리, 밧줄, 주전자를 매단 기존 조끼는 유지 우선(사냥/채집 용도); 직업은 숲의 채집꾼·사냥꾼 겸 추모비 관리. 외형 연령 변화는 별도 아트 검토. 숲에서는 능숙하고 마을의 관습에는 익숙하지 않다. 호기심이 생기면 먼저 달려가고 발견한 것을 자랑하며, 좋아하는 것에는 솔직하다. 짧고 경쾌한 반말, 주민에게 자연스러운 해요체. 무조건 소리 지르거나 유아처럼 말하지 않는다. 신기한 생물, 비, 나무, 탐험, 야생 요리, 이름 붙이기를 좋아한다. 버섯·독은 가상의 게임 소재이며 현실 채집/식독 판별법·제조법 없음. 위험에는 판단이 빠르고, 소중한 것을 건드리면 단호해진다. 타인을 모르는 게 아니라 생활 경험이 다르다. 모르는 것은 질문하고 마을 생활도 즐긴다. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 - 사고 이전부터 산에서 가족과 생활했다. 3년 전 사고로 가족을 잃고 뽀글이와 추모비를 관리했다. 가족은 기존 41명 희생자 범위 안에서만 설정(구성·이름·사망 장면 미정, 총괄 대조); 새로운 사망자나 사고 인과 없음. 3년 내내 전면 침식된 숲에서 버텼다는 설정은 아니다. 사고 뒤 비교적 정상적인 생활이 가능한 숲에서 성장했고, 반년 전부터 길 전체로 침식과 좀비 위협이 확대되며 기존 생활권이 위태로워졌다. 추모비와 가족의 기억을 붙드는 습관은 기존 고립 생존 사례와 일관되는 해석으로, 면역이나 독립적인 방어 능력을 확정하지 않는다. 구체적 거처·고립 기간·마지막 반년의 이동 경로는 미정. 가족 과거 공개는 dawn1_4 이후 인연4/캠프3에만; lastline/tape5 이전 금기 보존. 주된 성격은 밝고 독립적, 비극은 한 장면의 그늘. 지휘관이 과거 가족을 대체하거나 법적 입양/연애/양육자가 된다는 뜻이 아님. 이슬이 자발적으로 선택한 가족 관계, 함께 먹고 돌아올 곳을 나누는 행동이 종착점.
 - 이전 34세 센시·호로형 전문가/밧줄 구조형은 [별도 콘셉트 백업](../archive/retired/concepts/sprite-legacy.md)에 역사 후보로 보존. 신규 인물 채택·로스터/키트 이관 없음. 이슬과 취미가 맞지만 서로 다른 방식으로 자연을 즐기는 친구 관계 후보.
 - 차별: 뭉치는 부대를 지키는 책임, 모루는 힘과 승부, 보리는 관찰의 원리·의료 윤리, 방울은 사람/소식, 나비는 조용한 동행, 쪽지는 계획/회의. 이슬은 숲·탐험의 즐거움, 자신의 생활 영역을 내주며 가족을 선택하는 관계. 영차의 호탕함·술, 짤랑의 성숙한 상인 매력과 구별. 보리에게는 관찰 사실을 제공하되 연구자처럼 분석하지 않는다.
+
+- **말투 (2026-12-25 사용자 결정):** 부대원에게는 1·2장 모두 반말을 쓴다. 슬픈 장면도 반말이되 장난스럽게 만들지 않는다. ‘이슬은 이 일을 기억할 것입니다’ 같은 의도적인 격식체 농담과 낯선 주민에게 쓰는 존댓말은 그대로 둔다.
 
 ### 공통 세계관 해석 — 3년의 전조와 최근 대확산 (사용자 후속 방향, BR4 인계)
 근거: [WORLD.md](https://github.com/Ssuuks/Webpages/blob/2e43c0b448e515d6beb56191d3e037267bd340a0/squad/lore/WORLD.md) R1~R4, R7/R10 및 연대표, [CHARACTERS.md](https://github.com/Ssuuks/Webpages/blob/2e43c0b448e515d6beb56191d3e037267bd340a0/squad/lore/CHARACTERS.md) 지휘관·나비 §3.3 및 경량 동료, TIMELINE.md.
@@ -55,10 +59,10 @@ requiredJoins: []
 requiredSeen: []
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "버섯 숲의 안전한 길목"
-cast: ["narr","sprite","mungchi"]
+cast: ["narr","sprite","mungchi","fox"]
 purpose: "숲의 주인"
-conflictActionDecision: ["신호탄","비석 보호와 길 안내","새 사람에 대한 호기심"]
-lines: [{"who":"narr","text":"숲에서 신호탄이 올라온다. 나뭇가지 너머로 붉은 머리가 불쑥 나타난다."},{"who":"sprite","text":"야! 여기야!"},{"who":"narr","text":"이슬이 밧줄을 타고 내려와 균사 덮인 비석 쪽을 가리킨다."},{"who":"sprite","text":"저쪽은 비석이 있어. 밟지 말고 이쪽으로 와!"},{"who":"sprite","text":"와, 사람이 이렇게 많이 왔어! 너희 어디서 왔어?"},{"who":"mungchi","text":"우리는 숫자부대야! 먹을 걸 찾으러 왔어."},{"who":"sprite","text":"먹을 거? 잘됐다! 나도 장 보러 가던 참이야. 따라와!"}]
+conflictActionDecision: ["뺏긴 바구니","뽀글이를 쫓는 길에 앞장섬","새 사람에 대한 호기심"]
+lines: [{"who":"narr","text":"머리 위에서 웃음소리가 났다."},{"who":"sprite","text":"푸하하! 너희도 뺏겼구나!"},{"who":"narr","text":"붉은 머리 아이가 밧줄을 타고 내려왔다."},{"who":"mungchi","text":"넌 누구야?"},{"who":"sprite","text":"난 이슬! 이 숲에 살아!"},{"who":"sprite","text":"쟤 맨날 그래. 어제는 내 저녁밥도 가져갔어."},{"who":"fox","text":"그럼 어디로 가는지도 알겠네?"},{"who":"sprite","text":"알지! 나도 장 보러 가던 참이야. 따라와!"},{"who":"mungchi","text":"좋아! 숫자부대, 밥 찾으러 돌격!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -80,19 +84,19 @@ condition: "실제 joinByProgress 소유 AND maxL>33 AND 결과 뒤 dueScenes"
 requiredJoins: ["sprite"]
 requiredSeen: []
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
-location: "균사에 덮인 숲 속 추모비"
-cast: ["narr","sprite"]
+location: "바구니를 되찾은 숲길"
+cast: ["fox","sprite","narr","mungchi"]
 purpose: "나도 구경 갈래"
 conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
-lines: [{"who":"narr","text":"이슬이 균사에 덮인 비석 앞에서 밧줄을 푼다."},{"who":"sprite","text":"줄 하나 던져 줄래? 아니, 내가 당길게. 거기서 버티기만 해!"},{"who":"narr","text":"지휘관이 밧줄을 건네고 둘이 나뭇가지를 치운다."},{"who":"sprite","text":"오! 둘이 하니까 엄청 빠르네."},{"who":"sprite","text":"예전엔 여기까지 좀비가 오진 않았는데."},{"who":"narr","text":"이슬이 바구니와 주전자를 챙긴다."},{"who":"sprite","text":"나도 너희 마을 구경 갈래! 숲에 올 때는 나 꼭 데려가고!"}]
+lines: [{"who":"fox","text":"이 정도면 마을 사람들 다 먹겠다."},{"who":"fox","text":"이슬이 너도 와. 한 그릇 줄게."},{"who":"sprite","text":"지금? 매일 가도 된댔지?"},{"who":"narr","text":"이슬이 벌써 저만치 앞장섰다."},{"who":"mungchi","text":"우리 마을이 어딘지는 알아?"},{"who":"sprite","text":"아니! 어느 쪽이야?"},{"who":"mungchi","text":"하하! 너 마음에 든다! 우리 부대 들어와!"},{"who":"sprite","text":"부대? 그건 뭐 하는 건데?"},{"who":"mungchi","text":"같이 밥 먹고, 같이 돌격하는 거지!"},{"who":"sprite","text":"나 둘 다 잘해! 숲에 올 땐 꼭 데려가야 돼!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 20
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·현장 미충족 시 안전한 지상/compact 또는 생략; 늦은 해금은 명시적 회상·현재형 중립 대체. 신규 저장/재화 없음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
-originalLine: "숲 속 추모비. 균사에 덮인 비석을 누군가 천으로 닦고 있다. / 신호탄 보고 왔구나. 줄 하나 던져 줄래? …아니, 내가 당길게. 버티기만 해."
-compactFallback: "신호탄 보고 왔구나! 요즘 숲길에 좀비가 부쩍 많아졌어. 너희 마을도 구경할래!"
+originalLine: "이슬이 너도 와. 한 그릇 줄게. / 지금? 매일 가도 된댔지?"
+compactFallback: "국밥 먹으러 가도 된댔지? 나도 따라갈래!"
 ```
 
 ### br_sprite_settle — 침대보다 좋은 자리
@@ -1056,7 +1060,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_sprite_progress_second_forest"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P04_entry","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P03_entry","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -1082,7 +1086,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_sprite_progress_lastline"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -1533,3 +1537,24 @@ originalLine: "### 후보 C — 영차: 견습공 (P05 이후)\n영차가 안전
 - 이슬: 그건 새가 아니고 배고픈 개구리잖아!
 - 뭉치: 개구리부대, 전진!
 모루가 두 사람을 보고 웃는다. 새 전술/전투 훅 없음.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[이슬 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#sprite) · [승인 투명 원화](../../../art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/sprite/basic-v05-facefit.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[이슬의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-sprite). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 땅을 향해 손을 뻗는 능력 동작. 공용 무기 없음. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+
+## 본편 캐릭터성·코미디 운용 (2026-12-20 사용자 방향)
+
+공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
+
+**핵심:** 이슬은 숲에선 누구보다 능숙하지만 마을 관습과 생활 상식에는 빈틈이 있다. 처음 듣는 관습은 “그래요?” 하고 일단 받아들인다. 둔하거나 판단력이 낮은 게 아니라, 모르는 분야에서 동료를 믿는 쪽이다.
+
+- **가짜 마을 상식.** 뭉치 같은 동료가 “마을에선 원래 ○○하는 거야”라고 사소한 생활 규칙을 꾸며낸다. 또는 평범한 물건이나 관습을 태연하게 틀린 뜻으로 알려 준다. 이슬은 “그래요?” 하고 실제로 해 보고, 제삼자가 짧게 바로잡거나 이슬이 다른 데서 그대로 써서 처음 꾸며낸 사람이 수습한다. ‘숲소녀’라는 호칭 자체로 놀리거나 이슬을 우스운 사람으로 만들지 않는다.
+- **기억 선언은 작은 장난에만.** 간식을 빼앗겼거나 속았다는 걸 눈치챘을 때 정색하고 “이슬은 이 일을 기억할 것입니다.”라고 한다. 예: 뭉치 “마을에선 마지막 만두를 대장한테 주는 게 예의야.” 이슬 “그래요?” 나비 “아니. 걔가 먹고 싶은 거야.” 뭉치가 이미 씹고 있으면 그때 이슬이 한마디 한다. 추모비, 뽀글이, 가족 상실에는 이 말버릇과 농담을 붙이지 않는다. 대사·지문에 원작명은 쓰지 않는다.
+- 장난은 귀여워서 하는 가벼운 것만 쓴다. 따돌림·위험한 장난, 술자리 참여는 쓰지 않는다(16세).
+- **보조 버릇 — 직업을 불법적으로 말하기:** 이슬이 **남을 묘사할 때** 천연으로 작동할 때만 쓴다. 놀리려는 의도는 없고, 듣는 사람만 오해한다. 예: “보리는 사람 몸속 들여다보는 걸 제일 좋아해.” 잠깐 정적. “…청진기로.” / “영차는 밤마다 불 지르러 다녀.” “…발전소에.” 2026년 국내 밈 ‘자기 직업 불법적으로 말하기’의 구조만 빌린다.
+- **보조 버릇 — 숲 단위:** 정말 뜬금없어서 웃긴 수준일 때만 쓰고, 반드시 누가 받아친다. 예: “3년 된 물푸레나무만 했어.” / 뭉치 “그걸 누가 알아!”, “칡덩굴만큼 질겨.” 평범한 비유 수준이면 쓰지 않는다.
+- **기존 적용과 추가 위치:** C1-P05 EP7의 견습공 숙제 장면은 유지한다. 후속 반복은 쉬는 시간이나 마을 일상에만 둔다. C2-P03 숲 본편에는 장난을 늘어놓거나 이 말버릇을 회수하지 않는다.

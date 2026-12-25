@@ -1,4 +1,7 @@
 // Numeric/ID-only extraction. See AR-M02-HANDOFF.md for source symbols.
+export const PROGRESS_ONLY_JOIN_KINDS = Object.freeze(['c02-clear','c02-ending','c01-c02-perfect']);
+/** 호출이 아니라 이야기 진행으로만 합류하는 방식인지 본다. */
+export const progressOnlyJoin = kind => PROGRESS_ONLY_JOIN_KINDS.includes(kind);
 export const MATES_DATA = [
   {"key":"mungchi","name":"뭉치","order":0,"joinKind":"clear","joinAt":1,"lead":true,"support":true,"weight":1,"stats":[{"key":"pump","atOne":1.2,"atFive":1.4,"scaled":true},{"key":"dmg","atOne":1.12,"atFive":1.25,"scaled":true},{"key":"guard","atOne":0.1,"atFive":0.2,"scaled":true}],"skillCd":16,"skillDuration":5,"match":"flame","variantPassive":true,"variantSkill":true,"supportEffect":"rally","supportChance":[0.12,0.6],"supportParams":[{"key":"mul","value":1.3}]},
   {"key":"fox","name":"모루","order":1,"joinKind":"clear","joinAt":5,"lead":true,"support":true,"weight":1,"stats":[{"key":"near","atOne":1.3,"atFive":1.5,"scaled":true},{"key":"reach","atOne":8,"atFive":8,"scaled":false},{"key":"push","atOne":3.5,"atFive":3.5,"scaled":false},{"key":"stun","atOne":1.2,"atFive":1.2,"scaled":false},{"key":"boss","atOne":0.8,"atFive":0.8,"scaled":false}],"skillCd":15,"skillDuration":3,"variantPassive":false,"variantSkill":false,"supportEffect":"crit","supportChance":[0.02,0.1],"supportParams":[]},
@@ -8,15 +11,17 @@ export const MATES_DATA = [
   {"key":"cat","name":"쪽지","order":5,"joinKind":"clear","joinAt":45,"lead":true,"support":true,"weight":1,"stats":[{"key":"paper","atOne":0.2,"atFive":0.35,"scaled":true}],"skillCd":16,"skillDuration":0.5,"variantPassive":false,"variantSkill":false,"supportEffect":"wide","supportChance":[0.06,0.3],"supportParams":[]},
   {"key":"sprite","name":"이슬","order":6,"joinKind":"clear","joinAt":65,"lead":true,"support":true,"weight":1,"stats":[{"key":"rope","atOne":0.42,"atFive":0.5,"scaled":true},{"key":"pull","atOne":0.5,"atFive":0.6,"scaled":true}],"skillCd":16,"skillDuration":2,"variantPassive":false,"variantSkill":false,"supportEffect":"block","supportChance":[0.04,0.18],"supportParams":[]},
   {"key":"newt","name":"영차","order":7,"joinKind":"clear","joinAt":80,"lead":true,"support":true,"weight":1,"stats":[{"key":"song","atOne":0.5,"atFive":0.7,"scaled":true},{"key":"fire","atOne":1.6,"atFive":1.9,"scaled":true},{"key":"cut","atOne":0.5,"atFive":0.5,"scaled":false}],"skillCd":16,"skillDuration":4,"variantPassive":false,"variantSkill":false,"supportEffect":"cheer","supportChance":[0.1,0.5],"supportParams":[]},
-  {"key":"puppy","name":"짤랑","order":8,"joinKind":"clear","joinAt":115,"lead":true,"support":true,"weight":1,"stats":[{"key":"deal","atOne":0.2,"atFive":0.3,"scaled":true},{"key":"sale","atOne":0.08,"atFive":0.12,"scaled":true},{"key":"ahead","atOne":22,"atFive":22,"scaled":false}],"skillCd":16,"skillDuration":0.5,"variantPassive":false,"variantSkill":false,"supportEffect":"coin","supportChance":[0.05,0.25],"supportParams":[]}
+  {"key":"puppy","name":"짤랑","order":8,"joinKind":"c02-clear","joinAt":15,"lead":true,"support":true,"weight":1,"stats":[{"key":"deal","atOne":0.2,"atFive":0.3,"scaled":true},{"key":"sale","atOne":0.08,"atFive":0.12,"scaled":true},{"key":"ahead","atOne":22,"atFive":22,"scaled":false}],"skillCd":16,"skillDuration":0.5,"variantPassive":false,"variantSkill":false,"supportEffect":"coin","supportChance":[0.05,0.25],"supportParams":[]},
+  {"key":"eutteum","name":"으뜸","order":9,"joinKind":"c02-ending","joinAt":90,"lead":true,"support":true,"weight":1,"stats":[],"skillCd":17,"skillDuration":5,"variantPassive":false,"variantSkill":false,"supportEffect":"knockback-sniper","supportChance":[0.1,0.19],"supportParams":[]},
+  {"key":"click","name":"딸깍","order":10,"joinKind":"c01-c02-perfect","joinAt":90,"lead":true,"support":true,"weight":1,"stats":[],"skillCd":22,"variantPassive":false,"variantSkill":false,"supportEffect":"stay","supportChance":[0.05,0.1],"supportParams":[]},
 ];
 export const AMMO_DATA = [
-  {"key":"pierce","order":0,"stars":20,"endlessOnly":false,"chapter":0},
+  {"key":"pierce","order":0,"stars":0,"endlessOnly":false,"chapter":0},
   {"key":"burst","order":1,"stars":40,"endlessOnly":false,"chapter":0},
   {"key":"rapid","order":2,"stars":70,"endlessOnly":false,"chapter":0},
   {"key":"frost","order":3,"stars":100,"endlessOnly":false,"chapter":0},
   {"key":"shock","order":4,"stars":130,"endlessOnly":true,"chapter":2},
-  {"key":"acid","order":5,"stars":160,"endlessOnly":true,"chapter":4},
+  {"key":"acid","order":5,"stars":0,"endlessOnly":true,"chapter":4},
   {"key":"cure","order":6,"stars":190,"endlessOnly":true,"chapter":5}
 ];
 export const GUN_DATA = [

@@ -1,0 +1,29 @@
+---
+wiki_kind: "squad-object"
+object_id: "system:campaign"
+object_kind: "systems"
+aliases: ["본편", "BR 캠페인", "캠페인", "레벨"]
+---
+
+# 캠페인 출격
+
+제품 조회 — 실제 구현의 소유권은 아래 파일에 있다.
+
+C01 <!--fact:c01.levels-->115판<!--/fact-->, C02 <!--fact:c02.levels-->90판<!--/fact-->. 같은 P 번호가 같은 지역을 뜻하지 않는다. 1장 길은 생성기 배치이고 보스 앞 기준 병력이 <!--fact:c01.troops-->40명 → 800명<!--/fact-->으로 커진다. 출격할 때 실제 레벨과 지역을 읽고, 승리 정산이 다음 판을 연다. 새 본편 출격의 전투 성장은 V3(<!--fact:v3.scope-->1장 L1–115·2장 L1–90<!--/fact-->)이고 학습·순찰·마을 방어는 기존 규칙이다. 전투 데이터가 바뀌기 전에 하던 판은 처음부터 다시 출격하며 진도와 보상은 남는다.
+
+## 원본
+
+- [assets/c1.js](../../../../../assets/c1.js)
+- [assets/c02.js](../../../../../assets/c02.js)
+- [assets/battle/campaign-session.js](../../../../../assets/battle/campaign-session.js)
+- [assets/mode/campaign.js](../../../../../assets/mode/campaign.js)
+- [assets/battle/stage-routes.js](../../../../../assets/battle/stage-routes.js)
+- [assets/mode/c01-campaign.js](../../../../../assets/mode/c01-campaign.js)
+- [assets/mode/c02-balance.js](../../../../../assets/mode/c02-balance.js)
+- [assets/battle/growth.js](../../../../../assets/battle/growth.js)
+
+## 관련 객체
+
+[chapters/c01](../chapters/c01.md) · [chapters/c02](../chapters/c02.md) · [전투 실행](battle-runtime.md) · [맵 유형·출격 브리핑](map-briefing.md) · [출격 해금·전투 정산](progress-settlement.md)
+
+[시스템 조회](index.md) · [객체 조회](../../objects-index.md)

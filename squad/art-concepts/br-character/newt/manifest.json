@@ -191,7 +191,12 @@
       "file": "newt-idle-v01.webp",
       "status": "CANDIDATE",
       "referenceOnly": true,
-      "joinPresentation": {"status": "APPROVED", "scope": "join-only", "cropBottomAt640": 120, "decision": "2026-12-15 user-directed motion reveal"},
+      "joinPresentation": {
+        "status": "APPROVED",
+        "scope": "join-only",
+        "cropBottomAt640": 120,
+        "decision": "2026-12-15 user-directed motion reveal"
+      },
       "assetKeys": [],
       "dimensions": [
         360,
@@ -439,6 +444,1751 @@
         },
         "cropStatus": "HOLD_NOT_SET"
       }
-    ]
+    ],
+    "transparentDerivatives": [
+      {
+        "assetId": "yeongcha_front_v08_transparent_v03",
+        "role": "fullbody-transparent-motion-derivative",
+        "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif",
+        "status": "REFERENCE_ONLY",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "userApprovedBatchMethod": true,
+        "approvalScope": "2026-12-24 17:59 KST: 쪽지 v03 수준 단색 키 배경 제거·외곽 보완을 11명 전신 GIF에 일괄 적용·추가. 정지 원화 정책·제품 슬롯 변경 없음.",
+        "source": {
+          "assetId": "yeongcha_front_v08",
+          "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
+          "ref": "8056913ed6f5f66283aec8d4ccf4fe658c1ae70c",
+          "sha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
+          "gitBlobSha": "76b3738f10bb0adf6d374107e95fdf0bd6c42566",
+          "sourceUnchanged": true
+        },
+        "format": "GIF",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "frameDurationMs": 100,
+        "loop": "infinite",
+        "alpha": "binary transparency index; no crop/resize",
+        "bytes": 2270247,
+        "sha256": "59aeef52e9a1a59a1ac05a23db2a6b81516629fbcc268af1426d6c891101ef0c",
+        "gitBlobSha": "2baa2bd4cbd2597558fced1d9529223b681aaa57",
+        "postProcess": {
+          "algorithm": "per-frame border-median chroma key; boundary alpha unmix; ~1.4px warm contour (inner blend 60%, outer alpha 175); saturated-green spill suppression only within 2.2px of subject edge; GIF 255 colors plus transparent index",
+          "sourceGenerationMark": "Preserve existing generation indicator; no removal, crop or replacement",
+          "markBoundsPxUnionWithMargin": [
+            270,
+            550,
+            328,
+            620
+          ]
+        },
+        "verification": {
+          "sourceSha256Matched": true,
+          "fullDecodeFrames": 30,
+          "frameTimingIdentical": true,
+          "canvasIdentical": true,
+          "loopIdentical": true,
+          "representativeFrames": [
+            0,
+            15,
+            29
+          ],
+          "lightAndDarkCompositeReview": "PASS; original framing, gesture, props and character retained; very minor chroma edge variation may remain",
+          "transparentFraction": 0.6469,
+          "markRegionMinNontransparentPixels": 476,
+          "productDisplay": "NOT_APPLIED; separate WebP product derivative below",
+          "originalFramingLimitations": null
+        }
+      }
+    ],
+    "campfireMotion": {
+      "assetId": "yeongcha_front_v08_transparent_v03_camp_webp_display",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-display.webp",
+      "status": "ADOPTED",
+      "referenceOnly": false,
+      "productApplied": true,
+      "assetKeys": [
+        "product.campfire.newt.base.motion"
+      ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
+        "originalSha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
+        "previousCampfireWebP": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "640e0d3d63661bbc30314a813c5cc057c38df7fe2dc90591ebc61f2e2b18dc9d",
+        "displayGif": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-display.gif",
+        "displayGifSha256": "585611c99fdb62e06ae9ea79c6b1919724c8794567810e7bd5b7d9baa010511a",
+        "sourceUnchanged": true,
+        "derivation": "v03 display derivative; separate indicator component alpha cleared; original VP8 color bitstream retained and decoded outside-mask RGBA exactly identical."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1483078,
+      "sha256": "71d6386b0ababee977248c8c6906fee88291af88a98317d1bbcb04ac89cab14e",
+      "gitBlobSha": "6bb5dd535ddf8c320af7b36e3374019e26085d80",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 45024,
+        "sha256": "90dacdce958434df337a0b221601e2d705959589d934bc02b1e6ab4fcb13c3ca",
+        "gitBlobSha": "4a8fdbeb1365e49335e4fd608a089cbb4df487b5",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.newt.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "yeongcha_front_v08_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
+        "originalSha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
+        "approvedTransparentGif": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif",
+        "gifSha256": "59aeef52e9a1a59a1ac05a23db2a6b81516629fbcc268af1426d6c891101ef0c",
+        "sourceUnchanged": true,
+        "derivation": "same v03 soft-alpha contour frames before GIF palette reduction (cat approved APNG master); WebP q90, method 3, alpha quality 100"
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1488148,
+      "sha256": "640e0d3d63661bbc30314a813c5cc057c38df7fe2dc90591ebc61f2e2b18dc9d",
+      "gitBlobSha": "93fa1962bbe7fa48550c8217a3a5dd942299c7d7",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "maxAlphaError": 0,
+        "opaquePixelPSNRdB": 31.92,
+        "representativeFrames": [
+          0,
+          15
+        ],
+        "lightAndDarkCompositeReview": "PASS",
+        "productDisplay": "INTEGRATION_PENDING_BROWSER_QA"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "yeongcha_front_v08_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 2269068,
+      "sha256": "585611c99fdb62e06ae9ea79c6b1919724c8794567810e7bd5b7d9baa010511a",
+      "gitBlobSha": "44b3531b78acc60dd33815121056923487251776",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
+        "rawOriginalSha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
+        "retainedTransparentGif": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03.gif",
+        "retainedTransparentSha256": "59aeef52e9a1a59a1ac05a23db2a6b81516629fbcc268af1426d6c891101ef0c",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v03 display derivative; separate indicator component alpha cleared; original VP8 color bitstream retained and decoded outside-mask RGBA exactly identical.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": true,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
+      }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "fd02b9e3a218ddf55b398449b48c7d94bb7f6893",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1988498,
+            "sha256": "ced598f1d2a3c2de26c2063d56c2fb67575348050ce54a363c8a2b2f52a2da17",
+            "gitBlobSha": "620cc999d05ac8bd7b927c205ff89c870c527062",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              12,
+              49,
+              300,
+              632
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2421739,
+          "sha256": "b9f2cd555bf37a76f532030c3740b0893f957e93b1d092d510386a1da384de73",
+          "gitBlobSha": "2057580ed58cf0d7070ae1d809fae8e043d04a76",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 36260,
+          "sha256": "bffbb59e2d26fb0bba00247f1365b99ca41d95da591b6387bd7f0659387742ff",
+          "gitBlobSha": "ef9063b8fb3d0ca9afb882e270a71b7f0c2b2877",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 740978,
+          "sha256": "c529747c0b702b76431b99d6e0ab2e16c28d6b166751e739515e4c9f8948f80f",
+          "gitBlobSha": "e34b6c3e1ae22446e51f54538e8491bf9b9706bc",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "ced598f1d2a3c2de26c2063d56c2fb67575348050ce54a363c8a2b2f52a2da17",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "a54964ddf098723777163563b1fa1f8fc89a3f06",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-25 07:52~07:54 KST 사용자가 직접 Gemini에서 생성 성공, 투명본 확인 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1764087,
+            "sha256": "34aa8bd7e537c6754b0dd7b327fcc174151e21e88cb61c3a4b2be6a971ca6478",
+            "gitBlobSha": "aecb58beef3c6ad6a2a41ebe4a5a883e3a6bb747",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              103,
+              43,
+              267,
+              632
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결. 사용자 직접 생성 원본; 별도 비생성 대체 모션은 채택 목록에서 제외.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2009971,
+          "sha256": "c606dd4f0f915a7d6fa15cbe7917bb7571f6c5b741c6ae2014a5b107c066e90f",
+          "gitBlobSha": "197a2be8fdabf706b6f3ecb9e3604f6391951620",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 30434,
+          "sha256": "a7b169c306ce1822531f8ffa2d71f2ac0064ca4b59863a440c3cad2e5e2c3b3a",
+          "gitBlobSha": "c6ae0dfc1c57c4818d0e55eea242ec0cb4462787",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 610966,
+          "sha256": "cdb31139e100b5a9d42dd104e9fcfed7c2f15102ce99bfe3899abfde3cd0574e",
+          "gitBlobSha": "9fa700a3c3f12bfeec3281b0639dda4874abf68c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "34aa8bd7e537c6754b0dd7b327fcc174151e21e88cb61c3a4b2be6a971ca6478",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "496eec036600318700bba46b48956993a81fe269",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 2102785,
+            "sha256": "0e94d855b99733e1ce839ab5cc1af28ffdaacf2812e729d62c127e626be6c355",
+            "gitBlobSha": "00bbf4cbb2fd0812444a2f2bec373dba3dffdcc4",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              26,
+              41,
+              315,
+              620
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2474745,
+          "sha256": "c2151c4037fa00ca1528d3485afca8ed75ee43e70f8233c70f731df4a046c8b5",
+          "gitBlobSha": "59a14a79c47d3eec2b6e2464d6b81faa23908c14",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 38802,
+          "sha256": "4056505e09534fff40f1c2ed9f861a19f0802fd9be71e1778fca79a89b4935fd",
+          "gitBlobSha": "f63fbb0c22f0e58d134ffe883047226cd79af3c9",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 781796,
+          "sha256": "f1575a503b0a72d83b9182e77137668afa649252458126670e6e0ad5c79e1a85",
+          "gitBlobSha": "dd4e51383f8d8a9d25a066697ea45ce4b9818136",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "0e94d855b99733e1ce839ab5cc1af28ffdaacf2812e729d62c127e626be6c355",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "db70fb6a8bd5e816eaff295ddd6c8ccfef32c817",
+        "generator": "Google Gemini",
+        "status": "ADOPTED",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1966360,
+            "sha256": "e2609df34e030a99363f6968a0a2decedfddf1913d9feb9841ac3c866c9482d5",
+            "gitBlobSha": "9c50c95649bbe62858b149b0d4d6bc6dda4117e0",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              27,
+              46,
+              318,
+              617
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2499291,
+          "sha256": "e0487bc3925badad42e1d7f422edc7c96239d9139a43d25ada94e6d2375ecaa3",
+          "gitBlobSha": "d199c31704bc4084d5c442e895f8eccbcab498b8",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 37732,
+          "sha256": "0cd72d1c286210ab193372fdadf3961677223310437c5e016b03ede2aac771e4",
+          "gitBlobSha": "7bf6a89e8495da826e617aa97028efae7953d48c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 784562,
+          "sha256": "9ff37ca76062b208e84a96add765faf0365405e0bf7cf914ebc48da9a1e8d6c8",
+          "gitBlobSha": "fbaf744806179e1bd0469957387eb097dd96d42d",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.newt.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "e2609df34e030a99363f6968a0a2decedfddf1913d9feb9841ac3c866c9482d5",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
+        "sourceStillGitBlobSha": "5eb7cf1a28fa26ef505f66d931c42d7d02d06476",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-base-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1336944,
+            "sha256": "aad3ab2a3f5963f28599e23b9745599208fb670d94721b79edf9ae5579c32956",
+            "gitBlobSha": "839d247b45f99c5014ec60a4413f7c45cd17f25b",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              29,
+              61,
+              351,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1825110,
+          "sha256": "ac9cf311f7dbcb729bcc35cda3916fbfa92aa96cf11a5f151adfe09fef80501d",
+          "gitBlobSha": "2b675b4bd0780f8bb7845170932f5a82e491612b",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "newt/newt-base-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1629558,
+          "sha256": "63ba7e1decbeab8360ebe4e552c5c14cc7e82c3a2b0fa4674db41cbd590d98a6",
+          "gitBlobSha": "15df6d6119fc0a0398f3f72591e19097782338de",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            29,
+            61,
+            351,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-base-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-base-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/newt-base-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 32700,
+          "sha256": "2db86596b9feb082f73a5e24b60c216f49187861d25f18823a3825b461015a5a",
+          "gitBlobSha": "881e4a1417d3eb8702b65ee63058506c198e868c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/newt-base-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 681342,
+          "sha256": "9b9670798eb2dcdf93c0fca50efe079b650fc1bf6d8456125f2929de2037aad0",
+          "gitBlobSha": "e2b1c6170380203134e144d7d32ff13ab08a7fa3",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "aad3ab2a3f5963f28599e23b9745599208fb670d94721b79edf9ae5579c32956",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "d6ecec51fc30258a8d39000f11f01501190af709ed64d80bbe030215c01affcf",
+        "sourceStillGitBlobSha": "fd02b9e3a218ddf55b398449b48c7d94bb7f6893",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 18:29 KST 동일 상반신 구도 v04 사용자 승인. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-happy-v04-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1256294,
+            "sha256": "8d2c7e9f6af8ccf28daec08879b7d251fbf585ff7a6fcccef55d6e023d45f5f6",
+            "gitBlobSha": "71eebd55722da670026b29312de6cc1d54f3fa3b",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              27,
+              56,
+              353,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "supersededCrop": {
+          "image": {
+            "format": "GIF",
+            "bytes": 1293684,
+            "sha256": "7569a07155d4d5bd6efceed88980ce8f8b746f08cb85f4e60a6afa857a94d000",
+            "gitBlobSha": "dd5f3d59716844bdba418b158a901687f2383aa0",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              22,
+              69,
+              310,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "formerGitPath": "squad/art-concepts/br-character/newt/newt-happy-v01-existing-motion-crop.gif",
+            "sourceHead": "23a38f97b2ebdc906c0b4af6f4b7ea131d2487a0",
+            "status": "SUPERSEDED_CROP"
+          },
+          "derivedFrom": {
+            "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-display.gif",
+            "sha256": "ced598f1d2a3c2de26c2063d56c2fb67575348050ce54a363c8a2b2f52a2da17",
+            "gitBlobSha": "620cc999d05ac8bd7b927c205ff89c870c527062",
+            "role": "existingApprovedFullbodyDisplay"
+          },
+          "archivedOriginal": {
+            "format": "GIF",
+            "bytes": 2421739,
+            "sha256": "b9f2cd555bf37a76f532030c3740b0893f957e93b1d092d510386a1da384de73",
+            "gitBlobSha": "2057580ed58cf0d7070ae1d809fae8e043d04a76",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal",
+            "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+              "filename": "PR697-fullbody-44-raw-GIFs.zip",
+              "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+              "entry": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
+              "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+            }
+          }
+        },
+        "alternatePortraitCandidates": [
+          {
+            "status": "HOLD_FRAMING",
+            "format": "GIF",
+            "bytes": 2814676,
+            "sha256": "a8298e714160f3a9bb6f9877df320a09ca7ffdbc665d54145cced26173f59e81",
+            "gitBlobSha": "5a5490265190675d2f3a36a6cb13f93ee1ef8263",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": false,
+            "visibleFrameUnionBBox": [
+              0,
+              0,
+              640,
+              360
+            ],
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+              "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+              "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+              "entry": "newt/portrait-candidates/newt-happy-v02-raw.gif"
+            },
+            "review": "alternate face-only framing; happy clips helmet; sad tighter face; not default"
+          },
+          {
+            "status": "HOLD_FRAMING",
+            "format": "GIF",
+            "bytes": 1949796,
+            "sha256": "e4cda91241ffe4675a3ebabb5d9061821c7bc8d4b703273e99a994f0949a6c7a",
+            "gitBlobSha": "e0b8b4383eafac5a964557b4bbc0fe15488a71db",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": false,
+            "visibleFrameUnionBBox": [
+              0,
+              0,
+              640,
+              360
+            ],
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1vVd59QfHJ9u-doSoV628CGB4QrxPHvvR",
+              "filename": "yeongcha-bust-v04-2-raw-v03-2-candidates-20261225.zip",
+              "archiveSha256": "bad41ab659ceb1d0c042eadd45fb8f725b46557fd715de1e19794a6bf15cbf35",
+              "entry": "newt/newt-happy-v03-raw.gif"
+            },
+            "review": "v03: face and shoulders only; rejected for differing bust framing"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2622358,
+          "sha256": "4cc9ace3e3ed112ff2d4c7b7410af959dcbd0d9b494b9c1e628d655bf3f9095c",
+          "gitBlobSha": "6f78a1453b96df2ec7d97cdc69f53c0dd3453329",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1vVd59QfHJ9u-doSoV628CGB4QrxPHvvR",
+            "filename": "yeongcha-bust-v04-2-raw-v03-2-candidates-20261225.zip",
+            "archiveSha256": "bad41ab659ceb1d0c042eadd45fb8f725b46557fd715de1e19794a6bf15cbf35",
+            "entry": "newt/newt-happy-v04-raw.gif"
+          }
+        },
+        "generationReference": {
+          "method": "same successful Gemini signature conversation; previous generated result used as visual context, no new still upload",
+          "displayPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.webp",
+          "sha256": "c859594402a8c1f3b077c4a0d686a921204a9b7c55105ed613180c51c8ffb5be",
+          "formerGifPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
+          "formerGifSha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00"
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1544108,
+          "sha256": "6399174c34c465a5710716a0cad77b04afa9144b03eb3d8b15d86c08b15cb578",
+          "gitBlobSha": "1e67e6c0c767be90577cefe5ef3988524aa11b75",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            27,
+            56,
+            353,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-happy-v04-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-happy-v04-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/newt-happy-v04-square-still.webp",
+          "format": "WEBP",
+          "bytes": 30838,
+          "sha256": "3f2d192a51504b954ec73ee3bb95080dcf327f1acb1bc34df1ec714c4628a9b7",
+          "gitBlobSha": "c62d54ffab043e2fd17b461b9b88112a9cf76cc7",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/newt-happy-v04-square-product.webp",
+          "format": "WEBP",
+          "bytes": 630562,
+          "sha256": "bb4c12a9b6ca5a5205cdc49ea35a79dca90e5907fe012807c8fdc26955aaa914",
+          "gitBlobSha": "14c14cad4721784dc9cc098a9775585393fc795e",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "8d2c7e9f6af8ccf28daec08879b7d251fbf585ff7a6fcccef55d6e023d45f5f6",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "b7ce5f0ae88346d14782291c55216c1cc6714b49e31632b186205ce3daa2a714",
+        "sourceStillGitBlobSha": "a54964ddf098723777163563b1fa1f8fc89a3f06",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 18:29 KST 동일 상반신 구도 v04 사용자 승인. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-sad-v04-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1314020,
+            "sha256": "25e8df448af85924eb6d484d7b2d4dfd77be459455f8d5c3b1a55f31e39a6f84",
+            "gitBlobSha": "3cb0002c983d20b204b5ddb8d518f2a6276407e3",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              29,
+              51,
+              352,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "supersededCrop": {
+          "image": {
+            "format": "GIF",
+            "bytes": 1078961,
+            "sha256": "59853c2c49510284fcb35f61ed58925f8fa39f26c3156ea4c1d3178afb194d42",
+            "gitBlobSha": "08a5b4af98270e05ab4746d892497581caf256f0",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              113,
+              63,
+              277,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "formerGitPath": "squad/art-concepts/br-character/newt/newt-sad-v01-existing-motion-crop.gif",
+            "sourceHead": "23a38f97b2ebdc906c0b4af6f4b7ea131d2487a0",
+            "status": "SUPERSEDED_CROP"
+          },
+          "derivedFrom": {
+            "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-display.gif",
+            "sha256": "34aa8bd7e537c6754b0dd7b327fcc174151e21e88cb61c3a4b2be6a971ca6478",
+            "gitBlobSha": "aecb58beef3c6ad6a2a41ebe4a5a883e3a6bb747",
+            "role": "existingApprovedFullbodyDisplay"
+          },
+          "archivedOriginal": {
+            "format": "GIF",
+            "bytes": 2009971,
+            "sha256": "c606dd4f0f915a7d6fa15cbe7917bb7571f6c5b741c6ae2014a5b107c066e90f",
+            "gitBlobSha": "197a2be8fdabf706b6f3ecb9e3604f6391951620",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal",
+            "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+              "filename": "PR697-fullbody-44-raw-GIFs.zip",
+              "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+              "entry": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
+              "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+            }
+          }
+        },
+        "alternatePortraitCandidates": [
+          {
+            "status": "HOLD_FRAMING",
+            "format": "GIF",
+            "bytes": 2676076,
+            "sha256": "f5ccec95717eb07b6aa7d981d32043535a7013cad1086392a11658046db8873c",
+            "gitBlobSha": "cfb201c4c7688ce2e38507a93cf2332f899d0267",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": false,
+            "visibleFrameUnionBBox": [
+              0,
+              0,
+              640,
+              360
+            ],
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+              "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+              "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+              "entry": "newt/portrait-candidates/newt-sad-v02-raw.gif"
+            },
+            "review": "alternate face-only framing; happy clips helmet; sad tighter face; not default"
+          },
+          {
+            "status": "HOLD_FRAMING",
+            "format": "GIF",
+            "bytes": 1817662,
+            "sha256": "b9e8ac9e1260c2f23f65de78d1d2ffb404c56f2e43e25cea8825479887fcb473",
+            "gitBlobSha": "5d6d06963efb69cf766d21646c7c6ee4224cc4b7",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": false,
+            "visibleFrameUnionBBox": [
+              0,
+              0,
+              640,
+              360
+            ],
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1vVd59QfHJ9u-doSoV628CGB4QrxPHvvR",
+              "filename": "yeongcha-bust-v04-2-raw-v03-2-candidates-20261225.zip",
+              "archiveSha256": "bad41ab659ceb1d0c042eadd45fb8f725b46557fd715de1e19794a6bf15cbf35",
+              "entry": "newt/newt-sad-v03-raw.gif"
+            },
+            "review": "v03: face and shoulders only; rejected for differing bust framing"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2098641,
+          "sha256": "bb06375dbda556685271f96a958380de1f94d16bbc387b2ca7cd6987913dfb38",
+          "gitBlobSha": "92473335a1a72b48bd95ce1fad189cc5a859f298",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1vVd59QfHJ9u-doSoV628CGB4QrxPHvvR",
+            "filename": "yeongcha-bust-v04-2-raw-v03-2-candidates-20261225.zip",
+            "archiveSha256": "bad41ab659ceb1d0c042eadd45fb8f725b46557fd715de1e19794a6bf15cbf35",
+            "entry": "newt/newt-sad-v04-raw.gif"
+          }
+        },
+        "generationReference": {
+          "method": "same successful Gemini signature conversation; previous generated result used as visual context, no new still upload",
+          "displayPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.webp",
+          "sha256": "c859594402a8c1f3b077c4a0d686a921204a9b7c55105ed613180c51c8ffb5be",
+          "formerGifPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
+          "formerGifSha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00"
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1615416,
+          "sha256": "cbbc0d26ff66be57c583ebf019208f7d15edc167f1341b71fb454ad94abf3c2c",
+          "gitBlobSha": "d2d7949e2388faa4f7cb201668358b7946fb3970",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            29,
+            51,
+            352,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-sad-v04-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-sad-v04-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/newt-sad-v04-square-still.webp",
+          "format": "WEBP",
+          "bytes": 31036,
+          "sha256": "bba2f0c6fa4cb23ed2bb02d2ae84a8bfb1921e8a8047940be1b0b0a0bb536cbe",
+          "gitBlobSha": "80f89b22a7d741da1fa9b5c80dc0350464a4deca",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/newt-sad-v04-square-product.webp",
+          "format": "WEBP",
+          "bytes": 639430,
+          "sha256": "6675fdab29bc8584256e16a5441352ed31fa70f8e12e8accd90be9c8697f7c18",
+          "gitBlobSha": "f613d759a812dbcd077551ef693e216143814f3e",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "25e8df448af85924eb6d484d7b2d4dfd77be459455f8d5c3b1a55f31e39a6f84",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "7920edc57f22c006368143fc2a05486692f4e8f08139f55cd776588844f41396",
+        "sourceStillGitBlobSha": "496eec036600318700bba46b48956993a81fe269",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "ADOPTED",
+        "productApplied": true,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-serious-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1259858,
+            "sha256": "c90b1ca555b26148ebfdae54053f037420c14fd55b3844d70efc00d96b2c043f",
+            "gitBlobSha": "ddf50d3221f3a2153ffa7d39a95838b9380f2a86",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              38,
+              58,
+              342,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1596540,
+          "sha256": "cfb7d7c57bd926755de00b0d1662df2661119226711387e40c90f571bd66423b",
+          "gitBlobSha": "d5f202e9b330629510915caf7e47b2a98f477aef",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "newt/newt-serious-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1562413,
+          "sha256": "8c823b4ccd4fabd5196b4cf4b695480f59eea469a27e76a5ff8f9baba6df41f2",
+          "gitBlobSha": "d87f322bac34454714888027fe74bffea3d4bb07",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            38,
+            58,
+            342,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-serious-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-serious-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/newt-serious-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 29560,
+          "sha256": "c91ddab40a0c2a997d7cb47acb00fdfeb6fd815b05cfac32f363d2458239cb58",
+          "gitBlobSha": "c40586212251e6e03e705fcb76467f481b926929",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/newt-serious-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 611882,
+          "sha256": "1140966c7a5602d690248e37dcc62afa2b5da11b34d53f8d204f79c721de5ac4",
+          "gitBlobSha": "d2657c7c676e8afccb76803b9f60847126a910e8",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "c90b1ca555b26148ebfdae54053f037420c14fd55b3844d70efc00d96b2c043f",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v01.webp",
+        "sourceStillRef": "e68b5d94cce573cd0b1dfa672c2a05dd49bd2504",
+        "sourceStillSha256": "3ebf4c3e0983a28397c3949a13d5a71ba9ba04b8317043a1c3b2f66e4365e6cf",
+        "sourceStillGitBlobSha": "db70fb6a8bd5e816eaff295ddd6c8ccfef32c817",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1235918,
+            "sha256": "c859594402a8c1f3b077c4a0d686a921204a9b7c55105ed613180c51c8ffb5be",
+            "gitBlobSha": "e69b202657314374e3d89671c8e7532b2216cfab",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              15,
+              55,
+              366,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
+          }
+        ],
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2674164,
+          "sha256": "40c06ad438db01323d2e01e55876adb7c9d9469edf26294f06014ba44de95204",
+          "gitBlobSha": "7249a41f04faf279b5cb9cd742f41d6159ba4da7",
+          "dimensions": [
+            640,
+            360
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+            "entry": "newt/newt-signature-v01-raw.gif"
+          }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1503753,
+          "sha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00",
+          "gitBlobSha": "62c4c7be7b19ba661ee5ad638b4d855fa49174af",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            15,
+            55,
+            366,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+      }
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
+    }
   }
 }

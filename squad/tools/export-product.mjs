@@ -7,19 +7,13 @@ import { fileURLToPath } from 'node:url';
 const source = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const outputArg = process.argv[2];
 if (process.argv.length !== 3 || !outputArg) {
-  throw new Error('Usage: node squad/tools/export-product.mjs NEW_OUTPUT_DIRECTORY');
+  throw new Error('Usage: node squad/tools/export-product.mjs NEW_OUTPUT_DIRECTORY | --list');
 }
-const proposed = resolve(outputArg);
-const output = resolve(await realpath(dirname(proposed)), relative(dirname(proposed), proposed));
-const inSource = relative(source, output);
-if (!inSource || (!isAbsolute(inSource) && inSource !== '..' && !inSource.startsWith('..' + sep))) {
-  throw new Error('The output directory must be outside squad/');
-}
-
 const sw = await readFile(resolve(source, 'sw.js'), 'utf8');
 const shell = sw.match(/const SHELL = \[([\s\S]*?)\];/)?.[1];
 const plates = sw.match(/const TOWN_PLATES = new Set\(\[([\s\S]*?)\]\./)?.[1];
-if (!shell || !plates) throw new Error('Cannot resolve service-worker runtime lists');
+const motions = sw.match(/const HERO_MOTIONS = new Map\(\[([\s\S]*?)\]\.map/)?.[1]?.replace(/\[('[^']*'), '[0-9a-f]{16}'\]/g, '$1');
+if (!shell || !plates || !motions) throw new Error('Cannot resolve service-worker runtime lists');
 function entries(list) {
   list = list.replace(/\/\/[^\n]*/g, '');
   const paths = [...list.matchAll(/'(\.\/[^']*)'/g)].map(([, path]) => path.slice(2));
@@ -37,14 +31,28 @@ const join = Object.values(JOIN_ART).flatMap(({ still, motion }) => {
   }
   return [still, motion].filter(Boolean).map(path => path.slice(2));
 });
-const paths = [...new Set([...entries(shell), ...entries(plates), ...join, 'sw.js', 'assets/fonts/Jua-OFL.txt'])].sort();
+const paths = [...new Set([...entries(shell), ...entries(plates), ...entries(motions), ...join, 'sw.js', 'assets/fonts/Jua-OFL.txt'])].sort();
 const permitted = /^(?:index\.html|manifest\.webmanifest|sw\.js|assets\/fonts\/Jua-OFL\.txt|assets\/(?:[\w-]+\/)*[\w.-]+\.(?:js|css|webp|png|svg|woff)|art-concepts\/common-emblem\/squad-emblem-formal-v01\.png|art-concepts\/br-character\/[\w/-]+\.(?:webp|png))$/;
 for (const path of paths) {
   if (path.split('/').some(part => part === '.' || part === '..') || !permitted.test(path)) throw new Error('Not a runtime file: ' + path);
+  if (outputArg === '--list') continue;
   const input = resolve(source, path);
   if (!(await lstat(input)).isFile() || await realpath(input) !== input) {
     throw new Error('Expected a regular non-symlink file: ' + path);
   }
+}
+
+if (outputArg === '--list') {
+  // The LLM Wiki inventory reads this exact distribution boundary; it does not copy product files.
+  console.log(JSON.stringify(paths));
+  process.exit(0);
+}
+
+const proposed = resolve(outputArg);
+const output = resolve(await realpath(dirname(proposed)), relative(dirname(proposed), proposed));
+const inSource = relative(source, output);
+if (!inSource || (!isAbsolute(inSource) && inSource !== '..' && !inSource.startsWith('..' + sep))) {
+  throw new Error('The output directory must be outside squad/');
 }
 
 await mkdir(output); // Must not exist, preventing stale files or overlays from being published.

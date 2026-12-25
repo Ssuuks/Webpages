@@ -1,0 +1,42 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'note.wiki_kind == "squad-combat"'
+properties:
+  note.display_name:
+    displayName: 이름
+  note.battle_id:
+    displayName: 전투 ID
+  note.combat_group:
+    displayName: 분류
+  note.combat_tier:
+    displayName: 코드 티어
+  note.combat_tags:
+    displayName: 전투 태그
+  note.native_hd3_status:
+    displayName: HD3 등록
+views:
+  - type: table
+    name: 전투 등록 전체
+    groupBy:
+      property: note.combat_group
+      direction: ASC
+    order: [file.name, note.display_name, note.battle_id, note.combat_group, note.combat_tier, note.combat_tags, note.native_hd3_status]
+  - type: table
+    name: 보스 형태별
+    filters:
+      or:
+        - 'note.combat_group == "중간 보스"'
+        - 'note.combat_group == "네임드 보스"'
+        - 'note.combat_group == "진보스"'
+    groupBy:
+      property: note.combat_group
+      direction: ASC
+    order: [file.name, note.display_name, note.battle_id, note.combat_group, note.native_hd3_status]
+  - type: table
+    name: HD3 보류 또는 미등록
+    filters:
+      or:
+        - 'note.native_hd3_status == "HD3 보류"'
+        - 'note.native_hd3_status == "HD3 등록 없음"'
+    order: [file.name, note.display_name, note.battle_id, note.combat_group, note.native_hd3_status]

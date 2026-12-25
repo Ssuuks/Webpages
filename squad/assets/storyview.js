@@ -1,31 +1,40 @@
+import {productImage,PRODUCT_IMAGE_ROLES} from './product-image-art.generated.js';
 /* 이야기 화면(STORY.md 3.4 · 6.4 — PLAN.md 단계 2): 대화 상자 · 장 끝 보상 띠 · 본부의 '지난 이야기' · '주민 명부'.
    셈은 chronicle.js(DOM 없음), 장면 원고는 narrative-product.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
-   첫 실행(playFirst) · 레벨 카드 앞(playCard) · 결과 화면 뒤(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
+   첫 실행(playFirst) · 레벨 카드 앞(playCard) · 이긴 직후 결과 화면 앞(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
    판 안(캔버스)에는 글이 없다 — 대화는 판 밖의 DOM 상자에서만 뜬다. */
-import {poseVisual, resolvePoseArt, VN_STILLS} from './vn-pose.js';
+import {VN_STANDALONE_CG_ART, poseVisual, resolvePoseArt, VN_STILLS} from './vn-pose.js';
 import { WHO } from './story.js';
 import { MATES, BIOMES } from './roster.js';
 import { gravesListed, gravesTotal, lastLine, bandOf, cardLine, rollList, STORY_CYCLES } from './chronicle.js';
 import { maxCycle } from './store.js';
 import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
-import { mountVN } from './vn-player.js';
-import { JOIN_ART } from './join-art.js';
+import { parseVNJSON } from './catalog/narrative-data.js';
+import { fetchAhead, imagesWarm, mountVN, visualClip, visualImages, visualMotions, warmImages } from './vn-player.js';
+import { cueAt } from './story-bgm.js';
 
 const $ = (id) => document.getElementById(id);
 
 // Adopted full-body portraits and existing product illustrations only.
 // Occurrence, text, rewards and return routes remain with chronicle/N01/A01.
 const VN_PILOTS = {
-  prologue: { background: 'camp', portraits: ['mungchi'], endLabel: '탭해서 출격' },
+  prologue: { background: 'p01-dawn', portraits: ['mungchi'], endLabel: '탭해서 출격' },
   join_mungchi: { background: 'p01-pass', portraits: ['mungchi'] },
 };
 const VN_ART = {
+  // Every registered story picture resolves by its short key; adding one needs no edit here.
+  ...Object.fromEntries(Object.keys(PRODUCT_IMAGE_ROLES).filter(id=>id.startsWith('product.assets.town.story-'))
+    .map(id=>[id.slice('product.assets.town.story-'.length),productImage(id)])),
+  ...VN_STANDALONE_CG_ART,
   ...Object.fromEntries([...new Set([
     ...Object.values(SCENE_ART), ...Object.values(SCENE_CUTS).flatMap(cuts => cuts.map(([, key]) => key)),
-    'camp', 'mask', 'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
-  ])].map(key => [key, `./assets/town/story-${key}.webp`])),
-  mungchi: JOIN_ART.mungchi.still,
+    'camp', 'prologue-awakening', 'mask',
+    'mungchi-bond02-old-photo', 'p06-empty-costume', 'p06-empty-chair', 'p01-settlement-bag', 'moru-bond05-carry', 'p04-drying-cloth', 'p02-village-volunteers',
+    'bori-bond05-doodles', 'mungchi-bond02-pose', 'bori-bond02-record',
+    'town-plaza', 'town-hq', 'town-campfire', 'procession', 'campfire', 'festival', 'dawn',
+  ])].map(key => [key, productImage(`product.assets.town.story-${key}`)])),
+  'scene.c1-p01.join.fox.cg.motion-backdrop': productImage('product.art-concepts.br-character.moru-sol.p01-rescue-cg-v01'),
 };
 
 // Ordinary C1 story beats share the VN screen; tapes, rewards and C2 retain
@@ -47,10 +56,21 @@ function defaultVisual(sc, lines, i) {
     : [who,other].sort().map((id,k)=>({who:id,slot:k?'right':'left',art:'clean:'+id}));
   return {background,actors};
 }
+const lineVisual = (sc, lines, i) => {
+  const line = lines[i];
+  return line.visual ? { ...(line.visual.cg || (sc.catalogVisual&&!sc.id.startsWith('narrative-scene:')) ? {} : {background:sceneBackground(sc, line)}), ...line.visual } : defaultVisual(sc, lines, i);
+};
 const usesVN = sc => !!sc && (sc.excerpt || sc.catalogVisual || Object.hasOwn(VN_PILOTS, sc.id)
   || (!sc.kind && (sc.when?.cycle === 1 || sc.when?.join || sc.when?.guard || sc.when?.firstDefenseSafe)));
+const vnArt = key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : resolvePoseArt(key);
+// 장면에 들어가기 전: 장면 전체를 SCENE_ART_WAIT까지 기다리고, 첫 그림이 아직이면 FIRST_ART_WAIT까지 더 기다린다.
+// 더 늦으면 VN의 '불러오는 중'이 이어받고, 큰 장면의 나머지는 읽는 동안 계속 받는다.
+const SCENE_ART_WAIT = 1500, FIRST_ART_WAIT = 3000;
+const DECODE_AHEAD = 6;    // 미리 펼쳐 둘 앞쪽 그림 수. 나머지는 내려받기만(장면 최대 25장)
+const SCENES_AHEAD = 3;    // 앞 화면에서 미리 볼 장면 수: 첫 장면은 전부, 뒤 장면은 첫 컷만
 const hasVNShell = () => typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement;
 
+/** 이야기 장면을 재생하고 지난 이야기를 보여 주는 화면을 만든다. */
 export function createStoryView(ctx) {
   /* ctx: { data, scene, faceEl(id, scale), petFaceEl(id, scale), sfx, open(modeName, screenId), pop() 마을 주민 수 }
      scene(AR-I-A01 · N01 포트): enqueue(where) · next() · start(id) · finish(id, sessionId, read) · active().
@@ -81,10 +101,11 @@ export function createStoryView(ctx) {
     shell.hidden = false;
     root().classList.add('story-vn-active');
     vn = mountVN(shell, {
-      resolve: key => Object.hasOwn(VN_ART, key) ? VN_ART[key] : resolvePoseArt(key),
+      resolve: vnArt,
       name: id => WHO[id]?.name ?? '',
+      color: id => id==='cmd'?'#fff0ba':WHO[id]?.color,
       lowMotion: () => !!D().set.low,
-      transformVisual:poseVisual,
+      transformVisual: poseVisual,
       ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
       read: () => {
         if (!cur) return null;
@@ -93,12 +114,17 @@ export function createStoryView(ctx) {
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay, skippable:!cur.choice,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: i === lines.length - 1 && !replay ? pilot?.endLabel : undefined,
-          frame: { who:line.who, text:line.text, expression:line.expression, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:line.visual ? { ...(line.visual.cg || (sc.catalogVisual&&!sc.id.startsWith('narrative-scene:')) ? {} : {background:sceneBackground(sc, line)}), ...line.visual } : defaultVisual(sc, lines, i) } };
+          frame: { cursor:i, who:line.who, text:line.text, expression:line.expression, type:line.type, framing:line.framing, effects:line.effects, emphasis:line.emphasis, blackout:line.blackout, ...((cur.choice && !cur.choice.done) ? {options:cur.choice.options} : {}), visual:lineVisual(sc, lines, i) } };
+      },
+      // Upcoming beats of the same scene, for image warm-up only (no state, no options).
+      peek: k => {
+        const line = cur?.lines[cur.i + k];
+        return line ? { cursor:cur.i + k, who:line.who, text:line.text, expression:line.expression, visual:lineVisual(cur.sc, cur.lines, cur.i + k) } : null;
       },
       send: cmd => {
         if(cur?.choice){
           if(cmd.type==='choose-scene')return chooseExcerpt(cur,cmd.option);
-          if(cur.choice.done && ['advance-scene','complete-scene'].includes(cmd.type)){close();return {ok:true};}
+          if(cur.choice.done && ['advance-scene','complete-scene'].includes(cmd.type)){advanceChoice();return {ok:true};}
           return {ok:false};
         }
         if (cmd.type === 'skip-scene') skip();
@@ -173,6 +199,8 @@ export function createStoryView(ctx) {
     const dots = $('storyDots');
     dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
     $('storyNext').textContent = i >= lines.length - 1 ? (back && !cur.replay ? '탭해서 마을로' : '탭해서 닫아요') : '탭해서 넘겨요 ▶';
+    const cue = cueAt(sc, lines, i);
+    if (cue) ctx.bgm?.(cue);
     syncPilot();
   }
   function renderBand() {
@@ -216,7 +244,7 @@ export function createStoryView(ctx) {
     if (scene && !(usesVN(sc) && hasVNShell())) {
       art.onload = () => { if (root().dataset.scene === scene) art.hidden = false; };
       art.onerror = () => { if (root().dataset.scene === scene) art.hidden = true; };
-      art.src = `./assets/town/story-${scene}.webp`;
+      art.src = VN_ART[scene];
       if (art.complete && art.naturalWidth) art.hidden = false;
     } else art.removeAttribute('src');
     root().hidden = false;
@@ -258,14 +286,18 @@ export function createStoryView(ctx) {
     fn();
   }
   let viewGeneration=0;
+  let preparing = null, reading = null;   // 미리 받기 · 읽는 장면의 남은 그림을 끊는 손잡이
   function resetView() {
     closePilot();
+    reading?.abort();
+    stopPreparing();
     viewGeneration++;
     pumping=false;
     stopTyping();
     root().hidden=true;
     cur=null;
     after=null;
+    ctx.bgm?.(null);
     missing=null;
     retry=null;
     queue=[];
@@ -278,15 +310,96 @@ export function createStoryView(ctx) {
     ctx.onStale?.();
     return true;
   }
+  /* 장면의 그림을 나오는 순서대로: first 여는 컷, lead 처음 보일 그림(검은 컷으로 시작하는 장면이 있다), stills 전체, motions 움직이는 컷 */
+  function sceneArt(sc, from = 0) {
+    if (!sc?.lines?.length || !usesVN(sc) || !hasVNShell()) return null;
+    from = Math.min(from, sc.lines.length - 1);
+    const visuals = sc.lines.slice(from).map((line, k) => poseVisual(lineVisual(sc, sc.lines, from + k), line));
+    const clip = v => { const r = visualClip(v, vnArt); return typeof r === 'string' ? r : r?.clip; };
+    const cuts = visuals.map(v => visualImages(v, vnArt));
+    return { first: cuts[0], lead: cuts.find(c => c.length) ?? [], stills: [...new Set(cuts.flat())],
+      motions: D().set.low ? [] : [...new Set(visuals.flatMap(v => [...visualMotions(v, vnArt), clip(v)]).filter(Boolean))] };
+  }
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  /* 처음 보일 그림을 먼저, 나머지는 그 뒤에. 처음 그림이 늦어도 FIRST_ART_WAIT 뒤에는 나머지를 시작한다.
+     signal: 부탁한 화면(미리 받기)이나 장면(읽기)이 끝나면 아직 시작하지 않은 나머지를 버린다 */
+  function loadScene(art, signal) {
+    const lead = warmImages(art.lead, true);
+    return Promise.race([lead, wait(FIRST_ART_WAIT)]).then(() => {
+      if (signal.aborted) return lead;
+      const near = warmImages(art.stills.slice(0, DECODE_AHEAD));
+      const rest = fetchAhead(art.stills.slice(DECODE_AHEAD), signal);
+      void fetchAhead(art.motions, signal);
+      return Promise.all([lead, near, rest]);
+    });
+  }
+  /* 장면을 열기 직전: 앞 화면에서 다 받아 두었으면 바로 끝난다 */
+  function enterArt(sc, from = 0) {
+    reading?.abort();
+    const art = sceneArt(sc, from);
+    if (!art) return null;
+    reading = new AbortController();
+    const all = loadScene(art, reading.signal), first = warmImages(art.first, true);
+    return Promise.race([all, wait(SCENE_ART_WAIT).then(() => Promise.race([first, wait(FIRST_ART_WAIT - SCENE_ART_WAIT)]))]);
+  }
+  /* 이어보기 때 읽던 장면: 확정된 컷 목록(선택 뒤 덧붙은 컷 포함)을 그대로 쓴다 */
+  const activeScene = (sc, a) => (sc && Array.isArray(a?.frames) && a.frames.length ? { ...sc, lines: a.frames } : sc);
+  /* 저장 없이 바로 여는 장면(이어보기 · 다시 보기 · 대화)의 공통 입구. 여는 컷의 그림이 이미 있으면 그 자리에서 열고,
+     아니면 가림막 뒤에서 기다린다(그동안 isOpen은 참). 기다리는 사이 화면이 초기화되면 열지 않는다 */
+  function openScene(sc, replay, sessionId = null, at = 0) {
+    const shownScene = sessionId ? activeScene(sc, ctx.scene.active()) : sc;
+    const first = sceneArt(shownScene, at)?.first ?? [];
+    const ready = enterArt(shownScene, at);
+    if (!ready || imagesWarm(first)) { startScene(sc, replay, sessionId, at); return; }
+    const generation = viewGeneration, uncover = ctx.cover?.() ?? (() => {});
+    closePilot();
+    stopTyping();
+    root().hidden = true;
+    pumping = true;
+    void ready.then(() => {
+      if (generation !== viewGeneration) return;
+      pumping = false;
+      startScene(sc, replay, sessionId, at);
+    }).finally(uncover);
+  }
+  /* 앞 화면(타이틀·마을·지역 선택·결과)에서: 다음에 열릴 장면의 그림을 미리 받는다. 조회만 하고 아무것도 확정하지 않는다.
+     idle은 다음 쉬는 틈을 기다리고, 그사이 화면이 바뀌었으면 false를 준다 — 계기 하나를 찾는 셈마다 틈을 나눈다 */
+  async function prepare(wheres = [], idle = async () => true) {
+    stopPreparing();
+    const { signal } = preparing = new AbortController();
+    const done = new Set();
+    let lead = null;   // 바로 다음 장면의 첫 그림: 뒤 장면은 이것이 온 뒤에 받는다
+    const load = ids => {
+      for (const id of ids) {
+        if (!id || done.has(id) || done.size >= SCENES_AHEAD) continue;
+        const now = ctx.scene.active?.();
+        const sc = ctx.scene.definition?.(id), art = id === now?.occurrenceId ? sceneArt(activeScene(sc, now), now.cursor) : sceneArt(sc);
+        if (art && lead) void lead.then(() => { if (!signal.aborted) void warmImages(art.lead); });
+        else if (art) { void loadScene(art, signal); lead = Promise.race([warmImages(art.lead, true), wait(FIRST_ART_WAIT)]); }
+        done.add(id);
+      }
+    };
+    if (!(await idle()) || signal.aborted || isOpen()) return;
+    const now = ctx.scene.active?.();
+    load([now && !now.replay ? now.occurrenceId : ctx.scene.next?.()]);
+    for (const where of wheres) {
+      if (done.size >= SCENES_AHEAD || !(await idle()) || signal.aborted || isOpen()) return;
+      load(ctx.scene.ahead?.(where) ?? []);
+    }
+  }
+  /* 미리 받던 화면을 떠났다(출격 등): 줄만 서 있던 그림·영상은 받지 않는다 */
+  function stopPreparing() { preparing?.abort(); preparing = null; }
   async function nextScene(read = false, where = null) {
     if (pumping) return;
     const done = cur;
     if (done) done.read = read;
     if (done?.replay || (!done && queue.replay)) {
-      if (queue.length) { startScene(queue.shift().sc, true); return; }
+      if (queue.length) { openScene(queue.shift().sc, true); return; }
       close(); return;
     }
     const generation=viewGeneration;
+    // 장면을 확정·저장하는 동안 뒤의 전투/앞 화면이 비치지 않게 덮는다. 놓은 뒤 이어지는 화면이 다시 잡는다.
+    const uncover = ctx.cover?.() ?? (() => {});
     closePilot();
     pumping = true;
     stopTyping();
@@ -313,7 +426,9 @@ export function createStoryView(ctx) {
         }
         const id = ctx.scene.next();
         if (!id) break;
+        const art = enterArt(ctx.scene.definition?.(id));
         const st = await ctx.scene.start(id);
+        if (st.ok && art && generation===viewGeneration) await art;
         if(generation!==viewGeneration)return;
         if (!st.ok) { showRetry(() => nextScene()); return; }
         const sc = ctx.scene.definition?.(id);
@@ -321,12 +436,13 @@ export function createStoryView(ctx) {
         startScene(sc, false, st.sessionId);
         return;
       }
-    } finally { if(generation===viewGeneration)pumping = false; }
+    } finally { if(generation===viewGeneration)pumping = false; uncover(); }
     // close() calls the continuation synchronously. Release the lock FIRST,
     // and don't clear it afterwards: the continuation may open another scene.
     close();
   }
   function close() {
+    reading?.abort();
     const ephemeral = !!cur?.sc.excerpt;
     const finishedChoice = cur?.choice?.done ? cur.choice : null;
     closePilot();
@@ -334,6 +450,7 @@ export function createStoryView(ctx) {
     root().hidden = true;
     cur = null;
     retry = null;
+    ctx.bgm?.(null);
     $('storySkip').hidden = false;
     const fn = after;
     const arrived = firstRecall;
@@ -346,7 +463,7 @@ export function createStoryView(ctx) {
   function advance() {
     if (retry) { retryScene(); return; }
     if (!cur || pumping) return;
-    if (cur.choice) { if(cur.choice.done)close();return; }
+    if (cur.choice) { if(cur.choice.done)advanceChoice();return; }
     if (!shown && cur.sc.kind !== 'band') { stopTyping(); $('storyText').textContent = cur.noise && cur.lines[cur.i].who !== 'sfx' ? scramble(full) : full; shown = true; $('storyNext').hidden = false; return; }
     ctx.sfx.click();
     if (cur.sc.kind === 'band' || cur.i >= cur.lines.length - 1) { nextScene(true); return; }
@@ -385,24 +502,45 @@ export function createStoryView(ctx) {
     queue = scenes.map((sc) => ({ sc }));
     queue.replay = !!opt.replay;
     after = done || null;
-    if (queue.replay) { startScene(queue.shift().sc, true); return true; }
+    if (queue.replay) { openScene(queue.shift().sc, true); return true; }
     nextScene();
     return true;
   }
   /* N02 already validated access. A replay here has no scene/save/points command. */
+  // JSON replay never invokes progression, ownership or reward commands.
+  function playJSON(source, {id='vn-preview',title='',offset=0,onEnd}={}) {
+    const {frames,camp,bgm}=parseVNJSON(source);
+    if(camp){
+      if(!Array.isArray(camp.choices)||camp.choices.length!==2)return false;
+      const options=camp.choices.map((x,i)=>({id:String(i),text:x.choice||((i+1)+'번째 답변')}));
+      return playChoice(title,frames[0],options,async i=>({
+        ok:true,text:camp.choices[Number(i)]?.reply||'검수 선택 · 점수 및 저장 변경 없음'
+      }),onEnd,bgm);
+    }
+    if(!Number.isInteger(offset)||offset<0||offset>=frames.length)return false;
+    const lines=frames.slice(offset);
+    // 중간 컷부터 재생해도 앞 컷에서 바꾼 곡을 이어 간다
+    const carried=frames.slice(0,offset+1).findLast(f=>f.bgm)?.bgm;
+    if(carried)lines[0]={...lines[0],bgm:carried};
+    return play([{id,title,catalogVisual:true,lines,...(bgm?{bgm}:{})}],onEnd,{replay:true});
+  }
   function playExcerpt(title, lines, background = 'town-plaza') {
     if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;
     queue = [];
     after = null;
-    startScene({ id: 'bond-excerpt', title, excerpt: true, lines, background }, true);
+    openScene({ id: 'bond-excerpt', title, excerpt: true, lines, background }, true);
     return true;
   }
-  function playChoice(title, line, options, answer, onClosed) {
+  function playChoice(title, line, options, answer, onClosed, bgm) {
     if (isOpen() || !options.length || typeof answer !== 'function') return false;
     queue=[];
     after=null;
-    startScene({id:'camp-excerpt',title,excerpt:true,lines:[line],choice:{options,answer,onClosed,done:null}},false);
+    openScene({id:'camp-excerpt',title,excerpt:true,lines:[line],...(bgm?{bgm}:{}),choice:{options,answer,onClosed,done:null}},false);
     return true;
+  }
+  function advanceChoice() {
+    if (cur.i < cur.lines.length - 1) { cur.i++; renderLine(); }
+    else close();
   }
   async function chooseExcerpt(view,id) {
     if(pumping || view.choice.done || !view.choice.options.some(o=>o.id===id))return {ok:false};
@@ -414,7 +552,14 @@ export function createStoryView(ctx) {
     finally{if(generation===viewGeneration)pumping=false;}
     if(cur!==view||generation!==viewGeneration||!result?.ok)return {ok:false};
     view.choice.done=result;
-    view.lines=[{who:result.who||view.lines[0].who,text:result.text,visual:view.lines[0].visual}];
+    const response = view.lines[0];
+    const reply = typeof result.text==='string' ? result.text.trim() : '';
+    const gain = Number.isInteger(result.gain) && result.gain>0 ? result.gain : 0;
+    // 질문 컷에 지정한 곡은 대답 뒤에도 이어 간다(없으면 장면 곡으로 되돌아간다)
+    const cut = response.bgm ? {bgm:response.bgm} : {};
+    view.lines = reply ? [{who:result.who||response.who,text:reply,visual:response.visual,...cut}] : [];
+    if (gain || !view.lines.length) view.lines.push({who:'narr',type:'center_text',
+      text:gain ? `인연 +${gain}` : '대화를 마쳤어요.',visual:{background:'black',actors:[]},...cut});
     view.i=0;
     renderLine();
     return {ok:true};
@@ -440,11 +585,15 @@ export function createStoryView(ctx) {
     if (!sc) return false;
     queue = []; queue.replay = false;
     after = done || null;
-    startScene(sc, false, a.sessionId, a.cursor);
+    openScene(sc, false, a.sessionId, a.cursor);
     return true;
   }
 
-  root().addEventListener('click', (e) => { if (vn) return; if (e.target.closest('#storySkip')) skip(); else advance(); });
+  root().addEventListener('click', (e) => {
+    // The VN owns inner clicks; the surround is also tappable on wide screens.
+    if (vn) { if (e.target === root()) vn.advance(); return; }
+    if (e.target.closest('#storySkip')) skip(); else advance();
+  });
   document.addEventListener('keydown', (e) => {
     if (!isOpen()) return;
     if (e.key === ' ' || e.key === 'Enter') { if (vn && e.target.closest?.('#storyVN button')) return; e.preventDefault(); if(vn)vn.advance();else advance(); }
@@ -460,11 +609,11 @@ export function createStoryView(ctx) {
     for(const entry of catalogPast){
       const sc=ctx.scene.definition?.(entry.id);
       if(!sc?.lines?.length)continue;
-      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.dataset.unread=String(!entry.seen); b.textContent=sc.title+(entry.seen?'':' · 새 이야기');
+      const b=document.createElement('button'); b.type='button'; b.className='btn past-row'; b.dataset.unread=String(!entry.seen); b.textContent=(ctx.scene.recordTitle?.(sc.title,entry.id)??sc.title)+(entry.seen?'':' · 새 이야기');
       b.addEventListener('click',()=>play([sc],()=>{},{replay:true})); box.appendChild(b);
     }
     $('pastMeta').textContent = catalogPast.length ? '지금까지의 이야기' : '아직 들려줄 이야기가 없어요.';
-    if (!catalogPast.length) box.textContent = '아직 들려줄 이야기가 없어요.';
+    box.parentElement.scrollTop = 0;
   }
   function openPast() { ctx.sfx.click(); renderPast(); ctx.open('past', 'scrPast'); }
 
@@ -515,7 +664,7 @@ export function createStoryView(ctx) {
     const gh = document.createElement('h3');
     gh.textContent = rollCycle === 1 ? '기억할 이름 — 돌아오지 못한 사람' : `기억할 이름 — 그날 밤의 41명 (${gr.filter((g) => g.name).length}/${gravesTotal(2)})`;
     gb.appendChild(gh);
-    if (!gr.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = rollCycle === 1 ? '장의 대왕을 쓰러뜨릴 때, 돌아오지 못한 사람의 이름이 적혀요.' : '2회차 대왕을 쓰러뜨릴 때마다 그날 밤 돌아오지 못한 사람의 이름이 적혀요.'; gb.appendChild(p); }
+    if (!gr.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = rollCycle === 1 ? '지역의 대왕을 쓰러뜨릴 때, 돌아오지 못한 사람의 이름이 적혀요.' : '2장 대왕을 쓰러뜨릴 때마다 그날 밤 돌아오지 못한 사람의 이름이 적혀요.'; gb.appendChild(p); }
     const ul = document.createElement('ul');
     ul.className = 'grave-list';
     for (const g of gr) {
@@ -532,7 +681,7 @@ export function createStoryView(ctx) {
   $('rollTab2').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 2; renderRoll(); });
 
   return {
-    isOpen, skip, openPast, openRoll, play, playExcerpt, playChoice, resume, playWhere, resetView,
+    isOpen, prepare, stopPreparing, skip, openPast, openRoll, play, playJSON, playExcerpt, playChoice, resume, playWhere, resetView,
     playFirst: (done) => playWhere({ kind: 'first' }, done),
     playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
     playAfter: (done, safeVillage = false) => playWhere({ kind: 'after', ...(safeVillage ? { safeVillage: true } : {}) }, done),

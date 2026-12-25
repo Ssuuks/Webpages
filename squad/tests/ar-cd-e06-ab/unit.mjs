@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { l2 as common, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
 import { l2, battle, bindings, bodyWeaponId } from '../../assets/catalog/battle-allies.js';
 import { assembleBattleContent, shotAttackOf, shotTierOf, variantId } from '../../assets/battle/content.js';
+import { bodyWeaponTuning } from '../../assets/battle/growth.js';
 import { radiusOf } from '../../assets/battle/squad.js';
 import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
 import { createL2Session, restoreL2Session } from '../../assets/battle/l2/engine.js';
@@ -38,6 +39,47 @@ function run(bt, n, input) { const cues=[]; for(let i=0;i<n && !bt.result();i++)
 const mod = (bt, ...keys) => bt.command({kind:'setMods',add:keys.map(k=>({mod:'bmod:ally-' + k,src:'test:' + k}))});
 const post = { z:15, x:0, def:'bfoe:ab-target' };
 
+test('HR2 central hero formation follows real L2 coordinates, radius and drag; supports stay at center',()=>{
+  for(const h of heroes){
+    const id='bhero:'+h, front=['mungchi','fox','newt'].includes(h), sign=front?1:-1;
+    const b=make({loadout:{hero:id,supports:['bsupport:bori'],...(h==='click'?{referenceTroops:10}:{})}});
+    const check=()=>{
+      const v=b.view(), st=b.state(), p=b.l2view().entity(st.forces.hero.l2);
+      assert.equal(v.hero.x,p.x);assert.equal(v.hero.z,p.z);
+      assert.equal(p.x,st.squad.x);
+      assert.ok(Math.abs(p.z-st.squad.z-sign*(0.55*radiusOf(st.squad.shapeN)+(sign>0?1.5:0.8)))<1e-9);
+      assert.equal(p.hittable,false);
+      const support=b.l2view().entity(st.forces.supports[0].l2);
+      assert.equal(support.x,st.squad.x);assert.equal(support.z,st.squad.z);
+    };
+    check();
+    for(const n of [50,200]){
+      assert.ok(b.command({kind:'grantTroops',n:n-b.state().squad.n}).ok);
+      run(b,2,{tx:2});check();
+    }
+    const copy=restoreBattle({content:C,checkpoint:structuredClone(b.checkpoint())});
+    assert.deepEqual(copy.view().hero,b.view().hero);
+    for(let i=0;i<12;i++){b.step({tx:-2});copy.step({tx:-2});assert.equal(b.digest(),copy.digest());}
+    check();
+  }
+});
+test('HR2 actual front hero attack reaches ahead from formation position, not squad center',()=>{
+  const b=make({stage:{foes:[{...post,z:3.8}]},loadout:{hero:'bhero:fox'}});
+  run(b,60);
+  const h=b.state().forces.hero;
+  const damage=b.l2view().ledger()[h.l2].byAbility['l2ability:ally-basic-fox']?.damage??0;
+  assert.ok(damage>0,'front offset must make the enemy reachable by the actual basic attack');
+});
+test('HR2 rear Bori retains self-centered heal overlap with squad at capped formation radius',()=>{
+  const b=make({loadout:{hero:'bhero:bori'}});
+  assert.ok(b.command({kind:'grantTroops',n:190}).ok);run(b,2);
+  const v=b.view(),h=b.state().forces.hero;
+  assert.ok(v.hero.z<v.squad.z);
+  const ab=C.l2.require('l2ability','l2ability:ally-hero-bori').data;
+  assert.ok(Math.abs(v.hero.z-v.squad.z)<ab.shape.radius.value);
+  assert.equal(b.l2view().entity(h.l2).hittable,false);
+});
+
 test('AB01 production compile and 35 battle bindings; Click retention remains external', () => {
   assert.equal(Object.keys(bindings).length,35);
   assert.equal(bindings['support:click'],undefined);
@@ -59,14 +101,14 @@ for(const w of weapons) test('AB02 ' + w + ' ten tier boundaries, attack indepen
     assert.equal(d.shotTable[shotTierOf(d,n)].shots,shots);
     assert.equal(slot(bt,body(bt).l2).ability,variantId(d.template,shots));
     const atk=shotAttackOf(d,n);
-    assert.ok(atk>=prev); assert.equal(body(bt).atk,atk); prev=atk;
+    assert.ok(atk>=prev); assert.equal(body(bt).atk,atk*bodyWeaponTuning(bodyWeaponId(w)).power); prev=atk; // APPROVED-DIFF 2026-12-22: gun trade-off table
     assert.ok(radiusOf(n)<=1.4);
   }
   for(const a of [d.template,...d.profiles.map(p=>p.template)]){
     const t=C.l2.require('l2ability',a).data;
     assert.equal(t.delivery.homing,undefined);
     assert.equal(t.targeting.mode,'forward');
-    assert.equal(t.attackType,'l2attack:'+({rifle:'light',shotgun:'shotgun',marksman:'rifle'}[w]));
+    assert.equal(t.attackType,'l2attack:'+({rifle:'light',shotgun:'body-shotgun',marksman:'body-rifle'}[w])); // APPROVED-DIFF 2026-12-23: the squad's 소총 and 산탄총 have their own affinity rows
   }
 });
 for(const s of specials) test('AB03 special growth ' + s, () => {
@@ -116,7 +158,7 @@ test('AB06 timed power, field skip and reinforcement',()=>{
   run(cat,1500);run(cat,1,{skill:true});assert.equal(cat.state().forces.hero.uses,1);
   const puppy=make({loadout:{hero:'bhero:puppy'}});
   run(puppy,1500);run(puppy,1,{skill:true});
-  assert.equal(puppy.state().squad.n,15);assert.equal(puppy.state().squad.pool,0);
+  assert.equal(puppy.state().squad.n,11);   // 8% of 10 troops, at least oneassert.equal(puppy.state().squad.pool,0);
 });
 test('AB07 medic, Bori and support share one loss pool; no heal-generated reinforcement',()=>{
   const foe={z:1.5,x:0,def:'bfoe:ab-contact'};
@@ -145,8 +187,9 @@ test('AB09 all seven ammo coexist; pierce and shock actually hit distinct target
   run(bt,240);
   const b=body(bt), sl=slot(bt,b.l2), stats=bt.l2view().ledger()[b.l2], log=stats.byAbility;
   assert.equal(b.profile,'pierce');
-  assert.equal(sl.riders.length,5);
-  assert.equal(b.spd,1.25);
+  // APPROVED-DIFF 2026-12-22 (user): frost adds a foe-only deep slow, rapid 1.25 -> 1.2.
+  assert.equal(sl.riders.length,6);
+  assert.equal(b.spd,1.2);
   const direct=log[sl.ability], arc=log['l2ability:ally-shock-arc'];
   assert.ok(direct.hits>stats.shots, 'pierce must strike more than one target per projectile on average: '+JSON.stringify({direct,shots:stats.shots}));
   assert.ok(arc.hits>0 && arc.damage>0,'shock must actually damage a neighbour');
@@ -273,7 +316,7 @@ test('HR-AMMO2 actual execute and knockback effects, label/HP/boss protection an
 });
 
 for (const h of heroes) test('HR production '+h+' basic damages a live target, levels scale, manual cast executes',()=>{
- const id='bhero:'+h, label='l2ability:ally-basic-'+h, foes=[{...post,z:2.8}];
+ const id='bhero:'+h, label='l2ability:ally-basic-'+h, foes=[{...post,z:h==='puppy'?6:2.8}];
  const at=lv=>make({stage:{foes},loadout:{hero:id,kitLevels:{[id]:lv},...(h==='click'?{referenceTroops:10}:{})}});
  const lo=at(1),hi=at(10);
  const lowAtk=lo.state().forces.hero.atk, highAtk=hi.state().forces.hero.atk;
@@ -287,8 +330,7 @@ for (const h of heroes) test('HR production '+h+' basic damages a live target, l
  const before=b.state().squad.n, cues=run(b,1,{skill:true});
  assert.equal(b.state().forces.hero.uses,1);
  assert.ok(cues.some(c=>c.kind==='allied'&&c.what==='skill'&&c.ok));
- if(h==='click') assert.equal(b.state().squad.n,before+5);
- if(h==='puppy') assert.equal(b.state().squad.n,before+14);
+ if(h==='click'||h==='puppy') assert.equal(b.state().squad.n,before+Math.max(1,Math.floor(before*0.197)));
  const copy=restoreBattle({content:C,checkpoint:structuredClone(b.checkpoint())});
  run(copy,60);run(b,60);assert.equal(copy.digest(),b.digest());
 });
@@ -303,14 +345,14 @@ test('HR production targeted support: only sniper grows; Medic power scales; no 
  assert.ok(q['bspecial:medic'].atk>a['bspecial:medic'].atk);
  for(const x of b.state().forces.supports) assert.deepEqual(b.l2view().slots(x.l2),[]);
 });
-test('HR fixed reference, not current N; defense substitutions and allowed amplification stay deterministic',()=>{
+test('HR grant follows the troops now, not the launch reference; defense substitutions and allowed amplification stay deterministic',()=>{
  const b=make({loadout:{hero:'bhero:click',referenceTroops:100,supports:['bsupport:puppy','bsupport:penguin','bsupport:cat']}});
  const b2=make({loadout:{hero:'bhero:click',referenceTroops:100,supports:['bsupport:puppy','bsupport:penguin','bsupport:cat']}});
  assert.equal(b2.command({kind:'grantTroops',n:100}).ok,true);
  for(const x of [b,b2])run(x,1400);
  const before=[b.state().squad.n,b2.state().squad.n];
  for(const x of [b,b2])run(x,1,{skill:true});
- assert.equal(b.state().squad.n-before[0],b2.state().squad.n-before[1]);
+ assert.ok(before[1]>before[0]);assert.ok(b2.state().squad.n-before[1]>b.state().squad.n-before[0]);
  const d=make({loadout:{hero:'bhero:cat',supports:['bsupport:mungchi'],kitMode:'defense'}});
  assert.ok(d.state().forces.body.atk>body(make()).atk);
  run(d,1020);
@@ -326,4 +368,182 @@ test('body guns are exactly SMG, shotgun, rifle; special sniper remains separate
   assert.equal(bodyWeaponId('rifle'),'bweapon:smg');
   assert.equal(bodyWeaponId('marksman'),'bweapon:rifle');
   assert.equal(C.l2.require('l2ability','l2ability:ally-special-sniper').data.attackType,'l2attack:sniper');
+});
+
+
+/* CD-HR2: production abilities, not fixture-only effects. */
+const hr2spec=(label,team,x,z,extra={})=>({label,team,defense:'human',vitals:'hp',hp:100,maxHp:100,x,z,r:0.3,attack:2,attackSpeed:1,moveSpeed:0,killable:true,displaceable:true,hittable:true,guidance:'none',abilities:[],reactions:[],...extra});
+const hr2session=key=>{
+  const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7}),ab='l2ability:ally-basic-'+key;
+  const src=s.spawn(hr2spec('hero','ally',0,0,{abilities:[{ability:ab,auto:false}]}));
+  return {s,ab,src};
+};
+const hr2step=(s,n)=>{for(let i=0;i<n;i++)s.step();};
+test('HR2 crossbow is one projectile that pierces three aligned targets, never grants body ammo',()=>{
+  const {s,ab,src}=hr2session('cat');
+  const ids=[4,8,12,16].map(z=>s.spawn(hr2spec('foe','enemy',0,z)));
+  assert.ok(s.activate(src,ab,{targetId:ids[0]}).ok);
+  hr2step(s,120);
+  const hp=ids.map(id=>s.entity(id).hp);
+  assert.ok(hp[0]<hp[1]&&hp[1]<hp[2]&&hp[2]<100,JSON.stringify(hp));
+  assert.equal(hp[3],100);
+  assert.equal(C.battle.require('bhero','bhero:cat').data.passive[0].mod,'bmod:ally-cat-passive');
+});
+test('HR2 root snare damages and restricts movement, not attacks or bosses; expires',()=>{
+  const {s,ab,src}=hr2session('sprite');
+  const target=s.spawn(hr2spec('foe','enemy',0,8,{moveSpeed:3}));
+  const boss=s.spawn(hr2spec('boss','enemy',0.6,8,{moveSpeed:3}));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  assert.ok(s.entity(target).hp<100);
+  assert.equal(s.entity(target).canMove,false);
+  assert.equal(s.entity(target).canAttack,true);
+  assert.equal(s.entity(boss).canMove,true);
+  hr2step(s,60);
+  assert.equal(s.entity(target).canMove,true);
+  assert.equal(s.projectiles().length,0);
+});
+test('HR2 attack captain hits and roots each initial ordinary enemy once for two seconds; no field',()=>{
+  const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7});
+  const ab='l2ability:ally-hero-sprite', src=s.spawn(hr2spec('hero','ally',0,0,{abilities:[{ability:ab,auto:false}]}));
+  const targets=[-1,1].map(x=>s.spawn(hr2spec('foe','enemy',x,8)));
+  const boss=s.spawn(hr2spec('boss','enemy',0,8));
+  const outside=s.spawn(hr2spec('foe','enemy',6,8));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  const events=s.drainEvents();
+  for(const id of targets){
+    assert.equal(events.filter(e=>e.type==='hit'&&e.tgt===id&&e.ab===ab).length,1);
+    assert.equal(events.find(e=>e.type==='hit'&&e.tgt===id&&e.ab===ab).amount,2*5.95);
+    assert.equal(s.entity(id).canMove,false);
+    assert.equal(s.entity(id).canAttack,true);
+  }
+  assert.equal(s.entity(boss).canMove,true);
+  assert.equal(s.entity(boss).canAttack,true);
+  assert.equal(s.entity(outside).hp,100);
+  assert.equal(s.pending().length,0);
+  assert.deepEqual(events.filter(e=>e.type==='shapeFx'&&e.ab===ab).map(e=>e.phase),['instant']);
+  const late=s.spawn(hr2spec('foe','enemy',0,8));
+  hr2step(s,119);
+  for(const id of targets)assert.equal(s.entity(id).canMove,false);
+  assert.equal(s.entity(late).canMove,true);
+  assert.equal(s.entity(late).hp,100);
+  hr2step(s,1);
+  for(const id of targets)assert.equal(s.entity(id).canMove,true);
+  assert.equal(s.drainEvents().filter(e=>e.type==='hit'&&e.ab===ab).length,0);
+});
+test('HR2 defense captain keeps the frost field without inheriting attack root',()=>{
+  const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7});
+  const ab='l2ability:ally-hero-sprite-defense';
+  const src=s.spawn(hr2spec('hero','ally',0,0,{abilities:[{ability:ab,auto:false}]}));
+  const foe=s.spawn(hr2spec('foe','enemy',0,8,{moveSpeed:1}));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  assert.ok(s.pending().length>0);
+  hr2step(s,22);
+  assert.ok(s.entity(foe).hp<100);
+  assert.equal(s.entity(foe).moveSpeed,0.75);
+  assert.equal(s.entity(foe).canMove,true);
+});
+test('HR2 fixed erosion area pulls toward area center, clamps, respects immunity, replays pending pulses',()=>{
+  const {s,ab,src}=hr2session('puppy');
+  const a=s.spawn(hr2spec('foe','enemy',2,8)),b=s.spawn(hr2spec('foe','enemy',-0.2,8));
+  const c=s.spawn(hr2spec('foe','enemy',0,8)),imm=s.spawn(hr2spec('foe','enemy',-1.8,8,{displaceable:false}));
+  const boss=s.spawn(hr2spec('boss','enemy',1,8));
+  const ally=s.spawn(hr2spec('friend','ally',0.5,8));
+  assert.ok(s.activate(src,ab,{x:0,z:8}).ok);
+  assert.ok(s.pending().length>0);
+  const copy=restoreL2Session({catalog:C.l2,snapshot:s.snapshot()});
+  s.drainEvents();copy.drainEvents();
+  for(let i=0;i<90;i++){s.step();copy.step();assert.equal(s.digest(),copy.digest());assert.deepEqual(s.drainEvents(),copy.drainEvents());}
+  assert.ok(Math.abs(s.entity(a).x)<1e-8);assert.ok(Math.abs(s.entity(b).x)<1e-8);
+  assert.equal(s.entity(c).x,0);assert.equal(s.entity(a).z,8);
+  assert.equal(s.entity(imm).x,-1.8);assert.equal(s.entity(boss).x,1);assert.equal(s.entity(ally).x,0.5);
+  assert.ok(s.entity(a).hp<100);assert.equal(s.entity(boss).hp,100);
+  assert.equal(s.pending().length,0);
+});
+test('HR2 personal impact does not mutate shared 10% rider; newt and click use forward area knockback',()=>{
+  const personal=C.l2.require('l2effect','l2effect:ally-personal-impact').data;
+  const shared=C.l2.require('l2effect','l2effect:ally-knockback').data;
+  assert.equal(personal.chance,undefined);assert.equal(shared.chance,0.1);
+  const {s,ab,src}=hr2session('eutteum'),foe=s.spawn(hr2spec('foe','enemy',0,8));
+  assert.ok(s.activate(src,ab,{targetId:foe}).ok);hr2step(s,60);
+  assert.ok(s.entity(foe).z>8);assert.ok(s.entity(foe).hp<100);
+  for(const key of ['newt','click']){
+    const {s,ab,src}=hr2session(key);
+    const a=s.spawn(hr2spec('foe','enemy',0,3)),b=s.spawn(hr2spec('foe','enemy',1,3));
+    const boss=s.spawn(hr2spec('boss','enemy',-1,3));
+    assert.ok(s.activate(src,ab).ok);
+    assert.ok(s.entity(a).z>3&&s.entity(b).z>3);assert.equal(s.entity(boss).z,3);
+    assert.equal(s.projectiles().length,0);
+  }
+});
+
+test('HR2 battle exposes real area pulses and impact coordinates without synthetic projectiles',()=>{
+  for(const [id,key,count] of [['penguin','radioBarrage',1],['puppy','erosionTrap',3]]){
+    const b=make({stage:{foes:[post]},loadout:{hero:'bhero:'+id}});
+    const cues=[];let shot=false;
+    for(let i=0;i<80;i++){b.step();cues.push(...b.cues());shot ||= b.view().projectiles.some(p=>p.source==='hero');}
+    const fx=cues.filter(c=>c.kind==='heroBasicVfx'&&c.visualKey===key&&c.phase==='pulse');
+    assert.deepEqual(fx.slice(0,count).map(c=>[c.x,c.z,c.pulse]),Array.from({length:count},(_,k)=>[0,15,k]),id);
+    assert.equal(shot,false,id);
+  }
+  const b=make({stage:{foes:[post]},loadout:{hero:'bhero:cat'}});
+  b.step();
+  const bolt=b.view().projectiles.find(p=>p.source==='hero');
+  assert.equal(bolt?.visualKey,'crossbowBolt');
+  assert.equal(bolt?.ability,'l2ability:ally-basic-cat');
+});
+
+test('HR2 fixed erosion chooses clear ground ahead, not a nearer target inside the squad footprint',()=>{
+  const near={...post,x:1.6,z:1};
+  const b=make({stage:{foes:[near,post]},loadout:{hero:'bhero:puppy'}});
+  const pulses=run(b,80).filter(c=>c.kind==='heroBasicVfx'&&c.phase==='pulse');
+  assert.deepEqual(pulses.map(c=>[c.x,c.z,c.pulse]),[[0,15,0],[0,15,1],[0,15,2]]);
+  const closeOnly=make({stage:{foes:[near]},loadout:{hero:'bhero:puppy'}});
+  assert.ok(!run(closeOnly,80).some(c=>c.kind==='heroBasicVfx'&&c.phase==='pulse'));
+});
+
+test('Join basic stats come from the current combat catalog, for all eleven heroes', async () => {
+  const {heroBasicStats} = await import('../../assets/matesview.js');
+  for (const key of heroes) {
+    const kit = battle.find(d => d.id === 'bhero:' + key).data;
+    const a = l2.find(d => d.id === kit.basic.ability).data;
+    for (const level of [1, 4, 10]) {
+      assert.deepEqual(heroBasicStats(key, level), {
+        power: kit.power.attackScale[level - 1] * a.coefficient, period: a.period.value, range: a.range.value
+      });
+    }
+  }
+  assert.equal(heroBasicStats('not-a-captain', 1), null);
+  assert.deepEqual(heroBasicStats('mungchi', 1), {power: 1.75, period: 1.1, range: 22});
+});
+
+test('Iseul and Jjallang join notes match their current sortie skills', async () => {
+  const {joinCombatNotes} = await import('../../assets/matesview.js');
+  const iseul = joinCombatNotes('sprite', 1);
+  assert.equal(iseul.skill, '적이 몰린 곳을 공격 · 일반 적 2초 발 묶임 (공격 가능) · 스킬 충전 16초');
+  assert.match(iseul.passive, /길의 위험물에 잃는 병력 −50%/);
+  assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*14초/);
+  assert.match(joinCombatNotes('puppy', 10).skill, /지금 병력의 19.7% 즉시/);
+  assert.match(joinCombatNotes('puppy', 1).passive, /병력 \+65%/);
+  assert.equal(joinCombatNotes('bori', 1), null);
+});
+
+test('Moru receipt shares the detail skill shout and describes the live kit', async () => {
+  const {joinCardQuote, joinCombatNotes, leadSkillShout} = await import('../../assets/matesview.js');
+  const {HEROES} = await import('../../assets/roster.js');
+  const fresh = {mates: {fox: {}}};
+  const bonded = {...fresh, bond: {fox: {s: 5}}};
+  const quote = joinCardQuote(fresh, 'fox');
+  assert.equal(quote, '들어와 봐. 카운터 간다!');
+  assert.equal(quote, leadSkillShout(fresh, 'fox'));
+  assert.doesNotMatch(quote, /맞는 건 자신 있어요/);
+  assert.notEqual(leadSkillShout(bonded, 'fox'), quote, 'the unlocked shout uses the same resolver');
+  assert.equal(joinCardQuote(bonded, 'fox'), leadSkillShout(bonded, 'fox'));
+  assert.equal(joinCardQuote(fresh, 'mungchi'), HEROES.mungchi.line);
+  const first = joinCombatNotes('fox', 1);
+  assert.equal(first.skill, '앞의 적 밀치기 · 3초간 충돌 손실 −45% · 스킬 충전 15초');
+  assert.match(first.passive, /5% 확률로 피해 2배/);
+  assert.equal(first.supportName, '대장 화력');
+  assert.match(first.support, /대장 공격력 \+10%/);
+  assert.match(joinCombatNotes('fox', 2, 3).skill, /47\.8%/, 'CD-HR2 2026-12-21: Lv10 cap 70%, Lv2 0.4778');
+  assert.match(joinCombatNotes('fox', 2, 3).support, /17%/);
 });

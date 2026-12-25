@@ -1,0 +1,121 @@
+{
+  "id": "officer",
+  "subjectId": "bfoe:officer",
+  "name": "장교형",
+  "designRef": "squad/art-concepts/bg3-sd-roster-v2/revision-v4/enemy/02-front-v4.png",
+  "designRefCommit": "50fc3995cea19832e7e4393196242b8163991af6",
+  "state": "REVIEW_REQUIRED",
+  "direction": "front toward screen bottom",
+  "assets": {
+    "neutral": {
+      "path": "front-neutral.png",
+      "bytes": 114651,
+      "sha256": "9846c80e327c754c29010b5c0a5f7586bf85d83838c07c790b3452e594ba54ae",
+      "gitBlobSha": "5f7be7e9b52a1e63b58c8212926f76455a0e6d3e",
+      "size": [
+        362,
+        362
+      ]
+    },
+    "action": {
+      "path": "front-action.png",
+      "bytes": 111380,
+      "sha256": "908b2cb32fa006e885a0824cbb31faa053b3c628353b24d32420283b8e63d2e8",
+      "gitBlobSha": "5552e5a88cbe923c731171b4c842d0674c16c5ec",
+      "size": [
+        362,
+        362
+      ]
+    },
+    "advanceAction": {
+      "path": "front-advance-action-source.png",
+      "bytes": 1393106,
+      "sha256": "39ed27e0c1ae50f2e5edc5ec68be315304c9d10eb132f075679f35804fd1cd2d",
+      "gitBlobSha": "ad17cba55cd0b67d2b87dd7695b7adc3519808d4",
+      "size": [
+        1448,
+        1086
+      ]
+    }
+  },
+  "frontSourceGrid": [
+    4,
+    3
+  ],
+  "framesPxHalfOpen": [
+    [
+      0,
+      0,
+      362,
+      362
+    ],
+    [
+      362,
+      0,
+      724,
+      362
+    ],
+    [
+      724,
+      0,
+      1086,
+      362
+    ],
+    [
+      362,
+      724,
+      724,
+      1086
+    ],
+    [
+      724,
+      724,
+      1086,
+      1086
+    ],
+    [
+      1086,
+      724,
+      1448,
+      1086
+    ],
+    [
+      724,
+      362,
+      1086,
+      724
+    ],
+    [
+      1086,
+      362,
+      1448,
+      724
+    ]
+  ],
+  "playbackOrder1Based": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "sourceFramesInPlaybackOrder1Based": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12,
+    7,
+    8
+  ],
+  "actionSourceFrame1Based": 11,
+  "previewFps": 10,
+  "verifiedMinVisibleCellMarginPx": 7,
+  "reviewNote": "전진 컷 사이에 준비·행동·복귀 컷을 삽입. 실제 효과·판정 미연동.",
+  "runtimeApplied": false,
+  "handoffUse": "review only until approved"
+}

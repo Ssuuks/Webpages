@@ -12,7 +12,9 @@ import { GATE_DEPTH } from './content.js';
  *  divider index -> crossings used; drain: 'row:cell' -> value drained from an add cell (thief, fractional);
  *  opened: prop groups already opened (lucky boxes: the other boxes of the group are gone, dormant ones never spawn). */
 export function createField(t0 = 0) { return { row: 0, propNext: 0, props: [], stage: null, t0, gateNext: 0, gates: [], zoneNext: 0, zones: [], cross: {}, drain: {}, opened: [] }; }
+/** 가로 · 세로 크기를 충돌 판정용 원(하나 또는 여러 개)으로 바꾼다. */
 export const fieldShape = (hx, hz) => { const c = rowCircles(hx, hz, 4); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
+/** 게이트 한 칸의 충돌 모양. */
 export const gateShape = c => fieldShape(Math.max(0.05, (c.x1 - c.x0) / 2), GATE_DEPTH);
 const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);
@@ -23,7 +25,6 @@ export function padsAt(ctx) {
   const { x, z } = ctx.st.squad;
   return inRange(ctx.stage.pads, z).filter(p => p.x0 === undefined || (x >= p.x0 && x <= p.x1));
 }
-export function onPad(ctx) { return padsAt(ctx).length > 0; }
 /** Forward speed factor of the pads under the squad (multiply). */
 export function forwardMul(ctx) { return padsAt(ctx).reduce((m, p) => m * p.mul, 1); }
 /** Lateral wind speed at z (adds). BE reads it for foes; BF applies it to the squad. */
@@ -71,11 +72,15 @@ function countGateFlip(ctx,g,before){
     ctx.cue({kind:'gateFlip',row:g.row,cell:g.cell,value:g.v,cap:c.shot.cap,z:row.z});
   }
 }
+/** A full cell takes no more fire: shots fly on to what stands behind it (user decision 2026-12-25). */
+function fillGate(ctx, g) { g.acc = 0; ctx.l2.setHittable(g.l2, false); }
 /** Port damage on a gate cell: every `per` damage raises its value by `step` up to `cap` (no carry past the cap). */
 export function onPort(ctx, ev) {
   const g = ctx.st.field.gates.find(x => x.l2 === ev.tgt);
   if (!g) return false;
-  const s = ctx.stage.rows[g.row].cells[g.cell].shot;
+  const cell = ctx.stage.rows[g.row].cells[g.cell].shot;
+  // V3 growth sorties convert the shot threshold like foe/boss HP (encounterHpScale; 1 elsewhere), so a gate takes the same time to raise at the reference troops.
+  const s = { ...cell, per: cell.per * (ctx.encounterHpScale ?? 1) };
   const before=g.v;
   g.acc += ev.amount;
   // Long endless runs can deal millions in one hit. Bulk-advance before the
@@ -89,7 +94,7 @@ export function onPort(ctx, ev) {
     }
   }
   while (g.acc >= s.per && (s.step > 0 ? g.v < s.cap : g.v > s.cap)) { g.acc -= s.per; g.v = s.step > 0 ? Math.min(s.cap, g.v + s.step) : Math.max(s.cap, g.v + s.step); }
-  if (g.v === s.cap) g.acc = 0;
+  if (g.v === s.cap) fillGate(ctx, g);
   countGateFlip(ctx,g,before);
   return true;
 }
@@ -110,8 +115,9 @@ export function crossGates(ctx, prevZ) {
     // A drained add cell (thief) applies its live value minus the drained amount, rounded down (gate arithmetic is whole).
     const c = row.cells[best], g = fd.gates.find(x => x.row === ri && x.cell === best), dr = fd.drain[ri + ':' + best];
     const value = dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
+    const bonusOf = share => ctx.at('gate.bonus').reduce((n, c) => n + ((c.e.of === 'gain') === share ? c.v : 0), 0);
     const positive = (c.op === 'add' && value > 0) || (c.op === 'mul' && value > 1);
-    out.push({ op: c.op, special:c.special,row:ri,cell:best,value, z: row.z, bonus: positive ? Math.floor(sumAt(ctx, 'gate.bonus') + 1e-9) : 0 });
+    out.push({ op: c.op, special:c.special,row:ri,cell:best,value, z: row.z, bonus: positive ? Math.floor(bonusOf(false) + 1e-9) : 0, share: positive ? bonusOf(true) : 0 });
   }
   dropGates(ctx, g => g.row >= fd.row);
   for (const k of Object.keys(fd.drain)) if (+k.slice(0, k.indexOf(':')) < fd.row) delete fd.drain[k];
@@ -135,21 +141,17 @@ export function drainNear(ctx, x, z, reach, frac) {
   fd.drain[best] = (fd.drain[best] ?? 0) + frac * Math.abs(rows[ri].cells[ci].value) * DT;
   return true;
 }
-/** Live value of an add/mul cell as it would apply now (projection). */
-export function cellValue(ctx, ri, ci) {
-  const fd = ctx.st.field, c = ctx.stage.rows[ri].cells[ci], g = fd.gates.find(x => x.row === ri && x.cell === ci), dr = fd.drain[ri + ':' + ci];
-  return dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
-}
 
 // ---------------- props ----------------
-/** R3: props enter the window as L2 hp bodies; passed props are removed (no kill credit). */
+/** R3: props enter the window as L2 hp bodies; passed props are removed (no kill credit).
+ *  V3 growth sorties convert prop HP like foe HP (encounterHpScale; 1 elsewhere). */
 export function propWindow(ctx) {
   const list = ctx.stage.props, fd = ctx.st.field, sz = ctx.st.squad.z, w = ctx.stage.window;
   while (fd.propNext < list.length && list[fd.propNext].z <= sz + w.ahead) {
     const row = list[fd.propNext];
     if (row.group !== undefined && fd.opened.includes(row.group)) { fd.propNext++; continue; } // an opened group's dormant boxes never come
     const d = ctx.def(row.def);
-    const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: row.hp ?? d.hp, maxHp: row.hp ?? d.hp, x: row.x, z: row.z,
+    const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (row.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (row.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x: row.x, z: row.z,
       ...fieldShape(row.halfX ?? d.halfX, d.halfZ), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
       hittable: (d.hittable ?? true) && !isOpen(d, ctx.st.clock.t), guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
     const id = ctx.newId();
@@ -163,10 +165,10 @@ export function propWindow(ctx) {
 /** Shutter cycle (bprop.cycle): open during the first `open` s of every `period` (shifted by `offset`), from the
  *  absolute clock, so it needs no state. Open = shots and the squad pass (not hittable, no contact). */
 export const isOpen = (d, t) => !!d.cycle && ((t + (d.cycle.offset ?? 0)) % d.cycle.period + d.cycle.period) % d.cycle.period < d.cycle.open - 1e-9;
-/** R3: prop motion (sway / roll), shutter cycles and triggers. A trigger fixes its point at the telegraph start (the prop stops) and,
+/** R3: prop motion (sway / roll), shutter cycles and triggers. A trigger fixes its point at the telegraph start (the prop stops) at `dist`, or `warn` s before a faster squad gets there, so it is never late; and,
  *  after `warn`, returns its event payload (BR runs it in the follow-up rounds) and the prop is removed (no kill). */
 export function moveProps(ctx) {
-  const fd = ctx.st.field, sq = ctx.st.squad, t = ctx.st.clock.t, payloads = [];
+  const fd = ctx.st.field, sq = ctx.st.squad, t = ctx.st.clock.t, speed = ctx.stage.speed * forwardMul(ctx), payloads = [];
   for (const p of [...fd.props]) {
     const d = ctx.def(p.def), e = ctx.l2.body(p.l2);
     if (!e || !e.alive) continue;
@@ -182,7 +184,7 @@ export function moveProps(ctx) {
     else if (d.move?.kind === 'roll') p.z -= d.move.speed * DT;
     if (d.move) ctx.l2.move(p.l2, p.x, p.z);
     if (d.cycle) { const h = (d.hittable ?? true) && !isOpen(d, t); if (e.hittable !== h) { ctx.l2.setHittable(p.l2, h); ctx.cue({ kind: 'shutter', id: p.id, open: !h }); } }
-    if (d.trigger && Math.hypot(sq.x - p.x, sq.z - p.z) <= d.trigger.dist) p.trig = { at: t + d.trigger.warn, x: p.x, z: p.z };
+    if (d.trigger && (Math.hypot(sq.x - p.x, sq.z - p.z) <= d.trigger.dist || (p.z > sq.z && p.z - sq.z <= speed * d.trigger.warn))) p.trig = { at: t + d.trigger.warn, x: p.x, z: p.z };
   }
   return payloads;
 }
@@ -275,7 +277,7 @@ export function fieldAction(ctx, a, check) {
     if (!cand.length) return 'no-gate';
     const ri = Math.min(...cand.map(g => g.row));
     if (check) return null;
-    for (const g of cand) if (g.row === ri) { const before=g.v; g.v = rows[ri].cells[g.cell].shot.cap; g.acc = 0; countGateFlip(ctx,g,before); }
+    for (const g of cand) if (g.row === ri) { const before=g.v; g.v = rows[ri].cells[g.cell].shot.cap; fillGate(ctx, g); countGateFlip(ctx,g,before); }
     ctx.cue({ kind: 'fieldAction', field: a.field, row: ri });
     return null;
   }

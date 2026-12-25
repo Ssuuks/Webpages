@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright, expect
 base=os.getenv('VN_PRODUCT_URL','http://127.0.0.1:8066/squad/')
 with sync_playwright() as pw:
   browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
-  ctx=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
+  ctx=browser.new_context(viewport={'width':int(os.getenv('VN_WIDTH',390)),'height':int(os.getenv('VN_HEIGHT',844))},is_mobile=True,has_touch=True,service_workers='block')
   page=ctx.new_page()
   page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
   page.route(base+'dev/vn/test-prime',lambda r:r.fulfill(body='<html></html>',content_type='text/html'))
@@ -38,8 +38,15 @@ with sync_playwright() as pw:
     }
     const route=app.game().app.sceneRoute;if(route)ok(await app.dispatch({type:'scene.route.ack',id:route.id}));
     ok(await app.dispatch({type:'test.bond'}));
+    const id='narrative-scene:br_mungchi_bond_01',sessionId='bond-prerequisite';
+    ok(await app.dispatch({type:'scene.enqueue',where:{kind:'event',event:'bond:mungchi:1'}}));
+    ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+    ok(await app.dispatch({type:'scene.finish',id,sessionId,read:true}));
+    if(!app.game().scene.seen.includes(id))throw Error('missing saved bond prerequisite');
   }""")
   page.goto(base,wait_until='domcontentloaded')
+  page.wait_for_function("window.__squad?.mode === 'landing'")
+  page.locator('#landingPlay').tap()
   page.wait_for_function("window.__squad?.mode === 'title'")
   page.wait_for_timeout(1200)
   notice=page.locator('#scrNotice')
@@ -50,18 +57,23 @@ with sync_playwright() as pw:
   expect(notice).to_be_hidden()
   if page.locator('#scrJoin').is_visible():
     page.locator('#joinConfirm').tap()
-  page.evaluate("window.__squad.screen('bond')")
+  page.locator('#townFacilityList [data-group="social"]').tap()
+  page.locator('#campRoster [data-mate="mungchi"]').tap()
   readable=page.locator('.ux-bond-stage:not([disabled])').first
   expect(readable).to_be_visible()
   assert page.locator('.ux-bond-stage[disabled]').count()>0
-  before=page.evaluate("""JSON.stringify({state:window.__squad.app.game().relationship,history:window.__squad.app.game().scene.history})""")
-  readable.tap()
-  expect(page.locator('#storyVN .vn-panel')).to_be_visible()
-  assert page.locator('#storyVN .vn-text').text_content().strip()
-  for _ in range(100):
-    if not page.locator('#storyVN .vn-panel').is_visible(): break
-    page.locator('#storyVN [data-vn=next]').tap()
-  expect(page.locator('#storyVN .vn-panel')).to_be_hidden()
-  assert page.evaluate("""JSON.stringify({state:window.__squad.app.game().relationship,history:window.__squad.app.game().scene.history})""")==before
+  player=page.locator('#storyVN .vn-panel')
+  def read_bond():
+    readable.tap()
+    expect(player).to_be_visible()
+    expect(page.locator('#storyVN .vn-text')).to_contain_text('광장 벤치')
+    for _ in range(100):
+      if not player.is_visible(): break
+      page.locator('#storyVN [data-vn=next]').tap()
+    expect(player).to_be_hidden()
+  snapshot="JSON.stringify({state:window.__squad.app.game().relationship,scene:window.__squad.app.game().scene})"
+  before=page.evaluate(snapshot)
+  read_bond()
+  assert page.evaluate(snapshot)==before
   assert not errors, errors
-  print('mobile Chromium: unlocked bond reads in VN; locked stage hidden; owner points and scene history unchanged.')
+  print('mobile Chromium: previously recorded Mungchi bond 1 replays read-only; locked stages remain hidden.')

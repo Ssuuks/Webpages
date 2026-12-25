@@ -1,4 +1,3 @@
-import { levelAt } from './c1.js';
 /* 이야기 · 대사 한곳(PLAN.md 1절 — 한국어는 DOM에서만, 판 안(캔버스)에는 글이 없다). 글의 정본은 lore/(CHARACTERS.md · SCENARIO.md). 글과 조건만 — 셈은 chronicle.js, 화면은 storyview.js.
    단계 3: 동료의 '호출' 한 줄(그 동료의 신호를 처음 받을 때)과 5성 한 줄(공명이 열릴 때).
    단계 2: 장면(SCENES) · 말하는 사람(WHO) · 녹음 조각(TAPES) · 기억할 이름(GRAVES) · 주민 명부 풀(ROLL) · 레벨 카드 한 줄(CARD_LINES) · 장 끝 보상 띠 글(UNLOCK_ITEMS) · 원정 새벽 띠(DAWN_BAND) */
@@ -16,7 +15,7 @@ export const MATE_LINES = {
   puppy: { call: '출장비는 외상으로 해 줄게요, 단골님~', star5: '단골님은 이제 평생 단골이에요. 할인은… 생각해 볼게요.' },
 };
 /* 처음 5성이 될 때 화면 글(STORY.md 4.5) */
-export const RES_OPEN = '공명이 열렸어요 — 원정에서 함께 싸울수록 깊어져요.';
+export const RES_OPEN = '공명 열림 · 원정 전용 (준비 중)';
 
 
 /* ---------- 말하는 사람 ----------
@@ -56,8 +55,6 @@ export const WHO = {
   folk: { name: '주민', color: '#E0D6C2' },
 };
 
-// C2 녹음 조각은 제품 승인 전에는 배포하지 않는다.
-export const TAPES = [];
 
 /* ---------- 장 끝 보상 띠(STORY.md 9절): 열린 것 · 처음 써 볼 곳. soon: 아직 없는 것(단계 7 · 8) — 띠에 오르지 않는다 ---------- */
 export const UNLOCK_ITEMS = {
@@ -68,9 +65,9 @@ export const UNLOCK_ITEMS = {
   relic3: { name: '무한모드 유물', where: '무한모드 3구간(정예) · 6구간(대왕) 뒤에 유물을 골라요' },
   lab: { name: '연구소', where: '연구소에서 현장 노트로 원정 갈래를 골라요. 변경은 무료예요' },
   acid: { name: '부식탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
-  cure: { name: '치료탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
+  cure: { name: '소멸탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
   slot3: { name: '지원 칸 3', where: '동료 숙소 덱에서 지원 동료를 하나 더 태워요' },
-  capFinal: { name: '최종 상한', where: `강화 ${CAPS.upgFinal}단계 · 대장 Lv${CAPS.heroFinal}까지 올려요` },
+  capFinal: { name: '최대 강화', where: `강화 ${CAPS.upgFinal}단계 · 대장 Lv${CAPS.heroFinal}까지 올려요` },
   flame: { name: '화염병', where: '무한모드 특수병 카드 · 철창에서 만나요' },
   relicAll: { name: '유물 전부', where: '무한모드 유물 고르기에 모든 유물이 나와요' },
   finPlus: { name: '최종 강화 +N', where: `강화 ${CAPS.upgFinal}단계 위로 +N을 끝없이 올려요` },
@@ -104,7 +101,7 @@ export const SCENES = [
   },
   {
     "id": "join_mungchi",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "뭉치 합류",
     "when": {
       "join": "mungchi"
@@ -112,7 +109,7 @@ export const SCENES = [
   },
   {
     "id": "raid_form",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "첫 행렬 — 수비대 결성",
     "when": {
       "guard": true,
@@ -121,7 +118,7 @@ export const SCENES = [
   },
   {
     "id": "br_fox_discover",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "무너진 휴게소",
     "when": {
       "cycle": 1,
@@ -131,7 +128,7 @@ export const SCENES = [
   },
   {
     "id": "join_fox",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "모루 합류 — 무너진 휴게소",
     "when": {
       "join": "fox"
@@ -139,7 +136,7 @@ export const SCENES = [
   },
   {
     "id": "br_infirmary_approach",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "다시 만난 표지판",
     "when": {
       "cycle": 1,
@@ -149,7 +146,7 @@ export const SCENES = [
   },
   {
     "id": "br_bori_discover",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "고개 보건소",
     "when": {
       "cycle": 1,
@@ -159,7 +156,7 @@ export const SCENES = [
   },
   {
     "id": "join_bori",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "보리 합류 — 현장에 가고 싶어요",
     "when": {
       "join": "bori"
@@ -167,7 +164,7 @@ export const SCENES = [
   },
   {
     "id": "br_urak_standoff",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "막힌 셔틀 정류장",
     "when": {
       "cycle": 1,
@@ -177,7 +174,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_1",
-    "grp": "1회차 1장 · 모래 고개",
+    "grp": "1장 1지역 · 모래 고개",
     "title": "새벽 — 처음 돌아올 곳",
     "when": {
       "cycle": 1,
@@ -187,7 +184,7 @@ export const SCENES = [
   },
   {
     "id": "br_p02_chief",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "처음 부르는 이름",
     "when": {
       "firstDefenseSafe": true
@@ -195,7 +192,7 @@ export const SCENES = [
   },
   {
     "id": "br_penguin_discover",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "통신실 밖의 발소리",
     "when": {
       "cycle": 1,
@@ -205,7 +202,7 @@ export const SCENES = [
   },
   {
     "id": "join_penguin",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "진짜 사람이 왔어요",
     "when": {
       "join": "penguin",
@@ -214,7 +211,7 @@ export const SCENES = [
   },
   {
     "id": "join_nabi",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "나비 합류 — 기지 경계탑",
     "when": {
       "join": "nabi"
@@ -222,7 +219,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_2",
-    "grp": "1회차 2장 · 눈보라 기지",
+    "grp": "1장 2지역 · 눈보라 기지",
     "title": "새벽 — 빙수",
     "when": {
       "cycle": 1,
@@ -232,7 +229,7 @@ export const SCENES = [
   },
   {
     "id": "join_cat",
-    "grp": "1회차 3장 · 무너진 도시",
+    "grp": "1장 3지역 · 무너진 도시",
     "title": "쪽지 합류 — 본사 사무실",
     "when": {
       "join": "cat",
@@ -241,7 +238,7 @@ export const SCENES = [
   },
   {
     "id": "br_p03_houses",
-    "grp": "1회차 3장 · 무너진 도시",
+    "grp": "1장 3지역 · 무너진 도시",
     "title": "진짜 우리 집",
     "when": {
       "cycle": 1,
@@ -251,7 +248,7 @@ export const SCENES = [
   },
   {
     "id": "br_p03_open_road",
-    "grp": "1회차 3장 · 무너진 도시",
+    "grp": "1장 3지역 · 무너진 도시",
     "title": "새로 세운 표지판",
     "when": {
       "cycle": 1,
@@ -261,7 +258,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_3",
-    "grp": "1회차 3장 · 무너진 도시",
+    "grp": "1장 3지역 · 무너진 도시",
     "title": "새벽 — 다시 열린 길",
     "when": {
       "cycle": 1,
@@ -271,7 +268,7 @@ export const SCENES = [
   },
   {
     "id": "join_sprite",
-    "grp": "1회차 4장 · 버섯 숲",
+    "grp": "1장 4지역 · 버섯 숲",
     "title": "이슬 합류 — 숲 속 추모비",
     "when": {
       "join": "sprite"
@@ -279,7 +276,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_4",
-    "grp": "1회차 4장 · 버섯 숲",
+    "grp": "1장 4지역 · 버섯 숲",
     "title": "새벽 — 내일 또 오자",
     "when": {
       "cycle": 1,
@@ -289,7 +286,7 @@ export const SCENES = [
   },
   {
     "id": "join_newt",
-    "grp": "1회차 5장 · 용암 협곡",
+    "grp": "1장 5지역 · 용암 협곡",
     "title": "영차 합류 — 협곡 갱도",
     "when": {
       "join": "newt"
@@ -297,7 +294,7 @@ export const SCENES = [
   },
   {
     "id": "dawn1_5",
-    "grp": "1회차 5장 · 용암 협곡",
+    "grp": "1장 5지역 · 용암 협곡",
     "title": "새벽 — 불이 켜지는 마을",
     "when": {
       "cycle": 1,
@@ -307,7 +304,7 @@ export const SCENES = [
   },
   {
     "id": "join_puppy",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "짤랑 합류 — 공원 매표소",
     "when": {
       "join": "puppy"
@@ -315,7 +312,7 @@ export const SCENES = [
   },
   {
     "id": "br_p06_park_entry",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "다시 켜진 불빛",
     "when": {
       "cycle": 1,
@@ -325,7 +322,7 @@ export const SCENES = [
   },
   {
     "id": "confession",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "둘만의 약속",
     "when": {
       "cycle": 1,
@@ -335,7 +332,7 @@ export const SCENES = [
   },
   {
     "id": "br_p06_empty_costume",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "중심 광장",
     "when": {
       "cycle": 1,
@@ -345,7 +342,7 @@ export const SCENES = [
   },
   {
     "id": "ending1",
-    "grp": "1회차 6장 · 한밤 놀이공원",
+    "grp": "1장 6지역 · 한밤 놀이공원",
     "title": "빈 탈 — 우리가 해냈다",
     "when": {
       "cycle": 1,
@@ -353,7 +350,6 @@ export const SCENES = [
     }
   }
 ];
-export const SCENE_IDS = SCENES.map((s) => s.id);
 
 /* ---------- 기억할 이름(STORY.md 6.4 — 장의 대왕을 깰 때 명부에 적힌다) ----------
    1회차: 장마다 돌아오지 못한 사람(6장은 빈 탈이라 없다) · 2회차: 그날 밤의 41명이 대왕마다 일곱씩(6장은 여섯). 이름은 이야기로 정한 것이다.
@@ -396,8 +392,8 @@ export const ROLL = {
   },
   /* 침식 단계(레벨 태그 — 정예 · 대왕이면 변이체 쪽) */
   state: { low: '몽유병자였어요', high: '변이체에서 돌아왔어요' },
-  /* 깨운 길(그 판의 대장 결) — 대왕이면 금관을 부숴서 */
-  way: { 운영: '불러서', 공격: '외피를 깨서', 방어: '치료해서', super: '금관을 부숴서' },
+  /* 깨운 길(그 판의 대장 결) — 진보스이면 길을 열어서 */
+  way: { 운영: '불러서', 공격: '외피를 깨서', 방어: '치료해서', super: '길을 열어서' },
   /* 맡은 일(마을 건물 하나) */
   jobs: {
     hq: '본부에서 지도를 그려요', camp: '훈련소에서 호루라기를 불어요', forge: '대장간에서 풀무를 밟아요', depot: '보급창에서 상자를 세요',
@@ -415,31 +411,35 @@ export const ROLL = {
 };
 
 /* ---------- 밤 행렬(STORY.md 7 · lore/SCENARIO.md 5 · lore/CHARACTERS.md 4.4 · 6) — 방어 시트 · 막사 · 결과 한 줄 ---------- */
+// mood: 말하는 영웅이 합류해 있을 때 세우는 상반신 표정(settlementart.js guideLine · resultGuide)
 export const RAID_LINES = {
-  sheet: { who: 'mungchi', text: '마을 문 앞이다! 한 명도 못 데려가!' },
-  won: { who: 'folk', text: '행렬에 우리 옆집 사람이 있었어요. 깨웠어요!' },
-  lost: { who: 'bori', text: '잠든 사람 이름 불러 줘요. 크게.' },
+  sheet: { who: 'mungchi', mood: 'serious', text: '마을 문 앞이다! 한 명도 못 데려가!' },
+  won: { who: 'folk', text: '북소리에 홀려 따라왔대요. 이제 정신이 들었어요!' },
+  lost: { who: 'bori', mood: 'sad', text: '홀린 분들 이름을 불러 주세요. 대답할 때까지요.' },
   hurt: { who: 'folk', text: '괜찮아요, 두 밤만 쉬면 돼요. 보리 선생님이 그랬어요.' },
-  barracks: { who: 'goblin', text: '훈련은 세게! 집엔 꼭 가!' },
-  recruit: { who: 'goblin', text: '머릿수 늘었다! 숫자는 거짓말 안 해!' },
-  // 단계 6(lore/CHARACTERS.md 4.4 · SCENARIO.md 5.2): 자동 · 위임 · 졌을 때 · 고쳤을 때 · 방어 시설
-  auto: { who: 'goblin', text: '지휘관 없어도 한다! …있으면 더 좋고!' },
+  barracks: { who: 'mungchi', mood: 'serious', text: '우리 수비대, 백 명 몫은 한다! …그래도 집엔 꼭 들어가!' },
+  recruit: { who: 'mungchi', text: '또 늘었다! 이러다 금방 천 명 되겠는데?' },
+  auto: { who: 'folk', text: '마을은 저희가 지킬게요. 다녀오세요!' },
   hire: { who: 'puppy', text: '확실 경비 불렀어요, 단골님. 비싸요. 대신 확실해요. 아무도 안 구하고 쫓아내기만 하지만요.' },
-  hired: { who: 'puppy', text: '확실 경비 왔다 갔어요. 아무도 안 구하고 쫓아내기만 했어요. 확실하죠?' },
-  scar: { who: 'helmet', text: '덩굴 걷고 판자 댄다! 새로 짓자, 원래대로 말고!' },
-  fixed: { who: 'helmet', text: '판자 댔다! 흉터는 남겨 둬. 그것도 마을 얘기니까.' },
-  fort: { who: 'helmet', text: '울타리부터 세운다! 새로 짓자, 원래대로 말고!' },
-  tower: { who: 'goblin', text: '감시탑 섰다! 이제 우리끼리도 막아 본다!' },
-  // 지역(0 모래 고개 ~ 5 놀이공원)의 터줏대감이 행렬을 이끌고 하는 말
+  hired: { who: 'puppy', mood: 'happy', text: '확실 경비 왔다 갔어요. 아무도 안 구하고 쫓아내기만 했어요. 확실하죠?' },
+  // before: 쪽지가 합류하기 전에는 주민이 말한다(raidLine)
+  scar: { who: 'cat', mood: 'serious', text: '덩굴부터 걷고 판자를 대죠. 복구 회의는… 걷으면서 하겠습니다!', before: { who: 'folk', text: '덩굴부터 걷어요. 판자는 저희 집에 남은 게 있어요.' } },
+  fixed: { who: 'cat', mood: 'happy', text: '복구 끝났습니다! 고친 자리도 빠짐없이 적어 두겠습니다.', before: { who: 'folk', text: '다 고쳤어요! 판자 자국은 남았지만 튼튼해요.' } },
+  fort: { who: 'cat', mood: 'base', text: '시설 배치 건으로 회의를… 아, 지휘관님만 오셨네요. 바로 정하시죠!', before: { who: 'folk', text: '울타리부터 세워요. 여긴 저희 집이잖아요.' } },
+  tower: { who: 'folk', text: '감시탑이 섰어요! 이제 저희끼리도 막아 볼게요.' },
+  // 지역(0 모래 고개 ~ 5 놀이공원)의 수문장(중간보스)이 앞장선다 — 지역 보스는 제자리를 지킨다. 말은 살피고 온 주민이 한다
   boss: [
-    { who: 'urak', text: '마을? 거기도 고개야. 다들 처음으로 돌아가!' },
-    { who: 'bingsu', text: '보초가 모자라~ 마을 사람 전부 보초로 세워 주마!' },
-    { who: 'jangchang', text: '이 마을 무허가! 철거 들어간다!' },
-    { who: 'bogeul', text: '이 마을도 숲으로 덮자~ 그럼 아무도 안 아파~' },
-    { who: 'hareuruk', text: '연료가 모자라! 마을에 사람 많다며?' },
-    { who: 'gomgom', text: '퍼레이드 손님 모집 중~ 마을 사람 전원 초대!' },
+    { who: 'folk', text: '길 잃은 거인이 앞장섰어요! 이번엔 우리 마을로 길을 잡았나 봐요.' },
+    { who: 'folk', text: '설인이 맨 앞이에요! 그 뒤로 사람들이 줄줄이 따라와요.' },
+    { who: 'folk', text: '철거 작업자가 앞장섰어요! 우리 집 앞길부터 부술 셈이에요.' },
+    { who: 'folk', text: '균사 거인이 와요! 따라오는 사람들, 다 눈을 감고 있어요.' },
+    { who: 'folk', text: '석탄 노동 거인이에요! 삽을 멘 채로 곧장 올라와요.' },
+    { who: 'folk', text: '악단 지휘자가 앞에 있어요! 북소리가 저기서 나요.' },
   ],
 };
+
+/* 지금 말할 사람의 줄: before가 있으면 그 동료가 합류한 뒤에만 본인이 말한다 */
+export const raidLine = (id, d) => { const L = RAID_LINES[id]; return L.before && !(d && d.mates && d.mates[L.who]) ? L.before : L; };
 
 /* ---------- 인연(STORY.md 10.2 · lore/CHARACTERS.md 9절 — 6a-E2) ----------
    BOND_LINES[id][단계 − 1] = { text, need?: 본 장면 id, mate?: 합류해 있어야 할 동료 } — 단계가 오르면 마을 알림 한 줄.
@@ -447,6 +447,8 @@ export const RAID_LINES = {
    과거를 드러내는 줄(need)은 그 장면을 본 뒤에만 나온다 — 점수는 그대로 쌓인다 */
 export const BOND_NAMES = ['', '아는 사이', '믿는 동료', '등을 맡기는 사이', '속을 아는 사이', '약속'];
 // Old bond dialogue retired; need/mate preserve the existing progression gates.
+// need는 본편이 나중에 밝히는 사실을 먼저 말하는 단계에만 둔다(2026-12-23 사용자 결정). 점수와 need를 모두 채워야 열린다.
+// 쪽지 3 회의에서의 침묵 → 2장 deulkkak · 영차 4 점검 연기 도장 → 2장 c02p04_evidence · 짤랑 4 손님 배웅 → 2장 lastline
 export const BOND_LINES = {
   "mungchi": [
     {
@@ -547,15 +549,16 @@ export const BOND_LINES = {
       "text": ""
     },
     {
-      "text": ""
+      "text": "",
+      "need": "narrative-scene:deulkkak"
     },
     {
       "text": "",
-      "need": "dawn1_3"
+      "need": "narrative-scene:deulkkak"
     },
     {
       "text": "",
-      "need": "dawn1_3"
+      "need": "narrative-scene:deulkkak"
     }
   ],
   "sprite": [
@@ -588,7 +591,7 @@ export const BOND_LINES = {
     },
     {
       "text": "",
-      "need": "dawn1_5"
+      "need": "narrative-scene:c02p04_evidence"
     },
     {
       "text": ""
@@ -606,11 +609,11 @@ export const BOND_LINES = {
     },
     {
       "text": "",
-      "need": "ending1"
+      "need": "narrative-scene:lastline"
     },
     {
       "text": "",
-      "need": "ending1"
+      "need": "narrative-scene:lastline"
     }
   ]
 };
@@ -644,40 +647,34 @@ export const QUEST_CAUSE = {
 const NATIVE_QUEST_METRIC = {
   specialKills: n=>`특수병이 좀비 ${n}마리 이상 처치`,
   heroUses: n=>`대장 기술 ${n}회 이상 사용`,
-  specialBossDamage: ()=> '특수병으로 우두머리에게 피해 주기',
+  specialBossDamage: ()=> '특수병으로 보스 공격하기',
   drums: n=>`드럼통 ${n}개 이상 파괴`,
   walls: n=>`벽·문·셔터 ${n}개 이상 파괴`,
   specialUp: n=>`특수병 ${n}회 이상 강화`,
   rocketCrates: ()=> '로켓병 상자를 열고 승리',
   healed: n=>`잃은 병력 ${n}명 이상 회복`,
-  companionBossDamage: ()=> '대장 또는 지원 동료가 우두머리에게 피해 주기',
+  companionBossDamage: ()=> '대장 · 지원으로 보스 공격하기',
   gateGain: n=>`게이트로 병력 ${n}명 이상 늘리기`,
-  teamBossShare: n=>`대장·지원·특수병의 우두머리 피해 기여도 ${Math.round(n*100)}% 이상`,
+  teamBossShare: n=>`대장·지원·특수병 보스 피해 ${Math.round(n*100)}% 이상`,
 };
-const NATIVE_QUEST_CAUSE={prop:'장애물 충돌',bomb:'폭발 좀비',drum:'드럼통 폭발',fire:'불',mole:'땅굴 공격',mine:'지뢰'};
+const NATIVE_QUEST_CAUSE={saw:'톱날',prop:'장애물',bomb:'폭발 좀비',drum:'드럼통 폭발',fire:'불',mole:'땅굴 공격',mine:'지뢰'};
+/* 끝난 의뢰의 소식(좁은 두 줄)에 쓰는 짧은 글. 정확한 조건은 게시판의 QUEST_TEXT가 보인다 */
+export const QUEST_DONE_TEXT = { keep: (q) => `최고 병력 ${Math.round(q.pct * 100)}% 지킴`, bossLoss: (q) => `보스 손실 ${Math.round(q.pct * 100)}% 이하` };
 export const QUEST_TEXT = {
   metric: q=>NATIVE_QUEST_METRIC[q.key](q.n),
-  loss: q=>`${q.causes.map(c=>NATIVE_QUEST_CAUSE[c]).join(' · ')}로 병력을 잃지 않고 이기기`,
-  bossLoss: q=>`우두머리 일반 공격·충돌로 잃은 병력을 최대 병력의 ${Math.round(q.pct*100)}% 이하로 제한`, 
+  loss: q=>`${q.causes.map(c=>NATIVE_QUEST_CAUSE[c]).join(' · ')} 피해 없이 승리`,
+  bossLoss: q=>`보스 손실: 최고 병력의 ${Math.round(q.pct*100)}% 이하`,
   kills: (q) => `좀비 ${q.n}마리 이상 처치하고 이기기`,
   kill: (q) => `${QUEST_SRC[q.key]}로 좀비 ${q.n}마리`,
-  safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')}에 한 명도 잃지 않고 이기기`,
-  flip: (q) => (q.n > 1 ? `빨간 게이트 ${q.n}번 역전` : '빨간 게이트 역전'),
+  safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')} 피해 없이 승리`,
+  flip: (q) => (q.n > 1 ? `빨간 게이트 ${q.n}번 파랗게 바꾸기` : '빨간 게이트 파랗게 바꾸기'),
   crate: (q) => `보급 상자 ${q.n}개 열기`,
   treasure: (q) => (q.n > 1 ? `미로 끝 보물 상자 ${q.n}개 열기` : '미로 끝 보물 상자 열기'),
   luck: () => '행운 길에서 중간 이상 상자',
   sp: (q) => `특수병 ${q.n}명과 끝까지`,
-  keep: (q) => `병력을 최대의 ${Math.round(q.pct * 100)}% 이상 지키고 이기기`,
+  keep: (q) => `최고 병력의 ${Math.round(q.pct * 100)}% 이상 남기고 승리`,
 };
 
-
-/* ---------- 2회차 엔딩 · 진보스(STORY.md 10.5 · lore/CHARACTERS.md 9절 — 9-E1) ---------- */
-/* 2회차 L60의 대왕 — 그림 · 판 규칙은 그대로, 이름과 띠 글만 */
-export const NIGHT_BOSS = {};
-/* 엔딩 불꽃: 인연이 가장 높은 동료(3단계 이상)와 본다 — 없으면 ending2의 줄 그대로(뭉치와 부대 모두) */
-// C2 엔딩·경기장 대사는 제품 승인 전에는 배포하지 않는다.
-export const FIRE_LINES = {};
-export const ARENA_LINES = [];
 
 export const JOY_LINES = [
   null,
@@ -954,7 +951,7 @@ export const CAMP_LINES = {
         ]
       ],
       "big": 0,
-      "need": "dawn1_3"
+      "need": "narrative-scene:deulkkak"
     }
   ],
   "sprite": [
@@ -1089,7 +1086,7 @@ export const CAMP_LINES = {
         ]
       ],
       "big": 0,
-      "need": "ending1"
+      "need": "narrative-scene:lastline"
     }
   ]
 };
@@ -1116,15 +1113,11 @@ export const SHOUT_LINES = {
   mungchi: '다 같이 돌격! 이번엔 나도 맨 앞!',
   bori: '아무도 혼자 안 보내요! 따끔해요!',
   nabi: '…셋, 둘, 하나. 네 신호에.',
-  fox: '들어와 봐. 코너엔 내가 있어.',
+  fox: '내 뒤에 있어. 한 방에 밀어낸다!',
   penguin: '지휘관님 좌표 수신! 제일 먼저, 오버!',
   cat: '결재 났습니다. 서명은 같이 하셨습니다!',
-  sprite: '버텨. 네 손은 내가 잡았어.',
+  sprite: '모였네. 뿌리야, 길을 막아!',
   newt: '자, 다 같이— 쉬는 날까지 영차!',
   puppy: '떨이예요 떨이~ 단골님 몫은 평생 공짜!',
 };
-/* 주민 명부 '수비대' 장(6-E2): 특별 전투 기록 이름(STORY.md 7.6 — lore/GLOSSARY.md '특별 전투 기록') */
-export const GUARD_REC = { p: '완벽 방어 — 한 명도 흩어지지 않은 밤', a: '아슬아슬 — 마지막 몇 명이 지킨 밤', f: '우두머리 빨리 잡기 — 일찍 끝난 밤' };
 
-/* 원정 보스 처치 띠(STORY.md 8장 머리 — 8-E6): 구간의 지역(BIOMES 차례)마다 한 줄 */
-export const DAWN_BAND = ['모래 고개를 닮은 땅에 여명을!', '눈보라 기지를 닮은 땅에 여명을!', '무너진 도시를 닮은 땅에 여명을!', '버섯 숲을 닮은 땅에 여명을!', '용암 협곡을 닮은 땅에 여명을!', '한밤 놀이공원을 닮은 땅에 여명을!'];

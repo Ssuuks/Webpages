@@ -4,13 +4,13 @@ import { partsEvent } from './playlog.js';
    send → deco 한 방향(deco는 send를 부르지 않는다). 판 규칙은 건드리지 않는다. */
 import { VERSION, hash } from './core.js';
 import { BIOMES, MATES, MATE_IDS } from './roster.js';
-import { chapterEnds, placedN } from './store.js';
+import { placedN } from './store.js';
+import { c02RewardLevel, c02RewardUnlocked } from './c02.js';
 import { dawnLoops, townDay } from './town.js';
 import { addSig, deckIds, isAway, joined } from './mates.js';
-import { DECO_BY_ID, DECOS, decoOwned } from './deco.js';
+import { DECOS, decoOwned } from './deco.js';
 
 export const SEND = {
-  open: 2,                         // 2회차 2장 끝(chapterEnds ≥ 2 — CHAPTER_UNLOCKS의 'send')
   slots: 2, radioN: 3,             // 칸 2 · 무전탑에 꾸미기 3개 이상이면 3
   days: 3,                         // 출격 3번 뒤 돌아온다
   coin: [300, 450, 600, 800, 1000],   // 땅의 바퀴(1~5 — 5 넘으면 5)별 코인 [초안]
@@ -19,8 +19,9 @@ export const SEND = {
   pDeco: [0.2, 0.25, 0.3, 0.35, 0.4],            // 그 땅의 꾸미기(아직 없는 별3 · 특산 — 없으면 부품 5) [초안]
 };
 
+const SEND_LOCK = `2장 레벨 ${c02RewardLevel('dispatch')} 클리어 필요`;
 export const slotsOf = (d) => SEND.slots + (placedN(d, 'radio') >= SEND.radioN ? 1 : 0);
-export const sendOpen = (d) => chapterEnds(d) >= SEND.open;
+export const sendOpen = (d) => c02RewardUnlocked('dispatch', d.cyc?.[2]?.maxL ?? 1);   // 2장 보상 데이터가 여는 판을 정한다
 const loopOf = (d, to) => Math.min(5, dawnLoops(d, to));
 const ownedDecosIn = (d, to) => DECOS.filter((x) => x.biome === to && (x.kind === 'star' || x.kind === 'sp'));
 
@@ -38,9 +39,10 @@ export function lands(d) {
   }).filter(Boolean);
 }
 
+/** 파견 칸 · 나가 있는 동료 · 보낼 수 있는 동료와 지역을 모은다. */
 export function sendInfo(d) {
   const open = sendOpen(d), landList = lands(d);
-  const why = !open ? '2회차 2장을 끝내면 열려요' : !landList.length ? '원정에서 빛을 되찾은 땅이 없어요' : '';
+  const why = !open ? SEND_LOCK : !landList.length ? '원정 준비 중' : '';
   const day = townDay(d), out = Array.isArray(d.send) ? d.send : [];
   const deck = deckIds(d);
   return {
@@ -51,8 +53,9 @@ export function sendInfo(d) {
   };
 }
 
+/** 동료를 지역으로 파견한다. 못 보내면 이유를 돌려준다. */
 export function dispatch(d, id, to) {
-  if (!sendOpen(d)) return { ok: false, why: '2회차 2장을 끝내면 열려요' };
+  if (!sendOpen(d)) return { ok: false, why: SEND_LOCK };
   if (!joined(d, id)) return { ok: false, why: '' };
   if (deckIds(d).includes(id)) return { ok: false, why: '덱에 있는 동료는 보낼 수 없어요' };
   if (isAway(d, id)) return { ok: false, why: '벌써 나가 있어요' };
@@ -98,10 +101,8 @@ export function daySend(d, news = [], grant = (x, coin, sig, parts) => {
   return news;
 }
 
+/** 파견 귀환 알림 한 줄의 글. */
 export function newsText(n) {
   if (!n || n.k !== 'send' || !MATES[n.id] || !BIOMES[n.to]) return '';
-  const item = n.deco ? DECO_BY_ID[n.deco] : null;
-  return `${MATES[n.id].name} 귀환 — ${BIOMES[n.to].name}: 코인 +${n.coin} · 신호 +${n.sig}${n.parts ? ` · 부품 +${n.parts}` : ''}${item ? ` · 꾸미기 ${item.name}` : ''}`;
+  return `${MATES[n.id].name} 귀환 — ${BIOMES[n.to].name}: 코인 +${n.coin} · 신호 +${n.sig}${n.parts ? ` · 부품 +${n.parts}` : ''}`;
 }
-/* 마을 알림에 아직 안 본 파견 귀환이 있다 */
-export const sendDot = (d) => Array.isArray(d.town && d.town.news) && d.town.news.some((n) => n && n.k === 'send');

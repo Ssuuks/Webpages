@@ -11,3 +11,5 @@ B 1TbsFsG7H1H9dU40TT2nYDNP1yvUI338k
 C 1g6XiHBY7cx95b3H9T11GeihXXRQsdcRc
 D 1OTnC7Sda8BshDp6RAFZ48mGqpO4GyOYB
 sites 1wGyiXtmj0i9Cjs7f3hXF9yqaNq0H-_oV
+
+2026-12-25: V4.jpg는 과거 비교/출력 증거로 [보관 원장](../../../art-concepts/IMAGE-ARCHIVE.json)에 따라 Drive 원본과 고정 Git 이력을 보존하고 현행 트리에서 제외한다. 필요한 경우 원본을 복원해 검수한다.

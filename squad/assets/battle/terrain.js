@@ -1,7 +1,5 @@
 // B01 terrain geometry/runtime constraints. Layout generation remains a mode owner.
-import { ROAD, EDGE } from './geometry.js';
-import { clamp } from '../kernel/math.js';
-import { DT } from '../kernel/contracts.js';
+import { ROAD } from './geometry.js';
 /* 갈림길(분리대) 상수. nose: 청크 시작부터 코까지, FORK_TAPER: 코에서 완전히 갈릴 때까지(이 사이에 분대 몸이 가운데에서 밀려난다),
    wall: 완전히 갈린 뒤 벽까지, after: 벽 뒤 분리대 끝까지(보상 상자는 벽 7m 뒤), men: 지원병 상자 크기(병력 몫) */
 export const FORK_FROM = 2;
@@ -33,16 +31,8 @@ export const PAD = {
   vMax: 35,   // 64절: 발판 위 달리는 속도의 끝(m/s — 뒤 구간 속도가 1.4배를 넘어도 몰이 줄 사이 0.2초)
   early: { to: 6, mul: 1.3 },   // 64절: to구간까지는 독침 · 갈림길 · 무리 · 게이트 앞 발판의 배수를 mul까지(손이 익기 전)
 };
-export const laneCell = (x) => (x < LANE_X[0] ? 0 : x < LANE_X[1] ? 1 : 2);
-const laneOpen = (l, di, z) => l.open.some((o) => o[0] === di && z >= o[1] && z <= o[2]);
+/** 이 거리(z)에 걸린 칸막이 길을 찾는다(없으면 null). */
 export function laneAt(s, z) { if (!s.lanes) return null; for (const l of s.lanes) if (z >= l.z0 && z <= l.z1) return l; return null; }
-/* 칸 c에서 몸(반폭 pad)이 갈 수 있는 x 범위: 닫힌 칸막이 쪽은 칸막이 − pad(입구·열린 곳이 끝난 뒤 FORK_TAPER m에 걸쳐 0 → pad), 열린 쪽은 길 끝까지 */
-export function laneBounds(l, c, z, pad) {
-  const tp = (di) => { let from = l.z0; for (const o of l.open) if (o[0] === di && o[2] <= z && o[2] > from) from = o[2]; return pad * clamp((z - from) / FORK_TAPER, 0, 1); };
-  const lo = c === 0 || laneOpen(l, c - 1, z) ? -EDGE : LANE_X[c - 1] + tp(c - 1);
-  const hi = c === 2 || laneOpen(l, c, z) ? EDGE : LANE_X[c] - tp(c);
-  return [lo, Math.max(lo, hi)];
-}
 export const FORK_TAPER = 8;
 export const FORK = { nose: 22, wall: 26, after: 14, men: 0.15, safe: 0.3, tail: 16 };
 export const FORK_WALL = [0.85, 1.0];
@@ -51,37 +41,4 @@ export const FORK_WALL = [0.85, 1.0];
 export const FORK_HORDE_FROM = 3;
 export const FORK_HORDE_P = 0.5;
 export const FORK_HORDE = [0.6, 0.75];
-/* 분대가 지금 갇힌(또는 lead m 안에 들어설) 분리대 */
-export function divAt(s, lead = 0) {
-  if (!s.divs) return null;
-  const z = s.squad.z;
-  for (const d of s.divs) if (z + lead >= d.z0 && z <= d.z1) return d;
-  return null;
-}
-/* 분리대 안에서 분대 중심이 가운데에서 떨어져 있어야 하는 거리: 코에서 0, FORK_TAPER m 뒤부터 분대 반지름 R(몸이 통째로 제 쪽에) */
-export const divPad = (d, z, R) => R * clamp((z - d.z0) / FORK_TAPER, 0, 1);
-/* 앞으로 달리는 속도: 가속 발판(46.1)을 밟았으면 ×mul(옆 빠르기는 그대로) */
-export const runV = (s) => s.speed * (s.squad.boost ? s.squad.boost.mul : 1);
-/* 가속 발판: 이 틱에 판 줄(z)을 지났고 분대 몸 가운데가 판의 x 범위 안이면 len m 동안 ×mul(겹치면 큰 배수, 같으면 더 긴 쪽) */
-export function padsUpdate(s, z0, emit) {
-  const q = s.squad;
-  for (const o of s.pads) {
-    if (o.z <= z0 || o.z > q.z || q.x < o.x0 || q.x > o.x1) continue;
-    const z1 = o.z + o.len, b = q.boost;
-    const mul = Math.max(1, Math.min(o.mul, PAD.vMax / s.speed));   // 64절: 발판으로 빨라져도 PAD.vMax m/s까지(몰이 ×2.5는 14m/s 기준 35m/s — 줄 사이 0.2초)
-    if (b && (mul < b.mul || (mul === b.mul && z1 <= b.z1))) continue;
-    q.boost = { z1, mul };
-    emit(s, { t: 'boost', mul, len: o.len, x: q.x, z: o.z, full: o.x1 - o.x0 > 2 * ROAD });
-  }
-}
-export const MARK_AHEAD = 45;
-export function applyWinds(s, pushFoe) {
-  const q = s.squad;
-  for (const w of s.winds) {
-    if (q.z >= w.z && q.z <= w.z + w.len) q.x = clamp(q.x + w.v * DT, -EDGE, EDGE);
-    for (const f of s.foes) if (f.alive && f.z >= w.z && f.z <= w.z + w.len) pushFoe(f, w.v * DT);
-  }
-  s.winds = s.winds.filter((w) => w.z + w.len > q.z - 10);
-  if (!s.winds.length) delete s.winds;
-}
 

@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hash } from '../../assets/kernel/hash.js';
 import { rand, randomBetween, chance, createRng, keyedRng, snapshotRng, restoreRng } from '../../assets/kernel/rng.js';
-import { clamp, overlap } from '../../assets/kernel/math.js';
-import { DT, ValidationError, requireFinite, requireCount, requireUint32, stableId, readClockMs, readEntropy } from '../../assets/kernel/contracts.js';
+import { clamp } from '../../assets/kernel/math.js';
+import { DT, ValidationError, requireFinite, requireCount, requireUint32, stableId } from '../../assets/kernel/contracts.js';
 import { readFileSync, readdirSync } from 'node:fs';
 import { PATCH } from '../../assets/patch.js';
 const baseline = JSON.parse(readFileSync(new URL('../ar-t01/baseline.json', import.meta.url)));
@@ -36,14 +36,13 @@ test('interleaved simulation, permanent and visual streams are independent', () 
   const expected=seeds.map(seed=>{const s=createRng(seed);return Array.from({length:256},()=>[rand(s),s.rs]);});
   for(let i=0;i<256;i++) for(const [k,s] of a.entries()) assert.deepEqual([rand(s),s.rs],expected[k][i]);
 });
-test('math boundary, overlap, signed zero, fixed tick and rounding conventions', () => {
+test('math boundary, signed zero, fixed tick and rounding conventions', () => {
   for(const [v,lo,hi,want] of [[-1,0,5,0],[0,0,5,0],[5,0,5,5],[6,0,5,5],[1.25,0,5,1.25],[2,3,1,3],[-0,0,1,-0],[NaN,0,1,NaN]]) assert.equal(clamp(v,lo,hi),want);
-  for(const [a,b,c,d,want] of [[0,2,2,4,0],[0,2,1,3,1],[0,3,1,2,1],[0,1,2,3,0],[0,1,.25,.75,.5]]) assert.equal(overlap(a,b,c,d),want);
   assert.equal(DT,0.016666666666666666);
   let t=0; for(let i=0;i<60;i++)t+=DT; assert.equal(t,1.0000000000000013);
   assert.equal(Math.round(-0.5),-0); assert.equal(Math.ceil(7/2),4); assert.equal(Math.floor(7/2),3);
 });
-test('new caller validation, ID, injected clock and entropy', () => {
+test('new caller validation and ID', () => {
   assert.equal(requireFinite(-0),-0); assert.equal(requireCount(0),0); assert.equal(requireUint32(0xffffffff),0xffffffff);
   for(const invalid of [NaN,Infinity,'1',null]) assert.throws(()=>requireFinite(invalid),ValidationError);
   for(const invalid of [-1,0.5,Number.MAX_SAFE_INTEGER+1])assert.throws(()=>requireCount(invalid),ValidationError);
@@ -51,11 +50,6 @@ test('new caller validation, ID, injected clock and entropy', () => {
   assert.throws(()=>restoreRng({rs:-1}),ValidationError); assert.throws(()=>snapshotRng(null),ValidationError);
   assert.equal(stableId('hero','opaque:한글'),'hero:opaque:한글');
   assert.throws(()=>stableId('a:b','c'),ValidationError); assert.throws(()=>stableId('hero',''),ValidationError);
-  let reads=0; assert.equal(readClockMs(()=>{reads++;return 1234.5;}),1234.5); assert.equal(reads,1);
-  assert.equal(readEntropy(()=>{reads++;return 0;}),0); assert.equal(reads,2);
-  assert.throws(()=>readClockMs(()=>Infinity),ValidationError);
-  assert.throws(()=>readEntropy(()=>1),ValidationError); assert.throws(()=>readEntropy(()=>-1),ValidationError);
-  assert.throws(()=>readEntropy(),ValidationError);
 });
 test('uint32 seed and snapshot reject negative zero', () => {
   for (const call of [() => requireUint32(-0), () => createRng(-0),

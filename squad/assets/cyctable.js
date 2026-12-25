@@ -1,4 +1,4 @@
-/* 회차 표 — node squad/tools/cyctable.mjs 로 만든다(손으로 고치지 않는다).
+/* 회차 표 — 옛 엔진의 봇으로 재서 굳힌 값이다. 다시 만드는 도구는 없다(손으로 고치지 않는다).
    cycles[c].levels = 회차 c의 L1~60 보정 결과(1회차 표 caltable.js와 같은 칸) — 4회차 표는 4회차부터 모든 회차가 쓴다(core.CYC_TOP).
    SIM이 다르면 쓰지 않고 그 자리에서 보정한다. */
 export const CYC = {

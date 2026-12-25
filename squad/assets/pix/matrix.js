@@ -25,3 +25,16 @@ export function matrixHDSource({size,height=size,scale,anchor,palette,frames,ani
   });
   return {s:scale,px:{w,h,data},frames:rects,preoutlined:true,animation:animation?{...animation}:null};
 }
+
+// The art stays 1:1. One pixel of transparent padding on each edge aligns
+// the 64px authored cell and its (32,62) anchor to the renderer's 3x grid.
+export const BG3_HERO_FORMAT = Object.freeze({
+  id:'bg3-hero64', art:64, cell:66, scale:3, anchor:Object.freeze([33,63]),
+});
+/** 64칸 영웅 도트를 전투 화면이 쓰는 원본 모양으로 바꾼다. */
+export function hero64MatrixSource({frames,palette}){
+  if(!Array.isArray(frames)||!frames.length||!frames.every(rows=>Array.isArray(rows)&&rows.length===64&&rows.every(row=>typeof row==='string'&&row.length===64)))throw new Error('hero64 art dimensions');
+  const empty='.'.repeat(66);
+  const {id,cell:size,scale,anchor}=BG3_HERO_FORMAT;
+  return {...matrixHDSource({size,scale,anchor,palette,frames:frames.map(rows=>[empty,...rows.map(row=>'.'+row+'.'),empty])}),format:id};
+}

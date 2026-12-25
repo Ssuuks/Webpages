@@ -1,13 +1,14 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
+  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf,trimT,segBk} from '../core.js';
 import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
 import {supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {endlessSettlementFacts} from './endless-ledger.js';
+import {PURSUIT_MODE_SCALE,endlessAttackMul} from '../catalog/battle-foes.js';
 import {createEndlessSession} from './endless-session.js';
 
 const copy=x=>structuredClone(x);
@@ -20,12 +21,24 @@ const visualOf=s=>fields(s,visualKeys);
 const modeOf=s=>fields(s,contextKeys);
 const offerOf=(s,id)=>s.endless.offer?.length?{id,options:s.endless.offer.map(card=>({card}))}:null;
 const source = s=>({...s,seed:s.rs,fires:s.flames?.filter(x=>x.road)});
-const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk});
+// CD-BAL 3: a V3 endless run's first boss uses ENDLESS.bossFirstV3 in place of bossMul0 (later bosses and non-V3 runs unchanged).
+// CD-BAL 4 보완: elite/king segments already carry ENDLESS.threat × ENDLESS.wave on foe HP and count; attack growth divides it out.
+export const endlessAttackGrade=k=>{const tag=segInfo(k).tag;return 1/((ENDLESS.threat[tag]??1)*(ENDLESS.wave[tag]??1));};
+const bossHpOf=s=>s.endless?.growthV3&&s.endless.seg===1?s.bossHp*ENDLESS.bossFirstV3/ENDLESS.bossMul0:s.bossHp;
+/** The boss of a segment: every super segment (the sixth) is the great king, the others their region's named boss.
+ *  The great king has three fights to show, so it carries ENDLESS.bossGrand times the generated HP. */
+export const endlessBossDef=seg=>{const i=segInfo(seg);return i.tag==='super'?'bboss:grand':'bboss:'+biomeOf(i.L).id;};
+const arenaOf=s=>({kind:'enterArena',boss:endlessBossDef(s.endless.seg),dz:BOSS_GAP,hp:bossHpOf(s)*(segInfo(s.endless.seg).tag==='super'?ENDLESS.bossGrand:1),speed:s.params.bossWalk});
 
 function stageOf(content,s){
   const out=projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});
   // Segment 1 has no generator floor; use the actual BR segment-start reference instead.
   const floor=segFloor(s.endless.seg);if(floor)out.stage.recoveryFloor=floor;
+  // V3 endless only: the segment's troop reference B(k) for fraction grants (딸깍) and the crowd bonus; the engine takes the larger of this and the launch count.
+  if(s.endless.growthV3)out.stage.referenceTroops=Math.min(ENDLESS.maxN,Math.round(segBk(s.endless.seg)));
+  // CD-BAL 4 (V3 endless only): foe attack follows min(segment start troops, T(k)) like the HP threat does.
+  const mul=!s.endless.growthV3?1:endlessAttackMul(s.endless.seg,Math.min(Math.max(1,s.squad.n),trimT(s.endless.seg)),undefined,endlessAttackGrade(s.endless.seg));
+  if(mul>1)for(const f of out.stage.foes)f.attack=(f.attack??content.battle.require('bfoe',f.def).data.attack)*mul;
   return out;
 }
 function player(s,view){
@@ -78,16 +91,20 @@ function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
     issued:mod.issued,slotCap,unmapped:mod.unmapped,events:copy(s.ev)}};
 }
 
-export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
+// Opt-in calibrated pilot; this is a fixed reference, never current/run-start N.
+const ENDLESS_PILOT_REFERENCE=100;
+/** 무한모드 전투를 화면 · 카드 · 정산과 이어 게임에서 쓰는 한 판으로 만든다. */
+export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,growthV3=false,troopPromotion=false}) {
   let initial=screen;
   if(!checkpoint){
+    if(growthV3)initial={...screen,endless:{...screen.endless,growthV3:true}};
     const out=stageOf(content,initial);
     const e=initial.endless,start=initial.squad.n, weapon=e.bld?.gt??'rifle',hero=initial.hero;
     const support=petsOf(initial).filter(x=>x.id!=='click');
     const kitLevels=Object.fromEntries([...(hero?[[`bhero:${hero.id}`,Math.min(10,hero.lv)]]:[]),
       ...support.map(p=>[`bsupport:${p.id}`,Math.min(10,p.lv)])]);
     const mods=planMods(content,initial,{issued:{}},[]);
-    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless'},stage:out.stage,
+    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless',pursuit:growthV3?PURSUIT_MODE_SCALE.endlessV3:PURSUIT_MODE_SCALE.endless,spitLead:true,...(growthV3?{growthV3:ENDLESS_PILOT_REFERENCE}:{}),...(troopPromotion?{troopPromotion:true}:{})},stage:out.stage,
       initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:bodyWeaponId(weapon),
         ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
       loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,
@@ -96,6 +113,11 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
         initialCommand:{kind:'setMods',...(mods.command??{}),add:[{src:'core:launch',mod:'bmod:ally-saw-special-guard'},...(mods.command?.add??[])]},
         visual:visualOf(initial),policy:modeOf(initial),coinSupport:{seed:e.seed,supports:support,resonance:initial.res??{}},slotCap:spMax(initial),gunStars:initial.squad.tier,n:start,crateCoins:0,events:[],unmapped:mods.unmapped}};
   }
+  if(checkpoint && Boolean(checkpoint.mode?.policy?.endless?.growthV3)!==(checkpoint.battle?.config?.mode?.growthV3!==undefined))
+    throw new TypeError('Endless growth policy mismatch');
+  if(checkpoint?.battle?.config?.mode?.growthV3!==undefined &&
+    checkpoint?.mode?.offer?.options?.some(x=>x?.card?.k==='men'))
+    throw new TypeError('Troop card cannot appear in an endless growth offer');
   const policy={
     bossTerms:m=>{const s=scratch(m),i=segInfo(m.segment);return {grade:i.tag,coin:segCoins(m.segment),parts:CALL.egg,eggChance:eggP(s)};},
     afterBoss(m,_,view,mods){
@@ -116,7 +138,11 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     choose(m,i,drop,view,mods){
       const s=scratch(m,view);
       if(!Number.isInteger(i)||i<0||i>=m.offer.options.length||!pickCard(s,i,drop?{drop}:undefined))return null;
-      return modeDiff(content,m,s,view,mods,{id:'boss:'+m.segment+':'+(s.endless.bld?.pi??0)});
+      const plan=modeDiff(content,m,s,view,mods,{id:'boss:'+m.segment+':'+(s.endless.bld?.pi??0)});
+      const selected=m.offer.options[i].card;
+      if (s.endless.growthV3 && ['growth-body','growth-hero'].includes(selected?.k))
+        plan.commands.unshift({kind:'growthCard',axis:selected.k==='growth-body'?'body':'hero'});
+      return plan;
     },
     reroll(m){
       const s=scratch(m);

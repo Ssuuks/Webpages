@@ -12,16 +12,16 @@ import { MATES, MATE_IDS } from './roster.js';
 import { BOND_NAMES, BOND_LINES, PLAZA_LINES, PLAZA_SPOTS, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES } from './story.js';
 
 export const BOND = {
-  need: [0, 10, 30, 60, 100],
+  need: [0, 40, 120, 240, 400],   // 많이 쓰고 많이 대화해야 오른다(2026-12-23 사용자 결정 — 앞서 0/10/30/60/100)
   lead: 2, sup: 1,
-  plaza: 1,
+  plaza: 2,
   plazaFrom: 2,
   plazaTwo: 4,
   lodge: { plaza: 2, lead: 4 },   // 동료 숙소 꾸미기가 이만큼 이상이면 광장 누르기 +1 · 함께 출격 대장 +1(7-E1) [초안]
   spotW: 2,   // 광장 방문 자리: 놓은 꾸미기 하나마다 무게 +2(기본 1 — 7-E1) [초안]
   campFrom: 10,        // 모닥불: 1회차 1장(L10)을 깬 뒤(maxL > 10) — 1회차를 끝냈으면 늘 열림
   campEvery: 5,        // 출격 5번마다 한 번(답하기 전까지 남아 있다 — 출격을 막지 않는다)
-  camp: [3, 5],        // 답: [작게, 크게] 오르는 점수
+  camp: [4, 8],        // 답: [작게, 크게] 오르는 점수
   raid: 2,             // 방어전을 대장으로 막았다
 };
 
@@ -39,11 +39,14 @@ export function peekBond(d, id) {
   const m = bonds && bonds[id];
   return m && typeof m === 'object' && !Array.isArray(m) ? m : emptyBond();
 }
+/** 동료의 인연 단계(점수로 셈). 한 번 알린 단계보다 낮아지지 않는다. */
 export function bondLv(d, id) {
   const m = peekBond(d, id);
   if (!m) return 0;
-  return BOND.need.filter((need) => m.p >= need).length;
+  // 이미 열린 단계(s)는 문턱이 올라도 닫히지 않는다
+  return Math.max(m.s | 0, BOND.need.filter((need) => m.p >= need).length);
 }
+/** 인연 점수를 더하고 더하기 전후 단계를 돌려준다. */
 export function addBond(d, id, n) {
   const m = bondOf(d, id);
   if (!m) return null;
@@ -52,6 +55,7 @@ export function addBond(d, id, n) {
   if (amount > 0) m.p = Math.max(0, Math.floor(Number(m.p) || 0)) + amount;
   return { from, to: bondLv(d, id) };
 }
+/** 이야기 줄의 조건(본 장면 · 합류한 동료)을 채웠는지 본다. */
 export function lineOpen(d, ln) {
   if (!ln) return false;
   if (ln.need && !isSeen(d, ln.need)) return false;
@@ -75,8 +79,9 @@ export function syncBond(d, news = []) {
   }
   return changed;
 }
+/** 출격한 대장과 지원 동료에게 인연 점수를 준다. */
 export function sortieBond(d, lead, sup = []) {
-  if (lead) addBond(d, lead, BOND.lead + (placedN(d, 'lodge') >= BOND.lodge.lead ? 1 : 0));
+  if (lead) addBond(d, lead, bondGains(d).lead);
   const seen = new Set(lead ? [lead] : []);
   for (const id of Array.isArray(sup) ? sup : []) {
     if (!id || seen.has(id)) continue;
@@ -95,6 +100,7 @@ function spotOf(d, day, id) {
   for (let i = 0; i < PLAZA_SPOTS.length; i++) { if (pick < weights[i]) return PLAZA_SPOTS[i]; pick -= weights[i]; }
   return PLAZA_SPOTS[PLAZA_SPOTS.length - 1];
 }
+/** 오늘 모닥불 앞에 나온 동료와 이미 이야기했는지를 셈한다. */
 export function plazaInfo(d) {
   const day = townDay(d);
   const open = plazaOpen(d);
@@ -135,6 +141,7 @@ export function campWho(d) {
   const first = pool.filter((id) => (peekBond(d, id).q | 0) === q);
   return first[(hash(VERSION, 'camp', townDay(d)) >>> 0) % first.length] || '';
 }
+/** 모닥불 특별 대화의 차례 · 남은 날 · 질문을 셈한다. */
 export function campInfo(d) {
   const open = campOpen(d), day = townDay(d);
   const raw = Number((d.town || {}).camp);
@@ -145,6 +152,7 @@ export function campInfo(d) {
   const due = !!(open && left === 0 && id && line);
   return { open, due, id: due ? id : '', q: due ? line.q : '', a: due ? line.a.map((x) => x[0]) : [], left };
 }
+/** 모닥불 질문의 답을 받아 인연 점수를 주고 다음 차례로 넘긴다. */
 export function answerCamp(d, i) {
   const info = campInfo(d);
   if (!info.due) return { ok: false, why: '아직 모닥불을 피울 때가 아니에요' };
@@ -158,24 +166,39 @@ export function answerCamp(d, i) {
   d.town.camp = townDay(d);
   return { ok: true, id, reply: line.a[i][1], big, from: points.from, to: points.to, gain };
 }
+/** 함께 있는 두 동료가 나눌 대사를 고른다(둘 다 인연 3단계부터). */
 export function pairLine(d, ids) {
   const roster = Array.isArray(ids) ? ids : [];
   for (const pair of PAIR_LINES) if (pair.ids.every((id) => roster.includes(id) && peekBond(d, id)?.s >= 3)) return pair;
   return null;
 }
+/** 이긴 판의 결과 화면에 나올 대장의 한 줄(인연 4단계부터). */
 export function winLine(d, id) { return (peekBond(d, id)?.s | 0) >= 4 ? WIN_LINES[id] || '' : ''; }
+/** 스킬을 쓸 때 대장이 외치는 말(인연 5단계부터). */
 export function shoutOf(d, id) { return (peekBond(d, id)?.s | 0) >= 5 ? SHOUT_LINES[id] || '' : ''; }
+/** 방어전을 이끈 대장에게 인연 점수를 준다. */
 export function raidBond(d, lead) { if (lead) return addBond(d, lead, BOND.raid); return null; }
+/** 모닥불에 나온 동료와 이야기해 하루 한 번 인연 점수를 준다. */
 export function tapPlaza(d, id) {
   const visitor = plazaInfo(d).who.find((x) => x.id === id);
   if (!visitor) return { ok: false, why: '오늘은 광장에 없어요' };
   const m = bondOf(d, id);
   if (visitor.tapped || m.t === townDay(d)) return { ok: false, why: '오늘은 벌써 이야기했어요' };
-  const gain = BOND.plaza + (placedN(d, 'lodge') >= BOND.lodge.plaza ? 1 : 0);
+  const gain = bondGains(d).talk;
   const points = addBond(d, id, gain);
   m.t = townDay(d);
   return { ok: true, from: points.from, to: points.to, line: visitor.line, gain };
 }
+/* 지금 인연을 올리는 길과 점수. 아직 안 열린 길은 0(지원) · null(모닥불) */
+export function bondGains(d) {
+  return {
+    lead: BOND.lead + (placedN(d, 'lodge') >= BOND.lodge.lead ? 1 : 0),
+    sup: endedCycles(d) >= 1 ? BOND.sup : 0,
+    talk: BOND.plaza + (placedN(d, 'lodge') >= BOND.lodge.plaza ? 1 : 0),
+    camp: campOpen(d) ? BOND.camp : null,
+  };
+}
+/** 동료 화면에 보일 인연 단계 · 다음 점수 · 막힌 이유를 모은다. */
 export function bondInfo(d, id) {
   const m = peekBond(d, id);
   if (!m) return null;
@@ -186,11 +209,13 @@ export function bondInfo(d, id) {
     next: lv >= BOND.need.length ? null : BOND.need[lv],
     ready: score > lv,
     wait,
+    gains: bondGains(d),
     perks: { deco: score >= 2 ? `mate_${id}` : '', pair: lv >= 3, win: lv >= 4, shout: lv >= 5 },
     lines: (BOND_LINES[id] || []).slice(0, lv).map((ln) => ln.text),
   };
 }
+/** 인연 알림 한 줄의 글. */
 export function newsText(n) {
   if (!n || n.k !== 'bond' || !MATES[n.id] || !BOND_NAMES[n.lv]) return '';
-  return MATES[n.id].name + ' · 인연 ' + n.lv + '단계 이야기를 다시 볼 수 있어요.';
+  return MATES[n.id].name + ' · 인연 ' + n.lv + '단계 이야기 열림';
 }

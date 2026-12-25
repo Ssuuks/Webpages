@@ -1,5 +1,7 @@
 # BR4 쪽지(cat) — 독립 시나리오 원고 (사용자 승인 리워크)
 
+> **2026-12-17 사용자 승인 — 전투 기본 공격 리워크(설계 정본, 제품 구현 전):** 기본 공격은 몸집에 비해 큰 석궁의 관통 화살. 느리고 묵직한 볼트가 일직선의 여러 적을 타격한다. 참모라는 직업을 마법에 억지 연결하지 않는다. 종이비행기는 공격에서 폐기하지만 소풍·인연·취미 원문은 그대로 보존. 기존 게이트/시설/전술 지원 유지. [CD-HR2 전투 스펙](../../combat-design/CD-HR2-HERO-REWORK.md)이 아래 과거 기본 공격 기술 및 전투 아트 요구와 충돌할 경우 우선한다. 인물의 과거·인연·대사·해금은 변경하지 않는다.
+
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 32/당시 29세. 당시 기획팀 대리, 상부 지시에 허위 경위서 타이핑, 실종 정황은 알았으나 사고 전체·결재권 없음. 이후 2년 반 본사 근무, 폐쇄 행정 업무 후보. 대침식 뒤 본사 피난민 배급·명부·대피. 업무/회의를 좋아하는 성격 및 공동 기획자 인연 유지; 죄책감 과잉 금지. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 **P03 승인 생애주기:** 반년 전 대확산 이후 본사 피난민들과 공동생활하며 배급/명부/대피 계획 관리. L5 구조·NPC 정착, L6~9 수송 계획, L10 전투 소유, L15 행정부 결성. 기존 인연·캠프 전투 소유 유지. 전역 L23은 레거시. 실제 조건 구현 HOLD.
@@ -10,7 +12,7 @@
 - 공개 안전: 허위 경위서 고백이 인연3으로 이동하므로 dawn1_3 가드를 문서 후보에 명시 추가. 기존 인연4/5 및 camp3 가드는 유지. 실제 syncBond/기존 저장에서 3단계 보류·4/5 순서·이미 열람한 슬롯의 회수는 총괄/엔진 통합 검토 HOLD(강제 재열람/점수 재지급 금지).
 
 ## A. 캐릭터·연기
-32세 성인 여성, 본사 기획팀 대리, 운영, L23. 단정한 회색 단발/동그란 안경/귀의 연필/메모가 붙은 서류철. 해요체·하십시오체, 지휘관에게 깍듯하되 의견을 숨기지 않는다. 핵심은 **무엇이든 제대로 해내고 싶어 하는 사람**. 계획이 맞으면 활짝 기뻐하고, 놀 때도 진지하며, 자기 계획이 너무 당연한 한 가지를 빠뜨리면 멋쩍어한다. 회의주의는 냉소가 아니라 회의(會議)를 즐기는 부조리: 쪽지가 자원한 주민들과 마을 행정부(주민들이 자칭하는 운영 모임)를 꾸린다. 회의를 좋아하는 구성원이 여럿 모여 회의체를 기획하는 회의까지 열지만, 실전에서는 준비한 역할·물자·동선이 정확히 맞도록 유능하게 조율하고 제때 결정한다. 정식 신규 조직 시스템/건물/직책 슬롯/인원수/경제 효과는 추가하지 않는 생활 설정 후보. 행정부를 모르는 플레이어도 전투 대사 자체에서 의미를 이해하도록 한다. 업무 외 취향은 종이비행기·색종이·소풍·작은 행사. 허당은 저위험 놀이에 한정, 인명/전투 전문성 훼손 금지. 지나친 직장 용어 반복 금지. 독립적인 판단과 우정: 지휘관의 승인 대상에서 공동 기획자로, 마지막에는 함께할 용건이 없어도 만나고 싶은 사람으로 관계 변화. 회의 자체를 원래 좋아하며, 지금은 상부 지시로 의견을 눌렀던 과거와 달리 서로 반대 의견을 내고 함께 결정하는 즐거움이 더해졌다. 업무 관찰 수첩은 칭찬을 기록하는 개인적 즐거움으로 이어지고 인연5에서 함께한 시간의 기록으로 회수한다. 과거는 허위 경위서 한 줄뿐, 새로운 비극 금지.
+32세 성인 여성, 본사 기획팀 대리, 운영, L23. 단정한 회색 단발/동그란 안경/귀의 연필/메모가 붙은 서류철. 해요체·하십시오체, 지휘관에게 깍듯하되 의견을 숨기지 않는다. 핵심은 **무엇이든 제대로 해내고 싶어 하는 사람**. 계획이 맞으면 활짝 기뻐하고, 놀 때도 진지하며, 자기 계획이 너무 당연한 한 가지를 빠뜨리면 멋쩍어한다. 회의주의는 냉소가 아니라 회의(會議)를 즐기는 부조리: 쪽지가 자원한 주민들과 마을 행정부(주민들이 자칭하는 운영 모임)를 꾸린다. 회의를 좋아하는 구성원이 여럿 모여 회의체를 기획하는 회의까지 열지만, 실전에서는 준비한 역할·물자·동선이 정확히 맞도록 유능하게 조율하고 제때 결정한다. 정식 신규 조직 시스템/건물/직책 슬롯/인원수/경제 효과는 추가하지 않는 생활 설정 후보. 행정부를 모르는 플레이어도 전투 대사 자체에서 의미를 이해하도록 한다. 업무 외 취향은 종이비행기·색종이·소풍·작은 행사. 허당은 저위험 놀이에 한정, 인명/전투 전문성 훼손 금지. 지나친 직장 용어 반복 금지. 독립적인 판단과 우정: 지휘관의 승인 대상에서 공동 기획자로, 마지막에는 함께할 용건이 없어도 만나고 싶은 사람으로 관계 변화. 회의 자체를 원래 좋아하며, 지금은 상부 지시로 의견을 눌렀던 과거와 달리 서로 반대 의견을 내고 함께 결정하는 즐거움이 더해졌다. 업무 관찰 수첩은 칭찬을 기록하는 개인적 즐거움으로 이어지고 인연5에서 함께한 시간의 기록으로 회수한다. 과거는 허위 경위서 한 줄뿐, 새로운 비극 금지. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 
 ### 연구 근거 (2026-12-09 확인)
 | 참고 | 확인 사실/팬덤 근거 | 채택 / 배제 |
@@ -55,7 +57,33 @@ location: "본사 피난처와 대피 통로"
 cast: ["narr","cat","mungchi"]
 purpose: "발견 — 방문 목적이 어떻게 되십니까?"
 conflictActionDecision: ["피난민 공동생활·대피 계획","원복으로 막힌 통로","화력으로 길 확보, 사람 먼저 이주"]
-lines: [{"who":"narr","text":"본사 건물. 당직표와 식량 배급표 아래 피난민들이 모여 있다."},{"who":"cat","text":"안녕하십니까! 방문 목적이 어떻게 되십니까?"},{"who":"mungchi","text":"사람도 구하고, 집 지을 물건도 찾으러 왔어!"},{"who":"cat","text":"잘됐습니다! 현재 상황을 설명드리겠습니다."},{"who":"narr","text":"쪽지가 두꺼운 서류철을 꺼낸다."},{"who":"mungchi","text":"……그거 다 읽어야 돼?"},{"who":"cat","text":"몇 번이나 통로를 만들었는데 밤이 지나면 벽이 다시 생깁니다. 이쪽이 가장 짧은 경로인데…."},{"who":"mungchi","text":"그럼 부수고 가면 되잖아!"},{"who":"cat","text":"그게 그렇게 간단한 문제가…."},{"who":"narr","text":"전투 승리 뒤, 집중 사격으로 무너진 벽 너머 길이 열린다."},{"who":"cat","text":"……되네요?"},{"who":"narr","text":"쪽지가 재빨리 주민들에게 손짓한다."},{"who":"cat","text":"1조부터 이동하세요! 거동이 불편한 분들은 2조에서 도와주시고요!"},{"who":"narr","text":"주민들이 익숙한 듯 차례대로 움직인다."},{"who":"mungchi","text":"우와! 연습이라도 한 것처럼 움직이네?"},{"who":"cat","text":"대피 훈련을 열두 번 했거든요. 실제로 나가는 건 이번이 처음이지만요!"},{"who":"narr","text":"쪽지가 활짝 웃는다."},{"who":"narr","text":"쪽지와 지휘관이 트럭에 오르는 주민 수를 확인한다."},{"who":"cat","text":"아직 창고에 남은 물자가 많습니다. 전부 가져가려면 몇 번은 더 와야겠어요."},{"who":"mungchi","text":"그럼 또 오면 되지! 일단 사람부터 태우자!"},{"who":"cat","text":"아, 잠깐만요. 이렇게 퇴근하면 내일은…."},{"who":"narr","text":"쪽지가 텅 빈 본사 건물을 돌아본다."},{"who":"cat","text":"……아, 회사가 없구나. 와."},{"who":"narr","text":"쪽지가 지도와 물자 목록을 챙겨 트럭에 오른다."}]
+lines: [{"who":"narr","text":"벽이 무너졌다. 그 너머로 길이 보였다."},{"who":"cat","text":"……되네요?"},{"who":"narr","text":"쪽지가 재빨리 주민들에게 손짓했다."},{"who":"cat","text":"1조부터 이동하세요!"},{"who":"cat","text":"거동이 불편한 분들은 2조에서 도와주시고요!"},{"who":"narr","text":"주민들이 차례대로 움직였다."},{"who":"mungchi","text":"우와! 연습이라도 한 것처럼 움직이네?"},{"who":"cat","text":"대피 훈련을 열두 번 했거든요."},{"who":"cat","text":"실제로 나가는 건 이번이 처음이지만요!"},{"who":"narr","text":"쪽지와 나란히 서서 트럭에 오르는 사람을 셌다."},{"who":"cat","text":"아직 창고에 남은 물자가 많습니다."},{"who":"cat","text":"전부 가져가려면 몇 번은 더 와야겠어요."},{"who":"mungchi","text":"그럼 또 오면 되지! 일단 사람부터 태우자!"},{"who":"cat","text":"아, 잠깐만요. 이렇게 퇴근하면 내일은…."},{"who":"narr","text":"쪽지가 텅 빈 본사를 돌아봤다."},{"who":"cat","text":"……아, 회사가 없구나. 와."},{"who":"narr","text":"쪽지가 지도와 물자 목록을 챙겨 트럭에 올랐다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 55
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "발견 전/승리 후 두 구간 연출 가능. 스킵해도 구조·NPC 정착. 기존 소유 유지; 강제 재열람 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### c1p03_cat_before — 본사 앞 대피 계획
+
+```yaml
+sceneID: "c1p03_cat_before"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03 L5 발견·승리 뒤 NPC 이주","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
+owner: "cat"
+status: "proposed"
+runtimeMapping: "L5 출격 전 발견 및 승리 후 이주; 구현 HOLD, 지급 읽기 독립"
+event: "discover"
+condition: "cycle=1 AND P03 L5 발견/승리 앵커 AND 미정착(cat); 기존 보유 유지"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "C1-P03 L5; NPC 정착은 전투 소유와 독립"
+location: "본사 피난처와 대피 통로"
+cast: ["narr","cat","mungchi"]
+purpose: "발견 — 방문 목적이 어떻게 되십니까?"
+conflictActionDecision: ["피난민 공동생활·대피 계획","원복으로 막힌 통로","화력으로 길 확보, 사람 먼저 이주"]
+lines: [{"who":"narr","text":"본사 건물 안에 피난민들이 모여 있었다."},{"who":"narr","text":"벽에는 당직표와 식량 배급표가 붙어 있었다."},{"who":"cat","text":"안녕하십니까! 여기 피난민분들을 맡고 있는 쪽지입니다."},{"who":"cat","text":"방문 목적이 어떻게 되십니까?"},{"who":"mungchi","text":"사람도 구하고, 집 지을 물건도 찾으러 왔어!"},{"who":"cat","text":"잘됐습니다! 현재 상황을 설명드리겠습니다."},{"who":"narr","text":"쪽지가 두꺼운 서류철을 꺼냈다."},{"who":"mungchi","text":"……그거 다 읽어야 돼?"},{"who":"cat","text":"몇 번이나 통로를 만들었는데 밤이 지나면 벽이 다시 생깁니다."},{"who":"cat","text":"이쪽이 가장 짧은 경로인데…."},{"who":"mungchi","text":"그럼 부수고 가면 되잖아!"},{"who":"cat","text":"그게 그렇게 간단한 문제가…."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 55
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -81,7 +109,7 @@ location: "마을 트럭 앞 및 도시 수송 완료"
 cast: ["narr","cat","mungchi"]
 purpose: "합류 — 제가 하고 싶은 일"
 conflictActionDecision: ["원복으로 지도 수정","현장 동행 결심","물자 회수 완료·자발적 전투 합류"]
-lines: [{"who":"narr","text":"출격 준비 중인 부대 앞에 쪽지가 두꺼운 서류철을 들고 나타난다."},{"who":"cat","text":"오늘은 저도 함께 가겠습니다!"},{"who":"mungchi","text":"어? 오늘은 마을에 안 있어도 돼?"},{"who":"cat","text":"어제도 지도를 세 번이나 수정했거든요. 제가 직접 가서 길을 안내하는 게 빠르겠습니다."},{"who":"cat","text":"오늘 가져올 물자와 이동 경로도 정리해 뒀습니다. 가면서 설명드릴게요."},{"who":"mungchi","text":"몇 장인데?"},{"who":"cat","text":"열두 장밖에 안 됩니다!"},{"who":"mungchi","text":"……출발할 때까지 다 읽을 수 있을까?"},{"who":"narr","text":"수송 작전을 마친 뒤, 자재를 가득 실은 트럭을 보고 뭉치가 놀란다."},{"who":"mungchi","text":"어? 오늘은 창고를 세 군데나 돌았는데 벌써 끝났어?"},{"who":"cat","text":"돌아오는 길에 들르도록 순서를 바꿨거든요. 빈 트럭으로 다니는 구간도 줄였고요!"},{"who":"narr","text":"쪽지가 물자 목록의 마지막 칸에 표시한다."},{"who":"mungchi","text":"너 진짜 잘한다! 앞으로도 같이 가자!"},{"who":"cat","text":"좋습니다! 그러면 내일부터는 정식 작전 계획서를 작성하겠습니다!"},{"who":"mungchi","text":"……한 장으로 부탁해."},{"who":"cat","text":"네?"}]
+lines: [{"who":"narr","text":"트럭에 자재가 가득 실렸다."},{"who":"mungchi","text":"어? 오늘은 창고를 세 군데나 돌았는데 벌써 끝났어?"},{"who":"cat","text":"돌아오는 길에 들르도록 순서를 바꿨거든요."},{"who":"cat","text":"빈 트럭으로 다니는 구간도 줄였고요!"},{"who":"narr","text":"쪽지가 물자 목록의 마지막 칸에 표시했다."},{"who":"mungchi","text":"너 진짜 잘한다! 앞으로도 같이 가자!"},{"who":"cat","text":"좋습니다!"},{"who":"cat","text":"그러면 내일부터는 정식 작전 계획서를 작성하겠습니다!"},{"who":"mungchi","text":"……한 장으로 부탁해."},{"who":"cat","text":"네?"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 42
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -190,12 +218,12 @@ cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장, 마을 행정부 운영 모임 이후"
 cast: ["narr","cat"]
 purpose: "회의가 즐거운 이유"
-conflictActionDecision: ["주민들 의견으로 계획이 크게 수정됨","허위 경위서 작성 책임과 후회 고백","자유롭게 의견을 나누는 현재의 기쁨과 매일 회의 제안"]
-lines: [{"who":"narr","text":"마을 행정부 회의가 끝난다. 쪽지가 수정 표시로 빼곡해진 계획서를 들고 다가온다."},{"who":"cat","text":"오늘 회의 정말 재미있었습니다! 제가 준비한 계획은 거의 다 바뀌었지만요."},{"who":"narr","text":"쪽지가 한동안 계획서를 바라본다."},{"who":"cat","text":"놀이공원에서 사고가 난 날, 저는 본사 기획팀에 있었습니다."},{"who":"cat","text":"위에서 단순 정전으로 보고하라고 했어요. 돌아오지 못한 사람도 있었는데……."},{"who":"cat","text":"‘사상자 없음’. 그 문장을 제가 직접 쳤습니다."},{"who":"narr","text":"쪽지가 연필을 만지작거리며 고개를 숙인다."},{"who":"cat","text":"시키는 대로 썼으니 제 책임은 아니라고 생각했어요. 지금도 그때 한마디라도 했어야 했다는 생각이 듭니다."},{"who":"narr","text":"쪽지가 여러 사람의 의견으로 가득한 계획서를 다시 펼친다."},{"who":"cat","text":"그런데 여기서는 제가 준비한 계획에도 다들 틀렸다고 해 주잖아요. 저도 그럴 수 있고요."},{"who":"cat","text":"다 같이 더 좋은 방법을 찾는 게 이렇게 재미있을 줄 몰랐습니다."},{"who":"narr","text":"쪽지가 고개를 들어 밝게 웃는다."},{"who":"cat","text":"지휘관님! 우리 앞으로도 매일 회의합시다!"}]
+conflictActionDecision: ["주민들 의견으로 계획이 크게 수정됨","당시 침묵에 대한 후회와 망설임","자유롭게 의견을 나누는 현재의 기쁨과 매일 회의 제안"]
+lines: [{"who":"narr","text":"마을 행정부 회의가 끝난다. 쪽지가 수정 표시로 빼곡해진 계획서를 들고 다가온다."},{"who":"cat","text":"오늘 회의 정말 재미있었습니다! 제가 준비한 계획은 거의 다 바뀌었지만요."},{"who":"narr","text":"쪽지가 한동안 계획서를 바라본다."},{"who":"cat","text":"놀이공원에서 사고가 난 날에도 저는 본사에 있었습니다."},{"who":"cat","text":"그날 회의에서 꺼내지 못한 말이 있었어요."},{"who":"cat","text":"아직도 그때 왜 그렇게 가만히 있었는지 모르겠습니다."},{"who":"narr","text":"쪽지가 연필을 만지작거리며 고개를 숙인다."},{"who":"cat","text":"다들 아무 말 안 하니 저도 따라 조용히 있으면 된다고 생각했어요. 한마디라도 했어야 했는데요."},{"who":"narr","text":"쪽지가 여러 사람의 의견으로 가득한 계획서를 다시 펼친다."},{"who":"cat","text":"그런데 여기서는 제가 준비한 계획에도 다들 틀렸다고 해 주잖아요. 저도 그럴 수 있고요."},{"who":"cat","text":"다 같이 더 좋은 방법을 찾는 게 이렇게 재미있을 줄 몰랐습니다."},{"who":"narr","text":"쪽지가 고개를 들어 밝게 웃는다."},{"who":"cat","text":"지휘관님! 우리 앞으로도 매일 회의합시다!"}]
 cue: "CG 후보: 회의 후 수정 흔적이 가득한 종이를 내려다보며 감정을 누르는 쪽지, 혹은 마지막에 밝게 웃는 표정. 한 장의 주된 감정은 현재의 행복; 고백은 지문·표정으로 보완."
 estimatedReadingSeconds: 43
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "허위 경위서 고백은 dawn1_3 열람 후만 허용. 기존 사고 사실 외 추가 인과·사상자 수·상부 인물 특정 금지. 실제 사본 획득 전제 없음. 이전 인연 열람 불필요. 기존 p=30의 공개 가드 추가는 BR4 통합 승인 후보이며 기존 점수/단계/저장 변경 없음. 늦은 해금/폐장 뒤에는 현재형 또는 명시적 회상. 확장/compact 중 하나만 표시."
+variants: "침묵에 대한 후회만 남긴다. 작성자 확인은 C02-P03 본편에 유보한다. 기존 사고 사실 외 추가 인과·사상자 수·상부 인물 특정 금지. 실제 사본 획득 전제 없음. 이전 인연 열람 불필요. 기존 p=30의 공개 가드 추가는 BR4 통합 승인 후보이며 기존 점수/단계/저장 변경 없음. 늦은 해금/폐장 뒤에는 현재형 또는 명시적 회상. 확장/compact 중 하나만 표시."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "트럭 위에서는 메모를 못 합니다. 흔들려서요. 그래서 그냥 지휘관님 옆에서 쉽니다."
@@ -341,7 +369,7 @@ variants: "기존 질문·선택지·q·big·보상/주기 고정. 응답 교정
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "…네. 이번엔 제 손으로 고칠게요. / 그 말, 메모해 둘게요. 자주 꺼내 보게."
-choices: [["같이 고쳐 쓰자","놀이공원 사고 경위서의 ‘사상자 없음’은 제가 쳤어요. 이번엔 제 손으로 사실대로 쓸게요."],["네 탓 아냐","위에서 시켰지만 경위서는 제가 썼습니다. 그건 잊지 않을게요. 말씀은 고맙습니다."]]
+choices: [["같이 고쳐 쓰자","…같이요? 그날도 누군가와 먼저 이야기를 나눴더라면 좋았을 텐데요."],["네 탓 아냐","말씀은 고맙습니다. 그래도 그날 제가 왜 침묵했는지는 자꾸 떠오릅니다."]]
 big: 0
 ```
 
@@ -836,7 +864,7 @@ location: "board 또는 steps"
 cast: ["narr","cat"]
 purpose: "회의를 만드는 회의"
 conflictActionDecision: ["회의 완료","결정된 실무 안건 없음","회의체 구성 자체가 목적이었다는 반전"]
-lines: [{"who":"narr","text":"쪽지가 운영 모임에 참석한 주민들과 헤어진 뒤 만족스러운 얼굴로 종이를 정리한다."},{"who":"cat","text":"오늘 회의는 성공적이었습니다."},{"who":"narr","text":"지휘관이 아직 비어 있는 안건 칸을 가리킨다."},{"who":"cat","text":"아, 오늘은 행정부에서 앞으로 무슨 회의를 열지 정하는 회의였거든요."},{"who":"cat","text":"첫 정기 회의는 다음 주로 잡았습니다. 다들 만장일치였어요."}]
+lines: [{"who":"narr","text":"쪽지가 회의에 온 주민들을 배웅하고 만족스러운 얼굴로 종이를 정리했다."},{"who":"cat","text":"오늘 회의는 성공적이었습니다."},{"who":"narr","text":"비어 있는 안건 칸을 가리켰다."},{"who":"cat","text":"아, 오늘은 행정부에서 앞으로 무슨 회의를 열지 정하는 회의였거든요."},{"who":"cat","text":"첫 정기 회의는 다음 주로 잡았습니다. 다들 만장일치였어요."}]
 cue: "본인은 전혀 농담하지 않음. 실제 일정 시스템 없음."
 estimatedReadingSeconds: 13
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -1032,7 +1060,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_06"
-placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","flowCandidate":"I"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1058,7 +1086,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_07"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1503,6 +1531,30 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「오늘 할 일: 불꽃 보기.」 지휘관 옆에서 끝까지 본다."
 ```
 
+### br_cat_sortie — L45 출격 전 — 제가 직접 가겠습니다
+
+```yaml
+sceneID: "br_cat_sortie"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03 L10 출격 전","notes":["Existing join_cat preparation beats separated from victory; ownership stays at L10 victory."],"flowCandidate":"M"}
+owner: "cat"
+status: "proposed"
+runtimeMapping: "L45 card; no ownership or reward"
+event: "sortie"
+condition: "C1-P03 L10 출격 전; 전투 소유 독립"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "C1-P03 L10 출격 전"
+location: "마을 트럭 앞"
+cast: ["narr","cat","mungchi"]
+purpose: "L45 수송 작전 출격 준비"
+lines: [{"who":"narr","text":"출격 준비를 하는데 쪽지가 두꺼운 서류철을 안고 왔다."},{"who":"cat","text":"오늘은 저도 함께 가겠습니다!"},{"who":"mungchi","text":"어? 오늘은 마을에 안 있어도 돼?"},{"who":"cat","text":"어제도 지도를 세 번이나 수정했거든요."},{"who":"cat","text":"제가 직접 가서 길을 안내하는 게 빠르겠습니다."},{"who":"cat","text":"오늘 가져올 물자와 이동 경로도 정리해 뒀습니다."},{"who":"cat","text":"가면서 설명드릴게요."},{"who":"mungchi","text":"몇 장인데?"},{"who":"cat","text":"열두 장밖에 안 됩니다!"},{"who":"mungchi","text":"……출발할 때까지 다 읽을 수 있을까?"}]
+cue: "기존 join_cat 출격 전 연출 유지"
+estimatedReadingSeconds: 21
+skipReplay: "스킵 허용; 읽기 독립; 소유·보상 없음"
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["SCENARIO.md","assets/story.js"]
+```
+
 ## D. 교차 검수 및 선별
 - 방울 소유 br_penguin_pair_cat_01: 공개 점심 항목 오해, 쪽지의 깍듯한 설명과 항목 보완이 자연스럽다. PASS(쪽지 관점); 사적 엿보기 원문은 채택 제외.
 - 방울 소유 br_penguin_pair_cat_02: 날짜·핵심 정보를 먼저 전달하는 공지 개선, 쪽지가 방울의 전달 능력을 인정하는 장면. PASS(쪽지 관점), 둘 다 합류·현장·공동 station 조건. 원고 수정/중복 없음.
@@ -1513,3 +1565,34 @@ originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「�
 - BR4 통합: 확장/compact 중 하나, 같은 종이비행기/배식/소풍/회의 개그 연속 노출 방지. 인연2/5 수첩의 회수, 인연3/5 회의의 의미 변화, 4의 소풍·비행기 병합을 우선. 인연1과 일상/전투/FIRE_LINES 등 다른 블록 유지. 개인 소품/표정/공동 컷은 BR5/7/10 UX·엔진 HOLD; 실물 재화/신규 시설/일정 기능 아님. 기존 인연·점수·정산·보상·세계관·버전 유지.
 ## E. 자체 문서 검수
 기계 검사: sceneID 고유, owner cat, 공개 가드 필수 블록, 지휘관 새 발화 없음, 두 답과 big 유지, 인연 fallback/originalLine 보유, 외부 계정 멘션 없음. 수동 편집 검수: 각 인연의 사건/행동/관계 변화, 개그와 실전 분리, 배경 설명, 타 캐릭터 소유권과 현행 능력 불일치 방지. 독립 통합 검수 및 실제 UI/전투는 미실행(HOLD); 이 문서는 제품 구현/출시 승인 아님.
+
+## BG3 도트 제작용 장비 외형 참조
+
+[쪽지 장비 SD 원화](../../../art-concepts/bg3-sd-roster-v2/weapons/06-jjokji.png) · [공통 장비 참조표](../../../art-concepts/bg3-sd-roster-v2/weapons/README.md). 장식 없는 나무 석궁. 서사 원문·기존 공개 조건·[CD-HR2](../../combat-design/CD-HR2-HERO-REWORK.md) 전투 규칙을 변경하지 않는다.
+
+## BG3 도트 제작용 캐릭터 SD 원화
+
+[쪽지 SD 제작 입력·승인 범위](../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md#cat) · [승인 투명 원화](../../../art-concepts/br-character/cat/cat-fullbody-v14-transparent.png) · [기본형](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/basic-v05-facefit.png) · [전용 장비](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/gear-crossbow-v05.png) · [전투형](../../../art-concepts/bg3-sd-roster-v2/heroes/cat/combat-v05-facefit.png). SD 원화 참조이며 설정·제품 연결은 그대로 유지한다.
+
+## BG3 전투 도트 제작 참조
+
+[쪽지의 기본 정면·공격 정면·후면 8프레임](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/README.md#영웅-cat). **이 세트가 최신 SD 정본이자 도트화 단일 입력**이다. 기존 SD 항목은 과거 이력 또는 다른 용도 참고이며 이 도트화에 대입하지 않는다. 활대가 양어깨 바깥으로 보이게 올린다. 발사 이펙트나 화살은 원본에 굽지 않는다. 석궁을 든 [정면 도트](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/hero-motion-review/cat/front-action.png)의 머리·얼굴이 도트 외형 정본이다. SD 및 투명 원화 정본은 그대로다. 전투 판정·서사·해금·제품 적용 상태는 변경하지 않는다.
+
+## 본편 캐릭터성·코미디 운용 (2026-12-20 사용자 방향)
+
+공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
+
+**핵심:** 본인은 진지한데 무엇이든 회의를 열려고 해서 웃긴 기획팀 출신.
+
+- C01은 기존 세 장면(C1-P03 EP3 ‘회의를 검토하는 회의’, EP4 “남는 시간에 회의를…”, ending1)으로 충분하다. C02에서는 같은 버릇이 처음으로 도움이 된다(“잠깐만요. 들어간다는 데만 합의됐잖아요.” → 실제 쟁점 하나). 한 줄로 열고 쟁점은 하나만, 위기 중에 길게 끌지 않는다.
+- **보조 버릇:** 동료의 헛소리까지 회의록에 적는다(“방금 발언도 기록하겠습니다.”). C01에서는 적는 행동만 보이고, C2-P05에서 ‘사상자 없음’을 인정한 뒤 ‘이번에는 빠짐없이 적는다’로 회수한다. P05 공개를 앞당기지 않는다.
+
+> 본편 공개 위치: 위 발행 인연 3의 편집 메모에 남은 옛 P03 표기와 달리, 쪽지의 작성자 고백은 [C02 P05 무너진 도시](../../../lore/SCENARIO.md#c2-p05-무너진-도시--사상자-없음)다. 발행 인연의 대사와 가드는 바뀌지 않는다.
+
+## 방어 화면 대사 (2026-12-22 사용자 요청)
+
+옛 안내 이름(꼬마 도깨비·안전모)을 대신한다. 실행 위치는 `story.js`의 `RAID_LINES`. 합류 전에는 주민이 대신 말한다.
+
+- **방어 시설:** “시설 배치 건으로 회의를… 아, 지휘관님만 오셨네요. 바로 정하시죠!”
+- **침식 흔적:** “덩굴부터 걷고 판자를 대죠. 복구 회의는… 걷으면서 하겠습니다!”
+- **복구 완료:** “복구 끝났습니다! 고친 자리도 빠짐없이 적어 두겠습니다.”

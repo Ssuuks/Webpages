@@ -1,3 +1,5 @@
+import {specialArt} from './bg3-cage-heads.generated.js';
+import {BG3_HERO_FORMAT} from './matrix.js';
 /* 아틀라스 — art.js 그림을 텍스처 페이지(캔버스)에 한 번 굽는다.
    단계(1·0.75·0.5·0.33)마다 따로 줄여 구워 두고, 그릴 때는 항상 1:1로 정수 좌표에 찍는다(반짝임 없음).
    - 굽기는 쉬는 틈에(bakeIdle) 조금씩 한다. 시트 하나도 (변형, 프레임, 단계)마다 쉬어 갈 수 있게 생성기로 나눈다.
@@ -13,11 +15,12 @@
      두 칸은 같은 접지점(anchor)과 같은 논리 내용 크기를 갖는다. HD 원본이 없거나 규격이 안 맞으면 그 시트는 예전 그대로 굽는다. */
 import { SHEETS, PAL, OUT, ICONS, ICON_PAL_EXPORT } from './art.js';
 import { BOSS_DIRECT } from './boss-direct.js';
-import { Raster, frameRaster, outline, downscale, silhouette, toRGBA, rgb } from './raster.js';
+import { Raster, frameRaster, outline, downscale, heated, toRGBA, rgb } from './raster.js';
 
 const PAGE = 1024;
 const GPAGE = 256;
 
+/** 크기가 1 이상인 캔버스를 만든다. */
 export function mkCanvas(w, h) {
   const c = document.createElement('canvas');
   c.width = Math.max(1, w);
@@ -430,6 +433,7 @@ export function directBossRaster(name, i, variant = '') {
   return R;
 }
 
+/** 직접 그린 원본이 있으면 그것을, 없으면 기본 그림을 돌려준다. */
 export function sourceRaster(name, i, base, pal, variantPal, variant = '') {
   const boss = directBossRaster(name, i, variant);
   if (boss) {
@@ -477,10 +481,11 @@ export function paletteShift(pal, variantPal) {
 }
 
 
-/* Four special-unit icons use already adopted front-facing rescue sprites.
-   Same 9x9 logical cell and existing one-pixel outline as the legacy icons. */
+/* Fallback used while the shared approved-input head sheet loads or on failure.
+   Same 9x9 logical cell and existing one-pixel outline. */
 export function combatIconRaster(name) {
-  const key = ['medic', 'sniper', 'rocket', 'flame'].includes(name) ? 'captive_' + name : '';
+  const role = specialArt(name);
+  const key = role ? 'captive_' + role.kind : '';
   if (key) {
     const raw = DIRECT_SOURCE[key]?.[0];
     if (raw?.length === 12 * 13 * 6) {
@@ -495,7 +500,7 @@ export function combatIconRaster(name) {
       return outline(R, OUT);
     }
   }
-  return outline(frameRaster(ICONS[name] || ICONS.star, ICON_PAL_EXPORT), OUT);
+  return outline(frameRaster(ICONS[role?.kind ?? name] || ICONS.star, ICON_PAL_EXPORT), OUT);
 }
 
 /* 래스터를 RGBA 버퍼(폭 stride)의 (x, y)에 그대로 쓴다 */
@@ -539,6 +544,8 @@ export function hdSheetSource(name, src, sh = SHEETS[name]) {
   if (!src || !sh || !src.px || !src.frames) return null;
   const s = src.s | 0, pal = resolvePal(sh.pal);
   const loop = src.animation;
+  const hero64 = src.format === BG3_HERO_FORMAT.id;
+  if (hero64 && (!name.startsWith('hero_') || s !== BG3_HERO_FORMAT.scale || !src.preoutlined || loop)) return null;
   const matrixLoop = src.preoutlined === true && loop?.mode === 'advance-fire';
   if (loop && !matrixLoop) return null;
   if (matrixLoop && (src.frames.length !== 8 || !Number.isFinite(loop.fps) || loop.fps <= 0 || (loop.phaseGroups !== 3 && loop.phaseGroups !== 4) || !Number.isInteger(loop.idle) || loop.idle < 0 || loop.idle >= 8)) return null;
@@ -548,12 +555,14 @@ export function hdSheetSource(name, src, sh = SHEETS[name]) {
     if (!f || f.length < 6) return null;
     const [x, y, w, h, ax, ay] = f;
     if (matrixLoop && (![x,y,w,h,ax,ay].every(Number.isInteger) || ax < 0 || ay < 0 || ax >= w || ay >= h || ax % s || ay % s || ax !== src.frames[0][4] || ay !== src.frames[0][5])) return null;
-    if (w !== s * (base.w + 2) || h !== s * (base.h + 2)) return null;
+    if (hero64 ? (w !== BG3_HERO_FORMAT.cell || h !== BG3_HERO_FORMAT.cell || ax !== BG3_HERO_FORMAT.anchor[0] || ay !== BG3_HERO_FORMAT.anchor[1] || ![x,y].every(Number.isInteger)) :
+        (w !== s * (base.w + 2) || h !== s * (base.h + 2))) return null;
     if (x < 0 || y < 0 || x + w > src.px.w || y + h > src.px.h) return null;
   }
   return src;
 }
 
+/** 도트 그림을 구워 큰 캔버스에 모아 두는 그림판을 만든다. */
 export function createAtlas(opt = {}) {
   const pages = [];
   let buffered = true;   // 준비가 끝나면(release) 바로 쓰기로 바꾼다
@@ -663,7 +672,7 @@ export function createAtlas(opt = {}) {
     const previewBase = opt.previewAliases && Object.hasOwn(opt.previewAliases,name) ? SHEETS[opt.previewAliases[name]] : null;
     // The isolated BG3 art already owns its palette; bake one gameplay LOD and one cut-in LOD.
     // Gameplay white masks remain. Legacy rage/biome swatches are not copied into this candidate.
-    const sh = SHEETS[name] || (previewBase && {...previewBase,alts:null,lod:[1,0.33]});
+    const sh = SHEETS[name] || opt.nativeGrid?.[name] || (previewBase && {...previewBase,alts:null,lod:[1,0.33]});
     if (!sh) throw new Error('no sheet ' + name);
     const pk = packerOf(name);
     const pal = resolvePal(sh.pal);
@@ -699,7 +708,7 @@ export function createAtlas(opt = {}) {
           per.push(put(R, pk));
           if (!vn && sh.flash) {
             if (!rec.white[i]) rec.white[i] = [];
-            rec.white[i].push(put(silhouette(R), pk));
+            rec.white[i].push(put(heated(R), pk));
           }
           yield;
           if (pk.dead) return;   // 굽는 사이 그 묶음을 비웠다(evict) — 버린 페이지에 더 굽지 않는다
@@ -719,7 +728,9 @@ export function createAtlas(opt = {}) {
   function* hdSteps(hd, sh, i, lods, detail, out, shift, white, pk) {
     const s = hd.s, f = hd.frames[i];
     const C0 = hdFrameRaster(hd.px, f, shift);
-    const bw = f[2] / s - 2, bh = f[3] / s - 2;   // 예전 논리 그림(외곽선 전) 크기
+    // Hero64 padding is not part of the old logical grid used by muzzle FX.
+    const baseHero = hd.format === BG3_HERO_FORMAT.id ? frameRaster(sh.frames[i], resolvePal(sh.pal)) : null;
+    const bw = baseHero?.w ?? f[2] / s - 2, bh = baseHero?.h ?? f[3] / s - 2;
     const per = [];
     for (const k of lods) {
       let C = C0, ax = f[4], ay = f[5];
@@ -742,7 +753,7 @@ export function createAtlas(opt = {}) {
       per.push(lo);
       if (white) {
         if (!white[i]) white[i] = [];
-        const wl = put(silhouette(Lr), pk), wh = s === 1 ? wl : put(silhouette(Hr), pk);
+        const wl = put(heated(Lr), pk), wh = s === 1 ? wl : put(heated(Hr), pk);
         wl.ax = lo.ax; wl.ay = lo.ay; wl.mx = lo.mx; wl.my = lo.my;
         wl.hd = { ...lo.hd, img: wh.img, sx: wh.sx, sy: wh.sy };
         white[i].push(wl);
@@ -781,17 +792,18 @@ export function createAtlas(opt = {}) {
     return per[Math.min(step, per.length - 1)];
   }
   /* 발끝(아래 가운데) 기준으로 정수 좌표에 1:1로 찍는다 */
-  function draw(ctx, name, frame, x, y, step = 0, variant = '', factor = 1) {
+  /* sub = 반올림한 접지점에 더하는 세로 어긋남(논리 px, 1/3 단위면 HD3 도트 한 칸) — 걷기 들썩임. 기본 0이면 예전 그대로 */
+  function draw(ctx, name, frame, x, y, step = 0, variant = '', factor = 1, sub = 0) {
     const r = get(name, frame, step, variant);
     const h = r.hd;
     // HD 칸: 원본 rect(HD px) → 목적지는 논리 크기(w/s × h/s), 접지점은 저화질 칸과 같은 논리 점
     if (factor !== 1) {
-      if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, x - h.ax / h.s * factor, y - h.ay / h.s * factor, h.w / h.s * factor, h.h / h.s * factor);
-      else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, x - r.ax * factor, y - r.ay * factor, r.w * factor, r.h * factor);
+      if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, x - h.ax / h.s * factor, y + sub - h.ay / h.s * factor, h.w / h.s * factor, h.h / h.s * factor);
+      else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, x - r.ax * factor, y + sub - r.ay * factor, r.w * factor, r.h * factor);
       return { ...r, ax: r.ax * factor, ay: r.ay * factor, w: r.w * factor, h: r.h * factor };
     }
-    if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, Math.round(x) - h.ax / h.s, Math.round(y) - h.ay / h.s, h.w / h.s, h.h / h.s);
-    else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, Math.round(x) - r.ax, Math.round(y) - r.ay, r.w, r.h);
+    if (h && hdOn && density >= h.s) ctx.drawImage(h.img, h.sx, h.sy, h.w, h.h, Math.round(x) - h.ax / h.s, Math.round(y) + sub - h.ay / h.s, h.w / h.s, h.h / h.s);
+    else ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h, Math.round(x) - r.ax, Math.round(y) + sub - r.ay, r.w, r.h);
     return r;
   }
   function blit(ctx, r, x, y) {
@@ -821,7 +833,10 @@ export function createAtlas(opt = {}) {
     return r;
   }
   function icon(name) {
-    return rasterRec('icon:' + name, () => combatIconRaster(name));
+    const special = opt.specialIcon?.(name);
+    const key = specialArt(name)?.kind ?? name;
+    return special ? rasterRec('special-icon:' + key, () => special)
+      : rasterRec('icon:' + key, () => combatIconRaster(key));
   }
 
   /* 쉬는 틈에 나머지 굽기: 시트 이름 또는 함수(작은 일) 목록. 한 번에 쉬는 시간만큼(4~40ms, 기본 8ms) */
@@ -884,7 +899,7 @@ export function createAtlas(opt = {}) {
 }
 
 /* 지역 그림 캐시(오래 안 간 지역 비우기 — 무한모드 30구간 판에서도 아틀라스 페이지가 상한 안): 지역(묶음)을 많아야 keep개 들고 있다.
-   지역 그림은 묶음만의 페이지에 있으니 비우면 페이지가 통째로 빠진다 — 페이지 수 ≤ 공용 페이지 + keep × (지역 하나의 페이지, 지금 1장, tests/art.mjs).
+   지역 그림은 묶음만의 페이지에 있으니 비우면 페이지가 통째로 빠진다 — 페이지 수 ≤ 공용 페이지 + keep × (지역 하나의 페이지, 지금 1장, tests/ar-product-rules/art.mjs).
    - touch(지역): 그 지역을 쓴다(그리는 지역이 바뀔 때·prep을 부를 때 — 최근 쓴 차례).
    - room(지역, 지금 그리는 지역): 그 지역을 굽기 직전에 불러, 묶음이 keep개를 넘게 되면 가장 오래 안 쓴 것부터 비운다(굽을 지역·지금 그리는 지역은 남긴다).
      비운 지역 목록을 돌려준다.

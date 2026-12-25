@@ -1,4 +1,4 @@
-/* 보정 표 — node squad/tools/caltable.mjs 로 만든다(손으로 고치지 않는다).
+/* 보정 표 — 옛 엔진의 봇으로 재서 굳힌 값이다. 다시 만드는 도구는 없다(손으로 고치지 않는다).
    SIM이 다르면 쓰지 않고 그 자리에서 보정한다. expect = 레벨별 기대 강화(EXPECT), levels = 레벨별 보정 결과. */
 export const CAL = {
   sim: 11,

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createTelemetry,terminalEntry,summarizeTelemetry,sortieAdvice,TELEMETRY_KEY} from '../../assets/domain/telemetry.js';
+import {createTelemetry,terminalEntry,summarizeTelemetry,TELEMETRY_KEY} from '../../assets/domain/telemetry.js';
 import {entryOf,summarize,summarizeParts,LOG_MAX,LOG_DETAIL_KEEP,PARTS_LOG_MAX,LOG_KEY} from '../../assets/playlog.js';
 import {prepareLevel,newEndless,newRaid,buildRaid,BOSS_GAP,RAID} from '../../assets/core.js';
 import {biomeOf} from '../../assets/roster.js';
@@ -75,19 +75,12 @@ test('F37-01 legacy aggregate parity; missing is not zero; defense separate',()=
  const next=summarizeTelemetry([...legacy,{mode:'endless',bosses:2},{mode:'defense',won:false}]);
  assert.deepEqual(next.dmg,before.dmg);assert.equal(next.coverage.damage,2);assert.equal(next.defense,1);assert.equal(next.campaign,1);
 });
-test('F37-03 advice uses observed and estimated separately',()=>{
- const core={bossEta:()=>4,dps:n=>n,levelTag:()=>({tag:'hard',coinMul:2}),upgCap:()=>3,supportFor:()=>8};
- const x=sortieAdvice({core,level:{L:1},data:{upg:{start:1},maxL:1},upgrades:[{id:'start',max:10}],screen:{phase:'arena',boss:{hp:10,max:20},stats:{gates:1},squad:{tier:0}},arenaN:10});
- assert.equal(x.upgrades[0].cap,3);assert.equal(x.support.n,8);assert.equal(x.bossEta.kind,'estimate');assert.equal(x.nearMiss.pct,50);assert.equal(x.nearMiss.extraTroops,undefined);assert.equal(x.restartCounts,true);
- const y=sortieAdvice({core,screen:{boss:{hp:10,max:20},squad:{tier:0}},arenaN:10,allowLegacyEstimate:true});
- assert.equal(y.nearMiss.extraTroops.kind,'legacy-estimate');assert.equal(y.nearMiss.extraTroops.n,10);
-});
 test('real G01 terminal + checkpoint equivalence with P02 observations',()=>{
  const lv=prepareLevel(1),level={...lv,rows:[{z:0,cells:[{x0:-5,x1:5,op:'add',v:-500}]}],props:[],foes:[]};
  const a=createCampaignSession({content,level,runId:'campaign',biome:'desert',bossGap:BOSS_GAP,start:12});
  const b=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(a.checkpoint()))});
  const p=createTelemetry(memory());
- for(let i=0;i<4&&!a.result();i++){a.step({tx:0});sortieAdvice({screen:{stats:{gates:a.view().activity?.gates}}});b.step({tx:0});}
+ for(let i=0;i<4&&!a.result();i++){a.step({tx:0});b.step({tx:0});}
  assert.equal(a.result()?.outcome,'lost');const before=structuredClone(a.checkpoint());
  const f=a.settlementFacts(),r=a.result();
  assert.ok(p.publishCommitted(batch(1,{run:{facts:f,result:r}})).ok);

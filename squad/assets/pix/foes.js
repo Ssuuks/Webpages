@@ -1,6 +1,6 @@
 /* 지역별 좀비 옷(스킨) — 그래픽 업그레이드 2. DOM 없음, art.js를 가져오지 않는다(가져오면 순환).
    art.js와 같은 형식: 격자(문자열 배열, '.' 투명, '_' 지우기) 또는 { w, h, ops }(raster.js runOps), 팔레트 = 한 글자 → '#rrggbb'.
-   약속(tests/skins.mjs):
+   약속(tests/ar-product-rules/region-art.mjs):
    - 기본 시트(grunt·runner·spit·brute)와 프레임 수·격자 크기가 같고, 프레임마다 그림 상자(외곽선 포함, 닻 기준 왼쪽·오른쪽 끝·높이)가 같다.
      → 충돌 크기 검사(spriteBox)·무는 순간 틈 검사가 지역과 상관없이 그대로 맞는다.
    - 종류 구별 신호는 지역이 바뀌어도 그대로: 졸개 = 초록 계열 피부 + 주황이 아닌 옷, 질주 = 연두 피부 + 주황 옷 + 앞으로 숙인 머리,
@@ -13,7 +13,6 @@
 const OUT = '#2B1D2E';
 
 /* ---------- 격자 도우미(art.js와 같은 동작) ---------- */
-const pad = (rows, w) => rows.map((r) => r.padEnd(w, '.'));
 /* 옆으로 밀기: 폭은 그대로, 밀려 나간 칸은 잘린다(art.js shiftRows) */
 const shiftRows = (rows, dx) => rows.map((r) => (dx > 0 ? '.'.repeat(dx) + r.slice(0, r.length - dx) : dx < 0 ? r.slice(-dx) + '.'.repeat(-dx) : r));
 /* 겹치기: part의 '.' 아닌 글자를 (x, y)부터 덮어쓴다('_'는 지우기) */
@@ -38,8 +37,6 @@ function paint(rows, from, fn) {
 }
 
 /* ---------- 졸개·질주(12×13): 머리 7줄 + 몸 4줄 + 다리, art.js zombieWalk·Z_LUNGE와 같은 짜임 ---------- */
-const Z_HEAD = ['..gggggg..', '.ggggLLgg.', 'gggLLggggg', 'gWWggggWWg', 'gWKggggKWg', 'gppgKKgppg', '.ggggtggg.'];
-const Z_BODY = ['gguuuuuugg', '.guUuuuug.', '..uuuuuu..', '..llllll..'];
 const Z_LEGS = [
   ['..........', null, '..ff..ff..'],
   [null, '..ff..ll..', '......ff..'],
@@ -392,5 +389,3 @@ export const FOE_BURST = {
 /* 톱날은 지역마다 바꾸지 않는다: 강철 회색 원판 + 이빨이 어느 지역에서나 같은 '위험' 신호다.
    (지역 색 원판은 용암 금빛 = 코인, 놀이공원 분홍 = 사탕처럼 읽혀 줍는 것과 헷갈렸다. 톱날에는 빨간 칸이 없어 모양만 남는다.) */
 
-/* 시험·미리보기용 */
-export const _parts = { Z_HEAD, Z_BODY, zWalk, zLunge, spitBase, over, paint, shiftRows, pad };

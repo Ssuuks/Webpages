@@ -12,7 +12,7 @@
 | 100 | [PNG](sand-pass-100-audit-v01.png) | [PNG](sand-pass-100-comparison-v01.png) |
 | 1,000 | [PNG](sand-pass-1000-audit-v01.png) | [PNG](sand-pass-1000-comparison-v01.png) |
 
-모든 병력은 같은 L1 첫 안내 시점의 검수용 상태로 브라우저에서 그렸다. 좁은 근거리에서 1,000명이 여러 중장갑으로 나뉘는 것은 기존 대형의 표현이다. 적 외곽 후보와 다음 게이트까지의 가독성은 이 화면을 기준으로 확인한다. [첫 행렬의 바닥 경고 비교](../ux-audit/raid-warning.webp)
+모든 병력은 같은 L1 첫 안내 시점의 검수용 상태로 브라우저에서 그렸다. 좁은 근거리에서 1,000명이 여러 중장갑으로 나뉘는 것은 기존 대형의 표현이다. 적 외곽 후보와 다음 게이트까지의 가독성은 이 화면을 기준으로 확인한다. [첫 행렬의 바닥 경고 비교](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/ux-audit/raid-warning.webp)
 
 ## v02 실루엣 후보
 

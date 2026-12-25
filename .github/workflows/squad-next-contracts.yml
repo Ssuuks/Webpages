@@ -8,14 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: squad-next
+        working-directory: squad/archive/squad-next
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
           cache: npm
-          cache-dependency-path: squad-next/package-lock.json
+          cache-dependency-path: squad/archive/squad-next/package-lock.json
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run verify
       # V0-01: production bundle + dist guard (no tests/fixtures, no SW). e2e (L4) needs Chromium and is

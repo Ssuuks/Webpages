@@ -27,7 +27,8 @@ function safePath(p) {
 function getSlice(ref) {
   safePath(ref.path);
   if (ref.kind === "navigation") {
-    if (!existsSync(resolve(root,ref.path))) throw Error("Missing path: "+ref.path);
+    // A navigation target may be gone from the tree; it must then exist at the pinned legacy commit.
+    if (!existsSync(resolve(root,ref.path))) { try { legacy(ref.path); } catch { throw Error("Missing path: "+ref.path); } }
     return null;
   }
   const raw = ref.kind === "legacy" ? legacy(ref.path) : live(ref.path);

@@ -15,7 +15,7 @@
 
 ## 검증
 
-`node --test squad/tests/vn-preview.mjs` — C01 배치 검증, N01 선택/재열람, 손대지 않은 별도 세션.
+`node --test squad/tests/ar-product-rules/vn-preview.mjs` — C01 배치 검증, N01 선택/재열람, 손대지 않은 별도 세션.
 
 로컬 서버에서 `python squad/dev/vn/smoke.py` (Playwright) — 390×844, 360×640, 844×390.
 시스템 Chromium 경로가 필요하면 `CHROMIUM_EXECUTABLE` 환경 변수에 지정한다.
@@ -43,6 +43,9 @@
 
 `VN_PRODUCT_URL=http://127.0.0.1:8024/squad/ python squad/dev/vn/product-smoke.py`는 실제 제품 화면과 기존 테스트용 자동 조작으로 L1을 플레이한다. 이 시험 경로에서는 SW를 막고 브라우저의 IndexedDB를 사용한다. Galaxy 및 SW 업데이트/오프라인 검증과 구분한다.
 
+
+### 화면 전환 가림막
+- `VN_PRODUCT_URL=http://127.0.0.1:8024/squad/ node squad/dev/vn/scene-cover-smoke.mjs`: 그림을 늦추거나 막은 실제 제품에서 이야기 → 전투 사이에 뒤 화면이 비치지 않는지, 빈 무대로 시작하지 않는지 프레임마다 확인한다. 첫 이야기의 그림을 타이틀에서 이미 다 받아 두는지, 이야기 도중 새로고침한 뒤 이어볼 때(320px) 같은 컷이 그림과 함께 돌아오는지도 본다.
 
 ### VN-05 배포 경계
 - `python squad/dev/vn/preview-location-smoke.py`: 실제 루프백에서 미리보기 실행 및 가상 공개 도메인의 동일 HTML에서 메뉴·fixture 모듈 미로딩.

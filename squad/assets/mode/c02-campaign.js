@@ -1,0 +1,38 @@
+// C02 progress is never indexed by the donor stage's C01 L.
+import {C02_REGIONS,C02_LEVELS,C02_FINAL_BOSS} from '../c02.js';
+export {C02_LEVELS};
+import {chapterStageCandidates} from './chapter-stages.js';
+import {prepareDonorLevel,levelTag,levelTagInfo} from '../core.js';
+import {mainStoryLevel} from '../battle/campaign-session.js';
+import {tuneC02Stage,C02_MAP_TYPES} from './c02-balance.js';
+import {mapRecipe,buildMap} from './map-types.js';
+
+export const C02_STAGES=Object.freeze(C02_REGIONS.flatMap(region=>chapterStageCandidates(region,region.start-1,{finaleBossId:C02_FINAL_BOSS})));
+/** 2회차 레벨 번호의 배치 정보. */
+export const c02StageAt=L=>Number.isSafeInteger(L)&&L>=1?C02_STAGES[L-1]:undefined;
+
+// Named regional climaxes are elite; a reused king road never makes its C02 midboss a king.
+export function c02StageTag(L){
+  const p=c02StageAt(L);
+  if(!p?.sourceLevel)return levelTagInfo('');
+  if(p.bossId===C02_FINAL_BOSS)return levelTagInfo('super');
+  const donor=levelTag(p.sourceLevel,1).tag;
+  return levelTagInfo(p.bossId==='bboss:'+p.mapId||donor==='super'?'hard':donor);
+}
+
+/** 1회차 길이나 맵 유형으로 2회차 레벨을 준비한다. */
+export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
+  const profile=c02StageAt(L);
+  if(!profile)throw new RangeError('Unknown C02 stage: '+L);
+  if(profile.status!=='candidate'||!profile.bossId)throw new RangeError('마지막 퍼레이드 차 전투 준비 중');
+  const tag=c02StageTag(L).tag;
+  const identity=shell=>({...shell,tag,params:{...shell.params,tag},L,cycle:2,mapId:profile.mapId,bossId:profile.bossId,stageId:profile.id,
+    sourceLevel:profile.sourceLevel,battleProfile:profile});
+  const typed=C02_MAP_TYPES[profile.id];
+  if(typed)return {...buildMap(mapRecipe({preset:typed.type,seed:typed.seed,vars:typed.vars}),identity(structuredClone(prepareDonor(profile.sourceLevel,1))),{bossSecs:typed.bossSecs}),
+    ...(typed.line?{mapLine:typed.line}:{}),...(typed.fits?{mapFits:typed.fits}:{})};
+  // Apply only routes already suitable for the donor's legacy rules, before
+  // reidentifying it. Never replay a C01 scope check against C02 progress.
+  const donor=structuredClone(mainStoryLevel(prepareDonor(profile.sourceLevel,1)));
+  return tuneC02Stage(identity(donor));
+}

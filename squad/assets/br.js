@@ -1,21 +1,23 @@
+import { FACILITY_UNLOCK } from './facilities.js';
 /* BR5/6/7 public read and acknowledgement contract. DOM-free. */
 import { MATES, MATE_IDS, HEROES, PETS } from './roster.js';
 import { heroLvOf, endedCycles, maxCycle } from './store.js';
 import { joined, canLead, canSup, isAway } from './mates.js';
 import { townStageInfo, dayPhase, BUILDINGS } from './town.js';
 import { raidDue, guardOn } from './guard.js';
+import { featureNew } from './unlocks.js';
 import { scarred } from './defense.js';
 import { QUEST, questInfo } from './quest.js';
 import { labOpen } from './lab.js';
-import { decoOwned } from './deco.js';
+import { c02RewardLevel, c02AmmoEvent } from './c02.js';
 import { peekBond, lineOpen, plazaInfo } from './bond.js';
 import { BOND_LINES } from './story.js';
 import { isSeen } from './chronicle.js';
 import { sendOpen } from './send.js';
-import { acquisitions, pendingAcquisitions, pendingSettlements, acknowledgeAcquisition, acknowledgeSettlement, newsHead, takeNews } from './brstate.js';
-export { acquisitions, pendingAcquisitions, acknowledgeAcquisition, newsHead };
-export const DESTINATIONS = Object.freeze(['mate','radio','quests','lab','deco','town','guard']);
+import { acquisitions, pendingAcquisitions, pendingSettlements, acknowledgeAcquisition, acknowledgeSettlement, newsHead, newsRows, dropNews } from './brstate.js';
+export { acquisitions, pendingAcquisitions, acknowledgeAcquisition, newsHead, newsRows };
 const knownMate = id => MATE_IDS.includes(id);
+/** 합류한 동료 한 명의 상세 정보(레벨 · 스킬 · 편성 가능 여부 · 인연)를 모은다. */
 export function mateDetail(d, id) {
   if (!knownMate(id) || !joined(d,id)) return null;
   const m = d.mates[id], away = isAway(d,id), supportOpen = endedCycles(d) >= 1;
@@ -24,13 +26,16 @@ export function mateDetail(d, id) {
     canLead: !away && canLead(d,id), canSupport: supportOpen && !away && canSup(d,id) && id !== d.deck.lead && (d.deck.sup.includes(id) || d.deck.sup.length < d.pets.slots),
     supportOpen, bond: { ...peekBond(d,id) } };
 }
+/** 아직 확인하지 않은 합류 알림에 동료 상세를 붙인다. */
 export function acquisitionCards(d) {
   return pendingAcquisitions(d).map(x => ({ ...x, mate: mateDetail(d,x.id) }));
 }
+/** 마을 정착 확인이 남은 동료와 지금 확인할 수 있는지를 모은다. */
 export function settlementCards(d) {
   const alarm = !!raidDue(d);
   return pendingSettlements(d).map(x => ({ ...x, eligible: !alarm && !isAway(d,x.id) }));
 }
+/** 동료의 마을 정착을 확인 처리한다(경보 중이거나 파견 중이면 미룬다). */
 export function confirmSettlement(d, token) {
   const x = acquisitions(d).find(x => x.token === token);
   if (!x || !x.acknowledged) return {ok:false,changed:false,why:'stale'};
@@ -38,6 +43,7 @@ export function confirmSettlement(d, token) {
   if (raidDue(d) || isAway(d,x.id)) return {ok:false,changed:false,why:'unavailable'};
   return acknowledgeSettlement(d,token);
 }
+/** 마을의 지금 모습(단계 · 시간대 · 경보 · 동료 · 시설)을 한 번에 모은다. */
 export function lifeSnapshot(d) {
   const visits = plazaInfo(d).who;
   const ids = [...new Set([...BUILDINGS.map(b => b.id),'quests','lab','shop'])];
@@ -64,6 +70,7 @@ export function storyGuard(d, gate = {}) {
   }
   return true;
 }
+/** 열린 인연 이야기의 대사를 고른다(긴 이야기, 짧은 이야기, 원래 대사 순). */
 export function bondEpisode(d,id,lv,episode=null) {
   if (!knownMate(id)||!Number.isInteger(lv)||lv<1||lv>5||!joined(d,id)||(peekBond(d,id)?.s||0)<lv) return null;
   const original=BOND_LINES[id]?.[lv-1];
@@ -78,9 +85,10 @@ export function bondEpisode(d,id,lv,episode=null) {
 }
 const info = (kind, token, reason='') => ({kind,token,destination:null,targetId:null,availability:'info',reason,fallback:null,label:'확인'});
 const route = (kind, token, destination, targetId=null, label='보기', reason='', fallback=null) => ({kind,token,destination,targetId,availability:reason?'fallback':'ready',reason,fallback,label});
-export function newsAction(d) {
-  const head=newsHead(d); if(!head)return null;
-  const n=head.news, t=head.token;
+/* token을 주면 목록의 그 소식, 없으면 맨 앞 소식 */
+export function newsAction(d,token=null) {
+  const row=token==null?newsHead(d):newsRows(d).find(x=>x.token===token); if(!row)return null;
+  const n=row.news, t=row.token;
   const fallback=(reason)=>route(n.k,t,'town',null,'마을 보기',reason,'town');
   switch(n.k) {
     case 'bond':
@@ -99,29 +107,84 @@ export function newsAction(d) {
     case 'lab':
       if(!labOpen(d)||scarred(d,'lab'))return fallback(!labOpen(d)?'locked':'scar');
       return route(n.k,t,'lab',null,'연구소 보기');
-    case 'deco': {
-      const owned=decoOwned(d);
-      if(typeof n.id!=='string'||!Object.hasOwn(owned,n.id)||!owned[n.id])return info(n.k,t,'missing');
-      return route(n.k,t,'deco',n.id,'수집 보상 보기');
-    }
     case 'joy': return route(n.k,t,'town',null,'마을 보기');
     case 'mig': case 'fest': return info(n.k,t);
     default: return info('unknown',t,'unknown');
   }
 }
+/* 주요 알림: 새로 열린 것과 밤 행렬 경보만 한 번 자동으로 띄운다. 나머지 소식은 마을 알림 띠(newsAction)가 맡는다.
+   그 판을 이긴 직후에만 나오므로 이미 지나온 저장에는 몰려 나오지 않는다. 별로 여는 탄종과 마을 기능(event)은 판과 상관없이 소개 장면 뒤에 나온다. 출격 정비에서 고르는 것(section)은 마을이 아니라 출격 준비에서 알린다. scene이 있으면 소개 장면을 본 뒤에 나온다. */
+const ammoRow = (id,name,text,scene) => ({id,cycle:2,L:c02RewardLevel(id),event:c02AmmoEvent(id)!==null,icon:'fx_'+id,name,text,scene,label:'탄종 고르기',section:'ldAmmoWrap'});
+/* 1·2장 마을 기능: 열리면(featureNew) 해금 장면이 나오고 바로 뒤에 이 안내가 이어진다. 장면과 안내가 같은 판정을 읽는다. */
+const featureRow = (feature,name,text,scene,facility,id=(facility?'fac-':'class-')+feature,cycle=1) => ({id,cycle,L:0,event:true,feature,facility,icon:facility?'gear':'crew',name,text,scene,
+  label:facility?'방어 시설 보기':'수비대 보기',opens:facility?'fort':'guard'});
+export const MAJOR_UNLOCKS = Object.freeze([
+  {id:'watchtower',cycle:1,L:FACILITY_UNLOCK.tower-1,icon:'gear',name:'감시탑',text:'자동 방어를 할 수 있어요',label:'방어 시설 보기',opens:'fort'},
+  featureRow('sniper','저격조','밤 행렬을 막을 때 저격수가 함께 나가요','c1_unlock_sniper',false),
+  featureRow('heavy','중화기조','밤 행렬을 막을 때 로켓병이 함께 나가요','c1p02_town_crater',false),
+  featureRow('engineer','공병조','길에 바리케이드를 세워 앞의 손실을 먼저 받아요','c1_unlock_engineer',false),
+  featureRow('medic','의무조','밤 행렬을 막을 때 의무병이 함께 나가고 부상이 빨리 나아요','c1_unlock_medic',false),
+  featureRow('scout','정찰조','밤 행렬에 무엇이 오는지 미리 알려 줘요','c1_unlock_scout',false),
+  featureRow('bell','종탑','행렬을 막다 위험해지면 예비 병력이 돌아와요','c1p02_town_bell',true),
+  featureRow('lamp','조명등','불빛 안으로 들어온 적이 느려져요','c1p02_town_lamp',true),
+  featureRow('infirmary','의무실','행렬을 막다 다친 병력 일부가 회복해요','c1p04_infirmary_after',true),
+  featureRow('mg_tower','기관총탑','마을 방어 시설로 지을 수 있어요','c1_unlock_mg_tower',true,'mg_tower',2),
+  featureRow('mortar','박격포','마을 방어 시설로 지을 수 있어요','c1_unlock_mortar',true,'mortar',2),
+  featureRow('magazine','탄약고','탄약을 두 개까지 챙기고 값을 아껴요','c1_unlock_magazine',true),
+  {id:'pierce',cycle:2,L:0,icon:'fx_pierce',name:'관통탄',text:'좀비를 뚫고 뒤까지 맞혀요',label:'탄종 고르기',section:'ldAmmoWrap'},
+  {id:'slot1',cycle:2,L:0,icon:'crew',name:'지원 동료 1명',text:'대장과 함께 출격할 동료를 골라요',label:'편성하기',section:'ldHeroWrap'},
+  {id:'quests',cycle:2,L:1,icon:'map',name:'현장 의뢰',text:'지역마다 조건을 채우고 보상을 받아요',label:'의뢰 보기',opens:'quests'},
+  ammoRow('rapid','속사탄','쏘는 속도가 빨라져요','br_eutteum_progress_c2_01'),
+  {id:'slot2',cycle:2,L:c02RewardLevel('slot2'),icon:'crew',name:'지원 동료 2명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',section:'ldHeroWrap',scene:'c02p01_slot2'},
+  ammoRow('frost','빙결탄','맞은 좀비가 느려져요','br_eutteum_progress_c2_02'),
+  {id:'dispatch',cycle:2,L:c02RewardLevel('dispatch'),icon:'map',name:'파견',text:'쉬는 동료를 보내 보급을 받아요',label:'파견 보내기',opens:'pet',scene:'c02p03_dispatch'},
+  ammoRow('acid','부식탄','계속 피해를 주고 벽과 보스에 강해요','br_eutteum_progress_c2_04'),
+  ammoRow('burst','작렬탄','맞은 자리 둘레까지 터져요','br_eutteum_progress_c2_05'),
+  {id:'slot3',cycle:2,L:c02RewardLevel('slot3'),icon:'crew',name:'지원 동료 3명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',section:'ldHeroWrap',scene:'c02p04_slot3'},
+  ammoRow('shock','전격탄','옆 좀비에게 번개가 튀어요','br_eutteum_progress_c2_03'),
+  {id:'research',cycle:2,L:c02RewardLevel('research'),icon:'lab',name:'연구소',text:'현장 노트로 무한모드 능력을 골라요',label:'연구소 가기',opens:'lab',scene:'c02p05_research'},
+].map(Object.freeze));
+/* 알리는 자리: section(출격 정비 창의 항목)이 있으면 출격 준비에서, 없으면 마을에서 알린다. 한쪽에서 바꿀 수 없는 것을 그쪽에 띄우지 않는다. */
+function openNotices(d) {
+  const cleared=c=>((c===1?d.maxL:d.cyc?.[2]?.maxL)??1)-1;
+  return MAJOR_UNLOCKS.filter(x=>!d.tips?.['open:'+x.id]&&(x.event||cleared(x.cycle)===x.L)&&(x.cycle===1||(d.endSeen|0)>=1)
+    &&(x.id!=='watchtower'||(d.fort?.fac?.tower??0)>0)&&(!x.feature||featureNew(d,x.feature))&&(!x.scene||isSeen(d,'narrative-scene:'+x.scene))).map(x=>({...x,tip:'open:'+x.id}));
+}
+/** 출격 준비에서 한 번 띄울 알림(새 탄종 · 지원 자리). */
+export const prepNotices = d => openNotices(d).filter(x=>x.section);
+/** 알림은 봤지만 출격 정비에서 아직 확인하지 않은 것. 점으로 남는다. */
+export const prepNews = d => MAJOR_UNLOCKS.filter(x=>x.section&&d.tips?.['open:'+x.id]&&!d.tips?.['new:'+x.id]);
+/** 마을에서 한 번만 띄우는 큰 알림(새 기능 해금 · 밤 행렬 경보) 가운데 지금 보여 줄 것. */
+export function majorNotices(d) {
+  const rows=openNotices(d).filter(x=>!x.section);
+  const a=guardOn(d)?raidDue(d):null, tip=a&&'alarm:'+a.c+':'+a.k;
+  if(a&&!d.tips?.[tip])rows.push({id:'alarm',tip,icon:'alarm',name:'밤 행렬 경보',text:'좀비 무리가 마을로 오고 있어요',label:'막을 준비하기',opens:'alarm'});
+  return rows;
+}
+/** 밤 행렬이 왔을 때 수비대로 가는 바로가기(없으면 null). */
 export function alarmAction(d) {
   const a=raidDue(d);
   return a&&guardOn(d)?route('alarm','alarm:'+a.c+':'+a.k,'guard',null,'수비대 보기'):null;
 }
 /* Recompute immediately at click/commit, never route from stale payload.
-   Caller owns screen success; move requires exact current destination and target. */
+   Caller owns screen success; move requires exact current destination and target.
+   confirm/move take the named row only. confirm-rows takes exactly the rows the player was shown
+   (action.tokens), so news that arrived later stays unread. */
 export function acknowledgeNews(d,token,action={kind:'confirm'}) {
-  const desc=newsAction(d);
-  if(!desc||desc.token!==token)return {ok:false,changed:false,why:'stale'};
+  if(action.kind==='confirm-rows') {
+    if(!Array.isArray(action.tokens))return {ok:false,changed:false,why:'action'};
+    const read=new Set(action.tokens), rows=newsRows(d).flatMap((x,i)=>read.has(x.token)?[i]:[]);
+    if(!rows.length)return {ok:false,changed:false,why:'stale'};
+    dropNews(d.town,rows);
+    return {ok:true,changed:true};
+  }
+  const at=newsRows(d).findIndex(x=>x.token===token);
+  if(at<0)return {ok:false,changed:false,why:'stale'};
+  const desc=newsAction(d,token);
   if(action.kind==='later')return {ok:true,changed:false};
   if(action.kind==='move') {
     if(action.opened!==true||!desc.destination||desc.destination!==action.destination||desc.targetId!==action.targetId)return {ok:false,changed:false,why:'route'};
   } else if(action.kind!=='confirm')return {ok:false,changed:false,why:'action'};
-  takeNews(d.town,1);
+  dropNews(d.town,[at]);
   return {ok:true,changed:true};
 }

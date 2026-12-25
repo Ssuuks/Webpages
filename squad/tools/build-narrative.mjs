@@ -3,13 +3,14 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {levelAt,worldSize} from '../assets/c1.js';
-import {resolvePoseArt,VN_STILLS} from '../assets/vn-pose.js';
+import {resolvePoseArt,VN_STANDALONE_CG_ART,VN_STILLS} from '../assets/vn-pose.js';
 import {VN_POSE_ART,VN_BOSS_FORM_ART} from '../assets/vn-pose-registry.js';
 import {WHO,CAMP_LINES} from '../assets/story.js';
 import {compileCatalog} from '../assets/catalog/compile.js';
 import {narrativeContracts} from '../assets/catalog/narrative-data.js';
 import {walletSchemas,walletDefinitions} from '../assets/catalog/wallet-data.js';
 import {rosterSchemas,rosterDefinitions} from '../assets/catalog/roster-data.js';
+import {applySlots,readySlots} from './lib/vn-art-slots.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8');
 function fingerprint(s){let h=14695981039346656037n;for(let i=0;i<s.length;i++)h=BigInt.asUintN(64,(h^BigInt(s.charCodeAt(i)))*1099511628211n);return h.toString(16).padStart(16,'0');}
@@ -25,8 +26,11 @@ function castData(block,entry){
  const field=k=>{const hits=yaml.filter(x=>x.startsWith(k+': '));if(hits.length>1)throw Error('Duplicate '+k+' '+entry.id);return hits.length?JSON.parse(hits[0].slice(k.length+2)):null;};
  const camp=field('camp'),raw=field('choices')??field('answers')??(Array.isArray(camp?.a)?camp.a:null);
  const id=entry.id,match=/^br_(.+)_camp_(\d+)$/.exec(id),fallback=match?CAMP_LINES[match[1]]?.[Number(match[2])-1]:null;
- const big=field('big')??camp?.big??fallback?.big;
- let choices=Array.isArray(raw)?raw.map((x,i)=>{
+ // Only camp scenes may use the archived q/a object; explicit options still win.
+ const original=match?field('originalLine'):null;
+ const options=raw??(Array.isArray(original?.a)?original.a:null);
+ const big=field('big')??camp?.big??original?.big??fallback?.big;
+ let choices=Array.isArray(options)?options.map((x,i)=>{
   const answer=Array.isArray(x)?{choice:x[0],reply:x[1]}:{choice:x.choice??x.answer?.text??x.answer,reply:x.reply?.text??x.response??x.reply,big:x.big,gain:x.points??x.gain};
   const specifiedBig=answer.big??(Number.isInteger(big)?i===big:undefined);
   return {choice:answer.choice,...(typeof answer.reply==='string'&&answer.reply.trim()?{reply:answer.reply}:{}),...(specifiedBig!==undefined?{big:specifiedBig}:{}),...(answer.gain!==undefined?{gain:answer.gain}:{})};
@@ -37,7 +41,7 @@ function castData(block,entry){
 const editorialSentence=/(?:\bC[12]-P\d{2}\b|\bC[12]-END\b|\bC2\b|\bP0[1-6]\b|\bBR-C\b|\bBR\d{2}\b|\bbr_[a-z0-9_]+\b|\bL\d{1,3}\b|\bEP\d{1,2}\b|\bHOLD\b|\[[^\]]+\]\([^)]*\)|접근 안내|기능 안내|짧게 안내|판 내 .*전에는|열람 불필요|열람 필수|미지원|후보|현행 결성|일반 출격 병력 아님|하루·지휘관 미포함|당직표|배급표|대피 지도|기존 생활 화면|정산 활용|접근 제한|지급\/열람|원격 제어|실제 안전 현장|인연\d|캠프\d|고백 반복 삽입|최종전 준비|정서적으로 회복|생사를 확신|1부의 마지막 인상|직책은 .*부여|당번·거처는 지문|NPC 의료|숫자 세기는 별개|근거 없음|확신도 신설|연출|직접 방어|첫 방어 이용|성공\/실패\/미실시|기존 주민 결과|인간 정체 확증|재도전 규칙|실제 판 결과|단정 금지|독립 구조 인원|진행\/포기|거짓 표시 금지|기록의 삭제 방식|누가 지웠는지|정확한 .* 추정 금지|기록은 .*보존|선택 반응|실제 구조 수|지역 해방의 결과|별도 호위|벽 영속 상태|서사 지문\/CG|자동 부활|목소리\/실루엣\/이름|고립·생존|딸깍 .*금지|숲에서 배운 것을|신규 .*?(?:재화|버프|규칙)|실제 재화|사고 원인|개인 책임|구조 실패|정확 수.*미공개|확약|전후 대비|체감한다|결과형|기록 화면|구매 상태|보상과 독립|지급과 독립|안전 가드|단일 원본|회수 후보|사실과 .* 구분|사건 .* 확증|설정하지 않는다|확증 금지|정체.*금지|복선이며|얼굴 복선|숫자 세기는 별개|사고 당일|셈을 알아보는|사고 이전|기억의 확신|지휘관 얼굴|직책 지급|새 관리 시스템|모루와 뭉치의 진행|보리 NPC|별 보리|선택 방문|저격 실력|무표정한 자랑|행동을 살린다|근무를 유지했다|자신의 판단으로 근무지|문 파괴|감금|호위 퀘스트|생존을 확신|생존은 확신하지 않는다|같은 부대 소속|서로 다른 근무 시설|지휘 본부|부대 책임자|승리 조건대로|아래 대사 뒤|최초 해금 안내|판 내 저격수|무기 선택|전투에서의 능숙함|대사를 |전투에는 기존|다른 내용은 표시하지 않는다|정착 사실만 확정|실제 .*?(?:상태|구매|지급|소유)|C1 필수 공개|일지 수집|필수 선택 열람|현재의 넘치는 불길|인과를 연결하지 않는다|메인 정적|문 파괴|의미가 아니라|자발적으로 거처를 요청|고백 직후|최종전 결단|장면을 끊지 않는다|사람 우선|남은 자재|화력으로 벽|외곽 공급을 방치|인력\/원격|(?:실제|신규|새로운?) .*?(?:기능|서비스|보상|편성|공격|비용|정산|기믹)|기존 .*?(?:설정|계약|키트|가드|정책|원문|기능|서비스|효과|표현|사용|프로필)|(?:신규|새로운?) .*?(?:없음|아님|금지)|(?:공개|확정).*(?:금지|않는다|하지 않는다)|(?:금지|않는다|하지 않는다).*(?:공개|확정)|(?:스킵|선택 열람|실제 소유|전투 소유|조건 불충족|정산과 독립|인수·중복))/i;
 const scenarioDirection=/(?:촌장 미등장|장황한 .*설명 없음|숫자 외 새 발화 없음|(?:시작|종료) CG|화면 전환|카드 직전|설정은 아니다|정착은 아직 아니다|전투 체험과 연결|체험 직전|실제 판 내|실제 판 .*?(?:연결|안내|구분|분리|표현|정산|강화|획득)|원문(?:은|을)? 그대로|(?:영구 )?강화 없음|추가 대사 컷|판 안 텍스트 없음|불가 시|생활 반응 선택|선행 집필 없음|동료 부재 시|기존 .*?(?:그대로|유지|참조|우선|보존)|(?:신규|추가|별도) .*?(?:없음|아님|금지|미지원|비공개|잠금|조기 해금)|(?:UI|화면|기능|서비스|시스템|전투|보상|재화|강화|소유|정착|정산|인연|기믹|경제|기록|지급|공개).{0,35}(?:없음|아님|금지|미지원|잠금|분리|이연|보존|유지|참조|우선|요구하지 않는다|연결하지 않는다|혼동하지 않는다|표시하지 않는다|확정하지 않는다|보장하지 않는다|조건이 아니다)|(?:보존|유지|참조|우선|잠금|이연|분리|혼동하지 않는다|표시하지 않는다|확정하지 않는다|보장하지 않는다).{0,35}(?:원문|기존|신규|추가|서비스|시스템|설정|정착|전투|보상|공개|UI|조건|기획)|(?:기획|설계|지침|매핑|현황|현재 앵커|C1 종료|P0[1-6]|C1-P|C2-P|C1-END|C2-END|HOLD|C2까지|필수 선행|세부 미확정|실제.*(?:결과|수치|구매|지급|소유|접근)))/i;
 const scenarioProduction=/(?:\bC[12]\b|\bP0[1-6]\b|\bL\d{1,3}\b|\bEP\d+\b|HOLD|CG 후보|원고|원문|현재 앵커|C1 종료|설계|정책|정착 에필로그|다음 준비 시|해당 선택|이 대사|이 장면|장면 자체|시간 경과|건축 몽타주|화면 전환|종료 CG|시작 CG|실제 판|실제 마을 화면|기존 .*?(?:보스|전투|씬|장면|대사|자산|구매|규칙|화면|문구|원문|외형|시설|기능)|(?:신규|추가|별도|필수|선택|후속|현행|실제) .*?(?:보스|전투|씬|장면|대사|자산|구매|규칙|화면|문구|원문|외형|시설|기능|UI|서비스|시스템|정산|보상|접근|강화|기믹|제작)|(?:할머니는 아직 촌장이 아니다|복선은 이후.*이관|결핍만으로 성격을 정의하지 않는다|가족 고백은 하지 않는다|보호 대상의 의지를 존중|비사실적 표현|시각적 인과이지|피해 최소화 학습|자발적 협력과 .*원인|정상 가동과 .*구분|방문 조건이 아니다|메인 필수 .*완료|기존 귀환 컷에서만|화면은 .*머문다|일원임을 보여 준다|대체하지 않는다|양립한다|새 동료를 임의로 지급하지 않는다|엔딩을 방해하지 않는다)|(?:안내|연출|연결|분리|보존|유지|참조|우선|잠금|이연|표시하지 않는다|요구하지 않는다|미공개|확증|선행 집필|공개 제한|접근 조건|해금 조건|결과형|몽타주|HOLD))/i;
-const sceneDirectionNote=/(?:표정·교류 중심|경계등과 기지는 배경|구조 무전·미러 신호가 아니라|판 안 텍스트·대사 없음|지휘관 새 발화 없음|실제 현장 불가 인물|할머니는 아직 일반 주민|목조 주택 외형 발전|행정부·종탑은 아직 미개방|회의 검토는 향후|새 마을을 만드는 사람들과|지도 수정 반복의 회수|동료 현장 부재 시|P04 인수·중복 금지|영차 대장 강제 없음|현실 지역의 실제 해방|하루의 생사·상실을 단정|모래 고개와 놀이공원은 가장 가까운 지역|전력 부족은 서사 동기 및 외형만|해당 세 명이 안전한 장소에 있을 때만|정확한 구조 인원은 판 결과와 독립적으로 단정하지 않음|판 안 대사 없음|미현장 시 생략|과거 가족 대체\/입양\/연애 아님)/i;
+const sceneDirectionNote=/(?:선택 미열람은 본편 진실 공개와 무관|2회차 회수는 총괄이 본편 자체로 완결한다|촌장의 낯익음은 불완전한 기억의 인상이다|표정·교류 중심|경계등과 기지는 배경|구조 무전·미러 신호가 아니라|판 안 텍스트·대사 없음|지휘관 새 발화 없음|실제 현장 불가 인물|할머니는 아직 일반 주민|목조 주택 외형 발전|행정부·종탑은 아직 미개방|회의 검토는 향후|새 마을을 만드는 사람들과|지도 수정 반복의 회수|동료 현장 부재 시|P04 인수·중복 금지|영차 대장 강제 없음|현실 지역의 실제 해방|하루의 생사·상실을 단정|모래 고개와 놀이공원은 가장 가까운 지역|전력 부족은 서사 동기 및 외형만|해당 세 명이 안전한 장소에 있을 때만|정확한 구조 인원은 판 결과와 독립적으로 단정하지 않음|판 안 대사 없음|미현장 시 생략|과거 가족 대체\/입양\/연애 아님)/i;
 const isEditorialNarration=text=>editorialSentence.test(text)||scenarioDirection.test(text)||scenarioProduction.test(text)||sceneDirectionNote.test(text);
 export function cleanScenarioNarration(text){
  let value=String(text??'').replace(/\s*\([^)]*\)/g,part=>isEditorialNarration(part)?'':part).trim();
@@ -111,12 +115,14 @@ function makeDefinitions(manifest,read,levelAt,validateFrame){
   if(stamp!==e.source.fingerprint)throw Error('Source changed; review runtime guards and visual beats, update fingerprint: '+e.id+' '+stamp);
   const rows=parseSource(block,e,manifest.voices);if(!rows.length||rows.length!==e.visuals.length)throw Error('Frame/visual count mismatch '+e.id);
   const frames=rows.map((row,i)=>{const v=e.visuals[i];if(!v||!v.background&&!v.cg)throw Error('Explicit background or CG required '+e.id+' '+i);
-   const frame={...row,visual:v};validateFrame(frame,e,i);return frame;});
-  const {title,trigger,priority}=e.runtime;let condition=e.runtime.condition;
+   const cue=e.cues?.[i]??{};
+   if(Object.keys(cue).some(k=>!['type','framing','emphasis','blackout','effects','bgm'].includes(k)))throw Error('Invalid cue '+e.id+' '+i);
+   const frame={...row,...cue,visual:v};validateFrame(frame,e,i);return frame;});
+  const {title,trigger,priority,bgm}=e.runtime;let condition=e.runtime.condition;
   if(e.runtime.card){if(trigger!=='card'||condition)throw Error('Conflicting card guard '+e.id);const {world,local}=e.runtime.card;const L=levelAt(world-1,local);const cmp=(kind,value)=>({kind:'compare',metric:{kind},op:'eq',value});condition={kind:'all',children:[cmp('trigger-cycle',1),cmp('trigger-level',L),cmp('max-cleared-level',L-1)]};}
   if(!condition)throw Error('Missing executable condition '+e.id);
   const cast=e.source.kind==='cast'?castData(block,e):null;
-  return {namespace:'narrative-scene',id:'narrative-scene:'+e.id,source:e.source.path+':'+block.line+' #'+stamp,data:{title:cast?.title||title,trigger,priority,condition,frames,...(cast?.choices?{camp:{choices:cast.choices}}:{})}};
+  return {namespace:'narrative-scene',id:'narrative-scene:'+e.id,source:e.source.path+':'+block.line+' #'+stamp,data:{title:cast?.title||title,trigger,priority,...(bgm?{bgm}:{}),condition,frames,...(cast?.choices?{camp:{choices:cast.choices}}:{})}};
  });
 }
 function render(defs){return '// GENERATED by tools/build-narrative.mjs. Edit approved MD and narrative-intake.json, not this file.\n'+
@@ -158,13 +164,16 @@ export function buildProduct(){
  const defs=makeDefinitions(manifest,read,(w,l)=>{if(!Number.isInteger(w)||w<0||w>=6||!Number.isInteger(l)||l<1||l>worldSize(w))throw Error('Invalid card anchor');return levelAt(w,l);},(f,e,i)=>{
   const label=e.id+':'+i,v=f.visual;
   if(!Object.hasOwn(WHO,f.who))throw Error('Unknown speaker: '+label+' '+f.who);
-  for(const key of [v.background,v.cg].filter(Boolean)){
+  for(const key of [v.background,v.cg,v.cgMotion].filter(Boolean)){
+   if(key===v.cgMotion&&key==='scene.c1-p01.join.fox.cg.motion'&&e.id==='join_fox')continue;
    if(!/^[a-z0-9-]+$/.test(key))throw Error('Invalid background key '+key);
    if(key==='black')continue; // Solid-color opening beat; no image asset is required.
    const region=backgroundRegion.get(key);
    if(region&&e.source.regionId&&region!==e.source.regionId)throw Error('Background regionId mismatch '+label+' '+key+' '+region+' != '+e.source.regionId);
-   checkArt('./assets/town/story-'+key+'.webp',sw,label);
+   const inlineStill=key===v.cg && Object.hasOwn(VN_STANDALONE_CG_ART,key);
+   checkArt(inlineStill?VN_STANDALONE_CG_ART[key]:'./assets/town/story-'+key+'.webp',sw,label);
   }
+  if(v.cgMotion==='black')throw Error('Invalid motion CG '+label);
   for(const a of v.actors??[]){
   if(a.who==='cmd'||!Object.hasOwn(VN_STILLS,a.who)||!validExpr.has(a.expression??'normal'))throw Error('Unknown or prohibited actor/expression '+label+' '+a.who);
    if(a.motion)throw Error('Motion requires explicit delivery support '+label);
@@ -173,6 +182,13 @@ export function buildProduct(){
    if(a.fallbackArt)checkArt(resolvePoseArt(a.fallbackArt),sw,label);
   }
  });
+ // Reserved picture places take over only once their art is an approved delivery.
+ const ready=readySlots(artDelivery);
+ for(const d of defs){
+  const id=d.id.slice('narrative-scene:'.length),frames=applySlots(id,d.data.frames,ready);
+  for(const [i,f] of frames.entries())if(f!==d.data.frames[i])checkArt('./assets/town/story-'+(f.visual.cg??f.visual.background)+'.webp',sw,id+':'+i);
+  d.data.frames=frames;
+ }
  // Run the same schema, typed conditions and references as the game.
  compileCatalog({schemaVersion:1,rulesVersion:1,profile:'product',definitions:[...walletDefinitions(),...rosterDefinitions(),...defs]}, {schemas:{...walletSchemas,...rosterSchemas,...narrativeContracts.schemas},variables:narrativeContracts.variables});
  return render(defs);

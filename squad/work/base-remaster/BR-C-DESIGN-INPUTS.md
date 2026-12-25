@@ -64,7 +64,7 @@ node squad/work/base-remaster/inspect-design-data.mjs remaster-batch --batch B02
 기존 위치 안내에 더해 TypeScript 5.8.3 개발 의존성으로 AST/lexical symbol 분석. 구 JS 실행/import 없이 참조 위치·선별 literal·테스트 이름만 출력한다.
 
 ```sh
-npm --prefix squad-next install --ignore-scripts --no-package-lock
+npm --prefix squad/archive/squad-next install --ignore-scripts --no-package-lock
 node squad/work/base-remaster/inspect-legacy-code.mjs deps squad/assets/core.js step
 node squad/work/base-remaster/inspect-legacy-code.mjs deps squad/assets/core.js castHero
 node squad/work/base-remaster/inspect-legacy-code.mjs data squad/assets/roster.js HEROES /mungchi/num

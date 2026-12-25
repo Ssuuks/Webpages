@@ -1,11 +1,26 @@
 // Temporary presentation boundary for the reused renderer and progression screens.
 // BR is the only battle writer. These presentation/record fields never travel back to it.
 import {DT} from '../kernel/contracts.js';
-import {isC1NamedEncounter} from '../c1.js';
+import {EDGE} from './geometry.js';
+import {strikeSpan} from './strike-aim.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
+// Bodies a boss brings into its own fight: walls draw as the shipped road wall, decoys as the boss itself.
+const DUEL_WALLS = new Set(['wall','wall-weak']), DUEL_LOOK = {sentry:{look:'sentry'},snowball:{look:'snowball'},'hot-coal':{look:'coal'},band:{look:'band'},'hot-drum':{elite:'rolling-drum'}};
+const DECOY = 'decoy';
+// Bridge authoritative destruction/contact cues to the existing renderer events.
+// Contact consumption is not a kill and never triggers a second damage event.
+const DRUMS = new Set(['bprop:drum','bprop:roll','bfoe:rolling-drum','bfoe:cart']);
+function explosionCue(c, touch=false) {
+  if (c.def === 'bfoe:bomb') return {t:'bomb',x:c.x,z:c.z,r:2.2,touch};
+  if (DRUMS.has(c.def)) return {t:'blast',x:c.x,z:c.z,r:touch?0.8:2.2,by:touch?'contact':'shot'};
+  return null;
+}
+/** Presentation facts of a styled boss (projection `boss.duel`); a boss without a duel keeps its shipped shape. */
+const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
 
-export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo}={}){
+/** 전투 화면이 읽는 표시용 상태의 처음 값을 만든다. */
+export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.mapId}={}){
   const out={
     L:level.L,t:0,tick:0,phase:'run',endT:0,cause:'',speed:level.speed,arenaZ:level.arenaZ,stopZ:level.arenaZ+6,
     fireLv:fire,params:level.params,squad:{x:0,z:0,vx:0,vz:level.speed,n:0,peak:0,sp:[],tier:0,pool:0},
@@ -13,6 +28,8 @@ export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo}={}){
     ev:[],boss:null,hero:hero?{...hero,charge:0,act:0,T:0,cd:0}:null,
     stats:{kills:0,gained:0,lost:0,healed:0,coins:0,crates:0,gates:0,bossT:0,spGot:0,spLost:0,spUp:0,heroUses:0,flips:0,dmg:{},kb:{},lostBy:{},spPk:{},segs:[]},
   };
+  if(mapId)out.mapId=mapId;
+  if(level.battleProfile)out.battleTag=level.tag;
   if(level.cycle>1)out.cyc=level.cycle;
   if(ammo)out.ammo=ammo;
   if(pets.length)out.pet={...pets[0],procs:0};
@@ -22,14 +39,18 @@ export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo}={}){
   return out;
 }
 
+/** 자동 시연 때 부대가 갈 자리를 고른다(이득 큰 게이트, 예고 피하기). */
 export function campaignBotInput(screen) {
   const q=screen.squad;
   const row=screen.rows.find(r=>!r.done&&r.z>=q.z&&r.z-q.z<16);
   const good=c=>c.op==='mul'?q.n*c.v:c.op==='div'?q.n/c.v:c.op==='unit'?q.n+8:q.n+c.v;
   const cell=row?.cells.reduce((a,b)=>good(a)>=good(b)?a:b);
   let tx=cell?(cell.x0+cell.x1)/2:screen.phase==='arena'?(screen.boss?.x??0):0;
-  const warn=screen.newTelegraphs?.find(t=>t.kind!=='summon'&&t.at>screen.t&&Math.abs((t.x??0)-tx)<2);
-  if(warn) tx=(warn.x??0)>=0?-3.6:3.6;
+  // Leave the drawn shapes: the spot nearest to where the bot wants to be, all warnings first, else the one judged next.
+  const live=(screen.newTelegraphs??[]).filter(t=>!['summon','light'].includes(t.kind)&&t.judgeAt>=screen.t&&(t.shape==='line'||t.shape==='circle'));
+  const spot=list=>{const spans=list.map(t=>strikeSpan({kind:t.shape,width:{value:t.width},radius:{value:t.radius}},t,q.z)).filter(Boolean);
+    return [tx,...spans.flatMap(s=>[s[0]-.1,s[1]+.1])].filter(x=>Math.abs(x)<=EDGE&&spans.every(s=>x<s[0]||x>s[1])).sort((a,b)=>Math.abs(a-tx)-Math.abs(b-tx))[0];};
+  if(live.length){const next=Math.min(...live.map(t=>t.judgeAt));tx=spot(live)??spot(live.filter(t=>t.judgeAt<=next+.05))??tx;}
   // The movement engine itself applies the original capped target-following speed.
   return {tx,skill:true};
 }
@@ -48,45 +69,116 @@ export function bossPatternStates(screen, count) {
   return states;
 }
 
+// Read-only animation derived from a successful engine resolution and its
+// prior telegraph. Never infer a charge from a coordinate jump alone.
+export function chargeMotionForCue(cue, telegraphs, oldBoss, boss, now) {
+  if (cue?.kind !== 'pattern' || !cue.ok || !oldBoss || !boss ||
+      boss.id !== oldBoss.id || boss.dead || boss.hp <= 0) return null;
+  const warning = telegraphs?.find(t => t.source === 'boss' && t.kind === 'charge' && t.pat === cue.pat);
+  if (!warning || Math.hypot(boss.x - oldBoss.x, boss.z - oldBoss.z) < .12) return null;
+  return { pat:cue.pat, fromX:oldBoss.x, fromZ:oldBoss.z, toX:boss.x, toZ:boss.z, at:now };
+}
+export const CHARGE_SLIDE = .26, CHARGE_SETTLE = .26;
+/** 돌진한 보스를 화면에서 어디에 어떤 자세로 그릴지 계산한다(표시 전용). */
+export function bossChargePose(motion, boss, now) {
+  if (!motion || !boss || boss.hp <= 0 || boss.dead) return null;
+  const age = Math.max(0, now - motion.at);
+  if (age >= CHARGE_SLIDE + CHARGE_SETTLE) return null;
+  const t = Math.min(1, age / CHARGE_SLIDE), progress = t*t*(3-2*t);
+  const settle = Math.max(0, (age-CHARGE_SLIDE)/CHARGE_SETTLE);
+  return {x:motion.fromX + (boss.x-motion.fromX)*progress,
+    z:motion.fromZ + (boss.z-motion.fromZ)*progress, progress, settle,
+    travelling:t < 1,
+    lift:t < 1 ? .34*Math.sin(Math.PI*t) : Math.max(0, Math.sin(Math.PI*2*settle)) * .42 * (1-settle),
+    squash:t < 1 ? 1 : 1 - .14*Math.max(0, 1-4*settle)};
+}
+
+// 표시 전용: 병력이 많을수록 한 발의 무게를 크게 보여 준다(10명 0.2 → 약 3,000명 1). 피해 계산과 무관.
+export const hitForce=n=>Math.max(.2,Math.min(1,.2+.8*(Math.log10(Math.max(10,n))-1)/2.5));
+/** 전투 엔진의 최신 상태를 화면용 상태에 옮긴다. */
 export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
-  const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets;
-  screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;screen.cause=p.cause??'';
-  Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,
+  const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs;
+  // The runtime's terminal cause is the generic 'wipe'. Keep the specific
+  // last loss/gate cue across the frozen result-animation ticks.
+  const keepLoss=oldPhase==='lost'&&p.phase==='lost'&&p.tick>=oldTick&&p.cause==='wipe'&&screen.cause&&screen.cause!=='wipe';
+  screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;if(!keepLoss)screen.cause=p.cause??'';
+  if(p.growth){
+    screen.growth=p.growth;
+    if(!events || p.tick<oldTick) screen.growthFlashUntil=0;
+  }else if(screen.growth){delete screen.growth;delete screen.growthFlashUntil;}
+  Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,recoveryRate:p.squad.recoveryRate,autoRecoveryRate:p.squad.autoRecoveryRate,
     vz:oldTick+1===p.tick?(p.squad.z-lastZ)/DT:p.phase==='run'?screen.speed:0,
     // Shot tier tracks troop count; only actual weapon crate upgrades drive this chip.
     tier:Math.max(0,Math.min(3,p.squad.weaponRank??0)),
     sp:p.squad.specials.map(o=>({id:o.order,k:tail(o.kind),lv:o.lv,cd:0}))});
-  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act});
+  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act,skillGain:p.hero.skillGain??0,
+    x:p.hero.x,z:p.hero.z,offsetZ:Number.isFinite(p.hero.z)?p.hero.z-p.squad.z:undefined});
   // Only the active shot-gate projection writes cell values; the old
   // implementation scanned every cell and constructed keys on every tick.
   screen.rows.forEach((row,ri)=>{row.done=ri<p.field.row||p.phase!=='run';});
+  // A cell that rose this tick flashes, clicks and sparks; a red one that is full says MAX. A restored screen stays silent.
+  const gateEv=[];
   for(const g of p.gates){
-    const c=screen.rows[g.row]?.cells[g.cell];
-    if(c)c.v=Math.floor(g.value-(p.drain[g.row+':'+g.cell]??0)+1e-9);
+    const row=screen.rows[g.row],c=row?.cells[g.cell];
+    if(!c)continue;
+    const was=c.v;
+    c.v=Math.floor(g.value-(p.drain[g.row+':'+g.cell]??0)+1e-9);
+    if(!events||p.tick!==oldTick+1||c.v<=was)continue;
+    const at={row:row.id,v:c.v,x:(c.x0+c.x1)/2,z:row.z};
+    c.hitT=p.t;
+    gateEv.push({t:'tick',...at});
+    if(c.v>=c.cap&&c.v0<0&&c.cap>0)gateEv.push({t:'capped',...at});
   }
-  screen.foes=p.foes.map(o=>{const id=tail(o.def);return {id:o.id,kind:normal.has(id)?id:'grunt',
-    ...(normal.has(id)?{}:{elite:id}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:-9,seed:o.id};});
+  // Duel scenery keeps its own projection; all actual consecutive-tick hits retain the flash and sound cue.
+  const liveStep=events&&p.tick===oldTick+1;
+  const oldFoes=new Map((screen.foes??[]).map(f=>[f.id,f])); let foeHits=0;
+  const sceneHp=new Map(screen.duelBodies??[]),scene=p.foes.filter(o=>tail(o.def)===DECOY||DUEL_WALLS.has(tail(o.def)));
+  screen.duelBodies=scene.map(o=>{const was=sceneHp.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return [o.id,{hp:o.hp,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9}];});
+  const hitOf=new Map(screen.duelBodies);
+  screen.bossClones=scene.filter(o=>tail(o.def)===DECOY).map(o=>({id:o.id,x:o.x,z:o.z,hp:o.hp,max:o.maxHp,hitT:hitOf.get(o.id).hitT}));
+  screen.foes=p.foes.filter(o=>!hitOf.has(o.id)).map(o=>{const id=tail(o.def),was=oldFoes.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return {id:o.id,kind:normal.has(id)?id:'grunt',
+    ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),...(o.march?{march:o.march}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
   screen.saws=[];screen.props=[];
   for(const o of p.field.props){
-    if(o.def==='bprop:saw'){screen.saws.push({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.x,xb:o.x});continue;}
+    if(o.def==='bprop:saw'){screen.saws.push({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.sway?.xa??o.x,xb:o.sway?.xb??o.x});continue;}
     const reward=session.rewardInfo(o.rewardKey);
     screen.props.push({id:o.id,kind:reward?(reward.type==='unit'?'cage':'crate'):tail(o.def),x0:o.x-o.halfX,x1:o.x+o.halfX,
       hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward});
   }
+  for(const o of scene)if(DUEL_WALLS.has(tail(o.def)))screen.props.push({id:'duel:'+o.id,kind:'wall',x0:o.x-1.62,x1:o.x+1.62,
+    hp:o.hp,max:tail(o.def)==='wall-weak'?Math.max(o.maxHp,o.hp)*5:o.maxHp,z:o.z,alive:true,hitT:hitOf.get(o.id).hitT});   // the weak wall arrives cracked
+  screen.spits=(p.spitFlights??[]).map(shot=>({...shot,sx:shot.ox,sz:shot.oz,
+    T:shot.at-shot.launchAt,t:shot.at-p.t,r:shot.radius,brSpit:true}));
+  const spitByFoe=new Map();
+  for(const shot of screen.spits)if(shot.sourceId!=null)spitByFoe.set(shot.sourceId,shot);
+  for(const foe of screen.foes)if(foe.kind==='spit'&&spitByFoe.has(foe.id))
+    foe.spitAge=Math.max(0,p.t-spitByFoe.get(foe.id).launchAt);
   screen.battleHostileShots=[];screen.bullets=[];
   const shotLook=p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:rifle'?'m':undefined;
   for(const o of p.projectiles){
     if(o.team==='enemy')screen.battleHostileShots.push(o);
-    else if(o.team==='ally')screen.bullets.push({...o,dx:o.dx,d:0,g:shotLook});
+    else if(o.team==='ally')screen.bullets.push({...o,dx:o.dx,d:0,
+      g:o.source==='body'?shotLook:((o.visualKey==='longRifle'||o.sourceDef==='bspecial:sniper')?'m':undefined)});
   }
+  // A live, consecutive BR projection can feed the existing capped hit flash.
+  // Do not infer hit feedback from a restored snapshot or a different boss.
+  const sameLiveBoss=events&&oldPhase==='arena'&&p.phase==='arena'&&
+    (p.tick===oldTick||p.tick===oldTick+1)&&oldBoss?.hp>0&&p.boss?.hp>0&&
+    !oldBoss.dead&&!p.boss.down&&oldBoss.id===p.boss.id&&oldBoss.def===p.boss.def;
+  const bossHitT=sameLiveBoss
+    ? (p.tick===oldTick+1&&p.boss.hp<oldBoss.hp?p.t:(oldBoss.hitT??-9))
+    : -9;
   // Keep the dead boss position during the existing result animation.
   screen.boss=p.boss?{id:p.boss.id,def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
-    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
+    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,patternRoles:p.boss.patternRoles,chargeInterrupt:p.boss.chargeInterrupt,hitT:bossHitT,...duelFacts(p.boss)}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
+  screen.timedMods=p.timedMods;
+  screen.troopPromotion=p.troopPromotion===true;
   screen.newTelegraphs=p.telegraphs;
-  if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) screen.bossPatternFired=[];
+  if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) { screen.bossPatternFired=[]; screen.bossChargeBlockedUntil=0; }
   screen.bossPatternFired??=[];
+  if (!screen.boss || screen.boss.dead || oldBoss?.id!==screen.boss.id || oldPhase!=='arena' || p.tick<oldTick || (screen.bossCharge && p.t-screen.bossCharge.at > CHARGE_SLIDE+CHARGE_SETTLE+DT)) screen.bossCharge=null;
   screen.battleBodies=p.bodies;
   screen.battleRadius=p.squad.radius;
   screen.battlePhase=p.boss?.phase??null;
@@ -103,19 +195,63 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   screen.stats.lostBy=p.losses;
   screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:x?.type==='lucky'&&x.size===1&&r.claimed?13:0);},0);
   if(p.hero)screen.stats.heroUses=p.hero.uses;
+  const priorFlameZones=screen.battleFlameZones??[];
+  screen.battleFlameZones=p.flameZones??[];
+  // Fire-zombie trail/death ground hazards are hostile, not allied bottles.
+  screen.enemyFireZones=p.enemyFireZones??[];
+  // BR owns the actual toxic area and scheduled pulses. Draw its exact radius
+  // and onset/expiry even on a restored screen; do not resurrect old areas.
+  const priorPools=new Set((screen.pools??[]).map(z=>z.id));
+  screen.pools=(p.toxicZones??[]).map(a=>({id:a.id,x:a.x,z:a.z,radius:a.radius,
+    t:Math.max(0,a.from-p.t),T:a.warning,life:Math.max(0,a.until-p.t),brToxic:true,hit:false}));
+  screen.bossCorrosion=p.bossCorrosion??[];
   const end=session.result();
-  // Non-final named encounters are still ordinary wins; only omit the death presentation.
-  const encounter=end?.mode?.kind==='campaign' && isC1NamedEncounter(end.mode.level,end.mode.cycle);
-  const ev=[];
+  const ev=[...gateEv];
   if(events){
     if(oldPhase==='run'&&p.phase==='arena'&&screen.boss)ev.push({t:'boss',x:screen.boss.x,z:screen.boss.z});
-    if(!['won','lost'].includes(oldPhase)&&p.phase==='won'&&screen.boss&&!encounter)ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
+    // A boss defeat always gets the existing victory burst, including named encounters.
+    // The story can still bring the same character back; this event only drives presentation.
+    if(oldPhase==='arena'&&p.phase==='won'&&p.cause==='boss'&&screen.boss?.dead)
+      ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
     if(oldPhase!=='lost'&&p.phase==='lost')ev.push({t:'lose'});
+    if(foeHits)ev.push({t:'foeHit',n:foeHits});
+    if(p.boss&&!p.boss.down)for(const t of p.telegraphs)if(t.source==='boss'){
+      const key=(t.pat??t.kind)+':'+Math.round((t.judgeAt??t.at)*20); // 같은 예고는 한 번만
+      if(screen.warnHeard?.has(key))continue;
+      (screen.warnHeard??=new Set()).add(key);if(screen.warnHeard.size>40)screen.warnHeard=new Set([key]);
+      if((t.judgeAt??t.at)-p.t>.3)ev.push({t:'bossWarn',warn:(t.judgeAt??t.at)-p.t,kind:t.kind});
+    }
+    if(sameLiveBoss&&p.tick===oldTick+1&&p.boss.hp<oldBoss.hp){
+      const max=p.boss.maxHp||1, dmg=oldBoss.hp-p.boss.hp;
+      ev.push({t:'bossHit',x:p.boss.x,z:p.boss.z,dmg,k:hitForce(p.n)});
+      const a=Math.ceil(oldBoss.hp/max*4),b=Math.ceil(p.boss.hp/max*4);
+      if(b<a&&b>=1)ev.push({t:'bossBreak',x:p.boss.x,z:p.boss.z,left:b});
+    }
     const seenShots=new Set(oldBullets.map(b=>b.id));
     if(screen.bullets.some(b=>!seenShots.has(b.id)))ev.push({t:'shot'});
+    // A new authoritative area means a successful throw; a resumed area's floor
+    // is projected above, but does not replay its bottle animation.
+    if (p.tick>oldTick) for (const area of screen.battleFlameZones) {
+      if (!priorFlameZones.some(z=>z.id===area.id))
+        ev.push({t:'flame',x:area.x,z:area.z,x0:q.x,z0:q.z});
+    }
+    if(liveStep)for(const area of screen.pools)if(!priorPools.has(area.id))ev.push({t:'pool',x:area.x,z:area.z});
     for(const c of session.cues()) {
-      if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
+      if(c.kind==='troopPromotion'&&c.tick===p.tick&&screen.troopPromotionCue!==c.tick+':'+c.threshold){
+        screen.troopPromotionCue=c.tick+':'+c.threshold;
+        ev.push({t:'troopPromotion',threshold:c.threshold,name:c.name,pct:c.pct,x:q.x,z:q.z});
+      }else if(c.kind==='growthStep'&&p.growth&&p.tick>oldTick){
+        screen.growthFlashUntil=p.t+0.8;
+      } else if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
         screen.bossPatternFired[c.pat]=p.t+0.35;
+        ev.push({t:'bossCast',role:p.boss.patternRoles?.[c.pat]??'slam'});
+        const charge=chargeMotionForCue(c,oldTelegraphs,oldBoss,screen.boss,p.t);
+        if(charge) screen.bossCharge=charge;
+      } else if(c.kind==='bossStagger'&&c.charge&&screen.boss&&!screen.boss.dead){
+        screen.bossChargeBlockedUntil=Math.min(c.until,p.t+.9);
+        ev.push({t:'bossBlock',x:screen.boss.x,z:screen.boss.z});
+      } else if(c.kind==='bossRecoil'&&screen.boss&&!screen.boss.dead){
+        ev.push({t:'duelRecoil',x:screen.boss.x,z:screen.boss.z});
       } else if(c.kind==='gate'){
         const row=screen.rows[c.row], cell=row?.cells[c.cell];
         if(cell)ev.push({t:'gate',row:row.id,cell:c.cell,op:c.op,v:c.value,before:c.before,after:c.n,
@@ -124,13 +260,23 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       } else if(c.kind==='gateFlip'){
         const row=screen.rows[c.row],cell=row?.cells[c.cell];
         if(cell)ev.push({t:'flip',row:row.id,v:c.value,cap:c.cap,x:(cell.x0+cell.x1)/2,x0:cell.x0,x1:cell.x1,z:c.z});
+      } else if(c.kind==='contact'&&c.ok&&liveStep){
+        const explosion=explosionCue(c,true);if(explosion)ev.push(explosion);
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
         const id=tail(c.def);
-        ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z});
+        if(id==='hot-drum'||id==='hot-coal'||id==='snowball'||id===DECOY||DUEL_WALLS.has(id)){ev.push({t:'duelBreak',what:id,x:c.x,z:c.z});continue;}
+        const explosion=explosionCue(c);if(explosion&&liveStep)ev.push(explosion);
+        ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z,...(explosion?{explosive:true}:{})});
+      } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
+        const explosion=explosionCue(c);
+        if(explosion){if(liveStep)ev.push(explosion);}else ev.push({t:'propBreak',def:tail(c.def)});
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;
-      } else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:q.x,z:q.z});
+      } else if(c.kind==='shotHit')ev.push({...c,t:'shotHit'});
+      else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
+      else if(c.kind==='heroSkillVfx')ev.push({...c,t:'heroSkillVfx'});
+      else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:screen.hero.x??q.x,z:screen.hero.z??q.z});
       else if(c.kind==='allied'&&c.ok&&c.source&&(c.what==='basic'||c.what==='targeted'))ev.push({t:'vfxCast',source:c.source,sourceId:c.sourceId,sourceDef:c.sourceDef,sourceOrder:c.sourceOrder,ability:c.ability});
     }
     for(const x of q.sp){
