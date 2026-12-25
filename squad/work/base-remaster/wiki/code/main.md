@@ -120,11 +120,11 @@
 | `fxT` |  |  |  |
 | `fxTier` |  |  | same steps as battle/endless-loadout.js tierAt |
 | `ga` |  |  | 낱말 뒤 '이/가'(마지막 글자에 받침이 있으면 '이') |
-| `gateTip` |  |  |  |
 | `gearGap` |  |  | 이 레벨을 맞춘 기대 강화(그 회차)보다 시작 병력·화력이 낮은가 — 진 판에서 '강화하고 다시'를 권할 때 |
 | `goLanding` |  |  | Legacy internal 'title' mode is the game hub, never the external title |
 | `goTitle` |  |  | arrive: 전투를 마치고 돌아온 길 |
 | `gradeOf` |  |  | 등급(ENDGAME.md 23.6): 대상 id에 붙은 가장 높은 강화 — 1 일반 · 2 희귀 · 3 전설(개편 판만, 그 밖은 1) |
+| `guideCount` |  |  |  |
 | `gunChoice` |  |  | 고를 총이 있나 |
 | `gunForRun` |  |  |  |
 | `gunNow` |  |  | 판 안에서는 들고 나온 총 |
@@ -135,6 +135,7 @@
 | `heroLimit` |  |  |  |
 | `heroPoseOf` |  |  | SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄 |
 | `hideEta` |  |  |  |
+| `hudBox` |  |  | 지금 보이는 HUD 줄들을 함께 싸는 네모 |
 | `iconEl` |  |  |  |
 | `invalidateBackupCheck` |  |  |  |
 | `isEndless` |  |  |  |
@@ -214,7 +215,6 @@
 | `pauseSkill` |  |  |  |
 | `pauseStats` |  |  |  |
 | `pct` |  |  |  |
-| `peekText` |  |  | 나침반(유물)이 보여 주는 갈림길 상자 속(fork 이벤트의 reward — 그 순간 얻을 수 있는 것으로, 상자 위 표시와 같은 규칙): '무기 +1단계' · '관통 효과' · '저격수' ·… |
 | `pendingEnding` |  |  | 엔딩을 아직 못 본 끝낸 회차가 있으면(예전에 L60을 넘긴 저장, 결과 화면에서 바로 나간 판) 첫 화면에서 한 번 보여 준다 |
 | `pendingRaidResult` |  |  | 방어전 · 복구전 종료 사실 보관함(save.js v2): 저장 전에 창이 닫혀도 같은 명령 ID(raid:판 번호)로 한 번만 정산한다 |
 | `pendingRun` |  |  |  |
@@ -226,6 +226,7 @@
 | `pickKey` |  |  | 글쇠: 1·2·3 바로 고르기, ←/→(↑/↓) 옮기고 Enter·Space로 고르기, Esc는 일시정지 |
 | `pickSummary` |  |  | 결과 화면 한 줄: '증원 2번 · 무기 · 저격수 · 관통탄'(종류 순서는 카드 순서) |
 | `pickSummaryText` |  |  | 카드 본문은 두 줄로 요약하고, 수치·등급·부가 효과 원문은 아이콘에서 확인한다 |
+| `placeGuide` |  |  | 설명하는 것을 밝게 뚫어 보여 주고, 글은 그것을 가리지 않는 쪽에 둔다 |
 | `playDueStory` |  |  | 못 본 깬 뒤 장면을 보여 주고 이어서 한다 |
 | `playTownEvent` |  |  |  |
 | `popBanner` |  |  |  |
