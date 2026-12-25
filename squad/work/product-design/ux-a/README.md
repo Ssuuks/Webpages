@@ -15,6 +15,6 @@
 ## UX-A02 추가 납품
 - 신규 원본 ImageGen 1장 및 투명 분리 PNG 13종 (패널 3, 카드 3, HUD 5, 슬라이더 2).
 - 총 80개 제품 후보: 기존 원본 재분리 61 + 기존 분리본/공식 원본 6 + 신규 분리 13.
-- 비교 보드: `squad/art-concepts/remaster/batches/UX-A-02/comparison.png`.
+- 비교 보드: [당시 비교 이미지](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/remaster/batches/UX-A-02/comparison.png). 동일 바이트는 [보관 원장](../../../art-concepts/IMAGE-ARCHIVE.json)에 따라 Drive ZIP에도 보존한다.
 - 신규 원본 및 분리본의 SHA-256, 크기, 알파 수치 로컬 검증 및 Drive→GitHub 전달 직전 재검증 완료.
 - 신규 카드 프레임은 실제로 중앙이 투명한 오버레이이며 등급 신규 기능 아님. 모든 후보 제품 미연결.

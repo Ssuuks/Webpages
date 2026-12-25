@@ -42,7 +42,7 @@
 
 ## 후속: 정정면 무장·적군 비율 검수 (2026-12-18)
 
-- 영웅 11인: [정정면 검수 1](hero-front/first-five/hero-armed-front-review-half1.jpg) · [정정면 검수 2](hero-front/BG3-영웅-무장-정정면-2.jpg) · [채택 무장 정리](hero-front/README.md). [#505 CD-HR2](https://github.com/Ssuuks/Webpages/pull/505) 기준. 무전·권투·뿌리·트랩·음공에 총을 덧붙이지 않고, 총기·석궁은 캐릭터의 전방 축을 향한 정면 작화로 검수한다.
+- 영웅 11인: [정정면 검수 1](hero-front/first-five/hero-armed-front-review-half1.jpg) · [정정면 검수 2](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/hero-front/BG3-%EC%98%81%EC%9B%85-%EB%AC%B4%EC%9E%A5-%EC%A0%95%EC%A0%95%EB%A9%B4-2.jpg) · [채택 무장 정리](hero-front/README.md). [#505 CD-HR2](https://github.com/Ssuuks/Webpages/pull/505) 기준. 무전·권투·뿌리·트랩·음공에 총을 덧붙이지 않고, 총기·석궁은 캐릭터의 전방 축을 향한 정면 작화로 검수한다.
 - 일반·특수 적 18종: [정정면 검수판](enemy-front/BG3-05-enemies-front-review-v3.jpg) · [ID와 보완 상태](enemy-front/README.md). 기존 #507 초벌 3/4 시트와 구분하여 별도 보존한다. 균사 추가 보정은 v3b이며, 기본·얼음·분열과 전후 장비 연속성은 추가 검수 대상이다.
 - 장식 없는 정수리와 골반은 가려진 경우 정량 미검증이다. 정정면 후보 승인 전 정후면·좌/우 방향과 실제 도트 프레임에는 적용하지 않는다. 이 이미지 등록은 무장 설계/제품 머지, 히트박스, 발사 원점, 게임 변경을 포함하지 않는다.
 
@@ -55,7 +55,7 @@
 
 ## v5 · 영웅 SD 정면 마무리 검수
 
-[영웅 11인 원화](revision-v5/hero-front-v5-review.png) · [42px 전후](revision-v5/hero-42px-v4-v5.png) · [원본과 기준](revision-v5/README.md). 적은 v4 개선판을 유지한다. 도트화·본편 반영은 하지 않았다.
+[영웅 11인 원화](revision-v5/hero-front-v5-review.png) · [42px 전후](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/hero-42px-v4-v5.png) · [원본과 기준](revision-v5/README.md). 적은 v4 개선판을 유지한다. 도트화·본편 반영은 하지 않았다.
 
 ## BG3 영웅 SD 무기·공구 원화
 
@@ -72,3 +72,5 @@
 ## 적·탈것 정면 SD 정리판 (2026-12-18)
 
 - [기본 적 4종 비율 보정과 탈것 3종 정면 시안](front-review/README.md). 원화 참조만 등록하며 제품 바인딩과 기존 원화는 유지한다.
+
+**2026-12-25 보관 정리:** 현재 도트화 입력은 engine-pilots의 사용자 승인 manifest만 사용한다. 초기 영웅 원화·정정면 후보와 v4/v5 비교 이전 개별 시안은 Drive 보관으로 옮겼다. 대표 비교판과 제작 승인본은 유지하고 원본이 필요한 경우 원장을 통해 정확히 복원한다. [보관 원장](../IMAGE-ARCHIVE.json).

@@ -2,7 +2,7 @@
 
 #212의 mobile-review.webp를 정적 배치 참고로 보존합니다. 360px 너비, 하단 30% 대화 영역에서 다섯 인연 그림의 얼굴과 주요 행동은 가려지지 않는 배치로 확인됐습니다.
 
-![방울 CG 모바일 정적 검토](mobile-review.webp)
+![방울 CG 모바일 정적 검토](https://raw.githubusercontent.com/Ssuuks/Webpages/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/penguin/mobile-review.webp)
 
 ## 인계 기준
 

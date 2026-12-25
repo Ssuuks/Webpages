@@ -13,9 +13,9 @@
 각 390×844 SVG에는 원본 1672×941 WebP와 cast/신규 atlas/overlay 실제 바이트를 포함한다. 위/아래 overview 및 normal zoom(390/360, 폭 360 scene) 전후의 같은 위치·원화·인물. SVG2 지원 브라우저로 raw 열람. GitHub 이미지 preview가 data URI를 제한하면 [review.html](review.html)에서 확인/PNG export. 이는 제품 screenshot이 아니며 실제 viewport/DOM/agent/시설/경보/파견/phase baseline을 실행한 결과가 아니다.
 | | 천막 | 목재 |
 |---|---|---|
-| 보리 | [붕대 정리](captures/tent-bori.svg) | [물 건넴](captures/wood-bori.svg) |
-| 방울 | [광장 기록, 무전탑 잠김](captures/tent-penguin.svg) | [무전탑 수신, 해금된 경우](captures/wood-penguin.svg) |
-| 모루 | [펀치](captures/tent-fox.svg) | [배식](captures/wood-fox.svg) |
+| 보리 | [붕대 정리](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/tent-bori.svg) | [물 건넴](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/wood-bori.svg) |
+| 방울 | [광장 기록, 무전탑 잠김](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/tent-penguin.svg) | [무전탑 수신, 해금된 경우](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/wood-penguin.svg) |
+| 모루 | [펀치](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/tent-fox.svg) | [배식](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/wood-fox.svg) |
 
 ## 품질·결손
 실제 배경/캐스트/초상/atlas를 직접 열람했다. 새로운 전체 배경이나 다른 얼굴을 그리지 않았다. 두 번째 생성 시안은 기존 캐릭터와 마을을 재해석하여 폐기했다. BA는 기존 건물과 규모 차이를 둔 국소 생활 작업대이며 기존 건물/클릭을 대체하지 않는다. BP04/BP05는 대체 후보로, 장면에서 동일 로그판/샌드백을 중복 배치하지 않는다. BP01 붕대 의료 가방, BP02 물 대야, BP03 휴대 무전기, BP06 조리 도구 후보.
@@ -30,8 +30,8 @@
 
 | 인물 | 천막 v1/v2 | 목재 v1/v2 |
 |---|---|---|
-| 보리 | [비교](captures/compare-tent-bori.svg) | [비교](captures/compare-wood-bori.svg) |
-| 방울 | [비교](captures/compare-tent-penguin.svg) | [비교](captures/compare-wood-penguin.svg) |
-| 모루 | [비교](captures/compare-tent-fox.svg) | [비교](captures/compare-wood-fox.svg) |
+| 보리 | [비교](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/compare-tent-bori.svg) | [비교](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/compare-wood-bori.svg) |
+| 방울 | [비교](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/compare-tent-penguin.svg) | [비교](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/compare-wood-penguin.svg) |
+| 모루 | [비교](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/compare-tent-fox.svg) | [비교](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-representative/captures/compare-wood-fox.svg) |
 
 잔여: 고해상도 원본 직접 등록, 실제 배경 렌더/색상 swatch/접지/가림 검증, 캐릭터 팔 마스크 개선과 역할 식별, 실제 제품 모바일 및 성능. 동일 수량의 BA 대안을 양산하지 않는다. BP04/BP05는 대체 후보이며 배경 비교에서 현재 미사용. G1 및 DR10/BR5/7 승인 전 범위 확대·런타임 등록 금지.
