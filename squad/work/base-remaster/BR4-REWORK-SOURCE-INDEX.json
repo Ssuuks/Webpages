@@ -1220,7 +1220,7 @@
         "condition: \"joined(mungchi) AND seen(dawn1_2) AND 마을에서 뭉치 현장 가능\"",
         "requiredJoins: [\"mungchi\"]",
         "requiredSeen: [\"dawn1_2\"]",
-        "purpose: \"레이더·지워진 무전 이후 직접 반응\"",
+        "purpose: \"빙수에게 가짜 교대가 통하지 않은 뒤 직접 반응\"",
         "cue: \"장면 내용을 생각하며 지휘관에게 말함\"",
         "skipReplay: \"선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음\"",
         "variants: \"나비·방울의 동시 소유 전제 없음; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체\""

@@ -9,7 +9,7 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **342개 장면 · 1771프레임 · 배경 키 30개 · 배우 아트 키 27개.** C02 별도 실제 등록: **39개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **342개 장면 · 1773프레임 · 배경 키 30개 · 배우 아트 키 27개.** C02 별도 실제 등록: **39개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
 C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · 대장과 동료 9 · 해금 장면 11 · 마을 귀환 7 · 합류 11 · 인연 43 · 모닥불 26 · 일상 160
 <!-- narrative-summary:end -->
@@ -63,17 +63,17 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
-| [`boss_p02_l05`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L05` | `after` `(회차 = 1 그리고 클리어 = 20)` | 4 | `p02-watchtower` | `fullbody.bingsu.vn.general` · `clean:mungchi` |
-| [`boss_p02_l10`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L10` | `after` `(회차 = 1 그리고 클리어 = 25)` | 3 | `p02-watchtower` | `fullbody.bingsu.vn.general` |
-| [`boss_p02_l15`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L15` | `after` `(회차 = 1 그리고 클리어 = 30)` | 3 | `p02-comms` | `fullbody.bingsu.vn.general` |
+| [`boss_p02_l05`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L05` | `after` `(회차 = 1 그리고 클리어 = 20)` | 3 | `p02-watchtower` | `fullbody.bingsu.vn.general` · `clean:mungchi` |
+| [`boss_p02_l10`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L10` | `after` `(회차 = 1 그리고 클리어 = 25)` | 3 | `p02-watchtower` | `fullbody.bingsu.vn.general` · `clean:mungchi` |
+| [`boss_p02_l15`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L15` | `after` `(회차 = 1 그리고 클리어 = 30)` | 7 | `p02-comms` | `fullbody.bingsu.vn.general` · `clean:mungchi` |
 | [`c1p02_ep0`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP0 — 마을의 아침 / L1 출격 전` | `card` `(회차 = 1 그리고 진입 = 16 그리고 클리어 = 15)` | 15 | `town-plaza` · `p02-outskirts` | `clean:fox` · `clean:mungchi` · `fullbody.resident.vn.base` |
 | [`br_p02_chief`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬` | `after` `first-raid-safe-return` | 8 | `town-plaza` | `fullbody.p01Elder.vn.base` · `fullbody.resident.vn.base` · `clean:mungchi` |
 | [`raid_form`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬` | `after` `(회차 = 1 그리고 클리어 = 20)` | 24 | `town-night` · `town-plaza` | `fullbody.resident.vn.base` · `fullbody.bcast.vn.base` · `fullbody.p01Elder.vn.base` · `clean:fox` · `clean:bori` · `clean:mungchi` |
 | [`c1p02_ep2`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP2 — 경계탑 / L10 전후` | `card` `(회차 = 1 그리고 진입 = 25 그리고 클리어 = 24)` | 7 | `p02-outskirts` | `clean:mungchi` |
 | [`c1p02_ep2_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L10 승리 뒤 — 경계 초소.**` | `after` `(회차 = 1 그리고 클리어 = 25)` | 1 | `p02-watchtower` | — |
 | [`c1p02_arsenal`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L16 출격 전 — 무기고 앞.**` | `card` `(회차 = 1 그리고 진입 = 31 그리고 클리어 = 30)` | 8 | `p02-outskirts` | `clean:mungchi` · `clean:penguin` |
-| [`dawn1_2`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 후반 — dawn1_2 / 교대와 여명` | `after` `(회차 = 1 그리고 클리어 = 35)` | 13 | `p02-watchtower` · `p02-dawn` · `p02-comms` | `clean:nabi` · `fullbody.bingsu.vn.king` · `clean:mungchi` · `clean:penguin` |
-| [`c1p02_bingsu_before`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 — dawn1_2 / L20 대왕 빙수, 여명` | `card` `(회차 = 1 그리고 진입 = 35 그리고 클리어 = 34)` | 15 | `p02-watchtower` | `clean:nabi` · `clean:penguin` · `clean:mungchi` · `fullbody.bingsu.vn.general` · `fullbody.bingsu.vn.king` |
+| [`dawn1_2`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 후반 — dawn1_2 / 교대와 여명` | `after` `(회차 = 1 그리고 클리어 = 35)` | 8 | `p02-watchtower` · `p02-dawn` | `clean:nabi` · `fullbody.bingsu.vn.king` · `clean:mungchi` · `clean:penguin` |
+| [`c1p02_bingsu_before`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 — dawn1_2 / L20 대왕 빙수, 여명` | `card` `(회차 = 1 그리고 진입 = 35 그리고 클리어 = 34)` | 16 | `p02-watchtower` | `clean:nabi` · `clean:penguin` · `fullbody.bingsu.vn.general` · `clean:mungchi` · `fullbody.bingsu.vn.king` |
 | [`br_penguin_discover`](../../../assets/catalog/narrative-product.js) | [penguin.md](../cast/penguin.md) · `### br_penguin_discover` | `card` `(회차 = 1 그리고 진입 = 30 그리고 클리어 = 29)` | 12 | `p02-comms` | `clean:penguin` |
 
 ## 본편 순서 검수 · P02–P06
@@ -98,7 +98,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 | [`boss_p03_l05`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P03-L05` | `after` `(회차 = 1 그리고 클리어 = 40)` | 3 | `p03-street` | `fullbody.jangchang.vn.general` · `clean:mungchi` |
 | [`boss_p03_l10`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P03-L10` | `after` `(회차 = 1 그리고 클리어 = 45)` | 7 | `p03-street` | `clean:cat` · `fullbody.jangchang.vn.general` · `clean:mungchi` |
 | [`p03_l15_boss_encounter`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P03-L15` | `card` `(회차 = 1 그리고 진입 = 50 그리고 클리어 = 49)` | 8 | `p03-street` | `clean:cat` · `fullbody.jangchang.vn.general` · `clean:mungchi` |
-| [`boss_p03_l15`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P03-L15` | `after` `(회차 = 1 그리고 클리어 = 50)` | 1 | `p03-street` | `fullbody.jangchang.vn.general` |
+| [`boss_p03_l15`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P03-L15` | `after` `(회차 = 1 그리고 클리어 = 50)` | 4 | `p03-street` | `fullbody.jangchang.vn.general` · `clean:cat` · `clean:mungchi` |
 | [`br_p03_city_entry`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP0 — 집을 지으러 가자 / L1 전` | `card` `(회차 = 1 그리고 진입 = 36 그리고 클리어 = 35)` | 10 | `town-plaza` | `fullbody.chief.vn.base` · `clean:fox` · `clean:mungchi` · `clean:penguin` |
 | [`c1p03_ep3`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP3 — L15 마을 행정부` | `after` `(회차 = 1 그리고 클리어 = 50)` | 23 | `town-lit` | `clean:cat` · `clean:fox` · `clean:mungchi` · `clean:nabi` · `clean:bori` · `fullbody.chief.vn.base` |
 | [`c1p03_ep4`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 — L20 와장창 / dawn1_3 전반` | `card` `(회차 = 1 그리고 진입 = 55 그리고 클리어 = 54)` | 17 | `p03-office` | `clean:cat` · `fullbody.jangchang.vn.general` · `clean:mungchi` · `fullbody.jangchang.vn.king` |

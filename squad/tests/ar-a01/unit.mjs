@@ -800,12 +800,12 @@ test('P02 appointment waits for a settled first defense and safe town, never a s
   assert.deepEqual(sc.data.condition,{kind:'fact',fact:{kind:'first-raid-safe-return'}});
   assert.ok(productFrames('br_p02_chief').length>0);
 });
-test('P02 boss aftermath: record gap is mandatory at L35 and absent speakers are replaced',async()=>{
+test('P02 boss aftermath closes L35 with the companions it involves',async()=>{
   assert.equal(productScene('dawn1_2').data.trigger,'after');
   assert.equal(conditionFor('dawn1_2','max-cleared-level').value,35);
   assert.ok(productFrames('c1p02_bingsu_before').some(x=>x.who==='penguin'&&x.text.includes('이상해요. 교대한 표시가 하나도 없어요.')));
   assert.ok(productFrames('dawn1_2').some(x=>x.who==='bingsu'));
-  assert.ok(productFrames('dawn1_2').some(x=>x.who==='nabi'));
+  assert.ok(productFrames('dawn1_2').some(x=>x.who==='penguin'));
 });
 
 test('P02 first defense and appointment through actual owners: loss blocks, saved win permits one scene',async()=>{

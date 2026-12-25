@@ -152,7 +152,9 @@ test('early field beats are chapter cards, without adding hard dependencies to l
   assert.equal(byId('dawn2_1').after,'c02p01_crossing');
   assert.equal(byId('dawn2_2').after,'br_click_discover');
   assert.equal(byId('c02p03_trace').after,'dawn2_2');
-  assert.doesNotMatch(text('c02p02_relay'),/빙수|대장님/);
+  // The captain is mentioned before she is found, but nothing here ties her to Bingsu.
+  assert.match(text('c02p02_relay'),/우리 대장님도/);
+  assert.doesNotMatch(text('c02p02_relay'),/빙수/);
   assert.match(text('c02p03_approach'),/따라와/);
   assert.doesNotMatch(text('c02p03_trace'),/따라와/);
   // 이슬 talks casually with the squad in both chapters; the one formal line is her running joke.
@@ -210,7 +212,8 @@ test('C02 main line keeps its reasons and stages approved boss forms and effects
   assert.match(text('c02p05_hq_approach'),/이미 끝났어.*책임자님\?.*네 상사였어/);
   assert.doesNotMatch(text('c02p05_hq_approach'),/제가 쳤/);
   assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*……언니\?/);
-  assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*……대장님.*살아 있었다/);
+  assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*……대장님.*……점호\. 하나\..*둘\..*셋!.*교대 왔습니다.*문 앞 눈은 이제 제가.*살아 있었다/);
+  assert.match(text('deulkkak'),/없던 걸로 하면 됐어/);
   assert.ok(scenes.flatMap(s=>s.frames).every(f=>f.who!=='narr'||!/지휘관|부대[가는]/.test(f.text)));
   const art=id=>byId(id).frames.flatMap(f=>f.visual.actors??[]).map(a=>a.art);
   assert.ok(art('c02p01_roadblock').includes('fullbody.urak.vn.king'));

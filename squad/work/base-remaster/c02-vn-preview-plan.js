@@ -85,6 +85,7 @@ export const C02_VN_PLAN = {
       f('**진입.**','방울이 무전으로 한 구역씩 불렀다. 대답이 온 구역에서 또 다른 목소리가 들렸다. 먼저 대답한 사람이 옆 사람에게 무전기를 돌리고 있었다.','narr','p02-outskirts',{actors:['penguin:serious'],cue:fx(fade)}),
       f('**진입.**','방울이 인원수만 적으려던 손을 멈췄다.','narr','p02-outskirts',show('penguin:serious')),
       f('**진입.**',1,'penguin','p02-outskirts',show('penguin:serious')),
+      f('**진입.**',2,'penguin','p02-outskirts',show('penguin','nabi')), f('**진입.**',3,'nabi','p02-outskirts',show('penguin','nabi')),
     ]),
     daily(3,castScene('click','br_click_settle','우리 동네 좋다','safeReturn','br_click_discover','town-plaza',[
       authored(0,'narr',null,{beats:{0:show('click'),1:show('resident')}}), authored(1,'click'), authored(4,'narr',null,show('click')), authored(5,'click',null,show('click:happy')),
@@ -95,8 +96,11 @@ export const C02_VN_PLAN = {
     scene('dawn2_2','대답이 돌아오는 점호','postClear','br_click_discover','p02-watchtower',[
       f('빙수가 무너졌다.','빙수가 무너졌다. 얼음이 떨어져 나간 자리에 사람 얼굴이 있었다. 나비가 먼저 총을 내렸다.','narr',null,{cue:fx(shake()),beats:{0:show('bingsu!king'),2:show('nabi:serious')}}),
       f('빙수가 무너졌다.',0,'nabi',null,close('thigh','nabi:sad')), f('빙수가 무너졌다.','방울이 뒤늦게 알아봤다.','narr',null,show('penguin:sad')),
-      f('3. 대표 대사 후보:',0,'bingsu'), f('3. 대표 대사 후보:',1,'penguin',null,show('nabi','penguin:serious')),
-      f('3. 대표 대사 후보:',2,'nabi',null,show('nabi','penguin')),
+      // Nobody answered this roll call in C01 L35. Here the two of them do.
+      f('3. 대표 대사(',0,'bingsu'), f('3. 대표 대사(',1,'nabi',null,show('nabi:serious','penguin:sad')),
+      f('3. 대표 대사(',2,'penguin',null,show('nabi:serious','penguin:serious')), f('3. 대표 대사(',3,'bingsu'),
+      f('3. 대표 대사(',4,'penguin',null,show('nabi','penguin:serious')), f('3. 대표 대사(',5,'nabi',null,show('nabi','penguin')),
+      f('3. 대표 대사(',6,'penguin',null,show('nabi','penguin')),
       f('4. 보리가 숨을 확인했다','보리가 숨을 확인했다. 살아 있었다.','narr',null,show('bori:serious')), f('4. 보리가 숨을 확인했다',0,'bori',null,show('bori:serious')),
       f('4. 보리가 숨을 확인했다','들것에 태워 마을로 옮겼다.','narr'), f('4. 보리가 숨을 확인했다','보건소 침대에 눕혔다.','narr','town-plaza',show('bori')),
       f('4. 보리가 숨을 확인했다',1,'bori','town-plaza',show('bori')),

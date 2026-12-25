@@ -153,7 +153,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p02-captain-relief.webp`
 - **참조:** 빙수 `squad/art-concepts/br-boss/bingsu/bingsu-human-board-v01.webp`(왼쪽 전신과 오른쪽 얼굴만 참고, 글자와 색상표는 무시), 나비 `squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png`, 방울 `squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png`, 장소 `squad/assets/town/story-p02-watchtower.webp`
-- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……많이 기다렸지. 미안하다."
+- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……점호. 하나.", "……다 있군. 많이 기다렸지. 미안하다."
 
 **생성 요청**
 

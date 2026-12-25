@@ -987,9 +987,9 @@ requiredSeen: ["dawn1_2"]
 cycleLStars: "1회차 2장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "레이더·지워진 무전 이후 직접 반응"
+purpose: "빙수에게 가짜 교대가 통하지 않은 뒤 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"기지에서 무전 기록이 비어 있던 부분을 찾았잖아. 그날 무슨 일이 있었는지 꼭 알아내면 좋겠어."}]
+lines: [{"who":"mungchi","text":"빙수한테 교대 왔다고 했는데 안 속더라. 나 연기 잘하는데!"}]
 cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"

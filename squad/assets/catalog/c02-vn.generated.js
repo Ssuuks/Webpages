@@ -27,7 +27,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1751
+            1752
           ]
         },
         "frames": [
@@ -226,7 +226,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1753
+            1754
           ]
         },
         "frames": [
@@ -529,9 +529,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1785,
             1786,
-            1787
+            1787,
+            1788
           ]
         },
         "frames": [
@@ -618,7 +618,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1755
+            1756
           ]
         },
         "frames": [
@@ -736,7 +736,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1757
+            1758
           ]
         },
         "frames": [
@@ -969,7 +969,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1759
+            1760
           ]
         },
         "frames": [
@@ -1308,7 +1308,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1808
+            1809
           ]
         },
         "frames": [
@@ -1404,6 +1404,44 @@ export const C02_PREVIEW_REGIONS = [
                   "art": "penguin",
                   "slot": "center",
                   "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "penguin",
+            "text": "우리 대장님도 어디서 듣고 계실까요?",
+            "visual": {
+              "background": "p02-outskirts",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "nabi",
+                  "art": "nabi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "nabi",
+            "text": "…들으면 한마디 하겠지. ‘지금부터 짧게.’",
+            "visual": {
+              "background": "p02-outskirts",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "nabi",
+                  "art": "nabi",
+                  "slot": "right"
                 }
               ]
             }
@@ -1630,9 +1668,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1820,
-            1824,
-            1825
+            1821,
+            1825,
+            1826
           ]
         },
         "frames": [
@@ -1713,7 +1751,57 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "bingsu",
-            "text": "……많이 기다렸지. 미안하다.",
+            "text": "……점호. 하나.",
+            "visual": {
+              "background": "p02-watchtower",
+              "cg": "c02-p02-captain-relief"
+            }
+          },
+          {
+            "who": "nabi",
+            "text": "둘.",
+            "visual": {
+              "background": "p02-watchtower",
+              "actors": [
+                {
+                  "who": "nabi",
+                  "art": "nabi",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "right",
+                  "expression": "sad"
+                }
+              ]
+            }
+          },
+          {
+            "who": "penguin",
+            "text": "셋!",
+            "visual": {
+              "background": "p02-watchtower",
+              "actors": [
+                {
+                  "who": "nabi",
+                  "art": "nabi",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "right",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "bingsu",
+            "text": "……다 있군. 많이 기다렸지. 미안하다.",
             "visual": {
               "background": "p02-watchtower",
               "cg": "c02-p02-captain-relief"
@@ -1742,6 +1830,25 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "nabi",
             "text": "이제 쉬셔도 됩니다.",
+            "visual": {
+              "background": "p02-watchtower",
+              "actors": [
+                {
+                  "who": "nabi",
+                  "art": "nabi",
+                  "slot": "left"
+                },
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "penguin",
+            "text": "문 앞 눈은 이제 제가 치울게요.",
             "visual": {
               "background": "p02-watchtower",
               "actors": [
@@ -1877,7 +1984,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1840
+            1841
           ]
         },
         "frames": [
@@ -2062,7 +2169,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1856
+            1857
           ]
         },
         "frames": [
@@ -2359,7 +2466,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1857
+            1858
           ]
         },
         "frames": [
@@ -2450,7 +2557,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1844
+            1845
           ]
         },
         "frames": [
@@ -2649,10 +2756,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1846,
-            1848,
-            1850,
-            1852
+            1847,
+            1849,
+            1851,
+            1853
           ]
         },
         "frames": [
@@ -3083,15 +3190,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1865,
-            1867,
+            1866,
             1868,
             1869,
             1870,
             1871,
             1872,
             1873,
-            1874
+            1874,
+            1875
           ]
         },
         "frames": [
@@ -3494,7 +3601,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1925
+            1926
           ]
         },
         "frames": [
@@ -3568,8 +3675,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1876,
-            1878,
+            1877,
             1879,
             1880,
             1881,
@@ -3580,10 +3686,11 @@ export const C02_PREVIEW_REGIONS = [
             1886,
             1887,
             1888,
-            1890,
+            1889,
             1891,
             1892,
-            1893
+            1893,
+            1894
           ]
         },
         "frames": [
@@ -3899,19 +4006,19 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1897,
             1898,
             1899,
-            1905,
+            1900,
             1906,
             1907,
             1908,
             1909,
             1910,
-            1912,
-            1914,
+            1911,
+            1913,
             1915,
-            1916
+            1916,
+            1917
           ]
         },
         "frames": [
@@ -4288,7 +4395,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1935
+            1936
           ]
         },
         "frames": [
@@ -4575,7 +4682,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1937
+            1938
           ]
         },
         "frames": [
@@ -4796,8 +4903,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1941,
-            1943
+            1942,
+            1944
           ]
         },
         "frames": [
@@ -4833,7 +4940,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "jangchang",
-            "text": "위에서 원한 답이었어. 자네도 알잖아.",
+            "text": "없던 걸로 하면 됐어. 위에서 원한 답이었어. 자네도 알잖아.",
             "visual": {
               "background": "p03-office",
               "actors": [
@@ -4970,12 +5077,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1949,
             1950,
             1951,
             1952,
             1953,
-            1955,
+            1954,
             1956,
             1957,
             1958,
@@ -4984,7 +5090,8 @@ export const C02_PREVIEW_REGIONS = [
             1961,
             1962,
             1963,
-            1964
+            1964,
+            1965
           ]
         },
         "frames": [
@@ -5334,7 +5441,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1968,
             1969,
             1970,
             1971,
@@ -5343,7 +5449,8 @@ export const C02_PREVIEW_REGIONS = [
             1974,
             1975,
             1976,
-            1977
+            1977,
+            1978
           ]
         },
         "frames": [
@@ -5606,11 +5713,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2038,
             2039,
             2040,
-            2042,
-            2043
+            2041,
+            2043,
+            2044
           ]
         },
         "frames": [
@@ -5917,7 +6024,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2027
+            2028
           ]
         },
         "frames": [
@@ -6161,7 +6268,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1995,
             1996,
             1997,
             1998,
@@ -6174,11 +6280,12 @@ export const C02_PREVIEW_REGIONS = [
             2005,
             2006,
             2007,
-            2009,
-            2011,
+            2008,
+            2010,
             2012,
             2013,
-            2014
+            2014,
+            2015
           ]
         },
         "frames": [
@@ -6453,15 +6560,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2053,
             2054,
             2055,
             2056,
             2057,
             2058,
-            2018,
             2059,
-            2061
+            2019,
+            2060,
+            2062
           ]
         },
         "frames": [

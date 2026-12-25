@@ -12,7 +12,7 @@
      "place": [{"scene": "dawn2_1", "lines": ["그 자리에 사람이 누워 있었다.", "……다 탔어? 사람들 말이야.", "기사님은 다른 사람부터 보내려고 했다."]}]},
     {"no": 4, "title": "빙수의 교대", "need": "필수", "kind": "cg", "key": "c02-p02-captain-relief", "regionId": "C2-P02",
      "demand": "demand.scene.c2-p02.bingsu-recovery.cg.main",
-     "place": [{"scene": "dawn2_2", "lines": ["얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……많이 기다렸지. 미안하다."]}]},
+     "place": [{"scene": "dawn2_2", "lines": ["얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……점호. 하나.", "……다 있군. 많이 기다렸지. 미안하다."]}]},
     {"no": 5, "title": "마을 보건소 안", "need": "필수", "kind": "background", "key": "town-infirmary",
      "place": [{"scene": "dawn2_2", "lines": ["보건소 침대에 눕혔다.", "오래 쉬셔야 해요. 이제부터는 제가 교대할게요."]}]},
     {"no": 6, "title": "놀이공원의 틈", "need": "필수", "kind": "background", "key": "c02-p06-rift",
