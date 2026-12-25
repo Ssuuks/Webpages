@@ -48,7 +48,7 @@ turns = [
     ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "원래대로!! 돌려놔!!", "창문마다 보랏빛 불이 켜졌다", "누가 허락했지"),
     ("king-p04-turn", "narrative-scene:c1p04_bogeul_last", "bogeul", "p04-memorial", "이름…… 아파", "갓 아래로 보랏빛이 번졌다", "너도 덮어 줄게"),
     ("king-p05", "narrative-scene:c1p05_ep5", "hareuruk", "p05-plant", "곱슬머리!! 돌려!!", "철판 틈마다 보랏빛이 번졌다", "덜 해서 그래"),
-    ("king-p06", "br_p06_empty_costume", "gomgom", "p06-plaza", "허리를 숙이고 손을 내밀었다", "실밥마다 보랏빛이 번지고", "곰곰이는 말이 없었다"),
+    ("king-p06", "br_p06_empty_costume", "gomgom", "p06-plaza", "허리를 숙이고 손을 내밀었다", "실밥마다 보랏빛이 번지고", "늘어난 팔이 또 손을 흔들었다"),
 ]
 finals = [
     ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 길을 비켰다"),

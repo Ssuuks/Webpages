@@ -200,7 +200,12 @@ test('Eutteum introduces applicable research in the next region, after the event
 
 test('C02 main line keeps its reasons and stages approved boss forms and effects',()=>{
   assert.match(text('c02p02_relay'),/확인 못 한 초소/);
-  assert.match(text('c02p03_approach'),/비석에 새겨진 이름/);
+  assert.match(text('c02p03_approach'),/사상자 없음.*비석에 새겨진 이름/);
+  // Chapter one no longer explains these, so chapter two has to introduce each link before it pays off.
+  assert.match(text('c02p03_trace'),/바구니 뺏어 가 놓고, 더 채워서 돌려줬어.*뽀글이가, 언니였구나/);
+  assert.match(text('c02p04_shutdown'),/그 말버릇.*하나 더/);
+  assert.match(text('c02p05_hq_approach'),/이미 끝났어.*책임자님\?.*네 상사였어/);
+  assert.doesNotMatch(text('c02p05_hq_approach'),/제가 쳤/);
   assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*뽀글이가, 언니였구나/);
   assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*……대장님.*살아 있었다/);
   assert.ok(scenes.flatMap(s=>s.frames).every(f=>f.who!=='narr'||!/지휘관|부대[가는]/.test(f.text)));

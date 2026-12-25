@@ -11199,7 +11199,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep5",
-    "source": "lore/SCENARIO.md:797 #d075cfc7a6b8ab3c",
+    "source": "lore/SCENARIO.md:797 #d47467686072ce63",
     "data": {
       "title": "오래된 경위서",
       "trigger": "after",
@@ -12137,7 +12137,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep2",
-    "source": "lore/SCENARIO.md:886 #2d464bca64a3c3e9",
+    "source": "lore/SCENARIO.md:886 #96839c59426a2dd7",
     "data": {
       "title": "이슬의 장보기",
       "trigger": "card",
@@ -14555,7 +14555,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep6",
-    "source": "lore/SCENARIO.md:983 #fdb56f773fc23a86",
+    "source": "lore/SCENARIO.md:983 #66dd6a8e3bc1573a",
     "data": {
       "title": "뽀글이",
       "trigger": "after",
@@ -14690,7 +14690,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_4",
-    "source": "lore/SCENARIO.md:993 #659689f27fd3a103",
+    "source": "lore/SCENARIO.md:993 #e7537c724f84b86e",
     "data": {
       "title": "비석에 적힌 이름",
       "trigger": "after",
@@ -20852,7 +20852,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p06_empty_costume",
-    "source": "lore/SCENARIO.md:1361 #af77f1ef5e4d9e51",
+    "source": "lore/SCENARIO.md:1361 #6fc0c8b267cdd7ed",
     "data": {
       "title": "빈 탈",
       "trigger": "card",
@@ -20961,7 +20961,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "…너도 말할 거지? 뭐라고 좀 해 봐.",
+          "text": "…곰곰아? 너 왜 그래.",
           "visual": {
             "background": "p06-plaza",
             "actors": [
@@ -20976,7 +20976,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "곰곰이는 말이 없었다. 늘어난 팔로 또 손을 흔들었다.",
+          "text": "늘어난 팔이 또 손을 흔들었다.",
           "visual": {
             "background": "p06-plaza",
             "actors": [
@@ -40154,7 +40154,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_discover",
-    "source": "work/base-remaster/cast/sprite.md:46 #b6a09483c5b90f4a",
+    "source": "work/base-remaster/cast/sprite.md:46 #3062bf153ce3cbc4",
     "data": {
       "title": "br_sprite_discover",
       "trigger": "after",
@@ -40358,7 +40358,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:join_sprite",
-    "source": "work/base-remaster/cast/sprite.md:72 #113cd14f302a4b55",
+    "source": "work/base-remaster/cast/sprite.md:72 #ada0f62e71ccce08",
     "data": {
       "title": "join_sprite",
       "trigger": "event",

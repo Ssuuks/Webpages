@@ -21,14 +21,14 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 12 · C1-P05 13 · C1-P06 15 · �
 
 ## P01 · 실제 통과 순서와 획득의 차이
 
-이 표는 기본 1회차에서 다음 판으로 진행할 때의 경로다. 결과 화면을 닫고 다시 접속하는 경우에는 저장된 장면/이어서 갈 경로가 먼저 복원될 수 있다. 장면을 본 것, 전투용 동료를 얻은 것, 합류 카드를 확인한 것은 서로 다른 상태다.
+이 표는 기본 1회차에서 다음 판으로 진행할 때의 경로다. 승리 뒤 장면과 합류 카드는 결과 화면보다 먼저 나오고, 다 끝나면 결과 화면에서 다음 레벨이나 마을을 고른다. 결과 화면을 닫고 다시 접속하는 경우에는 저장된 장면/이어서 갈 경로가 먼저 복원될 수 있다. 장면을 본 것, 전투용 동료를 얻은 것, 합류 카드를 확인한 것은 서로 다른 상태다.
 
 | 시점 | 플레이 화면에서 따라갈 순서 | 실제 상태 변화 |
 | --- | --- | --- |
 | L1 첫 출격·승리 | 프롤로그 → L1 → `join_mungchi` → 뭉치 합류 카드 | 승리 정산에서 소유를 먼저 지급하고, 합류 VN이 끝나면 카드 확인을 받는다. |
 | L5 첫 출격·승리 | `p01_ep2` → `br_fox_discover` → L5 → `boss_p01_l05` → `join_fox` → 모루 합류 카드 | 문 뒤 첫 대화에서는 소유 없음. 승리 정산이 모루를 지급하며, 합류 카드는 `join:fox` 장면 종료 뒤 표시된다. |
 | L10 첫 출격·승리 | `p01_ep3` → L10 → `boss_p01_l10` → `br_bori_discover` | 보리는 환자와 동행하는 NPC다. 철창의 의무병과 보리 전투 해금은 별개다. |
-| L15 첫 출격·승리 | `p01_boss` → L15 → `dawn1_1` → `p01_settlement` → 첫 마을 | 두 장면은 같은 승리 조건과 우선순위 0→1을 쓴다. 마을 해금은 L15 진행과 `dawn1_1` 완료(읽음 또는 건너뜀)로 판단한다. |
+| L15 첫 출격·승리 | `p01_boss` → L15 → `dawn1_1` → `p01_settlement` → 결과 화면 → 첫 마을 | 두 장면은 같은 승리 조건과 우선순위 0→1을 쓴다. 마을 해금은 L15 진행과 `dawn1_1` 완료(읽음 또는 건너뜀)로 판단한다. |
 | 첫 정착 이후 | 별 50개 획득 → 보리 소유 → `join_bori` → 보리 합류 카드 | P01 15판에서 가능한 별은 최대 45개다. L10 출현이나 L15 개소가 전투 멤버 해금이라는 뜻은 아니다. |
 
 근거: [승리 후 진행과 합류 열기](../../../assets/main.js) · [동료 소유 지급](../../../assets/domain/roster.js) · [승리와 마을 진입](../../../assets/c1.js) · [카탈로그 조건 평가](../../../assets/domain/scene.js). 위는 소스 추적이며 실제 화면 전 구간 재생 결과는 아니다.
@@ -86,9 +86,9 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 12 · C1-P05 13 · C1-P06 15 · �
 
 | 첫 회차 전역 레벨·진입 | N01 큐 실측 순서 |
 |---|---|
-| L55 결과 이후 | 길과 표지판 → 오래된 경위서 → 송신탑의 불 → 이제 저희가 지키겠습니다 |
-| L75 결과 이후 | 뽀글이 → 사상자 없음 → 내일 또 오자 |
-| L95 결과 이후 | 발전소가 조용해졌다 → 오늘은 불을 켜고 밥을 먹자 |
+| L55 승리 직후 | 길과 표지판 → 오래된 경위서 → 송신탑의 불 → 솥 바닥이 보인다 |
+| L75 승리 직후 | 뽀글이 → 비석에 적힌 이름 → 내일 또 오자 |
+| L95 승리 직후 | 발전소가 조용해졌다 → 오늘은 불을 켜고 밥을 먹자 |
 | L115 엔딩 진입 | 빈 탈 승리 뒤 → 우리가 해냈다 → 이제는 맡길 수 있다 |
 
 ## C1-P03
@@ -127,7 +127,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 12 · C1-P05 13 · C1-P06 15 · �
 | [`c1p04_ep4`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 — 대답하는 버섯 / L11~15` | `card` `(회차 = 1 그리고 진입 = 66 그리고 클리어 = 65)` | 13 | `p04-forest` | `clean:sprite` · `clean:mungchi` · `clean:fox` · `fullbody.resident.vn.base` |
 | [`c1p04_ep5`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 — 사라지는 이름 / L16~19` | `card` `(회차 = 1 그리고 진입 = 71 그리고 클리어 = 70)` | 15 | `p04-memorial` | `clean:sprite` · `clean:mungchi` · `clean:fox` · `fullbody.bogeul.vn.general` |
 | [`c1p04_ep6`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP6 — 뽀글이 / L20` | `after` `(회차 = 1 그리고 클리어 = 75)` | 6 | `p04-memorial` | `fullbody.bogeul.vn.king` · `clean:sprite` |
-| [`dawn1_4`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 — 사상자 없음 / dawn1_4` | `after` `(회차 = 1 그리고 클리어 = 75)` | 8 | `p04-memorial-clean` | `clean:sprite` · `clean:mungchi` · `clean:cat` |
+| [`dawn1_4`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 — 비석에 적힌 이름 / dawn1_4` | `after` `(회차 = 1 그리고 클리어 = 75)` | 8 | `p04-memorial-clean` | `clean:sprite` · `clean:mungchi` · `clean:cat` |
 | [`c1p04_ep8`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP8 — 내일 또 오자 / 종료 및 귀환` | `after` `(회차 = 1 그리고 클리어 = 75)` | 13 | `p04-memorial` · `p04-memorial-clean` | `clean:sprite` · `clean:fox` |
 | [`c1p04_covered_road`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-ROAD-P04-L15` | `card` `(회차 = 1 그리고 진입 = 70 그리고 클리어 = 69)` | 8 | `p04-forest` | `clean:sprite` · `clean:mungchi` · `clean:fox` |
 | [`br_sprite_discover`](../../../assets/catalog/narrative-product.js) | [sprite.md](../cast/sprite.md) · `### br_sprite_discover` | `after` `(회차 = 1 그리고 클리어 = 60)` | 9 | `p04-forest` | `clean:mungchi` · `clean:sprite` · `clean:fox` |

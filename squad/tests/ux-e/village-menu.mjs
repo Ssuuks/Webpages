@@ -47,3 +47,12 @@ test('record labels keep authored titles and resolve manuscript keys for the ful
  assert.equal(recordTitle('br_mungchi_daily_02'),'뭉치 · 일상 대화 2');
  assert.deepEqual(villageMenus({}, {settled:false}),[]);
 });
+
+// 2026-12-25 사용자 결정: 수비대는 작전본부에만, 주민 수는 방어 화면에만 둔다.
+test('the village home repeats neither the guard tab nor the resident count',()=>{
+ const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+ const home=html.slice(html.indexOf('<section id="scrTown"'),html.indexOf('</section>',html.indexOf('<section id="scrTown"')));
+ assert.doesNotMatch(home,/btnTownDefense|townPop|주민 /);
+ assert.match(home,/id="btnTownLog"/);
+ assert.match(html.slice(html.indexOf('<section id="scrRaid"')),/id="rdPop"/);
+});

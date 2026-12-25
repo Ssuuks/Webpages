@@ -1883,14 +1883,70 @@ export const C02_PREVIEW_REGIONS = [
         "frames": [
           {
             "who": "cat",
-            "text": "회사 경위서엔 이름이 하나도 없어요.",
+            "text": "본사에서 챙겨 온 그 서류, 사고 경위서예요.",
             "visual": {
               "background": "p04-forest",
               "actors": [
                 {
                   "who": "cat",
                   "art": "cat",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "‘사상자 없음’이라고 적혀 있고요.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "숲에서 본 비석엔 이름이 잔뜩 있었잖아.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "네. 그래서 그땐 말을 못 꺼냈어요.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
                 }
               ]
             }
@@ -1904,7 +1960,13 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "cat",
                   "art": "cat",
-                  "slot": "center"
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
                 }
               ]
             }
@@ -2386,6 +2448,104 @@ export const C02_PREVIEW_REGIONS = [
                   "who": "sprite",
                   "art": "sprite",
                   "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "언니가 있었어?",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "옆집 언니.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "맨날 내 바구니 뺏어 가 놓고, 더 채워서 돌려줬어.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "이슬이 표식을 손끝으로 문질렀다.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "어느 날부터 안 보였지만.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "left",
+                  "expression": "sad"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
                 }
               ]
             }
@@ -3251,7 +3411,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1932
+            1933
           ]
         },
         "frames": [
@@ -3336,10 +3496,11 @@ export const C02_PREVIEW_REGIONS = [
             1893,
             1894,
             1895,
-            1897,
+            1896,
             1898,
             1899,
-            1900
+            1900,
+            1901
           ]
         },
         "frames": [
@@ -3388,6 +3549,20 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "newt",
             "text": "그 말버릇… 우리 발전소 책임자 양반이구먼.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "‘더, 하나 더’ 하던 게 자네였어.",
             "visual": {
               "background": "p05-control",
               "actors": [
@@ -3639,19 +3814,19 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1904,
             1905,
             1906,
-            1912,
+            1907,
             1913,
             1914,
             1915,
             1916,
             1917,
-            1919,
-            1921,
+            1918,
+            1920,
             1922,
-            1923
+            1923,
+            1924
           ]
         },
         "frames": [
@@ -4028,7 +4203,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1942
+            1943
           ]
         },
         "frames": [
@@ -4315,7 +4490,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1944
+            1945
           ]
         },
         "frames": [
@@ -4460,6 +4635,70 @@ export const C02_PREVIEW_REGIONS = [
                 }
               ]
             }
+          },
+          {
+            "who": "narr",
+            "text": "쪽지가 그 자리에 굳었다.",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "……그 말, 회사에서 듣던 말이에요. 책임자님?",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "jangchang",
+            "text": "자네가 알아서 하라고 했잖나.",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "jangchang",
+                  "art": "fullbody.jangchang.vn.king",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "…돌려놔, 돌려놔 하던 애가 네 상사였어?",
+            "visual": {
+              "background": "p03-office",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
           }
         ]
       },
@@ -4471,8 +4710,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1946,
-            1948
+            1949,
+            1951
           ]
         },
         "frames": [
@@ -4645,21 +4884,21 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1954,
-            1955,
-            1956,
             1957,
             1958,
+            1959,
             1960,
             1961,
-            1962,
             1963,
             1964,
             1965,
             1966,
             1967,
             1968,
-            1969
+            1969,
+            1970,
+            1971,
+            1972
           ]
         },
         "frames": [
@@ -5009,16 +5248,16 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1973,
-            1974,
-            1975,
             1976,
             1977,
             1978,
             1979,
             1980,
             1981,
-            1982
+            1982,
+            1983,
+            1984,
+            1985
           ]
         },
         "frames": [
@@ -5281,11 +5520,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2043,
-            2044,
-            2045,
+            2046,
             2047,
-            2048
+            2048,
+            2050,
+            2051
           ]
         },
         "frames": [
@@ -5592,7 +5831,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2032
+            2035
           ]
         },
         "frames": [
@@ -5836,9 +6075,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2000,
-            2001,
-            2002,
             2003,
             2004,
             2005,
@@ -5849,11 +6085,14 @@ export const C02_PREVIEW_REGIONS = [
             2010,
             2011,
             2012,
+            2013,
             2014,
-            2016,
+            2015,
             2017,
-            2018,
-            2019
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         "frames": [
@@ -6128,15 +6367,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2058,
-            2059,
-            2060,
             2061,
             2062,
             2063,
-            2023,
             2064,
-            2066
+            2065,
+            2066,
+            2026,
+            2067,
+            2069
           ]
         },
         "frames": [

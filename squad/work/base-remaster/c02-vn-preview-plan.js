@@ -106,7 +106,8 @@ export const C02_VN_PLAN = {
     ['dispatch','파견',3],['frost','빙결탄',5],['relics','원정 유물 소개',10],
   ],[
     scene('c02p03_approach','숲길 안내','entry','dawn2_2','p04-forest',[
-      f('**숲길.**',0,'cat'), f('**숲길.**',1,'sprite'),
+      f('**숲길.**',0,'cat',null,show('cat:serious')), f('**숲길.**',1,'mungchi',null,show('cat:serious','mungchi')),
+      f('**숲길.**',2,'cat',null,show('cat:serious','mungchi')), f('**숲길.**',3,'sprite'),
       f('**숲길.**','이슬이 앞장섰다. 나무 사이로 추모비가 보였다.','narr',null,{actors:['sprite'],beats:{1:{background:'p04-memorial',actors:[]}}}),
     ]),
     daily(3,scene('c02p03_dispatch','파견 첫 접수','safeReturn','dawn2_2','town-hq',[
@@ -125,9 +126,13 @@ export const C02_VN_PLAN = {
     ])),
     scene('c02p03_trace','숲길 표식','preBoss','dawn2_2','p04-forest',[
       f('**전투 직전 · 산림 초소.**','이슬이 초소 문기둥 앞에 멈췄다. 손톱만 한 표식이 새겨져 있었다.','narr',null,show('sprite')),
-      f('**전투 직전 · 산림 초소.**',0,'sprite'),
+      f('**전투 직전 · 산림 초소.**',0,'sprite',null,show('sprite')),
+      f('**전투 직전 · 산림 초소.**',1,'mungchi',null,show('sprite','mungchi')),
+      f('**전투 직전 · 산림 초소.**',2,'sprite',null,show('sprite:happy','mungchi')),
+      f('**전투 직전 · 산림 초소.**','이슬이 표식을 손끝으로 문질렀다.','narr',null,show('sprite','mungchi')),
+      f('**전투 직전 · 산림 초소.**',3,'sprite',null,show('sprite:sad','mungchi')),
       f('**전투 직전 · 산림 초소.**','비석 곁에 뽀글이의 잔재가 있었다. 글자 위에 손을 얹고, 또 얹었다. 이슬이 비석 닦는 천을 펴다가 멈췄다.','narr','p04-memorial',{actors:['bogeul!king'],cue:fx(fade),beats:{2:show('sprite:sad')}}),
-      f('**전투 직전 · 산림 초소.**',1,'sprite','p04-memorial',close('upper','sprite:sad')),
+      f('**전투 직전 · 산림 초소.**',4,'sprite','p04-memorial',close('upper','sprite:sad')),
       f('**전투 직전 · 산림 초소.**','잔재는 돌아보지 않았다.','narr','p04-memorial',show('bogeul!king')),
     ]),
     scene('c02p03_memorial','이름을 닦는 순서','postClear','c02p03_trace','p04-memorial',[
@@ -163,7 +168,7 @@ export const C02_VN_PLAN = {
     ])),
     scene('c02p04_shutdown','멈춰도 되는 일','preBoss','c02p04_depart','p05-control',[
       f('(통로 너머 미러 발전소.','바닥이 통째로 떨리고 있었다. 화르륵이 불을 더 밀어 넣었다.','narr',null,{cue:fx(shake()),beats:{1:show('hareuruk!king')}}),
-      f('화르륵: “새 인력이야?',0,'hareuruk',null,show('hareuruk!king')), f('영차: “그 말버릇',0,'newt'),
+      f('화르륵: “새 인력이야?',0,'hareuruk',null,show('hareuruk!king')), f('영차: “그 말버릇',0,'newt'), f('영차: “‘더, 하나 더’',0,'newt'),
       f('영차: “저대로 더 넣으면',0,'newt'),
       f('(쪽지가 책상에','쪽지가 책상에 있던 서류를 집어 들었다.','narr',null,show('cat')),
       f('쪽지: “발전소 점검을',0,'cat',null,show('cat:serious','newt')), f('영차: “내 거야.',0,'newt'),
@@ -202,6 +207,10 @@ export const C02_VN_PLAN = {
       f('**결전 직전 · 회사 본사.**',5,'cat',null,show('cat:serious')),
       f('**결전 직전 · 회사 본사.**','와장창이 치워 둔 장애물을 다시 길 한가운데로 밀어 넣었다.','narr',null,{actors:['jangchang!king'],cue:fx(shake('strong'))}),
       f('**결전 직전 · 회사 본사.**',6,'jangchang',null,show('jangchang!king')),
+      f('**결전 직전 · 회사 본사.**','쪽지가 그 자리에 굳었다.','narr',null,show('cat:serious')),
+      f('**결전 직전 · 회사 본사.**',7,'cat',null,show('cat:serious')),
+      f('**결전 직전 · 회사 본사.**',8,'jangchang',null,show('jangchang!king')),
+      f('**결전 직전 · 회사 본사.**',9,'mungchi',null,show('cat:serious','mungchi')),
     ]),
     scene('deulkkak','사상자 없음','postClear','c02p05_hq_approach','p03-office',[
       f('**승리 뒤 · 회사 본사.**','쪽지가 문서 보관실에서 따로 묶인 서류철을 찾아냈다.','narr','p03-archive',show('cat:serious')),

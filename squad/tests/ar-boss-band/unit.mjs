@@ -20,6 +20,10 @@ const range=n=>Array.from({length:n},(_,i)=>i+1);
 const shown=new Set([...range(C1_LEVELS).map(L=>c1BossDef(L)),...range(C02_LEVELS).map(L=>c02StageAt(L).bossId),
   ...BIOMES.map(b=>midBossOf(b.id)),...range(12).map(endlessBossDef)]);
 
+/* Endless mode keeps these words as they were (2026-12-25 decision). */
+const ENDLESS_LINES={desert:'내 방망이 맛 좀 볼래?',snow:'교대가 올 때까지 여긴 아무도 못 지나간다!',city:'공사 중! 싹 다 밀어 버린다!',
+  forest:'잊어, 잊으면 안 아파~',lava:'어딜 가! 아직 할 일이 남았다고!',park:'같이 놀자~ 안 놔줄 거야!'};
+
 test('every boss that can appear has the dot art the band and the road share',()=>{
   const {bosses}=createNativePixelGrid();
   assert.equal(shown.size,20);
@@ -44,25 +48,30 @@ test('the road boss and the band pick their art in one place',()=>{
   assert.doesNotMatch(body('renderBossTitle'),/BOSS_TIER/,'grade must not replace the words of the boss');
 });
 
-test('the band speaks lines the story gives that boss, kings included',()=>{
+test('both chapters share the shouted entrance line; endless and raids keep the original words',()=>{
   const story=read('lore/SCENARIO.md');
   const said=(name,line)=>story.split('\n').some(row=>row.startsWith(`- ${name}: `)&&row.includes(line));
   for(const {id,boss} of BIOMES){
-    // 곰곰이 never speaks in the story; the line keeps the "let's keep playing" voice of bosses/gomgom.md and names his hug.
-    if(id!=='park')for(const line of [boss.line,boss.kingLine])assert.ok(said(boss.name,line),`${boss.name}: ${line}`);
+    const line=boss.shout??boss.line;
+    // 곰곰이 keeps his one entrance line everywhere; no scene quotes it yet.
+    if(id!=='park')assert.ok(said(boss.name,line),`${boss.name}: ${line}`);
+    assert.equal(boss.line,ENDLESS_LINES[id],id+' endless line');
     const world=BIOMES.findIndex(b=>b.id===id);
     const levels=range(C1_LEVELS).filter(L=>[`bboss:${id}`,`bboss:${id}-king`].includes(c1BossDef(L)));
     assert.ok(levels.length>=2,id+world);
     for(const L of levels){
       const band=bossBand(1,L,levelTag(L).tag,c1BossDef(L));
-      assert.deepEqual([band.title,band.line],[boss.title,isKingBossDef(c1BossDef(L))?boss.kingLine:boss.line],'L'+L);
+      assert.deepEqual([band.title,band.line],[boss.title,line],'L'+L);
       assert.equal(band.name,(isKingBossDef(c1BossDef(L))?'대왕 ':'')+boss.name);
     }
   }
   for(const L of range(C02_LEVELS)){
     const def=c02StageAt(L).bossId,band=bossBand(2,L,'',def);
     if(isMidBossDef(def))assert.deepEqual([band.title,band.line],['지역 수문장',''],'C02 L'+L);
-    else assert.ok(band.line,'C02 L'+L);
+    else if(def!==C02_FINAL_BOSS){
+      const {boss}=BIOMES.find(b=>'bboss:'+b.id===def);
+      assert.deepEqual([band.name,band.line],[boss.name,boss.shout??boss.line],'C02 L'+L);
+    }else assert.ok(band.line,'C02 L'+L);
   }
   assert.ok(story.includes(bossBand(2,C02_LEVELS,'super',C02_FINAL_BOSS).line));
 });
@@ -71,7 +80,8 @@ test('endless bosses are named by their segment grade, not by the stand-in level
   for(const seg of range(12)){
     const i=segInfo(seg),def=endlessBossDef(seg),screen={endless:{seg},params:{tag:i.tag}};
     assert.equal(liveBossTag(screen),i.tag);
-    const {name}=bossBand(1,i.L,liveBossTag(screen),def,true);
+    const {name,line}=bossBand(1,i.L,liveBossTag(screen),def,true);
+    assert.ok(line===''||Object.values(ENDLESS_LINES).includes(line),'segment '+seg);
     assert.equal(name.startsWith('대왕 '),i.tag==='super','segment '+seg);
     assert.equal(name.startsWith('정예 '),i.tag==='hard','segment '+seg);
   }

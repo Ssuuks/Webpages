@@ -9896,10 +9896,10 @@
         "until": "#### EP6 — 송신탑의 불 / dawn1_3 종료",
         "excludeLines": [
           "",
-          "필수 단서는 P03 경위서 자체이며, 거짓 문서임을 확증하는 대비는 P04 추모비에서 회수한다. P02의 무전 기록 누락은 반년 전 대침식의 기지 사건으로 독립시키며 3년 전 사고 날짜·군 구조 신호·응답과 연결하지 않는다. 동료 현장 부재 시 문서 열람 지문으로 대체. 개인 타이핑 고백은 기존 br_cat_bond_03에서만(공개 가드 dawn1_3); 필수 사고 단서는 후속 C2에서 선택 장면과 무관하게 전달. 피해자 수/지휘관 정체/보스 인간 정체 금지."
+          "필수 단서는 P03 경위서 자체이며, 거짓 문서임을 확증하는 대비는 C2-P03 추모비에서 회수한다(2026-12-25: C1-P04에서는 대조하지 않는다). P02의 무전 기록 누락은 반년 전 대침식의 기지 사건으로 독립시키며 3년 전 사고 날짜·군 구조 신호·응답과 연결하지 않는다. 동료 현장 부재 시 문서 열람 지문으로 대체. 개인 타이핑 고백은 기존 br_cat_bond_03에서만(공개 가드 dawn1_3); 필수 사고 단서는 후속 C2에서 선택 장면과 무관하게 전달. 피해자 수/지휘관 정체/보스 인간 정체 금지."
         ],
         "regionId": "C1-P03",
-        "fingerprint": "d075cfc7a6b8ab3c"
+        "fingerprint": "d47467686072ce63"
       },
       "runtime": {
         "title": "오래된 경위서",
@@ -10688,11 +10688,11 @@
         "until": "#### EP3 — 새로운 단골 / L10 안전 귀환",
         "excludeLines": [
           "구체적인 현실 식독 판별법/위험한 채집 지침 없음.",
-          "L10: 기존 [join_sprite](../work/base-remaster/cast/sprite.md) 원고의 밧줄·비석 정리·마을 구경 및 숲 안내. 이미 발견한 사람에게 신호탄을 다시 묻는 대사 제거. 전투 지급/정착과 서사 협력 분리.",
+          "L10: 기존 [join_sprite](../work/base-remaster/cast/sprite.md) 원고. 바구니를 되찾은 뒤 국밥을 먹으러 이슬이 앞장서 따라온다. 전투 지급/정착과 서사 협력 분리.",
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "2d464bca64a3c3e9"
+        "fingerprint": "96839c59426a2dd7"
       },
       "runtime": {
         "title": "이슬의 장보기",
@@ -12685,12 +12685,12 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "#### EP6 — 뽀글이 / L20",
-        "until": "#### EP7 — 사상자 없음 / dawn1_4",
+        "until": "#### EP7 — 비석에 적힌 이름 / dawn1_4",
         "excludeLines": [
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "fdb56f773fc23a86"
+        "fingerprint": "66dd6a8e3bc1573a"
       },
       "runtime": {
         "title": "뽀글이",
@@ -12806,13 +12806,13 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "#### EP7 — 사상자 없음 / dawn1_4",
+        "heading": "#### EP7 — 비석에 적힌 이름 / dawn1_4",
         "until": "#### EP8 — 내일 또 오자 / 종료 및 귀환",
         "excludeLines": [
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "659689f27fd3a103"
+        "fingerprint": "e7537c724f84b86e"
       },
       "runtime": {
         "title": "비석에 적힌 이름",
@@ -17871,7 +17871,7 @@
           "전투: 진보스 곰곰이와 맞선다. 하루를 적으로 단정하지 않는다."
         ],
         "regionId": "C1-P06",
-        "fingerprint": "af77f1ef5e4d9e51"
+        "fingerprint": "6fc0c8b267cdd7ed"
       },
       "runtime": {
         "title": "빈 탈",
@@ -35494,7 +35494,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/sprite.md",
         "regionId": "C1-P04",
-        "fingerprint": "b6a09483c5b90f4a",
+        "fingerprint": "3062bf153ce3cbc4",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -35669,7 +35669,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/sprite.md",
         "regionId": "C1-P04",
-        "fingerprint": "113cd14f302a4b55",
+        "fingerprint": "ada0f62e71ccce08",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {

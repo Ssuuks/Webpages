@@ -19,7 +19,7 @@ export const STORY_CYCLES = 2;   // 이야기가 있는 회차(3회차부터는 
 export const isSeen = (d, id) => !!(d.story && d.story.seen.includes(id));
 
 /* ---------- 지금 나올 장면 ----------
-   where: { kind: 'first' } 처음 실행 · { kind: 'card', cycle, L } 그 레벨 카드 앞 · { kind: 'after' } 결과 화면 뒤(합류 · 깬 직후 · 장 끝) · { kind: 'ending', cycle } 엔딩 앞.
+   where: { kind: 'first' } 처음 실행 · { kind: 'card', cycle, L } 그 레벨 카드 앞 · { kind: 'after' } 이긴 직후 결과 화면 앞(합류 · 깬 직후 · 장 끝) · { kind: 'ending', cycle } 엔딩 앞.
    돌려주는 것: 장면 목록(SCENES의 차례) */
 export const chiefSceneDue = (d, where) => where?.safeVillage === true && isSeen(d, 'raid_form') && firstRaidSafeReturn(d);
 
@@ -40,6 +40,8 @@ export function recallDue(d) {
 
 
 /* ---------- 보스 이름 띠 ---------- */
+// 본편(1·2장)은 같은 외침을 쓴다. 무한모드와 방어전은 원래 등장 대사 그대로다.
+const campaignLine = boss => boss.shout ?? boss.line;
 export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false) {
   // The live boss ID and the authored C1 encounter identify the form; the
   // difficulty tag still controls stage rules, not the character's name.
@@ -50,7 +52,8 @@ export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false
     const mid=midBossLabel(id);
     if(mid)return {name:mid,kind:'중간보스',title:'지역 수문장',line:''};
     if(L===region.end&&region.mapId==='park')return {name:'마지막 퍼레이드 차',title:'놀이공원의 마지막 행렬',line:'마지막 퍼레이드가 시작됩니다~'};
-    return BIOMES.find(b=>b.id===region.mapId)?.boss??null;
+    const boss=BIOMES.find(b=>b.id===region.mapId)?.boss;
+    return boss?{...boss,line:campaignLine(boss)}:null;
   }
   const authored = outsideCampaign ? null : c1BossDef(L,cycle);
   const isC1 = authored !== null && (def === null || def === authored);
@@ -58,10 +61,8 @@ export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false
   if (mid) return { name: (!isC1 && tag==='hard'?'정예 ':'')+mid, kind:'중간보스', title:'지역 수문장', line:'' };
   const boss = biomeOf(L).boss;
   if (!boss) return null;
-  const king = isC1 && isKingBossDef(authored);
-  const name = isC1 ? (king ? '대왕 ' : '') + boss.name : bossNameOf(L, tag);
-  // 대왕은 출격 전 장면에서 말문이 트인다. 그 말을 이름 띠에서도 쓴다.
-  return { name, kind: boss.kind, title: boss.title, line: king ? boss.kingLine : boss.line };
+  const name = isC1 ? (isKingBossDef(authored) ? '대왕 ' : '') + boss.name : bossNameOf(L, tag);
+  return { name, kind: boss.kind, title: boss.title, line: outsideCampaign ? boss.line : campaignLine(boss) };
 }
 /** 보스 공격 이름(카드 · 알림). 이름표에 없으면 id 그대로. */
 export function patName(k) {
