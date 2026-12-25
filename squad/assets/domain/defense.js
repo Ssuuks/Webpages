@@ -140,7 +140,7 @@ export function reduceDefense(state,ctx,cmd,wallet){
       if(won){
         const rw=sideReward(d,c,k,cmd.type,B);reward(changes,rw,'raid-'+cmd.type);
         xp(d,rw.xp);d.raid.woke+=rw.woke;Object.assign(outcome,rw,{open:opens(d,k)});d.raid.done[L]=cmd.type;
-      }else{outcome.loss=applyLoss(d,c,k,calc.R,rnd);d.raid.done[L]='lost';}
+      }else outcome.loss=applyLoss(d,c,k,calc.R,rnd);   // 지면 경보가 남는다 — 이길 때까지 다시 막는다
       emit('DefenseResolved',{how:cmd.type,...outcome});break;}
     case 'terminal':{
       const f=cmd.facts;

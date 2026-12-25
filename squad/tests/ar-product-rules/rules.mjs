@@ -128,7 +128,8 @@ test('방어 시트의 셈 글에 적힌 수가 그대로 셈이다', () => {
   assert.ok(near(a.p, D.raidOdds(a.R)));
 });
 
-test('지면 R에 따라 잃는다: 0.9 이상은 잠든 주민만, 아래는 시설 흔적(바리케이드 먼저 · 감시탑 마지막)과 부상', () => {
+// 2026-12-25 사용자 결정: 지면 이길 때까지 다시 막는다. 거듭 져도 고장 · 홀린 주민 · 쉬는 조가 쌓이지 않고 감시탑(자동 방어)은 남는다.
+test('지면 R에 따라 잃는다: 0.9 이상은 홀린 주민만, 아래는 고장 한 곳(바리케이드 먼저)과 부상 — 거듭 져도 더 나빠지지 않는다', () => {
   const d = withTower();
   Object.assign(D.ensureFort(d).fac, { barricade: 1, lamp: 1 });
   const soft = D.applyLoss(d, 1, 6, 0.95, () => 0);
@@ -137,10 +138,17 @@ test('지면 R에 따라 잃는다: 0.9 이상은 잠든 주민만, 아래는 �
   assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0).scar, 'barricade');
   assert.ok((d.guard.hurt | 0) > hurt);
   assert.equal(D.facOn(d, 'barricade'), 0, '침식된 시설은 멈춘다');
-  assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0).scar, 'lamp');
-  assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0).scar, 'tower');
+  const once = structuredClone([d.fort, d.guard]);
+  for (let i = 0; i < 5; i++) assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0).scar, '');
+  assert.deepEqual([d.fort, d.guard], once, '다섯 번 더 져도 그대로');
+  d.fort.fac = { lamp: 1, tower: 1 }; d.fort.scar = [];
+  assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0.99).scar, 'lamp');
+  d.fort.fac = { tower: 1 }; d.fort.scar = [];
+  assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0).scar, '', '감시탑은 고장 나지 않는다');
+  assert.equal(D.autoOpen(d), true);
   const e = withTower();
   e.guard.units.push({ id: 'e1', cls: 'engineer', grade: 1, xp: 0, lv: 1, kit: '', hurt: 0 });
+  e.fort.fac.barricade = 1;
   assert.equal(D.applyLoss(e, 1, 6, 0.5, () => 0).blocked, 'engineer');
   assert.deepEqual(e.fort.scar, []);
   const f = withTower();

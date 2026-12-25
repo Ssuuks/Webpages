@@ -95,7 +95,7 @@ export function raidDue(d) {
   const done = R && R.c === c && R.done ? R.done[raidL(k)] : '';
   return done ? null : { c, k, L: raidL(k) };
 }
-/* 밤 행렬은 피할 수 없다(2026-12-25 사용자 결정): 경보가 울리면 방어전을 마칠 때까지 아직 깨지 않은 레벨로 나갈 수 없다.
+/* 밤 행렬은 피할 수 없다(2026-12-25 사용자 결정): 경보가 울리면 막아 낼 때까지 아직 깨지 않은 레벨로 나갈 수 없다. 지면 다시 막는다.
    깬 레벨은 다시 나갈 수 있다 — 코인을 모으고 부상을 낫게 하는 길을 남겨, 진 뒤에 막히지 않게 한다. */
 export const raidBlocks = (d, c, L) => guardOn(d) && !!raidDue(d) && L >= cycMaxL(d, c);
 /* A real settlement (including an auto loss) can be a safe return.
@@ -212,7 +212,7 @@ export function loseRaid(d, less = 0) {
   g.hurt = Math.min(g.n - 1, Math.max(before, Math.ceil(GUARD.hurt.frac * g.n)));
   if (g.hurt > 0) g.heal = Math.max(g.heal | 0, T);
   const pool = g.units.filter((u) => !(u.hurt > 0)).sort((a, b) => b.grade - a.grade || unitLv(b) - unitLv(a) || (a.id < b.id ? -1 : 1));
-  const u = pool[0];
+  const u = g.units.some((x) => x.hurt > 0) ? null : pool[0];   // 거듭 져도 쉬는 조는 하나뿐 — 다시 막을 힘을 남긴다
   if (u) u.hurt = T;
   return { hurt: g.hurt - before, unit: u ? u.id : '' };
 }

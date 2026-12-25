@@ -852,7 +852,7 @@ function renderTitle() {
   const raidFirst = raidBlocks(data, data.cycle, curProg().cur);
   $('btnPlay').querySelector('b').textContent = settlementPending()?'정착 이야기':raidFirst?'방어':'출격';
   $('sortieLevel').hidden = settlementPending() || raidFirst;
-  if (raidFirst) $('townPlan').textContent = '방어전을 마쳐야 다음 레벨 출격 가능';
+  if (raidFirst) $('townPlan').textContent = '밤 행렬을 막아야 다음 레벨 출격 가능';
   const eb = endlessBest();
   $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
   const r = pendingRun();
