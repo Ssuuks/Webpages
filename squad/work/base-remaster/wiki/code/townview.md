@@ -10,7 +10,11 @@ Static village illustration + unlocked functional menus
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `archiveKey` |  |  |  |
+| `campfirePastRecords` | 공개 |  | 이미 본 특별·동료 대화는 모닥불의 해당 동료에서 다시 볼 수 있다 |
+| `conditionLeaves` |  |  |  |
 | `createTownView` | 공개 |  | 마을 첫 화면(배경 · 소식 · 메뉴)을 만든다 |
+| `pastStoryGroups` | 공개 |  | 지난 이야기: 본편·마을을 장·지역·진행 기준으로 묶는다(저장/해금은 수정하지 않음) |
 | `recordTitle` | 공개 |  | 지난 이야기 목록에 보일 장면 제목을 만든다 |
 | `villageGroups` | 공개 |  | 마을 메뉴 세 묶음(작전본부 · 훈련소 · 모닥불)과 열린 탭을 정한다 |
 | `villageMenus` | 공개 |  | Records are a home shortcut, not an operations-center tab |
@@ -20,4 +24,5 @@ Static village illustration + unlocked functional menus
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `HOME` | 공개 |  | 아래 줄의 첫 칸. 기능군과 같은 수준이고 탭은 없다 |
+| `PAST_TYPES` | 공개 |  | Replays are a presentation-only projection of N01's existing visible history |
 | `recordTabs` | 공개 |  | One navigation inventory: three stable groups; unlocked tabs derive from existing rules |

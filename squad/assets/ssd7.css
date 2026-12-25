@@ -1207,6 +1207,14 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 /* 동료 · 지원 상세 */
 #scrPet .mate-details{border:0;border-top:1px solid #d9ecff30;border-radius:0;background:none}
 
+/* 지난 이야기 유형은 상단에 고정하고, 장·지역 제목 아래 장면만 세로 스크롤한다. */
+#scrPast #pastTypes{display:flex;gap:0;margin-bottom:6px}
+#scrPast #pastTypes>.ssd-tab{flex:1;min-height:44px;color:var(--ssd-muted);border-bottom:2px solid var(--ssd-hair);text-align:center;padding:0}
+#scrPast #pastTypes>.ssd-tab[aria-pressed="true"]{color:var(--ssd-accent);border-bottom-color:currentColor}
+#pastList h3{color:var(--ssd-gold);margin:14px 0 4px;padding:0 2px}
+#pastList h3:first-child{margin-top:4px}
+#socialBody .camp-past{margin-top:8px;border-top:1px solid var(--ssd-hair)}
+#socialBody .camp-past>summary{padding:12px 2px;color:var(--ssd-gold);font:700 14px/1.35 var(--ui-system-font);cursor:pointer}
 /* 설정 · 백업 · 지난 이야기: 스위치와 이동은 모두 같은 줄. 줄 전체를 누른다 */
 #scrSet.ssd-frame .ssd-scroll>div{padding:0}
 #scrSet.ssd-frame .sheet .set-row{min-height:56px;border-bottom:1px solid #d9ecff30}

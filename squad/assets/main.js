@@ -83,7 +83,7 @@ const SKILL_FACE_CROP = Object.freeze({
 });
 import { upgState, heroLimitOf, townPop, townStageInfo } from './town.js';
 import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
-import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, HOME } from './townview.js';
+import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, pastStoryGroups, campfirePastRecords, HOME } from './townview.js';
 import { canSup, supLv, deckIds, resForRun, runSig, lapPick, sigLine, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView, joinCardQuote } from './matesview.js';
 import { createTrainingView } from './trainingview.js';
@@ -1157,6 +1157,16 @@ function renderSocial(){
     const key=narrativeSceneId(def);
     if(unlocked.has(key))list.append(button(recordTitle(def.data.title,key),'ux-bond-stage',()=>replayRecord(key)));
   }
+  const previous=campfirePastRecords(app.catalog,unlocked,id);
+  if(previous.length){
+    const archive=document.createElement('details'),heading=document.createElement('summary');
+    archive.className='camp-past';heading.textContent='지난 특별·동료 대화';archive.append(heading);
+    for(const def of previous){
+      const key=narrativeSceneId(def);
+      archive.append(button(recordTitle(def.data.title,key),'ux-bond-stage',()=>replayRecord(key)));
+    }
+    list.append(archive);
+  }
 }
 /* back: 편성에서 왔으면 뒤로가 편성(고르던 칸 그대로)으로 간다 */
 function openSocial(id='',tab='talk',back='title'){
@@ -1341,6 +1351,7 @@ const story = createStoryView({
     definition: id => catalogScenePresentation(id,app.catalog),
     recordTitle,
     catalogPast: () => sceneNow(app.catalog,app.game()).past.filter(s=>s.catalog),
+    recordGroups: entries => pastStoryGroups(app.catalog,entries),
 
     next: () => { const q = sceneNow(app.catalog, app.game()); return q.active ? null : q.nextId; },
     start: async (id) => { const sessionId = 'scene-' + randomSeed().toString(36) + Date.now().toString(36); const r = await ownerAct('N01', { type: 'start-scene', id, sessionId }); return { ...r, sessionId }; },
