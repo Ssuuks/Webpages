@@ -9,7 +9,7 @@
 
 ## A. 캐릭터와 연기
 16세 미성년자 소녀(BR4 최신 방향). 짙은 붉은 땋은 머리, 밧줄, 주전자를 매단 기존 조끼는 유지 우선(사냥/채집 용도); 직업은 숲의 채집꾼·사냥꾼 겸 추모비 관리. 외형 연령 변화는 별도 아트 검토. 숲에서는 능숙하고 마을의 관습에는 익숙하지 않다. 호기심이 생기면 먼저 달려가고 발견한 것을 자랑하며, 좋아하는 것에는 솔직하다. 짧고 경쾌한 반말, 주민에게 자연스러운 해요체. 무조건 소리 지르거나 유아처럼 말하지 않는다. 신기한 생물, 비, 나무, 탐험, 야생 요리, 이름 붙이기를 좋아한다. 버섯·독은 가상의 게임 소재이며 현실 채집/식독 판별법·제조법 없음. 위험에는 판단이 빠르고, 소중한 것을 건드리면 단호해진다. 타인을 모르는 게 아니라 생활 경험이 다르다. 모르는 것은 질문하고 마을 생활도 즐긴다. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
-- 사고 이전부터 산에서 가족과 생활했다. 3년 전 사고로 가족을 잃고 뽀글이와 추모비를 관리했다. 가족은 기존 41명 희생자 범위 안에서만 설정(구성·이름·사망 장면 미정, 총괄 대조); 새로운 사망자나 사고 인과 없음. 3년 내내 전면 침식된 숲에서 버텼다는 설정은 아니다. 사고 뒤 비교적 정상적인 생활이 가능한 숲에서 성장했고, 반년 전부터 길 전체로 침식과 좀비 위협이 확대되며 기존 생활권이 위태로워졌다. 추모비와 가족의 기억을 붙드는 습관은 기존 고립 생존 사례와 일관되는 해석으로, 면역이나 독립적인 방어 능력을 확정하지 않는다. 구체적 거처·고립 기간·마지막 반년의 이동 경로는 미정. 가족 과거 공개는 dawn1_4 이후 인연4/캠프3에만; lastline/tape5 이전 금기 보존. 주된 성격은 밝고 독립적, 비극은 한 장면의 그늘. 지휘관이 과거 가족을 대체하거나 법적 입양/연애/양육자가 된다는 뜻이 아님. 이슬이 자발적으로 선택한 가족 관계, 함께 먹고 돌아올 곳을 나누는 행동이 종착점.
+- 사고 이전부터 산에서 가족과 생활했다. 3년 전 사고로 가족을 잃고 뽀글이와 추모비를 관리했다. 가족은 기존 41명 희생자 범위 안에서만 설정(구성·이름·사망 장면 미정, 총괄 대조); 새로운 사망자나 사고 인과 없음. 3년 내내 전면 침식된 숲에서 버텼다는 설정은 아니다. 사고 뒤 비교적 정상적인 생활이 가능한 숲에서 성장했고, 반년 전부터 길 전체로 침식과 좀비 위협이 확대되며 기존 생활권이 위태로워졌다. 추모비와 가족의 기억을 붙드는 습관은 기존 고립 생존 사례와 일관되는 해석으로, 면역이나 독립적인 방어 능력을 확정하지 않는다. 구체적 거처·고립 기간·마지막 반년의 이동 경로는 미정. 가족은 C2-P03 비석 앞의 한마디로 처음 나오고, 자세한 과거는 그 뒤 인연4/캠프3에만 둔다; lastline/tape5 이전 금기 보존. 주된 성격은 밝고 독립적, 비극은 한 장면의 그늘. 지휘관이 과거 가족을 대체하거나 법적 입양/연애/양육자가 된다는 뜻이 아님. 이슬이 자발적으로 선택한 가족 관계, 함께 먹고 돌아올 곳을 나누는 행동이 종착점.
 - 이전 34세 센시·호로형 전문가/밧줄 구조형은 [별도 콘셉트 백업](../archive/retired/concepts/sprite-legacy.md)에 역사 후보로 보존. 신규 인물 채택·로스터/키트 이관 없음. 이슬과 취미가 맞지만 서로 다른 방식으로 자연을 즐기는 친구 관계 후보.
 - 차별: 뭉치는 부대를 지키는 책임, 모루는 힘과 승부, 보리는 관찰의 원리·의료 윤리, 방울은 사람/소식, 나비는 조용한 동행, 쪽지는 계획/회의. 이슬은 숲·탐험의 즐거움, 자신의 생활 영역을 내주며 가족을 선택하는 관계. 영차의 호탕함·술, 짤랑의 성숙한 상인 매력과 구별. 보리에게는 관찰 사실을 제공하되 연구자처럼 분석하지 않는다.
 
@@ -23,7 +23,7 @@
 - **현재(게임 시작):** 확대된 침식 속에서 서로를 지키기 위해 사람들을 모으고 숫자부대가 길을 되찾고 마을을 재건한다. 지휘관의 귀환 시점과 실제 프롤로그/첫 출격의 시점은 기존 정본을 보존한다. 정확한 좀비 증가율·지역별 전면 붕괴일·반년 사이 각 인물의 행적은 새로 확정하지 않는다.
 - **R2 공통 해석:** '악몽은 혼자 있는 사람부터 삼킨다'는 취약성의 원리이지 즉시/필연적 침식의 조건이 아니다. 지휘관은 셈을 통해 자기를 잃지 않았고, 나비는 침식 뒤 홀로 남은 기지에서 대원 이름을 점호하며 버텼다(둘 다 기존 명시 사례). 방울의 수일간 고립·무전 청취도 기존 사례이나 무전이 침식을 막았다고 확정하지 않는다. 이슬은 가족의 이름과 추모비를 기억의 닻으로 삼았다는 해석 후보. 기억을 붙드는 행위가 위험을 버티는 데 도움이 된다는 주제적 연결이며, R1/R2의 조건 변경·기억만으로 생존 보장·특수 면역/새 기믹·사망자 부활은 아님.
 - **이슬에 적용:** 사고 때 13세, 현재 16세. 대확산 이전에는 야생의 생활력을 체득하며 성장. 최근 익숙한 숲길도 위험해지면서 숫자부대와 만나고, 마을과 다른 사람과의 일상이라는 새로운 닻을 발견한다. 추모비와 과거 가족에 대한 애착은 남는다. 합류 이유는 위기뿐 아니라 자발적인 호기심과 함께 생활하고 싶은 욕구. 기존 동료의 고립 경험·합류 시기·승인 원고를 바꾸지 않는다.
-- 총괄은 BR4에서 WORLD/CANON/TIMELINE/CHARACTERS의 기존 문구와 대조하여 공통 해석을 최소한으로 명문화할지 결정한다. 이슬 전용 예외 규칙은 추가하지 않는다. 플레이어 대상 진실 공개는 기존 dawn1_4/lastline/tape5 및 각 캐릭터별 잠금을 그대로 적용하며 연대표를 조기 대사로 설명하지 않는다.
+- 총괄은 BR4에서 WORLD/CANON/TIMELINE/CHARACTERS의 기존 문구와 대조하여 공통 해석을 최소한으로 명문화할지 결정한다. 이슬 전용 예외 규칙은 추가하지 않는다. 플레이어 대상 진실 공개는 기존 c02p03_memorial/lastline/tape5 및 각 캐릭터별 잠금을 그대로 적용하며 연대표를 조기 대사로 설명하지 않는다.
 
 ### 참고 및 채택 범위
 기존 조사 인수, 전면 반복 금지. [VIZ 헌터×헌터](https://www.viz.com/hunter-x-hunter) 모험을 떠나는 곤의 호기심과 행동력; [Spike Chunsoft 메이드 인 어비스 게임 소개](https://www.spike-chunsoft.com/news/made-in-abyss-binary-star-falling-into-darkness-notebook-introduced-original-story-to-feature-characters-from-made-in-abyss/) 리코와 탐험·발견 소재; [디즈니 작품 소개](https://go-60de6c82-be11-98e1-4d6c-c65a234eee95.disney.io/disneyvideos/animatedfilms/studioghibli/princessnews.html) 산의 야생 성장 설정(인간 적대·늑대 양육은 배제). 센시의 생활력은 유지하되 조언자형 성격은 백업에 남긴다. 참고는 작품 소개 및 작가의 해석으로 팬덤 인기 인과·순위 입증 아님. 캐릭터 외형·대사·구체 서사 복제 없음. 이전 세션의 팬 반응 출처 전체는 인수하지 못해 추가 인기 주장은 하지 않는다.
@@ -45,7 +45,7 @@
 ## C. 장면 원고
 모든 신규 ID는 집필용, 런타임·저장 ID 신규 생성 아님. 캐릭터 소유/현장/시설/경보 가드 적용. 지휘관 신규 발화 없음(기존 모닥불 두 답만). 실제 전투·보상·경제·정산 결과를 만들지 않으며 소품은 지문. 확장/compact/원문 중 한 형태만, 스킵/읽기 전용 재생. 늦은 해금 시 중립 대체 또는 명시적 회상, 재지급·강제 재생 금지. 인연 단계 [0,10,30,60,100] 및 p/s, 캠프 q·big·두 답, plaza t, 기존 seen 의미 유지. 각 장면 cue는 구현 요청; 새 UI 없으면 compact/지문 우선.
 
-### br_sprite_discover — 숲의 주인
+### br_sprite_discover — 너도 덮였네
 
 ```yaml
 sceneID: "br_sprite_discover"
@@ -60,9 +60,9 @@ requiredSeen: []
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "버섯 숲의 안전한 길목"
 cast: ["narr","sprite","mungchi","fox"]
-purpose: "숲의 주인"
-conflictActionDecision: ["뺏긴 바구니","뽀글이를 쫓는 길에 앞장섬","새 사람에 대한 호기심"]
-lines: [{"who":"narr","text":"머리 위에서 웃음소리가 났다."},{"who":"sprite","text":"푸하하! 너희도 뺏겼구나!"},{"who":"narr","text":"붉은 머리 아이가 밧줄을 타고 내려왔다."},{"who":"mungchi","text":"넌 누구야?"},{"who":"sprite","text":"난 이슬! 이 숲에 살아!"},{"who":"sprite","text":"쟤 맨날 그래. 어제는 내 저녁밥도 가져갔어."},{"who":"fox","text":"그럼 어디로 가는지도 알겠네?"},{"who":"sprite","text":"알지! 나도 장 보러 가던 참이야. 따라와!"},{"who":"mungchi","text":"좋아! 숫자부대, 밥 찾으러 돌격!"}]
+purpose: "너도 덮였네"
+conflictActionDecision: ["하얗게 덮인 길","먹을 것이 많은 데로 앞장섬","새 사람에 대한 호기심"]
+lines: [{"who":"narr","text":"머리 위에서 웃음소리가 났다."},{"who":"sprite","text":"푸하하! 너도 덮였네!"},{"who":"narr","text":"붉은 머리 아이가 밧줄을 타고 내려왔다."},{"who":"mungchi","text":"넌 누구야?"},{"who":"sprite","text":"난 이슬! 여기 살아! 난 어제 자다가 덮였어."},{"who":"mungchi","text":"푸하하! 자다가?"},{"who":"sprite","text":"……이슬은 이 일을 기억할 것입니다."},{"who":"mungchi","text":"어? 말투가 왜 그래?"},{"who":"sprite","text":"뭐가?"},{"who":"fox","text":"혹시 먹을 거 많이 나는 데 알아?"},{"who":"sprite","text":"알지! 콧수염 나무 옆에 엄청 많아! 따라와!"},{"who":"mungchi","text":"콧수염… 뭐?"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -84,18 +84,18 @@ condition: "실제 joinByProgress 소유 AND maxL>33 AND 결과 뒤 dueScenes"
 requiredJoins: ["sprite"]
 requiredSeen: []
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
-location: "바구니를 되찾은 숲길"
+location: "뽀글이를 물리친 숲길"
 cast: ["fox","sprite","narr","mungchi"]
 purpose: "나도 구경 갈래"
 conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
-lines: [{"who":"fox","text":"이 정도면 마을 사람들 다 먹겠다."},{"who":"fox","text":"이슬이 너도 와. 한 그릇 줄게."},{"who":"sprite","text":"지금? 매일 가도 된댔지?"},{"who":"narr","text":"이슬이 벌써 저만치 앞장섰다."},{"who":"mungchi","text":"우리 마을이 어딘지는 알아?"},{"who":"sprite","text":"아니! 어느 쪽이야?"},{"who":"mungchi","text":"하하! 너 마음에 든다! 우리 부대 들어와!"},{"who":"sprite","text":"부대? 그건 뭐 하는 건데?"},{"who":"mungchi","text":"같이 밥 먹고, 같이 돌격하는 거지!"},{"who":"sprite","text":"나 둘 다 잘해! 숲에 올 땐 꼭 데려가야 돼!"}]
+lines: [{"who":"fox","text":"…이슬이 너도 가자. 국밥 한 그릇 줄게."},{"who":"sprite","text":"지금? 매일 가도 된댔지?"},{"who":"narr","text":"이슬이 벌써 저만치 앞장섰다."},{"who":"mungchi","text":"우리 마을이 어딘지는 알아?"},{"who":"sprite","text":"아니! 어느 쪽이야?"},{"who":"mungchi","text":"하하! 너 마음에 든다! 우리 부대 들어와!"},{"who":"sprite","text":"부대? 그건 뭐 하는 건데?"},{"who":"mungchi","text":"같이 밥 먹고, 같이 돌격하는 거지!"},{"who":"sprite","text":"나 둘 다 잘해! 숲에 올 땐 꼭 데려가야 돼!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 20
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·현장 미충족 시 안전한 지상/compact 또는 생략; 늦은 해금은 명시적 회상·현재형 중립 대체. 신규 저장/재화 없음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
-originalLine: "이슬이 너도 와. 한 그릇 줄게. / 지금? 매일 가도 된댔지?"
+originalLine: "…이슬이 너도 가자. 국밥 한 그릇 줄게. / 지금? 매일 가도 된댔지?"
 compactFallback: "국밥 먹으러 가도 된댔지? 나도 따라갈래!"
 ```
 
@@ -222,9 +222,9 @@ owner: "sprite"
 status: "proposed"
 runtimeMapping: "BOND_LINES.sprite[3] 기존 위치; 확장 또는 compact 중 하나"
 event: "bond_04"
-condition: "joined(sprite) AND 기존 syncBond 순서 p>=60 AND seen(dawn1_4); 열람 자체로 후속 단계 차단 금지"
+condition: "joined(sprite) AND 기존 syncBond 순서 p>=60 AND seen(c02p03_memorial); 열람 자체로 후속 단계 차단 금지"
 requiredJoins: ["sprite"]
-requiredSeen: ["dawn1_4"]
+requiredSeen: ["c02p03_memorial"]
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "안전한 추모비 장면 후보; 현장 미지원 시 회상"
 cast: ["narr","sprite"]
@@ -234,7 +234,7 @@ lines: [{"who":"narr","text":"이슬이 평소와 달리 말없이 추모비를 
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "dawn1_4 전 확장/compact 모두 금지. 구체 이름·별도 실종 기록의 지휘관 신원·사고 상세 없음. ending2 이후에는 예전 비석을 함께 닦던 기억을 회상하거나 이름을 돌보는 현재의 중립 문장. 가족 구성/첫 방문의 사실은 총괄 검수."
+variants: "c02p03_memorial 전 확장/compact 모두 금지. 구체 이름·별도 실종 기록의 지휘관 신원·사고 상세 없음. ending2 이후에는 예전 비석을 함께 닦던 기억을 회상하거나 이름을 돌보는 현재의 중립 문장. 가족 구성/첫 방문의 사실은 총괄 검수."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "추모비, 7년을 혼자 닦았어. 이제 같이 닦을 사람이 생겨서… 좀 쑥스럽네."
@@ -334,9 +334,9 @@ owner: "sprite"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.sprite[2] 기존 q 순서/답 둘/big 유지"
 event: "camp_03"
-condition: "joined(sprite) AND 실제 campInfo/q=2 AND 기존 주기 AND seen(dawn1_4)"
+condition: "joined(sprite) AND 실제 campInfo/q=2 AND 기존 주기 AND seen(c02p03_memorial)"
 requiredJoins: ["sprite"]
-requiredSeen: ["dawn1_4"]
+requiredSeen: ["c02p03_memorial"]
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "fire1 또는 실제 모닥불 UI"
 cast: ["sprite"]
@@ -349,7 +349,7 @@ skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중
 variants: "선택은 기존 두 답만; 3/5점·q 소비·주기 유지. 둘 중 선택한 대꾸만 표시. 종료 후 회상/중립 대체, 가족 공개 게이트 불변."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
-camp: {"q":"지휘관은 잊는 게 편해, 기억하는 게 편해?","a":[["기억할래","나도. 우리 가족 이름, 가끔 같이 봐 줘."],["잊고 싶어","그래도 괜찮아. 오늘은 그냥 같이 불 보자."]],"big":0,"need":"dawn1_4"}
+camp: {"q":"지휘관은 잊는 게 편해, 기억하는 게 편해?","a":[["기억할래","나도. 우리 가족 이름, 가끔 같이 봐 줘."],["잊고 싶어","그래도 괜찮아. 오늘은 그냥 같이 불 보자."]],"big":0,"need":"c02p03_memorial"}
 ```
 
 ### br_sprite_daily_01 — 밭의 손님
@@ -982,14 +982,14 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_sprite_progress_first_residual"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"c02p03_memorial","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
 event: "progress_first_residual"
-condition: "joined(sprite) AND seen(dawn1_4) AND 실제 1회차 L40 이후 회수"
+condition: "joined(sprite) AND seen(c02p03_memorial) AND 실제 1회차 L40 이후 회수"
 requiredJoins: ["sprite"]
-requiredSeen: ["dawn1_4"]
+requiredSeen: ["c02p03_memorial"]
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "실제 열린 안전한 광장 또는 기존 초상/지문"
 cast: ["sprite"]
@@ -1008,14 +1008,14 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_sprite_progress_first_return"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4_return","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"c02p03_memorial","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
 event: "progress_first_return"
-condition: "joined(sprite) AND seen(dawn1_4) AND 실제 해당 장 귀환"
+condition: "joined(sprite) AND seen(c02p03_memorial) AND 실제 해당 장 귀환"
 requiredJoins: ["sprite"]
-requiredSeen: ["dawn1_4"]
+requiredSeen: ["c02p03_memorial"]
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "실제 열린 안전한 광장 또는 기존 초상/지문"
 cast: ["sprite"]
@@ -1454,13 +1454,13 @@ compactFallback: "밤. 이슬이 차 두 잔을 들고 지휘관 옆에 앉아 �
 
 ## D. 교차 검수 및 채택 구분
 - 나비 소유 br_nabi_pair_sprite_01: 기존 대사 '바람이야. 저쪽은 바람이 자주 돌아.' / '그래. 같이 보자.'는 야생 감각 및 말투와 부합. 이슬 작가 검토 PASS(자연스러움/지식); 공동 현장/나무 시야/안전 조건은 구현 HOLD. 원고 수정·중복 집필 없음. 보리 2개/쪽지 1개는 상대 작가 및 총괄 교차 검수 요청.
-- 뽀글이/꼬마 버섯 및 lastline은 총괄 소유. br_sprite_progress_first_residual은 dawn1_4 이후 중립 반응만; 기존 ARENA_LINES[3]·명부·사고 진실 수정 없음. lastline 이후 반응은 지휘관 이름을 말하지 않는다.
-- 기존 유지: join_sprite ID/소유 L33, BOND_LINES 5개 위치와 need:dawn1_4, CAMP_LINES 질문 순서/답 2/big/need, PLAZA_LINES 4개 위치·온천 상대/seen 가드, PAIR 첫 매칭, FIRE 차 두 잔·손, 실제 WIN/SHOUT 표시 계약. 교정: 38→19세/직업/가족 관계는 총괄 정본 승인 대상, 기존 WIN의 무손실 과장 제거; 기존 구조 대사는 현행 효과 일치. 신규: 발견·정착·확장 인연·생활·교류/진행/컷인 후보. 보류/폐기: 34세 전문가 콘셉트는 별도 백업; 실제 신능력·날씨·숲 거처·공동 행동·정착 큐는 구현 HOLD. 구체 가족 이름·수·사고 세부·개별 생존 행적은 확정하지 않음. 공통 R2 취약성 및 최근 대확산 해석은 A절 인계 참조.
-- 원고와 제품 내 관계: 지휘관은 이슬이 선택한 가족으로 표현하되 새 대사/이름/법적 입양/연애·타 동료 관계 강제 없음. 과거 가족은 dawn1_4 뒤에만; 별도 실종 기록의 지휘관 정체는 lastline만, 전체 인과 tape5 뒤 기존 메인만. 기존 희생자 수/엔딩 불변.
+- 뽀글이/꼬마 버섯 및 lastline은 총괄 소유. br_sprite_progress_first_residual은 C2-P03 이후 중립 반응만; 기존 ARENA_LINES[3]·명부·사고 진실 수정 없음. lastline 이후 반응은 지휘관 이름을 말하지 않는다.
+- 기존 유지: join_sprite ID/소유 L33, BOND_LINES 5개 위치와 need(4단계는 c02p03_memorial), CAMP_LINES 질문 순서/답 2/big/need, PLAZA_LINES 4개 위치·온천 상대/seen 가드, PAIR 첫 매칭, FIRE 차 두 잔·손, 실제 WIN/SHOUT 표시 계약. 교정: 38→19세/직업/가족 관계는 총괄 정본 승인 대상, 기존 WIN의 무손실 과장 제거; 기존 구조 대사는 현행 효과 일치. 신규: 발견·정착·확장 인연·생활·교류/진행/컷인 후보. 보류/폐기: 34세 전문가 콘셉트는 별도 백업; 실제 신능력·날씨·숲 거처·공동 행동·정착 큐는 구현 HOLD. 구체 가족 이름·수·사고 세부·개별 생존 행적은 확정하지 않음. 공통 R2 취약성 및 최근 대확산 해석은 A절 인계 참조.
+- 원고와 제품 내 관계: 지휘관은 이슬이 선택한 가족으로 표현하되 새 대사/이름/법적 입양/연애·타 동료 관계 강제 없음. 과거 가족은 c02p03_memorial 뒤에만; 별도 실종 기록의 지휘관 정체는 lastline만, 전체 인과 tape5 뒤 기존 메인만. 기존 희생자 수/엔딩 불변.
 - BR4: 정본 context/CANON/TIMELINE/RELATIONSHIPS/CHARACTERS/외형 변경 점검 및 기존 41명 명부와 가족사 충돌 검토. A절의 공통 R2 해석과 3년 전/1년 전/반년 전/현재 연대표 정합을 검토; 전 기간 완전 고립·면역 확정 금지. 이슬만의 예외나 기존 인물 전면 재집필 불필요. 캐릭터별 독립 원고 우선, 승인된 여섯 원고 재집필 금지. BR5/10: 실제 보유 및 공개 단계, 늦은 해금·복수 알림·스킵/재생·재접속, 390×844, 현장/가드/연출 지원, 기존 점수·저장·경제 불변 확인. 현재 제품 적용 HOLD.
 
 ## E. 자체 검수
-- 문서 구조: 54개 블록, 고유 sceneID, owner sprite, 기존 join 및 인연 5·모닥불 3·일상 20·공동 소유 4(나비 1 교차 검수 별도)·진행 9·전투 9·불꽃 1. 지휘관 발화 없음, 인연 원문/compact 포함, 캠프 답 2/big 보존, family 공개 블록 dawn1_4/기존 단계 가드 유지. 실제 현행 구조와 신규 유인 구분.
+- 문서 구조: 54개 블록, 고유 sceneID, owner sprite, 기존 join 및 인연 5·모닥불 3·일상 20·공동 소유 4(나비 1 교차 검수 별도)·진행 9·전투 9·불꽃 1. 지휘관 발화 없음, 인연 원문/compact 포함, 캠프 답 2/big 보존, family 공개 블록 c02p03_memorial/기존 단계 가드 유지. 실제 현행 구조와 신규 유인 구분.
 - 수동 인과: 인연1 자랑→공동 구경, 2 비 속 탐험→다음 놀이, 3 발견→남의 물건 존중, 4 공동 추모→신뢰, 5 집·두 몫→새 가족. 미열람 전제 없이 각 사건 완결. 강요/훈계/일방적 돌봄 지양. 기존 나비의 벤치/옆자리와 구별되는 집·식사·가족. 방울의 사람 중심 사교와 달리 자연에 대한 호기심. 소품/날씨/실제 장소는 미구현 가드 및 지문 대체. 
 - 한계: 과거 가족 설정은 기존 금지와 충돌하므로 사용자 방향 승인만으로 공통 정본이 수정된 것은 아님. 총괄 정본/명부 검수, 상대 작가 교차 승인 및 실제 UI/전투 테스트 미실시(HOLD). 이번 작업은 문서만. 제품 코드/버전/테스트 수정·머지 없음.
 
@@ -1550,11 +1550,11 @@ originalLine: "### 후보 C — 영차: 견습공 (P05 이후)\n영차가 안전
 
 공통 규칙은 [WRITING-GUIDE](../WRITING-GUIDE.md#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향). 핵심 한두 가지만 남기고, 나머지 아이디어·장면 후보는 [보관 플롯](../COMEDY-PLOT-BACKLOG.md)에 둔다. 아래 대사는 방향 예시이며 확정 원고가 아니다. 기존 승인 대사·인연·해금·공개 가드는 바꾸지 않는다.
 
-**핵심:** 이슬은 숲에선 누구보다 능숙하지만 마을 관습과 생활 상식에는 빈틈이 있다. 처음 듣는 관습은 “그래요?” 하고 일단 받아들인다. 둔하거나 판단력이 낮은 게 아니라, 모르는 분야에서 동료를 믿는 쪽이다.
+**핵심:** 이슬은 숲의 주인이나 지킴이가 아니라 거기 사는 평범한 소녀다. 자기가 살던 데가 덮이는 게 싫어서 부대와 같이 싸운다. 숲에선 누구보다 능숙하지만 마을 관습과 생활 상식에는 빈틈이 있다. 처음 듣는 관습은 “그래요?” 하고 일단 받아들인다. 둔하거나 판단력이 낮은 게 아니라, 모르는 분야에서 동료를 믿는 쪽이다.
 
 - **가짜 마을 상식.** 뭉치 같은 동료가 “마을에선 원래 ○○하는 거야”라고 사소한 생활 규칙을 꾸며낸다. 또는 평범한 물건이나 관습을 태연하게 틀린 뜻으로 알려 준다. 이슬은 “그래요?” 하고 실제로 해 보고, 제삼자가 짧게 바로잡거나 이슬이 다른 데서 그대로 써서 처음 꾸며낸 사람이 수습한다. ‘숲소녀’라는 호칭 자체로 놀리거나 이슬을 우스운 사람으로 만들지 않는다.
-- **기억 선언은 작은 장난에만.** 간식을 빼앗겼거나 속았다는 걸 눈치챘을 때 정색하고 “이슬은 이 일을 기억할 것입니다.”라고 한다. 예: 뭉치 “마을에선 마지막 만두를 대장한테 주는 게 예의야.” 이슬 “그래요?” 나비 “아니. 걔가 먹고 싶은 거야.” 뭉치가 이미 씹고 있으면 그때 이슬이 한마디 한다. 추모비, 뽀글이, 가족 상실에는 이 말버릇과 농담을 붙이지 않는다. 대사·지문에 원작명은 쓰지 않는다.
+- **말버릇 “이슬은 이 일을 기억할 것입니다.” (2026-12-25 사용자 결정)** 본편과 일상에서 계속 쓰는 이슬의 말버릇이다. **놀림당하거나 속거나 빼앗긴 바로 뒤에** 정색하고 한다. 설명 없이 불쑥 나오지 않고, 앞에 놀리는 말이나 행동이 있어야 한다. 본편에서는 첫 만남부터 쓴다: C1-P04 L5 첫 만남(자다가 덮였다고 웃음을 샀을 때, 본인은 말투가 이상한 줄 모른다) → L6 도시락(뭉치의 가짜 경례 예절) → L10. L10에서는 뽀글이가 “잊어~”로 받아 말싸움이 된다. 뽀글이와의 말싸움은 1장에서만 웃기게 쓴다. 비석, C2-P03의 잔재와 추모, 가족 상실 장면에는 붙이지 않는다. 대사·지문에 원작명은 쓰지 않는다.
 - 장난은 귀여워서 하는 가벼운 것만 쓴다. 따돌림·위험한 장난, 술자리 참여는 쓰지 않는다(16세).
 - **보조 버릇 — 직업을 불법적으로 말하기:** 이슬이 **남을 묘사할 때** 천연으로 작동할 때만 쓴다. 놀리려는 의도는 없고, 듣는 사람만 오해한다. 예: “보리는 사람 몸속 들여다보는 걸 제일 좋아해.” 잠깐 정적. “…청진기로.” / “영차는 밤마다 불 지르러 다녀.” “…발전소에.” 2026년 국내 밈 ‘자기 직업 불법적으로 말하기’의 구조만 빌린다.
 - **보조 버릇 — 숲 단위:** 정말 뜬금없어서 웃긴 수준일 때만 쓰고, 반드시 누가 받아친다. 예: “3년 된 물푸레나무만 했어.” / 뭉치 “그걸 누가 알아!”, “칡덩굴만큼 질겨.” 평범한 비유 수준이면 쓰지 않는다.
-- **기존 적용과 추가 위치:** C1-P05 EP7의 견습공 숙제 장면은 유지한다. 후속 반복은 쉬는 시간이나 마을 일상에만 둔다. C2-P03 숲 본편에는 장난을 늘어놓거나 이 말버릇을 회수하지 않는다.
+- **지금 나오는 곳:** C1-P04 L5 첫 만남, L6 도시락, L10 뽀글이, C1-P05 EP7 견습공 숙제, C2 파견 첫 접수. C2-P03 본편에서는 언니의 “잊어~”만 회수하고 이슬은 “……안 잊을게, 언니.”라고 보통 말로 답한다.

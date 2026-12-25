@@ -1028,14 +1028,14 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_3","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_05"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"c02p03_memorial","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
 event: "town_progress_line"
-condition: "joined(mungchi) AND seen(dawn1_4) AND 마을에서 뭉치 현장 가능"
+condition: "joined(mungchi) AND seen(c02p03_memorial) AND 마을에서 뭉치 현장 가능"
 requiredJoins: ["mungchi"]
-requiredSeen: ["dawn1_4"]
+requiredSeen: ["c02p03_memorial"]
 cycleLStars: "1회차 4장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
@@ -1047,7 +1047,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "별도 실종 기록/지휘관 신원 선공개 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_4","CANON.md"]
+canonRefs: ["TIMELINE.md","SCENARIO.md C2-P03","CANON.md"]
 ```
 
 ### br_mungchi_progress_06

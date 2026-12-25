@@ -123,7 +123,7 @@ test('bond pace: thresholds, talk weight, support point and stages opened under 
 });
 test('bond spoiler gates: points alone never open them, and every gate is a scene the product can show',()=>{
   const ids=new Set([...SCENES.map(x=>x.id),...appCatalog.list('narrative-scene').map(narrativeSceneId)]);
-  const gates=[['cat',3,'narrative-scene:deulkkak'],['newt',4,'narrative-scene:c02p04_evidence'],['puppy',4,'narrative-scene:lastline'],['mungchi',4,'confession'],['sprite',4,'dawn1_4']];
+  const gates=[['cat',3,'narrative-scene:deulkkak'],['newt',4,'narrative-scene:c02p04_evidence'],['puppy',4,'narrative-scene:lastline'],['mungchi',4,'confession'],['sprite',4,'narrative-scene:c02p03_memorial']];
   for(const [id,lv,need] of gates){
     assert.ok(ids.has(need),need);assert.equal(BOND_LINES[id][lv-1].need,need);
     const d={mates:{[id]:{lv:1,star:1,sig:0,res:0}},bond:{[id]:{p:9999,s:0,t:-1,q:0}},town:{place:{}},story:{seen:[]},maxL:116,cyc:{},endSeen:1};

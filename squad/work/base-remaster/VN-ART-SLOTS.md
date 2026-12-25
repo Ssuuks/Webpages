@@ -111,7 +111,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-p04-memorial-clean.webp`
 - **참조:** `squad/assets/town/story-p04-memorial.webp` (이 그림을 편집하는 방식 우선)
-- **나오는 대사 (자동으로 연결됨):** `dawn1_4` 전체. `c1p04_ep8`의 "어? 내 천인데."부터 끝까지.
+- **나오는 대사 (자동으로 연결됨):** 2장 버섯 숲 `c02p03_memorial`의 "쪽지가 비석 맨 위를 읽었다."부터 끝까지. (2026-12-25: 1장에서는 비석 글을 보여 주지 않는다)
 
 **생성 요청**
 

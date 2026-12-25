@@ -16,7 +16,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(productNarrativeDefinitions().length,342);
+  assert.equal(productNarrativeDefinitions().length,341);
   for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
@@ -203,13 +203,13 @@ test('Eutteum introduces applicable research in the next region, after the event
 
 test('C02 main line keeps its reasons and stages approved boss forms and effects',()=>{
   assert.match(text('c02p02_relay'),/확인 못 한 초소/);
-  assert.match(text('c02p03_approach'),/사상자 없음.*비석에 새겨진 이름/);
+  assert.match(text('c02p03_approach'),/사상자 없음.*못 돌아온 사람들 이름, 비석에 다 있는데/);
   // Chapter one no longer explains these, so chapter two has to introduce each link before it pays off.
-  assert.match(text('c02p03_trace'),/바구니 뺏어 가 놓고, 더 채워서 돌려줬어.*뽀글이가, 언니였구나/);
+  assert.match(text('c02p03_trace'),/‘잊어~’ 하고 도망갔어.*잊어…….*……언니\?/);
   assert.match(text('c02p04_shutdown'),/그 말버릇.*하나 더/);
   assert.match(text('c02p05_hq_approach'),/이미 끝났어.*책임자님\?.*네 상사였어/);
   assert.doesNotMatch(text('c02p05_hq_approach'),/제가 쳤/);
-  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*뽀글이가, 언니였구나/);
+  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*……언니\?/);
   assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*……대장님.*살아 있었다/);
   assert.ok(scenes.flatMap(s=>s.frames).every(f=>f.who!=='narr'||!/지휘관|부대[가는]/.test(f.text)));
   const art=id=>byId(id).frames.flatMap(f=>f.visual.actors??[]).map(a=>a.art);

@@ -1063,14 +1063,14 @@ canonRefs: ["story.js SCENES.dawn1_3","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_03"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"c02p03_memorial","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
 event: "progress_03"
-condition: "joined(penguin) AND seen(dawn1_4) AND 해당 진행 맥락; 이후에는 회상/생략"
+condition: "joined(penguin) AND seen(c02p03_memorial) AND 해당 진행 맥락; 이후에는 회상/생략"
 requiredJoins: ["penguin"]
-requiredSeen: ["dawn1_4"]
+requiredSeen: ["c02p03_memorial"]
 cycleLStars: "기존 L14 클리어(maxL>14) 소유 기준; 현재 L 강제 없음"
 location: "광장 board 또는 talk2; 실제 도착 가능한 안전한 지상 자리"
 cast: ["penguin"]
@@ -1082,7 +1082,7 @@ estimatedReadingSeconds: 6
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P05 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js SCENES.dawn1_4","TIMELINE.md","SCENARIO.md"]
+canonRefs: ["SCENARIO.md C2-P03","TIMELINE.md","SCENARIO.md"]
 ```
 
 ### br_penguin_progress_04 — 발전소의 정지

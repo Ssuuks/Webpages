@@ -106,8 +106,9 @@ export const C02_VN_PLAN = {
     ['dispatch','파견',3],['frost','빙결탄',5],['relics','원정 유물 소개',10],
   ],[
     scene('c02p03_approach','숲길 안내','entry','dawn2_2','p04-forest',[
-      f('**숲길.**',0,'cat',null,show('cat:serious')), f('**숲길.**',1,'mungchi',null,show('cat:serious','mungchi:serious')),
-      f('**숲길.**',2,'cat',null,show('cat:serious','mungchi:serious')), f('**숲길.**',3,'sprite'),
+      f('**숲길.**',0,'cat',null,show('cat:serious')), f('**숲길.**',1,'sprite',null,show('cat:serious','sprite')),
+      f('**숲길.**',2,'mungchi',null,show('mungchi','sprite')), f('**숲길.**',3,'sprite',null,show('mungchi','sprite')),
+      f('**숲길.**',4,'cat',null,show('cat:serious','sprite')), f('**숲길.**',5,'sprite',null,show('cat:serious','sprite')),
       f('**숲길.**','이슬이 앞장섰다. 나무 사이로 추모비가 보였다.','narr',null,{actors:['sprite'],beats:{1:{background:'p04-memorial',actors:[]}}}),
     ]),
     daily(3,scene('c02p03_dispatch','파견 첫 접수','safeReturn','dawn2_2','town-hq',[
@@ -131,9 +132,9 @@ export const C02_VN_PLAN = {
       f('**전투 직전 · 산림 초소.**',2,'sprite',null,show('sprite:happy','mungchi')),
       f('**전투 직전 · 산림 초소.**','이슬이 표식을 손끝으로 문질렀다.','narr',null,show('sprite','mungchi')),
       f('**전투 직전 · 산림 초소.**',3,'sprite',null,show('sprite:sad','mungchi:serious')),
-      f('**전투 직전 · 산림 초소.**','비석 곁에 뽀글이의 잔재가 있었다. 글자 위에 손을 얹고, 또 얹었다. 이슬이 비석 닦는 천을 펴다가 멈췄다.','narr','p04-memorial',{actors:['bogeul!king'],cue:fx(fade),beats:{2:show('sprite:sad')}}),
-      f('**전투 직전 · 산림 초소.**',4,'sprite','p04-memorial',close('upper','sprite:sad')),
-      f('**전투 직전 · 산림 초소.**','잔재는 돌아보지 않았다.','narr','p04-memorial',show('bogeul!king')),
+      f('**전투 직전 · 산림 초소.**','비석 곁에 뽀글이의 잔재가 있었다. 글자 위를 덮고, 또 덮었다.','narr','p04-memorial',{actors:['bogeul!king'],cue:fx(fade)}),
+      f('**전투 직전 · 산림 초소.**',4,'bogeul','p04-memorial',show('bogeul!king')),
+      f('**전투 직전 · 산림 초소.**',5,'sprite','p04-memorial',close('upper','sprite:sad')),
     ]),
     scene('c02p03_memorial','이름을 닦는 순서','postClear','c02p03_trace','p04-memorial',[
       f('**승리 뒤 · 비석 앞.**',0,'bori'), f('**승리 뒤 · 비석 앞.**',1,'sprite',null,show('sprite:sad')),
@@ -141,6 +142,9 @@ export const C02_VN_PLAN = {
       f('**승리 뒤 · 비석 앞.**',2,'sprite',null,show('sprite:sad')), f('**승리 뒤 · 비석 앞.**','보리가 이슬 옆에 앉았다.','narr',null,show('sprite:sad','bori:sad')),
       f('**승리 뒤 · 비석 앞.**',3,'bori',null,show('sprite:sad','bori:sad')),
       f('**승리 뒤 · 비석 앞.**',4,'sprite',null,show('sprite:sad','bori:sad')), f('**승리 뒤 · 비석 앞.**',5,'bori',null,show('sprite:sad','bori:sad')),
+      f('**승리 뒤 · 비석 앞.**',6,'sprite',null,show('sprite:sad','bori:sad')), f('**승리 뒤 · 비석 앞.**',7,'bori',null,show('sprite:sad','bori:sad')),
+      f('**승리 뒤 · 비석 앞.**',8,'sprite',null,close('upper','sprite:sad')),
+      f('**첫 번째 확인.**','쪽지가 비석 맨 위를 읽었다. ‘한밤 놀이공원 — 마지막 퍼레이드의 밤. 그날 돌아오지 못한 사람들을 기억하며.’','narr',null,{actors:['cat:serious'],beats:{1:show(),2:show()}}),
       f('**첫 번째 확인.**','쪽지가 손님 명단을 한 줄씩 짚었다. 짚을 때마다 셌다. 마흔하나.','narr',null,{actors:['cat:serious'],beats:{2:{actors:[],cue:{type:'center_text',blackout:false,emphasis:true}}}}),
       f('**별도 실종 단서.**','손님 명단과 별도로, 안전요원 한 사람의 이름은 어디에도 없었다.','narr',null,show('cat:serious')),
       f('**별도 실종 단서.**',0,'cat'), f('**별도 실종 단서.**',1,'mungchi'), f('**별도 실종 단서.**',2,'cat'),

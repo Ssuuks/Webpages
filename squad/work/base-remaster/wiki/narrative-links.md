@@ -9,9 +9,9 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **342개 장면 · 1772프레임 · 배경 키 31개 · 배우 아트 키 27개.** C02 별도 실제 등록: **39개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **341개 장면 · 1762프레임 · 배경 키 30개 · 배우 아트 키 27개.** C02 별도 실제 등록: **39개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
-C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 12 · C1-P05 13 · C1-P06 15 · 대장과 동료 9 · 해금 장면 11 · 마을 귀환 7 · 합류 11 · 인연 43 · 모닥불 26 · 일상 159
+C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · 대장과 동료 9 · 해금 장면 11 · 마을 귀환 7 · 합류 11 · 인연 43 · 모닥불 26 · 일상 159
 <!-- narrative-summary:end -->
 
 - 연결 방향: **승인 원고 → 연결 대장 ID → 제품 장면 → [장면 조건](../../../assets/domain/narrative-condition.js)·[장면 큐](../../../assets/domain/scene.js) → [서사 화면](../../../assets/storyview.js)·[VN 플레이어](../../../assets/vn-player.js)**.
@@ -119,18 +119,17 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 12 · C1-P05 13 · C1-P06 15 · �
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
-| [`boss_p04_l05`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P04-L05` | `after` `(회차 = 1 그리고 클리어 = 60)` | 3 | `p04-forest` | `fullbody.bogeul.vn.general` · `clean:fox` · `clean:mungchi` |
-| [`boss_p04_l10`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P04-L10` | `after` `(회차 = 1 그리고 클리어 = 65)` | 5 | `p04-forest` | `clean:sprite` · `fullbody.bogeul.vn.general` · `clean:fox` · `clean:mungchi` |
-| [`boss_p04_l16`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P04-L16` | `after` `(회차 = 1 그리고 클리어 = 71)` | 3 | `p04-memorial` | `clean:sprite` · `fullbody.bogeul.vn.general` |
+| [`boss_p04_l05`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P04-L05` | `after` `(회차 = 1 그리고 클리어 = 60)` | 2 | `p04-forest` | `fullbody.bogeul.vn.general` · `clean:fox` |
+| [`boss_p04_l10`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P04-L10` | `after` `(회차 = 1 그리고 클리어 = 65)` | 9 | `p04-forest` | `clean:sprite` · `fullbody.bogeul.vn.general` · `clean:mungchi` · `clean:fox` |
+| [`boss_p04_l16`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P04-L16` | `after` `(회차 = 1 그리고 클리어 = 71)` | 4 | `p04-forest` | `clean:sprite` · `fullbody.bogeul.vn.general` · `clean:mungchi` |
 | [`br_p04_forest_entry`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP0 — 숲으로 / L1 전` | `card` `(회차 = 1 그리고 진입 = 56 그리고 클리어 = 55)` | 8 | `p04-forest` | `clean:bori` · `clean:fox` · `clean:mungchi` · `clean:nabi` |
-| [`c1p04_ep2`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP2 — 이슬의 장보기 / L6~10` | `card` `(회차 = 1 그리고 진입 = 61 그리고 클리어 = 60)` | 14 | `p04-forest` | `clean:sprite` · `clean:fox` |
-| [`c1p04_ep4`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 — 대답하는 버섯 / L11~15` | `card` `(회차 = 1 그리고 진입 = 66 그리고 클리어 = 65)` | 13 | `p04-forest` | `clean:sprite` · `clean:mungchi` · `clean:fox` · `fullbody.resident.vn.base` |
-| [`c1p04_ep5`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 — 사라지는 이름 / L16~19` | `card` `(회차 = 1 그리고 진입 = 71 그리고 클리어 = 70)` | 15 | `p04-memorial` | `clean:sprite` · `clean:mungchi` · `clean:fox` · `fullbody.bogeul.vn.general` |
-| [`c1p04_ep6`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP6 — 뽀글이 / L20` | `after` `(회차 = 1 그리고 클리어 = 75)` | 6 | `p04-memorial` | `fullbody.bogeul.vn.king` · `clean:sprite` |
-| [`dawn1_4`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 — 비석에 적힌 이름 / dawn1_4` | `after` `(회차 = 1 그리고 클리어 = 75)` | 8 | `p04-memorial-clean` | `clean:sprite` · `clean:mungchi` · `clean:cat` |
-| [`c1p04_ep8`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP8 — 내일 또 오자 / 종료 및 귀환` | `after` `(회차 = 1 그리고 클리어 = 75)` | 13 | `p04-memorial` · `p04-memorial-clean` | `clean:sprite` · `clean:fox` |
+| [`c1p04_ep2`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP2 — 이슬의 장보기 / L6~10` | `card` `(회차 = 1 그리고 진입 = 61 그리고 클리어 = 60)` | 24 | `p04-forest` | `clean:sprite` · `clean:mungchi` · `clean:fox` · `clean:nabi` |
+| [`c1p04_ep4`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 — 대답하는 버섯 / L11~15` | `card` `(회차 = 1 그리고 진입 = 66 그리고 클리어 = 65)` | 14 | `p04-forest` | `clean:sprite` · `clean:mungchi` · `clean:fox` · `fullbody.resident.vn.base` |
+| [`c1p04_ep5`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 — 맨날 또 이래 / L16~19` | `card` `(회차 = 1 그리고 진입 = 71 그리고 클리어 = 70)` | 7 | `p04-memorial` | `clean:sprite` · `clean:mungchi` · `fullbody.bogeul.vn.general` |
+| [`c1p04_ep6`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP6 — 뽀글이 / L20` | `after` `(회차 = 1 그리고 클리어 = 75)` | 5 | `p04-forest` | `fullbody.bogeul.vn.king` · `clean:sprite` · `clean:mungchi` |
+| [`c1p04_ep8`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP8 — 내일 또 오자 / 종료 및 귀환` | `after` `(회차 = 1 그리고 클리어 = 75)` | 8 | `p04-memorial` · `p04-forest` | `clean:sprite` · `clean:fox` |
 | [`c1p04_covered_road`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-ROAD-P04-L15` | `card` `(회차 = 1 그리고 진입 = 70 그리고 클리어 = 69)` | 8 | `p04-forest` | `clean:sprite` · `clean:mungchi` · `clean:fox` |
-| [`br_sprite_discover`](../../../assets/catalog/narrative-product.js) | [sprite.md](../cast/sprite.md) · `### br_sprite_discover` | `after` `(회차 = 1 그리고 클리어 = 60)` | 9 | `p04-forest` | `clean:mungchi` · `clean:sprite` · `clean:fox` |
+| [`br_sprite_discover`](../../../assets/catalog/narrative-product.js) | [sprite.md](../cast/sprite.md) · `### br_sprite_discover` | `after` `(회차 = 1 그리고 클리어 = 60)` | 12 | `p04-forest` | `clean:mungchi` · `clean:fox` · `clean:sprite` |
 
 ## C1-P05
 
@@ -180,8 +179,8 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 12 · C1-P05 13 · C1-P06 15 · �
 | [`c1p02_nabi_bingsu`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P02-NABI` | `event` `(이벤트 = join:nabi 그리고 member-owned:mate:nabi)` | 7 | `p02-watchtower` | `fullbody.bingsu.vn.general` · `clean:nabi` · `clean:mungchi` |
 | [`c1p02_penguin_bingsu`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P02-PENGUIN` | `event` `(이벤트 = join:penguin 그리고 member-owned:mate:penguin)` | 8 | `p02-comms` · `p02-watchtower` | `clean:penguin` · `clean:mungchi` · `fullbody.bingsu.vn.general` |
 | [`c1p04_bogeul_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P04-L05` | `card` `(회차 = 1 그리고 진입 = 60 그리고 클리어 = 59)` | 10 | `p04-forest` | `clean:fox` · `clean:mungchi` · `fullbody.bogeul.vn.general` |
-| [`c1p04_bogeul_basket`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P04-L10` | `card` `(회차 = 1 그리고 진입 = 65 그리고 클리어 = 64)` | 10 | `p04-forest` | `clean:fox` · `clean:sprite` · `fullbody.bogeul.vn.general` · `clean:mungchi` · `clean:nabi` |
-| [`c1p04_bogeul_last`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P04-L20` | `card` `(회차 = 1 그리고 진입 = 75 그리고 클리어 = 74)` | 12 | `p04-memorial` | `clean:sprite` · `fullbody.bogeul.vn.general` · `clean:bori` · `clean:mungchi` · `fullbody.bogeul.vn.king` |
+| [`c1p04_bogeul_basket`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P04-L10` | `card` `(회차 = 1 그리고 진입 = 65 그리고 클리어 = 64)` | 8 | `p04-forest` | `clean:sprite` · `clean:mungchi` · `fullbody.bogeul.vn.general` · `clean:nabi` |
+| [`c1p04_bogeul_last`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P04-L20` | `card` `(회차 = 1 그리고 진입 = 75 그리고 클리어 = 74)` | 9 | `p04-forest` | `fullbody.bogeul.vn.general` · `clean:sprite` · `fullbody.bogeul.vn.king` · `clean:mungchi` |
 | [`c1p05_hareuruk_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P05-L05` | `card` `(회차 = 1 그리고 진입 = 80 그리고 클리어 = 79)` | 10 | `p05-workshop` | `fullbody.hareuruk.vn.general` · `clean:mungchi` · `clean:fox` |
 | [`c1p06_gomgom_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P06-L05` | `card` `(회차 = 1 그리고 진입 = 100 그리고 클리어 = 99)` | 8 | `p06-entrance` | `fullbody.gomgom.vn.general` · `clean:sprite` · `clean:mungchi` · `clean:fox` · `clean:nabi` |
 | [`c1p03_jangchang_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P03-L05` | `card` `(회차 = 1 그리고 진입 = 40 그리고 클리어 = 39)` | 12 | `p03-office` | `clean:cat` · `fullbody.jangchang.vn.general` · `clean:mungchi` · `clean:fox` |
@@ -202,7 +201,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 12 · C1-P05 13 · C1-P06 15 · �
 | [`c1_unlock_magazine`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MAGAZINE` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:magazine)` | 3 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` |
 | [`c1_unlock_medic`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MEDIC` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:medic)` | 12 | `town-plaza` | `fullbody.resident.vn.base` · `clean:bori` · `fullbody.medic.vn.base` |
 | [`c1_unlock_scout`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-SCOUT` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:scout 그리고 member-owned:mate:cat)` | 12 | `town-plaza` | `clean:cat` · `fullbody.resident.vn.base` · `clean:mungchi` |
-| [`c1p04_infirmary_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 후반 — 보건소 앞 / 귀환` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:infirmary)` | 9 | `town-plaza` | `clean:bori` · `fullbody.resident.vn.base` · `fullbody.medic.vn.base` |
+| [`c1p04_infirmary_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 후반 — 보건소 앞 / 귀환` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:infirmary)` | 9 | `town-plaza` | `clean:bori` · `fullbody.resident.vn.base` · `clean:fox` |
 
 ## 마을 귀환
 
@@ -231,5 +230,5 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 12 · C1-P05 13 · C1-P06 15 · �
 | [`join_nabi`](../../../assets/catalog/narrative-product.js) | [nabi.md](../cast/nabi.md) · `### join_nabi` | `event` `(이벤트 = join:nabi 그리고 member-owned:mate:nabi)` | 18 | `p02-watchtower` | `clean:mungchi` · `clean:nabi` |
 | [`br_penguin_join`](../../../assets/catalog/narrative-product.js) | [penguin.md](../cast/penguin.md) · `### br_penguin_join` | `event` `(이벤트 = join:penguin 그리고 member-owned:mate:penguin)` | 6 | `p02-comms` | `clean:penguin` |
 | [`join_cat`](../../../assets/catalog/narrative-product.js) | [cat.md](../cast/cat.md) · `### join_cat` | `event` `(이벤트 = join:cat 그리고 member-owned:mate:cat)` | 10 | `p03-street` | `clean:mungchi` · `clean:cat` |
-| [`join_sprite`](../../../assets/catalog/narrative-product.js) | [sprite.md](../cast/sprite.md) · `### join_sprite` | `event` `(이벤트 = join:sprite 그리고 member-owned:mate:sprite)` | 10 | `p04-forest` | `clean:fox` · `clean:sprite` · `clean:mungchi` |
+| [`join_sprite`](../../../assets/catalog/narrative-product.js) | [sprite.md](../cast/sprite.md) · `### join_sprite` | `event` `(이벤트 = join:sprite 그리고 member-owned:mate:sprite)` | 9 | `p04-forest` | `clean:fox` · `clean:sprite` · `clean:mungchi` |
 | [`join_newt`](../../../assets/catalog/narrative-product.js) | [newt.md](../cast/newt.md) · `### join_newt` | `event` `(이벤트 = join:newt 그리고 member-owned:mate:newt)` | 15 | `p05-workshop` | `clean:newt` · `clean:mungchi` · `clean:penguin` |

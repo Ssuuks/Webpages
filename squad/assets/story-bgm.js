@@ -57,7 +57,7 @@ export const PICK = {
   br_p04_forest_entry: 'day',
   c1p04_ep2: 'day', c1p04_ep3: 'day', c1p04_ep4: 'day', c1p04_infirmary_after: 'day',
   c1p04_ep5: 'day',
-  c1p04_scout_after: 'day', c1p04_ep6: 'sad', dawn1_4: 'sad', c1p04_ep8: 'day',
+  c1p04_scout_after: 'day', c1p04_ep6: 'day', c1p04_ep8: 'day',
   br_p05_volcano_entry: 'day',
   c1p05_ep2: 'day',
   c1p05_ep3: 'day', c1p05_ep3_l15: 'day', c1p05_ep4: 'tense', c1p05_ep5: 'tense',

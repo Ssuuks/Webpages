@@ -27,7 +27,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1759
+            1749
           ]
         },
         "frames": [
@@ -226,7 +226,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1761
+            1751
           ]
         },
         "frames": [
@@ -529,9 +529,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1793,
-            1794,
-            1795
+            1783,
+            1784,
+            1785
           ]
         },
         "frames": [
@@ -618,7 +618,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1763
+            1753
           ]
         },
         "frames": [
@@ -736,7 +736,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1765
+            1755
           ]
         },
         "frames": [
@@ -969,7 +969,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1767
+            1757
           ]
         },
         "frames": [
@@ -1308,7 +1308,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1816
+            1806
           ]
         },
         "frames": [
@@ -1630,9 +1630,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1828,
-            1832,
-            1833
+            1818,
+            1822,
+            1823
           ]
         },
         "frames": [
@@ -1877,13 +1877,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1848
+            1838
           ]
         },
         "frames": [
           {
             "who": "cat",
-            "text": "본사에서 챙겨 온 그 서류, 사고 경위서예요.",
+            "text": "본사에서 챙겨 온 사고 경위서예요.",
             "visual": {
               "background": "p04-forest",
               "actors": [
@@ -1912,29 +1912,86 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
+            "who": "sprite",
+            "text": "어? 아닌데.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "그날 못 돌아온 사람들 이름, 비석에 다 있는데.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
             "who": "mungchi",
-            "text": "숲에서 본 비석엔 이름이 잔뜩 있었잖아.",
+            "text": "비석? 네가 닦던 그거?",
             "visual": {
               "background": "p04-forest",
               "actors": [
                 {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "left",
-                  "expression": "serious"
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
                 },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "응.",
+            "visual": {
+              "background": "p04-forest",
+              "actors": [
                 {
                   "who": "mungchi",
                   "art": "mungchi",
-                  "slot": "right",
-                  "expression": "serious"
+                  "slot": "left"
+                },
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
                 }
               ]
             }
           },
           {
             "who": "cat",
-            "text": "네. 그래서 그땐 말을 못 꺼냈어요.",
+            "text": "…같이 가서 봐도 될까요?",
             "visual": {
               "background": "p04-forest",
               "actors": [
@@ -1945,31 +2002,9 @@ export const C02_PREVIEW_REGIONS = [
                   "expression": "serious"
                 },
                 {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right",
-                  "expression": "serious"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "비석에 새겨진 이름이랑 한 줄씩 맞춰 봐야겠어요.",
-            "visual": {
-              "background": "p04-forest",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "left",
-                  "expression": "serious"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right",
-                  "expression": "serious"
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "right"
                 }
               ]
             }
@@ -1981,9 +2016,15 @@ export const C02_PREVIEW_REGIONS = [
               "background": "p04-forest",
               "actors": [
                 {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
                   "who": "sprite",
                   "art": "sprite",
-                  "slot": "center"
+                  "slot": "right"
                 }
               ]
             }
@@ -2021,7 +2062,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1864
+            1854
           ]
         },
         "frames": [
@@ -2318,7 +2359,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1865
+            1855
           ]
         },
         "frames": [
@@ -2409,7 +2450,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1852
+            1842
           ]
         },
         "frames": [
@@ -2476,27 +2517,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "옆집 언니.",
-            "visual": {
-              "background": "p04-forest",
-              "actors": [
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "left",
-                  "expression": "happy"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "sprite",
-            "text": "맨날 내 바구니 뺏어 가 놓고, 더 채워서 돌려줬어.",
+            "text": "옆집 언니. 맨날 장난쳐 놓고 ‘잊어~’ 하고 도망갔어.",
             "visual": {
               "background": "p04-forest",
               "actors": [
@@ -2535,7 +2556,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "어느 날부터 안 보였지만.",
+            "text": "…어느 날부터 안 보였지만.",
             "visual": {
               "background": "p04-forest",
               "actors": [
@@ -2576,7 +2597,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "글자 위에 손을 얹고, 또 얹었다.",
+            "text": "글자 위를 덮고, 또 덮었다.",
             "visual": {
               "background": "p04-memorial",
               "actors": [
@@ -2589,23 +2610,22 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "narr",
-            "text": "이슬이 비석 닦는 천을 펴다가 멈췄다.",
+            "who": "bogeul",
+            "text": "잊어…….",
             "visual": {
               "background": "p04-memorial",
               "actors": [
                 {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "center",
-                  "expression": "sad"
+                  "who": "bogeul",
+                  "art": "fullbody.bogeul.vn.king",
+                  "slot": "center"
                 }
               ]
             }
           },
           {
             "who": "sprite",
-            "text": "……뽀글이가, 언니였구나.",
+            "text": "……언니?",
             "framing": "upper",
             "visual": {
               "background": "p04-memorial",
@@ -2615,20 +2635,6 @@ export const C02_PREVIEW_REGIONS = [
                   "art": "sprite",
                   "slot": "center",
                   "expression": "sad"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "잔재는 돌아보지 않았다.",
-            "visual": {
-              "background": "p04-memorial",
-              "actors": [
-                {
-                  "who": "bogeul",
-                  "art": "fullbody.bogeul.vn.king",
-                  "slot": "center"
                 }
               ]
             }
@@ -2643,30 +2649,16 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1854,
-            1856,
-            1858,
-            1860
+            1844,
+            1846,
+            1848,
+            1850
           ]
         },
         "frames": [
           {
             "who": "bori",
-            "text": "어? 침식이 여기서 멈췄어요.",
-            "visual": {
-              "background": "p04-memorial",
-              "actors": [
-                {
-                  "who": "bori",
-                  "art": "bori",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "bori",
-            "text": "균사 아래는 하나도 안 상했어요.",
+            "text": "어? 균사 아래는 하나도 안 상했어요.",
             "visual": {
               "background": "p04-memorial",
               "actors": [
@@ -2769,7 +2761,49 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "……조금만 더 있다 가도 돼?",
+            "text": "우리 가족도 여기 있어.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "left",
+                  "expression": "sad"
+                },
+                {
+                  "who": "bori",
+                  "art": "bori",
+                  "slot": "right",
+                  "expression": "sad"
+                }
+              ]
+            }
+          },
+          {
+            "who": "bori",
+            "text": "……네.",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "left",
+                  "expression": "sad"
+                },
+                {
+                  "who": "bori",
+                  "art": "bori",
+                  "slot": "right",
+                  "expression": "sad"
+                }
+              ]
+            }
+          },
+          {
+            "who": "sprite",
+            "text": "조금만 더 있다 가도 돼?",
             "visual": {
               "background": "p04-memorial",
               "actors": [
@@ -2810,10 +2844,55 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
+            "who": "sprite",
+            "text": "……안 잊을게, 언니.",
+            "framing": "upper",
+            "visual": {
+              "background": "p04-memorial",
+              "actors": [
+                {
+                  "who": "sprite",
+                  "art": "sprite",
+                  "slot": "center",
+                  "expression": "sad"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "쪽지가 비석 맨 위를 읽었다.",
+            "visual": {
+              "background": "p04-memorial-clean",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "‘한밤 놀이공원 — 마지막 퍼레이드의 밤.",
+            "visual": {
+              "background": "p04-memorial-clean"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "그날 돌아오지 못한 사람들을 기억하며.’",
+            "visual": {
+              "background": "p04-memorial-clean"
+            }
+          },
+          {
             "who": "narr",
             "text": "쪽지가 손님 명단을 한 줄씩 짚었다.",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "cat",
@@ -2828,7 +2907,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "짚을 때마다 셌다.",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "cat",
@@ -2846,14 +2925,14 @@ export const C02_PREVIEW_REGIONS = [
             "blackout": false,
             "emphasis": true,
             "visual": {
-              "background": "p04-memorial"
+              "background": "p04-memorial-clean"
             }
           },
           {
             "who": "narr",
             "text": "손님 명단과 별도로, 안전요원 한 사람의 이름은 어디에도 없었다.",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "cat",
@@ -2868,7 +2947,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "cat",
             "text": "여긴 손님 이름만 있어요.",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "cat",
@@ -2882,7 +2961,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "cat",
             "text": "그날 일하던 안전요원 이름은 하나도 없네요.",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "cat",
@@ -2896,7 +2975,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "mungchi",
             "text": "안전요원들은 다 무사히 나왔대?",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "mungchi",
@@ -2910,7 +2989,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "cat",
             "text": "경위서엔 ‘사상자 없음’뿐이에요.",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "cat",
@@ -2924,7 +3003,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "cat",
             "text": "직원 기록은 회사에 따로 있겠죠.",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "cat",
@@ -2938,7 +3017,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "cat",
             "text": "발전소에서 가져온 그 일지에 20시 41분이라고 적혀 있었죠.",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "cat",
@@ -2952,7 +3031,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "cat",
             "text": "그때 발전소에 무슨 일이 있었는지부터 확인해 봐요.",
             "visual": {
-              "background": "p04-memorial",
+              "background": "p04-memorial-clean",
               "actors": [
                 {
                   "who": "cat",
@@ -3004,15 +3083,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1873,
-            1875,
-            1876,
-            1877,
-            1878,
-            1879,
-            1880,
-            1881,
-            1882
+            1863,
+            1865,
+            1866,
+            1867,
+            1868,
+            1869,
+            1870,
+            1871,
+            1872
           ]
         },
         "frames": [
@@ -3415,7 +3494,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1933
+            1923
           ]
         },
         "frames": [
@@ -3489,22 +3568,22 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            1874,
+            1876,
+            1877,
+            1878,
+            1879,
+            1880,
+            1881,
+            1882,
+            1883,
             1884,
+            1885,
             1886,
-            1887,
             1888,
             1889,
             1890,
-            1891,
-            1892,
-            1893,
-            1894,
-            1895,
-            1896,
-            1898,
-            1899,
-            1900,
-            1901
+            1891
           ]
         },
         "frames": [
@@ -3820,19 +3899,19 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            1895,
+            1896,
+            1897,
+            1903,
+            1904,
             1905,
             1906,
             1907,
+            1908,
+            1910,
+            1912,
             1913,
-            1914,
-            1915,
-            1916,
-            1917,
-            1918,
-            1920,
-            1922,
-            1923,
-            1924
+            1914
           ]
         },
         "frames": [
@@ -4209,7 +4288,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1943
+            1933
           ]
         },
         "frames": [
@@ -4496,7 +4575,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1945
+            1935
           ]
         },
         "frames": [
@@ -4717,8 +4796,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1949,
-            1951
+            1939,
+            1941
           ]
         },
         "frames": [
@@ -4891,21 +4970,21 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            1947,
+            1948,
+            1949,
+            1950,
+            1951,
+            1953,
+            1954,
+            1955,
+            1956,
             1957,
             1958,
             1959,
             1960,
             1961,
-            1963,
-            1964,
-            1965,
-            1966,
-            1967,
-            1968,
-            1969,
-            1970,
-            1971,
-            1972
+            1962
           ]
         },
         "frames": [
@@ -5255,16 +5334,16 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1976,
-            1977,
-            1978,
-            1979,
-            1980,
-            1981,
-            1982,
-            1983,
-            1984,
-            1985
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975
           ]
         },
         "frames": [
@@ -5527,11 +5606,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2046,
-            2047,
-            2048,
-            2050,
-            2051
+            2036,
+            2037,
+            2038,
+            2040,
+            2041
           ]
         },
         "frames": [
@@ -5838,7 +5917,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2035
+            2025
           ]
         },
         "frames": [
@@ -6082,24 +6161,24 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
             2003,
             2004,
             2005,
-            2006,
             2007,
-            2008,
             2009,
             2010,
             2011,
-            2012,
-            2013,
-            2014,
-            2015,
-            2017,
-            2019,
-            2020,
-            2021,
-            2022
+            2012
           ]
         },
         "frames": [
@@ -6374,15 +6453,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2061,
-            2062,
-            2063,
-            2064,
-            2065,
-            2066,
-            2026,
-            2067,
-            2069
+            2051,
+            2052,
+            2053,
+            2054,
+            2055,
+            2056,
+            2016,
+            2057,
+            2059
           ]
         },
         "frames": [

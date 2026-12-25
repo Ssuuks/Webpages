@@ -6,7 +6,7 @@ battle_row: "후열"
 v3_growth_role: "공격형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 38
+c01_scene_count: 39
 c02_regions: ["C02-P01","C02-P02","C02-P03","C02-P05","C02-P06"]
 c02_scene_count: 7
 join_kind: "clear"
@@ -50,7 +50,7 @@ hd3_status: "제품 HD3 등록"
 
 - C1-P02 (27장면) · `join_nabi` · [원고](../../cast/nabi.md)
 - C1-P03 (1장면) · `c1p03_ep3` · [원고](../../../../lore/SCENARIO.md)
-- C1-P04 (3장면) · `br_nabi_daily_06` · [원고](../../cast/nabi.md)
+- C1-P04 (4장면) · `br_nabi_daily_06` · [원고](../../cast/nabi.md)
 - C1-P05 (2장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
 - C1-P06 (5장면) · `br_p06_empty_costume` · [원고](../../../../lore/SCENARIO.md)
 

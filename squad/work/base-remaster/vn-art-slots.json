@@ -3,8 +3,7 @@
   "slots": [
     {"no": 1, "title": "균사가 걷힌 추모비", "need": "필수", "kind": "background", "key": "p04-memorial-clean", "regionId": "C1-P04",
      "place": [
-       {"scene": "dawn1_4", "from": "균사가 걷힌 자리에 글자가 드러났다."},
-       {"scene": "c1p04_ep8", "from": "어? 내 천인데."}
+       {"scene": "c02p03_memorial", "from": "쪽지가 비석 맨 위를 읽었다."}
      ]},
     {"no": 2, "title": "사람으로 돌아온 우락이 전신", "need": "필수", "kind": "human", "who": "urak",
      "path": "art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png",

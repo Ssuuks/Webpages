@@ -851,13 +851,12 @@ test('P02 first defense and appointment through actual owners: loss blocks, save
 });
 
 test('C1 later anchors: scoped cards, first-clear scenes and no C2 reveal',async()=>{
-  for(const [id,L] of [['dawn1_3',55],['dawn1_4',75],['dawn1_5',95],['confession',110]]){
+  for(const [id,L] of [['dawn1_3',55],['c1p04_ep6',75],['dawn1_5',95],['confession',110]]){
     assert.equal(productScene(id).data.trigger,'after');
     assert.equal(conditionFor(id,'max-cleared-level').op,'eq');
     assert.equal(conditionFor(id,'max-cleared-level').value,L);
   }
   assert.ok(productFrames('dawn1_3').length>0);
-  assert.ok(productFrames('dawn1_4').some(l=>l.text.includes('그날 돌아오지 못한')));
   assert.ok(productFrames('c1p05_ep6').some(l=>l.text.includes('20:41')));
   const newt=productScene('join_newt');
   assert.ok(newt.data.condition.children.some(x=>x.metric?.kind==='trigger-event'&&x.value==='join:newt'));
