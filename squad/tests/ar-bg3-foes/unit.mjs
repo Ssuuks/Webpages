@@ -198,3 +198,40 @@ test('toxic zombie warning, harmful puddle and expiry follow the actual BR queue
   }
   assert.ok(warning&&active&&expired&&checkedRestore);assert.ok(seen.size>=1);assert.ok(session.view().losses.toxin>0);
 });
+
+test('BR toxic warning and active outline project the actual world radius, with or without art',async()=>{
+  const {drawBattleToxicPool,lensOpt}=await import('../../assets/render.js');
+  const {makeView,fitView,project,P}=await import('../../assets/view.js');
+  const {ROAD}=await import('../../assets/core.js');
+  function canvas(){
+    let path=[],state=[];const strokes=[],fills=[],clips=[],pixels=[];
+    const ctx={globalAlpha:1,fillStyle:'before',strokeStyle:'before',lineWidth:2,
+      save(){state.push({globalAlpha:this.globalAlpha,fillStyle:this.fillStyle,strokeStyle:this.strokeStyle,lineWidth:this.lineWidth});},
+      restore(){Object.assign(this,state.pop());},beginPath(){path=[];},moveTo(x,y){path=[[x,y]];},lineTo(x,y){path.push([x,y]);},closePath(){},
+      fill(){fills.push({points:path.slice(),style:this.fillStyle,alpha:this.globalAlpha});},
+      stroke(){strokes.push({points:path.slice(),style:this.strokeStyle,alpha:this.globalAlpha,width:this.lineWidth});},
+      clip(){clips.push(path.slice());},fillRect(x,y,w,h){pixels.push([x,y,w,h]);}};
+    return {ctx,strokes,fills,clips,pixels,state};
+  }
+  const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-7);
+  for(const [w,h] of [[390,844],[320,568],[360,640]])for(const dolly of [0,1])
+  for(const x of [-3,0,3])for(const dz of [-1,0,5,25,60])for(const phase of ['warning','active'])for(const art of [false,true]){
+    const view=makeView(),opt=lensOpt(w,h,dolly);if(!art)opt.far=150;
+    fitView(view,w,h,ROAD,dolly,opt);view.camX=.2;view.camZ=100-view.back;view.shakeX=1;view.shakeY=-1;
+    const pl={id:17,x,z:100+dz,radius:1.5,T:.8,t:phase==='warning'?.4:0,life:2,brToxic:true,hit:false};
+    const c=canvas(),texture=[];
+    drawBattleToxicPool(c.ctx,view,pl,.1,0,{has:key=>art&&key==='zone-poison',fill(_ctx,...args){texture.push(args);}});
+    assert.equal(c.strokes.length,1);const rim=c.strokes[0],pts=rim.points;
+    assert.equal(rim.alpha,1);assert.equal(rim.width,1);
+    for(let i=0;i<4;i++){const a=i*Math.PI/2;assert.ok(project(view,pl.x+pl.radius*Math.cos(a),.02,pl.z+pl.radius*Math.sin(a)));close(pts[i*10][0],P.x);close(pts[i*10][1],P.y);}
+    if(phase==='warning'){
+      assert.equal(c.fills.length,1);assert.equal(c.clips.length,0);assert.equal(texture.length,0);
+      assert.ok(project(view,pl.x+pl.radius*.5,.02,pl.z));close(c.fills[0].points[0][0],P.x);close(c.fills[0].points[0][1],P.y);
+    }else{
+      assert.equal(c.fills.length,2);assert.deepEqual(c.fills[0].points,pts);assert.equal(c.pixels.length,3);
+      assert.equal(c.clips.length,art?1:0);assert.equal(texture.length,art?1:0);
+      if(art){assert.deepEqual(c.clips[0],pts);assert.equal(texture[0][0],'zone-poison');const ys=pts.map(p=>p[1]);close(texture[0][4],Math.max(...ys)-Math.min(...ys));}
+    }
+    assert.equal(c.ctx.globalAlpha,1);assert.equal(c.ctx.strokeStyle,'before');assert.equal(c.state.length,0);
+  }
+});
