@@ -11,6 +11,7 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `campfireActor` | 공개 |  | Campfire only: keep the existing static portrait visible while the selected joined hero's animated WebP loads |
+| `campfireStillPolicy` | 공개 |  | 저사양은 늘 정지. 기기 동작 감소는 사용자가 모닥불 전용 재생을 선택했을 때만 예외 |
 | `dashText` | 공개 |  | '결과 — 덧붙이는 말'을 두 줄로: 앞은 그대로, 뒤는 아래 작은 줄 |
 | `defenseBadge` | 공개 |  | 방어시설 상태를 적은 작은 표시를 만든다 |
 | `formationClip` |  |  |  |
