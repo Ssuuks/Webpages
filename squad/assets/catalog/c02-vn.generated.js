@@ -1926,7 +1926,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "mungchi",
                   "art": "mungchi",
-                  "slot": "right"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
@@ -1946,7 +1947,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "mungchi",
                   "art": "mungchi",
-                  "slot": "right"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
@@ -1966,7 +1968,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "mungchi",
                   "art": "mungchi",
-                  "slot": "right"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
@@ -2545,7 +2548,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "mungchi",
                   "art": "mungchi",
-                  "slot": "right"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
@@ -3555,7 +3559,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -3569,7 +3574,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -4695,7 +4701,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "mungchi",
                   "art": "mungchi",
-                  "slot": "right"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
