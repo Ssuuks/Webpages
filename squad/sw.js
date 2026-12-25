@@ -312,17 +312,17 @@ const TOWN_PLATES = new Set([
 ].map((path) => new URL(path, self.registration.scope).href));
 // 모닥불 전신 모션은 선택한 동료만 요청한다. 초기 SHELL에는 넣지 않는다.
 const CAMP_MOTIONS = new Set([
-  './art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v03-camp.webp',
-  './art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v03-camp.webp',
-  './art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v03-camp.webp',
-  './art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v03-camp.webp',
-  './art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp.webp',
-  './art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp.webp',
-  './art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03-camp.webp',
-  './art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp.webp',
-  './art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v03-camp.webp',
-  './art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v03-camp.webp',
-  './art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03-camp.webp',
+  './art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-display.webp',
+  './art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-display.webp',
+  './art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-display.webp',
+  './art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-display.webp',
+  './art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-display.webp',
+  './art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-display.webp',
+  './art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp',
+  './art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-display.webp',
+  './art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-display.webp',
+  './art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-display.webp',
+  './art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp',
 ].map((path) => new URL(path, self.registration.scope).href));
 const DEV_VN = new URL('./dev/vn', self.registration.scope).pathname;
 const SHELL_PATHS = new Set(SHELL.map((path) => new URL(path, self.registration.scope).pathname));
