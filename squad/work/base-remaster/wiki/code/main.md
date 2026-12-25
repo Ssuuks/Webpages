@@ -295,6 +295,7 @@
 | `resultToTown` |  |  | 이야기는 결과 화면 앞에서 끝났으므로 곧바로 이동한다 |
 | `resume` |  |  |  |
 | `resumeOwned` |  |  |  |
+| `resumeResult` |  |  |  |
 | `resumeRun` |  |  |  |
 | `revealField` |  |  |  |
 | `rngOf` |  |  |  |
@@ -332,6 +333,7 @@
 | `showBondScene` |  |  |  |
 | `showBossBarLater` |  |  |  |
 | `showBossClear` |  |  | 74절: 보스전 결과 띠(개편 판) — 걸린 초와 함께 완벽(한 명도 안 잃음 · 금빛, 보너스 코인) · 아슬아슬(들어선 병력의 1/3 아래로 줄고도 잡았다) · 그 밖엔 잃은 병력 |
+| `showCampaignResult` |  |  |  |
 | `showDrop` |  |  |  |
 | `showEndgameNote` |  |  | 엔드게임이 생긴 것을 기존 플레이어(아직 엔딩 전)에게 한 번 알린다 |
 | `showGuide` |  |  |  |
