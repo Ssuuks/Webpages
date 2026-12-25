@@ -5916,7 +5916,8 @@ export function createRenderer(cvs, opt = {}) {
     }
     if (s.pools) for (const pl of s.pools) {
       if (!project(view, pl.x, 0.02, pl.z)) continue;
-      const rx = POOL_R * P.s, ry = POOL_R * P.s * 0.38;
+      const poolRadius = pl.radius ?? POOL_R;
+      const rx = poolRadius * P.s, ry = poolRadius * P.s * 0.38;
       if (pl.t > 0) {
         // 예고: 테두리 = 해로워질 폭(±POOL_R), 안에서 보라 얼룩이 차오른다(다 차면 해롭다) — 밟고 지나가 버린 것은 흐리게
         const k = clamp(1 - (pl.t - lag) / (pl.T || 1), 0, 1);
@@ -5929,7 +5930,7 @@ export function createRenderer(cvs, opt = {}) {
         ctx.globalAlpha = 1;
       } else {
         // 해로운 웅덩이: 짙은 보라 + 밝은 테두리 + 보글거리는 방울. 이미 밟았거나 곧 사라지면 흐려진다
-        const fade = pl.hit ? 0.3 : Math.min(1, pl.life / 0.6);
+        const fade = pl.brToxic ? 1 : pl.hit ? 0.3 : Math.min(1, pl.life / 0.6);
         ctx.globalAlpha = 0.62 * fade;
         ctx.fillStyle = '#6B2FB8'; ellipse(P.x, P.y, rx, ry);
         ctx.globalAlpha = 0.8 * fade;

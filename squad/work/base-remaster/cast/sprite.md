@@ -57,10 +57,10 @@ requiredJoins: []
 requiredSeen: []
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "버섯 숲의 안전한 길목"
-cast: ["narr","mungchi","sprite"]
+cast: ["narr","sprite","mungchi","fox"]
 purpose: "숲의 주인"
 conflictActionDecision: ["신호탄","비석 보호와 길 안내","새 사람에 대한 호기심"]
-lines: [{"who":"narr","text":"숲 위로 신호탄이 올라갔다."},{"who":"mungchi","text":"누구야? 우리가 쏜 거 아니지?"},{"who":"narr","text":"나뭇가지 사이로 붉은 머리가 불쑥 나왔다."},{"who":"sprite","text":"야! 여기야! 위!"},{"who":"narr","text":"아이가 밧줄을 타고 내려왔다."},{"who":"sprite","text":"와, 사람이 이렇게 많이 왔어!"},{"who":"sprite","text":"너희도 끈 묶어 놨다가 다 덮였지?"},{"who":"mungchi","text":"어떻게 알았어?"},{"who":"sprite","text":"쟤가 맨날 그래. 내 표식도 다 덮어 놔!"},{"who":"mungchi","text":"그 뽀글뽀글한 거?"},{"who":"sprite","text":"푸하하, 뽀글이! 그거 좋다! 난 이슬!"},{"who":"mungchi","text":"우리는 숫자부대야! 먹을 걸 찾으러 왔어."},{"who":"sprite","text":"잘됐다! 나도 장 보러 가던 참이야. 따라와!"},{"who":"narr","text":"뭉치가 앞장서자 이슬이 소매를 잡아당겼다."},{"who":"sprite","text":"그쪽 말고! 거긴 비석이 있어. 돌아서 가자."}]
+lines: [{"who":"narr","text":"머리 위에서 웃음소리가 났다."},{"who":"sprite","text":"푸하하! 너희도 뺏겼구나!"},{"who":"narr","text":"붉은 머리 아이가 밧줄을 타고 내려왔다."},{"who":"mungchi","text":"넌 누구야?"},{"who":"sprite","text":"난 이슬! 이 숲에 살아!"},{"who":"sprite","text":"쟤 맨날 그래. 어제는 내 저녁밥도 가져갔어."},{"who":"fox","text":"그럼 어디로 가는지도 알겠네?"},{"who":"sprite","text":"알지! 나도 장 보러 가던 참이야. 따라와!"},{"who":"mungchi","text":"좋아! 숫자부대, 밥 찾으러 돌격!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -83,10 +83,10 @@ requiredJoins: ["sprite"]
 requiredSeen: []
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "균사에 덮인 숲 속 추모비"
-cast: ["narr","sprite","mungchi"]
+cast: ["fox","sprite","narr","mungchi"]
 purpose: "나도 구경 갈래"
 conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
-lines: [{"who":"narr","text":"돌아가는 길, 이슬이 하얗게 덮인 비석 앞에 멈췄다."},{"who":"narr","text":"그 위로 부러진 나뭇가지까지 엉켜 있었다."},{"who":"sprite","text":"줄 하나 던져 줄래? 아니, 내가 당길게."},{"who":"sprite","text":"거기서 버티기만 해!"},{"who":"narr","text":"밧줄 끝을 잡고 버텼다. 엉킨 나뭇가지가 끌려 나왔다."},{"who":"sprite","text":"오! 둘이 하니까 엄청 빠르네."},{"who":"mungchi","text":"이걸 맨날 혼자 치웠어?"},{"who":"sprite","text":"응. 예전엔 여기까지 좀비가 오진 않았는데."},{"who":"mungchi","text":"그럼 다음엔 우리랑 같이 오자!"},{"who":"narr","text":"이슬이 바구니와 주전자를 챙겼다."},{"who":"sprite","text":"좋아! 그럼 오늘은 내가 너희 마을 갈래!"},{"who":"sprite","text":"모루네 가게, 매일 가도 된댔어!"}]
+lines: [{"who":"fox","text":"이 정도면 마을 사람들 다 먹겠다."},{"who":"fox","text":"이슬이 너도 와. 한 그릇 줄게."},{"who":"sprite","text":"지금? 매일 가도 된댔지?"},{"who":"narr","text":"이슬이 벌써 저만치 앞장섰다."},{"who":"mungchi","text":"우리 마을이 어딘지는 알아?"},{"who":"sprite","text":"아니! 어느 쪽이야?"},{"who":"mungchi","text":"하하! 너 마음에 든다! 우리 부대 들어와!"},{"who":"sprite","text":"부대? 그건 뭐 하는 건데?"},{"who":"mungchi","text":"같이 밥 먹고, 같이 돌격하는 거지!"},{"who":"sprite","text":"나 둘 다 잘해! 숲에 올 땐 꼭 데려가야 돼!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 20
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
