@@ -91,26 +91,26 @@ const MID_BODIES=Object.freeze([null,null,Object.freeze({secs:14,share:1}),null,
  *  upgraded and no help is offered after defeats, so those stages are fitted to a squad without upgrades. */
 const TOUGH=Object.freeze([[1,70],[P01_END,100],[P01_END+1,163],[55,270],[75,280],[115,390]]);
 /** Start and end of the blue number cells on stages whose squad would otherwise pass a thousand; the others keep the generator's (map-types.js). */
-const BLUE_GATE=Object.freeze({105:Object.freeze([.717,.95]),115:Object.freeze([.75,.94])});
+const BLUE_GATE=Object.freeze({104:Object.freeze([.77,.98]),105:Object.freeze([.717,.95]),111:Object.freeze([.78,1.02]),112:Object.freeze([.75,.96]),115:Object.freeze([.75,.94])});
 /** Upgrades a normal player owns when the stage is first played: none before the first settlement, which opens the shop. */
 export const c01Growth=L=>L<=P01_END?{start:0,fire:0,heroLv:1}:expectAt(L);
 /** Stages whose drawing came out harder than their neighbours for the bots. */
-const EASE=Object.freeze({21:.85,22:.68,23:.9,27:.8,33:.68,51:.9,64:.85,67:.75,73:.75,87:.765,99:.95,101:.8,103:.8,111:.72,112:.88,114:.95});
+const EASE=Object.freeze({21:.85,22:.68,23:.9,24:.95,27:.8,33:.68,41:.87,51:.9,64:.85,67:.75,73:.75,87:.765,99:.95,101:.8,103:.8,104:.94,111:.66,112:.88,114:.95});
 /** Story stages are the hard ones. Road HP against a plain stage at the same place, fitted by bots so an average formation still wins
  *  but keeps about seven of ten troops (two stars). Below 1 = the pieces of that stage alone are hard enough. */
-const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.45,20:1.4,25:1.32,30:1.6,35:1.4,40:1.2,45:1.4,50:1.6,55:1.4,60:1.58,65:1.27,70:1.26,71:.5,75:.7052,
+const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.23,20:1.4,25:1.32,30:1.6,35:1.4,40:1.2,45:1.4,50:1.6,55:1.4,60:1.58,65:1.27,70:1.26,71:.5,75:.7052,
   80:.65,85:1.15,90:1.41,91:1.6,95:.7,100:1.0912,105:.8,106:1.16,110:1.6,115:.75});
 /** From the first settlement on nobody wins by standing still in front of a boss (user decision 2026-12-23), and a player who moves keeps
  *  most troops. [share of BOSS_SECS, the boss's own attack where its definition is too light]. A gate-keeper strikes seldom, so its blow
  *  is heavy. Fitted by bots: average formation, three opening units, three standing places, three dodging players. */
 const BOSS_FIT=Object.freeze({5:[1.09,12],40:[2],55:[1.484],20:[1.1],
-  16:[1.93,23], 17:[1.5,18], 18:[1.54,20], 19:[1.71,16], 21:[1.15,28], 22:[1.18,36], 23:[1.89,26], 24:[1.67,26], 25:[1.2], 26:[1.75,16], 27:[1.08,36], 28:[2.36,22], 29:[1.91,24],
-  31:[2.23,18], 32:[2.01,18], 33:[2.11,18], 34:[2.12,28], 35:[1.08], 36:[2.5,30], 37:[2.2,25], 38:[3.4,25], 39:[2.376,25], 41:[3,25], 42:[3.8,25], 43:[2.67,30], 44:[3.1,25],
-  45:[1.95], 46:[3.672,28], 47:[2.8,30], 48:[2.92,25], 49:[3.23,25], 50:[2], 51:[2.8,25], 52:[3.2,25], 53:[2.92,25], 54:[4.3848,25], 56:[1.6,16], 57:[1.5,16],
-  58:[1.5,16], 59:[1,16], 61:[1.5,19], 62:[1.6,19], 63:[1,16], 64:[1.6,16], 65:[1.29], 66:[1.62,20], 67:[1,16], 68:[1.52,16], 69:[1.5,19], 70:[1.5,10],
-  71:[.8], 72:[1.4,16], 73:[1.5,17], 74:[1.512,19], 76:[2.96,25], 77:[2.6,25], 78:[3.35,25], 79:[2.17,25], 81:[2.4,25], 82:[4.1745,33.6], 83:[2.7,25], 84:[2.8,27],
-  85:[1.23], 86:[3.31,25], 87:[2.04,25], 88:[2.96,25], 89:[2.61,25], 90:[2.81,20], 92:[2.9,25], 93:[2.8,20], 94:[4.22,36], 96:[2.92,37], 97:[3.2184,33.6], 98:[2.6,30],
-  99:[3.132,30], 101:[2.16,33.6], 102:[3.3,30], 103:[2.2,28], 104:[2.86,35], 105:[3.29,24], 107:[2.3,25], 108:[3.42,25], 109:[3.3,25], 111:[1.98,37.4], 112:[2.75,35], 113:[4.125,28],
+  16:[1.93,23], 17:[1.575,19.8], 18:[1.54,20], 19:[1.71,16], 21:[1.15,28], 22:[1.18,36], 23:[1.89,26], 24:[1.67,23], 25:[1.2], 26:[1.75,16], 27:[1.08,36], 28:[2.36,22], 29:[1.91,24],
+  31:[2.23,18], 32:[2.01,18], 33:[2.11,18], 34:[2.33,30.8], 35:[1.08], 36:[2.5,30], 37:[2.2,25], 38:[3.4,25], 39:[2.376,25], 41:[3,25], 42:[3.8,25], 43:[2.67,30], 44:[3.1,25],
+  45:[1.95], 46:[3.86,28], 47:[2.8,30], 48:[2.92,25], 49:[3.23,25], 50:[2], 51:[2.8,25], 52:[3.2,25], 53:[2.92,25], 54:[4.3848,25], 56:[1.68,16], 57:[1.5,16],
+  58:[1.5,16], 59:[1,16], 61:[1.5,19], 62:[1.6,19], 63:[1,16], 64:[1.68,16], 65:[1.29], 66:[1.62,20], 67:[1,16], 68:[1.6,16], 69:[1.5,19], 70:[1.5,10],
+  71:[.8], 72:[1.54,17.6], 73:[1.5,17], 74:[1.512,19], 76:[2.96,25], 77:[2.6,25], 78:[3.35,25], 79:[2.17,25], 81:[2.4,25], 82:[4.1745,33.6], 83:[2.7,25], 84:[3.3,29.7],
+  85:[1.23], 86:[3.31,25], 87:[2.04,25], 88:[2.96,25], 89:[2.61,25], 90:[2.81,20], 92:[2.9,25], 93:[2.8,20], 94:[4.22,36], 96:[2.92,37], 97:[3.2184,33.6], 98:[2.86,33],
+  99:[3.132,30], 101:[2.16,33.6], 102:[3.3,30], 103:[2.2,28], 104:[2.86,35], 105:[3.29,24], 107:[2.3,25], 108:[3.42,27.5], 109:[3.3,25], 111:[1.95,37.4], 112:[2.89,35], 113:[4.125,28],
   114:[2.9,30]});
 /** BOSS_FIT blows were fitted when a gate-keeper struck seldom. It now also throws between them (boss-duel.js quick), so
  *  each hit is lighter where that made a moving player lose much more (factor per region). */

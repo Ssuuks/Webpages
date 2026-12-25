@@ -13,9 +13,9 @@ if(!isMainThread){
   const content=await createProductBattleContent();
   parentPort.on('message',job=>{
     if(!job)return parentPort.close();
-    const {L,hold}=job,f=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout;
-    const r=playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit:'medic',hold});
-    parentPort.postMessage({L,hold,won:r.won,left:r.left,troops:r.troops,seconds:r.seconds});
+    const {L,hold,unit='medic'}=job,f=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout;
+    const r=playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit,hold});
+    parentPort.postMessage({L,hold,unit,won:r.won,left:r.left,troops:r.troops,seconds:r.seconds});
   });
   parentPort.postMessage(null);
 }else{
@@ -36,5 +36,12 @@ if(!isMainThread){
     assert.deepEqual(runs.filter(r=>r.hold!==null&&(!r.troops||r.won)).map(r=>`L${r.L}@${r.hold} ${r.left}/${r.troops}`),[]);
     const moving=runs.filter(r=>r.hold===null);
     assert.deepEqual(moving.filter(r=>!r.won||r.left<r.troops*.35||r.seconds>60).map(r=>`L${r.L} ${r.left}/${r.troops} ${r.seconds}`),[]);
+  });
+  // The special unit picked first changes the road and the fight. These stages were won by standing still with another unit, or grew harder
+  // with the rising gates (review of 2026-12-25): every unit must lose standing still and win moving.
+  test('the same holds with each special unit on the stages that depend on it',async()=>{
+    const units=['medic','sniper','rocket'],still=[17,34,46,56,64,68,72,84,98,108,111,112],moving=[15,24,41,111];
+    const runs=await play([...still.flatMap(L=>units.flatMap(unit=>[0,-3].map(hold=>({L,hold,unit})))),...moving.flatMap(L=>units.map(unit=>({L,hold:null,unit})))]);
+    assert.deepEqual(runs.filter(r=>r.hold===null?!r.won:!r.troops||r.won).map(r=>`L${r.L} ${r.unit}@${r.hold} ${r.left}/${r.troops}`),[]);
   });
 }
