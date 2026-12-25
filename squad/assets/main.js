@@ -83,7 +83,7 @@ const SKILL_FACE_CROP = Object.freeze({
 });
 import { upgState, heroLimitOf, townPop, townStageInfo } from './town.js';
 import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
-import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, HOME } from './townview.js';
+import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, pastStoryGroups, campfirePastRecords, HOME } from './townview.js';
 import { canSup, supLv, deckIds, resForRun, runSig, lapPick, sigLine, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView, joinCardQuote } from './matesview.js';
 import { createTrainingView } from './trainingview.js';
@@ -1153,6 +1153,17 @@ function renderSocial(){
   const pair=pairLine(data,deckIds(data));
   if(pair?.ids.includes(id)&&narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length)
     list.append(button('동료 이야기','camp-talk',showPairScene));
+  // 오늘의 대화 뒤, 긴 인연·일상 목록보다 앞에서 지난 대화에 접근한다.
+  const previous=campfirePastRecords(app.catalog,unlocked,id);
+  if(previous.length){
+    const archive=document.createElement('details'),heading=document.createElement('summary');
+    archive.className='camp-past';heading.textContent='지난 특별·동료 대화';archive.append(heading);
+    for(const def of previous){
+      const key=narrativeSceneId(def);
+      archive.append(button(recordTitle(def.data.title,key),'ux-bond-stage',()=>replayRecord(key)));
+    }
+    list.append(archive);
+  }
   if(bond){for(const {lv} of waitingBonds().filter(x=>x.id===id))markAlert(bond.episodes.querySelector(`[data-bond="${lv}"] b`),'event');list.append(bond.episodes);}
   for(const def of narrativeEventScenes('daily:'+id)){
     const key=narrativeSceneId(def);
@@ -1342,6 +1353,7 @@ const story = createStoryView({
     definition: id => catalogScenePresentation(id,app.catalog),
     recordTitle,
     catalogPast: () => sceneNow(app.catalog,app.game()).past.filter(s=>s.catalog),
+    recordGroups: entries => pastStoryGroups(app.catalog,entries),
 
     next: () => { const q = sceneNow(app.catalog, app.game()); return q.active ? null : q.nextId; },
     start: async (id) => { const sessionId = 'scene-' + randomSeed().toString(36) + Date.now().toString(36); const r = await ownerAct('N01', { type: 'start-scene', id, sessionId }); return { ...r, sessionId }; },
