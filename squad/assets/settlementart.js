@@ -13,7 +13,7 @@ export const VILLAGE_UI_ART = Object.freeze([
   'icon-roster-group-v01','icon-battle-attack','icon-wallet-coins-v01',
 ].map(id=>productImage('product.assets.ui.icons.'+id)));
 
-/** 저사양은 늘 정지. 기기 동작 감소는 사용자가 동료 모션 항상 재생을 켰을 때만 예외. */
+/** 저사양은 늘 정지. 기기 동작 감소는 동료 모션 항상 재생(기본 켜짐)이 켜져 있으면 예외. */
 export const heroStillPolicy = ({ low = false, autoLow = false, reduce = false, override = false } = {}) =>
   !!(low || autoLow || (reduce && !override));
 

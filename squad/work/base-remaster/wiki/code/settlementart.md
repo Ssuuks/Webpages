@@ -17,7 +17,7 @@
 | `formationClip` |  |  |  |
 | `formationPortrait` | 공개 |  | Same approved still for both formation screens; optional explicit play only in the detail pane |
 | `guideLine` | 공개 |  | 방어 화면 안내 인물: 말하는 사람이 합류한 영웅이면 상반신을 세우고, 주민이면 얼굴과 대사만 |
-| `heroStillPolicy` | 공개 |  | 저사양은 늘 정지. 기기 동작 감소는 사용자가 동료 모션 항상 재생을 켰을 때만 예외 |
+| `heroStillPolicy` | 공개 |  | 저사양은 늘 정지. 기기 동작 감소는 동료 모션 항상 재생(기본 켜짐)이 켜져 있으면 예외 |
 | `loadMotion` |  |  | 모션 한 장을 받는다 |
 | `paintBust` | 공개 |  | 그림 요소에 상반신을 그린다 |
 | `paintCamp` | 공개 |  | 모닥불의 선택한 동료 전신을 그린다 |

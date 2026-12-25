@@ -243,7 +243,7 @@ test('town and upgrade entries warm the registered icons after mounting and retr
 });
 
 // The device's accessibility preference still controls all other screens;
-// this opt-in changes only the selected campfire character and never low mode.
+// this setting (on by default) changes only the hero motions and never low mode.
 test('campfire motion override respects explicit or automatic low quality', async()=>{
   const {heroStillPolicy}=await import('../../assets/settlementart.js');
   for(const low of [false,true]) for(const autoLow of [false,true])
