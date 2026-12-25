@@ -4,8 +4,8 @@
    판 규칙(core.js)은 건드리지 않는다 — 여기서 core에서 가져오는 것은 레벨 태그와 상한 식을 읽기만 한다. */
 import { levelTag, upgCap } from './core.js';
 import { heroCapC } from './roster.js';
-import { capStage, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt } from './store.js';
-import { isWorldEnd, worldOf } from './c1.js';
+import { capStage, end2Done, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt } from './store.js';
+import { isWorldEnd, worldOf, levelAt, worldEnd } from './c1.js';
 
 /* 새벽 지도(STORY.md 8.2 — 7-E1): 원정 최고 기록에서 셈한다 — 저장하지 않는다. */
 export const DAWN = { mig: 10, loops: 5, mon: [2, 3, 5] };
@@ -64,19 +64,20 @@ export function townPopInfo(d) {
 /** 마을 주민 수. */
 export const townPop = (d) => townPopInfo(d).total;
 
-/* ---------- 마을 단계 = 지금의 상한(6.3) ---------- */
-/* 단계 값은 지금 capStage 그대로다(1 = 1회차 엔딩 전, 2 = 1회차 엔딩, +2회차 엔딩, +올 별3). 이름 · 건물 그림 단계만 새로 붙는다 */
+/* ---------- 마을 단계 = 이야기에서 마을이 커진 정도(6.3) ---------- */
+/* 겉모습만 정한다: 마을 배경 · 밤 행렬의 문. 강화 · 영웅 레벨 상한과 방어 · 분대 칸은 store.capStage가 따로 정한다.
+   after = 1회차에서 이 레벨을 깨면 커진다. 4단계는 2회차 엔딩. 저장하지 않고 진행에서 셈한다 */
 export const TOWN_STAGES = [
   null,
   { n: 1, name: '피난 캠프', tier: 'tent' },
-  { n: 2, name: '고갯마을', tier: 'wood' },
-  { n: 3, name: '고갯읍', tier: 'stone' },
+  { n: 2, name: '고갯마을', tier: 'wood', after: levelAt(2, 10) },   // 무너진 도시: 와장창을 물리치고 건축 자재 확보(L45)
+  { n: 3, name: '고갯읍', tier: 'stone', after: worldEnd(4) },   // 용암 협곡: 발전소 복구로 마을에 전기(L95)
   { n: 4, name: '고갯성', tier: 'steel' },
 ];
 /** 마을 성장 단계(1~4). */
-export const townStage = (d) => capStage(d);
+export const townStage = (d) => (end2Done(d) ? 4 : TOWN_STAGES.reduce((n, s) => (s?.after && (d.maxL | 0) > s.after ? s.n : n), 1));
 /** 지금 마을 단계의 이름과 모습. */
-export const townStageInfo = (d) => TOWN_STAGES[Math.max(1, Math.min(4, townStage(d)))];
+export const townStageInfo = (d) => TOWN_STAGES[townStage(d)];
 
 /* 출격 날짜(출격 1번 = 하루) */
 export const townDay = (d) => Math.max(0, (d.town && d.town.day) | 0);

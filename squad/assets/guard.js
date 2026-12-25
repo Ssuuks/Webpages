@@ -6,8 +6,8 @@
    - 저장: guard { n, hurt, heal, gun, armor, units, kits, bp, open, uid }, raid { c, done, rec, coin, woke } — 여기 syncRaid가 결성 · 지나감을 맞춘다.
    판 규칙(core.js)은 읽기만 한다(행렬 판 · 표 · 경보 레벨). */
 import { RAID, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, levelTag } from './core.js';
-import { townPop, townStage, RESCUE } from './town.js';
-import { maxCycle } from './store.js';
+import { townPop, RESCUE } from './town.js';
+import { maxCycle, capStage } from './store.js';
 import { BIOMES } from './roster.js';
 import { worldOf, RAID_AT, midBossLabel, midBossOf } from './c1.js';
 export { RAID_AT };
@@ -21,7 +21,7 @@ export const GUARD = {
   unit: { b: 1, parts: 5 },                     // 병과 조 모집 = 1B + 부품 5
   promote: { b: [2, 2.5, 3, 3.5], parts: [5, 10, 20, 40], bp: [0, 0, 3, 6] },   // 등급 g → g+1: 코인 · 부품 · 가진 설계도 수(4 · 5등급 — 쓰지 않고 '알면' 된다)
   xp: 10, lvXp: 10,                             // 직접 막으면 나간 조마다 경험치 10, 조 레벨 = 1 + 경험치 ÷ 10(상한 = 등급 × 2)
-  slots: [0, 2, 3, 4, 6],                       // 마을 단계 → 병과 조 칸(STORY.md 6.3)
+  slots: [0, 2, 3, 4, 6],                       // 상한 단계(store.capStage) → 병과 조 칸(STORY.md 6.3)
   hurt: { frac: 0.2, sorties: 2, medic: 1 },    // 진 방어: 병력 20% · 가장 센 조 하나가 출격 2번 쉰다(의무조가 있으면 1번)
   reward: { coin: 2, parts: 8, bpAgain: 0.3 },  // 직접 막으면: 코인 2B · 부품 8 · 설계도(처음 막은 행렬은 반드시, 다시 막으면 30%)
   woke: (k) => 2 + k,                           // 행렬에 홀려 따라가다 구한 사람(주민 — 1 · 2회차만, 구조처럼)
@@ -110,8 +110,8 @@ export function firstRaidSafeReturn(d) {
 export const guardOn = (d) => !!(d.guard && d.guard.n > 0);
 /* 병력 상한 = 주민 ÷ 10(결성 10명 아래로는 보지 않는다 — 이미 더 많으면 줄지 않고 모집만 멈춘다) */
 export const guardCap = (d) => Math.max(GUARD.form.n, Math.floor(townPop(d) / GUARD.capDiv));
-/** 마을 단계로 정해지는 병과 조 칸 수. */
-export const unitSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, townStage(d)))];
+/** 상한 단계로 정해지는 병과 조 칸 수. */
+export const unitSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, capStage(d)))];
 /** 경험치로 셈한 병과 조 레벨. 등급의 두 배까지 오른다. */
 export const unitLv = (u) => Math.min(2 * u.grade, 1 + Math.floor((u.xp | 0) / GUARD.lvXp));
 /** 그 등급에서 레벨이 끝까지 올랐는지 본다. */
