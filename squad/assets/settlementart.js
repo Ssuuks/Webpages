@@ -13,6 +13,10 @@ export const VILLAGE_UI_ART = Object.freeze([
   'icon-roster-group-v01','icon-battle-attack','icon-wallet-coins-v01',
 ].map(id=>productImage('product.assets.ui.icons.'+id)));
 
+/** 저사양은 늘 정지. 기기 동작 감소는 사용자가 모닥불 전용 재생을 선택했을 때만 예외. */
+export const campfireStillPolicy = ({ low = false, autoLow = false, reduce = false, override = false } = {}) =>
+  !!(low || autoLow || (reduce && !override));
+
 // Campfire only: keep the existing static portrait visible while the selected
 // joined hero's animated WebP loads. No speculative requests or changes to the VN/join assets.
 export function campfireActor(id, pose, still = () => false) {
