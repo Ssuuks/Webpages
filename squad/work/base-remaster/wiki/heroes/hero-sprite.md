@@ -6,7 +6,7 @@ battle_row: "후열"
 v3_growth_role: "방어형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 46
+c01_scene_count: 47
 c02_regions: ["C02-P03","C02-P06"]
 c02_scene_count: 8
 join_kind: "clear"
@@ -48,7 +48,7 @@ hd3_status: "제품 HD3 등록"
 
 [연결 대장](../../narrative-intake.json)의 C1 지역과 [제품 장면](../../../../assets/catalog/narrative-product.js)의 실제 화자·배우를 대조했다. 조건부 장면을 포함하며 해금·소유 또는 첫 등장 순서표가 아니다. 아래는 지역별 한 예시다.
 
-- C1-P04 (39장면) · `br_sprite_discover` · [원고](../../cast/sprite.md)
+- C1-P04 (40장면) · `br_sprite_discover` · [원고](../../cast/sprite.md)
 - C1-P05 (2장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
 - C1-P06 (5장면) · `c1p06_ep1` · [원고](../../../../lore/SCENARIO.md)
 

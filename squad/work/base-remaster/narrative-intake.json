@@ -1132,7 +1132,7 @@
         "heading": "##### AP-BOSS-P04-L16",
         "until": "##### AP-BOSS-P05-L05",
         "regionId": "C1-P04",
-        "fingerprint": "277978aeecd953a6"
+        "fingerprint": "4d3b6b684d22f1be"
       },
       "runtime": {
         "title": "C1-P04 네임드 조우 뒤",
@@ -10292,7 +10292,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "2abad9528a99b698"
+        "fingerprint": "6431704c2aff7937"
       },
       "runtime": {
         "title": "토닥이는 버섯",
@@ -10309,7 +10309,7 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "normal"
             }
@@ -10320,7 +10320,7 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "normal"
             }
@@ -10331,7 +10331,7 @@
           "actors": [
             {
               "who": "bogeul",
-              "slot": "left",
+              "slot": "center",
               "art": "fullbody.bogeul.vn.general",
               "expression": "normal"
             }
@@ -10439,7 +10439,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "dbbd75f4e34bd4e6"
+        "fingerprint": "250add4a9998a8a8"
       },
       "runtime": {
         "title": "이슬의 장보기",
@@ -10451,6 +10451,23 @@
         }
       },
       "visuals": [
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
         {
           "background": "p04-forest",
           "actors": [
@@ -10857,7 +10874,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "f787414b75c3d0c9"
+        "fingerprint": "bb8abf7f7bbff6b8"
       },
       "runtime": {
         "title": "새로운 단골",
@@ -11153,7 +11170,7 @@
               "who": "sprite",
               "slot": "right",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -11207,7 +11224,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "bf40679e29cf001e"
+        "fingerprint": "55d66f23210b82c7"
       },
       "runtime": {
         "title": "자기 집을 잊은 사람",
@@ -11223,9 +11240,9 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "sprite",
+              "who": "resident",
               "slot": "center",
-              "art": "clean:sprite",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -11235,8 +11252,82 @@
           "actors": [
             {
               "who": "sprite",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:sprite",
+              "expression": "happy"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -11280,8 +11371,14 @@
           "actors": [
             {
               "who": "sprite",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:sprite",
+              "expression": "happy"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -11297,19 +11394,8 @@
             },
             {
               "who": "resident",
+              "slot": "right",
               "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -11325,26 +11411,9 @@
             },
             {
               "who": "resident",
+              "slot": "right",
               "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
               "expression": "normal"
-            },
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "right"
             }
           ]
         },
@@ -11366,12 +11435,12 @@
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "sad"
             },
             {
-              "who": "penguin",
+              "who": "resident",
               "slot": "right",
-              "art": "clean:penguin",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -11380,58 +11449,143 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "cat",
-              "art": "clean:cat",
-              "expression": "normal",
-              "slot": "left"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
-          "actors": [
-            {
-              "who": "cat",
-              "art": "clean:cat",
-              "expression": "normal",
-              "slot": "left"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "bori",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:bori",
+              "art": "clean:sprite",
+              "expression": "sad"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "sad"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
               "expression": "normal"
             },
             {
               "who": "resident",
+              "slot": "right",
               "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "right"
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
             }
           ]
         }
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "9": {
-          "framing": "upper"
+        "18": {
+          "effects": [
+            {
+              "type": "shake",
+              "target": "background",
+              "intensity": "weak"
+            }
+          ]
         }
       }
     },
@@ -11444,7 +11598,7 @@
         "heading": "#### EP4 후반 — 보건소 앞 / 귀환",
         "until": "#### EP5 — 사라지는 이름 / L16~19",
         "regionId": "C1-P04",
-        "fingerprint": "dc2dd43088c00440"
+        "fingerprint": "ec33e235cd79dd16"
       },
       "runtime": {
         "title": "바닥이 편해요",
@@ -11484,8 +11638,25 @@
           "background": "town-plaza",
           "actors": [
             {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "serious"
+            },
+            {
               "who": "resident",
               "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "center",
               "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
@@ -11627,7 +11798,7 @@
           "**첫 적·기믹 안내 — 기존 출격 전/결과 안내에 포함.** L1~5 독침: 보리 “어머, 저렇게 멀리 뿜어요? …아, 맞으면 안 돼요! 피해요!” L6~10 독 웅덩이: 이슬 “저쪽 바닥 이상해! 밟지 말고 가자!” L11~15 오염 적: 보리 “저 색깔 좀 봐요! …아, 가까이 가면 안 되겠죠?” L16~19 분열 적: 뭉치 “어? 하나가 둘이 됐어! …괜찮아, 숫자는 우리가 더 많아!” / 낙석: 이슬 “위에서 떨어진다! 조심해!” 실제 최초 체험/관찰 뒤 알 수 있는 정보만 해당 출격 전 또는 결과에서 사용하고 새 판 번호·기믹 효과는 확정하지 않는다."
         ],
         "regionId": "C1-P04",
-        "fingerprint": "9762167481819d10"
+        "fingerprint": "e353bc57e498abc4"
       },
       "runtime": {
         "title": "사라지는 이름",
@@ -11680,7 +11851,7 @@
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "fox",
@@ -11697,13 +11868,30 @@
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "serious"
             }
           ]
         },
@@ -11720,7 +11908,7 @@
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11737,41 +11925,7 @@
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11788,7 +11942,24 @@
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "sad"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "serious"
             }
           ]
         },
@@ -11805,7 +11976,7 @@
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -11822,41 +11993,58 @@
               "who": "fox",
               "slot": "right",
               "art": "clean:fox",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
         {
           "background": "p04-memorial",
           "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "left",
-              "art": "clean:sprite",
-              "expression": "normal"
-            },
             {
               "who": "mungchi",
+              "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal",
-              "slot": "right"
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "serious"
             }
           ]
         },
@@ -11870,30 +12058,8 @@
               "expression": "normal"
             },
             {
-              "who": "fox",
+              "who": "bogeul",
               "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "bogeul",
-              "slot": "center",
-              "art": "fullbody.bogeul.vn.general",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "bogeul",
-              "slot": "center",
               "art": "fullbody.bogeul.vn.general",
               "expression": "normal"
             }
@@ -11904,25 +12070,37 @@
           "actors": [
             {
               "who": "sprite",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "bogeul",
+              "slot": "right",
+              "art": "fullbody.bogeul.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "bogeul",
+              "slot": "right",
+              "art": "fullbody.bogeul.vn.general",
               "expression": "normal"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03",
-      "cues": {
-        "14": {
-          "effects": [
-            {
-              "type": "shake",
-              "target": "scene",
-              "intensity": "medium"
-            }
-          ]
-        }
-      }
+      "visualDirection": "VN-I03"
     },
     {
       "id": "c1p04_scout_after",
@@ -11933,7 +12111,7 @@
         "heading": "#### EP5 후반 — 숲길 지도 / 귀환",
         "until": "#### EP6 — 뽀글이 / L20",
         "regionId": "C1-P04",
-        "fingerprint": "1563c52dd1b2a3f4"
+        "fingerprint": "73d6f5fc8d8b474e"
       },
       "runtime": {
         "title": "숲길 지도",
@@ -12079,9 +12257,9 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "cat",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:cat",
+              "art": "clean:sprite",
               "expression": "normal"
             },
             {
@@ -12096,10 +12274,10 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "cat",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
+              "art": "clean:sprite",
+              "expression": "happy"
             },
             {
               "who": "resident",
@@ -12403,7 +12581,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "eab01aa79cf2fa21"
+        "fingerprint": "4cdaf14a8dcf134e"
       },
       "runtime": {
         "title": "사상자 없음",
@@ -12466,66 +12644,15 @@
           "actors": [
             {
               "who": "penguin",
+              "slot": "left",
               "art": "clean:penguin",
-              "expression": "normal",
-              "slot": "left"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
               "expression": "normal"
             },
             {
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -12542,7 +12669,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -12553,13 +12680,13 @@
               "who": "cat",
               "slot": "left",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -12570,13 +12697,13 @@
               "who": "cat",
               "slot": "left",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -12587,13 +12714,30 @@
               "who": "cat",
               "slot": "left",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
             }
           ]
         },
@@ -12604,7 +12748,41 @@
               "who": "cat",
               "slot": "left",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "serious"
             },
             {
               "who": "mungchi",
@@ -12621,7 +12799,7 @@
               "who": "cat",
               "slot": "left",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "mungchi",
@@ -12638,7 +12816,7 @@
               "who": "cat",
               "slot": "left",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "mungchi",
@@ -16062,7 +16240,7 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "6dbbb8b2a5129383"
+        "fingerprint": "862731e1656ece5d"
       },
       "runtime": {
         "title": "끊긴 표식",
@@ -16079,7 +16257,7 @@
           "actors": [
             {
               "who": "sprite",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:sprite",
               "expression": "normal"
             }
@@ -16092,6 +16270,46 @@
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -16222,7 +16440,7 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "5": {
+        "7": {
           "effects": [
             {
               "type": "shake",
@@ -35097,7 +35315,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/sprite.md",
         "regionId": "C1-P04",
-        "fingerprint": "f5537317150cf3e7",
+        "fingerprint": "c5ea9041b8a19466",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -35142,6 +35360,17 @@
           "background": "p04-forest",
           "actors": [
             {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
@@ -35190,6 +35419,23 @@
               "who": "sprite",
               "slot": "right",
               "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
               "expression": "normal"
             }
           ]
@@ -35208,6 +35454,57 @@
               "slot": "right",
               "art": "clean:sprite",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "happy"
             }
           ]
         },
@@ -35244,6 +35541,40 @@
               "expression": "happy"
             }
           ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "serious"
+            }
+          ]
         }
       ],
       "visualDirection": "VN-I03",
@@ -35265,7 +35596,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/sprite.md",
         "regionId": "C1-P04",
-        "fingerprint": "902f9eec43b1fdf6",
+        "fingerprint": "4abcc1320c957890",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -35392,7 +35723,7 @@
               "who": "sprite",
               "slot": "right",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -35427,6 +35758,74 @@
               "slot": "right",
               "art": "clean:sprite",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "sprite",
+              "slot": "right",
+              "art": "clean:sprite",
+              "expression": "happy"
             }
           ]
         }
