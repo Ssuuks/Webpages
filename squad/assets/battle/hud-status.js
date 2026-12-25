@@ -24,12 +24,11 @@ const TARGETS=id=>{const k=id.slice(id.indexOf(':')+1);return id.startsWith('bsp
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
 // 서식기는 한 번만 만든다(toLocaleString은 부를 때마다 새로 만든다 — 같은 ECMA-402 서식이라 글자는 같다)
 const NUM0=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
-const NUM1=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1});
 const RATE=new Intl.NumberFormat('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
 // '처치 44' -> 이름은 작게, 값은 크게. 글자는 그대로 이어져 읽힌다.
 const setPair=(el,text)=>{
   if(el.dataset.pair===text)return;el.dataset.pair=text;
-  const cut=text.search(/Lv\.|[+\d—]/),value=document.createElement('b');
+  const cut=text.search(/Lv\d|[+\d—]/),value=document.createElement('b');
   value.textContent=cut<0?'':text.slice(cut);el.replaceChildren(cut<0?text:text.slice(0,cut),value);
 };
 // 왼쪽 칸은 한 줄만: 등장 이름은 길 위 큰 글자가 이미 알리고, 여럿에게 걸린 효과는 대상 나열을 뺀다.
@@ -41,16 +40,16 @@ const MULTIPLIER_WORDS={
   'facility.attack':'시설 화력','facility.dur':'시설 내구도','kit.charge':'스킬 충전',
   'kit.duration':'스킬 지속','support.amp':'지원 효과','foe.move':'적 이동속도','boss.rate':'보스 공격 속도'
 };
-const signedPct=v=>`${v<0?'−':'+'}${NUM1.format(Math.abs(v)*100)}%`;
+const signedPct=v=>`${v<0?'−':'+'}${statFormat.format(Math.abs(v)*100)}%`;
 function effectDescription(e,fallback){
   const v=e.value;if(!Number.isFinite(v))return fallback;
   if(MULTIPLIER_WORDS[e.kind])return `${MULTIPLIER_WORDS[e.kind]} ${signedPct(v-1)}`;
-  if(e.kind==='loss.reduce')return `피해 −${NUM1.format(v*100)}%`;
-  if(e.kind==='loss.contact')return `충돌 손실 −${NUM1.format(v*100)}%`;
-  if(e.kind==='gate.reduce')return `게이트 손실 −${NUM1.format(v*100)}%`;
-  if(e.kind==='loss.evade')return `피해 회피 ${NUM1.format(v*100)}%`;
-  if(e.kind==='heal.periodic')return e.of==='lost'?`손실 병력 ${NUM1.format(v*100)}%/초 회복`:`초당 ${NUM1.format(v)}명 회복`;
-  if(e.kind==='gate.bonus')return e.of==='gain'?`게이트 증원 ${signedPct(v)}`:`게이트 증원 +${NUM1.format(v)}명`;
+  if(e.kind==='loss.reduce')return `피해 −${statFormat.format(v*100)}%`;
+  if(e.kind==='loss.contact')return `충돌 손실 −${statFormat.format(v*100)}%`;
+  if(e.kind==='gate.reduce')return `게이트 손실 −${statFormat.format(v*100)}%`;
+  if(e.kind==='loss.evade')return `피해 회피 ${statFormat.format(v*100)}%`;
+  if(e.kind==='heal.periodic')return e.of==='lost'?`손실 병력 ${statFormat.format(v*100)}%/초 회복`:`초당 ${statFormat.format(v)}명 회복`;
+  if(e.kind==='gate.bonus')return e.of==='gain'?`게이트 증원 ${signedPct(v)}`:`게이트 증원 +${statFormat.format(v)}명`;
   return fallback;
 }
 // Actual current auto recovery capacity (periodic regeneration + auto heal pulses).

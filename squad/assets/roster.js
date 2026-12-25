@@ -93,9 +93,11 @@ const kitHero = id => kitData('bhero:' + id);
 const kitAbility = key => kitData('l2ability:ally-' + key);
 const kitEffect = key => kitData('l2effect:ally-' + key);
 const knockbackP = lv => kitData(kitData('bmod:ally-eutteum-knockback').effects[0].ids[kitLv(lv) - 1]).chance;
-const pctOf = v => Math.round(v * 100);
-export const oneDecimal = v => Math.round(v * 10) / 10;   // 화면 표시용
-const grantPct = (id, lv) => +(kitHero(id).actions[0].fractionByLevel[kitLv(lv) - 1] * 100).toFixed(1);
+// 화면 표시용. 0.0045 × 100 = 0.44999…처럼 남는 계산 오차를 털고 반올림한다(+0.45%가 0.4%로 내려가지 않게).
+export const tidy = v => Number(v.toPrecision(12));
+const pctOf = v => Math.round(tidy(v * 100));
+export const oneDecimal = v => Math.round(tidy(v * 10)) / 10;
+const grantPct = (id, lv) => +tidy(kitHero(id).actions[0].fractionByLevel[kitLv(lv) - 1] * 100).toFixed(1);
 
 export const HEROES = {
   mungchi: {
@@ -117,7 +119,7 @@ export const HEROES = {
     line: '다치면 혼나요! …그래도 다치면 바로 와요.',
     unlock: { type: 'stars', n: 50, text: '모래 고개를 되찾고 별 50개를 모으면 합류' },
     num: { share: [0.08, 0.18], heal: [0.4, 0.55], guard: 0.5, shareB: [0.25, 0.4] },   // shareB: 56절 개편 판 응급 간호(봇 32판 — 0.35~0.55 23.1 · 0.2~0.35 19.2 · 0.1~0.2 22.1, 뭉치 17.0 — 흔들림이 커 가운데로)
-    passive: { name: '응급처치', text: (lv) => `전투 손실 초당 ${(kitMod('bori-passive', 'heal.periodic', lv) * 100).toFixed(1)}% 회복\n의무병 회복 +${pctOf(kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')) - 1)}%` },
+    passive: { name: '응급처치', text: (lv) => `전투 손실 초당 ${tidy(kitMod('bori-passive', 'heal.periodic', lv) * 100).toFixed(1)}% 회복\n의무병 회복 +${pctOf(kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')) - 1)}%` },
     skill: { name: '괜찮아 주사', cd: 20, dur: 2.5, text: (lv) => `전투 손실 일부 즉시 회복\n3초간 잃는 병력 −${pctOf(kitMod('bori-guard', 'loss.reduce', lv))}%` },
     passiveB: { name: '응급 간호', text: (lv) => `전투 손실 ${pc(hv('bori', 'shareB', lv))}% 회복` },
     skillB: { name: '괜찮아 주사', text: (lv) => `방금 잃은 병사(무엇에 잃었든)의 ${pc(hv('bori', 'heal', lv))}%를 바로 되살리고, ${HEROES.bori.skill.dur}초 동안 잃는 병사를 절반으로 줄여요` },

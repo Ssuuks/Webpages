@@ -253,6 +253,7 @@ test('live HUD shows the in-run extra damage below its growth type, separately f
     assert.equal(peak.dataset.pair,'구간 최고 1,940');
     assert.equal(bonus.dataset.pair,'추가 피해 +10%');assert.equal(source.textContent,'진군 성장');
     assert.equal(slots.hero.children.length,2,'only fixed level info sits at the top of the right plate');
+    assert.equal(slots.hero.children[0].children.at(-1).textContent,'Lv7','the level stays one large value, not just its digit');
     for(const [id,role,name] of [['nabi','attack','처치 성장'],['mungchi','operations','병력 성장']]){
       update({...state,hero:{id,lv:7},growth:{...state.growth,role,bonusPct:15}});
       assert.equal(bonus.dataset.pair,'추가 피해 +15%');assert.equal(source.textContent,name);

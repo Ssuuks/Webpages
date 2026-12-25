@@ -18,6 +18,7 @@
 | `joinCombatNotes` | 공개 |  | These join cards describe the current sortie kit, not its retired legacy skill |
 | `oneLine` |  |  |  |
 | `per10` |  |  | 레벨 · 성마다 달라지는 값이 보이게 소수 한 자리까지 |
+| `rounded` |  |  | 화면의 수치는 소수 한 자리까지 |
 | `sameTarget` |  |  | 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%' |
 | `summarizeActions` |  |  | 영웅 이름이나 상세 문구에 의존하지 않고 실제 행동과 효과 종류로 목록 문구를 고른다 |
 | `trainingCombatNotes` | 공개 |  | Display projection of the current standard sortie kit, without roster-era values or runtime writes |
@@ -28,4 +29,4 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `powerFormat` | 공개 |  |  |
-| `statFormat` | 공개 |  | 화면의 수치는 소수 한 자리까지 |
+| `statFormat` | 공개 |  |  |
