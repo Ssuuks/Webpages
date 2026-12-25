@@ -114,7 +114,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1756);
+ assert.equal(frames.length,1772);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -157,7 +157,14 @@ test('the 17 named-boss aftermath links use general forms and six regional concl
  for(const [id,who] of conclusions){
   const def=defs.find(d=>d.id==='narrative-scene:'+id),actors=def?.data.frames.flatMap(f=>f.visual.actors??[]).filter(a=>a.who===who)??[];
   assert.ok(actors.length,id+' final portrait');
-  assert.ok(actors.every(a=>a.art==='fullbody.'+who+'.vn.king'),id+' final form');
+  // Before the last fight the usual form turns into the king on screen, once, with a flash. After the fight it is the king throughout.
+  const king=actors.map(a=>a.art==='fullbody.'+who+'.vn.king'),turn=king.indexOf(true);
+  assert.ok(turn>=0&&king.slice(turn).every(Boolean),id+' final form');
+  if(def.data.trigger==='card'){
+   assert.ok(turn>0,id+' starts in the usual form');
+   const at=def.data.frames.find(f=>(f.visual.actors??[]).some(a=>a.art==='fullbody.'+who+'.vn.king'));
+   assert.match(at.text,/보랏빛/,id);assert.ok(at.effects.some(e=>e.type==='flash'),id+' flashes');
+  }
  }
 });
 test('VN-I03 visuals follow unique speaker/text matches when frames move or change',()=>{
@@ -219,7 +226,7 @@ test('P03 L15 stages the approved encounter before the battle and outcome before
  assert.equal(encounter.trigger,'card');
  assert.deepEqual(encounter.condition,condition(eq('trigger-cycle',1),eq('trigger-level',50),eq('max-cleared-level',49)));
  assert.equal(encounter.frames[0].text,'방어 장비를 실으려는데 와장창이 또 나타났다.');
- assert.equal(encounter.frames.at(-1).text,'공사 중! 싹 다 밀어 버린다!');
+ assert.equal(encounter.frames.at(-1).text,'없던 거!! 다 뽑아!! 원래대로!!');
  assert.ok(encounter.frames.some(f=>f.who==='cat'),'the quarrel is with Jjokji');
  assert.ok(encounter.frames.every(f=>f.visual.actors.some(a=>a.art==='fullbody.jangchang.vn.general')));
  for(const post of [outcome,returnScene]){

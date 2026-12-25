@@ -953,11 +953,11 @@ export const CALL = { parts: 10, sig: 3, pity: 10, pick: 5, pack: { coins: 600, 
 
 /* 지역 */
 export const BIOMES = [
-  { id: 'desert', name: '모래 고개', boss: { name: '우락이', kind: '모래 도깨비', title: '모래 고개의 골목대장', line: '내 방망이 맛 좀 볼래?' } },
-  { id: 'snow', name: '눈보라 기지', boss: { name: '빙수', kind: '설인', title: '교대를 기다리는 수문장', line: '교대가 올 때까지 여긴 아무도 못 지나간다!' } },
-  { id: 'city', name: '무너진 도시', boss: { name: '와장창', kind: '철거반장', title: '무너진 도시의 공사왕', line: '공사 중! 싹 다 밀어 버린다!' } },
+  { id: 'desert', name: '모래 고개', boss: { name: '우락이', kind: '모래 도깨비', title: '모래 고개의 골목대장', line: '내 방망이 맛 좀 볼래?', shout: '가지 마!! 아무도 가지 마!!' } },
+  { id: 'snow', name: '눈보라 기지', boss: { name: '빙수', kind: '설인', title: '교대를 기다리는 수문장', line: '교대가 올 때까지 여긴 아무도 못 지나간다!', shout: '교대!! 교대 올 때까지!! 못 가!!' } },
+  { id: 'city', name: '무너진 도시', boss: { name: '와장창', kind: '철거반장', title: '무너진 도시의 공사왕', line: '공사 중! 싹 다 밀어 버린다!', shout: '원래대로!! 돌려놔!!' } },
   { id: 'forest', name: '버섯 숲', boss: { name: '뽀글이', kind: '왕버섯', title: '버섯 숲의 포자 군주', line: '잊어, 잊으면 안 아파~' } },
-  { id: 'lava', name: '용암 협곡', boss: { name: '화르륵', kind: '용암 거인', title: '용암 협곡의 심장', line: '어딜 가! 아직 할 일이 남았다고!' } },
+  { id: 'lava', name: '용암 협곡', boss: { name: '화르륵', kind: '용암 거인', title: '용암 협곡의 심장', line: '어딜 가! 아직 할 일이 남았다고!', shout: '더!! 하나만 더!!' } },
   { id: 'park', name: '한밤 놀이공원', boss: { name: '곰곰이', kind: '인형탈', title: '한밤 놀이공원의 인기 스타', line: '같이 놀자~ 안 놔줄 거야!' } },
 ];
 /* 93절 세계관(플레이버 — 규칙은 안 바꾼다): 어느 날 좀비가 몰려와 여섯 지역을 차지했다. 지역마다 좀비 떼를 거느린 우두머리(보스)가 길을 막고 있고,

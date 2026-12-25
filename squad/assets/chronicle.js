@@ -40,6 +40,8 @@ export function recallDue(d) {
 
 
 /* ---------- 보스 이름 띠 ---------- */
+// 본편(1·2장)은 같은 외침을 쓴다. 무한모드와 방어전은 원래 등장 대사 그대로다.
+const campaignLine = boss => boss.shout ?? boss.line;
 export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false) {
   // The live boss ID and the authored C1 encounter identify the form; the
   // difficulty tag still controls stage rules, not the character's name.
@@ -50,7 +52,8 @@ export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false
     const mid=midBossLabel(id);
     if(mid)return {name:mid,kind:'중간보스',title:'지역 수문장',line:''};
     if(L===region.end&&region.mapId==='park')return {name:'마지막 퍼레이드 차',title:'놀이공원의 마지막 행렬',line:'마지막 퍼레이드가 시작됩니다~'};
-    return BIOMES.find(b=>b.id===region.mapId)?.boss??null;
+    const boss=BIOMES.find(b=>b.id===region.mapId)?.boss;
+    return boss?{...boss,line:campaignLine(boss)}:null;
   }
   const authored = outsideCampaign ? null : c1BossDef(L,cycle);
   const isC1 = authored !== null && (def === null || def === authored);
@@ -59,7 +62,7 @@ export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false
   const boss = biomeOf(L).boss;
   if (!boss) return null;
   const name = isC1 ? (isKingBossDef(authored) ? '대왕 ' : '') + boss.name : bossNameOf(L, tag);
-  return { name, kind: boss.kind, title: boss.title, line: boss.line };
+  return { name, kind: boss.kind, title: boss.title, line: outsideCampaign ? boss.line : campaignLine(boss) };
 }
 /** 보스 공격 이름(카드 · 알림). 이름표에 없으면 id 그대로. */
 export function patName(k) {

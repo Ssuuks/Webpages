@@ -11,7 +11,8 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `bandOf` | 공개 |  | 장 끝 보상 띠 |
-| `bossBand` | 공개 |  | 보스 이름 띠 |
+| `bossBand` | 공개 |  |  |
+| `campaignLine` |  |  | 보스 이름 띠 ---------- 본편(1·2장)은 같은 외침을 쓴다 |
 | `cardLine` | 공개 |  | 레벨 카드 한 줄 — 장의 첫 레벨(1회차 · 2회차) |
 | `chiefSceneDue` | 공개 |  | 지금 나올 장면 ---------- where: { kind: 'first' } 처음 실행 · { kind: 'card', cycle, L } 그 레벨 카드 앞 · { kind: 'after'… |
 | `firstSortie` | 공개 |  | 첫 출격(PLAN.md 3.6a · STORY.md 2절) ---------- 새 진행 = 한 번도 출격하지 않았고(plays 0) 깬 레벨 · 별 · 지난 회차가 없다 |

@@ -41,13 +41,18 @@ boss_links = [
     ("boss-p06-l11", "boss_p06_l11", "gomgom", "p06-plaza"),
     ("boss-p06-l15", "boss_p06_l15", "gomgom", "p06-plaza"),
 ]
+# Final-stage scenes: the usual form shouts, then turns into the king on screen and stays that way.
+turns = [
+    ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "아직 안 왔어!!", "온몸의 금마다 보랏빛이 번졌다", "다 모일 때까지"),
+    ("king-p02-turn", "narrative-scene:c1p02_bingsu_before", "bingsu", "p02-watchtower", "하나씩 불렀다", "얼음 속으로 보랏빛이 번졌다", "그 둘은 내 쪽이다"),
+    ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "원래대로!! 돌려놔!!", "창문마다 보랏빛 불이 켜졌다", "누가 허락했지"),
+    ("king-p04-turn", "narrative-scene:c1p04_bogeul_last", "bogeul", "p04-memorial", "이름…… 아파", "갓 아래로 보랏빛이 번졌다", "너도 덮어 줄게"),
+    ("king-p05", "narrative-scene:c1p05_ep5", "hareuruk", "p05-plant", "곱슬머리!! 돌려!!", "철판 틈마다 보랏빛이 번졌다", "덜 해서 그래"),
+    ("king-p06", "br_p06_empty_costume", "gomgom", "p06-plaza", "허리를 숙이고 손을 내밀었다", "실밥마다 보랏빛이 번지고", "늘어난 팔이 또 손을 흔들었다"),
+]
 finals = [
-    ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "표지판에 뭉치가 그은 금이 남아 있었다."),
     ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 길을 비켰다"),
-    ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "원래 벽이 있던 자리"),
     ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-memorial", "뽀글이가 주저앉았다"),
-    ("king-p05", "narrative-scene:c1p05_ep5", "hareuruk", "p05-plant", "저기 멈춘 거"),
-    ("king-p06", "br_p06_empty_costume", "gomgom", "p06-plaza", "곰곰이가 허리를"),
 ]
 cases = [
     {"name": "prologue", "scene": "prologue", "sizes": all_sizes, "steps": [
@@ -79,24 +84,13 @@ for name, scene, who, background in boss_links:
          "form": "general", "file": boss_files[(who, "general")]},
     ]})
 for name, scene, who, background, text in finals:
-    steps = [{"text": text, "background": background, "actor": who,
-              "form": "king", "file": boss_files[(who, "king")], "count": 1}]
-    if name == "king-p01":
-        steps = [
-            {"text": text, "background": background, "actors": [], "count": 0},
-            {"text": "대답 대신 방망이가 치켜올라갔다.", "background": background, "actor": who,
-             "form": "king", "file": boss_files[(who, "king")], "count": 1},
-        ]
-    if name == "king-p05":
-        steps = [
-            {"text": "화르륵이 저장고에", "background": background, "actor": who,
-             "form": "king", "count": 1},
-            *steps,
-            {"text": "뭘 만들려고 돌리는 겐가?", "background": background, "actor": "newt", "count": 2},
-            {"text": "뭐든! 돌리다 보면", "background": background, "actor": who,
-             "form": "king", "count": 1},
-        ]
-    cases.append({"name": name, "scene": scene, "sizes": all_sizes if name == "king-p05" else wide, "steps": steps})
+    cases.append({"name": name, "scene": scene, "sizes": wide, "steps": [
+        {"text": text, "background": background, "actor": who,
+         "form": "king", "file": boss_files[(who, "king")], "count": 1}]})
+for name, scene, who, background, shout, turn, words in turns:
+    cases.append({"name": name, "scene": scene, "sizes": all_sizes if name == "king-p05" else wide, "steps": [
+        {"text": text, "background": background, "actor": who, "form": form, "file": boss_files[(who, form)], "count": 1, "settle_motion": True}
+        for text, form in ((shout, "general"), (turn, "king"), (words, "king"))]})
 
 cases.extend([
     {"name": "p01-moru-closed-door", "scene": "br_fox_discover", "sizes": all_sizes, "steps": [

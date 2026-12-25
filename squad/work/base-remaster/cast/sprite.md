@@ -13,6 +13,8 @@
 - 이전 34세 센시·호로형 전문가/밧줄 구조형은 [별도 콘셉트 백업](../archive/retired/concepts/sprite-legacy.md)에 역사 후보로 보존. 신규 인물 채택·로스터/키트 이관 없음. 이슬과 취미가 맞지만 서로 다른 방식으로 자연을 즐기는 친구 관계 후보.
 - 차별: 뭉치는 부대를 지키는 책임, 모루는 힘과 승부, 보리는 관찰의 원리·의료 윤리, 방울은 사람/소식, 나비는 조용한 동행, 쪽지는 계획/회의. 이슬은 숲·탐험의 즐거움, 자신의 생활 영역을 내주며 가족을 선택하는 관계. 영차의 호탕함·술, 짤랑의 성숙한 상인 매력과 구별. 보리에게는 관찰 사실을 제공하되 연구자처럼 분석하지 않는다.
 
+- **말투 (2026-12-25 사용자 결정):** 부대원에게는 1·2장 모두 반말을 쓴다. 슬픈 장면도 반말이되 장난스럽게 만들지 않는다. ‘이슬은 이 일을 기억할 것입니다’ 같은 의도적인 격식체 농담과 낯선 주민에게 쓰는 존댓말은 그대로 둔다.
+
 ### 공통 세계관 해석 — 3년의 전조와 최근 대확산 (사용자 후속 방향, BR4 인계)
 근거: [WORLD.md](https://github.com/Ssuuks/Webpages/blob/2e43c0b448e515d6beb56191d3e037267bd340a0/squad/lore/WORLD.md) R1~R4, R7/R10 및 연대표, [CHARACTERS.md](https://github.com/Ssuuks/Webpages/blob/2e43c0b448e515d6beb56191d3e037267bd340a0/squad/lore/CHARACTERS.md) 지휘관·나비 §3.3 및 경량 동료, TIMELINE.md.
 - **3년 전:** 축제 사고, 밤 방송과 씨앗 발생. 이슬·뽀글이가 41명 추모비를 관리. 공원 영업 재개, 1년 전 괴현상으로 폐쇄.
@@ -57,10 +59,10 @@ requiredJoins: []
 requiredSeen: []
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "버섯 숲의 안전한 길목"
-cast: ["narr","sprite","mungchi"]
+cast: ["narr","sprite","mungchi","fox"]
 purpose: "숲의 주인"
-conflictActionDecision: ["신호탄","비석 보호와 길 안내","새 사람에 대한 호기심"]
-lines: [{"who":"narr","text":"숲 위로 신호탄이 올라갔다."},{"who":"narr","text":"나뭇가지 사이로 붉은 머리가 불쑥 나왔다."},{"who":"sprite","text":"야! 여기야!"},{"who":"narr","text":"아이가 밧줄을 타고 내려왔다."},{"who":"sprite","text":"저쪽은 비석이 있어. 밟지 말고 이쪽으로 와!"},{"who":"sprite","text":"와, 사람이 이렇게 많이 왔어! 난 이슬! 너희 어디서 왔어?"},{"who":"mungchi","text":"우리는 숫자부대야! 먹을 걸 찾으러 왔어."},{"who":"sprite","text":"먹을 거? 잘됐다! 나도 장 보러 가던 참이야. 따라와!"}]
+conflictActionDecision: ["뺏긴 바구니","뽀글이를 쫓는 길에 앞장섬","새 사람에 대한 호기심"]
+lines: [{"who":"narr","text":"머리 위에서 웃음소리가 났다."},{"who":"sprite","text":"푸하하! 너희도 뺏겼구나!"},{"who":"narr","text":"붉은 머리 아이가 밧줄을 타고 내려왔다."},{"who":"mungchi","text":"넌 누구야?"},{"who":"sprite","text":"난 이슬! 이 숲에 살아!"},{"who":"sprite","text":"쟤 맨날 그래. 어제는 내 저녁밥도 가져갔어."},{"who":"fox","text":"그럼 어디로 가는지도 알겠네?"},{"who":"sprite","text":"알지! 나도 장 보러 가던 참이야. 따라와!"},{"who":"mungchi","text":"좋아! 숫자부대, 밥 찾으러 돌격!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -82,19 +84,19 @@ condition: "실제 joinByProgress 소유 AND maxL>33 AND 결과 뒤 dueScenes"
 requiredJoins: ["sprite"]
 requiredSeen: []
 cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
-location: "균사에 덮인 숲 속 추모비"
-cast: ["narr","sprite"]
+location: "바구니를 되찾은 숲길"
+cast: ["fox","sprite","narr","mungchi"]
 purpose: "나도 구경 갈래"
 conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
-lines: [{"who":"narr","text":"이슬이 균사에 덮인 비석 앞에서 밧줄을 풀었다."},{"who":"sprite","text":"줄 하나 던져 줄래? 아니, 내가 당길게."},{"who":"sprite","text":"거기서 버티기만 해!"},{"who":"narr","text":"밧줄 끝을 잡고 버텼다. 엉킨 나뭇가지가 끌려 나왔다."},{"who":"sprite","text":"오! 둘이 하니까 엄청 빠르네."},{"who":"sprite","text":"예전엔 여기까지 좀비가 오진 않았는데."},{"who":"narr","text":"이슬이 바구니와 주전자를 챙겼다."},{"who":"sprite","text":"나도 너희 마을 구경 갈래! 숲에 올 때는 나 꼭 데려가고!"}]
+lines: [{"who":"fox","text":"이 정도면 마을 사람들 다 먹겠다."},{"who":"fox","text":"이슬이 너도 와. 한 그릇 줄게."},{"who":"sprite","text":"지금? 매일 가도 된댔지?"},{"who":"narr","text":"이슬이 벌써 저만치 앞장섰다."},{"who":"mungchi","text":"우리 마을이 어딘지는 알아?"},{"who":"sprite","text":"아니! 어느 쪽이야?"},{"who":"mungchi","text":"하하! 너 마음에 든다! 우리 부대 들어와!"},{"who":"sprite","text":"부대? 그건 뭐 하는 건데?"},{"who":"mungchi","text":"같이 밥 먹고, 같이 돌격하는 거지!"},{"who":"sprite","text":"나 둘 다 잘해! 숲에 올 땐 꼭 데려가야 돼!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 20
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·현장 미충족 시 안전한 지상/compact 또는 생략; 늦은 해금은 명시적 회상·현재형 중립 대체. 신규 저장/재화 없음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
-originalLine: "숲 속 추모비. 균사에 덮인 비석을 누군가 천으로 닦고 있다. / 신호탄 보고 왔구나. 줄 하나 던져 줄래? …아니, 내가 당길게. 버티기만 해."
-compactFallback: "신호탄 보고 왔구나! 요즘 숲길에 좀비가 부쩍 많아졌어. 너희 마을도 구경할래!"
+originalLine: "이슬이 너도 와. 한 그릇 줄게. / 지금? 매일 가도 된댔지?"
+compactFallback: "국밥 먹으러 가도 된댔지? 나도 따라갈래!"
 ```
 
 ### br_sprite_settle — 침대보다 좋은 자리
