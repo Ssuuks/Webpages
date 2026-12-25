@@ -919,7 +919,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="town-top">
       <div class="town-identity">
         <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
-        <div class="town-chips"><b id="townStage"></b><span id="townDay"></span><span class="town-people" id="townPop"></span></div>
+        <div class="town-chips"><b id="townStage"></b><span id="townDay"></span></div>
       </div>
     </div>
     <div class="town-res">
@@ -936,8 +936,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
         <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
       </aside>
     </div>
-    <nav class="town-side" aria-label="방어와 기록">
-      <button id="btnTownDefense" class="town-side-btn" type="button" hidden><b>방어</b><small>수비대</small></button>
+    <nav class="town-side" aria-label="기록">
       <button id="btnTownLog" class="town-side-btn" type="button"><b>기록</b><small>이야기·전투</small></button>
     </nav>
   </header>
@@ -1369,8 +1368,10 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     </div>
     <div class="ld-window ld-list"><div id="rdScroll" class="ssd-scroll"><div>
     <div class="raid-threat">
+      <p id="rdMust"><b>밤 행렬을 막아야 다음 레벨로 출격할 수 있어요</b></p>
       <p id="rdWhat"></p>
       <p><span>유리한 대비</span> <b id="rdGood"></b></p>
+      <p id="rdPop"></p>
     </div>
     <div class="raid-actions" role="group" aria-label="방어 방식">
       <button id="rdGo" class="raid-action raid-action-direct">

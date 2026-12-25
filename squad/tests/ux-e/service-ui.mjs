@@ -56,7 +56,7 @@ test('facility repair/build pending lock, rejection, committed refresh',async()=
 });
 test('barracks recruit/gear commands pending lock, rejection, committed refresh',async()=>{
  const {document,get}=dom(),p=port();const d={coins:1000,parts:0,guard:{n:10,gun:1,armor:1,units:[],kits:{},bp:{}}};
- const create=load('raidview.js','createRaidView',{document,...textKit,RAID:{armor:0.1},WHO:{},RAID_LINES:{recruit:{text:'모집 완료'}},syncDefense:()=>false,baseB:()=>1,recruitCost:()=>({coin:100,parts:0,n:2}),guardCap:()=>30,hurtN:()=>0,guardReady:x=>({n:x.guard.n}),gearCost:()=>({coin:200,parts:0,t:2}),unitSlots:()=>0,unitCost:()=>({coin:50}),CLASSES:[],KITS:[],BLUEPRINTS:[],bpCount:()=>0,GUARD:{slots:[0]},kitCost:()=>({coin:0,parts:0})});
+ const create=load('raidview.js','createRaidView',{document,...textKit,RAID:{armor:0.1},WHO:{},RAID_LINES:{recruit:{text:'모집 완료'}},syncDefense:()=>false,baseB:()=>1,recruitCost:()=>({coin:100,parts:0,n:2}),guardCap:()=>30,townPop:()=>300,hurtN:()=>0,guardReady:x=>({n:x.guard.n}),gearCost:()=>({coin:200,parts:0,t:2}),unitSlots:()=>0,unitCost:()=>({coin:50}),CLASSES:[],KITS:[],BLUEPRINTS:[],bpCount:()=>0,GUARD:{slots:[0]},kitCost:()=>({coin:0,parts:0})});
  const view=create({data:()=>d,defense:p.send,sfx:p.sfx,toast:p.toast,open(){},compact:String});
  view.openBarracks();const root=get('gdBody'),recruit=button(root,'100'),gear=button(root,'200');
  recruit.click();gear.click();recruit.click();assert.deepEqual(p.calls,[{type:'recruit'}]);assert.ok(button(root,'100').disabled&&button(root,'200').disabled);

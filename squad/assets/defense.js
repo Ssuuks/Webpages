@@ -228,21 +228,21 @@ export function sideReward(d, c, k, how, B = baseB(d)) {
 export const hurtLess = (d) => (facOn(d, 'infirmary') ? 1 : 0) + (d.guard && d.guard.units.some((u) => u.kit === 'kit' && !(u.hurt > 0)) ? 1 : 0);
 
 /* ---------- 지면 생기는 것(STORY.md 7.8) ---------- */
-/* R에 따라: 홀린 주민(종탑 · 확성기면 바로 정신을 차린다), R < 0.9면 침식 흔적 하나(공병조가 막는다 → 바리케이드가 먼저 → 다른 시설, 감시탑은 마지막) · 부상 */
+/* R에 따라: 홀린 주민(종탑 · 확성기면 바로 정신을 차린다), R < 0.9면 침식 흔적 하나(공병조가 막는다 → 바리케이드가 먼저 → 다른 시설) · 부상.
+   지면 이길 때까지 다시 막으므로(2026-12-25 사용자 결정) 거듭 져도 나빠지지 않게 한다: 고장은 한 번에 한 곳, 홀린 주민은 수리할 때까지 더 늘지 않는다.
+   감시탑은 고장 나지 않는다 — 자동 방어로 다시 막는 길이 늘 열려 있다 */
 export function applyLoss(d, c, k, R, rnd = Math.random) {
   const fort = ensureFort(d);
   const out = { sleep: 0, scar: '', mark: '', blocked: '', hurt: 0, unit: '', woke: false };
   const bell = facOn(d, 'bell') > 0, mega = !!(d.guard && d.guard.units.some((u) => u.kit === 'megaphone' && !(u.hurt > 0)));
   if (bell || mega) out.woke = bell ? 'bell' : 'megaphone';
-  else { out.sleep = DEF.sleep(raidK(k)); fort.sleep = (fort.sleep | 0) + out.sleep; }
+  else if (!(fort.sleep > 0)) { out.sleep = DEF.sleep(raidK(k)); fort.sleep = out.sleep; }
   if (R < DEF.deep) {
     const eng = d.guard && d.guard.units.some((u) => u.cls === 'engineer' && !(u.hurt > 0));
-    const facs = FACS.filter((f) => facLv(d, f.id) > 0 && !scarred(d, f.id)).map((f) => f.id);
-    const pool = facs;
+    const pool = fort.scar.length ? [] : FACS.filter((f) => f.id !== 'tower' && facLv(d, f.id) > 0).map((f) => f.id);
     if (eng && pool.length) out.blocked = 'engineer';
     else if (pool.length) {
-      const rest = pool.filter((id) => id !== 'barricade' && id !== 'tower');
-      const id = pool.includes('barricade') ? 'barricade' : rest.length ? rest[Math.min(rest.length - 1, Math.floor(rnd() * rest.length))] : 'tower';
+      const id = pool.includes('barricade') ? 'barricade' : pool[Math.min(pool.length - 1, Math.floor(rnd() * pool.length))];
       out.scar = id; fort.scar.push(id);
     }
     const h = loseRaid(d, hurtLess(d));

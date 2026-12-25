@@ -67,7 +67,6 @@
 .town-money i { color: #f4aa55; text-shadow: 0 0 5px #db7d44; }
 .town-parts i { color: #79cbbe; }
 .town-stars i { color: #ffdb80; }
-.town-res .town-people { color: #ffedcf; }
 .town-next {
   color: var(--town-muted);
   background: #21182bb8;
@@ -605,7 +604,6 @@
   color: #fff1dd;
   font-size: 14px;
 }
-.town-res .town-people { padding-left: 10px; }
 .town-res i.hud-art { width: 23px; height: 23px; }
 .town-next {
   padding: 6px 11px;
@@ -1031,7 +1029,6 @@
 /* BT-C(2026-12-14): 모래 고개(P01 L15)를 되찾기 전에는 마을이 없다 — 출격 · 메뉴만 */
 #scrTown[data-presettle] .town-world,
 #scrTown[data-presettle] .town-overview,
-#scrTown[data-presettle] .town-people,
 #scrTown[data-presettle] .town-chips,
 #scrTown[data-presettle] .raid-band,
 #scrTown[data-presettle] .town-visit-list,
