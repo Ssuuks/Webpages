@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.143.5';
+const VERSION = 'squad-v2.143.6';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -294,6 +294,52 @@ const SHELL = [
   './assets/battle-art/cutin-mungchi.webp', './assets/battle-art/cutin-fox.webp', './assets/battle-art/cutin-bori.webp', './assets/battle-art/cutin-penguin.webp', './assets/battle-art/cutin-nabi.webp', './assets/battle-art/cutin-cat.webp', './assets/battle-art/cutin-sprite.webp', './assets/battle-art/cutin-newt.webp', './assets/battle-art/cutin-puppy.webp',
   // 전투 HD 도트 원본(pix/hd-sheets.js — tools/battle-hd.mjs 생성; 지역 없는 것만. 지역 원본은 그 지역에 갈 때 받는다)
   './assets/battle-art/hd/battle.boss.uragi.normal.png', './assets/battle-art/hd/battle.obstacle.boulder.png', './assets/battle-art/hd/battle.foe.brute.default.png', './assets/battle-art/hd/battle.facility.barricade.level1.png', './assets/battle-art/hd/battle.facility.bell.level1.png', './assets/battle-art/hd/battle.facility.infirmary.level1.png', './assets/battle-art/hd/battle.facility.lamp.level1.png', './assets/battle-art/hd/battle.facility.magazine.level1.png', './assets/battle-art/hd/battle.facility.mg_tower.level1.png', './assets/battle-art/hd/battle.facility.mortar.level1.png', './assets/battle-art/hd/battle.facility.tower.level1.png', './assets/battle-art/hd/battle.obstacle.cage.png', './assets/battle-art/hd/battle.obstacle.crate.png', './assets/battle-art/hd/battle.obstacle.armored-door.png', './assets/battle-art/hd/battle.obstacle.reward-crate.png', './assets/battle-art/hd/battle.obstacle.shutter.png', './assets/battle-art/hd/battle.obstacle.wall.png', './assets/battle-art/hd/battle.foe.suicide.default.png', './assets/battle-art/hd/battle.foe.cannon.default.png', './assets/battle-art/hd/battle.foe.cart.default.png', './assets/battle-art/hd/battle.foe.fire.default.png', './assets/battle-art/hd/battle.foe.healer.default.png', './assets/battle-art/hd/battle.foe.ice.default.png', './assets/battle-art/hd/battle.foe.mole.default.png', './assets/battle-art/hd/battle.foe.mycelium.default.png', './assets/battle-art/hd/battle.foe.officer.default.png', './assets/battle-art/hd/battle.foe.shield.default.png', './assets/battle-art/hd/battle.foe.split.default.png', './assets/battle-art/hd/battle.foe.thief.default.png', './assets/battle-art/hd/battle.foe.contaminated.default.png', './assets/battle-art/hd/battle.obstacle.drum.png', './assets/battle-art/hd/battle.obstacle.drum-roll.png', './assets/battle-art/hd/battle.ally.flame.default.png', './assets/battle-art/hd/battle.foe.grunt.default.png', './assets/battle-art/hd/battle.hero.bori.default.png', './assets/battle-art/hd/battle.hero.cat.default.png', './assets/battle-art/hd/battle.hero.fox.default.png', './assets/battle-art/hd/battle.hero.mungchi.default.png', './assets/battle-art/hd/battle.hero.nabi.default.png', './assets/battle-art/hd/battle.hero.newt.default.png', './assets/battle-art/hd/battle.hero.penguin.default.png', './assets/battle-art/hd/battle.hero.puppy.default.png', './assets/battle-art/hd/battle.hero.sprite.default.png', './assets/battle-art/hd/battle.obstacle.mine.png', './assets/battle-art/hd/battle.ally.medic.default.png', './assets/battle-art/hd/battle.ally.rocket.default.png', './assets/battle-art/hd/battle.foe.runner.default.png', './assets/battle-art/hd/battle.obstacle.saw.png', './assets/battle-art/hd/battle.ally.sniper.default.png', './assets/battle-art/hd/battle.ally.soldier.default.png', './assets/battle-art/hd/battle.foe.spit.default.png', './assets/battle-art/hd/battle.ally.sq10.default.png', './assets/battle-art/hd/battle.ally.sq100.default.png', './assets/battle-art/hd/battle.ally.sq1000.default.png',
+  // 상반신 정지 컷 시작
+  './art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-still.webp',
+  './art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-still.webp',
+  './art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-still.webp',
+  './art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-still.webp',
+  './art-concepts/br-character/moru-sol/moru-base-bust-square-v02-still.webp',
+  './art-concepts/br-character/moru-sol/moru-happy-bust-square-v03-still.webp',
+  './art-concepts/br-character/moru-sol/moru-sad-bust-square-v01-aligned-still.webp',
+  './art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-still.webp',
+  './art-concepts/br-character/bori/bori-base-v02-square-still.webp',
+  './art-concepts/br-character/bori/bori-happy-v02-square-still.webp',
+  './art-concepts/br-character/bori/bori-sad-v02-square-still.webp',
+  './art-concepts/br-character/bori/bori-serious-v02-square-still.webp',
+  './art-concepts/br-character/nabi/nabi-base-bust-square-v02-still.webp',
+  './art-concepts/br-character/nabi/nabi-happy-bust-square-v01-still.webp',
+  './art-concepts/br-character/nabi/nabi-sad-bust-square-v02-still.webp',
+  './art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-still.webp',
+  './art-concepts/br-character/penguin/penguin-base-v02-square-still.webp',
+  './art-concepts/br-character/penguin/penguin-happy-v02-square-still.webp',
+  './art-concepts/br-character/penguin/penguin-sad-v02-square-still.webp',
+  './art-concepts/br-character/penguin/penguin-serious-v02-square-still.webp',
+  './art-concepts/br-character/cat/cat-base-v01-square-still.webp',
+  './art-concepts/br-character/cat/cat-happy-v01-square-still.webp',
+  './art-concepts/br-character/cat/cat-sad-v01-square-still.webp',
+  './art-concepts/br-character/cat/cat-serious-v01-square-still.webp',
+  './art-concepts/br-character/sprite/sprite-base-v01-square-still.webp',
+  './art-concepts/br-character/sprite/sprite-happy-v01-square-still.webp',
+  './art-concepts/br-character/sprite/sprite-sad-v01-square-still.webp',
+  './art-concepts/br-character/sprite/sprite-serious-v01-square-still.webp',
+  './art-concepts/br-character/newt/newt-base-v01-square-still.webp',
+  './art-concepts/br-character/newt/newt-happy-v04-square-still.webp',
+  './art-concepts/br-character/newt/newt-sad-v04-square-still.webp',
+  './art-concepts/br-character/newt/newt-serious-v01-square-still.webp',
+  './art-concepts/br-character/puppy/puppy-base-v01-square-still.webp',
+  './art-concepts/br-character/puppy/puppy-happy-v01-square-still.webp',
+  './art-concepts/br-character/puppy/puppy-sad-v05-square-still.webp',
+  './art-concepts/br-character/puppy/puppy-serious-v02-square-still.webp',
+  './art-concepts/br-character/eutteum/eutteum-base-v02-square-still.webp',
+  './art-concepts/br-character/eutteum/eutteum-happy-v02-square-still.webp',
+  './art-concepts/br-character/eutteum/eutteum-sad-v01-square-still.webp',
+  './art-concepts/br-character/eutteum/eutteum-serious-v01-square-still.webp',
+  './art-concepts/br-character/click/click-base-v01-square-still.webp',
+  './art-concepts/br-character/click/click-happy-v01-square-still.webp',
+  './art-concepts/br-character/click/click-sad-v01-square-still.webp',
+  './art-concepts/br-character/click/click-serious-v01-square-still.webp',
+  // 상반신 정지 컷 끝
   './assets/icon.svg', './assets/icon-180.png', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-512-maskable.png',
 ];
 // 큰 원화는 해당 단계 마을을 열 때 오프라인 캐시에 담는다.
@@ -323,6 +369,53 @@ const CAMP_MOTIONS = new Set([
   './art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-display.webp',
   './art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-display.webp',
   './art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp',
+].map((path) => new URL(path, self.registration.scope).href));
+// 상반신 모션은 결과·편성·무전탑·방어 화면에서 보이는 한 장만 요청한다. 정지 컷은 SHELL에 있다(tools/bust-stills.py가 쓴다).
+const BUST_ART = new Set([
+  './art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-product.webp',
+  './art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-product.webp',
+  './art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-product.webp',
+  './art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-product.webp',
+  './art-concepts/br-character/moru-sol/moru-base-bust-square-v02-product.webp',
+  './art-concepts/br-character/moru-sol/moru-happy-bust-square-v03-product.webp',
+  './art-concepts/br-character/moru-sol/moru-sad-bust-square-v01-aligned-product.webp',
+  './art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-product.webp',
+  './art-concepts/br-character/bori/bori-base-v02-square-product.webp',
+  './art-concepts/br-character/bori/bori-happy-v02-square-product.webp',
+  './art-concepts/br-character/bori/bori-sad-v02-square-product.webp',
+  './art-concepts/br-character/bori/bori-serious-v02-square-product.webp',
+  './art-concepts/br-character/nabi/nabi-base-bust-square-v02-product.webp',
+  './art-concepts/br-character/nabi/nabi-happy-bust-square-v01-product.webp',
+  './art-concepts/br-character/nabi/nabi-sad-bust-square-v02-product.webp',
+  './art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-product.webp',
+  './art-concepts/br-character/penguin/penguin-base-v02-square-product.webp',
+  './art-concepts/br-character/penguin/penguin-happy-v02-square-product.webp',
+  './art-concepts/br-character/penguin/penguin-sad-v02-square-product.webp',
+  './art-concepts/br-character/penguin/penguin-serious-v02-square-product.webp',
+  './art-concepts/br-character/cat/cat-base-v01-square-product.webp',
+  './art-concepts/br-character/cat/cat-happy-v01-square-product.webp',
+  './art-concepts/br-character/cat/cat-sad-v01-square-product.webp',
+  './art-concepts/br-character/cat/cat-serious-v01-square-product.webp',
+  './art-concepts/br-character/sprite/sprite-base-v01-square-product.webp',
+  './art-concepts/br-character/sprite/sprite-happy-v01-square-product.webp',
+  './art-concepts/br-character/sprite/sprite-sad-v01-square-product.webp',
+  './art-concepts/br-character/sprite/sprite-serious-v01-square-product.webp',
+  './art-concepts/br-character/newt/newt-base-v01-square-product.webp',
+  './art-concepts/br-character/newt/newt-happy-v04-square-product.webp',
+  './art-concepts/br-character/newt/newt-sad-v04-square-product.webp',
+  './art-concepts/br-character/newt/newt-serious-v01-square-product.webp',
+  './art-concepts/br-character/puppy/puppy-base-v01-square-product.webp',
+  './art-concepts/br-character/puppy/puppy-happy-v01-square-product.webp',
+  './art-concepts/br-character/puppy/puppy-sad-v05-square-product.webp',
+  './art-concepts/br-character/puppy/puppy-serious-v02-square-product.webp',
+  './art-concepts/br-character/eutteum/eutteum-base-v02-square-product.webp',
+  './art-concepts/br-character/eutteum/eutteum-happy-v02-square-product.webp',
+  './art-concepts/br-character/eutteum/eutteum-sad-v01-square-product.webp',
+  './art-concepts/br-character/eutteum/eutteum-serious-v01-square-product.webp',
+  './art-concepts/br-character/click/click-base-v01-square-product.webp',
+  './art-concepts/br-character/click/click-happy-v01-square-product.webp',
+  './art-concepts/br-character/click/click-sad-v01-square-product.webp',
+  './art-concepts/br-character/click/click-serious-v01-square-product.webp',
 ].map((path) => new URL(path, self.registration.scope).href));
 const DEV_VN = new URL('./dev/vn', self.registration.scope).pathname;
 const SHELL_PATHS = new Set(SHELL.map((path) => new URL(path, self.registration.scope).pathname));
@@ -381,7 +474,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (TOWN_PLATES.has(req.url) || CAMP_MOTIONS.has(req.url)) {
+  if (TOWN_PLATES.has(req.url) || CAMP_MOTIONS.has(req.url) || BUST_ART.has(req.url)) {
     e.respondWith(townPlate(req.url).catch(() => Response.error()));
     return;
   }

@@ -1507,8 +1507,8 @@
         "sourceStillGitBlobSha": "ee973eb2ecdfb61309abe0130882895f7379faf3",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1632,7 +1632,44 @@
             "entry": "squad/art-concepts/br-character/penguin/penguin-base-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/penguin/penguin-base-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 20462,
+          "sha256": "e4815c479e4f003dd1085df92d5d4c3d59c0fb9870968370011ca85296ee829a",
+          "gitBlobSha": "0031551b34129d2e8535f1cc945ced35857acf60",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.penguin.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/penguin/penguin-base-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 416866,
+          "sha256": "98d07b6d77c1409c4653c5a928435bffd0872278481941954e99535fbe9d279c",
+          "gitBlobSha": "ae1bcbe4bcda0e94cbf5f11aadd73781ae017db3",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.penguin.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "029db0d483c0256184198cfe792f7a40e22ad0bae8108c3d19c144d5ff972c96",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "happy",
@@ -1642,8 +1679,8 @@
         "sourceStillGitBlobSha": "6d0886534144f2e2eafe18b3070d281ad76f62b2",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1767,7 +1804,44 @@
             "entry": "squad/art-concepts/br-character/penguin/penguin-happy-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/penguin/penguin-happy-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 22162,
+          "sha256": "8755ef930bd7c10637b021fd13f5f640c0ca9b0effe537cd20f3dd64dc720945",
+          "gitBlobSha": "0d494db63c104aeed663760d31a24650a9d4ffb6",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.penguin.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/penguin/penguin-happy-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 441042,
+          "sha256": "1d0978aa5c4a1ef59ae230d564cbb8e2786e68aafe84017c12215f3ea8d272be",
+          "gitBlobSha": "81c627f569177480404ac482aac575d2727e1f25",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.penguin.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "e42df1bc5d45b23bee4b67443288fd6fe10552d43b9e32684e39235a90d7bce2",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "sad",
@@ -1777,8 +1851,8 @@
         "sourceStillGitBlobSha": "d6e34deaef7ea482d34fbfb8700ea11b8bada920",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1902,7 +1976,44 @@
             "entry": "squad/art-concepts/br-character/penguin/penguin-sad-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/penguin/penguin-sad-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 21982,
+          "sha256": "5613f18fc059a594b88abb246954071fb7d2b170497cd9b842c01f3d9057f299",
+          "gitBlobSha": "c1c0ba91fce02d2db26e5d88a4b402161d0e55b7",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.penguin.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/penguin/penguin-sad-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 441748,
+          "sha256": "1339ba6d8a0fe17402b19cee21e975ab42b61b0c0b18ee78c11f23cebf146d54",
+          "gitBlobSha": "d5bc7424a831f8c0998f562f849f28f12b597cef",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.penguin.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "0152a7fe2ca88b8b03957267bc5be29512ef1b07ad944c55365fddbc2ce77413",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "serious",
@@ -1912,8 +2023,8 @@
         "sourceStillGitBlobSha": "a37a8994b9d5969553e8594f9dbd198fa02bdce3",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -2037,7 +2148,44 @@
             "entry": "squad/art-concepts/br-character/penguin/penguin-serious-v02-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/penguin/penguin-serious-v02-square-still.webp",
+          "format": "WEBP",
+          "bytes": 23586,
+          "sha256": "86ab4ff63ee1a14c9a556d4719bb68817b164b6fa26190e393e9b3961e8fda7d",
+          "gitBlobSha": "0dd991699810e89b64d811d627785ff8c0e45c2e",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.penguin.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/penguin/penguin-serious-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 466000,
+          "sha256": "b6b2008964c941503f08523a54a70db4974705606b7973310accf29c58c3d235",
+          "gitBlobSha": "eaf0bf1cfe25a0266c97bb7b965195454af12ba0",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.penguin.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "8346032d21311841a6f379f0ed92a410f42e5a7e317e93cfa48d0320c07917f4",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "signature",
@@ -2187,8 +2335,14 @@
       ],
       "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
       "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
-      "productApplied": false,
-      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
     }
   }
 }

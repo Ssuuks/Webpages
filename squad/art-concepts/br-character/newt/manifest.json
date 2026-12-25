@@ -921,8 +921,8 @@
         "sourceStillGitBlobSha": "5eb7cf1a28fa26ef505f66d931c42d7d02d06476",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1046,7 +1046,44 @@
             "entry": "squad/art-concepts/br-character/newt/newt-base-v01-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/newt-base-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 32700,
+          "sha256": "2db86596b9feb082f73a5e24b60c216f49187861d25f18823a3825b461015a5a",
+          "gitBlobSha": "881e4a1417d3eb8702b65ee63058506c198e868c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/newt-base-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 681342,
+          "sha256": "9b9670798eb2dcdf93c0fca50efe079b650fc1bf6d8456125f2929de2037aad0",
+          "gitBlobSha": "e2b1c6170380203134e144d7d32ff13ab08a7fa3",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "aad3ab2a3f5963f28599e23b9745599208fb670d94721b79edf9ae5579c32956",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "happy",
@@ -1056,8 +1093,8 @@
         "sourceStillGitBlobSha": "fd02b9e3a218ddf55b398449b48c7d94bb7f6893",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 18:29 KST 동일 상반신 구도 v04 사용자 승인. 제품 적용 별도.",
         "images": [
           {
@@ -1313,7 +1350,44 @@
             "entry": "squad/art-concepts/br-character/newt/newt-happy-v04-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/newt-happy-v04-square-still.webp",
+          "format": "WEBP",
+          "bytes": 30838,
+          "sha256": "3f2d192a51504b954ec73ee3bb95080dcf327f1acb1bc34df1ec714c4628a9b7",
+          "gitBlobSha": "c62d54ffab043e2fd17b461b9b88112a9cf76cc7",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/newt-happy-v04-square-product.webp",
+          "format": "WEBP",
+          "bytes": 630562,
+          "sha256": "bb4c12a9b6ca5a5205cdc49ea35a79dca90e5907fe012807c8fdc26955aaa914",
+          "gitBlobSha": "14c14cad4721784dc9cc098a9775585393fc795e",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "8d2c7e9f6af8ccf28daec08879b7d251fbf585ff7a6fcccef55d6e023d45f5f6",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "sad",
@@ -1323,8 +1397,8 @@
         "sourceStillGitBlobSha": "a54964ddf098723777163563b1fa1f8fc89a3f06",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 18:29 KST 동일 상반신 구도 v04 사용자 승인. 제품 적용 별도.",
         "images": [
           {
@@ -1580,7 +1654,44 @@
             "entry": "squad/art-concepts/br-character/newt/newt-sad-v04-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/newt-sad-v04-square-still.webp",
+          "format": "WEBP",
+          "bytes": 31036,
+          "sha256": "bba2f0c6fa4cb23ed2bb02d2ae84a8bfb1921e8a8047940be1b0b0a0bb536cbe",
+          "gitBlobSha": "80f89b22a7d741da1fa9b5c80dc0350464a4deca",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/newt-sad-v04-square-product.webp",
+          "format": "WEBP",
+          "bytes": 639430,
+          "sha256": "6675fdab29bc8584256e16a5441352ed31fa70f8e12e8accd90be9c8697f7c18",
+          "gitBlobSha": "f613d759a812dbcd077551ef693e216143814f3e",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "25e8df448af85924eb6d484d7b2d4dfd77be459455f8d5c3b1a55f31e39a6f84",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "serious",
@@ -1590,8 +1701,8 @@
         "sourceStillGitBlobSha": "496eec036600318700bba46b48956993a81fe269",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
@@ -1715,7 +1826,44 @@
             "entry": "squad/art-concepts/br-character/newt/newt-serious-v01-square-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/newt/newt-serious-v01-square-still.webp",
+          "format": "WEBP",
+          "bytes": 29560,
+          "sha256": "c91ddab40a0c2a997d7cb47acb00fdfeb6fd815b05cfac32f363d2458239cb58",
+          "gitBlobSha": "c40586212251e6e03e705fcb76467f481b926929",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/newt/newt-serious-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 611882,
+          "sha256": "1140966c7a5602d690248e37dcc62afa2b5da11b34d53f8d204f79c721de5ac4",
+          "gitBlobSha": "d2657c7c676e8afccb76803b9f60847126a910e8",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.newt.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "c90b1ca555b26148ebfdae54053f037420c14fd55b3844d70efc00d96b2c043f",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "signature",
@@ -1865,8 +2013,14 @@
       ],
       "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
       "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
-      "productApplied": false,
-      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
     }
   }
 }

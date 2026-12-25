@@ -721,8 +721,8 @@
         "sourceStillGitBlobSha": "e69594c24b4828a2bdfe2c4a29afa0ca1fec2a67",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
@@ -848,7 +848,44 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-still.webp",
+          "format": "WEBP",
+          "bytes": 36486,
+          "sha256": "b6485693908191ae47046c1c6b91a3b33e687a0f1d280b9ae6e17cf7f8fde03d",
+          "gitBlobSha": "f30f6e54efae7c06640c1975d34c4b613fbe4051",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.mungchi.base.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-product.webp",
+          "format": "WEBP",
+          "bytes": 753064,
+          "sha256": "ad6f99097bd46b9c392345bbc8f7a49e32194a7d949e195cdfcf45367ee71241",
+          "gitBlobSha": "a5bc42109ea30e7077add087bacde808b5a1f10b",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.mungchi.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "3496410f8821c854b67d00ebb285812aff253cdbea8fc68c7c7d72bfa9bf6442",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "happy",
@@ -858,8 +895,8 @@
         "sourceStillGitBlobSha": "3f08629b74533c574f0d52f37f68836e440177bc",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
@@ -985,7 +1022,44 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 32736,
+          "sha256": "d50d70036bfcebc3969164b9da45346af78e77cd80c2cbd995e8b0e3813f2665",
+          "gitBlobSha": "062f98f14938b675c9855ddfde89fd412cc9e655",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.mungchi.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 666840,
+          "sha256": "1ee90d7b7919ad6802a235ddd2b952c7a070577ca98e46d9d4d21ef8891900ad",
+          "gitBlobSha": "db2e06ddd03401f30af6490ebb0e4ee728792b85",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.mungchi.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "21d109e9de0564e21884e486e0141abfae10f4c8244dafad0b5b1949d186a5bf",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "sad",
@@ -995,8 +1069,8 @@
         "sourceStillGitBlobSha": "25753905c21b1de6e6dfcd082890214221efa29b",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
@@ -1122,7 +1196,44 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-still.webp",
+          "format": "WEBP",
+          "bytes": 34850,
+          "sha256": "75c425545f4e72e28d49c7145f473165c797131f8b19776d39ca129a688f8ade",
+          "gitBlobSha": "66a3c6fdd4005ba06e620fb6796a8c0be13332b8",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.mungchi.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-product.webp",
+          "format": "WEBP",
+          "bytes": 693146,
+          "sha256": "55816fc2ea8114f7f4bbceb293cfd372acc32f83b9fb285f2d71117abf45d08c",
+          "gitBlobSha": "893b965013d3af162b619e551802e5867547aba8",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.mungchi.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "0c2487cdc51774f189ac6f27765add300f8101972d1731f909a633e1af53582e",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "serious",
@@ -1132,8 +1243,8 @@
         "sourceStillGitBlobSha": "7869038ffe8571710e0d81e738190b229295d2e2",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "REFERENCE_ONLY",
-        "productApplied": false,
+        "status": "ADOPTED",
+        "productApplied": true,
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
@@ -1259,7 +1370,44 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-display.gif"
           }
         },
-        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
+        "productStill": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-still.webp",
+          "format": "WEBP",
+          "bytes": 33706,
+          "sha256": "fe5a66a23a10a3bd84d48e64377894ee2bd9a5975f7e7fe19c38ed3a3bade1cb",
+          "gitBlobSha": "e96834cb43d0586ddb0b713ad523a6c044cb8505",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.mungchi.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-product.webp",
+          "format": "WEBP",
+          "bytes": 690922,
+          "sha256": "d6f5ec24c09d43b38fff5ee3bab0eedf7f3c648e81b6f94bb09ecfa2f328c3cd",
+          "gitBlobSha": "822876975dc2c27a6501bb285dd749cd93818e44",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.mungchi.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "29071464d5a81aab078e91dfa4eff8bc8469d7d42eddb4248c4092ea1e0aa1bd",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+        }
       },
       {
         "expression": "signature",
@@ -1411,8 +1559,14 @@
       ],
       "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
       "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
-      "productApplied": false,
-      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+      "productApplied": true,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision.",
+      "productExpressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious"
+      ]
     }
   }
 }

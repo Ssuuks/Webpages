@@ -33,7 +33,7 @@
 | `QUEST_SRC` | 공개 |  |  |
 | `QUEST_TEXT` | 공개 |  |  |
 | `QUEST_WHO` | 공개 |  | 현장 의뢰(STORY.md 10.1 — 8-E1) ---------- 의뢰를 내는 사람: 2회차 장마다 그 지역에서 합류한 동료 |
-| `RAID_LINES` | 공개 |  | 밤 행렬(STORY.md 7 · lore/SCENARIO.md 5 · lore/CHARACTERS.md 4.4 · 6) — 방어 시트 · 막사 · 결과 한 줄 |
+| `RAID_LINES` | 공개 |  | 밤 행렬(STORY.md 7 · lore/SCENARIO.md 5 · lore/CHARACTERS.md 4.4 · 6) — 방어 시트 · 막사 · 결과 한 줄 ---------- mood:… |
 | `RES_OPEN` | 공개 |  | 처음 5성이 될 때 화면 글(STORY.md 4.5) |
 | `ROLL` | 공개 |  | 주민 명부 풀(STORY.md 6.4) — 레벨 첫 클리어마다 이름 있는 주민 하나 |
 | `SCENES` | 공개 |  | 장면(STORY.md 3.4 · lore/SCENARIO.md) ---------- { id, kind: 'scene' / 'tape' / 'band', grp(지난 이야기의 묶음 이름),… |

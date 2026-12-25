@@ -33,6 +33,7 @@
 - `growthLine`
 - `legacyId`
 - `mate`
+- `pickRadio`
 - `renderHouse`
 - `renderJoinDetails`
 - `renderRadio`
@@ -40,6 +41,8 @@
 - `roleBoxes`
 - `roleRow`
 - `send`
+- `showRadioTab`
 - `slotHelp`
 - `slots`
+- `stage`
 - `traitLine`

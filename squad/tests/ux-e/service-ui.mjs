@@ -30,7 +30,7 @@ function load(f,name,env){
  env={structuredClone:x=>JSON.parse(JSON.stringify(x)),keepTogether,...env};
  return new Function(...Object.keys(env),code+'\nreturn '+name+';')(...Object.values(env));
 }
-const textKit={speakerLine(){},dashText(el,text){el.textContent=text;return el;},raidLine(){}};
+const textKit={speakerLine(){},guideLine(){},resultGuide(){},dashText(el,text){el.textContent=text;return el;},raidLine(){}};
 test('research choice pending lock, rejection, committed refresh',async()=>{
  const {document,get}=dom(),p=port();let chosen='',can=true;
  const create=load('fieldview.js','createFieldView',{document,BIOMES:[{id:'sand',name:'사막'}],QUEST_REGIONS:[{biome:0,levels:[1]}],LAB_LOCK:'잠김',createGround:()=>({draw(){}}),makeView:()=>({}),fitView(){},ROAD:{},BIOME:{},SHEETS:{cactus:{frames:[0]}},frameRaster:()=>({h:0,w:0}),labOpen:()=>true,labInfo:()=>({notes:5,rows:[{n:0,need:5,can,pick:chosen,a:{id:'a',name:'A',text:''},b:{id:'b',name:'B',text:''}}]})});

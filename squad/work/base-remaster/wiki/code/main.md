@@ -114,7 +114,7 @@
 | `flameFresh` |  |  |  |
 | `followNews` |  |  |  |
 | `forgetMungchiSortie` |  |  |  |
-| `formationFaceEl` |  |  |  |
+| `formationFaceEl` |  |  | SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄 |
 | `frame` |  |  | 루프 |
 | `fxName` |  |  | 탄 효과 이름(무한모드 2단계): 탄종 이름에서 '탄'을 뺀 것 — '관통'·'작렬'·'속사'·'빙결' |
 | `fxT` |  |  |  |
@@ -133,7 +133,6 @@
 | `heroCount` |  |  |  |
 | `heroForRun` |  |  | 2회차부터는 영웅이 L1부터 함께 간다 |
 | `heroLimit` |  |  |  |
-| `heroPoseOf` |  |  | SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄 |
 | `hideEta` |  |  |  |
 | `hudBox` |  |  | 지금 보이는 HUD 줄들을 함께 싸는 네모 |
 | `iconEl` |  |  |  |
@@ -196,7 +195,7 @@
 | `openLevels` |  |  |  |
 | `openLoad` |  |  |  |
 | `openMajor` |  |  |  |
-| `openPet` |  |  |  |
+| `openPet` |  |  | 파견 소식을 보러 왔으면 파견 탭을 먼저 연다 |
 | `openPick` |  |  | 카드를 띄운다('offer' 이벤트, 또는 이어하기·일시정지 뒤 아직 떠 있는 카드) |
 | `openSaveSlot` |  |  |  |
 | `openSocial` |  |  | back: 편성에서 왔으면 뒤로가 편성(고르던 칸 그대로)으로 간다 |
@@ -365,7 +364,7 @@
 | `startLevel` |  |  | opts.support: 지원 병력 |
 | `startRaid` |  |  | 밤 행렬 방어전(단계 5 — raidview.js가 판을 만들어 넘긴다): 카드 없이 바로 |
 | `statOf` |  |  | 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음') |
-| `stillCampfire` |  |  | 모닥불 캐릭터 모션에만 사용자가 명시적으로 기기의 동작 감소를 재정의할 수 있다 |
+| `stillHero` |  |  | 동료 모션(모닥불 전신 · 결과 · 훈련소 · 무전탑 · 방어 화면 상반신)만 사용자가 설정으로 기기의 동작 감소를 재정의할 수 있다 |
 | `stillScreen` |  |  | 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 |
 | `storageMode` |  |  |  |
 | `storageText` |  |  |  |
@@ -415,6 +414,7 @@
 | `villageUIImages` |  |  | CSS background URLs are absolute at paint time |
 | `waitingBonds` |  |  |  |
 | `wardText` |  |  | 57.6: 의무병 '방역'으로 안 받는 변이(받는 단계 0)의 글 — 독안개는 깔리지만(화면에 보인다) 병력이 안 준다 |
+| `warmResult` |  |  |  |
 | `watchTips` |  |  |  |
 | `withRunSettlement` |  |  | 타이틀에서 판을 바꾸는 일(출격 · 포기 · 이어하기): 이 탭이 저장할 수 있고 보관된 방어전 결과가 없을 때만 |
 | `writeFailureText` |  |  | 판 끝 저장 실패 안내: 결과를 보관한 단계에 따라 창을 닫았을 때 어떻게 되는지를 다르게 말한다 |
