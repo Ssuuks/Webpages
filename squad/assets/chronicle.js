@@ -19,7 +19,7 @@ export const STORY_CYCLES = 2;   // 이야기가 있는 회차(3회차부터는 
 export const isSeen = (d, id) => !!(d.story && d.story.seen.includes(id));
 
 /* ---------- 지금 나올 장면 ----------
-   where: { kind: 'first' } 처음 실행 · { kind: 'card', cycle, L } 그 레벨 카드 앞 · { kind: 'after' } 결과 화면 뒤(합류 · 깬 직후 · 장 끝) · { kind: 'ending', cycle } 엔딩 앞.
+   where: { kind: 'first' } 처음 실행 · { kind: 'card', cycle, L } 그 레벨 카드 앞 · { kind: 'after' } 이긴 직후 결과 화면 앞(합류 · 깬 직후 · 장 끝) · { kind: 'ending', cycle } 엔딩 앞.
    돌려주는 것: 장면 목록(SCENES의 차례) */
 export const chiefSceneDue = (d, where) => where?.safeVillage === true && isSeen(d, 'raid_form') && firstRaidSafeReturn(d);
 

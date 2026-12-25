@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { install } from '../ar-a01/dom-stub.mjs';
 import { createApp } from '../../assets/app/app.js';
-import { createCommands } from '../../assets/app/commands.js';
+import { createCommands, sceneUpcoming } from '../../assets/app/commands.js';
 import { appCatalog } from '../../assets/app/catalog.js';
 import { createMemoryAdapter } from '../../assets/app/memory.js';
 import { encodeBackupCode } from '../../assets/app/backup.js';
@@ -58,8 +58,15 @@ async function playToResult() {
   sq.auto = true;
   const ok = await pump(60 * 900, () => sq.mode === 'result');
   await settle(400);
+  // A win tells its story and joins first; the result and its buttons open only after them.
+  storyFirst = el('scrStory').hidden === false || el('scrJoin').hidden === false;
+  assert.equal(el('scrResult').hidden, storyFirst, 'the result never sits under or before the story');
+  assert.ok(await clearOverlays(), 'the story after a win can be finished');
+  for (let i = 0; i < 40 && el('scrResult').hidden; i++) await settle(120);
+  assert.equal(el('scrResult').hidden, false, 'the result opens after the story');
   return ok;
 }
+let storyFirst = false;
 // What a player does between screens: skip a story scene (N01 skip-scene) or acknowledge a join card without changing the deck.
 async function clearOverlays() {
   for (let i = 0; i < 40; i++) {
@@ -124,6 +131,9 @@ test('first sortie settles once: rewards and progress commit together, active cl
   assert.ok(view().coins > before, 'coins credited');
   assert.equal(view().maxL, 2);
   assert.ok(view().mates.mungchi,'first win grants Mungchi before the narrative');
+  assert.equal(storyFirst,true,'the first win opens on the story, not on the result');
+  assert.ok(view().story.seen.includes('join_mungchi'),'the join is told before the player picks what to do next');
+  assert.equal(sceneUpcoming(appCatalog,sq.app.game(),{kind:'after'}),false,'nothing is left to interrupt the next choice');
   oneRecordedRun('campaign',runId);
 });
 
