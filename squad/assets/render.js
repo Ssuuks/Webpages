@@ -396,6 +396,68 @@ function hashInt(n) {
 }
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
+// BR 오염 웅덩이는 실제 월드 원을 투영한다. 고정 화면 타원은 앞뒤 반경이 어긋난다.
+function traceBattleToxicCircle(ctx, view, x, z, radius) {
+  const points = [];
+  for (let i = 0; i < 40; i++) {
+    const a = i * Math.PI / 20;
+    if (!project(view, x + radius * Math.cos(a), 0.02, z + radius * Math.sin(a))) return null;
+    points.push([P.x, P.y]);
+  }
+  ctx.beginPath();
+  points.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+  ctx.closePath();
+  return points;
+}
+export function drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt) {
+  const radius = pl.radius ?? POOL_R;
+  ctx.save();
+  try {
+    if (pl.t > 0) {
+      const k = clamp(1 - (pl.t - lag) / (pl.T || 1), 0, 1);
+      if (k > 0 && traceBattleToxicCircle(ctx, view, pl.x, pl.z, radius * k)) {
+        ctx.fillStyle = '#B26BFF'; ctx.globalAlpha = pl.hit ? 0.12 : 0.18 + 0.2 * k; ctx.fill();
+      }
+      if (traceBattleToxicCircle(ctx, view, pl.x, pl.z, radius)) {
+        ctx.strokeStyle = (((time * 10) | 0) & 1) ? '#F1DCFF' : '#B26BFF';
+        ctx.globalAlpha = pl.hit ? 0.35 : 1; ctx.lineWidth = 1; ctx.stroke();
+      }
+      return;
+    }
+    const outer = traceBattleToxicCircle(ctx, view, pl.x, pl.z, radius);
+    if (!outer) return;
+    ctx.fillStyle = '#6B2FB8'; ctx.globalAlpha = 0.62; ctx.fill();
+    if (traceBattleToxicCircle(ctx, view, pl.x, pl.z, radius * 0.62)) {
+      ctx.fillStyle = '#B26BFF'; ctx.globalAlpha = 0.8; ctx.fill();
+    }
+    // Reuse the same projected outline for texture, clipping, and the visible perimeter.
+    ctx.beginPath();
+    outer.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+    ctx.closePath();
+    if (fieldArt.has('zone-poison')) {
+      const xs = outer.map(p => p[0]), ys = outer.map(p => p[1]);
+      const x0 = Math.min(...xs), y0 = Math.min(...ys), x1 = Math.max(...xs), y1 = Math.max(...ys);
+      if (x1 > x0 && y1 > y0) {
+        ctx.save();
+        try {
+          ctx.clip(); ctx.globalAlpha = 0.76;
+          fieldArt.fill(ctx, 'zone-poison', x0, y0, x1 - x0, y1 - y0);
+        } finally { ctx.restore(); }
+      }
+    }
+    ctx.globalAlpha = 1; ctx.strokeStyle = '#E5C8FF'; ctx.lineWidth = 1; ctx.stroke();
+    if (!pl.hit) {
+      ctx.fillStyle = '#F1DCFF';
+      for (let i = 0; i < 3; i++) {
+        const u = (time * 1.6 + i * 0.37 + (pl.id % 7) * 0.13) % 1;
+        const x = pl.x + (((pl.id * 5 + i * 11) % 9) / 4 - 1) * radius * 0.55;
+        if (project(view, x, 0.02, pl.z)) ctx.fillRect(Math.round(P.x), Math.round(P.y - u * 5), 1, 1);
+      }
+    }
+  } finally { ctx.restore(); }
+}
+
+
 /* 분대 대형(SIM 8 충돌 크기 + 합친 병사): 그린 무리 = 시뮬레이션의 분대 몸 — 줄마다 왼쪽 끝 그림의 왼쪽 가장자리가 −R, 오른쪽 끝이 +R,
    맨 앞줄 발이 +(SQUAD_DEPTH·R − FORM_IN), 맨 뒷줄 발이 −(SQUAD_DEPTH·R − FORM_IN). 옆 끝 그림들은 위아래로 이어져(틈 없이) 몸 옆을 덮는다.
    병력이 많으면 10·100·1000명을 한 장으로 합쳐 그린다(TIER) — 205명 = 100 한 장 + 10 열 장 + 병사 다섯(셀 수 있게).
@@ -5915,6 +5977,7 @@ export function createRenderer(cvs, opt = {}) {
       }
     }
     if (s.pools) for (const pl of s.pools) {
+      if (pl.brToxic) { drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt); continue; }
       if (!project(view, pl.x, 0.02, pl.z)) continue;
       const poolRadius = pl.radius ?? POOL_R;
       const rx = poolRadius * P.s, ry = poolRadius * P.s * 0.38;
@@ -5930,7 +5993,7 @@ export function createRenderer(cvs, opt = {}) {
         ctx.globalAlpha = 1;
       } else {
         // 해로운 웅덩이: 짙은 보라 + 밝은 테두리 + 보글거리는 방울. 이미 밟았거나 곧 사라지면 흐려진다
-        const fade = pl.brToxic ? 1 : pl.hit ? 0.3 : Math.min(1, pl.life / 0.6);
+        const fade = pl.hit ? 0.3 : Math.min(1, pl.life / 0.6);
         ctx.globalAlpha = 0.62 * fade;
         ctx.fillStyle = '#6B2FB8'; ellipse(P.x, P.y, rx, ry);
         ctx.globalAlpha = 0.8 * fade;
