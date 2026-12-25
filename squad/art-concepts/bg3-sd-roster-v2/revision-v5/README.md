@@ -35,7 +35,7 @@
 [방울 설정](../../../work/base-remaster/cast/penguin.md) · [승인 투명 원화](../../br-character/penguin/penguin-fullbody-v07-transparent.png) · 신규 검수 후보 · 무전기/송수화기만, 신규 총기 없음
 
 - [기본형](../heroes/penguin/basic-v05.png) · [전용 장비 단독](../heroes/penguin/gear-radio-v05.png) · [장비를 든 전투형](../heroes/penguin/combat-v05.png)
-- [전투형 v06 비율 보정 후보](../heroes/penguin/combat-v06-proportion.png) · [기본형/기존/보정 비교](../heroes/penguin/combat-v06-proportion-review.jpg). 기본형의 머리통·재킷 밑단·발목과 부츠 비율을 참고하고, 무전기와 송수화기 동작을 유지했다. 개별 검수 후보이며 기존 v05, 승인 투명 원화, 도트 입력의 기본 참조와 본편 바인딩은 변경하지 않는다.
+- [전투형 v06 비율 보정 후보](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/heroes/penguin/combat-v06-proportion.png) · [기본형/기존/보정 비교](../heroes/penguin/combat-v06-proportion-review.jpg). 기본형의 머리통·재킷 밑단·발목과 부츠 비율을 참고하고, 무전기와 송수화기 동작을 유지했다. 개별 검수 후보이며 기존 v05, 승인 투명 원화, 도트 입력의 기본 참조와 본편 바인딩은 변경하지 않는다.
 
 ### cat
 [쪽지 설정](../../../work/base-remaster/cast/cat.md) · [승인 투명 원화](../../br-character/cat/cat-fullbody-v14-transparent.png) · 신규 검수 후보 · 나무 석궁 외형
@@ -69,20 +69,20 @@
 
 ## 나비·이슬 얼굴 폭 미세 보정
 
-[같은 전신 높이의 보정 전후](nabi-iseul-facefit-review.jpg). 나비 기본형/전투형과 이슬 기본형의 볼·턱 윤곽만 가볍게 좁힌 v5 파생본을 우선 검수한다. 눈매, 머리색, 복장과 장비 원칙은 기존 정본을 유지한다. 머리 외곽을 비율 맞추기용으로 확대하거나 줄이지 않았다. 이전 [나비 기본형](../heroes/nabi/basic-v05-canon.png)·[전투형](../heroes/nabi/combat-v05-canon.png)·[이슬 기본형](../heroes/sprite/basic-v05.png)은 이력으로 보존한다.
+[같은 전신 높이의 보정 전후](nabi-iseul-facefit-review.jpg). 나비 기본형/전투형과 이슬 기본형의 볼·턱 윤곽만 가볍게 좁힌 v5 파생본을 우선 검수한다. 눈매, 머리색, 복장과 장비 원칙은 기존 정본을 유지한다. 머리 외곽을 비율 맞추기용으로 확대하거나 줄이지 않았다. 이전 [나비 기본형](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/heroes/nabi/basic-v05-canon.png)·[전투형](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/heroes/nabi/combat-v05-canon.png)·[이슬 기본형](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/heroes/sprite/basic-v05.png)은 이력으로 보존한다.
 
 ## 나비 머리 크기 최종 보정
 
-[기본형·전투형의 같은 키 비교](nabi-headfit-review.jpg). 볼만 좁힌 뒤에도 머리가 커 보인다는 검수 의견을 반영했다. 정수리~턱을 같은 발끝 기준 전신 높이로 비교하면 기존 약 31%에서 기본형 약 27.5%, 전투형 약 26.4%다(이미지 외곽과 보이는 턱의 근사 측정, 해부학적 치수 아님). 기존 회녹색 긴 머리, 나비핀, 눈매, 복장과 전용 장비는 유지한다. 이전 볼·턱 보정 [기본형](../heroes/nabi/basic-v05-facefit.png)·[전투형](../heroes/nabi/combat-v05-facefit.png)은 보존한다. 이 마지막 변경에는 다른 캐릭터 원화와 도트·제품 코드가 포함되지 않는다.
+[기본형·전투형의 같은 키 비교](nabi-headfit-review.jpg). 볼만 좁힌 뒤에도 머리가 커 보인다는 검수 의견을 반영했다. 정수리~턱을 같은 발끝 기준 전신 높이로 비교하면 기존 약 31%에서 기본형 약 27.5%, 전투형 약 26.4%다(이미지 외곽과 보이는 턱의 근사 측정, 해부학적 치수 아님). 기존 회녹색 긴 머리, 나비핀, 눈매, 복장과 전용 장비는 유지한다. 이전 볼·턱 보정 [기본형](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/heroes/nabi/basic-v05-facefit.png)·[전투형](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/heroes/nabi/combat-v05-facefit.png)은 보존한다. 이 마지막 변경에는 다른 캐릭터 원화와 도트·제품 코드가 포함되지 않는다.
 
 ## 쪽지 얼굴 폭 미세 보정
 
-[기본형·전투형의 보정 전후](jjokji-facefit-review.jpg). 볼과 턱 쪽 윤곽만 좁힌 v5 파생본을 우선 검수한다. 짙은 갈색 단발, 둥근 안경, 눈매·눈동자색, 복장과 원래 나무 석궁의 외형은 유지한다. 이전 [기본형](../heroes/cat/basic-v05.png)과 [전투형](../heroes/cat/combat-v05.png)은 이력으로 보존한다.
+[기본형·전투형의 보정 전후](jjokji-facefit-review.jpg). 볼과 턱 쪽 윤곽만 좁힌 v5 파생본을 우선 검수한다. 짙은 갈색 단발, 둥근 안경, 눈매·눈동자색, 복장과 원래 나무 석궁의 외형은 유지한다. 이전 [기본형](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/heroes/cat/basic-v05.png)과 [전투형](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/heroes/cat/combat-v05.png)은 이력으로 보존한다.
 
 ## 비교 이력: 그룹 v5 배열
-- [그룹 1](hero-front-1-v5.png): 뭉치, 보리, 나비, 으뜸. 비교판에는 아래에 지정한 나비 검수판과 [으뜸 양손 파지 보정](hero-eutteum-front-v5b.png)을 사용한다. [으뜸 이전 보정안](hero-eutteum-front-v5.png)은 보존.
-- [그룹 2](hero-front-2-v5.png): 모루, 방울, 쪽지, 이슬.
-- [그룹 3](hero-front-3-v5.png): 영차, 짤랑, 딸깍. 영차는 그룹 이미지의 빠루 안 대신 [투명 원화의 몽키스패너를 든 단독 보정안](hero-yeongcha-front-v5.png)을 비교판에 사용.
+- [그룹 1](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-1-v5.png): 뭉치, 보리, 나비, 으뜸. 비교판에는 아래에 지정한 나비 검수판과 [으뜸 양손 파지 보정](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/hero-eutteum-front-v5b.png)을 사용한다. [으뜸 이전 보정안](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/hero-eutteum-front-v5.png)은 보존.
+- [그룹 2](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-2-v5.png): 모루, 방울, 쪽지, 이슬.
+- [그룹 3](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/hero-front-3-v5.png): 영차, 짤랑, 딸깍. 영차는 그룹 이미지의 빠루 안 대신 [투명 원화의 몽키스패너를 든 단독 보정안](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/hero-yeongcha-front-v5.png)을 비교판에 사용.
 
 ## 마무리 기준
 - 기본 머리 정수리/턱/골반/밑창은 0/33/60/100 목표, 머리 위 장식은 별도. 머리통 좌우 폭과 발목 테이퍼도 유지. 가려진 골반·정수리 때문에 전체 인원에 대한 수치 합격을 선언하지 않는다.
@@ -100,10 +100,10 @@ v5b 이력: 나비 장비 보정은 인상 차이로 참조 제외. 으뜸은 �
 ## 나비 전투 도트 참조 고정
 2026-12-18의 아래 두 검수판은 얼굴과 하체 비율을 확정하던 과정의 이력이다. 최종 정정면 v5와 색 기준은 위 [나비 행](#nabi)을 우선한다. 원본 파일 바이트로 보존한 검수판이며, 개별 GitHub SD 원화를 따로 참조했다는 뜻이 아니다.
 
-1. **주 참조** [BG3-SD-얼굴과-하체-전후.jpg](nabi-reference-proportions-correction.jpg): 최하단 오른쪽 보정안. 얼굴과 하체 비율, 구조와 인상을 참고한다. 색 정본은 위 V23 투명 원화다. 종합판의 나비 썸네일은 해당 정면 3/4 컷을 발췌한 것이며 새 정면 원화가 아니다.
-2. **보조 참조** [BG3-SD-11인-비율-검수-1.jpg](nabi-reference-turnaround.jpg): 두 번째 줄 왼쪽의 나비 정면·후면 및 3등신 비율.
+1. **주 참조** [BG3-SD-얼굴과-하체-전후.jpg](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/nabi-reference-proportions-correction.jpg): 최하단 오른쪽 보정안. 얼굴과 하체 비율, 구조와 인상을 참고한다. 색 정본은 위 V23 투명 원화다. 종합판의 나비 썸네일은 해당 정면 3/4 컷을 발췌한 것이며 새 정면 원화가 아니다.
+2. **보조 참조** [BG3-SD-11인-비율-검수-1.jpg](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/nabi-reference-turnaround.jpg): 두 번째 줄 왼쪽의 나비 정면·후면 및 3등신 비율.
 
-[직전 장비 후보](hero-nabi-front-v5b.png)와 그룹 1의 나비는 이력으로만 보존한다. 이번에 공유된 4방향 도트는 결과 비교용으로만 확인했으며, 이 PR에는 추가하지 않는다. 도트 파일과 본편 코드는 변경하지 않는다.
+[직전 장비 후보](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/hero-nabi-front-v5b.png)와 그룹 1의 나비는 이력으로만 보존한다. 이번에 공유된 4방향 도트는 결과 비교용으로만 확인했으며, 이 PR에는 추가하지 않는다. 도트 파일과 본편 코드는 변경하지 않는다.
 
 ## BG3 전투 도트 인계
 

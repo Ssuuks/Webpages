@@ -5235,7 +5235,7 @@ export function createRenderer(cvs, opt = {}) {
     if (Math.abs(target - pillA) < 0.02) pillA = target;
     pill.on = true; pill.x0 = x; pill.x1 = x + w; pill.y0 = top; pill.y1 = y + h + 2;   // 안 그릴 때도 자리는 남긴다(떠오르는 숫자 기준)
     if (pillA <= 0) return;
-    if (liveHud) countHudAnchor = { left: x * cssPer, right: (x + w) * cssPer, y: (y + h + 1) * cssPer, side, alpha: pillA };
+    if (liveHud) countHudAnchor = { left: x * cssPer, right: (x + w) * cssPer, y: (y + h + 1) * cssPer, top: top * cssPer, side, alpha: pillA };
     ctx.globalAlpha = pillA;
     ctx.fillStyle = OUT;
     ctx.fillRect(x + 2, y, w - 4, h); ctx.fillRect(x, y + 2, w, h - 4); ctx.fillRect(x + 1, y + 1, w - 2, h - 2);

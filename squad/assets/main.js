@@ -37,7 +37,7 @@ import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK,SORTIE_PREP} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 import {c01News,prepareC01CampaignLevel} from './mode/c01-campaign.js';
-import {GUIDE_TIP,nextGuide} from './battle/guides.js';
+import {GUIDE_TIP,SQUAD_COUNT,nextGuide} from './battle/guides.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):cycle===1&&L<=C1_LEVELS?prepareC01CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
 const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
@@ -4566,6 +4566,7 @@ function showGuide(text, head = '안내', icon = '', point = null) {
 }
 /* 지금 보이는 HUD 줄들을 함께 싸는 네모. 하나도 안 보이면 null */
 function hudBox(selector) {
+  if (selector === SQUAD_COUNT) { const c = renderer.countHudAnchor; return c && c.alpha > 0.3 ? { left: c.left, right: c.right, top: c.top, bottom: c.y } : null; }
   const rects = [...document.querySelectorAll(selector)].filter((el) => el.getClientRects().length).map((el) => el.getBoundingClientRect());
   return rects.length ? { left: Math.min(...rects.map((r) => r.left)), right: Math.max(...rects.map((r) => r.right)), top: Math.min(...rects.map((r) => r.top)), bottom: Math.max(...rects.map((r) => r.bottom)) } : null;
 }

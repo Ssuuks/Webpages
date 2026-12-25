@@ -10,10 +10,12 @@ In-battle guides: which rule to explain, when, and what to point at
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `forkType` |  |  | 갈림길의 종류. 배치기가 적어 둔 값만 본다(막은 것은 아직 화면에 안 나왔을 수 있다) |
 | `g` |  |  |  |
 | `heroGrowthGuide` | 공개 |  | 대장의 성장. 공통 규칙(전투 중에 강해진다)은 처음 한 번, 그 뒤에는 새 성장 유형일 때만 멈춘다 |
 | `heroSkillGuide` | 공개 |  | 대장 스킬. 쓰는 법은 첫 대장에서 한 번만 멈춰 알리고, 다음 대장부터는 효과만 한 줄(brief) |
 | `hud` |  |  |  |
+| `laneAt` |  |  | 칸막이가 시작하는 입구 전체를 짚는다 |
 | `nextGuide` | 공개 |  | 지금 보여 줄 안내 하나, 없으면 null |
 | `world` |  |  |  |
 
@@ -24,9 +26,11 @@ In-battle guides: which rule to explain, when, and what to point at
 | `CALM_CLEAR` | 공개 |  | 안내 사이 최소 시간(초) |
 | `CALM_GAP` | 공개 |  | 안내 사이 최소 시간(초) |
 | `CALM_MAX` | 공개 |  | 안내 사이 최소 시간(초) |
+| `ENTRY_GUIDES` | 공개 |  | 들어가면 되돌릴 수 없는 길 |
 | `FOE_GUIDES` | 공개 |  | 적: 화면에 처음 다가올 때 |
 | `GROWTH_AT` | 공개 |  |  |
 | `GUIDE_AHEAD` | 공개 |  | 다가오는 것은 이 거리(m) 안에서, 너무 붙기 전에 알린다 |
+| `GUIDE_ENTRY` | 공개 |  | 들어가면 되돌릴 수 없는 길(갈림길 · 행운 길 · 미로)은 자리를 잡을 수 있게 더 일찍 알린다 |
 | `GUIDE_GAP` | 공개 |  | 안내 사이 최소 시간(초) |
 | `GUIDE_MAX` | 공개 |  | 안내 사이 최소 시간(초) |
 | `GUIDE_NEAR` | 공개 |  | 다가오는 것은 이 거리(m) 안에서, 너무 붙기 전에 알린다 |
@@ -36,3 +40,4 @@ In-battle guides: which rule to explain, when, and what to point at
 | `PROP_GUIDES` | 공개 |  | 길에 놓인 것. 열쇠는 화면 상태의 prop 종류 |
 | `ROAD_GUIDES` | 공개 |  | 길의 구간. 열쇠는 화면 상태의 목록 이름 |
 | `RULE_GUIDES` | 공개 |  | 화면 숫자 · 전투 규칙 |
+| `SQUAD_COUNT` | 공개 |  | 오른쪽 위 칸에서 설명하는 줄만 짚는다(hud-status.js가 만드는 줄) |

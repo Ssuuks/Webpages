@@ -502,7 +502,7 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 #guide .guide-card { width: min(420px, 100%); padding: 16px 16px 14px; border-radius: 16px; text-align: center; background: var(--panel); border: 3px solid var(--edge); box-shadow: 0 6px 0 var(--edge); animation: tipIn 0.2s ease-out; }
 /* 설명하는 것을 밝게 뚫는다. 어둠은 구멍의 그림자가 맡는다 */
 #guide:has(#guideSpot:not([hidden])) { background: none; }
-body:has(#guide:not([hidden])) #toast { visibility: hidden; }   /* 멈춘 동안 아래 알림이 확인 버튼을 덮지 않게 */
+body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; }   /* 멈춘 동안 알림과 결과 띠가 안내를 덮지 않게 */
 #guide.clear { background: rgba(8, 10, 24, 0.18); }
 #guideSpot { position: fixed; box-sizing: border-box; border: 3px solid #FFD84A; border-radius: 12px; box-shadow: 0 0 0 200vmax rgba(8, 10, 24, 0.55); pointer-events: none; }
 #guideSpot[hidden] { display: none; }

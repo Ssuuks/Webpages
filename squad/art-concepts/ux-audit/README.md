@@ -4,12 +4,12 @@
 
 | 화면 | 비교 | 확인한 변화 |
 | --- | --- | --- |
-| 원화가 없는 오프라인 마을 | [WebP](town-offline.webp) | 능선과 이름표가 있던 자리에 현재 단계의 건물과 길을 그린다. 드래그와 전체 보기, 시설 목록과 본부 진입이 작동한다. |
-| 코인 0개의 첫 밤 행렬 | [WebP](raid-shortage.webp) | 부족한 소모품을 고르기 전에 알 수 있다. 무료 직접 방어와 성공 보상은 곧바로 보인다. |
-| 수비대 막사 | [WebP](barracks.webp) | 위에서 브리핑으로 돌아가며 선택한 소모품과 펼친 항목을 유지한다. 출전 가능 병력과 부상 수가 함께 보인다. |
-| 감시탑 침식 | [WebP](fort.webp) | 감시탑 가동 중단, 잠든 주민, 유료 복구 견적, 무료 의뢰를 한 화면에서 구분한다. |
-| 2회차 L60 | [WebP](boss-hud.webp) | 4px였던 체력 막대가 163px로 표시되고, 보스 이름·패턴·접근 시간을 함께 읽을 수 있다. |
-| 첫 행렬 내려찍기 | [WebP](raid-warning.webp) | 사격·스킬 효과 사이에서 빨간 위험 범위의 경계와 방향 표식이 유지된다. 경계는 기존 충돌 범위를 따랐다. |
+| 원화가 없는 오프라인 마을 | [WebP](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/ux-audit/town-offline.webp) | 능선과 이름표가 있던 자리에 현재 단계의 건물과 길을 그린다. 드래그와 전체 보기, 시설 목록과 본부 진입이 작동한다. |
+| 코인 0개의 첫 밤 행렬 | [WebP](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/ux-audit/raid-shortage.webp) | 부족한 소모품을 고르기 전에 알 수 있다. 무료 직접 방어와 성공 보상은 곧바로 보인다. |
+| 수비대 막사 | [WebP](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/ux-audit/barracks.webp) | 위에서 브리핑으로 돌아가며 선택한 소모품과 펼친 항목을 유지한다. 출전 가능 병력과 부상 수가 함께 보인다. |
+| 감시탑 침식 | [WebP](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/ux-audit/fort.webp) | 감시탑 가동 중단, 잠든 주민, 유료 복구 견적, 무료 의뢰를 한 화면에서 구분한다. |
+| 2회차 L60 | [WebP](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/ux-audit/boss-hud.webp) | 4px였던 체력 막대가 163px로 표시되고, 보스 이름·패턴·접근 시간을 함께 읽을 수 있다. |
+| 첫 행렬 내려찍기 | [WebP](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/ux-audit/raid-warning.webp) | 사격·스킬 효과 사이에서 빨간 위험 범위의 경계와 방향 표식이 유지된다. 경계는 기존 충돌 범위를 따랐다. |
 
 ## 이미지와 용량
 

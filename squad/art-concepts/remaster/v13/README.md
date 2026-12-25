@@ -68,3 +68,5 @@ Nine props were cropped from concept artwork and edge-connected dark board backg
 
 ## v13 — Puppy independent rear pose / nine-character lineup
 - Added original, alpha-cleaned crop, 18×22 and 36×44 tests for the human ticket attendant. Brown hair, pink bow, burgundy uniform and coin pouch. All nine companions now have independent non-board candidate art; full 15-frame animation contracts are not complete. The lineup compares existing files at equal display size, not a gameplay screenshot. Unrelated generated progress boards and failed Nabi walk attempt excluded. No GitHub/runtime changes.
+
+**2026-12-25 보관 정리:** 과거 v13의 비선별 원본·크롭·비교·테스트 파생본 171개는 Drive ZIP에 보관했다. 선별 v13 20개, 직접 제품/시험/도구 참조 및 승인 연결은 유지한다. manifest는 당시 전체 묶음 기록이다. [보관 원장](../../IMAGE-ARCHIVE.json).

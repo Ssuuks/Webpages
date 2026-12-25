@@ -18,3 +18,5 @@ woodTrail과 stoneTrail은 (190,950)에 놓는 경로 오버레이. 두 절벽�
 - thorn.png 1_DUct78WVf-1kLiiVVA3cc60v7TvDdop
 - woodTrail.webp 1wOb8jSXKJq23oPGn4ugzUHsDdZuoIdpy
 - stoneTrail.webp 1p19y4MwOOMfGQJE4y7VXJaThoDHfZXY0
+
+2026-12-25: route.jpg, town.jpg는 과거 비교/출력 증거로 [보관 원장](../../../art-concepts/IMAGE-ARCHIVE.json)에 따라 Drive 원본과 고정 Git 이력을 보존하고 현행 트리에서 제외한다. 필요한 경우 원본을 복원해 검수한다.

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {FOE_GUIDES,PROP_GUIDES,ROAD_GUIDES,RULE_GUIDES,GUIDE_TIP,GUIDE_MAX,CALM_MAX,GROWTH_AT,PEAK_ROW,heroGrowthGuide,heroSkillGuide,nextGuide} from '../../assets/battle/guides.js';
+import {FOE_GUIDES,PROP_GUIDES,ROAD_GUIDES,RULE_GUIDES,ENTRY_GUIDES,SQUAD_COUNT,GUIDE_TIP,GUIDE_MAX,CALM_MAX,GROWTH_AT,PEAK_ROW,heroGrowthGuide,heroSkillGuide,nextGuide} from '../../assets/battle/guides.js';
 import {TROOP_PROMOTION_TRIAL,GROWTH_PACE,MAX_GROWTH_BONUS_PCT,heroGrowthRole} from '../../assets/battle/growth.js';
 import {LEAD_IDS} from '../../assets/roster.js';
 import {trainingCombatNotes} from '../../assets/training-guide.js';
@@ -11,6 +11,7 @@ import {battle as field} from '../../assets/catalog/battle-field.js';
 import {l2 as common} from '../../assets/catalog/battle-common.js';
 import {C1_LEVELS} from '../../assets/c1.js';
 import {C02_LEVELS} from '../../assets/c02.js';
+import {buildSegment} from '../../assets/core.js';
 import {prepareCampaignStageDefinition} from '../../assets/mode/campaign-stage-definition.js';
 
 const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
@@ -36,7 +37,7 @@ test('본편에 나오는 특수 적과 길의 장치는 모두 안내가 있다
     const d=prepareCampaignStageDefinition(L,cycle),lv=d.level??d;
     for(const f of lv.foes??[]){const k=f.elite??f.kind;if(!OBVIOUS.foe.has(k)&&!Object.hasOwn(FOE_GUIDES,k))missing.add('foe:'+k);}
     for(const p of lv.props??[]){const k=p.reward?.type==='lucky'?'lucky':p.kind;if(!OBVIOUS.prop.has(k)&&!Object.hasOwn(PROP_GUIDES,k))missing.add('prop:'+k);}
-    for(const [list,key] of [['winds','winds'],['fires','flames'],['divs','divs'],['pads','pads']])if(lv[list]?.length&&!Object.hasOwn(ROAD_GUIDES,key))missing.add(list);
+    for(const [list,key] of [['winds','winds'],['fires','flames'],['pads','pads']])if(lv[list]?.length&&!Object.hasOwn(ROAD_GUIDES,key))missing.add(list);
     if(lv.rocks?.length&&!PROP_GUIDES.rock||lv.mines?.length&&!PROP_GUIDES.mine)missing.add('hazard');
   }
   assert.deepEqual([...missing],[]);
@@ -58,13 +59,14 @@ test('사격 게이트는 쏴서 오르는 칸이 있을 때만',()=>{
   assert.equal(nextGuide(row([cell('add',6),cell('add',2)]),o),null);
   assert.equal(nextGuide(row([cell('add',6),cell('add',-3,{cap:2,step:4})]),o).id,'gate');
   assert.equal(nextGuide(row([cell('add',2,{cap:2,step:4})]),o),null,'다 오른 칸');
+  assert.equal(nextGuide(row([cell('add',-9,{cap:-7,step:4})]),o),null,'0을 넘길 수 없는 칸으로는 가르치지 않는다');
 });
 
 test('화면 숫자 안내는 앞이 비었을 때, 보일 때만, 한 판에 정해진 수만',()=>{
   const s=screen({hero:{id:'fox',lv:1,charge:0},growth:{role:'attack',bonusPct:0,segmentPeak:80},squad:{x:0,z:100,n:50,pool:0,sp:[{k:'sniper'}]}});
-  assert.equal(nextGuide(s,never).id,'grow-fox');
-  assert.equal(nextGuide(s,seenSet('grow-fox')).id,'peak');
-  assert.equal(nextGuide(s,seenSet('grow-fox','peak')).id,'stars');
+  assert.equal(nextGuide(s,never).id,'grow-attack-campaign');
+  assert.equal(nextGuide(s,seenSet('grow-attack-campaign','grow-fox')).id,'peak');
+  assert.equal(nextGuide(s,seenSet('grow-attack-campaign','grow-fox','peak')).id,'stars');
   assert.equal(nextGuide(s,{...never,calm:CALM_MAX}),null);
   assert.equal(nextGuide(s,{...never,shown:()=>false}),null);
   assert.equal(nextGuide({...s,foes:[foe(null,8)]},never),null,'싸우는 중');
@@ -80,7 +82,7 @@ test('공통 규칙은 한 번, 새 유형에서 한 번 더, 아는 유형은 �
   const see=g=>{known.add(g.id);if(!g.brief)for(const id of g.also??[])known.add(id);};
   for(const id of LEAD_IDS){
     const role=heroGrowthRole('bhero:'+id),base={hero:{id,lv:1,charge:0},growth:{role,bonusPct:0}},opt={seen:k=>known.has(k),since:4};
-    const grow=nextGuide(screen({t:4,...base}),opt);assert.equal(grow.id,'grow-'+id);assert.ok(grow.text.includes(KEY[role]),id);
+    const grow=nextGuide(screen({t:4,...base}),opt);assert.equal(grow.id,grow.brief?'grow-'+id:'grow-'+role+(role==='operations'?'':'-campaign'));assert.ok(grow.text.includes(KEY[role]),id);
     if(!grow.brief)stops.push(role);see(grow);
     const skill=nextGuide(screen({...base,hero:{id,lv:1,charge:1}}),opt);assert.equal(skill.id,'skill-'+id);
     assert.ok(skill.text.includes(trainingCombatNotes(id,1).skillName),id);
@@ -98,6 +100,57 @@ test('대장 스킬은 준비된 순간에. 자동이면 써 버리기 전에',(
   assert.equal(nextGuide(s({charge:.9}),o),null);assert.equal(nextGuide(s({cd:3}),o),null);
   assert.equal(nextGuide(s(),{...o,count:GUIDE_MAX}).id,'skill-mungchi','다른 안내가 많았어도 스킬은 알린다');
   assert.equal(nextGuide(s({charge:.9}),{...o,manual:false}).id,'skill-mungchi');
+});
+
+test('본편과 무한모드의 성장 기준은 따로 배운다',()=>{
+  const at=(id,role,endless)=>screen({t:4,...(endless?{endless:{seg:1}}:{}),hero:{id,lv:1,charge:0},growth:{role,bonusPct:0}}),known=seenSet('grow','grow-attack-campaign','grow-fox','grow-operations','grow-mungchi','stars');
+  const next=nextGuide(at('fox','attack',true),{...known,since:4}),e=GROWTH_PACE.default,c=GROWTH_PACE.campaign;
+  assert.equal(next.id,'grow-attack-endless');assert.ok(!next.brief);assert.match(next.head,/무한모드/);
+  assert.ok(next.text.includes(`${e.kills}마리마다 기본 공격 +${e.pct}%`));
+  assert.equal(nextGuide(at('fox','attack'),{...known,since:4}),null,'본편은 이미 안다');
+  assert.equal(nextGuide(at('mungchi','operations',true),{...known,since:4}),null,'병력 성장은 기준이 같다');
+  const back=nextGuide(at('fox','attack'),{...seenSet('grow','grow-attack-endless','grow-fox'),since:4});
+  assert.match(back.head,/본편/);assert.ok(back.text.includes(`${c.kills}마리마다 기본 공격 +${c.pct}%`));
+});
+
+test('병력 성장은 영구 공격력이 아니라 부대 옆 병력 숫자를 짚는다',()=>{
+  const s=screen({t:4,hero:{id:'mungchi',lv:7,charge:0},growth:{role:'operations',bonusPct:0}});
+  assert.equal(nextGuide(s,{...never,since:4}).at.hud,SQUAD_COUNT);
+  assert.equal(nextGuide(s,{...seenSet('stars'),since:4,shown:x=>x!==SQUAD_COUNT}),null,'숫자가 안 보이면 기다린다');
+  assert.match(main,/selector === SQUAD_COUNT[\s\S]{0,60}countHudAnchor/);
+});
+
+test('무한모드의 실제 맵: 되돌릴 수 없는 길은 입구에서 그 길에 맞는 말로 알린다',()=>{
+  const n={maze:0,luck:0,wall:0,horde:0,solo:0};
+  for(let seed=1;seed<=10;seed++)for(let k=1;k<=15;k++){
+    const m=buildSegment(seed*7919,k,120,1,0,{bk:true,terrain:true,obs:true});
+    // 무한모드 화면처럼 상자의 묶음 번호는 보상 정보에 실린다(endless-product rewards).
+    const props=m.props.map(p=>({...p,reward:p.reward&&{...p.reward,...(p.lg?{group:p.lg}:{})}}));
+    const at=(z,o={})=>screen({endless:{seg:k},squad:{x:0,z,n:120,pool:0,sp:[]},divs:m.divs??[],lanes:m.lanes??[],...o});
+    // 다른 안내로 수가 다 찼어도 입구에서는 나온다.
+    const enter=z0=>nextGuide(at(z0-40),{...never,count:GUIDE_MAX});
+    for(const l of m.lanes??[]){n[l.k]++;const g=enter(l.z0);assert.equal(g?.id,'road-'+l.k);assert.equal(g.text,ENTRY_GUIDES[l.k].text);}
+    for(const d of m.divs??[]){const type=d.kind==='horde'?'horde':'wall';n[type]++;
+      const inside=m.props.filter(p=>p.z>=d.z0&&p.z<=d.z1+1);assert.equal(inside.filter(p=>p.reward).length,1,'무한모드 갈림길의 보상은 한쪽뿐');
+      assert.equal(enter(d.z0)?.id,'road-fork-'+type);assert.doesNotMatch(enter(d.z0).text,/상자가 보상도/);}
+    for(const p of props)if(p.reward?.type==='lucky'){
+      const g=nextGuide(at(p.z-10,{divs:[],lanes:(m.lanes??[]).filter(l=>l.z0<p.z-10),props:[p]}),{...never,calm:CALM_MAX});
+      if(!p.lg)n.solo++;assert.notEqual(g?.id,'road-lucky','미로 상자와 행운 길 상자');}
+  }
+  for(const [k,v] of Object.entries(n))assert.ok(v>0,`표본에 ${k}가 없다`);
+  const group=prop('crate',{reward:{type:'lucky',size:1,grouped:true}});
+  assert.equal(nextGuide(screen({props:[group]}),{...never,calm:CALM_MAX}).id,'road-lucky','본편의 셋 중 하나 상자는 알린다');
+});
+
+test('본편의 갈림길은 양쪽 다 상자다',()=>{
+  let forks=0;
+  for(const [cycle,last] of [[1,C1_LEVELS],[2,C02_LEVELS]])for(let L=1;L<=last;L++){
+    const d=prepareCampaignStageDefinition(L,cycle),lv=d.level??d;assert.ok(!lv.lanes?.length,'본편에는 칸막이 길이 없다');
+    for(const o of lv.divs??[]){forks++;const c=lv.props.filter(p=>p.reward&&p.z>=o.z0&&p.z<=o.z1+1).sort((a,b)=>a.hp-b.hp);
+      assert.equal(c.length,2);assert.ok(c[1].reward.v>c[0].reward.v,'체력이 큰 쪽이 보상도 크다');
+      assert.equal(nextGuide(screen({squad:{x:0,z:o.z0-40,n:50,pool:0,sp:[]},divs:[o]}),never).id,'road-fork-crates');}
+  }
+  assert.ok(forks>0);
 });
 
 test('보스 안내는 예고 · 밀기 · 빈틈이 실제로 일어난 때에',()=>{
@@ -134,13 +187,13 @@ test('글에 적은 수치는 지금 전투 데이터와 같다',()=>{
 });
 
 test('첫 줄은 작은 화면에서도 한 줄, 할 일은 두 줄 안',()=>{
-  const all=[...[FOE_GUIDES,PROP_GUIDES,ROAD_GUIDES,RULE_GUIDES].flatMap(Object.values),...LEAD_IDS.flatMap(id=>[heroGrowthGuide(id,'campaign'),heroGrowthGuide(id,'campaign',{first:true}),heroSkillGuide(id,1)])];
+  const all=[...[FOE_GUIDES,PROP_GUIDES,ROAD_GUIDES,RULE_GUIDES,ENTRY_GUIDES].flatMap(Object.values),...LEAD_IDS.flatMap(id=>[heroGrowthGuide(id,'campaign'),heroGrowthGuide(id,'campaign',{first:true}),heroGrowthGuide(id,'endless',{moved:true}),heroSkillGuide(id,1)])];
   for(const x of all){const [fact,todo,...rest]=x.text.split(' — ');
     assert.equal(rest.length,0,x.head);assert.ok(fact.length<=17,`${x.head}: ${fact}`);assert.ok(todo&&todo.split('\n').every(l=>l.length<=42),`${x.head}: ${todo}`);}
 });
 
 test('전투 화면은 이 모듈로만 고르고, 울리지 않는 옛 신호에 안내를 걸지 않는다',()=>{
-  assert.match(main,/import \{GUIDE_TIP,nextGuide\} from '\.\/battle\/guides\.js'/);
+  assert.match(main,/import \{GUIDE_TIP,SQUAD_COUNT,nextGuide\} from '\.\/battle\/guides\.js'/);
   assert.equal(GUIDE_TIP,'g:');
   // 전투 엔진이 내지 않는 신호. 여기에 건 안내는 영영 뜨지 않는다.
   for(const t of ['heroReady','spitFire','split','fork','learn','obstacle','leapWarn','drain','drumHit','bossPat','lanes','gaunt'])

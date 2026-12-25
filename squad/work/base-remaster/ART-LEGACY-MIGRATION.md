@@ -37,3 +37,6 @@ audit은 pin된 원본 Git 객체로 bytes/Git blob/SHA-256/PNG·WebP·JPEG 헤�
 - metadata-only 교차 검증 PASS: 고유 assetId 446, demand 88, 파일/후보 참조, 994개 프레임·크롭 사각형 범위(중복 버전 포함), 비보관용 배치/마을 치수 및 선별 v13 치수. 기록된 SHA-256 446개와 직접 계산한 205개를 구분한다.
 - V0에는 현재 수동 demand 2개뿐이다. 기능 담당이 #242 §5 기준으로 전투 병력/영웅/적/보스·게이트·투사체/VFX·도로·HUD의 정확한 논리 슬롯을 직접 추가해야 한다. `manualRegistrationReview`는 요구사항 자동 생성이 아니라 누락 점검 메모다.
 - 나머지 v13 127개는 당장 선별되지 않은 보관 자산으로 크기 보완 이연. 필요 시 pinned Git에서 `audit-legacy-art-migration.mjs --fill` 사용. 외부 네트워크 제한으로 현재 전체 Git checkout/CLI 및 CI 실행 불가. 실제 외형·alpha·anchor·timing·사용자 채택이 필요한 납품은 HOLD.
+
+
+**2026-12-25 보관:** 사용자 선택에서 제외된 구형 후보의 일부는 [IMAGE-ARCHIVE.json](../../art-concepts/IMAGE-ARCHIVE.json)에 Drive 백업과 원래 Git 바이트를 기록하고 현행 트리에서 제외했다. 이 문서와 과거 manifest는 이관 당시 증거로 유지한다. 제품 등록이나 현행 제작 입력으로 간주하지 않는다.
