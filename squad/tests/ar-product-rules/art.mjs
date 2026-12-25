@@ -813,8 +813,7 @@ test('화면 마무리(2~5단계 검토): 긴 일시정지 목록은 목록만 �
   // 드럼통 숫자: 옆 상자·철창 숫자와 겹치면 통 몸에(작으면 접는다) — 상자 숫자(얻을지 말지)가 먼저
   assert.match(src, /function drawDrum[\s\S]*?const clash = drumLabelClash\(s, p, px, ty, font\.measure\(t, 'small'\)\);/, '드럼통 숫자 비키기');
   assert.match(src, /function drumLabelClash[\s\S]*?o\.kind !== 'crate' && o\.kind !== 'cage'/, '상자·철창 숫자와 견준다');
-  // 나침반 알림: 얻을 수 없게 된 무기·탄종 상자는 '병사 보상 ×1.5'(분대가 1.5배가 아니다) · 새 유물 안내의 조건은 유물마다
-  assert.match(main, /return `병사 보상\$\{r\.mul \? ` ×\$\{r\.mul\}` : ''\}`;/, '나침반 병사 보상');
+  // 새 유물 안내의 조건은 유물마다
   assert.match(main, /const later = ids\.filter\(waitOf\)/, '새 유물 안내: 유물마다 조건');
   // 이어하기 알림은 계속하기를 누르면 내린다(바로 뜨는 카드 머리글을 가리지 않게)
   assert.match(main, /function resume\(\) \{[\s\S]*?if \(\$\('toast'\)\.textContent === READY_TOAST\) \$\('toast'\)\.hidden = true;/, '이어하기 알림 내리기');

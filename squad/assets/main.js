@@ -4,7 +4,7 @@ import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP} from './join-art.
 import {
   DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, levelTagInfo, starsFor, starGoals, parFor,
   progress, radius, newEndless, segInfo, expectAt,
-  CARD, WEAPON, offerOf, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
+  CARD, WEAPON, offerOf, cardInfo, fxOf, fxSlots, combosOn, comboOn, swapCombos,
   relicsOf, mutLv, mutRaw, enhN, tierMax, spMax, spEscort, fxCan,
   fmtN, bldSpeed, MILESTONE, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, comboParts, comboList, LANES, segMood, petsOf, liveBossTag,
 } from './core.js';
@@ -37,6 +37,7 @@ import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK,SORTIE_PREP} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 import {c01News,prepareC01CampaignLevel} from './mode/c01-campaign.js';
+import {GUIDE_TIP,nextGuide} from './battle/guides.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):cycle===1&&L<=C1_LEVELS?prepareC01CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
 const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
@@ -111,7 +112,7 @@ import { keepTogether, effectLines, packLines, fillLines, summaryLines } from '.
 import { C1_LEVELS, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, LEARN } from './roster.js';
+  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, BUILD, RARITY, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -3643,18 +3644,6 @@ function cardDone(c) {
   if (c.k === 'relic') return `유물 ${RELICS[c.r] ? RELICS[c.r].name : ''}`;
   return `${ammoName(c.to)} 장전`;
 }
-/* 나침반(유물)이 보여 주는 갈림길 상자 속(fork 이벤트의 reward — 그 순간 얻을 수 있는 것으로, 상자 위 표시와 같은 규칙):
-   '무기 +1단계' · '관통 효과' · '저격수' · '병사 +30명'. 얻을 수 없게 된 무기·탄종 상자는 병사 — 그 수는 여는 순간의 병력으로 정해져
-   '병사 보상 ×1.5'(나침반 배수)로 적는다('병사 ×1.5'는 분대가 1.5배가 되는 것으로 읽혔다) */
-function peekText(r) {
-  if (r.type === 'unit') return UNITS[r.k] ? UNITS[r.k].name : '특수병';
-  if (r.type === 'gun' && s.squad.tier < tierMax(s)) return '무기 +1단계';
-  if (r.type === 'fx' && fxCan(s, r.a)) return `${fxName(r.a)} 효과`;
-  if (r.type === 'gunlv') return '총 Lv +1';
-  if (r.type === 'coin') return `코인 +${r.v}`;
-  if (r.type === 'men' && r.v) return `병사 +${fmtN(r.v)}명`;
-  return `병사 보상${r.mul ? ` ×${r.mul}` : ''}`;
-}
 /* 결과 화면의 긴 줄(고른 카드·유물)은 ' · ' 사이에서만 꺾인다 — '관통 효과 / 2번'처럼 한 항목이 쪼개지지 않게 항목 안의 빈칸은 붙은 빈칸으로 */
 const nb = (t) => t.replace(/ /g, '\u00a0');
 /* 결과 화면 한 줄: '증원 2번 · 무기 · 저격수 · 관통탄'(종류 순서는 카드 순서). 횟수는 여러 번 고른 것만 '번'으로 —
@@ -4552,40 +4541,52 @@ async function resumeOwned() {
 /* ---------- 안내 ---------- */
 const tipQueue = [];
 let tipUntil = 0;
-let tipKey = '';
-let tipFirst = false;   // 지금 떠 있는 안내가 first(다가오는 것) 안내인가
-/* 72절: 2회차가 가르치는 것마다, 같은 것을 무한모드에서 따로 알리는 안내 키(그것을 이미 봤으면 'learn' 안내는 짧게 — 봤다면 다시 안 띄운다) */
-const LEARN_TIP = { drum: ['obs-drum'], door: ['obs-door'], shield: ['obs-shield'], fork: ['fork'], gaunt: ['gaunt'], pad: ['pad'], bomb: ['bomb'], maze: ['mazeLane2'], luck: ['luckLane2'], hide: ['forkHidden'], leap: ['leap'], thief: ['thief'] };
-function tip(key, text, first = false, head = '', icon = '') {
+function tip(key, text, first = false, head = '', icon = '', point = null) {
   if (data.tips[key] || tipQueue.some((t) => t.key === key)) return;
-  const t = { key, text, first, head, icon };
+  const t = { key, text, first, head, icon, point };
   if (!first) { tipQueue.push(t); return; }
   let i = 0;
   while (i < tipQueue.length && tipQueue[i].first) i++;
   tipQueue.splice(i, 0, t);
 }
 /* 안내 멈춤: 안내가 뜨면 판을 멈추고(frame이 step을 돌리지 않는다) 눌러야 이어진다. 실시간으로 화면을 가리며 지나가던 안내를 읽을 수 있게 */
-let guideHold = false, guideAt = 0;
-const OBSTACLE_GUIDE = {   // 안내창 글 — 자세한 수치는 위키·일시정지에
-  door: '보통 총알은 잘 안 통해요 — 관통 · 작렬 · 로켓으로 뚫어요',
-  drum: '쏘면 터져 주변이 다쳐요 — 닿기 전에 멀리서 터뜨려요',
-  shield: '정면 총알을 막아요 — 관통 · 작렬 · 저격 · 로켓을 써요',
-};
-function showGuide(text, head = '안내', icon = '') {
+let guideHold = false, guideAt = 0, guidePoint = null;
+function showGuide(text, head = '안내', icon = '', point = null) {
   $('guideHead').textContent = head;
   if (icon) { const w = document.createElement('span'); w.className = 'guide-ic'; w.appendChild(iconEl(icon, 3)); $('guideHead').prepend(w); }   // 새 보스 패턴: 이름표 아이콘과 같은 그림(23.5)
   $('guideText').textContent = text.replace(/ — /g, '\n');   // 사실 한 줄 · 할 일 한 줄
   $('guide').hidden = false;
+  guidePoint = point;
+  placeGuide();
   guideHold = true;
   guideAt = performance.now();
   keys.left = keys.right = false;
   drag.clear();
   setTimeout(() => { if (guideHold) $('guideOk').focus({ preventScroll: true }); }, 30);
 }
+/* 지금 보이는 HUD 줄들을 함께 싸는 네모. 하나도 안 보이면 null */
+function hudBox(selector) {
+  const rects = [...document.querySelectorAll(selector)].filter((el) => el.getClientRects().length).map((el) => el.getBoundingClientRect());
+  return rects.length ? { left: Math.min(...rects.map((r) => r.left)), right: Math.max(...rects.map((r) => r.right)), top: Math.min(...rects.map((r) => r.top)), bottom: Math.max(...rects.map((r) => r.bottom)) } : null;
+}
+/* 설명하는 것을 밝게 뚫어 보여 주고, 글은 그것을 가리지 않는 쪽에 둔다. 짚을 것이 없으면 예전처럼 가운데 */
+function placeGuide() {
+  const el = $('guide'), spot = $('guideSpot'), at = guidePoint?.at, W = innerWidth, H = innerHeight;
+  const pad = at?.hud ? 6 : 4, raw = at?.hud ? hudBox(at.hud) : at ? renderer.screenBox(at) : null;
+  const l = raw && Math.max(6, raw.left - pad), r = raw && Math.min(W - 6, raw.right + pad), t = raw && Math.max(6, raw.top - pad), b = raw && Math.min(H - 6, raw.bottom + pad);
+  const box = raw && r - l > 8 && b - t > 8;
+  spot.hidden = !box;
+  if (box) Object.assign(spot.style, { left: l + 'px', top: t + 'px', width: r - l + 'px', height: b - t + 'px' });
+  el.dataset.place = box ? ((t + b) / 2 > H * 0.55 ? 'top' : 'bottom') : guidePoint?.open || 'center';
+  el.classList.toggle('clear', !box && !!guidePoint?.open);
+  $('skillBtn').classList.toggle('guide-shown', at?.hud === '#skillBtn');
+}
+addEventListener('resize', () => { if (guideHold) requestAnimationFrame(placeGuide); });
 function closeGuide() {
   if (!guideHold || performance.now() - guideAt < 250) return;   // 움직이던 손가락이 바로 닫지 않게
   $('guide').hidden = true;
   guideHold = false;
+  guidePoint = null;
   acc = 0;
   sfx.click();
 }
@@ -4599,40 +4600,21 @@ function updateTips(now) {
   if (guideHold) { $('guide').hidden = false; return; }   // 일시정지에서 돌아오면 그대로 다시
   if (renderer.bossIntroActive || !tipQueue.length) return;
   const t = tipQueue.shift();
-  if (t.key === 'heroReady' && s && s.hero && (s.hero.charge < 1 || s.hero.act > 0)) return;   // 그새 써 버렸다 — 다음에 다시
-  tipKey = t.key;
-  tipFirst = !!t.first;
   markTip(t.key);
-  showGuide(t.text, t.head || '안내', t.icon || '');
+  showGuide(t.text, t.head || '안내', t.icon || '', t.point);
+  if (s) { const r = guideCount(); guideRun.set(s, { ...r, t: s.t, n: r.n + 1, calm: r.calm + (t.point?.calm ? 1 : 0) }); }
   void now;
 }
-function gateTip() {
-  if (!data.tips.pump) tip('gate', '큰 숫자 게이트로! 쏘면 숫자가 올라가요');
-}
+/* 무엇을 언제 설명할지는 battle/guides.js가 정한다(보면 아는 것은 설명하지 않는다). 본 것은 저장에 한 번만 */
+const guideRun = new WeakMap();   // 판마다: 마지막 안내의 전투 시간, 안내 수, 그중 화면 숫자 안내 수. 무한모드는 구간마다 수를 다시 센다
+const guideCount = () => { const seg = s.endless?.seg ?? 0, r = guideRun.get(s); return r?.seg === seg ? r : { t: r?.t ?? 0, seg, n: 0, calm: 0 }; };
 function watchTips() {
-  const q = s.squad;
-  for (const row of s.rows) {
-    if (row.done || row.z - q.z > 34) continue;
-    gateTip();
-    if (row.cells.some((c) => c.op === 'mul')) tip('mul', '×는 병력이 많을수록 유리해요');
-    if (row.cells.some((c) => c.op === 'div')) tip('div', '÷2는 병력이 반으로 줄어요');
-    if (row.cells.some((c) => c.op === 'unit')) tip('unitGate', '금색 게이트: 병사와 특수병이 합류해요');
-    if (row.cells.length === 1) tip('shoot', '마이너스 게이트는 쏴서 플러스로 바꾸세요');
-  }
-  for (const p of s.props) {
-    if (!p.alive || p.passed || p.z - q.z > 32) continue;
-    if (p.kind === 'door' || p.kind === 'drum') continue;   // 장애물(무한모드 2단계)은 'obstacle' 이벤트가 45m 앞에서 따로 안내한다 — 상자 안내가 뜨지 않게
-    if (p.key === true) tip('key', '금테 상자에는 무기가 있어요 — 꼭 쏴서 부수세요');
-    if (p.reward && p.reward.type === 'fx') tip('fxCrate', '상자를 부수면 위에 뜬 탄 효과를 얻어요');
-    if (p.kind === 'wall') tip('wall', '벽의 숫자는 체력이에요 — 약한 벽을 쏴서 뚫으세요');
-    else if (p.kind === 'cage') tip('cage', '철창을 쏴서 부수면 갇힌 특수병이 합류해요');
-    else tip('crate', '상자를 부수면 보상이 나와요 — 부딪히면 병사를 잃어요');
-  }
-  for (const w of s.saws) if (w.z - q.z < 26 && w.z > q.z) {
-    if (s.endless && s.endless.bld) tip('saw2', '닿아 있는 동안 병력이 계속 줄어요 — 움직이는 범위를 피하세요', false, '톱날');   // 49절(개편 판)
-    else tip('saw', '톱날이 움직이는 범위를 피하세요');
-  }
-  for (const f of s.foes) if (f.alive && f.kind === 'brute' && f.z - q.z < 36) tip('brute', '거구 좀비는 단단해요 — 옆으로 비켜 가세요');
+  if (tipQueue.length || guideHold || renderer.bossIntroActive || renderer.skillIntroActive) return;
+  const r = guideCount();
+  const g = nextGuide(s, { seen: (id) => !!data.tips[GUIDE_TIP + id], since: s.t - r.t, count: r.n, calm: r.calm, manual: !data.set.autoSkill,
+    shown: (sel) => !!hudBox(sel) });
+  if (!g) return;
+  tip(GUIDE_TIP + g.id, g.text, true, g.head, '', g);
 }
 
 /* ---------- 이벤트 → 소리·진동·안내 ---------- */
@@ -4644,7 +4626,6 @@ function handleEvents(ev) {
   for (const c of cues) sfx.cue(c.t, c.k);
   // 이번 묶음에서 켜진 시너지(2단계): 카드·탄종 상자 알림이 이름을 함께 싣고(알림은 한 칸이라 뒤 것이 앞 것을 덮는다), 남은 것(철창·금색 칸의 특수병)은 끝에 따로
   let combos = null, combosShown = false;
-  let lost = null;   // 이번 묶음에서 폭발에 부서진 상자·철창(한 폭발에 둘이 나가도 알림은 한 줄)
   for (const e of ev) {
     const cyc = (run && run.cycle) || runCycle;
     switch (e.t) {
@@ -4655,7 +4636,7 @@ function handleEvents(ev) {
         break;
       }
       case 'troopPromotion': { const rank = troopPromotionTier(e.threshold)?.rank ?? 1; sfx.promote(rank); vibe(rank > 1 ? [25, 30, 45] : 30); break; }
-      case 'tick': sfx.gateTick(); gateTip(); break;
+      case 'tick': sfx.gateTick(); break;
       case 'gate':
         if (e.after >= e.before) { sfx.gateGood(e.op === 'mul'); vibe(12); } else { sfx.gateBad(); vibe(35); }
         endTutorial();   // 첫 게이트를 지나면 손대지 않았어도 느린 진행을 끝낸다
@@ -4693,26 +4674,10 @@ function handleEvents(ev) {
           toast(e.size >= 3 ? `행운 대! ★ +1 · 병력 +${pct(e.big || 0.4)}%` : e.size === 2 ? '행운 중 · 병력 +30%' : e.size === 1 ? '행운 소 · 코인 · 병력 +10%' : `꽝! 독가스 · 병력 −${pct(LANES.trap)}%`, 1800);
         } else if (e.type === 'coin') sfx.coin(); else sfx.crate();
         break;
-      case 'lanes':   // 칸막이 구간(22절): 처음엔 멈추고 설명, 그 뒤로는 짧게
-        if (e.k === 'luck') { if (!data.tips.luckLane2) tip('luckLane2', '세 상자 중 하나만 열려요. 꽝도 있어요 — 들어가면 칸을 못 바꿔요', true, '행운 길'); else toast('행운 길 — 칸을 골라요', 1400); }
-        else if (!data.tips.mazeLane2) tip('mazeLane2', '초록으로 열린 곳에서만 옆 칸으로 가요 — 미리 붙어 있다가 건너세요', true, '칸막이 미로');   // 59절: 열린 곳이 4m로 — 예전 글(mazeLane)을 본 사람에게도 한 번 더
-        else toast('칸막이 미로 — 초록에서 건너요', 1600);
-        break;
       case 'zone': if (s && (s.endless || s.cyc >= 2)) showZone(e); break;   // 46.3 · 72절: 2회차부터의 캠페인 판에도(함정 길 · 몰이 · 칸막이 · 행운 길)
-      case 'boost':   // 46.1 가속 발판
-        sfx.power(1); vibe(15);
-        if (!data.tips.pad) tip('pad', '밟으면 앞으로 빨라져요 — 오르기 전에 자리를 잡아요', true, '가속 발판');
-        break;
-      case 'gaunt':   // 46.4 함정 길(45m 앞)
-        if (!data.tips.gaunt) tip('gaunt', '톱날 바로 뒤에 게이트가 있어요 — 좋은 칸 쪽 틈으로 지나가요', true, '함정 길');
-        else toast(e.pat === 'boost' ? '함정 길 — 가속 발판 뒤 톱날!' : e.pat === 'guard' ? '함정 길 — 좋은 칸 앞 톱날' : '함정 길 — 톱날 뒤 게이트', 1300);
-        break;
       case 'bomb':
         sfx.boom(); vibe(e.touch || e.near ? 40 : 15);
-        tip('bomb', '빨간 고리는 터지는 좀비예요 — 멀리서 쏘면 좀비만 다쳐요');
         break;
-      case 'leapWarn': tip('leap', '노란 고리 좀비는 웅크렸다 뛰어들어요 — 웅크리면 옆으로 비켜요'); break;
-      case 'drain': tip('thief', '분홍 고리 좀비는 게이트 숫자를 빼앗아요 — 먼저 쏴서 잡으세요'); break;
       case 'fxSwap': toast(`${fxName(e.from)} Lv${LV(e.fromLv)}을 버리고 ${fxName(e.a)}(으)로 바꿨어요`, 2200); break;   // 44절
       case 'fxUp':
         // 탄 효과를 얻었다(카드·탄종 상자 — 소리·알림은 그쪽 이벤트가 낸다)
@@ -4727,7 +4692,7 @@ function handleEvents(ev) {
       case 'spGet':
         sfx.join();
         vibe(20);
-        if (UNITS[e.k]) tip('sp-' + e.k, UNITS[e.k].tip);
+        if (UNITS[e.k]) tip('sp-' + e.k, UNITS[e.k].tip, false, UNITS[e.k].name);
         seen(data, 'unit', e.k);
         break;
       case 'spFull': {
@@ -4752,7 +4717,6 @@ function handleEvents(ev) {
         // 빨간 게이트가 0을 넘어 파랑으로(SIM 9) — '역전!' 글자·불꽃은 renderer가
         sfx.flip();
         vibe(15);
-        tip('flip', '빨간 게이트도 계속 쏘면 파란색이 돼요');
         break;
       case 'capped': sfx.power(); break;
       case 'spLose': {
@@ -4766,81 +4730,17 @@ function handleEvents(ev) {
       case 'rocket': sfx.rocket(); break;
       case 'boom': sfx.boom(); vibe(15); break;
       case 'heal': sfx.heal(); break;
-      case 'heroReady':
-        sfx.ready();
-        if (!data.set.autoSkill && s.hero && HEROES[s.hero.id]) {
-          const H = HEROES[s.hero.id];
-          tip('heroReady', `${H.skill.name} 준비! 오른쪽 대장 버튼${FINE ? ' 또는 우클릭·Space 키' : ''}`);
-        }
-        break;
       case 'heroCast':
         sfx.cast(e.id); if (music) music.boost(Math.max(2.5, (s.hero && s.hero.act) || 0)); vibe([20, 30, 20]); seen(data, 'hero', e.id); slow(0.35, 300);
-        if (tipKey === 'heroReady' && !$('tip').hidden) { $('tip').hidden = true; tipUntil = 0; }
         break;
-      case 'spitFire': tip('spit', '땅에 초록 표시가 보이면 옆으로 피하세요'); break;
-      case 'pool': sfx.boom(); tip('pool', '보라 좀비가 쓰러진 자리는 위험해요 — 웅덩이를 피하세요'); break;
+      case 'pool': sfx.boom(); break;
       case 'poolHit': sfx.hurt(); vibe(30); break;
-      case 'split': tip('split', '주황 좀비는 쓰러지면 갈라져요 — 멀리서 잡으세요'); break;
-      case 'fork': {
-        // 나침반(유물 — 3단계): 이벤트에 위험한 쪽 상자 속(reward)이 실려 온다 — 알림 끝에 한 마디(상자 위 보라 표시는 renderer가 forkPeek로)
-        const peek = e.reward ? `나침반: 상자에 ${peekText(e.reward)}` : '';
-        if (e.kind === 'horde') { tip('forkHorde', '좀비 떼가 막은 쪽에 보상 상자가 있어요 — 들어가면 못 바꿔요'); toast(`좀비 떼가 길을 막았어요!${peek ? ' · ' + peek : ''}`, peek ? 2200 : 1400); }
-        else if (e.kind === 'door') {
-          // 장갑문 갈림길(2단계 4구간부터): 문 숫자는 체력이고, 지금 총알이 문에 얼마나 드는지(doorMul — 보통 총알 50%, 관통·작렬이면 더)를 그때그때 한 줄로
-          tip('fork', '문 숫자를 보고 골라요 — 들어가면 못 바꿔요');
-          const k = doorMul(s);
-          toast((k < 1 ? `장갑문! 지금 총알은 ${Math.round(k * 100)}%만 들어가요` : k > 1 ? '장갑문! 지금 총알이 잘 뚫어요' : '장갑문이 길을 막았어요!') + (peek ? ' · ' + peek : ''), peek ? 2400 : 1600);
-        } else if (e.hidden) {
-          // 늦게 보이는 길(지형, 바퀴 3부터): 위험한 쪽 벽 숫자가 가까이 가야 보인다 — 대신 병사 보상이 크다. 나침반이면 처음부터 보인다
-          tip('forkHidden', '가려진 길! 벽 숫자가 \'?\'예요. 가까이 가야 보이지만 보상이 더 커요');
-          toast(`가려진 길! 벽 숫자는 가까이 가야 보여요${peek ? ' · ' + peek : ''}`, 2200);
-        } else {
-          tip('fork', '갈림길! 벽 숫자를 보고 골라요. 들어가면 옆으로 못 넘어가요');
-          if (peek) toast(`갈림길 · ${peek}`, 2000);
-        }
-        if (e.pad && !peek) setTimeout(() => toast('위험한 쪽에 가속 발판 — 깰 시간이 짧아요', 1500), 900);   // 46.5
-        break;
-      }
-      case 'learn': {
-        // 72절: 2회차 레벨이 가르치는 무한모드의 것(45m 앞 — 그 판에서 처음 나오는 자리). 처음엔 멈추고 한 줄 설명, 무한모드에서 같은 안내를 이미 봤으면 짧게만
-        const Ln = LEARN[e.id];
-        if (!Ln || data.tips['learn-' + e.id]) break;
-        const rel = LEARN_TIP[e.id] || [];
-        if (rel.some((k) => data.tips[k])) { markTip('learn-' + e.id); toast(`새로 배우는 것 · ${Ln.name}`, 1600); break; }
-        tip('learn-' + e.id, Ln.text(), true, Ln.name);
-        // 같은 것의 무한모드 안내(갈림길 · 함정 길 · 칸막이 …)는 다시 띄우지 않는다 — 같은 틱에 먼저 와서 줄에 선 것도 뺀다
-        for (const k of rel) { markTip(k); const i = tipQueue.findIndex((t) => t.key === k); if (i >= 0) tipQueue.splice(i, 1); }
-        break;
-      }
-      case 'obstacle': {
-        // 처음 보는 장애물(무한모드 2단계, 4구간부터 — core가 그 판에서 종류마다 한 번 45m 앞에서 알린다): 이름과 규칙을 한 줄로, 저장에 한 번만
-        const O = OBSTACLES[e.kind];
-        if (O) tip('obs-' + e.kind, OBSTACLE_GUIDE[e.kind] || O.text(), true, O.name);
-        break;
-      }
       case 'blast': sfx.boom(); vibe(e.by === 'chain' ? 15 : 30); break;
-      case 'drumHit': vibe(60); tip('drumHit', `드럼통에 닿아 ${e.n}명을 잃었어요 — 멀리서 먼저 터뜨려요`); break;   // 60절
-      case 'luckSeal': if (!data.tips.luckSeal) toast('행운 길은 셋 중 하나 — 나머지 상자는 잠겼어요', 1800); data.tips.luckSeal = 1; break;
-      case 'crateLost': {
-        // 폭발 드럼통 둘레의 상자·철창이 내용물째 부서졌다(보상 없음) — 왜 못 받았는지
-        const w = e.kind === 'cage' ? '철창' : '상자';
-        if (!lost) { lost = []; sfx.leave(); }
-        if (!lost.includes(w)) lost.push(w);
-        tip('crateLost', '드럼통이 터지면 옆 상자의 보상도 사라져요 — 상자를 먼저 부숴요');
-        break;
-      }
       case 'surge':
         // 몰이(보스 앞 좀비 떼, 양옆 가장자리에서도 파고든다): 글자 + 경보음 + 진동. 화면 양옆 붉은 화살표는 renderer가 그린다
         sfx.surge();
         vibe([30, 60, 30]);
         toast('몰려와요! 양옆에서도 파고들어요', 1600);
-        break;
-      case 'crateMiss':
-      case 'cageMiss':
-        if (e.n > 0) {
-          sfx.hurt();
-          tip('crateHit', '상자에 부딪히면 병사를 잃어요 — 다 부수거나 비켜 가세요');
-        }
         break;
       case 'spitHit': if (e.hit) { sfx.hurt(); vibe(30); } break;
       case 'boss':
@@ -4850,7 +4750,6 @@ function handleEvents(ev) {
         setBossPats();
         showBossBarLater();
         if (run) run.arenaN = s.squad.n;
-        tip('boss', '빨간 구역을 피하면서 보스를 쏘세요!');
         // 꾹 누르기만 써 온 사람에게(어려운 보스부터): 끌기는 원하는 자리에 딱 선다 — 내려찍기 피하기가 쉬워진다
         if (!data.tips.dragged && lv && lv.L >= 5) tip('dragBoss', '손가락을 댄 채 끌면 그 자리에 멈춰요');
         slow(0.45, 700);
@@ -4860,10 +4759,6 @@ function handleEvents(ev) {
       case 'slamWarn': sfx.slamWarn(e.warn); break;
       case 'slam': sfx.slam(); vibe(60); break;
       case 'summon': sfx.roar(); vibe(20); break;
-      case 'bossPat':   // 개편 판 보스 패턴: 처음 보는 패턴은 멈추고 설명(저장에 한 번), 그 뒤로는 이름만 짧게
-        if (!data.tips['bp_' + e.k + (e.up ? '_' + e.up : '')]) tip('bp_' + e.k + (e.up ? '_' + e.up : ''), `${e.name} — ${e.text}`, true, e.up ? '보스 패턴 강화' : '새 보스 패턴', 'pat_' + (e.k === 'double' ? 'slam' : e.k));
-        else toast(`보스 ‘${e.name}’`, 1200);
-        break;
       case 'bossChargeWarn': sfx.roar(); vibe([20, 30, 20]); break;
       case 'bossCharge': vibe(40); break;
       case 'bossRam': if (e.hit) { sfx.stomp(); vibe([60, 40, 60]); toast('돌진에 받혔어요! 쏴서 떼어 내세요', 1600); } else { sfx.boom(); vibe(30); toast('돌진을 피했어요!', 1200); } break;   // 93절
@@ -4970,7 +4865,6 @@ function handleEvents(ev) {
   }
   if (combos) sfx.combo();
   if (combos && !combosShown) { vibe([15, 30, 15]); toast(`시너지 켜짐! ${comboNames(combos)}`, 2000); }
-  if (lost) { const w = lost.join('·'); toast(`폭발에 ${w}${ga(w)} 부서졌어요`, 1400); }
 }
 
 /* 가장 아까운 게이트: 같은 줄의 가장 좋은 다른 칸보다 20% 이상(2명 이상) 덜 얻은 줄 중 차이가 가장 큰 것 */
@@ -5831,7 +5725,6 @@ function pressSkill() {
     btn.classList.remove('nope');
     void btn.offsetWidth;
     btn.classList.add('nope');
-    tip('skillWait', h.cd > 0 ? '재사용 대기가 끝나면 쓸 수 있어요' : '스킬이 준비되면 쓸 수 있어요');
     return;
   }
   skillPressed = true;
