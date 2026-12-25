@@ -20,7 +20,8 @@ export const UI_OWNER_COMMANDS=Object.freeze({
   M05:Object.freeze(['buy-decor','dispatch','choose-research']),
   N01:Object.freeze(['start-scene','replay-scene','advance-scene','choose-scene','skip-scene','complete-scene']),
   N02:Object.freeze(['tap-plaza','answer-camp']),
-  N03:Object.freeze(['ack-acquisition','ack-settlement','ack-news','ack-result','ack-defense-news']),
+  N03:Object.freeze(['ack-acquisition','ack-settlement','ack-news','ack-result','ack-defense-news',
+    'see-news','log-notice']),
 });
 const RUN_SOURCES=Object.freeze(['campaign','endless']);
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);

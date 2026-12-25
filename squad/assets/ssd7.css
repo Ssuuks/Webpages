@@ -1267,6 +1267,14 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrTown[data-static-village] .town-news-head{display:flex;align-items:baseline;gap:8px}
 #scrTown[data-static-village] .town-news-head>*{flex:none;white-space:nowrap}
 #scrTown[data-static-village] .town-news-count{margin:0;white-space:nowrap}
+#scrTown[data-static-village] .town-news-count:not([hidden]){display:inline-block;min-width:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#e2503c;color:#fff;font:800 12px/20px var(--ui-system-font);text-align:center}
+#scrTown[data-static-village] .town-alerts>.town-news.is-quiet{border-left-color:#8b97a8}
+#scrTown[data-static-village] .town-news.is-quiet b{color:var(--ssd-muted)}
+#scrTown[data-static-village] .town-news.is-quiet #townNewsText{display:none}
+#scrTown[data-static-village] .town-news.is-quiet .town-news-open{padding-right:12px}
+#scrTown[data-static-village] #townNewsClose[hidden]{display:none}
+.news-list .ssd-item.is-read b,.news-list .ssd-item.is-read small,.news-list .ssd-item.is-read .ssd-end{color:#8b97a8}
+.news-list .ssd-item.is-read>:is(.ssd-icon,.ssd-face){filter:grayscale(1);opacity:.55}
 #scrTown[data-static-village] .town-news-open i{font-style:normal;color:#9bdbff;font-size:20px}
 #scrTown[data-static-village] #townNewsClose{align-self:center;width:48px;height:48px;color:var(--ssd-muted)}
 #scrTown[data-static-village] #townMenu:not([hidden]){

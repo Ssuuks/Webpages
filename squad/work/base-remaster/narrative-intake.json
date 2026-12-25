@@ -16251,7 +16251,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "066b95cd3e981265"
+        "fingerprint": "945e020f4ca6d246"
       },
       "runtime": {
         "title": "똑같이 도는 둘",
@@ -16288,6 +16288,40 @@
               "slot": "right",
               "art": "clean:sprite",
               "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "gomgom",
+              "slot": "left",
+              "art": "fullbody.gomgom.vn.general",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
             }
           ]
         },
@@ -16891,7 +16925,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "11f0a20188e6515e"
+        "fingerprint": "929753ffc5c03cc7"
       },
       "runtime": {
         "title": "아는 지름길",
@@ -17517,7 +17551,7 @@
         "heading": "#### EP4 연결 — 함께 서 있던 사람 / L15 출격 직전",
         "until": "#### EP5 — 둘만의 약속 / L15 승리 뒤 (confession)",
         "regionId": "C1-P06",
-        "fingerprint": "314d3c036dd7e13a",
+        "fingerprint": "0f08c4e98ed39340",
         "excludeLines": [
           "L15 전투를 시작한다. 이름·약속·사고 구체 내용은 승리 후 confession까지 발화하지 않는다. 공원 동선→짤랑 재회→곰곰이의 공연 호흡→함께하던 사람의 기억을 판 사이에 나누어 배치한다. 별도 기억 팝업/선택 열람 필수화/회상 CG 없음. 기존 배경·보스 등장/대기/결과 cue와 지문 우선."
         ]
@@ -17632,7 +17666,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "c1ae14b06e999ad6"
+        "fingerprint": "2ccce6dc4fd21f5e"
       },
       "runtime": {
         "title": "둘만의 약속",
@@ -17691,6 +17725,17 @@
               "slot": "center",
               "art": "clean:mungchi",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "serious"
             }
           ]
         },
@@ -17917,13 +17962,13 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "15": {
+        "16": {
           "framing": "upper"
         },
-        "16": {
+        "17": {
           "framing": "thigh"
         },
-        "20": {
+        "21": {
           "framing": "upper"
         }
       }
@@ -18367,7 +18412,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "f57af563a17839b7"
+        "fingerprint": "1a1986f0df1141df"
       },
       "runtime": {
         "title": "우리가 해냈다",
@@ -18718,6 +18763,23 @@
               "slot": "left",
               "art": "clean:fox",
               "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "happy"
             },
             {
               "who": "mungchi",

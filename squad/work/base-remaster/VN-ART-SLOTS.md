@@ -214,7 +214,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p06-last-parade.webp`
 - **참조:** `squad/art-concepts/br-boss/parade/parade-final-boss-v04.webp`(승인된 외형. 디자인을 새로 하지 않는다), `squad/assets/town/story-p06-entrance.webp`
-- **나오는 대사 (자동으로 연결됨):** `parade`의 "수레 쪽을 봤다."
+- **나오는 대사 (자동으로 연결됨):** `parade`의 "꽃수레에 매달린 곰곰이 탈이 손을 흔들었다.", "수레 쪽을 봤다."
 
 **생성 요청**
 
@@ -228,7 +228,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p06-farewell.webp`
 - **참조:** 뭉치 `squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png`, 곰곰이 `squad/art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png`, 장소 `squad/assets/town/story-p06-reopened.webp`
-- **나오는 대사 (자동으로 연결됨):** `ending2`의 "곰곰이 탈이 그 옆에 섰다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다."
+- **나오는 대사 (자동으로 연결됨):** `ending2`의 "곰곰이 탈이 그 옆에 섰다.", "뭉치가 한 손을 번쩍 들고 빙글 돌았다.", "곰곰이도 똑같이 돌았다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다."
 
 **생성 요청**
 

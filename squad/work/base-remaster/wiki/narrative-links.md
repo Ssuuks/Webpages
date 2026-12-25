@@ -9,7 +9,7 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **342개 장면 · 1776프레임 · 배경 키 30개 · 배우 아트 키 27개.** C02 별도 실제 등록: **40개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **342개 장면 · 1780프레임 · 배경 키 30개 · 배우 아트 키 27개.** C02 별도 실제 등록: **40개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
 C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · 대장과 동료 9 · 해금 장면 11 · 마을 귀환 7 · 합류 11 · 인연 43 · 모닥불 26 · 일상 160
 <!-- narrative-summary:end -->
@@ -162,10 +162,10 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 | [`c1p06_ep4`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 — 손님 어디 계세요? / L11~14 구간 진입` | `card` `(회차 = 1 그리고 진입 = 106 그리고 클리어 = 105)` | 14 | `p06-plaza` | `fullbody.gomgom.vn.general` · `clean:mungchi` · `clean:sprite` · `clean:fox` |
 | [`c1p06_memory_before`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 연결 — 함께 서 있던 사람 / L15 출격 직전` | `card` `(회차 = 1 그리고 진입 = 110 그리고 클리어 = 109)` | 3 | `p06-plaza` | `clean:mungchi` · `clean:fox` |
 | [`c1p06_theatre_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 후반 — 공연장 통로 / L11 승리 뒤` | `after` `(회차 = 1 그리고 클리어 = 106)` | 1 | `p06-plaza` | — |
-| [`confession`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 — 둘만의 약속 / L15 승리 뒤 (confession)` | `after` `(회차 = 1 그리고 클리어 = 110)` | 23 | `town-campfire` | `clean:mungchi` |
+| [`confession`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 — 둘만의 약속 / L15 승리 뒤 (confession)` | `after` `(회차 = 1 그리고 클리어 = 110)` | 24 | `town-campfire` | `clean:mungchi` |
 | [`br_p06_empty_costume`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 — 빈 탈 / L20` | `card` `(회차 = 1 그리고 진입 = 115 그리고 클리어 = 114)` | 13 | `p06-plaza` | `fullbody.gomgom.vn.general` · `clean:mungchi` · `fullbody.gomgom.vn.king` · `clean:nabi` · `clean:fox` |
 | [`c1p06_empty_costume_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 후반 — 빈 탈 / L20 승리 뒤` | `ending` `(회차 = 1 그리고 클리어 = 115)` | 12 | `p06-plaza` · `p06-reopened` · `p06-entrance` | `clean:mungchi` · `clean:fox` · `clean:nabi` · `clean:puppy` |
-| [`ending1`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP8 — 우리가 해냈다 / ending1` | `ending` `(회차 = 1)` | 25 | `town-lit` | `clean:fox` · `clean:newt` · `clean:cat` · `clean:bori` · `clean:sprite` · `clean:penguin` · `fullbody.resident.vn.base` · `clean:nabi` · `clean:mungchi` |
+| [`ending1`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP8 — 우리가 해냈다 / ending1` | `ending` `(회차 = 1)` | 26 | `town-lit` | `clean:fox` · `clean:newt` · `clean:cat` · `clean:bori` · `clean:sprite` · `clean:penguin` · `fullbody.resident.vn.base` · `clean:nabi` · `clean:mungchi` |
 | [`c1p06_ep9`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP9 — 이제는 맡길 수 있다 / C1 종료 해금` | `ending` `(회차 = 1)` | 10 | `town-lit` | `clean:penguin` · `clean:mungchi` · `fullbody.resident.vn.base` · `fullbody.chief.vn.base` |
 | [`br_puppy_discover`](../../../assets/catalog/narrative-product.js) | [puppy.md](../cast/puppy.md) · `### br_puppy_discover` | `after` `(회차 = 1 그리고 클리어 = 100)` | 16 | `p06-entrance` | `clean:puppy` · `clean:mungchi` |
 
@@ -182,7 +182,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 | [`c1p04_bogeul_basket`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P04-L10` | `card` `(회차 = 1 그리고 진입 = 65 그리고 클리어 = 64)` | 8 | `p04-forest` | `clean:sprite` · `clean:mungchi` · `fullbody.bogeul.vn.general` · `clean:nabi` |
 | [`c1p04_bogeul_last`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P04-L20` | `card` `(회차 = 1 그리고 진입 = 75 그리고 클리어 = 74)` | 9 | `p04-forest` | `fullbody.bogeul.vn.general` · `clean:sprite` · `fullbody.bogeul.vn.king` · `clean:mungchi` |
 | [`c1p05_hareuruk_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P05-L05` | `card` `(회차 = 1 그리고 진입 = 80 그리고 클리어 = 79)` | 10 | `p05-workshop` | `fullbody.hareuruk.vn.general` · `clean:mungchi` · `clean:fox` |
-| [`c1p06_gomgom_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P06-L05` | `card` `(회차 = 1 그리고 진입 = 100 그리고 클리어 = 99)` | 8 | `p06-entrance` | `fullbody.gomgom.vn.general` · `clean:sprite` · `clean:mungchi` · `clean:fox` · `clean:nabi` |
+| [`c1p06_gomgom_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P06-L05` | `card` `(회차 = 1 그리고 진입 = 100 그리고 클리어 = 99)` | 10 | `p06-entrance` | `fullbody.gomgom.vn.general` · `clean:sprite` · `clean:mungchi` · `clean:fox` · `clean:nabi` |
 | [`c1p03_jangchang_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-MEET-P03-L05` | `card` `(회차 = 1 그리고 진입 = 40 그리고 클리어 = 39)` | 12 | `p03-office` | `clean:cat` · `fullbody.jangchang.vn.general` · `clean:mungchi` · `clean:fox` |
 
 ## 해금 장면

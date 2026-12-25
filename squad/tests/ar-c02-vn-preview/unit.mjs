@@ -38,6 +38,10 @@ test('P03 leaves one distinct missing person; P05 proves identity; P06 remembers
   assert.equal(byId('c02p04_depart').after,'c02p03_memorial');
   assert.match(text('lastline'),/본사에서 따로 보관한 실종 보고서.*별개예요.*지휘관님이에요/);
   assert.deepEqual(['chief56','parade','ending2'].map(id=>byId(id).after),['lastline','chief56','parade']);
+  assert.match(text('c02p01_crossing'),/내려놓았던 자리에서 멈췄다.*탈은 없었다/);
+  assert.match(text('parade'),/꽃수레에 매달린 곰곰이 탈.*하루 탈이야.*수레는 내가 맡을게/);
+  assert.match(text('ending2'),/늦었잖아, 뭉치.*미안. 좀 늦었지.*출구를 열었다/);
+  assert.match(text('ending2'),/빙글 돌았다.*곰곰이도 똑같이 돌았다.*둘만의 마지막 퍼레이드/);
   assert.match(text('parade'),/내 뒤에 아직 사람이 있었다.*그래서 남았다/);
   assert.match(text('ending2'),/1, 2, 3… 41.*둘만의 마지막 퍼레이드.*별도 실종 기록에 있던 내 이름이 주민 명부/);
   assert.equal(byId('ending2').frames.filter(f=>f.who==='haru').map(f=>f.text).join(' '),'늦었잖아, 뭉치. 고마워. 이제 가.');
@@ -133,14 +137,15 @@ test('C02 reuses full, unique regional roads in the new order and never reuses G
   assert.throws(()=>c02StageCandidate('C02-P06:21'));
 });
 
-test('departure and boss approach land before their battles; pending extra confession stays in draft',()=>{
+test('departure and boss approach land before their battles; the chief admits his silence after the closure',()=>{
   for(const [id,L] of [['c02p04_depart',41],['c02p04_shutdown',55],['c02p05_hq_approach',70]]){
     const {data}=publishedCatalog.require('narrative-scene','narrative-scene:'+id);
     assert.equal(data.trigger,'card');
     assert.deepEqual(data.condition.children.slice(0,2).map(x=>x.value),[2,L]);
   }
   assert.equal(publishedCatalog.require('narrative-scene','narrative-scene:deulkkak').data.trigger,'after');
-  assert.doesNotMatch(text('chief56'),/나는 아니라고 안 했어/);
+  // 2026-12-26 사용자 승인: 사후 침묵도 촌장이 직접 말한다.
+  assert.match(text('chief56'),/못 나왔어.*회사가 아무도 안 죽었다고 할 때도, 난 아니라고 안 했어.*용서해 달라고는 안 해/);
 });
 
 test('early field beats are chapter cards, without adding hard dependencies to later outcomes',()=>{
