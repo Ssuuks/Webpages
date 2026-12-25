@@ -72,6 +72,8 @@ function countGateFlip(ctx,g,before){
     ctx.cue({kind:'gateFlip',row:g.row,cell:g.cell,value:g.v,cap:c.shot.cap,z:row.z});
   }
 }
+/** A full cell takes no more fire: shots fly on to what stands behind it (user decision 2026-12-25). */
+function fillGate(ctx, g) { g.acc = 0; ctx.l2.setHittable(g.l2, false); }
 /** Port damage on a gate cell: every `per` damage raises its value by `step` up to `cap` (no carry past the cap). */
 export function onPort(ctx, ev) {
   const g = ctx.st.field.gates.find(x => x.l2 === ev.tgt);
@@ -92,7 +94,7 @@ export function onPort(ctx, ev) {
     }
   }
   while (g.acc >= s.per && (s.step > 0 ? g.v < s.cap : g.v > s.cap)) { g.acc -= s.per; g.v = s.step > 0 ? Math.min(s.cap, g.v + s.step) : Math.max(s.cap, g.v + s.step); }
-  if (g.v === s.cap) g.acc = 0;
+  if (g.v === s.cap) fillGate(ctx, g);
   countGateFlip(ctx,g,before);
   return true;
 }
@@ -275,7 +277,7 @@ export function fieldAction(ctx, a, check) {
     if (!cand.length) return 'no-gate';
     const ri = Math.min(...cand.map(g => g.row));
     if (check) return null;
-    for (const g of cand) if (g.row === ri) { const before=g.v; g.v = rows[ri].cells[g.cell].shot.cap; g.acc = 0; countGateFlip(ctx,g,before); }
+    for (const g of cand) if (g.row === ri) { const before=g.v; g.v = rows[ri].cells[g.cell].shot.cap; fillGate(ctx, g); countGateFlip(ctx,g,before); }
     ctx.cue({ kind: 'fieldAction', field: a.field, row: ri });
     return null;
   }

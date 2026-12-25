@@ -97,6 +97,15 @@ function apportion(weights, n) {
 const GATE_AIM = .92;
 /** On a ramped map a crate holds this share of the squad, and this many of ten are opened. */
 const CRATE_GAIN = .2, CRATE_AIM = .7;
+/** Number cells of a ramped road rise while they are shot (user decision 2026-12-25). `up` = what the good blue cell brings. A blue cell starts
+ *  at `from` of its worth and ends near `to` of it; the expected squad fills it in `secs` of fire. A red cell takes `secs` to climb from
+ *  below zero to `to`. Where it stops is fixed by the seed, and by half of the rows above the blue one (`win`), by half below (`lose`):
+ *  the player cannot tell which colour ends higher. `secs` follows the average end, so the pace gives nothing away either. */
+const BLUE_CELL = Object.freeze({from: .8, to: 1.06, spread: .1, secs: 1});
+const RED_CELL = Object.freeze({from: .6, to: 1.05, secs: 2.4, win: Object.freeze([1.2, 1.5]), lose: Object.freeze([.5, .85])});
+/** The red row across the whole road, as shares of the squad. */
+const RED_ACROSS = Object.freeze({from: .22, to: .2, spread: .3});
+const ACROSS_GAIN = 1 + RED_ACROSS.to * GATE_AIM;
 /** On a road built around crates, one crate brings this part of a good gate. */
 const BOX_SHARE = .4;
 /** Thin wall segment in seconds of the expected troops' fire. Not tied to `tough`: a squad that picks it must get through unhurt. */
@@ -120,14 +129,26 @@ export const MAP_HP_SCALE = Object.freeze({40: 0.314286, 45: 0.339867, 50: 0.372
   80: 0.400000, 85: 0.413376, 90: 0.430435, 95: 0.402000, 100: 0.412500, 105: 0.425930, 110: 0.435600, 115: 0.407263, 120: 0.415385, 125: 0.425806,
   130: 0.433333, 135: 0.443005, 140: 0.450000, 145: 0.424058, 150: 0.435083});
 export const mapHpScale = troops => MAP_HP_SCALE[Math.min(150, troops)];
+/** The rising cells of one gate row: n = expected troops, up = gain of the good cell, [from, to] = the blue cell's start and end, luck = the
+ *  row's own seeded numbers. hp = seconds of fire -> HP. Each entry is [op, value, {step, cap}]. */
+function shotCells(n, up, [from, to], luck, hp) {
+  const between = ([a, b]) => a + (b - a) * luck(), around = (x, k) => x * (1 - k + 2 * k * luck());
+  const redEnd = Math.max(1, Math.round(up * to * between(luck() < .5 ? RED_CELL.win : RED_CELL.lose)));
+  const rise = (v, end, cap, secs) => ['add', v, {step: hp(n * secs / (end - v)), cap}];
+  return {
+    blue(x) { const v = Math.max(1, Math.round(x * from)), end = Math.max(v + 1, Math.round(x * to)); return rise(v, end, Math.max(v + 1, Math.round(around(x * to, BLUE_CELL.spread))), BLUE_CELL.secs); },
+    red() { return rise(-Math.max(3, Math.round(up * RED_CELL.from)), up * RED_CELL.to, redEnd, RED_CELL.secs); },
+    across() { return rise(-Math.max(3, Math.round(n * RED_ACROSS.from)), n * RED_ACROSS.to, Math.max(1, Math.round(around(n * RED_ACROSS.to, RED_ACROSS.spread))), RED_CELL.secs); },
+  };
+}
 const EMPTY = ['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones','flames','plan','golden','chunks'];
 /**
  * Recipe -> campaign level. `base` lends only the stage shell (number, speed, identity).
  * start = troops at departure, bossSecs = boss HP as seconds of the expected troops' fire, bossAttack = its attack instead of the definition's, bossBodies = {secs, share} of the walls and bodies it brings instead of the definition's, units = first-gate choices (one unit is
  * offered against a few troops, none makes it an ordinary row). pace = foe walking speed, pursuit = how hard foes follow sideways (the mode's default when absent). ramp = every gate multiplies the squad by about the same share, so a
- * small squad grows into a large one step by step; without it every gate brings the same number.
+ * small squad grows into a large one step by step; without it every gate brings the same number. blue = start and end of the blue cells as shares of their worth.
  */
-export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossBodies, units = ['sniper','rocket','medic'], ramp = false, pace = 1, pursuit} = {}) {
+export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossBodies, units = ['sniper','rocket','medic'], ramp = false, blue = [BLUE_CELL.from, BLUE_CELL.to], pace = 1, pursuit} = {}) {
   const g = seeded(r.seed ^ 0x9e37), v = r.vars, beats = mapPlan(r), lv = structuredClone(base), hpScale = mapHpScale(v.troops);
   for (const k of EMPTY) if (k in lv) lv[k] = [];
   for (const k of ['rows','foes','props','saws','rocks','mines', ...(r.pieces ? ['fires','winds','divs'] : [])]) lv[k] = [];
@@ -142,11 +163,11 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossB
   const forms = apportion(r.form, waves.length).map(f => [g(), f]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const counted = !r.pieces && MAP_TYPES[r.preset]?.crates, gain = (v.troops - start) / (v.supply - 1 + (counted ? v.boxes * BOX_SHARE * CRATE_AIM / GATE_AIM : 0)) / GATE_AIM, boxAt = new Set(Array.from({length: v.boxes}, (_, i) => Math.floor((i + .5) * waves.length / v.boxes)));
   const P = r.pieces ?? {}, pick = (list, i, d) => list ? list[i % list.length] : d;
-  // Row kinds are dealt over the rows after the unit choice; red rows that must be shot up do not count as growth.
+  // Row kinds are dealt over the rows after the unit choice; a red row across the road brings a fixed share.
   const kinds = Array.from({length: v.supply - (units.length ? 1 : 0)}, (_, i) => pick(P.gates, i, 'add')), grows = kinds.filter(k => k !== 'shoot'), doubles = grows.filter(k => k === 'mul').length;
   // Reinforcement crates count as growth too: `troops` is what gates and crates bring together.
   const men = Array.from({length: v.boxes}, (_, i) => pick(P.boxes, i, 'men')).filter(k => k === 'men').length + Array.from({length: v.traps}, (_, i) => pick(P.traps, i, '')).filter(k => k === 'fork').length;
-  const DOUBLE = 1 + GATE_AIM, CRATE = 1 + CRATE_GAIN * CRATE_AIM, rate = Math.max(1.12, (v.troops / start / DOUBLE ** doubles / CRATE ** men) ** (1 / Math.max(1, grows.length - doubles)));
+  const DOUBLE = 1 + GATE_AIM, CRATE = 1 + CRATE_GAIN * CRATE_AIM, rate = Math.max(1.12, (v.troops / start / DOUBLE ** doubles / CRATE ** men / ACROSS_GAIN ** (kinds.length - grows.length)) ** (1 / Math.max(1, grows.length - doubles)));
   let w = 0, sup = 0, trap = 0, wall = 0, box = 0;
   for (const b of beats) {
     if (b.kind === 'supply') {
@@ -160,15 +181,14 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossB
         // `up` = what the good side brings to a squad of the expected size.
         const up = Math.max(3, Math.round((ramp ? n * (rate - 1) / GATE_AIM : gain) * (.92 + g() * .16))), side = g() < .5;
         const pair = (a, b) => { row.cells = side ? [cell(-ROAD, 0, ...a), cell(0, ROAD, ...b)] : [cell(-ROAD, 0, ...b), cell(0, ROAD, ...a)]; };
-        // A red cell rises while it is shot: the expected squad brings it to zero in about a second and a half of fire.
-        const red = x => ['add', -x, {step: hp(n * 1.5 / x), cap: Math.round(x * .5)}];
-        if (kind === 'shoot') { row.kind = row.src = 'shoot'; row.cells = [cell(-ROAD, ROAD, ...red(Math.max(3, Math.round(n * .22))))]; }
-        else if (kind === 'mul') { pair(['mul', 2], ['add', Math.max(2, Math.round(n * .4))]); n *= DOUBLE; }
+        const cells = shotCells(n, up, blue, seeded((r.seed * 31 + lv.rows.length * 101) >>> 0), hp);
+        if (kind === 'shoot') { row.kind = row.src = 'shoot'; row.cells = [cell(-ROAD, ROAD, ...cells.across())]; n += n * RED_ACROSS.to * GATE_AIM; }
+        else if (kind === 'mul') { pair(['mul', 2], cells.blue(Math.max(2, Math.round(n * .4)))); n *= DOUBLE; }
         else if (kind === 'trio') {
-          const t = 2 * ROAD / 3, turn = Math.floor(g() * 3), three = [['add', up], ['add', Math.max(2, Math.round(up * .35))], red(Math.max(3, Math.round(up * .6)))];
+          const t = 2 * ROAD / 3, turn = Math.floor(g() * 3), three = [cells.blue(up), cells.blue(Math.max(2, Math.round(up * .35))), cells.red()];
           row.cells = [0, 1, 2].map(i => cell(q(-ROAD + i * t), q(-ROAD + (i + 1) * t), ...three[(i + turn) % 3])); n += up * GATE_AIM;
         }
-        else { pair(['add', up], kind === 'div' ? ['div', 2] : kind === 'minus' ? red(Math.max(3, Math.round(up * .6))) : ['add', Math.max(2, Math.round(up * .35))]); n += up * GATE_AIM; }
+        else { pair(cells.blue(up), kind === 'div' ? ['div', 2] : kind === 'minus' ? cells.red() : cells.blue(Math.max(2, Math.round(up * .35)))); n += up * GATE_AIM; }
       } else {
         const good = Math.round(gain * (.85 + g() * .3)), poor = Math.round(good * .35), left = g() < .5;
         row.cells = [cell(-ROAD, 0, 'add', left ? good : poor), cell(0, ROAD, 'add', left ? poor : good)];

@@ -117,9 +117,18 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   // Only the active shot-gate projection writes cell values; the old
   // implementation scanned every cell and constructed keys on every tick.
   screen.rows.forEach((row,ri)=>{row.done=ri<p.field.row||p.phase!=='run';});
+  // A cell that rose this tick flashes, clicks and sparks; a red one that is full says MAX. A restored screen stays silent.
+  const gateEv=[];
   for(const g of p.gates){
-    const c=screen.rows[g.row]?.cells[g.cell];
-    if(c)c.v=Math.floor(g.value-(p.drain[g.row+':'+g.cell]??0)+1e-9);
+    const row=screen.rows[g.row],c=row?.cells[g.cell];
+    if(!c)continue;
+    const was=c.v;
+    c.v=Math.floor(g.value-(p.drain[g.row+':'+g.cell]??0)+1e-9);
+    if(!events||p.tick!==oldTick+1||c.v<=was)continue;
+    const at={row:row.id,v:c.v,x:(c.x0+c.x1)/2,z:row.z};
+    c.hitT=p.t;
+    gateEv.push({t:'tick',...at});
+    if(c.v>=c.cap&&c.v0<0&&c.cap>0)gateEv.push({t:'capped',...at});
   }
   // Duel scenery keeps its own projection; all actual consecutive-tick hits retain the flash and sound cue.
   const liveStep=events&&p.tick===oldTick+1;
@@ -195,7 +204,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     t:Math.max(0,a.from-p.t),T:a.warning,life:Math.max(0,a.until-p.t),brToxic:true,hit:false}));
   screen.bossCorrosion=p.bossCorrosion??[];
   const end=session.result();
-  const ev=[];
+  const ev=[...gateEv];
   if(events){
     if(oldPhase==='run'&&p.phase==='arena'&&screen.boss)ev.push({t:'boss',x:screen.boss.x,z:screen.boss.z});
     // A boss defeat always gets the existing victory burst, including named encounters.
