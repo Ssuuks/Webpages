@@ -19,6 +19,7 @@ Map types: variables -› placement plan -› campaign level
 | `q` |  |  |  |
 | `seeded` | 공개 |  | 시드 하나로 늘 같은 순서의 0~1 난수를 내는 함수를 만든다 |
 | `shares` |  |  |  |
+| `shotCells` |  |  | The rising cells of one gate row: n = expected troops, up = gain of the good cell, (from, to) = the blue… |
 | `type` |  |  |  |
 
 ## 값

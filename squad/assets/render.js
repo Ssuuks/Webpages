@@ -3066,11 +3066,10 @@ export function createRenderer(cvs, opt = {}) {
         trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
         ctx.globalAlpha = a;
       }
-      // 뭉치 돌격 나팔 중 쏘아 올리는 칸: 아래부터 금빛이 차오른다(스킬이 게이트에도 든다)
+      // 뭉치 돌격 나팔 중 쏘아 올리는 칸: 칸 전체가 금빛으로 빛난다. 얼마나 찼는지는 보이지 않는다(고점을 알 수 없어야 한다, 사용자 결정 2026-12-25)
       if (pumped && c.op === 'add' && s.hero && s.hero.id === 'mungchi' && s.hero.act > 0 && !(s.endless && s.endless.bld)) {   // 46.7: 개편 판 나팔은 게이트에 안 든다
-        const fill = c.cap > c.v0 ? Math.max(0.15, Math.min(1, (c.v - (c.v0 ?? 0)) / Math.max(1, c.cap - (c.v0 ?? 0)))) : 1;
         ctx.fillStyle = GOLD_BULLET; ctx.globalAlpha = a * 0.45;
-        trap(face.ax, face.bx, face.ay, face.ax + (face.dx - face.ax) * fill, face.bx + (face.cx - face.bx) * fill, face.ay + (face.dy - face.ay) * fill);
+        trap(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy);
         ctx.globalAlpha = a;
         if (!lowFx() && Math.random() < 0.3) part((c.x0 + c.x1) / 2 + (Math.random() - 0.5) * (c.x1 - c.x0) * 0.7, 0.4 + Math.random() * H * 0.6, row.z, 0, 1.4, 0, 0.5, GOLD_BULLET, 1, -0.3, 'star');
       }
