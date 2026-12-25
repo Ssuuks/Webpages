@@ -28,7 +28,7 @@ const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt
 
 /** 밤 행렬 경보 · 수비대 막사 · 방어 결과 화면을 만든다. */
 export function createRaidView(ctx) {
-  /* ctx: { data(), defense(command) → M03, notice(command) → N03, sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
+  /* ctx: { data(), defense(command) → M03, notice(command) → N03, sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), returnTown() 전투를 마치고 돌아가기, renderTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();
   let drumFor = '';       // 북소리를 이미 울린 경보(c:k — 한 세션에 한 번)
   let cur = null;         // 지금 시트의 행렬 { c, k, L }
@@ -624,7 +624,7 @@ export function createRaidView(ctx) {
   $('rdHire').addEventListener('click', () => { ctx.sfx.click(); side('hire'); });
   $('rrAgain').addEventListener('click', () => { ctx.sfx.click(); restart(); });
   $('rrBarracks').addEventListener('click', () => openBarracks('result'));
-  $('rrTown').addEventListener('click', () => { ctx.sfx.click(); ctx.goTitle(); });
+  $('rrTown').addEventListener('click', () => { ctx.sfx.click(); ctx.returnTown(); });
 
   return {
     renderBand, openSheet, openBarracks, finish, restart,

@@ -740,7 +740,8 @@ function enterGame() {
   nextJoinNotice(true);
   armHistory();
 }
-function goTitle(deferStory = false, deferOptionalOnBoot = false) {
+/* arrive: 전투를 마치고 돌아온 길. 기다리지 않고 바로 이야기를 열어, 마을 메뉴가 먼저 보였다가 이야기에 덮이지 않게 한다 */
+function goTitle(deferStory = false, deferOptionalOnBoot = false, arrive = false) {
   if(terminalRetry)$('scrNotice').hidden=true;
   terminalRetry=null;
   ownedRunId=null;
@@ -759,10 +760,12 @@ function goTitle(deferStory = false, deferOptionalOnBoot = false) {
   renderTitle();
   show(presettled() ? 'scrLevels' : 'scrTown');
   if (!presettled()) startAttract(); else attract = false;
-  if(!showPendingRaid()&&!showPendingSettlement())setTimeout(() => {
+  if(showPendingRaid()||showPendingSettlement())return;
+  const next = () => {
     if(deferStory!==true)nextJoinNotice(deferOptionalOnBoot);
     else if(mode==='title')playTownEvent(()=>{renderTitle();offerMajorNotices();})||offerMajorNotices();
-  }, 600);
+  };
+  if(arrive)next();else setTimeout(next, 600);
 }
 
 /* 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) */
@@ -1378,7 +1381,7 @@ function defensePanels(prefix) {
 }
 const raidView = createRaidView({
   panels:defensePanels('gd'),
-  data: () => data, defense: async (c) => { if (c.type === 'hire-unit') await storyFirst(c.id); return ownerAct('M03', c); }, notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
+  data: () => data, defense: async (c) => { if (c.type === 'hire-unit') await storyFirst(c.id); return ownerAct('M03', c); }, notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), returnTown: () => goTitle(false, false, true), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
   withWriter: action => withRunSettlement(() => { if (app.active()) { toast('진행 중인 판을 먼저 끝내 주세요', 2200); return; } action(); }),
@@ -1674,7 +1677,7 @@ function showUnlocks(list, after, open) {
 function nextJoinNotice(deferOptional = false) {
   if (mode !== 'title' || modalOpen() || renderingSceneRoute) return;
   if(continueSceneRoute())return;
-  // 이야기(단계 2): 처음 실행의 프롤로그 · 결과 화면 뒤에 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
+  // 이야기(단계 2): 처음 실행의 프롤로그 · 이긴 뒤 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
   const again = () => { renderTitle(); setTimeout(() => nextJoinNotice(deferOptional), 300); };
   // Reopening the menu doesn't replace the user's decision to take a sortie.
   // Restore active VN and the actual first village/safe-defense transition.
@@ -5134,6 +5137,15 @@ async function finishNow(onWriteFailure) {
   $('tut').hidden = true;
   if (won && L < cycLevels(runCycle)) prepBiome(L + 1, runCycle);   // 결과 화면이 떠 있는 동안 다음 판 그림을 미리 굽는다
   if (won && L >= cycLevels(runCycle)) prepBiome(1);
+  // 이긴 판의 이야기(깬 뒤 장면 · 합류 · 첫 정착)를 다 보고 나서 결과와 다음 행동 메뉴를 연다
+  const firstTown = won && settlementPending();   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
+  const firstRecall = won && recallDue(data);
+  if (won) {
+    await storyBeforeResult();
+    if (st !== s || mode !== 'result') return;
+  }
+  owner.firstTown = firstTown && firstVillageUnlocked();
+  if (owner.firstTown) townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
 
   $('resTitle').textContent = won ? '승리!' : '패배';
   $('resTitle').removeAttribute('data-endless');
@@ -5172,7 +5184,7 @@ async function finishNow(onWriteFailure) {
   if(paid&&!labBefore&&labInfo(data).open)lines.push(['새로 열림','연구소']);
   if(paid&&data.pets.slots>slotsBefore)lines.push(['지원 편성',`지원 동료 ${data.pets.slots}명 가능`]);
   if (paid && prepSceneDue()) lines.push(['출격 준비', '으뜸이 새 탄을 완성했어요']);
-  if (paid && !presettled() && (townEventDue() || townScene())) lines.push(['마을 소식', '마을에 새 이야기가 있어요']);
+  if (paid && !firstTown && !presettled() && (townEventDue() || townScene())) lines.push(['마을 소식', '마을에 새 이야기가 있어요']);
   if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' · 출격 정비']);
   if (newExpeditionAmmo.length) lines.push(['새 탄종 열림', newExpeditionAmmo.map(ammoName).join(', ') + ' — 무한모드 편성에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' · 출격 정비에서 골라요']);
@@ -5208,10 +5220,8 @@ async function finishNow(onWriteFailure) {
   }
   // The ending route runs only after the actual chapter finale.
   const lastWin = won && L >= cycLevels(runCycle);
-  const firstRecall = won && recallDue(data);
-  const beforeVillage = presettled();
-  const firstSettle = won && settlementPending();   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
-  $('resPrimary').textContent = firstSettle ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : cyc===1?'2장 미러월드로':'마을로') : won ? '다음 레벨' : '다시 도전';
+  const beforeVillage = firstTown || presettled();
+  $('resPrimary').textContent = firstTown ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : cyc===1?'2장 미러월드로':'마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
   const replay = !beforeVillage && won && stars < 3 && !firstRecall;
   $('resReplay').hidden = !replay;
@@ -5871,28 +5881,36 @@ on('pSaveQuit', () => {
     goTitle();
   });
 });
-/* 결과 화면을 나갈 때: 못 본 이야기 장면(합류 · 깬 직후 · 장 끝)이 있으면 먼저 보여 주고 이어서 한다(story.playAfter — 단계 2) */
-const afterStory = (fn) => {
+/* 못 본 깬 뒤 장면을 보여 주고 이어서 한다. 저장된 이어 갈 자리(sceneRoute)가 남아 있으면 그것부터 마친다 */
+function playDueStory(fn) {
   const route = app.game().app?.sceneRoute?.route;
-  if(continueSceneRoute(route?.kind === 'hub' ? () => afterStory(fn) : undefined))return;
-  // BT-C(2026-12-14): 첫 승리의 회상 프롤로그는 보고 다음 판으로 — 마을은 P01 L15(대왕 우락이)를 깨고 정착한 뒤 처음 연다
-  if (settlementPending()) {
-    const finishSettlement = () => {
-      townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
-      goTitle(true);
-      if (firstVillageUnlocked()) townView.showFirstReturn();
-      else toast('정착 시나리오 완료 필요');
-    };
-    if (!story.playAfter(finishSettlement)) finishSettlement();
-    return;
-  }
+  if(continueSceneRoute(route?.kind === 'hub' ? () => playDueStory(fn) : undefined))return;
   if (!story.playAfter(fn)) fn();
-};
-/* 일반 메뉴는 곧바로 이동한다. 첫 마을이 실제로 열리는 L15만 정착 장면을 끝낸다. */
-function resultToTown() {
-  if (s?.phase === 'won' && settlementPending()) { afterStory(() => goTitle(true)); return; }
-  if (presettled()) { goLanding(); return; } // 명시적인 뒤로 가기는 지역 선택이 아니라 타이틀
+}
+/* 이긴 직후: 깬 뒤 장면 → 합류 장면과 합류 화면을 결과 화면보다 먼저 보여 준다(2026-12-25 사용자 지시).
+   결과 화면의 '다음 레벨'과 '마을로'는 이야기를 다 본 뒤에 고르므로, 어느 쪽을 눌러도 이야기가 끼어들거나 밀리지 않는다. */
+const storyBeforeResult = () => new Promise((done) => {
+  const joins = () => {
+    const id = newlyEarned()[0];
+    if (id && openJoin(id)) joinAfter = joins; else done();
+  };
+  playDueStory(joins);
+});
+/* 최초의 마을. P01 L15(대왕 우락이)를 깨고 정착 장면을 끝내야 열린다 */
+function enterFirstTown() {
+  townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
   goTitle(true);
+  if (firstVillageUnlocked()) townView.showFirstReturn();
+  else toast('정착 시나리오 완료 필요');
+}
+/* 결과 화면이나 정착 전 홈에서 나갈 때: 승리 직후에 못 본 장면(다시 켠 뒤 등)이 남아 있으면 먼저 보여 주고 이어서 한다 */
+const afterStory = (fn) => playDueStory(settlementPending() ? enterFirstTown : fn);
+/* 이야기는 결과 화면 앞에서 끝났으므로 곧바로 이동한다. */
+function resultToTown() {
+  if (run?.firstTown) { enterFirstTown(); return; }
+  if (s?.phase === 'won' && settlementPending()) { afterStory(enterFirstTown); return; }
+  if (presettled()) { goLanding(); return; } // 명시적인 뒤로 가기는 지역 선택이 아니라 타이틀
+  goTitle(true, false, true);
 }
 function continueResultLevel(L, opts) {
   rememberMungchiSortie(L, opts);
@@ -5904,6 +5922,7 @@ function continueResultLevel(L, opts) {
 }
 on('resPrimary', () => {
   if (isEndless()) { startEndless(); return; }
+  if (run?.firstTown) { sfx.click(); resultToTown(); return; }
   const won = s.phase === 'won';
   if (won && lv.L >= cycLevels(lv.cycle || 1)) {
     // 회차의 끝: 엔딩을 아직 안 봤으면 엔딩, 봤으면 다음 회차의 이어 할 레벨

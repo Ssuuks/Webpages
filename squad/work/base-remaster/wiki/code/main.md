@@ -19,7 +19,7 @@
 | `abandonRun` |  |  |  |
 | `act` |  |  | 명령 하나 = 확정 하나 |
 | `activityOf` |  |  |  |
-| `afterStory` |  |  | 결과 화면을 나갈 때: 못 본 이야기 장면(합류 · 깬 직후 · 장 끝)이 있으면 먼저 보여 주고 이어서 한다(story.playAfter — 단계 2) |
+| `afterStory` |  |  | 결과 화면이나 정착 전 홈에서 나갈 때: 승리 직후에 못 본 장면(다시 켠 뒤 등)이 남아 있으면 먼저 보여 주고 이어서 한다 |
 | `ago` |  |  |  |
 | `ammoForRun` |  |  |  |
 | `ammoLockHint` |  |  |  |
@@ -95,6 +95,7 @@
 | `enhLine1` |  |  | 강화는 한 단계뿐이다(battle-variants maxLv 1) — 또 뽑아도 수치를 키워 보여 주지 않는다 |
 | `enhLines` |  |  | 대상 id의 강화·진화 설명 줄(따로 나오던 '희귀 강화'·'전설 강화'·'진화' 칸을 대상 칸의 설명으로 합친다 — 23.7 ①) |
 | `enhText` |  |  | 카드 등급 = 강화: 희귀·전설 카드가 더하는 부가 능력·규칙(이미 가진 강화면 그대로라고 알린다) |
+| `enterFirstTown` |  |  | 최초의 마을. P01 L15(대왕 우락이)를 깨고 정착 장면을 끝내야 열린다 |
 | `enterGame` |  |  |  |
 | `eul` |  |  | 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) |
 | `evo2Text` |  |  |  |
@@ -122,7 +123,7 @@
 | `gateTip` |  |  |  |
 | `gearGap` |  |  | 이 레벨을 맞춘 기대 강화(그 회차)보다 시작 병력·화력이 낮은가 — 진 판에서 '강화하고 다시'를 권할 때 |
 | `goLanding` |  |  | Legacy internal 'title' mode is the game hub, never the external title |
-| `goTitle` |  |  |  |
+| `goTitle` |  |  | arrive: 전투를 마치고 돌아온 길 |
 | `gradeOf` |  |  | 등급(ENDGAME.md 23.6): 대상 id에 붙은 가장 높은 강화 — 1 일반 · 2 희귀 · 3 전설(개편 판만, 그 밖은 1) |
 | `gunChoice` |  |  | 고를 총이 있나 |
 | `gunForRun` |  |  |  |
@@ -224,6 +225,7 @@
 | `pickKey` |  |  | 글쇠: 1·2·3 바로 고르기, ←/→(↑/↓) 옮기고 Enter·Space로 고르기, Esc는 일시정지 |
 | `pickSummary` |  |  | 결과 화면 한 줄: '증원 2번 · 무기 · 저격수 · 관통탄'(종류 순서는 카드 순서) |
 | `pickSummaryText` |  |  | 카드 본문은 두 줄로 요약하고, 수치·등급·부가 효과 원문은 아이콘에서 확인한다 |
+| `playDueStory` |  |  | 못 본 깬 뒤 장면을 보여 주고 이어서 한다 |
 | `playTownEvent` |  |  |  |
 | `popBanner` |  |  |  |
 | `popInfo` |  |  | 설명 팝업(38절): 일시정지 칸을 누르면 가운데에 이름과 설명 — 아무 데나 누르거나 닫기·뒤로 가기로 닫는다 |
@@ -289,7 +291,7 @@
 | `restartFreshSave` |  |  | 새 게임 저장까지 읽지 못할 때: 그 자리에서 처음부터 다시 시작한다(읽지 못한 원본은 따로 보관) |
 | `restartRun` |  |  | 처음부터 다시(일시정지): 카드 없이 바로 |
 | `restoreMungchiSortie` |  |  |  |
-| `resultToTown` |  |  | 일반 메뉴는 곧바로 이동한다 |
+| `resultToTown` |  |  | 이야기는 결과 화면 앞에서 끝났으므로 곧바로 이동한다 |
 | `resume` |  |  |  |
 | `resumeOwned` |  |  |  |
 | `resumeRun` |  |  |  |
@@ -363,6 +365,7 @@
 | `stillScreen` |  |  | 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 |
 | `storageMode` |  |  |  |
 | `storageText` |  |  |  |
+| `storyBeforeResult` |  |  | 이긴 직후: 깬 뒤 장면 → 합류 장면과 합류 화면을 결과 화면보다 먼저 보여 준다(2026-12-25 사용자 지시) |
 | `storyFirst` |  |  | 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(결과 화면의 수비대 막사, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다 |
 | `storyPage` |  |  | 긴 이야기는 한 문단씩 넘겨 본다 |
 | `supplyNow` |  |  | 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost } |
