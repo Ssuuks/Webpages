@@ -40154,7 +40154,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_discover",
-    "source": "work/base-remaster/cast/sprite.md:46 #3062bf153ce3cbc4",
+    "source": "work/base-remaster/cast/sprite.md:48 #3062bf153ce3cbc4",
     "data": {
       "title": "br_sprite_discover",
       "trigger": "after",
@@ -40358,7 +40358,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:join_sprite",
-    "source": "work/base-remaster/cast/sprite.md:72 #ada0f62e71ccce08",
+    "source": "work/base-remaster/cast/sprite.md:74 #ada0f62e71ccce08",
     "data": {
       "title": "join_sprite",
       "trigger": "event",
@@ -40600,7 +40600,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_01",
-    "source": "work/base-remaster/cast/sprite.md:127 #fb777a0df4e49539",
+    "source": "work/base-remaster/cast/sprite.md:129 #fb777a0df4e49539",
     "data": {
       "title": "br_sprite_bond_01",
       "trigger": "event",
@@ -40731,7 +40731,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_02",
-    "source": "work/base-remaster/cast/sprite.md:156 #9bea4678e3f7d528",
+    "source": "work/base-remaster/cast/sprite.md:158 #9bea4678e3f7d528",
     "data": {
       "title": "br_sprite_bond_02",
       "trigger": "event",
@@ -40877,7 +40877,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_03",
-    "source": "work/base-remaster/cast/sprite.md:185 #0a3268961c5ce44d",
+    "source": "work/base-remaster/cast/sprite.md:187 #0a3268961c5ce44d",
     "data": {
       "title": "br_sprite_bond_03",
       "trigger": "event",
@@ -41038,7 +41038,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_04",
-    "source": "work/base-remaster/cast/sprite.md:214 #fc79c4f231453874",
+    "source": "work/base-remaster/cast/sprite.md:216 #fc79c4f231453874",
     "data": {
       "title": "br_sprite_bond_04",
       "trigger": "event",
@@ -41206,7 +41206,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_05",
-    "source": "work/base-remaster/cast/sprite.md:243 #f1afd88b194e75a6",
+    "source": "work/base-remaster/cast/sprite.md:245 #f1afd88b194e75a6",
     "data": {
       "title": "br_sprite_bond_05",
       "trigger": "event",
@@ -41367,7 +41367,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_camp_01",
-    "source": "work/base-remaster/cast/sprite.md:272 #34a0891e52c8fb22",
+    "source": "work/base-remaster/cast/sprite.md:274 #34a0891e52c8fb22",
     "data": {
       "title": "br_sprite_camp_01",
       "trigger": "event",
@@ -41428,7 +41428,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_camp_02",
-    "source": "work/base-remaster/cast/sprite.md:299 #7c18333f77023484",
+    "source": "work/base-remaster/cast/sprite.md:301 #7c18333f77023484",
     "data": {
       "title": "br_sprite_camp_02",
       "trigger": "event",
@@ -41489,7 +41489,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_camp_03",
-    "source": "work/base-remaster/cast/sprite.md:326 #01f302dc6d83b6b3",
+    "source": "work/base-remaster/cast/sprite.md:328 #01f302dc6d83b6b3",
     "data": {
       "title": "br_sprite_camp_03",
       "trigger": "event",
@@ -41550,7 +41550,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_01",
-    "source": "work/base-remaster/cast/sprite.md:353 #d8d1a83c6f978bb2",
+    "source": "work/base-remaster/cast/sprite.md:355 #d8d1a83c6f978bb2",
     "data": {
       "title": "br_sprite_daily_01",
       "trigger": "event",
@@ -41611,7 +41611,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_02",
-    "source": "work/base-remaster/cast/sprite.md:379 #9c52c3577026b535",
+    "source": "work/base-remaster/cast/sprite.md:381 #9c52c3577026b535",
     "data": {
       "title": "br_sprite_daily_02",
       "trigger": "event",
@@ -41679,7 +41679,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_03",
-    "source": "work/base-remaster/cast/sprite.md:405 #902ae27c88dc3883",
+    "source": "work/base-remaster/cast/sprite.md:407 #902ae27c88dc3883",
     "data": {
       "title": "br_sprite_daily_03",
       "trigger": "event",
@@ -41747,7 +41747,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_04",
-    "source": "work/base-remaster/cast/sprite.md:431 #fb34e8d4b596152a",
+    "source": "work/base-remaster/cast/sprite.md:433 #fb34e8d4b596152a",
     "data": {
       "title": "br_sprite_daily_04",
       "trigger": "event",
@@ -41815,7 +41815,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_05",
-    "source": "work/base-remaster/cast/sprite.md:457 #3c13ea0f4fb38169",
+    "source": "work/base-remaster/cast/sprite.md:459 #3c13ea0f4fb38169",
     "data": {
       "title": "br_sprite_daily_05",
       "trigger": "event",
@@ -41890,7 +41890,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_06",
-    "source": "work/base-remaster/cast/sprite.md:483 #ccf4520fb6b3f9d1",
+    "source": "work/base-remaster/cast/sprite.md:485 #ccf4520fb6b3f9d1",
     "data": {
       "title": "br_sprite_daily_06",
       "trigger": "event",
@@ -41958,7 +41958,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_07",
-    "source": "work/base-remaster/cast/sprite.md:509 #322b62f4dc83ba4e",
+    "source": "work/base-remaster/cast/sprite.md:511 #322b62f4dc83ba4e",
     "data": {
       "title": "br_sprite_daily_07",
       "trigger": "event",
@@ -42024,7 +42024,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_08",
-    "source": "work/base-remaster/cast/sprite.md:535 #0c59e8bfa02e707a",
+    "source": "work/base-remaster/cast/sprite.md:537 #0c59e8bfa02e707a",
     "data": {
       "title": "br_sprite_daily_08",
       "trigger": "event",
@@ -42092,7 +42092,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_09",
-    "source": "work/base-remaster/cast/sprite.md:561 #80c447a92c47ed73",
+    "source": "work/base-remaster/cast/sprite.md:563 #80c447a92c47ed73",
     "data": {
       "title": "br_sprite_daily_09",
       "trigger": "event",
@@ -42174,7 +42174,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_10",
-    "source": "work/base-remaster/cast/sprite.md:587 #cd6b58467dfebd17",
+    "source": "work/base-remaster/cast/sprite.md:589 #cd6b58467dfebd17",
     "data": {
       "title": "br_sprite_daily_10",
       "trigger": "event",
@@ -42242,7 +42242,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_11",
-    "source": "work/base-remaster/cast/sprite.md:613 #848acf4d47f68a45",
+    "source": "work/base-remaster/cast/sprite.md:615 #848acf4d47f68a45",
     "data": {
       "title": "br_sprite_daily_11",
       "trigger": "event",
@@ -42310,7 +42310,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_13",
-    "source": "work/base-remaster/cast/sprite.md:665 #838738a00b2d95b6",
+    "source": "work/base-remaster/cast/sprite.md:667 #838738a00b2d95b6",
     "data": {
       "title": "br_sprite_daily_13",
       "trigger": "event",
@@ -42378,7 +42378,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_14",
-    "source": "work/base-remaster/cast/sprite.md:691 #ca52a84d7a9d7b11",
+    "source": "work/base-remaster/cast/sprite.md:693 #ca52a84d7a9d7b11",
     "data": {
       "title": "br_sprite_daily_14",
       "trigger": "event",
@@ -42446,7 +42446,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_16",
-    "source": "work/base-remaster/cast/sprite.md:743 #75dcbfbdd00b457e",
+    "source": "work/base-remaster/cast/sprite.md:745 #75dcbfbdd00b457e",
     "data": {
       "title": "br_sprite_daily_16",
       "trigger": "event",
@@ -42514,7 +42514,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_17",
-    "source": "work/base-remaster/cast/sprite.md:769 #a00e4dde46a98e02",
+    "source": "work/base-remaster/cast/sprite.md:771 #a00e4dde46a98e02",
     "data": {
       "title": "br_sprite_daily_17",
       "trigger": "event",
@@ -42582,7 +42582,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_19",
-    "source": "work/base-remaster/cast/sprite.md:821 #20336b236304ab33",
+    "source": "work/base-remaster/cast/sprite.md:823 #20336b236304ab33",
     "data": {
       "title": "br_sprite_daily_19",
       "trigger": "event",
@@ -42648,7 +42648,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_20",
-    "source": "work/base-remaster/cast/sprite.md:847 #bf298ce47f7acbbb",
+    "source": "work/base-remaster/cast/sprite.md:849 #bf298ce47f7acbbb",
     "data": {
       "title": "br_sprite_daily_20",
       "trigger": "event",

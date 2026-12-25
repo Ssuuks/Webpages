@@ -1976,7 +1976,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "제가 앞장설게요. 따라오세요.",
+            "text": "내가 앞장설게. 따라와.",
             "visual": {
               "background": "p04-forest",
               "actors": [
@@ -2107,7 +2107,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "그래요?",
+            "text": "그래?",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -2343,7 +2343,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "그럼 제가 그냥 주워 온 돌은요?",
+            "text": "그럼 내가 그냥 주워 온 돌은?",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -2381,7 +2381,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "다행이다. 문 고이는 데 쓰고 있었어요.",
+            "text": "다행이다. 문 고이는 데 쓰고 있었거든.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -2725,7 +2725,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "언니를 구할 방법은 없었을까요?",
+            "text": "언니를 구할 방법은 없었을까?",
             "visual": {
               "background": "p04-memorial",
               "actors": [
@@ -2769,7 +2769,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "……조금만 더 있다 가도 돼요?",
+            "text": "……조금만 더 있다 가도 돼?",
             "visual": {
               "background": "p04-memorial",
               "actors": [
@@ -5900,7 +5900,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "밑에요. 종이가 커서 잎이 안 떨어져요.",
+            "text": "밑에. 종이가 커서 잎이 안 떨어져.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -5928,7 +5928,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "앗. 그럼 내일은 걷어드릴게요.",
+            "text": "앗. 그럼 내일은 걷어 줄게.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -6169,7 +6169,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "이름은 제가 다 외워요. 한 명도 안 빼먹을게요.",
+            "text": "이름은 내가 다 외워. 한 명도 안 빼먹을게.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -6785,7 +6785,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "여기면 매일 닦을 수 있어요.",
+            "text": "여기면 매일 닦을 수 있어.",
             "visual": {
               "background": "town-plaza",
               "actors": [

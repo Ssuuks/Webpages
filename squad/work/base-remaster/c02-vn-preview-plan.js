@@ -275,7 +275,7 @@ export const C02_VN_PLAN = {
       f('- (준비) ','마지막 출격 날, 다들 하나씩 들고 나왔다.','narr','town-plaza'),
       f('- 영차: “출구 경첩',0,'newt','town-plaza'), f('- 으뜸: “유도등 여분',0,'eutteum','town-plaza'),
       f('- 방울: “무전기는 두',0,'penguin','town-plaza',show('penguin:happy')), f('- 보리: “오래 서 계셨',0,'bori','town-plaza'),
-      f('- 이슬: “이름은 제가',0,'sprite','town-plaza',show('sprite:serious')), f('- 쪽지: “촌장님이 부르시면',0,'cat','town-plaza'),
+      f('- 이슬: “이름은 내가',0,'sprite','town-plaza',show('sprite:serious')), f('- 쪽지: “촌장님이 부르시면',0,'cat','town-plaza'),
       f('- (표) ','짤랑이 손으로 쓴 표 한 묶음을 내밀었다.','narr','town-plaza',show('puppy:serious')), f('- 짤랑: “마흔한 장이에요.',0,'puppy','town-plaza',show('puppy:serious')),
       f('- 모루: “길은 제가',0,'fox','town-plaza',show('fox:serious')), f('- 나비: “……뒤는 내가',0,'nabi','town-plaza',show('nabi:serious')),
       f('- 뭉치: “좋아! 이번엔',0,'mungchi','town-plaza',show('mungchi:signature')), f('- (자리) ','나는 출구를 맡았다.','narr','town-plaza'),
