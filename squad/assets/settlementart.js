@@ -50,14 +50,24 @@ const watchBusts = () => typeof IntersectionObserver === 'function' ? new Inters
   for (const { target, isIntersecting } of entries) {
     const job = bustWaiting.get(target);
     if (!job) continue;
+    if (!target.isConnected) { disposeBust(target); continue; }
     clearTimeout(job.timer);
-    if (isIntersecting) job.timer = setTimeout(() => { stopWaiting(target); job.start(); }, job.wait);
+    if (isIntersecting) job.timer = setTimeout(() => {
+      if (bustWaiting.get(target) !== job) return;
+      if (!target.isConnected) { disposeBust(target); return; }
+      stopWaiting(target); job.start();
+    }, job.wait);
   }
 }) : null;
 function stopWaiting(img) {
   clearTimeout(bustWaiting.get(img)?.timer);
   bustWaiting.delete(img);
   bustWatch?.unobserve(img);
+}
+/** 화면에서 없앨 상반신: 관찰과 지연 요청을 정리한다. */
+export function disposeBust(img) {
+  stopWaiting(img);
+  delete img.dataset.bust;
 }
 /** 그림 요소에 상반신을 그린다. 그릴 그림이 없으면 숨기고 false. */
 export function paintBust(img, id, mood = 'base', still = () => false) {
@@ -255,6 +265,7 @@ export function speakerLine(el, line, name = '', withFace = true) {
 export function guideLine(el, bust, line, name, { joined = false, still } = {}) {
   const shown = !!line && joined && paintBust(bust, line.who, line.mood, still);
   bust.hidden = !shown;
+  if (!shown) disposeBust(bust);
   bust.parentElement?.toggleAttribute('data-bust', shown);
   speakerLine(el, line, name, !shown);
 }
@@ -262,6 +273,7 @@ export function guideLine(el, bust, line, name, { joined = false, still } = {}) 
 export function resultGuide(el, bust, line, name, { joined = false, actor = '', won = false, still } = {}) {
   const who = joined ? line.who : actor;
   bust.hidden = !(who && paintBust(bust, who, (joined && line.mood) || (won ? 'happy' : 'sad'), still));
+  if (bust.hidden) disposeBust(bust);
   speakerLine(el, line, name, bust.hidden || who !== line.who);
 }
 /* '결과 — 덧붙이는 말'을 두 줄로: 앞은 그대로, 뒤는 아래 작은 줄 */

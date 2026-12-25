@@ -1,6 +1,7 @@
 /* SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · 동료 편성 · 부대 강화)의 표시 계층.
    상태는 읽기만 하고, 바꾸는 일은 기존 명령(M02 raise-lead · set-lead · set-support · buy-slot, 강화 구매)과
    기존 화면 이동(openBuilding)으로만 한다. 새 저장 · 규칙 · 라우터 없음. 바깥 글자는 textContent로만 넣는다. */
+import { disposeBust } from './settlementart.js';
 import { keepTogether } from './text-lines.js';
 /** 훈련소 화면(영웅 · 편성 · 강화 · 탄종 · 연구)을 만든다. */
 export function createTrainingView(ctx) {
@@ -371,6 +372,8 @@ export function createTrainingView(ctx) {
     const old = box.querySelector('.ssd-scroll');
     watchers.get(old)?.observer.disconnect();
     const top = box.dataset.tab === tab ? old?.scrollTop || 0 : 0;
+    const oldActor = box.querySelector('img.ssd-actor.bust');
+    if (oldActor) disposeBust(oldActor);
     box.replaceChildren();
     const screen = document.getElementById(screenId);
     const on = screen?.dataset.villageGroup === 'training' && ['status', 'hero', 'upg'].includes(tab);

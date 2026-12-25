@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {BUST_TOP,formationPortrait,guideLine,paintBust,resultGuide,warmBusts} from '../../assets/settlementart.js';
+import {BUST_TOP,disposeBust,formationPortrait,guideLine,paintBust,resultGuide,warmBusts} from '../../assets/settlementart.js';
 import {PRODUCT_IMAGE_ROLES} from '../../assets/product-image-art.generated.js';
 import {RAID_LINES} from '../../assets/story.js';
 import {VN_STILLS} from '../../assets/vn-pose.js';
@@ -128,7 +128,7 @@ async function bustStage(run){
   globalThis.setTimeout=f=>{stageNow.timers.set(++at,f);return at;};
   globalThis.clearTimeout=id=>stageNow.timers.delete(id);
   globalThis.IntersectionObserver=FakeObserver;
-  const img=()=>({dataset:{},hidden:true,onScreen:true,classList:{add(){}},style:{setProperty(){}},removeAttribute(){this.src=undefined;}});
+  const img=()=>({dataset:{},hidden:true,onScreen:true,isConnected:true,classList:{add(){}},style:{setProperty(){}},removeAttribute(){this.src=undefined;}});
   const settle=async()=>{for(let i=0;i<5;i++)await null;};
   const done=async(i,ok=true)=>{ok?loads.at(i).onload():loads.at(i).onerror();await settle();};
   const see=()=>FakeObserver.see();
@@ -165,6 +165,16 @@ test('a hidden tab or a screen left early downloads nothing, and the motion star
   const left=img(),n=loads.length;paintBust(left,'fox','base');see();left.onScreen=false;wait();
   assert.equal(loads.length,n,'기다리는 동안 화면을 떠나면 받지 않는다');assert.equal(left.src,role('fox','base','still'));
   left.onScreen=true;paintBust(left,'fox','base');wait();assert.equal(loads.length,n+1,'돌아오면 받는다');
+  const count=()=>[...FakeObserver.all].reduce((sum,o)=>sum+o.targets.size,0);
+  const before=count(), requests=loads.length;
+  for(let i=0;i<100;i++){
+    const removed=img();paintBust(removed,'fox','serious');see();
+    disposeBust(removed);removed.isConnected=false; // 훈련소 재렌더
+  }
+  const detached=img();paintBust(detached,'fox','serious');see();
+  detached.isConnected=false;detached.onScreen=false;wait();
+  assert.equal(count(),before,'없어진 그림은 관찰 대상에 남지 않는다');
+  assert.equal(loads.length,requests,'없어진 그림의 모션은 받지 않는다');
 }));
 
 test('result motions are fetched one at a time during battle, and stop when stilled or no longer needed',()=>bustStage(async({img,loads,done,wait})=>{

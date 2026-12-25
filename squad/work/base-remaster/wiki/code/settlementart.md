@@ -13,6 +13,7 @@
 | `campfireActor` | 공개 |  | Campfire only: keep the existing static portrait visible while the selected joined hero's animated WebP loads |
 | `dashText` | 공개 |  | '결과 — 덧붙이는 말'을 두 줄로: 앞은 그대로, 뒤는 아래 작은 줄 |
 | `defenseBadge` | 공개 |  | 방어시설 상태를 적은 작은 표시를 만든다 |
+| `disposeBust` | 공개 |  | 화면에서 없앨 상반신: 관찰과 지연 요청을 정리한다 |
 | `formationClip` |  |  |  |
 | `formationPortrait` | 공개 |  | Same approved still for both formation screens; optional explicit play only in the detail pane |
 | `guideLine` | 공개 |  | 방어 화면 안내 인물: 말하는 사람이 합류한 영웅이면 상반신을 세우고, 주민이면 얼굴과 대사만 |
