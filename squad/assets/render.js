@@ -1266,6 +1266,14 @@ export function createRenderer(cvs, opt = {}) {
   const ground = createGround();
   let BW = 0, BH = 0, VW = 0, VH = 0, K = 1, dpr = 1, cssPer = 1, cssW = 0, cssH = 0;
   let liveHud=false,bossHudAnchor=null,countHudAnchor=null;   // countHudAnchor: 부대 숫자 칸의 CSS 자리(되살릴 병력을 그 밑에 붙인다)
+  /** 길 위의 자리(가운데 x·z, 폭 w, 키 h — m)가 지금 화면에서 차지하는 네모(CSS px). 카메라 밖이면 null. */
+  function screenBox({x,z,w=1,h=1}){
+    if(!project(view,x-w/2,0,z))return null;
+    const left=P.x*cssPer,bottom=P.y*cssPer;
+    if(!project(view,x+w/2,0,z))return null;
+    const right=P.x*cssPer;
+    return project(view,x,h,z)?{left,right,top:P.y*cssPer,bottom}:null;
+  }
   function setLiveHud(on){const next=!!on;if(next!==liveHud){liveHud=next;bossHudAnchor=null;dirty=true;}}
   let img = null, u32 = null, pixelScale = 1;
   const groundView = makeView();
@@ -5227,7 +5235,7 @@ export function createRenderer(cvs, opt = {}) {
     if (Math.abs(target - pillA) < 0.02) pillA = target;
     pill.on = true; pill.x0 = x; pill.x1 = x + w; pill.y0 = top; pill.y1 = y + h + 2;   // 안 그릴 때도 자리는 남긴다(떠오르는 숫자 기준)
     if (pillA <= 0) return;
-    if (liveHud) countHudAnchor = { left: x * cssPer, right: (x + w) * cssPer, y: (y + h + 1) * cssPer, side, alpha: pillA };
+    if (liveHud) countHudAnchor = { left: x * cssPer, right: (x + w) * cssPer, y: (y + h + 1) * cssPer, top: top * cssPer, side, alpha: pillA };
     ctx.globalAlpha = pillA;
     ctx.fillStyle = OUT;
     ctx.fillRect(x + 2, y, w - 4, h); ctx.fillRect(x, y + 2, w, h - 4); ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
@@ -7317,7 +7325,7 @@ export function createRenderer(cvs, opt = {}) {
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
     get skillIntroActive() { return cut !== null; },
-    setLiveHud,setSkillAvoidRect,setFormationHudTop,get countHudAnchor(){return countHudAnchor;},get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
+    screenBox,setLiveHud,setSkillAvoidRect,setFormationHudTop,get countHudAnchor(){return countHudAnchor;},get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
     portrait, petFace, icon, ready, prepBiome, prepBoss, prepareEntryArt, burst: burstCompat, float: floatCompat,
     get info() {
       return {

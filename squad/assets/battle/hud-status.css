@@ -59,7 +59,7 @@
 #skillBtn #skillLbl{left:auto;right:0;transform:none;width:max-content;min-width:76px;max-width:112px;text-align:center;box-sizing:border-box;white-space:normal}
 /* The ready reinforcement number stays next to the skill name, not inside the mode toggle. */
 #skillBtn #skillLbl.has-gain{max-width:min(180px,calc(100vw - 24px));white-space:nowrap}
-body:has(#guide:not([hidden])) #skillBtn,body:has(#guide:not([hidden])) #skillMode{visibility:hidden}
+body:has(#guide:not([hidden])) #skillBtn:not(.guide-shown),body:has(#guide:not([hidden])):not(:has(#skillBtn.guide-shown)) #skillMode{visibility:hidden}
 @media(min-width:800px){
   #skillBtn,#skillMode{--skill-right:max(10px,calc((100vw - 760px)/2),env(safe-area-inset-right))}
 }

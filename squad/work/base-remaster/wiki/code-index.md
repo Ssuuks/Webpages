@@ -98,6 +98,7 @@
 - [gate.js](code/battle/gate.md) — Semantic operation tags; serialized gate rows and historical fallback are unchanged
 - [geometry.js](code/battle/geometry.md) — B01 collision/motion primitives, extracted from pinned main core.js
 - [growth.js](code/battle/growth.md) — 전투 성장 V3의 공식과 계수
+- [guides.js](code/battle/guides.md) — In-battle guides: which rule to explain, when, and what to point at
 - [hero-auto.js](code/battle/hero-auto.md) — Player opt-in timing only
 - [hud-status.js](code/battle/hud-status.md) — Shared read-only HUD presentation; never queries or advances the battle session
 - [product.js](code/battle/product.md) — CD-E06 T: the sole production Catalog assembly

@@ -287,6 +287,7 @@
 - `resizeSurface`
 - `ring`
 - `scenery`
+- `screenBox`
 - `screenFlash`
 - `selectFillers`
 - `selectVfx`

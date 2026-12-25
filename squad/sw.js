@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.141.1';
+const VERSION = 'squad-v2.142.1';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -239,7 +239,7 @@ const SHELL = [
   './assets/app/app.js', './assets/app/backup.js', './assets/app/catalog.js', './assets/app/commands.js', './assets/app/game.js',
   './assets/app/memory.js', './assets/app/owners.js', './assets/app/product.js', './assets/app/writer.js',
   './assets/kernel/hash.js', './assets/kernel/rng.js', './assets/kernel/math.js', './assets/kernel/contracts.js',
-  './assets/battle/hud-status.js', './assets/battle/hud-status.css',
+  './assets/battle/guides.js', './assets/battle/hud-status.js', './assets/battle/hud-status.css',
   './assets/battle/geometry.js', './assets/battle/terrain.js',
   './assets/battle/gate.js',
   './assets/catalog/combat-tuning.js',

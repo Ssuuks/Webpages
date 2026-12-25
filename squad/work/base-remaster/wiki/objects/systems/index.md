@@ -11,6 +11,7 @@
 - [대장 스킬 자동 발동](hero-automation.md)
 - [보스 전투·경고](boss-duel.md)
 - [전투 HUD](battle-hud.md)
+- [전투 안내](battle-guides.md)
 - [HD3 전투 표시](battle-presentation.md)
 - [마을 홈](village-home.md)
 - [동료·편성·지원](formation-roster.md)
