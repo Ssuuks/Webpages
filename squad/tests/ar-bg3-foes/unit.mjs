@@ -162,3 +162,39 @@ test('cart and heavy bomber tuning preserves authored map pacing and raises only
   assert.equal(bomber.hp,45);assert.ok(Math.abs(bomber.speed*bomber.moveScale-2.8)<1e-8);
   assert.ok(Math.abs(bomber.speed*bomber.moveScale*bomber.steer.rush.mul-4.48)<1e-8);
 });
+
+test('toxic zombie warning, harmful puddle and expiry follow the actual BR queue, including restore',async()=>{
+  const {launchLab,labContent}=await import('../../testlab/encounter.js');
+  const {syncCampaignView,newCampaignDisplay}=await import('../../assets/battle/campaign-view.js');
+  const {restoreCampaignSession}=await import('../../assets/battle/campaign-session.js');
+  const {hitShapes}=await import('../../assets/core.js');
+  const opts={scenario:'foe',level:40,foe:'toxic',foeCount:5,troops:80,fire:5};
+  const {session,screen,level}=launchLab(labContent,opts);
+  let warning=false,active=false,expired=false,checkedRestore=false;const seen=new Set();
+  for(let i=0;i<250&&!session.result();i++){
+    session.step({tx:0});const v=session.view(),digest=session.checkpoint();
+    syncCampaignView(screen,session,{events:true});
+    assert.deepEqual(session.checkpoint(),digest,'presentation cannot change checkpoint');
+    const areas=v.toxicZones??[];
+    assert.equal(screen.pools.length,areas.length);
+    for(const a of areas){
+      const p=screen.pools.find(x=>x.id===a.id);assert.ok(p);
+      assert.equal(p.radius,1.5);assert.equal(p.x,a.x);assert.equal(p.z,a.z);
+      assert.ok(Math.abs(p.T-.8)<1e-9);assert.ok(Math.abs(a.until-a.from-2)<1e-9);
+      assert.equal(p.t,Math.max(0,a.from-v.t));assert.equal(p.life,Math.max(0,a.until-v.t));
+      const cue=screen.ev.filter(e=>e.t==='pool'&&e.x===a.x&&e.z===a.z);
+      assert.equal(cue.length,seen.has(a.id)?0:1);seen.add(a.id);
+      if(p.t>0)warning=true;else {
+        active=true;assert.ok(hitShapes(screen).some(h=>h.k==='pool'&&h.x0===a.x-a.radius&&h.x1===a.x+a.radius&&h.z0===a.z-a.radius&&h.z1===a.z+a.radius));
+      }
+    }
+    if(warning&&active&&!areas.length)expired=true;
+    if(active&&!checkedRestore&&areas.length){
+      const restored=restoreCampaignSession({content:labContent,checkpoint:session.checkpoint()});
+      const fresh=newCampaignDisplay(level);syncCampaignView(fresh,restored);
+      assert.deepEqual(fresh.pools,screen.pools);assert.ok(!fresh.ev.some(e=>e.t==='pool'));
+      checkedRestore=true;
+    }
+  }
+  assert.ok(warning&&active&&expired&&checkedRestore);assert.ok(seen.size>=1);assert.ok(session.view().losses.toxin>0);
+});

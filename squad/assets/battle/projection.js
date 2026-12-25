@@ -28,6 +28,8 @@ const marchView = (beat, e, t) => {
   return { ...(march.halt ? { speed: 0 } : {}), march };
 };
 const len = q => (q ? q.value : undefined);
+const TOXIC_POOL = 'l2ability:c-toxic-pool';
+const TOXIC_ABILITIES = new Set([TOXIC_POOL]);
 const FLAME_ABILITIES = new Set(['l2ability:ally-special-flame','l2ability:ally-special-flame-lv2','l2ability:ally-special-flame-lv3']);
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
  *  Boss strike/charge: shape at the fixed point from the fixed origin (ox/oz). Summon: a marker only (no damage shape). */
@@ -77,6 +79,8 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     kills+=n;
   }
   const flameZones=l2.fixedCircleAreas?.(FLAME_ABILITIES)??[];
+  const toxicAreas=l2.fixedCircleAreas?.(TOXIC_ABILITIES)??[];
+  const toxicZones=toxicAreas.length?toxicAreas.map(a=>({...a,warning:len(content.l2.require('l2ability',TOXIC_POOL).data.delivery.delay)})):[];
   return deepFreeze({
     ...(b?.sweep?{bossCorrosion:activeSweepZones(b,st.clock.t).map(z=>({...z}))}:{}),
     ...(growthPace ? {growth:growthFacts(st.growth,sq,hero?.def,growthPace,crowd)} : {}),
@@ -121,6 +125,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role),
       chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null, ...(b.duel ? { look: def(b.def).look ?? null, duel: duelView(st, l2, def, b) } : {}) } : null,
     ...(flameZones.length ? { flameZones } : {}),
+    ...(toxicZones.length ? { toxicZones } : {}),
     spitFlights:l2.pendingFixedImpacts('l2ability:c-spit').map(p=>({
       ...p, radius:len(content.l2.require('l2ability','l2ability:c-spit').data.shape.radius),
       sourceId:(st.registry[p.src]??st.tombstones[p.src])?.id??null,
