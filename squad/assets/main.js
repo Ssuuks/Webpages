@@ -4778,7 +4778,7 @@ function handleEvents(ev) {
         if (tipKey === 'heroReady' && !$('tip').hidden) { $('tip').hidden = true; tipUntil = 0; }
         break;
       case 'spitFire': tip('spit', '땅에 초록 표시가 보이면 옆으로 피하세요'); break;
-      case 'pool': sfx.boom(); tip('pool', '보라 좀비가 쓰러진 자리는 위험해요 — 웅덩이를 피하세요'); break;
+      case 'pool': sfx.boom(); tip('pool', '오염 좀비가 쓰러진 자리는 위험해요 — 웅덩이를 피하세요'); break;
       case 'poolHit': sfx.hurt(); vibe(30); break;
       case 'split': tip('split', '주황 좀비는 쓰러지면 갈라져요 — 멀리서 잡으세요'); break;
       case 'fork': {
@@ -4995,7 +4995,7 @@ const CAUSE = {
   wall: ['바리케이드에 부딪혀 전멸했어요', '숫자가 작은 벽을 골라 쏘면서 지나가세요'],
   saw: ['톱날에 휘말렸어요', '톱날이 움직이는 범위 밖으로 피하세요'],
   spit: ['독침에 당했어요', '초록 표시가 보이면 바로 옆으로 피하세요'],
-  pool: ['오염 웅덩이를 밟았어요', '보라 좀비가 쓰러진 자리를 피하세요'],
+  pool: ['오염 웅덩이를 밟았어요', '오염 좀비가 쓰러진 자리를 피하세요'],
   boss: ['보스를 막지 못했어요', '빨간 구역을 피하고 보스 정면에 서세요'],
   'boss-clash': ['보스를 막지 못했어요', '빨간 구역을 피하고 보스 정면에 서세요'],
   wipe: ['병력이 모두 사라졌어요', '편성을 정비하고 다시 도전하세요'],
