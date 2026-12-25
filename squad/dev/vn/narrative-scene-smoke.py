@@ -33,7 +33,7 @@ boss_links = [
     ("boss-p03-l15", "boss_p03_l15", "jangchang", "p03-street"),
     ("boss-p04-l05", "boss_p04_l05", "bogeul", "p04-forest"),
     ("boss-p04-l10", "boss_p04_l10", "bogeul", "p04-forest"),
-    ("boss-p04-l16", "boss_p04_l16", "bogeul", "p04-memorial"),
+    ("boss-p04-l16", "boss_p04_l16", "bogeul", "p04-forest"),
     ("boss-p05-l05", "boss_p05_l05", "hareuruk", "p05-workshop"),
     ("boss-p05-l10", "boss_p05_l10", "hareuruk", "p05-plant"),
     ("boss-p05-l16", "boss_p05_l16", "hareuruk", "p05-plant"),
@@ -44,15 +44,15 @@ boss_links = [
 # Final-stage scenes: the usual form shouts, then turns into the king on screen and stays that way.
 turns = [
     ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "아직 안 왔어!!", "온몸의 금마다 보랏빛이 번졌다", "다 모일 때까지"),
-    ("king-p02-turn", "narrative-scene:c1p02_bingsu_before", "bingsu", "p02-watchtower", "하나씩 불렀다", "얼음 속으로 보랏빛이 번졌다", "그 둘은 내 쪽이다"),
+    ("king-p02-turn", "narrative-scene:c1p02_bingsu_before", "bingsu", "p02-watchtower", "점호!! 하나!!", "얼음 속으로 보랏빛이 번졌다", "둘은 남아라"),
     ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "원래대로!! 돌려놔!!", "창문마다 보랏빛 불이 켜졌다", "누가 허락했지"),
-    ("king-p04-turn", "narrative-scene:c1p04_bogeul_last", "bogeul", "p04-memorial", "이름…… 아파", "갓 아래로 보랏빛이 번졌다", "너도 덮어 줄게"),
+    ("king-p04-turn", "narrative-scene:c1p04_bogeul_last", "bogeul", "p04-forest", "잊어~ 잊어~", "갓 아래로 보랏빛이 번졌다", "하나도 안 아파"),
     ("king-p05", "narrative-scene:c1p05_ep5", "hareuruk", "p05-plant", "곱슬머리!! 돌려!!", "철판 틈마다 보랏빛이 번졌다", "덜 해서 그래"),
     ("king-p06", "br_p06_empty_costume", "gomgom", "p06-plaza", "허리를 숙이고 손을 내밀었다", "실밥마다 보랏빛이 번지고", "늘어난 팔이 또 손을 흔들었다"),
 ]
 finals = [
     ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 길을 비켰다"),
-    ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-memorial", "뽀글이가 주저앉았다"),
+    ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-forest", "뽀글이가 푹 꺼졌다"),
 ]
 cases = [
     {"name": "prologue", "scene": "prologue", "sizes": all_sizes, "steps": [
