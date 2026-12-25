@@ -396,8 +396,8 @@ function hashInt(n) {
 }
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
-// BR 오염 웅덩이는 실제 월드 원을 투영한다. 고정 화면 타원은 앞뒤 반경이 어긋난다.
-function traceBattleToxicCircle(ctx, view, x, z, radius) {
+// BR 바닥 위험 영역은 실제 월드 원을 투영한다. 고정 화면 타원은 앞뒤 반경이 어긋난다.
+function traceBattleGroundCircle(ctx, view, x, z, radius) {
   const points = [];
   for (let i = 0; i < 40; i++) {
     const a = i * Math.PI / 20;
@@ -415,19 +415,19 @@ export function drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt) {
   try {
     if (pl.t > 0) {
       const k = clamp(1 - (pl.t - lag) / (pl.T || 1), 0, 1);
-      if (k > 0 && traceBattleToxicCircle(ctx, view, pl.x, pl.z, radius * k)) {
+      if (k > 0 && traceBattleGroundCircle(ctx, view, pl.x, pl.z, radius * k)) {
         ctx.fillStyle = '#B26BFF'; ctx.globalAlpha = pl.hit ? 0.12 : 0.18 + 0.2 * k; ctx.fill();
       }
-      if (traceBattleToxicCircle(ctx, view, pl.x, pl.z, radius)) {
+      if (traceBattleGroundCircle(ctx, view, pl.x, pl.z, radius)) {
         ctx.strokeStyle = (((time * 10) | 0) & 1) ? '#F1DCFF' : '#B26BFF';
         ctx.globalAlpha = pl.hit ? 0.35 : 1; ctx.lineWidth = 1; ctx.stroke();
       }
       return;
     }
-    const outer = traceBattleToxicCircle(ctx, view, pl.x, pl.z, radius);
+    const outer = traceBattleGroundCircle(ctx, view, pl.x, pl.z, radius);
     if (!outer) return;
     ctx.fillStyle = '#6B2FB8'; ctx.globalAlpha = 0.62; ctx.fill();
-    if (traceBattleToxicCircle(ctx, view, pl.x, pl.z, radius * 0.62)) {
+    if (traceBattleGroundCircle(ctx, view, pl.x, pl.z, radius * 0.62)) {
       ctx.fillStyle = '#B26BFF'; ctx.globalAlpha = 0.8; ctx.fill();
     }
     // Reuse the same projected outline for texture, clipping, and the visible perimeter.
@@ -456,6 +456,37 @@ export function drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt) {
     }
   } finally { ctx.restore(); }
 }
+/** 불 좀비의 발자국과 사망 불: 실제 피해 원의 시작·종료를 그대로 표시한다.
+ * 저사양에서도 위험 범위와 불꽃은 남기고, 아군 화염병 던지기 이벤트는 만들지 않는다. */
+export function drawBattleEnemyFire(ctx, view, area, now, reduce=false) {
+  if (now > area.until) return;
+  const {x,z,radius,id,from,warning}=area, active=now>=from;
+  const progress=active?1:clamp(1-(from-now)/Math.max(warning,1e-6),0,1);
+  ctx.save();
+  try {
+    if (!traceBattleGroundCircle(ctx,view,x,z,radius)) return;
+    ctx.fillStyle=active?FIRE_COL.deep:'#E84226';
+    ctx.globalAlpha=active?.68:.22+.2*progress; ctx.fill();
+    ctx.strokeStyle=active?'#FF7347':'#FF5A36';ctx.globalAlpha=1;ctx.lineWidth=1;ctx.stroke();
+    if (!active) return;
+    if (traceBattleGroundCircle(ctx,view,x,z,radius*.62)) {
+      ctx.fillStyle=FIRE_COL.lo;ctx.globalAlpha=reduce?.8:.68+.14*Math.cos((now-from)*Math.PI*4);ctx.fill();
+    }
+    // A few bounded, deterministic pixel flames within the actual danger circle.
+    ctx.globalAlpha=1;
+    for(let i=0;i<3;i++){
+      const a=(id*.71+i*Math.PI*2/3),r=radius*.44;
+      if(!project(view,x+Math.cos(a)*r,.02,z+Math.sin(a)*r))continue;
+      const sx=Math.round(P.x),sy=Math.round(P.y),size=Math.max(2,Math.min(7,Math.round(P.s*.18)));
+      const sway=reduce?0:((Math.floor((now-from)*8)+i+id)&1);
+      const height=size+sway;
+      ctx.fillStyle=FIRE_COL.lo;ctx.fillRect(sx-1,sy-height,3,height);
+      ctx.fillStyle=FIRE_COL.horn;ctx.fillRect(sx,sy-height+1,1,Math.max(1,height-2));
+      ctx.fillStyle=FIRE_COL.edge;ctx.fillRect(sx,sy-2,1,1);
+    }
+  } finally {ctx.restore();}
+}
+
 
 
 /* 분대 대형(SIM 8 충돌 크기 + 합친 병사): 그린 무리 = 시뮬레이션의 분대 몸 — 줄마다 왼쪽 끝 그림의 왼쪽 가장자리가 −R, 오른쪽 끝이 +R,
@@ -5935,6 +5966,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.restore();
     }
     for(const area of s.battleFlameZones??[]) drawBattleFlame(area,s.t);
+    for(const area of s.enemyFireZones??[]) drawBattleEnemyFire(ctx,view,area,s.t,reduce);
     for (const sp of s.spits) {
       if (!project(view, sp.x, 0.02, sp.z)) continue;
       const k = clamp(1 - (sp.t + lag) / (sp.T || 1), 0, 1);

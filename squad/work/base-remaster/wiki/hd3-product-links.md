@@ -84,6 +84,10 @@
 
 특수병의 [능력 정의](../../../assets/catalog/battle-allies.js) → [L2 고정 펄스 영역](../../../assets/battle/l2/engine.js) → [BR 표시 투영](../../../assets/battle/projection.js) → [전투 화면 연결](../../../assets/battle/campaign-view.js) → [병·불바닥](../../../assets/render.js). 병은 새 지대가 확정된 순간에만 보이고, 활성 지대가 저장에서 돌아올 때는 바닥만 복원한다. 지대 반경과 마지막 펄스는 L2가 소유하며 렌더러가 피해나 지속시간을 예약하지 않는다. 맵의 기존 불 구역과는 별개다. [재현 단위 시험](../../../tests/ar-bg3/special-flame.mjs) · [전후열 시험](../../../tests/ar-bg3/special-rows.mjs). 특수병은 본대 왼쪽 폭 안의 전열(화염병·로켓병)과 후열(의무병·저격수)에 엇갈려 선다. 후열 영웅은 실제 표시된 본대 마지막 줄을 기준으로 왼쪽 뒤에 붙으며 하단 HUD 위에 머문다. 둘 다 표시 위치이며 공격 원점이나 고정 방어 대열은 바뀌지 않는다.
 
+## 불 좀비의 불바닥
+
+[불 좀비 능력 정의](../../../assets/catalog/battle-foes.js)의 fire-trail·fire-death → [L2 고정 펄스 영역](../../../assets/battle/l2/engine.js) → [BR 표시 투영](../../../assets/battle/projection.js)의 enemyFireZones → [전투 화면 연결](../../../assets/battle/campaign-view.js) → [실제 원의 예고·불꽃](../../../assets/render.js). 이동 중 불은 반경 0.8m·예고 0.1초·첫 펄스부터 마지막까지 1.5초, 사망 불은 반경 1.2m·예고 0.2초·2초다. 저사양에서도 위험 원이 남고 저장 재개 시 현재 영역만 복원된다. 아군 화염병의 투척이나 피해를 추가하지 않는다. [회귀 시험](../../../tests/ar-bg3-foes/unit.mjs).
+
 ## 특수병과 철창·보급 상자
 
 [아트 진입점](art.md) · [승인 아트 대장](../../../art-concepts/ART-DELIVERY.json) · [병사 SD 제작 입력](../../../art-concepts/bg3-sd-roster-v2/engine-pilots/soldier-motion-review/README.md)
