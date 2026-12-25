@@ -729,7 +729,8 @@ function runtime(cfg, content, st0, l20, ports) {
       const hero=st.forces.hero?.id===r.src?st.forces.hero:null;
       const source=special?'special':hero?'hero':null;
       cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability,
-        ...(source?{source,sourceId:r.src,sourceDef:(special??hero).def,sourceOrder:special?.order??null}:{}) });
+        ...(source?{source,sourceId:r.src,sourceDef:(special??hero).def,sourceOrder:special?.order??null}:{}),
+        ...(r.kind==='facility'?{facility:st.raidFac.list.findIndex(f=>f.id===r.src),...(Number.isFinite(r.x)?{x:r.x,z:r.z}:{})}:{}) });
     }
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.

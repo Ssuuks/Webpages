@@ -584,6 +584,7 @@ export function createRaidView(ctx) {
       for (const id of res.open) li(ul, `새 분대: ${CLASS[id].name} — 막사에서 모집해요`);
       const recs = Object.keys(res.rec).map((k) => REC[k]);
       if (recs.length) li(ul, `새 기록: ${recs.join(' · ')}`);
+      if (s.folkJoined) li(ul, `함께 싸운 주민 ${s.folkJoined}명`);
       const back = s.raid.front ? 0 : raidBellReturned(s,d);
       li(ul, `남은 병력 ${s.squad.n}명(나갈 때 ${(run && run.start) || s.squad.n}명)${back ? ` · 종탑 소리에 ${back}명이 돌아왔어요` : ''}`);
     } else {

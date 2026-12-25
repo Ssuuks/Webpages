@@ -167,6 +167,7 @@
 - `drawFloats`
 - `drawFoe`
 - `drawFoeBars`
+- `drawFolk`
 - `drawFx`
 - `drawHero`
 - `drawHeroOver`

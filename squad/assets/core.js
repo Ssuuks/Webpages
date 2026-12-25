@@ -2955,6 +2955,9 @@ export const RAID = {
   fix: { plan: ['gate', 'drill', 'gate'], mul: 0.55, bossKill: 4 },
   // 단계 6(STORY.md 7.4): 시설 · 소모품의 판 효과 — newRaid 옵션이 있을 때만(없으면 판 그대로)
   fac: { wall: 0.05, lamp: 0.035, flare: 0.15, guardN: 0.1 },
+  // 홀린 주민(2026-12-26 사용자 결정): 적 사이에 섞여 걸어오고, 맞으러 간 쪽이면 부대에 합류한다. 놓쳐도 마을로 들어가 손해가 없다.
+  // groups 무리가 우두머리가 나오기 전에 고르게 온다. 한 무리 = 시작 병력 × frac(min명 이상), lanes = 걷는 자리(m), reach = 맞이하는 폭(m)
+  folk: { groups: 4, frac: 0.1, min: 2, first: 3, speed: 4.5, reach: 1.8, meetZ: 1.2, homeZ: -6, lanes: [-3, 2.8, -1.4, 3.2] },
 };
 
 /* 병과 조 → 방어전의 특수병(공병 · 정찰은 특수병이 아니다 — 공병은 바리케이드, 정찰은 화면에서 행렬을 미리 보인다) */

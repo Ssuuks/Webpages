@@ -3,6 +3,7 @@
 import {DT} from '../kernel/contracts.js';
 import {EDGE} from './geometry.js';
 import {strikeSpan} from './strike-aim.js';
+import {MORTAR_FLIGHT} from '../catalog/battle-facilities.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 // Bodies a boss brings into its own fight: walls draw as the shipped road wall, decoys as the boss itself.
@@ -187,6 +188,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     const live=p.facilities[index];
     if(live&&tail(live.def)===f.id)Object.assign(f,{state:live.state,hp:live.dur,maxHp:live.durMax,contribution:live.contribution});
   });
+  // 홀린 주민(방어전): 자리와 합류 여부는 방어전 판이 정한다.
+  if(session.folk){screen.folk=session.folk();screen.folkJoined=session.folkJoined();}
   if (screen.mode==='raid'&&screen.boss) screen.boss.t=(oldBoss?.t??0)+(events&&oldPhase==='arena'?DT:0);
   screen.stats.kills=p.kills;
   const {spPk,kb,down:_,...activity}=p.activity;
@@ -208,6 +211,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   const end=session.result();
   const ev=[...gateEv];
   if(events){
+    if(liveStep)for(const g of screen.folk??[])if(g.state==='join'&&g.tick===oldTick)ev.push({t:'folkJoin',n:g.n,x:g.x,z:g.z});
     if(oldPhase==='run'&&p.phase==='arena'&&screen.boss)ev.push({t:'boss',x:screen.boss.x,z:screen.boss.z});
     // A boss defeat always gets the existing victory burst, including named encounters.
     // The story can still bring the same character back; this event only drives presentation.
@@ -276,6 +280,16 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       } else if(c.kind==='shotHit')ev.push({...c,t:'shotHit'});
       else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
       else if(c.kind==='heroSkillVfx')ev.push({...c,t:'heroSkillVfx'});
+      else if(liveStep&&screen.raid?.facilities&&(c.kind==='facilityHeal'||c.kind==='facilityBreak'||(c.kind==='allied'&&c.what==='facility'&&c.ok))){
+        // 시설이 실제로 한 일만 그린다. 맨 끝에 덧댄 판 전용 벽은 마을 시설이 아니다.
+        const i=c.facility??c.index,f=screen.raid.facilities[i];if(!f)continue;
+        const at={id:f.id,x:f.x,z:f.z},aim=Number.isFinite(c.x)?{hitX:c.x,hitZ:c.z}:null;
+        if(c.kind==='facilityBreak')ev.push({t:'fac_break',...at});
+        else if(c.kind==='facilityHeal')ev.push({t:f.id==='bell'?'fac_reserve':'fac_stabilize',...at,n:c.n});
+        else if(aim&&f.id==='mortar')ev.push({t:'fac_projectile',...at,...aim,impactTick:p.tick+Math.round(MORTAR_FLIGHT/DT)});
+        else if(aim)ev.push({t:'fac_fire',...at,...aim});
+        else ev.push({t:f.id==='magazine'?'fac_supply':'fac_light',...at});
+      }
       else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:screen.hero.x??q.x,z:screen.hero.z??q.z});
       else if(c.kind==='allied'&&c.ok&&c.source&&(c.what==='basic'||c.what==='targeted'))ev.push({t:'vfxCast',source:c.source,sourceId:c.sourceId,sourceDef:c.sourceDef,sourceOrder:c.sourceOrder,ability:c.ability});
     }

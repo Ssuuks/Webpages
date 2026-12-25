@@ -4726,6 +4726,7 @@ function handleEvents(ev) {
         if (COMBOS[e.id]) tip('combo-' + e.id, `시너지 ${COMBOS[e.id].name}: ${comboLine(e.id)}`);
         break;
       case 'cageOpen': sfx.crate(); break;
+      case 'folkJoin': sfx.join(); vibe(20); break;
       case 'spGet':
         sfx.join();
         vibe(20);

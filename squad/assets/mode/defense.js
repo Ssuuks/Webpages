@@ -64,7 +64,7 @@ export function prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_S
   if (best.engineer) s.raid.wall = Math.max(2, Math.round(n * RAID.wall * best.engineer));
   const wl = clamp(Math.floor(Number(opt.wall)) || 0, 0, 3);
   if (wl) s.raid.wall += Math.max(2, Math.round(n * F.wall * wl));
-  if (opt.fixedFront === true && !s.raid.fix) initRaidFront(s,lamp,lv,{raidRow,raidK,dps});
+  if (opt.fixedFront === true && !s.raid.fix) initRaidFront(s,lamp,lv,{raidRow,raidK,dps,folk:RAID.folk});
   if(dr)s.raid.facilities=resolveFacilityLayout(opt.facilities);
   return s;
 }
@@ -75,16 +75,17 @@ const RAID_FRONT = Object.freeze({ spawnZ: 36, lineZ: -2 });
 
 // D8: all 36 independently verified candidates (Test B, #117 comment 7506558825).
 // Separate from RAID_TABLE: legacy raid/automatic defense must not inherit these.
+// 2026-12-26: 1:6 · 1:8 · 1:9 낮춤 — 방어전은 막아야 다음 레벨이 열리는데 표준 수비대로 이길 수 없던 밤(tools/raid-balance.mjs).
 const RAID_FRONT_TUNE = Object.freeze({
   '1:1': Object.freeze({ wave: 1.23, boss: 1.1 }),
   '1:2': Object.freeze({ wave: 2.2, boss: 1 }),
   '1:3': Object.freeze({ wave: 2, boss: 1 }),
   '1:4': Object.freeze({ wave: 1.487, boss: 1 }),
   '1:5': Object.freeze({ wave: 1.33, boss: 1 }),
-  '1:6': Object.freeze({ wave: 2.2, boss: 1 }),
+  '1:6': Object.freeze({ wave: 1.87, boss: 1 }),
   '1:7': Object.freeze({ wave: 0.975, boss: 1 }),
-  '1:8': Object.freeze({ wave: 3.05, boss: 1 }),
-  '1:9': Object.freeze({ wave: 2.288, boss: 1 }),
+  '1:8': Object.freeze({ wave: 2.14, boss: 1 }),
+  '1:9': Object.freeze({ wave: 1.94, boss: 1 }),
   '1:10': Object.freeze({ wave: 1.538, boss: 1 }),
   '1:11': Object.freeze({ wave: 1.104, boss: 1 }),
   '1:12': Object.freeze({ wave: 2.288, boss: 1 }),
@@ -123,7 +124,18 @@ function raidFrontTuning(c,k,{raidRow,raidK}) {
   return { ...(RAID_FRONT_TUNE[key] || { wave: 1, boss: 1 }) };
 }
 
-function initRaidFront(s,lamp,lv,{raidRow,raidK,dps}) {
+/** 홀린 주민 무리의 차례: 우두머리가 나오기 전에 모두 도착하도록 고르게 나눈다. 밤마다 좌우를 바꾼다(난수 없음). */
+export function planFolk(folk,{start,k,bossAt,spawnZ}) {
+  if (!folk || !(folk.groups > 0)) return [];
+  const n = Math.max(folk.min, Math.round(start * folk.frac)), side = k % 2 ? 1 : -1;
+  const last = bossAt - (spawnZ - folk.meetZ) / folk.speed - 1, span = Math.max(0, last - folk.first);
+  return Array.from({ length: folk.groups }, (_, i) => ({
+    n, at: folk.first + (folk.groups > 1 ? span * i / (folk.groups - 1) : 0),
+    x: side * folk.lanes[(i + k) % folk.lanes.length], z: spawnZ,
+  }));
+}
+
+function initRaidFront(s,lamp,lv,{raidRow,raidK,dps,folk}) {
   const first = Math.min(...lv.foes.map(f => f.z)), last = Math.max(...lv.foes.map(f => f.z));
   const bossAt = s.arenaZ / s.speed;
   // Provisional stationary-wave budget, independent of the player's current upgrades.
@@ -143,7 +155,8 @@ function initRaidFront(s,lamp,lv,{raidRow,raidK,dps}) {
     if (foe.elite === 'thief') { delete foe.elite; delete foe.row; delete foe.ci; foe.spd = FOE_BASE.grunt.spd + 2; }
     return { at, foe };
   }).sort((a, b) => a.at - b.at || a.foe.id - b.foe.id);
-  s.raid.front = { pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, lamp };
+  s.raid.front = { pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, lamp,
+    folkRule: folk, folk: planFolk(folk, { start: s.squad.n, k: raidK(s.raid.k), bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ }) };
   s.squad.z = 0;
   s.squad.vz = 0;
   s.stopZ = 0;
