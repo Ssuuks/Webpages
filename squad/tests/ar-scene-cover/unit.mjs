@@ -262,7 +262,7 @@ test('campfire uses only selected joined hero motion and preserves the existing 
   assert.equal(LEAD_IDS.length,11);
   for(const id of LEAD_IDS){
     const path=PRODUCT_IMAGE_ROLES['product.campfire.motion.'+id];
-    assert.ok(path?.endsWith('-transparent-v03-camp.webp'),id);
+    assert.ok(/-transparent-v0[34]-camp-display\.webp$/.test(path??''),id);
     assert.ok(lazy.includes("'"+path+"'"),id);
     assert.ok(!shell.includes("'"+path+"'"),'no eager preload');
     const start=requests.length, actor=campfireActor(id,still);

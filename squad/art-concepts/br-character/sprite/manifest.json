@@ -424,15 +424,63 @@
       }
     ],
     "campfireMotion": {
-      "assetId": "br_a1_sprite_walk_cutout_v09_transparent_v03_camp_webp",
+      "assetId": "br_a1_sprite_walk_cutout_v09_transparent_v03_camp_webp_display",
       "role": "campfire-selected-hero-motion",
-      "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03-camp.webp",
+      "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
         "product.campfire.motion.sprite"
       ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif",
+        "originalSha256": "34886aae180921231335a6ec52886203995983539806e5c49c82ca59b1ec4248",
+        "previousCampfireWebP": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "d7f7cb1f86b82de6742736e9078f057f036e6d94e1ea24aefc2f30ef83767306",
+        "displayGif": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-display.gif",
+        "displayGifSha256": "a03162930fe4915accb101e5e3f7b9ca1269f4831a1c81a94a338a2c418dbf9a",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1063410,
+      "sha256": "8ff3b9d494a6c9ed5518233302a8096d438b81629a74de79fce74bbc3afbb4d2",
+      "gitBlobSha": "b6a7d6df0351b22e85110477d81c1776a20201b8",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "16 frames indicator overlaps boots; only detached and unambiguously mint pixels removed; small residual preserved to avoid damaging boot.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "br_a1_sprite_walk_cutout_v09_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif",
         "originalSha256": "34886aae180921231335a6ec52886203995983539806e5c49c82ca59b1ec4248",
@@ -473,7 +521,313 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "br_a1_sprite_walk_cutout_v09_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 1745046,
+      "sha256": "a03162930fe4915accb101e5e3f7b9ca1269f4831a1c81a94a338a2c418dbf9a",
+      "gitBlobSha": "66cdbfdf254e37bb572827801e1d165633b34c7c",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif",
+        "rawOriginalSha256": "34886aae180921231335a6ec52886203995983539806e5c49c82ca59b1ec4248",
+        "retainedTransparentGif": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v03.gif",
+        "retainedTransparentSha256": "844b28aa931393e64e441cc6b2d52e2a28ee44583eb16f9abf6ba7f061b30b33",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "16 frames indicator overlaps boots; only detached and unambiguously mint pixels removed; small residual preserved to avoid damaging boot.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
-    }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/sprite/sprite-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "54e03b1f4bbd788e4768f33dececb886fec3524e",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1931833,
+            "sha256": "2772557ec3ca1f431337e759235ff7471dd76dc297249da7afeeaccaab3a119d",
+            "gitBlobSha": "5a2012ea4ed81112b7d70f7d5e47b7282e681f96",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              14,
+              2,
+              303,
+              616
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2511538,
+          "sha256": "a573cf9ed4ae6187b8eb2e1cf15a552ae8458fface19dd35825bd0d27f8f8522",
+          "gitBlobSha": "9688de9f3021d9a6d76a16f0b469de9d1a39d3ac",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/sprite/iseul-happy-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/sprite/iseul-happy-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/sprite/sprite-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "3c54d210080a48f6a0f095f03c7d670cc7a3e86c",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/iseul-sad-gemini-v01-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1826314,
+            "sha256": "e12f274cfcd3cda90a1da46d347ff78d75feec8025d53477f33040ecfeb48257",
+            "gitBlobSha": "54e4fe779e4a2c87e934d830968edbe076bc358c",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              44,
+              37,
+              256,
+              611
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1914222,
+          "sha256": "dcef8db2b6737a75a44d45e26998c34f29059265812d607b757122e539dd8c8f",
+          "gitBlobSha": "a59ffbe8b807a16a53f4ad5a54d6be65bddb3452",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/sprite/iseul-sad-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/sprite/iseul-sad-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/sprite/sprite-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "042d700bddb58ed41ac07926f52a5f4208d08bad",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/iseul-serious-gemini-v02-transparent-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1817759,
+            "sha256": "577f327da063b45faf55535decd77654178e71ce456d5b832d20f138bd671148",
+            "gitBlobSha": "ffc062ac80d4fa6408e13793a6e7634c7215a615",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              43,
+              40,
+              285,
+              589
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1803520,
+          "sha256": "163e263927093483b76ac59fe46c81429378c93ff22e28a9074a3577d3da0186",
+          "gitBlobSha": "b88e1a35749d67239508091f3e8f66f569bf1556",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/sprite/iseul-serious-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/sprite/iseul-serious-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/sprite/sprite-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "aebbd347706f4bdbeb431f7b201c7b944d15e3cf",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/iseul-signature-gemini-v03-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1909142,
+            "sha256": "f12d9961b69348e3fc1b4d9fcc02472155a5fc5f575bf7d20b74f8c2c99c8cb3",
+            "gitBlobSha": "7c271ec49f46e0f1ed40d43e6ae7a07528c76afa",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              30,
+              47,
+              337,
+              607
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2595731,
+          "sha256": "23cfb7ca49ae85b09e831571c5434923eea67c4a065f437ee13dc03601106a29",
+          "gitBlobSha": "6f3caebc51f2b19ff782639a8c6fdc780d40ca90",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/sprite/iseul-signature-gemini-v03.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/sprite/iseul-signature-gemini-v03.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
+      }
+    ]
   }
 }
