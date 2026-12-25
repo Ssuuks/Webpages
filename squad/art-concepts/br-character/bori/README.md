@@ -33,11 +33,11 @@
 - **REFERENCE** · [bori-base-v02.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/bori-base-v02.webp) — 리워크 전 연령 설정 후보. 현행 25세 외형으로 대체.
 - **REFERENCE** · [bori-medic-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/bori-medic-v01.webp) — 후보 보존; 장면 직접 매핑 없음.
 - **REFERENCE** · [bori-research-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/bori-research-v01.webp) — 후보 보존; 장면 직접 매핑 없음.
-- **SUPERSEDED** · [bori-bond-01-v01.webp](bori-bond-01-v01.webp) — 리워크 이전 연령·장면 설정.
-- **SUPERSEDED** · [bori-bond-02-v01.webp](bori-bond-02-v01.webp) — 리워크 이전 연령·장면 설정.
-- **SUPERSEDED** · [bori-bond-05-v02.webp](bori-bond-05-v02.webp) — 리워크 이전 연령·장면 설정.
-- **REFERENCE** · [bori-focus-v01.webp](bori-focus-v01.webp) — 리워크 이전 제작물. 외형/구도 참고로만 보존.
-- **SUPERSEDED** · [bori-keyart-v01.webp](bori-keyart-v01.webp) — 리워크 전 외형; #198 대표 후보로 대체.
+- **SUPERSEDED** · [bori-bond-01-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/bori/bori-bond-01-v01.webp) — 리워크 이전 연령·장면 설정.
+- **SUPERSEDED** · [bori-bond-02-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/bori/bori-bond-02-v01.webp) — 리워크 이전 연령·장면 설정.
+- **SUPERSEDED** · [bori-bond-05-v02.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/bori/bori-bond-05-v02.webp) — 리워크 이전 연령·장면 설정.
+- **REFERENCE** · [bori-focus-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/bori/bori-focus-v01.webp) — 리워크 이전 제작물. 외형/구도 참고로만 보존.
+- **SUPERSEDED** · [bori-keyart-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/bori/bori-keyart-v01.webp) — 리워크 전 외형; #198 대표 후보로 대체.
 
 ## 검수 상태
 

@@ -18,4 +18,4 @@
 
 - **애니메이션 후처리:** [공통 아트 제작 지침](../../../work/base-remaster/ART-PIPELINE.md#애니메이션-제작용-후처리--2026-12-14-사용자-결정) 및 [animated-webp-cleaner Skill](../../../../.agents/skills/animated-webp-cleaner/SKILL.md) 적용. 승인 Clean 기반 모션의 원본 크기·프레임·시간 유지; 제품 규격·납품 승격은 U02 이후 별도.
 
-- **2026-12-18 사용자 정정:** 일상 및 전투 기본 공격 장비는 동일한 몽키스패너다. 이전 빠루 표기는 폐기한다. [SD 단독 보정안](../../bg3-sd-roster-v2/revision-v5/hero-yeongcha-front-v5.png) · [장비 SD 원화](../../bg3-sd-roster-v2/weapons/07-yeongcha.png). 기존 공격 방식·수치는 유지한다.
+- **2026-12-18 사용자 정정:** 일상 및 전투 기본 공격 장비는 동일한 몽키스패너다. 이전 빠루 표기는 폐기한다. [SD 단독 보정안](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v5/hero-yeongcha-front-v5.png) · [장비 SD 원화](../../bg3-sd-roster-v2/weapons/07-yeongcha.png). 기존 공격 방식·수치는 유지한다.

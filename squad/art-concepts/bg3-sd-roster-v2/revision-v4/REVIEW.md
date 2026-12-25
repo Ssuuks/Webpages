@@ -16,7 +16,7 @@
 
 ## 파일과 검수 결과
 
-- [영웅 11인 비교판](BG3-hero-v4-review.png) · [뭉치·보리·나비·으뜸 원본](hero-4-equipment-original.png) · [나머지 7인 선택부](hero-7-selected-concepts.png)
+- [영웅 11인 비교판](BG3-hero-v4-review.png) · [뭉치·보리·나비·으뜸 원본](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v4/hero-4-equipment-original.png) · [나머지 7인 선택부](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/bg3-sd-roster-v2/revision-v4/hero-7-selected-concepts.png)
 - [기본·굴착·분열 42px 전후 비교](BG3-enemy-v4-review.png) · [적 18종 5시트와 원형 출처](enemy/README.md)
 - 작은 크기에서 쪽지의 넓은 석궁, 나비의 길쭉한 장비, 굴착의 몸 옆 드릴과 분열의 두 머리가 구분된다. 보리의 붉은 장비는 복장에 섞이고, 일부 적은 머리카락 외곽이 기준보다 커 보인다. 모두 채택/정량 핏 승인 전 검수 후보다.
 - 캐릭터 전신을 같은 높이로 축소한 인상 비교다. 실제 제품의 병종별 화면 크기, 배경·탄환과의 대비, 후면 발사 모션은 미검증.

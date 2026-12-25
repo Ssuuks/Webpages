@@ -35,7 +35,7 @@
 | 석탄 노동 거인 | **석탄 던지기**: 화르륵의 불통과 규칙·수치가 같고 몸만 불붙은 석탄 | 채택 디자인(P05)의 '석탄 퍼 던지기'(v2.130.0) |
 | 악단 지휘자 | **행진 지휘**: 악대 8명이 0.3초 걷고 0.3초 멈추며 함께 다가온다. 다 뚫거나 지나가면 빈틈. 뒤에 서서 지휘한다 | 껴안기는 인형탈 곰곰이의 몸짓이라 물려받지 않음(v2.130.0) |
 
-실제 게임 화면: [설인](midboss-yeti-before-after.jpg)('비켜서 피하기' 칸은 끝까지 구르는 모습을 찍으려고 눈덩이 체력만 높였다) · [지휘자와 석탄 거인](midboss-own-act-before-after.jpg). 전후 측정: [재측정 근거](../cd-bal-midboss-2026-12-23/README.md).
+실제 게임 화면: [설인](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/work/combat-design/boss-duel-2026-12-22/midboss-yeti-before-after.jpg)('비켜서 피하기' 칸은 끝까지 구르는 모습을 찍으려고 눈덩이 체력만 높였다) · [지휘자와 석탄 거인](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/work/combat-design/boss-duel-2026-12-22/midboss-own-act-before-after.jpg). 전후 측정: [재측정 근거](../cd-bal-midboss-2026-12-23/README.md).
 
 새 규칙은 둘이며 적 데이터로만 켠다: `bfoe.grow`(구른 거리만큼 크기와 피해가 자란다), `bfoe.beat`(전투 시계에 맞춰 걷고 멈춘다). 화면은 같은 박자(`march`)를 받아 멈추는 동안 두 발을 디딘 칸에 선다. 저장을 복원할 때 구르기 기록(`grow`)과 되받기 기록(`recoil`)의 형식과 범위를 검사하고, 어긋나면 복원을 거절한다(`verifyFoeExtras`). 눈덩이와 석탄은 부수는 목표라 체력바를 항상 보인다.
 
@@ -60,7 +60,7 @@
 - 다가와 있는 동안 체력이 절반 아래로 떨어지면, 싸움이 이어지는 보스는 마저 치고 물러난다. 대왕(`bboss:grand`)처럼 싸움이 바뀌면 먼저 제자리로 돌아간다. 코앞에서 졸개를 부르지 않는다.
 - 진보스는 연속기 자리를 남기려고 덜 자주 나온다.
 - 보스가 가까우면 탄이 더 잘 맞아 싸움이 짧아진다. 서 있어도 이기던 세 판(1장 25·30, 2장 25)만 보스 체력을 올렸다.
-- 실제 게임 화면: [전후 비교](boss-advance-before-after.jpg). 다가올수록 보스가 최대 1.55배까지 커진다. 중간보스는 팔을 든 칸으로 예고하고 내려친 칸으로 때린다.
+- 실제 게임 화면: [전후 비교](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/work/combat-design/boss-duel-2026-12-22/boss-advance-before-after.jpg). 다가올수록 보스가 최대 1.55배까지 커진다. 중간보스는 팔을 든 칸으로 예고하고 내려친 칸으로 때린다.
 
 전후 비교: `boss-duel-check.mjs` 판 35개 × 편성 2 × 봇 6 (원자료 `bots-advance.jsonl`). 보스까지 간 판만 센다.
 
@@ -94,7 +94,7 @@
 - **부수는 목표**: 피하느라 쏠 시간이 줄어, 금 간 벽·보초·불통·석탄·악대의 체력과 진짜 분신을 찾는 데 드는 피해를 약 70%로 낮췄다.
 - **진보스**: 연속기 차례가 되면 다른 공격과 다가오기가 기다린다. 대왕 와장창은 실제 판(55)에서 연속기를 한 번도 쓰지 못했는데 이제 쓴다.
 - 1장 중간보스는 드물게 치는 대신 한 방이 셌다. 자주 던지게 되어 무너진 도시(0.74배)·용암 협곡(0.72배)·놀이공원(0.92배)의 한 방을 낮췄다(`MID_BLOW`). 와장창은 앞에 자주 나와 더 맞으므로 체력을 올렸다(`BOSS_FIT`, `C02_BOSS_HP`).
-- 실제 게임 화면: [전후 비교](boss-pressure-before-after.jpg).
+- 실제 게임 화면: [전후 비교](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/work/combat-design/boss-duel-2026-12-22/boss-pressure-before-after.jpg).
 
 전후 비교: `boss-duel-check.mjs` 판 47개 × 편성 2 × 봇 6 (원자료 `bots-pressure.jsonl`). 보스까지 간 판만 센다. 칸은 승 · 남은 병력.
 
