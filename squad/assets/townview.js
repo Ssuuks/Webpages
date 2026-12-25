@@ -108,7 +108,10 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
   return {
     render,
     showFirstReturn(){if(settled)firstReturn.hidden=false;},
-    showNews(text,remaining=0){news.hidden=false;newsText.textContent=text;newsCount.hidden=remaining<=0;newsCount.textContent=remaining>0?remaining+'개 더':'';newsClose.setAttribute('aria-label',remaining>0?'다음 마을 소식':'마을 소식 닫기');},
+    /* unread>0: 새 소식 글과 안 읽은 개수. 0: 지난 소식을 다시 여는 작은 칸만 남긴다. */
+    showNews(text,unread=0){news.hidden=false;news.classList.toggle('is-quiet',!unread);newsText.textContent=unread?text:'';newsClose.hidden=!unread;
+      newsCount.hidden=!unread;newsCount.textContent=unread?String(unread):'';newsCount.setAttribute('aria-label','안 읽은 소식 '+unread+'개');
+      newsClose.setAttribute('aria-label',unread>1?'다음 마을 소식':'마을 소식 확인');},
     hideNews(){news.hidden=true;},
     setActive(on){if(!on){selectMenu(false);firstReturn.hidden=true;news.hidden=true;}},
   };

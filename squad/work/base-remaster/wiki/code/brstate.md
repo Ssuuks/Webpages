@@ -16,16 +16,19 @@ BR5/6 save-only metadata
 | `appendNews` | 공개 |  | 마을 소식을 더하고 오래된 것부터 한도에 맞춰 버린다 |
 | `dropNews` | 공개 |  | Drop rows by position; the remaining rows keep their IDs and order |
 | `exact` |  |  |  |
+| `inboxRows` | 공개 |  | 알림함 전체(새 것부터) |
 | `install` |  |  |  |
 | `integer` |  |  |  |
+| `logNews` | 공개 |  | 창으로 이미 보여 준 안내를 알림함에 남긴다(본 것으로) |
 | `newsHead` | 공개 |  | 맨 앞 소식 하나와 남은 소식 수(없으면 null) |
-| `newsRows` | 공개 |  | Every unread row, oldest first |
+| `newsRows` | 공개 |  | Every pending row, oldest first |
 | `normalizedNews` | 공개 |  | 마을 소식 목록을 정리한다(잘못된 것과 없앤 종류는 빼고 번호를 맞춘다) |
 | `originOf` |  |  |  |
 | `owns` |  |  |  |
 | `pendingAcquisitions` | 공개 |  | 아직 확인하지 않은 합류 기록 |
 | `pendingSettlements` | 공개 |  | 합류는 확인했고 마을 정착 확인이 남은 기록 |
 | `recordAcquisition` | 공개 |  | Called only at a real new ownership mutation, in the same save transaction |
+| `seeNews` | 공개 |  | 목록에서 본 것으로 표시한다(지우지 않는다) |
 | `unique` |  |  |  |
 | `validToken` |  |  |  |
 
@@ -33,4 +36,5 @@ BR5/6 save-only metadata
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `INBOX_MAX` | 공개 |  | 알림함: 아직 할 일이 남은 소식(news) + 끝난 소식(newsLog) |
 | `NEWS_MAX` | 공개 |  | Sidecar IDs preserve the original town.news payload/ordering |

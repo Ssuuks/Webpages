@@ -83,6 +83,7 @@ export function legacyView(catalog,game,{freeze=false}={}){
   d.supply={...SUPPLY_EMPTY,...copy(a.supply)};
   d.acquisitions=copy(game.notice.acquisitions);
   d.town.news=copy(game.notice.news);d.town.newsIds=copy(game.notice.newsIds);d.town.newsSerial=game.notice.newsSerial;
+  d.town.newsLog=copy(game.notice.newsLog??[]);d.town.newsSeen=copy(game.notice.newsSeen??[]);
   d.bond=copy(bondProjection(game.relationship));
   for(let c=2;c<=maxCycle(d);c++)d.cyc[c]??={maxL:1,cur:1,stars:{},best:{},fails:{},roll:{}};
   d.lastRunId='';d.lastLaunchId='';d.settledRuns=[];d.updated=0;

@@ -14,8 +14,8 @@ import { peekBond, lineOpen, plazaInfo } from './bond.js';
 import { BOND_LINES } from './story.js';
 import { isSeen } from './chronicle.js';
 import { sendOpen } from './send.js';
-import { acquisitions, pendingAcquisitions, pendingSettlements, acknowledgeAcquisition, acknowledgeSettlement, newsHead, newsRows, dropNews } from './brstate.js';
-export { acquisitions, pendingAcquisitions, acknowledgeAcquisition, newsHead, newsRows };
+import { acquisitions, pendingAcquisitions, pendingSettlements, acknowledgeAcquisition, acknowledgeSettlement, newsHead, newsRows, dropNews, inboxRows } from './brstate.js';
+export { acquisitions, pendingAcquisitions, acknowledgeAcquisition, newsHead, newsRows, inboxRows };
 const knownMate = id => MATE_IDS.includes(id);
 /** 합류한 동료 한 명의 상세 정보(레벨 · 스킬 · 편성 가능 여부 · 인연)를 모은다. */
 export function mateDetail(d, id) {

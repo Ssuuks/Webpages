@@ -180,7 +180,9 @@ test('the return flow runs talk before the notice, only after a finished sortie'
   assert.match(main,/goTitle\(true, false, true\);/,'the village scene opens on arrival, before the menu shows');
   assert.match(main,/let townTalked = true;/,'opening the app never covers the village menu');
   assert.match(main,/if \(paid\) townTalked = false;/);
-  assert.match(main,/story\.hasDue\(TOWN_NEW\) \? TOWN_NEW : story\.hasDue\(TALK\)/,'unlock scenes come first');
+  assert.match(main,/\(!townTalked \|\| unlockOwed\) && story\.hasDue\(TOWN_NEW\) \? TOWN_NEW : !townTalked && story\.hasDue\(TALK\)/,
+    'unlock scenes come first and survive a restart; daily talk stays return-only');
+  assert.match(main,/let unlockOwed = true;/);
   assert.match(main,/clearRaidSettlement\(p\.id\);townTalked=false;/,'a defence win counts as a return');
   assert.equal(conditionValue({kind:'fact',fact:{kind:'feature-new',id:'heavy'}},()=>undefined),undefined);
 });
