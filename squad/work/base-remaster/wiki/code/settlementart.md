@@ -10,16 +10,18 @@
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `campfireActor` | 공개 |  | Campfire only: keep the existing static portrait visible while the selected joined hero's animated WebP loads |
+| `campMood` | 공개 |  | 모닥불 동료의 표정: 할 이야기가 있으면 대표 동작, 오늘 이야기를 나눴으면 기쁨, 밤 행렬 경보면 진지, 마을에 고칠 곳이 있으면 슬픔 |
 | `dashText` | 공개 |  | '결과 — 덧붙이는 말'을 두 줄로: 앞은 그대로, 뒤는 아래 작은 줄 |
 | `defenseBadge` | 공개 |  | 방어시설 상태를 적은 작은 표시를 만든다 |
-| `disposeBust` | 공개 |  | 화면에서 없앨 상반신: 관찰과 지연 요청을 정리한다 |
+| `disposeMotion` | 공개 |  | 화면에서 없앨 그림: 관찰과 지연 요청을 정리한다 |
 | `formationClip` |  |  |  |
 | `formationPortrait` | 공개 |  | Same approved still for both formation screens; optional explicit play only in the detail pane |
 | `guideLine` | 공개 |  | 방어 화면 안내 인물: 말하는 사람이 합류한 영웅이면 상반신을 세우고, 주민이면 얼굴과 대사만 |
-| `heroStillPolicy` | 공개 |  | 저사양은 늘 정지. 기기 동작 감소는 사용자가 동료 모션 항상 재생을 켰을 때만 예외 |
-| `loadBust` |  |  | 모션 한 장을 받는다. 받은 적이 있으면 다음에는 기다리지 않는다 |
+| `heroStillPolicy` | 공개 |  | 저사양은 늘 정지. 기기 동작 감소는 동료 모션 항상 재생(기본 켜짐)이 켜져 있으면 예외 |
+| `loadMotion` |  |  | 모션 한 장을 받는다 |
 | `paintBust` | 공개 |  | 그림 요소에 상반신을 그린다 |
+| `paintCamp` | 공개 |  | 모닥불의 선택한 동료 전신을 그린다 |
+| `paintMotion` |  |  |  |
 | `paintedPortrait` | 공개 |  | 동료 얼굴 그림 칸을 만든다(불러오기 전이나 실패하면 대신할 그림) |
 | `raidGateTile` | 공개 |  | 방어전 문 그림에서 단계별로 잘라 쓸 자리 |
 | `resultGuide` | 공개 |  | 방어 결과: 말하는 영웅을 세우고, 주민이 말하면 그 판을 맡은 영웅(actor)을 승패 표정으로 세운다 |
@@ -28,7 +30,7 @@
 | `speakerLine` | 공개 |  | 대사 한 줄: 얼굴 · 이름 · 말 |
 | `stopWaiting` |  |  |  |
 | `warmBusts` | 공개 |  | 곧 보일 표정의 모션을 한 장씩 미리 받는다 |
-| `watchBusts` |  |  |  |
+| `watchMotions` |  |  |  |
 
 ## 값
 

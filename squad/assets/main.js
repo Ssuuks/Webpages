@@ -44,7 +44,7 @@ const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
-import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campfireActor, heroStillPolicy, paintBust, warmBusts } from './settlementart.js';
+import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campMood, heroStillPolicy, paintBust, paintCamp, warmBusts } from './settlementart.js';
 import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
@@ -95,7 +95,7 @@ import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, chiefSceneDue, bossBand, patName } from './chronicle.js';
 import { raidRecord, raidDue, raidBlocks } from './guard.js';
-import { FACS, facOn, facLv } from './defense.js';
+import { FACS, facOn, facLv, needRepair } from './defense.js';
 import { newsBand, labOpt } from './village.js';
 import { newsFeed, newsSeenAt, newsReadByList, renderNewsList } from './newsview.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
@@ -1068,6 +1068,7 @@ function renderVillageTabs(id,inTown) {
   if(ssdFrame)renderTraining(id);
   return group.name;
 }
+const campActor=new Image();   // 같은 그림이면 다시 그려도 모션이 이어지게 한 요소를 계속 쓴다
 function renderSocial(){
   const list=$('socialBody'),scene=$('campScene'),roster=$('campRoster');
   for(const el of [list,scene,roster])el.replaceChildren();
@@ -1086,8 +1087,8 @@ function renderSocial(){
   const id=campMate,name=MATES[id].name;
   const unlocked=new Set(sceneNow(app.catalog,app.game()).past.map(entry=>entry.id));
   const bond=matesView.renderBond(data,id,unlocked);
-  const pose=resolvePoseArt('pose:'+id+':happy');
-  if(pose)scene.append(campfireActor(id,pose,stillHero));
+  const story=info.id===id||waitingBonds().some(x=>x.id===id),talked=who.some(v=>v.id===id&&v.tapped);
+  if(paintCamp(campActor,id,campMood({story,talked,alarm:!!raidDue(data),hurt:needRepair(data)}),stillHero))scene.append(campActor);
   const title=document.createElement('h3');
   title.textContent=name;scene.append(title);
   if(bond)scene.append(bond.progress);

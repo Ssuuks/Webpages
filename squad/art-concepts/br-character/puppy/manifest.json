@@ -399,7 +399,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.puppy"
+        "product.campfire.puppy.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01.gif",
@@ -439,6 +439,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 36906,
+        "sha256": "a8f3a8511c648668ac5e3c28ee538ae03f0bbacb17021aa3fcbb9294f009a466",
+        "gitBlobSha": "2c52c83fde0eca5940e7b2ea6adccd40795904e6",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.puppy.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -538,7 +554,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "b65e16ad2e191a2087bbbbc35446b1ed535408c2",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -596,6 +612,44 @@
             "entry": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 29976,
+          "sha256": "f65d4bf92a33b8971b5b168c5dcf021a5423483a7d6654c073125ca058abe407",
+          "gitBlobSha": "e61d3c0a29b8c3f07141f2fcc31373caf3a31db8",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 607204,
+          "sha256": "86b7da8a392b25aa99211e56223a73f41e31b83fbed1a84da522df341612c6e7",
+          "gitBlobSha": "f6128b69418998976a6b209cf5a462d9dbf05ac2",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "07ca7d8f266bd95a29d3d1d4cfc45c5b5fc6acdb64a76fc0f6630110e04fd4c9",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -604,7 +658,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "639fffcaa19d5396627d634fac2dbd487d075cd0",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -662,6 +716,44 @@
             "entry": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 28350,
+          "sha256": "b0cc5cb2cde4d62f37e212e5b4007afdc4ce51544430e1a06c8f43515d32a612",
+          "gitBlobSha": "4f35c8570a537e2b2af31b57cce5a665f7095c55",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 568532,
+          "sha256": "7eb37c2bf4eecae2b26f96e2ebea571be2aa4cf10e44db224f89069dc907b9ad",
+          "gitBlobSha": "d19a175c74bb391cd037a3afca8029fe34ca76a5",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "579e5d3b3f96fcd5c7868b48bb4b479ef0ee18bc61fa4c35dcb8ec07705f3036",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -670,7 +762,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "da7a577e380fdf0dfdbc2a370baeb46e3701a8b6",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -728,6 +820,44 @@
             "entry": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 31008,
+          "sha256": "676d404d14280a3d7fbd3e46baba81a910db742fc18aabbd83a524359996377e",
+          "gitBlobSha": "7bb81b91d938be86e26ad158c23b7fc357fc9440",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 625432,
+          "sha256": "3fe9e306a8c47ba36ac9c166e13f3793d030df292d1b8073a0134b9cf5270049",
+          "gitBlobSha": "2ba1cc69401f1cf09d58aa1de1c96ebfaf648cc7",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "5b7c1bb19b4711dab8f323391ce54acabb55b28351fbaf442869f10d4b513052",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -736,7 +866,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "9741d9629556039b60e499ce688148ed53954097",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -794,6 +924,44 @@
             "entry": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 29138,
+          "sha256": "8c16570cf2b2e6e0a9b7478f172f718615661f3731c9b21d047eb49e5018c6ec",
+          "gitBlobSha": "1748cbed33b401a6231f806d0ff2f77d8989a90e",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 582012,
+          "sha256": "f5b7f2fcaa85a8495c0d9cf39e933b6e9595b608d996c8283bc7f7f196e93473",
+          "gitBlobSha": "a378e177f8f5edd4f3d69401700423e49307165c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.puppy.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "9307913d130814ba0b9cc92cd536abcf780a268547a792b7abc0dcda9b005426",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],

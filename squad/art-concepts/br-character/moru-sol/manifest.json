@@ -1783,7 +1783,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.fox"
+        "product.campfire.fox.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/moru-sol/moru-front-v11.gif",
@@ -1823,6 +1823,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 29558,
+        "sha256": "67ce02a3fc56f32f0869c3ee56fbabc8075d6cc07f5a6a90dbe1a002710beed8",
+        "gitBlobSha": "41cb8937b0f06b38cd094d82be3a01dfe1090c17",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.fox.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -1922,7 +1938,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "73b1302dd9bf27ec1041f74c02ad95e5754b780a",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -1980,6 +1996,44 @@
             "entry": "squad/art-concepts/br-character/moru-sol/moru-happy-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-happy-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 31082,
+          "sha256": "a024a69c84ec8cee922caa6cf4e02631cc42b1ab5de37a3fa3f01eaa4482f691",
+          "gitBlobSha": "09b637c9ad5b05eaf8042096821ce86fea7e2306",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.fox.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-happy-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 635510,
+          "sha256": "83f9e699d95e3533db3612a9292010e4eac9367f4f6b2e3081121ee11c4cb7be",
+          "gitBlobSha": "88034aeee7c9efbca9beb39e940324e1f11f851f",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.fox.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "cc1af5ddaba308a20392eae0b91b839ab52d7489dea605af4c933ac79b1ce679",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -1988,7 +2042,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "1090bbd401b804e18b935c0d0402a88ca5044459",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -2046,6 +2100,44 @@
             "entry": "squad/art-concepts/br-character/moru-sol/moru-sad-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-sad-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 29060,
+          "sha256": "c56295df751763967930de25e9b8228b046d41ec447bb72f091134c317093767",
+          "gitBlobSha": "720002c24ea70c8bee27c1bff77f56256c5a4f39",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.fox.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-sad-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 567832,
+          "sha256": "8cd73396d70bfa4c13db9460640e5c42626de65443f715134845bb2162ad2998",
+          "gitBlobSha": "a5fa5da9b1ac238733cd492f8285c8655a265854",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.fox.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "d240858f0c5c07db016de9a0fc256d6219b8ee51291f372d5a1102272b451e93",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -2054,7 +2146,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "57853f0c4a7854f762158847158950a1b28a5a5a",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -2112,6 +2204,44 @@
             "entry": "squad/art-concepts/br-character/moru-sol/moru-serious-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-serious-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 31406,
+          "sha256": "188c4c8eb6f186c6cb8309b3c72799d9dc75f90e8e1d95a492cae20d24f6099e",
+          "gitBlobSha": "d5027f17182fb86379135b1f36c49a288d8fa24d",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.fox.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-serious-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 620542,
+          "sha256": "a276271ab7873a8eb3f1b73ec1f06b1e34616413c71cc7c434433eaab29989c7",
+          "gitBlobSha": "6c3043834cef96851e935c2cff3defd547846181",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.fox.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "7f7079a8d4907dcb64902b9cb4d2527d3a6eb5624a9c52cd957675ce96483795",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -2120,7 +2250,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "fb1e43e785f25a6055c30aee895d72be9dcf966e",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -2178,6 +2308,44 @@
             "entry": "squad/art-concepts/br-character/moru-sol/moru-signature-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-signature-gemini-v02-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 33726,
+          "sha256": "aae190891b37052c2790549b9b30e97654e076608f22cb16e5834cd3430bf6f0",
+          "gitBlobSha": "855ab4244da4fb9335d16291990bd7a3be343006",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.fox.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-signature-gemini-v02-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 666436,
+          "sha256": "0ec13cf9afb78e8d0171e6282ac92a47e9a43ec9147a4527c27d6fb6cb4bd4bb",
+          "gitBlobSha": "667b0a520b6bd56d441299cebb1f1e72ccd70dc0",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.fox.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "9e7a59a34110191fb6903b7b8b4f4a7ba94e49913bb87ae3952dd9f2aacdd4b1",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],
