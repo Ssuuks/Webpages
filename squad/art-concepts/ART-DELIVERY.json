@@ -36512,50 +36512,6 @@
       "source": "delivery:fullbody.mungchi.vn.base.e100dd560f42"
     },
     {
-      "id": "product.campfire.motion.bori",
-      "source": "current:art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.nabi",
-      "source": "current:art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.penguin",
-      "source": "current:art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.mungchi",
-      "source": "current:art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.fox",
-      "source": "current:art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.cat",
-      "source": "current:art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.sprite",
-      "source": "current:art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.newt",
-      "source": "current:art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.puppy",
-      "source": "current:art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.eutteum",
-      "source": "current:art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-display.webp"
-    },
-    {
-      "id": "product.campfire.motion.click",
-      "source": "current:art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp"
-    },
-    {
       "id": "product.bust.mungchi.base.motion",
       "source": "current:art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-product.webp"
     },
@@ -36586,6 +36542,46 @@
     {
       "id": "product.bust.mungchi.serious.still",
       "source": "current:art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-still.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.base.motion",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.base.still",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.happy.motion",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-happy-gemini-v01-transparent-product.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.happy.still",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-happy-gemini-v01-transparent-still.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.sad.motion",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-sad-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.sad.still",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-sad-gemini-v01-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.serious.motion",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-serious-gemini-v01-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.serious.still",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-serious-gemini-v01-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.signature.motion",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-signature-gemini-v04-user-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.mungchi.signature.still",
+      "source": "current:art-concepts/br-character/mungchi/mungchi-signature-gemini-v04-user-transparent-v04-still.webp"
     },
     {
       "id": "product.bust.fox.base.motion",
@@ -36620,6 +36616,46 @@
       "source": "current:art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-still.webp"
     },
     {
+      "id": "product.campfire.fox.base.motion",
+      "source": "current:art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.fox.base.still",
+      "source": "current:art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.fox.happy.motion",
+      "source": "current:art-concepts/br-character/moru-sol/moru-happy-gemini-v02-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.fox.happy.still",
+      "source": "current:art-concepts/br-character/moru-sol/moru-happy-gemini-v02-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.fox.sad.motion",
+      "source": "current:art-concepts/br-character/moru-sol/moru-sad-gemini-v02-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.fox.sad.still",
+      "source": "current:art-concepts/br-character/moru-sol/moru-sad-gemini-v02-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.fox.serious.motion",
+      "source": "current:art-concepts/br-character/moru-sol/moru-serious-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.fox.serious.still",
+      "source": "current:art-concepts/br-character/moru-sol/moru-serious-gemini-v01-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.fox.signature.motion",
+      "source": "current:art-concepts/br-character/moru-sol/moru-signature-gemini-v02-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.fox.signature.still",
+      "source": "current:art-concepts/br-character/moru-sol/moru-signature-gemini-v02-transparent-v05-still.webp"
+    },
+    {
       "id": "product.bust.bori.base.motion",
       "source": "current:art-concepts/br-character/bori/bori-base-v02-square-product.webp"
     },
@@ -36650,6 +36686,46 @@
     {
       "id": "product.bust.bori.serious.still",
       "source": "current:art-concepts/br-character/bori/bori-serious-v02-square-still.webp"
+    },
+    {
+      "id": "product.campfire.bori.base.motion",
+      "source": "current:art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.bori.base.still",
+      "source": "current:art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.bori.happy.motion",
+      "source": "current:art-concepts/br-character/bori/bori-happy-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.bori.happy.still",
+      "source": "current:art-concepts/br-character/bori/bori-happy-gemini-v01-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.bori.sad.motion",
+      "source": "current:art-concepts/br-character/bori/bori-sad-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.bori.sad.still",
+      "source": "current:art-concepts/br-character/bori/bori-sad-gemini-v01-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.bori.serious.motion",
+      "source": "current:art-concepts/br-character/bori/bori-serious-gemini-v02-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.bori.serious.still",
+      "source": "current:art-concepts/br-character/bori/bori-serious-gemini-v02-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.bori.signature.motion",
+      "source": "current:art-concepts/br-character/bori/bori-signature-gemini-v02-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.bori.signature.still",
+      "source": "current:art-concepts/br-character/bori/bori-signature-gemini-v02-transparent-v04-still.webp"
     },
     {
       "id": "product.bust.nabi.base.motion",
@@ -36684,6 +36760,46 @@
       "source": "current:art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-still.webp"
     },
     {
+      "id": "product.campfire.nabi.base.motion",
+      "source": "current:art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.nabi.base.still",
+      "source": "current:art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.nabi.happy.motion",
+      "source": "current:art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.nabi.happy.still",
+      "source": "current:art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.nabi.sad.motion",
+      "source": "current:art-concepts/br-character/nabi/nabi-sad-gemini-v01-transparent-v07-product.webp"
+    },
+    {
+      "id": "product.campfire.nabi.sad.still",
+      "source": "current:art-concepts/br-character/nabi/nabi-sad-gemini-v01-transparent-v07-still.webp"
+    },
+    {
+      "id": "product.campfire.nabi.serious.motion",
+      "source": "current:art-concepts/br-character/nabi/nabi-serious-gemini-v01-transparent-v07-product.webp"
+    },
+    {
+      "id": "product.campfire.nabi.serious.still",
+      "source": "current:art-concepts/br-character/nabi/nabi-serious-gemini-v01-transparent-v07-still.webp"
+    },
+    {
+      "id": "product.campfire.nabi.signature.motion",
+      "source": "current:art-concepts/br-character/nabi/nabi-signature-gemini-v01-transparent-v07-product.webp"
+    },
+    {
+      "id": "product.campfire.nabi.signature.still",
+      "source": "current:art-concepts/br-character/nabi/nabi-signature-gemini-v01-transparent-v07-still.webp"
+    },
+    {
       "id": "product.bust.penguin.base.motion",
       "source": "current:art-concepts/br-character/penguin/penguin-base-v02-square-product.webp"
     },
@@ -36714,6 +36830,46 @@
     {
       "id": "product.bust.penguin.serious.still",
       "source": "current:art-concepts/br-character/penguin/penguin-serious-v02-square-still.webp"
+    },
+    {
+      "id": "product.campfire.penguin.base.motion",
+      "source": "current:art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.penguin.base.still",
+      "source": "current:art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.penguin.happy.motion",
+      "source": "current:art-concepts/br-character/penguin/bangul-happy-gemini-v02-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.penguin.happy.still",
+      "source": "current:art-concepts/br-character/penguin/bangul-happy-gemini-v02-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.campfire.penguin.sad.motion",
+      "source": "current:art-concepts/br-character/penguin/bangul-sad-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.penguin.sad.still",
+      "source": "current:art-concepts/br-character/penguin/bangul-sad-gemini-v01-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.penguin.serious.motion",
+      "source": "current:art-concepts/br-character/penguin/bangul-serious-gemini-v02-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.penguin.serious.still",
+      "source": "current:art-concepts/br-character/penguin/bangul-serious-gemini-v02-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.penguin.signature.motion",
+      "source": "current:art-concepts/br-character/penguin/bangul-signature-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.penguin.signature.still",
+      "source": "current:art-concepts/br-character/penguin/bangul-signature-gemini-v01-transparent-v04-still.webp"
     },
     {
       "id": "product.bust.cat.base.motion",
@@ -36748,6 +36904,46 @@
       "source": "current:art-concepts/br-character/cat/cat-serious-v01-square-still.webp"
     },
     {
+      "id": "product.campfire.cat.base.motion",
+      "source": "current:art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.cat.base.still",
+      "source": "current:art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.cat.happy.motion",
+      "source": "current:art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.cat.happy.still",
+      "source": "current:art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.cat.sad.motion",
+      "source": "current:art-concepts/br-character/cat/jjokji-sad-gemini-v04-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.cat.sad.still",
+      "source": "current:art-concepts/br-character/cat/jjokji-sad-gemini-v04-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.cat.serious.motion",
+      "source": "current:art-concepts/br-character/cat/jjokji-serious-gemini-v02-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.cat.serious.still",
+      "source": "current:art-concepts/br-character/cat/jjokji-serious-gemini-v02-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.cat.signature.motion",
+      "source": "current:art-concepts/br-character/cat/jjokji-signature-gemini-v02-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.cat.signature.still",
+      "source": "current:art-concepts/br-character/cat/jjokji-signature-gemini-v02-transparent-v04-still.webp"
+    },
+    {
       "id": "product.bust.sprite.base.motion",
       "source": "current:art-concepts/br-character/sprite/sprite-base-v01-square-product.webp"
     },
@@ -36778,6 +36974,46 @@
     {
       "id": "product.bust.sprite.serious.still",
       "source": "current:art-concepts/br-character/sprite/sprite-serious-v01-square-still.webp"
+    },
+    {
+      "id": "product.campfire.sprite.base.motion",
+      "source": "current:art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.sprite.base.still",
+      "source": "current:art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.sprite.happy.motion",
+      "source": "current:art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.sprite.happy.still",
+      "source": "current:art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.sprite.sad.motion",
+      "source": "current:art-concepts/br-character/sprite/iseul-sad-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.sprite.sad.still",
+      "source": "current:art-concepts/br-character/sprite/iseul-sad-gemini-v01-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.sprite.serious.motion",
+      "source": "current:art-concepts/br-character/sprite/iseul-serious-gemini-v02-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.sprite.serious.still",
+      "source": "current:art-concepts/br-character/sprite/iseul-serious-gemini-v02-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.sprite.signature.motion",
+      "source": "current:art-concepts/br-character/sprite/iseul-signature-gemini-v03-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.sprite.signature.still",
+      "source": "current:art-concepts/br-character/sprite/iseul-signature-gemini-v03-transparent-v05-still.webp"
     },
     {
       "id": "product.bust.newt.base.motion",
@@ -36812,6 +37048,46 @@
       "source": "current:art-concepts/br-character/newt/newt-serious-v01-square-still.webp"
     },
     {
+      "id": "product.campfire.newt.base.motion",
+      "source": "current:art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.newt.base.still",
+      "source": "current:art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.newt.happy.motion",
+      "source": "current:art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.newt.happy.still",
+      "source": "current:art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.newt.sad.motion",
+      "source": "current:art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.newt.sad.still",
+      "source": "current:art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.campfire.newt.serious.motion",
+      "source": "current:art-concepts/br-character/newt/yeongcha-serious-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.newt.serious.still",
+      "source": "current:art-concepts/br-character/newt/yeongcha-serious-gemini-v01-transparent-v04-still.webp"
+    },
+    {
+      "id": "product.campfire.newt.signature.motion",
+      "source": "current:art-concepts/br-character/newt/yeongcha-signature-gemini-v01-transparent-v04-product.webp"
+    },
+    {
+      "id": "product.campfire.newt.signature.still",
+      "source": "current:art-concepts/br-character/newt/yeongcha-signature-gemini-v01-transparent-v04-still.webp"
+    },
+    {
       "id": "product.bust.puppy.base.motion",
       "source": "current:art-concepts/br-character/puppy/puppy-base-v01-square-product.webp"
     },
@@ -36842,6 +37118,46 @@
     {
       "id": "product.bust.puppy.serious.still",
       "source": "current:art-concepts/br-character/puppy/puppy-serious-v02-square-still.webp"
+    },
+    {
+      "id": "product.campfire.puppy.base.motion",
+      "source": "current:art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.puppy.base.still",
+      "source": "current:art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.puppy.happy.motion",
+      "source": "current:art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-product.webp"
+    },
+    {
+      "id": "product.campfire.puppy.happy.still",
+      "source": "current:art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-still.webp"
+    },
+    {
+      "id": "product.campfire.puppy.sad.motion",
+      "source": "current:art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-product.webp"
+    },
+    {
+      "id": "product.campfire.puppy.sad.still",
+      "source": "current:art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-still.webp"
+    },
+    {
+      "id": "product.campfire.puppy.serious.motion",
+      "source": "current:art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-product.webp"
+    },
+    {
+      "id": "product.campfire.puppy.serious.still",
+      "source": "current:art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-still.webp"
+    },
+    {
+      "id": "product.campfire.puppy.signature.motion",
+      "source": "current:art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-product.webp"
+    },
+    {
+      "id": "product.campfire.puppy.signature.still",
+      "source": "current:art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-still.webp"
     },
     {
       "id": "product.bust.eutteum.base.motion",
@@ -36876,6 +37192,46 @@
       "source": "current:art-concepts/br-character/eutteum/eutteum-serious-v01-square-still.webp"
     },
     {
+      "id": "product.campfire.eutteum.base.motion",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.eutteum.base.still",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.eutteum.happy.motion",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.eutteum.happy.still",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.campfire.eutteum.sad.motion",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.eutteum.sad.still",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.campfire.eutteum.serious.motion",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.eutteum.serious.still",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.campfire.eutteum.signature.motion",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.eutteum.signature.still",
+      "source": "current:art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-still.webp"
+    },
+    {
       "id": "product.bust.click.base.motion",
       "source": "current:art-concepts/br-character/click/click-base-v01-square-product.webp"
     },
@@ -36906,6 +37262,46 @@
     {
       "id": "product.bust.click.serious.still",
       "source": "current:art-concepts/br-character/click/click-serious-v01-square-still.webp"
+    },
+    {
+      "id": "product.campfire.click.base.motion",
+      "source": "current:art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp"
+    },
+    {
+      "id": "product.campfire.click.base.still",
+      "source": "current:art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-still.webp"
+    },
+    {
+      "id": "product.campfire.click.happy.motion",
+      "source": "current:art-concepts/br-character/click/click-happy-gemini-v01-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.click.happy.still",
+      "source": "current:art-concepts/br-character/click/click-happy-gemini-v01-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.campfire.click.sad.motion",
+      "source": "current:art-concepts/br-character/click/click-sad-gemini-v01-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.click.sad.still",
+      "source": "current:art-concepts/br-character/click/click-sad-gemini-v01-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.campfire.click.serious.motion",
+      "source": "current:art-concepts/br-character/click/click-serious-gemini-v01-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.click.serious.still",
+      "source": "current:art-concepts/br-character/click/click-serious-gemini-v01-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.campfire.click.signature.motion",
+      "source": "current:art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-product.webp"
+    },
+    {
+      "id": "product.campfire.click.signature.still",
+      "source": "current:art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-still.webp"
     }
   ]
 }

@@ -1,22 +1,23 @@
 // N03 only: acquisition/settlement confirmations and ordered notice projection.
 // All events are supplied by A01's admitted transaction; never grant rewards.
 import * as BR from '../br.js';
-import {appendNews,NEWS_MAX,normalizedNews} from '../brstate.js';
+import {appendNews,logNews,seeNews,INBOX_MAX,NEWS_MAX,normalizedNews} from '../brstate.js';
 import {count,reject} from './progress.js';
 import {accepted,copy,frozen,legacyMate,narrativeProjection,own,record,stableMate,token} from './narrative-context.js';
 const sources=new Set(['progress','call','pick','signal','boss']);
 const kinds=new Set(['bond','quest','send','lab','deco','joy','mig','fest']);
 /** 합류 · 결과 · 소식 알림의 빈 상태를 만든다. */
-export const createNotice=()=>frozen({acquisitions:[],news:[],newsIds:[],newsSerial:0,projectedReceipts:[],results:[]});
+export const createNotice=()=>frozen({acquisitions:[],news:[],newsIds:[],newsSerial:0,newsLog:[],newsSeen:[],projectedReceipts:[],results:[]});
 function projection(state,ctx){
   const d=narrativeProjection(ctx);
   d.acquisitions=copy(state.acquisitions);
   d.town.news=copy(state.news);d.town.newsIds=copy(state.newsIds);d.town.newsSerial=state.newsSerial;
+  d.town.newsLog=copy(state.newsLog??[]);d.town.newsSeen=copy(state.newsSeen??[]);
   return d;
 }
 function snapshot(d,state){
   const n=normalizedNews(d.town);
-  return {...state,acquisitions:d.acquisitions,news:n.news,newsIds:n.ids,newsSerial:n.seq};
+  return {...state,acquisitions:d.acquisitions,news:n.news,newsIds:n.ids,newsSerial:n.seq,newsLog:n.log,newsSeen:n.seen};
 }
 function cardFor(e,key){
   const fields=(source,keys)=>Object.fromEntries(keys.filter(k=>source?.[k]!==undefined).map(k=>[k,copy(source[k])]));
@@ -103,6 +104,18 @@ export function reduceNotice(state,ctx,cmd){
       if(!out.ok)return reject(out.why==='stale'?'STALE_NOTICE':'INVALID_ACTION');
       if(out.changed)events.push({type:'NoticeAcknowledged',token:cmd.token});
       return done(out,!out.changed);
+    }
+    case 'see-news': {
+      if(!Array.isArray(cmd.ids)||cmd.ids.length>INBOX_MAX||!cmd.ids.every(count))return reject('INVALID_ACTION');
+      seeNews(d.town,cmd.ids);
+      return done({changed:true});
+    }
+    case 'log-notice': {
+      // 창으로 보여 준 해금 안내. 글은 목록 정본(MAJOR_UNLOCKS)에서만 가져온다.
+      const rows=Array.isArray(cmd.items)?cmd.items.map(id=>BR.MAJOR_UNLOCKS.find(x=>x.id===id)):[];
+      if(!rows.length||rows.some(x=>!x))return reject('INVALID_NOTICE');
+      logNews(d.town,rows.map(x=>({k:'unlock',id:x.id,name:x.name,text:x.text})));
+      return done({changed:true});
     }
     case 'ack-result': {
       const i=s.results.findIndex(x=>x.token===cmd.token);

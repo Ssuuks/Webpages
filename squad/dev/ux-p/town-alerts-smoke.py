@@ -76,11 +76,13 @@ def scenario(page):
     assert count > 0
     next_news = page.evaluate("""async () => {
       const {newsBand} = await import('/squad/assets/village.js');
-      return newsBand(__squad.data.town.news[1]);
+      return newsBand(__squad.data.town.news.at(-2));
     }""")
     assert next_news
+    # ×는 지우지 않고 본 것으로만 표시한다. 띠는 다음으로 새 소식을 보인다.
     close.tap()
-    page.wait_for_function("count => __squad.data.town.news.length === count - 1", arg=count)
+    page.wait_for_function("(__squad.data.town.newsSeen || []).length === 1")
+    assert page.evaluate("__squad.data.town.news.length") == count
     expect(page.locator("#townNewsText")).to_have_text(next_news)
     expect(raid).to_be_visible()
     raid.tap()

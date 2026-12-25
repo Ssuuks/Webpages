@@ -44,7 +44,7 @@ const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
-import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campfireActor, heroStillPolicy, paintBust, warmBusts } from './settlementart.js';
+import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campMood, heroStillPolicy, paintBust, paintCamp, warmBusts } from './settlementart.js';
 import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
@@ -95,7 +95,7 @@ import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, chiefSceneDue, bossBand, patName } from './chronicle.js';
 import { raidRecord, raidDue, raidBlocks } from './guard.js';
-import { FACS, facOn, facLv } from './defense.js';
+import { FACS, facOn, facLv, needRepair } from './defense.js';
 import { newsBand, labOpt } from './village.js';
 import { newsFeed, newsSeenAt, newsReadByList, renderNewsList } from './newsview.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
@@ -1068,6 +1068,7 @@ function renderVillageTabs(id,inTown) {
   if(ssdFrame)renderTraining(id);
   return group.name;
 }
+const campActor=new Image();   // 같은 그림이면 다시 그려도 모션이 이어지게 한 요소를 계속 쓴다
 function renderSocial(){
   const list=$('socialBody'),scene=$('campScene'),roster=$('campRoster');
   for(const el of [list,scene,roster])el.replaceChildren();
@@ -1086,8 +1087,8 @@ function renderSocial(){
   const id=campMate,name=MATES[id].name;
   const unlocked=new Set(sceneNow(app.catalog,app.game()).past.map(entry=>entry.id));
   const bond=matesView.renderBond(data,id,unlocked);
-  const pose=resolvePoseArt('pose:'+id+':happy');
-  if(pose)scene.append(campfireActor(id,pose,stillHero));
+  const story=info.id===id||waitingBonds().some(x=>x.id===id),talked=who.some(v=>v.id===id&&v.tapped);
+  if(paintCamp(campActor,id,campMood({story,talked,alarm:!!raidDue(data),hurt:needRepair(data)}),stillHero))scene.append(campActor);
   const title=document.createElement('h3');
   title.textContent=name;scene.append(title);
   if(bond)scene.append(bond.progress);
@@ -1152,11 +1153,7 @@ function renderSocial(){
   const pair=pairLine(data,deckIds(data));
   if(pair?.ids.includes(id)&&narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length)
     list.append(button('동료 이야기','camp-talk',showPairScene));
-  if(bond){for(const {lv} of waitingBonds().filter(x=>x.id===id))markAlert(bond.episodes.querySelector(`[data-bond="${lv}"] b`),'event');list.append(bond.episodes);}
-  for(const def of narrativeEventScenes('daily:'+id)){
-    const key=narrativeSceneId(def);
-    if(unlocked.has(key))list.append(button(recordTitle(def.data.title,key),'ux-bond-stage',()=>replayRecord(key)));
-  }
+  // 오늘의 대화 뒤, 긴 인연·일상 목록보다 앞에서 지난 대화에 접근한다.
   const previous=campfirePastRecords(app.catalog,unlocked,id);
   if(previous.length){
     const archive=document.createElement('details'),heading=document.createElement('summary');
@@ -1166,6 +1163,11 @@ function renderSocial(){
       archive.append(button(recordTitle(def.data.title,key),'ux-bond-stage',()=>replayRecord(key)));
     }
     list.append(archive);
+  }
+  if(bond){for(const {lv} of waitingBonds().filter(x=>x.id===id))markAlert(bond.episodes.querySelector(`[data-bond="${lv}"] b`),'event');list.append(bond.episodes);}
+  for(const def of narrativeEventScenes('daily:'+id)){
+    const key=narrativeSceneId(def);
+    if(unlocked.has(key))list.append(button(recordTitle(def.data.title,key),'ux-bond-stage',()=>replayRecord(key)));
   }
 }
 /* back: 편성에서 왔으면 뒤로가 편성(고르던 칸 그대로)으로 간다 */
@@ -1444,6 +1446,7 @@ const brActions = {
   confirmAcquisition: (token, chooseLead) => noticeAct({ type: 'ack-acquisition', token, ...(typeof chooseLead === 'boolean' ? { chooseLead } : {}) }),
   confirmSettlement: token => noticeAct({ type: 'ack-settlement', token, presented: true }),
   confirmNews: token => noticeAct({ type: 'ack-news', token }),
+  seeNews: ids => noticeAct({ type: 'see-news', ids }),
   confirmNewsRows: tokens => noticeAct({ type: 'ack-news', token: tokens.at(-1), action: { kind: 'confirm-rows', tokens } }),
   // Alarm is a separate read-only route. It never consumes the village FIFO.
   moveAlarm: async (token, open) => {
@@ -1499,54 +1502,70 @@ let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어�
    저장 변경은 기존 엔진 townNews() 호출로만 한다. */
 let shownTownNews = null;
 let newsWritePending = false;
-/* 띠 그리기만. 읽지 않은 소식이 있으면 마을에 있는 동안 늘 보인다(renderTitle). */
+/* 띠 그리기만. 알림함에 남은 것이 있으면 마을에 있는 동안 늘 보인다(renderTitle).
+   안 읽은 것이 있으면 가장 새 것과 개수를, 다 봤으면 다시 여는 칸만 보인다. */
 function paintTownNews() {
-  const head = BR.newsHead(data), text = head && newsBand(head.news);
-  shownTownNews = text ? head.token : null;
-  if (text) townView.showNews(text, head.remaining); else townView.hideNews();
-  return !!text;
+  const inbox = BR.inboxRows(data).filter((x) => newsBand(x.news));
+  const unread = inbox.filter((x) => x.unread), head = unread[0];
+  shownTownNews = head ? head.id : null;
+  if (inbox.length) townView.showNews(head ? newsBand(head.news) : '', unread.length); else townView.hideNews();
+  return !!head;
 }
 function showTownNews() {
   if (mode !== 'title' || presettled() || modalOpen()) return false;
   if (newsWritePending) return true;
-  const head = BR.newsHead(data);
-  if (paintTownNews()) return true;
-  if (!head) return false;
-  // Unknown old news: consume only the exact head, under the same lock.
-  newsWritePending = true;
-  brActions.confirmNews(head.token).then(result => {
-    newsWritePending = false;
-    if (mode === 'title' && (result.ok || result.why === 'stale')) {
-      renderTitle(); showTownNews();
-    }
-  });
-  return true;
+  // 글이 없는 옛 소식은 그 자리에서 치운다.
+  const stale = BR.newsRows(data).find((x) => !newsBand(x.news));
+  if (stale && !app.readOnly) {
+    newsWritePending = true;
+    brActions.confirmNews(stale.token).then(result => {
+      newsWritePending = false;
+      if (mode === 'title' && (result.ok || result.why === 'stale')) {
+        renderTitle(); showTownNews();
+      }
+    });
+    return true;
+  }
+  return paintTownNews();
 }
+/* ×: 띠에 보이는 소식 하나를 봤다고 표시한다. 지우지 않고 알림함에 회색으로 남는다. */
 async function dismissTownNews() {
-  if (newsWritePending || !shownTownNews) return false;
-  const token = shownTownNews;
+  if (newsWritePending || shownTownNews == null || app.readOnly) return false;
+  const id = shownTownNews;
   shownTownNews = null;
   newsWritePending = true;
-  const result = await brActions.confirmNews(token);
+  const result = await brActions.seeNews([id]);
   newsWritePending = false;
   if (mode !== 'title') return false;
   renderTitle();
   if (!result.ok && result.why !== 'stale') { toast('저장을 다시 확인해 주세요'); return false; }
   return showTownNews();
 }
-/* 알림 띠를 누르면 쌓인 소식을 모두 연다. 갈 화면이 없는 소식은 읽은 것으로 지우고, 갈 화면이 있는 소식은 거기서 볼일을 마칠 때까지 남긴다. */
+/* 알림 띠를 누르면 알림함을 연다. 새 것이 위, 본 것은 아래 회색. 갈 화면이 남은 소식은 회색이어도 누를 수 있다. */
 function openTownNews() {
   if (mode !== 'title' || presettled() || modalOpen() || newsWritePending) return;
-  const unread = BR.newsRows(data);
+  const inbox = BR.inboxRows(data), pending = BR.newsRows(data);
   const menus = villageMenus(data, townFlags());
-  const feed = newsFeed(unread, token => BR.newsAction(data, token), opens => menus.some(m => m.opens === opens));
+  const fresh = new Set(inbox.filter((x) => x.unread).map((x) => x.id));
+  const tokenOf = new Map(pending.map((x) => [Number(x.token.split(':')[1]), x.token]));
+  // newsFeed 는 오래된 것부터 받는다. 끝난 소식에는 갈 곳이 없다.
+  const part = (unread) => newsFeed(
+    inbox.filter((x) => fresh.has(x.id) === unread).reverse().map((x) => ({ token: tokenOf.get(x.id) ?? 'log:' + x.id, news: x.news })),
+    token => token.startsWith('log:') ? null : BR.newsAction(data, token),
+    opens => menus.some(m => m.opens === opens)).map((x) => ({ ...x, read: !unread, route: x.token.startsWith('log:') ? null : x.route }));
+  const feed = [...part(true), ...part(false)];
   if (!feed.length) { showTownNews(); return; }
   const { frame, scroll } = renderNewsList(feed, { faceEl: id => MATES[id] ? formationFaceEl(id, 2) : null, onOpen: item => followNews(item) });
   notice('마을 소식', '', [{ label: '확인', primary: true }], { rows: [frame] });
   trainingView.track(scroll);
   armHistory();
-  const read = newsReadByList(unread, feed);
-  if (!app.readOnly && read.length) settleNews(() => brActions.confirmNewsRows(read));
+  if (app.readOnly) return;
+  const read = newsReadByList(pending, feed);
+  if (fresh.size) settleNews(async () => {
+    const seen = await brActions.seeNews([...fresh]);
+    return seen.ok && read.length ? brActions.confirmNewsRows(read) : seen;
+  });
+  else if (read.length) settleNews(() => brActions.confirmNewsRows(read));
 }
 function followNews(item) {
   sfx.click();
@@ -1556,7 +1575,9 @@ function followNews(item) {
 /* 도착지(의뢰 · 파견 · 연구)를 열면 그 소식을 지운다. 어느 단추로 열든 지나는 show()가 부른다. 인연 소식은 이야기를 본 뒤에 지운다.
    실패하면 다음에 열 때 다시 한다. */
 function readNewsAt(screen) {
-  if (app.readOnly || newsWritePending) return;
+  if (app.readOnly) return;
+  // The app command queue serializes this with an in-flight inbox read. Capture
+  // the exact destination tokens at entry; do not lose a fast tap while saving.
   const tokens = newsSeenAt(BR.newsRows(data), screen, bondWaiting);
   if (tokens.length) void brActions.confirmNewsRows(tokens);
 }
@@ -1641,7 +1662,10 @@ const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ ki
 const TOWN_NEW = Object.freeze({ kind: 'event', event: TOWN_UNLOCK, limit: 1 });
 const TALK = Object.freeze({ kind: 'event', event: TOWN_TALK, limit: 1 });
 let townTalked = true;   // 출격(finishNow)이나 방어(commitRaidResult·settleSideRaid)를 마친 귀환에서만 한 번 연다. 앱을 켜서 들어온 마을에서는 메뉴를 막지 않는다
-const townScene = () => townTalked || raidDue(data) || story.hasDue({ kind: 'after' }) ? null : story.hasDue(TOWN_NEW) ? TOWN_NEW : story.hasDue(TALK) ? TALK : null;
+/* 해금 장면은 귀환 전에 앱을 껐어도 다시 켠 마을에서 한 번 이어진다(일상 장면은 귀환에서만). */
+let unlockOwed = true;
+const townScene = () => raidDue(data) || story.hasDue({ kind: 'after' }) ? null
+  : (!townTalked || unlockOwed) && story.hasDue(TOWN_NEW) ? TOWN_NEW : !townTalked && story.hasDue(TALK) ? TALK : null;
 /* 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(결과 화면의 수비대 막사, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다. */
 const storyFirst = (feature) => new Promise((done) => {
   const scene = BR.MAJOR_UNLOCKS.find((x) => x.feature === feature)?.scene;
@@ -1651,8 +1675,9 @@ const storyFirst = (feature) => new Promise((done) => {
 function playTownEvent(after) {
   if (modalOpen() || presettled() || app.readOnly) return false;
   const where = townEventDue() ? { kind: 'event', event: TOWN_VISIT } : townScene();
-  if (!where || !story.playWhere(where, after)) return false;
-  townTalked = true;
+  if (!where) { if (!raidDue(data) && !story.hasDue({ kind: 'after' })) unlockOwed = false; return false; }
+  if (!story.playWhere(where, after)) return false;
+  townTalked = true; unlockOwed = false;
   return true;
 }
 /* 출격 준비에서 고르는 것(탄종 · 지원 자리)은 소개 장면도 알림도 출격 카드 위에서 나온다(2026-12-24 사용자 결정).
@@ -1673,7 +1698,12 @@ function offerMajorNotices(after = null) {
 }
 function showUnlocks(list, after, open) {
   if (!list.length) return false;
-  const seen = () => { noticeDismiss = null; for (const x of list) markTip(x.tip); };
+  const seen = () => {
+    noticeDismiss = null;
+    for (const x of list) markTip(x.tip);
+    const items = list.filter(x => x.id !== 'alarm').map(x => x.id);
+    if (items.length) void noticeAct({ type: 'log-notice', items }).then(r => { if (r.ok && mode === 'title') { renderTitle(); paintTownNews(); } });
+  };
   const confirm = () => { seen(); after?.(); };
   const rows = list.map(x => {
     const row = document.createElement('div'), icon = document.createElement('span'), name = document.createElement('b'),
@@ -5091,7 +5121,7 @@ async function showCampaignResult(rec, live = null) {
     if (resultView !== shown || mode !== 'result' || (live && live.st !== s)) return;
   }
   shown.firstTown = firstTown && firstVillageUnlocked();
-  if (shown.firstTown) townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
+  if (shown.firstTown) { townTalked = true; unlockOwed = false; }   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
   const P = prog(data, cyc);
   const coins = paid ? v.coins : 0;
   const egg = paid && v.parts > 0;
@@ -5852,7 +5882,7 @@ const storyBeforeResult = () => new Promise((done) => {
 });
 /* 최초의 마을. P01 L15(대왕 우락이)를 깨고 정착 장면을 끝내야 열린다 */
 function enterFirstTown() {
-  townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
+  townTalked = true; unlockOwed = false;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
   goTitle(true);
   if (firstVillageUnlocked()) townView.showFirstReturn();
   else toast('정착 시나리오 완료 필요');

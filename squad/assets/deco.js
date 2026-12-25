@@ -5,9 +5,9 @@ import { partsEvent } from './playlog.js';
    - 만족도 = 꾸미기 점수 + 생활 시설 점수 — 가진 것이 줄지 않으니 내려가지 않는다.
    - 판 규칙은 건드리지 않는다. */
 import { BIOMES, MATES, MATE_IDS } from './roster.js';
-import { endedCycles, maxCycle, allStars, placedN } from './store.js';
+import { endedCycles, maxCycle, allStars, placedN, capStage } from './store.js';
 import { worldStart, worldEnd, settledBy } from './c1.js';
-import { townStage, townDay, BUILDINGS, dawnLoops, dawnPop, DAWN } from './town.js';
+import { townDay, BUILDINGS, dawnLoops, dawnPop, DAWN } from './town.js';
 import { guardOn, raidDue } from './guard.js';
 import { pityOf } from './mates.js';
 import { DEF, scarred } from './defense.js';
@@ -119,7 +119,7 @@ export function placeOpen(d, bid) {
 export function slotsOf(d, bid) {
   if (!placeOpen(d, bid)) return 0;
   if (!PLACES.includes(bid)) return 0;
-  return townStage(d) * (bid === 'plaza' ? 2 : 1);
+  return capStage(d) * (bid === 'plaza' ? 2 : 1);
 }
 export function placedOf(d, bid) {
   const p = d.town && d.town.place && d.town.place[bid];
