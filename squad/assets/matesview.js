@@ -8,7 +8,7 @@ import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
 import { sendInfo } from './send.js';
 import { keepTogether } from './text-lines.js';
-import { heroBasicStats, joinCombatNotes, trainingCombatNotes, statFormat } from './training-guide.js';
+import { heroBasicStats, joinCombatNotes, trainingCombatNotes, statFormat, powerFormat } from './training-guide.js';
 export { heroBasicStats, joinCombatNotes, trainingCombatNotes } from './training-guide.js';
 
 export const leadSkillShout = (d, id) => shoutOf(d, id) || HEROES[id]?.skill?.shout || HEROES[id]?.line || '';
@@ -96,7 +96,7 @@ export function createMatesView(ctx) {
         const compact = notes.skill
           .replace('앞의 적을 밀치고 잠깐 멈춤', '앞의 적 밀치기·멈춤')
           .replace(/사거리 \d+(?:\.\d+)?m에서 /g, '');
-        lead.innerHTML = '<b>출격 대장 · Lv'+lv+'</b>스킬 · '+notes.skillName+': '+compact+'<br>패시브 · '+notes.passiveName+': '+notes.passive;
+        lead.innerHTML = '<b>출격 대장 · Lv'+lv+'</b>스킬 · '+notes.skillName+': '+compact+'<br>지속 효과 · '+notes.passiveName+': '+notes.passive;
         const support = el('div', 'skill-box');
         support.innerHTML = '<b>출격 지원</b>'+notes.support;
         box.append(lead, support);
@@ -108,8 +108,8 @@ export function createMatesView(ctx) {
     if (M.lead && H) {
       const lv = Math.max(1, heroLvOf(D(), id));
       // 외침은 이름 아래에 이미 있고, 성 특성은 접어 둔다. 원정도 같은 대장 효과를 쓰므로 따로 적지 않는다
-      lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>` + roleRow('스킬', H.skill.name, notes?.skill ?? H.skill.text(lv)) + roleRow('패시브', H.passive.name, notes?.passive ?? H.passive.text(lv)) +
-        (showProgression ? `<details class="mate-traits"><summary>성 특성</summary>${traitLine(m ? m.star : 1)}</details>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+      lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>` + roleRow('스킬', H.skill.name, notes?.skill ?? H.skill.text(lv)) + roleRow('지속 효과', H.passive.name, notes?.passive ?? H.passive.text(lv)) +
+        (showProgression ? `<details class="mate-traits"><summary>성 특성</summary>${traitLine(m ? m.star : 1)}</details>` : '') + (rp ? `<br><em>공명 ${m.res}: 무한모드에서 지속 효과 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
@@ -117,7 +117,7 @@ export function createMatesView(ctx) {
       // 지원 설명은 출격 카탈로그에서 읽는다(훈련소와 같은 문구). 옛 펫 설명(P.text)은 쓰지 않는다.
       const supportText = at => trainingCombatNotes(id, 1, at).support;
       sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>` + roleRow('지금 효과', notes?.supportName ?? P.fxName, keepTogether(notes?.support ?? supportText(lv))) +
-        (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<p><em>${st + 1}성: ${keepTogether(changedValues(supportText(lv), supportText(lv + 2)))}</em></p>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+        (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<p><em>${st + 1}성: ${keepTogether(changedValues(supportText(lv), supportText(lv + 2)))}</em></p>` : '') + (rp ? `<br><em>공명 ${m.res}: 무한모드에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;
@@ -133,8 +133,8 @@ export function createMatesView(ctx) {
       summary.append(el('h4', '', `대장 기본 공격 · Lv${lv}`));
       const list = el('dl', 'join-combat-stats');
       for (const [label, value] of [
-        ['공격력', statFormat.format(stats.power)],
-        ['공격속도', statFormat.format(stats.period) + '초마다'],
+        ['공격력', powerFormat.format(stats.power)],
+        ['공격 속도', statFormat.format(stats.period) + '초마다'],
         ['사거리', statFormat.format(stats.range) + 'm']
       ]) {
         const item = el('div');
@@ -347,7 +347,7 @@ export function createMatesView(ctx) {
       act.style.marginTop = '12px';
       const s = nextStep(m), left = sigLeft(m);
       const up = el('button', 'btn' + (left ? '' : ' glow'));
-      up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 원정 전용 (준비 중)</small>`;
+      up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 무한모드 전용 (준비 중)</small>`;
       up.classList.add('pet-up');
       up.disabled = busy || left > 0;
       up.addEventListener('click', () => { send(ctx.roster, { type: 'raise-star', id: mate(id) }, renderRadio).then((r) => { if (!r.ok) return; const o = r.value?.outcome || {}; done(); renderRadio(); afterStep(id, { k: o.kind, to: o.to, star5: !!o.star5 }); }); });

@@ -11,7 +11,7 @@ test('training shows the current Moru kit with separate lead and support levels'
   assert.match(joinCombatNotes('fox',1,2).passive,/5% 확률로 피해 2배/);
   assert.match(base.support, /13\.5%/);
   const upgraded = trainingCombatNotes('fox', 2, 2);
-  assert.match(upgraded.skill, /잃는 병력 −47\.78%/);
+  assert.match(upgraded.skill, /잃는 병력 −47\.8%/);
   assert.equal(upgraded.support, base.support);
   assert.equal(base.supportSummary, base.support);
   assert.notEqual(trainingCombatNotes('fox', 1, 4).supportSummary, base.supportSummary);

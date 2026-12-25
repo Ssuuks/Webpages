@@ -2,6 +2,12 @@
    원문의 ' · '는 효과와 효과 사이, 붙은 '·'는 같은 종류를 묶은 말, ', '는 조건 하나에 딸린 효과다. */
 const NBSP = '\u00a0', WJ = '\u2060';
 const glue = (t) => t.replace(/ /g, NBSP);
+/* 받침에 맞는 조사: josa('저격수','이','가') → '저격수가'. ㄹ 받침 뒤의 '으로'는 '로' */
+export function josa(word, withFinal, without) {
+  const code = String(word).charCodeAt(String(word).length - 1) - 0xac00;
+  const final = code >= 0 && code <= 11171 ? code % 28 : 0;
+  return word + (final && !(withFinal === '으로' && final === 8) ? withFinal : without);
+}
 /* 떨어지면 못 읽는 것을 붙인다: 'Lv2 → Lv3' · '피해 +35%' · '공격력 60% 피해' · '주변 1.6m' · '(최대 8마리)' · '적·보스' · '94%가' · 끝의 짧은 낱말.
    ' · '에서 꺾이면 점은 앞줄 끝에 남긴다 */
 export function keepTogether(text) {
@@ -9,12 +15,17 @@ export function keepTogether(text) {
     .replace(/ · /g, `${NBSP}· `)
     .replace(/ → /g, `${NBSP}→${NBSP}`)
     .replace(/ (?=[+\-−×]\d)/g, NBSP)
-    .replace(/(공격력|피해|병력의|주변|반경) (?=\d)/g, `$1${NBSP}`)
+    .replace(/(공격력|피해|병력의|주변|반경|레벨) (?=\d)/g, `$1${NBSP}`)
     .replace(/% (?=피해|회복|확률)/g, `%${NBSP}`)
     .replace(/\([^()\n]{1,14}\)/g, glue)
     .replace(/([%)’])(?=[가-힣])/g, `$1${WJ}`)
     .replace(/([^\s·])·(?=[^\s·])/g, `$1${WJ}·${WJ}`)
     .replace(/ (?=[^\s\u00a0]{1,3}(?:\n|$))/g, NBSP);
+}
+/* 출격 카드의 새 소식: 이름('마이너스 게이트')과 '큰 숫자 게이트로' 가운데에서는 꺾지 않는다 */
+export function cardNews(text) {
+  const [head, list] = String(text ?? '').split(': ');
+  return list ? `${head}: ${list.split(', ').map(glue).join(', ')}` : head.replace('큰 숫자 게이트로', glue);
 }
 /* 효과 하나에 한 줄. 빈 값은 뺀다 */
 const split = (text, by) => String(text || '').split(by).map((t) => t.trim()).filter(Boolean);

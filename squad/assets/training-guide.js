@@ -1,5 +1,5 @@
 // 훈련소·출격 정비와 LLM 위키가 함께 사용하는 표시 원본. 전투 계산과 저장은 하지 않는다.
-import { HEROES, PETS } from './roster.js';
+import { HEROES, PETS, tidy } from './roster.js';
 import { heroGrowthRole, GROWTH_PACE, MAX_GROWTH_BONUS_PCT, WORLD_UNIT_MM } from './battle/growth.js';
 import { battle as alliedBattle, l2 as alliedL2 } from './catalog/battle-allies.js';
 
@@ -17,13 +17,16 @@ export function heroBasicStats(id, level) {
   const i = Math.min(Math.max(1, Math.trunc(level) || 1), curve?.length ?? 1) - 1;
   return { power: attack.coefficient * (curve?.[i] ?? 1), period: attack.period.value, range: attack.range.value };
 }
-export const statFormat = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+// 화면의 수치는 소수 한 자리까지. 공격력만 두 자리다 — 0.29 → 0.32 같은 레벨 차이가 '0.3 → 0.3'으로 사라진다.
+const rounded = digits => { const f = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: digits }); return { format: v => f.format(tidy(v)) }; };
+export const statFormat = rounded(1);
+export const powerFormat = rounded(2);
 const modsById = new Map(alliedBattle.filter(row => row.namespace === 'bmod').map(row => [row.id, row.data]));
 const atLevel = (values, lv) => values[Math.min(Math.max(1, Math.trunc(lv) || 1), values.length) - 1];
 // 해당 타격 피해의 100% 추가 = 피해 2배
 const hitBonus = factor => factor === 1 ? '피해 2배' : `피해 +${statFormat.format(factor * 100)}%`;
 // 레벨 · 성마다 달라지는 값이 보이게 소수 한 자리까지
-const per10 = perSecond => Math.round(perSecond * 100) / 10;
+const per10 = perSecond => Math.round(tidy(perSecond * 100)) / 10;
 // 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%'
 const sameTarget = texts => texts.map((t, i) => { const who = t.match(/^(\S+) 공격/)?.[1]; return who && texts[i - 1]?.startsWith(who + ' 공격') ? t.slice(who.length + 1).replace(/^공격 속도/, '속도') : t; });
 const oneLine = text => text.replaceAll('\n', ' · ');
@@ -123,7 +126,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
     if (a.kind === 'timedModifier' && same(next)) return [`${a.duration}초간 ${lines([a, next], leadLevel).join(', ')}`];
     if (a.kind === 'timedModifier') return [`${a.duration}초간 ${lines([a], leadLevel).join(' 및 ')}`];
     if (a.kind === 'grantTroops') return [a.nByLevel ? `병력 ${atLevel(a.nByLevel, leadLevel)}명 즉시 합류` : `${a.of === 'current' ? '지금 병력' : '기준 병력'}의 ${pct(atLevel(a.fractionByLevel, leadLevel))} 즉시 합류`];
-    if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '다음 사격 게이트 최대로' : `앞 ${a.dist}m 함정 제거`];
+    if (a.kind === 'fieldAction') return [a.field === 'gatePull' ? '다음 사격 게이트 최대로' : `앞 ${a.dist}m 길의 위험물 제거`];
     if (a.kind !== 'l2Activate') return [];
     const b = alliedAbilities.get(a.ability);
     if (!b) return [];
@@ -194,14 +197,17 @@ export function heroGrowthForPlayer(id) {
 function summarizeActions(actions) {
   return actions.map(a => {
     if (a.kind === 'grantTroops') return '병력 즉시 합류';
-    if (a.kind === 'fieldAction') return ({gatePull:'게이트 강화', pathGuard:'함정 제거'})[a.field];
+    if (a.kind === 'fieldAction') return ({gatePull:'게이트 강화', pathGuard:'길의 위험물 제거'})[a.field];
     if (a.kind === 'timedModifier') {
       const effects = modsById.get(a.mod)?.effects ?? [];
       const has = kind => effects.some(e => e.kind === kind);
       if (has('loss.contact')) return '충돌 손실 감소';
       if (has('loss.reduce')) return '병력 손실 감소';
       if (has('attack.mul') && has('attack.speed')) return effects.some(e => e.src?.includes('hero')) ? '대장·특수병 공격 강화' : '특수병 공격 강화';
-      if (has('attack.mul')) return '아군 공격 강화';
+      if (has('attack.mul')) {
+        const who = [...new Set(effects.filter(e => e.kind === 'attack.mul').flatMap(e => e.src ?? []))].map(k => ({body:'본대', special:'특수병', hero:'대장'})[k]).filter(Boolean);
+        return (who.join('·') || '부대') + ' 공격 강화';
+      }
       if (has('attack.speed')) return '본대 공격 속도 강화';
       if (has('attack.rider')) return '특수병 충격탄 추가';
     }

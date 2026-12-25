@@ -232,7 +232,7 @@ test('BG3 HUD repeated read-only projection does not change the actual BR run',a
 
 test('real timed hero effects show the exact catalog level, target and signed change',async()=>{
   const {labContent,launchLab}=await import('../../testlab/encounter.js');
-  for(const [id,labels] of [['mungchi',['본대·특수병 화력 +12%']],['fox',['충돌 손실 −45%']],['newt',['특수병·영웅 화력 +25%','특수병·영웅 공격속도 +15%']]]){
+  for(const [id,labels] of [['mungchi',['본대·특수병 화력 +12%']],['fox',['충돌 손실 −45%']],['newt',['특수병·대장 화력 +25%','특수병·대장 공격 속도 +15%']]]){
     const a=launchLab(labContent,{level:1,scenario:'empty',troops:50,hero:id,heroLevel:1,charged:true});
     a.session.step({dir:0,skill:true});
     syncCampaignView(a.screen,a.session,{events:true});
@@ -253,6 +253,7 @@ test('live HUD shows the in-run extra damage below its growth type, separately f
     assert.equal(peak.dataset.pair,'구간 최고 1,940');
     assert.equal(bonus.dataset.pair,'추가 피해 +10%');assert.equal(source.textContent,'진군 성장');
     assert.equal(slots.hero.children.length,2,'only fixed level info sits at the top of the right plate');
+    assert.equal(slots.hero.children[0].children.at(-1).textContent,'Lv7','the level stays one large value, not just its digit');
     for(const [id,role,name] of [['nabi','attack','처치 성장'],['mungchi','operations','병력 성장']]){
       update({...state,hero:{id,lv:7},growth:{...state.growth,role,bonusPct:15}});
       assert.equal(bonus.dataset.pair,'추가 피해 +15%');assert.equal(source.textContent,name);
@@ -306,8 +307,8 @@ test('leader level effect uses actual permanent catalog attack, not in-run growt
     const root=make(),badges=[],portrait={id:'skillFace',classList:{toggle(){}},after(el){badges.unshift(el);}};
     const update=mountLiveStatus(root,null,portrait);
     const s={phase:'run',squad:{n:20,pool:0},hero:{id:'bori',lv:3}};
-    update(s);assert.equal(badges[0].textContent,'기본 공격 +18%');assert.equal(badges[1].textContent,'Lv.3');
-    update({...s,hero:{id:'fox',lv:1}});assert.equal(badges[0].hidden,true);assert.equal(badges[1].textContent,'Lv.1');
+    update(s);assert.equal(badges[0].textContent,'기본 공격 +18%');assert.equal(badges[1].textContent,'Lv3');
+    update({...s,hero:{id:'fox',lv:1}});assert.equal(badges[0].hidden,true);assert.equal(badges[1].textContent,'Lv1');
     update({...s,hero:null});assert.ok(badges.every(b=>b.hidden));
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });

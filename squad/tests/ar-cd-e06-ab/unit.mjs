@@ -544,6 +544,6 @@ test('Moru receipt shares the detail skill shout and describes the live kit', as
   assert.match(first.passive, /5% 확률로 피해 2배/);
   assert.equal(first.supportName, '대장 화력');
   assert.match(first.support, /대장 공격력 \+10%/);
-  assert.match(joinCombatNotes('fox', 2, 3).skill, /47\.78%/, 'CD-HR2 2026-12-21: Lv10 cap 70%, Lv2 0.4778');
+  assert.match(joinCombatNotes('fox', 2, 3).skill, /47\.8%/, 'CD-HR2 2026-12-21: Lv10 cap 70%, Lv2 0.4778');
   assert.match(joinCombatNotes('fox', 2, 3).support, /17%/);
 });

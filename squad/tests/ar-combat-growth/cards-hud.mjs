@@ -124,10 +124,10 @@ test('CG-06 engine step projection and portrait flash initialize silently on res
 
 test('shared leader HUD shows the same three measures and only highlights actual V3 growth',()=>{
   const screen={phase:'run',hero:{lv:7},squad:{n:42,z:124.5},stats:{kills:30}};
-  assert.deepEqual(leaderStatusModel(screen),{level:'Lv.7',primary:null,troops:'병력 42',kills:'처치 30',distance:'거리 124m'});
+  assert.deepEqual(leaderStatusModel(screen),{level:'Lv7',primary:null,troops:'병력 42',kills:'처치 30',distance:'거리 124m'});
   for(const role of ['operations','attack','defense',null]){
     assert.deepEqual(leaderStatusModel({...screen,growth:{role,eligibleKills:12,distanceMm:125000}}),
-      {level:'Lv.7',primary:role,troops:'병력 42',kills:'처치 12',distance:'거리 125m'});
+      {level:'Lv7',primary:role,troops:'병력 42',kills:'처치 12',distance:'거리 125m'});
   }
   assert.deepEqual(leaderStatusModel({...screen,hero:null,growth:{role:'attack',eligibleKills:12,distanceMm:125000}}),
     {level:null,primary:null,troops:'병력 42',kills:'처치 12',distance:'거리 125m'});

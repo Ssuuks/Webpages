@@ -178,7 +178,7 @@ export const battle=mods;
 
 // 화면 글(무한모드 카드 · 일시정지). 이어지는 효과는 맞은 적 자신을 빼고 주변만 친다(l2/engine.js followUp exclude).
 // 강화는 모두 한 단계뿐이다: 같은 강화를 또 뽑아도 수치가 오르지 않는다(maxLv 1).
-const around=(p,r)=>`주변 ${r}m 다른 적에게 공격력 ${pct(p)} 피해 (최대 ${NEAR_MAX}마리)`;
+const around=(p,r)=>`주변 ${Math.round(r*10)/10}m 다른 적에게 공격력 ${pct(p)} 피해 (최대 ${NEAR_MAX}마리)`;
 const ignite=x=>`주변 ${x.r}m 다른 적에게 공격력 ${pct(x.hit)} 피해, ${x.t}초간 0.5초마다 ${pct(x.tick)} (최대 ${NEAR_MAX}마리)`;
 const stopText=x=>`본대가 맞힌 적이 ${pct(x.chance)} 확률로 ${x.t}초 멈춤 (보스 제외, 같은 적은 ${x.cd}초마다)`;
 export const descriptions = {
@@ -203,7 +203,7 @@ export const descriptions = {
   'enh:execute.rare': `본대가 처치하면 ${around(T.chain.power,T.chain.r)}`,
   'enh:execute.legend': `본대가 처치하면 ${around(T.cull.power,T.cull.r)}`,
   'enh:rifle.rare': `기관단총 공격 속도 +${pct(T.rifle-1)}`,
-  'enh:rifle.legend': `기관단총이 보스·거대형 적에게 주는 피해 +${pct(focusPower)}`,
+  'enh:rifle.legend': `기관단총이 보스·거구에게 주는 피해 +${pct(focusPower)}`,
   'enh:shotgun.rare': `산탄총 공격력 +${pct(T.shotgun-1)}`,
   'enh:shotgun.legend': `산탄총으로 처치하면 ${around(killBurst.power,killBurst.r)}`,
   'enh:marksman.rare': `소총 공격력 +${pct(T.marksman-1)}`,

@@ -241,7 +241,6 @@
 | `productBossPatList` |  |  |  |
 | `purchaseFacility` |  |  | 시설 구매는 M03 build-facility 한 명령 |
 | `purse` |  |  | 상단 자원: 값을 비교해 사는 화면이 많아 10만 전까지는 줄이지 않는다 |
-| `r2` |  |  | 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음') |
 | `randomSeed` |  |  |  |
 | `reachRank` |  |  | 진행을 한 수로(가져오기 비교용): 회차가 높을수록, 그 안에서는 레벨이 높을수록 |
 | `reachText` |  |  | 어디까지 왔나: '레벨 12' 또는 '2회차 레벨 12' |
@@ -365,7 +364,7 @@
 | `startEndless` |  |  | 무한모드 카드 → 출발 |
 | `startLevel` |  |  | opts.support: 지원 병력 |
 | `startRaid` |  |  | 밤 행렬 방어전(단계 5 — raidview.js가 판을 만들어 넘긴다): 카드 없이 바로 |
-| `statOf` |  |  |  |
+| `statOf` |  |  | 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음') |
 | `stillCampfire` |  |  | 모닥불 캐릭터 모션에만 사용자가 명시적으로 기기의 동작 감소를 재정의할 수 있다 |
 | `stillScreen` |  |  | 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 |
 | `storageMode` |  |  |  |
