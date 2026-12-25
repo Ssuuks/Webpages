@@ -31,8 +31,8 @@
 | A47 드럼통 | 2 | 8/370 (2.2%) | 0 | 부분 이식 |
 
 [대표 A20/A27 실제 래스터와 후보 비교 SVG](visual-adoption-comparison.svg): 기존/현재 첫 walk 프레임 및 2x 후보 PNG 시트의 첫 셀. 확대된 동일 표시 높이, 실제 게임 화면 아님. 후보 2x PNG 직접 확인(아래 경로). 원본 전체와 A01~A59 전수 프레임 직접 비교는 미완료.
-- [A20 원본](../v13/allies/soldier/soldier-source-v01.png), [2x 후보](../v13/allies/soldier/soldier-density2x-test-v01.png)
-- [A27 원본](../v13/enemies/grunt/grunt-source-v01.png), [2x 후보](../v13/enemies/grunt/grunt-density2x-test-v01.png)
+- [A20 원본](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/remaster/v13/allies/soldier/soldier-source-v01.png), [2x 후보](../v13/allies/soldier/soldier-density2x-test-v01.png)
+- [A27 원본](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/remaster/v13/enemies/grunt/grunt-source-v01.png), [2x 후보](../v13/enemies/grunt/grunt-density2x-test-v01.png)
 
 ## 적용 방식별 범위
 - 부분 이식: 일반/집단 병력, 특수병, 대부분 적/동료/보스; 원본 실루엣·저해상도 유지. A15~18·A31~35 환경은 높이 프로필/16x16 재질 마스크 및 기존 색·절차적 렌더. A19 일부 소품 형태 반영, A47/48은 기존 동적 FX 유지와 일부 색상 이식.

@@ -30,14 +30,14 @@
 
 ## 기타 행동·대안·백업
 
-- **REFERENCE** · [mungchi-command-v01.webp](../mungchi-command-v01.webp) — 후보 보존; 장면 직접 매핑 없음.
-- **REFERENCE** · [mungchi-rest-v01.webp](../mungchi-rest-v01.webp) — 후보 보존; 장면 직접 매핑 없음.
-- **SUPERSEDED** · [mungchi-bond-02-v01.webp](mungchi-bond-02-v01.webp) — 기존 CG가 최신 장면의 핵심 행동을 담지 않음.
-- **SUPERSEDED** · [mungchi-bond-03-v01.webp](mungchi-bond-03-v01.webp) — 기존 CG가 최신 장면의 핵심 행동을 담지 않음.
-- **SUPERSEDED** · [mungchi-bond-04-v01.webp](mungchi-bond-04-v01.webp) — 기존 CG가 최신 장면의 핵심 행동을 담지 않음.
-- **SUPERSEDED** · [mungchi-bond-05-v01.webp](mungchi-bond-05-v01.webp) — 기존 CG가 최신 장면의 핵심 행동을 담지 않음.
-- **BACKUP** · [mungchi-breakfast-v01.webp](mungchi-breakfast-v01.webp) — 향후 장면/멀티 컷 백업.
-- **BACKUP** · [mungchi-command-cg-v01.webp](mungchi-command-cg-v01.webp) — 향후 장면/멀티 컷 백업.
+- **REFERENCE** · [mungchi-command-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/mungchi-command-v01.webp) — 후보 보존; 장면 직접 매핑 없음.
+- **REFERENCE** · [mungchi-rest-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/mungchi-rest-v01.webp) — 후보 보존; 장면 직접 매핑 없음.
+- **SUPERSEDED** · [mungchi-bond-02-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/mungchi/mungchi-bond-02-v01.webp) — 기존 CG가 최신 장면의 핵심 행동을 담지 않음.
+- **SUPERSEDED** · [mungchi-bond-03-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp) — 기존 CG가 최신 장면의 핵심 행동을 담지 않음.
+- **SUPERSEDED** · [mungchi-bond-04-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/mungchi/mungchi-bond-04-v01.webp) — 기존 CG가 최신 장면의 핵심 행동을 담지 않음.
+- **SUPERSEDED** · [mungchi-bond-05-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/mungchi/mungchi-bond-05-v01.webp) — 기존 CG가 최신 장면의 핵심 행동을 담지 않음.
+- **BACKUP** · [mungchi-breakfast-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/mungchi/mungchi-breakfast-v01.webp) — 향후 장면/멀티 컷 백업.
+- **BACKUP** · [mungchi-command-cg-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/mungchi/mungchi-command-cg-v01.webp) — 향후 장면/멀티 컷 백업.
 
 ## 검수 상태
 

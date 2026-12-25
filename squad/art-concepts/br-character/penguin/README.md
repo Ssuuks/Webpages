@@ -30,9 +30,9 @@
 
 ## 기타 행동·대안·백업
 
-- **REFERENCE** · [penguin-base-v02.webp](../penguin-base-v02.webp) — #177 얼굴·색 참고; #212 털모자 포함 초상으로 대체.
-- **REFERENCE** · [penguin-radio-v01.webp](../penguin-radio-v01.webp) — 후보 보존; 장면 직접 매핑 없음.
-- **REFERENCE** · [mobile-review.webp](mobile-review.webp) — 360px / 하단 대화 오버레이 정적 검토 자료; 실제 런타임 테스트 아님.
+- **REFERENCE** · [penguin-base-v02.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/penguin-base-v02.webp) — #177 얼굴·색 참고; #212 털모자 포함 초상으로 대체.
+- **REFERENCE** · [penguin-radio-v01.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/penguin-radio-v01.webp) — 후보 보존; 장면 직접 매핑 없음.
+- **REFERENCE** · [mobile-review.webp](https://github.com/Ssuuks/Webpages/blob/c7c506364a2bd731533cd0ed4e4a80b041a1d7a8/squad/art-concepts/br-character/penguin/mobile-review.webp) — 360px / 하단 대화 오버레이 정적 검토 자료; 실제 런타임 테스트 아님.
 
 ## 검수 상태
 
