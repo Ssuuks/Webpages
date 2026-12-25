@@ -12,8 +12,7 @@ import { partsEvent } from './playlog.js';
    판 규칙(core.js)은 읽기만 한다(행렬 표 · 섞인 종류). */
 import { RAID, raidK, raidL, raidRow, raidMix, raidTwist, hash, VERSION } from './core.js';
 import { MUTATIONS } from './roster.js';
-import { townStage } from './town.js';
-import { endedCycles, placedN } from './store.js';
+import { endedCycles, placedN, capStage } from './store.js';
 import {
   GUARD, CLASS, BP, guardOn, guardReady, hurtN, unitLv, baseB, raidCycle, raidTop, raidInfo, syncRaid, loseRaid,
 } from './guard.js';
@@ -85,8 +84,8 @@ export const facLv = (d, id) => (d.fort && d.fort.fac ? d.fort.fac[id] | 0 : 0);
 export const scarred = (d, id) => !!(d.fort && Array.isArray(d.fort.scar) && d.fort.scar.includes(id));
 /* 쓸 수 있는 시설 단계(침식되면 0) */
 export const facOn = (d, id) => (scarred(d, id) ? 0 : facLv(d, id));
-/** 마을 단계로 정해지는 방어 시설 칸 수. */
-export const facSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, townStage(d)))];
+/** 상한 단계로 정해지는 방어 시설 칸 수. */
+export const facSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, capStage(d)))];
 /** 칸을 차지하는 방어 시설 수. */
 export const facCount = (d) => FACS.filter((f) => !f.dedicated && facLv(d, f.id) > 0).length;
 

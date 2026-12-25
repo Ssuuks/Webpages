@@ -1563,7 +1563,9 @@ function followNews(item) {
 /* 도착지(의뢰 · 파견 · 연구)를 열면 그 소식을 지운다. 어느 단추로 열든 지나는 show()가 부른다. 인연 소식은 이야기를 본 뒤에 지운다.
    실패하면 다음에 열 때 다시 한다. */
 function readNewsAt(screen) {
-  if (app.readOnly || newsWritePending) return;
+  if (app.readOnly) return;
+  // The app command queue serializes this with an in-flight inbox read. Capture
+  // the exact destination tokens at entry; do not lose a fast tap while saving.
   const tokens = newsSeenAt(BR.newsRows(data), screen, bondWaiting);
   if (tokens.length) void brActions.confirmNewsRows(tokens);
 }

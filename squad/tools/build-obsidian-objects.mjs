@@ -152,8 +152,8 @@ for(const f of FACS){
 for(const t of TOWN_STAGES.filter(Boolean)){
  object('villages','v'+t.n,'village:V'+t.n,t.name,['V'+t.n,t.tier],L=>[
    '- 마을 단계 '+t.n+' · 그림 키 '+code(t.tier)+'. 현재 화면은 정적 그림+선택 메뉴이며 실제 이동형 도시 맵 아니다.',
-   '- 현재 단계 조건: '+({1:'C01 첫 엔딩 확인 전',2:'C01 엔딩 이후, C02 엔딩 전, 어느 챕터도 전체 별3 완수하지 않음',3:'C02 엔딩 전이며 어느 한 챕터 전체 별3 완수',4:'C02 엔딩 확인 이후'}[t.n])+'.',
-   '- 단계 결정은 '+L(asset('store.js'),'capStage')+' → '+L(asset('town.js'),'TOWN_STAGES / townStageInfo')+' → '+L(asset('townview.js'),'홈 기능/표시')+' · '+L(asset('settlementart.js'),'이미지 선택')+'. 단계가 높아도 각 시설·인연·연구는 자신의 조건이 남는다.',
+   '- 현재 단계 조건: '+(t.n===1?'C01 L'+(TOWN_STAGES[2].after)+' 승리 전':t.after?'C01 L'+t.after+' 승리 이후':'C02 엔딩 이후')+'.',
+   '- 겉모습 단계 결정은 '+L(asset('town.js'),'TOWN_STAGES / townStageInfo')+' → '+L(asset('townview.js'),'홈 기능/표시')+' · '+L(asset('settlementart.js'),'이미지 선택')+'. 강화·영웅 레벨 상한과 방어·분대 칸은 '+L(asset('store.js'),'capStage')+'가 따로 정하고, 각 시설·인연·연구도 자신의 조건이 남는다.',
    '- '+L('squad/art-concepts/ART-DELIVERY.json','승인/제품 바인딩')+' · '+L(WIKI('art.md'),'이미지 조회')+' · '+L(WIKI('engine.md#마을-기능해금현재-분류'),'마을 기능·해금')+'.'
  ],[[objectFile('systems','village-home'),'마을 홈'],[WIKI('guide/story.md'),'정착 서사']]);
 }
