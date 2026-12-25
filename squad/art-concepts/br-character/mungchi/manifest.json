@@ -678,6 +678,303 @@
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
         "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
       }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742",
+        "sourceStillGitBlobSha": "e69594c24b4828a2bdfe2c4a29afa0ca1fec2a67",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-v01.gif",
+            "format": "GIF",
+            "bytes": 2080088,
+            "sha256": "a2dc0c113f4127829e4b981082e07d52d041137562d2276a9ef5298fe6c661d1",
+            "gitBlobSha": "4eb195cd41c0396db7ab010df38b5779bbc3db7a",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-display.gif",
+            "format": "GIF",
+            "bytes": 1805208,
+            "sha256": "2bf9387e383ca9f8121dcbaabedf77e22aae4cb6ffaef34722909f775f9a4ce8",
+            "gitBlobSha": "c401fe07e9afaccbcbee9b6c8c548bf78bc50caf",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              13,
+              55,
+              367,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v02-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "b0eb34983e26be253c64415d44de30702de3d317af7a616fd93138b4e04ec1d2",
+        "sourceStillGitBlobSha": "3f08629b74533c574f0d52f37f68836e440177bc",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-wide-v04.gif",
+            "format": "GIF",
+            "bytes": 2652987,
+            "sha256": "b7d8a7121ef911ce98602908efbdeb38468c4949e37cf78797466bdf1e87e373",
+            "gitBlobSha": "f4cc331461c46bc249aa50ccf402f595a0059383",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1612307,
+            "sha256": "9861d15ce2815c9acd5d8eb70d0bed0e0dda53b9f2f955fe2cf5da98fcb06b51",
+            "gitBlobSha": "a49f70aed5f36869f2fe4fbdc810969105f44b95",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              13,
+              47,
+              367,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v02-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "560ab0ef56cd65aa66ac13c9a0fe588ac1f7b4acfc1cffeaa0686311d7de4ca8",
+        "sourceStillGitBlobSha": "25753905c21b1de6e6dfcd082890214221efa29b",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-wide-v02.gif",
+            "format": "GIF",
+            "bytes": 2024552,
+            "sha256": "71564acf03da9e89b6621550960d2a86e6db74db46d9e31028294a3aa12bc5c1",
+            "gitBlobSha": "600df97e9a66ded0d989752bfd0aed14157f4cef",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-display.gif",
+            "format": "GIF",
+            "bytes": 1751430,
+            "sha256": "0380b1474b4cc3027d9ee84c8943ea1c98f67cc2a59359586ac8538b2c9ef1f9",
+            "gitBlobSha": "772eb5e350aa59b38751fb2c0b8aa564efaaed23",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              14,
+              39,
+              367,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v02-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "cf7baf3979a6819318cf04d33005bf1c476583ef2f8c990937292525a5d354ee",
+        "sourceStillGitBlobSha": "7869038ffe8571710e0d81e738190b229295d2e2",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-v01.gif",
+            "format": "GIF",
+            "bytes": 2288956,
+            "sha256": "41784808d3ea4641a231eeb490546668c034db77aa24d81d4fe0ef8519a7b8a3",
+            "gitBlobSha": "41c2939325f972741130956940e06dd51661b8bb",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-display.gif",
+            "format": "GIF",
+            "bytes": 1716082,
+            "sha256": "ee28a2ecc6563ce7b511df1539dc1e65fe9d48e01b6cd978505e5ca2dc669337",
+            "gitBlobSha": "20fab5e086f466970114b35e738175d128a8c88c",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              27,
+              31,
+              354,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v02-standard.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "93229536cd078a69b26c023ebd268ce5b04fd4a262d171130f1ca79c7ddb402d",
+        "sourceStillGitBlobSha": "d64e182d5ea9b82bc7c0de4ee91a7917a5f7aec0",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-signature-bust-wide-v04.gif",
+            "format": "GIF",
+            "bytes": 2420810,
+            "sha256": "735534ee2ff6708b226675c8931c50c66e6ddb6dfc0f4c920bb7f9cbc35826f5",
+            "gitBlobSha": "306ee9ca6df3fea60a0f2888698b16cc09b5181d",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-signature-bust-square-v04-display.gif",
+            "format": "GIF",
+            "bytes": 1668069,
+            "sha256": "326bd9f41ebce66b1dccf3693b623c32bf5bcd3fde7de6276aa68dd68396483e",
+            "gitBlobSha": "9a7c2b477715b74be4a31d2c705c4eef6c3f7deb",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              7,
+              50,
+              373,
+              380
+            ]
+          }
+        ]
+      }
     ]
   }
 }

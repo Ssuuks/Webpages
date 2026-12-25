@@ -2148,6 +2148,303 @@
         "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
         "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결."
       }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+        "sourceStillGitBlobSha": "271302a638df4031c103fef1573e013c99bbbbde",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-base-bust-v02.gif",
+            "format": "GIF",
+            "bytes": 2237033,
+            "sha256": "460bc07a28d92cd7af610d689f4580eb42da4bffbf93c5447bcd9ae6a913bb76",
+            "gitBlobSha": "70185ffa1f4c11cd83cea335327c3f17879ff3be",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-base-bust-square-v02-display.gif",
+            "format": "GIF",
+            "bytes": 1557473,
+            "sha256": "04ec9ab6885731db3674938dca7c5360bfaa544725b1f4bf9efc556f24317d03",
+            "gitBlobSha": "480c6aa593737fe6505ed2b2bee4531cdac22a09",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              8,
+              92,
+              372,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "7b6556b7a8dbf241423cf47a2a89f265eb1dd1098d0e419843c37c413300e835",
+        "sourceStillGitBlobSha": "73b1302dd9bf27ec1041f74c02ad95e5754b780a",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-happy-bust-v03.gif",
+            "format": "GIF",
+            "bytes": 2224150,
+            "sha256": "92140e1c6184eb365a6f722590faf5a4e53267107947b5ffe49a03b23fe06649",
+            "gitBlobSha": "cfd1c80278d5b5e06356f0c09a01bdc2efe62798",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-happy-bust-square-v03-display.gif",
+            "format": "GIF",
+            "bytes": 1382071,
+            "sha256": "c547db929b31f5520b1c7948f4cbf8c7c7ba5c3de649ea70f7cfd46f4006ffe5",
+            "gitBlobSha": "580c64ff1b2f51737bdc635268ae6c6b43d51ec3",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              34,
+              54,
+              346,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "394336d5bcf2ec154d37f48d87cf7961864dc60ebdea2d7f51deb9d6d9f436fc",
+        "sourceStillGitBlobSha": "1090bbd401b804e18b935c0d0402a88ca5044459",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-sad-bust-v01.gif",
+            "format": "GIF",
+            "bytes": 2106402,
+            "sha256": "2bd7789579ad84c75676e2fc0755d12bf3e512f1ace07009cb8d124f89947035",
+            "gitBlobSha": "b2ae500759be1562734f2d69df23007de90ee00e",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-sad-bust-square-v01-aligned-display.gif",
+            "format": "GIF",
+            "bytes": 1658183,
+            "sha256": "0afde9af6a5ccc44e5e63d9440a4a7e610d5cd8f4b480097a72296c962f6d5fd",
+            "gitBlobSha": "0d6477c2a8070794f06ab524ac78e8f9cd9b3850",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              49,
+              78,
+              329,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "554f2b1c0955b59db39eb2e760cfc75e84b5bf11fd8bf93b6a2e9ba598d1afcc",
+        "sourceStillGitBlobSha": "57853f0c4a7854f762158847158950a1b28a5a5a",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-serious-bust-v01.gif",
+            "format": "GIF",
+            "bytes": 2289795,
+            "sha256": "7c18e17924b5e843f728d901e7c7b6e63dfb91dca53f0cd8fe07f45706fd7f20",
+            "gitBlobSha": "69a82d9d48ebe9dd642f14bb22e3ef6b7d77c53b",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-display.gif",
+            "format": "GIF",
+            "bytes": 1853410,
+            "sha256": "f8c01669d359fe4cb34c5263554acd877518ad2d1ae93ad199cddd6ae7b5f037",
+            "gitBlobSha": "8a972f2fabbff0161b0fd6d7abbf24f1222ac8a9",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              9,
+              79,
+              371,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "ca19fde9056b1789b1ebf1f65b37462de130dc99922ac123bcfc95db76366720",
+        "sourceStillGitBlobSha": "fb1e43e785f25a6055c30aee895d72be9dcf966e",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-signature-bust-v01.gif",
+            "format": "GIF",
+            "bytes": 2626707,
+            "sha256": "7b47d8a73ae4d159646b86ab8fad9c5dfcd3be18ca80209ebaea1a9fe74c36fd",
+            "gitBlobSha": "15bbad519d21973a82f609a0ff7a6a70bbcfa48e",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-signature-bust-square-v01-display.gif",
+            "format": "GIF",
+            "bytes": 1594319,
+            "sha256": "76e5599cbca130b70cdf9254890627a2da7a40cf4dbfae8484f77afc6ca84809",
+            "gitBlobSha": "bdbca2aa6976412251c3c94c30b5e64a284a9103",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              7,
+              113,
+              372,
+              380
+            ]
+          }
+        ]
+      }
     ]
   }
 }

@@ -710,6 +710,168 @@
         "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
         "reviewStatus": "HOLD_FOR_SOURCE_FIX"
       }
+    ],
+    "bustExpressionMotions": [
+      {
+        "expression": "base",
+        "sourceStill": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+        "sourceStillGitBlobSha": "94c3e8d9d6a87b8ba611fad02176e91bd344c1ea",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "HOLD_FOR_EXPRESSION_REWORK",
+        "productApplied": false,
+        "userApproval": "2026-12-25 10:10 KST 사용자 보완 지시; 후보 원본은 비공개 보관, GitHub 및 제품 미등록.",
+        "images": [],
+        "nextWork": "기본은 기쁨과 달리 차분한 닫힌 입 미소로 재제작."
+      },
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "3627405f324bdecc4bad44194f7538531d272422f9c93275dbe7fbdd5cb1afc5",
+        "sourceStillGitBlobSha": "343450215f9fc1c93aaed5293173e60e502c4994",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "HOLD_FOR_EXPRESSION_REWORK",
+        "productApplied": false,
+        "userApproval": "2026-12-25 10:10 KST 사용자 보완 지시; 후보 원본은 비공개 보관, GitHub 및 제품 미등록.",
+        "images": [],
+        "nextWork": "기본 미소와 분리해 활발하게 웃는 눈·입으로 재제작."
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "4d271a1aea1a597d2434232c24e2436e9b9f06ac15d2aee111827bda4fb50211",
+        "sourceStillGitBlobSha": "6e4ff65c83f6f9ef8a81667ff3a5a18e49dc96eb",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 10:11 KST 1차 마무리 범위, 지적된 기본·기쁨·진지와 구분해 참조 등록; 제품 승인 아님.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/bori/bori-sad-bust-v01.gif",
+            "format": "GIF",
+            "bytes": 2003745,
+            "sha256": "a7a4c7f39c7cf72a03c3dedbddecc0edc2f71fc764f9f960d572a10611c3942e",
+            "gitBlobSha": "0f3e4c7721e388d256900c60c0240e48dc85ffcc",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/bori/bori-sad-bust-square-v01-display.gif",
+            "format": "GIF",
+            "bytes": 1510424,
+            "sha256": "4c491913d9a1e7f74e5d373995c9f8bc2de42d523fdff6f92fbafc21ace4eed8",
+            "gitBlobSha": "0a077d8ea23e4f587b2e375f536226711a2b643e",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              59,
+              63,
+              321,
+              380
+            ]
+          }
+        ]
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "09e9f0929ec3589ab77dbabe616899017d87b036de6c3d5b1c596fea5ef52ea9",
+        "sourceStillGitBlobSha": "9c29ed149762cee4c0b32a2d3cf539e49e0ed7ab",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "HOLD_FOR_EXPRESSION_REWORK",
+        "productApplied": false,
+        "userApproval": "2026-12-25 10:10 KST 사용자 보완 지시; 후보 원본은 비공개 보관, GitHub 및 제품 미등록.",
+        "images": [],
+        "nextWork": "슬픔 인상 대신 단호한 시선과 다문 입. 새 세션으로 감정 분리."
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillSha256": "94e3250a01515273c5254d7d519240e8833d8cd03694a987e92d28093ec33ff6",
+        "sourceStillGitBlobSha": "f117519c2a6583efd3cc6a8227b6260a15662545",
+        "generator": "Google Gemini",
+        "framing": "BUST_1_1",
+        "status": "REFERENCE_ONLY",
+        "productApplied": false,
+        "userApproval": "2026-12-25 10:11 KST 1차 마무리 범위, 지적된 기본·기쁨·진지와 구분해 참조 등록; 제품 승인 아님.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/bori/bori-signature-bust-v01.gif",
+            "format": "GIF",
+            "bytes": 2486306,
+            "sha256": "eb613c607c96e96a4b1d385f15257cf5fb505703e868105a7416f6054146042e",
+            "gitBlobSha": "10457662d852eed5f4de524f061b125a5690a397",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal"
+          },
+          {
+            "path": "squad/art-concepts/br-character/bori/bori-signature-bust-square-v01-display.gif",
+            "format": "GIF",
+            "bytes": 1524030,
+            "sha256": "e3bc93606f83251255166d46f84f8cd794c2f685871ceae25c93f736c3ad7f05",
+            "gitBlobSha": "06b5de5e4ffbeda8a2acca7f9861ef33e423ec88",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              30,
+              69,
+              350,
+              380
+            ]
+          }
+        ]
+      }
     ]
   }
 }
