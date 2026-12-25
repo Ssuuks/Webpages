@@ -27,7 +27,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1752
+            1756
           ]
         },
         "frames": [
@@ -226,7 +226,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1754
+            1758
           ]
         },
         "frames": [
@@ -529,9 +529,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1786,
-            1787,
-            1788
+            1790,
+            1791,
+            1792
           ]
         },
         "frames": [
@@ -618,7 +618,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1756
+            1760
           ]
         },
         "frames": [
@@ -736,7 +736,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1758
+            1762
           ]
         },
         "frames": [
@@ -969,7 +969,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1760
+            1764
           ]
         },
         "frames": [
@@ -1308,7 +1308,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1809
+            1813
           ]
         },
         "frames": [
@@ -1668,9 +1668,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1821,
             1825,
-            1826
+            1829,
+            1830
           ]
         },
         "frames": [
@@ -1984,7 +1984,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1841
+            1845
           ]
         },
         "frames": [
@@ -2169,7 +2169,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1857
+            1861
           ]
         },
         "frames": [
@@ -2466,7 +2466,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1858
+            1862
           ]
         },
         "frames": [
@@ -2557,7 +2557,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1845
+            1849
           ]
         },
         "frames": [
@@ -2756,10 +2756,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1847,
-            1849,
             1851,
-            1853
+            1853,
+            1855,
+            1857
           ]
         },
         "frames": [
@@ -3190,15 +3190,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1866,
-            1868,
-            1869,
             1870,
-            1871,
             1872,
             1873,
             1874,
-            1875
+            1875,
+            1876,
+            1877,
+            1878,
+            1879
           ]
         },
         "frames": [
@@ -3601,7 +3601,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1926
+            1933
           ]
         },
         "frames": [
@@ -3675,11 +3675,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1877,
-            1879,
-            1880,
             1881,
-            1882,
             1883,
             1884,
             1885,
@@ -3687,10 +3683,17 @@ export const C02_PREVIEW_REGIONS = [
             1887,
             1888,
             1889,
+            1890,
             1891,
             1892,
             1893,
-            1894
+            1894,
+            1895,
+            1896,
+            1897,
+            1898,
+            1900,
+            1901
           ]
         },
         "frames": [
@@ -3724,7 +3727,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "hareuruk",
-            "text": "새 인력이야? 잘됐네, 오늘 할당량 두 배다!",
+            "text": "곱슬머리! 또 놀고 있었어? 잘됐네, 하나 더 하자!",
             "visual": {
               "background": "p05-control",
               "actors": [
@@ -3738,14 +3741,39 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "newt",
-            "text": "그 말버릇… 우리 발전소 책임자 양반이구먼.",
+            "text": "그 말버릇…. 날 곱슬머리라고 부르던 양반은 하나뿐일세.",
             "visual": {
               "background": "p05-control",
               "actors": [
                 {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "center",
+                  "slot": "right",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "아는 분이에요?",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "right",
                   "expression": "serious"
                 }
               ]
@@ -3753,29 +3781,54 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "newt",
-            "text": "‘더, 하나 더’ 하던 게 자네였어.",
+            "text": "우리 발전소 책임자 양반일세. 일만 끝내면 ‘하나 더’ 하던.",
             "visual": {
               "background": "p05-control",
               "actors": [
                 {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "center",
+                  "slot": "right",
                   "expression": "serious"
                 }
               ]
             }
           },
           {
-            "who": "newt",
-            "text": "저대로 더 넣으면 설비가 못 버텨.",
+            "who": "hareuruk",
+            "text": "잘하니까 더 주지!",
             "visual": {
               "background": "p05-control",
               "actors": [
                 {
-                  "who": "newt",
-                  "art": "newt",
+                  "who": "hareuruk",
+                  "art": "fullbody.hareuruk.vn.king",
                   "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "newt",
+            "text": "저대로 더 넣으면 설비가 못 버티네.",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
@@ -3809,14 +3862,29 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "right"
+                  "slot": "right",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "hareuruk",
+            "text": "본사가 미루랬어! 점검 안 해도 잘만 돌아가!",
+            "visual": {
+              "background": "p05-control",
+              "actors": [
+                {
+                  "who": "hareuruk",
+                  "art": "fullbody.hareuruk.vn.king",
+                  "slot": "center"
                 }
               ]
             }
           },
           {
             "who": "cat",
-            "text": "이 도장, 영차 씨 거예요?",
+            "text": "…이 도장, 영차 씨 거예요?",
             "visual": {
               "background": "p05-control",
               "actors": [
@@ -3829,49 +3897,50 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "right"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
           },
           {
             "who": "newt",
-            "text": "내 거야. 점검을 미루자는 데 나도 도장 찍었네.",
-            "visual": {
-              "background": "p05-control",
-              "actors": [
-                {
-                  "who": "newt",
-                  "art": "newt",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "왜 미루셨어요?",
+            "text": "내 걸세.",
             "visual": {
               "background": "p05-control",
               "actors": [
                 {
                   "who": "cat",
                   "art": "cat",
-                  "slot": "center"
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
           },
           {
             "who": "newt",
-            "text": "본사에선 비용을 줄이라면서 축제는 그대로 하랬어.",
+            "text": "비용은 줄이고 축제는 그대로 하라기에, 나도 찍었네.",
             "visual": {
               "background": "p05-control",
               "actors": [
                 {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "center"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
@@ -3885,63 +3954,75 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "cat",
                   "art": "cat",
-                  "slot": "center"
+                  "slot": "left"
+                },
+                {
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
           },
           {
             "who": "newt",
-            "text": "아니. 그날은 비번이었어.",
+            "text": "비번이었네.",
             "visual": {
               "background": "p05-control",
               "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left"
+                },
                 {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "center"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
           },
           {
-            "who": "hareuruk",
-            "text": "점검 안 했어도 돌아갔잖아. 지금도 봐!",
+            "who": "cat",
+            "text": "그럼 영차 씨는….",
             "visual": {
               "background": "p05-control",
               "actors": [
                 {
-                  "who": "hareuruk",
-                  "art": "fullbody.hareuruk.vn.king",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "hareuruk",
-            "text": "잘만 돌아가는데 뭘 멈춰?",
-            "visual": {
-              "background": "p05-control",
-              "actors": [
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "sad"
+                },
                 {
-                  "who": "hareuruk",
-                  "art": "fullbody.hareuruk.vn.king",
-                  "slot": "center"
+                  "who": "newt",
+                  "art": "newt",
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
           },
           {
             "who": "newt",
-            "text": "비번이었던 건 그날이고, 도장 찍은 건 나야.",
+            "text": "아니. 도장 찍은 건 나야.",
             "visual": {
               "background": "p05-control",
               "actors": [
                 {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "sad"
+                },
+                {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "center"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
@@ -3953,16 +4034,23 @@ export const C02_PREVIEW_REGIONS = [
               "background": "p05-control",
               "actors": [
                 {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "left",
+                  "expression": "sad"
+                },
+                {
                   "who": "newt",
                   "art": "newt",
-                  "slot": "center"
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
           },
           {
             "who": "hareuruk",
-            "text": "누가 끄래?",
+            "text": "지금도 잘 돌아가잖아! 누가 끄래?",
             "effects": [
               {
                 "type": "shake",
@@ -4006,19 +4094,19 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1898,
-            1899,
-            1900,
+            1905,
             1906,
             1907,
-            1908,
-            1909,
-            1910,
-            1911,
             1913,
+            1914,
             1915,
             1916,
-            1917
+            1917,
+            1918,
+            1920,
+            1922,
+            1923,
+            1924
           ]
         },
         "frames": [
@@ -4085,6 +4173,26 @@ export const C02_PREVIEW_REGIONS = [
                   "expression": "serious"
                 }
               ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "화르륵의 불도 꺼졌다.",
+            "effects": [
+              {
+                "type": "fade",
+                "target": "scene"
+              }
+            ],
+            "visual": {
+              "background": "p05-control"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "다시 켜지지 않았다.",
+            "visual": {
+              "background": "p05-control"
             }
           },
           {
@@ -4215,63 +4323,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "cat",
-            "text": "손님들을 어떻게 내보냈을까요?",
-            "visual": {
-              "background": "p05-control",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "회사는 왜 보고서를 그렇게 냈고요?",
-            "visual": {
-              "background": "p05-control",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "그건 시내 회사 본사에 남아 있겠죠.",
-            "visual": {
-              "background": "p05-control",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "여기서 찾은 것도 맞춰 봐야 해요.",
-            "visual": {
-              "background": "p05-control",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "그날 공원에 있던 분들 이야기랑요.",
+            "text": "그럼 시내 회사 본사에 가 봐야겠네요.",
             "visual": {
               "background": "p05-control",
               "actors": [
@@ -4395,7 +4447,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1936
+            1943
           ]
         },
         "frames": [
@@ -4682,7 +4734,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1938
+            1945
           ]
         },
         "frames": [
@@ -4903,8 +4955,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1942,
-            1944
+            1949,
+            1951
           ]
         },
         "frames": [
@@ -5077,21 +5129,21 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1950,
-            1951,
-            1952,
-            1953,
-            1954,
-            1956,
             1957,
             1958,
             1959,
             1960,
             1961,
-            1962,
             1963,
             1964,
-            1965
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972
           ]
         },
         "frames": [
@@ -5441,16 +5493,16 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1969,
-            1970,
-            1971,
-            1972,
-            1973,
-            1974,
-            1975,
             1976,
             1977,
-            1978
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985
           ]
         },
         "frames": [
@@ -5713,11 +5765,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2039,
-            2040,
-            2041,
-            2043,
-            2044
+            2046,
+            2047,
+            2048,
+            2050,
+            2051
           ]
         },
         "frames": [
@@ -6024,7 +6076,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2028
+            2035
           ]
         },
         "frames": [
@@ -6268,24 +6320,24 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1996,
-            1997,
-            1998,
-            1999,
-            2000,
-            2001,
-            2002,
             2003,
             2004,
             2005,
             2006,
             2007,
             2008,
+            2009,
             2010,
+            2011,
             2012,
             2013,
             2014,
-            2015
+            2015,
+            2017,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         "frames": [
@@ -6560,15 +6612,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2054,
-            2055,
-            2056,
-            2057,
-            2058,
-            2059,
-            2019,
-            2060,
-            2062
+            2061,
+            2062,
+            2063,
+            2064,
+            2065,
+            2066,
+            2026,
+            2067,
+            2069
           ]
         },
         "frames": [

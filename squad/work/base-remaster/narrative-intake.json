@@ -1665,7 +1665,7 @@
         "heading": "##### AP-BOSS-P05-L10",
         "until": "##### AP-BOSS-P05-L16",
         "regionId": "C1-P05",
-        "fingerprint": "91b57e8c45567d0b"
+        "fingerprint": "7c512f25d76bce7f"
       },
       "runtime": {
         "title": "C1-P05 네임드 조우 뒤",
@@ -1775,7 +1775,7 @@
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
@@ -14956,10 +14956,11 @@
         "until": "#### EP7 — 오늘은 불을 켜고 밥을 먹자 / dawn1_5 후반·귀환",
         "excludeLines": [
           "C1 필수 공개는 일지 시각만. 일지 수집/해독/별도 인벤토리/필수 선택 열람 없음. 도장, 실제 사고 당시 과부하·인과, 영차/화르륵의 과거 상하 관계·정체 직접 공개 금지. 현재의 넘치는 불꽃은 가상 악몽 표현이며 일지 시각과 사고의 인과를 연결하지 않는다. 영차 개인의 기억 상태도 일률 확정하지 않는다. br_newt_progress_lava_50은 이후 안전한 회상/선택 반응으로 유지; 메인 정적과 동일 순간에 중복 재생 금지.",
-          ""
+          "",
+          "**2026-12-25 사용자 승인 — 화르륵의 복선은 둘만.** 1장에서 영차는 많이 듣던 말버릇(EP2)을 이상하게만 여기고, 화르륵은 영차를 “곱슬머리”라고 부른다. 옛 상사라고 짐작하게 하는 말은 더 넣지 않는다. 일지는 쪽지의 기록 욕심으로 지나간다. 회수는 C2-P04 결전 직전이 맡는다."
         ],
         "regionId": "C1-P05",
-        "fingerprint": "f80f4f2fd11b69b5"
+        "fingerprint": "17ca5ee5151f2f93"
       },
       "runtime": {
         "title": "발전소가 조용해졌다",
@@ -14994,24 +14995,46 @@
             {
               "who": "hareuruk",
               "slot": "center",
-              "art": "fullbody.hareuruk.vn.king",
+              "art": "fullbody.hareuruk.vn.general",
               "expression": "normal"
             }
           ]
         },
         {
-          "background": "p05-control",
+          "background": "p05-plant",
           "actors": [
+            {
+              "who": "hareuruk",
+              "slot": "center",
+              "art": "fullbody.hareuruk.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "hareuruk",
+              "slot": "left",
+              "art": "fullbody.hareuruk.vn.general",
+              "expression": "normal"
+            },
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
-            },
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
             {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
+              "who": "hareuruk",
+              "slot": "center",
+              "art": "fullbody.hareuruk.vn.general",
               "expression": "normal"
             }
           ]
@@ -15019,16 +15042,16 @@
         {
           "background": "p05-control",
           "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
             {
               "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
               "slot": "right",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -15036,16 +15059,33 @@
         {
           "background": "p05-control",
           "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "normal"
-            },
+            }
+          ]
+        },
+        {
+          "background": "p05-control",
+          "actors": [
             {
               "who": "newt",
-              "slot": "right",
+              "slot": "left",
               "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -15060,9 +15100,9 @@
               "expression": "normal"
             },
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -15077,9 +15117,9 @@
               "expression": "normal"
             },
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -15094,9 +15134,9 @@
               "expression": "normal"
             },
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -15108,18 +15148,28 @@
               "who": "cat",
               "slot": "left",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "happy"
             },
             {
-              "who": "newt",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:newt",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "0": {
+          "effects": [
+            {
+              "type": "flash",
+              "target": "scene"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "dawn1_5",
@@ -16519,7 +16569,7 @@
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "4b1924a8a538034e"
+        "fingerprint": "32ca6db444c4d15c"
       },
       "runtime": {
         "title": "수레가 돌아 나오는 길",
@@ -16644,7 +16694,7 @@
               "who": "newt",
               "slot": "left",
               "art": "clean:newt",
-              "expression": "happy"
+              "expression": "normal"
             },
             {
               "who": "mungchi",
@@ -39612,7 +39662,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/newt.md",
         "regionId": "C1-P05",
-        "fingerprint": "c20c0cfe85c56385",
+        "fingerprint": "c5ff9f3f7c73477c",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {

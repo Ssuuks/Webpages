@@ -208,7 +208,8 @@ test('C02 main line keeps its reasons and stages approved boss forms and effects
   assert.match(text('c02p03_approach'),/사상자 없음.*못 돌아온 사람들 이름, 비석에 다 있는데/);
   // Chapter one no longer explains these, so chapter two has to introduce each link before it pays off.
   assert.match(text('c02p03_trace'),/‘잊어~’ 하고 도망갔어.*잊어…….*……언니\?/);
-  assert.match(text('c02p04_shutdown'),/그 말버릇.*하나 더/);
+  assert.match(text('c02p04_shutdown'),/곱슬머리!.*그 말버릇.*하나 더.*잘하니까 더 주지.*본사가 미루랬어.*아니\. 도장 찍은 건 나야/);
+  assert.match(text('c02p04_evidence'),/화르륵의 불도 꺼졌다\. 다시 켜지지 않았다/);
   assert.match(text('c02p05_hq_approach'),/이미 끝났어.*책임자님\?.*네 상사였어/);
   assert.doesNotMatch(text('c02p05_hq_approach'),/제가 쳤/);
   assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*……언니\?/);

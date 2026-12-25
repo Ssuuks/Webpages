@@ -114,7 +114,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1773);
+ assert.equal(frames.length,1776);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -272,6 +272,13 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  assert.doesNotMatch(t('dawn1_2'),/무전 기록|대침식|돌아봤다/);
  assert.match(t('boss_p02_l15'),/교대 왔다!.*……교대 아니야/s);
  assert.match(t('c1p02_bingsu_before'),/점호!! 하나!!\n아무도 대답하지 않았다/);
+ // Hareuruk is only a familiar habit and a nickname in C01; that the two worked together waits for C02.
+ assert.match(t('c1p05_ep2'),/곱슬머리!! 하나 더!!\n……허허\. 어디서 많이 듣던 소린데/);
+ assert.match(t('boss_p05_l10'),/잘했어!! 하나 더!!/);
+ assert.doesNotMatch(['c1p05_ep2','boss_p05_l10','boss_p05_l16','c1p05_ep5','c1p05_ep6'].map(t).join('\n'),/저 소리 믿고|책임자|고개를 끄덕/);
+ assert.match(t('c1p05_ep6'),/보랏빛이 걷혔다\.\n……벌써 끝났어\?.*20:41.*기록은 버리는 게 아니에요/s);
+ // No ember character was ever introduced, so nobody may talk about one as if the boss survived small.
+ assert.ok(!definitions.some(d=>d.data.frames.some(f=>/불씨/.test(f.text))));
  // Chapter one only shows that a gravestone exists; what is written on it belongs to chapter two.
  assert.ok(!definitions.some(d=>d.id==='narrative-scene:dawn1_4'));
  const forest=definitions.filter(d=>/^narrative-scene:(boss_p04_|c1p04_|br_p04_|br_sprite_discover|join_sprite)/.test(d.id));

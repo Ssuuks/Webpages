@@ -9,7 +9,7 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **342개 장면 · 1773프레임 · 배경 키 30개 · 배우 아트 키 27개.** C02 별도 실제 등록: **39개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **342개 장면 · 1776프레임 · 배경 키 30개 · 배우 아트 키 27개.** C02 별도 실제 등록: **39개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
 C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · 대장과 동료 9 · 해금 장면 11 · 마을 귀환 7 · 합류 11 · 인연 43 · 모닥불 26 · 일상 160
 <!-- narrative-summary:end -->
@@ -144,7 +144,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 | [`c1p05_ep3_l15`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP3 — 힘을 아껴야 또 쓰지 / L10~15` | `after` `(회차 = 1 그리고 클리어 = 90)` | 5 | `town-hq` | `clean:newt` · `fullbody.resident.vn.base` · `clean:mungchi` |
 | [`c1p05_ep4`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 — 일보다 사람이 먼저 / L16~19` | `card` `(회차 = 1 그리고 진입 = 91 그리고 클리어 = 90)` | 17 | `p05-plant` | `fullbody.hareuruk.vn.general` · `clean:newt` · `fullbody.resident.vn.base` · `clean:mungchi` · `clean:bori` |
 | [`c1p05_ep5`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 — 화르륵 / L20 전 및 보스` | `card` `(회차 = 1 그리고 진입 = 95 그리고 클리어 = 94)` | 14 | `p05-plant` | `fullbody.hareuruk.vn.general` · `clean:newt` · `fullbody.hareuruk.vn.king` · `clean:mungchi` |
-| [`c1p05_ep6`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP6 — 발전소가 조용해졌다 / dawn1_5 전반` | `after` `(회차 = 1 그리고 클리어 = 95)` | 8 | `p05-plant` · `p05-control` | `fullbody.hareuruk.vn.king` · `clean:mungchi` · `clean:newt` · `clean:cat` |
+| [`c1p05_ep6`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP6 — 발전소가 조용해졌다 / dawn1_5 전반` | `after` `(회차 = 1 그리고 클리어 = 95)` | 11 | `p05-plant` · `p05-control` | `fullbody.hareuruk.vn.general` · `clean:mungchi` · `clean:newt` · `clean:cat` |
 | [`dawn1_5`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 — 오늘은 불을 켜고 밥을 먹자 / dawn1_5 후반·귀환` | `after` `(회차 = 1 그리고 클리어 = 95)` | 34 | `town-lit` | `clean:newt` · `clean:fox` · `clean:penguin` · `clean:sprite` · `clean:cat` · `fullbody.resident.vn.base` · `clean:mungchi` |
 | [`c1p05_cart_road`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-ROAD-P05-L10` | `card` `(회차 = 1 그리고 진입 = 85 그리고 클리어 = 84)` | 8 | `p05-plant` | `clean:newt` · `clean:mungchi` · `clean:fox` |
 | [`c1p05_shutter_road`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-ROAD-P05-L15` | `card` `(회차 = 1 그리고 진입 = 90 그리고 클리어 = 89)` | 9 | `p05-plant` | `clean:mungchi` · `clean:newt` · `clean:nabi` |
