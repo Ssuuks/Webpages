@@ -113,7 +113,7 @@ const hud=selector=>({hud:selector});
  * at = 짚어 줄 곳: 길 위의 자리 {x,z,w,h} 또는 HUD {hud}. open = 짚을 곳이 넓을 때: 어둡게 하지 않고 글만 그쪽 끝에 둔다.
  */
 export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,shown=()=>true}){
-  if(!s||!['run','arena'].includes(s.phase)||since<GUIDE_GAP)return null;
+  if(!s||!['run','arena'].includes(s.phase))return null;
   const q=s.squad,out=[];
   const add=(id,guide,at,near=0,extra)=>{if(guide&&!seen(id))out.push({id,...guide,at,near,...extra});};
   if(s.phase==='run'){
@@ -149,11 +149,14 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
   }
   // 스킬과 되돌릴 수 없는 길은 수 제한에 밀리지 않는다: 놓치면 모른 채 지나간다.
   const h=s.hero,full=count>=GUIDE_MAX;
-  if(full)out.splice(0,out.length,...out.filter(x=>x.must));
+  // 되돌릴 수 없는 길은 직전 안내와의 간격도 기다리지 않는다: 후반 속도에서는 그 사이에 입구가 코앞이다.
+  if(full||since<GUIDE_GAP)out.splice(0,out.length,...out.filter(x=>x.must));
+  if(since<GUIDE_GAP)return out.sort((a,b)=>a.near-b.near)[0]??null;
   // 자동은 준비되자마자 써 버리므로 차기 조금 전에 알린다.
   if(h?.id&&!(h.act>0)&&!(h.cd>0)&&h.charge>=(manual?1:.85)&&!seen('skill-'+h.id))
     add('skill-'+h.id,heroSkillGuide(h.id,h.lv,{manual,brief:seen('skill')}),hud('#skillBtn'),GUIDE_AHEAD,{also:['skill']});
-  if(out.length)return out.sort((a,b)=>a.near-b.near)[0];
+  // 되돌릴 수 없는 길이 먼저다. 더 가까운 좀비 안내에 밀리면 자리를 잡을 거리가 없어진다.
+  if(out.length)return out.sort((a,b)=>!!b.must-!!a.must||a.near-b.near)[0];
   if(full)return null;
 
   // 급하지 않은 것: 앞이 비었을 때 하나씩. 한 판에 몰아서 설명하지 않는다.

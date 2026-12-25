@@ -142,6 +142,23 @@ test('무한모드의 실제 맵: 되돌릴 수 없는 길은 입구에서 그 �
   assert.equal(nextGuide(screen({props:[group]}),{...never,calm:CALM_MAX}).id,'road-lucky','본편의 셋 중 하나 상자는 알린다');
 });
 
+test('무한모드 후반: 처음 보는 좀비가 몰려도 되돌릴 수 없는 길을 제때 먼저 알린다',()=>{
+  // 기존 저장으로 후반에 들어온 상황: 모든 안내가 처음이고, 실제 구간 속도로 입구까지 달린다.
+  let entries=0;
+  for(let seed=1;seed<=3;seed++)for(let k=9;k<=40;k++){
+    const m=buildSegment(seed*7919,k,120,1,0,{bk:true,terrain:true,obs:true});
+    for(const [id,z0] of [...(m.divs??[]).map(d=>['road-fork-'+(d.kind==='horde'?'horde':'wall'),d.z0]),...(m.lanes??[]).map(l=>['road-'+l.k,l.z0])]){
+      const seen=new Set();let since=99,count=0,at=null;entries++;
+      for(let z=z0-90;z<z0&&at===null;z+=m.speed/60,since+=1/60){
+        const g=nextGuide(screen({endless:{seg:k},squad:{x:0,z,n:120,pool:0,sp:[]},rows:m.rows,foes:m.foes,divs:m.divs??[],lanes:m.lanes??[]}),{seen:x=>seen.has(x),since,count,calm:CALM_MAX});
+        if(g){seen.add(g.id);since=0;count++;if(g.id===id)at=z0-z;}
+      }
+      assert.ok(at>40,`구간 ${k} ${id}: ${at===null?'안 뜸':at.toFixed(1)+'m 앞'}`);
+    }
+  }
+  assert.ok(entries>100);
+});
+
 test('본편의 갈림길은 양쪽 다 상자다',()=>{
   let forks=0;
   for(const [cycle,last] of [[1,C1_LEVELS],[2,C02_LEVELS]])for(let L=1;L<=last;L++){
