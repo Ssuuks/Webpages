@@ -43,29 +43,44 @@ export const BUST_TOP = {
 };
 const BUST_WAIT = 250;   // 동료를 빠르게 넘기는 동안에는 큰 모션을 받지 않는다
 const bustSeen = new Set();
+/* 숨은 탭 · 떠난 화면의 그림은 받지 않는다. 실제로 화면에 나온 그림만 기다린 시간 뒤에 모션을 시작하고, 숨으면 취소하고 다시 나오면 다시 잰다 */
+const bustWaiting = new WeakMap();   // 그림 요소 → { start, timer }
+let bustWatch = null;
+const watchBusts = () => typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    const job = bustWaiting.get(target);
+    if (!job) continue;
+    clearTimeout(job.timer);
+    if (isIntersecting) job.timer = setTimeout(() => { stopWaiting(target); job.start(); }, job.wait);
+  }
+}) : null;
+function stopWaiting(img) {
+  clearTimeout(bustWaiting.get(img)?.timer);
+  bustWaiting.delete(img);
+  bustWatch?.unobserve(img);
+}
 /** 그림 요소에 상반신을 그린다. 그릴 그림이 없으면 숨기고 false. */
 export function paintBust(img, id, mood = 'base', still = () => false) {
   const key = `product.bust.${id}.${mood}`, poster = PRODUCT_IMAGE_ROLES[key + '.still'], motion = PRODUCT_IMAGE_ROLES[key + '.motion'];
   img.hidden = !poster;
-  if (!poster) { delete img.dataset.bust; img.removeAttribute('src'); return false; }
+  if (!poster) { stopWaiting(img); delete img.dataset.bust; img.removeAttribute('src'); return false; }
   const frozen = still();
   if (img.dataset.bust === key && !frozen) return true;
+  stopWaiting(img);
   img.dataset.bust = key;
   img.alt = '';
   img.classList.add('bust');
   img.style.setProperty('--bust-top', BUST_TOP[id][BUST_MOODS.indexOf(mood)]);
-  if (frozen || !motion) { delete img.dataset.bust; img.src = poster; return true; }   // 표시를 남기지 않아야 설정을 켠 뒤 다시 그릴 때 움직인다
   img.src = poster;
-  const current = () => img.dataset.bust === key && img.isConnected && !still();
-  const swap = () => loadBust(key, motion).then((ok) => {
-    if (ok && current()) img.src = motion;
-    else if (!ok && img.dataset.bust === key) delete img.dataset.bust;   // 다음에 열 때 다시 받는다
-  });
-  if (bustSeen.has(key)) { void swap(); return true; }
-  setTimeout(() => {
-    if (current()) void swap();
-    else if (img.dataset.bust === key) delete img.dataset.bust;
-  }, BUST_WAIT);
+  const forget = () => { if (img.dataset.bust === key) delete img.dataset.bust; };   // 표시를 지워야 다음에 그릴 때 다시 시도한다
+  if (frozen || !motion) { forget(); return true; }
+  const start = async () => {
+    if (still() || !await loadBust(key, motion)) forget();
+    else if (img.dataset.bust === key) { if (still()) forget(); else img.src = motion; }
+  };
+  bustWaiting.set(img, { start, wait: bustSeen.has(key) ? 0 : BUST_WAIT, timer: 0 });
+  bustWatch ??= watchBusts();
+  bustWatch?.observe(img);
   return true;
 }
 /* 모션 한 장을 받는다. 받은 적이 있으면 다음에는 기다리지 않는다 */

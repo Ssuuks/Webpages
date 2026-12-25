@@ -25,7 +25,9 @@
 | `sceneBackground` | 공개 |  | 장면의 이 대사에서 보여 줄 배경 이름 |
 | `speakerFace` |  |  |  |
 | `speakerLine` | 공개 |  | 대사 한 줄: 얼굴 · 이름 · 말 |
+| `stopWaiting` |  |  |  |
 | `warmBusts` | 공개 |  | 곧 보일 표정의 모션을 한 장씩 미리 받는다 |
+| `watchBusts` |  |  |  |
 
 ## 값
 

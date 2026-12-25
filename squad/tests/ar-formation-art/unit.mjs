@@ -112,15 +112,29 @@ test('every hero has a registered bust per mood: stills ship in the shell, motio
   }
 });
 
+// 가짜 화면: 그림의 onScreen이 보이는지 여부. see()가 브라우저처럼 보임 · 숨음을 알리고, wait()는 알린 뒤 기다린 시간까지 흘린다
+const stageNow={timers:new Map(),loads:[]};
+class FakeObserver{
+  static all=new Set();
+  constructor(tell){this.tell=tell;this.targets=new Map();FakeObserver.all.add(this);}
+  observe(t){this.targets.set(t,null);}
+  unobserve(t){this.targets.delete(t);}
+  static see(){for(const o of FakeObserver.all){const list=[];for(const [target,was] of o.targets){const now=target.onScreen!==false;if(now!==was){o.targets.set(target,now);list.push({target,isIntersecting:now});}}if(list.length)o.tell(list);}}
+}
 async function bustStage(run){
-  const oldImage=globalThis.Image,oldTimer=globalThis.setTimeout,loads=[],timers=[];
-  globalThis.Image=class{constructor(){loads.push(this);}};
-  globalThis.setTimeout=fn=>{timers.push(fn);return timers.length;};
-  const img=()=>({dataset:{},hidden:true,isConnected:true,classList:{add(){}},style:{setProperty(){}},removeAttribute(){this.src=undefined;}});
+  const kept=['Image','setTimeout','clearTimeout','IntersectionObserver'].map(k=>[k,globalThis[k]]);
+  const loads=stageNow.loads=[],timers=stageNow.timers=new Map();let at=0;
+  globalThis.Image=class{constructor(){stageNow.loads.push(this);}};
+  globalThis.setTimeout=f=>{stageNow.timers.set(++at,f);return at;};
+  globalThis.clearTimeout=id=>stageNow.timers.delete(id);
+  globalThis.IntersectionObserver=FakeObserver;
+  const img=()=>({dataset:{},hidden:true,onScreen:true,classList:{add(){}},style:{setProperty(){}},removeAttribute(){this.src=undefined;}});
   const settle=async()=>{for(let i=0;i<5;i++)await null;};
-  const done=async(at,ok=true)=>{ok?loads.at(at).onload():loads.at(at).onerror();await settle();};
-  try{return await run({img,loads,done,wait:()=>timers.splice(0).forEach(f=>f())});}
-  finally{globalThis.Image=oldImage;globalThis.setTimeout=oldTimer;}
+  const done=async(i,ok=true)=>{ok?loads.at(i).onload():loads.at(i).onerror();await settle();};
+  const see=()=>FakeObserver.see();
+  const wait=()=>{see();const due=[...timers.values()];timers.clear();due.forEach(f=>f());};
+  try{return await run({img,loads,done,see,wait});}
+  finally{for(const [k,v] of kept){if(v===undefined)delete globalThis[k];else globalThis[k]=v;}}
 }
 const role=(id,mood,kind)=>PRODUCT_IMAGE_ROLES[`product.bust.${id}.${mood}.${kind}`];
 test('a bust shows its still first, swaps only the visible hero, and stays still when asked or when the file fails',()=>bustStage(async({img,loads,done,wait})=>{
@@ -134,7 +148,7 @@ test('a bust shows its still first, swaps only the visible hero, and stays still
   wait();await done(1);assert.equal(a.src,role('cat','base','motion'));
   a.src='playing';paintBust(a,'cat','base');assert.equal(a.src,'playing','같은 그림은 처음부터 다시 재생하지 않는다');
   paintBust(a,'cat','base',()=>true);assert.equal(a.src,role('cat','base','still'),'저사양을 켜면 정지 컷으로 돌아온다');
-  paintBust(a,'cat','base');assert.equal(loads.length,3,'받은 적 있는 모션은 기다리지 않는다');await done(2);assert.equal(a.src,role('cat','base','motion'),'다시 끄면 같은 그림도 움직인다');
+  paintBust(a,'cat','base');wait();await done(2);assert.equal(a.src,role('cat','base','motion'),'다시 끄면 같은 그림도 움직인다');
   const f=img();paintBust(f,'fox','sad');wait();await done(-1,false);assert.equal(f.src,role('fox','sad','still'));paintBust(f,'fox','sad');wait();
   assert.equal(loads.filter(x=>x.src===role('fox','sad','motion')).length,2,'못 받은 모션은 다음에 다시 받는다');
   const n=loads.length,b=img();paintBust(b,'click','sad',()=>true);wait();
@@ -142,12 +156,23 @@ test('a bust shows its still first, swaps only the visible hero, and stays still
   assert.equal(paintBust(b,'folk','base'),false);assert.equal(b.hidden,true);
 }));
 
-test('result motions are fetched one at a time during battle, and stop when stilled or no longer needed',()=>bustStage(async({img,loads,done})=>{
+test('a hidden tab or a screen left early downloads nothing, and the motion starts once the hero is really shown',()=>bustStage(async({img,loads,done,see,wait})=>{
+  const call=img(),send=img();send.onScreen=false;
+  paintBust(call,'eutteum','base');paintBust(send,'bori','base');wait();
+  assert.deepEqual(loads.map(x=>x.src),[role('eutteum','base','motion')],'숨은 파견 탭의 동료는 받지 않는다');
+  send.onScreen=true;wait();assert.equal(loads.at(-1).src,role('bori','base','motion'),'탭을 열면 다시 그리지 않아도 받는다');
+  await done(-1);assert.equal(send.src,role('bori','base','motion'));
+  const left=img(),n=loads.length;paintBust(left,'fox','base');see();left.onScreen=false;wait();
+  assert.equal(loads.length,n,'기다리는 동안 화면을 떠나면 받지 않는다');assert.equal(left.src,role('fox','base','still'));
+  left.onScreen=true;paintBust(left,'fox','base');wait();assert.equal(loads.length,n+1,'돌아오면 받는다');
+}));
+
+test('result motions are fetched one at a time during battle, and stop when stilled or no longer needed',()=>bustStage(async({img,loads,done,wait})=>{
   let live=true;const all=warmBusts('newt',['happy','sad'],()=>false,()=>live);
   assert.deepEqual(loads.map(x=>x.src),[role('newt','happy','motion')]);assert.equal(loads[0].fetchPriority,'low');
   await done(0);assert.equal(loads[1].src,role('newt','sad','motion'));await done(1);await all;
   const n=loads.length;await warmBusts('newt',['happy','sad']);assert.equal(loads.length,n,'받은 것은 다시 받지 않는다');
-  const a=img();paintBust(a,'newt','happy');await done(-1);assert.equal(a.src,role('newt','happy','motion'),'결과 화면에서 기다리지 않고 움직인다');
+  const a=img();paintBust(a,'newt','happy');wait();await done(-1);assert.equal(a.src,role('newt','happy','motion'),'미리 받은 모션이 결과 화면에서 움직인다');
   const left=warmBusts('puppy',['happy','sad'],()=>false,()=>live);live=false;const m=loads.length;await done(-1);await left;assert.equal(loads.length,m);
   await warmBusts('sprite',['happy'],()=>true);assert.equal(loads.length,m,'저사양 · 동작 줄이기에서는 받지 않는다');
 }));
