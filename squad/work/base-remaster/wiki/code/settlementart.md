@@ -17,6 +17,7 @@
 | `formationPortrait` | 공개 |  | Same approved still for both formation screens; optional explicit play only in the detail pane |
 | `guideLine` | 공개 |  | 방어 화면 안내 인물: 말하는 사람이 합류한 영웅이면 상반신을 세우고, 주민이면 얼굴과 대사만 |
 | `heroStillPolicy` | 공개 |  | 저사양은 늘 정지. 기기 동작 감소는 사용자가 동료 모션 항상 재생을 켰을 때만 예외 |
+| `loadBust` |  |  | 모션 한 장을 받는다. 받은 적이 있으면 다음에는 기다리지 않는다 |
 | `paintBust` | 공개 |  | 그림 요소에 상반신을 그린다 |
 | `paintedPortrait` | 공개 |  | 동료 얼굴 그림 칸을 만든다(불러오기 전이나 실패하면 대신할 그림) |
 | `raidGateTile` | 공개 |  | 방어전 문 그림에서 단계별로 잘라 쓸 자리 |
@@ -24,6 +25,7 @@
 | `sceneBackground` | 공개 |  | 장면의 이 대사에서 보여 줄 배경 이름 |
 | `speakerFace` |  |  |  |
 | `speakerLine` | 공개 |  | 대사 한 줄: 얼굴 · 이름 · 말 |
+| `warmBusts` | 공개 |  | 곧 보일 표정의 모션을 한 장씩 미리 받는다 |
 
 ## 값
 

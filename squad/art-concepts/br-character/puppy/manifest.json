@@ -831,11 +831,9 @@
               352,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.puppy.base.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -934,7 +932,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-still.webp",
           "format": "WEBP",
@@ -950,6 +948,26 @@
             "product.bust.puppy.base.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 691042,
+          "sha256": "07496847f107350dcadcc2117aab0fc4d3fd7b9a0d80e5f729c5917d5a5a103a",
+          "gitBlobSha": "0d5c2e020c9cefc9ce433c2c0ab94f580ff66a18",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "dd87e9168a3bd4a33b8180fa15ba7bef10457173abbd6dbf3af91763017e9b44",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -985,11 +1003,9 @@
               350,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.puppy.happy.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1088,7 +1104,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-still.webp",
           "format": "WEBP",
@@ -1104,6 +1120,26 @@
             "product.bust.puppy.happy.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 697464,
+          "sha256": "27de472ca25c21a5fd8c77807acf9fb8f1d6a5c47de782a22fd53c19d29c9775",
+          "gitBlobSha": "69794132e5e37ddd58efc229e0499eafa62b29e7",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "4a4bff65b10c1d21509607cbcd97e63f76bbe329eb70852f1e5c776e5ba306f0",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -1139,11 +1175,9 @@
               337,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.puppy.sad.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1242,7 +1276,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-still.webp",
           "format": "WEBP",
@@ -1258,6 +1292,26 @@
             "product.bust.puppy.sad.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-product.webp",
+          "format": "WEBP",
+          "bytes": 594620,
+          "sha256": "0d19b24dca06059f287a99d2104bf995151940ed59832e199a02ad034266214a",
+          "gitBlobSha": "ae1d015635eef3caa4c7d5dcad89b480cdf066a0",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "9686a918af77f0a0bbabe1156474948ead813bc36d600c1225a787baa92294e9",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -1293,11 +1347,9 @@
               332,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.puppy.serious.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1396,7 +1448,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-still.webp",
           "format": "WEBP",
@@ -1412,6 +1464,26 @@
             "product.bust.puppy.serious.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-product.webp",
+          "format": "WEBP",
+          "bytes": 583606,
+          "sha256": "81908babaf3e6824526af5468b66ee854fd1aa08976269e06888ca39a9fb7bb3",
+          "gitBlobSha": "52ed6484063fe4d5ad2d68223cdc1e8a799b3b65",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.puppy.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "290838eaf741982617b3b2495cf1f21ef4a13ab65af099102dbf75b221d18747",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {

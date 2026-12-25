@@ -415,6 +415,7 @@
 | `villageUIImages` |  |  | CSS background URLs are absolute at paint time |
 | `waitingBonds` |  |  |  |
 | `wardText` |  |  | 57.6: 의무병 '방역'으로 안 받는 변이(받는 단계 0)의 글 — 독안개는 깔리지만(화면에 보인다) 병력이 안 준다 |
+| `warmResult` |  |  |  |
 | `watchTips` |  |  |  |
 | `withRunSettlement` |  |  | 타이틀에서 판을 바꾸는 일(출격 · 포기 · 이어하기): 이 탭이 저장할 수 있고 보관된 방어전 결과가 없을 때만 |
 | `writeFailureText` |  |  | 판 끝 저장 실패 안내: 결과를 보관한 단계에 따라 창을 닫았을 때 어떻게 되는지를 다르게 말한다 |

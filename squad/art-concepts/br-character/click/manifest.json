@@ -776,11 +776,9 @@
               332,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.click.base.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -879,7 +877,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/click/click-base-v01-square-still.webp",
           "format": "WEBP",
@@ -895,6 +893,26 @@
             "product.bust.click.base.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/click/click-base-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 562450,
+          "sha256": "52e7a77bf012e14384508605365f51e8cb7e8d820a4b8f911f96adbb3d0e62fe",
+          "gitBlobSha": "ffb47bd9e16fb0f3d960a71d7be6b632c29509c0",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.click.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "a6e5d6d824c3b4e71b4fa5164f2a7aa225b2bdc5fe6073bd886afb73a4e8b31f",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -930,11 +948,9 @@
               347,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.click.happy.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1033,7 +1049,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/click/click-happy-v01-square-still.webp",
           "format": "WEBP",
@@ -1049,6 +1065,26 @@
             "product.bust.click.happy.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/click/click-happy-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 538692,
+          "sha256": "330dd980c56db55410089c521d505151e56a1315424ecb6e2cd40e604e797bbe",
+          "gitBlobSha": "2c96a827507aa65fc758e3f17efd99f0a733c344",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.click.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "733889497d1c75ecdc7644d35d607b73ff7ca9136e30d056723ceda949449d71",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -1084,11 +1120,9 @@
               295,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.click.sad.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1187,7 +1221,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/click/click-sad-v01-square-still.webp",
           "format": "WEBP",
@@ -1203,6 +1237,26 @@
             "product.bust.click.sad.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/click/click-sad-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 500404,
+          "sha256": "f5f411097c9d9373597dd39953cadd35e882e92da6ccffb86684cd446f8aa233",
+          "gitBlobSha": "2531cf3229d9c9dda48b87c973aac9cd6231dac0",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.click.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "60e08c0d2d65c53986b1b30ea39174127b7b507c9e995177c6336442a8f48a67",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -1238,11 +1292,9 @@
               349,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.click.serious.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -1341,7 +1393,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/click/click-serious-v01-square-still.webp",
           "format": "WEBP",
@@ -1357,6 +1409,26 @@
             "product.bust.click.serious.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/click/click-serious-v01-square-product.webp",
+          "format": "WEBP",
+          "bytes": 580040,
+          "sha256": "5eaf26d7f12bad1a31d8b07a03ac3e60fe9fdd0fc2dfc9d61fdc59586c821a34",
+          "gitBlobSha": "cf6c3264837c9af6b86744b58d3bae26fe5afaec",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.click.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "06d024f2e0a53c28a5971406f3267d9e35ef9b6709be9474fb179c3578d9212d",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {

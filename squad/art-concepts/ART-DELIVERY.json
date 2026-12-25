@@ -36557,7 +36557,7 @@
     },
     {
       "id": "product.bust.mungchi.base.motion",
-      "source": "current:art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-display.webp"
+      "source": "current:art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-product.webp"
     },
     {
       "id": "product.bust.mungchi.base.still",
@@ -36565,7 +36565,7 @@
     },
     {
       "id": "product.bust.mungchi.happy.motion",
-      "source": "current:art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-display.webp"
+      "source": "current:art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-product.webp"
     },
     {
       "id": "product.bust.mungchi.happy.still",
@@ -36573,7 +36573,7 @@
     },
     {
       "id": "product.bust.mungchi.sad.motion",
-      "source": "current:art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-display.webp"
+      "source": "current:art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-product.webp"
     },
     {
       "id": "product.bust.mungchi.sad.still",
@@ -36581,7 +36581,7 @@
     },
     {
       "id": "product.bust.mungchi.serious.motion",
-      "source": "current:art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-display.webp"
+      "source": "current:art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-product.webp"
     },
     {
       "id": "product.bust.mungchi.serious.still",
@@ -36589,7 +36589,7 @@
     },
     {
       "id": "product.bust.fox.base.motion",
-      "source": "current:art-concepts/br-character/moru-sol/moru-base-bust-square-v02-display.webp"
+      "source": "current:art-concepts/br-character/moru-sol/moru-base-bust-square-v02-product.webp"
     },
     {
       "id": "product.bust.fox.base.still",
@@ -36597,7 +36597,7 @@
     },
     {
       "id": "product.bust.fox.happy.motion",
-      "source": "current:art-concepts/br-character/moru-sol/moru-happy-bust-square-v03-display.webp"
+      "source": "current:art-concepts/br-character/moru-sol/moru-happy-bust-square-v03-product.webp"
     },
     {
       "id": "product.bust.fox.happy.still",
@@ -36605,7 +36605,7 @@
     },
     {
       "id": "product.bust.fox.sad.motion",
-      "source": "current:art-concepts/br-character/moru-sol/moru-sad-bust-square-v01-aligned-display.webp"
+      "source": "current:art-concepts/br-character/moru-sol/moru-sad-bust-square-v01-aligned-product.webp"
     },
     {
       "id": "product.bust.fox.sad.still",
@@ -36613,7 +36613,7 @@
     },
     {
       "id": "product.bust.fox.serious.motion",
-      "source": "current:art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-display.webp"
+      "source": "current:art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-product.webp"
     },
     {
       "id": "product.bust.fox.serious.still",
@@ -36621,7 +36621,7 @@
     },
     {
       "id": "product.bust.bori.base.motion",
-      "source": "current:art-concepts/br-character/bori/bori-base-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/bori/bori-base-v02-square-product.webp"
     },
     {
       "id": "product.bust.bori.base.still",
@@ -36629,7 +36629,7 @@
     },
     {
       "id": "product.bust.bori.happy.motion",
-      "source": "current:art-concepts/br-character/bori/bori-happy-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/bori/bori-happy-v02-square-product.webp"
     },
     {
       "id": "product.bust.bori.happy.still",
@@ -36637,7 +36637,7 @@
     },
     {
       "id": "product.bust.bori.sad.motion",
-      "source": "current:art-concepts/br-character/bori/bori-sad-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/bori/bori-sad-v02-square-product.webp"
     },
     {
       "id": "product.bust.bori.sad.still",
@@ -36645,7 +36645,7 @@
     },
     {
       "id": "product.bust.bori.serious.motion",
-      "source": "current:art-concepts/br-character/bori/bori-serious-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/bori/bori-serious-v02-square-product.webp"
     },
     {
       "id": "product.bust.bori.serious.still",
@@ -36653,7 +36653,7 @@
     },
     {
       "id": "product.bust.nabi.base.motion",
-      "source": "current:art-concepts/br-character/nabi/nabi-base-bust-square-v02-display.webp"
+      "source": "current:art-concepts/br-character/nabi/nabi-base-bust-square-v02-product.webp"
     },
     {
       "id": "product.bust.nabi.base.still",
@@ -36661,7 +36661,7 @@
     },
     {
       "id": "product.bust.nabi.happy.motion",
-      "source": "current:art-concepts/br-character/nabi/nabi-happy-bust-square-v01-display.webp"
+      "source": "current:art-concepts/br-character/nabi/nabi-happy-bust-square-v01-product.webp"
     },
     {
       "id": "product.bust.nabi.happy.still",
@@ -36669,7 +36669,7 @@
     },
     {
       "id": "product.bust.nabi.sad.motion",
-      "source": "current:art-concepts/br-character/nabi/nabi-sad-bust-square-v02-display.webp"
+      "source": "current:art-concepts/br-character/nabi/nabi-sad-bust-square-v02-product.webp"
     },
     {
       "id": "product.bust.nabi.sad.still",
@@ -36677,7 +36677,7 @@
     },
     {
       "id": "product.bust.nabi.serious.motion",
-      "source": "current:art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-display.webp"
+      "source": "current:art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-product.webp"
     },
     {
       "id": "product.bust.nabi.serious.still",
@@ -36685,7 +36685,7 @@
     },
     {
       "id": "product.bust.penguin.base.motion",
-      "source": "current:art-concepts/br-character/penguin/penguin-base-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/penguin/penguin-base-v02-square-product.webp"
     },
     {
       "id": "product.bust.penguin.base.still",
@@ -36693,7 +36693,7 @@
     },
     {
       "id": "product.bust.penguin.happy.motion",
-      "source": "current:art-concepts/br-character/penguin/penguin-happy-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/penguin/penguin-happy-v02-square-product.webp"
     },
     {
       "id": "product.bust.penguin.happy.still",
@@ -36701,7 +36701,7 @@
     },
     {
       "id": "product.bust.penguin.sad.motion",
-      "source": "current:art-concepts/br-character/penguin/penguin-sad-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/penguin/penguin-sad-v02-square-product.webp"
     },
     {
       "id": "product.bust.penguin.sad.still",
@@ -36709,7 +36709,7 @@
     },
     {
       "id": "product.bust.penguin.serious.motion",
-      "source": "current:art-concepts/br-character/penguin/penguin-serious-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/penguin/penguin-serious-v02-square-product.webp"
     },
     {
       "id": "product.bust.penguin.serious.still",
@@ -36717,7 +36717,7 @@
     },
     {
       "id": "product.bust.cat.base.motion",
-      "source": "current:art-concepts/br-character/cat/cat-base-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/cat/cat-base-v01-square-product.webp"
     },
     {
       "id": "product.bust.cat.base.still",
@@ -36725,7 +36725,7 @@
     },
     {
       "id": "product.bust.cat.happy.motion",
-      "source": "current:art-concepts/br-character/cat/cat-happy-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/cat/cat-happy-v01-square-product.webp"
     },
     {
       "id": "product.bust.cat.happy.still",
@@ -36733,7 +36733,7 @@
     },
     {
       "id": "product.bust.cat.sad.motion",
-      "source": "current:art-concepts/br-character/cat/cat-sad-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/cat/cat-sad-v01-square-product.webp"
     },
     {
       "id": "product.bust.cat.sad.still",
@@ -36741,7 +36741,7 @@
     },
     {
       "id": "product.bust.cat.serious.motion",
-      "source": "current:art-concepts/br-character/cat/cat-serious-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/cat/cat-serious-v01-square-product.webp"
     },
     {
       "id": "product.bust.cat.serious.still",
@@ -36749,7 +36749,7 @@
     },
     {
       "id": "product.bust.sprite.base.motion",
-      "source": "current:art-concepts/br-character/sprite/sprite-base-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-base-v01-square-product.webp"
     },
     {
       "id": "product.bust.sprite.base.still",
@@ -36757,7 +36757,7 @@
     },
     {
       "id": "product.bust.sprite.happy.motion",
-      "source": "current:art-concepts/br-character/sprite/sprite-happy-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-happy-v01-square-product.webp"
     },
     {
       "id": "product.bust.sprite.happy.still",
@@ -36765,7 +36765,7 @@
     },
     {
       "id": "product.bust.sprite.sad.motion",
-      "source": "current:art-concepts/br-character/sprite/sprite-sad-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-sad-v01-square-product.webp"
     },
     {
       "id": "product.bust.sprite.sad.still",
@@ -36773,7 +36773,7 @@
     },
     {
       "id": "product.bust.sprite.serious.motion",
-      "source": "current:art-concepts/br-character/sprite/sprite-serious-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-serious-v01-square-product.webp"
     },
     {
       "id": "product.bust.sprite.serious.still",
@@ -36781,7 +36781,7 @@
     },
     {
       "id": "product.bust.newt.base.motion",
-      "source": "current:art-concepts/br-character/newt/newt-base-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/newt/newt-base-v01-square-product.webp"
     },
     {
       "id": "product.bust.newt.base.still",
@@ -36789,7 +36789,7 @@
     },
     {
       "id": "product.bust.newt.happy.motion",
-      "source": "current:art-concepts/br-character/newt/newt-happy-v04-square-display.webp"
+      "source": "current:art-concepts/br-character/newt/newt-happy-v04-square-product.webp"
     },
     {
       "id": "product.bust.newt.happy.still",
@@ -36797,7 +36797,7 @@
     },
     {
       "id": "product.bust.newt.sad.motion",
-      "source": "current:art-concepts/br-character/newt/newt-sad-v04-square-display.webp"
+      "source": "current:art-concepts/br-character/newt/newt-sad-v04-square-product.webp"
     },
     {
       "id": "product.bust.newt.sad.still",
@@ -36805,7 +36805,7 @@
     },
     {
       "id": "product.bust.newt.serious.motion",
-      "source": "current:art-concepts/br-character/newt/newt-serious-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/newt/newt-serious-v01-square-product.webp"
     },
     {
       "id": "product.bust.newt.serious.still",
@@ -36813,7 +36813,7 @@
     },
     {
       "id": "product.bust.puppy.base.motion",
-      "source": "current:art-concepts/br-character/puppy/puppy-base-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/puppy/puppy-base-v01-square-product.webp"
     },
     {
       "id": "product.bust.puppy.base.still",
@@ -36821,7 +36821,7 @@
     },
     {
       "id": "product.bust.puppy.happy.motion",
-      "source": "current:art-concepts/br-character/puppy/puppy-happy-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/puppy/puppy-happy-v01-square-product.webp"
     },
     {
       "id": "product.bust.puppy.happy.still",
@@ -36829,7 +36829,7 @@
     },
     {
       "id": "product.bust.puppy.sad.motion",
-      "source": "current:art-concepts/br-character/puppy/puppy-sad-v05-square-display.webp"
+      "source": "current:art-concepts/br-character/puppy/puppy-sad-v05-square-product.webp"
     },
     {
       "id": "product.bust.puppy.sad.still",
@@ -36837,7 +36837,7 @@
     },
     {
       "id": "product.bust.puppy.serious.motion",
-      "source": "current:art-concepts/br-character/puppy/puppy-serious-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/puppy/puppy-serious-v02-square-product.webp"
     },
     {
       "id": "product.bust.puppy.serious.still",
@@ -36845,7 +36845,7 @@
     },
     {
       "id": "product.bust.eutteum.base.motion",
-      "source": "current:art-concepts/br-character/eutteum/eutteum-base-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/eutteum/eutteum-base-v02-square-product.webp"
     },
     {
       "id": "product.bust.eutteum.base.still",
@@ -36853,7 +36853,7 @@
     },
     {
       "id": "product.bust.eutteum.happy.motion",
-      "source": "current:art-concepts/br-character/eutteum/eutteum-happy-v02-square-display.webp"
+      "source": "current:art-concepts/br-character/eutteum/eutteum-happy-v02-square-product.webp"
     },
     {
       "id": "product.bust.eutteum.happy.still",
@@ -36861,7 +36861,7 @@
     },
     {
       "id": "product.bust.eutteum.sad.motion",
-      "source": "current:art-concepts/br-character/eutteum/eutteum-sad-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/eutteum/eutteum-sad-v01-square-product.webp"
     },
     {
       "id": "product.bust.eutteum.sad.still",
@@ -36869,7 +36869,7 @@
     },
     {
       "id": "product.bust.eutteum.serious.motion",
-      "source": "current:art-concepts/br-character/eutteum/eutteum-serious-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/eutteum/eutteum-serious-v01-square-product.webp"
     },
     {
       "id": "product.bust.eutteum.serious.still",
@@ -36877,7 +36877,7 @@
     },
     {
       "id": "product.bust.click.base.motion",
-      "source": "current:art-concepts/br-character/click/click-base-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/click/click-base-v01-square-product.webp"
     },
     {
       "id": "product.bust.click.base.still",
@@ -36885,7 +36885,7 @@
     },
     {
       "id": "product.bust.click.happy.motion",
-      "source": "current:art-concepts/br-character/click/click-happy-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/click/click-happy-v01-square-product.webp"
     },
     {
       "id": "product.bust.click.happy.still",
@@ -36893,7 +36893,7 @@
     },
     {
       "id": "product.bust.click.sad.motion",
-      "source": "current:art-concepts/br-character/click/click-sad-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/click/click-sad-v01-square-product.webp"
     },
     {
       "id": "product.bust.click.sad.still",
@@ -36901,7 +36901,7 @@
     },
     {
       "id": "product.bust.click.serious.motion",
-      "source": "current:art-concepts/br-character/click/click-serious-v01-square-display.webp"
+      "source": "current:art-concepts/br-character/click/click-serious-v01-square-product.webp"
     },
     {
       "id": "product.bust.click.serious.still",

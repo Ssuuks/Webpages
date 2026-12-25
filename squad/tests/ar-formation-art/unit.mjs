@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {BUST_TOP,formationPortrait,guideLine,paintBust,resultGuide} from '../../assets/settlementart.js';
+import {BUST_TOP,formationPortrait,guideLine,paintBust,resultGuide,warmBusts} from '../../assets/settlementart.js';
 import {PRODUCT_IMAGE_ROLES} from '../../assets/product-image-art.generated.js';
 import {RAID_LINES} from '../../assets/story.js';
 import {VN_STILLS} from '../../assets/vn-pose.js';
@@ -99,41 +99,57 @@ test('every hero has a registered bust per mood: stills ship in the shell, motio
       const still=PRODUCT_IMAGE_ROLES[`product.bust.${id}.${mood}.still`],motion=PRODUCT_IMAGE_ROLES[`product.bust.${id}.${mood}.motion`];
       assert.ok(shell.includes(`'${still}'`)&&!shell.includes(`'${motion}'`)&&lazy.includes(`'${motion}'`),id+mood);
       const entry=manifest.motionPilot.bustExpressionMotions.find(e=>e.expression===mood),art=entry.images[0];
-      assert.equal('./'+art.path.replace('squad/',''),motion);
-      assert.equal('./'+entry.productStill.path.replace('squad/',''),still);
-      const bytes=readFileSync(new URL('../../'+still.slice(2),import.meta.url));
-      assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.productStill.sha256);
+      // 제품은 가벼운 재압축본만 싣고, 무손실 정본은 저장소에 남는다
+      assert.equal(entry.productMotion.sourceSha256,art.sha256);
+      assert.deepEqual([entry.productMotion.dimensions,entry.productMotion.frameCount,entry.productMotion.durationMs],[art.dimensions,art.frameCount,art.durationMs]);
+      assert.ok(entry.productMotion.bytes<art.bytes*.7,id+mood+' 용량');
+      for(const [file,made] of [[still,entry.productStill],[motion,entry.productMotion]]){
+        assert.equal('./'+made.path.replace('squad/',''),file);
+        assert.equal(createHash('sha256').update(readFileSync(new URL('../../'+file.slice(2),import.meta.url))).digest('hex'),made.sha256);
+      }
       assert.ok(Math.abs(BUST_TOP[id][i]-art.visibleFrameUnionBBox[1]/art.dimensions[1])<.006,id+mood+' 머리 위 빈칸');
     });
   }
 });
 
-function bustStage(run){
+async function bustStage(run){
   const oldImage=globalThis.Image,oldTimer=globalThis.setTimeout,loads=[],timers=[];
   globalThis.Image=class{constructor(){loads.push(this);}};
   globalThis.setTimeout=fn=>{timers.push(fn);return timers.length;};
   const img=()=>({dataset:{},hidden:true,isConnected:true,classList:{add(){}},style:{setProperty(){}},removeAttribute(){this.src=undefined;}});
-  try{return run({img,loads,wait:()=>timers.splice(0).forEach(f=>f())});}
+  const settle=async()=>{for(let i=0;i<5;i++)await null;};
+  const done=async(at,ok=true)=>{ok?loads.at(at).onload():loads.at(at).onerror();await settle();};
+  try{return await run({img,loads,done,wait:()=>timers.splice(0).forEach(f=>f())});}
   finally{globalThis.Image=oldImage;globalThis.setTimeout=oldTimer;}
 }
 const role=(id,mood,kind)=>PRODUCT_IMAGE_ROLES[`product.bust.${id}.${mood}.${kind}`];
-test('a bust shows its still first, swaps only the visible hero, and stays still when asked or when the file fails',()=>bustStage(({img,loads,wait})=>{
+test('a bust shows its still first, swaps only the visible hero, and stays still when asked or when the file fails',()=>bustStage(async({img,loads,done,wait})=>{
   const a=img();
   assert.ok(paintBust(a,'bori','base'));assert.equal(a.src,role('bori','base','still'));
   paintBust(a,'nabi','base');wait();
   assert.deepEqual(loads.map(x=>x.src),[role('nabi','base','motion')],'넘긴 동료의 모션은 받지 않는다');
   assert.equal(a.src,role('nabi','base','still'),'다 받기 전·실패 때는 정지 컷');
-  paintBust(a,'cat','base');loads[0].onload();
+  paintBust(a,'cat','base');await done(0);
   assert.equal(a.src,role('cat','base','still'),'늦게 온 모션이 다른 동료를 덮지 않는다');
-  wait();loads[1].onload();assert.equal(a.src,role('cat','base','motion'));
+  wait();await done(1);assert.equal(a.src,role('cat','base','motion'));
   a.src='playing';paintBust(a,'cat','base');assert.equal(a.src,'playing','같은 그림은 처음부터 다시 재생하지 않는다');
   paintBust(a,'cat','base',()=>true);assert.equal(a.src,role('cat','base','still'),'저사양을 켜면 정지 컷으로 돌아온다');
-  paintBust(a,'cat','base');assert.equal(a.src,role('cat','base','motion'),'다시 끄면 같은 그림도 움직인다');
-  const f=img();paintBust(f,'fox','sad');wait();loads.at(-1).onerror();paintBust(f,'fox','sad');wait();
+  paintBust(a,'cat','base');assert.equal(loads.length,3,'받은 적 있는 모션은 기다리지 않는다');await done(2);assert.equal(a.src,role('cat','base','motion'),'다시 끄면 같은 그림도 움직인다');
+  const f=img();paintBust(f,'fox','sad');wait();await done(-1,false);assert.equal(f.src,role('fox','sad','still'));paintBust(f,'fox','sad');wait();
   assert.equal(loads.filter(x=>x.src===role('fox','sad','motion')).length,2,'못 받은 모션은 다음에 다시 받는다');
   const n=loads.length,b=img();paintBust(b,'click','sad',()=>true);wait();
   assert.equal(b.src,role('click','sad','still'));assert.equal(loads.length,n);
   assert.equal(paintBust(b,'folk','base'),false);assert.equal(b.hidden,true);
+}));
+
+test('result motions are fetched one at a time during battle, and stop when stilled or no longer needed',()=>bustStage(async({img,loads,done})=>{
+  let live=true;const all=warmBusts('newt',['happy','sad'],()=>false,()=>live);
+  assert.deepEqual(loads.map(x=>x.src),[role('newt','happy','motion')]);assert.equal(loads[0].fetchPriority,'low');
+  await done(0);assert.equal(loads[1].src,role('newt','sad','motion'));await done(1);await all;
+  const n=loads.length;await warmBusts('newt',['happy','sad']);assert.equal(loads.length,n,'받은 것은 다시 받지 않는다');
+  const a=img();paintBust(a,'newt','happy');await done(-1);assert.equal(a.src,role('newt','happy','motion'),'결과 화면에서 기다리지 않고 움직인다');
+  const left=warmBusts('puppy',['happy','sad'],()=>false,()=>live);live=false;const m=loads.length;await done(-1);await left;assert.equal(loads.length,m);
+  await warmBusts('sprite',['happy'],()=>true);assert.equal(loads.length,m,'저사양 · 동작 줄이기에서는 받지 않는다');
 }));
 
 test('the hero-motion setting reaches every bust screen, not only the campfire',()=>{

@@ -2215,11 +2215,9 @@
               372,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.fox.base.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -2320,7 +2318,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/moru-sol/moru-base-bust-square-v02-still.webp",
           "format": "WEBP",
@@ -2336,6 +2334,26 @@
             "product.bust.fox.base.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-base-bust-square-v02-product.webp",
+          "format": "WEBP",
+          "bytes": 463342,
+          "sha256": "7f582a7b84690262f1f235dc80c30734ab5db223eb320a2b335a5dab746dc650",
+          "gitBlobSha": "4e66d551a592f5ba7c1ac1d1c965bccfe3a57fc0",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.fox.base.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "73a1afa7f4c5ca3f2a24a3752fa7da7140096aa6bf692f14c8e30f2acfa61701",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -2371,11 +2389,9 @@
               346,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.fox.happy.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -2476,7 +2492,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/moru-sol/moru-happy-bust-square-v03-still.webp",
           "format": "WEBP",
@@ -2492,6 +2508,26 @@
             "product.bust.fox.happy.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-happy-bust-square-v03-product.webp",
+          "format": "WEBP",
+          "bytes": 500712,
+          "sha256": "4419c7e44bed92955dc9f5637ebb4669d46d4fa438526f7c2e6a81257988ad6c",
+          "gitBlobSha": "c88271a649698ce0d58c17c42ea93b5b98842cf0",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.fox.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "44c87f43ff02e9c75712c6e9c0244780b2cf4e43952f575e83ceca0c4a916ddc",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -2527,11 +2563,9 @@
               329,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.fox.sad.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -2632,7 +2666,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/moru-sol/moru-sad-bust-square-v01-aligned-still.webp",
           "format": "WEBP",
@@ -2648,6 +2682,26 @@
             "product.bust.fox.sad.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-sad-bust-square-v01-aligned-product.webp",
+          "format": "WEBP",
+          "bytes": 459790,
+          "sha256": "61832c99d862b0fcee0eea05f9f8baa2c548fbd727d8a313177cac3b4e4b1cdc",
+          "gitBlobSha": "a504944244d19c16f2671434a8f969c63acd936b",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.fox.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "bc2932e15be186e941ab756e9a1973a768fdb948a5b3331fc7cd28ca5754daea",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -2683,11 +2737,9 @@
               371,
               380
             ],
-            "referenceOnly": false,
-            "productApplied": true,
-            "assetKeys": [
-              "product.bust.fox.serious.motion"
-            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
             "role": "displayDerivative",
             "lossless": true,
             "frameDurationsMs": [
@@ -2788,7 +2840,7 @@
           }
         },
         "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
-        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.",
         "productStill": {
           "path": "squad/art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-still.webp",
           "format": "WEBP",
@@ -2804,6 +2856,26 @@
             "product.bust.fox.serious.still"
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-product.webp",
+          "format": "WEBP",
+          "bytes": 573996,
+          "sha256": "d41501bcf0a2f0e94189f3ae47abc18fb1ec44fa7bd6fc2f72bcf4309c8f5ed9",
+          "gitBlobSha": "70ee0186d4ff558ad593ece6332f1975f1ee6030",
+          "dimensions": [
+            380,
+            380
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.bust.fox.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "6cebb4abe8e9e0a4cd44a66143e2c968b7acad52763ba0f7e9b7de044fe81231",
+          "derivation": "무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {

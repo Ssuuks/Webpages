@@ -55,18 +55,37 @@ export function paintBust(img, id, mood = 'base', still = () => false) {
   img.classList.add('bust');
   img.style.setProperty('--bust-top', BUST_TOP[id][BUST_MOODS.indexOf(mood)]);
   if (frozen || !motion) { delete img.dataset.bust; img.src = poster; return true; }   // 표시를 남기지 않아야 설정을 켠 뒤 다시 그릴 때 움직인다
-  if (bustSeen.has(key)) { img.src = motion; return true; }
   img.src = poster;
   const current = () => img.dataset.bust === key && img.isConnected && !still();
+  const swap = () => loadBust(key, motion).then((ok) => {
+    if (ok && current()) img.src = motion;
+    else if (!ok && img.dataset.bust === key) delete img.dataset.bust;   // 다음에 열 때 다시 받는다
+  });
+  if (bustSeen.has(key)) { void swap(); return true; }
   setTimeout(() => {
-    if (!current()) { if (img.dataset.bust === key) delete img.dataset.bust; return; }
-    const moving = new Image();
-    moving.decoding = 'async';
-    moving.onload = () => { bustSeen.add(key); if (current()) img.src = motion; };
-    moving.onerror = () => { if (img.dataset.bust === key) delete img.dataset.bust; };   // 다음에 열 때 다시 받는다
-    moving.src = motion;
+    if (current()) void swap();
+    else if (img.dataset.bust === key) delete img.dataset.bust;
   }, BUST_WAIT);
   return true;
+}
+/* 모션 한 장을 받는다. 받은 적이 있으면 다음에는 기다리지 않는다 */
+function loadBust(key, motion, priority = 'auto') {
+  return new Promise((resolve) => {
+    const moving = new Image();
+    moving.decoding = 'async';
+    moving.fetchPriority = priority;
+    moving.onload = () => { bustSeen.add(key); resolve(true); };
+    moving.onerror = () => resolve(false);
+    moving.src = motion;
+  });
+}
+/** 곧 보일 표정의 모션을 한 장씩 미리 받는다. 멈춰야 하거나(still) 필요 없어지면(live) 남은 것은 받지 않는다. */
+export async function warmBusts(id, moods, still = () => false, live = () => true) {
+  for (const mood of moods) {
+    const key = `product.bust.${id}.${mood}`, motion = PRODUCT_IMAGE_ROLES[key + '.motion'];
+    if (!motion || bustSeen.has(key)) continue;
+    if (still() || !live() || !await loadBust(key, motion, 'low')) return;
+  }
 }
 
 // Background keys resolve to assets/town/story-<key>.webp.

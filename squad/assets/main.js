@@ -44,7 +44,7 @@ const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
-import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campfireActor, heroStillPolicy, paintBust } from './settlementart.js';
+import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campfireActor, heroStillPolicy, paintBust, warmBusts } from './settlementart.js';
 import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
@@ -4080,6 +4080,7 @@ async function beginOwned(L, {fromVN,stageNotice}) {
   }else ownedRunId=run.id;
   acc = 0;
   mode = 'play';
+  warmResult();
   resultShown = false;
   anyInput = false;
   skillPressed = false;
@@ -4445,11 +4446,22 @@ function renderPauseUnits() {
 }
 /* 이어하기로 연 일시정지의 알림. 계속하기를 누르면 더는 맞지 않는 말이라 내린다(바로 뜨는 3택 1·유물 머리글을 3초 동안 가렸다) */
 const READY_TOAST = '준비되면 계속하기를 누르세요';
+/* 결과 화면에 설 대장의 모션을 전투 중에 미리 받는다(판마다 한 번, 데이터 절약 모드 제외). 무한모드는 늘 쓰러져서 끝나므로 패배만.
+   시작 직후의 전투 그림 불러오기와 겹치지 않게 조금 뒤에 시작한다 */
+const RESULT_WARM_AFTER = 5000;
+let resultWarmFor = '';
+function warmResult() {
+  const record = run, hero = s?.hero?.id;
+  if (!record || !hero || resultWarmFor === record.id || navigator.connection?.saveData) return;
+  resultWarmFor = record.id;
+  setTimeout(() => { if (run === record) void warmBusts(hero, isEndless() ? ['sad'] : ['happy', 'sad'], stillHero, () => run === record); }, RESULT_WARM_AFTER);
+}
 function resume() {
   if (mode !== 'pause' || attract || !s) return;
   if (!isRaid() && !ownsRun(run?.id)) { goTitle(); return; }
   if ($('toast').textContent === READY_TOAST) $('toast').hidden = true;
   mode = 'play';
+  warmResult();
   last = performance.now();
   requestWake();
   armHistory();
