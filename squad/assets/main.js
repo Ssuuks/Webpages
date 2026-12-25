@@ -92,7 +92,7 @@ import { MATE_IDS as TRAIN_MATE_IDS } from './roster.js';
 import { canLead as mateCanLead, isAway as mateAway } from './mates.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
-import { firstSortie, recallDue, chiefSceneDue, bossBand, patName } from './chronicle.js';
+import { firstSortie, chiefSceneDue, bossBand, patName } from './chronicle.js';
 import { raidRecord, raidDue } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsBand, labOpt } from './village.js';
@@ -1676,6 +1676,7 @@ function showUnlocks(list, after, open) {
 }
 function nextJoinNotice(deferOptional = false) {
   if (mode !== 'title' || modalOpen() || renderingSceneRoute) return;
+  if(resumeResult())return;
   if(continueSceneRoute())return;
   // 이야기(단계 2): 처음 실행의 프롤로그 · 이긴 뒤 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
   const again = () => { renderTitle(); setTimeout(() => nextJoinNotice(deferOptional), 300); };
@@ -5096,20 +5097,12 @@ async function finishNow(onWriteFailure) {
   mode = 'result';
   releaseWake();
   hideEta();
-  if (s.endless) { await finishEndless(onWriteFailure); return; }
+  if (s.endless) { resultView = null; await finishEndless(onWriteFailure); return; }
   const st = s, owner = run;
   const won = st.phase === 'won';
   const L = lv.L;
   const n = st.squad.n;
   const cyc = (owner && owner.cycle) || 1;
-  // 정산 전 진행(새로 열린 것 · 합류를 비교하려고) — 계산은 M01/M02/M05 정산 계획이 한다
-  const starsBefore = allStars(data);
-  const slotsBefore=data.pets.slots;
-  const labBefore=labInfo(data).open;
-  // 별 보상으로 이미 보유한 탄종도 캠페인 사용 시점은 다를 수 있다.
-  const campaignAmmoBefore=new Set(campaignAmmoIds().filter(id=>ammoOpenOf(data,id)));
-  const heroesBefore = new Set(HERO_IDS.filter((id) => ownedHero(id)));
-  const matesBefore = new Set(Object.keys(MATES).filter((id) => mateJoined(data, id)));
   let facts = null;
   try { facts = brFor(st)?.settlementFacts() ?? null; } catch (error) { console.warn('Campaign settlement facts rejected', error); }
   if (!facts) { onWriteFailure(true); return; }
@@ -5117,35 +5110,58 @@ async function finishNow(onWriteFailure) {
   const deck = deckOfRun(st);
   const ctx = { par, support: !!support, coinPct: 10 * upgOf('coin'), joyPct: decoCoinPct(data), coinMultiplier, activity: activityOf(st),
     deck, runLead: st.hero ? st.hero.id : null, currentLead: data.deck.lead || null, anyInput: !!anyInput, questFacts: null, telemetry: runTelemetry() };
-  const got = await app.settle({ runId: owner.id, source: 'campaign', payload: { type: 'campaign', facts, ctx, result: brFor(st)?.result?.() ?? null } });
+  // 결과 화면에 필요한 값. 정산과 한 번에 저장돼, 이야기를 보는 도중 새로고침해도 같은 결과 화면으로 끝난다.
+  // before는 정산 전 진행이다(새로 열린 것 · 합류를 비교하려고). 별 보상으로 이미 가진 탄종도 캠페인 사용 시점은 다를 수 있다
+  const goals = starGoals(par, lv);
+  const view = { n, sp: st.squad.sp.length, kills: st.stats.kills | 0, flips: st.stats.flips | 0, worst: owner?.worst ? { k: owner.worst.k, m: owner.worst.m } : null,
+    support: !!support, hero: st.hero?.id ?? null, heroUses: (facts.heroUses ?? st.stats.heroUses) | 0, three: goals.three, two: goals.two, coinMultiplier, tag: facts.tag ?? '',
+    before: { stars: allStars(data), slots: data.pets.slots, lab: labInfo(data).open, town: firstVillageUnlocked(),
+      ammo: campaignAmmoIds().filter(id => ammoOpenOf(data, id)), heroes: HERO_IDS.filter((id) => ownedHero(id)), mates: Object.keys(MATES).filter((id) => mateJoined(data, id)) } };
+  const got = await app.settle({ runId: owner.id, source: 'campaign', payload: { type: 'campaign', facts, ctx, result: brFor(st)?.result?.() ?? null, view } });
   if (st !== s) return;
   if (!got.ok) { onWriteFailure(false, got.pending === true); return; }
   const paid = !got.already && !!got.value;
   if (paid) townTalked = false;
-  const v = got.value || {};
-  const stars = paid ? v.stars : won ? (support ? 1 : starsFor(par, n, true, lv)) : 0;
-  const P = prog(data, cyc);
-  const coins = paid ? v.coins : 0;
-  const egg = paid && v.parts > 0;
-  const joined2 = !paid ? [] : HERO_IDS.filter(id=>ownedHero(id)&&!heroesBefore.has(id));
-  const newMates = paid ? Object.keys(MATES).filter((id) => !HERO_IDS.includes(id) && mateJoined(data, id) && !matesBefore.has(id)) : [];
-  const newAmmo = paid ? v.newAmmo || [] : [];
-  const newGun = paid ? v.newGun || [] : [];
-  const villageResult = { news: newsOf(got) };
   if (paid && won && data.stats.wins === 1 && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   tutorial = false;
   $('tut').hidden = true;
   if (won && L < cycLevels(runCycle)) prepBiome(L + 1, runCycle);   // 결과 화면이 떠 있는 동안 다음 판 그림을 미리 굽는다
   if (won && L >= cycLevels(runCycle)) prepBiome(1);
+  const stars = paid ? got.value.stars : won ? (support ? 1 : starsFor(par, n, true, lv)) : 0;
+  await showCampaignResult({ runId: owner.id, cycle: cyc, level: L, won, stars, value: paid ? got.value : null, view }, { st, news: newsOf(got) });
+}
+/* 새로고침 · 재접속: 정산은 끝났는데 결과 화면을 아직 못 본 승리(app.result)가 있으면, 남은 이야기를 잇고 그 결과 화면을 연다. 보상은 다시 주지 않는다 */
+let resultSeen = '';
+function resumeResult() {
+  const r = app.game().app.result, route = app.game().app.sceneRoute?.route;
+  if (!r || r.runId === resultSeen || app.readOnly || app.active() || (route && route.kind !== 'hub')) return false;
+  run = null;
+  runCycle = r.cycle;
+  townTalked = false;   // 출격을 마치고 돌아가는 길이다 — '마을로'를 누르면 마을 장면이 이어진다
+  mode = 'result';
+  showCampaignResult({ ...r, won: true, stars: r.value.stars }).catch((error) => { console.error('Result resume', error); resultSeen = r.runId; goTitle(); });
+  return true;
+}
+/* 캠페인 결과. rec은 저장된 값만으로 그릴 수 있고, live(방금 끝난 판)는 피해 순위 · 패배 원인처럼 판이 살아 있어야 아는 것만 더한다 */
+let resultView = null;   // 떠 있는 캠페인 결과 { won, L, cycle, firstTown }. 버튼은 전투 상태가 아니라 이것을 본다
+async function showCampaignResult(rec, live = null) {
+  const { won, stars, view } = rec, L = rec.level, cyc = rec.cycle, paid = !!rec.value, v = rec.value || {}, before = view.before, n = view.n;
   // 이긴 판의 이야기(깬 뒤 장면 · 합류 · 첫 정착)를 다 보고 나서 결과와 다음 행동 메뉴를 연다
-  const firstTown = won && settlementPending();   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
-  const firstRecall = won && recallDue(data);
+  const shown = resultView = { won, L, cycle: cyc, firstTown: false };
+  const firstTown = won && !before.town && settledBy(data.maxL);   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
   if (won) {
     await storyBeforeResult();
-    if (st !== s || mode !== 'result') return;
+    if (resultView !== shown || mode !== 'result' || (live && live.st !== s)) return;
   }
-  owner.firstTown = firstTown && firstVillageUnlocked();
-  if (owner.firstTown) townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
+  shown.firstTown = firstTown && firstVillageUnlocked();
+  if (shown.firstTown) townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
+  const P = prog(data, cyc);
+  const coins = paid ? v.coins : 0;
+  const egg = paid && v.parts > 0;
+  const joined2 = !paid ? [] : HERO_IDS.filter(id=>ownedHero(id)&&!before.heroes.includes(id));
+  const newMates = paid ? Object.keys(MATES).filter((id) => !HERO_IDS.includes(id) && mateJoined(data, id) && !before.mates.includes(id)) : [];
+  const newAmmo = paid ? v.newAmmo || [] : [];
+  const newGun = paid ? v.newGun || [] : [];
 
   $('resTitle').textContent = won ? '승리!' : '패배';
   $('resTitle').removeAttribute('data-endless');
@@ -5153,58 +5169,57 @@ async function finishNow(onWriteFailure) {
   const starEls = $('resStars').children;
   for (let i = 0; i < 3; i++) {
     starEls[i].className = i < stars ? 'on' : '';
-    if (i < stars) setTimeout(() => { if (st===s && mode==='result') sfx.coin(); }, 350 + i * 300);
+    if (i < stars) setTimeout(() => { if (resultView===shown && mode==='result') sfx.coin(); }, 350 + i * 300);
   }
   $('resStars').hidden = !won;
-  const g = starGoals(par, lv);
-  const tg=cyc===2?levelTagInfo(facts.tag):campaignTag(L,cyc);
+  const tg=cyc===2?levelTagInfo(view.tag):campaignTag(L,cyc);
   const lines=[];
   if (won) {
     lines.push(['남은 병력', `${n}명`]);
-    lines.push(['★★★ 기준', `${g.three}명`]);
-    lines.push(['★★ 기준', `${g.two}명`]);
-    if (support) lines.push(['지원 병력 사용', '별 최대 1개']);
-    if (s.squad.sp.length) lines.push(['살아남은 특수병', `${s.squad.sp.length}명` + (paid ? ` · +${3 * s.squad.sp.length}코인` : '')]);
-    if (s.stats.flips > 0) lines.push(['파랗게 바꾼 게이트', `${s.stats.flips}번`]);
+    lines.push(['★★★ 기준', `${view.three}명`]);
+    lines.push(['★★ 기준', `${view.two}명`]);
+    if (view.support) lines.push(['지원 병력 사용', '별 최대 1개']);
+    if (view.sp) lines.push(['살아남은 특수병', `${view.sp}명` + (paid ? ` · +${3 * view.sp}코인` : '')]);
+    if (view.flips > 0) lines.push(['파랗게 바꾼 게이트', `${view.flips}번`]);
     // 별을 다 못 받았으면 어디서 놓쳤는지 한 줄
-    if (stars < 3 && !support && run && run.worst) lines.push(['가장 아까운 게이트', `${run.worst.k}번째 줄 −${run.worst.m}명`]);
-  } else if (!s.boss) {
+    if (stars < 3 && !view.support && view.worst) lines.push(['가장 아까운 게이트', `${view.worst.k}번째 줄 −${view.worst.m}명`]);
+  } else if (live && !s.boss) {
     lines.push(['진행', `${Math.round(progress(s) * 100)}%`]);
   }
-  lines.push(['처치', `${s.stats.kills}마리`]);
+  lines.push(['처치', `${view.kills}마리`]);
   if (!paid) lines.push(['보상', '다른 탭에서 받음']);
-  lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
+  lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && view.coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
   if (egg) lines.push(['부품', `+${v.parts} (지역 첫 격파)`]);
   if (joined2.length) lines.push(['새 대장 합류', joined2.map((id) => HEROES[id].name).join(', ')]);
   if(newMates.includes('click')&&ownedHero('click')&&!joined2.includes('click'))lines.push(['새 대장 합류','딸깍 · 전 판 ★★★ 달성']);
   const otherMates=newMates.filter(id=>id!=='click');
   if (otherMates.length) lines.push(['새 동료 합류', `${otherMates.map((id) => MATES[id].name).join(', ')} — ${presettled() ? '동료 편성에서 만나요' : '훈련소에서 만나요'}`]);
-  const newCampaignAmmo=paid ? campaignAmmoIds().filter(id=>ammoOpenOf(data,id)&&!campaignAmmoBefore.has(id)) : [];
+  const newCampaignAmmo=paid ? campaignAmmoIds().filter(id=>ammoOpenOf(data,id)&&!before.ammo.includes(id)) : [];
   const newExpeditionAmmo=newAmmo.filter(id=>!campaignAmmoEligible(id));
-  if(paid&&!labBefore&&labInfo(data).open)lines.push(['새로 열림','연구소']);
-  if(paid&&data.pets.slots>slotsBefore)lines.push(['지원 편성',`지원 동료 ${data.pets.slots}명 가능`]);
+  if(paid&&!before.lab&&labInfo(data).open)lines.push(['새로 열림','연구소']);
+  if(paid&&data.pets.slots>before.slots)lines.push(['지원 편성',`지원 동료 ${data.pets.slots}명 가능`]);
   if (paid && prepSceneDue()) lines.push(['출격 준비', '으뜸이 새 탄을 완성했어요']);
   if (paid && !firstTown && !presettled() && (townEventDue() || townScene())) lines.push(['마을 소식', '마을에 새 이야기가 있어요']);
   if (newCampaignAmmo.length) lines.push(['새 탄종 열림', newCampaignAmmo.map(ammoName).join(', ') + ' · 출격 정비']);
   if (newExpeditionAmmo.length) lines.push(['새 탄종 열림', newExpeditionAmmo.map(ammoName).join(', ') + ' — 무한모드 편성에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' · 출격 정비에서 골라요']);
-  const leadId = s.hero && s.hero.id;
+  const leadId = view.hero;
   if (leadId && MATES[leadId]) {
     const oldShout = HEROES[leadId]?.skill?.shout || HEROES[leadId]?.line || PETS[leadId]?.line || MATE_LINES[leadId]?.call || '';
     const shout = shoutOf(data, leadId) || oldShout;
-    if (shout && (facts.heroUses ?? st.stats.heroUses) > 0) lines.push(['스킬 외침', `${MATES[leadId].name}: “${shout}”`]);
+    if (shout && view.heroUses > 0) lines.push(['스킬 외침', `${MATES[leadId].name}: “${shout}”`]);
     if (won) {
       const line = winLine(data, leadId);
       if (line) lines.push(['인연', `${MATES[leadId].name}: ${line}`]);
     }
   }
-  if (paid && (v.perfectNew || (!starsBefore && allStars(data)))) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' (최대)' : ''}` : `2장이 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
+  if (paid && (v.perfectNew || (!before.stars && allStars(data)))) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' (최대)' : ''}` : `2장이 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
   const region=campaignBiome(L,cyc);
   renderResultStats(lines,{stage:`${cycName(cyc)} · 레벨 ${L} · ${region.name}`,region:BIOMES.indexOf(region),won,hero:leadId,stars});
-  fieldView.renderResult(villageResult.news, 'quest');
-  fillResDmg(false);   // 39.3: 캠페인은 위 셋만
+  fieldView.renderResult(live?.news ?? [], 'quest');
+  if (live) fillResDmg(false); else $('resDmg').textContent = '';   // 39.3: 캠페인은 위 셋만
   renderNear(won);
-  const cause = !won && !anyInput
+  const cause = won ? null : !anyInput
     ? ['한 번도 움직이지 않았어요', FINE ? '마우스를 누른 채 옆으로 끌어 큰 숫자 게이트로 가세요' : '화면을 누른 채 옆으로 끌어 큰 숫자 게이트로 가세요']
     : CAUSE[s.cause] || CAUSE.foe;
   $('resCause').hidden = won;
@@ -5219,18 +5234,18 @@ async function finishNow(onWriteFailure) {
     $('resCause').appendChild(tip);
   }
   // The ending route runs only after the actual chapter finale.
-  const lastWin = won && L >= cycLevels(runCycle);
+  const lastWin = won && L >= cycLevels(cyc);
   const beforeVillage = firstTown || presettled();
   $('resPrimary').textContent = firstTown ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : cyc===1?'2장 미러월드로':'마을로') : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
-  const replay = !beforeVillage && won && stars < 3 && !firstRecall;
+  const replay = !beforeVillage && won && stars < 3;
   $('resReplay').hidden = !replay;
   if (replay) {
-    const goal = stars >= 2 ? g.three : g.two;
-    $('resReplay').textContent = support ? '다시 하기 · 지원 없이 별 3개 도전'
+    const goal = stars >= 2 ? view.three : view.two;
+    $('resReplay').textContent = view.support ? '다시 하기 · 지원 없이 별 3개 도전'
       : `다시 하기 · ${'★'.repeat(stars + 1)}까지 ${Math.max(1, goal - n)}명 더`;
   }
-  const helpN = supportSize(lv, ownLoadout());
+  const helpN = won ? 0 : supportSize(lv, ownLoadout());
   const offerHelp = !beforeVillage && !won && (P.fails[L] | 0) >= 3;
   $('resHelp').hidden = !offerHelp;
   $('resHelp').textContent = `지원 +${helpN}명 받고 다시 (별 1개까지)`;
@@ -5243,6 +5258,9 @@ async function finishNow(onWriteFailure) {
   hudCache = '';
   markTownDot();
   show('scrResult');
+  resultSeen = rec.runId;
+  // 보여 준 결과는 저장에서 지운다. 지우지 못해도 보상은 이미 확정돼 있고, 다음에 켜면 같은 화면이 한 번 더 뜰 뿐이다
+  if (won && paid) void app.dispatch({ type: 'result.shown', runId: rec.runId });
 }
 
 /* 패배: 실제 보스 잔여 체력과 통과한 게이트 손실만 표시한다. */
@@ -5907,8 +5925,8 @@ function enterFirstTown() {
 const afterStory = (fn) => playDueStory(settlementPending() ? enterFirstTown : fn);
 /* 이야기는 결과 화면 앞에서 끝났으므로 곧바로 이동한다. */
 function resultToTown() {
-  if (run?.firstTown) { enterFirstTown(); return; }
-  if (s?.phase === 'won' && settlementPending()) { afterStory(enterFirstTown); return; }
+  if (resultView?.firstTown) { enterFirstTown(); return; }
+  if (resultView?.won && settlementPending()) { afterStory(enterFirstTown); return; }
   if (presettled()) { goLanding(); return; } // 명시적인 뒤로 가기는 지역 선택이 아니라 타이틀
   goTitle(true, false, true);
 }
@@ -5922,29 +5940,29 @@ function continueResultLevel(L, opts) {
 }
 on('resPrimary', () => {
   if (isEndless()) { startEndless(); return; }
-  if (run?.firstTown) { sfx.click(); resultToTown(); return; }
-  const won = s.phase === 'won';
-  if (won && lv.L >= cycLevels(lv.cycle || 1)) {
+  if (resultView.firstTown) { sfx.click(); resultToTown(); return; }
+  const { won, L } = resultView;
+  if (won && L >= cycLevels(resultView.cycle)) {
     // 회차의 끝: 엔딩을 아직 안 봤으면 엔딩, 봤으면 다음 회차의 이어 할 레벨
     sfx.click();
     afterStory(() => { if ((data.endSeen | 0) < runCycle) openEnding(runCycle); else if(runCycle===1)startCycle(2);else goTitle(true); });
     return;
   }
-  const next = won ? lv.L + 1 : lv.L;
+  const next = won ? L + 1 : L;
   // 정착 이후에는 재도전도 출격 준비를 거쳐 정비·강화를 고를 수 있다.
   const opts = won ? { cycle: runCycle, direct: presettled() && !heroCount(data) && !campaignAmmoIds().some(id=>ammoOpenOf(data,id)) } : { quick: presettled(), holdCard: !presettled(), cycle: runCycle };
   continueResultLevel(next, opts);
 });
 on('resReplay', () => {
   // 별 채우기: 같은 레벨의 출격 준비로(새 영웅이 합류했으면 소개부터)
-  const L = lv.L;
+  const { L } = resultView;
   afterStory(() => {
     const id = newlyEarned()[0];
     if (id) { sfx.click(); joinAfter = () => tryStart(L, { holdCard: true, cycle: runCycle }); openJoin(id); return; }
     tryStart(L, { holdCard: true, cycle: runCycle });
   });
 });
-on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, holdCard: true, cycle: runCycle })));
+on('resHelp', () => afterStory(() => tryStart(resultView.L, { support: Number($('resHelp').dataset.n) || 0, holdCard: true, cycle: runCycle })));
 on('cardUpg', () => {
   if(mode!=='card'||$('cardUpg').hidden||presettled()||!run) return;
   sfx.click();startToken++;mode='upg';upgOnly='';$('upgBack').dataset.back='card';renderUpg();show('scrUpg');armHistory();

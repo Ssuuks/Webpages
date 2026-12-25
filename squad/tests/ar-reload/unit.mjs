@@ -70,3 +70,4 @@ for (const kase of ['stage', 'settle']) {
 }
 
 import './reload.mjs';
+import './result.mjs';

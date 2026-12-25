@@ -122,10 +122,16 @@ export function createCommands({catalog}){
         if(changes.length)tx.plan([{owner:'M04',command:{type:'wallet.change',changes},reason:'endless-supply',meta:{runId}}]);
         tx.patchApp(a=>{a.supply={...SUPPLY_EMPTY};});
       }
+      if(tx.game.app.result)tx.patchApp(a=>{a.result=null;});
       if(day)tx.run('M05',{type:'advance-day',mode,expectedDay:day.expectedDay,runId},{internal:true});
       if(firstSortie)tx.patchApp(a=>{Object.assign(a.tips,{townStory:1,story:1,endgame:1});});
       if(count(seenSim))tx.patchApp(a=>{a.seenSim=Math.max(a.seenSim,seenSim);});
       return {commit:'start',active,value:{runId}};
+    },
+    /** The win result has been shown: a later reload has nothing left to show. */
+    'result.shown'(tx,{runId}){
+      if(typeof runId!=='string'||tx.game.app.result?.runId!==runId)return {commit:'none'};
+      tx.patchApp(a=>{a.result=null;});return {};
     },
     /** A checkpoint that can no longer be restored (rules changed): drop it unpaid. */
     'run.discard'(tx,{runId,source}){
@@ -181,10 +187,13 @@ export function createCommands({catalog}){
     },
   };
   const settlers={
-    campaign(tx,{facts,ctx,result}){
+    campaign(tx,{facts,ctx,result,view}){
       const plan=planCampaignSettlement(tx.game.progress,facts,{...ctx,receipt:false});
       if(!plan.ok)return plan;
       tx.plan(plan.steps);for(const e of plan.events)tx.event('M01',e);
+      // The story plays before the result screen. Keep what that screen shows in the same commit as the reward,
+      // so a reload in the middle of the story still ends on it (cleared by result.shown).
+      if(facts.outcome==='won'&&record(view))tx.patchApp(a=>{a.result={runId:facts.runId,cycle:facts.cycle,level:facts.level,value:structuredClone(plan.result),view:structuredClone(view)};});
       return {value:{...plan.result,outcome:facts.outcome},run:{facts,result,context:ctx.telemetry??{}}};
     },
     endless(tx,{facts,ctx,result}){
