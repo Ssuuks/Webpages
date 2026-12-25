@@ -37,6 +37,7 @@
 - `openBarracks`
 - `openSheet`
 - `partsText`
+- `recruitHint`
 - `rememberBriefing`
 - `renderBand`
 - `renderBarracks`

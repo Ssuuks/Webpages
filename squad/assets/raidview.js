@@ -312,11 +312,17 @@ export function createRaidView(ctx) {
       if (L.hurt) li(ul, `다친 수비대 ${L.hurt}명이 쉬어요`);
       if (!L.scar && !L.hurt && res.R >= DEF.deep) li(ul, '크게 밀리지는 않아서 시설과 수비대는 무사해요');
       li(ul, '비상은 끝났어요 — 막든 지든 행렬은 지나가요');
+      recruitHint(ul, d);
     }
     $('rrTitle').className = 'raid-title ' + (res.won ? 'won' : 'lost');
     $('rrAgain').hidden = true;
     $('rrScroll').scrollTop=0;
     ctx.open('result', 'scrRaidRes');
+  }
+  /* 졌을 때 다음에 할 일: 병력 상한이 남았으면 모집을 권한다(상한은 주민 수가 정한다 — guard.guardCap) */
+  function recruitHint(ul, d) {
+    const cap = guardCap(d);
+    if (d.guard && d.guard.n < cap) li(ul, `수비대 막사에서 병력 모집 가능 — 지금 ${fmt(d.guard.n)}명, 최대 ${fmt(cap)}명`);
   }
   function go() {
     if(sideBusy)return;
@@ -512,7 +518,7 @@ export function createRaidView(ctx) {
     for (const C of CLASSES) {
       if (g.units.some((u) => u.cls === C.id)) continue;
       const open = classOpen(d, C.id);
-      const eff = open ? C.what : C.afterL ? `1장 레벨 ${C.afterL} 클리어 필요` : `${C.k}번째 밤 행렬 방어 성공 필요 (놓치면 다음 경보 때)`;
+      const eff = open ? C.what : C.afterL ? `1장 레벨 ${C.afterL} 클리어 필요` : `${C.k}번째 밤 행렬 방어 성공 필요 (실패하면 다음 경보 때)`;
       const btn = !open ? { label: '잠김', disabled: true } : full ? { label: '칸 없음', disabled: true } : { label: costText(uc), sub: `모집 · ${partsText(uc)}`, disabled: !can(d, uc) };
       card(s3, C.name, eff, btn, () => act({ type: 'hire-unit', id: C.id }, `${C.name} 합류!`), !open);
     }
@@ -577,6 +583,7 @@ export function createRaidView(ctx) {
       li(ul, g && g.hurt > 0 ? `수비대는 줄지 않아요 — ${g.hurt}명이 다쳐 출격 ${g.heal}번 쉬어요` : '수비대는 줄지 않아요');
       if (res.unit) { const u = d.guard.units.find((x) => x.id === res.unit); if (u) li(ul, `${CLASS[u.cls].name}도 쉬어요(출격 ${u.hurt}번)`); }
       li(ul, `${info.name} 행렬은 아직 마을 앞에 있어요 — 다시 막을 수 있어요`);
+      recruitHint(ul, d);
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
     const stats=getFacilityResultStats(s);

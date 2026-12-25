@@ -230,3 +230,18 @@ test('C02 attack facility story guards follow the actual reward level, not C1 pr
    assert.equal(featureNew(village({C2:L+1,fac:{[id]:1}}),id),false);
  }
 });
+
+test('a pending raid blocks only levels that are not cleared yet, and every way of ending it opens them',async()=>{
+ const {raidBlocks,raidDue,RAID_AT}=await import('../../assets/guard.js');
+ const {syncDefense}=await import('../../assets/defense.js');
+ const d=defaults();d.maxL=RAID_AT[0];syncDefense(d);
+ assert.equal(raidBlocks(d,1,d.maxL),false,'no raid before the first alarm');
+ d.maxL=RAID_AT[0]+1;syncDefense(d);const {k}=raidDue(d);
+ assert.equal(raidBlocks(d,1,d.maxL),true);
+ for(const L of [1,d.maxL-1])assert.equal(raidBlocks(d,1,L),false,'a cleared level stays open for coins and recovery');
+ for(const how of ['direct','auto','hire','lost']){const e=structuredClone(d);e.raid.done[5*k]=how;assert.equal(raidBlocks(e,1,e.maxL),false,how);}
+ const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+ const start=main.slice(main.indexOf('function tryStart('),main.indexOf('const withRunSettlement'));
+ assert.match(start,/if \(!opts\.sceneRoute && raidBlocks\(data, cyc, L\)\) \{ openForcedRaid\(\); return; \}/);
+ assert.ok(start.indexOf('raidBlocks')<start.indexOf('startLevel('),'checked before any battle starts');
+});

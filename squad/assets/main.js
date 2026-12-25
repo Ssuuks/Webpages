@@ -93,7 +93,7 @@ import { canLead as mateCanLead, isAway as mateAway } from './mates.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, recallDue, chiefSceneDue, bossBand, patName } from './chronicle.js';
-import { raidRecord, raidDue } from './guard.js';
+import { raidRecord, raidDue, raidBlocks } from './guard.js';
 import { FACS, facOn, facLv } from './defense.js';
 import { newsBand, labOpt } from './village.js';
 import { newsFeed, newsSeenAt, newsReadByList, renderNewsList } from './newsview.js';
@@ -849,8 +849,10 @@ function renderTitle() {
   const presettle = presettled();
   $('scrTown').toggleAttribute('data-presettle', presettle);
   if (presettle) $('townNext').textContent = '';
-  $('btnPlay').querySelector('b').textContent = settlementPending()?'정착 이야기':'출격';
-  $('sortieLevel').hidden = settlementPending();
+  const raidFirst = raidBlocks(data, data.cycle, curProg().cur);
+  $('btnPlay').querySelector('b').textContent = settlementPending()?'정착 이야기':raidFirst?'방어':'출격';
+  $('sortieLevel').hidden = settlementPending() || raidFirst;
+  if (raidFirst) $('townPlan').textContent = '방어전을 마쳐야 다음 레벨 출격 가능';
   const eb = endlessBest();
   $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
   const r = pendingRun();
@@ -2375,6 +2377,11 @@ let startToken = 0;     // 카드가 떠 있는 동안 다른 레벨을 누르�
 let runCycle = 1;       // 이번 판의 회차
 let support = 0;        // 연패 지원 병력
 
+function openForcedRaid() {
+  const { c, k } = raidDue(data);
+  markTip('alarm:' + c + ':' + k);   // 방어 준비를 이미 열었으니 같은 경보를 팝업으로 또 알리지 않는다
+  raidView.openSheet();
+}
 /* 진행 중인 판이 있으면 먼저 물어본다 */
 function tryStart(L, opts = {}) {
   if (modalOpen() || (!opts.sceneRoute && continueSceneRoute())) return;
@@ -2398,6 +2405,8 @@ function tryStart(L, opts = {}) {
     const id = newlyEarned()[0];
     if (id && openJoin(id)) { joinAfter = () => tryStart(L, {...opts, afterStoryDone:true}); return; }
   }
+  // 밤 행렬이 와 있으면 새 레벨 대신 방어 준비를 연다(guard.raidBlocks). 저장된 이야기의 이어 가기는 막지 않는다
+  if (!opts.sceneRoute && raidBlocks(data, cyc, L)) { openForcedRaid(); return; }
   if (!opts.sceneRoute && offerMajorNotices(() => tryStart(L, opts))) return;
   const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true,fromVN:true}),{sceneCard:{cycle:cyc,L,direct:!!opts.direct}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
@@ -5221,7 +5230,7 @@ async function finishNow(onWriteFailure) {
   // The ending route runs only after the actual chapter finale.
   const lastWin = won && L >= cycLevels(runCycle);
   const beforeVillage = firstTown || presettled();
-  $('resPrimary').textContent = firstTown ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : cyc===1?'2장 미러월드로':'마을로') : won ? '다음 레벨' : '다시 도전';
+  $('resPrimary').textContent = firstTown ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : cyc===1?'2장 미러월드로':'마을로') : won ? (raidBlocks(data, cyc, L + 1) ? '밤 행렬 막기' : '다음 레벨') : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
   const replay = !beforeVillage && won && stars < 3 && !firstRecall;
   $('resReplay').hidden = !replay;
