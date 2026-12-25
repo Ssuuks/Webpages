@@ -986,12 +986,39 @@
         "sourceStillGitBlobSha": "fd02b9e3a218ddf55b398449b48c7d94bb7f6893",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "PROVISIONAL_CROP_REFERENCE_ONLY",
+        "status": "REFERENCE_ONLY",
         "productApplied": false,
-        "userApproval": "2026-12-25 17:26 KST 사용자가 일단 되는 표정으로 등록 지시. 기존 채택 전신 GIF에서 자른 임시 상반신; 신규 상반신 확정/제품 승인 아님.",
+        "userApproval": "2026-12-25 18:29 KST 동일 상반신 구도 v04 사용자 승인. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/newt/newt-happy-v01-existing-motion-crop.gif",
+            "path": "squad/art-concepts/br-character/newt/newt-happy-v04-square-display.gif",
+            "format": "GIF",
+            "bytes": 1544108,
+            "sha256": "6399174c34c465a5710716a0cad77b04afa9144b03eb3d8b15d86c08b15cb578",
+            "gitBlobSha": "1e67e6c0c767be90577cefe5ef3988524aa11b75",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              27,
+              56,
+              353,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "supersededCrop": {
+          "image": {
             "format": "GIF",
             "bytes": 1293684,
             "sha256": "7569a07155d4d5bd6efceed88980ce8f8b746f08cb85f4e60a6afa857a94d000",
@@ -1014,23 +1041,115 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "formerGitPath": "squad/art-concepts/br-character/newt/newt-happy-v01-existing-motion-crop.gif",
+            "sourceHead": "23a38f97b2ebdc906c0b4af6f4b7ea131d2487a0",
+            "status": "SUPERSEDED_CROP"
+          },
+          "derivedFrom": {
+            "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-display.gif",
+            "sha256": "ced598f1d2a3c2de26c2063d56c2fb67575348050ce54a363c8a2b2f52a2da17",
+            "gitBlobSha": "620cc999d05ac8bd7b927c205ff89c870c527062",
+            "role": "existingApprovedFullbodyDisplay"
+          },
+          "archivedOriginal": {
+            "format": "GIF",
+            "bytes": 2421739,
+            "sha256": "b9f2cd555bf37a76f532030c3740b0893f957e93b1d092d510386a1da384de73",
+            "gitBlobSha": "2057580ed58cf0d7070ae1d809fae8e043d04a76",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal",
+            "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+              "filename": "PR697-fullbody-44-raw-GIFs.zip",
+              "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+              "entry": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
+              "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+            }
+          }
+        },
+        "alternatePortraitCandidates": [
+          {
+            "status": "HOLD_FRAMING",
+            "format": "GIF",
+            "bytes": 2814676,
+            "sha256": "a8298e714160f3a9bb6f9877df320a09ca7ffdbc665d54145cced26173f59e81",
+            "gitBlobSha": "5a5490265190675d2f3a36a6cb13f93ee1ef8263",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": false,
+            "visibleFrameUnionBBox": [
+              0,
+              0,
+              640,
+              360
+            ],
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+              "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+              "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+              "entry": "newt/portrait-candidates/newt-happy-v02-raw.gif"
+            },
+            "review": "alternate face-only framing; happy clips helmet; sad tighter face; not default"
+          },
+          {
+            "status": "HOLD_FRAMING",
+            "format": "GIF",
+            "bytes": 1949796,
+            "sha256": "e4cda91241ffe4675a3ebabb5d9061821c7bc8d4b703273e99a994f0949a6c7a",
+            "gitBlobSha": "e0b8b4383eafac5a964557b4bbc0fe15488a71db",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": false,
+            "visibleFrameUnionBBox": [
+              0,
+              0,
+              640,
+              360
+            ],
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1vVd59QfHJ9u-doSoV628CGB4QrxPHvvR",
+              "filename": "yeongcha-bust-v04-2-raw-v03-2-candidates-20261225.zip",
+              "archiveSha256": "bad41ab659ceb1d0c042eadd45fb8f725b46557fd715de1e19794a6bf15cbf35",
+              "entry": "newt/newt-happy-v03-raw.gif"
+            },
+            "review": "v03: face and shoulders only; rejected for differing bust framing"
           }
         ],
-        "derivedFrom": {
-          "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-display.gif",
-          "sha256": "ced598f1d2a3c2de26c2063d56c2fb67575348050ce54a363c8a2b2f52a2da17",
-          "gitBlobSha": "620cc999d05ac8bd7b927c205ff89c870c527062",
-          "role": "existingApprovedFullbodyDisplay"
-        },
         "archivedOriginal": {
           "format": "GIF",
-          "bytes": 2421739,
-          "sha256": "b9f2cd555bf37a76f532030c3740b0893f957e93b1d092d510386a1da384de73",
-          "gitBlobSha": "2057580ed58cf0d7070ae1d809fae8e043d04a76",
+          "bytes": 2622358,
+          "sha256": "4cc9ace3e3ed112ff2d4c7b7410af959dcbd0d9b494b9c1e628d655bf3f9095c",
+          "gitBlobSha": "6f78a1453b96df2ec7d97cdc69f53c0dd3453329",
           "dimensions": [
-            360,
-            640
+            640,
+            360
           ],
           "frameCount": 30,
           "frameDurationMs": 100,
@@ -1040,47 +1159,19 @@
           "productApplied": false,
           "assetKeys": [],
           "role": "unalteredGeminiOriginal",
-          "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
           "storage": "GOOGLE_DRIVE_ARCHIVE",
           "archive": {
-            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
-            "filename": "PR697-fullbody-44-raw-GIFs.zip",
-            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
-            "entry": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02.gif",
-            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+            "fileId": "1vVd59QfHJ9u-doSoV628CGB4QrxPHvvR",
+            "filename": "yeongcha-bust-v04-2-raw-v03-2-candidates-20261225.zip",
+            "archiveSha256": "bad41ab659ceb1d0c042eadd45fb8f725b46557fd715de1e19794a6bf15cbf35",
+            "entry": "newt/newt-happy-v04-raw.gif"
           }
         },
-        "alternatePortraitCandidate": {
-          "status": "HOLD_FRAMING",
-          "format": "GIF",
-          "bytes": 2814676,
-          "sha256": "a8298e714160f3a9bb6f9877df320a09ca7ffdbc665d54145cced26173f59e81",
-          "gitBlobSha": "5a5490265190675d2f3a36a6cb13f93ee1ef8263",
-          "dimensions": [
-            640,
-            360
-          ],
-          "frameCount": 30,
-          "frameDurationMs": 100,
-          "durationMs": 3000,
-          "loop": "infinite",
-          "alpha": false,
-          "visibleFrameUnionBBox": [
-            0,
-            0,
-            640,
-            360
-          ],
-          "storage": "GOOGLE_DRIVE_ARCHIVE",
-          "archive": {
-            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
-            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
-            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
-            "entry": "newt/portrait-candidates/newt-happy-v02-raw.gif"
-          },
-          "review": "alternate face-only framing; happy clips helmet; sad tighter face; not default"
-        },
-        "nextWork": "기존 원화에 맞는 동일 상반신 구도 재제작 후 사용자 검수. 얼굴 초상화는 기쁨 모자 일부 잘림, 슬픔 상체 부족으로 기본 참조로 채택하지 않음."
+        "generationReference": {
+          "method": "same successful Gemini signature conversation; previous generated result used as visual context, no new still upload",
+          "displayPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
+          "sha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00"
+        }
       },
       {
         "expression": "sad",
@@ -1090,12 +1181,39 @@
         "sourceStillGitBlobSha": "a54964ddf098723777163563b1fa1f8fc89a3f06",
         "generator": "Google Gemini",
         "framing": "BUST_1_1",
-        "status": "PROVISIONAL_CROP_REFERENCE_ONLY",
+        "status": "REFERENCE_ONLY",
         "productApplied": false,
-        "userApproval": "2026-12-25 17:26 KST 사용자가 일단 되는 표정으로 등록 지시. 기존 채택 전신 GIF에서 자른 임시 상반신; 신규 상반신 확정/제품 승인 아님.",
+        "userApproval": "2026-12-25 18:29 KST 동일 상반신 구도 v04 사용자 승인. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/newt/newt-sad-v01-existing-motion-crop.gif",
+            "path": "squad/art-concepts/br-character/newt/newt-sad-v04-square-display.gif",
+            "format": "GIF",
+            "bytes": 1615416,
+            "sha256": "cbbc0d26ff66be57c583ebf019208f7d15edc167f1341b71fb454ad94abf3c2c",
+            "gitBlobSha": "d2d7949e2388faa4f7cb201668358b7946fb3970",
+            "dimensions": [
+              380,
+              380
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              29,
+              51,
+              352,
+              380
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative"
+          }
+        ],
+        "supersededCrop": {
+          "image": {
             "format": "GIF",
             "bytes": 1078961,
             "sha256": "59853c2c49510284fcb35f61ed58925f8fa39f26c3156ea4c1d3178afb194d42",
@@ -1118,23 +1236,115 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "formerGitPath": "squad/art-concepts/br-character/newt/newt-sad-v01-existing-motion-crop.gif",
+            "sourceHead": "23a38f97b2ebdc906c0b4af6f4b7ea131d2487a0",
+            "status": "SUPERSEDED_CROP"
+          },
+          "derivedFrom": {
+            "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-display.gif",
+            "sha256": "34aa8bd7e537c6754b0dd7b327fcc174151e21e88cb61c3a4b2be6a971ca6478",
+            "gitBlobSha": "aecb58beef3c6ad6a2a41ebe4a5a883e3a6bb747",
+            "role": "existingApprovedFullbodyDisplay"
+          },
+          "archivedOriginal": {
+            "format": "GIF",
+            "bytes": 2009971,
+            "sha256": "c606dd4f0f915a7d6fa15cbe7917bb7571f6c5b741c6ae2014a5b107c066e90f",
+            "gitBlobSha": "197a2be8fdabf706b6f3ecb9e3604f6391951620",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "unalteredGeminiOriginal",
+            "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+              "filename": "PR697-fullbody-44-raw-GIFs.zip",
+              "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+              "entry": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
+              "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+            }
+          }
+        },
+        "alternatePortraitCandidates": [
+          {
+            "status": "HOLD_FRAMING",
+            "format": "GIF",
+            "bytes": 2676076,
+            "sha256": "f5ccec95717eb07b6aa7d981d32043535a7013cad1086392a11658046db8873c",
+            "gitBlobSha": "cfb201c4c7688ce2e38507a93cf2332f899d0267",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": false,
+            "visibleFrameUnionBBox": [
+              0,
+              0,
+              640,
+              360
+            ],
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
+              "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
+              "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
+              "entry": "newt/portrait-candidates/newt-sad-v02-raw.gif"
+            },
+            "review": "alternate face-only framing; happy clips helmet; sad tighter face; not default"
+          },
+          {
+            "status": "HOLD_FRAMING",
+            "format": "GIF",
+            "bytes": 1817662,
+            "sha256": "b9e8ac9e1260c2f23f65de78d1d2ffb404c56f2e43e25cea8825479887fcb473",
+            "gitBlobSha": "5d6d06963efb69cf766d21646c7c6ee4224cc4b7",
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": false,
+            "visibleFrameUnionBBox": [
+              0,
+              0,
+              640,
+              360
+            ],
+            "storage": "GOOGLE_DRIVE_ARCHIVE",
+            "archive": {
+              "fileId": "1vVd59QfHJ9u-doSoV628CGB4QrxPHvvR",
+              "filename": "yeongcha-bust-v04-2-raw-v03-2-candidates-20261225.zip",
+              "archiveSha256": "bad41ab659ceb1d0c042eadd45fb8f725b46557fd715de1e19794a6bf15cbf35",
+              "entry": "newt/newt-sad-v03-raw.gif"
+            },
+            "review": "v03: face and shoulders only; rejected for differing bust framing"
           }
         ],
-        "derivedFrom": {
-          "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-display.gif",
-          "sha256": "34aa8bd7e537c6754b0dd7b327fcc174151e21e88cb61c3a4b2be6a971ca6478",
-          "gitBlobSha": "aecb58beef3c6ad6a2a41ebe4a5a883e3a6bb747",
-          "role": "existingApprovedFullbodyDisplay"
-        },
         "archivedOriginal": {
           "format": "GIF",
-          "bytes": 2009971,
-          "sha256": "c606dd4f0f915a7d6fa15cbe7917bb7571f6c5b741c6ae2014a5b107c066e90f",
-          "gitBlobSha": "197a2be8fdabf706b6f3ecb9e3604f6391951620",
+          "bytes": 2098641,
+          "sha256": "bb06375dbda556685271f96a958380de1f94d16bbc387b2ca7cd6987913dfb38",
+          "gitBlobSha": "92473335a1a72b48bd95ce1fad189cc5a859f298",
           "dimensions": [
-            360,
-            640
+            640,
+            360
           ],
           "frameCount": 30,
           "frameDurationMs": 100,
@@ -1144,47 +1354,19 @@
           "productApplied": false,
           "assetKeys": [],
           "role": "unalteredGeminiOriginal",
-          "formerGitPath": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
           "storage": "GOOGLE_DRIVE_ARCHIVE",
           "archive": {
-            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
-            "filename": "PR697-fullbody-44-raw-GIFs.zip",
-            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
-            "entry": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01.gif",
-            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+            "fileId": "1vVd59QfHJ9u-doSoV628CGB4QrxPHvvR",
+            "filename": "yeongcha-bust-v04-2-raw-v03-2-candidates-20261225.zip",
+            "archiveSha256": "bad41ab659ceb1d0c042eadd45fb8f725b46557fd715de1e19794a6bf15cbf35",
+            "entry": "newt/newt-sad-v04-raw.gif"
           }
         },
-        "alternatePortraitCandidate": {
-          "status": "HOLD_FRAMING",
-          "format": "GIF",
-          "bytes": 2676076,
-          "sha256": "f5ccec95717eb07b6aa7d981d32043535a7013cad1086392a11658046db8873c",
-          "gitBlobSha": "cfb201c4c7688ce2e38507a93cf2332f899d0267",
-          "dimensions": [
-            640,
-            360
-          ],
-          "frameCount": 30,
-          "frameDurationMs": 100,
-          "durationMs": 3000,
-          "loop": "infinite",
-          "alpha": false,
-          "visibleFrameUnionBBox": [
-            0,
-            0,
-            640,
-            360
-          ],
-          "storage": "GOOGLE_DRIVE_ARCHIVE",
-          "archive": {
-            "fileId": "1nJJLy532LXT1gfI2SGQPHRosiv-1dDag",
-            "filename": "upperbody-38-new-raw-plus-2-portrait-candidates-20261225.zip",
-            "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
-            "entry": "newt/portrait-candidates/newt-sad-v02-raw.gif"
-          },
-          "review": "alternate face-only framing; happy clips helmet; sad tighter face; not default"
-        },
-        "nextWork": "기존 원화에 맞는 동일 상반신 구도 재제작 후 사용자 검수. 얼굴 초상화는 기쁨 모자 일부 잘림, 슬픔 상체 부족으로 기본 참조로 채택하지 않음."
+        "generationReference": {
+          "method": "same successful Gemini signature conversation; previous generated result used as visual context, no new still upload",
+          "displayPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
+          "sha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00"
+        }
       },
       {
         "expression": "serious",
