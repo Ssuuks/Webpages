@@ -811,11 +811,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1991966,
-            "sha256": "3f19b9018689ca0773e834f65ec4778225bf751e5acb93a51baafe470834f92e",
-            "gitBlobSha": "6203c7c77ea07b3df9023245d6624339349ea858",
+            "path": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1617596,
+            "sha256": "dd87e9168a3bd4a33b8180fa15ba7bef10457173abbd6dbf3af91763017e9b44",
+            "gitBlobSha": "8fb9750f4fde23361f9a744c812f7883a33ed07f",
             "dimensions": [
               380,
               380
@@ -834,7 +834,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -861,7 +896,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "puppy/puppy-base-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1991966,
+          "sha256": "3f19b9018689ca0773e834f65ec4778225bf751e5acb93a51baafe470834f92e",
+          "gitBlobSha": "6203c7c77ea07b3df9023245d6624339349ea858",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            29,
+            45,
+            352,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-base-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "happy",
@@ -876,11 +946,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1968637,
-            "sha256": "54fa54566ee923240ed1289a84053dd808cf9e659ba94a6d9fd859ec70a1bdd9",
-            "gitBlobSha": "a68ee3c56b830e6230baa370078c828171082c3c",
+            "path": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1603068,
+            "sha256": "4a4bff65b10c1d21509607cbcd97e63f76bbe329eb70852f1e5c776e5ba306f0",
+            "gitBlobSha": "f326bda753523879717f8de9a9922b4ca2db4ef2",
             "dimensions": [
               380,
               380
@@ -899,7 +969,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -926,7 +1031,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "puppy/puppy-happy-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1968637,
+          "sha256": "54fa54566ee923240ed1289a84053dd808cf9e659ba94a6d9fd859ec70a1bdd9",
+          "gitBlobSha": "a68ee3c56b830e6230baa370078c828171082c3c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            31,
+            41,
+            350,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-happy-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "sad",
@@ -941,11 +1081,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-display.gif",
-            "format": "GIF",
-            "bytes": 1863962,
-            "sha256": "4937eb75777d0bcc4c45cb0a8aeb7cc1c04831c7550ec13e1e4e58b202ce6dc2",
-            "gitBlobSha": "8229b0922c9473c6b5760e46d5d143f6077d7d86",
+            "path": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1513506,
+            "sha256": "9686a918af77f0a0bbabe1156474948ead813bc36d600c1225a787baa92294e9",
+            "gitBlobSha": "d2b46ff7405998eccda3ada8f99da17dd9a2988f",
             "dimensions": [
               380,
               380
@@ -964,7 +1104,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -991,7 +1166,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "puppy/puppy-sad-v05-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1863962,
+          "sha256": "4937eb75777d0bcc4c45cb0a8aeb7cc1c04831c7550ec13e1e4e58b202ce6dc2",
+          "gitBlobSha": "8229b0922c9473c6b5760e46d5d143f6077d7d86",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            44,
+            50,
+            337,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-sad-v05-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "serious",
@@ -1006,11 +1216,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-display.gif",
-            "format": "GIF",
-            "bytes": 1715927,
-            "sha256": "1ac24e003aa1dc7c01476e89abb91a040d190994e81fcc82d53d631537da2cd2",
-            "gitBlobSha": "22c89d06bbc3d51a7abf3ba57628994c6d0af9f7",
+            "path": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1398706,
+            "sha256": "290838eaf741982617b3b2495cf1f21ef4a13ab65af099102dbf75b221d18747",
+            "gitBlobSha": "58ffdea0688cc8a9fa6599a83ece4fdfb9ddebb9",
             "dimensions": [
               380,
               380
@@ -1029,7 +1239,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1056,7 +1301,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "puppy/puppy-serious-v02-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1715927,
+          "sha256": "1ac24e003aa1dc7c01476e89abb91a040d190994e81fcc82d53d631537da2cd2",
+          "gitBlobSha": "22c89d06bbc3d51a7abf3ba57628994c6d0af9f7",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            49,
+            49,
+            332,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-serious-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "signature",
@@ -1071,11 +1351,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/puppy/puppy-signature-v03-square-display.gif",
-            "format": "GIF",
-            "bytes": 2413356,
-            "sha256": "88f59c06b4578a8a8712a7c84d484ab1033db396e9e79db2c822461bb9591935",
-            "gitBlobSha": "88735764e380f58932067132a563a98afc5e369a",
+            "path": "squad/art-concepts/br-character/puppy/puppy-signature-v03-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1943866,
+            "sha256": "4ea75d9afa6f2817aa0a7f956dbfa6b7c9138ca6e780b1612608190e8c6bb173",
+            "gitBlobSha": "15a03ab1c03f3896ec34f8c796aaf8f36030836f",
             "dimensions": [
               400,
               400
@@ -1094,7 +1374,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1121,8 +1436,58 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "puppy/puppy-signature-v03-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 2413356,
+          "sha256": "88f59c06b4578a8a8712a7c84d484ab1033db396e9e79db2c822461bb9591935",
+          "gitBlobSha": "88735764e380f58932067132a563a98afc5e369a",
+          "dimensions": [
+            400,
+            400
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            8,
+            46,
+            392,
+            400
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/puppy/puppy-signature-v03-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/puppy/puppy-signature-v03-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       }
-    ]
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": false,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+    }
   }
 }

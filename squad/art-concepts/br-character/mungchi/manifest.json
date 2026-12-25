@@ -726,11 +726,11 @@
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-display.gif",
-            "format": "GIF",
-            "bytes": 1805208,
-            "sha256": "2bf9387e383ca9f8121dcbaabedf77e22aae4cb6ffaef34722909f775f9a4ce8",
-            "gitBlobSha": "c401fe07e9afaccbcbee9b6c8c548bf78bc50caf",
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-display.webp",
+            "format": "WEBP",
+            "bytes": 1449462,
+            "sha256": "3496410f8821c854b67d00ebb285812aff253cdbea8fc68c7c7d72bfa9bf6442",
+            "gitBlobSha": "fc064af3f0abfb8059619ce880c95ec42ff03497",
             "dimensions": [
               380,
               380
@@ -739,17 +739,52 @@
             "frameDurationMs": 100,
             "durationMs": 3000,
             "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "displayDerivative",
             "alpha": true,
             "visibleFrameUnionBBox": [
               13,
               55,
               367,
               380
-            ]
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -778,7 +813,42 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1805208,
+          "sha256": "2bf9387e383ca9f8121dcbaabedf77e22aae4cb6ffaef34722909f775f9a4ce8",
+          "gitBlobSha": "c401fe07e9afaccbcbee9b6c8c548bf78bc50caf",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            13,
+            55,
+            367,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "happy",
@@ -793,11 +863,11 @@
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-display.gif",
-            "format": "GIF",
-            "bytes": 1612307,
-            "sha256": "9861d15ce2815c9acd5d8eb70d0bed0e0dda53b9f2f955fe2cf5da98fcb06b51",
-            "gitBlobSha": "a49f70aed5f36869f2fe4fbdc810969105f44b95",
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-display.webp",
+            "format": "WEBP",
+            "bytes": 1325614,
+            "sha256": "21d109e9de0564e21884e486e0141abfae10f4c8244dafad0b5b1949d186a5bf",
+            "gitBlobSha": "96c37dc4e45b8cff5ab7c0ae59863ecfafca962d",
             "dimensions": [
               380,
               380
@@ -806,17 +876,52 @@
             "frameDurationMs": 100,
             "durationMs": 3000,
             "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "displayDerivative",
             "alpha": true,
             "visibleFrameUnionBBox": [
               13,
               47,
               367,
               380
-            ]
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -845,7 +950,42 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-wide-v04.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1612307,
+          "sha256": "9861d15ce2815c9acd5d8eb70d0bed0e0dda53b9f2f955fe2cf5da98fcb06b51",
+          "gitBlobSha": "a49f70aed5f36869f2fe4fbdc810969105f44b95",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            13,
+            47,
+            367,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "sad",
@@ -860,11 +1000,11 @@
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-display.gif",
-            "format": "GIF",
-            "bytes": 1751430,
-            "sha256": "0380b1474b4cc3027d9ee84c8943ea1c98f67cc2a59359586ac8538b2c9ef1f9",
-            "gitBlobSha": "772eb5e350aa59b38751fb2c0b8aa564efaaed23",
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-display.webp",
+            "format": "WEBP",
+            "bytes": 1424308,
+            "sha256": "0c2487cdc51774f189ac6f27765add300f8101972d1731f909a633e1af53582e",
+            "gitBlobSha": "d86d94d9a5220e7f4a07fab4b9caf806e31947db",
             "dimensions": [
               380,
               380
@@ -873,17 +1013,52 @@
             "frameDurationMs": 100,
             "durationMs": 3000,
             "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "displayDerivative",
             "alpha": true,
             "visibleFrameUnionBBox": [
               14,
               39,
               367,
               380
-            ]
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -912,7 +1087,42 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-wide-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1751430,
+          "sha256": "0380b1474b4cc3027d9ee84c8943ea1c98f67cc2a59359586ac8538b2c9ef1f9",
+          "gitBlobSha": "772eb5e350aa59b38751fb2c0b8aa564efaaed23",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            14,
+            39,
+            367,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "serious",
@@ -927,11 +1137,11 @@
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-display.gif",
-            "format": "GIF",
-            "bytes": 1716082,
-            "sha256": "ee28a2ecc6563ce7b511df1539dc1e65fe9d48e01b6cd978505e5ca2dc669337",
-            "gitBlobSha": "20fab5e086f466970114b35e738175d128a8c88c",
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-display.webp",
+            "format": "WEBP",
+            "bytes": 1398620,
+            "sha256": "29071464d5a81aab078e91dfa4eff8bc8469d7d42eddb4248c4092ea1e0aa1bd",
+            "gitBlobSha": "c46c99c341731c830d28f4d072acd1b2e66016c4",
             "dimensions": [
               380,
               380
@@ -940,17 +1150,52 @@
             "frameDurationMs": 100,
             "durationMs": 3000,
             "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "displayDerivative",
             "alpha": true,
             "visibleFrameUnionBBox": [
               27,
               31,
               354,
               380
-            ]
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -979,7 +1224,42 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1716082,
+          "sha256": "ee28a2ecc6563ce7b511df1539dc1e65fe9d48e01b6cd978505e5ca2dc669337",
+          "gitBlobSha": "20fab5e086f466970114b35e738175d128a8c88c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            27,
+            31,
+            354,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "signature",
@@ -994,11 +1274,11 @@
         "userApproval": "2026-12-25 KST 표정 모션 사용자 검수 후 다음 캐릭터 진행 승인.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/mungchi/mungchi-signature-bust-square-v04-display.gif",
-            "format": "GIF",
-            "bytes": 1668069,
-            "sha256": "326bd9f41ebce66b1dccf3693b623c32bf5bcd3fde7de6276aa68dd68396483e",
-            "gitBlobSha": "9a7c2b477715b74be4a31d2c705c4eef6c3f7deb",
+            "path": "squad/art-concepts/br-character/mungchi/mungchi-signature-bust-square-v04-display.webp",
+            "format": "WEBP",
+            "bytes": 1361822,
+            "sha256": "fdbfcf1d383fe0df083d2598455f8fe106aa342570ed05a822ddb77ba87b1b99",
+            "gitBlobSha": "291b54c77eeeafacbc68b04cf6b373e95a4f2f5b",
             "dimensions": [
               380,
               380
@@ -1007,17 +1287,52 @@
             "frameDurationMs": 100,
             "durationMs": 3000,
             "loop": "infinite",
-            "referenceOnly": true,
-            "productApplied": false,
-            "assetKeys": [],
-            "role": "displayDerivative",
             "alpha": true,
             "visibleFrameUnionBBox": [
               7,
               50,
               373,
               380
-            ]
+            ],
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1046,8 +1361,58 @@
             "entry": "squad/art-concepts/br-character/mungchi/mungchi-signature-bust-wide-v04.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1668069,
+          "sha256": "326bd9f41ebce66b1dccf3693b623c32bf5bcd3fde7de6276aa68dd68396483e",
+          "gitBlobSha": "9a7c2b477715b74be4a31d2c705c4eef6c3f7deb",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            7,
+            50,
+            373,
+            380
+          ],
+          "formerGitPath": "squad/art-concepts/br-character/mungchi/mungchi-signature-bust-square-v04-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/mungchi/mungchi-signature-bust-square-v04-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       }
-    ]
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": false,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+    }
   }
 }

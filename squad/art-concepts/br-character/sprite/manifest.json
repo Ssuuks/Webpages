@@ -843,11 +843,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/sprite/sprite-base-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1878372,
-            "sha256": "67748690b1e3ca2b8ee5046aa2c1d73a55946cd51e9429fa08d309d522db437a",
-            "gitBlobSha": "9f150c7b6f2dfe34ab2a7b5303836437c3d0c6d4",
+            "path": "squad/art-concepts/br-character/sprite/sprite-base-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1509670,
+            "sha256": "0bde13b89c85cb7555042de33f166f5e4f128da24a8d2b3e420102c44488607a",
+            "gitBlobSha": "23f1a2bb8b36b409cd0c96efae4c7f54e2b1f128",
             "dimensions": [
               380,
               380
@@ -866,7 +866,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -893,7 +928,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "sprite/sprite-base-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1878372,
+          "sha256": "67748690b1e3ca2b8ee5046aa2c1d73a55946cd51e9429fa08d309d522db437a",
+          "gitBlobSha": "9f150c7b6f2dfe34ab2a7b5303836437c3d0c6d4",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            14,
+            64,
+            366,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/sprite/sprite-base-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/sprite/sprite-base-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "happy",
@@ -908,11 +978,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/sprite/sprite-happy-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1766252,
-            "sha256": "0e5e1c8b1b82076d0dfd92bc25c2d5823ffcee6cd38dddd7bffafde1b0323769",
-            "gitBlobSha": "8967caa9fc67ed3d8737287930a2421345dd1bb8",
+            "path": "squad/art-concepts/br-character/sprite/sprite-happy-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1427250,
+            "sha256": "115d200b51f1796f04812ebb67361af1c1755869ee9bfe685604e1010fc0d5a8",
+            "gitBlobSha": "756fa37171bdc9461928f3701d045046e713904c",
             "dimensions": [
               380,
               380
@@ -931,7 +1001,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -958,7 +1063,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "sprite/sprite-happy-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1766252,
+          "sha256": "0e5e1c8b1b82076d0dfd92bc25c2d5823ffcee6cd38dddd7bffafde1b0323769",
+          "gitBlobSha": "8967caa9fc67ed3d8737287930a2421345dd1bb8",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            17,
+            61,
+            363,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/sprite/sprite-happy-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/sprite/sprite-happy-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "sad",
@@ -973,11 +1113,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/sprite/sprite-sad-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1708689,
-            "sha256": "416e5f6162a1eaa6ceb267412ecff0f94fa6032e1f3c7171d1118d010f6f8523",
-            "gitBlobSha": "4766c863d933d738e8f8583fcc4b55b9d49e53fe",
+            "path": "squad/art-concepts/br-character/sprite/sprite-sad-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1361968,
+            "sha256": "761ef29e09be6d75f0198d9cf9503a1d41521ec698424bdd38ed536b3e123945",
+            "gitBlobSha": "f037bd7d456e5809ef674a0aeb5e52e7de36e023",
             "dimensions": [
               380,
               380
@@ -996,7 +1136,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1023,7 +1198,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "sprite/sprite-sad-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1708689,
+          "sha256": "416e5f6162a1eaa6ceb267412ecff0f94fa6032e1f3c7171d1118d010f6f8523",
+          "gitBlobSha": "4766c863d933d738e8f8583fcc4b55b9d49e53fe",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            54,
+            60,
+            327,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/sprite/sprite-sad-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/sprite/sprite-sad-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "serious",
@@ -1038,11 +1248,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/sprite/sprite-serious-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 2151976,
-            "sha256": "0baf81d64b1409501b1428a85628a8852073b5bef54465f0c32a2e31d63b2740",
-            "gitBlobSha": "0c64f6c05d07d5045ceb138c7bf47a1e0ed7ced3",
+            "path": "squad/art-concepts/br-character/sprite/sprite-serious-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1731996,
+            "sha256": "cc70cc335bf85b2fb1af5ac07189b2d2151ed68be4f005c20d4422061ee621ef",
+            "gitBlobSha": "e9611c4512e4b171e98d86e6f4a26fba16fd12b2",
             "dimensions": [
               380,
               380
@@ -1061,7 +1271,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1088,7 +1333,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "sprite/sprite-serious-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 2151976,
+          "sha256": "0baf81d64b1409501b1428a85628a8852073b5bef54465f0c32a2e31d63b2740",
+          "gitBlobSha": "0c64f6c05d07d5045ceb138c7bf47a1e0ed7ced3",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            25,
+            33,
+            356,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/sprite/sprite-serious-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/sprite/sprite-serious-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "signature",
@@ -1103,11 +1383,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/sprite/sprite-signature-v03-square-display.gif",
-            "format": "GIF",
-            "bytes": 1366163,
-            "sha256": "a015b62aa812104833edc95de940e10ebd9f6534da320c4e095719f37237db8d",
-            "gitBlobSha": "94dc6b4b3926bbf48be9cd7e77ee6ba9b88f1c22",
+            "path": "squad/art-concepts/br-character/sprite/sprite-signature-v03-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1104474,
+            "sha256": "8d3bd93a126005db29b462e12bcd242b14bc1bf0281ccf95539753a7c08c6283",
+            "gitBlobSha": "067d9786661c49f0c2eaf7be1ff26e644b1d5eaf",
             "dimensions": [
               380,
               380
@@ -1126,7 +1406,34 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              450,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              550
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1154,8 +1461,58 @@
             "entry": "sprite/sprite-signature-v02-raw.gif"
           }
         },
-        "observedMotion": "원본 버섯 잎 깜박임 해결을 위해 표시용에서 처음 8프레임 제외; 22 고유 프레임, 재생 3초, 원본 30프레임 별도 보존."
+        "observedMotion": "원본 버섯 잎 깜박임 해결을 위해 표시용에서 처음 8프레임 제외; 22 고유 프레임, 재생 3초, 원본 30프레임 별도 보존.",
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1366163,
+          "sha256": "a015b62aa812104833edc95de940e10ebd9f6534da320c4e095719f37237db8d",
+          "gitBlobSha": "94dc6b4b3926bbf48be9cd7e77ee6ba9b88f1c22",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 22,
+          "frameDurationMs": null,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            15,
+            56,
+            365,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/sprite/sprite-signature-v03-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/sprite/sprite-signature-v03-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       }
-    ]
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": false,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+    }
   }
 }

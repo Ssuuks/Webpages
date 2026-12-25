@@ -756,11 +756,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/click/click-base-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1493600,
-            "sha256": "49d30196fb5b95496b5b812087e1abd49524f45f3664c10b305c58a9fc8ea0ef",
-            "gitBlobSha": "5845bf6d034e14c81dfe6d03cd89c360ad650e55",
+            "path": "squad/art-concepts/br-character/click/click-base-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1211590,
+            "sha256": "a6e5d6d824c3b4e71b4fa5164f2a7aa225b2bdc5fe6073bd886afb73a4e8b31f",
+            "gitBlobSha": "1972be2aea0fb974046179dbaa335ad91c497f8f",
             "dimensions": [
               380,
               380
@@ -779,7 +779,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -806,7 +841,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "click/click-base-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1493600,
+          "sha256": "49d30196fb5b95496b5b812087e1abd49524f45f3664c10b305c58a9fc8ea0ef",
+          "gitBlobSha": "5845bf6d034e14c81dfe6d03cd89c360ad650e55",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            49,
+            62,
+            332,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/click/click-base-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/click/click-base-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "happy",
@@ -821,11 +891,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/click/click-happy-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1400947,
-            "sha256": "eb961e684af694fdd4fc6bb1fb5c3059de0f03080555daa722a8cfc347200085",
-            "gitBlobSha": "aaa81f6c34cf9bf1a51eee96570d2595a823e967",
+            "path": "squad/art-concepts/br-character/click/click-happy-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1131548,
+            "sha256": "733889497d1c75ecdc7644d35d607b73ff7ca9136e30d056723ceda949449d71",
+            "gitBlobSha": "112bf2e02415b66d8e643f0c7f154fcdf304d7e9",
             "dimensions": [
               380,
               380
@@ -844,7 +914,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -871,7 +976,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "click/click-happy-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1400947,
+          "sha256": "eb961e684af694fdd4fc6bb1fb5c3059de0f03080555daa722a8cfc347200085",
+          "gitBlobSha": "aaa81f6c34cf9bf1a51eee96570d2595a823e967",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            34,
+            64,
+            347,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/click/click-happy-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/click/click-happy-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "sad",
@@ -886,11 +1026,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/click/click-sad-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1407781,
-            "sha256": "dc2bae68a829b598a88feeaa10f41b19c6d2d3dcf06c6d1e3ce4f7ad53f8964f",
-            "gitBlobSha": "3f64766a331cb5bafa360b934b9b4b1607322ecf",
+            "path": "squad/art-concepts/br-character/click/click-sad-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1130156,
+            "sha256": "60e08c0d2d65c53986b1b30ea39174127b7b507c9e995177c6336442a8f48a67",
+            "gitBlobSha": "68b1a16b344eb87fe8102da3c2ff0889247c8a85",
             "dimensions": [
               380,
               380
@@ -909,7 +1049,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -936,7 +1111,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "click/click-sad-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1407781,
+          "sha256": "dc2bae68a829b598a88feeaa10f41b19c6d2d3dcf06c6d1e3ce4f7ad53f8964f",
+          "gitBlobSha": "3f64766a331cb5bafa360b934b9b4b1607322ecf",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            86,
+            51,
+            295,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/click/click-sad-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/click/click-sad-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "serious",
@@ -951,11 +1161,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/click/click-serious-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1658407,
-            "sha256": "f2eb449133535c1340d06e60250bad43a693d9771cc7cfeb2a101a3576df8571",
-            "gitBlobSha": "3d67affa49d73e7de980f96742d7817b01ce658e",
+            "path": "squad/art-concepts/br-character/click/click-serious-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1338786,
+            "sha256": "06d024f2e0a53c28a5971406f3267d9e35ef9b6709be9474fb179c3578d9212d",
+            "gitBlobSha": "040d48e75124b23a240e8056cfbdeef23ab7549e",
             "dimensions": [
               380,
               380
@@ -974,7 +1184,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1001,7 +1246,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "click/click-serious-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1658407,
+          "sha256": "f2eb449133535c1340d06e60250bad43a693d9771cc7cfeb2a101a3576df8571",
+          "gitBlobSha": "3d67affa49d73e7de980f96742d7817b01ce658e",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            31,
+            39,
+            349,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/click/click-serious-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/click/click-serious-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "signature",
@@ -1016,11 +1296,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/click/click-signature-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1563271,
-            "sha256": "0d74eb0e877dc90f4db42352db4239ad11a29027b38f7c6fa3de2f99c76635cf",
-            "gitBlobSha": "8f639da4fcd5440454313a7367d6495af1376aa0",
+            "path": "squad/art-concepts/br-character/click/click-signature-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1265786,
+            "sha256": "dd86fe67bc3f74f4b79874b4689ca5e07315c3874d04f37427abeebd780f1a0e",
+            "gitBlobSha": "db6b3dcb874a322d8ccc266fc1fa50a6678607f7",
             "dimensions": [
               380,
               380
@@ -1039,7 +1319,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1066,8 +1381,58 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "click/click-signature-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1563271,
+          "sha256": "0d74eb0e877dc90f4db42352db4239ad11a29027b38f7c6fa3de2f99c76635cf",
+          "gitBlobSha": "8f639da4fcd5440454313a7367d6495af1376aa0",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            60,
+            45,
+            320,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/click/click-signature-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/click/click-signature-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       }
-    ]
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": false,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+    }
   }
 }

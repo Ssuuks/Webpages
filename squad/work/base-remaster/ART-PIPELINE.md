@@ -402,3 +402,8 @@ AP1~4의 대표 디자인 및 §0/§7.6의 원본 보존형 투명 파생 준비
 ### Gemini 표정 모션 원본 보존 분리 (2026-12-25 사용자 결정)
 
 새 Gemini raw GIF는 지정 프로젝트 Google Drive에 byte-exact 보존한다. 정규 GitHub manifest의 `archivedOriginal`은 Drive archive 파일 ID·이름·SHA-256·entry와 개별 원본 바이트 수·SHA-256·기존 Git blob/경로를 기록하고, GitHub 현행 트리의 파일은 검수된 투명 표시용 GIF 또는 승인 제품 WebP 중심으로 유지한다. 원본 저장 전 ZIP 무결성·개별 해시 및 Drive 메타데이터의 바이트 수/해시를 반드시 확인한다. 외부 공유 권한 변경, 기존 승인 원화·제품 소스 제거, Git history 재작성은 별도 승인 없이 하지 않는다. 제작 원본이 제품 내보내기·빌드·CI에 필요하도록 연결하지 않는다.
+
+
+### 2026-12-25 상반신 표시용 모션 경량화 (#707)
+
+상반신 11명 × 5종 제작 정본을 확정하고 무손실 애니메이션 WebP를 GitHub 표시용으로 유지한다. `motionPilot.bustExpressionCanon.status=APPROVED_CANONICAL_ART_REFERENCE`와 개별 `artCanonStatus`가 명시된 55종을 후속 세션의 우선 정본으로 사용한다. 이 승인과 제품 적용 승인은 독립이며 `productApplied=false`를 유지한다. 기존 승인 투명 GIF는 원래 바이트 그대로 Drive에 보존하며, 생성 raw와는 별개인 archivedDisplayGif에 ZIP·SHA-256·entry·이전 Git 경로·blob을 기록한다. 변환 시 모든 프레임의 보이는 RGBA·알파·크기·재생 시간·반복·프레임 수 동일 검증이 필수다. 제품 아트 연결 및 전신 모션 기존 정책은 그대로이며 이력 재작성은 하지 않는다.

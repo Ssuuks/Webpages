@@ -1512,11 +1512,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/penguin/penguin-base-v02-square-display.gif",
-            "format": "GIF",
-            "bytes": 1343110,
-            "sha256": "e6c4d1234316ec1090086b351dee2bc08089d995918b62a86baa547351828e10",
-            "gitBlobSha": "434b0b1ad94fc274aad25cdb765b5efbe4cbc055",
+            "path": "squad/art-concepts/br-character/penguin/penguin-base-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1091656,
+            "sha256": "029db0d483c0256184198cfe792f7a40e22ad0bae8108c3d19c144d5ff972c96",
+            "gitBlobSha": "e2bb7a8d237fe2f22b6892ade008b2141425a6e3",
             "dimensions": [
               380,
               380
@@ -1535,7 +1535,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1562,7 +1597,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "penguin/penguin-base-v02-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1343110,
+          "sha256": "e6c4d1234316ec1090086b351dee2bc08089d995918b62a86baa547351828e10",
+          "gitBlobSha": "434b0b1ad94fc274aad25cdb765b5efbe4cbc055",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            88,
+            51,
+            292,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/penguin/penguin-base-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/penguin/penguin-base-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "happy",
@@ -1577,11 +1647,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/penguin/penguin-happy-v02-square-display.gif",
-            "format": "GIF",
-            "bytes": 1358379,
-            "sha256": "f1977b3f07e067a158378f01e59e3e6b7d7727debe0d8176b69a5760a69a5507",
-            "gitBlobSha": "5011500c273fe0f5e847e6fe46de0642a12da630",
+            "path": "squad/art-concepts/br-character/penguin/penguin-happy-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1112942,
+            "sha256": "e42df1bc5d45b23bee4b67443288fd6fe10552d43b9e32684e39235a90d7bce2",
+            "gitBlobSha": "a0cd3ecee9c02f1b09475ff40fc7a333716d14a7",
             "dimensions": [
               380,
               380
@@ -1600,7 +1670,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1627,7 +1732,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "penguin/penguin-happy-v02-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1358379,
+          "sha256": "f1977b3f07e067a158378f01e59e3e6b7d7727debe0d8176b69a5760a69a5507",
+          "gitBlobSha": "5011500c273fe0f5e847e6fe46de0642a12da630",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            45,
+            48,
+            335,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/penguin/penguin-happy-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/penguin/penguin-happy-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "sad",
@@ -1642,11 +1782,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/penguin/penguin-sad-v02-square-display.gif",
-            "format": "GIF",
-            "bytes": 1397730,
-            "sha256": "fe9d09ecc4636b811c0e17568c97e940a42164f149b70bc8a6d18f7bcee32dc5",
-            "gitBlobSha": "6b72f1d527020961bfed8579fa5df8671fcc139c",
+            "path": "squad/art-concepts/br-character/penguin/penguin-sad-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1151942,
+            "sha256": "0152a7fe2ca88b8b03957267bc5be29512ef1b07ad944c55365fddbc2ce77413",
+            "gitBlobSha": "4436370721795d343d8ae27d3e239e012d2c09a4",
             "dimensions": [
               380,
               380
@@ -1665,7 +1805,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1692,7 +1867,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "penguin/penguin-sad-v02-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1397730,
+          "sha256": "fe9d09ecc4636b811c0e17568c97e940a42164f149b70bc8a6d18f7bcee32dc5",
+          "gitBlobSha": "6b72f1d527020961bfed8579fa5df8671fcc139c",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            89,
+            35,
+            292,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/penguin/penguin-sad-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/penguin/penguin-sad-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "serious",
@@ -1707,11 +1917,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/penguin/penguin-serious-v02-square-display.gif",
-            "format": "GIF",
-            "bytes": 1542491,
-            "sha256": "e0283433bb5c2ce9140c3f969a95ac6d46f5adb058dd78361ecaa3e6ad8b8b26",
-            "gitBlobSha": "6e7c51aca39199ae9cd1d42ad15a57acdf6aa917",
+            "path": "squad/art-concepts/br-character/penguin/penguin-serious-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1266940,
+            "sha256": "8346032d21311841a6f379f0ed92a410f42e5a7e317e93cfa48d0320c07917f4",
+            "gitBlobSha": "3ba999aa0aae94dfd4d31ba28728234aaa177bea",
             "dimensions": [
               380,
               380
@@ -1730,7 +1940,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1757,7 +2002,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "penguin/penguin-serious-v02-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1542491,
+          "sha256": "e0283433bb5c2ce9140c3f969a95ac6d46f5adb058dd78361ecaa3e6ad8b8b26",
+          "gitBlobSha": "6e7c51aca39199ae9cd1d42ad15a57acdf6aa917",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            63,
+            39,
+            318,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/penguin/penguin-serious-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/penguin/penguin-serious-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "signature",
@@ -1772,11 +2052,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/penguin/penguin-signature-v02-square-display.gif",
-            "format": "GIF",
-            "bytes": 1637556,
-            "sha256": "ff2c9320f21bd7df68c394268292334d4e2c446f4be3b2577974cbfe237775e7",
-            "gitBlobSha": "b92c0a82b7cdb4cc9c1f45f02f0580178e443398",
+            "path": "squad/art-concepts/br-character/penguin/penguin-signature-v02-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1357470,
+            "sha256": "03c2f0ee323830f85793bc883a648c398d2f12710b947698e2a5c653b933c9c7",
+            "gitBlobSha": "43edb0c767310b5e92680c6c133c594e25e29617",
             "dimensions": [
               380,
               380
@@ -1795,7 +2075,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1822,8 +2137,58 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "penguin/penguin-signature-v02-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1637556,
+          "sha256": "ff2c9320f21bd7df68c394268292334d4e2c446f4be3b2577974cbfe237775e7",
+          "gitBlobSha": "b92c0a82b7cdb4cc9c1f45f02f0580178e443398",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            23,
+            42,
+            357,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/penguin/penguin-signature-v02-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/penguin/penguin-signature-v02-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       }
-    ]
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": false,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+    }
   }
 }

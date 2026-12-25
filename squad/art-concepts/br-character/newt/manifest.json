@@ -926,11 +926,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/newt/newt-base-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1629558,
-            "sha256": "63ba7e1decbeab8360ebe4e552c5c14cc7e82c3a2b0fa4674db41cbd590d98a6",
-            "gitBlobSha": "15df6d6119fc0a0398f3f72591e19097782338de",
+            "path": "squad/art-concepts/br-character/newt/newt-base-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1336944,
+            "sha256": "aad3ab2a3f5963f28599e23b9745599208fb670d94721b79edf9ae5579c32956",
+            "gitBlobSha": "839d247b45f99c5014ec60a4413f7c45cd17f25b",
             "dimensions": [
               380,
               380
@@ -949,7 +949,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -976,7 +1011,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "newt/newt-base-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1629558,
+          "sha256": "63ba7e1decbeab8360ebe4e552c5c14cc7e82c3a2b0fa4674db41cbd590d98a6",
+          "gitBlobSha": "15df6d6119fc0a0398f3f72591e19097782338de",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            29,
+            61,
+            351,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-base-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-base-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "happy",
@@ -991,11 +1061,11 @@
         "userApproval": "2026-12-25 18:29 KST 동일 상반신 구도 v04 사용자 승인. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/newt/newt-happy-v04-square-display.gif",
-            "format": "GIF",
-            "bytes": 1544108,
-            "sha256": "6399174c34c465a5710716a0cad77b04afa9144b03eb3d8b15d86c08b15cb578",
-            "gitBlobSha": "1e67e6c0c767be90577cefe5ef3988524aa11b75",
+            "path": "squad/art-concepts/br-character/newt/newt-happy-v04-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1256294,
+            "sha256": "8d2c7e9f6af8ccf28daec08879b7d251fbf585ff7a6fcccef55d6e023d45f5f6",
+            "gitBlobSha": "71eebd55722da670026b29312de6cc1d54f3fa3b",
             "dimensions": [
               380,
               380
@@ -1014,7 +1084,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "supersededCrop": {
@@ -1169,9 +1274,46 @@
         },
         "generationReference": {
           "method": "same successful Gemini signature conversation; previous generated result used as visual context, no new still upload",
-          "displayPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
-          "sha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00"
-        }
+          "displayPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.webp",
+          "sha256": "c859594402a8c1f3b077c4a0d686a921204a9b7c55105ed613180c51c8ffb5be",
+          "formerGifPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
+          "formerGifSha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00"
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1544108,
+          "sha256": "6399174c34c465a5710716a0cad77b04afa9144b03eb3d8b15d86c08b15cb578",
+          "gitBlobSha": "1e67e6c0c767be90577cefe5ef3988524aa11b75",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            27,
+            56,
+            353,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-happy-v04-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-happy-v04-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "sad",
@@ -1186,11 +1328,11 @@
         "userApproval": "2026-12-25 18:29 KST 동일 상반신 구도 v04 사용자 승인. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/newt/newt-sad-v04-square-display.gif",
-            "format": "GIF",
-            "bytes": 1615416,
-            "sha256": "cbbc0d26ff66be57c583ebf019208f7d15edc167f1341b71fb454ad94abf3c2c",
-            "gitBlobSha": "d2d7949e2388faa4f7cb201668358b7946fb3970",
+            "path": "squad/art-concepts/br-character/newt/newt-sad-v04-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1314020,
+            "sha256": "25e8df448af85924eb6d484d7b2d4dfd77be459455f8d5c3b1a55f31e39a6f84",
+            "gitBlobSha": "3cb0002c983d20b204b5ddb8d518f2a6276407e3",
             "dimensions": [
               380,
               380
@@ -1209,7 +1351,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "supersededCrop": {
@@ -1364,9 +1541,46 @@
         },
         "generationReference": {
           "method": "same successful Gemini signature conversation; previous generated result used as visual context, no new still upload",
-          "displayPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
-          "sha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00"
-        }
+          "displayPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.webp",
+          "sha256": "c859594402a8c1f3b077c4a0d686a921204a9b7c55105ed613180c51c8ffb5be",
+          "formerGifPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
+          "formerGifSha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00"
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1615416,
+          "sha256": "cbbc0d26ff66be57c583ebf019208f7d15edc167f1341b71fb454ad94abf3c2c",
+          "gitBlobSha": "d2d7949e2388faa4f7cb201668358b7946fb3970",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            29,
+            51,
+            352,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-sad-v04-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-sad-v04-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "serious",
@@ -1381,11 +1595,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/newt/newt-serious-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1562413,
-            "sha256": "8c823b4ccd4fabd5196b4cf4b695480f59eea469a27e76a5ff8f9baba6df41f2",
-            "gitBlobSha": "d87f322bac34454714888027fe74bffea3d4bb07",
+            "path": "squad/art-concepts/br-character/newt/newt-serious-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1259858,
+            "sha256": "c90b1ca555b26148ebfdae54053f037420c14fd55b3844d70efc00d96b2c043f",
+            "gitBlobSha": "ddf50d3221f3a2153ffa7d39a95838b9380f2a86",
             "dimensions": [
               380,
               380
@@ -1404,7 +1618,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1431,7 +1680,42 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "newt/newt-serious-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1562413,
+          "sha256": "8c823b4ccd4fabd5196b4cf4b695480f59eea469a27e76a5ff8f9baba6df41f2",
+          "gitBlobSha": "d87f322bac34454714888027fe74bffea3d4bb07",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            38,
+            58,
+            342,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-serious-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-serious-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       },
       {
         "expression": "signature",
@@ -1446,11 +1730,11 @@
         "userApproval": "2026-12-25 KST 사용자 표정 검수 및 17:25 전체 참조 등록 결정. 제품 적용 별도.",
         "images": [
           {
-            "path": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
-            "format": "GIF",
-            "bytes": 1503753,
-            "sha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00",
-            "gitBlobSha": "62c4c7be7b19ba661ee5ad638b4d855fa49174af",
+            "path": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.webp",
+            "format": "WEBP",
+            "bytes": 1235918,
+            "sha256": "c859594402a8c1f3b077c4a0d686a921204a9b7c55105ed613180c51c8ffb5be",
+            "gitBlobSha": "e69b202657314374e3d89671c8e7532b2216cfab",
             "dimensions": [
               380,
               380
@@ -1469,7 +1753,42 @@
             "referenceOnly": true,
             "productApplied": false,
             "assetKeys": [],
-            "role": "displayDerivative"
+            "role": "displayDerivative",
+            "lossless": true,
+            "frameDurationsMs": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "encoding": "WebP lossless (VP8L)",
+            "sourcePixelComparison": "exact visible RGBA and timing vs approved display GIF"
           }
         ],
         "archivedOriginal": {
@@ -1496,8 +1815,58 @@
             "archiveSha256": "e1156b71827407e3baa513e7536c8dca5da5f15c42fa69ed03391d507cfd1d85",
             "entry": "newt/newt-signature-v01-raw.gif"
           }
-        }
+        },
+        "archivedDisplayGif": {
+          "format": "GIF",
+          "bytes": 1503753,
+          "sha256": "98e0fc687f4b38b1d636abb55799a86ed7c7fb298b08b46e2a76ec4a5be76f00",
+          "gitBlobSha": "62c4c7be7b19ba661ee5ad638b4d855fa49174af",
+          "dimensions": [
+            380,
+            380
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "alpha": true,
+          "visibleFrameUnionBBox": [
+            15,
+            55,
+            366,
+            380
+          ],
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "approvedDisplayGifSource",
+          "formerGitPath": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1_EfbBudz708QizBDpQtdKKbeJLTLouZc",
+            "filename": "PR707-upperbody-55-approved-display-GIFs-20261225.zip",
+            "archiveSha256": "aba17f533e185e966ff49055660ccb96eb3822142abb2c84943a439adec95b00",
+            "sourceHead": "d0d846f4e17dc5586d67140948846c70e840ac50",
+            "entry": "squad/art-concepts/br-character/newt/newt-signature-v01-square-display.gif"
+          }
+        },
+        "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE"
       }
-    ]
+    ],
+    "bustExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "scope": "11 heroes x 5 bust expressions; this hero has all 5",
+      "expressions": [
+        "base",
+        "happy",
+        "sad",
+        "serious",
+        "signature"
+      ],
+      "selectedAssets": "motionPilot.bustExpressionMotions[].images[0]",
+      "approval": "2026-12-25 KST user reviewed all expressions and requested canonical declaration. Animated WebP conversion preserves visible RGBA and motion exactly.",
+      "productApplied": false,
+      "rule": "Reuse these canonical assets for future bust expression production and review; product runtime binding/approval remains separate. Do not substitute older candidates or regenerate without a new art decision."
+    }
   }
 }
