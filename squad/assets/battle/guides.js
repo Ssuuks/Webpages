@@ -1,20 +1,23 @@
 // In-battle guides: which rule to explain, when, and what to point at. Pure: reads the display state only.
 // 보면 아는 것(×2, 벽 숫자, 톱날, 상자, 거구)은 여기에 넣지 않는다. 겪어 봐도 까닭을 알 수 없는 이 게임만의 규칙만 넣는다.
 // 글은 '사실 — 할 일' 한 쌍이고 지금 엔진 규칙(catalog/battle-*.js, growth.js)과 맞아야 한다.
-import {TROOP_PROMOTION_TRIAL,growthPace} from './growth.js';
+import {HEROES} from '../roster.js';
+import {trainingCombatNotes} from '../training-guide.js';
+import {battle as allies} from '../catalog/battle-allies.js';
+import {TROOP_PROMOTION_TRIAL,MAX_GROWTH_BONUS_PCT,growthPace,heroGrowthRole} from './growth.js';
 
 /** 본 안내를 저장하는 열쇠의 앞머리. */
 export const GUIDE_TIP='g:';
 /** 다가오는 것은 이 거리(m) 안에서, 너무 붙기 전에 알린다. */
 export const GUIDE_AHEAD=30,GUIDE_NEAR=4;
 /** 안내 사이 최소 시간(초). 급하지 않은 화면 숫자 안내(calm)는 더 띄우고 한 판에 몇 개만. 못 본 것은 다음 판에 나온다. */
-export const GUIDE_GAP=1.5,CALM_GAP=8,CALM_CLEAR=14,CALM_MAX=2,GUIDE_MAX=6;
+export const GUIDE_GAP=1.5,CALM_GAP=8,HERO_WAIT=3,CALM_CLEAR=14,CALM_MAX=2,GUIDE_MAX=6;
 
 const g=(head,text)=>Object.freeze({head,text});
 /** 적: 화면에 처음 다가올 때. 열쇠는 적 id. */
 export const FOE_GUIDES=Object.freeze({
   shield:g('방패 좀비','산탄총은 30% 덜 들어가요 — 소총과 저격수가 잘 뚫어요'),
-  ice:g('얼음 좀비','산탄총은 30% 덜 들어가요 — 쓰러지면 옆 좀비가 잠깐 느려져요'),
+  ice:g('얼음 좀비','쓰러지면 옆 좀비가 느려져요 — 방패처럼 단단해 산탄총은 덜 들어가요'),
   bomb:g('자폭 좀비','부대에 닿으면 터져요 — 먼저 쏘아 잡으면 옆 좀비만 다쳐요'),
   cart:g('수레 좀비','쓰러지면 그 자리에서 터져요 — 가까이 오기 전에 쏴요'),
   spit:g('독침 좀비','부대 자리로 독침을 쏴요 — 바닥에 표시가 뜨면 옆으로 비켜요'),
@@ -50,7 +53,6 @@ const promo=TROOP_PROMOTION_TRIAL;
 /** 화면 숫자 · 전투 규칙. */
 export const RULE_GUIDES=Object.freeze({
   gate:g('사격 게이트','쏘는 동안 숫자가 올라가요 — 빨간 게이트도 0을 넘기면 병력을 얻어요'),
-  skill:g('대장 스킬 준비!','얼굴을 누르면 스킬을 써요 — 위의 ‘수동’을 누르면 알아서 써요'),
   stars:g('별 3개 기준','이기고 이만큼 남으면 별 3개 — 지금 병력이 기준을 넘으면 금색이 돼요'),
   promotion:g('새 병종 등장',`${promo[0].threshold}명을 처음 넘으면 나와요 — ${promo.slice(1).map(x=>x.threshold).join('명 · ')}명에서도 나와요. 그때 잠깐 본대 화력이 올라요`),
   recovery:g('되살릴 병력','지금 되살릴 수 있는 인원이에요 — 의무병과 회복 효과가 채워요. 게이트에서 잃은 병력은 빠져요'),
@@ -59,27 +61,42 @@ export const RULE_GUIDES=Object.freeze({
   'boss-push':g('보스가 밀고 있어요','붙어 있으면 병력이 줄어요 — 100%까지 쏘면 뒤로 밀려나요'),
   'boss-open':g('보스의 빈틈','지금 피해가 1.5배 이상이에요 — 이 표시가 떠 있는 동안 정면에서 쏴요'),
 });
-const NAMED=Object.freeze({attack:'공격형',defense:'방어형',operations:'운영형'});
-/** 대장 성장 안내: 문턱과 폭은 모드별 성장 속도표에서 읽는다. */
-export function growthGuide(role,kind){
-  const p=growthPace(kind),more=`대장 기본 공격이 ${p.pct}%씩, 최대 +100%까지 올라요`;
-  if(role==='attack')return g(`${NAMED[role]} 대장의 성장`,`적 ${p.kills}마리마다 더 세져요 — ${more}`);
-  if(role==='defense')return g(`${NAMED[role]} 대장의 성장`,`${p.mm/1000}m 나아갈 때마다 세져요 — ${more}`);
-  return g(`${NAMED.operations} 대장의 성장`,'병력이 많을수록 더 세져요 — 대장 기본 공격이 지금 병력을 따라가요');
+const kits=new Map(allies.filter(x=>x.namespace==='bhero').map(x=>[x.id,x.data]));
+const GROWS=Object.freeze({attack:'적을 처치할수록 강해져요',defense:'앞으로 나아갈수록 강해져요',operations:'병력이 많을수록 강해져요'});
+/**
+ * 대장의 성장. 공통 규칙(전투 중에 강해진다)은 처음 한 번, 그 뒤에는 새 성장 유형일 때만 멈춘다.
+ * 이미 아는 유형이면 brief: 멈추지 않는 한 줄. 문턱과 폭은 모드별 성장 속도표에서 읽는다.
+ */
+export function heroGrowthGuide(id,kind,{first=false,brief=false}={}){
+  const role=heroGrowthRole('bhero:'+id),p=growthPace(kind),name=HEROES[id]?.name;
+  if(!role||!name)return null;
+  if(brief)return Object.freeze({text:`${name} · ${GROWS[role]}`,brief:true});
+  const step=role==='attack'?`${p.kills}마리마다`:`${p.mm/1000}m마다`,crowd=kits.get('bhero:'+id)?.crowd;
+  const how=role==='operations'?'병력을 잃으면 기본 공격도 약해져요'+(crowd?`\n크게 불리면 최대 +${crowd.bonusPct}%까지 더 세져요`:'')
+    :`${step} 기본 공격 +${p.pct}%\n최대 +${MAX_GROWTH_BONUS_PCT}%. 출격마다 새로 쌓여요`;
+  return first?g('대장의 성장',`대장은 전투 중에 강해져요 — ${name}: ${GROWS[role]}\n${how}`):g(`${name} · 새로운 성장`,`${GROWS[role]} — ${how}`);
+}
+/** 대장 스킬. 쓰는 법은 첫 대장에서 한 번만 멈춰 알리고, 다음 대장부터는 효과만 한 줄(brief). 효과 글은 훈련소와 같은 원본을 쓴다. */
+export function heroSkillGuide(id,level,{manual=true,brief=false}={}){
+  const n=HEROES[id]&&trainingCombatNotes(id,level);if(!n?.skill)return null;
+  if(brief)return Object.freeze({text:`${n.skillName} · ${n.leadSummary}`,brief:true});
+  return g('대장 스킬',`대장마다 스킬이 하나 있어요 — ${n.skillName}: ${n.leadSummary}\n${manual?'얼굴을 눌러 써요. ‘수동’을 누르면 자동':'지금은 자동이라 알아서 써요'}`);
 }
 
 const world=(x,z,w,h)=>({x,z,w,h});
 // 오른쪽 위 칸에서 설명하는 줄만 짚는다(hud-status.js가 만드는 줄).
-export const GROWTH_ROW='#hudLiveStatus .live-hud-growth-source,#hudLiveStatus .live-hud-growth-bonus',PEAK_ROW='#hudLiveStatus .live-hud-growth>span:first-child';
+const GROWTH_ROW='#hudLiveStatus .live-hud-growth-source,#hudLiveStatus .live-hud-growth-bonus';
+export const GROWTH_AT=Object.freeze({attack:'#hudKills,'+GROWTH_ROW,defense:'#hudDistance,'+GROWTH_ROW,operations:'#hudHero'}),PEAK_ROW='#hudLiveStatus .live-hud-growth>span:first-child';
 const hud=selector=>({hud:selector});
 /**
  * 지금 보여 줄 안내 하나, 없으면 null.
  * `ctx`: seen(id) 이미 봤는지, since 마지막 안내 뒤 지난 전투 시간(초), count 이 판에서 띄운 안내 수, calm 이 판에서 띄운 화면 숫자 안내 수,
  * manual 대장 스킬 수동, shown(selector) 그 HUD 줄이 지금 보이는지.
- * 돌려주는 at = 짚어 줄 곳: 길 위의 자리 {x,z,w,h} 또는 HUD {hud}. open = 짚을 곳이 넓을 때: 어둡게 하지 않고 글만 그쪽 끝에 둔다.
+ * 돌려주는 brief = 멈추지 않고 짧은 알림으로. also = 함께 배운 것으로 적을 열쇠(공통 규칙 · 유형).
+ * at = 짚어 줄 곳: 길 위의 자리 {x,z,w,h} 또는 HUD {hud}. open = 짚을 곳이 넓을 때: 어둡게 하지 않고 글만 그쪽 끝에 둔다.
  */
 export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,shown=()=>true}){
-  if(!s||!['run','arena'].includes(s.phase)||since<GUIDE_GAP||count>=GUIDE_MAX)return null;
+  if(!s||!['run','arena'].includes(s.phase)||since<GUIDE_GAP)return null;
   const q=s.squad,out=[];
   const add=(id,guide,at,near=0,extra)=>{if(guide&&!seen(id))out.push({id,...guide,at,near,...extra});};
   if(s.phase==='run'){
@@ -107,20 +124,28 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
     else if((s.newTelegraphs??[]).some(t=>{const left=(t.judgeAt??t.at)-s.t;return t.source==='boss'&&t.shape==='line'&&left>.6&&left<1;}))
       add('boss-warn',RULE_GUIDES['boss-warn'],null,0,{open:'top'});
   }
-  const h=s.hero;
-  if(manual&&h&&h.charge>=1&&!(h.act>0)&&!(h.cd>0))add('skill',RULE_GUIDES.skill,hud('#skillBtn'),GUIDE_AHEAD);
+  // 스킬은 수 제한에 밀리지 않는다: 놓치면 있는 줄도 모른 채 지나간다.
+  const h=s.hero,full=count>=GUIDE_MAX;
+  if(full)out.length=0;
+// 자동은 준비되자마자 써 버리므로 차기 조금 전에 알린다.
+  if(h?.id&&!(h.act>0)&&!(h.cd>0)&&h.charge>=(manual?1:.85)&&!seen('skill-'+h.id))
+    add('skill-'+h.id,heroSkillGuide(h.id,h.lv,{manual,brief:seen('skill')}),hud('#skillBtn'),GUIDE_AHEAD,{also:['skill']});
   if(out.length)return out.sort((a,b)=>a.near-b.near)[0];
+  if(full)return null;
 
-  // 화면 숫자: 앞이 비었을 때 하나씩. 한 판에 몰아서 설명하지 않는다.
-  if(s.phase!=='run'||calm>=CALM_MAX||since<CALM_GAP)return null;
+  // 급하지 않은 것: 앞이 비었을 때 하나씩. 한 판에 몰아서 설명하지 않는다.
+  if(s.phase!=='run'||calm>=CALM_MAX||since<HERO_WAIT)return null;
   if((s.foes??[]).some(f=>f.alive&&Math.abs(f.z-q.z)<CALM_CLEAR))return null;
-  const say=(id,guide,selector,when)=>{if(when&&shown(selector))add(id,guide,hud(selector),0,{calm:true});};
+  const say=(id,guide,selector,when,also)=>{if(when&&shown(selector))add(id,guide,hud(selector),0,{calm:true,...(also?{also}:{})});};
   const gr=s.growth,armed=(q.sp??[]).some(u=>u.k!=='medic');
-  say('promotion',RULE_GUIDES.promotion,'#hud',!!s.troopPromotionCue&&!(s.timedMods??[]).some(m=>m.promotion));
-  if(gr?.bonusPct>0&&gr.role)say('growth-'+gr.role,growthGuide(gr.role,s.endless?'endless':'campaign'),GROWTH_ROW,true);
-  say('recovery',RULE_GUIDES.recovery,'#hudRecovery',q.pool>=3&&(q.autoRecoveryRate>0||(q.sp??[]).some(u=>u.k==='medic')));
-  say('peak',RULE_GUIDES.peak,PEAK_ROW,armed&&gr?.segmentPeak>0&&q.n<gr.segmentPeak*.85);
-  say('stars',RULE_GUIDES.stars,'#hudGoal',s.L>1);
+  // 대장이 무엇으로 강해지는지는 그 대장과 처음 나온 전투의 초반에. 알아야 그렇게 움직인다.
+  if(h?.id&&gr?.role&&!seen('grow-'+h.id))say('grow-'+h.id,heroGrowthGuide(h.id,s.endless?'endless':'campaign',{first:!seen('grow'),brief:seen('grow-type-'+gr.role)}),GROWTH_AT[gr.role],true,['grow','grow-type-'+gr.role]);
+  if(since>=CALM_GAP){
+    say('promotion',RULE_GUIDES.promotion,'#hud',!!s.troopPromotionCue&&!(s.timedMods??[]).some(m=>m.promotion));
+    say('recovery',RULE_GUIDES.recovery,'#hudRecovery',q.pool>=3&&(q.autoRecoveryRate>0||(q.sp??[]).some(u=>u.k==='medic')));
+    say('peak',RULE_GUIDES.peak,PEAK_ROW,armed&&gr?.segmentPeak>0&&q.n<gr.segmentPeak*.85);
+    say('stars',RULE_GUIDES.stars,'#hudGoal',s.L>1);
+  }
   const pick=out[0];
   if(pick?.id==='promotion')pick.at=null;
   return pick??null;

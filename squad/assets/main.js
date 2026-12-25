@@ -4601,6 +4601,7 @@ function updateTips(now) {
   if (renderer.bossIntroActive || !tipQueue.length) return;
   const t = tipQueue.shift();
   markTip(t.key);
+  for (const id of t.point?.also ?? []) markTip(GUIDE_TIP + id);
   showGuide(t.text, t.head || '안내', t.icon || '', t.point);
   if (s) { const r = guideCount(); guideRun.set(s, { ...r, t: s.t, n: r.n + 1, calm: r.calm + (t.point?.calm ? 1 : 0) }); }
   void now;
@@ -4614,6 +4615,12 @@ function watchTips() {
   const g = nextGuide(s, { seen: (id) => !!data.tips[GUIDE_TIP + id], since: s.t - r.t, count: r.n, calm: r.calm, manual: !data.set.autoSkill,
     shown: (sel) => !!hudBox(sel) });
   if (!g) return;
+  if (g.brief) {   // 이미 배운 규칙의 새 대장: 멈추지 않고 한 줄만
+    markTip(GUIDE_TIP + g.id);
+    guideRun.set(s, { ...r, t: s.t });
+    toast(g.text, 2800);
+    return;
+  }
   tip(GUIDE_TIP + g.id, g.text, true, g.head, '', g);
 }
 
@@ -4889,7 +4896,7 @@ const CAUSE = {
   wall: ['바리케이드에 부딪혀 전멸했어요', '숫자가 작은 벽을 골라 쏘면서 지나가세요'],
   saw: ['톱날에 휘말렸어요', '톱날이 움직이는 범위 밖으로 피하세요'],
   spit: ['독침에 당했어요', '초록 표시가 보이면 바로 옆으로 피하세요'],
-  pool: ['오염 웅덩이를 밟았어요', '보라 좀비가 쓰러진 자리를 피하세요'],
+  pool: ['오염 웅덩이를 밟았어요', '오염 좀비가 쓰러진 자리를 피하세요'],
   boss: ['보스를 막지 못했어요', '빨간 구역을 피하고 보스 정면에 서세요'],
   'boss-clash': ['보스를 막지 못했어요', '빨간 구역을 피하고 보스 정면에 서세요'],
   wipe: ['병력이 모두 사라졌어요', '편성을 정비하고 다시 도전하세요'],

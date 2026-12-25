@@ -2,8 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {FOE_GUIDES,PROP_GUIDES,ROAD_GUIDES,RULE_GUIDES,GUIDE_TIP,GUIDE_MAX,CALM_MAX,GROWTH_ROW,PEAK_ROW,growthGuide,nextGuide} from '../../assets/battle/guides.js';
-import {TROOP_PROMOTION_TRIAL,GROWTH_PACE,MAX_GROWTH_BONUS_PCT} from '../../assets/battle/growth.js';
+import {FOE_GUIDES,PROP_GUIDES,ROAD_GUIDES,RULE_GUIDES,GUIDE_TIP,GUIDE_MAX,CALM_MAX,GROWTH_AT,PEAK_ROW,heroGrowthGuide,heroSkillGuide,nextGuide} from '../../assets/battle/guides.js';
+import {TROOP_PROMOTION_TRIAL,GROWTH_PACE,MAX_GROWTH_BONUS_PCT,heroGrowthRole} from '../../assets/battle/growth.js';
+import {LEAD_IDS} from '../../assets/roster.js';
+import {trainingCombatNotes} from '../../assets/training-guide.js';
 import {battle as foes} from '../../assets/catalog/battle-foes.js';
 import {battle as field} from '../../assets/catalog/battle-field.js';
 import {l2 as common} from '../../assets/catalog/battle-common.js';
@@ -59,10 +61,10 @@ test('사격 게이트는 쏴서 오르는 칸이 있을 때만',()=>{
 });
 
 test('화면 숫자 안내는 앞이 비었을 때, 보일 때만, 한 판에 정해진 수만',()=>{
-  const s=screen({growth:{role:'attack',bonusPct:10,segmentPeak:80},squad:{x:0,z:100,n:50,pool:0,sp:[{k:'sniper'}]}});
-  assert.equal(nextGuide(s,never).id,'growth-attack');
-  assert.equal(nextGuide(s,seenSet('growth-attack')).id,'peak');
-  assert.equal(nextGuide(s,seenSet('growth-attack','peak')).id,'stars');
+  const s=screen({hero:{id:'fox',lv:1,charge:0},growth:{role:'attack',bonusPct:0,segmentPeak:80},squad:{x:0,z:100,n:50,pool:0,sp:[{k:'sniper'}]}});
+  assert.equal(nextGuide(s,never).id,'grow-fox');
+  assert.equal(nextGuide(s,seenSet('grow-fox')).id,'peak');
+  assert.equal(nextGuide(s,seenSet('grow-fox','peak')).id,'stars');
   assert.equal(nextGuide(s,{...never,calm:CALM_MAX}),null);
   assert.equal(nextGuide(s,{...never,shown:()=>false}),null);
   assert.equal(nextGuide({...s,foes:[foe(null,8)]},never),null,'싸우는 중');
@@ -73,11 +75,29 @@ test('화면 숫자 안내는 앞이 비었을 때, 보일 때만, 한 판에 �
   assert.equal(nextGuide(screen({troopPromotionCue:'9:100'}),seenSet('stars')).id,'promotion');
 });
 
-test('대장 스킬은 수동일 때, 준비된 순간에',()=>{
-  const s=h=>screen({hero:{id:'mungchi',charge:1,act:0,cd:0,...h}}),o={...seenSet('stars'),manual:true};
-  assert.equal(nextGuide(s(),o).at.hud,'#skillBtn');
-  assert.equal(nextGuide(s(),{...o,manual:false}),null);
+test('공통 규칙은 한 번, 새 유형에서 한 번 더, 아는 유형은 멈추지 않는 한 줄',()=>{
+  const KEY={attack:'처치할수록',defense:'나아갈수록',operations:'병력이 많을수록'},known=new Set(),stops=[];
+  const see=g=>{known.add(g.id);if(!g.brief)for(const id of g.also??[])known.add(id);};
+  for(const id of LEAD_IDS){
+    const role=heroGrowthRole('bhero:'+id),base={hero:{id,lv:1,charge:0},growth:{role,bonusPct:0}},opt={seen:k=>known.has(k),since:4};
+    const grow=nextGuide(screen({t:4,...base}),opt);assert.equal(grow.id,'grow-'+id);assert.ok(grow.text.includes(KEY[role]),id);
+    if(!grow.brief)stops.push(role);see(grow);
+    const skill=nextGuide(screen({...base,hero:{id,lv:1,charge:1}}),opt);assert.equal(skill.id,'skill-'+id);
+    assert.ok(skill.text.includes(trainingCombatNotes(id,1).skillName),id);
+    assert.equal(!skill.brief,id===LEAD_IDS[0],'스킬 쓰는 법은 첫 대장에서만');see(skill);
+  }
+  assert.equal(stops.length,new Set(stops).size);assert.deepEqual([...new Set(stops)].sort(),['attack','defense','operations']);
+  assert.match(heroGrowthGuide('mungchi','campaign',{first:true}).text,/대장은 전투 중에 강해져요/);
+  assert.match(heroSkillGuide('mungchi',1).text,/얼굴을 눌러/);assert.doesNotMatch(heroSkillGuide('mungchi',1,{manual:false}).text,/얼굴을 눌러/);
+  assert.match(main,/if \(g\.brief\)[\s\S]{0,200}?toast\(g\.text/);
+});
+
+test('대장 스킬은 준비된 순간에. 자동이면 써 버리기 전에',()=>{
+  const s=h=>screen({hero:{id:'mungchi',lv:1,charge:1,act:0,cd:0,...h}}),o={...seenSet('stars'),manual:true};
+  assert.equal(nextGuide(s(),o).id,'skill-mungchi');assert.equal(nextGuide(s(),o).at.hud,'#skillBtn');
   assert.equal(nextGuide(s({charge:.9}),o),null);assert.equal(nextGuide(s({cd:3}),o),null);
+  assert.equal(nextGuide(s(),{...o,count:GUIDE_MAX}).id,'skill-mungchi','다른 안내가 많았어도 스킬은 알린다');
+  assert.equal(nextGuide(s({charge:.9}),{...o,manual:false}).id,'skill-mungchi');
 });
 
 test('보스 안내는 예고 · 밀기 · 빈틈이 실제로 일어난 때에',()=>{
@@ -108,15 +128,15 @@ test('글에 적은 수치는 지금 전투 데이터와 같다',()=>{
   for(const x of TROOP_PROMOTION_TRIAL)assert.ok(RULE_GUIDES.promotion.text.includes(x.threshold+'명'));
   for(const kind of ['campaign','endless']){
     const p=GROWTH_PACE[kind]??GROWTH_PACE.default;
-    assert.ok(growthGuide('attack',kind).text.includes(`적 ${p.kills}마리마다`));assert.ok(growthGuide('defense',kind).text.includes(`${p.mm/1000}m`));
-    assert.ok(growthGuide('attack',kind).text.includes(`${p.pct}%씩, 최대 +${MAX_GROWTH_BONUS_PCT}%`));
+    assert.ok(heroGrowthGuide('fox',kind).text.includes(`${p.kills}마리마다 기본 공격 +${p.pct}%\n최대 +${MAX_GROWTH_BONUS_PCT}%`));
+    assert.ok(heroGrowthGuide('bori',kind).text.includes(`${p.mm/1000}m마다 기본 공격 +${p.pct}%`));
   }
 });
 
 test('첫 줄은 작은 화면에서도 한 줄, 할 일은 두 줄 안',()=>{
-  const all=[...[FOE_GUIDES,PROP_GUIDES,ROAD_GUIDES,RULE_GUIDES].flatMap(Object.values),...['attack','defense','operations'].map(r=>growthGuide(r,'campaign'))];
+  const all=[...[FOE_GUIDES,PROP_GUIDES,ROAD_GUIDES,RULE_GUIDES].flatMap(Object.values),...LEAD_IDS.flatMap(id=>[heroGrowthGuide(id,'campaign'),heroGrowthGuide(id,'campaign',{first:true}),heroSkillGuide(id,1)])];
   for(const x of all){const [fact,todo,...rest]=x.text.split(' — ');
-    assert.equal(rest.length,0,x.head);assert.ok(fact.length<=17,`${x.head}: ${fact}`);assert.ok(todo&&todo.length<=38,`${x.head}: ${todo}`);}
+    assert.equal(rest.length,0,x.head);assert.ok(fact.length<=17,`${x.head}: ${fact}`);assert.ok(todo&&todo.split('\n').every(l=>l.length<=42),`${x.head}: ${todo}`);}
 });
 
 test('전투 화면은 이 모듈로만 고르고, 울리지 않는 옛 신호에 안내를 걸지 않는다',()=>{
@@ -127,7 +147,7 @@ test('전투 화면은 이 모듈로만 고르고, 울리지 않는 옛 신호�
     assert.ok(!main.includes(`case '${t}':`),t);
   // 짚는 줄은 HUD가 실제로 만드는 줄이다. 묶음(display:contents)은 자리가 없어 짚을 수 없다.
   const hud=readFileSync(new URL('../../assets/battle/hud-status.js',import.meta.url),'utf8');
-  for(const c of ['live-hud-growth-source','live-hud-growth-bonus'])assert.ok(GROWTH_ROW.includes(c)&&hud.includes(c),c);
+  for(const c of ['live-hud-growth-source','live-hud-growth-bonus'])assert.ok(GROWTH_AT.attack.includes(c)&&hud.includes(c),c);
   assert.match(hud,/growth\.append\(peak,source,bonus\)/);assert.ok(PEAK_ROW.endsWith('span:first-child'));
   const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
   assert.ok(sw.includes("'./assets/battle/guides.js'"));
