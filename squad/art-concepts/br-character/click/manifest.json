@@ -344,7 +344,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.click"
+        "product.campfire.click.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03.gif",
@@ -384,6 +384,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 38754,
+        "sha256": "997c335f349cbab64d30df3100fbdebf1e4fad32a6beb498fa4a5ec1c4f11d85",
+        "gitBlobSha": "fd8acaaa5878abca885723e5535ea5df40e041e4",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.click.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -483,7 +499,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "04b89efe28079c9ec39f38ed94f3fbaa6bd36db2",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -541,6 +557,44 @@
             "entry": "squad/art-concepts/br-character/click/click-happy-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/click/click-happy-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 29732,
+          "sha256": "157ce684b0859deaa8e9bce21094b28b54959596f68ef83591a5bf1c9b9e258f",
+          "gitBlobSha": "e0bb7503741a6c56affb27005cb41f1275ed7c9e",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.click.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/click/click-happy-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 621558,
+          "sha256": "4fdf09af1aab70e91be95e439d1780e5a9120778e2aa81f68361030358652051",
+          "gitBlobSha": "29c3e9bede7efdc0b1795aa9f716a51dfc8d23d9",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.click.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "a53d64278756dea082b9eeeb65424fe89d67f02cecb42b95b4eee1277ae0c686",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -549,7 +603,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "91cc2ed8e4648e5e7e32d9fc0dcf0869e27aeea6",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -607,6 +661,44 @@
             "entry": "squad/art-concepts/br-character/click/click-sad-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/click/click-sad-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 28234,
+          "sha256": "aa84ae7861a5c5f8e3ac37248d0b7a83c65437a49086c6856da0da5f2c0388c4",
+          "gitBlobSha": "eb4042aa4d3047e0be0b23233cf91ae0f4cfc6cd",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.click.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/click/click-sad-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 574190,
+          "sha256": "374987255958d0c28a0fd92df6facee72aa0f138bbcfad8c20c3b329a2a0b56c",
+          "gitBlobSha": "6b02344cbeb71db0c90092721b234be2d61f351c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.click.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "666bbefb3358e0f00de9ead6fa385d7cf38ecd6b33caa20b4cc38b7761f75b84",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -615,7 +707,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "a21efbafe10be9e99d5e7f50da113becb03fe7f1",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -673,6 +765,44 @@
             "entry": "squad/art-concepts/br-character/click/click-serious-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/click/click-serious-gemini-v01-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 32560,
+          "sha256": "863afa405af71e46cfc5a0425f99e954c36ba1bc663286c489f7ba7f3e049074",
+          "gitBlobSha": "aaf9e976866f7370ab174cc63468952a1ad7455f",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.click.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/click/click-serious-gemini-v01-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 669460,
+          "sha256": "5caab6c8894fadc17268499c1eccc1e16386209e1dbbc0903b5be65e96c17f9a",
+          "gitBlobSha": "a116a29a3a226cdd14001653b1aae20e4f286e76",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.click.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "d8c688ab3a5f846a95fb7ecd0616590d8191f98bd7196fbacedae9a0cb6fafd8",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -681,7 +811,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "e78c74fab6f47a43a4175ea3f2ce45b97c30dff2",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-25 08:17~08:22 KST 오른쪽 눈동자 보완 v02 전달 후 계속 진행 승인.",
         "images": [
           {
@@ -739,6 +869,44 @@
             "entry": "squad/art-concepts/br-character/click/click-signature-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 29032,
+          "sha256": "bb926d3a7efca80bf7df95c52f691522f41adaf0c4d209c13f8fdea1d9977865",
+          "gitBlobSha": "0a09ac9cd8a23437b3df6b90efd17787a3760509",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.click.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 597064,
+          "sha256": "771a900a5bb4d1a57b9b6fec417f1eadaba0f80d9195a9fcbcb2186a9c922fb6",
+          "gitBlobSha": "1cf9868a2710df79a71ca9d217401b3bbadc616c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.click.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "abe10904865a15077730759928c710a3757699cd2b22df6aa4a7b0a2f55da905",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],

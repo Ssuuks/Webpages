@@ -17,22 +17,7 @@ export const VILLAGE_UI_ART = Object.freeze([
 export const heroStillPolicy = ({ low = false, autoLow = false, reduce = false, override = false } = {}) =>
   !!(low || autoLow || (reduce && !override));
 
-// Campfire only: keep the existing static portrait visible while the selected
-// joined hero's animated WebP loads. No speculative requests or changes to the VN/join assets.
-export function campfireActor(id, pose, still = () => false) {
-  const actor = new Image();
-  actor.alt = ''; actor.src = pose;
-  const motion = PRODUCT_IMAGE_ROLES['product.campfire.motion.' + id];
-  if (!motion || still()) return actor;
-  const moving = new Image(); moving.alt = ''; moving.decoding = 'async';
-  moving.onload = () => {
-    if (actor.isConnected && !still()) actor.replaceWith(moving);
-  };
-  moving.src = motion;
-  return actor; // failed/offline motion leaves the original still in place
-}
-
-/* 영웅 상반신(#707 정본): 정지 컷을 먼저 놓고, 보이는 한 장만 모션으로 바꾼다.
+/* 영웅 모션(#707 상반신 · 모닥불 전신): 모션의 첫 프레임인 정지 컷을 먼저 놓고, 보이는 한 장만 모션으로 바꿔 끊기지 않게 잇는다.
    저사양 · 동작 줄이기 · 불러오기 실패에는 정지 컷이 그대로 남는다. 같은 그림을 다시 부르면 처음부터 다시 재생하지 않는다. */
 const BUST_MOODS = ['base', 'happy', 'sad', 'serious'];
 /* 원본에서 머리 위에 빈 칸(높이 비율). 화면마다 머리 높이를 맞추는 데 쓴다(ssd7.css .bust) */
@@ -41,65 +26,81 @@ export const BUST_TOP = {
   penguin: [.13, .13, .09, .1], cat: [.12, .11, .12, .12], sprite: [.17, .16, .16, .09], newt: [.16, .15, .13, .15],
   puppy: [.12, .11, .13, .13], eutteum: [.08, .09, .1, .09], click: [.16, .17, .13, .1],
 };
-const BUST_WAIT = 250;   // 동료를 빠르게 넘기는 동안에는 큰 모션을 받지 않는다
-const bustSeen = new Set();
+const MOTION_WAIT = 250;   // 동료를 빠르게 넘기는 동안에는 큰 모션을 받지 않는다
+const motionSeen = new Map();   // 받은 모션(id → 그림). 최근 것만 들고 있어 다시 고르면 정지 컷 없이 바로 이어진다
+const MOTION_KEEP = 12;
 /* 숨은 탭 · 떠난 화면의 그림은 받지 않는다. 실제로 화면에 나온 그림만 기다린 시간 뒤에 모션을 시작하고, 숨으면 취소하고 다시 나오면 다시 잰다 */
-const bustWaiting = new WeakMap();   // 그림 요소 → { start, timer }
-let bustWatch = null;
-const watchBusts = () => typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => {
+const motionWaiting = new WeakMap();   // 그림 요소 → { start, timer }
+let motionWatch = null;
+const watchMotions = () => typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
-    const job = bustWaiting.get(target);
+    const job = motionWaiting.get(target);
     if (!job) continue;
-    if (!target.isConnected) { disposeBust(target); continue; }
+    if (!target.isConnected) { disposeMotion(target); continue; }
     clearTimeout(job.timer);
     if (isIntersecting) job.timer = setTimeout(() => {
-      if (bustWaiting.get(target) !== job) return;
-      if (!target.isConnected) { disposeBust(target); return; }
+      if (motionWaiting.get(target) !== job) return;
+      if (!target.isConnected) { disposeMotion(target); return; }
       stopWaiting(target); job.start();
-    }, job.wait);
+    }, MOTION_WAIT);
   }
 }) : null;
 function stopWaiting(img) {
-  clearTimeout(bustWaiting.get(img)?.timer);
-  bustWaiting.delete(img);
-  bustWatch?.unobserve(img);
+  clearTimeout(motionWaiting.get(img)?.timer);
+  motionWaiting.delete(img);
+  motionWatch?.unobserve(img);
 }
-/** 화면에서 없앨 상반신: 관찰과 지연 요청을 정리한다. */
-export function disposeBust(img) {
+/** 화면에서 없앨 그림: 관찰과 지연 요청을 정리한다. */
+export function disposeMotion(img) {
   stopWaiting(img);
-  delete img.dataset.bust;
+  delete img.dataset.motion;
 }
 /** 그림 요소에 상반신을 그린다. 그릴 그림이 없으면 숨기고 false. */
 export function paintBust(img, id, mood = 'base', still = () => false) {
-  const key = `product.bust.${id}.${mood}`, poster = PRODUCT_IMAGE_ROLES[key + '.still'], motion = PRODUCT_IMAGE_ROLES[key + '.motion'];
-  img.hidden = !poster;
-  if (!poster) { stopWaiting(img); delete img.dataset.bust; img.removeAttribute('src'); return false; }
-  const frozen = still();
-  if (img.dataset.bust === key && !frozen) return true;
-  stopWaiting(img);
-  img.dataset.bust = key;
-  img.alt = '';
+  if (!paintMotion(img, `product.bust.${id}.${mood}`, still)) return false;
   img.classList.add('bust');
   img.style.setProperty('--bust-top', BUST_TOP[id][BUST_MOODS.indexOf(mood)]);
-  img.src = poster;
-  const forget = () => { if (img.dataset.bust === key) delete img.dataset.bust; };   // 표시를 지워야 다음에 그릴 때 다시 시도한다
-  if (frozen || !motion) { forget(); return true; }
-  const start = async () => {
-    if (still() || !await loadBust(key, motion)) forget();
-    else if (img.dataset.bust === key) { if (still()) forget(); else img.src = motion; }
-  };
-  bustWaiting.set(img, { start, wait: bustSeen.has(key) ? 0 : BUST_WAIT, timer: 0 });
-  bustWatch ??= watchBusts();
-  bustWatch?.observe(img);
   return true;
 }
-/* 모션 한 장을 받는다. 받은 적이 있으면 다음에는 기다리지 않는다 */
-function loadBust(key, motion, priority = 'auto') {
+/** 모닥불의 선택한 동료 전신을 그린다. */
+export const paintCamp = (img, id, mood = 'base', still) => paintMotion(img, `product.campfire.${id}.${mood}`, still);
+/** 모닥불 동료의 표정: 할 이야기가 있으면 대표 동작, 오늘 이야기를 나눴으면 기쁨, 밤 행렬 경보면 진지, 마을에 고칠 곳이 있으면 슬픔. */
+export const campMood = ({ story = false, talked = false, alarm = false, hurt = false } = {}) =>
+  story ? 'signature' : talked ? 'happy' : alarm ? 'serious' : hurt ? 'sad' : 'base';
+function paintMotion(img, key, still = () => false) {
+  const poster = PRODUCT_IMAGE_ROLES[key + '.still'], motion = PRODUCT_IMAGE_ROLES[key + '.motion'];
+  img.hidden = !poster;
+  if (!poster) { disposeMotion(img); img.removeAttribute('src'); return false; }
+  const frozen = still();
+  if (img.dataset.motion === key && !frozen) return true;
+  stopWaiting(img);
+  img.dataset.motion = key;
+  img.alt = '';
+  // 이미 본 모션은 반복 중간부터 나온다. 첫 프레임인 정지 컷을 거치면 오히려 튀므로 바로 보인다
+  if (!frozen && motionSeen.has(key)) { img.src = motion; return true; }
+  img.src = poster;
+  const forget = () => { if (img.dataset.motion === key) delete img.dataset.motion; };   // 표시를 지워야 다음에 그릴 때 다시 시도한다
+  if (frozen || !motion) { forget(); return true; }
+  const start = async () => {
+    if (still() || !await loadMotion(key, motion)) forget();
+    else if (img.dataset.motion === key) { if (still()) forget(); else img.src = motion; }
+  };
+  motionWaiting.set(img, { start, timer: 0 });
+  motionWatch ??= watchMotions();
+  motionWatch?.observe(img);
+  return true;
+}
+/* 모션 한 장을 받는다 */
+function loadMotion(key, motion, priority = 'auto') {
   return new Promise((resolve) => {
     const moving = new Image();
     moving.decoding = 'async';
     moving.fetchPriority = priority;
-    moving.onload = () => { bustSeen.add(key); resolve(true); };
+    moving.onload = () => {
+      motionSeen.delete(key); motionSeen.set(key, moving);
+      if (motionSeen.size > MOTION_KEEP) motionSeen.delete(motionSeen.keys().next().value);
+      resolve(true);
+    };
     moving.onerror = () => resolve(false);
     moving.src = motion;
   });
@@ -108,8 +109,8 @@ function loadBust(key, motion, priority = 'auto') {
 export async function warmBusts(id, moods, still = () => false, live = () => true) {
   for (const mood of moods) {
     const key = `product.bust.${id}.${mood}`, motion = PRODUCT_IMAGE_ROLES[key + '.motion'];
-    if (!motion || bustSeen.has(key)) continue;
-    if (still() || !live() || !await loadBust(key, motion, 'low')) return;
+    if (!motion || motionSeen.has(key)) continue;
+    if (still() || !live() || !await loadMotion(key, motion, 'low')) return;
   }
 }
 
@@ -265,7 +266,7 @@ export function speakerLine(el, line, name = '', withFace = true) {
 export function guideLine(el, bust, line, name, { joined = false, still } = {}) {
   const shown = !!line && joined && paintBust(bust, line.who, line.mood, still);
   bust.hidden = !shown;
-  if (!shown) disposeBust(bust);
+  if (!shown) disposeMotion(bust);
   bust.parentElement?.toggleAttribute('data-bust', shown);
   speakerLine(el, line, name, !shown);
 }
@@ -273,7 +274,7 @@ export function guideLine(el, bust, line, name, { joined = false, still } = {}) 
 export function resultGuide(el, bust, line, name, { joined = false, actor = '', won = false, still } = {}) {
   const who = joined ? line.who : actor;
   bust.hidden = !(who && paintBust(bust, who, (joined && line.mood) || (won ? 'happy' : 'sad'), still));
-  if (bust.hidden) disposeBust(bust);
+  if (bust.hidden) disposeMotion(bust);
   speakerLine(el, line, name, bust.hidden || who !== line.who);
 }
 /* '결과 — 덧붙이는 말'을 두 줄로: 앞은 그대로, 뒤는 아래 작은 줄 */

@@ -431,7 +431,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.sprite"
+        "product.campfire.sprite.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif",
@@ -471,6 +471,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 32672,
+        "sha256": "15cd10d2eabb2dbced210b38152d156a4e30c7f750637f36269db0eb076c408e",
+        "gitBlobSha": "89f052a355aa9335add333ea15434cfe81b328a8",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.sprite.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -570,7 +586,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "54e03b1f4bbd788e4768f33dececb886fec3524e",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -628,6 +644,44 @@
             "entry": "squad/art-concepts/br-character/sprite/iseul-happy-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 36734,
+          "sha256": "e5e267ee7cb1e53557a824dec912b6a15e27ccfc5b0587c80a231e5b82315849",
+          "gitBlobSha": "2338a378bd1aa80e198cc83285ab83d35f2e9899",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.sprite.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 727642,
+          "sha256": "d1c2bd29feeed237d616962b8524ddece9690cb6835776afd58980b0932a0429",
+          "gitBlobSha": "4bb68d4d60565a899268418d73a677d6aa59b4d8",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.sprite.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "2772557ec3ca1f431337e759235ff7471dd76dc297249da7afeeaccaab3a119d",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -636,7 +690,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "3c54d210080a48f6a0f095f03c7d670cc7a3e86c",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -694,6 +748,44 @@
             "entry": "squad/art-concepts/br-character/sprite/iseul-sad-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/sprite/iseul-sad-gemini-v01-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 31546,
+          "sha256": "c5c6ade43f7592ec7a4912153aacd5bdfd2d1e73257fa8c8e14800bd2295ac40",
+          "gitBlobSha": "eade5eb45cef796aa7bab8cf617d3b0a31f6adbc",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.sprite.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/sprite/iseul-sad-gemini-v01-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 633916,
+          "sha256": "34445e6457c920342f136486a6aaa2726101bdcc25ad966c56751b957c973b5f",
+          "gitBlobSha": "3d37586ad068c0da01b351415af6517cd32cb0ea",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.sprite.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "e12f274cfcd3cda90a1da46d347ff78d75feec8025d53477f33040ecfeb48257",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -702,7 +794,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "042d700bddb58ed41ac07926f52a5f4208d08bad",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -760,6 +852,44 @@
             "entry": "squad/art-concepts/br-character/sprite/iseul-serious-gemini-v02.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/sprite/iseul-serious-gemini-v02-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 33528,
+          "sha256": "14864ef47c7301eea1d59cb261048c01b264de977c39afdb50766b9c37c2a29e",
+          "gitBlobSha": "c082772e530d6333de2d0f22bf6d0f7301488c2a",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.sprite.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/sprite/iseul-serious-gemini-v02-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 658468,
+          "sha256": "80e1ec63b463d927ad30323aa2d68c175938be2a7c605c4ccb7aa65a2d6b0960",
+          "gitBlobSha": "b4bf1a481be7856b3588c803feddb579838a58d1",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.sprite.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "577f327da063b45faf55535decd77654178e71ce456d5b832d20f138bd671148",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -768,7 +898,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "aebbd347706f4bdbeb431f7b201c7b944d15e3cf",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -826,6 +956,44 @@
             "entry": "squad/art-concepts/br-character/sprite/iseul-signature-gemini-v03.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/sprite/iseul-signature-gemini-v03-transparent-v05-still.webp",
+          "format": "WEBP",
+          "bytes": 36172,
+          "sha256": "80590c6dca72ea0f2475f584deb1bf993b77ddb19629d471ce552b087c60e00c",
+          "gitBlobSha": "ff21aa1e3e838daf27ead56aeea4e97e197a79a3",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.sprite.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/sprite/iseul-signature-gemini-v03-transparent-v05-product.webp",
+          "format": "WEBP",
+          "bytes": 737450,
+          "sha256": "9c9448940b25ef1f632eae5eca296f8dd3863009af0a4672e37191c21731b425",
+          "gitBlobSha": "1145ea80cd9c65375e77675b9285a4f10a575b1c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.sprite.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "f12d9961b69348e3fc1b4d9fcc02472155a5fc5f575bf7d20b74f8c2c99c8cb3",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],

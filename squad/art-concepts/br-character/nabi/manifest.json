@@ -489,7 +489,7 @@
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
-        "product.campfire.motion.nabi"
+        "product.campfire.nabi.base.motion"
       ],
       "source": {
         "originalPath": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01.gif",
@@ -529,6 +529,22 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "productStill": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-still.webp",
+        "format": "WEBP",
+        "bytes": 39434,
+        "sha256": "8edfa280390ff3fe838caa653c8fc0f307373cf2cc706251e2d450919af736dc",
+        "gitBlobSha": "781f77c906b8f2ee30bd35d3b4c9a7d100ca01b0",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.nabi.base.still"
+        ],
+        "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -628,7 +644,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "4302c5d18e3edc772497e1829525e242f6c1f4f6",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -686,6 +702,44 @@
             "entry": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-still.webp",
+          "format": "WEBP",
+          "bytes": 45674,
+          "sha256": "739de60dde1d74938f9bbccaa4d6c727d9c9c2ba667dc69a8a64d2e863910ae8",
+          "gitBlobSha": "9872bd746cc536fbb8084a302a3f10ced86e630b",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.happy.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-product.webp",
+          "format": "WEBP",
+          "bytes": 899698,
+          "sha256": "909107592ae748b64171f7b154a87a7291cf7fed91d616375a833839375878ec",
+          "gitBlobSha": "6ae71d20d830a6594938896beb25ff3e55781190",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.happy.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "31e89c574615a596cf9275cbd9b35d85d174efe8567e3e89ffedf2d1b20deb7b",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -694,7 +748,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "e9adc83b629f0e821a73e4556ecdd02f746d95c6",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -752,6 +806,44 @@
             "entry": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 36494,
+          "sha256": "ce510df3037d2288cee2b515b503389721f9b7719f23d6dbdc55f89172825e81",
+          "gitBlobSha": "c47fb8547f43394afee9f6661c1a15881b3b67e9",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.sad.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-sad-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 755424,
+          "sha256": "ec4f726d980892f3898b7d5acaa207905936056ba9922c47e48cac305e603f87",
+          "gitBlobSha": "b2dc75d22258e4a4e9f5bfeb7c66e6716356dfae",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.sad.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "80d1eefac0967e3cc1befbf2b5425c286698fd28e8a0345f1afcbe23a94293b4",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -760,7 +852,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "086dee35ab1d0d189e6bbc73aae38bd88b40069a",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -818,6 +910,44 @@
             "entry": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 46036,
+          "sha256": "ff01917dc9506d327d5c225f50b5f5313284e0b61f535f56df46fd2996713081",
+          "gitBlobSha": "060d313c074ef757508bf999301deca0dc07eec0",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.serious.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-serious-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 901186,
+          "sha256": "1925aef05c23db05b27e294c9bceabadd5caf8ee1eb685073ad359e620b489f3",
+          "gitBlobSha": "fd0c40968fe2caee48ae9525e04d0c4a80de81a2",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.serious.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "991835bcd6880ee2ae8c3c94fcb5e7026125e49c0d36d01e748abf7a4fc7f2e5",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       },
       {
@@ -826,7 +956,7 @@
         "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
         "sourceStillGitBlobSha": "07d86c6782d550c7bb5128027e80bb1bc83fed9f",
         "generator": "Google Gemini",
-        "status": "REFERENCE_ONLY",
+        "status": "ADOPTED",
         "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
         "images": [
           {
@@ -884,6 +1014,44 @@
             "entry": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01.gif",
             "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
           }
+        },
+        "productStill": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01-transparent-v07-still.webp",
+          "format": "WEBP",
+          "bytes": 42870,
+          "sha256": "7bf22e05fea441e24eab447d367459141fdeac385ae035d483135004c8198961",
+          "gitBlobSha": "15b3c1da687155c13f646f852fdef74512c0e762",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.signature.still"
+          ],
+          "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+        },
+        "productApplied": true,
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productMotion": {
+          "path": "squad/art-concepts/br-character/nabi/nabi-signature-gemini-v01-transparent-v07-product.webp",
+          "format": "WEBP",
+          "bytes": 822546,
+          "sha256": "ef12abd6e49f41133a928991786182b273a6ed34a18eebb2407e9a9c2850acb8",
+          "gitBlobSha": "fe6526304751e2b78e76d81d7ed97e4c7afdd2f8",
+          "dimensions": [
+            360,
+            640
+          ],
+          "alpha": true,
+          "assetKeys": [
+            "product.campfire.nabi.signature.motion"
+          ],
+          "frameCount": 30,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "sourceSha256": "12893ab2d71eaf71d45acf27369993795922faad9a77544e55a1c4df2cdbe5c4",
+          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
         }
       }
     ],
