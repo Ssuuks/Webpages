@@ -337,15 +337,63 @@
       }
     ],
     "campfireMotion": {
-      "assetId": "ddalkkak_front_peace_v03_transparent_v03_camp_webp",
+      "assetId": "ddalkkak_front_peace_v03_transparent_v03_camp_webp_display",
       "role": "campfire-selected-hero-motion",
-      "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03-camp.webp",
+      "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
       "assetKeys": [
         "product.campfire.motion.click"
       ],
+      "source": {
+        "originalPath": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03.gif",
+        "originalSha256": "ba7e2db5ce4b53c774fcba43e4d3bca8731d5f7e44a6d9f0324d76e7e1dcd592",
+        "previousCampfireWebP": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03-camp.webp",
+        "previousCampfireWebPSha256": "6e0acd165643444b1e785d680e1b9d1871908aba938b22a94475f16e0888a348",
+        "displayGif": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-display.gif",
+        "displayGifSha256": "a7293acbba96082af78413a61dfab6166958a0cd39398ceb9ae39cf70068e0ca",
+        "sourceUnchanged": true,
+        "derivation": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100."
+      },
+      "format": "animated WebP",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "alpha": "8-bit alpha, fully verified",
+      "bytes": 1285450,
+      "sha256": "7b640f2cd7e6801ed1d0827c5a896234a2d1931dc361f0c8242acf42ce641920",
+      "gitBlobSha": "9222a0e95927f0b1ff813aa2a82f4f80b9bd910f",
+      "verification": {
+        "allFramesDecoded": 30,
+        "frameTimingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "outsideIndicatorMaskRGBAExact": false,
+        "lightAndDarkCompositeReview": "PASS",
+        "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+        "productDisplay": "PR_BROWSER_QA_PENDING"
+      },
+      "productBinding": {
+        "screen": "scrSocial",
+        "slot": "campScene",
+        "approval": "2026-12-24 18:57–19:05 KST: 표시용 파생본 전원 정리 및 초록 잔색 전수 점검. 기존 모닥불 예외만 유지.",
+        "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      }
+    },
+    "campfireMotionBeforeDisplayCleanup": {
+      "assetId": "ddalkkak_front_peace_v03_transparent_v03_camp_webp",
+      "role": "campfire-selected-hero-motion",
+      "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03-camp.webp",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03.gif",
         "originalSha256": "ba7e2db5ce4b53c774fcba43e4d3bca8731d5f7e44a6d9f0324d76e7e1dcd592",
@@ -386,7 +434,313 @@
         "slot": "campScene",
         "approval": "2026-12-24 18:13 KST 모닥불만 같은 크기. 18:23 KST WebP 압축 적용 승인.",
         "load": "only selected joined hero, static fallback for low/reduced motion or failed load"
+      },
+      "supersededBy": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp"
+    },
+    "displayTransparentMotion": {
+      "assetId": "ddalkkak_front_peace_v03_transparent_v03_camp_webp_display_gif",
+      "path": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-display.gif",
+      "status": "REFERENCE_ONLY",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "format": "GIF",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frameCount": 30,
+      "frameDurationMs": 100,
+      "durationMs": 3000,
+      "loop": "infinite",
+      "bytes": 1985040,
+      "sha256": "a7293acbba96082af78413a61dfab6166958a0cd39398ceb9ae39cf70068e0ca",
+      "gitBlobSha": "d65542035ae24b4704a8c9804c97f965ddf97b43",
+      "source": {
+        "rawOriginalPath": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03.gif",
+        "rawOriginalSha256": "ba7e2db5ce4b53c774fcba43e4d3bca8731d5f7e44a6d9f0324d76e7e1dcd592",
+        "retainedTransparentGif": "squad/art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v03.gif",
+        "retainedTransparentSha256": "1e77253cee489515e3fcab0d5db87dc36805ae72e6795c628d6fc334031a6b6f",
+        "sourceUnchanged": true
+      },
+      "approval": "2026-12-24 18:57 KST 사용자: 모두 표시용 파생으로 처리. 19:03–19:05 잔색 강화·전수 확인 요청. 원본 보존.",
+      "processing": "v04 chroma edge unmix/strong green exclusion and targeted despill; preserve muted green hair and olive clothes; same canvas/time; WebP q90 alpha100.",
+      "visualIndicator": "All isolated indicator components removed; any originally absent frames unchanged in this area.",
+      "verification": {
+        "allFramesDecoded": 30,
+        "timingIdentical": true,
+        "canvasIdentical": true,
+        "loopIdentical": true,
+        "lightAndDarkCompositeReview": "PASS",
+        "outsideIndicatorMaskRGBAExact": false,
+        "productDisplay": "NOT_APPLIED; separate selected campfire WebP below"
       }
-    }
+    },
+    "expressionMotions": [
+      {
+        "expression": "happy",
+        "sourceStill": "squad/art-concepts/br-character/click/click-vn-pose-happy-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "04b89efe28079c9ec39f38ed94f3fbaa6bd36db2",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/click/click-happy-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1577087,
+            "sha256": "a53d64278756dea082b9eeeb65424fe89d67f02cecb42b95b4eee1277ae0c686",
+            "gitBlobSha": "5d1695a017f6017d5651280918dd7a4007b00a7a",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              5,
+              55,
+              290,
+              619
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2153240,
+          "sha256": "6f6539934cb8420e8732efac4ecbdacd441a110bd9164ee246a18caf47520f09",
+          "gitBlobSha": "0074ee442f9daec5c107d010f313bd3bf1e0e399",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/click/click-happy-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/click/click-happy-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
+      },
+      {
+        "expression": "sad",
+        "sourceStill": "squad/art-concepts/br-character/click/click-vn-pose-sad-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "91cc2ed8e4648e5e7e32d9fc0dcf0869e27aeea6",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/click/click-sad-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1583146,
+            "sha256": "666bbefb3358e0f00de9ead6fa385d7cf38ecd6b33caa20b4cc38b7761f75b84",
+            "gitBlobSha": "42df0d3a19fe71437d0d182b41905151cf0b67ad",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              115,
+              42,
+              272,
+              625
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2143375,
+          "sha256": "a6153a58e39252a7e4842deec37a5643804b1a1e06168b6faf89426a915698ed",
+          "gitBlobSha": "1c627aaa215eb526115273e28ebd7fc749a9328c",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/click/click-sad-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/click/click-sad-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
+      },
+      {
+        "expression": "serious",
+        "sourceStill": "squad/art-concepts/br-character/click/click-vn-pose-serious-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "a21efbafe10be9e99d5e7f50da113becb03fe7f1",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-24~25 KST 사용자 검수 및 다음 캐릭터 진행 승인. 제품 미연결.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/click/click-serious-gemini-v01-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1760179,
+            "sha256": "d8c688ab3a5f846a95fb7ecd0616590d8191f98bd7196fbacedae9a0cb6fafd8",
+            "gitBlobSha": "99dbfa51bd309d602875c85cf8054639876d4497",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              76,
+              40,
+              296,
+              616
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 2206364,
+          "sha256": "c6877ea42c0bf2cf54884a32755a4fe5362cb3e512152747ba139c1347847eb5",
+          "gitBlobSha": "6eb92b7200bc41146f0dca1a941601e1e7a3feea",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/click/click-serious-gemini-v01.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/click/click-serious-gemini-v01.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
+      },
+      {
+        "expression": "signature",
+        "sourceStill": "squad/art-concepts/br-character/click/click-vn-pose-signature-v01.webp",
+        "sourceStillRef": "1e7b3166a201fe8c10a069267c8add86b612085e",
+        "sourceStillGitBlobSha": "e78c74fab6f47a43a4175ea3f2ce45b97c30dff2",
+        "generator": "Google Gemini",
+        "status": "REFERENCE_ONLY",
+        "userApproval": "2026-12-25 08:17~08:22 KST 오른쪽 눈동자 보완 v02 전달 후 계속 진행 승인.",
+        "images": [
+          {
+            "path": "squad/art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-display.gif",
+            "format": "GIF",
+            "bytes": 1615470,
+            "sha256": "abe10904865a15077730759928c710a3757699cd2b22df6aa4a7b0a2f55da905",
+            "gitBlobSha": "15a9fdaaaecea5c72a3d3896a45c3fae71715ea7",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": [],
+            "role": "displayDerivative",
+            "alpha": true,
+            "visibleFrameUnionBBox": [
+              99,
+              48,
+              311,
+              609
+            ]
+          }
+        ],
+        "observedMotion": "승인 원화의 전신·표정·소품 연속성 및 밝고 어두운 배경 투명 파생 검수. 원본 보존; 제품 미연결.",
+        "verified": "원본/표시용 360×640·30프레임·100ms·3초 반복. 표시용 실제 알파 존재. 원본 별도 보존; 런타임 미연결.",
+        "archivedOriginal": {
+          "format": "GIF",
+          "bytes": 1764058,
+          "sha256": "967d2f3e185139010f49a119c218da5dcceed7207e6bc950fa6058b1c1e0dcf8",
+          "gitBlobSha": "5d9f635c18141e6c08cfbe216ed0762c729db182",
+          "dimensions": [
+            360,
+            640
+          ],
+          "frameCount": 30,
+          "frameDurationMs": 100,
+          "durationMs": 3000,
+          "loop": "infinite",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "role": "unalteredGeminiOriginal",
+          "formerGitPath": "squad/art-concepts/br-character/click/click-signature-gemini-v02.gif",
+          "storage": "GOOGLE_DRIVE_ARCHIVE",
+          "archive": {
+            "fileId": "1p_A5wIYEGGJkUXSgkSir0HhOnwARQBYO",
+            "filename": "PR697-fullbody-44-raw-GIFs.zip",
+            "archiveSha256": "e590a3d2b9398b283df71be17143134004a3249503f5cd53ca653962042076d3",
+            "entry": "squad/art-concepts/br-character/click/click-signature-gemini-v02.gif",
+            "sourceHead": "45914511cffd16dbee2adc6d9a8fa8776975b1d6"
+          }
+        }
+      }
+    ]
   }
 }
