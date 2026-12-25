@@ -188,6 +188,7 @@
 | `openCamp` |  |  |  |
 | `openEnding` |  |  | 엔딩: 이야기 장면(1회차 '빈 탈' · 2회차 '폐장')을 먼저 보여 주고 엔딩 화면 |
 | `openEndingScreen` |  |  |  |
+| `openForcedRaid` |  |  |  |
 | `openHero` |  |  |  |
 | `openJoin` |  |  |  |
 | `openLandingSettings` |  |  |  |
