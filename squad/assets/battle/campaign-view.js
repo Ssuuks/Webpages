@@ -188,6 +188,11 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   if(p.hero)screen.stats.heroUses=p.hero.uses;
   const priorFlameZones=screen.battleFlameZones??[];
   screen.battleFlameZones=p.flameZones??[];
+  // BR owns the actual toxic area and scheduled pulses. Draw its exact radius
+  // and onset/expiry even on a restored screen; do not resurrect old areas.
+  const priorPools=new Set((screen.pools??[]).map(z=>z.id));
+  screen.pools=(p.toxicZones??[]).map(a=>({id:a.id,x:a.x,z:a.z,radius:a.radius,
+    t:Math.max(0,a.from-p.t),T:a.warning,life:Math.max(0,a.until-p.t),brToxic:true,hit:false}));
   screen.bossCorrosion=p.bossCorrosion??[];
   const end=session.result();
   const ev=[];
@@ -219,6 +224,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       if (!priorFlameZones.some(z=>z.id===area.id))
         ev.push({t:'flame',x:area.x,z:area.z,x0:q.x,z0:q.z});
     }
+    if(liveStep)for(const area of screen.pools)if(!priorPools.has(area.id))ev.push({t:'pool',x:area.x,z:area.z});
     for(const c of session.cues()) {
       if(c.kind==='troopPromotion'&&c.tick===p.tick&&screen.troopPromotionCue!==c.tick+':'+c.threshold){
         screen.troopPromotionCue=c.tick+':'+c.threshold;
