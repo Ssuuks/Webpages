@@ -40,7 +40,7 @@ if(!isMainThread){
   // The special unit picked first changes the road and the fight. These stages were won by standing still with another unit, or grew harder
   // with the rising gates (review of 2026-12-25): every unit must lose standing still and win moving.
   test('the same holds with each special unit on the stages that depend on it',async()=>{
-    const units=['medic','sniper','rocket'],still=[17,34,46,56,64,68,72,84,98,108,111,112],moving=[15,24,41,111];
+    const units=['medic','sniper','rocket'],still=[17,34,46,56,64,68,72,84,98,108,111,112],moving=[15,24,41,111,112];
     const runs=await play([...still.flatMap(L=>units.flatMap(unit=>[0,-3].map(hold=>({L,hold,unit})))),...moving.flatMap(L=>units.map(unit=>({L,hold:null,unit})))]);
     assert.deepEqual(runs.filter(r=>r.hold===null?!r.won:!r.troops||r.won).map(r=>`L${r.L} ${r.unit}@${r.hold} ${r.left}/${r.troops}`),[]);
   });
