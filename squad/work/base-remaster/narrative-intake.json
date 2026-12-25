@@ -2162,7 +2162,7 @@
         "until": "**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이는 한참 빈 길을 보더니, 방망이를 내리고 길옆으로 물러섰다.",
         "headingProsePrefix": "**L15 대왕전 — 기존 최종 출격 직전.**",
         "regionId": "C1-P01",
-        "fingerprint": "137814de75ee0f34",
+        "fingerprint": "4af2c2a4407da139",
         "excludeLines": [
           "",
           "누구를 기다리는지 및 과거 인간 정체는 공개하거나 새로 확정하지 않는다.",
@@ -2194,9 +2194,9 @@
             },
             {
               "who": "urak",
-              "art": "fullbody.urak.vn.king",
-              "expression": "normal",
-              "slot": "right"
+              "slot": "right",
+              "art": "fullbody.urak.vn.general",
+              "expression": "normal"
             }
           ]
         },
@@ -2222,9 +2222,9 @@
             },
             {
               "who": "urak",
-              "art": "fullbody.urak.vn.king",
-              "expression": "normal",
-              "slot": "right"
+              "slot": "right",
+              "art": "fullbody.urak.vn.general",
+              "expression": "normal"
             }
           ]
         },
@@ -2245,7 +2245,7 @@
             {
               "who": "urak",
               "slot": "center",
-              "art": "fullbody.urak.vn.king",
+              "art": "fullbody.urak.vn.general",
               "expression": "normal"
             }
           ]
@@ -2272,9 +2272,70 @@
             },
             {
               "who": "urak",
+              "slot": "right",
               "art": "fullbody.urak.vn.king",
-              "expression": "normal",
-              "slot": "right"
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-shuttle",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p01-shuttle",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "urak",
+              "slot": "right",
+              "art": "fullbody.urak.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-shuttle",
+          "actors": [
+            {
+              "who": "urak",
+              "slot": "center",
+              "art": "fullbody.urak.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-shuttle",
+          "actors": [
+            {
+              "who": "urak",
+              "slot": "center",
+              "art": "fullbody.urak.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p01-shuttle",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "serious"
             }
           ]
         }
@@ -2297,6 +2358,19 @@
           ]
         },
         "6": {
+          "effects": [
+            {
+              "type": "flash",
+              "target": "scene"
+            },
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ]
+        },
+        "11": {
           "type": "center_text",
           "emphasis": true,
           "effects": [
@@ -5481,7 +5555,7 @@
         "heading": "#### EP4 — dawn1_2 / L20 대왕 빙수, 여명",
         "until": "#### EP4 후반 — dawn1_2 / 교대와 여명",
         "regionId": "C1-P02",
-        "fingerprint": "2c2542609913f5f3",
+        "fingerprint": "954efc2659c39915",
         "excludeLines": [
           "L16~19 기존 요소를 충분히 조합하고 갈림길을 경험. 빈 초소와 같은 방향으로 돌아가는 레이더, 경계등, 교대 근무표가 지나간다(기존 배경/소품 재사용 우선; 신규 아트 후보). 마지막 출격 전 지휘 본부. 눈 쌓인 보초들이 얼어붙은 채 같은 방향을 바라본다. 방울이 비어 있는 근무표의 교대 표시란을 확인한다."
         ]
@@ -5542,7 +5616,7 @@
             {
               "who": "bingsu",
               "slot": "right",
-              "art": "fullbody.bingsu.vn.king",
+              "art": "fullbody.bingsu.vn.general",
               "expression": "normal"
             }
           ]
@@ -5559,7 +5633,7 @@
             {
               "who": "bingsu",
               "slot": "right",
-              "art": "fullbody.bingsu.vn.king",
+              "art": "fullbody.bingsu.vn.general",
               "expression": "normal"
             }
           ]
@@ -5576,7 +5650,7 @@
             {
               "who": "bingsu",
               "slot": "right",
-              "art": "fullbody.bingsu.vn.king",
+              "art": "fullbody.bingsu.vn.general",
               "expression": "normal"
             }
           ]
@@ -5593,7 +5667,7 @@
             {
               "who": "bingsu",
               "slot": "right",
-              "art": "fullbody.bingsu.vn.king",
+              "art": "fullbody.bingsu.vn.general",
               "expression": "normal"
             }
           ]
@@ -5690,7 +5764,13 @@
               "who": "nabi",
               "slot": "left",
               "art": "clean:nabi",
-              "expression": "serious"
+              "expression": "normal"
+            },
+            {
+              "who": "bingsu",
+              "slot": "right",
+              "art": "fullbody.bingsu.vn.king",
+              "expression": "normal"
             }
           ]
         },
@@ -5700,6 +5780,34 @@
             {
               "who": "nabi",
               "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "bingsu",
+              "slot": "right",
+              "art": "fullbody.bingsu.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p02-watchtower",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
               "art": "clean:nabi",
               "expression": "serious"
             }
@@ -5716,7 +5824,20 @@
             }
           ]
         },
-        "9": {
+        "8": {
+          "effects": [
+            {
+              "type": "flash",
+              "target": "scene"
+            },
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ]
+        },
+        "12": {
           "effects": [
             {
               "type": "shake",
@@ -9263,10 +9384,10 @@
           ""
         ],
         "regionId": "C1-P03",
-        "fingerprint": "51543497653213cc"
+        "fingerprint": "520e4857c6f21dc2"
       },
       "runtime": {
-        "title": "L20 와장창",
+        "title": "누가 허락했지?",
         "trigger": "card",
         "priority": 0,
         "card": {
@@ -9287,7 +9408,7 @@
             {
               "who": "jangchang",
               "slot": "right",
-              "art": "fullbody.jangchang.vn.king",
+              "art": "fullbody.jangchang.vn.general",
               "expression": "normal"
             }
           ]
@@ -9304,7 +9425,7 @@
             {
               "who": "jangchang",
               "slot": "right",
-              "art": "fullbody.jangchang.vn.king",
+              "art": "fullbody.jangchang.vn.general",
               "expression": "normal"
             }
           ]
@@ -9321,7 +9442,7 @@
             {
               "who": "jangchang",
               "slot": "right",
-              "art": "fullbody.jangchang.vn.king",
+              "art": "fullbody.jangchang.vn.general",
               "expression": "normal"
             }
           ]
@@ -9338,7 +9459,7 @@
             {
               "who": "jangchang",
               "slot": "right",
-              "art": "fullbody.jangchang.vn.king",
+              "art": "fullbody.jangchang.vn.general",
               "expression": "normal"
             }
           ]
@@ -9355,24 +9476,7 @@
             {
               "who": "jangchang",
               "slot": "right",
-              "art": "fullbody.jangchang.vn.king",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p03-office",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "serious"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
+              "art": "fullbody.jangchang.vn.general",
               "expression": "normal"
             }
           ]
@@ -9404,9 +9508,9 @@
               "expression": "serious"
             },
             {
-              "who": "jangchang",
+              "who": "mungchi",
               "slot": "right",
-              "art": "fullbody.jangchang.vn.king",
+              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -9423,7 +9527,24 @@
             {
               "who": "jangchang",
               "slot": "right",
-              "art": "fullbody.jangchang.vn.king",
+              "art": "fullbody.jangchang.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "serious"
+            },
+            {
+              "who": "jangchang",
+              "slot": "right",
+              "art": "fullbody.jangchang.vn.general",
               "expression": "normal"
             }
           ]
@@ -9461,6 +9582,102 @@
               "expression": "normal"
             }
           ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "serious"
+            },
+            {
+              "who": "jangchang",
+              "slot": "right",
+              "art": "fullbody.jangchang.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "serious"
+            },
+            {
+              "who": "jangchang",
+              "slot": "right",
+              "art": "fullbody.jangchang.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "serious"
+            },
+            {
+              "who": "jangchang",
+              "slot": "right",
+              "art": "fullbody.jangchang.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p03-office",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "left",
+              "art": "clean:cat",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "signature"
+            }
+          ]
         }
       ],
       "visualDirection": "VN-I03",
@@ -9484,6 +9701,10 @@
         },
         "10": {
           "effects": [
+            {
+              "type": "flash",
+              "target": "scene"
+            },
             {
               "type": "shake",
               "target": "scene",
@@ -12214,10 +12435,10 @@
           ""
         ],
         "regionId": "C1-P04",
-        "fingerprint": "4c3d1c13554eb5ee"
+        "fingerprint": "ac7b0b875639599f"
       },
       "runtime": {
-        "title": "이번엔 안 진다",
+        "title": "너도 덮어 줄게",
         "trigger": "card",
         "priority": 0,
         "card": {
@@ -12238,6 +12459,108 @@
             {
               "who": "bogeul",
               "slot": "right",
+              "art": "fullbody.bogeul.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "bogeul",
+              "slot": "right",
+              "art": "fullbody.bogeul.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "bogeul",
+              "slot": "right",
+              "art": "fullbody.bogeul.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "bogeul",
+              "slot": "right",
+              "art": "fullbody.bogeul.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "left",
+              "art": "clean:bori",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "bogeul",
+              "slot": "right",
+              "art": "fullbody.bogeul.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "bogeul",
+              "slot": "right",
               "art": "fullbody.bogeul.vn.king",
               "expression": "normal"
             }
@@ -12281,43 +12604,9 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "bori",
+              "who": "sprite",
               "slot": "left",
-              "art": "clean:bori",
-              "expression": "normal"
-            },
-            {
-              "who": "bogeul",
-              "slot": "right",
-              "art": "fullbody.bogeul.vn.king",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "left",
-              "art": "clean:bori",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "serious"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
+              "art": "clean:sprite",
               "expression": "serious"
             },
             {
@@ -12332,16 +12621,33 @@
           "background": "p04-memorial",
           "actors": [
             {
-              "who": "mungchi",
+              "who": "sprite",
               "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "bogeul",
+              "slot": "right",
+              "art": "fullbody.bogeul.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
               "art": "clean:mungchi",
               "expression": "signature"
-            },
-            {
-              "who": "bogeul",
-              "slot": "right",
-              "art": "fullbody.bogeul.vn.king",
-              "expression": "normal"
             }
           ]
         }
@@ -12349,6 +12655,19 @@
       "visualDirection": "VN-I03",
       "cues": {
         "5": {
+          "effects": [
+            {
+              "type": "flash",
+              "target": "scene"
+            },
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ]
+        },
+        "10": {
           "effects": [
             {
               "type": "shake",
@@ -14379,10 +14698,10 @@
           "전투: 화르륵과 맞선다."
         ],
         "regionId": "C1-P05",
-        "fingerprint": "b738f4c0c2af3710"
+        "fingerprint": "13b23e4e740ecaa7"
       },
       "runtime": {
-        "title": "화르륵",
+        "title": "덜 해서 그래",
         "trigger": "card",
         "priority": 0,
         "card": {
@@ -14397,6 +14716,170 @@
             {
               "who": "hareuruk",
               "slot": "center",
+              "art": "fullbody.hareuruk.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "hareuruk",
+              "slot": "center",
+              "art": "fullbody.hareuruk.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "hareuruk",
+              "slot": "right",
+              "art": "fullbody.hareuruk.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "hareuruk",
+              "slot": "right",
+              "art": "fullbody.hareuruk.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "hareuruk",
+              "slot": "right",
+              "art": "fullbody.hareuruk.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "normal"
+            },
+            {
+              "who": "hareuruk",
+              "slot": "right",
+              "art": "fullbody.hareuruk.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "serious"
+            },
+            {
+              "who": "hareuruk",
+              "slot": "right",
+              "art": "fullbody.hareuruk.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "serious"
+            },
+            {
+              "who": "hareuruk",
+              "slot": "right",
+              "art": "fullbody.hareuruk.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "serious"
+            },
+            {
+              "who": "hareuruk",
+              "slot": "right",
+              "art": "fullbody.hareuruk.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "serious"
+            },
+            {
+              "who": "hareuruk",
+              "slot": "right",
+              "art": "fullbody.hareuruk.vn.king",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p05-plant",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "left",
+              "art": "clean:newt",
+              "expression": "serious"
+            },
+            {
+              "who": "hareuruk",
+              "slot": "right",
               "art": "fullbody.hareuruk.vn.king",
               "expression": "normal"
             }
@@ -14417,140 +14900,10 @@
           "background": "p05-plant",
           "actors": [
             {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "hareuruk",
-              "art": "fullbody.hareuruk.vn.king",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "hareuruk",
-              "art": "fullbody.hareuruk.vn.king",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "hareuruk",
-              "art": "fullbody.hareuruk.vn.king",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "hareuruk",
-              "art": "fullbody.hareuruk.vn.king",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "left",
-              "art": "clean:newt",
-              "expression": "normal"
-            },
-            {
-              "who": "hareuruk",
-              "art": "fullbody.hareuruk.vn.king",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "hareuruk",
-              "slot": "center",
-              "art": "fullbody.hareuruk.vn.king",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p05-plant",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
@@ -14580,7 +14933,20 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "9": {
+        "7": {
+          "effects": [
+            {
+              "type": "flash",
+              "target": "scene"
+            },
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ]
+        },
+        "11": {
           "effects": [
             {
               "type": "shake",
@@ -17505,7 +17871,7 @@
           "전투: 진보스 곰곰이와 맞선다. 하루를 적으로 단정하지 않는다."
         ],
         "regionId": "C1-P06",
-        "fingerprint": "823936abc3a487bc"
+        "fingerprint": "af77f1ef5e4d9e51"
       },
       "runtime": {
         "title": "빈 탈",
@@ -17517,6 +17883,39 @@
         }
       },
       "visuals": [
+        {
+          "background": "p06-plaza",
+          "actors": [
+            {
+              "who": "gomgom",
+              "slot": "center",
+              "art": "fullbody.gomgom.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-plaza",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "p06-plaza",
+          "actors": [
+            {
+              "who": "gomgom",
+              "slot": "center",
+              "art": "fullbody.gomgom.vn.general",
+              "expression": "normal"
+            }
+          ]
+        },
         {
           "background": "p06-plaza",
           "actors": [
@@ -17547,6 +17946,23 @@
               "slot": "center",
               "art": "fullbody.gomgom.vn.king",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
             }
           ]
         },
@@ -17641,6 +18057,19 @@
           "framing": "upper"
         },
         "3": {
+          "effects": [
+            {
+              "type": "flash",
+              "target": "scene"
+            },
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ]
+        },
+        "7": {
           "effects": [
             {
               "type": "shake",

@@ -953,12 +953,12 @@ export const CALL = { parts: 10, sig: 3, pity: 10, pick: 5, pack: { coins: 600, 
 
 /* 지역 */
 export const BIOMES = [
-  { id: 'desert', name: '모래 고개', boss: { name: '우락이', kind: '모래 도깨비', title: '모래 고개의 골목대장', line: '가지 마!! 아무도 가지 마!!' } },
-  { id: 'snow', name: '눈보라 기지', boss: { name: '빙수', kind: '설인', title: '교대를 기다리는 수문장', line: '교대!! 교대 올 때까지!! 못 가!!' } },
-  { id: 'city', name: '무너진 도시', boss: { name: '와장창', kind: '철거반장', title: '무너진 도시의 공사왕', line: '원래대로!! 돌려놔!!' } },
-  { id: 'forest', name: '버섯 숲', boss: { name: '뽀글이', kind: '왕버섯', title: '버섯 숲의 포자 군주', line: '잊어, 잊으면 안 아파~' } },
-  { id: 'lava', name: '용암 협곡', boss: { name: '화르륵', kind: '용암 거인', title: '용암 협곡의 심장', line: '더!! 하나만 더!!' } },
-  { id: 'park', name: '한밤 놀이공원', boss: { name: '곰곰이', kind: '인형탈', title: '한밤 놀이공원의 인기 스타', line: '같이 놀자~ 안 놔줄 거야!' } },
+  { id: 'desert', name: '모래 고개', boss: { name: '우락이', kind: '모래 도깨비', title: '모래 고개의 골목대장', line: '가지 마!! 아무도 가지 마!!', kingLine: '다 모일 때까지, 아무도 못 간다.' } },
+  { id: 'snow', name: '눈보라 기지', boss: { name: '빙수', kind: '설인', title: '교대를 기다리는 수문장', line: '교대!! 교대 올 때까지!! 못 가!!', kingLine: '그 둘은 내 쪽이다.' } },
+  { id: 'city', name: '무너진 도시', boss: { name: '와장창', kind: '철거반장', title: '무너진 도시의 공사왕', line: '원래대로!! 돌려놔!!', kingLine: '없던 길이다. 없던 걸로 하면 된다.' } },
+  { id: 'forest', name: '버섯 숲', boss: { name: '뽀글이', kind: '왕버섯', title: '버섯 숲의 포자 군주', line: '잊어, 잊으면 안 아파~', kingLine: '너도 덮어 줄게. 그럼 하나도 안 아파.' } },
+  { id: 'lava', name: '용암 협곡', boss: { name: '화르륵', kind: '용암 거인', title: '용암 협곡의 심장', line: '더!! 하나만 더!!', kingLine: '너희가 덜 해서 그래. 더 하면 된다.' } },
+  { id: 'park', name: '한밤 놀이공원', boss: { name: '곰곰이', kind: '인형탈', title: '한밤 놀이공원의 인기 스타', line: '같이 놀자~ 안 놔줄 거야!', kingLine: '……' } },
 ];
 /* 93절 세계관(플레이버 — 규칙은 안 바꾼다): 어느 날 좀비가 몰려와 여섯 지역을 차지했다. 지역마다 좀비 떼를 거느린 우두머리(보스)가 길을 막고 있고,
    숫자부대가 한 지역씩 되찾는다. 되찾은 마을에서는 의용군이 따라나서고(보급), 적정 병력보다 많은 병사는 그 마을에 남아 지킨다(정착 — 예전 '전역').

@@ -44,9 +44,9 @@ boss_links = [
 finals = [
     ("king-p01", "narrative-scene:p01_boss", "urak", "p01-shuttle", "표지판에 뭉치가 그은 금이 남아 있었다."),
     ("king-p02", "dawn1_2", "bingsu", "p02-watchtower", "빙수가 길을 비켰다"),
-    ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "원래대로!! 돌려놔!!"),
+    ("king-p03", "narrative-scene:c1p03_ep4", "jangchang", "p03-office", "누가 허락했지"),
     ("king-p04", "narrative-scene:c1p04_ep6", "bogeul", "p04-memorial", "뽀글이가 주저앉았다"),
-    ("king-p05", "narrative-scene:c1p05_ep5", "hareuruk", "p05-plant", "멈추지 마"),
+    ("king-p05", "narrative-scene:c1p05_ep5", "hareuruk", "p05-plant", "덜 해서 그래"),
     ("king-p06", "br_p06_empty_costume", "gomgom", "p06-plaza", "곰곰이가 허리를"),
 ]
 cases = [

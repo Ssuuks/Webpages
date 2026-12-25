@@ -58,8 +58,10 @@ export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false
   if (mid) return { name: (!isC1 && tag==='hard'?'정예 ':'')+mid, kind:'중간보스', title:'지역 수문장', line:'' };
   const boss = biomeOf(L).boss;
   if (!boss) return null;
-  const name = isC1 ? (isKingBossDef(authored) ? '대왕 ' : '') + boss.name : bossNameOf(L, tag);
-  return { name, kind: boss.kind, title: boss.title, line: boss.line };
+  const king = isC1 && isKingBossDef(authored);
+  const name = isC1 ? (king ? '대왕 ' : '') + boss.name : bossNameOf(L, tag);
+  // 대왕은 출격 전 장면에서 말문이 트인다. 그 말을 이름 띠에서도 쓴다.
+  return { name, kind: boss.kind, title: boss.title, line: king ? boss.kingLine : boss.line };
 }
 /** 보스 공격 이름(카드 · 알림). 이름표에 없으면 id 그대로. */
 export function patName(k) {

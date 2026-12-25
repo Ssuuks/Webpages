@@ -49,13 +49,13 @@ test('the band speaks lines the story gives that boss, kings included',()=>{
   const said=(name,line)=>story.split('\n').some(row=>row.startsWith(`- ${name}: `)&&row.includes(line));
   for(const {id,boss} of BIOMES){
     // 곰곰이 never speaks in the story; the line keeps the "let's keep playing" voice of bosses/gomgom.md and names his hug.
-    if(id!=='park')assert.ok(said(boss.name,boss.line),`${boss.name}: ${boss.line}`);
+    if(id!=='park')for(const line of [boss.line,boss.kingLine])assert.ok(said(boss.name,line),`${boss.name}: ${line}`);
     const world=BIOMES.findIndex(b=>b.id===id);
     const levels=range(C1_LEVELS).filter(L=>[`bboss:${id}`,`bboss:${id}-king`].includes(c1BossDef(L)));
     assert.ok(levels.length>=2,id+world);
     for(const L of levels){
       const band=bossBand(1,L,levelTag(L).tag,c1BossDef(L));
-      assert.deepEqual([band.title,band.line],[boss.title,boss.line],'L'+L);
+      assert.deepEqual([band.title,band.line],[boss.title,isKingBossDef(c1BossDef(L))?boss.kingLine:boss.line],'L'+L);
       assert.equal(band.name,(isKingBossDef(c1BossDef(L))?'대왕 ':'')+boss.name);
     }
   }
