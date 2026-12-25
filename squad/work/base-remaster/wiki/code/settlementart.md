@@ -16,6 +16,7 @@
 | `formationClip` |  |  |  |
 | `formationPortrait` | 공개 |  | Same approved still for both formation screens; optional explicit play only in the detail pane |
 | `guideLine` | 공개 |  | 방어 화면 안내 인물: 말하는 사람이 합류한 영웅이면 상반신을 세우고, 주민이면 얼굴과 대사만 |
+| `heroStillPolicy` | 공개 |  | 저사양은 늘 정지. 기기 동작 감소는 사용자가 동료 모션 항상 재생을 켰을 때만 예외 |
 | `paintBust` | 공개 |  | 그림 요소에 상반신을 그린다 |
 | `paintedPortrait` | 공개 |  | 동료 얼굴 그림 칸을 만든다(불러오기 전이나 실패하면 대신할 그림) |
 | `raidGateTile` | 공개 |  | 방어전 문 그림에서 단계별로 잘라 쓸 자리 |

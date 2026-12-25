@@ -13,6 +13,10 @@ export const VILLAGE_UI_ART = Object.freeze([
   'icon-roster-group-v01','icon-battle-attack','icon-wallet-coins-v01',
 ].map(id=>productImage('product.assets.ui.icons.'+id)));
 
+/** 저사양은 늘 정지. 기기 동작 감소는 사용자가 동료 모션 항상 재생을 켰을 때만 예외. */
+export const heroStillPolicy = ({ low = false, autoLow = false, reduce = false, override = false } = {}) =>
+  !!(low || autoLow || (reduce && !override));
+
 // Campfire only: keep the existing static portrait visible while the selected
 // joined hero's animated WebP loads. No speculative requests or changes to the VN/join assets.
 export function campfireActor(id, pose, still = () => false) {
@@ -50,7 +54,7 @@ export function paintBust(img, id, mood = 'base', still = () => false) {
   img.alt = '';
   img.classList.add('bust');
   img.style.setProperty('--bust-top', BUST_TOP[id][BUST_MOODS.indexOf(mood)]);
-  if (frozen || !motion) { img.src = poster; return true; }
+  if (frozen || !motion) { delete img.dataset.bust; img.src = poster; return true; }   // 표시를 남기지 않아야 설정을 켠 뒤 다시 그릴 때 움직인다
   if (bustSeen.has(key)) { img.src = motion; return true; }
   img.src = poster;
   const current = () => img.dataset.bust === key && img.isConnected && !still();
@@ -59,6 +63,7 @@ export function paintBust(img, id, mood = 'base', still = () => false) {
     const moving = new Image();
     moving.decoding = 'async';
     moving.onload = () => { bustSeen.add(key); if (current()) img.src = motion; };
+    moving.onerror = () => { if (img.dataset.bust === key) delete img.dataset.bust; };   // 다음에 열 때 다시 받는다
     moving.src = motion;
   }, BUST_WAIT);
   return true;

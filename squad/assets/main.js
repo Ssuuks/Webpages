@@ -44,7 +44,7 @@ const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
-import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campfireActor, paintBust } from './settlementart.js';
+import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campfireActor, heroStillPolicy, paintBust } from './settlementart.js';
 import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
@@ -605,6 +605,10 @@ let townSceneVisible = false;
 let vnBattleReveal;
 /* 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 */
 const stillScreen = () => !!data?.set?.low || autoLow || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+// 동료 모션(모닥불 전신 · 결과 · 훈련소 · 무전탑 · 방어 화면 상반신)만 사용자가 설정으로 기기의 동작 감소를 재정의할 수 있다.
+// 저장 키 campfireMotion은 모닥불 전용이던 때의 이름 그대로 둔다(켜 둔 설정 유지).
+const stillHero = () => heroStillPolicy({low: !!data?.set?.low,autoLow,
+  reduce: !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,override: data?.set?.campfireMotion === true});
 const cover = createSceneCover($('sceneCover'), { still: stillScreen });
 const ENTRY_WAIT = 3000, BATTLE_WAIT = 5000, COVER_AFTER = 180;
 /* 큰 그림이 있는 첫 화면은 처음 들어갈 때 한 번, 실제로 쓰는 그림이 올 때까지 덮어 둔다 */
@@ -1083,7 +1087,7 @@ function renderSocial(){
   const unlocked=new Set(sceneNow(app.catalog,app.game()).past.map(entry=>entry.id));
   const bond=matesView.renderBond(data,id,unlocked);
   const pose=resolvePoseArt('pose:'+id+':happy');
-  if(pose)scene.append(campfireActor(id,pose,stillScreen));
+  if(pose)scene.append(campfireActor(id,pose,stillHero));
   const title=document.createElement('h3');
   title.textContent=name;scene.append(title);
   if(bond)scene.append(bond.progress);
@@ -1294,7 +1298,7 @@ function showBondScene(id,lv) {
 }
 const matesView = createMatesView({
   data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, growthOf: heroGrowthForPlayer, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
-  paintBust: (img, id, mood) => paintBust(img, id, mood, stillScreen),
+  paintBust: (img, id, mood) => paintBust(img, id, mood, stillHero),
   petOpen: () => petOpen(), endlessOpen: endlessMapOpen, pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   bondEpisode,
@@ -1306,7 +1310,7 @@ const trainingView = createTrainingView({
   HEROES, MATES, MATE_IDS: TRAIN_MATE_IDS, PET_SLOTS, UPGRADES,
   heroLv: (d, id) => heroLvOf(d, id), heroCost, canLead: mateCanLead, canSup, isAway: mateAway, joined: mateJoined,
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
-  faceEl: formationFaceEl, paintBust: (img, id) => paintBust(img, id, 'serious', stillScreen), growthOf: heroGrowthForPlayer,
+  faceEl: formationFaceEl, paintBust: (img, id) => paintBust(img, id, 'serious', stillHero), growthOf: heroGrowthForPlayer,
   combatNotes: (d, id, lv) => trainingCombatNotes(id, lv || heroLvOf(d, id), supLv(d, id)), withNextValues,
   basicPower: (d, id, lv) => { const s = heroBasicStats(id, lv || heroLvOf(d, id)); return s ? statFormat.format(s.power) : ''; },
   upgInfo, upgCost,
@@ -1384,7 +1388,7 @@ function defensePanels(prefix) {
   return sync;
 }
 const raidView = createRaidView({
-  panels:defensePanels('gd'), still: stillScreen,
+  panels:defensePanels('gd'), still: stillHero,
   data: () => data, defense: async (c) => { if (c.type === 'hire-unit') await storyFirst(c.id); return ownerAct('M03', c); }, notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), returnTown: () => goTitle(false, false, true), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
@@ -1401,7 +1405,7 @@ async function purchaseFacility(id, expectedLv) {
   return { ok: true, ...(r.value?.outcome || {}) };
 }
 const fortView = createFortView({
-  panels:defensePanels('ft'), still: stillScreen,
+  panels:defensePanels('ft'), still: stillHero,
   data: () => data, defense: (c) => ownerAct('M03', c), purchaseFacility, sfx, toast, compact, goTitle: () => goTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   start: (level, st, meta) => startRaid(level, st, meta),
@@ -2145,6 +2149,7 @@ const SETTINGS = [
   { id: 'shake', name: '화면 흔들림' },
   { id: 'preview', name: '게이트 결과 미리보기', note: '통과 후 병력을 게이트 아래에 표시해요' },
   { id: 'low', name: '저사양 모드', note: '총구 불꽃과 효과를 줄여요' },
+  { id: 'campfireMotion', name: '동료 모션 항상 재생', note: '기기의 애니메이션 줄이기와 별개로 재생해요 (저사양 제외)' },
   { id: 'hitbox', name: '충돌 범위 보기', note: '피격 범위를 선으로 표시해요' },
 ];
 function applySettings() {
@@ -2824,7 +2829,7 @@ function renderResultStats(lines,{stage,region,won,hero,stars=0}){
   const screen=$('scrResult'),actor=$('resActor');
   screen.style.setProperty('--result-scene','var(--product-assets-town-story-'+resultRegions[region%resultRegions.length]+')');
   $('resStage').textContent=stage;
-  paintBust(actor,hero,won?'happy':'sad',stillScreen);
+  paintBust(actor,hero,won?'happy':'sad',stillHero);
   $('resStars').setAttribute('aria-label', '별 '+stars+'개');
   const rewards=$('resRewards'),stats=$('resStats');
   rewards.replaceChildren();stats.replaceChildren();

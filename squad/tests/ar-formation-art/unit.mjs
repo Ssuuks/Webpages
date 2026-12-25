@@ -128,10 +128,20 @@ test('a bust shows its still first, swaps only the visible hero, and stays still
   wait();loads[1].onload();assert.equal(a.src,role('cat','base','motion'));
   a.src='playing';paintBust(a,'cat','base');assert.equal(a.src,'playing','같은 그림은 처음부터 다시 재생하지 않는다');
   paintBust(a,'cat','base',()=>true);assert.equal(a.src,role('cat','base','still'),'저사양을 켜면 정지 컷으로 돌아온다');
+  paintBust(a,'cat','base');assert.equal(a.src,role('cat','base','motion'),'다시 끄면 같은 그림도 움직인다');
+  const f=img();paintBust(f,'fox','sad');wait();loads.at(-1).onerror();paintBust(f,'fox','sad');wait();
+  assert.equal(loads.filter(x=>x.src===role('fox','sad','motion')).length,2,'못 받은 모션은 다음에 다시 받는다');
   const n=loads.length,b=img();paintBust(b,'click','sad',()=>true);wait();
   assert.equal(b.src,role('click','sad','still'));assert.equal(loads.length,n);
   assert.equal(paintBust(b,'folk','base'),false);assert.equal(b.hidden,true);
 }));
+
+test('the hero-motion setting reaches every bust screen, not only the campfire',()=>{
+  const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  const calls=main.match(/(?:paintBust|campfireActor)\((?:[^()]|\([^()]*\))*\)/g).filter(c=>!c.startsWith('paintBust(id'));
+  assert.equal(calls.length,4);for(const c of calls)assert.match(c,/stillHero\)$/);
+  assert.equal(main.match(/still: stillHero,\n  data:/g).length,2,'수비대 · 방어 시설 화면');
+});
 
 test('defense guides show only joined speakers; results stand the speaker or the acting hero with the outcome mood',()=>bustStage(({img})=>{
   const oldDoc=globalThis.document;globalThis.document={createElement:element};

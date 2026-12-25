@@ -58,6 +58,26 @@ test('fresh boot writes nothing until the first command; view is a frozen legacy
   assert.equal((await adapter.read()).game.app.set.sound,false);
 });
 
+test('campfire motion opt-in persists without altering other preferences or progress', async()=>{
+  const adapter=createMemoryAdapter();
+  const app=await boot({adapter});
+  assert.equal(app.view().set.campfireMotion,false);
+  const before=app.game();
+  const oldSave=structuredClone(before);delete oldSave.app.set.campfireMotion;
+  const {validGame,legacyView}=await import('../../assets/app/game.js');
+  assert.equal(validGame(appCatalog,oldSave),true);
+  assert.equal(legacyView(appCatalog,oldSave).set.campfireMotion,false);
+  ok(await app.dispatch({type:'app.settings',key:'campfireMotion',value:true}));
+  assert.equal(app.view().set.campfireMotion,true);
+  assert.deepEqual({...app.game().app.set,campfireMotion:false},before.app.set);
+  for(const key of ['progress','roster','wallet','defense','village','relationship','scene','notice'])
+    assert.deepEqual(app.game()[key],before[key]);
+  const reopened=await boot({adapter});
+  assert.equal(reopened.view().set.campfireMotion,true);
+  ok(await reopened.dispatch({type:'app.settings',key:'campfireMotion',value:false}));
+  assert.equal(reopened.view().set.campfireMotion,false);
+});
+
 test('UI cannot reach internal owner commands; rejection discards the whole candidate',async()=>{
   const app=await boot();
   ok(await app.dispatch({type:'app.settings',key:'sound',value:true}));

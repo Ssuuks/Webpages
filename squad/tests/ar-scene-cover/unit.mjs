@@ -243,7 +243,7 @@ test('town and upgrade entries warm the registered icons after mounting and retr
 });
 
 test('campfire uses only selected joined hero motion and preserves the existing still on failure or reduced motion', async t => {
-  const {campfireActor}=await import('../../assets/settlementart.js');
+  const {campfireActor,heroStillPolicy}=await import('../../assets/settlementart.js');
   const {PRODUCT_IMAGE_ROLES}=await import('../../assets/product-image-art.generated.js');
   const {LEAD_IDS}=await import('../../assets/roster.js');
   const requests=[],objects=[];
@@ -273,8 +273,28 @@ test('campfire uses only selected joined hero motion and preserves the existing 
   }
   let start=requests.length;const reduced=campfireActor('bori',still,()=>true);
   assert.deepEqual(requests.slice(start),[still]);assert.equal(reduced.replaced,undefined);
+  const override=campfireActor('bori',still,()=>heroStillPolicy({reduce:true,override:true}));
+  const overrideMotion=objects.at(-1);assert.equal(override.src,still);overrideMotion.onload();assert.equal(override.replaced,overrideMotion);
+  start=requests.length;const low=campfireActor('bori',still,()=>heroStillPolicy({low:true,reduce:true,override:true}));
+  assert.deepEqual(requests.slice(start),[still]);assert.equal(low.replaced,undefined);
   const failed=campfireActor('bori',still);assert.equal(failed.src,still);assert.equal(failed.replaced,undefined);
   const gone=campfireActor('bori',still);gone.isConnected=false;objects.at(-1).onload();assert.equal(gone.replaced,undefined);
   let stillNow=false;const toggled=campfireActor('bori',still,()=>stillNow);stillNow=true;objects.at(-1).onload();assert.equal(toggled.replaced,undefined);
   start=requests.length;campfireActor('unregistered',still);assert.deepEqual(requests.slice(start),[still]);
+});
+
+
+// The device's accessibility preference still controls all other screens;
+// this opt-in changes only the selected campfire character and never low mode.
+test('campfire motion override respects explicit or automatic low quality', async()=>{
+  const {heroStillPolicy}=await import('../../assets/settlementart.js');
+  for(const low of [false,true]) for(const autoLow of [false,true])
+    for(const reduce of [false,true]) for(const override of [false,true]){
+      const still=heroStillPolicy({low,autoLow,reduce,override});
+      assert.equal(still,low||autoLow||(reduce&&!override));
+    }
+  const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  assert.match(main,/campfireActor\(id,pose,stillHero\)/);
+  assert.match(main,/createSceneCover\(\$\('sceneCover'\), \{ still: stillScreen \}\)/);
+  assert.match(main,/id: 'campfireMotion', name: '동료 모션 항상 재생'/);
 });
