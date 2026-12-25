@@ -8,7 +8,7 @@ import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
 import { sendInfo } from './send.js';
 import { keepTogether } from './text-lines.js';
-import { heroBasicStats, joinCombatNotes, trainingCombatNotes, statFormat } from './training-guide.js';
+import { heroBasicStats, joinCombatNotes, trainingCombatNotes, statFormat, powerFormat } from './training-guide.js';
 export { heroBasicStats, joinCombatNotes, trainingCombatNotes } from './training-guide.js';
 
 export const leadSkillShout = (d, id) => shoutOf(d, id) || HEROES[id]?.skill?.shout || HEROES[id]?.line || '';
@@ -133,7 +133,7 @@ export function createMatesView(ctx) {
       summary.append(el('h4', '', `대장 기본 공격 · Lv${lv}`));
       const list = el('dl', 'join-combat-stats');
       for (const [label, value] of [
-        ['공격력', statFormat.format(stats.power)],
+        ['공격력', powerFormat.format(stats.power)],
         ['공격 속도', statFormat.format(stats.period) + '초마다'],
         ['사거리', statFormat.format(stats.range) + 'm']
       ]) {

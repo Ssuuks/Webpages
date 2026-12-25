@@ -84,7 +84,7 @@ export function leaderLevelEffect(hero){
   const base=heroBasicStats(hero.id,1),current=heroBasicStats(hero.id,hero.lv);
   if(!(base?.power>0)||!Number.isFinite(current?.power))return '';
   const pct=(current.power/base.power-1)*100;
-  return pct>0.005?`기본 공격 +${statFormat.format(pct)}%`:'';
+  return pct>=0.05?`기본 공격 +${statFormat.format(pct)}%`:'';
 }
 
 export function hudStatusModel(s){

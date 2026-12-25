@@ -31,7 +31,7 @@ export const UNITS = {
     role: '독침 좀비·거구를 먼저 저격해요. 보스전에서는 보스를 쏴요',
     lv: { every: [1.2, 0.9, 0.7], dmg: [0.35, 0.42, 0.5] },
     over: { every: ['mul', 0.88, 0.25], dmg: ['add', 0.08] },
-    up: (lv) => `${unitVal('sniper', 'every', lv)}초마다 저격(위력 ${pc(unitVal('sniper', 'dmg', lv))}%)`,
+    up: (lv) => `${oneDecimal(unitVal('sniper', 'every', lv))}초마다 저격(위력 ${pc(unitVal('sniper', 'dmg', lv))}%)`,
   },
   rocket: {
     name: '로켓병', unlock: 31, color: '#FFB347',
@@ -41,7 +41,7 @@ export const UNITS = {
     role: '가장 큰 무리나 앞을 막은 벽에 범위 로켓을 쏴요',
     lv: { every: [2.4, 2, 1.7], r: [2.2, 2.6, 3] },
     over: { every: ['mul', 0.88, 0.5], r: ['add', 0.3, 5] },
-    up: (lv) => `${unitVal('rocket', 'every', lv)}초마다 로켓(폭발 반경 ${unitVal('rocket', 'r', lv)}m)`,
+    up: (lv) => `${oneDecimal(unitVal('rocket', 'every', lv))}초마다 로켓(폭발 반경 ${unitVal('rocket', 'r', lv)}m)`,
   },
   /* 화염병(단계 해금 4단계 — 2회차 엔딩으로 열린다): 무한모드에서 화염병 줄을 연 판에만(특수병 카드·철창·금색 칸). unlock(캠페인 소개 레벨)이 없다 —
      캠페인의 철창·금색 칸 병과는 '열린 병과 중 무작위'라 병과가 늘면 캠페인 배치가 바뀐다. endless: 무한모드 전용 표시(화면이 캠페인 목록에서 뺄 때 본다).
@@ -56,7 +56,7 @@ export const UNITS = {
     lv: { every: [2, 1.7, 1.4], w: [2, 2, 2.6], len: [4, 4, 4], T: [2, 2.5, 3], dmg: [0.25, 0.3, 0.35] },
     over: { every: ['mul', 0.88, 0.5], w: ['add', 0.3, 5], T: ['add', 0.5, 6], dmg: ['add', 0.05] },
     horn: 0.5,
-    up: (lv) => `${unitVal('flame', 'every', lv)}초마다 불 지대(폭 ${unitVal('flame', 'w', lv)}m, ${unitVal('flame', 'T', lv)}초 동안 초당 위력 ${pc(unitVal('flame', 'dmg', lv))}%)`,
+    up: (lv) => `${oneDecimal(unitVal('flame', 'every', lv))}초마다 불 지대(폭 ${unitVal('flame', 'w', lv)}m, ${unitVal('flame', 'T', lv)}초 동안 초당 위력 ${pc(unitVal('flame', 'dmg', lv))}%)`,
     pair: (lv) => `뭉치의 돌격 나팔 동안 불 지대 폭 +${pc(UNITS.flame.horn * synergyOf(lv))}%`,
   },
 };
@@ -94,6 +94,7 @@ const kitAbility = key => kitData('l2ability:ally-' + key);
 const kitEffect = key => kitData('l2effect:ally-' + key);
 const knockbackP = lv => kitData(kitData('bmod:ally-eutteum-knockback').effects[0].ids[kitLv(lv) - 1]).chance;
 const pctOf = v => Math.round(v * 100);
+export const oneDecimal = v => Math.round(v * 10) / 10;   // 화면 표시용
 const grantPct = (id, lv) => +(kitHero(id).actions[0].fractionByLevel[kitLv(lv) - 1] * 100).toFixed(1);
 
 export const HEROES = {
@@ -108,7 +109,7 @@ export const HEROES = {
     /* 무한모드 개편 판(ENDGAME.md 46.7 — 게이트 대신 돌격): 패시브는 좀비에게 잃는 병사를 줄이고, 스킬은 게이트에 안 들고 불 때 충격파(HORN).
        캠페인·앞 단계 판은 위 그대로(보정표 caltable·cyctable과 지문이 그 규칙으로 잰 값) */
     passiveB: { name: '돌격 대형', text: (lv) => `좀비에게 닿아 잃는 병사 −${pc(hv('mungchi', 'guard', lv))}%` },
-    skillB: { name: '돌격 나팔', text: (lv) => `5초 동안 총알 피해 ×${hv('mungchi', 'dmg', lv).toFixed(2)} · 불 때 앞 ${HORN.reach}m 좀비를 ${HORN.push}m 밀어내고 ${HORN.stun}초 멈춰요(자폭 좀비는 그 자리에서 터져요 · 게이트에는 안 들어요)` },
+    skillB: { name: '돌격 나팔', text: (lv) => `5초 동안 총알 피해 +${pctOf(hv('mungchi', 'dmg', lv) - 1)}% · 불 때 앞 ${HORN.reach}m 좀비를 ${HORN.push}m 밀어내고 ${HORN.stun}초 멈춰요(자폭 좀비는 그 자리에서 터져요 · 게이트에는 안 들어요)` },
   },
   bori: {
     name: '보리', role: '방어', color: '#FF8FB8', match: 'medic',
@@ -786,9 +787,9 @@ export function gunCurve(curve, lv) {
 export function gunText(id, lv) {
   const L = Math.max(1, lv | 0), G=GUNS[id];
   if(!G)return '';
-  if (id === 'shotgun') return G.text() + (L >= 10 ? ' · 위력 ×1.32 · 탄 분포 폭 ×0.79' : L >= 5 ? ' · 위력 ×1.16 · 탄 분포 폭 ×0.79' : '');
-  if (id === 'marksman') return G.text() + (L >= 10 ? ' · 위력 ×1.24 · 관통' : L >= 5 ? ' · 위력 ×1.12 · 관통' : '');
-  return G.text() + (L >= 10 ? ' · 위력 ×1.18 · 연사 ×1.22 · 관통' : L >= 5 ? ' · 위력 ×1.09 · 연사 ×1.11' : '');
+  if (id === 'shotgun') return G.text() + (L >= 10 ? ' · 위력 +32% · 탄 분포 폭 −21%' : L >= 5 ? ' · 위력 +16% · 탄 분포 폭 −21%' : '');
+  if (id === 'marksman') return G.text() + (L >= 10 ? ' · 위력 +24% · 관통' : L >= 5 ? ' · 위력 +12% · 관통' : '');
+  return G.text() + (L >= 10 ? ' · 위력 +18% · 연사 +22% · 관통' : L >= 5 ? ' · 위력 +9% · 연사 +11%' : '');
 }
 /* 카드 등급 = 강화(개편 판 — ENDGAME.md 18.8): 일반은 레벨 +1, 희귀는 레벨 +1 + 그 대상(탄 효과·특수병)의 부가 능력, 전설은 레벨 +1 + 규칙을 바꾸는 능력(판 끝까지).
    옛 규칙: 같은 강화를 또 뽑으면 그 강화가 한 단계 세진다 — 지금 전투(battle-variants)는 한 단계뿐이라 안 세진다(수치 ×enhStr — 한 번 더 뽑을 때마다 +50%, 규칙형은 효과가 한 번 더 겹친다). 수치는 모두 [초안].
@@ -882,7 +883,7 @@ export const SP_EVO = {
 };
 /* 개편 판에 더해지는 시너지(COMBOS와 같은 모양 — 앞 단계 판은 COMBO_IDS 여섯만 본다) */
 Object.assign(COMBOS, {
-  rapidRocket: { need: ['rapid', 'rocket'], name: '속사 포격', v: 0.7, g2: true, text: () => `로켓 쏘는 간격 ×${COMBO_V2.rapidRocket}` },
+  rapidRocket: { need: ['rapid', 'rocket'], name: '속사 포격', v: 0.7, g2: true, text: () => `로켓 쏘는 간격 −${Math.round((1 - COMBO_V2.rapidRocket) * 100)}%` },
   burstFlame: { need: ['burst', 'flame'], name: '기름불', v: 0.5, r: 1.6, g2: true, text: () => `불 지대에서 죽은 좀비가 터져 둘레 ${COMBOS.burstFlame.r}m에 제 체력의 ${apc(COMBO_V2.burstFlame)}%를 줘요` },
   frostMedic: { need: ['frost', 'medic'], name: '응급 얼음', g2: true, text: () => `느려진 좀비에게 잃은 병사의 ${apc(COMBO_V2.frostMedic)}%는 바로 돌아와요` },
   // 24절 새 짝(특수병 셋이 둘째 짝을 받는다)

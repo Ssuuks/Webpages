@@ -62,7 +62,7 @@
 | TOPBAR | 전 메뉴 공통 상단(뒤로 · 이름 · 자원 한 줄), 아래 줄에 홈 추가(4칸), 영웅 상세·레벨업을 모닥불 ‘성장’으로 이동, 본 소식 자동 정리와 꾸미기 소식 제거 | UX·엔진 | 2026-12-23 사용자 지시 | PR 검토(#670). 후속: 실기기 확인 | `assets/topbar.js` · [시험](tests/ar-topbar/unit.mjs) · [SSD §6](work/product-design/SSD.md#6-ssd7-적용-기준) |
 | ALERT-PATH | 알림을 주요 소식(점)과 레벨업·강화 가능(화살표)으로 나누고 메뉴 끝까지 이어 표시, 일을 마쳐야 꺼짐, 부대 강화·탄종·지원 자리는 마을 알림에서 빼고 탄종 소개 장면과 함께 출격 준비로 이동 | UX·엔진 | 2026-12-24 사용자 지시 | PR 검토. 후속: 실기기 확인 | `assets/alerts.js` · [시험](tests/ar-alerts/unit.mjs) · [SSD §6](work/product-design/SSD.md#6-ssd7-적용-기준) |
 | SCENE-COVER | 화면 전환 가림막 — 이야기·마을·출격 전환 때 뒤 전투 화면이 비치지 않게 공통 로딩 + 다음 이야기 그림을 앞 화면에서 미리 받기(표시 전용, 조회만) | UX | 2026-12-22 사용자 지시 | 머지 완료(#657). 열린 #508의 진입 로딩 범위를 대체. 후속: 실기기 확인 | `assets/scene-cover.js` · [시험](tests/ar-scene-cover/unit.mjs) · [ENGINE-PERF §4](work/ENGINE-PERF.md) |
-| TERM-LINE | 화면 용어를 용어사전 한 말로 통일(동료·대장, 전투 손실 등)하고 320px 줄바꿈 정리(표시 전용) | UX | 2026-12-25 사용자 지시 | PR 검토 — 일시정지·카드 선택·2장 화면은 미확인 | [용어사전](lore/GLOSSARY.md#화면-표준-용어) · [전후 캡처](work/product-design/term-linebreak-2026-12-25/before-after.jpg) |
+| TERM-LINE | 화면 용어를 용어사전 한 말로 통일(동료·대장, 전투 손실 등)하고 320px 줄바꿈 정리(표시 전용) | UX | 2026-12-25 사용자 지시 | PR 검토 — 일시정지·카드 선택·2장 화면은 미확인 | [용어사전](lore/GLOSSARY.md#화면-표준-용어) · [전후 캡처](work/product-design/term-linebreak-2026-12-25/before-after.jpg) · [소수점](work/product-design/term-linebreak-2026-12-25/decimals.jpg) |
 | DRAW-HUD | HUD 숫자 서식기 재사용(결과 동일, 프로파일 4.3%) | UX | — | 제안 | [ENGINE-PERF §3](work/ENGINE-PERF.md#3-소유자-제안) |
 | DRAW-VFX | 산탄 투사체 그림 캐시(픽셀 동일 확인 후 채택) | BG3/UX | — | 제안 | [ENGINE-PERF §3](work/ENGINE-PERF.md#3-소유자-제안) |
 

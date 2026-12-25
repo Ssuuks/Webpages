@@ -17,7 +17,9 @@ export function heroBasicStats(id, level) {
   const i = Math.min(Math.max(1, Math.trunc(level) || 1), curve?.length ?? 1) - 1;
   return { power: attack.coefficient * (curve?.[i] ?? 1), period: attack.period.value, range: attack.range.value };
 }
-export const statFormat = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
+// 화면의 수치는 소수 한 자리까지. 공격력만 두 자리다 — 0.29 → 0.32 같은 레벨 차이가 '0.3 → 0.3'으로 사라진다.
+export const statFormat = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
+export const powerFormat = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
 const modsById = new Map(alliedBattle.filter(row => row.namespace === 'bmod').map(row => [row.id, row.data]));
 const atLevel = (values, lv) => values[Math.min(Math.max(1, Math.trunc(lv) || 1), values.length) - 1];
 // 해당 타격 피해의 100% 추가 = 피해 2배

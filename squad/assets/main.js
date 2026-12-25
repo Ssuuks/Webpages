@@ -49,7 +49,7 @@ import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
 import { isImmediateAuto } from './battle/hero-auto.js';
-import { heroGrowthForPlayer, trainingCombatNotes, withNextValues, heroBasicStats, statFormat } from './training-guide.js';
+import { heroGrowthForPlayer, trainingCombatNotes, withNextValues, heroBasicStats, powerFormat } from './training-guide.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
   "mungchi": productImage('product.art-concepts.br-character.mungchi.mungchi-vn-serious-v01'),
@@ -112,7 +112,7 @@ import { josa, cardNews, keepTogether, effectLines, packLines, fillLines, summar
 import { C1_LEVELS, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, BUILD, RARITY, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
+  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, BUILD, RARITY, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, oneDecimal, lvShow, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -1307,7 +1307,7 @@ const trainingView = createTrainingView({
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
   faceEl: formationFaceEl, poseOf: heroPoseOf, growthOf: heroGrowthForPlayer,
   combatNotes: (d, id, lv) => trainingCombatNotes(id, lv || heroLvOf(d, id), supLv(d, id)), withNextValues,
-  basicPower: (d, id, lv) => { const s = heroBasicStats(id, lv || heroLvOf(d, id)); return s ? statFormat.format(s.power) : ''; },
+  basicPower: (d, id, lv) => { const s = heroBasicStats(id, lv || heroLvOf(d, id)); return s ? powerFormat.format(s.power) : ''; },
   upgInfo, upgCost,
   // 최종 강화(최종 단계를 찍은 칸이 +N으로 이어짐, 무한모드 효과) — 후반에도 같은 줄 모양으로
   finalOf: (u) => { if (!(finOpenFor(data, u.id) && FINALS[u.id])) return null; const F = FINALS[u.id], n = finLv(data, u.id); return { name: F.name, n, cost: finCost(n), what: F.what, now: F.v(n), next: F.v(n + 1) }; },
@@ -3541,7 +3541,6 @@ function spPowText(u, lv) {
   return u === 'medic' ? ` · 좀비·보스에게 잃는 병사 −${pct(1 - 1 / (1 + BUILD.med * lv))}%, 회복 +${50 * lv}%` : '';
 }
 /* 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음'). 탄 효과는 전투 수치표(ammoLiveText), 특수병은 간격·범위·위력 */
-const r2 = (x) => Math.round(x * 100) / 100;
 function statOf(k, id, lv) {
   if (!lv) return '없음';
   if (k === 'fx') {
@@ -3550,9 +3549,9 @@ function statOf(k, id, lv) {
   }
   const L = Math.min(lv, BUILD.evo), a = awk(lv), P = BUILD.sp[id];
   const pow = P ? ` · 위력 ×${(P.dmg * (1 + P.lv * (L - 1)) * a).toFixed(1)}` : '';
-  if (id === 'sniper') return `${unitVal('sniper', 'every', L)}초마다${pow}`;
-  if (id === 'rocket') return `${r2(unitVal('rocket', 'every', L) * BUILD.rocket.cd)}초마다 · 반경 ${unitVal('rocket', 'r', L)}m${pow}`;
-  if (id === 'flame') return `${unitVal('flame', 'every', L)}초마다 · 폭 ${unitVal('flame', 'w', L)}m${pow}`;
+  if (id === 'sniper') return `${oneDecimal(unitVal('sniper', 'every', L))}초마다${pow}`;
+  if (id === 'rocket') return `${oneDecimal(unitVal('rocket', 'every', L) * BUILD.rocket.cd)}초마다 · 반경 ${unitVal('rocket', 'r', L)}m${pow}`;
+  if (id === 'flame') return `${oneDecimal(unitVal('flame', 'every', L))}초마다 · 폭 ${unitVal('flame', 'w', L)}m${pow}`;
   if (id === 'medic') return `되살림 ${pct(unitVal('medic', 'share', lv))}% · 잃는 병사 −${pct(1 - 1 / (1 + BUILD.med * lv))}%`;
   return `Lv${lv}`;
 }
@@ -3568,7 +3567,7 @@ function spUp(u, lv) {
   if (u === 'medic' && bldOf(s)) return `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', lv))}%가 돌아와요 · 돌아오는 속도 ×${1 + 0.5 * Math.min(lv, BUILD.evo)}`;   // 55절: 개편 판은 좀비 · 보스 피해만 · 94절: 레벨마다 빨라지는 것도(core specialsUpdate 1 + 0.5 × Lv)
   if (u !== 'rocket' || !bldOf(s)) return UNITS[u].up(lv);
   const L = Math.min(lv, BUILD.evo);
-  return `${Math.round(unitVal('rocket', 'every', L) * BUILD.rocket.cd * 100) / 100}초마다 로켓 · 반경 ${unitVal('rocket', 'r', L)}m · 벽 먼저`;
+  return `${oneDecimal(unitVal('rocket', 'every', L) * BUILD.rocket.cd)}초마다 로켓 · 반경 ${unitVal('rocket', 'r', L)}m · 벽 먼저`;
 }
 const spDesc = (u) => (u === 'rocket' && bldOf(s) ? '벽을 먼저, 없으면 큰 무리를 폭격해요'
   : u === 'medic' && bldOf(s) ? `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', 1))}%가 돌아와요 — 길의 위험물에 잃은 병사는 못 살려요` : UNITS[u].desc);   // 55절 · 94절: 어디에 보이나
