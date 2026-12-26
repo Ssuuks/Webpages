@@ -105,9 +105,11 @@ const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
 // The squad also dodges quick throws while these bodies come, so what must be shot down needs about 70% of the fire it did.
 const EXPOSED = (time, exposed) => ({ time, exposed });
 const STYLE = {
-  brawl: { kind: 'brawl', speed: 5, side: 1.6, reach: 2.6 }, far: { kind: 'hold', keep: 19, side: 0.8, speed: 1.3 },
-  // Walls and rows of soldiers need the road in front of them, so these bodies go back further.
-  rear: { kind: 'hold', keep: 24, side: 0.8, speed: 1.3, trail: 14 },
+  // `trail`: a boss that throws or sends bodies walks down behind them, so it lies open in front of the squad and not at the far end.
+  // At 1.3 m/s it never got there: 산탄총 (16 m) broke the bodies and could not reach the opening it had earned (2026-12-26).
+  brawl: { kind: 'brawl', speed: 5, side: 1.6, reach: 2.6 }, far: { kind: 'hold', keep: 19, side: 0.8, speed: 5, trail: 13 },
+  // Walls and rows of soldiers need the road in front of them, so these bodies start further back.
+  rear: { kind: 'hold', keep: 24, side: 0.8, speed: 5, trail: 13 },
   near: { kind: 'hold', keep: 13.5, side: 0.8, speed: 6 }, hop: { kind: 'hop', keep: 14, speed: 1.3, every: 1.7, air: 0.5 },
 };
 // Between acts a boss leaves its line and goes back and forth between middle and close distance, attacking at every stop.

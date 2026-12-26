@@ -306,7 +306,7 @@ test('뭉치 support: +share of what a positive gate gives, whole troops rounded
 import {runBossStage} from '../../tools/boss-duel-check.mjs';
 // That a squad standing still loses to these same bosses is checked in ar-boss-duel, from three places on the road.
 test('V3 region bosses and kings past L35 stay a fight: the act shows and moving wins',()=>{
-  for(const [chapter,L,min,max] of [[1,40,20,50],[1,55,25,50],[1,60,15,40],[1,75,22,45],[1,80,15,36],[2,15,15,36],[2,55,18,42],[2,70,20,50]]){
+  for(const [chapter,L,min,max] of [[1,40,20,50],[1,55,25,50],[1,60,15,40],[1,75,22,45],[1,80,15,36],[2,15,15,36],[2,55,18,42],[2,70,19,50]]){ // APPROVED-DIFF 2026-12-26: C02 L70 20 → 19 s; its boss now follows the walls it sends down
     const at=(chapter===2?'C02 L':'L')+L,moving=runBossStage(content,L,{chapter,bot:'person1'});
     assert.equal(moving.outcome,'won',at);assert.ok(moving.seconds>=min&&moving.seconds<=max,at+' '+moving.seconds+' s');
     assert.ok(moving.acts>=3,at+' acts '+moving.acts);

@@ -131,7 +131,9 @@ test('story stages of the first region are not won by standing still either',()=
 });
 test('a stage may give its boss a heavier blow; other stages keep the definition',()=>{
   const arena=L=>{const level=prepareCampaignStageDefinition(L);return createCampaignSession({content,level,runId:'atk:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,start:32}).checkpoint().battle.config.mode.arena;};
-  assert.deepEqual([70,90,105].map(L=>arena(L).attack),[12,14,22]);   // APPROVED-DIFF 2026-12-26: L70's boss hits harder now that its road is easier and 산탄총 counts bosses apartassert.equal('attack' in arena(71),false);
+  // APPROVED-DIFF 2026-12-26: L70's boss hits harder now that its road is easier and 산탄총 counts bosses apart; L70 12 → 13 and L90 14 → 12 now that the boss comes down.
+  assert.deepEqual([70,90,105].map(L=>arena(L).attack),[13,12,22]);
+  assert.equal('attack' in arena(71),false);
   const level={...prepareCampaignStageDefinition(90),bossAttack:-1};
   assert.throws(()=>createCampaignSession({content,level,runId:'bad',biome:'lava',bossGap:BOSS_GAP,start:32}),/arena/);
 });
