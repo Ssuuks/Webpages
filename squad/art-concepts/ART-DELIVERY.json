@@ -32994,20 +32994,20 @@
       }
     },
     {
-      "assetId": "ap-vn.bg.town-infirmary.23478912b517",
+      "assetId": "ap-vn.bg.town-infirmary.c530cf29f656",
       "category": "background",
       "owner": "narrative",
       "sourceRef": {
         "path": "squad/work/product-design/AP-VN-BG.md",
         "recordId": "BG08-MED-01",
-        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+        "commit": "92349053afccd9d9d115c850ecdee9f334d34d57"
       },
       "file": {
         "path": "squad/assets/town/story-town-infirmary.webp",
         "mime": "image/webp",
-        "bytes": 378548,
-        "sha256": "23478912b5173ebcda1ec58064de4364f092b576ec8857aabfffaf84abfb5aeb",
-        "gitBlobSha": "b772dacd44dfbfe7211933ceae5bec6241330403",
+        "bytes": 394254,
+        "sha256": "c530cf29f656034745a5582a273ec5bdb2bd50b810878321522d93d4bcedaadb",
+        "gitBlobSha": "4be1d1f9a243c57b5eb8c5f266a4e92ebdc0f68a",
         "width": 941,
         "height": 1672
       },
@@ -33033,7 +33033,7 @@
           {
             "path": "squad/work/product-design/AP-VN-BG.md",
             "recordId": "BG08-MED-01",
-            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+            "commit": "92349053afccd9d9d115c850ecdee9f334d34d57"
           }
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
@@ -35844,7 +35844,7 @@
       "assetKey": "background.vn.town-infirmary",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-vn.bg.town-infirmary.23478912b517",
+      "assetId": "ap-vn.bg.town-infirmary.c530cf29f656",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
     },
     {
@@ -37878,7 +37878,7 @@
     },
     {
       "id": "product.assets.town.story-town-infirmary",
-      "source": "delivery:ap-vn.bg.town-infirmary.23478912b517"
+      "source": "delivery:ap-vn.bg.town-infirmary.c530cf29f656"
     },
     {
       "id": "product.assets.town.story-c02-p06-rift",
