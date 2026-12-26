@@ -32,6 +32,7 @@
 | `applySettings` |  |  |  |
 | `armHistory` |  |  |  |
 | `backToCard` |  |  |  |
+| `backupHeroCount` |  |  | 백업 비교는 현재 대장 목록(옛 heroes.lv에는 일부만 있음)을 기준으로 센다 |
 | `battleAmmoText` |  |  |  |
 | `begin` |  |  |  |
 | `beginOwned` |  |  |  |
