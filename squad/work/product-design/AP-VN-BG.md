@@ -72,17 +72,17 @@
 
 | 후보 ID | 파일 | 지도 위치·역할 | 시각 기준 | 기존 장면 참조 | 생성 PNG 원본 |
 |---|---|---|---|---|---|
-| BG08-HQ-01 | [`space-town-hq-office-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-hq-office-v01.webp) | 왼쪽 위 본부 테라스 · 작전 지도·공지·회의 | V3 | 미배정; 기존 `story-town-hq.webp` 유지 | `exec-9b07f1c6-cf7f-4354-b6f2-9cbe496ae636.png` · 게시판 깃발은 [약식 부대 문장](../../art-concepts/common-emblem/README.md)(남색·황금)을 참조해 재작화 |
-| BG08-TR-01 | [`space-town-training-yard-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-training-yard-v01.webp) | 본부 옆 야외 훈련 마당 | V3 | 미배정 | `exec-eb775684-f53d-4a06-9cec-40b4339d8a70.png` |
-| BG08-ED-01 | [`space-town-dining-main-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-main-v01.webp) | 중심 광장 가장자리 · 공동 주방·식탁 정면 | V2→V3 연속 | 미배정 | `exec-e871e1c6-be7f-4e5e-bdc3-40c347c2ede2.png` |
-| BG08-ED-02 | [`space-town-dining-return-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-return-v01.webp) | BG08-ED-01과 같은 방의 반대편 시점 후보 | V2→V3 연속 | 미배정 | `exec-bda33c73-d1e2-47db-830f-f9e95b8d14f8.png` |
+| BG08-HQ-01 | [`space-town-hq-office-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-hq-office-v01.webp) | 왼쪽 위 본부 테라스 · 작전 지도·공지·회의 | V3 | 미배정; 기존 `story-town-hq.webp` 유지 | `exec-f9f9a43b-8b63-4adf-b9e6-a6d663bc0b24.png` · 게시판 깃발은 [약식 부대 문장](../../art-concepts/common-emblem/README.md)(남색·황금)을 참조해 재작화 |
+| BG08-TR-01 | [`space-town-training-yard-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-training-yard-v01.webp) | 본부 옆 야외 훈련 마당 | V3 | 미배정 | `exec-9938afb9-194c-401f-84b5-2d590a09b59d.png` |
+| BG08-ED-01 | [`space-town-dining-main-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-main-v01.webp) | 중심 광장 가장자리 · 공동 주방·식탁 정면 | V2→V3 연속 | 미배정 | `exec-1f6a53e2-c8a2-4995-b8e9-7253859f5c9c.png` |
+| BG08-ED-02 | [`space-town-dining-return-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-return-v01.webp) | BG08-ED-01과 같은 방의 반대편 시점 후보 | V2→V3 연속 | 미배정 | `exec-a1bff176-71ee-461c-9620-ce665adc0e49.png` |
 | BG08-MED-01 | [`space-town-infirmary-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-infirmary-v01.webp) | 광장 오른쪽 적십자 보건소 · 환자 침대·진료 | V3 | `scene:dawn2_2`는 기존 승인 연결; 후보는 대체 자동 적용 금지 | `exec-319820b5-a21c-4fe0-9ef9-e7f63d1ad524.png` |
 | BG08-COM-01 | [`space-town-comms-room-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-comms-room-v01.webp) | 본부 안 통신 별실 · 무전기·지도·헤드셋 | V3 | 미배정; P02의 별도 통신 장소와 혼동하지 않음 | `exec-374abed1-d7b8-471a-aeac-165baedb5db9.png` |
 | BG08-LAB-01 | [`space-town-research-annex-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-research-annex-v01.webp) | 공방에 붙은 연구 별실 · 시험 작업대 | V3 | 미배정 | `exec-b416c72d-293c-4a83-9eb0-766431a435bd.png` |
 | BG08-BRD-01 | [`space-town-broadcast-room-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-broadcast-room-v01.webp) | 중심 공동 홀의 방송·음향 부스 | V3 이후 공간 구상 | 미배정; 딸깍 합류 이후 사용 구상, 해금 불변 | `exec-b2ef124d-3d49-47d0-b7a6-3fdd116d9601.png` |
 | BG08-HERB-01 | [`space-town-herb-terrace-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-herb-terrace-v01.webp) | 아래 주거 테라스 · 약초 건조·정원 | V2→V3 연속 | 미배정 | `exec-01ca36bd-61b2-4d43-ab40-17869d0765b8.png` |
 | BG08-DORM-01 | [`space-town-shared-dorm-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-shared-dorm-v01.webp) | 아래쪽 주거 구역 · 공용 숙소 | V2→V3 연속 | 미배정 | `exec-b7f64b54-71a5-4cf2-a72c-70986b9a475e.png` |
-| BG08-WS-01 | [`space-town-workshop-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-workshop-v01.webp) | 아래 서비스 도로 테라스 · 차량 정비·회수 부품 | V3 | 미배정 | `exec-2191ce3f-cfb3-4902-9603-6ad9162d38ae.png` |
+| BG08-WS-01 | [`space-town-workshop-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-workshop-v01.webp) | 아래 서비스 도로 테라스 · 차량 정비·회수 부품 | V3 | 미배정 | `exec-c52d9804-a837-4eb0-a437-2458f2560105.png` |
 | BG08-MKT-01 | [`space-town-market-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-market-v01.webp) | 진입로 굽이 · 회수 물자 거래대 | V2→V3 연속 | 미배정 | `exec-813d9ac1-b7be-46e0-8f3e-420c7a950028.png` |
 | BG08-WATCH-01 | [`space-town-watch-post-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-watch-post-v01.webp) | 외곽 테두리 · 진입로 감시·장비 점검 | V2→V3 연속 | 미배정 | `exec-f4ffa738-a0a4-4bf8-b9db-86bc8710e55a.png` |
 
