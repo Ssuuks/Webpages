@@ -72,7 +72,7 @@
 
 | 후보 ID | 파일 | 지도 위치·역할 | 시각 기준 | 기존 장면 참조 | 생성 PNG 원본 |
 |---|---|---|---|---|---|
-| BG08-HQ-01 | [`space-town-hq-office-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-hq-office-v01.webp) | 왼쪽 위 본부 테라스 · 작전 지도·공지·회의 | V3 | 미배정; 기존 `story-town-hq.webp` 유지 | `exec-afa1f4a0-5008-43b9-93b4-1ce193e9d26b.png` |
+| BG08-HQ-01 | [`space-town-hq-office-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-hq-office-v01.webp) | 왼쪽 위 본부 테라스 · 작전 지도·공지·회의 | V3 | 미배정; 기존 `story-town-hq.webp` 유지 | `exec-afa1f4a0-5008-43b9-93b4-1ce193e9d26b.png` · 게시판 깃발만 [약식 부대 문장](../../art-concepts/common-emblem/README.md)(남색·황금)으로 합성 교체 |
 | BG08-TR-01 | [`space-town-training-yard-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-training-yard-v01.webp) | 본부 옆 야외 훈련 마당 | V3 | 미배정 | `exec-df03af35-f84c-432c-9912-7d3b51c5670e.png` |
 | BG08-ED-01 | [`space-town-dining-main-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-main-v01.webp) | 중심 광장 가장자리 · 공동 주방·식탁 정면 | V2→V3 연속 | 미배정 | `exec-193178e5-5afd-4ee8-914a-06b34aabae03.png` |
 | BG08-ED-02 | [`space-town-dining-return-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-return-v01.webp) | BG08-ED-01과 같은 방의 반대편 시점 후보 | V2→V3 연속 | 미배정 | `exec-f38067ee-523c-436e-ac15-db1df4a05c0d.png` |
@@ -87,3 +87,27 @@
 | BG08-WATCH-01 | [`space-town-watch-post-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-watch-post-v01.webp) | 외곽 테두리 · 진입로 감시·장비 점검 | V2→V3 연속 | 미배정 | `exec-ef6701d5-140e-485e-9c79-31270fb5781c.png` |
 
 상태: 디자인 후보만 추가. 기존 승인 배경·`SCENE_ART`·ART-DELIVERY 수요/바인딩·해금·원고는 바꾸지 않았다. 식당 두 시점의 벽·창·가구 고정점은 채택 전 연속성 검수 대상으로 남긴다.
+
+## BG09 천막 배경 교체 (2026-12-26 사용자 결정)
+
+- **마을 서사 배경에 천막을 쓰지 않는다.** 마을 지도(`town-b-v1`~`v4`)는 이 결정으로 바꾸지 않는다.
+- **지도와의 일치 기준:** 마을 그림은 데포르메된 것으로 보고 "여기 어디쯤 있겠거니" 할 정도면 합격이다. 시설 위치·담장·소품의 세부 차이로 다시 그리지 않는다. 부대 문장의 모양과 색은 정본을 따른다.
+- 천막 그림은 아래 5장이다. 여러 장면이 같은 배경 키를 함께 쓰므로 장면·대사는 그대로 두고 키에 연결된 그림만 바꾼다.
+
+| 배경 키 | 지금 그림 | 바꿀 그림 | 상태 |
+|---|---|---|---|
+| `town-hq` | 천막 본부 | BG08-HQ-01 | 그림 있음 · 제품 연결 대기 |
+| `town-infirmary` | 천막 의료실 | BG08-MED-01 | 그림 있음 · 제품 연결 대기 |
+| `town-plaza` | 풀밭의 큰 천막(낮) | BG09-PLAZA | 새 그림 필요 |
+| `town-campfire` | 천막 옆 모닥불(밤) | BG09-FIRE | 새 그림 필요 |
+| `town-night` | 천막촌 야경 | BG09-NIGHT | 새 그림 필요 |
+
+### 새 그림 3장 제작 지시
+
+공통: 9:16 세로, 인물·글자 없음, `town-b-v3.webp`를 장소 참조로, BG08 후보를 그림체 참조로 넣는다. 절벽 위 고갯마을, 돌바닥, 나무 울타리, 골함석 지붕 건물, 벚나무, 노란 전구 불빛을 공통 요소로 쓴다. 아래쪽 40%는 인물과 대사창이 올라오므로 비운다. 천막·텐트·캠핑장·폭포·넓은 풀밭은 넣지 않는다. 깃발을 넣으면 약식 부대 문장(남색·황금)을 쓴다.
+
+| ID | 장면 | 구도 |
+|---|---|---|
+| BG09-PLAZA | 광장, 맑은 낮 | 원형 돌바닥 광장, 가운데 불 꺼진 화덕과 나무 벤치, 뒤로 적십자 표시가 있는 작은 보건소와 나무 망루 |
+| BG09-FIRE | 광장 모닥불, 밤 | 같은 광장을 더 가까이. 켜진 모닥불과 벤치, 전구 줄, 뒤로 불 켜진 건물 창과 어두운 골짜기 |
+| BG09-NIGHT | 마을 야경 | 고갯길에서 올려다본 마을. 테라스마다 불 켜진 건물, 위쪽 본부, 망루, 달. 먼 산에 옅은 보랏빛 |
