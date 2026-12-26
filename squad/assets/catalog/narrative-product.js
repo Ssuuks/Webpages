@@ -34703,7 +34703,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_discover",
-    "source": "work/base-remaster/cast/penguin.md:58 #b487f47d3a3088ae",
+    "source": "work/base-remaster/cast/penguin.md:60 #b487f47d3a3088ae",
     "data": {
       "title": "br_penguin_discover",
       "trigger": "card",
@@ -34932,7 +34932,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_join",
-    "source": "work/base-remaster/cast/penguin.md:84 #9bb20bd714b2c75a",
+    "source": "work/base-remaster/cast/penguin.md:86 #9bb20bd714b2c75a",
     "data": {
       "title": "br_penguin_join",
       "trigger": "event",
@@ -35055,9 +35055,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_01",
-    "source": "work/base-remaster/cast/penguin.md:137 #b50d42b5a5c78fa8",
+    "source": "work/base-remaster/cast/penguin.md:139 #95161272a3051416",
     "data": {
-      "title": "지휘관님 전용 주파수",
+      "title": "들리면 대답해 주세요!",
       "trigger": "event",
       "priority": 165,
       "condition": {
@@ -35123,7 +35123,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "지휘관님! 수신 확인 부탁드려요! 오버!",
+          "text": "지휘관님! 들리면 대답해 주세요! 오버!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -35131,7 +35131,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "serious"
+                "expression": "happy"
               }
             ]
           }
@@ -35146,14 +35146,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "앗, 속보입니다! 손을 드셨다고 합니다!",
+          "text": "에이, 무전으로요!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -35161,7 +35161,37 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "signature"
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "버튼을 눌렀다. 치직.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "들렸다! 한 번은 ‘네’, 두 번은 ‘아니요’예요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
               }
             ]
           }
@@ -35198,22 +35228,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "지휘관님 주파수, 저장했어요!",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "쉬는 시간에 재미있는 일 있으면 바로 알려 드릴게요!",
+          "text": "재미있는 일 있으면 제일 먼저 알려 드릴게요!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -35228,7 +35243,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "그날 저녁, 무전기가 울렸다.",
+          "text": "그날 밤, 무전기가 울렸다.",
           "visual": {
             "background": "town-night",
             "actors": []
@@ -35236,22 +35251,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "속보입니다! 오늘 저녁은 감자라고 합니다!",
-          "visual": {
-            "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "signature"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "……지휘관님 옆자리, 비었나요? 오버.",
+          "text": "속보입니다! 방금 별똥별 떨어졌어요! 보셨어요?",
           "visual": {
             "background": "town-night",
             "actors": [
@@ -35263,6 +35263,29 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "narr",
+          "text": "하늘을 올려다봤다. 이미 없었다. 치직, 치직.",
+          "visual": {
+            "background": "town-night",
+            "actors": []
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "다음엔 떨어지기 전에 알려 드릴게요! 오버!",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "signature"
+              }
+            ]
+          }
         }
       ]
     }
@@ -35270,7 +35293,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_02",
-    "source": "work/base-remaster/cast/penguin.md:165 #294abe07a2130ede",
+    "source": "work/base-remaster/cast/penguin.md:167 #e1e9c0f99d41bb60",
     "data": {
       "title": "모자는 벗지 마세요!",
       "trigger": "event",
@@ -35391,44 +35414,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "내일 아침에 보러 오세요! 머리 눌리기 전에!",
-          "visual": {
-            "background": "town-dorm",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "다음 날 아침, 방울이 모자를 벗고 기다렸다.",
-          "visual": {
-            "background": "town-dorm",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "짜잔! 오늘은 괜찮죠?",
+          "text": "내일 아침에 보여 드릴게요! 머리 눌리기 전에!",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -35437,6 +35430,59 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:penguin",
                 "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "다음 날 새벽, 무전기가 울렸다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": []
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "지금이에요! 지금이 제일 예뻐요! 빨리요, 오버!",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "뛰어갔다. 방울이 모자를 벗고 기다렸다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "짜잔!",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "signature"
               }
             ]
           }
@@ -35481,7 +35527,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "serious"
+                "expression": "sad"
               }
             ]
           }
@@ -35511,7 +35557,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "sad"
+                "expression": "happy"
               }
             ]
           }
@@ -35522,9 +35568,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_03",
-    "source": "work/base-remaster/cast/penguin.md:193 #de6b6c212bbfc21f",
+    "source": "work/base-remaster/cast/penguin.md:195 #6e1e5e3a6a828582",
     "data": {
-      "title": "우리 둘만의 암호",
+      "title": "수신 양호",
       "trigger": "event",
       "priority": 167,
       "condition": {
@@ -35575,32 +35621,9 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "무전기가 다급하게 울렸다.",
+          "text": "방울이 무전기를 쥔 채 잠깐 조용했다.",
           "visual": {
-            "background": "town-plaza-bench",
-            "actors": []
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "여기는 방울! 펭귄! 펭귄! 오버!",
-          "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "serious"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "광장까지 뛰었다. 방울이 빵 두 개를 들고 있었다.",
-          "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
@@ -35613,54 +35636,99 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "와, 진짜 빨리 오셨다!",
+          "text": "저 기지에 혼자 있을 때요.",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "happy"
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "아무리 불러도 무전에 대답이 없었거든요.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "누가 그냥 ‘여보세요’ 한마디만 해 줬으면 했어요.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "……그때처럼 한 번만 불러 봐도 돼요?",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "숨을 고르며 쳐다봤다.",
+          "text": "고개를 끄덕였다. 방울이 무전기를 고쳐 쥐었다.",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "happy"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "우리 둘만 아는 암호예요! 뜻은… 같이 밥 먹어요!",
+          "text": "여기는 눈보라 기지입니다.",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "happy"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "어제 정했는데… 앗. 말씀을 안 드렸네요.",
+          "text": "듣고 계신 분 있으면…… 대답해 주세요. 오버.",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
@@ -35673,24 +35741,39 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "벤치에 나란히 앉아 빵을 먹었다.",
+          "text": "버튼을 눌렀다. 치직.",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "방울이 한참 무전기를 내려다봤다.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "어때요? 아무도 모를 것 같죠?",
+          "text": "……수신 양호!",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
@@ -35703,78 +35786,90 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "뭉치가 불쑥 고개를 내밀었다.",
+          "text": "무전기에서 뭉치 목소리가 났다. “어! 여기도 잘 들려!”",
           "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "펭귄이야? 나도 먹을래!",
-          "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "…….",
-          "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "serious"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "새로 정해요. 이번엔 귓속말로요.",
-          "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "모루도, 촌장님도 대답했다. 한참 이어졌다.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "……다들 들리네요. 헤헤.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "그래도 지휘관님이 제일 먼저였어요!",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "……한 번만 더요. 오버!",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "그날 버튼을 스무 번쯤 눌렀다.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
               }
             ]
           }
@@ -35785,9 +35880,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_04",
-    "source": "work/base-remaster/cast/penguin.md:221 #224583d4ef407040",
+    "source": "work/base-remaster/cast/penguin.md:223 #9bd9e9d73e273244",
     "data": {
-      "title": "수신 양호",
+      "title": "우리 둘만의 암호",
       "trigger": "event",
       "priority": 168,
       "condition": {
@@ -35838,97 +35933,15 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "방울이 무전기를 쥔 채 잠깐 조용했다.",
+          "text": "무전기가 다급하게 울렸다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
+            "actors": []
           }
         },
         {
           "who": "penguin",
-          "text": "저 기지에 혼자 있을 때요.",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "아무리 불러도 무전에 대답이 없었거든요.",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "누가 그냥 ‘여보세요’ 한마디만 해 줬으면 했어요.",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "그래서 아직도 무전기에서 사람 소리가 나면 좋아요.",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "조금 떨어져서 내 무전기 버튼을 눌렀다. 치직, 치직.",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "방울이 눈을 크게 떴다.",
+          "text": "여기는 방울! 펭귄! 펭귄! 오버!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -35942,8 +35955,8 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "penguin",
-          "text": "……수신 양호!",
+          "who": "narr",
+          "text": "숨이 차도록 뛰었다. 방울이 식당 앞에서 손을 흔들었다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -35958,7 +35971,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "지휘관님이면 더 좋고요!",
+          "text": "와, 진짜 빨리 오셨다!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -35973,9 +35986,111 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "……한 번만 더요. 오버!",
+          "text": "우리 둘만 아는 암호예요! 뜻은… 같이 밥 먹어요!",
           "visual": {
             "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "어제 정했는데… 앗. 말씀을 안 드렸네요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "뒤에서 발소리가 우르르 몰려왔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "펭귄 어디야! 어디!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "left",
+                "art": "clean:penguin",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "모루도, 촌장님도, 주민들도 뛰어왔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "left",
+                "art": "clean:penguin",
+                "expression": "sad"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "……이거, 다 같이 듣는 무전기였죠.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "그날 저녁은 열두 명이 같이 먹었다.",
+          "visual": {
+            "background": "town-dining",
             "actors": [
               {
                 "who": "penguin",
@@ -35988,15 +36103,90 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "그날 버튼을 스무 번쯤 눌렀다.",
+          "text": "돌아오는 길, 방울이 무전기를 들어 보였다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "말로 하면 다 들리니까, 누르는 걸로만 정해요!",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "버튼 세 번! 뜻은요…….",
+          "visual": {
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
                 "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "방울이 까치발을 들고 귓속말을 했다.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "고개를 끄덕였다. 방울의 귀가 빨갰다.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "그, 그건 진짜 그럴 때만 쓰기예요!",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
               }
             ]
           }
@@ -36007,7 +36197,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_05",
-    "source": "work/base-remaster/cast/penguin.md:249 #44cd028fb4346285",
+    "source": "work/base-remaster/cast/penguin.md:251 #84423e5b09371bc6",
     "data": {
       "title": "오늘 제일 좋은 소식",
       "trigger": "event",
@@ -36060,9 +36250,71 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "하루 종일 방울과 마을을 돌았다. 해 질 무렵 벤치에 앉았다.",
+          "text": "하루가 저물도록 방울의 무전이 없었다.",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
+            "actors": []
+          }
+        },
+        {
+          "who": "narr",
+          "text": "내가 먼저 버튼을 눌렀다. 치직, 치직, 치직.",
+          "visual": {
+            "background": "town-night",
+            "actors": []
+          }
+        },
+        {
+          "who": "narr",
+          "text": "무전기에서 뭉치 목소리가 났다. “뭐야, 이거 고장 났나?”",
+          "visual": {
+            "background": "town-night",
+            "actors": []
+          }
+        },
+        {
+          "who": "narr",
+          "text": "멀리서 발소리가 들렸다. 점점 빨라졌다.",
+          "visual": {
+            "background": "town-night",
+            "actors": []
+          }
+        },
+        {
+          "who": "narr",
+          "text": "방울이 모자도 없이 뛰어왔다. 뒷머리가 하늘로 솟아 있었다.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "세, 세 번 누르셨어요? 잘못 누르신 거죠?",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "버튼을 눌렀다. 치직, 치직.",
+          "visual": {
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
@@ -36075,9 +36327,54 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "지휘관님, 오늘 뭉치가 빵 반으로 나누던 거 보셨어요?",
+          "text": "……그거 ‘보고 싶어요’인데요?",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "버튼을 눌렀다. 치직.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "방울이 무전기로 얼굴을 가렸다.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "저 오늘 소식 엄청 모아 뒀거든요. 한꺼번에 말씀드리려고요.",
+          "visual": {
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
@@ -36090,9 +36387,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "크기가 다르다고 큰 쪽에서 조금씩 떼어 먹다가….",
+          "text": "뭉치님이 사인 연습하다 얼굴에 잉크 묻힌 거랑…….",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
@@ -36105,9 +36402,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "결국 둘 다 작아졌잖아요!",
+          "text": "모루 씨 인형은 하나하나 세탁법이 다르다는 거랑…….",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
@@ -36120,39 +36417,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "그리고 모루 언니가 곰 인형 빨래하시는데요.",
+          "text": "근데 방금 게 제일 좋은 소식이 됐어요!",
           "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "제가 도와드릴까요 했더니 엄청 진지하게요.",
-          "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "인형마다 세탁 방법이 다르다고 하시는 거예요!",
-          "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
@@ -36165,54 +36432,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "하하! 오늘 진짜 재미있는 일 많았어요.",
+          "text": "그래도 다 들으셔야 돼요!",
           "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "한참 웃던 방울이 문득 나를 바라봤다.",
-          "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "아! 제일 좋은 소식을 빼먹었네요.",
-          "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "오늘 마을에서 지휘관님이랑 제일 오래 있었던 사람이 저예요!",
-          "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
@@ -36225,15 +36447,15 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "헤헤. 저한테는 그게 제일 좋은 소식인데요?",
+          "text": "오늘 지휘관님이랑 제일 오래 있는 사람, 저 할래요! 오버!",
           "visual": {
-            "background": "town-plaza-bench",
+            "background": "town-night",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "happy"
+                "expression": "signature"
               }
             ]
           }
@@ -36244,7 +36466,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_camp_01",
-    "source": "work/base-remaster/cast/penguin.md:277 #013cbe78d69fee4f",
+    "source": "work/base-remaster/cast/penguin.md:279 #013cbe78d69fee4f",
     "data": {
       "title": "br_penguin_camp_01",
       "trigger": "event",
@@ -36305,7 +36527,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_camp_02",
-    "source": "work/base-remaster/cast/penguin.md:304 #ed9f33a151dc21f3",
+    "source": "work/base-remaster/cast/penguin.md:306 #ed9f33a151dc21f3",
     "data": {
       "title": "br_penguin_camp_02",
       "trigger": "event",
@@ -36366,7 +36588,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_camp_03",
-    "source": "work/base-remaster/cast/penguin.md:331 #2a0874ef4a60b2fc",
+    "source": "work/base-remaster/cast/penguin.md:333 #2a0874ef4a60b2fc",
     "data": {
       "title": "br_penguin_camp_03",
       "trigger": "event",
@@ -36427,7 +36649,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_01",
-    "source": "work/base-remaster/cast/penguin.md:358 #beed2bbee52950e8",
+    "source": "work/base-remaster/cast/penguin.md:360 #beed2bbee52950e8",
     "data": {
       "title": "br_penguin_daily_01",
       "trigger": "event",
@@ -36495,7 +36717,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_02",
-    "source": "work/base-remaster/cast/penguin.md:384 #096e87b5e4f49829",
+    "source": "work/base-remaster/cast/penguin.md:386 #096e87b5e4f49829",
     "data": {
       "title": "br_penguin_daily_02",
       "trigger": "event",
@@ -36570,7 +36792,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_03",
-    "source": "work/base-remaster/cast/penguin.md:410 #12227ac3717423ac",
+    "source": "work/base-remaster/cast/penguin.md:412 #12227ac3717423ac",
     "data": {
       "title": "br_penguin_daily_03",
       "trigger": "event",
@@ -36645,7 +36867,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_04",
-    "source": "work/base-remaster/cast/penguin.md:436 #f0dfc62c3a4bf194",
+    "source": "work/base-remaster/cast/penguin.md:438 #f0dfc62c3a4bf194",
     "data": {
       "title": "br_penguin_daily_04",
       "trigger": "event",
@@ -36720,7 +36942,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_05",
-    "source": "work/base-remaster/cast/penguin.md:462 #6508a55aa2031944",
+    "source": "work/base-remaster/cast/penguin.md:464 #6508a55aa2031944",
     "data": {
       "title": "br_penguin_daily_05",
       "trigger": "event",
@@ -36793,7 +37015,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_06",
-    "source": "work/base-remaster/cast/penguin.md:488 #05d41adc500fbb59",
+    "source": "work/base-remaster/cast/penguin.md:490 #05d41adc500fbb59",
     "data": {
       "title": "br_penguin_daily_06",
       "trigger": "event",
@@ -36868,7 +37090,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_07",
-    "source": "work/base-remaster/cast/penguin.md:514 #dcc3bc8e816b3d96",
+    "source": "work/base-remaster/cast/penguin.md:516 #dcc3bc8e816b3d96",
     "data": {
       "title": "br_penguin_daily_07",
       "trigger": "event",
@@ -36943,7 +37165,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_08",
-    "source": "work/base-remaster/cast/penguin.md:540 #19e19b662b672b84",
+    "source": "work/base-remaster/cast/penguin.md:542 #19e19b662b672b84",
     "data": {
       "title": "br_penguin_daily_08",
       "trigger": "event",
@@ -37018,7 +37240,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_09",
-    "source": "work/base-remaster/cast/penguin.md:566 #41d251e2532d5577",
+    "source": "work/base-remaster/cast/penguin.md:568 #41d251e2532d5577",
     "data": {
       "title": "br_penguin_daily_09",
       "trigger": "event",
@@ -37093,7 +37315,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_10",
-    "source": "work/base-remaster/cast/penguin.md:592 #9c2547b650efebea",
+    "source": "work/base-remaster/cast/penguin.md:594 #9c2547b650efebea",
     "data": {
       "title": "br_penguin_daily_10",
       "trigger": "event",
@@ -37161,7 +37383,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_11",
-    "source": "work/base-remaster/cast/penguin.md:618 #fbb415e6dd4f4509",
+    "source": "work/base-remaster/cast/penguin.md:620 #fbb415e6dd4f4509",
     "data": {
       "title": "br_penguin_daily_11",
       "trigger": "event",
@@ -37236,7 +37458,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_12",
-    "source": "work/base-remaster/cast/penguin.md:644 #b93981aa82dfb728",
+    "source": "work/base-remaster/cast/penguin.md:646 #b93981aa82dfb728",
     "data": {
       "title": "br_penguin_daily_12",
       "trigger": "event",
@@ -37311,7 +37533,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_13",
-    "source": "work/base-remaster/cast/penguin.md:670 #f725b15a4ffa56d8",
+    "source": "work/base-remaster/cast/penguin.md:672 #f725b15a4ffa56d8",
     "data": {
       "title": "br_penguin_daily_13",
       "trigger": "event",
@@ -37377,7 +37599,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_14",
-    "source": "work/base-remaster/cast/penguin.md:696 #8fd02630db95c22a",
+    "source": "work/base-remaster/cast/penguin.md:698 #8fd02630db95c22a",
     "data": {
       "title": "br_penguin_daily_14",
       "trigger": "event",
@@ -37459,7 +37681,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_15",
-    "source": "work/base-remaster/cast/penguin.md:722 #9994ab01f326ed92",
+    "source": "work/base-remaster/cast/penguin.md:724 #9994ab01f326ed92",
     "data": {
       "title": "br_penguin_daily_15",
       "trigger": "event",
@@ -37541,7 +37763,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_16",
-    "source": "work/base-remaster/cast/penguin.md:748 #f5df7be2c63afd94",
+    "source": "work/base-remaster/cast/penguin.md:750 #f5df7be2c63afd94",
     "data": {
       "title": "br_penguin_daily_16",
       "trigger": "event",
@@ -37623,7 +37845,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_17",
-    "source": "work/base-remaster/cast/penguin.md:774 #6e10dfa691340c41",
+    "source": "work/base-remaster/cast/penguin.md:776 #6e10dfa691340c41",
     "data": {
       "title": "br_penguin_daily_17",
       "trigger": "event",
@@ -37705,7 +37927,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_18",
-    "source": "work/base-remaster/cast/penguin.md:800 #e64d4fe6b11684e0",
+    "source": "work/base-remaster/cast/penguin.md:802 #e64d4fe6b11684e0",
     "data": {
       "title": "br_penguin_daily_18",
       "trigger": "event",
@@ -37787,7 +38009,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_19",
-    "source": "work/base-remaster/cast/penguin.md:826 #fc09dc1aacf0eb4a",
+    "source": "work/base-remaster/cast/penguin.md:828 #fc09dc1aacf0eb4a",
     "data": {
       "title": "br_penguin_daily_19",
       "trigger": "event",
@@ -37876,7 +38098,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_daily_20",
-    "source": "work/base-remaster/cast/penguin.md:852 #aa8cd9b278429872",
+    "source": "work/base-remaster/cast/penguin.md:854 #aa8cd9b278429872",
     "data": {
       "title": "br_penguin_daily_20",
       "trigger": "event",

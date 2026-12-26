@@ -147,7 +147,7 @@
 | `town-broadcast` | `br_click_pair_penguin_01` |
 | `town-watch` | `c1p02_town_high_place` |
 | `town-campfire` | `chief56`, `c02p06_haru`(밤 광장) |
-| `town-night` | `br_newt_bond_03`(마을 잔치인데 협곡 배경이던 것을 고침) |
+| `town-night` | `br_penguin_bond_03`, `br_penguin_bond_05`, `br_newt_bond_03`(마을 잔치인데 협곡 배경이던 것을 고침) |
 | `town-memorial` | `ending2`의 추모비를 광장으로 옮긴 뒤 |
 
 - 으뜸의 탄약 장면은 연구소가 생기기(`c02p05_research`) 전이라 연구 별실을 쓰지 않는다.
@@ -161,7 +161,7 @@
 | 배경 키 | 장면 |
 |---|---|
 | `town-infirmary` | `br_bori_bond_02`, `br_bori_bond_04`, `br_bori_daily_01`, `br_bori_daily_02`, `br_bori_daily_03`, `br_bori_daily_04`, `br_bori_daily_05`, `br_bori_daily_06`, `br_bori_daily_07`, `br_bori_daily_08`, `br_bori_daily_10`, `br_bori_daily_11`, `br_bori_daily_12`, `br_bori_daily_14`, `br_bori_daily_17` |
-| `town-plaza` | `br_bori_daily_15`, `br_penguin_bond_01`, `br_penguin_bond_03`, `br_penguin_bond_04`, `br_penguin_daily_01`, `br_penguin_daily_02`, `br_penguin_daily_03`, `br_penguin_daily_04`, `br_penguin_daily_05`, `br_penguin_daily_06`, `br_penguin_daily_07`, `br_penguin_daily_08`, `br_penguin_daily_09`, `br_penguin_daily_11`, `br_penguin_daily_12`, `br_penguin_daily_13`, `br_penguin_daily_17`, `br_penguin_daily_18`, `br_penguin_daily_19`, `br_cat_bond_02`, `br_cat_daily_01`, `br_cat_daily_03`, `br_cat_daily_04`, `br_cat_daily_09`, `br_cat_daily_15`, `br_sprite_daily_02`, `br_sprite_daily_04`, `br_sprite_daily_08`, `br_sprite_daily_09`, `br_sprite_daily_10`, `br_sprite_daily_11`, `br_sprite_daily_13`, `br_sprite_daily_14`, `br_sprite_daily_16`, `br_sprite_daily_19`, `br_newt_daily_01`, `br_newt_daily_02`, `br_newt_daily_03`, `br_newt_daily_12`, `br_newt_daily_13`, `br_newt_daily_14`, `br_newt_daily_18`, `br_newt_daily_20`, `br_puppy_daily_02` |
+| `town-plaza` | `br_bori_daily_15`, `br_penguin_bond_01`, `br_penguin_bond_04`(앞부분), `br_penguin_daily_01`, `br_penguin_daily_02`, `br_penguin_daily_03`, `br_penguin_daily_04`, `br_penguin_daily_05`, `br_penguin_daily_06`, `br_penguin_daily_07`, `br_penguin_daily_08`, `br_penguin_daily_09`, `br_penguin_daily_11`, `br_penguin_daily_12`, `br_penguin_daily_13`, `br_penguin_daily_17`, `br_penguin_daily_18`, `br_penguin_daily_19`, `br_cat_bond_02`, `br_cat_daily_01`, `br_cat_daily_03`, `br_cat_daily_04`, `br_cat_daily_09`, `br_cat_daily_15`, `br_sprite_daily_02`, `br_sprite_daily_04`, `br_sprite_daily_08`, `br_sprite_daily_09`, `br_sprite_daily_10`, `br_sprite_daily_11`, `br_sprite_daily_13`, `br_sprite_daily_14`, `br_sprite_daily_16`, `br_sprite_daily_19`, `br_newt_daily_01`, `br_newt_daily_02`, `br_newt_daily_03`, `br_newt_daily_12`, `br_newt_daily_13`, `br_newt_daily_14`, `br_newt_daily_18`, `br_newt_daily_20`, `br_puppy_daily_02` |
 | `town-training` | `br_nabi_daily_07` |
 | `town-watch` | `br_nabi_daily_08` |
 | `town-comms` | `br_penguin_daily_10`, `br_penguin_daily_14`, `br_penguin_daily_15`, `br_penguin_daily_16` |
