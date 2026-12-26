@@ -642,9 +642,9 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_sprite_daily_12"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "sprite"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
 event: "daily_12"
 condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
@@ -655,7 +655,7 @@ location: "광장"
 cast: ["sprite"]
 purpose: "비"
 conflictActionDecision: ["일상","자기 취향/행동 표현"]
-lines: [{"who":"sprite","text":"맑은 날엔 어디에나 사람이 있잖아. 비 오는 날이 더 재밌어."}]
+lines: [{"who":"narr","text":"이슬이 하늘을 올려다보며 비를 기다렸다."},{"who":"sprite","text":"맑은 날엔 어디에나 사람이 있잖아."},{"who":"sprite","text":"비 오는 날이 더 재밌어."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -798,9 +798,9 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_sprite_daily_18"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "sprite"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
 event: "daily_18"
 condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
@@ -811,7 +811,7 @@ location: "광장"
 cast: ["sprite"]
 purpose: "나뭇잎"
 conflictActionDecision: ["일상","자기 취향/행동 표현"]
-lines: [{"who":"sprite","text":"이 잎은 예뻐서 주웠어. 쓸모는 없어!"}]
+lines: [{"who":"narr","text":"이슬이 나뭇잎 하나를 내밀었다."},{"who":"sprite","text":"이 잎은 예뻐서 주웠어."},{"who":"sprite","text":"쓸모는 없어!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"

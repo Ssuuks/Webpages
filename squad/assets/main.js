@@ -998,7 +998,14 @@ async function talkToVisitor(id) {
   if (!r.ok) return { ok: false, why: r.storage ? '' : (r.why || '지금은 이야기할 수 없어요') };
   sfx.click(); renderTitle();
   const news = newsOf(r);
-  const opened=story.playWhere({kind:'event',event:'daily:'+id},()=>{if(mode==='social')renderSocial();if(news.length)showTownNews();});
+  const after=()=>{if(mode==='social')renderSocial();if(news.length)showTownNews();};
+  // 한 번 말을 걸면 새 이야기는 한 편만. 새 이야기가 없는 날에는 들었던 일상을 다시 들려준다(점수는 위에서 이미 확정)
+  let opened=story.playWhere({kind:'event',event:'daily:'+id,limit:1},after);
+  if(!opened){
+    const past=new Set(sceneNow(app.catalog,app.game()).past.map(e=>e.id));
+    const heard=narrativeEventScenes('daily:'+id).map(narrativeSceneId).filter(key=>past.has(key));
+    if(heard.length)opened=replayRecord(heard[(data.town.day|0)%heard.length],after);
+  }
   if(!opened&&news.length)showTownNews();
   return { ok: true, line:'오늘 이야기를 나눴어요.', skipSpeak:opened, ...(r.value?.outcome || {}), news };
 }
@@ -1152,7 +1159,7 @@ function renderSocial(){
     });
     talk.disabled=visitor.tapped;list.append(talk);
   }
-  if(info.open&&info.left&&mateJoined(data,id)){
+  if(info.open&&info.left){
     const hint=document.createElement('p');
     hint.textContent='특별 대화까지 출격 '+info.left+'번';list.append(hint);
   }
@@ -1265,9 +1272,9 @@ const TAG_LINE = {
 };
 
 /* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
-function replayRecord(id){
+function replayRecord(id,done=()=>{}){
   if(modalOpen()||mode!=='social'||!sceneNow(app.catalog,app.game()).past.some(e=>e.id===id))return false;
-  const opened=story.play([catalogScenePresentation(id,app.catalog)],()=>{},{replay:true});
+  const opened=story.play([catalogScenePresentation(id,app.catalog)],done,{replay:true});
   if(opened)armHistory();
   return opened;
 }

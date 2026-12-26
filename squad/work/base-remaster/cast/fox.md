@@ -775,9 +775,9 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_17"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "fox"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
 event: "plaza_or_optional_ambient"
 condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
@@ -788,7 +788,7 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "짧은 생활 반응 — 성격·일상/친근함"
 conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
-lines: [{"who":"fox","text":"팔은 튼튼한데 매듭은 영 안 되네요. 이거 좀 봐 줄래요?"}]
+lines: [{"who":"narr","text":"모루가 앞치마 끈과 씨름하고 있었다."},{"who":"fox","text":"팔은 튼튼한데 매듭은 영 안 되네요."},{"who":"fox","text":"이거 좀 봐 줄래요?"}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"

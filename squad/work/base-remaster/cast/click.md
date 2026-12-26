@@ -38,7 +38,7 @@
 - 사고 당시 대기 방송을 맡았고 사고 후 공원을 떠났다. C1 송신탑 불빛은 밤 방송 복선일 뿐이다. C2-P01 종료 뒤 현실 놀이공원에서 자발적으로 목소리를 찾아온 딸깍 발견, C2-P05 운영 책임의 단서 별도 공개. 마지막 방송·촌장 자인·41명과 하루의 배웅을 유지. 실제 공개 매체는 월드 상세에서 결정한다.
 - C2-P01 종료 뒤 NPC 발견 및 이후 마을 정착 → 전투 소유 독립 → 편성/강화. **C1 실제 모든 캠페인 레벨 3성 AND C2 실제 모든 캠페인 레벨 3성**일 때 히든 전투 동료 지급. C2 분량 미정. C3 순찰 불필요. 이전 저장 소급·재접속·마지막 별/엔딩 동일 정산 및 다중 획득은 멱등 처리. 엔딩 먼저 보게 할 추가 조건은 요구하지 않음; 최종 레벨 정산 시 보상과 장면 표시 분리, 엔딩 큐 먼저 표시할 수 있음. 기존 보유 권리·별·강화 상한 불변. NPC 등장 이전은 키트/실루엣/보상 항목/도감 빈칸·신호/랜덤·알림으로 히든 정체 노출 금지. NPC 정착 후에도 최초 획득 전까지 전투 가능성 숨김. 기존 allStars(d)의 한 회차 기준은 다른 기능에서 그대로 유지; 신규 조건 별도. mates.addSig/callOnce/givePick 등 선소유 우회 방지, 획득 이후 기존 성장 경로 합류 검토. 호출 확률/기존 권리 변경 별도 검증.
 - 마을: 기존 STORY.md 무전탑 방울·딸깍 공동 담당, 방울은 외부 통신/신호·호출·파견, 딸깍은 주민 방송/음향/녹음. C2-P01 마을 NPC 정착 뒤에는 마을 방어 중 대피와 확인된 안전 복귀를 주민에게 알리는 방송도 맡는다. 방울의 외부 무전·수비대 현장 연락과 별개이며 전투 소유·편성 및 선택 생활 컷 열람과 무관하다. 방어 사건의 대사는 SCENARIO에서만 관리한다. 광장 DJ·사회·신청곡(가사/실존곡 필요 없음). 쪽지는 의뢰·공지 원고, 딸깍은 읽어 준다. 광장 의뢰 게시판 통합 방향은 총괄 정합 후보, 강제 신규 시설/경제 없음. 으뜸에게 기존 연구소 갈래·무기/탄종 연구 역할 이관, lab.js 노트/두 갈래/원정 효과 보존, 기존 해금 시점/정산/신호 보상 유지 우선. 영차는 장비 설치·안전, 보리는 환자/치료, 딸깍을 물리학자/전자전 전문가/종합 연구자로 확장하지 않음.
-- 개인 인연: BR-N3 승인에 따라 실제 전투 소유 이후에만 인연1~5와 모닥불을 개방한다. NPC 발견·정착 후의 기본 일상/공동 장면/필수 서비스는 전투 소유와 독립. 미소유 시 덱/호출/출격 점수 및 선행 인연 점수·보상 없음. 점수 [0,10,30,60,100], p/s/q/t 의미, 선택 열람·스킵/재생 읽기 전용 보존. NPC/전투 구분이 히든 노출을 일으키지 않도록 UI 검토. 폐기된 미소유 인연 후보는 archive/pre-refactor/cast/click.md에 보존.
+- 개인 인연: **2026-12-26 사용자 결정으로 BR-N3의 ‘전투 소유 이후 개방’을 대체한다.** 마을 정착 장면(`br_click_settle`)을 본 뒤에는 전투 합류 전에도 인연1~5·일상 대화·모닥불 특별 대화를 연다. 합류 전 인연 점수는 대화(+2)와 특별 대화(+4/+8)로만 오르고, 덱·호출·출격 점수·성장은 전투 합류 뒤에 열린다. 점수 문턱은 다른 동료와 같은 0/40/120/240/400, p/s/q/t 의미, 선택 열람·스킵/재생 읽기 전용 보존. NPC/전투 구분이 히든 노출을 일으키지 않도록 UI 검토. 폐기된 미소유 인연 후보는 archive/pre-refactor/cast/click.md에 보존.
 
 ### 승인된 능력 구조 (수치·구현 HOLD)
 
@@ -291,13 +291,13 @@ compactFallback: "오늘 우리 데이트하는 날이잖아! …좀 더 가까�
 
 ```yaml
 sceneID: "br_click_camp_01"
-placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+placement: {"state":"approved","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 effectiveCondition: "D AND S AND O; 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=0"
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "CAMP_LINES.click[0] 신규 q 후보"
 event: "camp"
-condition: "D AND S AND (NPC 관계 자격 OR O); 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=0"
+condition: "정착 장면(br_click_settle)을 본 뒤 기존 모닥불 순번; 전투 합류 전에도 가능 AND campInfo.due AND 대상 click AND q=0"
 requiredJoins: []
 requiredSeen: ["br_click_discover"]
 cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -322,13 +322,13 @@ big: 0
 
 ```yaml
 sceneID: "br_click_camp_02"
-placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+placement: {"state":"approved","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 effectiveCondition: "D AND S AND O; 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=1"
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "CAMP_LINES.click[1] 신규 q 후보"
 event: "camp"
-condition: "D AND S AND (NPC 관계 자격 OR O); 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=1"
+condition: "정착 장면(br_click_settle)을 본 뒤 기존 모닥불 순번; 전투 합류 전에도 가능 AND campInfo.due AND 대상 click AND q=1"
 requiredJoins: []
 requiredSeen: ["br_click_discover"]
 cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -353,13 +353,13 @@ big: 0
 
 ```yaml
 sceneID: "br_click_camp_03"
-placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+placement: {"state":"approved","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 effectiveCondition: "D AND S AND O; 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=2"
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "CAMP_LINES.click[2] 신규 q 후보"
 event: "camp"
-condition: "D AND S AND (NPC 관계 자격 OR O); 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=2"
+condition: "정착 장면(br_click_settle)을 본 뒤 기존 모닥불 순번; 전투 합류 전에도 가능 AND campInfo.due AND 대상 click AND q=2"
 requiredJoins: []
 requiredSeen: ["br_click_discover"]
 cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -384,9 +384,9 @@ big: 0
 
 ```yaml
 sceneID: "br_click_daily_morning"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 날씨 언급 실제 조건 또는 삭제"
@@ -397,7 +397,7 @@ location: "무전탑"
 cast: ["narr","click"]
 purpose: "아침 방송"
 conflictActionDecision: ["상황 또는 실제 사건 확인","아침 방송","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"오늘 아침 주민 방송."},{"who":"click","text":"숫자마을 야호~! 오늘 날씨 좋으면 빨래도 널어요. 이따 광장에서 봐요!"}]
+lines: [{"who":"narr","text":"아침부터 마을 스피커가 켜졌다."},{"who":"click","text":"우리 마을 야호~! 오늘 날씨 좋으면 빨래도 널어요."},{"who":"click","text":"이따 광장에서 봐요!"},{"who":"narr","text":"광장에 나가니 딸깍이 벌써 와서 손을 흔들었다."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -405,16 +405,16 @@ variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. �
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "숫자마을 야호~! 오늘 날씨 좋으면 빨래도 널어요. 이따 광장에서 봐요!"
+compactFallback: "우리 마을 야호~! 오늘 날씨 좋으면 빨래도 널어요. 이따 광장에서 봐요!"
 ```
 
 ### br_click_daily_food — 빵 한 조각
 
 ```yaml
 sceneID: "br_click_daily_food"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 소품·식당 미지원 시 광장 간식"
@@ -425,7 +425,7 @@ location: "식당 앞"
 cast: ["narr","click"]
 purpose: "빵 한 조각"
 conflictActionDecision: ["상황 또는 실제 사건 확인","빵 한 조각","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"빵을 두 조각으로 나눔."},{"who":"click","text":"이거 진짜 맛있어! 지휘관 씨, 먹어 봐. 아, 나 먹던 건 말고 이쪽!"}]
+lines: [{"who":"narr","text":"딸깍이 빵을 두 조각으로 나눴다."},{"who":"click","text":"이거 진짜 맛있어! 지휘관 씨, 먹어 봐."},{"who":"click","text":"아, 나 먹던 건 말고 이쪽!"},{"who":"narr","text":"이미 한 입 베어 문 뒤였다."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -440,9 +440,9 @@ compactFallback: "이거 진짜 맛있어! 지휘관 씨, 먹어 봐. 아, 나 �
 
 ```yaml
 sceneID: "br_click_daily_fashion"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 평상시 비경보"
@@ -453,7 +453,7 @@ location: "광장"
 cast: ["narr","click"]
 purpose: "오늘의 비주얼"
 conflictActionDecision: ["상황 또는 실제 사건 확인","오늘의 비주얼","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"반짝이는 금속 판에 얼굴을 비춰 봄."},{"who":"click","text":"어머, 오늘 나 좀 예쁘지 않아? 아, 어제도 예뻤구나."}]
+lines: [{"who":"narr","text":"딸깍이 반짝이는 금속판에 얼굴을 비춰 봤다."},{"who":"click","text":"어머, 오늘 나 좀 예쁘지 않아?"},{"who":"click","text":"아, 어제도 예뻤구나."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -468,9 +468,9 @@ compactFallback: "어머, 오늘 나 좀 예쁘지 않아? 아, 어제도 예뻤
 
 ```yaml
 sceneID: "br_click_daily_shop"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 상점 실제 개방"
@@ -481,7 +481,7 @@ location: "상점"
 cast: ["narr","click"]
 purpose: "색깔별로"
 conflictActionDecision: ["상황 또는 실제 사건 확인","색깔별로","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"천 조각을 색깔별로 펼침."},{"who":"click","text":"에? 이거 색깔별로 있어? 하나만 사면 다른 색 계속 생각나는데."}]
+lines: [{"who":"narr","text":"딸깍이 천 조각을 색깔별로 펼쳤다."},{"who":"click","text":"에? 이거 색깔별로 있어?"},{"who":"click","text":"하나만 사면 다른 색 계속 생각나는데."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -496,9 +496,9 @@ compactFallback: "에? 이거 색깔별로 있어? 하나만 사면 다른 색 �
 
 ```yaml
 sceneID: "br_click_daily_money"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 개인 생활 농담; 플레이어 재화 실제 차감 없음"
@@ -509,7 +509,7 @@ location: "상점 앞"
 cast: ["narr","click"]
 purpose: "아까는 있었는데"
 conflictActionDecision: ["상황 또는 실제 사건 확인","아까는 있었는데","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"빈 주머니를 뒤적임."},{"who":"click","text":"에? 나 돈 없어? 아까까진 있었는데?"}]
+lines: [{"who":"narr","text":"딸깍이 빈 주머니를 뒤적였다."},{"who":"click","text":"에? 나 돈 없어? 아까까진 있었는데?"},{"who":"narr","text":"품에 색깔별 천이 한 아름이었다."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -524,9 +524,9 @@ compactFallback: "에? 나 돈 없어? 아까까진 있었는데?"
 
 ```yaml
 sceneID: "br_click_daily_town"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 해당 시설 실제 존재 때만; 대체 '이 동네 좋다~'"
@@ -537,7 +537,7 @@ location: "광장"
 cast: ["narr","click"]
 purpose: "우리 동네"
 conflictActionDecision: ["상황 또는 실제 사건 확인","우리 동네","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"마을을 둘러보다 벤치를 가리킴."},{"who":"click","text":"여기 벤치까지 생겼어? 어머, 우리 동네 갈수록 예뻐지는데?"}]
+lines: [{"who":"narr","text":"딸깍이 마을을 둘러보다 벤치를 가리켰다."},{"who":"click","text":"여기 벤치까지 생겼어?"},{"who":"click","text":"어머, 우리 동네 갈수록 예뻐지는데?"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -552,9 +552,9 @@ compactFallback: "여기 벤치까지 생겼어? 어머, 우리 동네 갈수록
 
 ```yaml
 sceneID: "br_click_daily_plaza"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 군중 없으면 의자만 가리킴"
@@ -565,7 +565,7 @@ location: "광장"
 cast: ["narr","click"]
 purpose: "자리 있어요"
 conflictActionDecision: ["상황 또는 실제 사건 확인","자리 있어요","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"주민에게 빈 의자를 내어 줌."},{"who":"click","text":"여기 자리 있어요! 아, 처음 뵙죠? 그럼 지금부터 친구 해요!"}]
+lines: [{"who":"narr","text":"딸깍이 빈 의자를 내밀며 처음 보는 주민을 불렀다."},{"who":"click","text":"여기 자리 있어요! 아, 처음 뵙죠?"},{"who":"click","text":"그럼 지금부터 친구 해요!"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -580,9 +580,9 @@ compactFallback: "여기 자리 있어요! 아, 처음 뵙죠? 그럼 지금부�
 
 ```yaml
 sceneID: "br_click_daily_radio"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 가상 음반/곡 제목 없음, 실제 방송 서비스 조건"
@@ -593,7 +593,7 @@ location: "무전탑"
 cast: ["narr","click"]
 purpose: "신청곡 통"
 conflictActionDecision: ["상황 또는 실제 사건 확인","신청곡 통","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"주민이 남긴 종이를 읽음."},{"who":"click","text":"어~ 이 곡 아는데! 저녁에 틀어 드릴게요. 놀러 오세요!"}]
+lines: [{"who":"narr","text":"딸깍이 신청곡 통에서 종이를 꺼내 읽었다."},{"who":"click","text":"어~ 이 곡 아는데!"},{"who":"click","text":"저녁에 틀어 드릴게요. 놀러 오세요!"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -608,9 +608,9 @@ compactFallback: "어~ 이 곡 아는데! 저녁에 틀어 드릴게요. 놀러 
 
 ```yaml
 sceneID: "br_click_daily_record"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 주민 방송 음향 점검; 사고 단서 수집·해독 없음"
@@ -621,7 +621,7 @@ location: "무전탑"
 cast: ["narr","click"]
 purpose: "잡음 제거"
 conflictActionDecision: ["상황 또는 실제 사건 확인","잡음 제거","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"헤드폰을 쓰고 주민 방송의 소리를 점검한다."},{"who":"click","text":"잠깐만. 여기 소리 겹쳤어. 다시 들어 볼게."}]
+lines: [{"who":"narr","text":"딸깍이 헤드폰을 쓰고 방송 소리를 점검했다."},{"who":"click","text":"잠깐만. 여기 소리 겹쳤어. 다시 들어 볼게."},{"who":"narr","text":"스피커에서 내 하품 소리가 나왔다."},{"who":"click","text":"아~ 이건 안 지울래."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -636,9 +636,9 @@ compactFallback: "잠깐만. 여기 소리 겹쳤어. 다시 들어 볼게."
 
 ```yaml
 sceneID: "br_click_daily_notice"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 쪽지 실제 현장 불필요; 공지 내용은 기존 실제 상태"
@@ -649,7 +649,7 @@ location: "무전탑"
 cast: ["narr","click"]
 purpose: "공지 읽기"
 conflictActionDecision: ["상황 또는 실제 사건 확인","공지 읽기","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"쪽지의 공지 원고를 펼침."},{"who":"click","text":"주민 여러분~ 오늘 공지 있어요! 아, 이건 꼭 끝까지 들어 주세요."}]
+lines: [{"who":"narr","text":"딸깍이 쪽지의 공지 원고를 펼쳤다."},{"who":"click","text":"주민 여러분~ 오늘 공지 있어요!"},{"who":"click","text":"아, 이건 꼭 끝까지 들어 주세요."},{"who":"narr","text":"원고는 여덟 장이었다."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -664,9 +664,9 @@ compactFallback: "주민 여러분~ 오늘 공지 있어요! 아, 이건 꼭 끝
 
 ```yaml
 sceneID: "br_click_daily_party"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 실제 축제 기능/시간 약속 없음"
@@ -677,7 +677,7 @@ location: "광장"
 cast: ["narr","click"]
 purpose: "저녁에 뭐 해"
 conflictActionDecision: ["상황 또는 실제 사건 확인","저녁에 뭐 해","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"남은 장식을 정리하다 사람들을 발견."},{"who":"click","text":"오늘 저녁 뭐 해? 나 아무 계획 없는데 같이 놀자!"}]
+lines: [{"who":"narr","text":"딸깍이 남은 장식을 정리하다 나를 발견했다."},{"who":"click","text":"오늘 저녁 뭐 해?"},{"who":"click","text":"나 아무 계획 없는데 같이 놀자!"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -692,9 +692,9 @@ compactFallback: "오늘 저녁 뭐 해? 나 아무 계획 없는데 같이 놀�
 
 ```yaml
 sceneID: "br_click_daily_rest"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 전투 결과 미단정"
@@ -705,7 +705,7 @@ location: "광장 벤치"
 cast: ["narr","click"]
 purpose: "잠깐 쉬어"
 conflictActionDecision: ["상황 또는 실제 사건 확인","잠깐 쉬어","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"음량을 낮추고 빈 자리를 가리킴."},{"who":"click","text":"힘들어? 그럼 여기 앉자. 아무것도 안 해도 돼."}]
+lines: [{"who":"narr","text":"딸깍이 음악 소리를 줄이고 옆자리를 톡톡 쳤다."},{"who":"click","text":"힘들어? 그럼 여기 앉자."},{"who":"click","text":"아무것도 안 해도 돼."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -720,9 +720,9 @@ compactFallback: "힘들어? 그럼 여기 앉자. 아무것도 안 해도 돼."
 
 ```yaml
 sceneID: "br_click_daily_return"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Candidate relation gating only after combat ownership; NPC basic pool independent.","Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Candidate relation gating only after combat ownership; NPC basic pool independent.","Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 실제 귀환, 승리 단정 금지"
@@ -733,7 +733,7 @@ location: "귀환 장소"
 cast: ["narr","click"]
 purpose: "왔다~!"
 conflictActionDecision: ["상황 또는 실제 사건 확인","왔다~!","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"돌아온 지휘관에게 손을 흔듦."},{"who":"click","text":"왔다~! 나 진짜 심심했잖아. 일단 밥 먹었어?"}]
+lines: [{"who":"narr","text":"마을로 돌아오자 딸깍이 손을 흔들었다."},{"who":"click","text":"왔다~! 나 진짜 심심했잖아."},{"who":"click","text":"일단 밥 먹었어?"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -748,9 +748,9 @@ compactFallback: "왔다~! 나 진짜 심심했잖아. 일단 밥 먹었어?"
 
 ```yaml
 sceneID: "br_click_daily_night"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 비경보/모닥불 가능"
@@ -761,7 +761,7 @@ location: "모닥불"
 cast: ["narr","click"]
 purpose: "좀 더 놀자"
 conflictActionDecision: ["상황 또는 실제 사건 확인","좀 더 놀자","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"앉아 있는 사람들에게 빈 컵을 내밂."},{"who":"click","text":"아~ 집에 가기 싫다. 조금만 더 놀자. 졸리면 먼저 가도 돼!"}]
+lines: [{"who":"narr","text":"딸깍이 모닥불 옆 사람들에게 컵을 하나씩 돌렸다."},{"who":"click","text":"아~ 집에 가기 싫다. 조금만 더 놀자."},{"who":"click","text":"졸리면 먼저 가도 돼!"},{"who":"narr","text":"그래 놓고 제일 먼저 잠들었다."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -776,9 +776,9 @@ compactFallback: "아~ 집에 가기 싫다. 조금만 더 놀자. 졸리면 먼
 
 ```yaml
 sceneID: "br_click_daily_rain"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 날씨 시스템 요구 없음; 상황 표현 지원될 때만"
@@ -789,7 +789,7 @@ location: "광장"
 cast: ["narr","click"]
 purpose: "빨래와 비"
 conflictActionDecision: ["상황 또는 실제 사건 확인","빨래와 비","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"비를 피해 천을 걷음."},{"who":"click","text":"아~ 아까 날씨 좋았는데! 이따 또 널면 되지 뭐."}]
+lines: [{"who":"narr","text":"갑자기 비가 와서 딸깍과 빨래를 안고 뛰어 들어왔다."},{"who":"click","text":"아~ 아까 날씨 좋았는데!"},{"who":"click","text":"이따 또 널면 되지 뭐."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -804,9 +804,9 @@ compactFallback: "아~ 아까 날씨 좋았는데! 이따 또 널면 되지 뭐.
 
 ```yaml
 sceneID: "br_click_daily_memo"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Candidate relation gating only after combat ownership; NPC basic pool independent.","Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Candidate relation gating only after combat ownership; NPC basic pool independent.","Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
 condition: "D AND S; 사진 시스템 없음"
@@ -817,7 +817,7 @@ location: "광장"
 cast: ["narr","click"]
 purpose: "오늘도 추억 하나"
 conflictActionDecision: ["상황 또는 실제 사건 확인","사진 없이 추억","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"딸깍이 장식 옆에 모인 사람들을 둘러본다."},{"who":"click","text":"아, 오늘 이 조합 너무 좋다! 다음에도 이렇게 놀자."}]
+lines: [{"who":"narr","text":"딸깍이 장식 옆에 모인 사람들을 둘러봤다."},{"who":"click","text":"아, 오늘 이 조합 너무 좋다!"},{"who":"click","text":"다음에도 이렇게 놀자."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -1140,9 +1140,9 @@ compactFallback: "할머니, 무슨 노래 좋아하세요?"
 
 ```yaml
 sceneID: "br_click_daily_brunch"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["A2 art candidate, not committed; optional long scene; avoid same-visit stacking."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["A2 art candidate, not committed; optional long scene; avoid same-visit stacking."]}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활 선택 확장 에피소드 후보; 기존 인연에서 이관, 점수/보상 없음"
 event: "idle"
 condition: "D AND S; 실제 방송/광장 현장 및 비경보"
@@ -1153,7 +1153,7 @@ location: "식당 앞 탁자/광장"
 cast: ["narr","click"]
 purpose: "브런치 야호"
 conflictActionDecision: ["두 사람 브런치","초대를 계속 늘려 자기 몫 사라짐","지휘관도 나누고 다음 모임을 기약"]
-lines: [{"who":"narr","text":"딸깍이 빵과 음료를 예쁘게 차려 놓았다. 지휘관을 발견하고 손짓한다."},{"who":"click","text":"앉아! 우리 브런치 하자. 나 이거 차리는 데 한참 걸렸어."},{"who":"narr","text":"지나가는 주민을 보자 딸깍이 손을 흔든다."},{"who":"click","text":"어머, 안 먹었어요? 여기 앉아요!"},{"who":"narr","text":"딸깍은 또 다른 주민을 부른다. 빵을 반으로, 다시 반으로 나눈다. 어느새 탁자 주위가 가득하다."},{"who":"click","text":"잠깐만. 나 오늘 빵 한 입도 못 먹었어."},{"who":"narr","text":"지휘관이 남겨 둔 자기 빵을 반으로 나눠 건넨다."},{"who":"click","text":"아~ 뭐야, 나 지금 되게 감동했잖아."},{"who":"click","text":"근데 다음엔 큰 탁자 쓰자. 사람 더 부르게!"}]
+lines: [{"who":"narr","text":"딸깍이 빵과 음료를 예쁘게 차려 놓고 손짓했다."},{"who":"click","text":"앉아! 우리 브런치 하자."},{"who":"click","text":"나 이거 차리는 데 한참 걸렸어."},{"who":"narr","text":"지나가는 주민을 보자 딸깍이 또 손을 흔들었다."},{"who":"click","text":"어머, 안 먹었어요? 여기 앉아요!"},{"who":"narr","text":"빵을 반으로, 또 반으로 나눴다. 탁자가 꽉 찼다."},{"who":"click","text":"잠깐만. 나 오늘 빵 한 입도 못 먹었어."},{"who":"narr","text":"남겨 둔 내 빵을 반으로 나눠 건넸다."},{"who":"click","text":"아~ 뭐야, 나 지금 되게 감동했잖아."},{"who":"click","text":"근데 다음엔 큰 탁자 쓰자. 사람 더 부르게!"}]
 cue: "A1 선택 생활 컷: 빵을 나누고 빈 접시. P1."
 estimatedReadingSeconds: 33
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -1168,9 +1168,9 @@ compactFallback: "나 오늘 빵 한 입도 못 먹었어. …아~ 뭐야, 감�
 
 ```yaml
 sceneID: "br_click_daily_requests"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context","notes":["A2 art candidate, not committed; optional long scene; avoid same-visit stacking."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context","notes":["A2 art candidate, not committed; optional long scene; avoid same-visit stacking."]}
 owner: "click"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC 생활 선택 확장 에피소드 후보; 기존 인연에서 이관, 점수/보상 없음"
 event: "idle"
 condition: "D AND S; 실제 방송/광장 현장 및 비경보"
@@ -1181,7 +1181,7 @@ location: "무전탑 방송 책상"
 cast: ["narr","click"]
 purpose: "신청곡 받아요"
 conflictActionDecision: ["평범한 주민 사연","남의 일인데도 눈물과 웃음","감사를 직접 나누자고 권함"]
-lines: [{"who":"narr","text":"딸깍은 신청곡 종이 몇 장을 펼친다. 한 주민이 멀리 일하러 간 친구에게 잘 지내냐고 물어 달라는 짧은 쪽지를 남겼다."},{"who":"click","text":"어~ 저도 그분 요즘 못 뵀는데. 듣고 계시려나?"},{"who":"narr","text":"다음 종이는 매일 아침 밥을 챙겨 주는 이웃에게 고맙다는 내용이다."},{"who":"click","text":"아, 잠깐만. 나 오늘 화장 진짜 잘됐는데…"},{"who":"narr","text":"딸깍이 눈가를 톡톡 두드리며 지휘관에게 손을 내민다. 지휘관이 휴지를 건넨다."},{"who":"click","text":"아~ 이런 사연 너무 좋아. 두 분 서로 아시는 거죠?"},{"who":"narr","text":"딸깍은 다시 마이크를 켠다."},{"who":"click","text":"두 분, 이 방송 끝나면 같이 밥 한번 드세요. 저도 갈래요!"},{"who":"narr","text":"딸깍이 웃으며 다음 종이를 펼친다."}]
+lines: [{"who":"narr","text":"딸깍이 신청곡 종이를 펼쳤다. 사연도 적혀 있었다."},{"who":"narr","text":"멀리 일하러 간 친구에게 잘 지내냐고 묻는 글이었다."},{"who":"click","text":"어~ 저도 그분 요즘 못 뵀는데. 듣고 계시려나?"},{"who":"narr","text":"다음은 매일 아침밥을 챙겨 주는 이웃에게 고맙다는 글이었다."},{"who":"click","text":"아, 잠깐만. 나 오늘 화장 진짜 잘됐는데…"},{"who":"narr","text":"딸깍이 눈가를 두드리며 손을 내밀었다. 휴지를 건넸다."},{"who":"click","text":"아~ 이런 사연 너무 좋아. 두 분 서로 아시는 거죠?"},{"who":"narr","text":"딸깍이 다시 마이크를 켰다."},{"who":"click","text":"두 분, 이 방송 끝나면 같이 밥 한번 드세요."},{"who":"click","text":"저도 갈래요!"}]
 cue: "A1 선택 생활 컷: 신청 사연, 휴지, 눈물 맺힌 웃음. P1."
 estimatedReadingSeconds: 37
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."

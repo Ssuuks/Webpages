@@ -20888,13 +20888,6 @@
               }
             },
             {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_mungchi_daily_03"
-              }
-            },
-            {
               "kind": "any",
               "children": [
                 {
@@ -21488,13 +21481,6 @@
               }
             },
             {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_mungchi_daily_11"
-              }
-            },
-            {
               "kind": "any",
               "children": [
                 {
@@ -21657,13 +21643,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:mungchi"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_mungchi_daily_13"
               }
             },
             {
@@ -21830,13 +21809,6 @@
               }
             },
             {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_mungchi_daily_16"
-              }
-            },
-            {
               "kind": "any",
               "children": [
                 {
@@ -22000,13 +21972,6 @@
               }
             },
             {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_mungchi_daily_18"
-              }
-            },
-            {
               "kind": "any",
               "children": [
                 {
@@ -22131,6 +22096,91 @@
               "slot": "center",
               "art": "clean:mungchi",
               "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_mungchi_daily_15",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/mungchi.md",
+        "regionId": "C2-P06",
+        "fingerprint": "dfe960eb9bbd3093",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_mungchi_daily_15",
+        "trigger": "event",
+        "priority": 700,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:mungchi"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:mungchi"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:ending2"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "signature"
             }
           ]
         }
@@ -23762,13 +23812,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_fox_daily_03"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-owned",
                 "id": "mate:bori"
               }
@@ -23849,13 +23892,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:fox"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_fox_daily_04"
               }
             },
             {
@@ -24240,13 +24276,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_fox_daily_09"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:fox"
               }
@@ -24548,13 +24577,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_fox_daily_13"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:fox"
               }
@@ -24704,13 +24726,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_fox_daily_15"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:fox"
               }
@@ -24809,6 +24824,101 @@
       "visuals": [
         {
           "background": "town-plaza",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_fox_daily_17",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/fox.md",
+        "regionId": "C2-P01",
+        "fingerprint": "42a2b717c9d27075",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_fox_daily_17",
+        "trigger": "event",
+        "priority": 701,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:fox"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:fox"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-soup",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-soup",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -27143,13 +27253,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_bori_daily_09"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:bori"
               }
@@ -27564,6 +27667,185 @@
               "slot": "center",
               "art": "clean:bori",
               "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_bori_daily_13",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/bori.md",
+        "regionId": "C2-P01",
+        "fingerprint": "0016fb7ffd08af97",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_bori_daily_13",
+        "trigger": "event",
+        "priority": 702,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:bori"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:bori"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_bori_daily_16",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/bori.md",
+        "regionId": "C2-P04",
+        "fingerprint": "27290cdaf57a6a37",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_bori_daily_16",
+        "trigger": "event",
+        "priority": 703,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:bori"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:bori"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 55
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "happy"
             }
           ]
         }
@@ -28706,6 +28988,63 @@
       "visualDirection": "VN-I03"
     },
     {
+      "id": "br_nabi_camp_03",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/nabi.md",
+        "regionId": "C2-P02",
+        "fingerprint": "cd39c366d5743b8c",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_nabi_camp_03",
+        "trigger": "event",
+        "priority": 723,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "camp:nabi:2"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:dawn2_2"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
       "id": "br_nabi_daily_01",
       "publish": true,
       "source": {
@@ -28967,13 +29306,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_nabi_daily_03"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:nabi"
               }
@@ -29201,13 +29533,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_nabi_daily_06"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:nabi"
               }
@@ -29352,13 +29677,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:nabi"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_nabi_daily_08"
               }
             },
             {
@@ -29515,13 +29833,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:nabi"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_nabi_daily_11"
               }
             },
             {
@@ -29846,13 +30157,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_nabi_daily_15"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-owned",
                 "id": "mate:fox"
               }
@@ -29938,13 +30242,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_nabi_daily_16"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:nabi"
               }
@@ -30016,13 +30313,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_nabi_daily_18"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:nabi"
               }
@@ -30060,6 +30350,291 @@
               "slot": "center",
               "art": "clean:nabi",
               "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_nabi_daily_10",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/nabi.md",
+        "regionId": "C2-P01",
+        "fingerprint": "40137e113a57ff27",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_nabi_daily_10",
+        "trigger": "event",
+        "priority": 704,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:nabi"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_nabi_daily_17",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/nabi.md",
+        "regionId": "C2-P04",
+        "fingerprint": "c9e3269109c224c4",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_nabi_daily_17",
+        "trigger": "event",
+        "priority": 705,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:nabi"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 55
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_nabi_daily_20",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/nabi.md",
+        "regionId": "C2-P04",
+        "fingerprint": "25d2ace391870051",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_nabi_daily_20",
+        "trigger": "event",
+        "priority": 706,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:nabi"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 55
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
             }
           ]
         }
@@ -32207,13 +32782,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_penguin_daily_09"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:penguin"
               }
@@ -32436,13 +33004,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:penguin"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_penguin_daily_12"
               }
             },
             {
@@ -32772,13 +33333,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_penguin_daily_16"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-owned",
                 "id": "mate:cat"
               }
@@ -32859,13 +33413,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:penguin"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_penguin_daily_17"
               }
             },
             {
@@ -33007,6 +33554,112 @@
               "slot": "center",
               "art": "clean:penguin",
               "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_penguin_daily_20",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/penguin.md",
+        "regionId": "C2-P01",
+        "fingerprint": "aa8cd9b278429872",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_penguin_daily_20",
+        "trigger": "event",
+        "priority": 707,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:penguin"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:penguin"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
             }
           ]
         }
@@ -35623,13 +36276,6 @@
               "kind": "fact",
               "fact": {
                 "kind": "scene-seen",
-                "id": "narrative-scene:br_cat_daily_03"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
                 "id": "dawn1_5"
               }
             },
@@ -35702,13 +36348,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:cat"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_cat_daily_04"
               }
             },
             {
@@ -36253,13 +36892,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_cat_daily_14"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:cat"
               }
@@ -36326,13 +36958,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:cat"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_cat_daily_15"
               }
             },
             {
@@ -36516,6 +37141,291 @@
       "visuals": [
         {
           "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_cat_daily_10",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/cat.md",
+        "regionId": "C2-P01",
+        "fingerprint": "bec72240f51d10bb",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_cat_daily_10",
+        "trigger": "event",
+        "priority": 708,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:cat"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:cat"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_cat_daily_11",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/cat.md",
+        "regionId": "C2-P01",
+        "fingerprint": "c472ed7aea988f74",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_cat_daily_11",
+        "trigger": "event",
+        "priority": 709,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:cat"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:cat"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_cat_daily_13",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/cat.md",
+        "regionId": "C2-P04",
+        "fingerprint": "ce8e71a4ddaf19b9",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_cat_daily_13",
+        "trigger": "event",
+        "priority": 710,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:cat"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:cat"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 55
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
           "actors": [
             {
               "who": "cat",
@@ -38559,13 +39469,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_sprite_daily_05"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "no-alarm"
               }
             },
@@ -38625,13 +39528,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:sprite"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_sprite_daily_06"
               }
             },
             {
@@ -38850,13 +39746,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:sprite"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_sprite_daily_09"
               }
             },
             {
@@ -39363,13 +40252,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_sprite_daily_17"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "no-alarm"
               }
             },
@@ -39469,6 +40351,196 @@
               "slot": "center",
               "art": "clean:sprite",
               "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_sprite_daily_12",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/sprite.md",
+        "regionId": "C2-P01",
+        "fingerprint": "d2c840b6f7388ac1",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_sprite_daily_12",
+        "trigger": "event",
+        "priority": 711,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:sprite"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:sprite"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_sprite_daily_18",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/sprite.md",
+        "regionId": "C2-P04",
+        "fingerprint": "91250bed5bb9af81",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_sprite_daily_18",
+        "trigger": "event",
+        "priority": 712,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:sprite"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:sprite"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 55
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "signature"
             }
           ]
         }
@@ -41103,13 +42175,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_newt_daily_04"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:newt"
               }
@@ -41410,13 +42475,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:newt"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_newt_daily_08"
               }
             },
             {
@@ -41727,13 +42785,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_newt_daily_13"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:newt"
               }
@@ -41878,13 +42929,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:newt"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_newt_daily_15"
               }
             },
             {
@@ -42044,13 +43088,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_newt_daily_17"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:newt"
               }
@@ -42124,13 +43161,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:newt"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_newt_daily_18"
               }
             },
             {
@@ -42243,6 +43273,101 @@
       "visuals": [
         {
           "background": "town-plaza",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_newt_daily_11",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/newt.md",
+        "regionId": "C2-P01",
+        "fingerprint": "89b869a6571b19fc",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_newt_daily_11",
+        "trigger": "event",
+        "priority": 713,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:newt"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:newt"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
           "actors": [
             {
               "who": "newt",
@@ -43813,13 +44938,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_puppy_daily_04"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:puppy"
               }
@@ -44120,13 +45238,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:puppy"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_puppy_daily_08"
               }
             },
             {
@@ -44437,13 +45548,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_puppy_daily_12"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:puppy"
               }
@@ -44666,13 +45770,6 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:puppy"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_puppy_daily_15"
               }
             },
             {
@@ -44926,13 +46023,6 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_puppy_daily_19"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
                 "kind": "member-present",
                 "id": "mate:puppy"
               }
@@ -45012,14 +46102,7 @@
               "kind": "fact",
               "fact": {
                 "kind": "scene-seen",
-                "id": "narrative-scene:br_puppy_daily_20"
-              }
-            },
-            {
-              "kind": "fact",
-              "fact": {
-                "kind": "scene-seen",
-                "id": "br_puppy_bond_05"
+                "id": "narrative-scene:br_puppy_bond_05"
               }
             },
             {
@@ -45111,7 +46194,7 @@
               "kind": "fact",
               "fact": {
                 "kind": "scene-seen",
-                "id": "br_puppy_bond_05"
+                "id": "narrative-scene:br_puppy_bond_05"
               }
             },
             {
@@ -45154,6 +46237,101 @@
               "slot": "center",
               "art": "clean:puppy",
               "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_puppy_daily_16",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/puppy.md",
+        "regionId": "C2-P01",
+        "fingerprint": "b6471e18eb24569f",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_puppy_daily_16",
+        "trigger": "event",
+        "priority": 714,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:puppy"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:puppy"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level",
+                "cycle": 2
+              },
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "signature"
             }
           ]
         }
@@ -46072,6 +47250,1718 @@
       "visualDirection": "VN-I03"
     },
     {
+      "id": "br_eutteum_daily_01",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "6a20d7cffc7cc48f",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "아침의 결손",
+        "trigger": "event",
+        "priority": 640,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_02",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "fb30eb098e0aa036",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "서랍의 철학",
+        "trigger": "event",
+        "priority": 641,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_03",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "b0a196ed850e013a",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "날씨 예보",
+        "trigger": "event",
+        "priority": 642,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_04",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "fa2bbb349d6a0eb4",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "산책",
+        "trigger": "event",
+        "priority": 643,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_05",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "61ff3430812c2878",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "간식 분배",
+        "trigger": "event",
+        "priority": 644,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_06",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "9fd2a581f12e5624",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "빈 종이",
+        "trigger": "event",
+        "priority": 645,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_07",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "390afa7653855654",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "좋은 질문",
+        "trigger": "event",
+        "priority": 646,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_08",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "925538f52f4a5f19",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "정정",
+        "trigger": "event",
+        "priority": 647,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_09",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "256664e7450849de",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "재현성",
+        "trigger": "event",
+        "priority": 648,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_10",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "b5ad0aae3788424c",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "귀류",
+        "trigger": "event",
+        "priority": 649,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_11",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "1ea2726c895e3b3b",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "음악",
+        "trigger": "event",
+        "priority": 650,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_12",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "c3d98d93a38897ea",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "독서",
+        "trigger": "event",
+        "priority": 651,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_13",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "090d156f2a28d981",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "책갈피",
+        "trigger": "event",
+        "priority": 652,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_14",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "ec6bb06fb77d9226",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "손님",
+        "trigger": "event",
+        "priority": 653,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_eutteum_bond_02"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_15",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "34c05c238c739e1d",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "점심 휴전",
+        "trigger": "event",
+        "priority": 654,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_16",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "ba555b6aba6292ef",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "비밀번호",
+        "trigger": "event",
+        "priority": 655,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_17",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "4f11549ff6c78ca9",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "대조군",
+        "trigger": "event",
+        "priority": 656,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_18",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "9f1391d2744be39a",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "작은 발견",
+        "trigger": "event",
+        "priority": 657,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_daily_19",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "152cc38744493d02",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "공동 서명",
+        "trigger": "event",
+        "priority": 658,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:eutteum"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_eutteum_bond_05"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_camp_01",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "5f4e19a45ede3b7d",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_eutteum_camp_01",
+        "trigger": "event",
+        "priority": 681,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "camp:eutteum:0"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_camp_02",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "f3fdd256f56ba8e6",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_eutteum_camp_02",
+        "trigger": "event",
+        "priority": 682,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "camp:eutteum:1"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_camp_03",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "1c87b4dc80c75f4c",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_eutteum_camp_03",
+        "trigger": "event",
+        "priority": 683,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "camp:eutteum:2"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
       "id": "br_click_bond_01",
       "publish": true,
       "source": {
@@ -46927,6 +49817,1762 @@
               "slot": "center",
               "art": "clean:click",
               "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_morning",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "7fc738ffec264902",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "아침 방송",
+        "trigger": "event",
+        "priority": 600,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_food",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "939ac9c90cc09766",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "빵 한 조각",
+        "trigger": "event",
+        "priority": 601,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_fashion",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "92deca2ea38393ca",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "오늘의 비주얼",
+        "trigger": "event",
+        "priority": 602,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_shop",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "197cb38bd54f3396",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "색깔별로",
+        "trigger": "event",
+        "priority": 603,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_money",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "6e87aefa856c2db6",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "아까는 있었는데",
+        "trigger": "event",
+        "priority": 604,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_town",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "f4fb0f837eeefa25",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "우리 동네",
+        "trigger": "event",
+        "priority": 605,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_plaza",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "c9767a5a65be0490",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "자리 있어요",
+        "trigger": "event",
+        "priority": 606,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_radio",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "d1728c598f20d90b",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "신청곡 통",
+        "trigger": "event",
+        "priority": 607,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_record",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "0316e95a4fbffc25",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "잡음 제거",
+        "trigger": "event",
+        "priority": 608,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_notice",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "f666274eff3cb842",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "공지 읽기",
+        "trigger": "event",
+        "priority": 609,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_party",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "3b019fb9355f9608",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "저녁에 뭐 해",
+        "trigger": "event",
+        "priority": 610,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_rest",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "0df29e6a5b731aba",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "잠깐 쉬어",
+        "trigger": "event",
+        "priority": 611,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_return",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "977b7c930450f07f",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "왔다~!",
+        "trigger": "event",
+        "priority": 612,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_night",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "96c9e41e2139cbff",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "좀 더 놀자",
+        "trigger": "event",
+        "priority": 613,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-campfire",
+          "actors": []
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_rain",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "6733fb5b5787552c",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "빨래와 비",
+        "trigger": "event",
+        "priority": 614,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_memo",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "594b803a2e642eac",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "오늘도 추억 하나",
+        "trigger": "event",
+        "priority": 615,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_brunch",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "86dcb892b6e419cd",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "브런치 야호",
+        "trigger": "event",
+        "priority": 616,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_daily_requests",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "b7e598bd95b15bb0",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "신청곡 받아요",
+        "trigger": "event",
+        "priority": 617,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "daily:click"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-broadcast",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_camp_01",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "043b3e0e27ffe466",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_click_camp_01",
+        "trigger": "event",
+        "priority": 691,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "camp:click:0"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_camp_02",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "e63084bff9bd69f7",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_click_camp_02",
+        "trigger": "event",
+        "priority": 692,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "camp:click:1"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_camp_03",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "80539a62e231fd05",
+        "approval": "user-approved-2026-12-26-daily"
+      },
+      "runtime": {
+        "title": "br_click_camp_03",
+        "trigger": "event",
+        "priority": 693,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "camp:click:2"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "scene-seen",
+                "id": "narrative-scene:br_click_settle"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-campfire",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
             }
           ]
         }

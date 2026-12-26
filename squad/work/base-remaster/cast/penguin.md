@@ -853,9 +853,9 @@ canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MAT
 
 ```yaml
 sceneID: "br_penguin_daily_20"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"penguin","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"penguin","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "penguin"
-status: "proposed"
+status: "approved"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
 event: "daily_20"
 condition: "joined(penguin) AND 현장 가능 AND NOT alarm AND 실제 board 도착/행동; station 가능"
@@ -866,7 +866,7 @@ location: "board 실제 열린 station"
 cast: ["penguin"]
 purpose: "생활 — board"
 conflictActionDecision: ["해당 실제 조건 또는 생활 상황 확인","방울이 반응","다음 행동 또는 관계의 의미 표현"]
-lines: [{"who":"penguin","text":"오늘은 좋은 소식 없냐구요? 다들 평소처럼 지내고 있잖아요. 저는 그것도 좋아요."}]
+lines: [{"who":"narr","text":"방울의 무전기가 온종일 조용했다."},{"who":"penguin","text":"오늘은 좋은 소식 없냐고요?"},{"who":"penguin","text":"다들 평소처럼 지내고 있잖아요."},{"who":"penguin","text":"저는 그것도 좋아요."}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"

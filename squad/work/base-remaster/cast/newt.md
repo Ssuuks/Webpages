@@ -628,9 +628,9 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_newt_daily_11"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"newt","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"newt","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "newt"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
 event: "daily_11"
 condition: "joined(newt) AND 현장 가능 AND NOT alarm AND 안전 장소 AND 휴식 식사 자리"
@@ -641,7 +641,7 @@ location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]
 purpose: "술보다 안주"
 conflictActionDecision: ["상황: 술보다 안주","대사와 행동으로 반응","해당 장면 안에서 마무리"]
-lines: [{"who":"newt","text":"허허, 오늘 안주가 기가 막히구먼! 술 안 마시는 양반도 이건 꼭 먹어 보게."}]
+lines: [{"who":"narr","text":"영차가 안주 접시를 내 앞으로 밀었다."},{"who":"newt","text":"허허, 오늘 안주가 기가 막히구먼!"},{"who":"newt","text":"술 안 마시는 양반도 이건 꼭 먹어 보게."}]
 cue: "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"

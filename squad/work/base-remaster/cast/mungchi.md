@@ -716,9 +716,9 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 
 ```yaml
 sceneID: "br_mungchi_daily_15"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"mungchi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"mungchi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "mungchi"
-status: "proposed"
+status: "approved"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
 event: "plaza_visit_line"
 condition: "joined(mungchi) AND plazaOpen AND 오늘 방문자=mungchi"
@@ -729,7 +729,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "여가"
 conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
-lines: [{"who":"mungchi","text":"퍼레이드 음악만 들으면 나도 모르게 몸이 움직인다니까. 한번 보여 줘?"}]
+lines: [{"who":"narr","text":"광장에서 퍼레이드 음악이 흘러나왔다."},{"who":"mungchi","text":"퍼레이드 음악만 들으면 나도 모르게 몸이 움직인다니까."},{"who":"mungchi","text":"한번 보여 줘?"}]
 cue: "박수 두 번"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"

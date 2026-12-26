@@ -617,9 +617,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_10"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "cat"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 생활 후보"
 event: "daily_10"
 condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
@@ -630,7 +630,7 @@ location: "board"
 cast: ["cat"]
 purpose: "소풍"
 conflictActionDecision: ["장면의 실제 조건 확인","소풍에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"소풍 준비는 다 끝났어요. …참가자를 모집하는 걸 깜빡했군요."}]
+lines: [{"who":"narr","text":"쪽지 옆에 돗자리와 도시락이 쌓여 있었다."},{"who":"cat","text":"소풍 준비는 다 끝났어요."},{"who":"cat","text":"…참가자를 모집하는 걸 깜빡했군요."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -643,9 +643,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_11"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "cat"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 생활 후보"
 event: "daily_11"
 condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
@@ -656,7 +656,7 @@ location: "board2"
 cast: ["cat"]
 purpose: "종이비행기"
 conflictActionDecision: ["장면의 실제 조건 확인","종이비행기에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"이건 결재 서류가 아닙니다. 잘 날아가는 종이를 골라 놓은 거예요."}]
+lines: [{"who":"narr","text":"쪽지가 종이를 한 장씩 팔랑여 보고 있었다."},{"who":"cat","text":"이건 결재 서류가 아닙니다."},{"who":"cat","text":"잘 날아가는 종이를 골라 놓은 거예요."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -695,9 +695,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_13"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "cat"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 생활 후보"
 event: "daily_13"
 condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
@@ -708,7 +708,7 @@ location: "steps"
 cast: ["cat"]
 purpose: "박수"
 conflictActionDecision: ["장면의 실제 조건 확인","박수에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"박수 소리가 마음에 들어요. 모두 기다리던 일이 잘 끝났다는 소리잖아요."}]
+lines: [{"who":"narr","text":"광장 저쪽에서 박수 소리가 들려왔다."},{"who":"cat","text":"박수 소리가 마음에 들어요."},{"who":"cat","text":"모두 기다리던 일이 잘 끝났다는 소리잖아요."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"

@@ -688,9 +688,9 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_13"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "bori"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
 condition: "settled(bori) AND 실제 현장 가능·비경보"
@@ -701,7 +701,7 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "귀여운 취향"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"이 아이는 화나면 몸이 동그래져요. 너무 귀엽지 않아요?"}]
+lines: [{"who":"narr","text":"보리가 그림 속 몬스터를 가리켰다."},{"who":"bori","text":"이 아이는 화나면 몸이 동그래져요."},{"who":"bori","text":"너무 귀엽지 않아요?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
@@ -766,9 +766,9 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_16"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "bori"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
 condition: "settled(bori) AND 실제 현장 가능·비경보"
@@ -779,7 +779,7 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "개인적 즐거움"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"가끔은 아무 생각 없이 맛있는 거 먹는 게 제일 좋아요."}]
+lines: [{"who":"narr","text":"보리가 모처럼 수첩 없이 밥을 먹고 있었다."},{"who":"bori","text":"가끔은 아무 생각 없이 맛있는 거 먹는 게 제일 좋아요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"

@@ -134,7 +134,7 @@ export function initCamp(d) {
 }
 export function campWho(d) {
   const pool = MATE_IDS.filter((id) => {
-    if (!joined(d, id)) return false;
+    if (!bonding(d, id)) return false;
     const m = peekBond(d, id), line = CAMP_LINES[id] && CAMP_LINES[id][m.q | 0];
     return !!line && lineOpen(d, line);
   });
@@ -211,7 +211,7 @@ export function bondInfo(d, id) {
     next: lv >= BOND.need.length ? null : BOND.need[lv],
     ready: score > lv,
     wait,
-    gains: joined(d, id) ? bondGains(d) : { ...bondGains(d), lead: 0, sup: 0, camp: null },   // 합류 전에는 대화로만 쌓는다
+    gains: joined(d, id) ? bondGains(d) : { ...bondGains(d), lead: 0, sup: 0 },   // 합류 전에는 대화로만 쌓는다
     perks: { deco: score >= 2 ? `mate_${id}` : '', pair: lv >= 3, win: lv >= 4, shout: lv >= 5 },
     lines: (BOND_LINES[id] || []).slice(0, lv).map((ln) => ln.text),
   };

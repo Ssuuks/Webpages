@@ -313,9 +313,9 @@ big: 0
 
 ```yaml
 sceneID: "br_nabi_camp_03"
-placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+placement: {"state":"approved","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "nabi"
-status: "proposed"
+status: "approved"
 runtimeMapping: "CAMP_LINES.nabi[2] 기존 q/답/big 유지"
 event: "camp_question"
 condition: "joined(nabi) AND 기존 campWho/campInfo/q 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
@@ -575,9 +575,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_10"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "nabi"
-status: "proposed"
+status: "approved"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
 event: "plaza_visit"
 condition: "joined(nabi) AND present(nabi) AND 기존 plaza guard AND quiet AND 일반 광장; 새 아이템 없음"
@@ -588,7 +588,7 @@ location: "열린 광장/실제 station"
 cast: ["nabi"]
 purpose: "분홍"
 conflictActionDecision: ["일반 광장; 새 아이템 없음","기존 리본의 취향","한 줄 반응"]
-lines: [{"who":"nabi","text":"분홍색이 좋아. 의외야?"}]
+lines: [{"who":"narr","text":"나비의 머리핀에 눈길이 갔다."},{"who":"nabi","text":"분홍색이 좋아."},{"who":"nabi","text":"의외야?"}]
 cue: "기본 표정/필요 시 소품은 후보"
 estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -757,9 +757,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_17"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "nabi"
-status: "proposed"
+status: "approved"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
 event: "plaza_visit"
 condition: "joined(nabi) AND present(nabi) AND 기존 plaza guard AND quiet AND 식사 제공 컷 후보; 소품 미지원 HOLD"
@@ -770,7 +770,7 @@ location: "열린 광장/실제 station"
 cast: ["nabi"]
 purpose: "밥 선택"
 conflictActionDecision: ["식사 제공 컷 후보; 소품 미지원 HOLD","작은 취향","한 줄 반응"]
-lines: [{"who":"nabi","text":"바삭한 쪽 줘. 그게 더 맛있어."}]
+lines: [{"who":"narr","text":"빵을 반으로 갈랐다. 나비가 손을 내밀었다."},{"who":"nabi","text":"바삭한 쪽 줘."},{"who":"nabi","text":"그게 더 맛있어."}]
 cue: "기본 표정/필요 시 소품은 후보"
 estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -835,9 +835,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_20"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "nabi"
-status: "proposed"
+status: "approved"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
 event: "plaza_visit"
 condition: "joined(nabi) AND present(nabi) AND 기존 plaza guard AND quiet AND 광장 중립"
@@ -848,7 +848,7 @@ location: "열린 광장/실제 station"
 cast: ["nabi"]
 purpose: "졸린 눈"
 conflictActionDecision: ["광장 중립","외형과 성격","한 줄 반응"]
-lines: [{"who":"nabi","text":"눈 뜨고 있어. 이게 뜬 거야."}]
+lines: [{"who":"narr","text":"나비의 눈이 거의 감겨 있었다."},{"who":"nabi","text":"눈 뜨고 있어."},{"who":"nabi","text":"이게 뜬 거야."}]
 cue: "기본 표정/필요 시 소품은 후보"
 estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"

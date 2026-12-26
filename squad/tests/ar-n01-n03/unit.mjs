@@ -13,7 +13,7 @@ import {compileCatalog} from '../../assets/catalog/compile.js';
 import {narrativeContracts} from '../../assets/catalog/narrative-data.js';
 import * as C from '../../assets/chronicle.js';
 import * as B from '../../assets/bond.js';
-import {BOND_LINES,BOND_MEET,SCENES} from '../../assets/story.js';
+import {BOND_LINES,BOND_MEET,CAMP_LINES,SCENES} from '../../assets/story.js';
 import {narrativeSceneId} from '../../assets/domain/scene.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 import {newsRows,newsHead,newsAction,inboxRows} from '../../assets/br.js';
@@ -149,7 +149,7 @@ test('Ttalkkak builds a bond by talking once settled, before joining the squad',
   assert.equal(B.bonding(g,'click'),true);assert.equal(B.bonding(g,'eutteum'),false);
   B.syncBond(g,[]);
   assert.equal(B.bondInfo(g,'click').lv,1);
-  assert.deepEqual(B.bondInfo(g,'click').gains,{lead:0,sup:0,talk:2,camp:null});
+  assert.deepEqual(B.bondInfo(g,'click').gains,{lead:0,sup:0,talk:2,camp:B.bondGains(g).camp});
   let day=0,who;
   for(;day<200;day++){guest.village.town.day=day;who=B.plazaInfo(narrativeProjection(guest)).who.find(x=>x.id==='click');if(who)break;}
   assert.ok(who,'Ttalkkak visits the campfire');
@@ -157,6 +157,30 @@ test('Ttalkkak builds a bond by talking once settled, before joining the squad',
   assert.equal(r.ok,true);assert.equal(r.relationship.members['mate:click'].p,2);
   // Someone who has neither joined nor settled still cannot be talked to.
   assert.equal(reduceRelationship(c.relationship,{...c,village:guest.village},{type:'tap-plaza',id:'mate:eutteum',day}).ok,false);
+});
+test('campfire questions: all eleven have three, every gate exists, and settled Ttalkkak takes her turn before joining',()=>{
+  const ids=new Set([...SCENES.map(x=>x.id),...appCatalog.list('narrative-scene').map(narrativeSceneId)]);
+  assert.equal(Object.keys(CAMP_LINES).length,11);
+  for(const [id,lines] of Object.entries(CAMP_LINES)){
+    assert.equal(lines.length,3,id);
+    for(const [q,line] of lines.entries()){
+      if(line.need)assert.ok(ids.has(line.need),id+' '+line.need);
+      const def=appCatalog.get('narrative-scene',`narrative-scene:br_${id}_camp_0${q+1}`);
+      assert.equal(def.data.camp.choices.length,2,id);
+      assert.equal(def.data.camp.choices.findIndex(x=>x.big),line.big,id+q);
+    }
+  }
+  const c=context(20,5,['mungchi']);c.scene={...c.scene,seen:[BOND_MEET.click]};
+  c.relationship={members:{'mate:mungchi':{p:0,s:1,t:-1,q:1}},campDay:0};
+  const info=B.campInfo(narrativeProjection(c));
+  assert.equal(info.due,true);assert.equal(info.id,'click');
+  const r=reduceRelationship(c.relationship,c,{type:'answer-camp',id:'mate:click',day:5,index:0,choice:0});
+  assert.equal(r.ok,true);assert.equal(r.relationship.members['mate:click'].p,8);assert.equal(r.relationship.members['mate:click'].q,1);
+});
+test('one talk opens one new daily scene, in order',()=>{
+  const c=context(20,1),where={kind:'event',event:'daily:mungchi',limit:1};
+  const r=reduceScene(c.scene,c,{type:'enqueue-scenes',where},appCatalog);
+  assert.equal(r.ok,true);assert.deepEqual(r.scene.queue.map(x=>x.id),['narrative-scene:br_mungchi_daily_01']);
 });
 test('bond pace: support and campfire gains are shown only once they are open',()=>{
   const d={maxL:6,cyc:{},endSeen:0,town:{place:{}}};
