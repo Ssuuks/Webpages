@@ -580,7 +580,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.campfire.click.signature.still": "./art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-still.webp",
   "product.art-concepts.br-character.penguin.penguin-vn-base-v02-proportion": "./art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp",
   "product.art-concepts.br-character.sprite.sprite-vn-base-v02-proportion": "./art-concepts/br-character/sprite/sprite-vn-base-v02-proportion.webp",
-  "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion": "./art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp"
+  "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion": "./art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
+  "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01": "./art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {

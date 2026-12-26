@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "asset": {
+    "path": "squad/art-concepts/br-character/kongi/kongi-fullbody-v01.webp",
+    "sha256": "feb48069ceac049a1ce05379168fb805929b018bb98c430b8db822bdb63218be",
+    "bytes": 1591926,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "generatedPngSha256": "38beff2065da270e4c16981fdd1717d1a487320a11d8339290ab7c1a0624c4e5",
+    "generatedPngBytes": 2488726,
+    "opaqueBoundsAlpha128": [
+      55,
+      21,
+      1233,
+      1214
+    ],
+    "actorId": "kongi",
+    "name": "콩이",
+    "status": "APPROVED_CANON",
+    "product": "reference-only",
+    "method": "imagegen-motif-reinterpretation-lossless",
+    "source": "2026-12-26 user approved final concept",
+    "notes": "여섯 다리·붉은 목도리·버섯과 이끼, 둥근 괴물의 얼굴. 신규 게임 등장/연출이나 화자 등록은 하지 않는다."
+  }
+}

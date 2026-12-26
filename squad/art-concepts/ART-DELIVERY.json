@@ -6158,6 +6158,22 @@
       "owner": "A1",
       "status": "READY",
       "notes": "VN 전용 신장·머리 비율 수정. 기존 합류·편성·전투 정본 유지."
+    },
+    {
+      "demandId": "demand.fullbody.chief.vn.pose.serious",
+      "assetKey": "fullbody.chief.vn.pose.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "chief",
+      "refs": [
+        "actor:chief",
+        "source:squad/art-concepts/br-character/chief/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 전신 감정 serious. 기존 얼굴 표정과 별도 포즈. 로드 실패 시 기존 전신 사용."
     }
   ],
   "assets": [
@@ -32674,6 +32690,64 @@
         ],
         "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
+    },
+    {
+      "assetId": "fullbody.chief.vn.pose.serious.83be39709242",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/chief/vn-pose-manifest.json",
+        "recordId": "slots.serious",
+        "commit": "f99fbe57a02faf95ccddd38018567baa64ee81f3"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 737900,
+        "sha256": "83be397092426c6c8783353e23f44f23711270d7166a9060059acabdbd1b159f",
+        "gitBlobSha": "73d72f61ab7cde4c7abecce72a68a22adb85eb55",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "chief",
+        "actorId": "chief",
+        "variant": "vn-pose",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/chief/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp",
+          "squad/art-concepts/br-character/chief/chief-fullbody-v01-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/chief/chief-fullbody-v01-transparent.png",
+            "recordId": "chief",
+            "commit": "f99fbe57a02faf95ccddd38018567baa64ee81f3"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#촌장과-콩이-정본"
+      }
     }
   ],
   "bindings": [
@@ -34822,6 +34896,14 @@
       "visibilityRef": "actor:newt",
       "assetId": "fullbody.newt.vn.base.4f270ee470a8",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
+    },
+    {
+      "demandId": "demand.fullbody.chief.vn.pose.serious",
+      "assetKey": "fullbody.chief.vn.pose.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:chief",
+      "assetId": "fullbody.chief.vn.pose.serious.83be39709242",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#촌장과-콩이-정본"
     }
   ],
   "specialArt": {
@@ -37571,6 +37653,10 @@
     {
       "id": "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion",
       "source": "delivery:fullbody.newt.vn.base.4f270ee470a8"
+    },
+    {
+      "id": "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01",
+      "source": "delivery:fullbody.chief.vn.pose.serious.83be39709242"
     }
   ]
 }

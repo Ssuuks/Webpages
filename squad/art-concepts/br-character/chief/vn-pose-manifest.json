@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "actorId": "chief",
+  "standard": "AP-VN-POSE",
+  "normal": {
+    "path": "squad/art-concepts/br-character/chief/chief-fullbody-v01-transparent.png",
+    "sha256": "253c88b45ca241fa7023c2aa4eb574029fb9d0725d9af4ca0b2f3da71149553b",
+    "status": "REUSE_SOURCE"
+  },
+  "slots": {
+    "serious": {
+      "path": "squad/art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp",
+      "sha256": "83be397092426c6c8783353e23f44f23711270d7166a9060059acabdbd1b159f",
+      "bytes": 737900,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "generatedPngSha256": "6a427ddc53c989eacf70998a29b204633b9dde206dfc6ec84462d2759748ee0b",
+      "generatedPngBytes": 1929103,
+      "opaqueBoundsAlpha128": [
+        222,
+        40,
+        774,
+        1508
+      ],
+      "assetKey": "fullbody.chief.vn.pose.serious",
+      "expression": "serious",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1507
+      },
+      "sourcePath": "squad/art-concepts/br-character/chief/chief-fullbody-v01-transparent.png",
+      "sourceSha256": "253c88b45ca241fa7023c2aa4eb574029fb9d0725d9af4ca0b2f3da71149553b",
+      "sourceCommit": "f99fbe57a02faf95ccddd38018567baa64ee81f3",
+      "method": "imagegen-reference-lossless",
+      "review": "APPROVED",
+      "product": "vn-pose-registry"
+    }
+  }
+}

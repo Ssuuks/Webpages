@@ -35,3 +35,9 @@
 | newt | signature | [108, 11, 902, 1510] | `091ef5dc687d47cabe4d3c4dc33b9605655bc1fc972aa2b33564a6789653544b` |
 
 이슬 대표 자세 보완: 사용자가 직접 선택한 기존 그림을 94% 균일 축소(Lanczos), 발선 보존 후 무손실 WebP로 저장하였다. 축소 전 PNG 및 WebP는 비공개 보존/Git 이력에서 유지한다.
+
+## 촌장과 콩이 정본
+
+2026-12-26 사용자 승인: 촌장 진지 전신 표정은 기존 기본 전신과 동일한 인물·복장을 유지하며 VN 진지 슬롯에 등록한다. 기본 포즈 및 다른 표정의 fallback은 유지한다. [촌장 진지](../br-character/chief/chief-vn-pose-serious-v01.webp) · [manifest](../br-character/chief/vn-pose-manifest.json).
+
+콩이는 강아지 모티브를 재해석한 여섯발 괴물로, 보건소 벽 그림과 보리 설정에 맞춘 최종 시안을 정본 승인했다. [콩이 원화](../br-character/kongi/kongi-fullbody-v01.webp) · [manifest](../br-character/kongi/canon-manifest.json). 제품 배경·화자·서사 장면은 별도 승인 전 변경하지 않는다. 두 원본 PNG 및 이전 시안은 보존하며 저장소에는 채택본 무손실 WebP만 추가했다.

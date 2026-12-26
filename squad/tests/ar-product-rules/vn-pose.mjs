@@ -29,12 +29,13 @@ function assertAlphaWebp(bytes,width,height){
  }
 }
 
-test('44 full-body poses have distinct files, matching delivery and source hashes',()=>{
+test('44 hero poses and chief serious have distinct files, matching delivery and source hashes',()=>{
   const keys=['happy','sad','serious','signature'], hashes=new Set();
-  assert.equal(Object.keys(VN_POSE_ART).length,11);
+  assert.equal(Object.keys(VN_POSE_ART).length,12);
   for(const [actor,slots] of Object.entries(VN_POSE_ART)){
-    assert.deepEqual(Object.keys(slots).sort(),[...keys].sort());
-    for(const key of keys){
+    const expected=actor==='chief'?['serious']:keys;
+    assert.deepEqual(Object.keys(slots).sort(),[...expected].sort());
+    for(const key of expected){
       const assetKey='fullbody.'+actor+'.vn.pose.'+key;
       const binding=delivery.bindings.find(x=>x.assetKey===assetKey);
       assert.equal(binding?.status,'APPROVED_ASSET');
@@ -53,7 +54,7 @@ test('44 full-body poses have distinct files, matching delivery and source hashe
       assert.equal(sha(read(source.path)),sourceSlot.sourceSha256);
     }
   }
-  assert.equal(hashes.size,44);
+  assert.equal(hashes.size,45);
 });
 test('poses follow the speaker and preserve explicit art, motion and CG',()=>{
   const visual={actors:[{who:'mungchi',art:'clean:mungchi'},{who:'bori',art:'clean:bori'}]};
@@ -195,4 +196,20 @@ test('Bangul, Iseul and Yeongcha use new static VN-only proportion sets, keeping
    }
   }
  }
+});
+
+test('chief serious resolves independently and Kongi is canonical art only',()=>{
+ const p=VN_POSE_ART.chief.serious;
+ const base=VN_FULLBODY_ART.chief;
+ const actor=poseVisual({actors:[{who:'chief',art:'clean:chief'}]},{who:'chief',expression:'serious'}).actors[0];
+ assert.equal(resolvePoseArt(actor.art),p);
+ assert.equal(resolvePoseArt(actor.fallbackArt),base);
+ assert.equal(resolvePoseArt('fullbody.chief.vn.pose.happy'),base);
+ const sw=read('squad/sw.js').toString();
+ assert.ok(sw.includes(p));
+ const k=JSON.parse(read('squad/art-concepts/br-character/kongi/canon-manifest.json')).asset;
+ assert.equal(sha(read(k.path)),k.sha256);
+ assertAlphaWebp(read(k.path),...k.dimensions);
+ assert.ok(!sw.includes(k.path.slice(6)));
+ assert.equal(resolvePoseArt('kongi'),null);
 });

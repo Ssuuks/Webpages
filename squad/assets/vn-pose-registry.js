@@ -12,6 +12,9 @@ export const VN_POSE_ART = {
     "serious": "./art-concepts/br-character/cat/cat-vn-pose-serious-v01.webp",
     "signature": "./art-concepts/br-character/cat/cat-vn-pose-signature-v01.webp"
   },
+  "chief": {
+    "serious": "./art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp"
+  },
   "click": {
     "happy": "./art-concepts/br-character/click/click-vn-pose-happy-v01.webp",
     "sad": "./art-concepts/br-character/click/click-vn-pose-sad-v01.webp",
