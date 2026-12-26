@@ -116,7 +116,7 @@ cases.extend([
         {"text": "나중에 내가 더 유명해지면", "background": "town-plaza-open", "actor": "mungchi"},
     ]},
     {"name": "bori-bond05-doodles", "scene": "narrative-scene:br_bori_bond_05", "sizes": all_sizes, "steps": [
-        {"text": "보리의 눈이 점점 반짝인다.", "cg": "bori-bond05-doodles", "fallback": "town-plaza-bench", "count": 0},
+        {"text": "보리의 눈이 점점 반짝였다.", "cg": "bori-bond05-doodles", "fallback": "town-plaza-bench", "count": 0},
         {"text": "오히려 좋은데요?", "background": "town-plaza-bench", "actor": "bori"},
     ]},
     {"name": "p06-empty-quiet", "scene": "narrative-scene:c1p06_empty_costume_after", "sizes": all_sizes, "steps": [
