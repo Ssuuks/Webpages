@@ -4,6 +4,7 @@ import {SCENES} from '../story.js';
 import {raidDue,firstRaidSafeReturn} from '../guard.js';
 import {VILLAGE_FEATURES,featureNew} from '../unlocks.js';
 import {isAway} from '../mates.js';
+import {bonding} from '../bond.js';
 import {townStage} from '../town.js';
 import {legacyMate,own} from './narrative-context.js';
 const scalar=x=>typeof x==='string'||typeof x==='boolean'||typeof x==='number'&&Number.isFinite(x);
@@ -55,8 +56,8 @@ export function narrativeFacts(d,extra={}){
         case 'total-stars':return totalStars(d);
         case 'village-day':return d.town.day;
         case 'village-stage':return townStage(d);
-        case 'bond-points':return key&&own(d.mates,key)?d.bond[key]?.p??0:undefined;
-        case 'bond-stage':return key&&own(d.mates,key)?d.bond[key]?.s??0:undefined;
+        case 'bond-points':return key&&bonding(d,key)?d.bond[key]?.p??0:undefined;
+        case 'bond-stage':return key&&bonding(d,key)?d.bond[key]?.s??0:undefined;
         case 'trigger-cycle':return extra.cycle;
         case 'trigger-level':return extra.L;
         case 'trigger-event':return extra.event;

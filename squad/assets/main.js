@@ -98,7 +98,7 @@ import { raidRecord, raidDue, raidBlocks, guardN, guardGear, facSum } from './gu
 import { FACS, facLv } from './defense.js';
 import { newsBand, labOpt } from './village.js';
 import { newsFeed, newsSeenAt, newsReadByList, renderNewsList } from './newsview.js';
-import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
+import { bonding, plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
 import * as BR from './br.js';
 import { sendInfo } from './send.js';
 import { questInfo, notesInfo } from './quest.js';
@@ -921,7 +921,7 @@ const townFlags = () => ({ settled: !presettled(), ammoOpen: campaignAmmoIds().s
   guardOpen: !!data.guard, guardDot: raidView.dot(data) });
 /* 열렸지만 아직 안 본 인연 이야기. 소식은 볼 때까지 남기고, 점은 지금 볼 수 있을 때만 찍는다(눌러도 안 열리는 점을 만들지 않는다). */
 const bondWaiting = (id, lv) => { const e = bondEpisode(id, lv); return !!e?.lines?.length && !data.story?.seen?.includes(e.sceneId); };
-const waitingBonds = () => Object.keys(MATES).filter((id) => mateJoined(data, id)).flatMap((id) => [1, 2, 3, 4, 5].filter((lv) => bondWaiting(id, lv) && !bondEpisode(id, lv).wait).map((lv) => ({ id, lv })));
+const waitingBonds = () => Object.keys(MATES).filter((id) => bonding(data, id)).flatMap((id) => [1, 2, 3, 4, 5].filter((lv) => bondWaiting(id, lv) && !bondEpisode(id, lv).wait).map((lv) => ({ id, lv })));
 /* 알림 점(alerts.js): 마을 메뉴의 길과 출격 준비의 길은 따로 센다 */
 const townAlerts = () => presettled() ? [] : villageAlerts(data, { ...townFlags(), bonds: waitingBonds() });
 /* 마을 홈은 renderTitle이 그린다. 여기서는 마을에서 연 기능 화면만 */
@@ -1081,7 +1081,7 @@ function renderSocial(){
     b.type='button';b.className=cls;b.textContent=text;b.addEventListener('click',fn);
     return b;
   };
-  const ids=Object.keys(MATES).filter(id=>mateJoined(data,id));
+  const ids=Object.keys(MATES).filter(id=>bonding(data,id));
   const {who}=plazaInfo(data),info=campInfo(data),alerts=townAlerts();
   // 이름 옆 점 → 항목 점 → 이야기 줄 점. 점을 따라 들어왔으면 소식이 있는 동료부터 편다.
   const alertOf=(key,...rest)=>alertAt(alerts,'social','daily',key,...rest);
@@ -1126,7 +1126,9 @@ function renderSocial(){
   if(ids.length>size)page(1,'다음 동료');
 
   const tabs=$('campTabs');tabs.replaceChildren();
-  for(const [key,label] of [['talk','대화·인연'],['grow','성장']]){
+  // 합류 전 동료는 대화와 인연만 있다
+  if(!mateJoined(data,id))campTab='talk';
+  for(const [key,label] of [['talk','대화·인연'],...(mateJoined(data,id)?[['grow','성장']]:[])]){
     const tab=button(label,'ssd-tab',()=>{
       if(campTab===key)return;
       sfx.click();campTab=key;list.parentElement.scrollTop=0;renderSocial();readNewsAt('scrSocial');
@@ -1150,7 +1152,7 @@ function renderSocial(){
     });
     talk.disabled=visitor.tapped;list.append(talk);
   }
-  if(info.open&&info.left){
+  if(info.open&&info.left&&mateJoined(data,id)){
     const hint=document.createElement('p');
     hint.textContent='특별 대화까지 출격 '+info.left+'번';list.append(hint);
   }
@@ -1300,7 +1302,7 @@ function bondEpisode(id,lv) {
 function showBondScene(id,lv) {
     if (modalOpen() || mode !== 'social') return false;
     const episode=bondEpisode(id,lv);
-    if (!mateJoined(data,id) || !episode?.lines.length) return false;
+    if (!bonding(data,id) || !episode?.lines.length) return false;
     if(episode.wait){sfx.deny();toast(episode.wait);return false;}
     const {sceneId}=episode;
     const seen=sceneNow(app.catalog,app.game()).past.some(entry=>entry.id===sceneId);

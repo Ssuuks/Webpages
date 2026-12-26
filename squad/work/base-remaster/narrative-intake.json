@@ -19201,7 +19201,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "19230f33387384da",
+        "fingerprint": "3af0260ce661d003",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -19348,7 +19348,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "5daf7d783ad842ca",
+        "fingerprint": "f1f910e46cb26d5b",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -19563,7 +19563,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "ceda0e305b76728a",
+        "fingerprint": "8f8b95efebe79131",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -19809,7 +19809,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "80da3863b3afec92",
+        "fingerprint": "be3961624641c3a7",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -20095,7 +20095,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/mungchi.md",
         "regionId": "C1-P01",
-        "fingerprint": "e669bcda677e6018",
+        "fingerprint": "61613bfe503adddd",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -20246,29 +20246,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -20312,7 +20290,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -20334,7 +20312,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -20345,7 +20323,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -20356,7 +20334,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -20367,7 +20345,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -20378,7 +20356,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         }
@@ -22454,7 +22432,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "33c2b7f8bbd910a4",
+        "fingerprint": "45b04b5fa54a1200",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -22575,7 +22553,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "4f2f683481092cff",
+        "fingerprint": "798889a0fb97465c",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -22660,7 +22638,40 @@
               "who": "fox",
               "slot": "center",
               "art": "clean:fox",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "serious"
             }
           ]
         },
@@ -22683,6 +22694,50 @@
               "slot": "center",
               "art": "clean:fox",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "happy"
             }
           ]
         }
@@ -22696,7 +22751,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "8f63875c6a26aa5c",
+        "fingerprint": "4a57364aab00b053",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -22905,7 +22960,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "8bbddee1cda9e1d0",
+        "fingerprint": "8c6f3c2a9b57f663",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -22979,7 +23034,7 @@
               "who": "fox",
               "slot": "center",
               "art": "clean:fox",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -23034,6 +23089,61 @@
               "who": "fox",
               "slot": "center",
               "art": "clean:fox",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
               "expression": "normal"
             }
           ]
@@ -23059,7 +23169,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/fox.md",
         "regionId": "C1-P01",
-        "fingerprint": "3e7bfb7270ccaefc",
+        "fingerprint": "df45ff07a5d7c0a1",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -25167,11 +25277,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "13879f1ebc524b1c",
+        "fingerprint": "50bb21f3f83876e6",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_bori_bond_01",
+        "title": "귀여움 순위",
         "trigger": "event",
         "priority": 117,
         "condition": {
@@ -25245,29 +25355,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -25311,7 +25399,51 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "happy"
             }
           ]
         }
@@ -25325,11 +25457,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "cf642286392f3d7c",
+        "fingerprint": "1140a9b9022896b3",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_bori_bond_02",
+        "title": "이름이 있었어요",
         "trigger": "event",
         "priority": 118,
         "condition": {
@@ -25432,45 +25564,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary-window",
-          "actors": [],
-          "cg": "bori-bond02-record"
-        },
-        {
-          "background": "town-infirmary-window",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary-window",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary-window",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -25495,6 +25589,88 @@
               "expression": "sad"
             }
           ]
+        },
+        {
+          "background": "town-infirmary-window",
+          "cg": "bori-bond02-record",
+          "actors": []
+        },
+        {
+          "background": "town-infirmary-window",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary-window",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary-window",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary-window",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary-window",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary-window",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary-window",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "signature"
+            }
+          ]
         }
       ],
       "visualDirection": "VN-I03"
@@ -25506,11 +25682,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "fe37bc920528491a",
+        "fingerprint": "a284f3e0275c6515",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_bori_bond_03",
+        "title": "생일선물",
         "trigger": "event",
         "priority": 119,
         "condition": {
@@ -25591,7 +25767,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -25602,7 +25778,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -25613,7 +25789,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -25624,7 +25800,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -25635,7 +25811,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -25646,7 +25822,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -25671,11 +25847,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "1243a7d89ae45c77",
+        "fingerprint": "5ce15f1b6c102e18",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_bori_bond_04",
+        "title": "정기 건강검진",
         "trigger": "event",
         "priority": 120,
         "condition": {
@@ -25767,7 +25943,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -25778,7 +25954,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -25789,51 +25965,7 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -25856,6 +25988,61 @@
               "slot": "center",
               "art": "clean:bori",
               "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "signature"
             }
           ]
         },
@@ -25880,11 +26067,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "3615d493d42aa165",
+        "fingerprint": "064e10ce1b905a77",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_bori_bond_05",
+        "title": "오히려 좋아요",
         "trigger": "event",
         "priority": 121,
         "condition": {
@@ -25998,6 +26185,28 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
               "expression": "normal"
             }
           ]
@@ -26025,17 +26234,6 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
               "expression": "signature"
             }
           ]
@@ -26047,7 +26245,18 @@
               "who": "bori",
               "slot": "center",
               "art": "clean:bori",
-              "expression": "normal"
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "bori",
+              "slot": "center",
+              "art": "clean:bori",
+              "expression": "happy"
             }
           ]
         }
@@ -27712,11 +27921,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/nabi.md",
         "regionId": "C1-P02",
-        "fingerprint": "809ee26c530b36f1",
+        "fingerprint": "b2be28df97777003",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_nabi_bond_01",
+        "title": "말이 잘 통하네",
         "trigger": "event",
         "priority": 141,
         "condition": {
@@ -27751,7 +27960,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27762,7 +27971,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27773,7 +27982,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27784,7 +27993,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27795,7 +28004,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27806,35 +28015,35 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
               "slot": "center",
               "art": "clean:nabi",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
               "slot": "center",
               "art": "clean:nabi",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
               "slot": "center",
               "art": "clean:nabi",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
@@ -27848,11 +28057,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/nabi.md",
         "regionId": "C1-P02",
-        "fingerprint": "7c344e20fc3d2648",
+        "fingerprint": "d6bd8078da6295c4",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_nabi_bond_02",
+        "title": "지정석",
         "trigger": "event",
         "priority": 142,
         "condition": {
@@ -27887,7 +28096,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27898,7 +28107,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27909,7 +28118,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27920,7 +28129,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27931,7 +28140,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
@@ -27942,13 +28151,13 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "nabi",
               "slot": "center",
               "art": "clean:nabi",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
@@ -27962,11 +28171,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/nabi.md",
         "regionId": "C1-P02",
-        "fingerprint": "7d70166dc6cd7a14",
+        "fingerprint": "03164e1c5e6a50c5",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_nabi_bond_03",
+        "title": "오늘은 왜 안 와",
         "trigger": "event",
         "priority": 143,
         "condition": {
@@ -28051,6 +28260,212 @@
               "who": "nabi",
               "slot": "center",
               "art": "clean:nabi",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_nabi_bond_04",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/nabi.md",
+        "regionId": "C2-P02",
+        "fingerprint": "249b7818c5840255",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "대답 없는 점호",
+        "trigger": "event",
+        "priority": 144,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:nabi:4"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:nabi"
+              },
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_nabi_bond_05",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/nabi.md",
+        "regionId": "C2-P02",
+        "fingerprint": "0cc679efaf69699b",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "아무 일도 없어",
+        "trigger": "event",
+        "priority": 145,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:nabi:5"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:nabi"
+              },
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
               "expression": "normal"
             }
           ]
@@ -28063,6 +28478,127 @@
               "slot": "center",
               "art": "clean:nabi",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "happy"
             }
           ]
         }
@@ -29816,11 +30352,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "ff29396ffb11b702",
+        "fingerprint": "b50d42b5a5c78fa8",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_penguin_bond_01",
+        "title": "지휘관님 전용 주파수",
         "trigger": "event",
         "priority": 165,
         "condition": {
@@ -29888,7 +30424,29 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "signature"
             }
           ]
         },
@@ -29921,7 +30479,7 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -29932,7 +30490,33 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": []
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
             }
           ]
         }
@@ -29946,11 +30530,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "eef7024ddc6173b0",
+        "fingerprint": "294abe07a2130ede",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_penguin_bond_02",
+        "title": "모자는 벗지 마세요!",
         "trigger": "event",
         "priority": 166,
         "condition": {
@@ -30018,7 +30602,7 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -30029,7 +30613,7 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -30040,7 +30624,7 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -30087,6 +30671,61 @@
               "expression": "happy"
             }
           ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
         }
       ],
       "visualDirection": "VN-I03"
@@ -30098,11 +30737,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "3785a3b650827120",
+        "fingerprint": "de6b6c212bbfc21f",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_penguin_bond_03",
+        "title": "우리 둘만의 암호",
         "trigger": "event",
         "priority": 167,
         "condition": {
@@ -30153,62 +30792,11 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
+          "background": "town-plaza-bench",
+          "actors": []
         },
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -30219,7 +30807,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -30230,7 +30818,124 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -30250,11 +30955,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "2447deb8e942f238",
+        "fingerprint": "224583d4ef407040",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_penguin_bond_04",
+        "title": "수신 양호",
         "trigger": "event",
         "priority": 168,
         "condition": {
@@ -30322,7 +31027,29 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
             }
           ]
         },
@@ -30355,7 +31082,7 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -30366,7 +31093,40 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
             }
           ]
         }
@@ -30380,11 +31140,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "857712a9e93cf2d9",
+        "fingerprint": "44cd028fb4346285",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_penguin_bond_05",
+        "title": "오늘 제일 좋은 소식",
         "trigger": "event",
         "priority": 169,
         "condition": {
@@ -30435,7 +31195,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -30446,7 +31206,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -30457,29 +31217,7 @@
           ]
         },
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -30490,7 +31228,18 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -30501,7 +31250,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -30512,7 +31261,29 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -30523,7 +31294,29 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
           "actors": [
             {
               "who": "penguin",
@@ -33389,11 +34182,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "7c4424faec83a200",
+        "fingerprint": "39f0eb0ce327fb2d",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_cat_bond_01",
+        "title": "완벽한 배식",
         "trigger": "event",
         "priority": 194,
         "condition": {
@@ -33438,9 +34231,20 @@
             },
             {
               "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "right"
+              "slot": "right",
+              "art": "clean:resident",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
             }
           ]
         },
@@ -33462,7 +34266,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -33484,18 +34288,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
@@ -33509,11 +34302,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "61248c314ff8a8b8",
+        "fingerprint": "52456f631bec7595",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_cat_bond_02",
+        "title": "업무 참고 자료",
         "trigger": "event",
         "priority": 195,
         "condition": {
@@ -33609,7 +34402,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -33621,6 +34414,39 @@
               "slot": "center",
               "art": "clean:cat",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "signature"
             }
           ]
         },
@@ -33656,11 +34482,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "2216301fa29cdb39",
+        "fingerprint": "eac5364f741f58c6",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_cat_bond_03",
+        "title": "회의가 즐거운 이유",
         "trigger": "event",
         "priority": 196,
         "condition": {
@@ -33694,7 +34520,7 @@
               "kind": "fact",
               "fact": {
                 "kind": "scene-seen",
-                "id": "dawn1_3"
+                "id": "narrative-scene:deulkkak"
               }
             }
           ]
@@ -33730,51 +34556,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-hq",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-hq",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "sad"
-            }
-          ]
-        },
-        {
-          "background": "town-hq",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-hq",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "sad"
+              "expression": "serious"
             }
           ]
         },
@@ -33794,9 +34576,15 @@
           "actors": [
             {
               "who": "cat",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
             }
           ]
         },
@@ -33840,7 +34628,95 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
             }
           ]
         }
@@ -33854,11 +34730,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "9edab654af5f672e",
+        "fingerprint": "58feeba6b00983f4",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_cat_bond_04",
+        "title": "계획에 없던 소풍",
         "trigger": "event",
         "priority": 197,
         "condition": {
@@ -33928,7 +34804,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -33950,7 +34826,18 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-herb",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
             }
           ]
         },
@@ -33972,51 +34859,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-herb",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-herb",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-herb",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-herb",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -34052,6 +34895,72 @@
               "expression": "happy"
             }
           ]
+        },
+        {
+          "background": "town-herb",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-herb",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-herb",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-herb",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-herb",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-herb",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
         }
       ],
       "visualDirection": "VN-I03"
@@ -34063,11 +34972,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "c2a0d7493ab84132",
+        "fingerprint": "a854f6fbd50c749e",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_cat_bond_05",
+        "title": "공동 기획자",
         "trigger": "event",
         "priority": 198,
         "condition": {
@@ -34126,67 +35035,45 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
               "expression": "happy"
             }
           ]
         },
         {
           "background": "town-plaza",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
           "actors": [
             {
               "who": "cat",
@@ -34225,7 +35112,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -34247,7 +35134,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -34258,7 +35145,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -34269,7 +35156,7 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -34292,6 +35179,17 @@
               "slot": "center",
               "art": "clean:cat",
               "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "cat",
+              "slot": "center",
+              "art": "clean:cat",
+              "expression": "serious"
             }
           ]
         }
@@ -36145,11 +37043,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/sprite.md",
         "regionId": "C1-P04",
-        "fingerprint": "fb777a0df4e49539",
+        "fingerprint": "4def987285302b43",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_sprite_bond_01",
+        "title": "세상에서 제일 큰 개구리",
         "trigger": "event",
         "priority": 219,
         "condition": {
@@ -36184,40 +37082,7 @@
       },
       "visuals": [
         {
-          "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-forest",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "sprite",
@@ -36228,7 +37093,7 @@
           ]
         },
         {
-          "background": "p04-forest",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "sprite",
@@ -36239,13 +37104,129 @@
           ]
         },
         {
-          "background": "p04-forest",
+          "background": "town-plaza",
           "actors": [
             {
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "left",
+              "art": "clean:sprite",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "serious"
             }
           ]
         }
@@ -36259,11 +37240,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/sprite.md",
         "regionId": "C1-P04",
-        "fingerprint": "9bea4678e3f7d528",
+        "fingerprint": "85d0ce469825e2cc",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_sprite_bond_02",
+        "title": "비 오는 날의 탐험",
         "trigger": "event",
         "priority": 220,
         "condition": {
@@ -36315,7 +37296,7 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -36373,6 +37354,72 @@
               "expression": "normal"
             }
           ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "serious"
+            }
+          ]
         }
       ],
       "visualDirection": "VN-I03"
@@ -36384,11 +37431,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/sprite.md",
         "regionId": "C1-P04",
-        "fingerprint": "0a3268961c5ce44d",
+        "fingerprint": "cbe76ba1ff8b4adf",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_sprite_bond_03",
+        "title": "주인 있는 보물",
         "trigger": "event",
         "priority": 221,
         "condition": {
@@ -36440,7 +37487,7 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -36484,7 +37531,29 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "sad"
             }
           ]
         },
@@ -36506,7 +37575,84 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
             }
           ]
         }
@@ -36520,11 +37666,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/sprite.md",
         "regionId": "C1-P04",
-        "fingerprint": "5d1d65817052bf9d",
+        "fingerprint": "b409410be333f8e2",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_sprite_bond_04",
+        "title": "가족의 이름",
         "trigger": "event",
         "priority": 222,
         "condition": {
@@ -36559,40 +37705,7 @@
       },
       "visuals": [
         {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial",
+          "background": "p04-memorial-clean",
           "actors": [
             {
               "who": "sprite",
@@ -36603,7 +37716,18 @@
           ]
         },
         {
-          "background": "p04-memorial",
+          "background": "p04-memorial-clean",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial-clean",
           "actors": [
             {
               "who": "sprite",
@@ -36614,7 +37738,7 @@
           ]
         },
         {
-          "background": "p04-memorial",
+          "background": "p04-memorial-clean",
           "actors": [
             {
               "who": "sprite",
@@ -36625,7 +37749,51 @@
           ]
         },
         {
-          "background": "p04-memorial",
+          "background": "p04-memorial-clean",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial-clean",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial-clean",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial-clean",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-memorial-clean",
           "actors": [
             {
               "who": "sprite",
@@ -36636,13 +37804,13 @@
           ]
         },
         {
-          "background": "p04-memorial",
+          "background": "p04-memorial-clean",
           "actors": [
             {
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
@@ -36656,11 +37824,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/sprite.md",
         "regionId": "C1-P04",
-        "fingerprint": "f1afd88b194e75a6",
+        "fingerprint": "5b57cadbc6b2116b",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_sprite_bond_05",
+        "title": "우리 집에 가자",
         "trigger": "event",
         "priority": 223,
         "condition": {
@@ -36712,7 +37880,73 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "p04-forest",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "happy"
             }
           ]
         },
@@ -36756,7 +37990,7 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -36767,7 +38001,7 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -36778,7 +38012,7 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
@@ -38534,11 +39768,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/newt.md",
         "regionId": "C1-P05",
-        "fingerprint": "ff2c085195a29c38",
+        "fingerprint": "0b498a0d458808b7",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_newt_bond_01",
+        "title": "드디어 알아주는 사람이!",
         "trigger": "event",
         "priority": 245,
         "condition": {
@@ -38579,7 +39813,29 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "happy"
             }
           ]
         },
@@ -38601,7 +39857,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -38623,7 +39879,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -38645,29 +39901,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dining",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dining",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         }
@@ -38681,11 +39915,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/newt.md",
         "regionId": "C1-P05",
-        "fingerprint": "a37661605f09ab32",
+        "fingerprint": "e92c72b96d1033e3",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_newt_bond_02",
+        "title": "반장 전용 술상",
         "trigger": "event",
         "priority": 246,
         "condition": {
@@ -38737,7 +39971,51 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "serious"
             }
           ]
         },
@@ -38770,7 +40048,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -38792,40 +40070,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         }
@@ -38839,11 +40084,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/newt.md",
         "regionId": "C1-P05",
-        "fingerprint": "4b8ffd989e189bb3",
+        "fingerprint": "446e86199df055aa",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_newt_bond_03",
+        "title": "아줌마를 놀리면 안 돼",
         "trigger": "event",
         "priority": 247,
         "condition": {
@@ -38895,7 +40140,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -38917,7 +40162,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -38928,7 +40173,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -38939,20 +40184,13 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
         {
           "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -38964,11 +40202,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/newt.md",
         "regionId": "C1-P05",
-        "fingerprint": "7e337a2727060eec",
+        "fingerprint": "efb92872a69821bc",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_newt_bond_04",
+        "title": "오늘은 쉬어도 되겠군",
         "trigger": "event",
         "priority": 248,
         "condition": {
@@ -39002,7 +40240,7 @@
               "kind": "fact",
               "fact": {
                 "kind": "scene-seen",
-                "id": "dawn1_5"
+                "id": "narrative-scene:c02p04_evidence"
               }
             }
           ]
@@ -39038,7 +40276,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -39050,39 +40288,6 @@
               "slot": "center",
               "art": "clean:newt",
               "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "sad"
             }
           ]
         },
@@ -39115,7 +40320,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -39126,7 +40331,62 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "sad"
             }
           ]
         },
@@ -39162,11 +40422,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/newt.md",
         "regionId": "C1-P05",
-        "fingerprint": "8f5b420dd7bf2f93",
+        "fingerprint": "ac07e53a2446d5e1",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_newt_bond_05",
+        "title": "이런 아줌마가 뭐가 좋다고",
         "trigger": "event",
         "priority": 249,
         "condition": {
@@ -39218,7 +40478,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -39229,7 +40489,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -39240,40 +40500,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -39328,6 +40555,39 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
               "expression": "happy"
             }
           ]
@@ -39339,7 +40599,7 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
@@ -41289,11 +42549,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/puppy.md",
         "regionId": "C1-P06",
-        "fingerprint": "ed4ebea90b8a3cdd",
+        "fingerprint": "83718794c4258fdb",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_puppy_bond_01",
+        "title": "구조비 청구서",
         "trigger": "event",
         "priority": 273,
         "condition": {
@@ -41334,7 +42594,18 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "happy"
             }
           ]
         },
@@ -41356,7 +42627,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -41367,7 +42638,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -41378,18 +42649,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
@@ -41403,11 +42663,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/puppy.md",
         "regionId": "C1-P06",
-        "fingerprint": "51d271dbcf99e346",
+        "fingerprint": "707d57069b7acfc1",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_puppy_bond_02",
+        "title": "짤랑의 보물 상자",
         "trigger": "event",
         "priority": 274,
         "condition": {
@@ -41459,7 +42719,29 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "happy"
             }
           ]
         },
@@ -41481,29 +42763,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         }
@@ -41517,11 +42777,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/puppy.md",
         "regionId": "C1-P06",
-        "fingerprint": "ee6a8ddd8e48e94c",
+        "fingerprint": "51d116b1bcb348cd",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_puppy_bond_03",
+        "title": "단골 관리",
         "trigger": "event",
         "priority": 275,
         "condition": {
@@ -41573,7 +42833,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -41595,7 +42855,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -41606,7 +42866,18 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "signature"
             }
           ]
         },
@@ -41628,7 +42899,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         }
@@ -41642,11 +42913,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/puppy.md",
         "regionId": "C1-P06",
-        "fingerprint": "7f4fe59c61640879",
+        "fingerprint": "934c93366b3e8a06",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_puppy_bond_04",
+        "title": "환불할 수 없는 표",
         "trigger": "event",
         "priority": 276,
         "condition": {
@@ -41680,7 +42951,7 @@
               "kind": "fact",
               "fact": {
                 "kind": "scene-seen",
-                "id": "ending1"
+                "id": "narrative-scene:lastline"
               }
             }
           ]
@@ -41727,6 +42998,94 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
               "expression": "happy"
             }
           ]
@@ -41738,7 +43097,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -41749,29 +43108,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "happy"
+              "expression": "signature"
             }
           ]
         }
@@ -41785,11 +43122,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/puppy.md",
         "regionId": "C1-P06",
-        "fingerprint": "076a0673836cf21b",
+        "fingerprint": "02c9117ac7946c20",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
-        "title": "br_puppy_bond_05",
+        "title": "새로운 취미",
         "trigger": "event",
         "priority": 277,
         "condition": {
@@ -41837,7 +43174,18 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-market",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "happy"
             }
           ]
         },
@@ -41870,7 +43218,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -41887,12 +43235,20 @@
         },
         {
           "background": "town-market",
+          "actors": []
+        },
+        {
+          "background": "town-market",
+          "actors": []
+        },
+        {
+          "background": "town-market",
           "actors": [
             {
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -41903,18 +43259,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -43809,6 +45154,1779 @@
               "slot": "center",
               "art": "clean:puppy",
               "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_bond_01",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "efbeecca1c6bee8a",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "과학의 적",
+        "trigger": "event",
+        "priority": 561,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:eutteum:1"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:eutteum"
+              },
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "sad"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_bond_02",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "56d83fc30e626d02",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "귀무가설",
+        "trigger": "event",
+        "priority": 562,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:eutteum:2"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:eutteum"
+              },
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_bond_03",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "bb97953ca890ebfa",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "유일한 예외",
+        "trigger": "event",
+        "priority": 563,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:eutteum:3"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:eutteum"
+              },
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_bond_04",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "400186a383200b7b",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "인류 최대의 손실",
+        "trigger": "event",
+        "priority": 564,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:eutteum:4"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:eutteum"
+              },
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_eutteum_bond_05",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/eutteum.md",
+        "regionId": "C2-P06",
+        "fingerprint": "2784f590bd756cab",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "PROJECT SALUS",
+        "trigger": "event",
+        "priority": 565,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:eutteum:5"
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:eutteum"
+              }
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:eutteum"
+              },
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_bond_01",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "de79bbd4d6d9cdfb",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "우리 좀 귀엽지 않아?",
+        "trigger": "event",
+        "priority": 571,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:click:1"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:click"
+              },
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza-bench",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_bond_02",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "f7a7508ee211d2b5",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "추구미가 너무 많아",
+        "trigger": "event",
+        "priority": 572,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:click:2"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:click"
+              },
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": []
+        },
+        {
+          "background": "town-plaza",
+          "actors": []
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_bond_03",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "0901527cd49a2ed7",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "오히려 좋아",
+        "trigger": "event",
+        "priority": 573,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:click:3"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:click"
+              },
+              "op": "gte",
+              "value": 3
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_bond_04",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "594070dab5425024",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "너니까 괜찮아",
+        "trigger": "event",
+        "priority": 574,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:click:4"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:click"
+              },
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
+      "id": "br_click_bond_05",
+      "publish": true,
+      "source": {
+        "kind": "cast",
+        "path": "work/base-remaster/cast/click.md",
+        "regionId": "C2-P01",
+        "fingerprint": "48c14cc5f53285c2",
+        "approval": "user-approved-2026-12-26-bond"
+      },
+      "runtime": {
+        "title": "오늘은 데이트",
+        "trigger": "event",
+        "priority": 575,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "bond:click:5"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "bond-stage",
+                "id": "mate:click"
+              },
+              "op": "gte",
+              "value": 5
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "happy"
             }
           ]
         }

@@ -13,7 +13,7 @@ import {compileCatalog} from '../../assets/catalog/compile.js';
 import {narrativeContracts} from '../../assets/catalog/narrative-data.js';
 import * as C from '../../assets/chronicle.js';
 import * as B from '../../assets/bond.js';
-import {BOND_LINES,SCENES} from '../../assets/story.js';
+import {BOND_LINES,BOND_MEET,SCENES} from '../../assets/story.js';
 import {narrativeSceneId} from '../../assets/domain/scene.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 import {newsRows,newsHead,newsAction,inboxRows} from '../../assets/br.js';
@@ -123,7 +123,7 @@ test('bond pace: thresholds, talk weight, support point and stages opened under 
 });
 test('bond spoiler gates: points alone never open them, and every gate is a scene the product can show',()=>{
   const ids=new Set([...SCENES.map(x=>x.id),...appCatalog.list('narrative-scene').map(narrativeSceneId)]);
-  const gates=[['cat',3,'narrative-scene:deulkkak'],['newt',4,'narrative-scene:c02p04_evidence'],['puppy',4,'narrative-scene:lastline'],['mungchi',4,'confession'],['sprite',4,'narrative-scene:c02p03_memorial']];
+  const gates=[['cat',3,'narrative-scene:deulkkak'],['newt',4,'narrative-scene:c02p04_evidence'],['puppy',4,'narrative-scene:lastline'],['mungchi',4,'confession'],['sprite',4,'narrative-scene:c02p03_memorial'],['nabi',4,'narrative-scene:dawn2_2']];
   for(const [id,lv,need] of gates){
     assert.ok(ids.has(need),need);assert.equal(BOND_LINES[id][lv-1].need,need);
     const d={mates:{[id]:{lv:1,star:1,sig:0,res:0}},bond:{[id]:{p:9999,s:0,t:-1,q:0}},town:{place:{}},story:{seen:[]},maxL:116,cyc:{},endSeen:1};
@@ -136,6 +136,27 @@ test('bond spoiler gates: points alone never open them, and every gate is a scen
     d.story.seen=[];d.bond[id]={p:0,s:lv,t:-1,q:0};assert.equal(B.bondInfo(d,id).lv,lv);
   }
   for(const id of ['fox','penguin'])assert.ok(BOND_LINES[id].every(x=>!x.need),id);
+  for(const [id,lines] of Object.entries(BOND_LINES))for(const x of lines)if(x.need)assert.ok(ids.has(x.need),id+' '+x.need);
+});
+test('Ttalkkak builds a bond by talking once settled, before joining the squad',()=>{
+  const settled=BOND_MEET.click;
+  assert.ok(appCatalog.get('narrative-scene',settled));
+  const c=context(),d=narrativeProjection(c);
+  assert.equal(B.bonding(d,'click'),false);assert.equal(B.peekBond(d,'click'),null);
+  const guest={...c,scene:{...c.scene,seen:[...c.scene.seen,settled]}};
+  const g=narrativeProjection(guest);
+  assert.equal(Object.hasOwn(g.mates,'click'),false);
+  assert.equal(B.bonding(g,'click'),true);assert.equal(B.bonding(g,'eutteum'),false);
+  B.syncBond(g,[]);
+  assert.equal(B.bondInfo(g,'click').lv,1);
+  assert.deepEqual(B.bondInfo(g,'click').gains,{lead:0,sup:0,talk:2,camp:null});
+  let day=0,who;
+  for(;day<200;day++){guest.village.town.day=day;who=B.plazaInfo(narrativeProjection(guest)).who.find(x=>x.id==='click');if(who)break;}
+  assert.ok(who,'Ttalkkak visits the campfire');
+  const r=reduceRelationship(guest.relationship,guest,{type:'tap-plaza',id:'mate:click',day});
+  assert.equal(r.ok,true);assert.equal(r.relationship.members['mate:click'].p,2);
+  // Someone who has neither joined nor settled still cannot be talked to.
+  assert.equal(reduceRelationship(c.relationship,{...c,village:guest.village},{type:'tap-plaza',id:'mate:eutteum',day}).ok,false);
 });
 test('bond pace: support and campfire gains are shown only once they are open',()=>{
   const d={maxL:6,cyc:{},endSeen:0,town:{place:{}}};

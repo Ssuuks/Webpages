@@ -173,7 +173,7 @@ export function createMatesView(ctx) {
     episodes.append(el('h4','','인연 이야기'));
     if(bond.next!==null){
       const {lead,sup,talk,camp}=bond.gains;
-      episodes.append(el('p','',[`대장 출격 +${lead}`,sup&&`지원 출격 +${sup}`,`대화 +${talk}`,camp&&`특별 대화 +${camp[0]}~${camp[1]}`].filter(Boolean).map(t=>t.replaceAll(' ','\u00a0')).join('\u00a0· ')));
+      episodes.append(el('p','',[lead&&`대장 출격 +${lead}`,sup&&`지원 출격 +${sup}`,`대화 +${talk}`,camp&&`특별 대화 +${camp[0]}~${camp[1]}`].filter(Boolean).map(t=>t.replaceAll(' ','\u00a0')).join('\u00a0· ')));
     }
     for(let lv=1;lv<=5;lv++){
       const unlocked=lv<=bond.lv;

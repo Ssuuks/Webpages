@@ -9,9 +9,9 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **342개 장면 · 1780프레임 · 배경 키 45개 · 배우 아트 키 27개.** C02 별도 실제 등록: **47개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **354개 장면 · 2016프레임 · 배경 키 47개 · 배우 아트 키 30개.** C02 별도 실제 등록: **47개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
-C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · 대장과 동료 9 · 해금 장면 11 · 마을 귀환 7 · 합류 11 · 인연 43 · 모닥불 26 · 일상 160
+C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · 대장과 동료 9 · 해금 장면 11 · 마을 귀환 7 · 합류 11 · 인연 55 · 모닥불 26 · 일상 160
 <!-- narrative-summary:end -->
 
 - 연결 방향: **승인 원고 → 연결 대장 ID → 제품 장면 → [장면 조건](../../../assets/domain/narrative-condition.js)·[장면 큐](../../../assets/domain/scene.js) → [서사 화면](../../../assets/storyview.js)·[VN 플레이어](../../../assets/vn-player.js)**.

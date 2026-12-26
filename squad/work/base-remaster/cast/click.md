@@ -144,22 +144,22 @@ compactFallback: "맨날 나 빼고 다니는 거 너무한 거 아냐? 나도 �
 
 ```yaml
 sceneID: "br_click_bond_01"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "D AND S AND O; 기존 인연 1단계 실제 개방(후보)"
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 1단계"
 owner: "click"
-status: "proposed"
-runtimeMapping: "BOND_LINES.click[0] 신규 매핑; NPC 자격 HOLD"
+status: "approved"
+runtimeMapping: "BOND_LINES.click[0]; 합류 전 인연은 BOND_MEET.click"
 event: "bond"
-condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 1단계 실제 개방(후보)"
+condition: "정착 장면(br_click_settle)을 본 뒤 인연 1단계; 전투 합류 전에도 대화로 쌓는다"
 requiredJoins: []
 requiredSeen: ["br_click_discover"]
 cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장 벤치"
 cast: ["narr","click"]
 purpose: "우리 좀 귀엽지 않아?"
-conflictActionDecision: ["머리핀으로 먼저 다가감","갸루피스를 함께 하며 기념 촬영","둘의 첫 추억을 스스로 간직함"]
-lines: [{"who":"narr","text":"딸깍이 광장 벤치에 앉아 머리핀 두 개를 번갈아 꽂아 본다. 지휘관이 지나가자 빈자리를 톡톡 두드린다."},{"who":"click","text":"야호~! 잠깐만, 이리 와 봐."},{"who":"narr","text":"딸깍이 마음에 든 머리핀 하나를 건네고 회수한 작은 카메라를 들어 올린다."},{"who":"click","text":"지휘관 씨, 갸루피스 알아?"},{"who":"narr","text":"그녀가 손등을 앞으로 향하게 브이를 만든다."},{"who":"click","text":"아냐아냐, 손 이렇게! 어, 맞아!"},{"who":"narr","text":"셔터 소리가 나고 딸깍이 사진을 확인한다."},{"who":"click","text":"아~ 뭐야, 우리 좀 귀엽지 않아?"},{"who":"click","text":"이거 내가 갖고 있을래!"}]
-cue: "A1 인연01 핵심 CG: 밝은 표정과 손등 갸루피스, 머리핀, 어깨 가까이의 1인칭 구도. 카메라 손/프레임 선택. 지휘관 외형 없음."
+conflictActionDecision: ["머리핀을 건네며 먼저 다가감","갸루피스를 틀리는 지휘관을 찍음","망한 사진을 제일 좋아하며 간직함"]
+lines: [{"who":"narr","text":"딸깍이 벤치에서 머리핀을 번갈아 꽂아 보고 있었다."},{"who":"click","text":"야호~! 잠깐만, 이리 와 봐."},{"who":"narr","text":"딸깍이 머리핀 하나를 건네고 작은 카메라를 들었다."},{"who":"click","text":"지휘관 씨, 갸루피스 알아? 손등이 앞으로!"},{"who":"narr","text":"따라 했다."},{"who":"click","text":"아냐아냐, 그건 그냥 브이!"},{"who":"narr","text":"손을 뒤집어 봤다."},{"who":"click","text":"그건 ‘멈춰’잖아! 교통정리해?"},{"who":"narr","text":"찰칵. 하필 그때 셔터가 눌렸다."},{"who":"click","text":"아, 여기 진짜 감동인데? 이 손!"},{"who":"narr","text":"다시 찍자고 이번엔 제대로 된 손을 내밀었다."},{"who":"click","text":"아니야, 이게 좋아. 우리 좀 귀엽지 않아?"},{"who":"click","text":"이거 내가 갖고 있을래!"}]
+cue: "그릴 순간: “아, 여기 진짜 감동인데? 이 손!” / 화면: 작은 카메라를 들고 배를 잡고 웃는 딸깍. 화면 앞쪽에 어정쩡하게 뒤집힌 내 손 / 표정: 눈물 날 만큼 웃는 얼굴 / 주의: 사진 속 지휘관은 손만. 딸깍 옷깃이 아니라 손에 머리핀. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 29
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 카메라는 폐허에서 회수·수리한 기념 촬영 소품 후보. 촬영/저장/사진 보상 기능 요구 없음. 실제 사진·거울에 지휘관 외형/얼굴/실명 노출 금지; 플레이어 POV, 딸깍 단독 컷·사진 뒷면/프레임/셔터 지문 대체. 카메라 설정 미승인 시 사진 대신 같은 포즈를 잡는 지문·CG로 완결."
@@ -173,22 +173,22 @@ compactFallback: "지휘관 씨, 갸루피스 알아? 아니아니, 손등이 �
 
 ```yaml
 sceneID: "br_click_bond_02"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "D AND S AND O; 기존 인연 2단계 실제 개방(후보)"
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 2단계"
 owner: "click"
-status: "proposed"
-runtimeMapping: "BOND_LINES.click[1] 신규 매핑; NPC 자격 HOLD"
+status: "approved"
+runtimeMapping: "BOND_LINES.click[1]; 합류 전 인연은 BOND_MEET.click"
 event: "bond"
-condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 2단계 실제 개방(후보)"
+condition: "정착 장면(br_click_settle)을 본 뒤 인연 2단계; 전투 합류 전에도 대화로 쌓는다"
 requiredJoins: []
 requiredSeen: ["br_click_discover"]
 cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장 테이블/실제 열린 휴게 공간"
 cast: ["narr","click"]
 purpose: "추구미가 너무 많아"
-conflictActionDecision: ["자신의 여러 취향을 솔직하게 보여줌","지휘관의 선택도 반갑게 받아들임","같이 꾸미는 일을 다음 약속으로 만듦"]
-lines: [{"who":"narr","text":"딸깍이 폐허에서 가져온 오래된 패션 잡지를 펼쳐 놓고 있다. 접어 둔 페이지가 절반이 넘는다."},{"who":"click","text":"나 요즘 이런 느낌 너무 좋더라. 아, 근데 이것도 예쁘고…."},{"who":"click","text":"에~ 나 추구미가 너무 많은데?"},{"who":"narr","text":"지휘관이 잡지 한 귀퉁이를 가리키자 딸깍이 고개를 바짝 가까이 댄다."},{"who":"click","text":"오, 이거 좋아? 잠깐만. 이거랑 이 색 같이 하면 예쁘겠다."},{"who":"narr","text":"두 장을 나란히 펴 놓고 딸깍이 자기 장신구를 위에 올려 본다."},{"who":"click","text":"어? 그럼 우리 시밀러룩 할 수 있겠다!"},{"who":"click","text":"나 이런 거 상상하는 것만으로도 재밌어. 다음에 또 골라 줘!"}]
-cue: "A1 인연02: 무릎 또는 탁자 위 낡은 패션 잡지, 여러 색 천/장신구, 가까이 몸을 기울인 웃음. 실존 브랜드·글자 불필요."
+conflictActionDecision: ["취향이 너무 많아 지휘관에게 골라 달라고 함","둘만의 리본을 온 광장에 나눠 줘 버림","1호와 2호는 둘만 있다고 보여 줌"]
+lines: [{"who":"narr","text":"딸깍이 낡은 패션 잡지를 펼쳤다. 절반이 접혀 있었다."},{"who":"click","text":"에~ 나 추구미가 너무 많은데?"},{"who":"narr","text":"노란 리본을 가리켰다."},{"who":"click","text":"오, 이거 좋아? 그럼 우리 시밀러룩 할 수 있겠다!"},{"who":"click","text":"나 이런 거 상상하는 것만으로도 재밌어. 둘만 하자!"},{"who":"narr","text":"다음 날, 노란 리본을 달고 광장에 나갔다."},{"who":"narr","text":"모루도, 방울도, 촌장님도 노란 리본을 달고 있었다."},{"who":"click","text":"아~ 그게, 예쁘다길래 하나 주고, 또 주고…."},{"who":"narr","text":"딸깍이 내 리본 끝을 뒤집었다. ‘1호’라고 적혀 있었다."},{"who":"click","text":"짜잔. 2호는 나야. 이건 우리만 있어!"},{"who":"click","text":"다음에도 네가 골라 줘!"}]
+cue: "그릴 순간: “짜잔. 2호는 나야.” / 화면: 자기 리본 끝을 뒤집어 보이는 딸깍. 뒤쪽 광장 사람들도 모두 노란 리본 / 표정: 비밀을 나눈 의기양양한 웃음 / 주의: ‘1호’ ‘2호’ 글자는 그림에 넣지 않고 작은 자수 표시로만. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 33
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 실제 의상 변경/수집/보상 없음. 잡지는 가상 삽화 또는 천 조각으로 대체. 지휘관의 고정 외형/성별/취향 설정 금지."
@@ -202,13 +202,13 @@ compactFallback: "에~ 나 추구미가 너무 많아. 어? 이거 같이 하면
 
 ```yaml
 sceneID: "br_click_bond_03"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "D AND S AND O; 기존 인연 3단계 실제 개방(후보)"
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 3단계"
 owner: "click"
-status: "proposed"
-runtimeMapping: "BOND_LINES.click[2] 신규 매핑; NPC 자격 HOLD"
+status: "approved"
+runtimeMapping: "BOND_LINES.click[2]; 합류 전 인연은 BOND_MEET.click"
 event: "bond"
-condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 3단계 실제 개방(후보)"
+condition: "정착 장면(br_click_settle)을 본 뒤 인연 3단계; 전투 합류 전에도 대화로 쌓는다"
 requiredJoins: []
 requiredSeen: ["br_click_discover"]
 cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -216,8 +216,8 @@ location: "광장 인근 안전한 처마 아래"
 cast: ["narr","click"]
 purpose: "오히려 좋아"
 conflictActionDecision: ["소풍이 갑작스러운 비로 엉킴","불편함은 인정하고 즐길 만한 점을 발견","망한 머리까지 웃으며 둘의 추억으로 만듦"]
-lines: [{"who":"narr","text":"딸깍은 예쁜 천과 간식을 챙겨 지휘관과 소풍을 나왔다. 천을 펴자마자 굵은 빗방울이 떨어진다."},{"who":"click","text":"아~ 비 온다! 나 오늘 머리 진짜 잘됐는데!"},{"who":"narr","text":"딸깍은 간식 바구니를 안고 지휘관과 함께 처마 밑으로 뛰어간다."},{"who":"click","text":"아, 잠깐만. 근데 밖에 있었으면 더웠을 거 아냐?"},{"who":"narr","text":"처마 밑으로 선선한 바람이 분다. 딸깍이 바구니를 열어 빵을 두 개 꺼낸다."},{"who":"click","text":"여기 시원하고, 비 오는 것도 예쁘고, 빵도 안 젖었어."},{"who":"click","text":"우리 완전 럭키잖아~!"},{"who":"narr","text":"딸깍이 물에 젖은 앞머리를 손끝으로 정리해 보더니 웃는다."},{"who":"click","text":"아, 머리는 망했다."},{"who":"click","text":"근데 이건 찍어야 돼. 오늘 너무 웃겨!"}]
-cue: "A1 인연03: 처마 바깥 빗줄기, 젖은 앞머리/물기, 빵과 예쁜 천, 솔직하게 웃는 딸깍. 실제 비 렌더러 불필요."
+lines: [{"who":"narr","text":"딸깍과 소풍을 나왔다. 천을 펴자마자 굵은 비가 떨어졌다."},{"who":"click","text":"아~ 비 온다! 나 오늘 머리 진짜 잘됐는데!"},{"who":"narr","text":"딸깍이 바구니를 끌어안고 처마 밑으로 뛰었다. 따라 뛰었다."},{"who":"click","text":"아, 잠깐만. 근데 밖에 있었으면 더웠을 거 아냐?"},{"who":"narr","text":"선선한 바람이 불었다. 딸깍이 빵 두 개를 꺼냈다."},{"who":"click","text":"여기 시원하고, 비 오는 것도 예쁘고, 빵도 안 젖었어."},{"who":"click","text":"우리 완전 럭키잖아~!"},{"who":"narr","text":"딸깍이 젖은 앞머리를 손끝으로 정리해 보더니 웃었다."},{"who":"click","text":"아, 머리는 망했다."},{"who":"click","text":"이건 오늘치 서사 적립한 거야."},{"who":"click","text":"근데 이건 찍어야 돼. 오늘 너무 웃겨!"}]
+cue: "그릴 순간: “아, 머리는 망했다.” / 화면: 처마 밑, 젖은 앞머리를 손끝으로 집어 든 딸깍. 바깥은 굵은 비, 무릎 위 빵 두 개 / 표정: 포기하고 터진 웃음 / 주의: 물에 젖은 옷을 강조하지 않는다. 머리만 망했다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 36
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 카메라는 폐허에서 회수·수리한 기념 촬영 소품 후보. 촬영/저장/사진 보상 기능 요구 없음. 실제 사진·거울에 지휘관 외형/얼굴/실명 노출 금지; 플레이어 POV, 딸깍 단독 컷·사진 뒷면/프레임/셔터 지문 대체. 카메라 설정 미승인 시 사진 대신 같은 포즈를 잡는 지문·CG로 완결. 날씨는 선택 장면 지문/CG 내부의 사건일 뿐 실제 판 날씨·마을 시간 상태를 변경하지 않음."
@@ -231,13 +231,13 @@ compactFallback: "여기 시원하고, 비 오는 것도 예쁘고, 빵도 안 �
 
 ```yaml
 sceneID: "br_click_bond_04"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "D AND S AND O; 기존 인연 4단계 실제 개방(후보)"
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 4단계"
 owner: "click"
-status: "proposed"
-runtimeMapping: "BOND_LINES.click[3] 신규 매핑; NPC 자격 HOLD"
+status: "approved"
+runtimeMapping: "BOND_LINES.click[3]; 합류 전 인연은 BOND_MEET.click"
 event: "bond"
-condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 4단계 실제 개방(후보)"
+condition: "정착 장면(br_click_settle)을 본 뒤 인연 4단계; 전투 합류 전에도 대화로 쌓는다"
 requiredJoins: []
 requiredSeen: ["br_click_discover"]
 cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -245,8 +245,8 @@ location: "휴게 공간 앞 벤치 또는 실제 열린 숙소의 공용 공간
 cast: ["narr","click"]
 purpose: "너니까 괜찮아"
 conflictActionDecision: ["꾸미지 않은 모습을 들켜 당황","지휘관에게는 편한 얼굴을 보여주기로 함","신나게 놀지 않아도 함께하는 편안함"]
-lines: [{"who":"narr","text":"쉬는 날. 딸깍은 헐렁한 생활복에 머리도 대충 빗어 넘긴 채 간식 봉지를 뜯고 있다. 지휘관을 발견하자 두 손으로 얼굴을 가린다."},{"who":"click","text":"아악! 잠깐만!"},{"who":"click","text":"나 오늘 눈썹도 안 그렸어!"},{"who":"narr","text":"딸깍이 손가락 사이로 지휘관을 살피다 고개를 돌린다."},{"who":"click","text":"아~ 진짜 보지 마아…."},{"who":"narr","text":"잠시 뒤 딸깍은 얼굴을 가리던 손을 내리고 옆자리를 비워 준다."},{"who":"click","text":"…뭐 어때. 너잖아."},{"who":"click","text":"나 오늘 아무것도 하기 싫어. 이리 와, 같이 뒹굴자."},{"who":"narr","text":"딸깍이 간식 봉지를 지휘관 쪽으로 밀어 준다."},{"who":"click","text":"근데 이건 맛있어. 너도 먹어 봐!"}]
-cue: "A1 인연04 P0: 실제 같은 얼굴/은회색 짧은 머리, 진한 아이라인·립·인조 속눈썹 없는 생얼, 조금 흐트러진 헤어, 넉넉한 생활복, 얼굴을 가렸다가 부끄럽게 웃음. 연령/외형을 어린 인물처럼 변경 금지. 개인 감상용 CG, 지휘관 POV."
+lines: [{"who":"narr","text":"쉬는 날. 딸깍이 헐렁한 생활복 차림으로 간식을 뜯고 있었다."},{"who":"narr","text":"나를 보더니 두 손으로 얼굴을 가렸다."},{"who":"click","text":"아악! 잠깐만!"},{"who":"click","text":"나 오늘 눈썹도 안 그렸어!"},{"who":"narr","text":"손가락 사이로 나를 살피다가 고개를 돌렸다."},{"who":"click","text":"아~ 진짜 보지 마아…."},{"who":"narr","text":"잠시 뒤 손을 내리고 옆자리를 비워 줬다."},{"who":"click","text":"…뭐 어때. 너잖아."},{"who":"click","text":"나 오늘 아무것도 하기 싫어. 이리 와, 같이 뒹굴자."},{"who":"narr","text":"간식 봉지가 내 쪽으로 밀려왔다."},{"who":"click","text":"근데 이건 맛있어. 너도 먹어 봐!"}]
+cue: "그릴 순간: “…뭐 어때. 너잖아.” / 화면: 생활복 차림의 딸깍이 얼굴 가린 손을 반쯤 내렸다. 옆에 비워 둔 자리와 간식 봉지 / 표정: 화장기 없는 맨얼굴의 멋쩍은 웃음 / 주의: 못생기거나 어려 보이게 그리지 않는다. 속눈썹과 진한 화장만 없다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 32
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 생활복 딸깍의 선택 노출은 인연4 실제 열람 확인 및 총괄/UX 가드 승인 후에만. 소품/시설 불가 시 광장 가장자리로 대체. 생얼은 웃음거리/외모 평가가 아니라 신뢰의 표현."
@@ -260,13 +260,13 @@ compactFallback: "나 오늘 눈썹도 안 그렸어! 아~ 보지 마아…. …
 
 ```yaml
 sceneID: "br_click_bond_05"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "D AND S AND O; 기존 인연 5단계 실제 개방(후보)"
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 5단계"
 owner: "click"
-status: "proposed"
-runtimeMapping: "BOND_LINES.click[4] 신규 매핑; NPC 자격 HOLD"
+status: "approved"
+runtimeMapping: "BOND_LINES.click[4]; 합류 전 인연은 BOND_MEET.click"
 event: "bond"
-condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 5단계 실제 개방(후보)"
+condition: "정착 장면(br_click_settle)을 본 뒤 인연 5단계; 전투 합류 전에도 대화로 쌓는다"
 requiredJoins: []
 requiredSeen: ["br_click_discover"]
 cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -274,8 +274,8 @@ location: "안전한 광장·마을 산책길, 마지막은 노을 드는 벤치
 cast: ["narr","click"]
 purpose: "오늘은 데이트"
 conflictActionDecision: ["당당하게 둘만의 데이트 약속을 주도","다른 사람도 좋아하지만 오늘은 지휘관과 시간을 보내기로 선택","사진을 찍는 가까운 거리에서 예상 못한 설렘, 자연스러운 미소"]
-lines: [{"who":"narr","text":"딸깍은 평소보다 한껏 꾸미고 광장 입구에서 기다린다. 지휘관을 보자 반갑게 손을 흔든다."},{"who":"click","text":"야호~! 왔어? 오늘 우리 데이트하는 날이잖아!"},{"who":"narr","text":"지나가던 주민이 손을 흔들며 합류하려 한다. 딸깍이 웃으며 손을 모은다."},{"who":"click","text":"아~ 미안! 오늘은 내가 먼저 약속 잡았어. 내일 같이 놀자!"},{"who":"narr","text":"딸깍이 지휘관에게 손을 내민다. 두 사람은 광장을 돌아 간식을 나누고 마을길을 걷는다."},{"who":"click","text":"아~ 오늘 진짜 재밌다. 벌써 해 지네?"},{"who":"narr","text":"노을이 내려앉자 딸깍이 작은 카메라를 꺼낸다. 두 사람이 가까이 나란히 앉는다."},{"who":"click","text":"좀 더 가까이 와 봐. 더더~!"},{"who":"narr","text":"딸깍은 평소처럼 갸루피스를 하려다가 손을 내린다. 지휘관 쪽으로 고개를 돌린 채 잠깐 말이 없어진다."},{"who":"click","text":"…아, 뭐야."},{"who":"click","text":"나 왜 떨리지?"},{"who":"narr","text":"딸깍이 살짝 붉어진 얼굴로 웃는다. 카메라를 낮추고 지휘관을 바라본다."},{"who":"click","text":"잠깐만. 한 장만 더 찍자."},{"who":"click","text":"이번엔… 그냥 이렇게."}]
-cue: "A1 인연05 최우선 핵심 CG: 해 질 녘의 따뜻한 역광, 성인 딸깍이 단정히 꾸민 데이트복(기존 단발/색/헤드폰은 소지 또는 목에 걸침), 뺨에 옅은 홍조, 가볍게 풀린 입꼬리와 직접 시선. 1인칭 근접 구도; 지휘관 얼굴/신체 식별 금지. 과장된 윙크·갸루피스보다 손을 내린 순간, 눈빛·거리·미소가 핵심. 셔터 전/후 2표정 파생 우선 후보. 키스·노골적 성적 묘사·고백·연인 확정 없음."
+lines: [{"who":"narr","text":"딸깍이 한껏 꾸미고 광장 입구에서 손을 흔들었다."},{"who":"click","text":"야호~! 왔어? 오늘 우리 데이트하는 날이잖아!"},{"who":"narr","text":"지나가던 주민이 같이 놀자고 다가왔다."},{"who":"click","text":"아~ 미안! 오늘은 내가 먼저 약속 잡았어. 내일 같이 놀자!"},{"who":"narr","text":"딸깍이 손을 내밀었다. 간식을 나눠 먹으며 마을길을 걸었다."},{"who":"click","text":"아~ 오늘 진짜 재밌다. 벌써 해 지네?"},{"who":"narr","text":"노을이 내렸다. 딸깍이 작은 카메라를 꺼냈다."},{"who":"click","text":"좀 더 가까이 와 봐. 더더~!"},{"who":"narr","text":"갸루피스를 하려던 손이 내려갔다. 딸깍이 나를 돌아봤다."},{"who":"narr","text":"잠깐 말이 없었다."},{"who":"click","text":"…아, 뭐야."},{"who":"click","text":"나 왜 떨리지?"},{"who":"narr","text":"딸깍이 살짝 붉어진 얼굴로 웃으며 카메라를 낮췄다."},{"who":"click","text":"잠깐만. 한 장만 더 찍자."},{"who":"click","text":"이번엔… 그냥 이렇게."}]
+cue: "그릴 순간: “나 왜 떨리지?” / 화면: 노을 벤치, 포즈를 잡으려던 손이 내려가고 이쪽을 돌아본 딸깍. 어깨가 닿을 거리 / 표정: 웃음이 멎은 순간의 붉은 얼굴 / 주의: 갸루피스 금지. 다섯 장 중 유일하게 포즈 없는 그림. 과한 접촉 금지. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 52
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 카메라는 폐허에서 회수·수리한 기념 촬영 소품 후보. 촬영/저장/사진 보상 기능 요구 없음. 실제 사진·거울에 지휘관 외형/얼굴/실명 노출 금지; 플레이어 POV, 딸깍 단독 컷·사진 뒷면/프레임/셔터 지문 대체. 카메라 설정 미승인 시 사진 대신 같은 포즈를 잡는 지문·CG로 완결. 앞 인연1 열람 여부와 무관하게 독립적으로 성립. 딸깍의 설렘만 표현, 지휘관의 연애 감정/고백/연인 관계 단정 없음. 2026-12-10 사용자 승인한 가벼운 연애적 분위기 예외; 공통 정본 정합 총괄."

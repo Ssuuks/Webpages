@@ -130,8 +130,8 @@ location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr","sfx"]
 purpose: "말이 잘 통하는 사이"
 conflictActionDecision: ["함께 앉음","아무 말 없음","나비 혼자 만족"]
-lines: [{"who":"narr","text":"나비가 벤치에 앉아 있다. 지휘관이 옆에 앉는다."},{"who":"nabi","text":"……"},{"who":"cmd","text":"……"},{"who":"nabi","text":"……"},{"who":"cmd","text":"……"},{"who":"narr","text":"잠시 후, 나비가 만족스러운 표정을 짓는다."},{"who":"nabi","text":"너랑은 말이 잘 통하네."},{"who":"sfx","text":"나비와의 인연 상승!"}]
-cue: "침묵 네 번의 짧은 템포; 마지막 작은 미소; 효과는 기존 단계 알림 대체 연출만"
+lines: [{"who":"narr","text":"나비가 벤치에 앉아 있었다. 옆에 앉았다."},{"who":"nabi","text":"……"},{"who":"cmd","text":"……"},{"who":"nabi","text":"……"},{"who":"cmd","text":"……"},{"who":"narr","text":"잠시 후, 나비가 만족스러운 표정을 지었다."},{"who":"nabi","text":"너랑은 말이 잘 통하네."},{"who":"sfx","text":"나비와의 인연 상승!"}]
+cue: "그릴 순간: “너랑은 말이 잘 통하네.” / 화면: 벤치에 나란히. 나비 옆얼굴과 앞을 보는 시선, 둘 사이 빈 말풍선 같은 고요 / 표정: 거의 안 보이는 만족 / 주의: 말하는 입 모양 금지. 아무 일도 없는 그림이어야 한다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 9
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "엔딩 후에도 현재형 가능. cmd의 말풍선은 발화가 아닌 침묵 표시; 신규 인연점수 없음."
@@ -158,8 +158,8 @@ location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "지정석"
 conflictActionDecision: ["자리를 옮김","나비가 자기 옆을 지정","함께 앉음"]
-lines: [{"who":"narr","text":"지휘관이 빈 벤치에 앉는다. 나비가 다가온다."},{"who":"nabi","text":"거기 아니야."},{"who":"narr","text":"나비가 자신이 앉아 있던 벤치의 빈자리를 가리킨다."},{"who":"nabi","text":"네 자리 저기."},{"who":"narr","text":"지휘관이 옆자리로 옮겨 앉자 나비도 앉는다."},{"who":"nabi","text":"응. 거기."}]
-cue: "손으로 옆자리 톡톡; 만족"
+lines: [{"who":"narr","text":"빈 벤치에 앉았다. 나비가 다가왔다."},{"who":"nabi","text":"거기 아니야."},{"who":"narr","text":"나비가 자기가 앉아 있던 벤치의 빈자리를 가리켰다."},{"who":"nabi","text":"네 자리 저기."},{"who":"narr","text":"옆자리로 옮겨 앉자 나비도 앉았다."},{"who":"nabi","text":"응. 거기."}]
+cue: "그릴 순간: “네 자리 저기.” / 화면: 앉은 채 손가락 하나로 자기 옆자리를 가리키는 나비 / 표정: 당연하다는 졸린 눈 / 주의: 화내는 표정 금지. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 10
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "벤치 하나만 있으면 열린 광장 다른 위치를 가리키는 컷; 이전 장면 열람 불필요."
@@ -186,8 +186,8 @@ location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "오늘은 왜 안 와"
 conflictActionDecision: ["지휘관이 다른 일을 함","나비가 직접 찾아옴","기다리는 쪽을 선택"]
-lines: [{"who":"narr","text":"지휘관이 광장에서 일을 보고 있다. 나비가 다가와 가만히 서 있다."},{"who":"nabi","text":"……"},{"who":"narr","text":"지휘관이 고개를 갸웃한다."},{"who":"nabi","text":"오늘은 왜 안 와?"},{"who":"nabi","text":"기다렸잖아."},{"who":"narr","text":"나비가 지휘관 옆에 앉아 일이 끝날 때까지 기다린다."}]
-cue: "먼저 찾아오기; 대기 자세"
+lines: [{"who":"narr","text":"광장에서 일을 보고 있었다. 나비가 다가와 가만히 섰다."},{"who":"nabi","text":"……"},{"who":"narr","text":"고개를 갸웃했다."},{"who":"nabi","text":"오늘은 왜 안 와?"},{"who":"nabi","text":"기다렸잖아."},{"who":"narr","text":"나비가 옆에 앉아 일이 끝날 때까지 기다렸다."}]
+cue: "그릴 순간: “기다렸잖아.” / 화면: 일하는 내 책상 옆에 가만히 선 나비를 올려다본 시점 / 표정: 무표정한데 어딘가 서운한 눈 / 주의: 매달리거나 조르는 몸짓 금지. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 10
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "특정 활동/이전 에피소드 미열람 무관. 지휘관 실제 출격 중인 상태에서는 큐 보류."
@@ -201,9 +201,9 @@ compactFallback: "오늘은 왜 안 와? 기다렸잖아."
 
 ```yaml
 sceneID: "br_nabi_bond_04"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "nabi"
-status: "proposed"
+status: "approved"
 runtimeMapping: "BOND_LINES.nabi[3] 기존 위치; p=60 / s=4; 확장 또는 compact 한 종류만"
 event: "bond_stage_4"
 condition: "joined(nabi) AND 기존 단계 p>=60 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
@@ -214,8 +214,8 @@ location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "대답 없는 점호"
 conflictActionDecision: ["과거 대기 회상","혼자였던 구체 경험을 말함","지휘관이 반응"]
-lines: [{"who":"narr","text":"기지 이야기를 꺼낸 나비가 손가락을 하나씩 접는다."},{"who":"nabi","text":"다들 돌아올 줄 알았어."},{"who":"nabi","text":"기지에 혼자 남았을 땐 매일 점호했어."},{"who":"nabi","text":"아무도 대답 안 하는데."},{"who":"narr","text":"나비가 손가락을 펴고 지휘관을 본다."},{"who":"nabi","text":"지휘관."},{"who":"narr","text":"지휘관이 나비를 바라본다."},{"who":"nabi","text":"응. 됐어."}]
-cue: "손가락 점호; 호출에 시선으로 응답"
+lines: [{"who":"narr","text":"기지 이야기를 꺼낸 나비가 손가락을 하나씩 접었다."},{"who":"nabi","text":"다들 돌아올 줄 알았어."},{"who":"nabi","text":"기지에 혼자 남았을 땐 매일 점호했어."},{"who":"nabi","text":"아무도 대답 안 하는데."},{"who":"narr","text":"나비가 손가락을 펴고 나를 봤다."},{"who":"nabi","text":"지휘관."},{"who":"narr","text":"나비를 바라봤다."},{"who":"nabi","text":"응. 됐어."}]
+cue: "그릴 순간: “지휘관.” … “응. 됐어.” / 화면: 접었던 손가락을 편 채 이쪽을 보는 나비. 정면 가까운 거리 / 표정: 대답을 들은 사람의 옅은 웃음 / 주의: 기지와 눈보라 회상 금지. 지금의 볕만. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 14
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "빙수 생환 및 교대 공개 완료 이후만. 2회차 엔딩 후에는 '그때 기지에서 매일 점호했어. 지금은 부르면 돌아봐 주네.' 회상 대체; 정체/사고 전모 언급 없음."
@@ -229,9 +229,9 @@ compactFallback: "다들 돌아올 줄 알았어. 기지에 혼자 남아서 매
 
 ```yaml
 sceneID: "br_nabi_bond_05"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "nabi"
-status: "proposed"
+status: "approved"
 runtimeMapping: "BOND_LINES.nabi[4] 기존 위치; p=100 / s=5; 확장 또는 compact 한 종류만"
 event: "bond_stage_5"
 condition: "joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
@@ -241,9 +241,9 @@ cycleLStars: "C2-P05 공개 이후/순찰; 기존 s 유지"
 location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "아무 일도 없어"
-conflictActionDecision: ["귀찮아하던 나비가 두 번 이동","이유를 묻는 시선","자발적으로 옆에 남음"]
-lines: [{"who":"narr","text":"지휘관이 자리를 옮긴다. 나비가 따라온다."},{"who":"narr","text":"지휘관이 다른 곳으로 이동한다. 나비도 따라간다."},{"who":"narr","text":"지휘관이 뒤돌아본다."},{"who":"nabi","text":"……"},{"who":"cmd","text":"……"},{"who":"nabi","text":"왜?"},{"who":"narr","text":"지휘관이 무슨 일이 있느냐는 듯 고개를 갸웃한다."},{"who":"nabi","text":"아무 일도 없어."},{"who":"nabi","text":"그냥 네 옆에 있고 싶어서."},{"who":"narr","text":"나비가 지휘관 옆에 앉아 눈을 감는다. 옅게 웃는다."}]
-cue: "두 번 따라가기; 평소보다 조금 웃는 표정"
+conflictActionDecision: ["자리를 옮길 때마다 나비가 따라옴","이유를 묻자 그냥 옆에 있고 싶다고 말함","소매를 잡고 십 분만 있자고 함"]
+lines: [{"who":"narr","text":"자리를 옮겼다. 나비가 따라왔다."},{"who":"narr","text":"한 번 더 옮겼다. 나비가 또 따라왔다."},{"who":"narr","text":"뒤를 돌아봤다."},{"who":"nabi","text":"……"},{"who":"cmd","text":"……"},{"who":"nabi","text":"왜?"},{"who":"narr","text":"고개를 갸웃했다."},{"who":"nabi","text":"아무 일도 없어."},{"who":"nabi","text":"그냥 네 옆에 있고 싶어서."},{"who":"narr","text":"나비가 옆에 앉아 눈을 감았다. 옅게 웃었다."},{"who":"narr","text":"일어나려는데 소매가 잡혀 있었다."},{"who":"nabi","text":"……십 분만."},{"who":"narr","text":"한 시간이 지났다."}]
+cue: "그릴 순간: “……십 분만.” / 화면: 옆에 기대 눈을 감은 나비. 손이 내 소매 끝을 쥐고 있다 / 표정: 졸린 얼굴에 옅은 웃음 / 주의: 지휘관은 소매까지만. 끌어안는 구도 금지. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "이동 애니메이션/침묵 UI 미지원 시 한 컷+compact. 엔딩2 이후도 현재 우정으로 성립. 지휘관의 새 발화 없음."

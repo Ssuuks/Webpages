@@ -23,6 +23,7 @@
 
 ## Remaining manuscript and art gaps
 
+- 2026-12-26: 인연 55편을 모두 제품에 연결해 나비 4·5, 으뜸 1–5, 딸깍 1–5를 아래 목록에서 뺐다. 위 Delivered의 편수는 VN-I03 당시 기록이다.
 - Reference-only lifecycle blocks and C2-gated scripts remain unpublished. Pair manuscripts are separate from the requested join/bond/daily/camp scope.
 - Three Penguin camp records contain prompts without authored answer/reply text; they use neutral numbered choices without invented dialogue.
 - Eutteum daily manuscripts require a plaza visitor/settlement route that is not present in C1 product state. They remain listed below instead of adding a new feature.
@@ -40,8 +41,6 @@
 - br_bori_daily_13 — C2-gated; C2-P01
 - br_bori_daily_16 — C2-gated; C2-P04
 - br_bori_pair_puppy_01 — after_both_eligible_and_existing_guard
-- br_nabi_bond_04 — C2-gated; joined(nabi) AND 기존 단계 p>=60 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료
-- br_nabi_bond_05 — C2-gated; joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료
 - br_nabi_camp_03 — C2-gated; joined(nabi) AND 기존 campWho/campInfo/q 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료
 - br_nabi_daily_10 — C2-gated; C2-P01
 - br_nabi_daily_17 — C2-gated; C2-P04
@@ -76,11 +75,6 @@
 - br_puppy_pair_mungchi_03 — after_both_eligible_and_existing_guard
 - br_eutteum_discover — C1-END
 - br_eutteum_join — C2-gated; C2-END
-- br_eutteum_bond_01 — C2-gated; joined(eutteum) AND syncBond 순서 p>=0 AND C2 엔딩 완료
-- br_eutteum_bond_02 — C2-gated; joined(eutteum) AND syncBond 순서 p>=10 AND C2 엔딩 완료
-- br_eutteum_bond_03 — C2-gated; joined(eutteum) AND syncBond 순서 p>=30 AND C2 엔딩 완료
-- br_eutteum_bond_04 — C2-gated; joined(eutteum) AND syncBond 순서 p>=60 AND C2 엔딩 완료
-- br_eutteum_bond_05 — C2-gated; joined(eutteum) AND syncBond 순서 p>=100 AND C2 엔딩 완료
 - br_eutteum_camp_01 — joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=0
 - br_eutteum_camp_02 — joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=1
 - br_eutteum_camp_03 — joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=2

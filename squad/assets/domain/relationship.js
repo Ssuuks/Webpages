@@ -9,6 +9,8 @@ export const createRelationship=()=>frozen({members:{},campDay:-1});
 /** 인연 기록을 화면과 옛 규칙이 읽는 동료 이름 기준으로 바꾼다. */
 export const bondProjection=state=>frozen(Object.fromEntries(Object.entries(state.members).map(([id,b])=>[legacyMate(id),b])));
 function projection(state,ctx){return narrativeProjection({...ctx,relationship:state});}
+/* 대화는 합류 전이라도 인연을 쌓는 동료와 할 수 있다 */
+function talker(d,id){const key=legacyMate(id);return key&&B.bonding(d,key)?key:null;}
 function owned(d,id){const key=legacyMate(id);return key&&own(d.mates,key)?key:null;}
 function snapshot(d){
   return {members:Object.fromEntries(Object.entries(d.bond).map(([id,b])=>[stableMate(id),b])),campDay:d.town.camp};
@@ -47,10 +49,12 @@ export function reduceRelationship(state,ctx,cmd){
       if(!run()||!id)return reject('INVALID_RESULT');
       B.raidBond(d,id);break;
     case 'sync-relationship': B.syncBond(d,news);break;
-    case 'tap-plaza':
-      if(!id||cmd.day!==d.town.day)return reject('STALE_VISIT');
-      outcome=B.tapPlaza(d,id);if(!outcome.ok)return reject('BLOCKED');
+    case 'tap-plaza': {
+      const guest=talker(d,cmd.id);
+      if(!guest||cmd.day!==d.town.day)return reject('STALE_VISIT');
+      outcome=B.tapPlaza(d,guest);if(!outcome.ok)return reject('BLOCKED');
       refresh=true;break;
+    }
     case 'answer-camp': {
       const info=B.campInfo(d);
       if(!info.due||cmd.day!==d.town.day||legacyMate(cmd.id)!==info.id||cmd.index!==B.peekBond(d,info.id).q)return reject('STALE_CAMP');

@@ -9,7 +9,7 @@ import { townDay } from './town.js';
 import { isSeen } from './chronicle.js';
 import { joined } from './mates.js';
 import { MATES, MATE_IDS } from './roster.js';
-import { BOND_NAMES, BOND_LINES, PLAZA_LINES, PLAZA_SPOTS, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES } from './story.js';
+import { BOND_NAMES, BOND_LINES, BOND_MEET, PLAZA_LINES, PLAZA_SPOTS, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES } from './story.js';
 
 export const BOND = {
   need: [0, 40, 120, 240, 400],   // 많이 쓰고 많이 대화해야 오른다(2026-12-23 사용자 결정 — 앞서 0/10/30/60/100)
@@ -25,16 +25,18 @@ export const BOND = {
   raid: 2,             // 방어전을 대장으로 막았다
 };
 
+/** 인연을 쌓을 수 있는 동료인지 본다(합류했거나, 합류 전이라도 마을에 정착한 동료). */
+export const bonding = (d, id) => joined(d, id) || !!(Object.hasOwn(BOND_MEET, id) && isSeen(d, BOND_MEET[id]));
 const emptyBond = () => ({ p: 0, s: 0, t: -1, q: 0 });
 export function bondOf(d, id) {
-  if (!joined(d, id)) return null;
+  if (!bonding(d, id)) return null;
   if (!d.bond || typeof d.bond !== 'object' || Array.isArray(d.bond)) d.bond = {};
   if (!d.bond[id] || typeof d.bond[id] !== 'object' || Array.isArray(d.bond[id])) d.bond[id] = emptyBond();
   return d.bond[id];
 }
-/* 읽기 전용: 저장을 바꾸지 않는다(없으면 빈 값). 합류 안 한 동료는 null */
+/* 읽기 전용: 저장을 바꾸지 않는다(없으면 빈 값). 아직 인연을 쌓을 수 없는 동료는 null */
 export function peekBond(d, id) {
-  if (!joined(d, id)) return null;
+  if (!bonding(d, id)) return null;
   const bonds = d.bond && typeof d.bond === 'object' && !Array.isArray(d.bond) ? d.bond : null;
   const m = bonds && bonds[id];
   return m && typeof m === 'object' && !Array.isArray(m) ? m : emptyBond();
@@ -105,7 +107,7 @@ export function plazaInfo(d) {
   const day = townDay(d);
   const open = plazaOpen(d);
   if (!open) return { open, day, who: [] };
-  const pool = MATE_IDS.filter((id) => joined(d, id));
+  const pool = MATE_IDS.filter((id) => bonding(d, id));
   const count = Math.min(pool.length, pool.length >= BOND.plazaTwo ? 2 : 1);
   const who = [];
   for (let i = 0; i < count; i++) {
@@ -209,7 +211,7 @@ export function bondInfo(d, id) {
     next: lv >= BOND.need.length ? null : BOND.need[lv],
     ready: score > lv,
     wait,
-    gains: bondGains(d),
+    gains: joined(d, id) ? bondGains(d) : { ...bondGains(d), lead: 0, sup: 0, camp: null },   // 합류 전에는 대화로만 쌓는다
     perks: { deco: score >= 2 ? `mate_${id}` : '', pair: lv >= 3, win: lv >= 4, shout: lv >= 5 },
     lines: (BOND_LINES[id] || []).slice(0, lv).map((ln) => ln.text),
   };

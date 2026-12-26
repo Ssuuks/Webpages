@@ -143,11 +143,11 @@ compactFallback: "다음에 침식으로 들어갈 땐 나도 데려가. 내 장
 
 ```yaml
 sceneID: "br_eutteum_bond_01"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=0 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[0] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[0]"
 event: "bond_01"
 condition: "joined(eutteum) AND syncBond 순서 p>=0 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -157,8 +157,8 @@ location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "과학의 적"
 conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"작업대 위에 거대한 기계와 삶은 계란 두 개가 놓여 있다."},{"who":"eutteum","text":"인류는 수천 년 동안 이 사소한 박피 공정을 수작업에 의존해 왔어. 기술적 정체의 전형이지."},{"who":"eutteum","text":"그 비생산적 관행을 오늘 종식시킨다."},{"who":"narr","text":"으뜸이 기계를 작동시킨다. 잠시 요란한 소리가 나더니 접시에 으깬 계란이 떨어진다."},{"who":"eutteum","text":"……산출물의 형상 보존에 다소 문제가 있군."},{"who":"narr","text":"지휘관이 남은 계란의 껍질을 손으로 벗겨 접시에 올린다."},{"who":"narr","text":"으뜸이 매끈한 계란과 기계를 번갈아 본다."},{"who":"eutteum","text":"너 같은 사람들이 과학의 발전을 막는 거야."}]
-cue: "CG 후보 P1: 거대 기계/으깬 계란/온전한 계란. 표정은 진지한 불만, 안전한 생활 발명"
+lines: [{"who":"narr","text":"작업대 위에 거대한 기계와 삶은 계란 두 개가 있었다."},{"who":"eutteum","text":"인류는 수천 년 동안 이 사소한 박피 공정을 수작업에 의존해 왔어."},{"who":"eutteum","text":"기술적 정체의 전형이지."},{"who":"eutteum","text":"그 비생산적 관행을 오늘 종식시킨다."},{"who":"narr","text":"기계가 요란하게 돌았다. 접시에 으깬 계란이 떨어졌다."},{"who":"eutteum","text":"……산출물의 형상 보존에 다소 문제가 있군."},{"who":"narr","text":"남은 계란을 손으로 까서 접시에 올렸다."},{"who":"narr","text":"으뜸이 매끈한 계란과 기계를 번갈아 봤다."},{"who":"eutteum","text":"너 같은 사람들이 과학의 발전을 막는 거야."}]
+cue: "그릴 순간: “너 같은 사람들이 과학의 발전을 막는 거야.” / 화면: 거대한 기계와 으깬 계란 접시, 그 옆 매끈한 계란. 팔짱 낀 으뜸 / 표정: 진지하게 억울한 얼굴 / 주의: 기계가 부서지거나 다친 표현 금지. 결과만 우습게. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 36
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
@@ -172,11 +172,11 @@ compactFallback: "기술적 정체의 전형이지. …너 같은 사람들이 �
 
 ```yaml
 sceneID: "br_eutteum_bond_02"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=10 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[1] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[1]"
 event: "bond_02"
 condition: "joined(eutteum) AND syncBond 순서 p>=10 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -186,8 +186,8 @@ location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "귀무가설"
 conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"으뜸이 지휘관 앞에 자체 제작한 퍼즐 상자를 놓는다. 옆에 봉인된 문제 묶음과 판정표가 있다."},{"who":"eutteum","text":"일반인의 추론 능력을 기준으로 난도를 조정했어. 네가 풀 수 있는지는 별개지만."},{"who":"narr","text":"지휘관이 첫 퍼즐을 예상보다 빠르게 완성한다."},{"who":"eutteum","text":"우연이라는 대립 설명을 배제하지 못했어. 통계적 유의성이 확보될 때까지 계속한다."},{"who":"narr","text":"으뜸이 처음부터 준비해 둔 문제 묶음을 펼친다. 지휘관이 문제를 풀 때마다 으뜸은 판정표를 확인한다."},{"who":"eutteum","text":"이번에는 공간적 추론. 그다음은 귀납. 문제 사이에 공통 해법은 없도록 했어."},{"who":"narr","text":"해가 저물고 마지막 퍼즐이 풀린다. 으뜸이 사전에 정해 둔 판정표를 대조한다."},{"who":"eutteum","text":"……귀무가설 기각."},{"who":"narr","text":"으뜸이 빈 종이를 끌어온다."},{"who":"eutteum","text":"내일 다시 하자."}]
-cue: "CG 후보 P1: 해 질 녘 퍼즐이 쌓인 탁자, 입가에 즐거운 미소. 실제 퍼즐 기능 불필요"
+lines: [{"who":"narr","text":"으뜸이 직접 만든 퍼즐 상자를 내 앞에 놓았다."},{"who":"eutteum","text":"일반인의 추론 능력을 기준으로 난도를 조정했어."},{"who":"eutteum","text":"네가 풀 수 있는지는 별개지만."},{"who":"narr","text":"첫 퍼즐을 금방 풀었다."},{"who":"eutteum","text":"우연이라는 대립 설명을 배제하지 못했어."},{"who":"eutteum","text":"통계적 유의성이 확보될 때까지 계속한다."},{"who":"narr","text":"으뜸이 미리 준비해 둔 문제 묶음을 펼쳤다."},{"who":"eutteum","text":"이번에는 공간적 추론. 그다음은 귀납."},{"who":"eutteum","text":"문제 사이에 공통 해법은 없도록 했어."},{"who":"narr","text":"해가 저물고 마지막 퍼즐이 풀렸다. 으뜸이 판정표를 봤다."},{"who":"eutteum","text":"……귀무가설 기각."},{"who":"narr","text":"으뜸이 빈 종이를 끌어왔다."},{"who":"eutteum","text":"내일 다시 하자."}]
+cue: "그릴 순간: “내일 다시 하자.” / 화면: 해 질 녘 퍼즐이 쌓인 탁자. 새 종이를 끌어당기며 이쪽을 보는 으뜸 / 표정: 숨기지 못한 즐거움, 살짝 올라간 입꼬리 / 주의: 판정표 글자는 읽히지 않게. 다정하게 풀어진 얼굴은 금지. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 49
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
@@ -201,11 +201,11 @@ compactFallback: "……귀무가설 기각. 내일 다시 하자."
 
 ```yaml
 sceneID: "br_eutteum_bond_03"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=30 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[2] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[2]"
 event: "bond_03"
 condition: "joined(eutteum) AND syncBond 순서 p>=30 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -215,8 +215,8 @@ location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "유일한 예외"
 conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"지휘관이 떨어진 오래된 연구 수첩을 집어 준다. 본문마다 다른 필체의 수정 표시가 빼곡하다."},{"who":"eutteum","text":"내 논문에 첨삭을 할 자격이 있었던 유일한 인간의 필적이야."},{"who":"eutteum","text":"어릴 때는 문제 하나를 내면 상대가 풀 때까지 기다렸지. 못 풀면 그걸 평생 기억하고 있었어."},{"who":"eutteum","text":"오만하고 독선적이었어. 사소한 논리적 비약 하나에도 논증 전체를 무효로 판정하곤 했지."},{"who":"narr","text":"지휘관이 으뜸을 빤히 바라본다."},{"who":"eutteum","text":"왜?"},{"who":"narr","text":"지휘관은 여전히 말없이 바라본다."},{"who":"eutteum","text":"……뭐."}]
-cue: "CG 후보 P1: 서로 다른 두 필체의 연구 수첩. 이름/사진/친구 외형 금지"
+lines: [{"who":"narr","text":"떨어진 연구 수첩을 주웠다. 다른 필체의 수정 표시가 빼곡했다."},{"who":"eutteum","text":"내 논문에 첨삭을 할 자격이 있었던 유일한 인간의 필적이야."},{"who":"eutteum","text":"어릴 때는 문제 하나를 내면 상대가 풀 때까지 기다렸지."},{"who":"eutteum","text":"못 풀면 그걸 평생 기억하고 있었어."},{"who":"eutteum","text":"오만하고 독선적이었어."},{"who":"eutteum","text":"사소한 논리적 비약 하나에도 논증 전체를 무효로 판정하곤 했지."},{"who":"narr","text":"으뜸을 빤히 바라봤다."},{"who":"eutteum","text":"왜?"},{"who":"narr","text":"계속 바라봤다."},{"who":"eutteum","text":"……뭐."}]
+cue: "그릴 순간: “왜?” … “……뭐.” / 화면: 빨간 수정 표시가 빼곡한 수첩을 든 으뜸을 빤히 보는 시점 / 표정: 영문을 모르는 얼굴 / 주의: 친구의 이름, 사진, 모습 금지. 필체 두 종류만 구분되게. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 33
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
@@ -230,11 +230,11 @@ compactFallback: "오만하고 독선적이었어. 사소한 논리적 비약도
 
 ```yaml
 sceneID: "br_eutteum_bond_04"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=60 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[3] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[3]"
 event: "bond_04"
 condition: "joined(eutteum) AND syncBond 순서 p>=60 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -243,9 +243,9 @@ cycleLStars: "C2 엔딩 지급 후 실제 소유; 늦은 해금 허용"
 location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "인류 최대의 손실"
-conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"연구 수첩의 오래된 문제 옆에 으뜸이 새로운 식을 적다가 멈춘다."},{"who":"eutteum","text":"초기 침식 때 행방이 묘연해졌어. 그 인간 말이야."},{"who":"eutteum","text":"개인적인 애착을 배제하고 평가해도 인류에게 막대한 지적 자산의 손실이었지."},{"who":"eutteum","text":"내가 몇 년 동안 해결하지 못한 문제를, 그 애라면 하루 만에 풀었을지도 몰라."},{"who":"eutteum","text":"그랬다면 훨씬 많은 사람이 살아 돌아올 수 있었겠지."},{"who":"narr","text":"으뜸이 수정 표시 하나에 손을 얹는다."},{"who":"eutteum","text":"그게 분해."},{"who":"narr","text":"지휘관은 옆에 놓인 미완성 연구 계획서를 으뜸 앞으로 밀어 준다. 으뜸이 한동안 그것을 바라본다."},{"who":"eutteum","text":"……알아. 미해결이라는 판정은 불가능하다는 증명이 아니니까."},{"who":"narr","text":"으뜸이 수첩을 닫지 않고 계획서를 그 옆에 놓는다."}]
-cue: "CG P1: 연구 수첩과 미완 계획서. 무표정·굳은 손, 눈물/위로 강요 없음"
+conflictActionDecision: ["행방을 모르는 옛 친구의 빈자리를 분해함","지휘관이 대신 문제를 풀어 봄","틀린 답을 첨삭하고 계획서를 다시 편다"]
+lines: [{"who":"narr","text":"으뜸이 오래된 연구 수첩에 새 식을 적다 멈췄다."},{"who":"eutteum","text":"초기 침식 때 행방이 묘연해졌어. 이 필적의 주인 말이야."},{"who":"eutteum","text":"애착을 배제하고 평가해도 막대한 지적 자산의 손실이지."},{"who":"eutteum","text":"내가 몇 년째 못 푼 문제를 하루 만에 풀었을지도 몰라."},{"who":"eutteum","text":"그랬다면 훨씬 많은 사람이 살아 돌아왔겠지."},{"who":"narr","text":"으뜸이 수정 표시 하나에 손을 얹었다."},{"who":"eutteum","text":"그게 분해."},{"who":"narr","text":"빈 종이를 끌어와 그 문제를 풀어 봤다."},{"who":"eutteum","text":"……틀렸어. 처음부터 끝까지."},{"who":"narr","text":"으뜸이 내 종이를 빼곡하게 고쳤다."},{"who":"narr","text":"수첩의 수정 표시와 똑같은 모양이었다."},{"who":"narr","text":"미완성 연구 계획서를 으뜸 앞으로 밀었다."},{"who":"eutteum","text":"……알아. 미해결은 불가능하다는 증명이 아니니까."},{"who":"narr","text":"으뜸이 수첩을 닫지 않고 계획서를 그 옆에 놓았다."},{"who":"eutteum","text":"내일은 덜 틀려 와."}]
+cue: "그릴 순간: “……틀렸어. 처음부터 끝까지.” / 화면: 오래된 수첩과 내 종이가 나란히. 같은 모양의 빨간 표시를 그어 내려가는 으뜸의 손과 얼굴 / 표정: 무표정에 가까운 집중, 눈만 조금 풀렸다 / 주의: 눈물과 위로 금지. 두 종이의 표시가 같은 모양으로 보여야 한다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 46
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
@@ -259,11 +259,11 @@ compactFallback: "내가 몇 년 동안 해결하지 못한 문제를, 그 애�
 
 ```yaml
 sceneID: "br_eutteum_bond_05"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=100 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[4] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[4]"
 event: "bond_05"
 condition: "joined(eutteum) AND syncBond 순서 p>=100 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -272,9 +272,9 @@ cycleLStars: "C2 엔딩 지급 후 실제 소유; 늦은 해금 허용"
 location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "PROJECT SALUS"
-conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"으뜸이 지휘관을 작업대로 부른다. 새 표지가 씌워진 계획서가 놓여 있다."},{"who":"narr","text":"표지: PROJECT SALUS / 인류 구원 계획 — REVISION II / 총괄 설계: 천재 으뜸 / 공동 책임자: 지휘관 / 최종 목표: 인류의 완전한 구원."},{"who":"eutteum","text":"인간의 지적 능력에는 분명 한계가 존재해. 나 역시 예외일 수는 없지."},{"who":"eutteum","text":"하지만 너는 내 능력의 한계를 한 번도 전제한 적이 없더군."},{"who":"eutteum","text":"그 비합리적인 신뢰를 내 계획의 공리로 채택하기로 했어."},{"who":"narr","text":"으뜸이 공동 책임자 항목을 손가락으로 짚는다."},{"who":"eutteum","text":"네 판단이 내 결론과 일치하리라는 보장은 없어. 합의에 실패하면 다시 논증하면 돼."},{"who":"narr","text":"처음 만났을 때와 똑같은, 오만한 미소를 짓는다."},{"who":"eutteum","text":"영광인 줄 알아. 인류 역사상 최초로 나와 동등한 책임을 지게 된 인간이니까."}]
-cue: "A1 핵심 CG P0: 계획서가 중심, 으뜸의 손과 오만한 미소, 지휘관 비식별 POV. 글자는 UI 별도. REVISION I의 내용/책임자 추정 금지"
+conflictActionDecision: ["공동 책임자로 지휘관을 적은 계획서를 보여 줌","무한한 신뢰를 계획의 공리로 채택함","틀리면 다시 논증하자며 책임을 나눔"]
+lines: [{"who":"narr","text":"으뜸이 나를 작업대로 불렀다. 계획서에 새 표지가 씌워져 있었다."},{"who":"narr","text":"‘PROJECT SALUS — 인류 구원 계획. REVISION II.’"},{"who":"narr","text":"‘총괄 설계: 천재 으뜸. 공동 책임자: 지휘관.’"},{"who":"narr","text":"‘최종 목표: 인류의 완전한 구원.’"},{"who":"eutteum","text":"인간의 지적 능력에는 분명 한계가 존재해. 나 역시 예외일 수는 없지."},{"who":"eutteum","text":"하지만 너는 내 능력의 한계를 한 번도 전제한 적이 없더군."},{"who":"eutteum","text":"그 비합리적인 신뢰를 내 계획의 공리로 채택하기로 했어."},{"who":"narr","text":"으뜸이 ‘공동 책임자’를 손가락으로 짚었다."},{"who":"eutteum","text":"네 판단이 내 결론과 일치하리라는 보장은 없어."},{"who":"eutteum","text":"합의에 실패하면 다시 논증하면 돼."},{"who":"narr","text":"계획서를 넘겼다. 내 이름이 적힌 쪽마다 벌써 빨간 수정 표시가 있었다."},{"who":"narr","text":"처음 만났을 때와 똑같은, 오만한 미소였다."},{"who":"eutteum","text":"영광인 줄 알아."},{"who":"eutteum","text":"인류 역사상 최초로 나와 동등한 책임을 지게 된 인간이니까."}]
+cue: "그릴 순간: “영광인 줄 알아.” / 화면: 표지를 씌운 계획서를 이쪽으로 내미는 으뜸. 한 장이 넘어가 빨간 수정 표시가 보인다 / 표정: 첫 만남과 똑같은 오만한 송곳니 미소 / 주의: 상냥한 얼굴로 바꾸지 않는다. 표지 글자는 화면 글로 처리하고 그림에는 넣지 않는다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 54
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
