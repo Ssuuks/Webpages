@@ -80,7 +80,7 @@ function buildPlans(catalog) {
 }
 function affinityTable(catalog, id) {
   const d = catalog.require('l2affinity', id).data;
-  return new Map(d.rows.map(r => [r.attack, Object.freeze(Object.fromEntries(DEFENSE_TYPES.map(k => [k, r[k]])))]));
+  return new Map(d.rows.map(r => [r.attack, Object.freeze({ ...Object.fromEntries(DEFENSE_TYPES.map(k => [k, r[k]])), labels: new Map((r.labels ?? []).map(x => [x.label, x.value])) })]));
 }
 function admitCatalog(catalog) {
   if (catalog.rulesVersion !== L2_RULES_VERSION || catalog.schemaVersion !== L2_SCHEMA_VERSION) bad('catalog.rulesVersion', 'L2 rules/schema version ' + L2_RULES_VERSION + ' required');
@@ -442,7 +442,7 @@ function runtime(catalog, plans, state) {
         let v = amountOf(f, ctx);
         // S7: a port body spawned with portAffinity 'none' takes the pre-affinity value everywhere (direct, DoT snapshot,
         // strongest/refresh, events, ledger). hp bodies (pa null) and 'l2' ports keep the #297 affinity arithmetic.
-        if (op.mode === 'damage' && rec.pa !== 'none') v *= AFF.get(ctx.at)[rec.defense];
+        if (op.mode === 'damage' && rec.pa !== 'none') { const row = AFF.get(ctx.at); v *= row.labels.get(rec.label) ?? row[rec.defense]; }
         if (f.duration !== null) addStatus(rec, f, ctx, v); else changeHp(rec, op.mode, v, ctx, 'hit');
         break;
       }

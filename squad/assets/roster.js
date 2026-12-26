@@ -751,9 +751,9 @@ export function fx2Val(id, lv) {
    - burst 소총 Lv5 '점사': every번째 일제 사격마다 피해 ×k(Lv10이면 그 사격이 관통 예산) · slug 산탄 Lv5: 맞힌 맨 앞 적을 m만큼 밀어낸다 · shard 산탄 Lv10: 부순 벽 뒤 4m에 벽 체력의 몫
    - head 저격 Lv5 '헤드샷': 맞은 뒤 체력이 이 몫 아래인 일반 좀비는 바로 쓰러진다 · pop 저격 Lv10: 쓰러뜨린 적이 터져 둘레 1.6m에 제 체력의 몫 */
 export const GUNS = {
-  rifle: { name: '기관단총', stars: 0, color: '#FFE38A', line: '빠른 연사 · 범용 기본 총', text: () => '사거리 30m · 어떤 적에게도 무난해요' },
-  shotgun: { name: '산탄총', stars: 50, color: '#FF8A5B', line: '가까이 · 넓게 · 관통', text: () => '짧은 사거리(16m) · 좀비 3마리까지 관통\n몰려오는 적에 유리 · 보스에 불리' },
-  marksman: { name: '소총', stars: 90, color: '#7FE3FF', line: '멀리 · 느리게 · 묵직하게', text: () => '긴 사거리(40m) · 느린 연사\n방패병·거구에 유리' },
+  rifle: { name: '기관단총', stars: 0, color: '#FFE38A', line: '빠른 연사 · 범용 기본 총', text: () => '사거리 30m · 어떤 적에게도 무난해요\n연사가 빨라 탄 효과가 잘 붙어요' },
+  shotgun: { name: '산탄총', stars: 50, color: '#FF8A5B', line: '가까이 · 넓게 · 관통', text: () => '짧은 사거리(16m) · 좀비 3마리까지 관통\n몰려오는 적·벽에 유리\n방패병·거구·먼 보스에 불리' },
+  marksman: { name: '소총', stars: 90, color: '#7FE3FF', line: '멀리 · 느리게 · 묵직하게', text: () => '긴 사거리(40m) · 느린 연사\n방패병·거구에 유리\n몰려오는 적·벽에 불리' },
 };
 export const GUN_IDS = Object.keys(GUNS);
 /* 36절: 화면 글에는 이름 대신 무엇을 하는지(이름은 일시정지 칸 이름에만) */

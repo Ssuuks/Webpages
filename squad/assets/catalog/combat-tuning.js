@@ -55,13 +55,15 @@ export const AMMO_LIVE = {
   rapid: [{ rate: 1.2, power: 1 }, { rate: 1.35, power: 1.05 }, { rate: 1.5, power: 1.12 }],
   frost: [{ slow: 0.7, time: 2 }, { slow: 0.75, time: 2.4 }, { slow: 0.8, time: 2.8 }],   // ordinary foes; bosses keep 25% 0.8s / 31% 1.05s / 38% 1.35s
   shock: [{ share: 0.4, r: 2, arcs: 1 }, { share: 0.46, r: 2.7, arcs: 1 }, { share: 0.38, r: 2.3, arcs: 3 }],
-  acid: [{ dps: 10, time: 3 }, { dps: 13, time: 4 }, { dps: 16, time: 5 }],   // dps = base attacks each second: 기관단총 10 rounds, 산탄총 5, 소총 4 (GUN_ROUND)
+  acid: [{ dps: 10, time: 3 }, { dps: 13, time: 4 }, { dps: 16, time: 5 }],   // dps = base attacks each second: 기관단총 10 rounds, 산탄총·소총 2.5 (GUN_ROUND)
 };
 /** Damage of one round of each body gun, in units of the soldier's base attack (roster keys). On-hit ammo effects (burst, shock, acid)
- *  read the base attack, not the round, so with a heavier round the same effect is a smaller part of that round. */
-export const GUN_ROUND = Object.freeze({ rifle: 1, shotgun: 2, marksman: 2.5 });
+ *  read the base attack, not the round, so with a heavier round the same effect is a smaller part of that round. The two slow guns fire
+ *  heavy rounds, which leaves ammo effects to the fast 기관단총 (2026-12-26 user decision). */
+export const GUN_ROUND = Object.freeze({ rifle: 1, shotgun: 4, marksman: 4 });
 /** Guns that pierce without pierce ammo: `hits` bodies per round, each next one taking `retain`. Pierce ammo adds on top.
- *  산탄총 is the area gun: strong through a crowd, weak on one body (growth.js BODY_WEAPON_TUNING). 2026-12-23 user decision. */
+ *  산탄총 is the area gun: strong through a crowd, weak on one body (2026-12-23 user decision). The extra bodies count in the gun's
+ *  damage budget (growth.js BODY_WEAPON_TUNING `bodies`). */
 export const GUN_PIERCE = Object.freeze({ shotgun: Object.freeze({ hits: 3, retain: 0.8 }) });
 /** Player text of one ammo tier (0 base, 1·2 evolutions) for the gun in use. `cure` keeps its own text in main.js. */
 export function ammoLiveText(id, tier = 0, gun = 'rifle') {
