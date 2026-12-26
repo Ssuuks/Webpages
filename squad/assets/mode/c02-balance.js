@@ -4,10 +4,12 @@ const TUNING=Object.freeze({
   'C02-P02:5':{sourceLevel:21,substitute:{id:4,from:'toxic',to:'ice'}}, // One visible source for Woomteum's frost study; no extra foe.
   'C02-P03:13':{sourceLevel:69,gates:[{z:64,from:10,to:18}]}, // L38: V3 formations fell before the arena; one larger first gift
   'C02-P04:1':{sourceLevel:76,gates:[{z:556,from:-190,to:85}]}, // L41: allow recovery after the forest boss
+  'C02-P04:2':{sourceLevel:77,gates:[{z:162,from:-25,to:-8}]}, // L42: both cells cost troops; a squad without upgrades fell there
   'C02-P04:4':{sourceLevel:79,foes:{start:325,end:344,hpMul:.84},gates:[{z:64,from:-11,to:5}]}, // L44: avoid forcing losses before the dense wave
   'C02-P04:5':{sourceLevel:81,gates:[{z:64,from:-19,to:-14}]}, // L45: V3 formations fell at the -17 gate before the reinforcements
   'C02-P06:15':{sourceLevel:110,gates:[{z:162,from:-25,to:8},{z:310,from:-20,to:45},{z:310,from:40,to:70}]}, // L85: preserve risk but remove the lethal late lane
-  'C02-P06:20':{sourceLevel:115,gates:[{z:306,from:100,to:185}]}, // Sweep makes the same park road costlier than C01.
+  // Sweep makes the same park road costlier than C01. L90: one wrong first cell met the dense wave at 120 m with a third of the squad.
+  'C02-P06:20':{sourceLevel:115,gates:[{z:64,from:-10,to:8},{z:306,from:100,to:185}]},
 });
 
 /** The squad C02 is fitted to (CD-BAL §3.18). Upgrades open to step 20 and captains to Lv7 the moment C02 opens (ENDGAME §57), and a first
@@ -16,14 +18,14 @@ export const C02_GEAR=Object.freeze({start:20,fire:20}),C02_START=52;
 const across=(L,a,b)=>a+(b-a)*(L-1)/89;
 /** Road HP against the donor road, whose foes were fitted to 32 troops and fire 10. Less than the full rise in fire: the roads stay passable for a
  *  squad that has bought little, and the bosses ask for the upgrades. EASE: roads where one early row decided the run. */
-const ROAD_EASE=Object.freeze({29:.8,32:.8,38:.85,44:.75,52:.7,64:.7,69:.85,79:.85,84:.85,85:.85,90:.7});
+const ROAD_EASE=Object.freeze({29:.6,32:.5,38:.64,44:.75,46:.75,52:.52,59:.75,62:.8,64:.7,68:.6,69:.85,75:.6,77:.6,79:.43,84:.85,85:.43,90:.7});
 export const c02RoadHp=L=>across(L,1.2,1.5)*(ROAD_EASE[L]??1);
 /** Per stage: [troops in front of the boss that stars are counted from, boss HP multiplier]. Fitted by bots with that squad: gate-keepers 11-15 s,
  *  region bosses 19-25 s, the last parade 20 s. The only boss HP rule on top of the shared V3 road scale. */
 const C02_FIT=Object.freeze({
   1:[145,7.48], 2:[305,11.9], 5:[525,11.7], 6:[535,8.15], 9:[935,8.99], 10:[395,2.9], 11:[1825,11.9], 12:[3155,12.6], 14:[385,32.7], 15:[200,6.73],
   16:[1550,24.2], 17:[225,5.62], 18:[265,8.67], 20:[645,7.6], 21:[950,8.33], 22:[540,5.27], 23:[765,7.98], 24:[435,4.05], 25:[215,7.5], 26:[985,6.21],
-  27:[905,5.57], 29:[280,5.23], 30:[1625,7.08], 31:[1630,5.95], 32:[350,4.19], 33:[940,5], 34:[365,5.39], 35:[3630,6.48], 36:[990,5.42], 37:[210,4.82],
+  27:[905,4.734], 29:[280,5.23], 30:[1625,7.08], 31:[1630,5.95], 32:[350,4.19], 33:[940,5], 34:[365,5.39], 35:[3630,5.832], 36:[990,5.42], 37:[210,4.82],
   38:[580,5.87], 39:[150,4.18], 40:[475,6.83], 41:[1245,7.47], 42:[670,5.33], 43:[750,5.44], 44:[425,7.93], 45:[950,8.02], 46:[1265,7.04], 47:[785,6.12],
   49:[860,4.4], 50:[2565,7.39], 51:[845,7.26], 52:[210,3.8], 53:[570,5.91], 54:[560,7.45], 55:[665,18.2], 56:[620,6.84], 57:[845,8.28], 58:[2595,9.54],
   60:[3965,13.7], 61:[1190,10.9], 62:[800,9.63], 63:[345,7.96], 64:[345,11.3], 65:[895,5.18], 67:[3735,9.9], 68:[385,4.41], 69:[655,14.8], 70:[1265,8.65],
@@ -33,7 +35,10 @@ const C02_FIT=Object.freeze({
 /** Blows, so that a boss costs troops when it lands one: gate-keepers grow over the chapter (each region's own weight), region bosses hit up to half
  *  again as hard as their definition. The last parade keeps its own. */
 const MID_BLOW=Object.freeze({'mid-demolition':.74,'mid-coal':.72,'mid-conductor':.92}),NAMED_BLOW=Object.freeze({desert:19.2,snow:13.2,city:16,forest:12.9,lava:16.4,park:14.9});
-export const c02BossAttack=(L,bossId)=>{const id=bossId.slice(6);return id.startsWith('mid-')?Math.round(across(L,18,34)*(MID_BLOW[id]??1)):NAMED_BLOW[id];};
+/** The gate-keepers a fully upgraded squad beat standing still, against the rise above (1): harder where dodging squads kept their wins at every growth,
+ *  lighter where a dodging squad that missed half of the warnings lost. Fitted by bots, CD-BAL §3.21. */
+const BLOW=Object.freeze({27:2.3, 29:1.3, 30:1.3, 31:1.6, 35:2.3, 43:1.3, 47:1.3, 49:.85, 51:1.3, 59:1.3, 64:.85, 66:1.3, 74:1.6, 76:1.6, 77:1.3, 79:1.3, 82:1.3, 86:1.3});
+export const c02BossAttack=(L,bossId)=>{const id=bossId.slice(6);return id.startsWith('mid-')?Math.round(across(L,18,34)*(MID_BLOW[id]??1)*(BLOW[L]??1)):NAMED_BLOW[id];};
 
 const GUARDED=Object.freeze({line:'상자가 많지만, 상자로 가는 길마다 위험물이 있어요',fits:Object.freeze({guns:Object.freeze([]),ammo:Object.freeze([]),heroes:Object.freeze(['puppy','sprite'])})});
 // Stages drawn by the map type generator (mode/map-types.js) instead of a C01 road (user decision 2026-12-22). A stage is
