@@ -3,17 +3,16 @@
   "slots": [
     {"no": 1, "title": "균사가 걷힌 추모비", "need": "필수", "kind": "background", "key": "p04-memorial-clean", "regionId": "C1-P04",
      "place": [
-       {"scene": "dawn1_4", "from": "균사가 걷힌 자리에 글자가 드러났다."},
-       {"scene": "c1p04_ep8", "from": "어? 내 천인데."}
+       {"scene": "c02p03_memorial", "from": "쪽지가 비석 맨 위를 읽었다."}
      ]},
     {"no": 2, "title": "사람으로 돌아온 우락이 전신", "need": "필수", "kind": "human", "who": "urak",
      "path": "art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png",
-     "place": [{"scene": "c02p01_meal", "lines": ["곱빼기 달란 말도 안 했는데.", "계산은 다음에……", "기사님이 빈 그릇을 두 손으로 내밀었다."]}]},
+     "place": [{"scene": "c02p01_meal", "lines": ["배고파서 못 눕겠어.", "곱빼기 달란 말도 안 했는데.", "…내가 사람들 앞길을 막았다며.", "계산은 다음에……", "기사님이 빈 그릇을 두 손으로 내밀었다."]}]},
     {"no": 3, "title": "우락이 구조", "need": "필수", "kind": "cg", "key": "c02-p01-driver-rescue", "regionId": "C2-P01",
-     "place": [{"scene": "dawn2_1", "lines": ["그 자리에 사람이 누워 있었다.", "……다 탔어? 사람들 말이야.", "기사님은 다른 사람부터 보내려고 했다."]}]},
+     "place": [{"scene": "dawn2_1", "lines": ["그 안에서 사람이 나왔다.", "……으응?? 어떻게 된 거지?", "사람들은? 사람들은 괜찮나???"]}]},
     {"no": 4, "title": "빙수의 교대", "need": "필수", "kind": "cg", "key": "c02-p02-captain-relief", "regionId": "C2-P02",
      "demand": "demand.scene.c2-p02.bingsu-recovery.cg.main",
-     "place": [{"scene": "dawn2_2", "lines": ["얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……많이 기다렸지. 미안하다."]}]},
+     "place": [{"scene": "dawn2_2", "lines": ["얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……점호. 하나.", "……다 있군.", "내가 남으라고 했지. ……많이 기다렸다. 미안하다."]}]},
     {"no": 5, "title": "마을 보건소 안", "need": "필수", "kind": "background", "key": "town-infirmary",
      "place": [{"scene": "dawn2_2", "lines": ["보건소 침대에 눕혔다.", "오래 쉬셔야 해요. 이제부터는 제가 교대할게요."]}]},
     {"no": 6, "title": "놀이공원의 틈", "need": "필수", "kind": "background", "key": "c02-p06-rift",
@@ -21,13 +20,13 @@
     {"no": 7, "title": "비석 앞의 이슬과 보리", "need": "추천", "kind": "cg", "key": "c02-p03-sister-memorial", "regionId": "C2-P03",
      "place": [{"scene": "c02p03_memorial", "lines": ["보리가 이슬 옆에 앉았다."]}]},
     {"no": 8, "title": "마지막 퍼레이드 꽃수레", "need": "추천", "kind": "cg", "key": "c02-p06-last-parade", "regionId": "C2-P06",
-     "place": [{"scene": "parade", "lines": ["수레 쪽을 봤다."]}]},
+     "place": [{"scene": "parade", "lines": ["꽃수레에 매달린 곰곰이 탈이 손을 흔들었다.", "수레 쪽을 봤다."]}]},
     {"no": 9, "title": "둘만의 마지막 퍼레이드", "need": "추천", "kind": "cg", "key": "c02-p06-farewell", "regionId": "C2-P06",
      "demand": "demand.scene.c2-p06.farewell.cg.main",
-     "place": [{"scene": "ending2", "lines": ["곰곰이 탈이 그 옆에 섰다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다."]}]},
+     "place": [{"scene": "ending2", "lines": ["곰곰이 탈이 그 옆에 섰다.", "뭉치가 한 손을 번쩍 들고 빙글 돌았다.", "곰곰이도 똑같이 돌았다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다."]}]},
     {"no": 10, "title": "아침이 온 공원 출구", "need": "추천", "kind": "background", "key": "c02-p06-exit-morning",
-     "place": [{"scene": "ending2", "lines": ["이제 너만 오면 돼.", "뭉치와 나란히 출구를 나섰다.", "밖에서 동료들이 기다리고 있었다.", "전원 나왔습니다! 빠진 사람 없습니다, 오버!", "지휘관님, 손이 차요. 이리 오세요.", "고생했어요. 이제 같이 가요."]}]},
+     "place": [{"scene": "ending2", "lines": ["이제 너만 오면 돼.", "뭉치와 나란히 출구를 나섰다.", "밖에서 동료들이 기다리고 있었다.", "뭉치 품에는 곰곰이 탈 머리뿐이었다.", "아무도 묻지 않았다.", "…우리 부대, 전원 나왔습니다. 오버.", "지휘관님, 손이 차요. 이리 오세요.", "고생했어요. 이제 같이 가요."]}]},
     {"no": 11, "title": "추모비가 놓인 마을 광장", "need": "추천", "kind": "background", "key": "c02-town-memorial", "requires": 1,
-     "place": [{"scene": "ending2", "lines": ["추모비를 광장으로 옮겼다.", "여기면 매일 닦을 수 있어.", "표, 한 장도 안 남았어요.", "별도 실종 기록에 있던 내 이름이 주민 명부로 옮겨졌다."]}]}
+     "place": [{"scene": "ending2", "lines": ["추모비를 광장으로 옮겼다.", "여기면 매일 닦을 수 있어.", "쪽지가 실종 보고서를 꺼냈다.", "이제 실종이 아니시잖아요. 주민 명부로 옮길게요.", "주민 명부에 내 이름이 적혔다."]}]}
   ]
 }

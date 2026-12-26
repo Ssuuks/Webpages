@@ -36,30 +36,30 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                     'P04 용암 협곡', 'P05 무너진 도시', 'P06 놀이공원',
                 ])
                 page.locator('#region').select_option('C02-P04')
-                expect(page.locator('#rewards')).to_contain_text('작렬탄')
+                expect(page.locator('#rewards')).to_contain_text('부식탄')
                 expect(page.locator('#rewards')).not_to_contain_text('전격탄')
-                for scene, line in [('c02p01_roadblock','우락이가 길을 막는다.'), ('c02p02_relay','방울이 무전으로 한 구역씩 부른다.'), ('c02p03_approach','어디서 확인')]:
+                for scene, line in [('c02p01_roadblock','우락이가 길을 막아섰다.'), ('c02p02_relay','우락이도 사람이었잖아요. 그럼 빙수도…?'), ('c02p03_approach','3년 전 놀이공원 사고 경위서')]:
                     page.goto(base + '?chapter=c02&scene=' + scene, wait_until='domcontentloaded')
                     expect(page.locator('#storyVN')).to_contain_text(line)
                 page.goto(base+'?chapter=c02&scene=lastline', wait_until='domcontentloaded')
                 expect(page.locator('#storyVN')).to_be_visible()
-                expect(page.locator('#storyVN')).to_contain_text('한 장 더 있어요')
-                for _ in range(8):
-                    if page.locator('#storyVN').get_by_text('……지휘관님이에요.', exact=True).is_visible():
+                expect(page.locator('#storyVN')).to_contain_text('모닥불 앞에 앉아 있었다')
+                for _ in range(24):
+                    if page.locator('#storyVN').get_by_text('사진 속 사람은 나였다.', exact=True).is_visible():
                         break
                     page.locator('#storyVN [data-vn="next"]').tap()
-                expect(page.locator('#storyVN')).to_contain_text('지휘관님이에요')
+                expect(page.locator('#storyVN')).to_contain_text('사진 속 사람은 나였다')
                 page.locator('#stop').tap()
                 expect(page.locator('#storyVN')).to_be_hidden()
                 page.goto(base+'?chapter=c02&scene=parade', wait_until='domcontentloaded')
-                for _ in range(8):
+                for _ in range(60):
                     if page.locator('#storyVN').get_by_text('먼저 나가라는 말', exact=False).first.is_visible():
                         break
                     page.locator('#storyVN [data-vn="next"]').tap()
                 expect(page.locator('#storyVN')).to_contain_text('먼저 나가라는 말')
                 page.goto(base+'?chapter=c02&scene=ending2', wait_until='domcontentloaded')
-                expect(page.locator('#storyVN')).to_contain_text('늦었잖아')
-                for text in ['출구가 열렸습니다', '41', '이제 너만 오면 돼', '주민 명부']:
+                expect(page.locator('#storyVN')).to_contain_text('곰곰이 탈이 수레에서 떨어졌다')
+                for text in ['늦었잖아', '출구가 열렸습니다', '41', '이제 너만 오면 돼', '주민 명부']:
                     for _ in range(24):
                         if page.locator('#storyVN').get_by_text(text,exact=False).first.is_visible():
                             break

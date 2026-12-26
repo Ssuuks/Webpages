@@ -441,7 +441,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
-### br_newt_daily_04 — 불씨의 낮잠
+### br_newt_daily_04 — 화덕 불은 약하게
 
 ```yaml
 sceneID: "br_newt_daily_04"
@@ -456,14 +456,14 @@ requiredSeen: ["dawn1_5"]
 cycleLStars: "전체 회차; 실제 소유·기존 공개 조건 유지"
 location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]
-purpose: "불씨의 낮잠"
-conflictActionDecision: ["상황: 불씨의 낮잠","대사와 행동으로 반응","해당 장면 안에서 마무리"]
-lines: [{"who":"newt","text":"불씨 녀석이 화덕에서 꾸벅꾸벅 졸더구먼. 쉬엄쉬엄 타야 오래 탄다나."}]
+purpose: "화덕 불은 약하게"
+conflictActionDecision: ["상황: 화덕 불은 약하게","대사와 행동으로 반응","해당 장면 안에서 마무리"]
+lines: [{"who":"newt","text":"화덕 불은 약하게 두게. 쉬엄쉬엄 타야 오래 타지."}]
 cue: "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
 estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
-variants: "기존 화덕/불씨 조건이 실제 충족될 때만 확장 표시; 기존 원문 대조. 불씨 행동은 총괄 검수. 미개방 시 생략."
-crossReview: ["총괄(불씨)","UX"]
+variants: "2026-12-25 사용자 승인: 게임에 소개된 적 없는 불씨를 빼고 화덕 불 이야기로 바꿈. 화르륵이 살아 있는 것처럼 읽히지 않게 한다."
+crossReview: ["총괄","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 

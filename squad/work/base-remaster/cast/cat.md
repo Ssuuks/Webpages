@@ -956,14 +956,14 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_02"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"c02p03_memorial","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"I"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
 event: "progress_02"
-condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(dawn1_4)"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(c02p03_memorial)"
 requiredJoins: ["cat"]
-requiredSeen: ["dawn1_4"]
+requiredSeen: ["c02p03_memorial"]
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]

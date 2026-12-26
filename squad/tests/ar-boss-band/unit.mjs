@@ -53,8 +53,9 @@ test('both chapters share the shouted entrance line; endless and raids keep the 
   const said=(name,line)=>story.split('\n').some(row=>row.startsWith(`- ${name}: `)&&row.includes(line));
   for(const {id,boss} of BIOMES){
     const line=boss.shout??boss.line;
-    // 곰곰이 keeps his one entrance line everywhere; no scene quotes it yet.
-    if(id!=='park')assert.ok(said(boss.name,line),`${boss.name}: ${line}`);
+    // 곰곰이 never speaks in the story: his campaign entrance is a gesture, not a quote.
+    if(id==='park')assert.match(line,/^\(.+\)$/);
+    else assert.ok(said(boss.name,line),`${boss.name}: ${line}`);
     assert.equal(boss.line,ENDLESS_LINES[id],id+' endless line');
     const world=BIOMES.findIndex(b=>b.id===id);
     const levels=range(C1_LEVELS).filter(L=>[`bboss:${id}`,`bboss:${id}-king`].includes(c1BossDef(L)));

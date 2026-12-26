@@ -61,7 +61,7 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  has('mungchi','오늘 안내를 맡은…');
  has('fox','안내한다면서요. 밥 파는 데부터 알려 줘요.');
  has('fox','…둘이 연습했어요?');
- has('fox','뭉치 씨, 여기 와 본 적 있어요?');
+ has('fox','뭉치 씨, 진짜 여기서 일했던 거 아니에요?');
  has('fox','그래서요? 둘만 보낼 줄 알았어요?');
  has('fox','그래요, 가 봐요. 틀리면 뭉치 씨 고기는 이슬이 거예요.');
  assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
@@ -73,8 +73,8 @@ test('scenario production notes stay out of runtime dialogue while neighboring n
  const cases=[
   ['dawn1_2','빙수가 길을 비켰다. 돌던 레이더가 느려졌다.'],
   ['c1p03_ep7','이번엔 먹을 거 찾으러 가자!'],
-  ['c1p04_ep6','이슬이 잠깐 멈칫했다.'],
-  ['c1p04_ep8','이슬이 모루 옆에 바짝 붙어 걸었다.'],
+  ['c1p04_ep6','어디선가 개구리가 울었다.'],
+  ['c1p04_ep8','이슬의 천이 깨끗하게 널려 있었다.'],
  ];
  const text=cases.map(([id,neighbor])=>{const content=frameText(id);assert.ok(content.includes(neighbor),id+' neighboring prose');return content;}).join('\n');
  for(const note of ['정확한 구조 인원은 판 결과와 독립적으로 단정하지 않음','판 안 대사 없음','미현장 시 생략','과거 가족 대체/입양/연애 아님','P04 인수·중복 금지'])assert.ok(!text.includes(note),note);
@@ -114,7 +114,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1772);
+ assert.equal(frames.length,1780);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -233,7 +233,7 @@ test('P03 L15 stages the approved encounter before the battle and outcome before
   assert.equal(post.trigger,'after');
   assert.deepEqual(post.condition,condition(eq('trigger-cycle',1),eq('max-cleared-level',50)));
  }
- assert.deepEqual(outcome.frames.map(f=>f.text),['방어 장비를 챙겼다. 와장창은 도시 안쪽으로 물러났다.']);
+ assert.deepEqual(outcome.frames.map(f=>f.text),['방어 장비를 챙겼다. 와장창이 표지판을 전부 안고 달아났다.','제 표지판!!','또 만들면 되지!','…이번엔 더 깊이 박겠습니다.']);
  assert.match(returnScene.frames[0].text,/장비를 싣고 돌아왔다/);
  assert.ok(outcome.priority<returnScene.priority);
 });
@@ -268,8 +268,27 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  assert.match(t('c1p06_empty_costume_after'),/안은 비어 있(?:다|었다)/);
  assert.equal(value('c1p06_empty_costume_after','max-cleared-level'),115);
  assert.ok(s('c1p06_empty_costume_after').priority<s('ending1').priority&&s('ending1').priority<s('c1p06_ep9').priority);
- assert.doesNotMatch(t('dawn1_4'),/41|마흔한/);
- assert.match(t('dawn1_4'),/이름이 길게 이어졌다/);
+ // Bingsu's two C01 hints are the ones C02 answers. The gap in the radio log had no answer, so it stays out.
+ assert.doesNotMatch(t('dawn1_2'),/무전 기록|대침식|돌아봤다/);
+ assert.match(t('boss_p02_l15'),/교대 왔다!.*……교대 아니야/s);
+ assert.match(t('c1p02_bingsu_before'),/점호!! 하나!!\n아무도 대답하지 않았다/);
+ // Hareuruk is only a familiar habit and a nickname in C01; that the two worked together waits for C02.
+ assert.match(t('c1p05_ep2'),/곱슬머리!! 하나 더!!\n……허허\. 어디서 많이 듣던 소린데/);
+ assert.match(t('boss_p05_l10'),/잘했어!! 하나 더!!/);
+ assert.doesNotMatch(['c1p05_ep2','boss_p05_l10','boss_p05_l16','c1p05_ep5','c1p05_ep6'].map(t).join('\n'),/저 소리 믿고|책임자|고개를 끄덕/);
+ assert.match(t('c1p05_ep6'),/보랏빛이 걷혔다\.\n……벌써 끝났어\?.*20:41.*기록은 버리는 게 아니에요/s);
+ // No ember character was ever introduced, so nobody may talk about one as if the boss survived small.
+ assert.ok(!definitions.some(d=>d.data.frames.some(f=>/불씨/.test(f.text))));
+ // Chapter one only shows that a gravestone exists; what is written on it belongs to chapter two.
+ assert.ok(!definitions.some(d=>d.id==='narrative-scene:dawn1_4'));
+ const forest=definitions.filter(d=>/^narrative-scene:(boss_p04_|c1p04_|br_p04_|br_sprite_discover|join_sprite)/.test(d.id));
+ assert.equal(forest.length,18);
+ for(const d of forest)assert.doesNotMatch(d.data.frames.map(f=>f.text).join('\n'),/이름|돌아오지 못한|퍼레이드|추모|언니|사상자/,d.id);
+ // 이슬's catchphrase starts at the first meeting, after she falls for a prank and gets teased for it.
+ for(const id of ['br_sprite_discover','c1p04_ep2','boss_p04_l10']){
+  const fs=s(id).frames,at=fs.findIndex(f=>f.text==='……이슬은 이 일을 기억할 것입니다.');
+  assert.ok(at>0&&fs[at-1].who==='mungchi'&&/푸하하/.test(fs[at-1].text),id);
+ }
  assert.ok(definitions.every(d=>d.data.frames.every(f=>!f.text.includes('금관'))));
  assert.ok(s('dawn1_1').frames[1].visual.actors.some(a=>a.who==='urak'));
  assert.deepEqual(s('dawn1_1').frames[2].visual.actors,[]);
@@ -337,7 +356,7 @@ test('daily continuations use the published save identity and keep their gamepla
  const facts=(c)=>[...(c.kind==='fact'?[c.fact]:[]),...(c.children??[]).flatMap(facts),...(c.child?facts(c.child):[])];
  const daily=defs.filter(d=>/^narrative-scene:br_[a-z]+_daily_\d+$/.test(d.id));
  const edges=daily.flatMap(d=>facts(d.data.condition).filter(f=>f.kind==='scene-seen'&&/_daily_\d+$/.test(f.id)));
- assert.equal(edges.length,150);
+ assert.equal(edges.length,151);
  assert.ok(edges.every(f=>f.id.startsWith('narrative-scene:')&&byId.has(f.id)));
  const second=byId.get('narrative-scene:br_mungchi_daily_02').data;
  assert.ok(facts(second.condition).some(f=>f.id==='narrative-scene:br_mungchi_daily_01'));
@@ -471,8 +490,8 @@ test('first defense restores the established night backdrop and preserves the re
  const later=defs.find(d=>d.id==='narrative-scene:ending1');
  assert.equal(raid.data.frames.length,24);
  const woods=defs.find(d=>d.id==='narrative-scene:c1p04_ep6');
- assert.equal(woods.data.frames.length,6);
- assert.deepEqual(woods.data.frames.filter(f=>f.text.includes('또 지저분해졌네')).map(f=>f.who),['bogeul']);
+ assert.equal(woods.data.frames.length,5);
+ assert.ok(woods.data.frames.every(f=>f.who!=='bogeul'));
  assert.match(raid.data.frames.at(-1).text,/마을은 저희가 지킬게요/);
  assert.ok(raid.data.frames.slice(0,-1).every(f=>f.visual.background==='town-night'));
  assert.equal(raid.data.frames.at(-1).visual.background,'town-plaza');
@@ -516,7 +535,7 @@ test('C01 main line introduces each companion by name, in the commander\'s own v
 test('region endings play in story order: road out before home, inscription before leaving',()=>{
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.slice(16),d.data]));
  // plays after the departure: equal priorities would fall back to catalog order.
- for(const chain of [['c1p03_ep4_after','dawn1_3','c1p03_ep7'],['c1p03_ep5','dawn1_3'],['c1p04_ep6','dawn1_4','c1p04_ep8']])
+ for(const chain of [['c1p03_ep4_after','dawn1_3','c1p03_ep7'],['c1p03_ep5','dawn1_3'],['c1p04_ep6','c1p04_ep8']])
   for(let i=1;i<chain.length;i++)assert.ok(defs.get(chain[i-1]).priority<defs.get(chain[i]).priority,chain[i]);
 });
 
