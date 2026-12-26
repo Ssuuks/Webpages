@@ -37,12 +37,15 @@ export const heroDamageCoefficient = id => HERO_DAMAGE_COEFFICIENTS[id] ?? 1;
 
 // Body gun trade-off, one table for every mode (2026-12-22): range stays with the gun, so the long rifle really fires
 // slower and the short shotgun hits harder. `rate` multiplies the live fire rate (the catalog period cannot do this:
-// attackForDps gives a slower period a bigger shot); `power` multiplies damage per shot. Missing = 1.
+// attackForDps gives a slower period a bigger shot); `power` multiplies damage per shot.
+// `bodies` (2026-12-26): attackForDps budgets one body per round, so a gun that pierces by itself would get the others for
+// free. It divides the shot by the bodies' worth of damage one round deals to road foes (measured on 10 stages: 1.4 of the
+// 2.44 a full pierce would give). Pierce ammo is a chosen upgrade and is not charged. Missing = 1.
 export const BODY_WEAPON_TUNING = Object.freeze({
-  'bweapon:rifle': Object.freeze({rate: 0.92, power: 1}),
-  'bweapon:shotgun': Object.freeze({rate: 1, power: 1.2}),
+  'bweapon:rifle': Object.freeze({rate: 0.92, power: 1, bodies: 1}),
+  'bweapon:shotgun': Object.freeze({rate: 1, power: 1.2, bodies: 1.4}),
 });
-const PLAIN_WEAPON = Object.freeze({rate: 1, power: 1});
+const PLAIN_WEAPON = Object.freeze({rate: 1, power: 1, bodies: 1});
 /** 본대 총별 전투 성장 보정값. */
 export const bodyWeaponTuning = id => Object.hasOwn(BODY_WEAPON_TUNING, id) ? BODY_WEAPON_TUNING[id] : PLAIN_WEAPON;
 /** Crowd bonus of a kit's basic attack (kit data `crowd`, V3 only), whole percent: 0 at the reference troops, `bonusPct` at

@@ -101,7 +101,7 @@ for(const w of weapons) test('AB02 ' + w + ' ten tier boundaries, attack indepen
     assert.equal(d.shotTable[shotTierOf(d,n)].shots,shots);
     assert.equal(slot(bt,body(bt).l2).ability,variantId(d.template,shots));
     const atk=shotAttackOf(d,n);
-    assert.ok(atk>=prev); assert.equal(body(bt).atk,atk*bodyWeaponTuning(bodyWeaponId(w)).power); prev=atk; // APPROVED-DIFF 2026-12-22: gun trade-off table
+    assert.ok(atk>=prev); const gun=bodyWeaponTuning(bodyWeaponId(w)); assert.equal(body(bt).atk,atk*gun.power/gun.bodies); prev=atk; // APPROVED-DIFF 2026-12-22: gun trade-off table; 2026-12-26: pierced bodies are paid for
     assert.ok(radiusOf(n)<=1.4);
   }
   for(const a of [d.template,...d.profiles.map(p=>p.template)]){

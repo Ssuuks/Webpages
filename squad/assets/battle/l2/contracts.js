@@ -71,11 +71,14 @@ const hitTargetFields = {
   tags: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
   tiers: opt({ type: 'array', min: 1, max: 5, items: num({ count: true, min: 1, max: 5 }) }),
 };
-const affinityRow = obj({ attack: { type: 'ref', namespace: 'l2attack' }, ...Object.fromEntries(DEFENSE_TYPES.map(d => [d, num({ min: 0, max: 100 })])) });
+const affinityRow = obj({ attack: { type: 'ref', namespace: 'l2attack' }, ...Object.fromEntries(DEFENSE_TYPES.map(d => [d, num({ min: 0, max: 100 })])),
+  // A body carrying one of these labels takes `value` instead of its defense column.
+  labels: opt({ type: 'array', min: 1, max: 8, items: obj({ label: { type: 'string' }, value: num({ min: 0, max: 100 }) }) }) });
 
 function semanticAffinity(t, { fail }) {
   const seen = new Set();
-  t.rows.forEach((r, i) => { if (seen.has(r.attack)) fail('rows.' + i + '.attack', 'DUPLICATE_REF', 'attack class listed twice'); seen.add(r.attack); });
+  t.rows.forEach((r, i) => { if (seen.has(r.attack)) fail('rows.' + i + '.attack', 'DUPLICATE_REF', 'attack class listed twice'); seen.add(r.attack);
+    if (r.labels && new Set(r.labels.map(x => x.label)).size !== r.labels.length) fail('rows.' + i + '.labels', 'DUPLICATE_REF', 'label listed twice'); });
 }
 
 /** Effects reachable from an ability, in declared order. */

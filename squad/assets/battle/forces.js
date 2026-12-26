@@ -127,7 +127,7 @@ export function desired(ctx, n = ctx.st.squad.n) {
   const bodyAtk = growthOn ? attackForDps(bodyDps(n,(cards?.body??0)/10) * (ctx.cfg.initial?.attackMul ?? 1), abilityDef(bodyAbility(w,n))) : shotAtk;
   const promotion=activeTroopPromotion(ctx.st.growth,ctx.st.clock?.tick);
   const gun=bodyWeaponTuning(f.body.weapon);
-  const promotedBodyAtk=(promotion?bodyAtk*(1+promotion.pct/100):bodyAtk)*gun.power;
+  const promotedBodyAtk=(promotion?bodyAtk*(1+promotion.pct/100):bodyAtk)*gun.power/gun.bodies;
   const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', promotedBodyAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', gun.rate, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
   for (const s of f.sources) {
     const d = ctx.def(s.def), level = sq.sp.find(x => x.order === s.order).lv, L = specialLevel(d, level);

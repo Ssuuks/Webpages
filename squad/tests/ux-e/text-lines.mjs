@@ -21,7 +21,7 @@ test('values stay with their name, arrows and short brackets stay whole',()=>{
 });
 test('one effect per line, short values share a line',()=>{
   assert.deepEqual(effectLines('가 · 나\n다','',null),['가','나','다']);
-  assert.deepEqual(packLines(GUNS.shotgun.text()),['짧은 사거리(16m)','좀비 3마리까지 관통','몰려오는 적에 유리','보스에 불리']);
+  assert.deepEqual(packLines(GUNS.shotgun.text()),['짧은 사거리(16m)','좀비 3마리까지 관통','몰려오는 적·벽에 유리','방패병·거구·먼 보스에 불리']);
   assert.deepEqual(packLines('새로: 위력 ×1.16 · 새로: 관통'),['새로: 위력 ×1.16','새로: 관통']);
   assert.deepEqual(summaryLines(['새로: 위력 ×1.16','새로: 탄 분포 폭 ×0.79','전설 강화: 가','짧은 사거리']),['새로: 위력 ×1.16 · 탄 분포 폭 ×0.79','전설 강화: 가']);
 });
