@@ -1855,5 +1855,180 @@
         "serious"
       ]
     }
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-26",
+    "userDecision": "이 5장은 이슬 서사 정본으로 기존 pr에 업데이트해줘 / 배경블러함 (02, 05 최신 제공본)",
+    "scope": "이슬 인연 01~05 서사 그림 사용자 제공 정본",
+    "productApplied": false,
+    "referenceOnly": true,
+    "rule": "원본 구도/실제 픽셀을 보존한 제작 정본. 제품용 900×1600 표시 파생본 및 대사창 안전영역·실화면 검수와 binding은 별도. 기존 대사, 공개 조건 및 이슬의 16세 설정은 변경하지 않는다.",
+    "entries": [
+      {
+        "sceneId": "br_sprite_bond_01",
+        "title": "세상에서 제일 큰 개구리",
+        "file": "../../bond-cg/v01/br_sprite_bond_01-v01.webp",
+        "status": "ADOPTED",
+        "referenceOnly": true,
+        "productApplied": false,
+        "dimensions": [
+          832,
+          1197
+        ],
+        "mode": "RGB",
+        "bytes": 1356266,
+        "sha256": "9d330380b114bab9a8cdf35236cc22f9913a010ffdcdc25d950e2c7f45128aee",
+        "gitBlobSha": "47e0389e809111c49beb7278b1dc1865f7131dd4",
+        "encoding": "WebP lossless (VP8L)",
+        "sourceOriginal": {
+          "filename": "1000100299.png",
+          "dimensions": [
+            832,
+            1197
+          ],
+          "bytes": 2297872,
+          "sha256": "8fd705449bdfd4b067ec8f95b8542bb6096231a044562d5d5bd4f7cda2a29b62",
+          "storage": "user-provided original PNG (Library)"
+        },
+        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification"
+      },
+      {
+        "sceneId": "br_sprite_bond_02",
+        "title": "비 오는 날의 탐험",
+        "file": "../../bond-cg/v01/br_sprite_bond_02-v01.webp",
+        "status": "ADOPTED",
+        "referenceOnly": true,
+        "productApplied": false,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGB",
+        "bytes": 1782354,
+        "sha256": "7c78755d8180af72ab42c6967aba99d0778c91ca6a31e967214728aa42d64ebd",
+        "gitBlobSha": "e74a3c18aa4c1eed9bc270f0566ab7966c7c3f29",
+        "encoding": "WebP lossless (VP8L)",
+        "sourceOriginal": {
+          "filename": "1000100283(1).png",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "bytes": 3414248,
+          "sha256": "d12c80625ca650cfab107a4f9c5eefacf7164b79bcf2ef75e77d7db689d5d1d3",
+          "storage": "user-provided original PNG (Library)"
+        },
+        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
+        "supersededSourceOriginal": {
+          "filename": "1000100283.png",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "bytes": 3900081,
+          "sha256": "d6b8138aea1e92bd5a827dbc9e602d0122a9ab9914281602aee7ae3c34702906",
+          "storage": "user-provided original PNG (Library)",
+          "reason": "사용자가 후속 배경 블러 버전 제공"
+        },
+        "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치"
+      },
+      {
+        "sceneId": "br_sprite_bond_03",
+        "title": "주인 있는 보물",
+        "file": "../../bond-cg/v01/br_sprite_bond_03-v01.webp",
+        "status": "ADOPTED",
+        "referenceOnly": true,
+        "productApplied": false,
+        "dimensions": [
+          823,
+          1205
+        ],
+        "mode": "RGB",
+        "bytes": 1120296,
+        "sha256": "360f91098f9057fb15ac482fad9b7a05a32e467260369d77ea930d147e1b85f3",
+        "gitBlobSha": "e40b29e759d3ec19ef0a6ee1200eb2d2a15ec25e",
+        "encoding": "WebP lossless (VP8L)",
+        "sourceOriginal": {
+          "filename": "1000100288.png",
+          "dimensions": [
+            823,
+            1205
+          ],
+          "bytes": 2012401,
+          "sha256": "c2b251d613dcb21db47b31efc82370371eed75edbe9b623bc49562324b379f52",
+          "storage": "user-provided original PNG (Library)"
+        },
+        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification"
+      },
+      {
+        "sceneId": "br_sprite_bond_04",
+        "title": "가족의 이름",
+        "file": "../../bond-cg/v01/br_sprite_bond_04-v01.webp",
+        "status": "ADOPTED",
+        "referenceOnly": true,
+        "productApplied": false,
+        "dimensions": [
+          832,
+          1212
+        ],
+        "mode": "RGB",
+        "bytes": 1467266,
+        "sha256": "b9f087c9d35017e151e3e76437a8081b24f9d64ef7fb400b052a1dee893739ca",
+        "gitBlobSha": "307a71fa316579978a99c8cc8e543bc524548756",
+        "encoding": "WebP lossless (VP8L)",
+        "sourceOriginal": {
+          "filename": "1000100300.png",
+          "dimensions": [
+            832,
+            1212
+          ],
+          "bytes": 2590952,
+          "sha256": "d17633c2f5c0e5eb934c9b5766d39f7e99641b6adeb7dcec61e4021c3f0088f6",
+          "storage": "user-provided original PNG (Library)"
+        },
+        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification"
+      },
+      {
+        "sceneId": "br_sprite_bond_05",
+        "title": "우리 집에 가자",
+        "file": "../../bond-cg/v01/br_sprite_bond_05-v01.webp",
+        "status": "ADOPTED",
+        "referenceOnly": true,
+        "productApplied": false,
+        "dimensions": [
+          754,
+          1306
+        ],
+        "mode": "RGB",
+        "bytes": 1058304,
+        "sha256": "526ae84f9790d4961ad5e5383dc50370fdaa8c1755fa89fd102293383806e039",
+        "gitBlobSha": "2b7bf5d6b567a53e4024df788e5395d25cf5d276",
+        "encoding": "WebP lossless (VP8L)",
+        "sourceOriginal": {
+          "filename": "1000100298(1).png",
+          "dimensions": [
+            754,
+            1306
+          ],
+          "bytes": 2016959,
+          "sha256": "5fd4983760107773b76aaca4be2c5be2bef556b0bd5c3bb5cbce879d37385cfd",
+          "storage": "user-provided original PNG (Library)"
+        },
+        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
+        "supersededSourceOriginal": {
+          "filename": "1000100298.png",
+          "dimensions": [
+            754,
+            1306
+          ],
+          "bytes": 2432552,
+          "sha256": "e4d3e5a527f0e7af38afbc13e130d6d7d0c334eebe0c22ffa046aafda5279c00",
+          "storage": "user-provided original PNG (Library)",
+          "reason": "사용자가 후속 배경 블러 버전 제공"
+        },
+        "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치"
+      }
+    ]
   }
 }
