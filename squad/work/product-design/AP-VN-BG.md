@@ -76,7 +76,7 @@
 | BG08-TR-01 | [`story-town-training.webp`](../../assets/town/story-town-training.webp) | 본부 옆 야외 훈련 마당 | V3 | 미배정 | `exec-3c346134-402b-4750-9aef-2b8a21e277e4.png` |
 | BG08-ED-01 | [`story-town-dining.webp`](../../assets/town/story-town-dining.webp) | 중심 광장 가장자리 · 공동 주방·식탁 정면 | V2→V3 연속 | 미배정 | `exec-1f6a53e2-c8a2-4995-b8e9-7253859f5c9c.png` |
 | BG08-ED-02 | [`space-town-dining-return-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-return-v01.webp) | BG08-ED-01과 같은 방의 반대편 시점 후보 | V2→V3 연속 | 미배정 | `exec-a1bff176-71ee-461c-9620-ce665adc0e49.png` |
-| BG08-MED-01 | [`story-town-infirmary.webp`](../../assets/town/story-town-infirmary.webp) | 광장 오른쪽 적십자 보건소 · 환자 침대·진료 | V3 | `scene:dawn2_2`는 기존 승인 연결; 후보는 대체 자동 적용 금지 | `exec-319820b5-a21c-4fe0-9ef9-e7f63d1ad524.png` |
+| BG08-MED-01 | [`story-town-infirmary.webp`](../../assets/town/story-town-infirmary.webp) | 광장 오른쪽 적십자 보건소 · 환자 침대·진료 | V3 | `scene:dawn2_2`는 기존 승인 연결; 후보는 대체 자동 적용 금지 | `exec-319820b5-a21c-4fe0-9ef9-e7f63d1ad524.png` 기반, BG11의 벽 그림 보완 반영 |
 | BG08-COM-01 | [`story-town-comms.webp`](../../assets/town/story-town-comms.webp) | 본부 안 통신 별실 · 무전기·지도·헤드셋 | V3 | 미배정; P02의 별도 통신 장소와 혼동하지 않음 | `exec-374abed1-d7b8-471a-aeac-165baedb5db9.png` |
 | BG08-LAB-01 | [`story-town-lab.webp`](../../assets/town/story-town-lab.webp) | 공방에 붙은 연구 별실 · 시험 작업대 | V3 | 미배정 | `exec-b416c72d-293c-4a83-9eb0-766431a435bd.png` |
 | BG08-BRD-01 | [`story-town-broadcast.webp`](../../assets/town/story-town-broadcast.webp) | 중심 공동 홀의 방송·음향 부스 | V3 이후 공간 구상 | 미배정; 딸깍 합류 이후 사용 구상, 해금 불변 | `exec-b2ef124d-3d49-47d0-b7a6-3fdd116d9601.png` |
@@ -126,6 +126,8 @@
 ## BG11 제품 연결 (2026-12-26 사용자 지시, v2.146.2)
 
 사용자 지시로 후보를 제품에 연결했다. 위 BG08의 "미배정", "후보는 대체 자동 적용 금지", "연결은 바꾸지 않았다"는 연결 전 기록이며 이 절이 우선한다. 연결한 그림은 `squad/assets/town/story-<키>.webp`로 옮겼다. 연결하지 않은 `dining-return` 한 장만 후보 폴더에 남긴다.
+
+**BG08-MED-01 보건소 벽 그림** — L15~19 주민 대화 `c1p01_town_clinic`의 첫 지문에 맞춰 침대 위 벽에 몬스터 그림 네 장을 붙였다. 기존 그림 세 장의 구성을 살리고 오른쪽 아래는 [#720 콩이 정본](../../art-concepts/br-character/kongi/kongi-fullbody-v01.webp)의 여섯 다리, 버섯, 이끼와 붉은 목도리를 반영했다. 벽 수정 원본은 `exec-ab9f85c5-1214-4cce-9f64-91f523627b03.png`, 콩이 그림은 `exec-969474f9-8637-47e7-9695-18456941839e.png`이다.
 
 같은 키의 그림만 바꾼 것: `town-plaza`, `town-campfire`, `town-night`, `town-hq`, `town-infirmary`, `town-lit`. 이 키를 쓰던 나머지 장면은 그대로 새 그림으로 보인다.
 
