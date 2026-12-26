@@ -6370,6 +6370,36 @@
       "owner": "A3",
       "status": "READY",
       "notes": "경계 초소. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-comms",
+      "assetKey": "background.vn.town-comms",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-comms",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "마을 통신실. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-herb",
+      "assetKey": "background.vn.town-herb",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-herb",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "약초 테라스. 장면 연결은 AP-VN-BG 작업표를 따른다."
     }
   ],
   "assets": [
@@ -33560,6 +33590,98 @@
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
       }
+    },
+    {
+      "assetId": "ap-vn.bg.town-comms.d0a67b8f35c6",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-COM-01",
+        "commit": "f3f4445a847554bb570afc6568149500110e4fcb"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-comms.webp",
+        "mime": "image/webp",
+        "bytes": 344316,
+        "sha256": "d0a67b8f35c6e5bd729c4552f64d0bad3b120213f738e1f6bbabb4fb53dd66ae",
+        "gitBlobSha": "f164f5c274734847d88510203051fccb9a45ea02",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-comms"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-COM-01",
+            "commit": "f3f4445a847554bb570afc6568149500110e4fcb"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-herb.85d8649cf74f",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-HERB-01",
+        "commit": "f3f4445a847554bb570afc6568149500110e4fcb"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-herb.webp",
+        "mime": "image/webp",
+        "bytes": 608696,
+        "sha256": "85d8649cf74f6adc66e63b8dcab6e09ae03188083cde04fbe0e5fed7a6503848",
+        "gitBlobSha": "4c851dfe03fa2ba2ca1550c49278a84c2b204f7a",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-herb"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-HERB-01",
+            "commit": "f3f4445a847554bb570afc6568149500110e4fcb"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
     }
   ],
   "bindings": [
@@ -35819,6 +35941,22 @@
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
       "assetId": "ap-vn.bg.town-watch.87f847697470",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-comms",
+      "assetKey": "background.vn.town-comms",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-comms.d0a67b8f35c6",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-herb",
+      "assetKey": "background.vn.town-herb",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-herb.85d8649cf74f",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
     }
   ],
@@ -38629,6 +38767,14 @@
     {
       "id": "product.assets.town.story-town-watch",
       "source": "delivery:ap-vn.bg.town-watch.87f847697470"
+    },
+    {
+      "id": "product.assets.town.story-town-comms",
+      "source": "delivery:ap-vn.bg.town-comms.d0a67b8f35c6"
+    },
+    {
+      "id": "product.assets.town.story-town-herb",
+      "source": "delivery:ap-vn.bg.town-herb.85d8649cf74f"
     }
   ]
 }

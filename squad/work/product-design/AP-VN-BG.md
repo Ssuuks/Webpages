@@ -77,10 +77,10 @@
 | BG08-ED-01 | [`story-town-dining.webp`](../../assets/town/story-town-dining.webp) | 중심 광장 가장자리 · 공동 주방·식탁 정면 | V2→V3 연속 | 미배정 | `exec-1f6a53e2-c8a2-4995-b8e9-7253859f5c9c.png` |
 | BG08-ED-02 | [`space-town-dining-return-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-return-v01.webp) | BG08-ED-01과 같은 방의 반대편 시점 후보 | V2→V3 연속 | 미배정 | `exec-a1bff176-71ee-461c-9620-ce665adc0e49.png` |
 | BG08-MED-01 | [`story-town-infirmary.webp`](../../assets/town/story-town-infirmary.webp) | 광장 오른쪽 적십자 보건소 · 환자 침대·진료 | V3 | `scene:dawn2_2`는 기존 승인 연결; 후보는 대체 자동 적용 금지 | `exec-319820b5-a21c-4fe0-9ef9-e7f63d1ad524.png` |
-| BG08-COM-01 | [`space-town-comms-room-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-comms-room-v01.webp) | 본부 안 통신 별실 · 무전기·지도·헤드셋 | V3 | 미배정; P02의 별도 통신 장소와 혼동하지 않음 | `exec-374abed1-d7b8-471a-aeac-165baedb5db9.png` |
+| BG08-COM-01 | [`story-town-comms.webp`](../../assets/town/story-town-comms.webp) | 본부 안 통신 별실 · 무전기·지도·헤드셋 | V3 | 미배정; P02의 별도 통신 장소와 혼동하지 않음 | `exec-374abed1-d7b8-471a-aeac-165baedb5db9.png` |
 | BG08-LAB-01 | [`story-town-lab.webp`](../../assets/town/story-town-lab.webp) | 공방에 붙은 연구 별실 · 시험 작업대 | V3 | 미배정 | `exec-b416c72d-293c-4a83-9eb0-766431a435bd.png` |
 | BG08-BRD-01 | [`story-town-broadcast.webp`](../../assets/town/story-town-broadcast.webp) | 중심 공동 홀의 방송·음향 부스 | V3 이후 공간 구상 | 미배정; 딸깍 합류 이후 사용 구상, 해금 불변 | `exec-b2ef124d-3d49-47d0-b7a6-3fdd116d9601.png` |
-| BG08-HERB-01 | [`space-town-herb-terrace-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-herb-terrace-v01.webp) | 아래 주거 테라스 · 약초 건조·정원 | V2→V3 연속 | 미배정 | `exec-01ca36bd-61b2-4d43-ab40-17869d0765b8.png` |
+| BG08-HERB-01 | [`story-town-herb.webp`](../../assets/town/story-town-herb.webp) | 아래 주거 테라스 · 약초 건조·정원 | V2→V3 연속 | 미배정 | `exec-01ca36bd-61b2-4d43-ab40-17869d0765b8.png` |
 | BG08-DORM-01 | [`story-town-dorm.webp`](../../assets/town/story-town-dorm.webp) | 아래쪽 주거 구역 · 공용 숙소 | V2→V3 연속 | 미배정 | `exec-b7f64b54-71a5-4cf2-a72c-70986b9a475e.png` |
 | BG08-WS-01 | [`story-town-workshop.webp`](../../assets/town/story-town-workshop.webp) | 아래 서비스 도로 테라스 · 차량 정비·회수 부품 | V3 | 미배정 | `exec-c52d9804-a837-4eb0-a437-2458f2560105.png` |
 | BG08-MKT-01 | [`story-town-market.webp`](../../assets/town/story-town-market.webp) | 진입로 굽이 · 회수 물자 거래대 | V2→V3 연속 | 미배정 | `exec-813d9ac1-b7be-46e0-8f3e-420c7a950028.png` |
@@ -125,7 +125,7 @@
 
 ## BG11 제품 연결 (2026-12-26 사용자 지시, v2.146.2)
 
-사용자 지시로 후보를 제품에 연결했다. 위 BG08의 "미배정", "후보는 대체 자동 적용 금지", "연결은 바꾸지 않았다"는 연결 전 기록이며 이 절이 우선한다. 연결한 그림은 `squad/assets/town/story-<키>.webp`로 옮겼다. 연결하지 않은 `dining-return`, `herb-terrace`, `comms-room` 세 장만 후보 폴더에 남긴다.
+사용자 지시로 후보를 제품에 연결했다. 위 BG08의 "미배정", "후보는 대체 자동 적용 금지", "연결은 바꾸지 않았다"는 연결 전 기록이며 이 절이 우선한다. 연결한 그림은 `squad/assets/town/story-<키>.webp`로 옮겼다. 연결하지 않은 `dining-return` 한 장만 후보 폴더에 남긴다.
 
 같은 키의 그림만 바꾼 것: `town-plaza`, `town-campfire`, `town-night`, `town-hq`, `town-infirmary`, `town-lit`. 이 키를 쓰던 나머지 장면은 그대로 새 그림으로 보인다.
 
@@ -151,3 +151,25 @@
 - 으뜸의 탄약 장면은 연구소가 생기기(`c02p05_research`) 전이라 연구 별실을 쓰지 않는다.
 - 원고는 `c1p05_ep3`의 "빈 천막에"만 "빈 창고에"로 바꿨다. `br_p03_city_entry`에서 촌장이 천막을 말하는 대사는 집을 지으러 가는 이유이므로 둔다.
 - 모닥불 메뉴의 위쪽 그림은 세로 그림에 맞춰 폭 기준으로 배치한다.
+
+### 인연·일상 대화
+
+합류한 동료의 인연·일상 대화 121개는 마을에서 일어나는데 구출하던 지역의 폐허가 배경이었다. `work/base-remaster/cast/*.md`의 `location`과 대사에 맞춰 마을 배경으로 바꿨다.
+
+| 배경 키 | 장면 |
+|---|---|
+| `town-infirmary` | `br_bori_bond_02`, `br_bori_bond_04`, `br_bori_daily_01`, `br_bori_daily_02`, `br_bori_daily_03`, `br_bori_daily_04`, `br_bori_daily_05`, `br_bori_daily_06`, `br_bori_daily_07`, `br_bori_daily_08`, `br_bori_daily_10`, `br_bori_daily_11`, `br_bori_daily_12`, `br_bori_daily_14`, `br_bori_daily_17` |
+| `town-plaza` | `br_bori_daily_15`, `br_penguin_bond_01`, `br_penguin_bond_03`, `br_penguin_bond_04`, `br_penguin_daily_01`, `br_penguin_daily_02`, `br_penguin_daily_03`, `br_penguin_daily_04`, `br_penguin_daily_05`, `br_penguin_daily_06`, `br_penguin_daily_07`, `br_penguin_daily_08`, `br_penguin_daily_09`, `br_penguin_daily_11`, `br_penguin_daily_12`, `br_penguin_daily_13`, `br_penguin_daily_17`, `br_penguin_daily_18`, `br_penguin_daily_19`, `br_cat_bond_02`, `br_cat_daily_01`, `br_cat_daily_03`, `br_cat_daily_04`, `br_cat_daily_09`, `br_cat_daily_15`, `br_sprite_daily_02`, `br_sprite_daily_04`, `br_sprite_daily_08`, `br_sprite_daily_09`, `br_sprite_daily_10`, `br_sprite_daily_11`, `br_sprite_daily_13`, `br_sprite_daily_14`, `br_sprite_daily_16`, `br_sprite_daily_19`, `br_newt_daily_01`, `br_newt_daily_02`, `br_newt_daily_03`, `br_newt_daily_12`, `br_newt_daily_13`, `br_newt_daily_14`, `br_newt_daily_18`, `br_newt_daily_20`, `br_puppy_daily_02` |
+| `town-training` | `br_nabi_daily_07` |
+| `town-watch` | `br_nabi_daily_08` |
+| `town-comms` | `br_penguin_daily_10`, `br_penguin_daily_14`, `br_penguin_daily_15`, `br_penguin_daily_16` |
+| `town-hq` | `br_cat_bond_03`, `br_cat_daily_02`, `br_cat_daily_05`, `br_cat_daily_06`, `br_cat_daily_07`, `br_cat_daily_08`, `br_cat_daily_12`, `br_cat_daily_16`, `br_cat_daily_17` |
+| `town-herb` | `br_cat_bond_04`, `br_sprite_daily_01`, `br_sprite_daily_06` |
+| `town-campfire` | `br_sprite_daily_03`, `br_sprite_daily_05`, `br_sprite_daily_07`, `br_sprite_daily_20` |
+| `town-dorm` | `br_sprite_daily_17` |
+| `town-dining` | `br_newt_bond_01`, `br_newt_daily_19` |
+| `town-workshop` | `br_newt_bond_02`, `br_newt_bond_04`, `br_newt_daily_05`, `br_newt_daily_06`, `br_newt_daily_07`, `br_newt_daily_08`, `br_newt_daily_09`, `br_newt_daily_10`, `br_newt_daily_15`, `br_newt_daily_16`, `br_newt_daily_17` |
+| `town-soup` | `br_newt_daily_04` |
+| `town-market` | `br_puppy_bond_01`, `br_puppy_bond_02`, `br_puppy_bond_03`, `br_puppy_bond_04`, `br_puppy_bond_05`, `br_puppy_daily_01`, `br_puppy_daily_03`, `br_puppy_daily_04`, `br_puppy_daily_05`, `br_puppy_daily_06`, `br_puppy_daily_07`, `br_puppy_daily_08`, `br_puppy_daily_09`, `br_puppy_daily_10`, `br_puppy_daily_11`, `br_puppy_daily_12`, `br_puppy_daily_13`, `br_puppy_daily_14`, `br_puppy_daily_15`, `br_puppy_daily_17`, `br_puppy_daily_18`, `br_puppy_daily_19`, `br_puppy_daily_20`, `br_puppy_daily_21`, `br_puppy_daily_22` |
+
+- `br_sprite_bond_01`·`02`·`05`는 숲 연못·비 오는 숲·이슬의 숲속 거처, `br_sprite_bond_04`는 추모비이므로 숲 배경을 그대로 쓴다.

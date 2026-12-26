@@ -22,9 +22,7 @@ file:squad/archive/assets/vd04/later5.webp		other-repository	78d17c3ced9fa12d5e6
 file:squad/archive/assets/vd04/sprites0.webp		other-repository	f8184fa4b5dceb7c928a53c1312799921d4471cb	-
 file:squad/art-concepts/ap-vn-bg/reserve/story-p06-parade.webp		art-source-tree	c61da1e441bf78fd57536fee44c84c642810c46f	-
 file:squad/art-concepts/ap-vn-bg/reserve/story-p06-stage.webp		art-source-tree	484a9367f3b954cdd54c9aea9d756f181ecd7927	-
-file:squad/art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-comms-room-v01.webp		art-source-tree	f164f5c274734847d88510203051fccb9a45ea02	-
 file:squad/art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-return-v01.webp		art-source-tree	62edaedc2aade6fe1a33f2b20e2f39cb05ac186e	-
-file:squad/art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-herb-terrace-v01.webp		art-source-tree	4c851dfe03fa2ba2ca1550c49278a84c2b204f7a	-
 file:squad/art-concepts/battle/parade-boss/l60-before-after.webp		art-source-tree	6cdc9362fe8344c5d313d8622b255e95a2393422	-
 file:squad/art-concepts/battle/parade-boss/l60-shell-phases.webp		art-source-tree	e16a7a3cd968e01e72044f3ea4f2b33e58190ea8	-
 file:squad/art-concepts/battle/parade-boss/night-palette.webp		art-source-tree	f2eff13d51a858813f8f06082442f43cc48c4b88	-
@@ -2044,10 +2042,12 @@ file:squad/assets/town/story-procession.webp	product.assets.town.story-processio
 file:squad/assets/town/story-prologue-awakening.webp	approved:scene.c1-p01.prologue.cg.awakening,delivery:ap-vn.cg.prologue-awakening,product.assets.town.story-prologue-awakening	product-export	a0d84cc4f719e869e4d005d6580f125753a6ba1b	delivery:ap-vn.cg.prologue-awakening
 file:squad/assets/town/story-town-broadcast.webp	approved:background.vn.town-broadcast,delivery:ap-vn.bg.town-broadcast.f067c9d457bc,product.assets.town.story-town-broadcast	product-export	9918b07d1294c569f153b7c65634f19f1b469a51	delivery:ap-vn.bg.town-broadcast.f067c9d457bc
 file:squad/assets/town/story-town-campfire.webp	approved:background.vn.town-campfire,delivery:ap-vn.bg.town-campfire.c31806aa3049,product.assets.town.story-town-campfire	product-export	bdc679c9fa8a7f64d6de8c727d3734d41ddb0350	delivery:ap-vn.bg.town-campfire.c31806aa3049
+file:squad/assets/town/story-town-comms.webp	approved:background.vn.town-comms,delivery:ap-vn.bg.town-comms.d0a67b8f35c6,product.assets.town.story-town-comms	product-export	f164f5c274734847d88510203051fccb9a45ea02	delivery:ap-vn.bg.town-comms.d0a67b8f35c6
 file:squad/assets/town/story-town-dining.webp	approved:background.vn.town-dining,delivery:ap-vn.bg.town-dining.3eb046d67a5e,product.assets.town.story-town-dining	product-export	264c75c63c1b7b4955c3a981ef176d52d7785fb0	delivery:ap-vn.bg.town-dining.3eb046d67a5e
 file:squad/assets/town/story-town-dorm.webp	approved:background.vn.town-dorm,delivery:ap-vn.bg.town-dorm.22f10db2415e,product.assets.town.story-town-dorm	product-export	c2da5ea6d1f3c7da7bc104b9f3a6d81fc8354d0e	delivery:ap-vn.bg.town-dorm.22f10db2415e
 file:squad/assets/town/story-town-first-night.webp	approved:background.vn.town-first-night,delivery:ap-vn.bg.town-first-night.ba73099dc8d0,product.assets.town.story-town-first-night	product-export	39235f3e3c9b3e857719da03fa63e74da5eed86c	delivery:ap-vn.bg.town-first-night.ba73099dc8d0
 file:squad/assets/town/story-town-first-site.webp	approved:background.vn.town-first-site,delivery:ap-vn.bg.town-first-site.112f5d13435d,product.assets.town.story-town-first-site	product-export	52a81680d050b2ca720627cf0dba3f136ba7ca74	delivery:ap-vn.bg.town-first-site.112f5d13435d
+file:squad/assets/town/story-town-herb.webp	approved:background.vn.town-herb,delivery:ap-vn.bg.town-herb.85d8649cf74f,product.assets.town.story-town-herb	product-export	4c851dfe03fa2ba2ca1550c49278a84c2b204f7a	delivery:ap-vn.bg.town-herb.85d8649cf74f
 file:squad/assets/town/story-town-hq.webp	approved:background.vn.town-hq,delivery:ap-vn.bg.town-hq.116d6a981be2,product.assets.town.story-town-hq	product-export	bb67dadd0755f5a5debf1f78aea5e5f772510feb	delivery:ap-vn.bg.town-hq.116d6a981be2
 file:squad/assets/town/story-town-infirmary.webp	approved:background.vn.town-infirmary,delivery:ap-vn.bg.town-infirmary.23478912b517,product.assets.town.story-town-infirmary	product-export	b772dacd44dfbfe7211933ceae5bec6241330403	delivery:ap-vn.bg.town-infirmary.23478912b517
 file:squad/assets/town/story-town-lab.webp	approved:background.vn.town-lab,delivery:ap-vn.bg.town-lab.1d9d3948eb39,product.assets.town.story-town-lab	product-export	4c6b1a4612276bdc4228222e7b00898c0dd50903	delivery:ap-vn.bg.town-lab.1d9d3948eb39
