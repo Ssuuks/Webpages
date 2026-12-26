@@ -69,7 +69,7 @@ export const C02_VN_PLAN = {
     castScene('puppy','br_puppy_settle','새로운 손님','safeReturn','dawn2_1','p06-entrance',[
       authored(0,'narr',null,{beats:{1:show('puppy')}}), authored(1,'puppy',null,close('upper','puppy:signature')), authored(2,'narr','town-plaza',{beats:{1:show('puppy:sad')}}),
     ]),
-    scene('c02p01_meal','빈 그릇','safeReturn','br_puppy_settle','town-plaza',[
+    scene('c02p01_meal','빈 그릇','safeReturn','br_puppy_settle','town-dining',[
       f('**현실 귀환.**','다음 날, 기사님이 국밥집에 앉아 있었다.','narr'),
       f('**현실 귀환.**',0,'bori',null,show('bori:serious')), f('**현실 귀환.**',1,'urak'),
       f('**현실 귀환.**','모루가 기사님 앞에 국밥 곱빼기를 내려놓았다.','narr',null,show('fox')),
@@ -98,7 +98,7 @@ export const C02_VN_PLAN = {
     daily(3,castScene('click','br_click_settle','우리 동네 좋다','safeReturn','br_click_discover','town-plaza',[
       authored(0,'narr',null,{beats:{0:show('click'),1:show('resident')}}), authored(1,'click'), authored(4,'narr',null,show('click')), authored(5,'click',null,close('upper','click:happy')),
     ])),
-    starEvent(5,'rapid',castScene('eutteum','br_eutteum_progress_c2_01','으뜸의 속사탄','safeReturn','br_click_discover','town-hq',[
+    starEvent(5,'rapid',castScene('eutteum','br_eutteum_progress_c2_01','으뜸의 속사탄','safeReturn','br_click_discover','town-workshop',[
       authored(0,'narr',null,show('mungchi','eutteum')), authored(1,'eutteum',null,show('mungchi','eutteum')), authored(2,'mungchi',null,show('mungchi:happy','eutteum')), authored(3,'eutteum',null,close('upper','eutteum:serious')),
     ])),
     scene('c02p02_rollcall','아직 누굴 찾는 소리','preBoss','br_click_discover','p02-watchtower',[
@@ -136,7 +136,7 @@ export const C02_VN_PLAN = {
       f('- **파견 첫 접수.**',3,'cat',null,show('cat','sprite')), f('- **파견 첫 접수.**',4,'sprite',null,close('upper','sprite:serious')),
       f('- **파견 첫 접수.**',5,'mungchi',null,show('cat','mungchi')), f('- **파견 첫 접수.**',6,'cat',null,close('upper','cat:happy')),
     ])),
-    starEvent(5,'frost',castScene('eutteum','br_eutteum_progress_c2_02','으뜸의 빙결탄','safeReturn','dawn2_2','town-hq',[
+    starEvent(5,'frost',castScene('eutteum','br_eutteum_progress_c2_02','으뜸의 빙결탄','safeReturn','dawn2_2','town-workshop',[
       authored(0,'eutteum'), authored(2,'nabi',null,close('upper','nabi')), authored(3,'eutteum',null,show('eutteum:serious')),
     ])),
     daily(7,scene('c02p03_kong','길에서 따라왔어요','safeReturn','dawn2_2','town-plaza',[
@@ -186,16 +186,16 @@ export const C02_VN_PLAN = {
       f('짤랑: “침식으로',0,'puppy','town-hq',{actors:['puppy:signature'],beats:{1:{actors:['puppy:signature'],cue:{framing:'upper'}}}}), f('영차: “허허, 그래도',0,'newt','town-hq',show('newt:happy')),
       f('쪽지: “그날 흔적은',0,'cat','town-hq',show('cat:serious')), f('영차: “섞여 있을지도',0,'newt','town-hq',show('newt:serious')),
     ]),
-    daily(3,scene('c02p04_half','반값','safeReturn','c02p03_memorial','town-plaza',[
+    daily(3,scene('c02p04_half','반값','safeReturn','c02p03_memorial','town-market',[
       f('- **반값.**','짤랑이 쇳조각을 세고 있었다.','narr',null,show('puppy:signature')),
       f('- **반값.**',0,'mungchi',null,show('puppy:signature','mungchi:serious')),
       f('- **반값.**',1,'puppy',null,show('puppy:happy','mungchi:serious')),
       f('- **반값.**',2,'puppy',null,close('upper','puppy:signature')),
     ])),
-    afterStage(5,castScene('eutteum','br_eutteum_progress_c2_04','으뜸의 부식탄','safeReturn','c02p03_memorial','town-hq',[
+    afterStage(5,castScene('eutteum','br_eutteum_progress_c2_04','으뜸의 부식탄','safeReturn','c02p03_memorial','town-training',[
       authored(0,'narr',null,show('eutteum')), authored(1,'eutteum'), authored(2,'narr',null,show('eutteum')), authored(3,'eutteum',null,close('upper','eutteum:signature')),
     ])),
-    daily(8,castScene('click','br_click_pair_puppy_01','두 개 한정판','safeReturn','c02p03_memorial','town-plaza',[
+    daily(8,castScene('click','br_click_pair_puppy_01','두 개 한정판','safeReturn','c02p03_memorial','town-market',[
       authored(0,'puppy',null,show('puppy:signature','click')), authored(1,'click',null,show('puppy:signature','click')), authored(2,'puppy',null,show('puppy:signature','click')), authored(3,'click',null,show('puppy:signature','click:happy')), authored(4,'puppy',null,close('upper','puppy:serious')), authored(5,'click',null,show('puppy:signature','click:happy')),
     ])),
     daily(10,scene('c02p04_slot3','나까지 넷','safeReturn','c02p03_memorial','town-hq',[
@@ -238,10 +238,10 @@ export const C02_VN_PLAN = {
       f('**출격 전 · 마을.**',0,'cat'), f('**출격 전 · 마을.**',1,'click',null,show('click:serious')), f('**출격 전 · 마을.**',2,'cat'),
       f('**출격 전 · 마을.**',3,'click',null,close('upper','click:sad')), f('**출격 전 · 마을.**',4,'cat'),
     ]),
-    starEvent(5,'burst',castScene('eutteum','br_eutteum_progress_c2_05','으뜸의 작렬탄','safeReturn','c02p04_evidence','town-hq',[
+    starEvent(5,'burst',castScene('eutteum','br_eutteum_progress_c2_05','으뜸의 작렬탄','safeReturn','c02p04_evidence','town-workshop',[
       authored(0,'eutteum'), authored(1,'newt'), authored(2,'eutteum',null,close('upper','eutteum:signature')),
     ])),
-    daily(7,scene('c02p05_guest','손님이 두고 간 돈','safeReturn','c02p04_evidence','town-plaza',[
+    daily(7,scene('c02p05_guest','손님이 두고 간 돈','safeReturn','c02p04_evidence','town-market',[
       f('- **손님.** (`c02p05',0,'puppy',null,show('puppy:signature','fox')),
       f('- **손님.** (`c02p05',1,'fox',null,show('puppy:signature','fox:serious')),
       f('- **손님.** (`c02p05',2,'puppy',null,close('upper','puppy:signature')),
@@ -320,7 +320,7 @@ export const C02_VN_PLAN = {
   'C02-P06': region('놀이공원','park',20,[
     ['shock','전격탄',5],['research','연구소',10],['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
   ],[
-    afterStage(2,scene('chief56','출구를 닫으라 한 사람','safeReturn','lastline','town-night',[
+    afterStage(2,scene('chief56','출구를 닫으라 한 사람','safeReturn','lastline','town-campfire',[
       f('1. 밤. 촌장이','촌장이 등불을 들고 광장 한가운데 섰다. 사람들이 모였다.','narr',null,show('chief')), f('1. 밤. 촌장이',0,'chief'), f('2. 촌장 ',0,'chief'), f('3. 촌장 ',0,'chief'), f('4. 촌장 ',0,'chief'), f('5. 촌장이 나를','촌장이 나를 봤다.','narr',null,show('chief')), f('5. 촌장이 나를',0,'chief',null,show('chief')), f('6. 촌장 ',0,'chief'),
       f('7. 딸깍 ',0,'click',null,close('upper','click:sad')), f('7. 딸깍 ',1,'mungchi',null,close('upper','mungchi:sad')),
       f('7. 딸깍 ','셋이 있는 데로 가서 섰다.','narr'),
@@ -343,7 +343,7 @@ export const C02_VN_PLAN = {
       f('- **칼같은 약속.**',1,'puppy',null,show('mungchi:signature','puppy:signature')),
       f('- **칼같은 약속.**',2,'mungchi',null,close('upper','mungchi:sad')),
     ])),
-    afterStage(10,scene('c02p05_research','으뜸의 연구소','safeReturn','chief56','town-hq',[
+    afterStage(10,scene('c02p05_research','으뜸의 연구소','safeReturn','chief56','town-lab',[
       f('- **연구소.** 으뜸: “연구소까지',0,'eutteum',null,show('eutteum:signature')),
       f('- **연구소.** 으뜸: “연구소까지','책상에 약초가 수북했다.','narr',null,show('eutteum')),
       f('- **연구소.** 으뜸: “연구소까지',1,'eutteum',null,close('upper','eutteum:serious')),
@@ -351,11 +351,11 @@ export const C02_VN_PLAN = {
       f('- **연구소.** 으뜸: “연구소까지',3,'eutteum',null,close('upper','eutteum:sad')),
       f('- **연구소.** 으뜸: “연구소까지',4,'sprite'),
     ])),
-    daily(15,castScene('click','br_click_pair_penguin_01','방송과 무전','safeReturn','chief56','town-plaza',[
+    daily(15,castScene('click','br_click_pair_penguin_01','방송과 무전','safeReturn','chief56','town-broadcast',[
       authored(0,'penguin',null,show('penguin','click')), authored(1,'click',null,show('penguin','click')), authored(2,'narr',null,show('penguin','click')), authored(3,'click',null,show('penguin','click')), authored(4,'penguin',null,show('penguin:happy','click')), authored(5,'click',null,close('upper','click:happy')),
     ])),
     // 마지막 출격 직전, 뭉치가 하루를 두고 흔들리는 밤. 엔딩을 본 저장에서 뒤늦게 나오지 않도록 지역이 끝나면 닫히는 daily로 둔다.
-    daily(17,scene('c02p06_haru','데리러 갈 거야','safeReturn','chief56','town-night',[
+    daily(17,scene('c02p06_haru','데리러 갈 거야','safeReturn','chief56','town-campfire',[
       f('- **뭉치와 나.**','밤에 뭉치가 광장에 혼자 앉아 있었다. 옆에 앉았다.','narr',null,show('mungchi:sad')),
       f('- **뭉치와 나.**',0,'mungchi',null,show('mungchi:sad')),
       f('- **뭉치와 나.**','대답하지 못했다.','narr',null,show()),
@@ -398,9 +398,9 @@ export const C02_VN_PLAN = {
       f('**주민 명부로 넘어가기 전.**','뭉치와 나란히 출구를 나섰다. 밖에서 동료들이 기다리고 있었다. 뭉치 품에는 곰곰이 탈 머리뿐이었다. 아무도 묻지 않았다.','narr',null,{beats:{0:show(),1:show('penguin:serious','bori:serious'),2:show('mungchi:sad'),3:show('penguin:sad','bori:sad')}}),
       f('**주민 명부로 넘어가기 전.**',1,'penguin',null,show('penguin:serious','bori:sad')), f('**주민 명부로 넘어가기 전.**',2,'bori',null,show('penguin:serious','bori:sad')),
       f('**주민 명부로 넘어가기 전.**',3,'fox',null,close('upper','fox:happy')),
-      f('7. 고갯마을.','추모비를 광장으로 옮겼다.','narr','town-plaza',{cue:fx(fade)}),
-      f('7. 고갯마을.',0,'sprite','town-plaza',close('upper','sprite:happy')), f('7. 고갯마을.','쪽지가 실종 보고서를 꺼냈다.','narr','town-plaza',show('cat')),
-      f('7. 고갯마을.',1,'cat','town-plaza',close('upper','cat:happy')), f('7. 고갯마을.','주민 명부에 내 이름이 적혔다.','narr','town-plaza',show()),
+      f('7. 고갯마을.','추모비를 광장으로 옮겼다.','narr','town-memorial',{cue:fx(fade)}),
+      f('7. 고갯마을.',0,'sprite','town-memorial',close('upper','sprite:happy')), f('7. 고갯마을.','쪽지가 실종 보고서를 꺼냈다.','narr','town-memorial',show('cat')),
+      f('7. 고갯마을.',1,'cat','town-memorial',close('upper','cat:happy')), f('7. 고갯마을.','주민 명부에 내 이름이 적혔다.','narr','town-memorial',show()),
       f('9. 화면 글 ',0,'narr','black'),
     ]),
   ]),

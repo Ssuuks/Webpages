@@ -2798,11 +2798,11 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": []
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -2813,7 +2813,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -2830,7 +2830,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -2847,7 +2847,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -2864,12 +2864,12 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "cg": "p01-settlement-bag",
           "actors": []
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -2886,7 +2886,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -2903,7 +2903,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -2914,11 +2914,11 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "town-first-night",
           "actors": []
         },
         {
-          "background": "town-night",
+          "background": "town-first-night",
           "actors": [
             {
               "who": "mungchi",
@@ -2935,7 +2935,7 @@
           ]
         },
         {
-          "background": "town-night",
+          "background": "town-first-night",
           "actors": [
             {
               "who": "mungchi",
@@ -2952,11 +2952,11 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": []
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -2967,7 +2967,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -2984,7 +2984,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -3001,7 +3001,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -3018,7 +3018,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -3035,7 +3035,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -3046,7 +3046,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -3057,7 +3057,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -3074,7 +3074,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -3091,7 +3091,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-first-site",
           "actors": [
             {
               "who": "mungchi",
@@ -3367,7 +3367,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -3384,7 +3384,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -3401,7 +3401,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -3418,7 +3418,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -3435,7 +3435,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -3452,7 +3452,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "resident",
@@ -3469,7 +3469,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "resident",
@@ -3486,7 +3486,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "resident",
@@ -3503,7 +3503,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -3514,7 +3514,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -3525,7 +3525,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -3542,7 +3542,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -3559,7 +3559,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -3570,7 +3570,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -4839,7 +4839,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "nabi",
@@ -4850,24 +4850,7 @@
           ]
         },
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "resident",
-              "slot": "right",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "nabi",
@@ -4884,7 +4867,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "nabi",
@@ -4901,18 +4884,7 @@
           ]
         },
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "nabi",
@@ -4929,7 +4901,18 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-training",
           "actors": [
             {
               "who": "nabi",
@@ -4946,7 +4929,24 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-training",
           "actors": [
             {
               "who": "nabi",
@@ -6103,7 +6103,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -6114,7 +6114,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -6131,7 +6131,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -6148,7 +6148,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -6165,7 +6165,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -6182,7 +6182,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -6199,7 +6199,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -6216,7 +6216,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -6233,7 +6233,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -6250,7 +6250,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -6331,7 +6331,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "resident",
@@ -6342,7 +6342,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "resident",
@@ -6353,24 +6353,7 @@
           ]
         },
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "resident",
-              "slot": "left",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal"
-            },
-            {
-              "who": "bori",
-              "slot": "right",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "resident",
@@ -6387,24 +6370,7 @@
           ]
         },
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "resident",
-              "slot": "left",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal"
-            },
-            {
-              "who": "bori",
-              "slot": "right",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "resident",
@@ -6421,7 +6387,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "resident",
@@ -6438,7 +6404,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "resident",
@@ -6455,7 +6421,41 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
+              "art": "clean:bori",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "bori",
+              "slot": "right",
+              "art": "clean:bori",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -6466,7 +6466,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -6540,7 +6540,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6551,7 +6551,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6568,7 +6568,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6585,7 +6585,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6602,7 +6602,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6619,7 +6619,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6636,7 +6636,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6653,7 +6653,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6664,7 +6664,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6681,7 +6681,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6698,7 +6698,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6715,7 +6715,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "penguin",
@@ -6782,11 +6782,11 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": []
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "mungchi",
@@ -6797,7 +6797,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "mungchi",
@@ -6814,7 +6814,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "mungchi",
@@ -6831,7 +6831,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "mungchi",
@@ -6848,7 +6848,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "mungchi",
@@ -6865,7 +6865,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -6876,24 +6876,7 @@
           ]
         },
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "mungchi",
@@ -6910,7 +6893,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "mungchi",
@@ -6927,7 +6910,24 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-training",
           "actors": [
             {
               "who": "resident",
@@ -7240,7 +7240,7 @@
       },
       "visuals": [
         {
-          "background": "town-lit",
+          "background": "town-watch",
           "actors": [
             {
               "who": "penguin",
@@ -7251,24 +7251,7 @@
           ]
         },
         {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "left",
-              "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -7285,7 +7268,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -7302,7 +7285,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -7319,7 +7302,24 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "town-watch",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -7336,7 +7336,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -7347,7 +7347,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -7364,7 +7364,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -7381,7 +7381,7 @@
           ]
         },
         {
-          "background": "town-lit",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -8868,7 +8868,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "chief",
@@ -8879,7 +8879,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "chief",
@@ -8890,7 +8890,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "chief",
@@ -8901,7 +8901,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -8912,7 +8912,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "fox",
@@ -8923,7 +8923,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -8940,7 +8940,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -8957,7 +8957,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -8974,7 +8974,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -8991,7 +8991,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-soup",
           "actors": [
             {
               "who": "mungchi",
@@ -12165,7 +12165,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -12182,7 +12182,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "resident",
@@ -12193,7 +12193,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -12210,7 +12210,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -12227,7 +12227,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -12244,7 +12244,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -12261,7 +12261,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -12278,7 +12278,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -12295,7 +12295,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -13917,7 +13917,7 @@
           "작업장 개방 안내는 이 장면 뒤에 표시. 작업장은 영차와 주민의 정비·준비 거점이며 기존 승인 서비스/강화 접근만 연결한다. 신규 수리·제작·파밍·전투 장비 강화 단계나 비용 할인은 약속하지 않는다."
         ],
         "regionId": "C1-P05",
-        "fingerprint": "97ac523c34af9a81",
+        "fingerprint": "379057e2b5fa863f",
         "inlineHeadings": [
           "**L10 승리·안전 귀환 — 작업장 개방.** 마을로 돌아왔다. 모루가 영차의 공구 상자를 번쩍 들어다 놓았다."
         ]
@@ -13950,7 +13950,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "fox",
@@ -13967,7 +13967,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "fox",
@@ -13984,7 +13984,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "fox",
@@ -14001,7 +14001,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "fox",
@@ -14018,7 +14018,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "fox",
@@ -14035,7 +14035,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "fox",
@@ -14052,7 +14052,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "cat",
@@ -14069,7 +14069,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "cat",
@@ -14086,7 +14086,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "resident",
@@ -14103,7 +14103,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "resident",
@@ -14120,7 +14120,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "resident",
@@ -14137,24 +14137,7 @@
           ]
         },
         {
-          "background": "town-hq",
-          "actors": [
-            {
-              "who": "resident",
-              "slot": "left",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "resident",
@@ -14171,7 +14154,24 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-workshop",
           "actors": [
             {
               "who": "mungchi",
@@ -14205,7 +14205,7 @@
           "- 뭉치: 모루, 역시 힘은 장사라니까!",
           "- 영차: 허허, 좋은 일손일세. 다음 일까지 힘은 좀 남겨 두게.",
           "- 쪽지: 발전소 안쪽까지 가야 하잖아요. 공구를 두고 손볼 자리부터 있어야겠네요.",
-          "빈 천막에 낡은 작업대를 들였다. 영차가 흔들리는 다리를 바로잡았다. 주민이 고장 난 장비를 들고 왔다.",
+          "빈 창고에 낡은 작업대를 들였다. 영차가 흔들리는 다리를 바로잡았다. 주민이 고장 난 장비를 들고 왔다.",
           "- 영차: 허허! 이제 고장 난 물건은 버리지 말고 나한테 가져오게. 아직 쓸 만한 녀석들이 많구먼!",
           "- 뭉치: 좋았어! 다음 출격 준비도 여기서 하면 되겠네!",
           "작업장 개방 안내는 이 장면 뒤에 표시. 작업장은 영차와 주민의 정비·준비 거점이며 기존 승인 서비스/강화 접근만 연결한다. 신규 수리·제작·파밍·전투 장비 강화 단계나 비용 할인은 약속하지 않는다.",
@@ -14218,14 +14218,14 @@
           "- 영차: 그 힘은 나중에 이거 나를 때 쓰게!",
           "- 쪽지: 발전소 안쪽까지 가야 하잖아요.",
           "- 쪽지: 공구를 두고 손볼 자리부터 있어야겠네요.",
-          "빈 천막에 낡은 작업대를 들였다.",
+          "빈 창고에 낡은 작업대를 들였다.",
           "영차가 흔들리는 다리를 바로잡았다.",
           "주민이 고장 난 장비를 들고 왔다.",
           "- 영차: 허허! 이제 고장 난 물건은 버리지 말고 나한테 가져오게.",
           "- 영차: 아직 쓸 만한 녀석들이 많구먼!"
         ],
         "regionId": "C1-P05",
-        "fingerprint": "97ac523c34af9a81",
+        "fingerprint": "379057e2b5fa863f",
         "inlineHeadings": [
           "**L11~15 — 기술이 마을에 남는다.** 작업장에 주민들이 모여 있었다. 영차에게 공구 쓰는 법을 배우는 중이었다. L15 승리 뒤 안전 귀환, 영차가 출격 준비를 하며 빈 공구 자리를 돌아보니 주민들이 스스로 정리하고 기존 방어시설을 살피고 있다."
         ]
@@ -14258,7 +14258,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "newt",
@@ -14275,7 +14275,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "newt",
@@ -14292,7 +14292,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "newt",
@@ -14309,7 +14309,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "newt",
@@ -14326,7 +14326,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "newt",
@@ -20141,7 +20141,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20152,7 +20152,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20163,7 +20163,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20174,7 +20174,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20185,7 +20185,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20196,7 +20196,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20207,7 +20207,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20218,7 +20218,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20229,7 +20229,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20240,7 +20240,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20251,7 +20251,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20262,7 +20262,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20273,7 +20273,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20284,7 +20284,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20295,7 +20295,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20306,7 +20306,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20317,7 +20317,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20328,7 +20328,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20339,7 +20339,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20350,7 +20350,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20361,7 +20361,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -20372,7 +20372,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "mungchi",
@@ -22621,7 +22621,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "fox",
@@ -22632,7 +22632,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "fox",
@@ -22643,7 +22643,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "fox",
@@ -22654,7 +22654,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "fox",
@@ -22665,7 +22665,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "fox",
@@ -22676,7 +22676,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "fox",
@@ -22742,7 +22742,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22753,7 +22753,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22764,7 +22764,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22775,7 +22775,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22786,7 +22786,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22797,7 +22797,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22808,7 +22808,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22819,7 +22819,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22830,7 +22830,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22841,7 +22841,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22852,7 +22852,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22863,7 +22863,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22874,7 +22874,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22885,7 +22885,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -22951,7 +22951,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-dining",
           "actors": [
             {
               "who": "fox",
@@ -22962,7 +22962,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dining",
           "actors": [
             {
               "who": "fox",
@@ -22973,7 +22973,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dining",
           "actors": [
             {
               "who": "fox",
@@ -22984,7 +22984,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dining",
           "actors": [
             {
               "who": "fox",
@@ -22995,7 +22995,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dining",
           "actors": [
             {
               "who": "fox",
@@ -23006,7 +23006,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dining",
           "actors": [
             {
               "who": "fox",
@@ -23017,7 +23017,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dining",
           "actors": [
             {
               "who": "fox",
@@ -23028,7 +23028,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dining",
           "actors": [
             {
               "who": "fox",
@@ -23039,7 +23039,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dining",
           "actors": [
             {
               "who": "fox",
@@ -23105,11 +23105,11 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": []
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -23120,7 +23120,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -23131,7 +23131,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -23142,7 +23142,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -23153,7 +23153,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -23164,7 +23164,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -23175,7 +23175,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -23186,12 +23186,12 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "cg": "moru-bond05-carry",
           "actors": []
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -23202,7 +23202,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -23213,7 +23213,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-training",
           "actors": [
             {
               "who": "fox",
@@ -25574,7 +25574,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -25585,7 +25585,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -25596,7 +25596,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -25607,7 +25607,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -25618,7 +25618,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -25629,7 +25629,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -25640,7 +25640,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -25651,7 +25651,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -26886,7 +26886,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-infirmary",
           "actors": [
             {
               "who": "bori",
@@ -30001,7 +30001,7 @@
       },
       "visuals": [
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "penguin",
@@ -30012,7 +30012,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "penguin",
@@ -30023,7 +30023,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "penguin",
@@ -30034,7 +30034,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "penguin",
@@ -30045,7 +30045,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "penguin",
@@ -30056,7 +30056,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "penguin",
@@ -30067,7 +30067,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "penguin",
@@ -30078,7 +30078,7 @@
           ]
         },
         {
-          "background": "town-hq",
+          "background": "town-dorm",
           "actors": [
             {
               "who": "penguin",
@@ -38889,7 +38889,7 @@
           ]
         },
         {
-          "background": "p05-valley",
+          "background": "town-night",
           "actors": [
             {
               "who": "newt",
@@ -38900,7 +38900,7 @@
           ]
         },
         {
-          "background": "p05-valley",
+          "background": "town-night",
           "actors": [
             {
               "who": "newt",
@@ -38911,7 +38911,7 @@
           ]
         },
         {
-          "background": "p05-valley",
+          "background": "town-night",
           "actors": [
             {
               "who": "newt",
@@ -38922,7 +38922,7 @@
           ]
         },
         {
-          "background": "p05-valley",
+          "background": "town-night",
           "actors": [
             {
               "who": "newt",
@@ -38933,7 +38933,7 @@
           ]
         },
         {
-          "background": "p05-valley",
+          "background": "town-night",
           "actors": [
             {
               "who": "newt",
@@ -38944,7 +38944,7 @@
           ]
         },
         {
-          "background": "p05-valley",
+          "background": "town-workshop",
           "actors": [
             {
               "who": "newt",

@@ -72,7 +72,7 @@ cases = [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
     ]},
     {"name": "city-map", "scene": "narrative-scene:br_p03_city_entry", "sizes": wide, "steps": [
-        {"text": "기지에서 가져온 지도를 펼쳤다", "background": "town-plaza", "actor": "penguin"},
+        {"text": "기지에서 가져온 지도를 펼쳤다", "background": "town-soup", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
         {"text": "불이 하나씩 켜졌다", "background": "town-lit", "actor": None},
@@ -125,10 +125,10 @@ cases.extend([
         {"text": "나도 그 자리에 섰다", "background": "p06-plaza", "actor": "fox", "count": 2},
     ]},
     {"name": "l15-settlement-bag", "scene": "narrative-scene:p01_settlement", "sizes": all_sizes, "steps": [
-        {"text": "보따리를 내려놓고", "cg": "p01-settlement-bag", "fallback": "town-plaza", "count": 0},
+        {"text": "보따리를 내려놓고", "cg": "p01-settlement-bag", "fallback": "town-first-site", "count": 0},
     ]},
     {"name": "moru-bond05-carry", "scene": "narrative-scene:br_fox_bond_05", "sizes": all_sizes, "steps": [
-        {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-hq", "count": 0},
+        {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-training", "count": 0},
     ]},
     {"name": "p02-village-volunteers", "scene": "narrative-scene:raid_form", "sizes": all_sizes, "steps": [
         {"text": "우리 아직 경비대 없지?", "background": "town-night", "actor": "mungchi", "count": 1, "framing": "upper"},

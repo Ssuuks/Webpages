@@ -1120,14 +1120,14 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "다음 날, 기사님이 국밥집에 앉아 있었다.",
             "visual": {
-              "background": "town-plaza"
+              "background": "town-dining"
             }
           },
           {
             "who": "bori",
             "text": "기사님! 아직 누워 계셔야죠!",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "bori",
@@ -1142,7 +1142,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "urak",
             "text": "배고파서 못 눕겠어.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "urak",
@@ -1156,7 +1156,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "모루가 기사님 앞에 국밥 곱빼기를 내려놓았다.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "fox",
@@ -1170,7 +1170,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "urak",
             "text": "곱빼기 달란 말도 안 했는데.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "urak",
@@ -1184,7 +1184,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "fox",
             "text": "보통으로 드신 적이 있어야죠.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "fox",
@@ -1198,7 +1198,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "urak",
             "text": "…내가 사람들 앞길을 막았다며.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "urak",
@@ -1212,7 +1212,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "mungchi",
             "text": "괜찮아! 내가 이겼거든!",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "mungchi",
@@ -1227,7 +1227,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "urak",
             "text": "계산은 다음에……",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "urak",
@@ -1242,7 +1242,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그것도 여전하시네요.",
             "framing": "upper",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "fox",
@@ -1257,7 +1257,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "기사님이 빈 그릇을 두 손으로 내밀었다.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-dining",
               "actors": [
                 {
                   "who": "urak",
@@ -1824,7 +1824,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "발명가 으뜸이 뭉치 앞에 탄약 상자를 내려놓았다.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "mungchi",
@@ -1843,7 +1843,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "다음엔 더 강한 놈들이 나올 거잖아.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "mungchi",
@@ -1862,7 +1862,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "너희가 터무니없이 약해서 속사탄도 준비했어.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "mungchi",
@@ -1881,7 +1881,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "mungchi",
             "text": "그럼 이것도 공짜지? 우리가 약해서 주는 거니까.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "mungchi",
@@ -1902,7 +1902,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "……한 상자만 가져가.",
             "framing": "upper",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "eutteum",
@@ -2742,7 +2742,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "기지에서 만난 빙결 좀비 있지?",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "eutteum",
@@ -2756,7 +2756,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "그 녀석을 연구해서 빙결탄을 만들었어.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "eutteum",
@@ -2771,7 +2771,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "멈추진 않았어.",
             "framing": "upper",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "nabi",
@@ -2785,7 +2785,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "맞아. 내가 틀렸어. ……만든 사람도 적어 줄래?",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "eutteum",
@@ -3893,7 +3893,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "짤랑이 쇳조각을 세고 있었다.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -3908,7 +3908,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "mungchi",
             "text": "짤랑, 그거 돈 아니야. 쇳조각이야.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -3929,7 +3929,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "puppy",
             "text": "알아. 나 이제 멀쩡해.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -3951,7 +3951,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그래서 이제 반값으로만 쳐.",
             "framing": "upper",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -3981,7 +3981,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "출격에서 돌아와 보니 으뜸이 표적 두 개를 나란히 세워 두었다.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-training",
               "actors": [
                 {
                   "who": "eutteum",
@@ -3995,7 +3995,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "이쪽은 방금 맞힌 거야. 멀쩡해 보이지?",
             "visual": {
-              "background": "town-hq",
+              "background": "town-training",
               "actors": [
                 {
                   "who": "eutteum",
@@ -4009,7 +4009,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "옆에 있는 표적은 반쯤 녹아 있었다.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-training",
               "actors": [
                 {
                   "who": "eutteum",
@@ -4024,7 +4024,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그쪽은 아까 맞힌 거. 기다리면 알아서 녹아. 부식탄이야!",
             "framing": "upper",
             "visual": {
-              "background": "town-hq",
+              "background": "town-training",
               "actors": [
                 {
                   "who": "eutteum",
@@ -4055,7 +4055,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "puppy",
             "text": "이 장식은 딱 두 개밖에 없답니다.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -4075,7 +4075,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "click",
             "text": "에~? 그럼 두 개 다 살래!",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -4095,7 +4095,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "puppy",
             "text": "두 개 다요?",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -4115,7 +4115,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "click",
             "text": "응! 하나는 너 줄게.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -4137,7 +4137,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "…저한테요?",
             "framing": "upper",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -4152,7 +4152,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "click",
             "text": "너도 해. 같이 하면 예쁘겠다!",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -5281,7 +5281,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "협곡에서 만난 그 큰 놈 기억나?",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "eutteum",
@@ -5295,7 +5295,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "그 녀석을 연구해 보니까 작렬탄이 딱이야.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "eutteum",
@@ -5309,7 +5309,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "덩치 큰 적한테 써 봐!",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "eutteum",
@@ -5323,7 +5323,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "newt",
             "text": "시험 끝났어. 작렬탄 챙겨 가도 돼.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "newt",
@@ -5338,7 +5338,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그럼 ‘으뜸이 또 해냈다’고 적어도 돼?",
             "framing": "upper",
             "visual": {
-              "background": "town-hq",
+              "background": "town-workshop",
               "actors": [
                 {
                   "who": "eutteum",
@@ -5369,7 +5369,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "puppy",
             "text": "아까 그 손님, 돈도 안 내고 가셨어요.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -5389,7 +5389,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "fox",
             "text": "그거 제가 때려눕힌 괴물인데요?",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -5411,7 +5411,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그럼 모루 씨가 내세요.",
             "framing": "upper",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-market",
               "actors": [
                 {
                   "who": "puppy",
@@ -7193,7 +7193,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "촌장이 등불을 들고 광장 한가운데 섰다.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7207,7 +7207,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "사람들이 모였다.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7221,7 +7221,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "chief",
             "text": "본사 서류 얘기, 남은 건 내 입으로 해야겄어.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7235,7 +7235,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "chief",
             "text": "그날 공원 운영 부장이 나였어.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7249,7 +7249,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "chief",
             "text": "출구를 닫으라 한 사람도 나여. 사람이 깔릴까 봐.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7263,7 +7263,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "chief",
             "text": "그게 맞다고 믿었어.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7277,7 +7277,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "chief",
             "text": "그래서 기다린 사람 마흔하나가 못 나왔어.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7291,7 +7291,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "chief",
             "text": "회사가 아무도 안 죽었다고 할 때도, 난 아니라고 안 했어.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7305,7 +7305,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "촌장이 나를 봤다.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7319,7 +7319,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "chief",
             "text": "자네도 그날 그 안에 있었다며.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7333,7 +7333,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "chief",
             "text": "용서해 달라고는 안 해.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7347,7 +7347,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "chief",
             "text": "다 끝나면 비석에 있는 이름들, 내가 읽을 거여.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "chief",
@@ -7362,7 +7362,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "손님들한테 기다리라고 방송한 건 저예요.",
             "framing": "upper",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "click",
@@ -7378,7 +7378,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "하루를 두고 나온 건 나야.",
             "framing": "upper",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "mungchi",
@@ -7393,7 +7393,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "셋이 있는 데로 가서 섰다.",
             "visual": {
-              "background": "town-night"
+              "background": "town-campfire"
             }
           }
         ]
@@ -7748,7 +7748,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "연구소까지 차려 주다니, 드디어 내 천재성을 알아봤군!",
             "visual": {
-              "background": "town-hq",
+              "background": "town-lab",
               "actors": [
                 {
                   "who": "eutteum",
@@ -7763,7 +7763,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "eutteum",
             "text": "봐, 저 책상도 전부 내 거야.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-lab",
               "actors": [
                 {
                   "who": "eutteum",
@@ -7778,7 +7778,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "책상에 약초가 수북했다.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-lab",
               "actors": [
                 {
                   "who": "eutteum",
@@ -7793,7 +7793,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "……이슬아. 내 설계도 어디 갔어?",
             "framing": "upper",
             "visual": {
-              "background": "town-hq",
+              "background": "town-lab",
               "actors": [
                 {
                   "who": "eutteum",
@@ -7808,7 +7808,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "sprite",
             "text": "밑에. 종이가 커서 잎이 안 떨어져.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-lab",
               "actors": [
                 {
                   "who": "sprite",
@@ -7823,7 +7823,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그거 한 달 걸려서 그린 건데.",
             "framing": "upper",
             "visual": {
-              "background": "town-hq",
+              "background": "town-lab",
               "actors": [
                 {
                   "who": "eutteum",
@@ -7838,7 +7838,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "sprite",
             "text": "앗. 그럼 내일은 걷어 줄게.",
             "visual": {
-              "background": "town-hq",
+              "background": "town-lab",
               "actors": [
                 {
                   "who": "sprite",
@@ -7868,7 +7868,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "penguin",
             "text": "지휘관님! 외부 통신 들어왔어요.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-broadcast",
               "actors": [
                 {
                   "who": "penguin",
@@ -7887,7 +7887,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "click",
             "text": "아, 그럼 내 쪽은 잠깐 끌게.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-broadcast",
               "actors": [
                 {
                   "who": "penguin",
@@ -7906,7 +7906,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "방울이 외부 무전을 마치고 딸깍 쪽에 고개를 끄덕였다.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-broadcast",
               "actors": [
                 {
                   "who": "penguin",
@@ -7925,7 +7925,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "click",
             "text": "이제 우리 저녁 행사 공지해도 돼?",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-broadcast",
               "actors": [
                 {
                   "who": "penguin",
@@ -7944,7 +7944,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "penguin",
             "text": "네! 저도 같이 들을래요.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-broadcast",
               "actors": [
                 {
                   "who": "penguin",
@@ -7965,7 +7965,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그럼 너 신청곡 먼저 받아 줄게!",
             "framing": "upper",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-broadcast",
               "actors": [
                 {
                   "who": "click",
@@ -7996,7 +7996,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "밤에 뭉치가 광장에 혼자 앉아 있었다.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "mungchi",
@@ -8011,7 +8011,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "옆에 앉았다.",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "mungchi",
@@ -8026,7 +8026,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "mungchi",
             "text": "넌 3년 만에 왔잖아. …하루도 그럴 수 있겠지?",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "mungchi",
@@ -8041,7 +8041,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "대답하지 못했다.",
             "visual": {
-              "background": "town-night"
+              "background": "town-campfire"
             }
           },
           {
@@ -8049,7 +8049,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "곰곰이 탈 안엔 아무도 없었는데.",
             "framing": "upper",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "mungchi",
@@ -8065,7 +8065,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그래도 데리러 갈 거야. 이번엔 안 두고 와.",
             "framing": "upper",
             "visual": {
-              "background": "town-night",
+              "background": "town-campfire",
               "actors": [
                 {
                   "who": "mungchi",
@@ -8080,7 +8080,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "밤이 깊을 때까지 같이 앉아 있었다.",
             "visual": {
-              "background": "town-night"
+              "background": "town-campfire"
             }
           }
         ]
@@ -9081,7 +9081,7 @@ export const C02_PREVIEW_REGIONS = [
               }
             ],
             "visual": {
-              "background": "town-plaza"
+              "background": "town-memorial"
             }
           },
           {
@@ -9089,7 +9089,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "여기면 매일 닦을 수 있어.",
             "framing": "upper",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-memorial",
               "actors": [
                 {
                   "who": "sprite",
@@ -9104,7 +9104,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "쪽지가 실종 보고서를 꺼냈다.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-memorial",
               "actors": [
                 {
                   "who": "cat",
@@ -9119,7 +9119,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "이제 실종이 아니시잖아요. 주민 명부로 옮길게요.",
             "framing": "upper",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-memorial",
               "actors": [
                 {
                   "who": "cat",
@@ -9134,7 +9134,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "주민 명부에 내 이름이 적혔다.",
             "visual": {
-              "background": "town-plaza"
+              "background": "town-memorial"
             }
           },
           {

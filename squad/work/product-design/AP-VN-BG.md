@@ -72,19 +72,19 @@
 
 | 후보 ID | 파일 | 지도 위치·역할 | 시각 기준 | 기존 장면 참조 | 생성 PNG 원본 |
 |---|---|---|---|---|---|
-| BG08-HQ-01 | [`space-town-hq-office-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-hq-office-v01.webp) | 왼쪽 위 본부 테라스 · 작전 지도·공지·회의 | V3 | 미배정; 기존 `story-town-hq.webp` 유지 | `exec-f9f9a43b-8b63-4adf-b9e6-a6d663bc0b24.png` · 게시판 깃발은 [약식 부대 문장](../../art-concepts/common-emblem/README.md)(남색·황금)을 참조해 재작화 |
-| BG08-TR-01 | [`space-town-training-yard-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-training-yard-v01.webp) | 본부 옆 야외 훈련 마당 | V3 | 미배정 | `exec-3c346134-402b-4750-9aef-2b8a21e277e4.png` |
-| BG08-ED-01 | [`space-town-dining-main-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-main-v01.webp) | 중심 광장 가장자리 · 공동 주방·식탁 정면 | V2→V3 연속 | 미배정 | `exec-1f6a53e2-c8a2-4995-b8e9-7253859f5c9c.png` |
+| BG08-HQ-01 | [`story-town-hq.webp`](../../assets/town/story-town-hq.webp) | 왼쪽 위 본부 테라스 · 작전 지도·공지·회의 | V3 | 미배정; 기존 `story-town-hq.webp` 유지 | `exec-f9f9a43b-8b63-4adf-b9e6-a6d663bc0b24.png` · 게시판 깃발은 [약식 부대 문장](../../art-concepts/common-emblem/README.md)(남색·황금)을 참조해 재작화 |
+| BG08-TR-01 | [`story-town-training.webp`](../../assets/town/story-town-training.webp) | 본부 옆 야외 훈련 마당 | V3 | 미배정 | `exec-3c346134-402b-4750-9aef-2b8a21e277e4.png` |
+| BG08-ED-01 | [`story-town-dining.webp`](../../assets/town/story-town-dining.webp) | 중심 광장 가장자리 · 공동 주방·식탁 정면 | V2→V3 연속 | 미배정 | `exec-1f6a53e2-c8a2-4995-b8e9-7253859f5c9c.png` |
 | BG08-ED-02 | [`space-town-dining-return-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-return-v01.webp) | BG08-ED-01과 같은 방의 반대편 시점 후보 | V2→V3 연속 | 미배정 | `exec-a1bff176-71ee-461c-9620-ce665adc0e49.png` |
-| BG08-MED-01 | [`space-town-infirmary-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-infirmary-v01.webp) | 광장 오른쪽 적십자 보건소 · 환자 침대·진료 | V3 | `scene:dawn2_2`는 기존 승인 연결; 후보는 대체 자동 적용 금지 | `exec-319820b5-a21c-4fe0-9ef9-e7f63d1ad524.png` |
+| BG08-MED-01 | [`story-town-infirmary.webp`](../../assets/town/story-town-infirmary.webp) | 광장 오른쪽 적십자 보건소 · 환자 침대·진료 | V3 | `scene:dawn2_2`는 기존 승인 연결; 후보는 대체 자동 적용 금지 | `exec-319820b5-a21c-4fe0-9ef9-e7f63d1ad524.png` |
 | BG08-COM-01 | [`space-town-comms-room-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-comms-room-v01.webp) | 본부 안 통신 별실 · 무전기·지도·헤드셋 | V3 | 미배정; P02의 별도 통신 장소와 혼동하지 않음 | `exec-374abed1-d7b8-471a-aeac-165baedb5db9.png` |
-| BG08-LAB-01 | [`space-town-research-annex-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-research-annex-v01.webp) | 공방에 붙은 연구 별실 · 시험 작업대 | V3 | 미배정 | `exec-b416c72d-293c-4a83-9eb0-766431a435bd.png` |
-| BG08-BRD-01 | [`space-town-broadcast-room-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-broadcast-room-v01.webp) | 중심 공동 홀의 방송·음향 부스 | V3 이후 공간 구상 | 미배정; 딸깍 합류 이후 사용 구상, 해금 불변 | `exec-b2ef124d-3d49-47d0-b7a6-3fdd116d9601.png` |
+| BG08-LAB-01 | [`story-town-lab.webp`](../../assets/town/story-town-lab.webp) | 공방에 붙은 연구 별실 · 시험 작업대 | V3 | 미배정 | `exec-b416c72d-293c-4a83-9eb0-766431a435bd.png` |
+| BG08-BRD-01 | [`story-town-broadcast.webp`](../../assets/town/story-town-broadcast.webp) | 중심 공동 홀의 방송·음향 부스 | V3 이후 공간 구상 | 미배정; 딸깍 합류 이후 사용 구상, 해금 불변 | `exec-b2ef124d-3d49-47d0-b7a6-3fdd116d9601.png` |
 | BG08-HERB-01 | [`space-town-herb-terrace-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-herb-terrace-v01.webp) | 아래 주거 테라스 · 약초 건조·정원 | V2→V3 연속 | 미배정 | `exec-01ca36bd-61b2-4d43-ab40-17869d0765b8.png` |
-| BG08-DORM-01 | [`space-town-shared-dorm-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-shared-dorm-v01.webp) | 아래쪽 주거 구역 · 공용 숙소 | V2→V3 연속 | 미배정 | `exec-b7f64b54-71a5-4cf2-a72c-70986b9a475e.png` |
-| BG08-WS-01 | [`space-town-workshop-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-workshop-v01.webp) | 아래 서비스 도로 테라스 · 차량 정비·회수 부품 | V3 | 미배정 | `exec-c52d9804-a837-4eb0-a437-2458f2560105.png` |
-| BG08-MKT-01 | [`space-town-market-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-market-v01.webp) | 진입로 굽이 · 회수 물자 거래대 | V2→V3 연속 | 미배정 | `exec-813d9ac1-b7be-46e0-8f3e-420c7a950028.png` |
-| BG08-WATCH-01 | [`space-town-watch-post-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-watch-post-v01.webp) | 외곽 테두리 · 진입로 감시·장비 점검 | V2→V3 연속 | 미배정 | `exec-f4ffa738-a0a4-4bf8-b9db-86bc8710e55a.png` |
+| BG08-DORM-01 | [`story-town-dorm.webp`](../../assets/town/story-town-dorm.webp) | 아래쪽 주거 구역 · 공용 숙소 | V2→V3 연속 | 미배정 | `exec-b7f64b54-71a5-4cf2-a72c-70986b9a475e.png` |
+| BG08-WS-01 | [`story-town-workshop.webp`](../../assets/town/story-town-workshop.webp) | 아래 서비스 도로 테라스 · 차량 정비·회수 부품 | V3 | 미배정 | `exec-c52d9804-a837-4eb0-a437-2458f2560105.png` |
+| BG08-MKT-01 | [`story-town-market.webp`](../../assets/town/story-town-market.webp) | 진입로 굽이 · 회수 물자 거래대 | V2→V3 연속 | 미배정 | `exec-813d9ac1-b7be-46e0-8f3e-420c7a950028.png` |
+| BG08-WATCH-01 | [`story-town-watch.webp`](../../assets/town/story-town-watch.webp) | 외곽 테두리 · 진입로 감시·장비 점검 | V2→V3 연속 | 미배정 | `exec-f4ffa738-a0a4-4bf8-b9db-86bc8710e55a.png` |
 
 상태: 디자인 후보만 추가. 기존 승인 배경·`SCENE_ART`·ART-DELIVERY 수요/바인딩·해금·원고는 바꾸지 않았다. 식당 두 시점의 벽·창·가구 고정점은 채택 전 연속성 검수 대상으로 남긴다.
 
@@ -96,11 +96,11 @@
 
 | 배경 키 | 지금 그림 | 바꿀 그림 | 상태 |
 |---|---|---|---|
-| `town-hq` | 천막 본부 | BG08-HQ-01 | 그림 있음 · 제품 연결 대기 |
-| `town-infirmary` | 천막 의료실 | BG08-MED-01 | 그림 있음 · 제품 연결 대기 |
-| `town-plaza` | 풀밭의 큰 천막(낮) | BG09-PLAZA | 그림 있음 · 제품 연결 대기 |
-| `town-campfire` | 천막 옆 모닥불(밤) | BG09-FIRE | 그림 있음 · 제품 연결 대기 |
-| `town-night` | 천막촌 야경 | BG09-NIGHT | 그림 있음 · 제품 연결 대기 |
+| `town-hq` | 천막 본부 | BG08-HQ-01 | 연결 |
+| `town-infirmary` | 천막 의료실 | BG08-MED-01 | 연결 |
+| `town-plaza` | 풀밭의 큰 천막(낮) | BG09-PLAZA | 연결 |
+| `town-campfire` | 천막 옆 모닥불(밤) | BG09-FIRE | 연결 |
+| `town-night` | 천막촌 야경 | BG09-NIGHT | 연결 |
 
 ### 새 그림 3장 제작 지시
 
@@ -118,22 +118,36 @@
 
 | ID | 파일 | 쓰일 장면 | 상태 |
 |---|---|---|---|
-| BG10-STREET | [`space-town-street-lit-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-street-lit-v01.webp) | `town-lit` 키를 쓰는 11장면(`dawn1_5`, `ending1` 등) | 그림 있음 · 제품 연결 대기 |
-| BG10-SOUP | [`space-town-soup-front-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-soup-front-v01.webp) | `c1p01_town_soup`, `br_p03_city_entry` | 그림 있음 · 제품 연결 대기 |
-| BG10-SITE | [`space-town-first-site-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-first-site-v01.webp) | `p01_settlement` | 그림 있음 · 제품 연결 대기 |
-| BG10-MEM | [`space-town-plaza-memorial-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-plaza-memorial-v01.webp) | `ending2`의 추모비를 광장으로 옮긴 부분 | 그림 있음 · 제품 연결 대기 |
+| BG10-STREET | [`story-town-lit.webp`](../../assets/town/story-town-lit.webp) | `town-lit` 키를 쓰는 11장면(`dawn1_5`, `ending1` 등) | 연결 |
+| BG10-SOUP | [`story-town-soup.webp`](../../assets/town/story-town-soup.webp) | `c1p01_town_soup`, `br_p03_city_entry` | 연결 |
+| BG10-SITE | [`story-town-first-site.webp`](../../assets/town/story-town-first-site.webp) | `p01_settlement` | 연결 |
+| BG10-MEM | [`story-town-memorial.webp`](../../assets/town/story-town-memorial.webp) | `ending2`의 추모비를 광장으로 옮긴 부분 | 연결 |
 
-### 기존 새 그림으로 바꿀 장면
+## BG11 제품 연결 (2026-12-26 사용자 지시, v2.146.1)
 
-지금 `town-plaza`나 `town-hq`를 쓰지만 원고의 장소가 다른 장면이다.
+사용자 지시로 후보를 제품에 연결했다. 위 BG08의 "미배정", "후보는 대체 자동 적용 금지", "연결은 바꾸지 않았다"는 연결 전 기록이며 이 절이 우선한다. 연결한 그림은 `squad/assets/town/story-<키>.webp`로 옮겼다. 연결하지 않은 `dining-return`, `herb-terrace`, `comms-room` 세 장만 후보 폴더에 남긴다.
 
-| 새 그림 | 장면 |
+같은 키의 그림만 바꾼 것: `town-plaza`, `town-campfire`, `town-night`, `town-hq`, `town-infirmary`, `town-lit`. 이 키를 쓰던 나머지 장면은 그대로 새 그림으로 보인다.
+
+원고의 장소에 맞춰 배경 키를 바꾼 장면:
+
+| 배경 키 | 장면 |
 |---|---|
-| BG08-TR-01 훈련 마당 | `br_fox_bond_03`, `br_fox_bond_05`, `c1p02_nabi_training`, `c1p02_town_crater` |
-| BG08-WS-01 정비고 | `c1p05_ep3`, `c1p05_ep3_l15` |
-| BG08-LAB-01 연구 별실 | `c02p05_research`, `br_eutteum_progress_c2_01`~`05` |
-| BG08-DORM-01 숙소 | `br_mungchi_bond_05`, `br_penguin_bond_02` |
-| BG08-ED-01·02 식당 | `br_fox_bond_04`, `c02p01_meal` |
-| BG08-MED-01 보건소 | `c1p01_town_clinic`, `c1p04_infirmary_after`, `dawn2_2` |
-| BG08-MKT-01 시장 | `c02p04_half`, `c02p05_guest`, `br_click_pair_puppy_01` |
-| BG08-BRD-01 방송실 | `br_click_pair_penguin_01` |
+| `town-first-site` · `town-first-night` | `p01_settlement`. 밤 그림은 낮 그림의 색만 밤으로 바꾼 파생본이다 |
+| `town-soup` | `c1p02_ep0`, `c1p01_town_soup`, `c1p02_town_bell`, `br_p03_city_entry` |
+| `town-training` | `c1p02_nabi_training`, `c1p02_town_crater`, `br_fox_bond_03`, `br_fox_bond_05`, `br_eutteum_progress_c2_04` |
+| `town-workshop` | `c1p05_ep3`, `c1p05_ep3_l15`, `br_newt_bond_03`의 마지막 줄, `br_eutteum_progress_c2_01`·`02`·`05` |
+| `town-lab` | `c02p05_research` |
+| `town-dorm` | `br_mungchi_bond_05`, `br_penguin_bond_02`, `br_fox_bond_02` |
+| `town-dining` | `br_fox_bond_04`, `c02p01_meal` |
+| `town-infirmary` | `c1p01_town_clinic`, `c1p04_infirmary_after`, `br_bori_bond_03`, `br_bori_daily_09`, `dawn2_2` |
+| `town-market` | `c02p04_half`, `c02p05_guest`, `br_click_pair_puppy_01` |
+| `town-broadcast` | `br_click_pair_penguin_01` |
+| `town-watch` | `c1p02_town_high_place` |
+| `town-campfire` | `chief56`, `c02p06_haru`(밤 광장) |
+| `town-night` | `br_newt_bond_03`(마을 잔치인데 협곡 배경이던 것을 고침) |
+| `town-memorial` | `ending2`의 추모비를 광장으로 옮긴 뒤 |
+
+- 으뜸의 탄약 장면은 연구소가 생기기(`c02p05_research`) 전이라 연구 별실을 쓰지 않는다.
+- 원고는 `c1p05_ep3`의 "빈 천막에"만 "빈 창고에"로 바꿨다. `br_p03_city_entry`에서 촌장이 천막을 말하는 대사는 집을 지으러 가는 이유이므로 둔다.
+- 모닥불 메뉴의 위쪽 그림은 세로 그림에 맞춰 폭 기준으로 배치한다.

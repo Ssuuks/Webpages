@@ -3056,7 +3056,7 @@ export const productNarrativeDefinitions=()=>([
             }
           ],
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": []
           }
         },
@@ -3065,7 +3065,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“우와, 풀이다! 모래 아니고 풀!”",
           "framing": "upper",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3080,7 +3080,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“저기 우물도 있는데요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3101,7 +3101,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“물이 있으면 국을 끓이죠. 먹고 갈까요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3122,7 +3122,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“좋아! 딱 밥만 먹고 출발!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3143,7 +3143,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "할머니가 보따리를 내려놓고 풀 위에 앉았다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "cg": "p01-settlement-bag",
             "actors": []
           }
@@ -3152,7 +3152,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“할머니, 그 안에 뭐 들었어?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3173,7 +3173,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "p01Elder",
           "text": "“파.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3195,7 +3195,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“…파?”",
           "framing": "upper",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3216,7 +3216,7 @@ export const productNarrativeDefinitions=()=>([
             }
           ],
           "visual": {
-            "background": "town-night",
+            "background": "town-first-night",
             "actors": []
           }
         },
@@ -3224,7 +3224,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“출발은요?”",
           "visual": {
-            "background": "town-night",
+            "background": "town-first-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -3245,7 +3245,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“쉿. 내일 하자. 다들 저렇게 잘 자는데.”",
           "visual": {
-            "background": "town-night",
+            "background": "town-first-night",
             "actors": [
               {
                 "who": "mungchi",
@@ -3273,7 +3273,7 @@ export const productNarrativeDefinitions=()=>([
             }
           ],
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": []
           }
         },
@@ -3281,7 +3281,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“자, 출발! …어? 왜 아무도 짐 안 싸?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3296,7 +3296,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“빨래를 널어서요. 마르면 갈게요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3317,7 +3317,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "p01Elder",
           "text": "“난 파 심었다.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3338,7 +3338,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“심었어?! 그거 언제 다 크는데?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3359,7 +3359,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "p01Elder",
           "text": "“한참 걸리지.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3380,7 +3380,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 언덕을 한 바퀴 둘러봤다. 빨래가 바람에 흔들렸다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3396,7 +3396,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“…그럼 파 클 때까지만 있을까?”",
           "framing": "upper",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3411,7 +3411,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "p01Elder",
           "text": "“그려. 클 때까지만.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3432,7 +3432,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“좋아! 그럼 저 빈터는 내 거! 총 연습하기 딱 좋겠다!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3453,7 +3453,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“거기 제 빨래 있는데요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-first-site",
             "actors": [
               {
                 "who": "mungchi",
@@ -3731,7 +3731,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "아침. 뭉치가 국밥을 앞에 두고 산만 보고 있었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -3752,7 +3752,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“식어요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -3773,7 +3773,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“저 불 말이야. 밤새 똑같이 돌았어.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -3794,7 +3794,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“밤새 봤어요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -3815,7 +3815,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“누가 있으니까 돌겠지?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -3836,7 +3836,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“설마 저기까지 가게요? 파 클 때까지 있는다면서요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "resident",
@@ -3857,7 +3857,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“너도 우리가 가서 데려왔잖아.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "resident",
@@ -3878,7 +3878,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“그럼 여기는요? 그사이에 뭐라도 오면요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "resident",
@@ -3899,7 +3899,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 잠깐 말이 없었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -3915,7 +3915,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“…해 지기 전에 올게.”",
           "framing": "upper",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -3930,7 +3930,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“식기 전에 와요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -3951,7 +3951,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“응, 다녀올게!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -3972,7 +3972,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 가다 말고 돌아봤다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -3988,7 +3988,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“헤헤. 나 방금 ‘다녀올게’ 했다.”",
           "framing": "upper",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -5331,7 +5331,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "빈터 끝에 과녁이 서 있었다. 나비는 반대편 지붕에 엎드려 있었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "nabi",
@@ -5346,7 +5346,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“총 좀 가르쳐 주세요. 저는 코앞까지 와야 맞혀요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "nabi",
@@ -5367,7 +5367,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "“…과녁 어디 뒀어.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "nabi",
@@ -5388,7 +5388,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“저기요. 제일 먼 데요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "nabi",
@@ -5423,7 +5423,7 @@ export const productNarrativeDefinitions=()=>([
             }
           ],
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "nabi",
@@ -5438,7 +5438,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "“…더 뒤에 놔.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "nabi",
@@ -5459,7 +5459,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“저는 저기도 안 맞는데요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "nabi",
@@ -5481,7 +5481,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“네 건 앞에 놓고. 저건 내 거.”",
           "framing": "upper",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "nabi",
@@ -6760,7 +6760,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루의 솥 앞에 줄이 생겼다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -6775,7 +6775,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“나 두 그릇!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -6796,7 +6796,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“한 사람에 한 그릇이에요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -6817,7 +6817,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“난 맨 앞에서 싸우잖아! 많이 먹어야지.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -6838,7 +6838,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“저도 맨 앞에서 싸우는데요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -6859,7 +6859,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“…그럼 너도 두 그릇 먹어.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -6880,7 +6880,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루가 할머니 그릇에 고기를 한 국자 더 얹었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -6901,7 +6901,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“어? 할머니는 왜 더 줘!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -6922,7 +6922,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“파 크면 제일 먼저 주신대요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -6944,7 +6944,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“…나도 파 심을걸.”",
           "framing": "upper",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -7013,7 +7013,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "보건소 벽에 몬스터 그림이 가득했다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "resident",
@@ -7028,7 +7028,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“저… 여기 보건소 맞아요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "resident",
@@ -7043,7 +7043,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "“네! 어디가 아프세요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "resident",
@@ -7064,7 +7064,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“무릎이요. 근데 저 그림들이 자꾸 쳐다봐요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "resident",
@@ -7085,7 +7085,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "“무서워하셔서 제일 귀여운 애들만 남겼어요!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "resident",
@@ -7106,7 +7106,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“…저게 귀여운 거예요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "resident",
@@ -7127,7 +7127,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "“떼어 낸 애들도 보여 드릴까요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "resident",
@@ -7148,7 +7148,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“무릎 다 나았어요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "resident",
@@ -7169,7 +7169,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "주민이 벌떡 일어나 걸어 나갔다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -7185,7 +7185,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“어머, 정말 나으셨네!”",
           "framing": "upper",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -7247,7 +7247,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "“저녁 드세요! 모루 씨 국밥 다 됐어요!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7262,7 +7262,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "한참 뒤에 주민 하나가 숨을 몰아쉬며 뛰어왔다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7283,7 +7283,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“벌써 끝났어요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7304,7 +7304,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "“못 들으셨어요? 저 목 쉬도록 외쳤는데!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7325,7 +7325,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“저희 집이 제일 끝이라 하나도 안 들려요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7346,7 +7346,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "“그럼 행렬이 와도 모르시는 거예요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7367,7 +7367,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“…그러네요?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7388,7 +7388,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "방울이 두리번거리다 솥뚜껑을 집어 들었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7403,7 +7403,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“그건 안 돼요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7424,7 +7424,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "“한 번만 두드려 볼게요!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7445,7 +7445,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“안 돼요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7467,7 +7467,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“그럼 진짜 종을 구해 올 거예요!”",
           "framing": "upper",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "penguin",
@@ -7532,7 +7532,7 @@ export const productNarrativeDefinitions=()=>([
             }
           ],
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": []
           }
         },
@@ -7540,7 +7540,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“뭐야! 적이야?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "mungchi",
@@ -7555,7 +7555,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“아뇨… 저희요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "mungchi",
@@ -7576,7 +7576,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "과녁이 있던 자리에 구덩이만 남아 있었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "mungchi",
@@ -7597,7 +7597,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“과녁은?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "mungchi",
@@ -7618,7 +7618,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“맞혔어요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "mungchi",
@@ -7639,7 +7639,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루가 그을린 앞치마를 들고 왔다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -7654,7 +7654,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“이것도 맞혔어요.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "mungchi",
@@ -7675,7 +7675,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "“…잘 맞히네?”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "mungchi",
@@ -7696,7 +7696,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "“뭉치 씨.”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "mungchi",
@@ -7717,7 +7717,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "“죄송해요! 다음엔 더 멀리 가서 쏠게요!”",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "resident",
@@ -8034,7 +8034,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "방울이 마을에서 제일 높은 자리에 올라가 있었다.",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "penguin",
@@ -8049,7 +8049,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "“…거기서 뭐 해.”",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -8070,7 +8070,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "“무전탑 세울 자리요! 여기면 산 너머까지 들리겠죠?”",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -8091,7 +8091,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "“조용한 데 찾는 줄 알았는데.”",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -8112,7 +8112,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "“여기요? 벌써 다섯 분이나 말 걸고 가셨어요!”",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -8133,7 +8133,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "“가만히 있어도 사람들이 먼저 말을 걸어 줘요.”",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -8155,7 +8155,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "“……좀 시끄럽긴 해.”",
           "framing": "upper",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -8170,7 +8170,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "“싫어요?”",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -8191,7 +8191,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "“아니.”",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -8212,7 +8212,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "“그럼 같이 밥 먹으러 가요!”",
           "visual": {
-            "background": "town-lit",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -9899,7 +9899,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "국밥집 앞에 줄이 길었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "chief",
@@ -9914,7 +9914,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "촌장이 늘어진 천막 줄을 다시 묶고 있었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "chief",
@@ -9929,7 +9929,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "chief",
           "text": "이젠 천막 말고 제대로 된 집을 좀 지어야겠구나.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "chief",
@@ -9944,7 +9944,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "저도 식당을 좀 넓히고 싶어요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -9959,7 +9959,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "서서 국밥 드시는 분들이 생겼거든요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -9974,7 +9974,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "방울이 기지에서 가져온 지도를 펼쳤다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -9995,7 +9995,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "여기 보세요! 도시 쪽에 자재 창고가 표시되어 있어요!",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -10016,7 +10016,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "좋아! 이번엔 우리 집을 지으러 가는 거야!",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -10037,7 +10037,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "내 방엔 창문 달아 줘! 큰 걸로!",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -10058,7 +10058,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "벽부터 구하고요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-soup",
             "actors": [
               {
                 "who": "mungchi",
@@ -13803,7 +13803,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "숲에서 온 사람들까지 눕자 보건소 침대가 꽉 찼다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -13824,7 +13824,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "수비대원은 바닥에 누워 있었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "resident",
@@ -13839,7 +13839,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "어머, 여기서 주무시면 안 돼요!",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -13860,7 +13860,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "침대는 어르신들이 쓰셔야죠. 저는 바닥이 편해요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -13881,7 +13881,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "등에 자국 다 났는데요?",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -13902,7 +13902,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루가 침대를 번쩍 들고 들어왔다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -13923,7 +13923,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "옆집이 비었던데요. 이거 거기 놓으면 되죠?",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -13944,7 +13944,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "네! 그럼 거기도 그림 붙여도 돼요?",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -13965,7 +13965,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "…그림은 여기만요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -15902,7 +15902,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep3",
-    "source": "lore/SCENARIO.md:1084 #97ac523c34af9a81",
+    "source": "lore/SCENARIO.md:1084 #379057e2b5fa863f",
     "data": {
       "title": "힘을 아껴야 또 쓰지",
       "trigger": "after",
@@ -15933,7 +15933,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "마을로 돌아왔다. 모루가 영차의 공구 상자를 번쩍 들어다 놓았다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "fox",
@@ -15954,7 +15954,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "모루, 역시 힘은 장사라니까!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "fox",
@@ -15975,7 +15975,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "허허, 좋은 일손일세. 다음 일까지 힘은 좀 남겨 두게.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "fox",
@@ -15996,7 +15996,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "이 정도는 힘으로 해도 돼요.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "fox",
@@ -16017,7 +16017,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "라떼는 말일세, 이런 건 지렛대 하나로 다 했네.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "fox",
@@ -16038,7 +16038,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "그 힘은 나중에 이거 나를 때 쓰게!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "fox",
@@ -16059,7 +16059,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cat",
           "text": "발전소 안쪽까지 가야 하잖아요.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "cat",
@@ -16080,7 +16080,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cat",
           "text": "공구를 두고 손볼 자리부터 있어야겠네요.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "cat",
@@ -16099,9 +16099,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "빈 천막에 낡은 작업대를 들였다.",
+          "text": "빈 창고에 낡은 작업대를 들였다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "resident",
@@ -16122,7 +16122,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "영차가 흔들리는 다리를 바로잡았다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "resident",
@@ -16143,7 +16143,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "주민이 고장 난 장비를 들고 왔다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "resident",
@@ -16164,7 +16164,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "허허! 이제 고장 난 물건은 버리지 말고 나한테 가져오게.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "resident",
@@ -16185,7 +16185,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "아직 쓸 만한 녀석들이 많구먼!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "resident",
@@ -16206,7 +16206,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "좋았어! 다음 출격 준비도 여기서 하면 되겠네!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "mungchi",
@@ -16229,7 +16229,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep3_l15",
-    "source": "lore/SCENARIO.md:1084 #97ac523c34af9a81",
+    "source": "lore/SCENARIO.md:1084 #379057e2b5fa863f",
     "data": {
       "title": "기술이 마을에 남는다",
       "trigger": "after",
@@ -16260,7 +16260,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "작업장에 주민들이 모여 있었다. 영차에게 공구 쓰는 법을 배우는 중이었다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "newt",
@@ -16281,7 +16281,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "resident",
           "text": "반장님, 안 계실 때도 저희가 마을 쪽은 맡아 볼게요.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "newt",
@@ -16302,7 +16302,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "오호! 이제 내가 없어도 되겠구먼.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "newt",
@@ -16323,7 +16323,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "반장님, 제자들이 생겼네요!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "newt",
@@ -16344,7 +16344,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "허허! 든든한 동료들이지!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "newt",
@@ -23407,7 +23407,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모처럼 쉬는 날. 뭉치의 숙소를 찾았다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23422,7 +23422,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치는 헐렁한 티셔츠에 짧은 반바지 차림으로 침대에 누워 있었다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23437,7 +23437,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "어, 지휘관 왔어?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23452,7 +23452,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 몸을 일으켰다. 낯선 차림에 눈길이 갔다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23467,7 +23467,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "아하하! 왜? 나도 이런 옷 입는다고!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23482,7 +23482,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "오늘 아침에도 모자 쓰고 나가려는데 애들이 쉬라고 하더라.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23497,7 +23497,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "자기들이 알아서 할 테니까 대장님은 들어가시라고!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23512,7 +23512,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 창밖을 보며 웃었다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23527,7 +23527,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "참, 언제 이렇게 컸는지.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23542,7 +23542,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "창밖으로 부대원들이 인사를 나누며 지나갔다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23557,7 +23557,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "우리 처음 만났을 때 생각나?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23572,7 +23572,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "그땐 사람들 데려와도 어디서 재워야 하나부터 걱정했잖아.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23587,7 +23587,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "이젠 우리가 좀 쉬겠다고 해도 다들 자기 할 일 알아서 하고.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23602,7 +23602,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치는 한참 말없이 마을을 바라봤다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23617,7 +23617,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "하하! 우리 꽤 잘해 냈지?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23632,7 +23632,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치와 눈이 마주쳤다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23647,7 +23647,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "너랑 같이하길 잘했다. 정말로.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23662,7 +23662,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "뭉치가 침대 옆자리를 톡톡 두드렸다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23677,7 +23677,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "자, 이리 와. 너도 좀 쉬어.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23692,7 +23692,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "오늘은 나도 대장 안 할 거니까 너도 지휘관 하지 마!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23707,7 +23707,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "옆에 앉았다. 뭉치가 다시 몸을 늘어뜨렸다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -23722,7 +23722,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "mungchi",
           "text": "……아, 그러고 보니 뭐 먹을 거 안 가져왔어?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "mungchi",
@@ -26050,7 +26050,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "작은 곰 인형의 터진 솔기를 꿰매는 모루 앞에서 발걸음을 멈췄다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "fox",
@@ -26065,7 +26065,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "…왜요?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "fox",
@@ -26080,7 +26080,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "곰 인형을 가리켰다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "fox",
@@ -26095,7 +26095,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "내 거예요. 귀엽잖아요.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "fox",
@@ -26110,7 +26110,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루가 실을 자르고 인형을 세웠다. 귀 한쪽이 기울어 있었다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "fox",
@@ -26125,7 +26125,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "귀가 좀 삐뚤어졌네. …이것도 귀엽죠?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "fox",
@@ -26188,7 +26188,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "훈련장에 들어서니 모루가 어깨와 배가 드러나는 복싱복을 입고 있었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26203,7 +26203,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "왔어요? 오늘은 제대로 가르쳐 줄게요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26218,7 +26218,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "무심코 모루 쪽에 시선이 멈췄다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26233,7 +26233,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "왜요? 선수 때는 맨날 이렇게 입었는데.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26248,7 +26248,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "…아, 근육 구경하는 거예요?",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26263,7 +26263,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "하하! 실컷 봐요. 열심히 만든 몸이니까.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26278,7 +26278,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루가 글러브를 맞부딪치고 자세를 잡았다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26293,7 +26293,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "자, 한 대라도 맞히면 소원 하나 들어줄게요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26308,7 +26308,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "몇 번이고 주먹을 뻗었다. 한 대도 닿지 않았다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26323,7 +26323,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "어딜 보고 때리는 거예요? 내 어깨를 봐야죠.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26338,7 +26338,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "한참 지나니 숨이 턱에 찼다. 모루는 아직 멀쩡했다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26353,7 +26353,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "벌써 지쳤어요? 하하!",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26368,7 +26368,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "그래도 아까 그건 꽤 좋았어요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26383,7 +26383,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "소원 내기는 언제든 유효하니까 또 와요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26446,7 +26446,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "국밥집에 들어서니 프릴과 리본이 달린 메이드복 차림의 모루가 맞이했다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dining",
             "actors": [
               {
                 "who": "fox",
@@ -26461,7 +26461,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "어서 오세요, 주인님.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dining",
             "actors": [
               {
                 "who": "fox",
@@ -26476,7 +26476,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "문 앞에 멈춰 섰다. 모루가 웃음을 터뜨렸다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dining",
             "actors": [
               {
                 "who": "fox",
@@ -26491,7 +26491,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "하하하! 표정이 왜 그래요?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dining",
             "actors": [
               {
                 "who": "fox",
@@ -26506,7 +26506,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "맨날 같은 앞치마만 입었잖아요. 이런 옷도 한번 입어 보고 싶었거든요. 손님도 좀 늘면 좋고.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dining",
             "actors": [
               {
                 "who": "fox",
@@ -26521,7 +26521,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루가 치맛자락을 살짝 펼쳐 보였다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dining",
             "actors": [
               {
                 "who": "fox",
@@ -26536,7 +26536,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "그래서, 어때요? 잘 어울려요?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dining",
             "actors": [
               {
                 "who": "fox",
@@ -26551,7 +26551,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "고개를 끄덕였다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dining",
             "actors": [
               {
                 "who": "fox",
@@ -26566,7 +26566,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "그래요? 그럼 앞으로 종종 입어야겠네. 지휘관은 단골이니까 특별히 곱빼기로 줄게요.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dining",
             "actors": [
               {
                 "who": "fox",
@@ -26629,7 +26629,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "한참 빈틈을 노리던 끝에 글러브가 모루의 옆구리에 살짝 닿았다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": []
           }
         },
@@ -26637,7 +26637,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "…어? 하하하! 맞았네! 이야, 진짜 많이 늘었어요.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26652,7 +26652,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "한 대 맞히면 소원 하나 들어주는 게 오늘 내기였어요. 자, 뭐든 말해 봐요.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26667,7 +26667,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "숨을 고르다 그 자리에 주저앉았다. 일어나는 대신 숙소 쪽을 가리켰다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26682,7 +26682,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "숙소까지 데려다 달라고요? 그 귀한 소원을 거기에 쓴다고?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26697,7 +26697,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "하하! 알았어요. 자, 갑니다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26712,7 +26712,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루의 팔이 등과 무릎 아래를 받쳤다. 두 발이 단숨에 바닥에서 떨어졌다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26727,7 +26727,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "왜요? 불편해요?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26742,7 +26742,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "잠깐 망설이다 고개를 저었다. 힘을 빼고 모루 어깨에 기댔다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "cg": "moru-bond05-carry",
             "actors": []
           }
@@ -26751,7 +26751,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "…하하. 의외로 마음에 드나 보네.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26766,7 +26766,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "다음부터는 이런 걸로 소원 낭비하지 마요. 그냥 부탁하면 되니까.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -26781,7 +26781,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "모루가 웃으며 숙소 쪽으로 걸음을 옮겼다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-training",
             "actors": [
               {
                 "who": "fox",
@@ -29263,7 +29263,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "조사용으로 가져온 탈피 껍질을 건넨다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -29278,7 +29278,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "어머! 지휘관님, 오늘 제 생일인 거 어떻게 아셨어요?!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -29293,7 +29293,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "보리가 껍질을 두 손으로 받쳐 든다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -29308,7 +29308,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "세상에…… 이렇게 온전한 건 처음 봐요!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -29323,7 +29323,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "여기 보세요. 발가락 모양까지 그대로 남아 있어요!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -29338,7 +29338,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "조사용이라고 말하려다 입을 다문다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -29353,7 +29353,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "정말 감사합니다. 평생 소중하게 간직할게요!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -29368,7 +29368,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "보리가 껍질을 꼭 끌어안는다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -30683,7 +30683,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "bori",
           "text": "좀비 그림은 정말 잘 그리게 됐어요. 왜 아무도 초상화를 부탁하지 않으실까요?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-infirmary",
             "actors": [
               {
                 "who": "bori",
@@ -33958,7 +33958,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "따뜻한 숙소. 방울이 파카 지퍼를 풀고도 털모자는 꾹 눌러 쓰고 있다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "penguin",
@@ -33973,7 +33973,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "아, 더운 건 맞아요. 근데 지금은 벗으면 안 돼요!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "penguin",
@@ -33988,7 +33988,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "방울이 모자를 살짝 들어 올린다. 눌린 머리카락 한 가닥이 삐죽 솟는다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "penguin",
@@ -34003,7 +34003,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "앗! 보셨어요? 으으…",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "penguin",
@@ -34018,7 +34018,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "저도 모자 벗으면 꽤 괜찮거든요?",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "penguin",
@@ -34033,7 +34033,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "지금 말고요! 내일 아침에 보러 오세요! 머리 눌리기 전에!",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "penguin",
@@ -34048,7 +34048,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "다음 날 아침, 머리를 단정하게 정돈한 방울이 모자를 손에 들고 지휘관을 찾아온다.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "penguin",
@@ -34063,7 +34063,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "짜잔! 오늘은 괜찮죠? 헤헤.",
           "visual": {
-            "background": "town-hq",
+            "background": "town-dorm",
             "actors": [
               {
                 "who": "penguin",
@@ -43672,7 +43672,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "허허, 이런 건 예쁜 처자들한테나 주는 걸세.",
           "visual": {
-            "background": "p05-valley",
+            "background": "town-night",
             "actors": [
               {
                 "who": "newt",
@@ -43687,7 +43687,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "지휘관이 꽃을 다시 내민다.",
           "visual": {
-            "background": "p05-valley",
+            "background": "town-night",
             "actors": [
               {
                 "who": "newt",
@@ -43702,7 +43702,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "……정말 나 주는 건가?",
           "visual": {
-            "background": "p05-valley",
+            "background": "town-night",
             "actors": [
               {
                 "who": "newt",
@@ -43717,7 +43717,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "영차가 꽃을 받아 들고 시선을 피한다.",
           "visual": {
-            "background": "p05-valley",
+            "background": "town-night",
             "actors": [
               {
                 "who": "newt",
@@ -43732,7 +43732,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "newt",
           "text": "아줌마를 놀리면 안 돼.",
           "visual": {
-            "background": "p05-valley",
+            "background": "town-night",
             "actors": [
               {
                 "who": "newt",
@@ -43747,7 +43747,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "narr",
           "text": "다음 날 영차의 작업대에 작은 꽃병이 놓여 있다.",
           "visual": {
-            "background": "p05-valley",
+            "background": "town-workshop",
             "actors": [
               {
                 "who": "newt",

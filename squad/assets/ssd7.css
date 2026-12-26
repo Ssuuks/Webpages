@@ -490,7 +490,8 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 /* SSD7 모닥불 — 선택한 동료와 얼굴 목록은 대화 목록 밖에 둔다. */
 #scrSocial.screen:not(.field-screen)>.sheet{
   background:linear-gradient(#041426b8,transparent 38%,#0814267d 63%,#081426 98%) center top/100% calc(72px + clamp(105px,26dvh,290px)) no-repeat,
-    var(--product-assets-town-story-town-campfire) center top/auto calc(72px + clamp(105px,26dvh,290px)) no-repeat,#081426
+    linear-gradient(transparent calc(72px + clamp(105px,26dvh,290px)),#081426 calc(72px + clamp(105px,26dvh,290px))),
+    var(--product-assets-town-story-town-campfire) center calc(min(100vw,520px)*-.36)/100% auto no-repeat,#081426
 }
 #campScene{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;flex:none;
   height:clamp(105px,26dvh,290px);padding-bottom:10px;text-shadow:0 1px 5px #000}
@@ -1121,7 +1122,8 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 /* 모닥불: 틀은 같고, 위쪽은 고른 동료와 불빛 그림 */
 #scrSocial.ssd-frame.screen:not(#_)>.sheet{
   background:linear-gradient(#041426b8,transparent 38%,#0814267d 63%,#081426 98%) center top/100% calc(60px + clamp(105px,26dvh,290px)) no-repeat,
-    var(--product-assets-town-story-town-campfire) center top/auto calc(60px + clamp(105px,26dvh,290px)) no-repeat,#081426
+    linear-gradient(transparent calc(60px + clamp(105px,26dvh,290px)),#081426 calc(60px + clamp(105px,26dvh,290px))),
+    var(--product-assets-town-story-town-campfire) center calc(min(100vw,520px)*-.36)/100% auto no-repeat,#081426
 }
 #scrSocial.ssd-frame .ssd-scroll{padding-bottom:8px}
 

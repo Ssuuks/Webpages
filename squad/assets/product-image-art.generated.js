@@ -578,7 +578,19 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.campfire.click.serious.motion": "./art-concepts/br-character/click/click-serious-gemini-v01-transparent-v05-product.webp",
   "product.campfire.click.serious.still": "./art-concepts/br-character/click/click-serious-gemini-v01-transparent-v05-still.webp",
   "product.campfire.click.signature.motion": "./art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-product.webp",
-  "product.campfire.click.signature.still": "./art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-still.webp"
+  "product.campfire.click.signature.still": "./art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-still.webp",
+  "product.assets.town.story-town-soup": "./assets/town/story-town-soup.webp",
+  "product.assets.town.story-town-first-site": "./assets/town/story-town-first-site.webp",
+  "product.assets.town.story-town-first-night": "./assets/town/story-town-first-night.webp",
+  "product.assets.town.story-town-memorial": "./assets/town/story-town-memorial.webp",
+  "product.assets.town.story-town-training": "./assets/town/story-town-training.webp",
+  "product.assets.town.story-town-workshop": "./assets/town/story-town-workshop.webp",
+  "product.assets.town.story-town-lab": "./assets/town/story-town-lab.webp",
+  "product.assets.town.story-town-dorm": "./assets/town/story-town-dorm.webp",
+  "product.assets.town.story-town-dining": "./assets/town/story-town-dining.webp",
+  "product.assets.town.story-town-market": "./assets/town/story-town-market.webp",
+  "product.assets.town.story-town-broadcast": "./assets/town/story-town-broadcast.webp",
+  "product.assets.town.story-town-watch": "./assets/town/story-town-watch.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {
