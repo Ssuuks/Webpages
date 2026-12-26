@@ -16,4 +16,5 @@ N02 owns scores, released stages, daily talks and camp cadence
 | `projection` |  |  |  |
 | `reduceRelationship` | 공개 |  | Receipt is resolved by A01, not UI |
 | `snapshot` |  |  |  |
+| `talker` |  |  | 대화는 합류 전이라도 인연을 쌓는 동료와 할 수 있다 |
 | `valid` |  |  |  |

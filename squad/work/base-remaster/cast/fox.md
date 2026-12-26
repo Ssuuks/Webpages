@@ -138,7 +138,7 @@ cast: ["fox","cmd"]
 purpose: "근력·장난기·지휘관과 대등한 놀이"
 conflictActionDecision: ["팔씨름 제안","두 손도 허용","승부보다 함께 노는 재미"]
 lines: [{"who":"narr","text":"모루가 탁자에 팔꿈치를 올리더니 빈자리를 가리켰다."},{"who":"fox","text":"팔씨름 할래요? 두 손 써도 돼요."},{"who":"narr","text":"두 손으로 모루의 손을 잡고 힘을 줬다. 팔이 꿈쩍도 안 했다."},{"who":"fox","text":"잠깐, 벌써 시작한 거예요?"},{"who":"narr","text":"손을 놓고 모루를 쳐다봤다. 모루가 웃음을 터뜨렸다."},{"who":"fox","text":"하하! 알았어요. 다음 판은 힘 좀 빼 줄게요."}]
-cue: "평소 무표정에서 크게 웃음; 팔씨름 결과는 서사 지문뿐"
+cue: "그릴 순간: “잠깐, 벌써 시작한 거예요?” / 화면: 탁자 위 맞잡은 손이 화면 아래, 그 너머 모루. 내 두 손은 힘이 잔뜩, 모루의 한 손은 편안하다 / 표정: 어리둥절하다 웃음이 터지기 직전 / 주의: 지휘관은 손까지만 보인다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 16
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 기존 알림은 지연하지 않고 compact 가능; 확장/compact/원문 하나만. 앞 장면 열람 불필요. 소품/현장 불가면 compact. ending2 이후 신규 공개: 팔씨름은 언제든 환영이에요. 두 손 써도 돼요. …지난번 결과랑은 상관없어요. (과거 재생은 당시 장면). "
@@ -165,9 +165,9 @@ cycleLStars: "기존 maxL>3; 별·회차 무관"
 location: "광장 또는 열린 숙소 휴식 자리"
 cast: ["fox","cmd"]
 purpose: "귀여운 취향을 숨기지 않는 갭 모에"
-conflictActionDecision: ["인형의 솔기가 터짐","직접 수선하다 지휘관에게 들킴","자신의 취향을 당당히 인정하고 함께 고름"]
-lines: [{"who":"narr","text":"작은 곰 인형의 터진 솔기를 꿰매는 모루 앞에서 발걸음을 멈췄다."},{"who":"fox","text":"…왜요?"},{"who":"narr","text":"곰 인형을 가리켰다."},{"who":"fox","text":"내 거예요. 귀엽잖아요."},{"who":"narr","text":"모루가 실을 자르고 인형을 세웠다. 귀 한쪽이 기울어 있었다."},{"who":"fox","text":"귀가 좀 삐뚤어졌네. …이것도 귀엽죠?"}]
-cue: "인형 소품; 당당한 표정에서 작게 웃음"
+conflictActionDecision: ["곰 인형을 빨래하다 지휘관에게 들킴","귀여워서 좋아한다고 당당히 말함","제일 작은 인형을 맡기고 함께 손질함"]
+lines: [{"who":"narr","text":"모루가 대야 앞에 곰 인형 셋을 앉혀 놓았다."},{"who":"fox","text":"…왜요?"},{"who":"narr","text":"곰 인형을 가리켰다."},{"who":"fox","text":"내 거예요. 귀엽잖아요."},{"who":"narr","text":"젖은 인형 하나를 집어 비틀어 짜려 했다."},{"who":"fox","text":"잠깐!"},{"who":"narr","text":"모루가 내 손목을 잡았다. 꿈쩍도 안 했다."},{"who":"fox","text":"짜면 목 돌아가요. 톡톡 두드려야죠."},{"who":"narr","text":"좀비를 때려눕히던 주먹이 인형을 톡톡 두드렸다."},{"who":"fox","text":"자, 지휘관도 하나 맡아요. 걔는 낯가려요."},{"who":"narr","text":"제일 작은 인형을 한참 두드렸다. 귀가 삐뚤어졌다."},{"who":"fox","text":"……."},{"who":"fox","text":"이건 반칙인데요. 더 귀여워졌잖아요."}]
+cue: "그릴 순간: “자, 지휘관도 하나 맡아요.” / 화면: 대야 앞에 쪼그려 앉은 모루가 젖은 아기 곰 인형을 두 손으로 건넨다. 뒤에 나란히 앉은 인형 둘 / 표정: 진지하게 다정한 눈, 숨기지 않는 웃음 / 주의: 부끄러워하는 표정 금지. 큰 손과 작은 인형의 크기 차이를 살린다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 16
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 기존 알림은 지연하지 않고 compact 가능; 확장/compact/원문 하나만. 앞 장면 열람 불필요. 소품/현장 불가면 compact. ending2 이후 신규 공개: 이 인형 내 거예요. 귀가 삐뚤어진 게 오히려 귀엽죠? (과거 재생은 당시 장면). "
@@ -196,7 +196,7 @@ cast: ["fox","cmd"]
 purpose: "운동선수의 건강미와 육체적 자신감, 실력과 여유; 인연5 내기 복선"
 conflictActionDecision: ["복싱복에 놀란 지휘관에게 당당히 반응","모루가 소원 내기를 제안","지휘관은 한 대도 맞히지 못함","모루가 다음 도전을 권함"]
 lines: [{"who":"narr","text":"훈련장에 들어서니 모루가 어깨와 배가 드러나는 복싱복을 입고 있었다."},{"who":"fox","text":"왔어요? 오늘은 제대로 가르쳐 줄게요."},{"who":"narr","text":"무심코 모루 쪽에 시선이 멈췄다."},{"who":"fox","text":"왜요? 선수 때는 맨날 이렇게 입었는데."},{"who":"fox","text":"…아, 근육 구경하는 거예요?"},{"who":"fox","text":"하하! 실컷 봐요. 열심히 만든 몸이니까."},{"who":"narr","text":"모루가 글러브를 맞부딪치고 자세를 잡았다."},{"who":"fox","text":"자, 한 대라도 맞히면 소원 하나 들어줄게요."},{"who":"narr","text":"몇 번이고 주먹을 뻗었다. 한 대도 닿지 않았다."},{"who":"fox","text":"어딜 보고 때리는 거예요? 내 어깨를 봐야죠."},{"who":"narr","text":"한참 지나니 숨이 턱에 찼다. 모루는 아직 멀쩡했다."},{"who":"fox","text":"벌써 지쳤어요? 하하!"},{"who":"fox","text":"그래도 아까 그건 꽤 좋았어요."},{"who":"fox","text":"소원 내기는 언제든 유효하니까 또 와요."}]
-cue: "기존 제품 얼굴·체형 유지. 복싱용 스포츠 브라와 트렁크, 자연스럽게 드러난 복부·어깨, 자신 있게 웃으며 가드를 올린 모루 중심의 독립 CG. 가벼운 안전 대련, 실제 피해·전투 결과 없음."
+cue: "그릴 순간: “자, 한 대라도 맞히면 소원 하나 들어줄게요.” / 화면: 가드를 올리고 정면을 보는 모루. 복싱복, 드러난 어깨와 복부 / 표정: 여유 있는 도발의 웃음 / 주의: 운동선수의 건강한 몸으로. 노출을 강조하는 구도 금지. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 38
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 확장/compact 중 하나. 현장 불가 시 compact. ending2 이후 현재 장면 또는 당시 회상. 이전 인연 미열람 가능. 소원은 서사적 약속만; 실제 대련·보상·아이템 없음."
@@ -223,9 +223,9 @@ cycleLStars: "기존 maxL>3; 별·회차 무관"
 location: "마을 국밥집의 안전한 영업 자리"
 cast: ["fox","cmd"]
 purpose: "강한 체형과 귀여운 메이드복의 대비; 자신의 취향과 생활력, 장난기"
-conflictActionDecision: ["평소 앞치마 대신 메이드복을 입음","놀란 지휘관에게 장난스럽게 인사","취향과 가게 홍보의 기대를 당당하게 이야기함"]
-lines: [{"who":"narr","text":"국밥집에 들어서니 프릴과 리본이 달린 메이드복 차림의 모루가 맞이했다."},{"who":"fox","text":"어서 오세요, 주인님."},{"who":"narr","text":"문 앞에 멈춰 섰다. 모루가 웃음을 터뜨렸다."},{"who":"fox","text":"하하하! 표정이 왜 그래요?"},{"who":"fox","text":"맨날 같은 앞치마만 입었잖아요. 이런 옷도 한번 입어 보고 싶었거든요. 손님도 좀 늘면 좋고."},{"who":"narr","text":"모루가 치맛자락을 살짝 펼쳐 보였다."},{"who":"fox","text":"그래서, 어때요? 잘 어울려요?"},{"who":"narr","text":"고개를 끄덕였다."},{"who":"fox","text":"그래요? 그럼 앞으로 종종 입어야겠네. 지휘관은 단골이니까 특별히 곱빼기로 줄게요."}]
-cue: "제품 체형 그대로, 클래식 흑백 메이드복과 프릴·리본, 건강한 팔과 어깨; 국밥집에서 장난스럽게 웃으며 치맛자락을 펼치는 한 장 CG"
+conflictActionDecision: ["평소 앞치마 대신 메이드복을 입음","놀란 지휘관에게 장난스럽게 인사하고 당당히 어떠냐고 물음","단골에게만 곱빼기를 줌"]
+lines: [{"who":"narr","text":"국밥집 문을 여니 모루가 메이드복 차림이었다."},{"who":"fox","text":"어서 오세요, 주인님."},{"who":"narr","text":"문 앞에 멈춰 섰다. 모루가 웃음을 터뜨렸다."},{"who":"fox","text":"하하하! 표정이 왜 그래요?"},{"who":"fox","text":"맨날 같은 앞치마만 입었잖아요."},{"who":"fox","text":"이런 옷도 한번 입어 보고 싶었거든요."},{"who":"narr","text":"모루가 그 차림으로 국솥을 번쩍 들어 옮겼다."},{"who":"fox","text":"그래서, 어때요? 잘 어울려요?"},{"who":"narr","text":"고개를 끄덕였다."},{"who":"fox","text":"그래요? 그럼 앞으로 종종 입어야겠네."},{"who":"fox","text":"지휘관은 단골이니까 특별히 곱빼기!"},{"who":"narr","text":"고기가 한 국자, 또 한 국자 올라왔다."},{"who":"narr","text":"옆자리 손님이 자기 그릇을 가만히 내려다봤다."},{"who":"fox","text":"손님은 정가요."}]
+cue: "그릴 순간: “그래서, 어때요? 잘 어울려요?” / 화면: 메이드복의 모루가 한 손에 국솥을 가볍게 들고 다른 손으로 치맛자락을 펼친다 / 표정: 당당하고 장난스러운 웃음 / 주의: 부끄러워하는 얼굴 금지. 힘센 팔과 프릴의 대비가 핵심. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 30
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 확장/compact 중 하나. 현장 불가 시 compact. ending2 이후 현재 장면 또는 당시 회상. 국밥집 정착 및 현장 가능 여부는 확장 표시 가드로만 적용; 인연 해금 추가 금지. 매출·음식 보상·의상 시스템 추가 없음. 사고 이후 방문한 실종자 가족에 대한 무료 식사와 환대 유지; 손님 증가 기대는 농담, 유료화 확정 금지. 주인님 호칭은 이 장면 접객 장난 한정."
@@ -254,7 +254,7 @@ cast: ["fox","cmd"]
 purpose: "인연3 내기 회수; 첫 타격 성공과 뜻밖의 공주님 안기, 누님의 여유와 특별한 친밀감"
 conflictActionDecision: ["가벼운 대련에서 지휘관이 처음으로 모루를 맞힘","체력을 다 써 숙소까지 옮겨 달라는 소원을 몸짓으로 전달","모루가 공주님 안기로 데려다주고 당황하다 편안해지는 지휘관의 반응을 보고 웃음"]
 lines: [{"who":"narr","text":"한참 빈틈을 노리던 끝에 글러브가 모루의 옆구리에 살짝 닿았다."},{"who":"fox","text":"…어? 하하하! 맞았네! 이야, 진짜 많이 늘었어요."},{"who":"fox","text":"한 대 맞히면 소원 하나 들어주는 게 오늘 내기였어요. 자, 뭐든 말해 봐요."},{"who":"narr","text":"숨을 고르다 그 자리에 주저앉았다. 일어나는 대신 숙소 쪽을 가리켰다."},{"who":"fox","text":"숙소까지 데려다 달라고요? 그 귀한 소원을 거기에 쓴다고?"},{"who":"fox","text":"하하! 알았어요. 자, 갑니다."},{"who":"narr","text":"모루의 팔이 등과 무릎 아래를 받쳤다. 두 발이 단숨에 바닥에서 떨어졌다."},{"who":"fox","text":"왜요? 불편해요?"},{"who":"narr","text":"잠깐 망설이다 고개를 저었다. 힘을 빼고 모루 어깨에 기댔다."},{"who":"fox","text":"…하하. 의외로 마음에 드나 보네."},{"who":"fox","text":"다음부터는 이런 걸로 소원 낭비하지 마요. 그냥 부탁하면 되니까."},{"who":"narr","text":"모루가 웃으며 숙소 쪽으로 걸음을 옮겼다."}]
-cue: "공주님 안기로 지휘관을 안정적으로 받친 모루의 미소와 놀랐다 편안해지는 지휘관. 단일 CG에서 안기 동작과 모루 얼굴 우선. 타격은 앞선 지문, 실제 피해·강제 이동 없음."
+cue: "그릴 순간: “다음부터는 이런 걸로 소원 낭비하지 마요.” / 화면: 기존 그림 유지(공주님 안기) / 표정: 웃음을 참는 다정한 얼굴 / 주의: 지휘관 얼굴은 보이지 않는다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 39
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 확장/compact 중 하나. 현장 불가 시 compact. ending2 이후 현재 장면 또는 당시 회상. 인연3 미열람/구 저장에도 내기를 장면 안에서 다시 말해 독립 이해 가능. 별도 seen 조건·소원 상태·지급 없음. 피로는 일시적인 운동 피로, 부상·의식 소실 없음. 불편 여부를 묻고 지휘관이 고개를 저은 뒤 이동. 구체적 취향·연애 감정·성적 의도 확정 금지. 소원은 이동 부탁이지 공주님 안기를 미리 요구한 것이 아님."
@@ -775,9 +775,9 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_17"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "fox"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
 event: "plaza_or_optional_ambient"
 condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
@@ -788,7 +788,7 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "짧은 생활 반응 — 성격·일상/친근함"
 conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
-lines: [{"who":"fox","text":"팔은 튼튼한데 매듭은 영 안 되네요. 이거 좀 봐 줄래요?"}]
+lines: [{"who":"narr","text":"모루가 앞치마 끈과 씨름하고 있었다."},{"who":"fox","text":"팔은 튼튼한데 매듭은 영 안 되네요."},{"who":"fox","text":"이거 좀 봐 줄래요?"}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"

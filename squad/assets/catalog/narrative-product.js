@@ -22253,7 +22253,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_mungchi_bond_01",
-    "source": "work/base-remaster/cast/mungchi.md:122 #19230f33387384da",
+    "source": "work/base-remaster/cast/mungchi.md:122 #3af0260ce661d003",
     "data": {
       "title": "공평하게 반씩!",
       "trigger": "event",
@@ -22429,7 +22429,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_mungchi_bond_02",
-    "source": "work/base-remaster/cast/mungchi.md:151 #5daf7d783ad842ca",
+    "source": "work/base-remaster/cast/mungchi.md:151 #f1f910e46cb26d5b",
     "data": {
       "title": "대장님의 친필 사인",
       "trigger": "event",
@@ -22687,7 +22687,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_mungchi_bond_03",
-    "source": "work/base-remaster/cast/mungchi.md:180 #ceda0e305b76728a",
+    "source": "work/base-remaster/cast/mungchi.md:180 #8f8b95efebe79131",
     "data": {
       "title": "대장님의 야간 순찰",
       "trigger": "event",
@@ -22998,7 +22998,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_mungchi_bond_04",
-    "source": "work/base-remaster/cast/mungchi.md:209 #80da3863b3afec92",
+    "source": "work/base-remaster/cast/mungchi.md:209 #be3961624641c3a7",
     "data": {
       "title": "너도 돌아와야지",
       "trigger": "event",
@@ -23361,7 +23361,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_mungchi_bond_05",
-    "source": "work/base-remaster/cast/mungchi.md:238 #e669bcda677e6018",
+    "source": "work/base-remaster/cast/mungchi.md:238 #61613bfe503adddd",
     "data": {
       "title": "오늘은 둘 다 비번",
       "trigger": "event",
@@ -23420,7 +23420,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "뭉치는 헐렁한 티셔츠에 짧은 반바지 차림으로 침대에 누워 있었다.",
+          "text": "뭉치가 티셔츠에 반바지 차림으로 늘어져 있었다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -23450,7 +23450,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "뭉치가 몸을 일으켰다. 낯선 차림에 눈길이 갔다.",
+          "text": "낯선 차림에 눈길이 갔다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -23480,52 +23480,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "오늘 아침에도 모자 쓰고 나가려는데 애들이 쉬라고 하더라.",
-          "visual": {
-            "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "자기들이 알아서 할 테니까 대장님은 들어가시라고!",
-          "visual": {
-            "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "뭉치가 창밖을 보며 웃었다.",
-          "visual": {
-            "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "참, 언제 이렇게 컸는지.",
+          "text": "애들이 나보고 쉬래. 자기들이 알아서 한다고.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -23555,7 +23510,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "우리 처음 만났을 때 생각나?",
+          "text": "참, 언제 이렇게 컸는지.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -23563,44 +23518,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "mungchi",
-          "text": "그땐 사람들 데려와도 어디서 재워야 하나부터 걱정했잖아.",
-          "visual": {
-            "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "이젠 우리가 좀 쉬겠다고 해도 다들 자기 할 일 알아서 하고.",
-          "visual": {
-            "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "뭉치는 한참 말없이 마을을 바라봤다.",
+          "text": "처음엔 다들 어디서 재우나 그 걱정부터 했잖아.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -23629,21 +23554,6 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "narr",
-          "text": "뭉치와 눈이 마주쳤다.",
-          "visual": {
-            "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
           "who": "mungchi",
           "text": "너랑 같이하길 잘했다. 정말로.",
           "visual": {
@@ -23660,7 +23570,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "뭉치가 침대 옆자리를 톡톡 두드렸다.",
+          "text": "뭉치가 옆자리를 톡톡 두드렸다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -23683,14 +23593,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "mungchi",
-          "text": "오늘은 나도 대장 안 할 거니까 너도 지휘관 하지 마!",
+          "text": "오늘은 나도 대장 안 할 거니까, 너도 지휘관 하지 마!",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -23698,14 +23608,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "옆에 앉았다. 뭉치가 다시 몸을 늘어뜨렸다.",
+          "text": "옆에 앉았다. 밖에서 “대장님, 쉬고 계시죠?” 했다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -23720,7 +23630,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "……아, 그러고 보니 뭐 먹을 거 안 가져왔어?",
+          "text": "어! 내가 숫자부대 돌격대장 뭉……!",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -23728,7 +23638,67 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "뭉치가 제 입을 막고 이불을 뒤집어썼다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "……나 잔다고 해.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "둘이 숨을 죽였다. 꼬르륵 소리가 났다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "……근데 뭐 먹을 거 안 가져왔어?",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "sad"
               }
             ]
           }
@@ -24279,13 +24249,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:mungchi"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_mungchi_daily_03"
             }
           },
           {
@@ -24861,13 +24824,6 @@ export const productNarrativeDefinitions=()=>([
             }
           },
           {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_mungchi_daily_11"
-            }
-          },
-          {
             "kind": "any",
             "children": [
               {
@@ -25024,13 +24980,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:mungchi"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_mungchi_daily_13"
             }
           },
           {
@@ -25191,13 +25140,6 @@ export const productNarrativeDefinitions=()=>([
             }
           },
           {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_mungchi_daily_16"
-            }
-          },
-          {
             "kind": "any",
             "children": [
               {
@@ -25355,13 +25297,6 @@ export const productNarrativeDefinitions=()=>([
             }
           },
           {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_mungchi_daily_18"
-            }
-          },
-          {
             "kind": "any",
             "children": [
               {
@@ -25485,6 +25420,96 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_mungchi_daily_15",
+    "source": "work/base-remaster/cast/mungchi.md:715 #dfe960eb9bbd3093",
+    "data": {
+      "title": "br_mungchi_daily_15",
+      "trigger": "event",
+      "priority": 700,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:mungchi"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:mungchi"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:ending2"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "광장에서 퍼레이드 음악이 흘러나왔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "퍼레이드 음악만 들으면 나도 모르게 몸이 움직인다니까.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "한번 보여 줘?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "signature"
               }
             ]
           }
@@ -25866,7 +25891,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_fox_bond_01",
-    "source": "work/base-remaster/cast/fox.md:123 #33c2b7f8bbd910a4",
+    "source": "work/base-remaster/cast/fox.md:123 #45b04b5fa54a1200",
     "data": {
       "title": "두 손 써도 돼요",
       "trigger": "event",
@@ -26004,7 +26029,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_fox_bond_02",
-    "source": "work/base-remaster/cast/fox.md:152 #4f2f683481092cff",
+    "source": "work/base-remaster/cast/fox.md:152 #798889a0fb97465c",
     "data": {
       "title": "내 거예요",
       "trigger": "event",
@@ -26048,7 +26073,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "작은 곰 인형의 터진 솔기를 꿰매는 모루 앞에서 발걸음을 멈췄다.",
+          "text": "모루가 대야 앞에 곰 인형 셋을 앉혀 놓았다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -26101,14 +26126,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "fox",
                 "slot": "center",
                 "art": "clean:fox",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "모루가 실을 자르고 인형을 세웠다. 귀 한쪽이 기울어 있었다.",
+          "text": "젖은 인형 하나를 집어 비틀어 짜려 했다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -26123,7 +26148,37 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "귀가 좀 삐뚤어졌네. …이것도 귀엽죠?",
+          "text": "잠깐!",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "모루가 내 손목을 잡았다. 꿈쩍도 안 했다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "짜면 목 돌아가요. 톡톡 두드려야죠.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -26135,6 +26190,81 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "narr",
+          "text": "좀비를 때려눕히던 주먹이 인형을 톡톡 두드렸다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "자, 지휘관도 하나 맡아요. 걔는 낯가려요.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "제일 작은 인형을 한참 두드렸다. 귀가 삐뚤어졌다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "…….",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "이건 반칙인데요. 더 귀여워졌잖아요.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "happy"
+              }
+            ]
+          }
         }
       ]
     }
@@ -26142,7 +26272,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_fox_bond_03",
-    "source": "work/base-remaster/cast/fox.md:181 #8f63875c6a26aa5c",
+    "source": "work/base-remaster/cast/fox.md:181 #4a57364aab00b053",
     "data": {
       "title": "한 대라도 맞히면",
       "trigger": "event",
@@ -26400,7 +26530,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_fox_bond_04",
-    "source": "work/base-remaster/cast/fox.md:210 #8bbddee1cda9e1d0",
+    "source": "work/base-remaster/cast/fox.md:210 #8c6f3c2a9b57f663",
     "data": {
       "title": "새로운 유니폼",
       "trigger": "event",
@@ -26444,7 +26574,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "국밥집에 들어서니 프릴과 리본이 달린 메이드복 차림의 모루가 맞이했다.",
+          "text": "국밥집 문을 여니 모루가 메이드복 차림이었다.",
           "visual": {
             "background": "town-dining",
             "actors": [
@@ -26482,7 +26612,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "fox",
                 "slot": "center",
                 "art": "clean:fox",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -26504,7 +26634,22 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "맨날 같은 앞치마만 입었잖아요. 이런 옷도 한번 입어 보고 싶었거든요. 손님도 좀 늘면 좋고.",
+          "text": "맨날 같은 앞치마만 입었잖아요.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "이런 옷도 한번 입어 보고 싶었거든요.",
           "visual": {
             "background": "town-dining",
             "actors": [
@@ -26519,7 +26664,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "모루가 치맛자락을 살짝 펼쳐 보였다.",
+          "text": "모루가 그 차림으로 국솥을 번쩍 들어 옮겼다.",
           "visual": {
             "background": "town-dining",
             "actors": [
@@ -26542,7 +26687,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "fox",
                 "slot": "center",
                 "art": "clean:fox",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -26557,6 +26702,66 @@ export const productNarrativeDefinitions=()=>([
                 "who": "fox",
                 "slot": "center",
                 "art": "clean:fox",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "그래요? 그럼 앞으로 종종 입어야겠네.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "지휘관은 단골이니까 특별히 곱빼기!",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "고기가 한 국자, 또 한 국자 올라왔다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "옆자리 손님이 자기 그릇을 가만히 내려다봤다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -26564,7 +26769,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "그래요? 그럼 앞으로 종종 입어야겠네. 지휘관은 단골이니까 특별히 곱빼기로 줄게요.",
+          "text": "손님은 정가요.",
           "visual": {
             "background": "town-dining",
             "actors": [
@@ -26583,7 +26788,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_fox_bond_05",
-    "source": "work/base-remaster/cast/fox.md:239 #3e7bfb7270ccaefc",
+    "source": "work/base-remaster/cast/fox.md:239 #df45ff07a5d7c0a1",
     "data": {
       "title": "소원 하나",
       "trigger": "event",
@@ -27245,13 +27450,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_fox_daily_03"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-owned",
               "id": "mate:bori"
             }
@@ -27329,13 +27527,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:fox"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_fox_daily_04"
             }
           },
           {
@@ -27705,13 +27896,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_fox_daily_09"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:fox"
             }
@@ -28001,13 +28185,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_fox_daily_13"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:fox"
             }
@@ -28151,13 +28328,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_fox_daily_15"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:fox"
             }
@@ -28255,6 +28425,106 @@ export const productNarrativeDefinitions=()=>([
           "text": "지휘관은 웃을 때가 낫네요. 어깨도 덜 올라가고.",
           "visual": {
             "background": "town-plaza",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_fox_daily_17",
+    "source": "work/base-remaster/cast/fox.md:774 #42a2b717c9d27075",
+    "data": {
+      "title": "br_fox_daily_17",
+      "trigger": "event",
+      "priority": 701,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:fox"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:fox"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 15
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "모루가 앞치마 끈과 씨름하고 있었다.",
+          "visual": {
+            "background": "town-soup",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "팔은 튼튼한데 매듭은 영 안 되네요.",
+          "visual": {
+            "background": "town-soup",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "이거 좀 봐 줄래요?",
+          "visual": {
+            "background": "town-soup",
             "actors": [
               {
                 "who": "fox",
@@ -28798,9 +29068,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_bori_bond_01",
-    "source": "work/base-remaster/cast/bori.md:130 #13879f1ebc524b1c",
+    "source": "work/base-remaster/cast/bori.md:130 #50bb21f3f83876e6",
     "data": {
-      "title": "br_bori_bond_01",
+      "title": "귀여움 순위",
       "trigger": "event",
       "priority": 117,
       "condition": {
@@ -28857,7 +29127,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "탁자 한가득 몬스터 그림이 펼쳐져 있다.",
+          "text": "탁자 한가득 몬스터 그림이 펼쳐져 있었다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -28880,7 +29150,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -28902,7 +29172,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "눈이 큰 쪽 대신, 다리가 여섯 달린 쪽을 가리킨다.",
+          "text": "눈이 큰 쪽 대신, 다리가 여섯 달린 쪽을 가리켰다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -28925,29 +29195,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "bori",
-          "text": "특히 이 다리요. 관절이 반대로 꺾이는 게 너무 귀엽지 않아요?",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "보리가 가방을 뒤적인다.",
+          "text": "특히 이 다리요.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -28962,7 +29217,22 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "bori",
-          "text": "그럼 얘랑 얘 중에서는요? 잠깐만요. 아직 서른 장 정도 더 있어요!",
+          "text": "관절이 반대로 꺾이는 게 너무 귀엽지 않아요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "보리가 가방을 뒤적였다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -28974,6 +29244,36 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "bori",
+          "text": "그럼 얘랑 얘 중에서는요?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "잠깐만요. 아직 서른 장 정도 더 있어요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "happy"
+              }
+            ]
+          }
         }
       ]
     }
@@ -28981,9 +29281,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_bori_bond_02",
-    "source": "work/base-remaster/cast/bori.md:159 #cf642286392f3d7c",
+    "source": "work/base-remaster/cast/bori.md:159 #1140a9b9022896b3",
     "data": {
-      "title": "br_bori_bond_02",
+      "title": "이름이 있었어요",
       "trigger": "event",
       "priority": 118,
       "condition": {
@@ -29047,52 +29347,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "보리가 오래된 환자 기록을 한 장씩 정리한다.",
-          "visual": {
-            "background": "town-infirmary-window",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bori",
-          "text": "사고가 난 뒤였어요. 그때 저는 보건소에서 실습하던 학생이었어요.",
-          "visual": {
-            "background": "town-infirmary-window",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bori",
-          "text": "아무리 자도 피곤하다거나, 꿈에서 깨기 힘들다는 분들이 찾아오셨어요.",
-          "visual": {
-            "background": "town-infirmary-window",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bori",
-          "text": "그런데 아무도 이유를 몰랐어요. 평범한 수면 문제인 줄 알고 그냥 돌아가는 분들을 봤죠.",
+          "text": "보리가 오래된 환자 기록을 정리하고 있었다.",
           "visual": {
             "background": "town-infirmary-window",
             "actors": [
@@ -29107,16 +29362,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "보리의 시선이 낡은 기록 한 장에 멈춘다.",
-          "visual": {
-            "background": "town-infirmary-window",
-            "actors": [],
-            "cg": "bori-bond02-record"
-          }
-        },
-        {
-          "who": "bori",
-          "text": "늘 같은 시간에 오시던 분도 있었고, 올 때마다 간식을 챙겨 주시던 분도 있었어요.",
+          "text": "한 장을 집어 들었다. 병명 칸이 비어 있었다.",
           "visual": {
             "background": "town-infirmary-window",
             "actors": [
@@ -29127,6 +29373,75 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               }
             ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "그 아래 작은 글씨. ‘곶감 두 개. 또 챙겨 주심.’",
+          "visual": {
+            "background": "town-infirmary-window",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "어머, 그건 제가 실습생 때 쓴 거예요.",
+          "visual": {
+            "background": "town-infirmary-window",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "아무리 자도 피곤하다고 오신 분들이었어요.",
+          "visual": {
+            "background": "town-infirmary-window",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "아무도 이유를 몰라서, 그냥 집으로 보내 드렸고요.",
+          "visual": {
+            "background": "town-infirmary-window",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "보리의 시선이 낡은 기록 한 장에 멈췄다.",
+          "visual": {
+            "background": "town-infirmary-window",
+            "cg": "bori-bond02-record",
+            "actors": []
           }
         },
         {
@@ -29139,14 +29454,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "bori",
-          "text": "그래서 공부하기 시작했어요. 대체 무슨 일이 일어나고 있는 건지 알고 싶어서요.",
+          "text": "무슨 일인지 알고 싶어서 공부하기 시작했어요.",
           "visual": {
             "background": "town-infirmary-window",
             "actors": [
@@ -29169,14 +29484,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "보리가 살짝 웃는다.",
+          "text": "보리가 기록을 서랍에 넣었다. 맨 앞 장이 보였다.",
           "visual": {
             "background": "town-infirmary-window",
             "actors": [
@@ -29184,7 +29499,52 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "sad"
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "‘지휘관님. 괜찮다고 하시면 안 괜찮은 것.’",
+          "visual": {
+            "background": "town-infirmary-window",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "‘물 두 잔 드시면 졸린 것. 하품이 귀여우심.’",
+          "visual": {
+            "background": "town-infirmary-window",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "그, 그건 의료 기록이에요!",
+          "visual": {
+            "background": "town-infirmary-window",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "signature"
               }
             ]
           }
@@ -29195,9 +29555,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_bori_bond_03",
-    "source": "work/base-remaster/cast/bori.md:189 #fe37bc920528491a",
+    "source": "work/base-remaster/cast/bori.md:189 #a284f3e0275c6515",
     "data": {
-      "title": "br_bori_bond_03",
+      "title": "생일선물",
       "trigger": "event",
       "priority": 119,
       "condition": {
@@ -29261,7 +29621,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "조사용으로 가져온 탈피 껍질을 건넨다.",
+          "text": "조사용으로 가져온 탈피 껍질을 건넸다.",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29284,14 +29644,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "보리가 껍질을 두 손으로 받쳐 든다.",
+          "text": "보리가 껍질을 두 손으로 받쳐 들었다.",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29299,7 +29659,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -29314,7 +29674,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -29329,14 +29689,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "조사용이라고 말하려다 입을 다문다.",
+          "text": "조사용이라고 말하려다 입을 다물었다.",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29344,7 +29704,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -29359,14 +29719,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "보리가 껍질을 꼭 끌어안는다.",
+          "text": "보리가 껍질을 꼭 끌어안았다.",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29385,9 +29745,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_bori_bond_04",
-    "source": "work/base-remaster/cast/bori.md:219 #1243a7d89ae45c77",
+    "source": "work/base-remaster/cast/bori.md:219 #5ce15f1b6c102e18",
     "data": {
-      "title": "br_bori_bond_04",
+      "title": "정기 건강검진",
       "trigger": "event",
       "priority": 120,
       "condition": {
@@ -29451,7 +29811,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "보리가 청진기를 꺼낸다.",
+          "text": "보리가 청진기를 꺼냈다.",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29489,14 +29849,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "bori",
-          "text": "심장이 쉬지도 않고 하루에 십만 번 가까이 뛴다는 거 아세요? 생각해 보면 정말 신기하지 않아요?",
+          "text": "심장이 하루에 십만 번 가까이 뛴다는 거 아세요?",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29504,14 +29864,29 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "쉬지도 않고요. 생각해 보면 정말 신기하지 않아요?",
+          "visual": {
+            "background": "town-infirmary",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "청진기를 가리킨다.",
+          "text": "청진기를 가리켰다.",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29534,14 +29909,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "청진기를 받아 든다. 보리가 몸을 가까이한다.",
+          "text": "청진기를 받아 들었다. 보리가 몸을 가까이했다.",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29571,7 +29946,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "맥박이 빠르다고 손짓한다.",
+          "text": "맥박이 빠르다고 손짓했다.",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29601,7 +29976,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "보리의 볼이 살짝 붉어진다.",
+          "text": "보리의 볼이 살짝 붉어졌다.",
           "visual": {
             "background": "town-infirmary",
             "actors": [
@@ -29609,7 +29984,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "happy"
+                "expression": "signature"
               }
             ]
           }
@@ -29635,9 +30010,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_bori_bond_05",
-    "source": "work/base-remaster/cast/bori.md:249 #3615d493d42aa165",
+    "source": "work/base-remaster/cast/bori.md:249 #064e10ce1b905a77",
     "data": {
-      "title": "br_bori_bond_05",
+      "title": "오히려 좋아요",
       "trigger": "event",
       "priority": 121,
       "condition": {
@@ -29701,7 +30076,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "보리와 나란히 앉아 몬스터 그림을 펼쳐 본다.",
+          "text": "보리와 나란히 앉아 몬스터 그림을 펼쳐 봤다.",
           "visual": {
             "background": "town-plaza-bench",
             "actors": [
@@ -29716,22 +30091,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "bori",
-          "text": "그러고 보니 지휘관님. 만약에 지휘관님도 좀비가 되시면 어떨까요?",
-          "visual": {
-            "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "보리가 잠깐 말을 멈춘다.",
+          "text": "그러고 보니 지휘관님.",
           "visual": {
             "background": "town-plaza-bench",
             "actors": [
@@ -29746,7 +30106,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "bori",
-          "text": "저는 괜찮아요. 어떤 모습이 되셔도 지휘관님은 지휘관님인걸요.",
+          "text": "만약에 지휘관님도 좀비가 되시면 어떨까요?",
           "visual": {
             "background": "town-plaza-bench",
             "actors": [
@@ -29761,7 +30121,52 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "보리와 눈이 마주친다.",
+          "text": "보리가 잠깐 말을 멈췄다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "저는 괜찮아요.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "어떤 모습이 되셔도 지휘관님은 지휘관님인걸요.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "보리와 눈이 마주쳤다.",
           "visual": {
             "background": "town-plaza-bench",
             "actors": [
@@ -29791,7 +30196,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "보리의 눈이 점점 반짝인다.",
+          "text": "보리의 눈이 점점 반짝였다.",
           "visual": {
             "background": "town-plaza-bench",
             "cg": "bori-bond05-doodles",
@@ -29808,14 +30213,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "보리가 활짝 웃는다.",
+          "text": "보리가 활짝 웃었다.",
           "visual": {
             "background": "town-plaza-bench",
             "actors": [
@@ -29823,7 +30228,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "signature"
+                "expression": "happy"
               }
             ]
           }
@@ -29838,7 +30243,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "center",
                 "art": "clean:bori",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -30726,13 +31131,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_bori_daily_09"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:bori"
             }
@@ -31134,6 +31532,191 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:bori",
                 "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_bori_daily_13",
+    "source": "work/base-remaster/cast/bori.md:687 #0016fb7ffd08af97",
+    "data": {
+      "title": "br_bori_daily_13",
+      "trigger": "event",
+      "priority": 702,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:bori"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:bori"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 15
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "보리가 그림 속 몬스터를 가리켰다.",
+          "visual": {
+            "background": "town-infirmary",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "이 아이는 화나면 몸이 동그래져요.",
+          "visual": {
+            "background": "town-infirmary",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "너무 귀엽지 않아요?",
+          "visual": {
+            "background": "town-infirmary",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_bori_daily_16",
+    "source": "work/base-remaster/cast/bori.md:765 #27290cdaf57a6a37",
+    "data": {
+      "title": "br_bori_daily_16",
+      "trigger": "event",
+      "priority": 703,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:bori"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:bori"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 55
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "보리가 모처럼 수첩 없이 밥을 먹고 있었다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bori",
+          "text": "가끔은 아무 생각 없이 맛있는 거 먹는 게 제일 좋아요.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "bori",
+                "slot": "center",
+                "art": "clean:bori",
+                "expression": "happy"
               }
             ]
           }
@@ -31549,9 +32132,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_nabi_bond_01",
-    "source": "work/base-remaster/cast/nabi.md:116 #809ee26c530b36f1",
+    "source": "work/base-remaster/cast/nabi.md:116 #b2be28df97777003",
     "data": {
-      "title": "br_nabi_bond_01",
+      "title": "말이 잘 통하네",
       "trigger": "event",
       "priority": 141,
       "condition": {
@@ -31586,9 +32169,9 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "나비가 벤치에 앉아 있다. 지휘관이 옆에 앉는다.",
+          "text": "나비가 벤치에 앉아 있었다. 옆에 앉았다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31603,7 +32186,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "……",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31618,7 +32201,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cmd",
           "text": "……",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31633,7 +32216,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "……",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31648,7 +32231,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cmd",
           "text": "……",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31661,15 +32244,15 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "잠시 후, 나비가 만족스러운 표정을 짓는다.",
+          "text": "잠시 후, 나비가 만족스러운 표정을 지었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
                 "slot": "center",
                 "art": "clean:nabi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -31678,13 +32261,13 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "너랑은 말이 잘 통하네.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
                 "slot": "center",
                 "art": "clean:nabi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -31693,13 +32276,13 @@ export const productNarrativeDefinitions=()=>([
           "who": "sfx",
           "text": "나비와의 인연 상승!",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
                 "slot": "center",
                 "art": "clean:nabi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -31710,9 +32293,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_nabi_bond_02",
-    "source": "work/base-remaster/cast/nabi.md:144 #7c344e20fc3d2648",
+    "source": "work/base-remaster/cast/nabi.md:144 #d6bd8078da6295c4",
     "data": {
-      "title": "br_nabi_bond_02",
+      "title": "지정석",
       "trigger": "event",
       "priority": 142,
       "condition": {
@@ -31747,9 +32330,9 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "지휘관이 빈 벤치에 앉는다. 나비가 다가온다.",
+          "text": "빈 벤치에 앉았다. 나비가 다가왔다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31764,7 +32347,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "거기 아니야.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31777,9 +32360,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "나비가 자신이 앉아 있던 벤치의 빈자리를 가리킨다.",
+          "text": "나비가 자기가 앉아 있던 벤치의 빈자리를 가리켰다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31794,7 +32377,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "네 자리 저기.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31807,9 +32390,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "지휘관이 옆자리로 옮겨 앉자 나비도 앉는다.",
+          "text": "옆자리로 옮겨 앉자 나비도 앉았다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
@@ -31824,13 +32407,13 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "응. 거기.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "nabi",
                 "slot": "center",
                 "art": "clean:nabi",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -31841,9 +32424,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_nabi_bond_03",
-    "source": "work/base-remaster/cast/nabi.md:172 #7d70166dc6cd7a14",
+    "source": "work/base-remaster/cast/nabi.md:172 #03164e1c5e6a50c5",
     "data": {
-      "title": "br_nabi_bond_03",
+      "title": "오늘은 왜 안 와",
       "trigger": "event",
       "priority": 143,
       "condition": {
@@ -31878,7 +32461,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "지휘관이 광장에서 일을 보고 있다. 나비가 다가와 가만히 서 있다.",
+          "text": "광장에서 일을 보고 있었다. 나비가 다가와 가만히 섰다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -31908,7 +32491,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "지휘관이 고개를 갸웃한다.",
+          "text": "고개를 갸웃했다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -31946,14 +32529,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "nabi",
                 "slot": "center",
                 "art": "clean:nabi",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "나비가 지휘관 옆에 앉아 일이 끝날 때까지 기다린다.",
+          "text": "나비가 옆에 앉아 일이 끝날 때까지 기다렸다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -31962,6 +32545,403 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:nabi",
                 "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_nabi_bond_04",
+    "source": "work/base-remaster/cast/nabi.md:200 #249b7818c5840255",
+    "data": {
+      "title": "대답 없는 점호",
+      "trigger": "event",
+      "priority": 144,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:nabi:4"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:nabi"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:nabi"
+            },
+            "op": "gte",
+            "value": 4
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "기지 이야기를 꺼낸 나비가 손가락을 하나씩 접었다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "다들 돌아올 줄 알았어.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "기지에 혼자 남았을 땐 매일 점호했어.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "아무도 대답 안 하는데.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "나비가 손가락을 펴고 나를 봤다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "지휘관.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "나비를 바라봤다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "응. 됐어.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_nabi_bond_05",
+    "source": "work/base-remaster/cast/nabi.md:228 #0cc679efaf69699b",
+    "data": {
+      "title": "아무 일도 없어",
+      "trigger": "event",
+      "priority": 145,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:nabi:5"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:nabi"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:nabi"
+            },
+            "op": "gte",
+            "value": 5
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "자리를 옮겼다. 나비가 따라왔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "한 번 더 옮겼다. 나비가 또 따라왔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "뒤를 돌아봤다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "……",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cmd",
+          "text": "……",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "왜?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "고개를 갸웃했다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "아무 일도 없어.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "그냥 네 옆에 있고 싶어서.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "나비가 옆에 앉아 눈을 감았다. 옅게 웃었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "일어나려는데 소매가 잡혀 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "……십 분만.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "한 시간이 지났다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "happy"
               }
             ]
           }
@@ -32085,6 +33065,74 @@ export const productNarrativeDefinitions=()=>([
           {
             "choice": "아무 생각 안 해",
             "reply": "…그게 제일 어려운 건데. 부럽다.",
+            "big": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_nabi_camp_03",
+    "source": "work/base-remaster/cast/nabi.md:312 #cd39c366d5743b8c",
+    "data": {
+      "title": "br_nabi_camp_03",
+      "trigger": "event",
+      "priority": 723,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "camp:nabi:2"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:nabi"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:dawn2_2"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "nabi",
+          "text": "지휘관, 틀린 명령인 걸 알면서 따라 본 적 있어?",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ],
+      "camp": {
+        "choices": [
+          {
+            "choice": "있어. 다음엔 안 따라",
+            "reply": "…그래. 다음엔 내 생각도 말할게.",
+            "big": true
+          },
+          {
+            "choice": "없어",
+            "reply": "부럽네. 나도 그때 말할 걸 그랬어.",
             "big": false
           }
         ]
@@ -32338,13 +33386,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_nabi_daily_03"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:nabi"
             }
@@ -32563,13 +33604,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_nabi_daily_06"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:nabi"
             }
@@ -32708,13 +33742,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:nabi"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_nabi_daily_08"
             }
           },
           {
@@ -32865,13 +33892,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:nabi"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_nabi_daily_11"
             }
           },
           {
@@ -33184,13 +34204,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_nabi_daily_15"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-owned",
               "id": "mate:fox"
             }
@@ -33273,13 +34286,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_nabi_daily_16"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:nabi"
             }
@@ -33348,13 +34354,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_nabi_daily_18"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:nabi"
             }
@@ -33394,6 +34393,306 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:nabi",
                 "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_nabi_daily_10",
+    "source": "work/base-remaster/cast/nabi.md:574 #40137e113a57ff27",
+    "data": {
+      "title": "br_nabi_daily_10",
+      "trigger": "event",
+      "priority": 704,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:nabi"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:nabi"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 15
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "나비의 머리핀에 눈길이 갔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "분홍색이 좋아.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "의외야?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_nabi_daily_17",
+    "source": "work/base-remaster/cast/nabi.md:756 #c9e3269109c224c4",
+    "data": {
+      "title": "br_nabi_daily_17",
+      "trigger": "event",
+      "priority": 705,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:nabi"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:nabi"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 55
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "빵을 반으로 갈랐다. 나비가 손을 내밀었다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "바삭한 쪽 줘.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "그게 더 맛있어.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_nabi_daily_20",
+    "source": "work/base-remaster/cast/nabi.md:834 #25d2ace391870051",
+    "data": {
+      "title": "br_nabi_daily_20",
+      "trigger": "event",
+      "priority": 706,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:nabi"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:nabi"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 55
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "나비의 눈이 거의 감겨 있었다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "눈 뜨고 있어.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "이게 뜬 거야.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
               }
             ]
           }
@@ -33756,9 +35055,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_01",
-    "source": "work/base-remaster/cast/penguin.md:137 #ff29396ffb11b702",
+    "source": "work/base-remaster/cast/penguin.md:137 #b50d42b5a5c78fa8",
     "data": {
-      "title": "br_penguin_bond_01",
+      "title": "지휘관님 전용 주파수",
       "trigger": "event",
       "priority": 165,
       "condition": {
@@ -33809,7 +35108,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "방울이 휴대 무전기의 연락 채널을 확인하고 지휘관에게 손짓한다.",
+          "text": "바로 앞에 선 방울이 무전기를 들었다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -33824,7 +35123,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "지휘관님! 수신 확인 부탁드려요!",
+          "text": "지휘관님! 수신 확인 부탁드려요! 오버!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -33832,14 +35131,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "가까이 있던 지휘관이 손을 들어 보인다.",
+          "text": "손을 들어 보였다. 한 걸음 거리였다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -33854,7 +35153,37 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "무슨 일이냐고요? 없어요! 잘 들리나 궁금해서요. 헤헤.",
+          "text": "앗, 속보입니다! 손을 드셨다고 합니다!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "무슨 일이냐는 듯 쳐다봤다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "없어요! 잘 들리나 궁금해서요. 헤헤.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -33869,7 +35198,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "지휘관님 목소리 주파수 저장했어요! 이제 재미있는 일 있으면 바로 알려 드릴게요.",
+          "text": "지휘관님 주파수, 저장했어요!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -33877,14 +35206,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "아, 일할 때 말고요! 쉬는 시간에요. 오버!",
+          "text": "쉬는 시간에 재미있는 일 있으면 바로 알려 드릴게요!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -33892,7 +35221,45 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "그날 저녁, 무전기가 울렸다.",
+          "visual": {
+            "background": "town-night",
+            "actors": []
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "속보입니다! 오늘 저녁은 감자라고 합니다!",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "……지휘관님 옆자리, 비었나요? 오버.",
+          "visual": {
+            "background": "town-night",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
               }
             ]
           }
@@ -33903,9 +35270,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_02",
-    "source": "work/base-remaster/cast/penguin.md:165 #eef7024ddc6173b0",
+    "source": "work/base-remaster/cast/penguin.md:165 #294abe07a2130ede",
     "data": {
-      "title": "br_penguin_bond_02",
+      "title": "모자는 벗지 마세요!",
       "trigger": "event",
       "priority": 166,
       "condition": {
@@ -33956,7 +35323,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "따뜻한 숙소. 방울이 파카 지퍼를 풀고도 털모자는 꾹 눌러 쓰고 있다.",
+          "text": "따뜻한 숙소. 방울이 털모자를 꾹 눌러쓰고 있었다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -33971,7 +35338,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "아, 더운 건 맞아요. 근데 지금은 벗으면 안 돼요!",
+          "text": "더운 건 맞아요. 근데 지금은 벗으면 안 돼요!",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -33979,14 +35346,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "방울이 모자를 살짝 들어 올린다. 눌린 머리카락 한 가닥이 삐죽 솟는다.",
+          "text": "모자 밑으로 머리카락 한 가닥이 삐죽 솟았다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -33994,14 +35361,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "앗! 보셨어요? 으으…",
+          "text": "앗! 보셨어요? 으으….",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -34009,7 +35376,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -34031,7 +35398,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "지금 말고요! 내일 아침에 보러 오세요! 머리 눌리기 전에!",
+          "text": "내일 아침에 보러 오세요! 머리 눌리기 전에!",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -34046,7 +35413,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "다음 날 아침, 머리를 단정하게 정돈한 방울이 모자를 손에 들고 지휘관을 찾아온다.",
+          "text": "다음 날 아침, 방울이 모자를 벗고 기다렸다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -34061,7 +35428,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "짜잔! 오늘은 괜찮죠? 헤헤.",
+          "text": "짜잔! 오늘은 괜찮죠?",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -34073,6 +35440,81 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "narr",
+          "text": "앞머리는 완벽했다. 뒷머리가 하늘로 솟아 있었다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "어? 왜 웃으세요?",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "뒤통수를 가리켰다. 방울이 손으로 더듬었다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "……정정합니다. 앞에서만 봐 주세요!",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "방울이 나를 마주 본 채 뒷걸음으로 나갔다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
         }
       ]
     }
@@ -34080,9 +35522,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_03",
-    "source": "work/base-remaster/cast/penguin.md:193 #3785a3b650827120",
+    "source": "work/base-remaster/cast/penguin.md:193 #de6b6c212bbfc21f",
     "data": {
-      "title": "br_penguin_bond_03",
+      "title": "우리 둘만의 암호",
       "trigger": "event",
       "priority": 167,
       "condition": {
@@ -34133,84 +35575,17 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "방울이 휴대 무전기와 암호 후보를 적은 작은 종이를 내민다.",
+          "text": "무전기가 다급하게 울렸다.",
           "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
+            "background": "town-plaza-bench",
+            "actors": []
           }
         },
         {
           "who": "penguin",
-          "text": "지휘관님! 우리 둘만 아는 암호 하나 만들어요!",
+          "text": "여기는 방울! 펭귄! 펭귄! 오버!",
           "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "이것저것 생각해 봤는데 너무 어려우면 저도 까먹을 것 같아서요.",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "아, 정했어요! 암호명은 펭귄!",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "뜻은… 같이 밥 먹어요!",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "방울이 무전기를 입가에 대고 심각한 표정을 짓는다.",
-          "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -34222,10 +35597,85 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "penguin",
-          "text": "여기는 방울. 펭귄, 펭귄. …푸흡!",
+          "who": "narr",
+          "text": "광장까지 뛰었다. 방울이 빵 두 개를 들고 있었다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "와, 진짜 빨리 오셨다!",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "숨을 고르며 쳐다봤다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "우리 둘만 아는 암호예요! 뜻은… 같이 밥 먹어요!",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "어제 정했는데… 앗. 말씀을 안 드렸네요.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "벤치에 나란히 앉아 빵을 먹었다.",
+          "visual": {
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -34240,7 +35690,85 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "어때요? 아무도 모를 것 같죠?",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "뭉치가 불쑥 고개를 내밀었다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "left",
+                "art": "clean:penguin",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "펭귄이야? 나도 먹을래!",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "left",
+                "art": "clean:penguin",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "…….",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "left",
+                "art": "clean:penguin",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "새로 정해요. 이번엔 귓속말로요.",
+          "visual": {
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -34257,9 +35785,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_04",
-    "source": "work/base-remaster/cast/penguin.md:221 #2447deb8e942f238",
+    "source": "work/base-remaster/cast/penguin.md:221 #224583d4ef407040",
     "data": {
-      "title": "br_penguin_bond_04",
+      "title": "수신 양호",
       "trigger": "event",
       "priority": 168,
       "condition": {
@@ -34310,7 +35838,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "방울이 휴대 무전기를 손에 쥔 채 잠깐 조용해진다.",
+          "text": "방울이 무전기를 쥔 채 잠깐 조용했다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -34325,7 +35853,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "저, 통신실에 혼자 있을 때 대답 없는 무전을 사흘 들었거든요.",
+          "text": "저 기지에 혼자 있을 때요.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -34333,14 +35861,44 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "그때는 누가 그냥 여보세요, 한마디만 해 줬으면 좋겠다고 생각했어요.",
+          "text": "아무리 불러도 무전에 대답이 없었거든요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "누가 그냥 ‘여보세요’ 한마디만 해 줬으면 했어요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "그래서 아직도 무전기에서 사람 소리가 나면 좋아요.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -34355,7 +35913,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "방울이 고개를 들고 지휘관에게 미소 짓는다.",
+          "text": "조금 떨어져서 내 무전기 버튼을 눌렀다. 치직, 치직.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -34369,8 +35927,8 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "penguin",
-          "text": "그래서 저는 아직도 무전기에서 사람 목소리가 들리면 기분이 좋아요.",
+          "who": "narr",
+          "text": "방울이 눈을 크게 떴다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -34378,14 +35936,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "지휘관님 목소리면 더 좋고요!",
+          "text": "……수신 양호!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -34393,7 +35951,52 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "지휘관님이면 더 좋고요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "……한 번만 더요. 오버!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "그날 버튼을 스무 번쯤 눌렀다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
               }
             ]
           }
@@ -34404,9 +36007,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_penguin_bond_05",
-    "source": "work/base-remaster/cast/penguin.md:249 #857712a9e93cf2d9",
+    "source": "work/base-remaster/cast/penguin.md:249 #44cd028fb4346285",
     "data": {
-      "title": "br_penguin_bond_05",
+      "title": "오늘 제일 좋은 소식",
       "trigger": "event",
       "priority": 169,
       "condition": {
@@ -34457,9 +36060,9 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "하루 동안 지휘관과 마을을 돌아다니던 방울이 해 질 무렵 벤치에 나란히 앉는다.",
+          "text": "하루 종일 방울과 마을을 돌았다. 해 질 무렵 벤치에 앉았다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -34474,7 +36077,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "지휘관님, 오늘 뭉치가 빵 반으로 나누던 거 보셨어요?",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -34487,9 +36090,39 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "크기가 다르다고 큰 쪽에서 조금씩 떼어 먹다가 결국 둘 다 작아졌잖아요!",
+          "text": "크기가 다르다고 큰 쪽에서 조금씩 떼어 먹다가….",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "결국 둘 다 작아졌잖아요!",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "그리고 모루 언니가 곰 인형 빨래하시는데요.",
+          "visual": {
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -34502,15 +36135,30 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "그리고 모루 언니가 곰 인형 빨래하시는데요, 제가 도와드릴까요 했더니 엄청 진지하게 인형마다 세탁 방법이 다르다고 하시는 거예요!",
+          "text": "제가 도와드릴까요 했더니 엄청 진지하게요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
                 "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "인형마다 세탁 방법이 다르다고 하시는 거예요!",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "signature"
               }
             ]
           }
@@ -34519,7 +36167,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "하하! 오늘 진짜 재미있는 일 많았어요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -34532,9 +36180,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "한참 웃던 방울이 문득 무언가 떠올린 듯 지휘관을 바라본다.",
+          "text": "한참 웃던 방울이 문득 나를 바라봤다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -34549,7 +36197,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "아! 제일 좋은 소식을 빼먹었네요.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -34562,15 +36210,15 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "오늘 마을에서 지휘관님이랑 제일 오래 같이 있었던 사람이 저예요!",
+          "text": "오늘 마을에서 지휘관님이랑 제일 오래 있었던 사람이 저예요!",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "center",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -34579,7 +36227,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "penguin",
           "text": "헤헤. 저한테는 그게 제일 좋은 소식인데요?",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-plaza-bench",
             "actors": [
               {
                 "who": "penguin",
@@ -35471,13 +37119,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_penguin_daily_09"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:penguin"
             }
@@ -35691,13 +37332,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:penguin"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_penguin_daily_12"
             }
           },
           {
@@ -36015,13 +37649,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_penguin_daily_16"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-owned",
               "id": "mate:cat"
             }
@@ -36099,13 +37726,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:penguin"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_penguin_daily_17"
             }
           },
           {
@@ -36246,6 +37866,121 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:penguin",
                 "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_penguin_daily_20",
+    "source": "work/base-remaster/cast/penguin.md:852 #aa8cd9b278429872",
+    "data": {
+      "title": "br_penguin_daily_20",
+      "trigger": "event",
+      "priority": 707,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:penguin"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:penguin"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 15
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "방울의 무전기가 온종일 조용했다.",
+          "visual": {
+            "background": "town-comms",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "오늘은 좋은 소식 없냐고요?",
+          "visual": {
+            "background": "town-comms",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "다들 평소처럼 지내고 있잖아요.",
+          "visual": {
+            "background": "town-comms",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "저는 그것도 좋아요.",
+          "visual": {
+            "background": "town-comms",
+            "actors": [
+              {
+                "who": "penguin",
+                "slot": "center",
+                "art": "clean:penguin",
+                "expression": "happy"
               }
             ]
           }
@@ -37690,9 +39425,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_cat_bond_01",
-    "source": "work/base-remaster/cast/cat.md:149 #7c4424faec83a200",
+    "source": "work/base-remaster/cast/cat.md:149 #39f0eb0ce327fb2d",
     "data": {
-      "title": "br_cat_bond_01",
+      "title": "완벽한 배식",
       "trigger": "event",
       "priority": 194,
       "condition": {
@@ -37727,7 +39462,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "쪽지가 주민들에게 간식을 나눠 주고, 지휘관이 마지막 접시를 건넨다.",
+          "text": "쪽지가 간식을 나눠 줬다. 마지막 접시를 건네줬다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -37739,9 +39474,9 @@ export const productNarrativeDefinitions=()=>([
               },
               {
                 "who": "resident",
-                "art": "fullbody.resident.vn.base",
-                "expression": "normal",
-                "slot": "right"
+                "slot": "right",
+                "art": "clean:resident",
+                "expression": "normal"
               }
             ]
           }
@@ -37756,14 +39491,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 쪽지 앞의 빈 접시를 가리킨다.",
+          "text": "쪽지 앞의 빈 접시를 가리켰다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -37786,14 +39521,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 자신의 간식을 반으로 나눈다.",
+          "text": "내 간식을 반으로 나눴다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -37816,7 +39551,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -37827,9 +39562,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_cat_bond_02",
-    "source": "work/base-remaster/cast/cat.md:177 #61248c314ff8a8b8",
+    "source": "work/base-remaster/cast/cat.md:177 #52456f631bec7595",
     "data": {
-      "title": "br_cat_bond_02",
+      "title": "업무 참고 자료",
       "trigger": "event",
       "priority": 195,
       "condition": {
@@ -37864,7 +39599,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "쪽지가 수첩을 펼쳐 지휘관에게 보여 준다.",
+          "text": "쪽지가 수첩을 펼쳐 보여 줬다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -37879,7 +39614,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "지휘관님의 판단 기준을 알아 두면 보고서나 작전 계획을 만들 때 도움이 되거든요.",
+          "text": "지휘관님의 판단 기준을 알아 두면 도움이 되거든요.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -37894,7 +39629,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "지난번에 보고서를 열 장 드렸더니 마지막 장부터 보시더라고요.",
+          "text": "보고서나 작전 계획을 만들 때요.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -37909,7 +39644,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "그래서 결론을 첫 장으로 옮겼더니 이번에는 첫 장만 보고 돌려주셨어요. …다음부터는 한 장으로 준비하겠습니다!",
+          "text": "지난번에 보고서를 열 장 드렸더니, 마지막 장부터 보시더라고요.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -37918,13 +39653,43 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:cat",
                 "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "그래서 결론을 첫 장으로 옮겼더니, 이번에는 첫 장만 보시고요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "…다음부터는 한 장으로 준비하겠습니다!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 수첩 뒤쪽을 넘기다가 멈춘다. 다른 페이지보다 글씨가 훨씬 크다.",
+          "text": "수첩 뒤쪽을 넘기다가 멈췄다. 글씨가 훨씬 컸다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -37947,14 +39712,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "cat",
-          "text": "어제는 일정표를 보고 양손으로 엄지를 들어 주셨어요. 평소에는 한 손인데요!",
+          "text": "어제는 일정표를 보고 양손으로 엄지를 들어 주셨어요.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -37962,14 +39727,29 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "평소에는 한 손인데요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "쪽지가 그 기록 옆에 작은 별을 하나 더 그린다.",
+          "text": "쪽지가 그 기록 옆에 작은 별을 하나 더 그렸다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -38003,9 +39783,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_cat_bond_03",
-    "source": "work/base-remaster/cast/cat.md:205 #2216301fa29cdb39",
+    "source": "work/base-remaster/cast/cat.md:205 #eac5364f741f58c6",
     "data": {
-      "title": "br_cat_bond_03",
+      "title": "회의가 즐거운 이유",
       "trigger": "event",
       "priority": 196,
       "condition": {
@@ -38039,7 +39819,7 @@ export const productNarrativeDefinitions=()=>([
             "kind": "fact",
             "fact": {
               "kind": "scene-seen",
-              "id": "dawn1_3"
+              "id": "narrative-scene:deulkkak"
             }
           }
         ]
@@ -38047,7 +39827,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "마을 행정부 회의가 끝난다. 쪽지가 수정 표시로 빼곡해진 계획서를 들고 다가온다.",
+          "text": "마을 회의. 쪽지가 짠 새 배식 계획이 안건이었다.",
           "visual": {
             "background": "town-hq",
             "actors": [
@@ -38062,67 +39842,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "오늘 회의 정말 재미있었습니다! 제가 준비한 계획은 거의 다 바뀌었지만요.",
-          "visual": {
-            "background": "town-hq",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "쪽지가 한동안 계획서를 바라본다.",
-          "visual": {
-            "background": "town-hq",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "cat",
-          "text": "놀이공원에서 사고가 난 날에도 저는 본사에 있었습니다.",
-          "visual": {
-            "background": "town-hq",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "cat",
-          "text": "그날 회의에서 꺼내지 못한 말이 있었어요.",
-          "visual": {
-            "background": "town-hq",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "sad"
-              }
-            ]
-          }
-        },
-        {
-          "who": "cat",
-          "text": "아직도 그때 왜 그렇게 가만히 있었는지 모르겠습니다.",
+          "text": "반대하시는 분 계십니까?",
           "visual": {
             "background": "town-hq",
             "actors": [
@@ -38137,22 +39857,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "쪽지가 연필을 만지작거리며 고개를 숙인다.",
-          "visual": {
-            "background": "town-hq",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "sad"
-              }
-            ]
-          }
-        },
-        {
-          "who": "cat",
-          "text": "다들 아무 말 안 하니 저도 따라 조용히 있으면 된다고 생각했어요. 한마디라도 했어야 했는데요.",
+          "text": "조용했다. 쪽지가 한참 서 있다가 손을 들었다.",
           "visual": {
             "background": "town-hq",
             "actors": [
@@ -38166,8 +39871,59 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
+          "who": "cat",
+          "text": "반대 한 명. …접니다.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "네가 짠 거잖아!",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "left",
+                "art": "clean:cat",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
           "who": "narr",
-          "text": "쪽지가 여러 사람의 의견으로 가득한 계획서를 다시 펼친다.",
+          "text": "그제야 여기저기서 손이 올라왔다.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "회의 뒤, 쪽지가 수정 표시로 빼곡한 계획서를 안고 왔다.",
           "visual": {
             "background": "town-hq",
             "actors": [
@@ -38182,37 +39938,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "그런데 여기서는 제가 준비한 계획에도 다들 틀렸다고 해 주잖아요. 저도 그럴 수 있고요.",
-          "visual": {
-            "background": "town-hq",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "cat",
-          "text": "다 같이 더 좋은 방법을 찾는 게 이렇게 재미있을 줄 몰랐습니다.",
-          "visual": {
-            "background": "town-hq",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "쪽지가 고개를 들어 밝게 웃는다.",
+          "text": "정말 재미있었습니다! 제 계획은 거의 다 바뀌었지만요.",
           "visual": {
             "background": "town-hq",
             "actors": [
@@ -38227,7 +39953,37 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "지휘관님! 우리 앞으로도 매일 회의합시다!",
+          "text": "본사에선 다들 조용해서, 저도 조용히 있었어요.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "한마디라도 했어야 했는데요.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "쪽지가 아까 들었던 손을 내려다봤다.",
           "visual": {
             "background": "town-hq",
             "actors": [
@@ -38239,6 +39995,96 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "cat",
+          "text": "여기선 다들 틀렸다고 해 주잖아요. 저도 그럴 수 있고요.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "양손으로 엄지를 들어 보였다.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "양손! 잠깐만요, 기록하겠습니다!",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "지휘관님! 우리 앞으로도 매일 회의합시다!",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "고개를 저었다.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "반대 한 명. …그것도 기록하겠습니다.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "serious"
+              }
+            ]
+          }
         }
       ]
     }
@@ -38246,9 +40092,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_cat_bond_04",
-    "source": "work/base-remaster/cast/cat.md:233 #9edab654af5f672e",
+    "source": "work/base-remaster/cast/cat.md:233 #58feeba6b00983f4",
     "data": {
-      "title": "br_cat_bond_04",
+      "title": "계획에 없던 소풍",
       "trigger": "event",
       "priority": 197,
       "condition": {
@@ -38290,22 +40136,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "모처럼의 휴일, 보라색 계열의 사복 차림을 한 쪽지가 지휘관을 찾아온다. 손에는 여전히 두꺼운 종이 뭉치가 들려 있다.",
-          "visual": {
-            "background": "town-herb",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "cat",
-          "text": "오늘은 업무 이야기는 하지 않겠습니다! 소풍 계획서예요. 얼마 안 됩니다. 여덟 장이에요.",
+          "text": "모처럼의 휴일, 사복 차림의 쪽지가 찾아왔다.",
           "visual": {
             "background": "town-herb",
             "actors": [
@@ -38320,7 +40151,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "소풍 도중 바람에 계획서 한 장이 날아간다.",
+          "text": "손에는 여전히 두꺼운 종이 뭉치가 들려 있었다.",
           "visual": {
             "background": "town-herb",
             "actors": [
@@ -38329,6 +40160,51 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:cat",
                 "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "오늘은 업무 이야기는 하지 않겠습니다! 소풍 계획서예요.",
+          "visual": {
+            "background": "town-herb",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "얼마 안 됩니다. 여덟 장이에요.",
+          "visual": {
+            "background": "town-herb",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "소풍 도중 바람에 계획서 한 장이 날아갔다.",
+          "visual": {
+            "background": "town-herb",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "serious"
               }
             ]
           }
@@ -38343,14 +40219,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "둘이 종이를 쫓다가 꽃이 핀 마을 가장자리의 안전한 공터에 닿는다.",
+          "text": "둘이 종이를 쫓다가 꽃이 핀 공터에 닿았다.",
           "visual": {
             "background": "town-herb",
             "actors": [
@@ -38373,14 +40249,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "쪽지가 주워 든 계획서를 종이비행기로 접는다.",
+          "text": "쪽지가 주워 든 계획서를 종이비행기로 접었다.",
           "visual": {
             "background": "town-herb",
             "actors": [
@@ -38395,7 +40271,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "제가 만든 계획인데 제가 바꿔도 되잖아요. 자, 누가 더 멀리 날리나 해 봅시다!",
+          "text": "제가 만든 계획인데 제가 바꿔도 되잖아요.",
           "visual": {
             "background": "town-herb",
             "actors": [
@@ -38409,8 +40285,8 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "narr",
-          "text": "지휘관이 날린 비행기가 더 멀리 간다.",
+          "who": "cat",
+          "text": "자, 누가 더 멀리 날리나 해 봅시다!",
           "visual": {
             "background": "town-herb",
             "actors": [
@@ -38418,7 +40294,22 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "내가 날린 비행기가 더 멀리 갔다.",
+          "visual": {
+            "background": "town-herb",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "serious"
               }
             ]
           }
@@ -38433,14 +40324,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "쪽지가 새 종이로 날개를 고쳐 접고 다시 날린다. 이번에는 쪽지의 비행기가 조금 더 멀리 날아간다.",
+          "text": "날개를 고쳐 접은 쪽지의 비행기가 조금 더 멀리 날아갔다.",
           "visual": {
             "background": "town-herb",
             "actors": [
@@ -38463,14 +40354,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "쪽지가 양 주먹을 쥐고 활짝 웃는다. 두 사람은 종이를 주워 다시 접으며 한참을 더 논다.",
+          "text": "쪽지가 양 주먹을 쥐고 활짝 웃었다. 한참을 더 날렸다.",
           "visual": {
             "background": "town-herb",
             "actors": [
@@ -38478,7 +40369,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -38504,9 +40395,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_cat_bond_05",
-    "source": "work/base-remaster/cast/cat.md:261 #c2a0d7493ab84132",
+    "source": "work/base-remaster/cast/cat.md:261 #a854f6fbd50c749e",
     "data": {
-      "title": "br_cat_bond_05",
+      "title": "공동 기획자",
       "trigger": "event",
       "priority": 198,
       "condition": {
@@ -38548,7 +40439,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "쪽지가 주민들을 위한 작은 축제 계획서를 펼치고 지휘관에게 연필을 내민다.",
+          "text": "쪽지가 작은 축제 계획서를 내밀었다. 열두 장이었다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -38571,29 +40462,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 이름 대신 작은 표시를 남긴다.",
-          "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "cat",
-          "text": "좋습니다! 그럼 준비 회의를 시작하겠습니다. 자료는 열두 장입니다.",
+          "text": "작은 표시를 남겼다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -38608,9 +40484,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "며칠 뒤, 두 사람이 함께 준비한 축제가 끝난다. 주민들이 쪽지에게 박수를 보낸다.",
+          "text": "며칠 뒤, 축제가 끝나고 박수가 쏟아졌다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-lit",
             "actors": [
               {
                 "who": "cat",
@@ -38625,37 +40501,22 @@ export const productNarrativeDefinitions=()=>([
           "who": "cat",
           "text": "왜 저만 박수를 받아요? 같이 했는데!",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-lit",
             "actors": [
               {
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "쪽지가 지휘관의 손을 잡고 앞으로 나와 함께 인사한다. 박수 소리에 쪽지가 활짝 웃는다.",
+          "text": "쪽지가 내 손을 잡고 앞으로 나가 함께 인사했다.",
           "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "happy"
-              }
-            ]
-          }
-        },
-        {
-          "who": "cat",
-          "text": "헤헤. 좋네요. 정말 좋습니다!",
-          "visual": {
-            "background": "town-plaza",
+            "background": "town-lit",
             "actors": [
               {
                 "who": "cat",
@@ -38668,7 +40529,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "행사가 끝나고 둘만 남는다. 쪽지가 종이를 덧붙여 두툼해진 수첩을 꺼낸다.",
+          "text": "둘만 남자 쪽지가 두툼해진 수첩을 꺼냈다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -38683,22 +40544,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "예전에는 지휘관님 손짓 하나도 여기에 적어 뒀는데, 이제는 눈만 봐도 웬만한 건 알겠어요. 매일 같이 일했으니까요.",
-          "visual": {
-            "background": "town-lit",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "지휘관이 불룩하게 부풀어 오른 수첩 뒤쪽을 가리킨다.",
+          "text": "예전엔 지휘관님 손짓 하나도 여기 적었는데요.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -38713,7 +40559,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "아, 칭찬 기록은 계속 채우고 있습니다! 이제는 그쪽이 훨씬 많아요.",
+          "text": "이제는 눈만 봐도 웬만한 건 알겠어요.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -38721,14 +40567,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "쪽지가 기분 좋게 수첩을 덮는다.",
+          "text": "불룩한 수첩 뒤쪽을 가리켰다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -38743,7 +40589,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "이제 내일부터는 축제 준비 회의도 없겠네요. ……아쉽습니다.",
+          "text": "아, 칭찬 기록은 계속 채우고 있습니다!",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -38751,14 +40597,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
         },
         {
-          "who": "narr",
-          "text": "쪽지가 잠시 생각하다 지휘관을 바라본다.",
+          "who": "cat",
+          "text": "내일부터는 준비 회의도 없겠네요. ……아쉽습니다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -38766,7 +40612,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -38781,14 +40627,29 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 고개를 끄덕이자 쪽지가 활짝 웃는다.",
+          "text": "고개를 끄덕였다.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "만장일치로 통과됐습니다!",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -38797,6 +40658,21 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:cat",
                 "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "…그런데 만나서 뭘 하죠? 자료를 준비하겠습니다.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "serious"
               }
             ]
           }
@@ -39249,13 +41125,6 @@ export const productNarrativeDefinitions=()=>([
             "kind": "fact",
             "fact": {
               "kind": "scene-seen",
-              "id": "narrative-scene:br_cat_daily_03"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
               "id": "dawn1_5"
             }
           },
@@ -39325,13 +41194,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:cat"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_cat_daily_04"
             }
           },
           {
@@ -39855,13 +41717,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_cat_daily_14"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:cat"
             }
@@ -39925,13 +41780,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:cat"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_cat_daily_15"
             }
           },
           {
@@ -40111,6 +41959,306 @@ export const productNarrativeDefinitions=()=>([
           "text": "색종이는 보라색이 좋습니다. 이유요? 그냥 예쁘잖아요.",
           "visual": {
             "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_cat_daily_10",
+    "source": "work/base-remaster/cast/cat.md:616 #bec72240f51d10bb",
+    "data": {
+      "title": "br_cat_daily_10",
+      "trigger": "event",
+      "priority": 708,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:cat"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:cat"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 15
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "쪽지 옆에 돗자리와 도시락이 쌓여 있었다.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "소풍 준비는 다 끝났어요.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "…참가자를 모집하는 걸 깜빡했군요.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "serious"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_cat_daily_11",
+    "source": "work/base-remaster/cast/cat.md:642 #c472ed7aea988f74",
+    "data": {
+      "title": "br_cat_daily_11",
+      "trigger": "event",
+      "priority": 709,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:cat"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:cat"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 15
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "쪽지가 종이를 한 장씩 팔랑여 보고 있었다.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "이건 결재 서류가 아닙니다.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "잘 날아가는 종이를 골라 놓은 거예요.",
+          "visual": {
+            "background": "town-hq",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_cat_daily_13",
+    "source": "work/base-remaster/cast/cat.md:694 #ce8e71a4ddaf19b9",
+    "data": {
+      "title": "br_cat_daily_13",
+      "trigger": "event",
+      "priority": 710,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:cat"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:cat"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 55
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "광장 저쪽에서 박수 소리가 들려왔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "박수 소리가 마음에 들어요.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "center",
+                "art": "clean:cat",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "모두 기다리던 일이 잘 끝났다는 소리잖아요.",
+          "visual": {
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "cat",
@@ -40717,9 +42865,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_01",
-    "source": "work/base-remaster/cast/sprite.md:129 #fb777a0df4e49539",
+    "source": "work/base-remaster/cast/sprite.md:129 #4def987285302b43",
     "data": {
-      "title": "br_sprite_bond_01",
+      "title": "세상에서 제일 큰 개구리",
       "trigger": "event",
       "priority": 219,
       "condition": {
@@ -40753,25 +42901,25 @@ export const productNarrativeDefinitions=()=>([
       },
       "frames": [
         {
-          "who": "narr",
-          "text": "이슬이 연못 옆에서 손짓한다.",
-          "visual": {
-            "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
           "who": "sprite",
           "text": "지휘관! 빨리 와 봐! 진짜 큰 거 찾았어!",
           "visual": {
-            "background": "p04-forest",
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 내 손에 커다란 개구리를 올려놓았다.",
+          "visual": {
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "sprite",
@@ -40784,9 +42932,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "잎 위의 커다란 개구리가 폴짝 뛰자 지휘관이 한 발 물러난다.",
+          "text": "개구리가 폴짝 뛰었다. 한 발 물러났다.",
           "visual": {
-            "background": "p04-forest",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "sprite",
@@ -40801,7 +42949,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "푸하하! 너도 깜짝 놀라는구나!",
           "visual": {
-            "background": "p04-forest",
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "sprite",
@@ -40813,10 +42961,25 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "narr",
-          "text": "이슬이 개구리와 조금 떨어져 쪼그려 앉는다.",
+          "who": "sprite",
+          "text": "마을에선 친해지면 개구리를 준다며?",
           "visual": {
-            "background": "p04-forest",
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "고개를 저었다.",
+          "visual": {
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "sprite",
@@ -40829,15 +42992,111 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "여기서 보면 안 도망가. 다음에 또 찾으면 너부터 부를게!",
+          "text": "……뭉치가 그랬는데.",
           "visual": {
-            "background": "p04-forest",
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "저쪽에서 뭉치가 배를 잡고 웃고 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……이슬은 이 일을 기억할 것입니다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "개구리를 돌려주려 하자 이슬이 손을 막았다.",
+          "visual": {
+            "background": "town-plaza",
             "actors": [
               {
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
                 "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "그건 너 가져. 제일 큰 거란 말이야.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "다음에 또 찾으면 너부터 부를게!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "뭉치 건 지금 잡으러 갈 거야.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
               }
             ]
           }
@@ -40848,9 +43107,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_02",
-    "source": "work/base-remaster/cast/sprite.md:158 #9bea4678e3f7d528",
+    "source": "work/base-remaster/cast/sprite.md:158 #85d0ce469825e2cc",
     "data": {
-      "title": "br_sprite_bond_02",
+      "title": "비 오는 날의 탐험",
       "trigger": "event",
       "priority": 220,
       "condition": {
@@ -40885,7 +43144,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "빗소리를 듣고 이슬이 벌떡 일어난다.",
+          "text": "빗소리가 나자 이슬이 벌떡 일어났다.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40908,14 +43167,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "이슬은 지휘관과 비를 피할 수 있는 곳에서 물웅덩이 옆의 버섯을 구경한다.",
+          "text": "따라간 곳에는 버섯이 줄지어 올라와 있었다.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40930,7 +43189,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "저거 봐! 아까는 없었는데 벌써 올라왔어.",
+          "text": "얘가 모루! 제일 튼튼해.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40945,7 +43204,52 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "맑은 날엔 어디에나 사람이 있잖아. 비 오는 날엔 이런 걸 우리끼리 볼 수 있어.",
+          "text": "얘는 나비. 맨날 누워 있어.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "얘는 뭉치. 제일 시끄럽게 생겼지?",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "구석의 버섯을 가리켰다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "그건 지휘관! 제일 늦게 나왔어.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40960,7 +43264,22 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "이슬이 양팔을 펴고 웃는다.",
+          "text": "그 옆에 조그만 게 하나 더 붙어 있었다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "아, 그건 나야. 매번 거기 나더라.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40975,7 +43294,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "다음에 비 오면 또 같이 나오자!",
+          "text": "비 오는 날엔 이런 걸 우리끼리 볼 수 있어.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40987,6 +43306,36 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "sprite",
+          "text": "다음에 비 오면 또 같이 나오자!",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "뭉치한텐 비밀이야. 들으면 시끄러워.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
         }
       ]
     }
@@ -40994,9 +43343,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_03",
-    "source": "work/base-remaster/cast/sprite.md:187 #0a3268961c5ce44d",
+    "source": "work/base-remaster/cast/sprite.md:187 #cbe76ba1ff8b4adf",
     "data": {
-      "title": "br_sprite_bond_03",
+      "title": "주인 있는 보물",
       "trigger": "event",
       "priority": 221,
       "condition": {
@@ -41031,7 +43380,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "이슬이 광장에서 예쁜 돌을 주워 모은다. 지휘관은 작은 손수건을 찾느라 주위를 살핀다.",
+          "text": "손수건이 안 보였다. 광장을 두 바퀴째 돌았다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -41046,7 +43395,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "뭐 찾아? 아까 저쪽에 천 같은 게 있었는데!",
+          "text": "뭐 찾아? 나 그런 거 잘 찾아!",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -41054,14 +43403,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "이슬이 바구니를 내려놓고 지휘관과 함께 주변을 살핀다. 접힌 손수건을 발견해 건넨다.",
+          "text": "손으로 네모를 그려 보였다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -41076,7 +43425,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "이거 맞지?",
+          "text": "네모? 하얀 거? 구석에 파란 줄 있고?",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -41091,7 +43440,67 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "지휘관이 손수건을 털어 접는다.",
+          "text": "고개를 끄덕였다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 보물 바구니를 슬그머니 등 뒤로 숨겼다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……주인 있는 거였어?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "손수건은 예쁜 돌을 곱게 싸고 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 돌을 꺼내고 손수건을 탈탈 털어 내밀었다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -41114,14 +43523,29 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "내 보물도 하나 줄게. 골라!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "이슬은 바구니를 다시 든다.",
+          "text": "하나를 집었다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -41136,7 +43560,52 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "내 보물도 보여 줄게. 이 돌은 개구리 얼굴 닮았어!",
+          "text": "그건 안 돼.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "다른 걸 집었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……그것도.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 개구리처럼 생긴 돌을 내 손에 쥐여 줬다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -41148,6 +43617,21 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "sprite",
+          "text": "이거! 너 닮았어.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
         }
       ]
     }
@@ -41155,9 +43639,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_04",
-    "source": "work/base-remaster/cast/sprite.md:216 #5d1d65817052bf9d",
+    "source": "work/base-remaster/cast/sprite.md:216 #b409410be333f8e2",
     "data": {
-      "title": "br_sprite_bond_04",
+      "title": "가족의 이름",
       "trigger": "event",
       "priority": 222,
       "condition": {
@@ -41192,54 +43676,24 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "이슬이 평소와 달리 말없이 추모비를 닦는다. 지휘관이 옆에 놓인 천을 집는다.",
+          "text": "이슬이 평소와 달리 말없이 추모비를 닦고 있었다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "sprite",
-          "text": "여기는 내가 닦을게. 다른 데 부탁해.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "두 사람은 각자의 자리를 닦는다. 이슬은 비석의 한 부분에서 손을 멈춘다.",
+          "text": "옆에 놓인 천을 집었다.",
           "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "sprite",
-          "text": "우리 가족 이름이 여기 있어. 3년 전 사고 때 잃었어.",
-          "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -41252,9 +43706,24 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "원래 우리 가족은 산에서 살았어. 여기는 함께 닦아 왔고.",
+          "text": "여기는 내가 닦을게. 다른 데 부탁해.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "우리 가족 이름이 여기 있거든.",
+          "visual": {
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -41267,9 +43736,54 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "지휘관은 이름을 묻지 않고 옆을 계속 닦는다.",
+          "text": "이름을 묻지 않고 옆을 닦았다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 내가 닦은 데를 들여다봤다.",
+          "visual": {
+            "background": "p04-memorial-clean",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……여기, 다시.",
+          "visual": {
+            "background": "p04-memorial-clean",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "다시 닦았다. 이슬이 조금 웃었다.",
+          "visual": {
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -41284,7 +43798,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "고마워. 혼자 할 때보다 훨씬 좋다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
@@ -41299,13 +43813,13 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "다음에 올 땐 천 두 장 가져오자.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-memorial-clean",
             "actors": [
               {
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -41316,9 +43830,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_05",
-    "source": "work/base-remaster/cast/sprite.md:245 #f1afd88b194e75a6",
+    "source": "work/base-remaster/cast/sprite.md:245 #5b57cadbc6b2116b",
     "data": {
-      "title": "br_sprite_bond_05",
+      "title": "우리 집에 가자",
       "trigger": "event",
       "priority": 223,
       "condition": {
@@ -41353,7 +43867,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "이슬이 지휘관을 숲속 작은 거처로 데려간다. 입구에는 새로 정리한 자리가 하나 더 있다.",
+          "text": "이슬을 따라 숲속 작은 집에 갔다.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -41376,6 +43890,21 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "나뭇잎을 폭신하게 깔아 둔 자리였다. 앉았다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -41383,7 +43912,82 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "이슬이 바구니에서 마을에서 챙긴 빵 두 조각을 꺼내 나눈다.",
+          "text": "엉덩이가 축축했다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "푸하하! 거기 아직 덜 말랐는데!",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 정색하고 나 대신 말했다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "지휘관은 이 일을 기억할 것입니다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "…맞지?",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "고개를 끄덕였다. 이슬이 빵 두 개를 꺼냈다.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -41427,21 +44031,6 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "narr",
-          "text": "지휘관이 빵을 받아 이슬 옆에 앉는다.",
-          "visual": {
-            "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
           "who": "sprite",
           "text": "지휘관, 나한테 넌 이제 가족이야.",
           "visual": {
@@ -41451,14 +44040,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "sprite",
-          "text": "다음에 숲 갈 때도 같이 가자! 늦으면 내 몫도 남겨 두고!",
+          "text": "그러니까 늦으면 네 것도 내가 먹을 거야!",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -41466,7 +44055,22 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "그러면서 큰 쪽을 내 앞에 놓았다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
               }
             ]
           }
@@ -42026,13 +44630,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_sprite_daily_05"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "no-alarm"
             }
           },
@@ -42089,13 +44686,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:sprite"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_sprite_daily_06"
             }
           },
           {
@@ -42305,13 +44895,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:sprite"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_sprite_daily_09"
             }
           },
           {
@@ -42801,13 +45384,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_sprite_daily_17"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "no-alarm"
             }
           },
@@ -42906,6 +45482,206 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "center",
                 "art": "clean:sprite",
                 "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_sprite_daily_12",
+    "source": "work/base-remaster/cast/sprite.md:641 #d2c840b6f7388ac1",
+    "data": {
+      "title": "br_sprite_daily_12",
+      "trigger": "event",
+      "priority": 711,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:sprite"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:sprite"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 15
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "이슬이 하늘을 올려다보며 비를 기다렸다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "맑은 날엔 어디에나 사람이 있잖아.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "비 오는 날이 더 재밌어.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_sprite_daily_18",
+    "source": "work/base-remaster/cast/sprite.md:797 #91250bed5bb9af81",
+    "data": {
+      "title": "br_sprite_daily_18",
+      "trigger": "event",
+      "priority": 712,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:sprite"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:sprite"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 55
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "이슬이 나뭇잎 하나를 내밀었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "이 잎은 예뻐서 주웠어.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "쓸모는 없어!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "signature"
               }
             ]
           }
@@ -43251,9 +46027,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_newt_bond_01",
-    "source": "work/base-remaster/cast/newt.md:126 #ff2c085195a29c38",
+    "source": "work/base-remaster/cast/newt.md:126 #0b498a0d458808b7",
     "data": {
-      "title": "br_newt_bond_01",
+      "title": "드디어 알아주는 사람이!",
       "trigger": "event",
       "priority": 245,
       "condition": {
@@ -43288,7 +46064,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "저녁 식사 자리. 영차가 술잔을 내려놓고 진지한 표정을 짓는다.",
+          "text": "저녁 식사 자리. 영차가 술잔을 내려놓고 진지해졌다.",
           "visual": {
             "background": "town-dining",
             "actors": [
@@ -43296,7 +46072,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -43311,7 +46087,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -43326,14 +46102,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "주변이 조용하다. 지휘관이 결국 웃음을 터뜨린다.",
+          "text": "주변이 조용했다. 결국 웃음이 터졌다.",
           "visual": {
             "background": "town-dining",
             "actors": [
@@ -43356,14 +46132,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "영차가 주머니에서 작은 수첩을 꺼낸다. 아재 개그가 빼곡하다.",
+          "text": "영차가 작은 수첩을 꺼냈다. 아재 개그가 빼곡했다.",
           "visual": {
             "background": "town-dining",
             "actors": [
@@ -43386,14 +46162,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 슬그머니 자리에서 일어난다.",
+          "text": "슬그머니 자리에서 일어났다.",
           "visual": {
             "background": "town-dining",
             "actors": [
@@ -43416,7 +46192,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -43427,9 +46203,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_newt_bond_02",
-    "source": "work/base-remaster/cast/newt.md:155 #a37661605f09ab32",
+    "source": "work/base-remaster/cast/newt.md:155 #e92c72b96d1033e3",
     "data": {
-      "title": "br_newt_bond_02",
+      "title": "반장 전용 술상",
       "trigger": "event",
       "priority": 246,
       "condition": {
@@ -43464,7 +46240,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "지휘관이 영차에게 작은 목재 술상을 건넨다. 다리 길이가 맞지 않아 자꾸 흔들린다.",
+          "text": "영차에게 작은 나무 술상을 건넸다. 다리가 흔들렸다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43487,14 +46263,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "영차가 빈 잔을 올려놓자 잔이 기우뚱한다.",
+          "text": "영차가 빈 잔을 올려놓자 잔이 기우뚱했다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43509,7 +46285,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "newt",
-          "text": "허허허! 술 한 방울 안 마셨는데 벌써 세상이 기우는구먼!",
+          "text": "허허허! 술 한 방울 안 마셨는데, 벌써 세상이 기우는구먼!",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43517,14 +46293,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 술상을 도로 가져가려 하자 영차가 재빨리 붙잡는다.",
+          "text": "술상을 도로 가져가려 하자 영차가 재빨리 붙잡았다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43532,7 +46308,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -43547,14 +46323,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "영차가 공구를 가져와 다리 길이를 맞추는 방법을 가르쳐 준다. 둘이 술상을 고친다.",
+          "text": "영차가 다리 맞추는 법을 가르쳐 줬다. 같이 고쳤다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43569,7 +46345,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "newt",
-          "text": "처음 만든 게 이 정도면 잘한 걸세. 내 첫 의자는 앉자마자 부서졌어!",
+          "text": "처음 만든 게 이 정도면 잘한 걸세.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43583,8 +46359,23 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
+          "who": "newt",
+          "text": "내 첫 의자는 앉자마자 부서졌어!",
+          "visual": {
+            "background": "town-workshop",
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
           "who": "narr",
-          "text": "영차가 술상 아래에 '영차 전용'이라고 큼지막하게 적는다.",
+          "text": "영차가 술상 아래에 ‘영차 전용’이라고 큼지막하게 적었다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43607,7 +46398,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -43618,9 +46409,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_newt_bond_03",
-    "source": "work/base-remaster/cast/newt.md:184 #4b8ffd989e189bb3",
+    "source": "work/base-remaster/cast/newt.md:184 #446e86199df055aa",
     "data": {
-      "title": "br_newt_bond_03",
+      "title": "아줌마를 놀리면 안 돼",
       "trigger": "event",
       "priority": 247,
       "condition": {
@@ -43655,7 +46446,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "마을의 작은 잔치가 끝났다. 영차가 빈 그릇을 모으는데 지휘관이 꽃 한 송이를 내민다.",
+          "text": "마을 잔치가 끝났다. 그릇을 모으는 영차에게 꽃을 내밀었다.",
           "visual": {
             "background": "town-night",
             "actors": [
@@ -43678,14 +46469,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 꽃을 다시 내민다.",
+          "text": "꽃을 다시 내밀었다.",
           "visual": {
             "background": "town-night",
             "actors": [
@@ -43708,14 +46499,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "영차가 꽃을 받아 들고 시선을 피한다.",
+          "text": "영차가 꽃을 받아 들고 시선을 피했다.",
           "visual": {
             "background": "town-night",
             "actors": [
@@ -43723,7 +46514,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -43738,24 +46529,17 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "다음 날 영차의 작업대에 작은 꽃병이 놓여 있다.",
+          "text": "다음 날 영차의 작업대에 작은 꽃병이 놓여 있었다.",
           "visual": {
             "background": "town-workshop",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
+            "actors": []
           }
         }
       ]
@@ -43764,9 +46548,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_newt_bond_04",
-    "source": "work/base-remaster/cast/newt.md:213 #7e337a2727060eec",
+    "source": "work/base-remaster/cast/newt.md:213 #efb92872a69821bc",
     "data": {
-      "title": "br_newt_bond_04",
+      "title": "오늘은 쉬어도 되겠군",
       "trigger": "event",
       "priority": 248,
       "condition": {
@@ -43800,7 +46584,7 @@ export const productNarrativeDefinitions=()=>([
             "kind": "fact",
             "fact": {
               "kind": "scene-seen",
-              "id": "dawn1_5"
+              "id": "narrative-scene:c02p04_evidence"
             }
           }
         ]
@@ -43808,7 +46592,22 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "작업을 마친 영차가 다시 공구함을 챙긴다. 지휘관이 점검을 마친 서류를 보여 준다.",
+          "text": "작업을 마친 영차가 공구함을 또 챙겼다.",
+          "visual": {
+            "background": "town-workshop",
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "점검을 마친 서류를 보여 줬다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43831,6 +46630,36 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "공구함 위에 앉았다.",
+          "visual": {
+            "background": "town-workshop",
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "newt",
+          "text": "거참, 고집도 세구먼. 잠깐이면 된다니까!",
+          "visual": {
+            "background": "town-workshop",
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
                 "expression": "normal"
               }
             ]
@@ -43838,7 +46667,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "지휘관이 공구함을 받아 내려놓는다.",
+          "text": "비키지 않았다. 영차가 공구함을 한참 바라봤다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43846,14 +46675,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "newt",
-          "text": "거 참, 고집도 세구먼. 잠깐이면 된다니까!",
+          "text": "점검 미루는 도장은 내가 찍었는데, 그날 난 비번이었지.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43861,29 +46690,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "영차가 공구함을 바라보다가 말을 꺼낸다.",
-          "visual": {
-            "background": "town-workshop",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "newt",
-          "text": "3년 전 점검 연기 서류에 도장을 찍은 게 나였네. 사고가 난 날은 내 비번이었고.",
+          "text": "그 뒤로 쉬는 게 무서웠어.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43891,14 +46705,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "newt",
-          "text": "그 뒤로 쉬는 게 무서웠어. 내가 없는 동안 또 무슨 일이 생길까 봐.",
+          "text": "내가 없는 동안 또 무슨 일이 생길까 봐.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43913,7 +46727,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "지휘관이 점검을 마친 서류를 다시 내밀고 영차의 손을 잡는다.",
+          "text": "서류를 다시 내밀고 영차의 손을 잡았다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43921,7 +46735,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -43943,7 +46757,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "영차가 웃으려다가 눈물을 흘린다. 팔에 감은 수건으로 눈가를 닦는다.",
+          "text": "영차가 웃으려다 눈물을 흘렸다. 수건으로 눈가를 닦았다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -43951,7 +46765,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -43966,14 +46780,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "영차가 한참 동안 지휘관의 손을 놓지 않는다.",
+          "text": "영차는 한참 동안 내 손을 놓지 않았다.",
           "visual": {
             "background": "town-workshop",
             "actors": [
@@ -44007,9 +46821,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_newt_bond_05",
-    "source": "work/base-remaster/cast/newt.md:242 #8f5b420dd7bf2f93",
+    "source": "work/base-remaster/cast/newt.md:242 #ac07e53a2446d5e1",
     "data": {
-      "title": "br_newt_bond_05",
+      "title": "이런 아줌마가 뭐가 좋다고",
       "trigger": "event",
       "priority": 249,
       "condition": {
@@ -44067,14 +46881,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 엄지를 치켜세우자 영차가 신이 나서 한 바퀴 돌아 보인다.",
+          "text": "엄지를 치켜세우자 영차가 신이 나서 한 바퀴 돌았다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -44082,7 +46896,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -44097,14 +46911,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "영차가 동료들이 모여 있는 광장을 가리킨다. 지휘관은 영차의 옆에 앉는다.",
+          "text": "영차가 동료들이 모인 광장을 가리켰다. 영차 옆에 앉았다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -44142,14 +46956,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "지휘관이 영차에게 조금 더 가까이 앉는다.",
+          "text": "영차에게 조금 더 가까이 앉았다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -44172,14 +46986,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "영차의 얼굴이 붉어진다.",
+          "text": "영차의 얼굴이 붉어졌다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -44187,7 +47001,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "happy"
+                "expression": "signature"
               }
             ]
           }
@@ -44202,14 +47016,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "영차가 지휘관을 자기 쪽으로 끌어당겨 꼭 안아 준다.",
+          "text": "영차가 나를 끌어당겨 꼭 안아 줬다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -44232,7 +47046,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "center",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -44752,13 +47566,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_newt_daily_04"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:newt"
             }
@@ -45047,13 +47854,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:newt"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_newt_daily_08"
             }
           },
           {
@@ -45352,13 +48152,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_newt_daily_13"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:newt"
             }
@@ -45497,13 +48290,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:newt"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_newt_daily_15"
             }
           },
           {
@@ -45657,13 +48443,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_newt_daily_17"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:newt"
             }
@@ -45734,13 +48513,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:newt"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_newt_daily_18"
             }
           },
           {
@@ -45852,6 +48624,106 @@ export const productNarrativeDefinitions=()=>([
           "text": "오늘은 반장 노릇 그만하게. 여기선 자네가 뭘 잘하든 못하든 상관없으니.",
           "visual": {
             "background": "town-plaza",
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_newt_daily_11",
+    "source": "work/base-remaster/cast/newt.md:627 #89b869a6571b19fc",
+    "data": {
+      "title": "br_newt_daily_11",
+      "trigger": "event",
+      "priority": 713,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:newt"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:newt"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 15
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "영차가 안주 접시를 내 앞으로 밀었다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "newt",
+          "text": "허허, 오늘 안주가 기가 막히구먼!",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "newt",
+          "text": "술 안 마시는 양반도 이건 꼭 먹어 보게.",
+          "visual": {
+            "background": "town-dining",
             "actors": [
               {
                 "who": "newt",
@@ -46204,9 +49076,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_01",
-    "source": "work/base-remaster/cast/puppy.md:149 #ed4ebea90b8a3cdd",
+    "source": "work/base-remaster/cast/puppy.md:149 #83718794c4258fdb",
     "data": {
-      "title": "br_puppy_bond_01",
+      "title": "구조비 청구서",
       "trigger": "event",
       "priority": 273,
       "condition": {
@@ -46241,7 +49113,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "짤랑이 기다렸다는 듯 종이를 내민다.",
+          "text": "짤랑이 기다렸다는 듯 종이를 내밀었다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46249,7 +49121,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -46264,14 +49136,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "짤랑이 청구서를 다시 읽는다.",
+          "text": "짤랑이 청구서를 다시 읽었다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46294,14 +49166,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "짤랑이 종이를 재빨리 뒤로 숨긴다.",
+          "text": "짤랑이 종이를 재빨리 뒤로 숨겼다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46309,7 +49181,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -46324,7 +49196,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -46335,9 +49207,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_02",
-    "source": "work/base-remaster/cast/puppy.md:177 #51d271dbcf99e346",
+    "source": "work/base-remaster/cast/puppy.md:177 #707d57069b7acfc1",
     "data": {
-      "title": "br_puppy_bond_02",
+      "title": "짤랑의 보물 상자",
       "trigger": "event",
       "priority": 274,
       "condition": {
@@ -46372,7 +49244,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "짤랑이 작은 상자 뚜껑을 열어 동전을 하나씩 늘어놓는다.",
+          "text": "짤랑이 작은 상자를 열어 동전을 하나씩 늘어놓았다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46395,7 +49267,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -46410,7 +49282,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -46425,14 +49297,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "짤랑이 동전을 건네려다 쏙 거둔다.",
+          "text": "짤랑이 동전을 건네려다 쏙 거뒀다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46455,7 +49327,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -46466,9 +49338,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_03",
-    "source": "work/base-remaster/cast/puppy.md:205 #ee6a8ddd8e48e94c",
+    "source": "work/base-remaster/cast/puppy.md:205 #51d116b1bcb348cd",
     "data": {
-      "title": "br_puppy_bond_03",
+      "title": "단골 관리",
       "trigger": "event",
       "priority": 275,
       "condition": {
@@ -46503,7 +49375,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "짤랑이 수첩에 정성스럽게 동그라미를 친다.",
+          "text": "짤랑이 수첩에 정성스럽게 동그라미를 쳤다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46526,14 +49398,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "수첩 위쪽에는 '단골님'이라고 적혀 있다. 물건 가격은 하나도 없다.",
+          "text": "수첩 위쪽에 ‘단골님’이라고 적혀 있었다. 가격은 없었다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46548,7 +49420,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "puppy",
-          "text": "매출 장부요? 아니요. 단골님이 저한테 오시는 횟수인데요?",
+          "text": "매출 장부요? 아니요.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46556,7 +49428,22 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "puppy",
+          "text": "단골님이 저한테 오시는 횟수인데요?",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "signature"
               }
             ]
           }
@@ -46571,14 +49458,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "짤랑이 빈칸을 가리키며 해맑게 웃는다.",
+          "text": "짤랑이 빈칸을 가리키며 해맑게 웃었다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46601,7 +49488,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -46612,9 +49499,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_04",
-    "source": "work/base-remaster/cast/puppy.md:233 #7f4fe59c61640879",
+    "source": "work/base-remaster/cast/puppy.md:233 #934c93366b3e8a06",
     "data": {
-      "title": "br_puppy_bond_04",
+      "title": "환불할 수 없는 표",
       "trigger": "event",
       "priority": 276,
       "condition": {
@@ -46648,7 +49535,7 @@ export const productNarrativeDefinitions=()=>([
             "kind": "fact",
             "fact": {
               "kind": "scene-seen",
-              "id": "ending1"
+              "id": "narrative-scene:lastline"
             }
           }
         ]
@@ -46656,7 +49543,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "짤랑이 오래된 입장권 한 장을 손끝으로 편다.",
+          "text": "짤랑이 낡은 봉투를 꺼냈다. 동전이 가득했다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46686,7 +49573,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "puppy",
-          "text": "돈도 받았고, 손님들 얼굴도 전부 기억해요.",
+          "text": "이게 그 표 값이에요. 한 푼도 안 썼어요.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46701,7 +49588,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "짤랑이 표를 내려놓는다. 웃음이 사라진다.",
+          "text": "짤랑을 다시 쳐다봤다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46709,7 +49596,52 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "happy"
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "puppy",
+          "text": "왜 그렇게 보세요? 저도 안 쓰는 돈 있어요!",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "puppy",
+          "text": "손님들 얼굴도 전부 기억해요.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "웃음이 사라졌다.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "sad"
               }
             ]
           }
@@ -46724,14 +49656,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
         },
         {
           "who": "puppy",
-          "text": "지금은 한 장도 못 팔아도 괜찮으니까, 다들 무사히 집에 돌아갔으면 좋겠어요.",
+          "text": "지금은 한 장도 못 팔아도 괜찮아요.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46739,7 +49671,22 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "puppy",
+          "text": "다들 무사히 집에 돌아갔으면 좋겠어요.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "sad"
               }
             ]
           }
@@ -46761,7 +49708,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "짤랑이 입장권을 소중하게 접어 넣고 미소 짓는다.",
+          "text": "짤랑이 봉투를 여미고 표 한 장을 내 손에 쥐여 줬다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46773,6 +49720,36 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "puppy",
+          "text": "이건 단골님 거예요. 환불은 안 돼요~",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "뒤집어 봤다. ‘평생권’이라고 적혀 있었다.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "signature"
+              }
+            ]
+          }
         }
       ]
     }
@@ -46780,9 +49757,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_05",
-    "source": "work/base-remaster/cast/puppy.md:261 #076a0673836cf21b",
+    "source": "work/base-remaster/cast/puppy.md:261 #02c9117ac7946c20",
     "data": {
-      "title": "br_puppy_bond_05",
+      "title": "새로운 취미",
       "trigger": "event",
       "priority": 277,
       "condition": {
@@ -46832,7 +49809,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -46847,6 +49824,21 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "짤랑이 자랑스럽게 빈 금고를 보여 줬다.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
                 "expression": "normal"
               }
             ]
@@ -46854,7 +49846,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "짤랑이 자랑스럽게 빈 금고를 보여 준다. 그토록 아끼던 동전들도 평범한 서랍에 옮겨 놓았다.",
+          "text": "그토록 아끼던 동전들도 평범한 서랍에 들어 있었다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46877,14 +49869,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "짤랑이 가게 안쪽의 커튼을 걷는다.",
+          "text": "짤랑이 가게 안쪽의 커튼을 걷었다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -46899,17 +49891,18 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "벽면을 가득 채운 지휘관의 사진. 날짜별로 정리된 수십 권의 일기장. 지휘관이 무심코 건넸던 물건들이 작은 유리 상자에 보관되어 있다.",
+          "text": "벽을 가득 채운 내 사진. 날짜별로 정리된 수십 권의 일기장.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "normal"
-              }
-            ]
+            "actors": []
+          }
+        },
+        {
+          "who": "narr",
+          "text": "무심코 건넸던 물건들이 작은 유리 상자에 들어 있었다.",
+          "visual": {
+            "background": "town-market",
+            "actors": []
           }
         },
         {
@@ -46922,7 +49915,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -46937,14 +49930,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "짤랑이 평소와 다름없는 밝은 표정으로 카메라를 꺼낸다.",
+          "text": "짤랑이 평소와 다름없는 밝은 얼굴로 카메라를 꺼냈다.",
           "visual": {
             "background": "town-market",
             "actors": [
@@ -47511,13 +50504,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_puppy_daily_04"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:puppy"
             }
@@ -47806,13 +50792,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:puppy"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_puppy_daily_08"
             }
           },
           {
@@ -48111,13 +51090,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_puppy_daily_12"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:puppy"
             }
@@ -48331,13 +51303,6 @@ export const productNarrativeDefinitions=()=>([
             "fact": {
               "kind": "member-owned",
               "id": "mate:puppy"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_puppy_daily_15"
             }
           },
           {
@@ -48582,13 +51547,6 @@ export const productNarrativeDefinitions=()=>([
           {
             "kind": "fact",
             "fact": {
-              "kind": "scene-seen",
-              "id": "narrative-scene:br_puppy_daily_19"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
               "kind": "member-present",
               "id": "mate:puppy"
             }
@@ -48665,14 +51623,7 @@ export const productNarrativeDefinitions=()=>([
             "kind": "fact",
             "fact": {
               "kind": "scene-seen",
-              "id": "narrative-scene:br_puppy_daily_20"
-            }
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "br_puppy_bond_05"
+              "id": "narrative-scene:br_puppy_bond_05"
             }
           },
           {
@@ -48761,7 +51712,7 @@ export const productNarrativeDefinitions=()=>([
             "kind": "fact",
             "fact": {
               "kind": "scene-seen",
-              "id": "br_puppy_bond_05"
+              "id": "narrative-scene:br_puppy_bond_05"
             }
           },
           {
@@ -48811,6 +51762,6116 @@ export const productNarrativeDefinitions=()=>([
           }
         }
       ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_puppy_daily_16",
+    "source": "work/base-remaster/cast/puppy.md:772 #b6471e18eb24569f",
+    "data": {
+      "title": "br_puppy_daily_16",
+      "trigger": "event",
+      "priority": 714,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:puppy"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:puppy"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "ended-cycles"
+            },
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level",
+              "cycle": 2
+            },
+            "op": "gte",
+            "value": 15
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "짤랑이 사탕을 하나 더 얹어 줬다.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "puppy",
+          "text": "하나 더 드리는 건 서비스예요.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "puppy",
+          "text": "그다음부터는 별개 상품이랍니다~",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "puppy",
+                "slot": "center",
+                "art": "clean:puppy",
+                "expression": "signature"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_bond_01",
+    "source": "work/base-remaster/cast/eutteum.md:142 #efbeecca1c6bee8a",
+    "data": {
+      "title": "과학의 적",
+      "trigger": "event",
+      "priority": 561,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:eutteum:1"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:eutteum"
+            },
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "작업대 위에 거대한 기계와 삶은 계란 두 개가 있었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "인류는 수천 년 동안 이 사소한 박피 공정을 수작업에 의존해 왔어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "기술적 정체의 전형이지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "그 비생산적 관행을 오늘 종식시킨다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "기계가 요란하게 돌았다. 접시에 으깬 계란이 떨어졌다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "……산출물의 형상 보존에 다소 문제가 있군.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "남은 계란을 손으로 까서 접시에 올렸다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "으뜸이 매끈한 계란과 기계를 번갈아 봤다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "너 같은 사람들이 과학의 발전을 막는 거야.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "sad"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_bond_02",
+    "source": "work/base-remaster/cast/eutteum.md:171 #56d83fc30e626d02",
+    "data": {
+      "title": "귀무가설",
+      "trigger": "event",
+      "priority": 562,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:eutteum:2"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:eutteum"
+            },
+            "op": "gte",
+            "value": 2
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 직접 만든 퍼즐 상자를 내 앞에 놓았다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "일반인의 추론 능력을 기준으로 난도를 조정했어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "네가 풀 수 있는지는 별개지만.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "첫 퍼즐을 금방 풀었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "우연이라는 대립 설명을 배제하지 못했어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "통계적 유의성이 확보될 때까지 계속한다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "으뜸이 미리 준비해 둔 문제 묶음을 펼쳤다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "이번에는 공간적 추론. 그다음은 귀납.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "문제 사이에 공통 해법은 없도록 했어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "해가 저물고 마지막 퍼즐이 풀렸다. 으뜸이 판정표를 봤다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "……귀무가설 기각.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "으뜸이 빈 종이를 끌어왔다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "내일 다시 하자.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_bond_03",
+    "source": "work/base-remaster/cast/eutteum.md:200 #bb97953ca890ebfa",
+    "data": {
+      "title": "유일한 예외",
+      "trigger": "event",
+      "priority": 563,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:eutteum:3"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:eutteum"
+            },
+            "op": "gte",
+            "value": 3
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "떨어진 연구 수첩을 주웠다. 다른 필체의 수정 표시가 빼곡했다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "내 논문에 첨삭을 할 자격이 있었던 유일한 인간의 필적이야.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "어릴 때는 문제 하나를 내면 상대가 풀 때까지 기다렸지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "못 풀면 그걸 평생 기억하고 있었어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "오만하고 독선적이었어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "사소한 논리적 비약 하나에도 논증 전체를 무효로 판정하곤 했지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "으뜸을 빤히 바라봤다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "왜?",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "계속 바라봤다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "……뭐.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_bond_04",
+    "source": "work/base-remaster/cast/eutteum.md:229 #400186a383200b7b",
+    "data": {
+      "title": "인류 최대의 손실",
+      "trigger": "event",
+      "priority": 564,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:eutteum:4"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:eutteum"
+            },
+            "op": "gte",
+            "value": 4
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 오래된 연구 수첩에 새 식을 적다 멈췄다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "초기 침식 때 행방이 묘연해졌어. 이 필적의 주인 말이야.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "애착을 배제하고 평가해도 막대한 지적 자산의 손실이지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "내가 몇 년째 못 푼 문제를 하루 만에 풀었을지도 몰라.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "그랬다면 훨씬 많은 사람이 살아 돌아왔겠지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "으뜸이 수정 표시 하나에 손을 얹었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "그게 분해.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "빈 종이를 끌어와 그 문제를 풀어 봤다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "……틀렸어. 처음부터 끝까지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "으뜸이 내 종이를 빼곡하게 고쳤다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "수첩의 수정 표시와 똑같은 모양이었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "미완성 연구 계획서를 으뜸 앞으로 밀었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "……알아. 미해결은 불가능하다는 증명이 아니니까.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "으뜸이 수첩을 닫지 않고 계획서를 그 옆에 놓았다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "내일은 덜 틀려 와.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_bond_05",
+    "source": "work/base-remaster/cast/eutteum.md:258 #2784f590bd756cab",
+    "data": {
+      "title": "PROJECT SALUS",
+      "trigger": "event",
+      "priority": 565,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:eutteum:5"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:eutteum"
+            },
+            "op": "gte",
+            "value": 5
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 나를 작업대로 불렀다. 계획서에 새 표지가 씌워져 있었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "‘PROJECT SALUS — 인류 구원 계획. REVISION II.’",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "‘총괄 설계: 천재 으뜸. 공동 책임자: 지휘관.’",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "‘최종 목표: 인류의 완전한 구원.’",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "인간의 지적 능력에는 분명 한계가 존재해. 나 역시 예외일 수는 없지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "하지만 너는 내 능력의 한계를 한 번도 전제한 적이 없더군.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "그 비합리적인 신뢰를 내 계획의 공리로 채택하기로 했어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "으뜸이 ‘공동 책임자’를 손가락으로 짚었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "네 판단이 내 결론과 일치하리라는 보장은 없어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "합의에 실패하면 다시 논증하면 돼.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "계획서를 넘겼다. 내 이름이 적힌 쪽마다 벌써 빨간 수정 표시가 있었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "처음 만났을 때와 똑같은, 오만한 미소였다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "영광인 줄 알아.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "인류 역사상 최초로 나와 동등한 책임을 지게 된 인간이니까.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_01",
+    "source": "work/base-remaster/cast/eutteum.md:380 #6a20d7cffc7cc48f",
+    "data": {
+      "title": "아침의 결손",
+      "trigger": "event",
+      "priority": 640,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 같은 줄을 세 번째 읽고 있었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "인지 처리 능력이 유의미하게 저하됐군.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "수면이라는 비생산적 행위가 불가피하겠어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_02",
+    "source": "work/base-remaster/cast/eutteum.md:406 #fb30eb098e0aa036",
+    "data": {
+      "title": "서랍의 철학",
+      "trigger": "event",
+      "priority": 641,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 서랍마다 이름표를 붙이고 있었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "상호 배타성과 완전성을 모두 갖춘 분류 체계라니.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "일상용품에 요구하기엔 가혹하군.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "그래서 잔여 범주를 만들었어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "…기타 서랍 말이야.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_03",
+    "source": "work/base-remaster/cast/eutteum.md:432 #b0a196ed850e013a",
+    "data": {
+      "title": "날씨 예보",
+      "trigger": "event",
+      "priority": 642,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "하늘을 보며 우산을 챙길지 망설였다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "강수 확률과 강수량을 혼동하지 마.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "우산을 가져올지 말지는 별개의 의사결정 문제야.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_04",
+    "source": "work/base-remaster/cast/eutteum.md:458 #fa2bbb349d6a0eb4",
+    "data": {
+      "title": "산책",
+      "trigger": "event",
+      "priority": 643,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 마을길을 천천히 걷고 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "목적지 없는 이동은 비효율적이야.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "…오늘은 주변 환경에 대한 비구조화 관측을 실시하지.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "산책이었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_05",
+    "source": "work/base-remaster/cast/eutteum.md:484 #61ff3430812c2878",
+    "data": {
+      "title": "간식 분배",
+      "trigger": "event",
+      "priority": 644,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 간식 접시를 자기 앞으로 당겼다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "균등 분배와 공정한 분배는 동치가 아니야.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "이 간식은 내가 발명했어. 내가 두 개 더 먹는 게 공정하지.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_06",
+    "source": "work/base-remaster/cast/eutteum.md:510 #9fd2a581f12e5624",
+    "data": {
+      "title": "빈 종이",
+      "trigger": "event",
+      "priority": 645,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 빈 종이를 가지런히 쌓았다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "완성된 책보다 빈 종이가 좋아.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "전자는 타인의 결론이고 후자는 내 가능성이니까.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_07",
+    "source": "work/base-remaster/cast/eutteum.md:536 #390afa7653855654",
+    "data": {
+      "title": "좋은 질문",
+      "trigger": "event",
+      "priority": 646,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "주민의 질문에 으뜸이 고개를 저었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "전제부터 성립하지 않는데 결론에 반박할 필요가 있나?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "Non sequitur.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "…그래도 질문 자체는 흥미롭군.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_08",
+    "source": "work/base-remaster/cast/eutteum.md:562 #925538f52f4a5f19",
+    "data": {
+      "title": "정정",
+      "trigger": "event",
+      "priority": 647,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 자기 메모에 빨간 줄을 그었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "내 지적 우월성과 판단의 무오류성은 별개의 명제야.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "이번에는 내가 틀렸어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_09",
+    "source": "work/base-remaster/cast/eutteum.md:588 #256664e7450849de",
+    "data": {
+      "title": "재현성",
+      "trigger": "event",
+      "priority": 648,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸의 모형이 한 번 날고는 다시 날지 않았다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "재현되지 않는 단발성 성공은 성과가 아니야.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "그걸 성과라고 부르는 건 학문적 모독이지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_10",
+    "source": "work/base-remaster/cast/eutteum.md:614 #b5ad0aae3788424c",
+    "data": {
+      "title": "귀류",
+      "trigger": "event",
+      "priority": 649,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "어질러진 작업대를 치우려 하자 으뜸이 막았다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "정리가 눈에 보이는 물건을 전부 없애는 거라고?",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "그렇다면 작업대를 통째로 버리는 게 최적해잖아.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "Reductio ad absurdum. 정의부터 다시 해.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_11",
+    "source": "work/base-remaster/cast/eutteum.md:640 #1ea2726c895e3b3b",
+    "data": {
+      "title": "음악",
+      "trigger": "event",
+      "priority": 650,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "광장에 음악이 흐르자 으뜸이 걸음을 멈췄다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "박자도 정확한데 왜 여기서 다시 듣고 싶어지는 거지?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "구조 분석으로 선호를 완전히 설명할 수는 없군.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_12",
+    "source": "work/base-remaster/cast/eutteum.md:666 #c3d98d93a38897ea",
+    "data": {
+      "title": "독서",
+      "trigger": "event",
+      "priority": 651,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 두꺼운 책의 맨 아래만 읽고 있었다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "각주가 본문보다 길어. 아주 건전한 지적 태도야.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "저자가 본문에 쓸 말을 지나치게 아꼈군.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_13",
+    "source": "work/base-remaster/cast/eutteum.md:692 #090d156f2a28d981",
+    "data": {
+      "title": "책갈피",
+      "trigger": "event",
+      "priority": 652,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "책장 귀퉁이를 접으려다 으뜸과 눈이 마주쳤다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "페이지를 접는 건 가역적 표지법이 아니야.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "종이가 반론을 제기할 수 없다는 점이 유감이군.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_14",
+    "source": "work/base-remaster/cast/eutteum.md:718 #ec6bb06fb77d9226",
+    "data": {
+      "title": "손님",
+      "trigger": "event",
+      "priority": 653,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_eutteum_bond_02"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "볼일도 없이 작업대에 들렀다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "용건이 없다면 실험실을 방문할 필요도 없지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "…네 경우에는 예외로 분류해 둘게.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_15",
+    "source": "work/base-remaster/cast/eutteum.md:745 #34c05c238c739e1d",
+    "data": {
+      "title": "점심 휴전",
+      "trigger": "event",
+      "priority": 654,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "배에서 소리가 나자 으뜸이 펜을 내려놓았다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "생리적 필요를 충족시키고 돌아온다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "내 부재중에 지적 퇴행을 일으키지 않도록 해.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_16",
+    "source": "work/base-remaster/cast/eutteum.md:771 #ba555b6aba6292ef",
+    "data": {
+      "title": "비밀번호",
+      "trigger": "event",
+      "priority": 655,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸의 수첩에 작은 자물쇠가 달려 있었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "내 이름이 비밀번호일 것이라는 가설은 합리적이야.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "그래서 다른 것으로 정했지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_17",
+    "source": "work/base-remaster/cast/eutteum.md:797 #4f11549ff6c78ca9",
+    "data": {
+      "title": "대조군",
+      "trigger": "event",
+      "priority": 656,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 모형마다 ‘내가 만든 것’이라는 표를 붙였다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "내가 만든 것과 만들지 않은 것을 구분해 둬.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "성능의 차이가 아니라 평가의 출발점이 다르니까.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_18",
+    "source": "work/base-remaster/cast/eutteum.md:823 #9f1391d2744be39a",
+    "data": {
+      "title": "작은 발견",
+      "trigger": "event",
+      "priority": 657,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "으뜸이 이상하게 생긴 돌을 들고 눈을 빛냈다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "기존 분류의 경계에 걸치는 사례가 제일 재미있어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "분류 체계를 고칠 명분이 생기거든.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "signature"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_daily_19",
+    "source": "work/base-remaster/cast/eutteum.md:849 #152cc38744493d02",
+    "data": {
+      "title": "공동 서명",
+      "trigger": "event",
+      "priority": 658,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:eutteum"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_eutteum_bond_05"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "작업대에 우리 계획서가 펼쳐져 있었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "이 계획의 수정 사항은 공동 책임자에게도 열람 권한이 있어.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "eutteum",
+          "text": "네가 읽을 수 있게 해 놓았지.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "어려운 말마다 옆에 쉬운 풀이가 적혀 있었다.",
+          "visual": {
+            "background": "town-lab",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_camp_01",
+    "source": "work/base-remaster/cast/eutteum.md:290 #5f4e19a45ede3b7d",
+    "data": {
+      "title": "br_eutteum_camp_01",
+      "trigger": "event",
+      "priority": 681,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "camp:eutteum:0"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "eutteum",
+          "text": "인류의 발명 가운데 가장 고평가할 만한 것은 뭐라고 생각해?",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ],
+      "camp": {
+        "choices": [
+          {
+            "choice": "문자",
+            "reply": "지식의 외재화라. 세대마다 동일한 오류를 처음부터 재발견하지 않아도 되지. 꽤 괜찮은 답이야.",
+            "big": true
+          },
+          {
+            "choice": "베개",
+            "reply": "인지 기능 회복을 위한 지지 구조물이라… 예상보다 방어 가능한 명제군.",
+            "big": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_camp_02",
+    "source": "work/base-remaster/cast/eutteum.md:319 #f3fdd256f56ba8e6",
+    "data": {
+      "title": "br_eutteum_camp_02",
+      "trigger": "event",
+      "priority": 682,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "camp:eutteum:1"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "eutteum",
+          "text": "내 가설에 치명적인 반례가 있다면 어떻게 할 거야?",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ],
+      "camp": {
+        "choices": [
+          {
+            "choice": "바로 알린다",
+            "reply": "물론이지. 오류의 은폐는 협력자에 대한 모욕이야. 반례를 가져와.",
+            "big": true
+          },
+          {
+            "choice": "먼저 확인한다",
+            "reply": "재현 검증부터 하겠다는 건가? 그 정도 방법론적 신중함이라면 용인할 만해.",
+            "big": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_eutteum_camp_03",
+    "source": "work/base-remaster/cast/eutteum.md:348 #1c87b4dc80c75f4c",
+    "data": {
+      "title": "br_eutteum_camp_03",
+      "trigger": "event",
+      "priority": 683,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "camp:eutteum:2"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:eutteum"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "eutteum",
+          "text": "내일 하루가 온전히 비어 있다고 가정하지. 어떤 방식으로 배분하는 게 최적인가?",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "eutteum",
+                "slot": "center",
+                "art": "clean:eutteum",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ],
+      "camp": {
+        "choices": [
+          {
+            "choice": "새 퍼즐",
+            "reply": "좋아. 네 추론 능력에 맞춰 난도를 상향하겠어. 이번엔 시간 제한도 없애지.",
+            "big": true
+          },
+          {
+            "choice": "그냥 쉰다",
+            "reply": "목적함수가 없다고? …그럼 아무것도 결정하지 않는 시간을 일정에 넣어 두겠어.",
+            "big": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_bond_01",
+    "source": "work/base-remaster/cast/click.md:143 #de79bbd4d6d9cdfb",
+    "data": {
+      "title": "우리 좀 귀엽지 않아?",
+      "trigger": "event",
+      "priority": 571,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:click:1"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:click"
+            },
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 벤치에서 머리핀을 번갈아 꽂아 보고 있었다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "야호~! 잠깐만, 이리 와 봐.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 머리핀 하나를 건네고 작은 카메라를 들었다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "지휘관 씨, 갸루피스 알아? 손등이 앞으로!",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "따라 했다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아냐아냐, 그건 그냥 브이!",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "손을 뒤집어 봤다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "그건 ‘멈춰’잖아! 교통정리해?",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "찰칵. 하필 그때 셔터가 눌렸다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아, 여기 진짜 감동인데? 이 손!",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "다시 찍자고 이번엔 제대로 된 손을 내밀었다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아니야, 이게 좋아. 우리 좀 귀엽지 않아?",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "이거 내가 갖고 있을래!",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_bond_02",
+    "source": "work/base-remaster/cast/click.md:172 #f7a7508ee211d2b5",
+    "data": {
+      "title": "추구미가 너무 많아",
+      "trigger": "event",
+      "priority": 572,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:click:2"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:click"
+            },
+            "op": "gte",
+            "value": 2
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 낡은 패션 잡지를 펼쳤다. 절반이 접혀 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "에~ 나 추구미가 너무 많은데?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "노란 리본을 가리켰다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "오, 이거 좋아? 그럼 우리 시밀러룩 할 수 있겠다!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "나 이런 거 상상하는 것만으로도 재밌어. 둘만 하자!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "다음 날, 노란 리본을 달고 광장에 나갔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": []
+          }
+        },
+        {
+          "who": "narr",
+          "text": "모루도, 방울도, 촌장님도 노란 리본을 달고 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": []
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 그게, 예쁘다길래 하나 주고, 또 주고….",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 내 리본 끝을 뒤집었다. ‘1호’라고 적혀 있었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "짜잔. 2호는 나야. 이건 우리만 있어!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "다음에도 네가 골라 줘!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_bond_03",
+    "source": "work/base-remaster/cast/click.md:201 #0901527cd49a2ed7",
+    "data": {
+      "title": "오히려 좋아",
+      "trigger": "event",
+      "priority": 573,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:click:3"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:click"
+            },
+            "op": "gte",
+            "value": 3
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍과 소풍을 나왔다. 천을 펴자마자 굵은 비가 떨어졌다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 비 온다! 나 오늘 머리 진짜 잘됐는데!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 바구니를 끌어안고 처마 밑으로 뛰었다. 따라 뛰었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아, 잠깐만. 근데 밖에 있었으면 더웠을 거 아냐?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "선선한 바람이 불었다. 딸깍이 빵 두 개를 꺼냈다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "여기 시원하고, 비 오는 것도 예쁘고, 빵도 안 젖었어.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "우리 완전 럭키잖아~!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 젖은 앞머리를 손끝으로 정리해 보더니 웃었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아, 머리는 망했다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "이건 오늘치 서사 적립한 거야.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "근데 이건 찍어야 돼. 오늘 너무 웃겨!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_bond_04",
+    "source": "work/base-remaster/cast/click.md:230 #594070dab5425024",
+    "data": {
+      "title": "너니까 괜찮아",
+      "trigger": "event",
+      "priority": 574,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:click:4"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:click"
+            },
+            "op": "gte",
+            "value": 4
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "쉬는 날. 딸깍이 헐렁한 생활복 차림으로 간식을 뜯고 있었다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "나를 보더니 두 손으로 얼굴을 가렸다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아악! 잠깐만!",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "나 오늘 눈썹도 안 그렸어!",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "손가락 사이로 나를 살피다가 고개를 돌렸다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 진짜 보지 마아….",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "잠시 뒤 손을 내리고 옆자리를 비워 줬다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "…뭐 어때. 너잖아.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "나 오늘 아무것도 하기 싫어. 이리 와, 같이 뒹굴자.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "간식 봉지가 내 쪽으로 밀려왔다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "근데 이건 맛있어. 너도 먹어 봐!",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_bond_05",
+    "source": "work/base-remaster/cast/click.md:259 #48c14cc5f53285c2",
+    "data": {
+      "title": "오늘은 데이트",
+      "trigger": "event",
+      "priority": 575,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "bond:click:5"
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "bond-stage",
+              "id": "mate:click"
+            },
+            "op": "gte",
+            "value": 5
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 한껏 꾸미고 광장 입구에서 손을 흔들었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "야호~! 왔어? 오늘 우리 데이트하는 날이잖아!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "지나가던 주민이 같이 놀자고 다가왔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 미안! 오늘은 내가 먼저 약속 잡았어. 내일 같이 놀자!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 손을 내밀었다. 간식을 나눠 먹으며 마을길을 걸었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 오늘 진짜 재밌다. 벌써 해 지네?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "노을이 내렸다. 딸깍이 작은 카메라를 꺼냈다.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "좀 더 가까이 와 봐. 더더~!",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "갸루피스를 하려던 손이 내려갔다. 딸깍이 나를 돌아봤다.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "잠깐 말이 없었다.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "…아, 뭐야.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "나 왜 떨리지?",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 살짝 붉어진 얼굴로 웃으며 카메라를 낮췄다.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "잠깐만. 한 장만 더 찍자.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "이번엔… 그냥 이렇게.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_morning",
+    "source": "work/base-remaster/cast/click.md:383 #7fc738ffec264902",
+    "data": {
+      "title": "아침 방송",
+      "trigger": "event",
+      "priority": 600,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "아침부터 마을 스피커가 켜졌다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "우리 마을 야호~! 오늘 날씨 좋으면 빨래도 널어요.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "이따 광장에서 봐요!",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "광장에 나가니 딸깍이 벌써 와서 손을 흔들었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_food",
+    "source": "work/base-remaster/cast/click.md:411 #939ac9c90cc09766",
+    "data": {
+      "title": "빵 한 조각",
+      "trigger": "event",
+      "priority": 601,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 빵을 두 조각으로 나눴다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "이거 진짜 맛있어! 지휘관 씨, 먹어 봐.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아, 나 먹던 건 말고 이쪽!",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이미 한 입 베어 문 뒤였다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_fashion",
+    "source": "work/base-remaster/cast/click.md:439 #92deca2ea38393ca",
+    "data": {
+      "title": "오늘의 비주얼",
+      "trigger": "event",
+      "priority": 602,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 반짝이는 금속판에 얼굴을 비춰 봤다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "어머, 오늘 나 좀 예쁘지 않아?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아, 어제도 예뻤구나.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_shop",
+    "source": "work/base-remaster/cast/click.md:467 #197cb38bd54f3396",
+    "data": {
+      "title": "색깔별로",
+      "trigger": "event",
+      "priority": 603,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 천 조각을 색깔별로 펼쳤다.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "에? 이거 색깔별로 있어?",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "하나만 사면 다른 색 계속 생각나는데.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_money",
+    "source": "work/base-remaster/cast/click.md:495 #6e87aefa856c2db6",
+    "data": {
+      "title": "아까는 있었는데",
+      "trigger": "event",
+      "priority": 604,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 빈 주머니를 뒤적였다.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "에? 나 돈 없어? 아까까진 있었는데?",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "품에 색깔별 천이 한 아름이었다.",
+          "visual": {
+            "background": "town-market",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_town",
+    "source": "work/base-remaster/cast/click.md:523 #f4fb0f837eeefa25",
+    "data": {
+      "title": "우리 동네",
+      "trigger": "event",
+      "priority": 605,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 마을을 둘러보다 벤치를 가리켰다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "여기 벤치까지 생겼어?",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "어머, 우리 동네 갈수록 예뻐지는데?",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_plaza",
+    "source": "work/base-remaster/cast/click.md:551 #c9767a5a65be0490",
+    "data": {
+      "title": "자리 있어요",
+      "trigger": "event",
+      "priority": 606,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 빈 의자를 내밀며 처음 보는 주민을 불렀다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "여기 자리 있어요! 아, 처음 뵙죠?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "그럼 지금부터 친구 해요!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_radio",
+    "source": "work/base-remaster/cast/click.md:579 #d1728c598f20d90b",
+    "data": {
+      "title": "신청곡 통",
+      "trigger": "event",
+      "priority": 607,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 신청곡 통에서 종이를 꺼내 읽었다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "어~ 이 곡 아는데!",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "저녁에 틀어 드릴게요. 놀러 오세요!",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_record",
+    "source": "work/base-remaster/cast/click.md:607 #0316e95a4fbffc25",
+    "data": {
+      "title": "잡음 제거",
+      "trigger": "event",
+      "priority": 608,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 헤드폰을 쓰고 방송 소리를 점검했다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "잠깐만. 여기 소리 겹쳤어. 다시 들어 볼게.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "스피커에서 내 하품 소리가 나왔다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 이건 안 지울래.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_notice",
+    "source": "work/base-remaster/cast/click.md:635 #f666274eff3cb842",
+    "data": {
+      "title": "공지 읽기",
+      "trigger": "event",
+      "priority": 609,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 쪽지의 공지 원고를 펼쳤다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "주민 여러분~ 오늘 공지 있어요!",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아, 이건 꼭 끝까지 들어 주세요.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "원고는 여덟 장이었다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_party",
+    "source": "work/base-remaster/cast/click.md:663 #3b019fb9355f9608",
+    "data": {
+      "title": "저녁에 뭐 해",
+      "trigger": "event",
+      "priority": 610,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 남은 장식을 정리하다 나를 발견했다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "오늘 저녁 뭐 해?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "나 아무 계획 없는데 같이 놀자!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_rest",
+    "source": "work/base-remaster/cast/click.md:691 #0df29e6a5b731aba",
+    "data": {
+      "title": "잠깐 쉬어",
+      "trigger": "event",
+      "priority": 611,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 음악 소리를 줄이고 옆자리를 톡톡 쳤다.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "힘들어? 그럼 여기 앉자.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아무것도 안 해도 돼.",
+          "visual": {
+            "background": "town-plaza-bench",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_return",
+    "source": "work/base-remaster/cast/click.md:719 #977b7c930450f07f",
+    "data": {
+      "title": "왔다~!",
+      "trigger": "event",
+      "priority": 612,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "마을로 돌아오자 딸깍이 손을 흔들었다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "왔다~! 나 진짜 심심했잖아.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "일단 밥 먹었어?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_night",
+    "source": "work/base-remaster/cast/click.md:747 #96c9e41e2139cbff",
+    "data": {
+      "title": "좀 더 놀자",
+      "trigger": "event",
+      "priority": 613,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 모닥불 옆 사람들에게 컵을 하나씩 돌렸다.",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 집에 가기 싫다. 조금만 더 놀자.",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "졸리면 먼저 가도 돼!",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "그래 놓고 제일 먼저 잠들었다.",
+          "visual": {
+            "background": "town-campfire",
+            "actors": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_rain",
+    "source": "work/base-remaster/cast/click.md:775 #6733fb5b5787552c",
+    "data": {
+      "title": "빨래와 비",
+      "trigger": "event",
+      "priority": 614,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "갑자기 비가 와서 딸깍과 빨래를 안고 뛰어 들어왔다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 아까 날씨 좋았는데!",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "이따 또 널면 되지 뭐.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_memo",
+    "source": "work/base-remaster/cast/click.md:803 #594b803a2e642eac",
+    "data": {
+      "title": "오늘도 추억 하나",
+      "trigger": "event",
+      "priority": 615,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 장식 옆에 모인 사람들을 둘러봤다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아, 오늘 이 조합 너무 좋다!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "다음에도 이렇게 놀자.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_brunch",
+    "source": "work/base-remaster/cast/click.md:1139 #86dcb892b6e419cd",
+    "data": {
+      "title": "브런치 야호",
+      "trigger": "event",
+      "priority": 616,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 빵과 음료를 예쁘게 차려 놓고 손짓했다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "앉아! 우리 브런치 하자.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "나 이거 차리는 데 한참 걸렸어.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "지나가는 주민을 보자 딸깍이 또 손을 흔들었다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "어머, 안 먹었어요? 여기 앉아요!",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "빵을 반으로, 또 반으로 나눴다. 탁자가 꽉 찼다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "잠깐만. 나 오늘 빵 한 입도 못 먹었어.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "남겨 둔 내 빵을 반으로 나눠 건넸다.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 뭐야, 나 지금 되게 감동했잖아.",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "근데 다음엔 큰 탁자 쓰자. 사람 더 부르게!",
+          "visual": {
+            "background": "town-dining",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_daily_requests",
+    "source": "work/base-remaster/cast/click.md:1167 #b7e598bd95b15bb0",
+    "data": {
+      "title": "신청곡 받아요",
+      "trigger": "event",
+      "priority": 617,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:click"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "narr",
+          "text": "딸깍이 신청곡 종이를 펼쳤다. 사연도 적혀 있었다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "멀리 일하러 간 친구에게 잘 지내냐고 묻는 글이었다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "어~ 저도 그분 요즘 못 뵀는데. 듣고 계시려나?",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "다음은 매일 아침밥을 챙겨 주는 이웃에게 고맙다는 글이었다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아, 잠깐만. 나 오늘 화장 진짜 잘됐는데…",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 눈가를 두드리며 손을 내밀었다. 휴지를 건넸다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "아~ 이런 사연 너무 좋아. 두 분 서로 아시는 거죠?",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 다시 마이크를 켰다.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "두 분, 이 방송 끝나면 같이 밥 한번 드세요.",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "저도 갈래요!",
+          "visual": {
+            "background": "town-broadcast",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "signature"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_camp_01",
+    "source": "work/base-remaster/cast/click.md:290 #043b3e0e27ffe466",
+    "data": {
+      "title": "br_click_camp_01",
+      "trigger": "event",
+      "priority": 691,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "camp:click:0"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "click",
+          "text": "혼자 맛있는 거 먹을 때 누구 생각나?",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ],
+      "camp": {
+        "choices": [
+          {
+            "choice": "친구들",
+            "reply": "그치? 다음에 다 같이 먹자. 이번엔 나도 꼭 한 입 먹어야지!",
+            "big": true
+          },
+          {
+            "choice": "아무도",
+            "reply": "에~ 그래? 그럼 다음엔 나 생각해 줘. 같이 먹게!",
+            "big": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_camp_02",
+    "source": "work/base-remaster/cast/click.md:321 #e63084bff9bd69f7",
+    "data": {
+      "title": "br_click_camp_02",
+      "trigger": "event",
+      "priority": 692,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "camp:click:1"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "click",
+          "text": "이 동네에서 제일 좋은 게 뭐 같아?",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ],
+      "camp": {
+        "choices": [
+          {
+            "choice": "사람들",
+            "reply": "그치~! 여기선 나가면 꼭 아는 얼굴이 있잖아.",
+            "big": true
+          },
+          {
+            "choice": "조용한 밤",
+            "reply": "아~ 그건 좀 인정. 오늘은 음악 작게 틀까?",
+            "big": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "namespace": "narrative-scene",
+    "id": "narrative-scene:br_click_camp_03",
+    "source": "work/base-remaster/cast/click.md:352 #80539a62e231fd05",
+    "data": {
+      "title": "br_click_camp_03",
+      "trigger": "event",
+      "priority": 693,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "camp:click:2"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_click_settle"
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "click",
+          "text": "우리 오늘 무슨 분위기로 놀까?",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        }
+      ],
+      "camp": {
+        "choices": [
+          {
+            "choice": "신나게",
+            "reply": "좋아! 의자부터 치우자. 다칠라.",
+            "big": true
+          },
+          {
+            "choice": "조용하게",
+            "reply": "그럼 여기서 간식 먹자. 나 오늘은 그냥 옆에 있을래.",
+            "big": false
+          }
+        ]
+      }
     }
   }
 ]);

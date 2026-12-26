@@ -13,7 +13,7 @@ import {compileCatalog} from '../../assets/catalog/compile.js';
 import {narrativeContracts} from '../../assets/catalog/narrative-data.js';
 import * as C from '../../assets/chronicle.js';
 import * as B from '../../assets/bond.js';
-import {BOND_LINES,SCENES} from '../../assets/story.js';
+import {BOND_LINES,BOND_MEET,CAMP_LINES,SCENES} from '../../assets/story.js';
 import {narrativeSceneId} from '../../assets/domain/scene.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 import {newsRows,newsHead,newsAction,inboxRows} from '../../assets/br.js';
@@ -123,7 +123,7 @@ test('bond pace: thresholds, talk weight, support point and stages opened under 
 });
 test('bond spoiler gates: points alone never open them, and every gate is a scene the product can show',()=>{
   const ids=new Set([...SCENES.map(x=>x.id),...appCatalog.list('narrative-scene').map(narrativeSceneId)]);
-  const gates=[['cat',3,'narrative-scene:deulkkak'],['newt',4,'narrative-scene:c02p04_evidence'],['puppy',4,'narrative-scene:lastline'],['mungchi',4,'confession'],['sprite',4,'narrative-scene:c02p03_memorial']];
+  const gates=[['cat',3,'narrative-scene:deulkkak'],['newt',4,'narrative-scene:c02p04_evidence'],['puppy',4,'narrative-scene:lastline'],['mungchi',4,'confession'],['sprite',4,'narrative-scene:c02p03_memorial'],['nabi',4,'narrative-scene:dawn2_2']];
   for(const [id,lv,need] of gates){
     assert.ok(ids.has(need),need);assert.equal(BOND_LINES[id][lv-1].need,need);
     const d={mates:{[id]:{lv:1,star:1,sig:0,res:0}},bond:{[id]:{p:9999,s:0,t:-1,q:0}},town:{place:{}},story:{seen:[]},maxL:116,cyc:{},endSeen:1};
@@ -136,6 +136,51 @@ test('bond spoiler gates: points alone never open them, and every gate is a scen
     d.story.seen=[];d.bond[id]={p:0,s:lv,t:-1,q:0};assert.equal(B.bondInfo(d,id).lv,lv);
   }
   for(const id of ['fox','penguin'])assert.ok(BOND_LINES[id].every(x=>!x.need),id);
+  for(const [id,lines] of Object.entries(BOND_LINES))for(const x of lines)if(x.need)assert.ok(ids.has(x.need),id+' '+x.need);
+});
+test('Ttalkkak builds a bond by talking once settled, before joining the squad',()=>{
+  const settled=BOND_MEET.click;
+  assert.ok(appCatalog.get('narrative-scene',settled));
+  const c=context(),d=narrativeProjection(c);
+  assert.equal(B.bonding(d,'click'),false);assert.equal(B.peekBond(d,'click'),null);
+  const guest={...c,scene:{...c.scene,seen:[...c.scene.seen,settled]}};
+  const g=narrativeProjection(guest);
+  assert.equal(Object.hasOwn(g.mates,'click'),false);
+  assert.equal(B.bonding(g,'click'),true);assert.equal(B.bonding(g,'eutteum'),false);
+  B.syncBond(g,[]);
+  assert.equal(B.bondInfo(g,'click').lv,1);
+  assert.deepEqual(B.bondInfo(g,'click').gains,{lead:0,sup:0,talk:2,camp:B.bondGains(g).camp});
+  let day=0,who;
+  for(;day<200;day++){guest.village.town.day=day;who=B.plazaInfo(narrativeProjection(guest)).who.find(x=>x.id==='click');if(who)break;}
+  assert.ok(who,'Ttalkkak visits the campfire');
+  const r=reduceRelationship(guest.relationship,guest,{type:'tap-plaza',id:'mate:click',day});
+  assert.equal(r.ok,true);assert.equal(r.relationship.members['mate:click'].p,2);
+  // Someone who has neither joined nor settled still cannot be talked to.
+  assert.equal(reduceRelationship(c.relationship,{...c,village:guest.village},{type:'tap-plaza',id:'mate:eutteum',day}).ok,false);
+});
+test('campfire questions: all eleven have three, every gate exists, and settled Ttalkkak takes her turn before joining',()=>{
+  const ids=new Set([...SCENES.map(x=>x.id),...appCatalog.list('narrative-scene').map(narrativeSceneId)]);
+  assert.equal(Object.keys(CAMP_LINES).length,11);
+  for(const [id,lines] of Object.entries(CAMP_LINES)){
+    assert.equal(lines.length,3,id);
+    for(const [q,line] of lines.entries()){
+      if(line.need)assert.ok(ids.has(line.need),id+' '+line.need);
+      const def=appCatalog.get('narrative-scene',`narrative-scene:br_${id}_camp_0${q+1}`);
+      assert.equal(def.data.camp.choices.length,2,id);
+      assert.equal(def.data.camp.choices.findIndex(x=>x.big),line.big,id+q);
+    }
+  }
+  const c=context(20,5,['mungchi']);c.scene={...c.scene,seen:[BOND_MEET.click]};
+  c.relationship={members:{'mate:mungchi':{p:0,s:1,t:-1,q:1}},campDay:0};
+  const info=B.campInfo(narrativeProjection(c));
+  assert.equal(info.due,true);assert.equal(info.id,'click');
+  const r=reduceRelationship(c.relationship,c,{type:'answer-camp',id:'mate:click',day:5,index:0,choice:0});
+  assert.equal(r.ok,true);assert.equal(r.relationship.members['mate:click'].p,8);assert.equal(r.relationship.members['mate:click'].q,1);
+});
+test('one talk opens one new daily scene, in order',()=>{
+  const c=context(20,1),where={kind:'event',event:'daily:mungchi',limit:1};
+  const r=reduceScene(c.scene,c,{type:'enqueue-scenes',where},appCatalog);
+  assert.equal(r.ok,true);assert.deepEqual(r.scene.queue.map(x=>x.id),['narrative-scene:br_mungchi_daily_01']);
 });
 test('bond pace: support and campfire gains are shown only once they are open',()=>{
   const d={maxL:6,cyc:{},endSeen:0,town:{place:{}}};
@@ -399,4 +444,44 @@ test('알림함: 창으로 보여 준 해금 안내는 본 것으로 한 번만 
   assert.equal(s.newsLog[0].n.k,'unlock');
   assert.deepEqual(s.newsSeen,[s.newsLog[0].id]);
   assert.equal(reduceNotice(s,c,{type:'log-notice',items:['nope']}).ok,false);
+});
+
+test('all camp answers are archived atomically, replay the selected reply, and do not pay twice',async()=>{
+  const {createGame}=await import('../../assets/app/game.js');
+  const {execute,narrativeCtx}=await import('../../assets/app/owners.js');
+  const {campfirePastRecords}=await import('../../assets/townview.js');
+  for(const [mate,questions] of Object.entries(CAMP_LINES))for(const [index,line] of questions.entries())for(const choice of [0,1]){
+    // A single available talker; Click is deliberately only settled, not owned.
+    const ctx=context(116,5,mate==='click'?[]:[mate]);
+    ctx.progress.endSeen=1;
+    ctx.scene={...ctx.scene,seen:[...new Set([...(line.need?[line.need]:[]),...(mate==='click'?[BOND_MEET.click]:[])])]};
+    ctx.relationship={members:{['mate:'+mate]:{p:0,s:1,t:-1,q:index}},campDay:0};
+    const base=structuredClone(createGame(appCatalog));
+    for(const key of ['progress','roster','defense','village','relationship','scene'])base[key]=ctx[key];
+    const cmd={type:'answer-camp',id:'mate:'+mate,day:5,index,choice};
+    const id='narrative-scene:br_'+mate+'_camp_'+String(index+1).padStart(2,'0');
+    const old=structuredClone(base),r=execute(appCatalog,base,'N02',cmd);
+    assert.deepEqual(base,old,id);
+    assert.equal(r.game.relationship.members[cmd.id].p,B.BOND.camp[choice===line.big?1:0],id);
+    assert.equal(r.game.relationship.members[cmd.id].q,index+1,id);
+    const saved=JSON.parse(JSON.stringify(r.game)), history=saved.scene.history[id];
+    assert.equal(history.choices['0'],String(choice));
+    assert.ok(saved.scene.seen.includes(id));
+    const q=sceneQuery(saved.scene,narrativeCtx(appCatalog,saved,{active:null}),appCatalog);
+    assert.ok(campfirePastRecords(appCatalog,new Set(q.past.map(x=>x.id)),mate).some(x=>narrativeSceneId(x)===id));
+    const def=appCatalog.get('narrative-scene',id).data;
+    const frames=catalogScenePresentation(id,appCatalog,history).lines;
+    assert.equal(frames.at(-2).text,def.camp.choices[choice].choice);
+    assert.equal(frames.at(-1).text,def.camp.choices[choice].reply);
+    const replay=execute(appCatalog,saved,'N01',{type:'replay-scene',id,sessionId:'camp-replay'});
+    assert.deepEqual(replay.game.app.sceneSession.frames,frames);
+    const before=structuredClone(replay.game.relationship);
+    let game=replay.game;
+    for(let cursor=0;cursor<frames.length;cursor++)game=execute(appCatalog,game,'N01',{type:'advance-scene',id,sessionId:'camp-replay',cursor}).game;
+    game=execute(appCatalog,game,'N01',{type:'complete-scene',id,sessionId:'camp-replay',cursor:frames.length}).game;
+    assert.deepEqual(game.relationship,before);
+    assert.deepEqual(game.scene,saved.scene);
+    assert.throws(()=>execute(appCatalog,saved,'N02',cmd));
+    assert.throws(()=>execute(appCatalog,saved,'N01',{type:'record-camp-answer',id:cmd.id,index,choice:1-choice}));
+  }
 });

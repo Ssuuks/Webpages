@@ -18,6 +18,7 @@
 | --- | --- | --- | --- |
 | `BAND_ITEMS` | 공개 |  | 장 c(1~5) 끝에 열리는 것의 이름표 순서(CHAPTER_UNLOCKS와 같은 차례) · 6 = 2회차 엔딩 |
 | `BOND_LINES` | 공개 |  | Old bond dialogue retired; need/mate preserve the existing progression gates |
+| `BOND_MEET` | 공개 |  | 합류하기 전에도 이 장면을 본 뒤부터 모닥불에서 만나 인연을 쌓는 동료 |
 | `BOND_NAMES` | 공개 |  | 인연(STORY.md 10.2 · lore/CHARACTERS.md 9절 — 6a-E2) ---------- BOND_LINES(id)(단계 − 1) = { text, need?: 본 장면… |
 | `CAMP_LINES` | 공개 |  | 모닥불 점수와 진행 차례는 보존한다 |
 | `CARD_LINES` | 공개 |  | 레벨 카드 한 줄: 장의 첫 레벨 카드(lore/SCENARIO.md 3 · 4.3절) |

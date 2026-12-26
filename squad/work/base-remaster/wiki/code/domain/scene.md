@@ -11,6 +11,7 @@ N01: occurrence queue and active scene checkpoint candidate
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `activeValid` |  |  |  |
+| `campReplayFrames` |  |  | The actual answer is stored, not inferred from points or the question count |
 | `catalogEntries` |  |  | Catalog replacements retain the existing semantic scene ID (progress/guards) |
 | `catalogEntry` |  |  |  |
 | `catalogScenePresentation` | 공개 |  | 장면을 재생할 제목 · 대사 · 배경음악을 꺼낸다(없으면 null) |

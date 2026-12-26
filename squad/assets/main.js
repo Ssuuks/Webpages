@@ -36,6 +36,7 @@ import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stag
 import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK,SORTIE_PREP} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
+import {C02_GEAR} from './mode/c02-balance.js';
 import {c01News,prepareC01CampaignLevel} from './mode/c01-campaign.js';
 import {GUIDE_TIP,SQUAD_COUNT,nextGuide} from './battle/guides.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):cycle===1&&L<=C1_LEVELS?prepareC01CampaignLevel(L):prepareLevel(L,cycle);
@@ -98,7 +99,7 @@ import { raidRecord, raidDue, raidBlocks, guardN, guardGear, facSum } from './gu
 import { FACS, facLv } from './defense.js';
 import { newsBand, labOpt } from './village.js';
 import { newsFeed, newsSeenAt, newsReadByList, renderNewsList } from './newsview.js';
-import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
+import { bonding, plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
 import * as BR from './br.js';
 import { sendInfo } from './send.js';
 import { questInfo, notesInfo } from './quest.js';
@@ -921,7 +922,7 @@ const townFlags = () => ({ settled: !presettled(), ammoOpen: campaignAmmoIds().s
   guardOpen: !!data.guard, guardDot: raidView.dot(data) });
 /* 열렸지만 아직 안 본 인연 이야기. 소식은 볼 때까지 남기고, 점은 지금 볼 수 있을 때만 찍는다(눌러도 안 열리는 점을 만들지 않는다). */
 const bondWaiting = (id, lv) => { const e = bondEpisode(id, lv); return !!e?.lines?.length && !data.story?.seen?.includes(e.sceneId); };
-const waitingBonds = () => Object.keys(MATES).filter((id) => mateJoined(data, id)).flatMap((id) => [1, 2, 3, 4, 5].filter((lv) => bondWaiting(id, lv) && !bondEpisode(id, lv).wait).map((lv) => ({ id, lv })));
+const waitingBonds = () => Object.keys(MATES).filter((id) => bonding(data, id)).flatMap((id) => [1, 2, 3, 4, 5].filter((lv) => bondWaiting(id, lv) && !bondEpisode(id, lv).wait).map((lv) => ({ id, lv })));
 /* 알림 점(alerts.js): 마을 메뉴의 길과 출격 준비의 길은 따로 센다 */
 const townAlerts = () => presettled() ? [] : villageAlerts(data, { ...townFlags(), bonds: waitingBonds() });
 /* 마을 홈은 renderTitle이 그린다. 여기서는 마을에서 연 기능 화면만 */
@@ -998,7 +999,14 @@ async function talkToVisitor(id) {
   if (!r.ok) return { ok: false, why: r.storage ? '' : (r.why || '지금은 이야기할 수 없어요') };
   sfx.click(); renderTitle();
   const news = newsOf(r);
-  const opened=story.playWhere({kind:'event',event:'daily:'+id},()=>{if(mode==='social')renderSocial();if(news.length)showTownNews();});
+  const after=()=>{if(mode==='social')renderSocial();if(news.length)showTownNews();};
+  // 한 번 말을 걸면 새 이야기는 한 편만. 새 이야기가 없는 날에는 들었던 일상을 다시 들려준다(점수는 위에서 이미 확정)
+  let opened=story.playWhere({kind:'event',event:'daily:'+id,limit:1},after);
+  if(!opened){
+    const past=new Set(sceneNow(app.catalog,app.game()).past.map(e=>e.id));
+    const heard=narrativeEventScenes('daily:'+id).map(narrativeSceneId).filter(key=>past.has(key));
+    if(heard.length)opened=replayRecord(heard[(data.town.day|0)%heard.length],after);
+  }
   if(!opened&&news.length)showTownNews();
   return { ok: true, line:'오늘 이야기를 나눴어요.', skipSpeak:opened, ...(r.value?.outcome || {}), news };
 }
@@ -1081,7 +1089,7 @@ function renderSocial(){
     b.type='button';b.className=cls;b.textContent=text;b.addEventListener('click',fn);
     return b;
   };
-  const ids=Object.keys(MATES).filter(id=>mateJoined(data,id));
+  const ids=Object.keys(MATES).filter(id=>bonding(data,id));
   const {who}=plazaInfo(data),info=campInfo(data),alerts=townAlerts();
   // 이름 옆 점 → 항목 점 → 이야기 줄 점. 점을 따라 들어왔으면 소식이 있는 동료부터 편다.
   const alertOf=(key,...rest)=>alertAt(alerts,'social','daily',key,...rest);
@@ -1126,7 +1134,9 @@ function renderSocial(){
   if(ids.length>size)page(1,'다음 동료');
 
   const tabs=$('campTabs');tabs.replaceChildren();
-  for(const [key,label] of [['talk','대화·인연'],['grow','성장']]){
+  // 합류 전 동료는 대화와 인연만 있다
+  if(!mateJoined(data,id))campTab='talk';
+  for(const [key,label] of [['talk','대화·인연'],...(mateJoined(data,id)?[['grow','성장']]:[])]){
     const tab=button(label,'ssd-tab',()=>{
       if(campTab===key)return;
       sfx.click();campTab=key;list.parentElement.scrollTop=0;renderSocial();readNewsAt('scrSocial');
@@ -1263,9 +1273,9 @@ const TAG_LINE = {
 };
 
 /* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
-function replayRecord(id){
+function replayRecord(id,done=()=>{}){
   if(modalOpen()||mode!=='social'||!sceneNow(app.catalog,app.game()).past.some(e=>e.id===id))return false;
-  const opened=story.play([catalogScenePresentation(id,app.catalog)],()=>{},{replay:true});
+  const opened=story.play([catalogScenePresentation(id,app.catalog,app.game().scene.history[id])],done,{replay:true});
   if(opened)armHistory();
   return opened;
 }
@@ -1300,7 +1310,7 @@ function bondEpisode(id,lv) {
 function showBondScene(id,lv) {
     if (modalOpen() || mode !== 'social') return false;
     const episode=bondEpisode(id,lv);
-    if (!mateJoined(data,id) || !episode?.lines.length) return false;
+    if (!bonding(data,id) || !episode?.lines.length) return false;
     if(episode.wait){sfx.deny();toast(episode.wait);return false;}
     const {sceneId}=episode;
     const seen=sceneNow(app.catalog,app.game()).past.some(entry=>entry.id===sceneId);
@@ -1934,7 +1944,7 @@ function petFaceEl(id, scale) {
 /* ---------- 엔딩 · 회차(ENDGAME.md 3·4절) ---------- */
 /* 이 레벨을 맞춘 기대 강화(그 회차)보다 시작 병력·화력이 낮은가 — 진 판에서 '강화하고 다시'를 권할 때 */
 function gearGap(L, cyc) {
-  const e = cyc===2?expectAt(c02StageAt(L)?.sourceLevel??L,1):expectAt(L,cyc);
+  const e = cyc===2?C02_GEAR:expectAt(L,cyc); // 2장은 열릴 때 살 수 있는 강화를 산 부대에 맞춘다(CD-BAL §3.18)
   const out = { below: [], gap: 0 };
   for (const u of UPGRADES) {
     if (u.id !== 'start' && u.id !== 'fire') continue;
@@ -2032,7 +2042,7 @@ $('mapChapter').addEventListener('change',event=>{
   if(chapter){ sfx.click(); jumpToLevel(chapter); }
 });
 function renderLevels() {
-  const root = presettled() && mode === 'title';
+  const root = presettled();
   $('scrLevels').toggleAttribute('data-root', root);
   $('levelsBack').dataset.back = root ? 'landing' : 'title';
   $('levelsBack').textContent = root ? '타이틀로' : '마을로';
@@ -2285,6 +2295,8 @@ async function openBackup(kind) {
   }
 }
 function heroCount(d) { return Object.keys((d.heroes && d.heroes.lv) || {}).length; }
+// 백업 비교는 현재 대장 목록(옛 heroes.lv에는 일부만 있음)을 기준으로 센다.
+function backupHeroCount(d) { return LEAD_IDS.filter(id => heroLvOf(d, id) > 0).length; }
 /* 어디까지 왔나: '레벨 12' 또는 '2회차 레벨 12' */
 function reachText(d) {
   const {cycle, level, complete} = campaignReach(d);
@@ -2308,7 +2320,7 @@ async function checkImport() {
     try { d = legacyView(app.catalog, peek.game); } catch { throw new BackupCodeError('이 게임 버전과 맞지 않는 백업이에요. 게임을 새로고침한 뒤 다시 넣어 주세요.', 'incompatible'); }
     pendingImport = { text, same: peek.lineage === app.lineage };
     $('bkRows').innerHTML = cmpRow('진행', reachText(data), reachText(d)) + cmpRow('별', totalStars(data), totalStars(d))
-      + cmpRow('코인', data.coins.toLocaleString('ko'), d.coins.toLocaleString('ko')) + cmpRow('대장', heroCount(data), heroCount(d));
+      + cmpRow('코인', data.coins.toLocaleString('ko'), d.coins.toLocaleString('ko')) + cmpRow('대장', backupHeroCount(data), backupHeroCount(d));
     $('bkWarn').hidden = !(totalStars(d) < totalStars(data) || reachRank(d) < reachRank(data));
     $('bkCompare').hidden = false;
     $('bkCompare').scrollIntoView?.({block:'nearest'});

@@ -31,7 +31,8 @@ export function arenaBot({react,miss=0,seed=1}){
     seen.push({boss:v.boss,foes:v.foes,tele:v.telegraphs.filter(t=>t.source==='boss'&&t.kind!=='summon'&&t.kind!=='light')});if(seen.length>90)seen.shift();
     const p=seen[Math.max(0,seen.length-1-Math.round(react*HZ))];if(!p.boss)return 0;
     const of=(...ids)=>p.foes.filter(f=>ids.includes(f.def.slice(5))&&f.z>q.z-2),near=(a,b)=>a.z-b.z||Math.abs(a.x-q.x)-Math.abs(b.x-q.x);
-    const walls=of('wall','wall-weak'),target=of('wall-weak')[0]??(walls.length?{x:LANES.find(x=>walls.every(w=>Math.abs(w.x-x)>1))??q.x}:null)??of('hot-drum','hot-coal').sort(near)[0]??of('sentry','band').sort(near)[0]??p.boss;
+    const walls=of('wall','wall-weak'),gap=x=>Math.min(...walls.map(w=>Math.abs(w.x-x))),lane=LANES.reduce((a,x)=>gap(x)>Math.max(1,a===null?0:gap(a))+1e-9?x:a,null), // the widest gap: a captain's push can move a wall half over the next lane
+      target=of('wall-weak')[0]??(walls.length?{x:lane??q.x}:null)??of('hot-drum','hot-coal').sort(near)[0]??of('sentry','band').sort(near)[0]??p.boss;
     const tele=p.tele.filter(t=>t.judgeAt>=v.t-.02&&!(miss&&hash([seed,t.judgeAt.toFixed(2),t.pat].join('|'))<miss)).sort((a,b)=>a.judgeAt-b.judgeAt);
     const hit=(x,t)=>t.shape==='circle'?Math.abs(t.x-x)<t.radius+BODY:Math.abs(x-t.ox-(t.dz<-.05?t.dx*(t.oz-q.z)/-t.dz:0))<t.width/2+BODY;
     const xs=Array.from({length:87},(_,i)=>-4.3+i*.1);
@@ -42,7 +43,7 @@ export function arenaBot({react,miss=0,seed=1}){
 }
 export function runBossStage(content,L,{profile='average',bot='careful',restoreEvery=0,chapter=1,captain=null,hpMul=1}={}){
   const second=chapter===2,growthV3=growthV3Stage(L,chapter);
-  const {start,fire,hero:standard}=second?{start:32,fire:10,hero:{id:'mungchi',lv:5,charge:35}}:standardFormations(L,{locked:true}).find(x=>x.profile===profile).loadout;
+  const {start,fire,hero:standard}=second?{start:52,fire:20,hero:{id:'mungchi',lv:7,charge:35}}:standardFormations(L,{locked:true}).find(x=>x.profile===profile).loadout;
   const hero=captain&&standard?{...standard,id:captain}:standard;
   const level=second?prepareC02CampaignLevel(L):prepareC01CampaignLevel(L);
   if(hpMul!==1)level.bossHp*=hpMul; // trial multiplier on top of the product tables, for fitting only

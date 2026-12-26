@@ -398,9 +398,7 @@
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
-      "assetKeys": [
-        "product.campfire.puppy.base.motion"
-      ],
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01.gif",
         "originalSha256": "21c6e4f30d76c7ef41ede5964a8fea189f04b3572c14a438f84f2b3b3d38ba5a",
@@ -443,9 +441,9 @@
       "productStill": {
         "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-still.webp",
         "format": "WEBP",
-        "bytes": 36906,
-        "sha256": "a8f3a8511c648668ac5e3c28ee538ae03f0bbacb17021aa3fcbb9294f009a466",
-        "gitBlobSha": "2c52c83fde0eca5940e7b2ea6adccd40795904e6",
+        "bytes": 43254,
+        "sha256": "9394a4a60fdaf81b06b411932451b2e69f359adf2818e2ada357eebda58bee4b",
+        "gitBlobSha": "cf43532e17ffdfaf2b8bf54682a1a4a2af0d5a53",
         "dimensions": [
           360,
           640
@@ -455,6 +453,27 @@
           "product.campfire.puppy.base.still"
         ],
         "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      },
+      "productApproval": "2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
+      "productMotion": {
+        "path": "squad/art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-product.webp",
+        "format": "WEBP",
+        "bytes": 991040,
+        "sha256": "15c498d359c41d30919d3a37b86fc30ad2ef0ddd4ae92f4a5d7be29db8152233",
+        "gitBlobSha": "62652f1199c205909c94d9b91b20af55b76abc4c",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.puppy.base.motion"
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "sourceSha256": "8b20dbe3fe5b72d7653330012b953ade693ff1ef08f00f9e3501f7c392c2f10c",
+        "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -630,13 +649,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-product.webp",
           "format": "WEBP",
           "bytes": 607204,
-          "sha256": "86b7da8a392b25aa99211e56223a73f41e31b83fbed1a84da522df341612c6e7",
-          "gitBlobSha": "f6128b69418998976a6b209cf5a462d9dbf05ac2",
+          "sha256": "33f2e1e1c8c742e437903fadb21b9768a28cfd5b87737351033ea846708cc38b",
+          "gitBlobSha": "54aa0b57ddb65842adaac331e725cf887b2817cf",
           "dimensions": [
             360,
             640
@@ -649,7 +668,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "07ca7d8f266bd95a29d3d1d4cfc45c5b5fc6acdb64a76fc0f6630110e04fd4c9",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -720,9 +739,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-still.webp",
           "format": "WEBP",
-          "bytes": 28350,
-          "sha256": "b0cc5cb2cde4d62f37e212e5b4007afdc4ce51544430e1a06c8f43515d32a612",
-          "gitBlobSha": "4f35c8570a537e2b2af31b57cce5a665f7095c55",
+          "bytes": 35920,
+          "sha256": "b5c1b88b8d4612d55c81f63b178c0be785a752eda87e89ecdf0f52b9b821eced",
+          "gitBlobSha": "21113dae9a836a4cd0a9ea722a2726e68f1bcbbb",
           "dimensions": [
             360,
             640
@@ -734,13 +753,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/puppy/jjallang-sad-gemini-v02-transparent-v07-product.webp",
           "format": "WEBP",
-          "bytes": 568532,
-          "sha256": "7eb37c2bf4eecae2b26f96e2ebea571be2aa4cf10e44db224f89069dc907b9ad",
-          "gitBlobSha": "d19a175c74bb391cd037a3afca8029fe34ca76a5",
+          "bytes": 808502,
+          "sha256": "d11bf4335e414dd86ceee1fa9efef70bb274bee7956e8f60e0e15b83859c1885",
+          "gitBlobSha": "0307ba5618e9fda3337fa7e81396f488da8e8015",
           "dimensions": [
             360,
             640
@@ -753,7 +772,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "579e5d3b3f96fcd5c7868b48bb4b479ef0ee18bc61fa4c35dcb8ec07705f3036",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -824,9 +843,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-still.webp",
           "format": "WEBP",
-          "bytes": 31008,
-          "sha256": "676d404d14280a3d7fbd3e46baba81a910db742fc18aabbd83a524359996377e",
-          "gitBlobSha": "7bb81b91d938be86e26ad158c23b7fc357fc9440",
+          "bytes": 45246,
+          "sha256": "70fcbdea8f7b978e6f34482681ddefc189f8219faba2229a5830a2d27d35f832",
+          "gitBlobSha": "e66349afb386639a3a38d1caad555a3656aa8506",
           "dimensions": [
             360,
             640
@@ -838,13 +857,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/puppy/jjallang-serious-gemini-v01-transparent-v07-product.webp",
           "format": "WEBP",
-          "bytes": 625432,
-          "sha256": "3fe9e306a8c47ba36ac9c166e13f3793d030df292d1b8073a0134b9cf5270049",
-          "gitBlobSha": "2ba1cc69401f1cf09d58aa1de1c96ebfaf648cc7",
+          "bytes": 1012968,
+          "sha256": "5501bcd8db643509e4eecd0a621f6ad4e0c7b55263d6b85bbd7b1675444cfcf4",
+          "gitBlobSha": "65365e2a1c3ad76d062139a07adf99085572f381",
           "dimensions": [
             360,
             640
@@ -857,7 +876,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "5b7c1bb19b4711dab8f323391ce54acabb55b28351fbaf442869f10d4b513052",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -928,9 +947,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-still.webp",
           "format": "WEBP",
-          "bytes": 29138,
-          "sha256": "8c16570cf2b2e6e0a9b7478f172f718615661f3731c9b21d047eb49e5018c6ec",
-          "gitBlobSha": "1748cbed33b401a6231f806d0ff2f77d8989a90e",
+          "bytes": 44062,
+          "sha256": "9282208decb8773154cc430105657a31ab8c21ebc1d2c09a9819e903b0e238f4",
+          "gitBlobSha": "390aee15039cbe833ffd161ce5c0d8a300b79a72",
           "dimensions": [
             360,
             640
@@ -942,13 +961,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/puppy/jjallang-signature-gemini-v01-transparent-v07-product.webp",
           "format": "WEBP",
-          "bytes": 582012,
-          "sha256": "f5b7f2fcaa85a8495c0d9cf39e933b6e9595b608d996c8283bc7f7f196e93473",
-          "gitBlobSha": "a378e177f8f5edd4f3d69401700423e49307165c",
+          "bytes": 994282,
+          "sha256": "31bb15e236d86fc4ee236b671683292055d53ec0e14d12a6b0358cb89dc8a640",
+          "gitBlobSha": "4054aea85a90bbfd52fd4f051dab6f1972f53368",
           "dimensions": [
             360,
             640
@@ -961,7 +980,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "9307913d130814ba0b9cc92cd536abcf780a268547a792b7abc0dcda9b005426",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       }
     ],

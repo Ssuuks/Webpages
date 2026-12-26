@@ -142,9 +142,9 @@ cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "pond tier1+ 또는 안전한 광장 지문"
 cast: ["narr","sprite"]
 purpose: "세상에서 제일 큰 개구리"
-conflictActionDecision: ["신기한 생물 자랑","지휘관 반응 관찰","함께 구경하는 즐거움"]
-lines: [{"who":"narr","text":"이슬이 연못 옆에서 손짓한다."},{"who":"sprite","text":"지휘관! 빨리 와 봐! 진짜 큰 거 찾았어!"},{"who":"narr","text":"잎 위의 커다란 개구리가 폴짝 뛰자 지휘관이 한 발 물러난다."},{"who":"sprite","text":"푸하하! 너도 깜짝 놀라는구나!"},{"who":"narr","text":"이슬이 개구리와 조금 떨어져 쪼그려 앉는다."},{"who":"sprite","text":"여기서 보면 안 도망가. 다음에 또 찾으면 너부터 부를게!"}]
-cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+conflictActionDecision: ["제일 큰 개구리를 지휘관 손에 올려 줌","뭉치에게 속은 것을 알게 됨","그래도 제일 큰 개구리는 지휘관에게 줌"]
+lines: [{"who":"sprite","text":"지휘관! 빨리 와 봐! 진짜 큰 거 찾았어!"},{"who":"narr","text":"이슬이 내 손에 커다란 개구리를 올려놓았다."},{"who":"narr","text":"개구리가 폴짝 뛰었다. 한 발 물러났다."},{"who":"sprite","text":"푸하하! 너도 깜짝 놀라는구나!"},{"who":"sprite","text":"마을에선 친해지면 개구리를 준다며?"},{"who":"narr","text":"고개를 저었다."},{"who":"sprite","text":"……뭉치가 그랬는데."},{"who":"narr","text":"저쪽에서 뭉치가 배를 잡고 웃고 있었다."},{"who":"sprite","text":"……이슬은 이 일을 기억할 것입니다."},{"who":"narr","text":"개구리를 돌려주려 하자 이슬이 손을 막았다."},{"who":"sprite","text":"그건 너 가져. 제일 큰 거란 말이야."},{"who":"sprite","text":"다음에 또 찾으면 너부터 부를게!"},{"who":"sprite","text":"뭉치 건 지금 잡으러 갈 거야."}]
+cue: "그릴 순간: “그건 너 가져. 제일 큰 거란 말이야.” / 화면: 내 두 손 위의 커다란 개구리, 그 위를 손으로 덮어 막는 이슬 / 표정: 뾰로통한데 고집스러운 얼굴 / 주의: 이슬은 16세. 밝고 나이에 맞게. 뭉치는 멀리 작게만. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 17
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·현장 미충족 시 안전한 지상/compact 또는 생략; 늦은 해금은 명시적 회상·현재형 중립 대체. 신규 저장/재화 없음."
@@ -171,9 +171,9 @@ cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "안전한 마을 가장자리/비가림 지문"
 cast: ["narr","sprite"]
 purpose: "비 오는 날의 탐험"
-conflictActionDecision: ["비를 반김","함께 희귀 풍경 관찰","다음 놀이 약속"]
-lines: [{"who":"narr","text":"빗소리를 듣고 이슬이 벌떡 일어난다."},{"who":"sprite","text":"비 온다! 가자, 비 올 때만 나오는 녀석이 있어!"},{"who":"narr","text":"이슬은 지휘관과 비를 피할 수 있는 곳에서 물웅덩이 옆의 버섯을 구경한다."},{"who":"sprite","text":"저거 봐! 아까는 없었는데 벌써 올라왔어."},{"who":"sprite","text":"맑은 날엔 어디에나 사람이 있잖아. 비 오는 날엔 이런 걸 우리끼리 볼 수 있어."},{"who":"narr","text":"이슬이 양팔을 펴고 웃는다."},{"who":"sprite","text":"다음에 비 오면 또 같이 나오자!"}]
-cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+conflictActionDecision: ["비 오는 날에만 나오는 버섯을 보러 감","버섯마다 동료 이름을 붙여 소개함","지휘관 버섯 옆의 자기 버섯을 보여 주고 다음을 약속함"]
+lines: [{"who":"narr","text":"빗소리가 나자 이슬이 벌떡 일어났다."},{"who":"sprite","text":"비 온다! 가자, 비 올 때만 나오는 녀석이 있어!"},{"who":"narr","text":"따라간 곳에는 버섯이 줄지어 올라와 있었다."},{"who":"sprite","text":"얘가 모루! 제일 튼튼해."},{"who":"sprite","text":"얘는 나비. 맨날 누워 있어."},{"who":"sprite","text":"얘는 뭉치. 제일 시끄럽게 생겼지?"},{"who":"narr","text":"구석의 버섯을 가리켰다."},{"who":"sprite","text":"그건 지휘관! 제일 늦게 나왔어."},{"who":"narr","text":"그 옆에 조그만 게 하나 더 붙어 있었다."},{"who":"sprite","text":"아, 그건 나야. 매번 거기 나더라."},{"who":"sprite","text":"비 오는 날엔 이런 걸 우리끼리 볼 수 있어."},{"who":"sprite","text":"다음에 비 오면 또 같이 나오자!"},{"who":"sprite","text":"뭉치한텐 비밀이야. 들으면 시끄러워."}]
+cue: "그릴 순간: “아, 그건 나야. 매번 거기 나더라.” / 화면: 버섯 앞에 쪼그려 앉아 이쪽을 돌아보는 이슬. 앞쪽에 큰 버섯과 그 옆의 조그만 버섯 / 표정: 비밀을 알려 주는 웃음 / 주의: 버섯에 얼굴을 그리지 않는다. 생김새만 닮게. 젖은 옷을 강조하지 않는다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 22
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "실제 날씨/비가림 없으면 비가 왔던 날의 명시적 회상; 비 상태 API 가정 금지."
@@ -200,9 +200,9 @@ cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "실제 열린 안전한 광장 또는 기존 초상/지문"
 cast: ["narr","sprite"]
 purpose: "주인 있는 보물"
-conflictActionDecision: ["자기 수집품 발견","지휘관의 물건을 우선 찾아 줌","소중한 물건을 존중"]
-lines: [{"who":"narr","text":"이슬이 광장에서 예쁜 돌을 주워 모은다. 지휘관은 작은 손수건을 찾느라 주위를 살핀다."},{"who":"sprite","text":"뭐 찾아? 아까 저쪽에 천 같은 게 있었는데!"},{"who":"narr","text":"이슬이 바구니를 내려놓고 지휘관과 함께 주변을 살핀다. 접힌 손수건을 발견해 건넨다."},{"who":"sprite","text":"이거 맞지?"},{"who":"narr","text":"지휘관이 손수건을 털어 접는다."},{"who":"sprite","text":"아끼는 거구나. 그럼 찾길 잘했다!"},{"who":"narr","text":"이슬은 바구니를 다시 든다."},{"who":"sprite","text":"내 보물도 보여 줄게. 이 돌은 개구리 얼굴 닮았어!"}]
-cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+conflictActionDecision: ["잃어버린 손수건이 이슬의 보물 바구니에 있음","아끼는 물건인 걸 알고 돌려줌","자기 보물 하나를 나눠 줌"]
+lines: [{"who":"narr","text":"손수건이 안 보였다. 광장을 두 바퀴째 돌았다."},{"who":"sprite","text":"뭐 찾아? 나 그런 거 잘 찾아!"},{"who":"narr","text":"손으로 네모를 그려 보였다."},{"who":"sprite","text":"네모? 하얀 거? 구석에 파란 줄 있고?"},{"who":"narr","text":"고개를 끄덕였다."},{"who":"narr","text":"이슬이 보물 바구니를 슬그머니 등 뒤로 숨겼다."},{"who":"sprite","text":"……주인 있는 거였어?"},{"who":"narr","text":"손수건은 예쁜 돌을 곱게 싸고 있었다."},{"who":"narr","text":"이슬이 돌을 꺼내고 손수건을 탈탈 털어 내밀었다."},{"who":"sprite","text":"아끼는 거구나. 그럼 찾길 잘했다!"},{"who":"sprite","text":"내 보물도 하나 줄게. 골라!"},{"who":"narr","text":"하나를 집었다."},{"who":"sprite","text":"그건 안 돼."},{"who":"narr","text":"다른 걸 집었다."},{"who":"sprite","text":"……그것도."},{"who":"narr","text":"이슬이 개구리처럼 생긴 돌을 내 손에 쥐여 줬다."},{"who":"sprite","text":"이거! 너 닮았어."}]
+cue: "그릴 순간: “……주인 있는 거였어?” / 화면: 보물 바구니를 등 뒤로 숨기는 이슬. 바구니 틈으로 하얀 손수건 끝이 보인다 / 표정: 들킨 큰 눈, 다문 입 / 주의: 훔친 것처럼 나쁘게 그리지 않는다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 23
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "손수건은 장면용 일반 소품, 지휘관의 과거/이름/실제 분실 인벤토리 없음. 소품 불가 시 지문."
@@ -229,9 +229,9 @@ cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "안전한 추모비 장면 후보; 현장 미지원 시 회상"
 cast: ["narr","sprite"]
 purpose: "가족의 이름"
-conflictActionDecision: ["추모비 돌봄","지휘관이 함께 닦음","가족 기억을 나눔"]
-lines: [{"who":"narr","text":"이슬이 평소와 달리 말없이 추모비를 닦는다. 지휘관이 옆에 놓인 천을 집는다."},{"who":"sprite","text":"여기는 내가 닦을게. 다른 데 부탁해."},{"who":"narr","text":"두 사람은 각자의 자리를 닦는다. 이슬은 비석의 한 부분에서 손을 멈춘다."},{"who":"sprite","text":"우리 가족 이름이 여기 있어. 3년 전 사고 때 잃었어."},{"who":"sprite","text":"원래 우리 가족은 산에서 살았어. 여기는 함께 닦아 왔고."},{"who":"narr","text":"지휘관은 이름을 묻지 않고 옆을 계속 닦는다."},{"who":"sprite","text":"고마워. 혼자 할 때보다 훨씬 좋다."},{"who":"sprite","text":"다음에 올 땐 천 두 장 가져오자."}]
-cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+conflictActionDecision: ["이슬이 가족 이름이 있는 자리를 닦음","지휘관이 말없이 옆을 닦음","혼자 할 때보다 좋다고 말함"]
+lines: [{"who":"narr","text":"이슬이 평소와 달리 말없이 추모비를 닦고 있었다."},{"who":"narr","text":"옆에 놓인 천을 집었다."},{"who":"sprite","text":"여기는 내가 닦을게. 다른 데 부탁해."},{"who":"sprite","text":"우리 가족 이름이 여기 있거든."},{"who":"narr","text":"이름을 묻지 않고 옆을 닦았다."},{"who":"narr","text":"이슬이 내가 닦은 데를 들여다봤다."},{"who":"sprite","text":"……여기, 다시."},{"who":"narr","text":"다시 닦았다. 이슬이 조금 웃었다."},{"who":"sprite","text":"고마워. 혼자 할 때보다 훨씬 좋다."},{"who":"sprite","text":"다음에 올 땐 천 두 장 가져오자."}]
+cue: "그릴 순간: “고마워. 혼자 할 때보다 훨씬 좋다.” / 화면: 비석 앞에 나란히. 천을 쥔 이슬의 옆모습, 화면 끝에 내 손과 천 / 표정: 울지 않는 조용한 웃음 / 주의: 비석 글자는 읽히지 않게. 균사는 걷힌 상태. 웃음을 크게 그리지 않는다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "c02p03_memorial 전 확장/compact 모두 금지. 구체 이름·별도 실종 기록의 지휘관 신원·사고 상세 없음. ending2 이후에는 예전 비석을 함께 닦던 기억을 회상하거나 이름을 돌보는 현재의 중립 문장. 가족 구성/첫 방문의 사실은 총괄 검수."
@@ -258,9 +258,9 @@ cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
 location: "안전한 숲속 거처 후보; 현장 미지원 시 기존 초상·지문"
 cast: ["narr","sprite"]
 purpose: "우리 집에 가자"
-conflictActionDecision: ["자기 보금자리로 초대","함께 먹을 자리를 마련","지휘관을 스스로 가족으로 선택"]
-lines: [{"who":"narr","text":"이슬이 지휘관을 숲속 작은 거처로 데려간다. 입구에는 새로 정리한 자리가 하나 더 있다."},{"who":"sprite","text":"짜잔! 여기 내 집이야. 네 자리도 만들었어!"},{"who":"narr","text":"이슬이 바구니에서 마을에서 챙긴 빵 두 조각을 꺼내 나눈다."},{"who":"sprite","text":"전엔 뭐든 하나면 됐거든. 요즘은 두 개씩 챙겨."},{"who":"sprite","text":"너 올 거 생각하면 하나만 가져가기 아까워."},{"who":"narr","text":"지휘관이 빵을 받아 이슬 옆에 앉는다."},{"who":"sprite","text":"지휘관, 나한테 넌 이제 가족이야."},{"who":"sprite","text":"다음에 숲 갈 때도 같이 가자! 늦으면 내 몫도 남겨 두고!"}]
-cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+conflictActionDecision: ["숲속 집에 지휘관의 자리를 만들어 둠","덜 마른 자리에 앉은 지휘관 대신 말버릇을 말함","빵을 나누며 이제 가족이라고 말함"]
+lines: [{"who":"narr","text":"이슬을 따라 숲속 작은 집에 갔다."},{"who":"sprite","text":"짜잔! 여기 내 집이야. 네 자리도 만들었어!"},{"who":"narr","text":"나뭇잎을 폭신하게 깔아 둔 자리였다. 앉았다."},{"who":"narr","text":"엉덩이가 축축했다."},{"who":"sprite","text":"푸하하! 거기 아직 덜 말랐는데!"},{"who":"narr","text":"이슬이 정색하고 나 대신 말했다."},{"who":"sprite","text":"지휘관은 이 일을 기억할 것입니다."},{"who":"sprite","text":"…맞지?"},{"who":"narr","text":"고개를 끄덕였다. 이슬이 빵 두 개를 꺼냈다."},{"who":"sprite","text":"전엔 뭐든 하나면 됐거든. 요즘은 두 개씩 챙겨."},{"who":"sprite","text":"너 올 거 생각하면 하나만 가져가기 아까워."},{"who":"sprite","text":"지휘관, 나한테 넌 이제 가족이야."},{"who":"sprite","text":"그러니까 늦으면 네 것도 내가 먹을 거야!"},{"who":"narr","text":"그러면서 큰 쪽을 내 앞에 놓았다."}]
+cue: "그릴 순간: “지휘관, 나한테 넌 이제 가족이야.” / 화면: 나뭇잎 방석 두 개가 나란한 숲속 작은 집. 빵 두 조각 중 큰 쪽을 내미는 이슬 / 표정: 숨기지 않는 환한 웃음 / 주의: 가족 같은 다정함으로만. 집은 아늑하고 단출하게. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 28
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "거처/이동/빵은 장면 소품. 기존 점수·재화·동행 없음. 이전 인연 미열람이어도 집 초대 자체 완결. 종료 후 신규 해금은 마을에서 빵 두 몫을 나누며 현재의 가족 선언(추모비·과거 재고백 없음). 지휘관의 동의 발화/법적 입양/연애 단정 금지."
@@ -642,9 +642,9 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_sprite_daily_12"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "sprite"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
 event: "daily_12"
 condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
@@ -655,7 +655,7 @@ location: "광장"
 cast: ["sprite"]
 purpose: "비"
 conflictActionDecision: ["일상","자기 취향/행동 표현"]
-lines: [{"who":"sprite","text":"맑은 날엔 어디에나 사람이 있잖아. 비 오는 날이 더 재밌어."}]
+lines: [{"who":"narr","text":"이슬이 하늘을 올려다보며 비를 기다렸다."},{"who":"sprite","text":"맑은 날엔 어디에나 사람이 있잖아."},{"who":"sprite","text":"비 오는 날이 더 재밌어."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -798,9 +798,9 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_sprite_daily_18"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "sprite"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
 event: "daily_18"
 condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
@@ -811,7 +811,7 @@ location: "광장"
 cast: ["sprite"]
 purpose: "나뭇잎"
 conflictActionDecision: ["일상","자기 취향/행동 표현"]
-lines: [{"who":"sprite","text":"이 잎은 예뻐서 주웠어. 쓸모는 없어!"}]
+lines: [{"who":"narr","text":"이슬이 나뭇잎 하나를 내밀었다."},{"who":"sprite","text":"이 잎은 예뻐서 주웠어."},{"who":"sprite","text":"쓸모는 없어!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
