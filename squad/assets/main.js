@@ -36,6 +36,7 @@ import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stag
 import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK,SORTIE_PREP} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
+import {C02_GEAR} from './mode/c02-balance.js';
 import {c01News,prepareC01CampaignLevel} from './mode/c01-campaign.js';
 import {GUIDE_TIP,SQUAD_COUNT,nextGuide} from './battle/guides.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):cycle===1&&L<=C1_LEVELS?prepareC01CampaignLevel(L):prepareLevel(L,cycle);
@@ -1274,7 +1275,7 @@ const TAG_LINE = {
 /* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
 function replayRecord(id,done=()=>{}){
   if(modalOpen()||mode!=='social'||!sceneNow(app.catalog,app.game()).past.some(e=>e.id===id))return false;
-  const opened=story.play([catalogScenePresentation(id,app.catalog)],done,{replay:true});
+  const opened=story.play([catalogScenePresentation(id,app.catalog,app.game().scene.history[id])],done,{replay:true});
   if(opened)armHistory();
   return opened;
 }
@@ -1943,7 +1944,7 @@ function petFaceEl(id, scale) {
 /* ---------- 엔딩 · 회차(ENDGAME.md 3·4절) ---------- */
 /* 이 레벨을 맞춘 기대 강화(그 회차)보다 시작 병력·화력이 낮은가 — 진 판에서 '강화하고 다시'를 권할 때 */
 function gearGap(L, cyc) {
-  const e = cyc===2?expectAt(c02StageAt(L)?.sourceLevel??L,1):expectAt(L,cyc);
+  const e = cyc===2?C02_GEAR:expectAt(L,cyc); // 2장은 열릴 때 살 수 있는 강화를 산 부대에 맞춘다(CD-BAL §3.18)
   const out = { below: [], gap: 0 };
   for (const u of UPGRADES) {
     if (u.id !== 'start' && u.id !== 'fire') continue;

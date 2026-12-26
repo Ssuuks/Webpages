@@ -66,8 +66,10 @@ test('the wide slam misses a full squad that leaves the middle for either edge',
     for(let i=0;i<60*90&&!wide&&!s.result();i++){ // until the wide slam comes up; a player that dodges the rest lives that long
       const v=s.view(),w=v.telegraphs.find(t=>t.source==='boss'&&v.boss.patternRoles[t.pat]==='wide'),to=v.boss?steer(v):0;
       if(!w)from=null;else from??=v.squad.x; // where the squad stood when the warning came
-      const leaves=w&&Math.abs(from)<1;
-      s.step({tx:leaves?side*EDGE:to});
+      // APPROVED-DIFF 2026-12-26: a boss that leans toward the chosen edge (over .4 m) reaches into it, so the squad takes the other one. Slams
+      // started off the middle as often before the boss followed its bodies (62 of 86 then, 66 of 93 now).
+      const leaves=w&&Math.abs(from)<1,out=w&&w.ox*side>.4?-side:side;
+      s.step({tx:leaves?out*EDGE:to});
       const c=s.cues(),fired=c.find(x=>x.kind==='pattern'&&x.ok&&s.view().boss?.patternRoles[x.pat]==='wide');
       if(fired&&leaves){wide++;assert.ok(!c.some(x=>x.kind==='loss'&&x.cause==='boss'),`${id} side ${side}`);}
     }

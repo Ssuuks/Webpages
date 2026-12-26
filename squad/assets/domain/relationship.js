@@ -59,6 +59,8 @@ export function reduceRelationship(state,ctx,cmd){
       const info=B.campInfo(d);
       if(!info.due||cmd.day!==d.town.day||legacyMate(cmd.id)!==info.id||cmd.index!==B.peekBond(d,info.id).q)return reject('STALE_CAMP');
       outcome=B.answerCamp(d,cmd.choice);if(!outcome.ok)return reject('INVALID_CHOICE');
+      // Record the accepted answer in the same A01 transaction as the points.
+      steps.push({owner:'N01',command:{type:'record-camp-answer',id:cmd.id,index:cmd.index,choice:cmd.choice}});
       refresh=true;break;
     }
     case 'scene-points':

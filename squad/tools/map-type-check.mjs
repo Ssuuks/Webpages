@@ -1,5 +1,5 @@
 // Which captain, gun, ammo and special unit suits each generated C02 stage. Real sessions, one human-like bot, no save writes.
-//   node squad/tools/map-type-check.mjs [levels=3,4,7,8,13] [what=guns|ammo|heroes|units|all] [start=32] [fire=10] [heroLv=5]
+//   node squad/tools/map-type-check.mjs [levels=3,4,7,8,13] [what=guns|ammo|heroes|units|all] [start=52] [fire=20] [heroLv=7]
 // One line per stage and choice: average stars, troops at the arena / par, wins. Only the named choice changes.
 import {pathToFileURL} from 'node:url';
 import {BOSS_GAP,parFor,starsFor,starGoals} from '../assets/core.js';
@@ -38,7 +38,7 @@ export function roadX(level,view,pick){
   return best;
 }
 /** hold = stand at this x from the arena on with automatic skills only: a boss must beat that. null = dodge like a person. */
-export function playStage(content,L,{hero,unit,weapon='rifle',ammo,start=32,fire=10,heroLv=5,supports=[],seed=1,chapter=2,hold=null,hpMul=1,level=chapter===1?prepareC01CampaignLevel(L):prepareC02CampaignLevel(L)}){
+export function playStage(content,L,{hero,unit,weapon='rifle',ammo,start=52,fire=20,heroLv=7,supports=[],seed=1,chapter=2,hold=null,hpMul=1,level=chapter===1?prepareC01CampaignLevel(L):prepareC02CampaignLevel(L)}){
   if(hpMul!==1)level={...level,bossHp:level.bossHp*hpMul}; // trial multiplier, for fitting only
   const par=parFor(level),duel=arenaBot({react:.5,miss:.25,seed});
   const s=createCampaignSession({content,level,runId:'map-type:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,star3Troops:starGoals(par,level).three,start,fire,weapon,
@@ -55,7 +55,7 @@ export function playStage(content,L,{hero,unit,weapon='rifle',ammo,start=32,fire
   return {won,arrive:arena/par,troops:arena,left,low,lost,seconds:from?(s.view().tick-from)/60:null,road:(from||s.view().tick)/60,stars:won?starsFor(par,left,true,level):0,facts:s.settlementFacts()?.questFacts};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const [levels='3,4,7,8,13',what='all',start=32,fire=10,heroLv=5]=process.argv.slice(2),content=await createProductBattleContent();
+  const [levels='3,4,7,8,13',what='all',start=52,fire=20,heroLv=7]=process.argv.slice(2),content=await createProductBattleContent();
   const units=['sniper','rocket','medic'],panel=['mungchi','bori','penguin','nabi','fox','sprite'],all=panel.flatMap(hero=>units.map((unit,i)=>({hero,unit,seed:i+1})));
   const choices={
     guns:['rifle','shotgun','marksman'].map(weapon=>[weapon,all.map(o=>({...o,weapon}))]),

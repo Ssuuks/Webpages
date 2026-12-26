@@ -445,3 +445,43 @@ test('알림함: 창으로 보여 준 해금 안내는 본 것으로 한 번만 
   assert.deepEqual(s.newsSeen,[s.newsLog[0].id]);
   assert.equal(reduceNotice(s,c,{type:'log-notice',items:['nope']}).ok,false);
 });
+
+test('all camp answers are archived atomically, replay the selected reply, and do not pay twice',async()=>{
+  const {createGame}=await import('../../assets/app/game.js');
+  const {execute,narrativeCtx}=await import('../../assets/app/owners.js');
+  const {campfirePastRecords}=await import('../../assets/townview.js');
+  for(const [mate,questions] of Object.entries(CAMP_LINES))for(const [index,line] of questions.entries())for(const choice of [0,1]){
+    // A single available talker; Click is deliberately only settled, not owned.
+    const ctx=context(116,5,mate==='click'?[]:[mate]);
+    ctx.progress.endSeen=1;
+    ctx.scene={...ctx.scene,seen:[...new Set([...(line.need?[line.need]:[]),...(mate==='click'?[BOND_MEET.click]:[])])]};
+    ctx.relationship={members:{['mate:'+mate]:{p:0,s:1,t:-1,q:index}},campDay:0};
+    const base=structuredClone(createGame(appCatalog));
+    for(const key of ['progress','roster','defense','village','relationship','scene'])base[key]=ctx[key];
+    const cmd={type:'answer-camp',id:'mate:'+mate,day:5,index,choice};
+    const id='narrative-scene:br_'+mate+'_camp_'+String(index+1).padStart(2,'0');
+    const old=structuredClone(base),r=execute(appCatalog,base,'N02',cmd);
+    assert.deepEqual(base,old,id);
+    assert.equal(r.game.relationship.members[cmd.id].p,B.BOND.camp[choice===line.big?1:0],id);
+    assert.equal(r.game.relationship.members[cmd.id].q,index+1,id);
+    const saved=JSON.parse(JSON.stringify(r.game)), history=saved.scene.history[id];
+    assert.equal(history.choices['0'],String(choice));
+    assert.ok(saved.scene.seen.includes(id));
+    const q=sceneQuery(saved.scene,narrativeCtx(appCatalog,saved,{active:null}),appCatalog);
+    assert.ok(campfirePastRecords(appCatalog,new Set(q.past.map(x=>x.id)),mate).some(x=>narrativeSceneId(x)===id));
+    const def=appCatalog.get('narrative-scene',id).data;
+    const frames=catalogScenePresentation(id,appCatalog,history).lines;
+    assert.equal(frames.at(-2).text,def.camp.choices[choice].choice);
+    assert.equal(frames.at(-1).text,def.camp.choices[choice].reply);
+    const replay=execute(appCatalog,saved,'N01',{type:'replay-scene',id,sessionId:'camp-replay'});
+    assert.deepEqual(replay.game.app.sceneSession.frames,frames);
+    const before=structuredClone(replay.game.relationship);
+    let game=replay.game;
+    for(let cursor=0;cursor<frames.length;cursor++)game=execute(appCatalog,game,'N01',{type:'advance-scene',id,sessionId:'camp-replay',cursor}).game;
+    game=execute(appCatalog,game,'N01',{type:'complete-scene',id,sessionId:'camp-replay',cursor:frames.length}).game;
+    assert.deepEqual(game.relationship,before);
+    assert.deepEqual(game.scene,saved.scene);
+    assert.throws(()=>execute(appCatalog,saved,'N02',cmd));
+    assert.throws(()=>execute(appCatalog,saved,'N01',{type:'record-camp-answer',id:cmd.id,index,choice:1-choice}));
+  }
+});

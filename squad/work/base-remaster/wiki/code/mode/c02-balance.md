@@ -10,12 +10,17 @@ CD-BAL: targeted corrections for C02's imported routes; keys are stable C02 stag
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `c02BossHpMul` | 공개 |  |  |
+| `across` |  |  |  |
+| `c02BossAttack` | 공개 |  |  |
+| `c02BossHpMul` | 공개 | ⚠ 시험·도구만 |  |
+| `c02RoadHp` | 공개 |  |  |
 | `tuneC02Stage` | 공개 |  | 2회차 레벨에 게이트 · 적 · 보스 체력 보정값을 적용한다 |
 
 ## 값
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `C02_GEAR` | 공개 |  | The squad C02 is fitted to (CD-BAL §3.18) |
 | `C02_MAP_TYPES` | 공개 |  | Stages drawn by the map type generator (mode/map-types.js) instead of a C01 road (user decision 2026-12-22) |
+| `C02_START` | 공개 |  | The squad C02 is fitted to (CD-BAL §3.18) |
 | `c02BalanceIds` | 공개 | ⚠ 시험·도구만 |  |
