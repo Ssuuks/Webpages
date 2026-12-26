@@ -36937,6 +36937,26 @@
       "source": "delivery:fullbody.mungchi.vn.base.e100dd560f42"
     },
     {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-base-v02-proportion",
+      "source": "delivery:fullbody.penguin.vn.base.47c346159589"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-base-v02-proportion",
+      "source": "delivery:fullbody.sprite.vn.base.946009bcb150"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion",
+      "source": "delivery:fullbody.newt.vn.base.4f270ee470a8"
+    },
+    {
+      "id": "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01",
+      "source": "delivery:fullbody.chief.vn.pose.serious.83be39709242"
+    },
+    {
+      "id": "product.art-concepts.br-character.kongi.kongi-vn-base-v01",
+      "source": "delivery:fullbody.kongi.vn.base.aab3e1db357c"
+    },
+    {
       "id": "product.bust.mungchi.base.motion",
       "source": "current:art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-product.webp"
     },
@@ -36970,7 +36990,7 @@
     },
     {
       "id": "product.campfire.mungchi.base.motion",
-      "source": "current:art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-display.webp"
+      "source": "current:art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-product.webp"
     },
     {
       "id": "product.campfire.mungchi.base.still",
@@ -37042,7 +37062,7 @@
     },
     {
       "id": "product.campfire.fox.base.motion",
-      "source": "current:art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-display.webp"
+      "source": "current:art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-product.webp"
     },
     {
       "id": "product.campfire.fox.base.still",
@@ -37114,7 +37134,7 @@
     },
     {
       "id": "product.campfire.bori.base.motion",
-      "source": "current:art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-display.webp"
+      "source": "current:art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-product.webp"
     },
     {
       "id": "product.campfire.bori.base.still",
@@ -37186,7 +37206,7 @@
     },
     {
       "id": "product.campfire.nabi.base.motion",
-      "source": "current:art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-display.webp"
+      "source": "current:art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-product.webp"
     },
     {
       "id": "product.campfire.nabi.base.still",
@@ -37258,7 +37278,7 @@
     },
     {
       "id": "product.campfire.penguin.base.motion",
-      "source": "current:art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-display.webp"
+      "source": "current:art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-product.webp"
     },
     {
       "id": "product.campfire.penguin.base.still",
@@ -37330,7 +37350,7 @@
     },
     {
       "id": "product.campfire.cat.base.motion",
-      "source": "current:art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-display.webp"
+      "source": "current:art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-product.webp"
     },
     {
       "id": "product.campfire.cat.base.still",
@@ -37402,7 +37422,7 @@
     },
     {
       "id": "product.campfire.sprite.base.motion",
-      "source": "current:art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp"
+      "source": "current:art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-product.webp"
     },
     {
       "id": "product.campfire.sprite.base.still",
@@ -37474,7 +37494,7 @@
     },
     {
       "id": "product.campfire.newt.base.motion",
-      "source": "current:art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-display.webp"
+      "source": "current:art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-product.webp"
     },
     {
       "id": "product.campfire.newt.base.still",
@@ -37546,7 +37566,7 @@
     },
     {
       "id": "product.campfire.puppy.base.motion",
-      "source": "current:art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-display.webp"
+      "source": "current:art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-product.webp"
     },
     {
       "id": "product.campfire.puppy.base.still",
@@ -37618,7 +37638,7 @@
     },
     {
       "id": "product.campfire.eutteum.base.motion",
-      "source": "current:art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-display.webp"
+      "source": "current:art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-product.webp"
     },
     {
       "id": "product.campfire.eutteum.base.still",
@@ -37690,7 +37710,7 @@
     },
     {
       "id": "product.campfire.click.base.motion",
-      "source": "current:art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp"
+      "source": "current:art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-product.webp"
     },
     {
       "id": "product.campfire.click.base.still",
@@ -37727,26 +37747,6 @@
     {
       "id": "product.campfire.click.signature.still",
       "source": "current:art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-still.webp"
-    },
-    {
-      "id": "product.art-concepts.br-character.penguin.penguin-vn-base-v02-proportion",
-      "source": "delivery:fullbody.penguin.vn.base.47c346159589"
-    },
-    {
-      "id": "product.art-concepts.br-character.sprite.sprite-vn-base-v02-proportion",
-      "source": "delivery:fullbody.sprite.vn.base.946009bcb150"
-    },
-    {
-      "id": "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion",
-      "source": "delivery:fullbody.newt.vn.base.4f270ee470a8"
-    },
-    {
-      "id": "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01",
-      "source": "delivery:fullbody.chief.vn.pose.serious.83be39709242"
-    },
-    {
-      "id": "product.art-concepts.br-character.kongi.kongi-vn-base-v01",
-      "source": "delivery:fullbody.kongi.vn.base.aab3e1db357c"
     }
   ]
 }

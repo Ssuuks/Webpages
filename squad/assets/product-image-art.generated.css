@@ -381,6 +381,11 @@
   --product-assets-town-story-c02-p06-exit-morning:url("town/story-c02-p06-exit-morning.webp");
   --product-art-concepts-br-character-urak-urak-fullbody-human-v01-transparent:url("../art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png");
   --product-art-concepts-br-character-mungchi-mungchi-vn-base-v02-standard:url("../art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp");
+  --product-art-concepts-br-character-penguin-penguin-vn-base-v02-proportion:url("../art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp");
+  --product-art-concepts-br-character-sprite-sprite-vn-base-v02-proportion:url("../art-concepts/br-character/sprite/sprite-vn-base-v02-proportion.webp");
+  --product-art-concepts-br-character-newt-newt-vn-base-v02-proportion:url("../art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp");
+  --product-art-concepts-br-character-chief-chief-vn-pose-serious-v01:url("../art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp");
+  --product-art-concepts-br-character-kongi-kongi-vn-base-v01:url("../art-concepts/br-character/kongi/kongi-vn-base-v01.webp");
   --product-bust-mungchi-base-motion:url("../art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-product.webp");
   --product-bust-mungchi-base-still:url("../art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-still.webp");
   --product-bust-mungchi-happy-motion:url("../art-concepts/br-character/mungchi/mungchi-happy-bust-square-v04-product.webp");
@@ -389,7 +394,7 @@
   --product-bust-mungchi-sad-still:url("../art-concepts/br-character/mungchi/mungchi-sad-bust-square-v02-still.webp");
   --product-bust-mungchi-serious-motion:url("../art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-product.webp");
   --product-bust-mungchi-serious-still:url("../art-concepts/br-character/mungchi/mungchi-serious-bust-square-v02-still.webp");
-  --product-campfire-mungchi-base-motion:url("../art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-display.webp");
+  --product-campfire-mungchi-base-motion:url("../art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-product.webp");
   --product-campfire-mungchi-base-still:url("../art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-still.webp");
   --product-campfire-mungchi-happy-motion:url("../art-concepts/br-character/mungchi/mungchi-happy-gemini-v01-transparent-product.webp");
   --product-campfire-mungchi-happy-still:url("../art-concepts/br-character/mungchi/mungchi-happy-gemini-v01-transparent-still.webp");
@@ -407,7 +412,7 @@
   --product-bust-fox-sad-still:url("../art-concepts/br-character/moru-sol/moru-sad-bust-square-v01-aligned-still.webp");
   --product-bust-fox-serious-motion:url("../art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-product.webp");
   --product-bust-fox-serious-still:url("../art-concepts/br-character/moru-sol/moru-serious-bust-square-v01-still.webp");
-  --product-campfire-fox-base-motion:url("../art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-display.webp");
+  --product-campfire-fox-base-motion:url("../art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-product.webp");
   --product-campfire-fox-base-still:url("../art-concepts/br-character/moru-sol/moru-front-v11-transparent-v03-camp-still.webp");
   --product-campfire-fox-happy-motion:url("../art-concepts/br-character/moru-sol/moru-happy-gemini-v02-transparent-v04-product.webp");
   --product-campfire-fox-happy-still:url("../art-concepts/br-character/moru-sol/moru-happy-gemini-v02-transparent-v04-still.webp");
@@ -425,7 +430,7 @@
   --product-bust-bori-sad-still:url("../art-concepts/br-character/bori/bori-sad-v02-square-still.webp");
   --product-bust-bori-serious-motion:url("../art-concepts/br-character/bori/bori-serious-v02-square-product.webp");
   --product-bust-bori-serious-still:url("../art-concepts/br-character/bori/bori-serious-v02-square-still.webp");
-  --product-campfire-bori-base-motion:url("../art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-display.webp");
+  --product-campfire-bori-base-motion:url("../art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-product.webp");
   --product-campfire-bori-base-still:url("../art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-still.webp");
   --product-campfire-bori-happy-motion:url("../art-concepts/br-character/bori/bori-happy-gemini-v01-transparent-v04-product.webp");
   --product-campfire-bori-happy-still:url("../art-concepts/br-character/bori/bori-happy-gemini-v01-transparent-v04-still.webp");
@@ -443,7 +448,7 @@
   --product-bust-nabi-sad-still:url("../art-concepts/br-character/nabi/nabi-sad-bust-square-v02-still.webp");
   --product-bust-nabi-serious-motion:url("../art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-product.webp");
   --product-bust-nabi-serious-still:url("../art-concepts/br-character/nabi/nabi-serious-bust-square-v05-close-still.webp");
-  --product-campfire-nabi-base-motion:url("../art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-display.webp");
+  --product-campfire-nabi-base-motion:url("../art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-product.webp");
   --product-campfire-nabi-base-still:url("../art-concepts/br-character/nabi/nabi-radio-key-green-v01-transparent-v04-camp-still.webp");
   --product-campfire-nabi-happy-motion:url("../art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-product.webp");
   --product-campfire-nabi-happy-still:url("../art-concepts/br-character/nabi/nabi-happy-gemini-v04-transparent-v04-still.webp");
@@ -461,7 +466,7 @@
   --product-bust-penguin-sad-still:url("../art-concepts/br-character/penguin/penguin-sad-v02-square-still.webp");
   --product-bust-penguin-serious-motion:url("../art-concepts/br-character/penguin/penguin-serious-v02-square-product.webp");
   --product-bust-penguin-serious-still:url("../art-concepts/br-character/penguin/penguin-serious-v02-square-still.webp");
-  --product-campfire-penguin-base-motion:url("../art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-display.webp");
+  --product-campfire-penguin-base-motion:url("../art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-product.webp");
   --product-campfire-penguin-base-still:url("../art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-still.webp");
   --product-campfire-penguin-happy-motion:url("../art-concepts/br-character/penguin/bangul-happy-gemini-v02-transparent-v05-product.webp");
   --product-campfire-penguin-happy-still:url("../art-concepts/br-character/penguin/bangul-happy-gemini-v02-transparent-v05-still.webp");
@@ -479,7 +484,7 @@
   --product-bust-cat-sad-still:url("../art-concepts/br-character/cat/cat-sad-v01-square-still.webp");
   --product-bust-cat-serious-motion:url("../art-concepts/br-character/cat/cat-serious-v01-square-product.webp");
   --product-bust-cat-serious-still:url("../art-concepts/br-character/cat/cat-serious-v01-square-still.webp");
-  --product-campfire-cat-base-motion:url("../art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-display.webp");
+  --product-campfire-cat-base-motion:url("../art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-product.webp");
   --product-campfire-cat-base-still:url("../art-concepts/br-character/cat/jjokji-front-v01-transparent-v03-camp-still.webp");
   --product-campfire-cat-happy-motion:url("../art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-product.webp");
   --product-campfire-cat-happy-still:url("../art-concepts/br-character/cat/jjokji-happy-gemini-v06-transparent-v04-still.webp");
@@ -497,7 +502,7 @@
   --product-bust-sprite-sad-still:url("../art-concepts/br-character/sprite/sprite-sad-v01-square-still.webp");
   --product-bust-sprite-serious-motion:url("../art-concepts/br-character/sprite/sprite-serious-v01-square-product.webp");
   --product-bust-sprite-serious-still:url("../art-concepts/br-character/sprite/sprite-serious-v01-square-still.webp");
-  --product-campfire-sprite-base-motion:url("../art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp");
+  --product-campfire-sprite-base-motion:url("../art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-product.webp");
   --product-campfire-sprite-base-still:url("../art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-still.webp");
   --product-campfire-sprite-happy-motion:url("../art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-product.webp");
   --product-campfire-sprite-happy-still:url("../art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-still.webp");
@@ -515,7 +520,7 @@
   --product-bust-newt-sad-still:url("../art-concepts/br-character/newt/newt-sad-v04-square-still.webp");
   --product-bust-newt-serious-motion:url("../art-concepts/br-character/newt/newt-serious-v01-square-product.webp");
   --product-bust-newt-serious-still:url("../art-concepts/br-character/newt/newt-serious-v01-square-still.webp");
-  --product-campfire-newt-base-motion:url("../art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-display.webp");
+  --product-campfire-newt-base-motion:url("../art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-product.webp");
   --product-campfire-newt-base-still:url("../art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-still.webp");
   --product-campfire-newt-happy-motion:url("../art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-product.webp");
   --product-campfire-newt-happy-still:url("../art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-still.webp");
@@ -533,7 +538,7 @@
   --product-bust-puppy-sad-still:url("../art-concepts/br-character/puppy/puppy-sad-v05-square-still.webp");
   --product-bust-puppy-serious-motion:url("../art-concepts/br-character/puppy/puppy-serious-v02-square-product.webp");
   --product-bust-puppy-serious-still:url("../art-concepts/br-character/puppy/puppy-serious-v02-square-still.webp");
-  --product-campfire-puppy-base-motion:url("../art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-display.webp");
+  --product-campfire-puppy-base-motion:url("../art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-product.webp");
   --product-campfire-puppy-base-still:url("../art-concepts/br-character/puppy/jjallang-front-keygreen-v01-transparent-v04-camp-still.webp");
   --product-campfire-puppy-happy-motion:url("../art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-product.webp");
   --product-campfire-puppy-happy-still:url("../art-concepts/br-character/puppy/jjallang-happy-gemini-v02-transparent-v07-still.webp");
@@ -551,7 +556,7 @@
   --product-bust-eutteum-sad-still:url("../art-concepts/br-character/eutteum/eutteum-sad-v01-square-still.webp");
   --product-bust-eutteum-serious-motion:url("../art-concepts/br-character/eutteum/eutteum-serious-v01-square-product.webp");
   --product-bust-eutteum-serious-still:url("../art-concepts/br-character/eutteum/eutteum-serious-v01-square-still.webp");
-  --product-campfire-eutteum-base-motion:url("../art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-display.webp");
+  --product-campfire-eutteum-base-motion:url("../art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-product.webp");
   --product-campfire-eutteum-base-still:url("../art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-still.webp");
   --product-campfire-eutteum-happy-motion:url("../art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-product.webp");
   --product-campfire-eutteum-happy-still:url("../art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-still.webp");
@@ -569,7 +574,7 @@
   --product-bust-click-sad-still:url("../art-concepts/br-character/click/click-sad-v01-square-still.webp");
   --product-bust-click-serious-motion:url("../art-concepts/br-character/click/click-serious-v01-square-product.webp");
   --product-bust-click-serious-still:url("../art-concepts/br-character/click/click-serious-v01-square-still.webp");
-  --product-campfire-click-base-motion:url("../art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-display.webp");
+  --product-campfire-click-base-motion:url("../art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-product.webp");
   --product-campfire-click-base-still:url("../art-concepts/br-character/click/ddalkkak-front-peace-v03-transparent-v04-camp-still.webp");
   --product-campfire-click-happy-motion:url("../art-concepts/br-character/click/click-happy-gemini-v01-transparent-v05-product.webp");
   --product-campfire-click-happy-still:url("../art-concepts/br-character/click/click-happy-gemini-v01-transparent-v05-still.webp");
@@ -579,9 +584,4 @@
   --product-campfire-click-serious-still:url("../art-concepts/br-character/click/click-serious-gemini-v01-transparent-v05-still.webp");
   --product-campfire-click-signature-motion:url("../art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-product.webp");
   --product-campfire-click-signature-still:url("../art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-still.webp");
-  --product-art-concepts-br-character-penguin-penguin-vn-base-v02-proportion:url("../art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp");
-  --product-art-concepts-br-character-sprite-sprite-vn-base-v02-proportion:url("../art-concepts/br-character/sprite/sprite-vn-base-v02-proportion.webp");
-  --product-art-concepts-br-character-newt-newt-vn-base-v02-proportion:url("../art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp");
-  --product-art-concepts-br-character-chief-chief-vn-pose-serious-v01:url("../art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp");
-  --product-art-concepts-br-character-kongi-kongi-vn-base-v01:url("../art-concepts/br-character/kongi/kongi-vn-base-v01.webp");
 }

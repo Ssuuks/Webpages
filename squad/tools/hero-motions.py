@@ -4,7 +4,7 @@
   python3 squad/tools/hero-motions.py --check  지금 파일이 등록 기록과 같은지만 본다
 
 정지 컷은 모션이 오기 전, 저사양 · 동작 줄이기 · 불러오기 실패 때 쓴다. 원본은 정본으로 남기고 제품에는 싣지 않는다.
-모닥불 전신의 기본(base) 모션만은 12-24에 승인된 q90 파일을 그대로 쓰고 정지 컷만 만든다.
+모닥불 전신은 지금 VN 전신의 키 비율에 맞춰 크기 · 바닥선을 고친 파생본을 만든다(FIT_*, 12-26 승인). 정본은 그대로 둔다.
 sw.js에는 모션마다 내용 해시를 함께 적는다(업데이트 뒤 받아 둔 파일을 이어 쓸지 가린다).
 제품에서 쓰는 표정을 늘리려면 USED · CAMP_USED만 고친다. 등록 뒤에는 squad/tools/wiki.mjs로 생성물을 다시 만든다."""
 import hashlib, json, re, sys
@@ -20,6 +20,17 @@ HEROES = {'mungchi': 'mungchi', 'moru-sol': 'fox', 'bori': 'bori', 'nabi': 'nabi
 USED = ('base', 'happy', 'sad', 'serious')
 CAMP_USED = ('happy', 'sad', 'serious', 'signature')   # base는 campfireMotion
 CAMP_APPROVAL = '2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.'
+# 모닥불 전신 맞춤. 키 = VN 전신의 (알파 128 이상 높이 / 캔버스 높이), 모션의 키는 여기에 FIT_SCALE을 곱한다.
+VN_HEIGHT = {'mungchi': .966, 'fox': .990, 'bori': .973, 'nabi': .968, 'penguin': .928, 'cat': .956,
+             'sprite': .910, 'newt': .978, 'puppy': .990, 'eutteum': .947, 'click': .937}
+FIT_SCALE, FLOOR = .93, 630                       # 360×640 캔버스에서 발이 닿는 높이
+FIT_SHRINK = {('sprite', 'signature'): .92,       # 허리를 숙인 자세는 선 키보다 낮게
+              ('mungchi', 'base'): .975}          # 확성기가 왼쪽 끝에서 잘리지 않게
+FIT_STRETCH = {('mungchi', 'base')}               # 다리를 모은 프레임의 발이 떠 있어, 머리는 두고 발까지 늘린다
+FIT_ORDER = {('mungchi', 'base'): [*range(16), *range(14, 0, -1)],            # 다리를 벌렸다가 되감으며 모은다
+             ('sprite', 'base'): [*range(16)],                                # 걸음 한 주기만 반복
+             ('eutteum', 'base'): [*range(30), 18, 17, 16, 15, 14, 13]}       # 닫은 책을 다시 펴며 처음으로
+FIT_APPROVAL = '2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 blob = lambda b: hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
 dump = lambda j: json.dumps(j, ensure_ascii=False, indent=2) + '\n'
@@ -35,9 +46,44 @@ def frames(data):
         return shots, times, image.info.get('loop')
 
 
-def derive(path):
-    """(정지 컷, 가벼운 모션, 크기, 프레임 시간). 모션은 크기 · 프레임 수 · 시간 · 반복이 원본과 같아야 한다."""
+def box(image):
+    return image.getchannel('A').point(lambda a: 255 if a >= 128 else 0).getbbox()
+
+
+def fit(shots, key):
+    """모닥불 전신의 크기와 바닥선을 맞춘다. 캔버스는 그대로다."""
+    boxes = [box(shot) for shot in shots]
+    scale = VN_HEIGHT[key[0]] * FIT_SCALE * 640 / (boxes[0][3] - boxes[0][1])
+    if abs(scale - 1) < .02:
+        scale = 1.0
+    left, right = min(b[0] for b in boxes), max(b[2] for b in boxes)
+    scale = min(scale, 360 / (right - left + 1)) * FIT_SHRINK.get(key, 1)
+    foot = sorted(b[3] for b in boxes)[len(boxes) // 2]
+    made = []
+    for shot, b in zip(shots, boxes):
+        own = scale
+        if key in FIT_STRETCH:
+            top, bottom = b[1] * scale + FLOOR - foot * scale, b[3] * scale + FLOOR - foot * scale
+            if bottom < FLOOR:
+                own = scale * (FLOOR - top) / (bottom - top)
+            y = round(top - b[1] * own)
+        else:
+            y = round(FLOOR - foot * scale)
+        x = min(max(round(180 - 180 * own), -int(left * own)), 360 - int(right * own + .999))
+        sized = shot.convert('RGBa').resize((round(360 * own), round(640 * own)), Image.LANCZOS).convert('RGBA')
+        canvas = Image.new('RGBA', (360, 640))
+        canvas.paste(sized, (x, y))
+        made.append(canvas)
+    return made
+
+
+def derive(path, key=None):
+    """(정지 컷, 가벼운 모션, 크기, 프레임 시간). 크기 · 반복은 원본과 같다. 프레임 순서는 FIT_ORDER에 적은 것만 다르다."""
     shots, times, loop = frames((ROOT / path).read_bytes())
+    if key:
+        shots = fit(shots, key)
+        order = FIT_ORDER.get(key, range(len(shots)))
+        shots, times = [shots[i] for i in order], [times[i] for i in order]
     still, motion = BytesIO(), BytesIO()
     shots[0].save(still, 'WEBP', quality=90, alpha_quality=100, method=6)
     shots[0].save(motion, 'WEBP', save_all=True, append_images=shots[1:], duration=times, loop=loop, quality=80, alpha_quality=100, method=4)
@@ -68,9 +114,9 @@ def main(check):
         def add(entry, source, key, still, light, canon, approval):
             if sha((ROOT / source['path']).read_bytes()) != source['sha256'] or not canon:
                 raise SystemExit(f"HOLD: {source['path']} 가 제작 정본과 다르다")
-            rows.append((key, light or source['path'], still))
+            rows.append((key, light, still))
             if check:
-                verify(entry, ('productStill', 'productMotion') if light else ('productStill',))
+                verify(entry, ('productStill', 'productMotion'))
             else:
                 jobs.append((entry, source, key, still, light, approval))
 
@@ -81,12 +127,13 @@ def main(check):
                     source['path'].replace('-display.webp', '-product.webp'), entry.get('artCanonStatus') == 'APPROVED_CANONICAL_ART_REFERENCE',
                     '2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.')
         base = pilot['campfireMotion']
-        add(base, base, f'product.campfire.{hero}.base', base['path'].replace('-display.webp', '-still.webp'), '', base['status'] == 'ADOPTED', '')
+        add(base, base, f'product.campfire.{hero}.base', base['path'].replace('-display.webp', '-still.webp'),
+            base['path'].replace('-display.webp', '-product.webp'), base['status'] == 'ADOPTED', FIT_APPROVAL)
         for entry in pilot['expressionMotions']:
             if entry['expression'] in CAMP_USED:
                 source = next(i for i in entry['images'] if i['path'].endswith('-display.gif'))
                 add(entry, source, f"product.campfire.{hero}.{entry['expression']}", source['path'].replace('-display.gif', '-still.webp'),
-                    source['path'].replace('-display.gif', '-product.webp'), bool(entry.get('userApproval')), CAMP_APPROVAL)
+                    source['path'].replace('-display.gif', '-product.webp'), bool(entry.get('userApproval')), f'{CAMP_APPROVAL} {FIT_APPROVAL}')
         if not check:
             pilot['bustExpressionCanon'].update(productApplied=True, productExpressions=list(USED))
             docs.append((path, doc))
@@ -94,19 +141,22 @@ def main(check):
         print(f'MOTION OK {len(rows)}')
         return
     with ProcessPoolExecutor() as pool:
-        made = list(pool.map(derive, [source['path'] for _, source, *_ in jobs]))
+        keys = [tuple(key.split('.')[2:4]) if key.startswith('product.campfire.') else None for _, _, key, *_ in jobs]
+        made = list(pool.map(derive, [source['path'] for _, source, *_ in jobs], keys))
     for (entry, source, key, still, light, approval), (still_data, light_data, size, times) in zip(jobs, made):
         (ROOT / still).write_bytes(still_data)
         entry['productStill'] = record(still_data, still, key + '.still', size, {'derivation': '모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시.'})
-        if not light:
-            entry['assetKeys'] = [key + '.motion']
-            continue
         (ROOT / light).write_bytes(light_data)
-        source.update(referenceOnly=True, productApplied=False, assetKeys=[])
+        if source is entry:           # 모닥불 기본: 승인 파일 자체가 정본이고 제품에는 파생본을 싣는다
+            entry['assetKeys'] = []
+        else:
+            source.update(referenceOnly=True, productApplied=False, assetKeys=[])
         entry.update(status='ADOPTED', productApplied=True, productApproval=approval)
         entry['productMotion'] = record(light_data, light, key + '.motion', size, {
             'frameCount': len(times), 'durationMs': sum(times), 'loop': 'infinite', 'sourceSha256': source['sha256'],
-            'derivation': ('무손실 정본을' if source['path'].endswith('.webp') else '투명 GIF 정본을') + ' WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일.'})
+            'derivation': ('모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER.'
+                           if key.startswith('product.campfire.') else
+                           '무손실 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일.')})
     for path, doc in docs:
         path.write_text(dump(doc), 'utf8')
     ledger = ROOT / 'squad/art-concepts/ART-DELIVERY.json'

@@ -423,9 +423,7 @@
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
-      "assetKeys": [
-        "product.campfire.eutteum.base.motion"
-      ],
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02.gif",
         "originalSha256": "70e249efbfa460fb6d7392a04f253c245b72e9f5962ec1b1f06ea2d993f5dadb",
@@ -468,9 +466,9 @@
       "productStill": {
         "path": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-still.webp",
         "format": "WEBP",
-        "bytes": 34156,
-        "sha256": "b7467697ce8bfc04d4d31207a61810e738384c4c99016095d36266998362f2fd",
-        "gitBlobSha": "50a654c2756b1aca1d010fb9adfa7b7a2bc77fc9",
+        "bytes": 44818,
+        "sha256": "bb840e0593623d055d992b47e9ac0a3e6f7039628a409fa4fb7c0bbcade3515d",
+        "gitBlobSha": "35a08261bdebdb5245da29715e5b7beed1af61a8",
         "dimensions": [
           360,
           640
@@ -480,6 +478,27 @@
           "product.campfire.eutteum.base.still"
         ],
         "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      },
+      "productApproval": "2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
+      "productMotion": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-front-keygreen-v02-transparent-v04-camp-product.webp",
+        "format": "WEBP",
+        "bytes": 1334828,
+        "sha256": "7366e71ab8de9a71049876c53481efe3656607f91a6ac3d462da4a23eb1ccd52",
+        "gitBlobSha": "24c926a8d778642ed15dfc9a8bebd4263a3aa1b5",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.eutteum.base.motion"
+        ],
+        "frameCount": 36,
+        "durationMs": 3600,
+        "loop": "infinite",
+        "sourceSha256": "3d6dc93faf480a39315d21c8ef712ebfbc314f1d5862aa9a23bf75e7b879e66d",
+        "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -641,9 +660,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-still.webp",
           "format": "WEBP",
-          "bytes": 29218,
-          "sha256": "fed07af674f56e6fdc58778fd101ff23b6e8d606cde4218731c6fe3967a2df2e",
-          "gitBlobSha": "1f0f110cd36da0922d03d123dd00a24136802e72",
+          "bytes": 28966,
+          "sha256": "ad028a945a9b588293f01daf7d84c116bcb0a1bd02147a9cb9398ee5567cfa6a",
+          "gitBlobSha": "0178c28ff34d8c6fd448fa4007541ab4c8ca9d4a",
           "dimensions": [
             360,
             640
@@ -659,9 +678,9 @@
         "productMotion": {
           "path": "squad/art-concepts/br-character/eutteum/eutteum-happy-gemini-v01-transparent-v05-product.webp",
           "format": "WEBP",
-          "bytes": 598120,
-          "sha256": "bf034eada9af87f27c4215a785ba6f735ccace23ca594cbe0f7ee7f0427e0d36",
-          "gitBlobSha": "6d058a6ea45c78ffd832279793472103061a75f5",
+          "bytes": 597466,
+          "sha256": "60aa703e4996e76f84c58e6786b2b017bae5563e1f80bd98e55d8c8c34257512",
+          "gitBlobSha": "758143ab0b5672ecd19497b6056bd0ee01b69657",
           "dimensions": [
             360,
             640
@@ -674,7 +693,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "f95b475e416a99283d483ef17a1ed010d447d9ad5192f07f14e8d6fb5840e2be",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -745,9 +764,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-still.webp",
           "format": "WEBP",
-          "bytes": 26678,
-          "sha256": "c94bc5ccb7b41dba4581db71d2969c42690993626da7d96a724620daea2e8e92",
-          "gitBlobSha": "ce6a0eaf5ef567b5f55e5e848fc2fbca58ebb3ab",
+          "bytes": 36026,
+          "sha256": "038ed25732114f584d18e5eeea8ca96847f6ba54f7f979e0b419ba2cd767dccc",
+          "gitBlobSha": "a7e41e759fd63eb5acbe3d5062bd3a224b19affd",
           "dimensions": [
             360,
             640
@@ -763,9 +782,9 @@
         "productMotion": {
           "path": "squad/art-concepts/br-character/eutteum/eutteum-sad-gemini-v01-transparent-v05-product.webp",
           "format": "WEBP",
-          "bytes": 541206,
-          "sha256": "3aba6c79e91ced4f3b9f8e7e0a97218b9daeab0b85c19838f6790d755229db31",
-          "gitBlobSha": "d6a4854e44fbf46a49be39337e11a57b0ab4da03",
+          "bytes": 822930,
+          "sha256": "f61f5e97dd799d362c31ca3cbffe309165d09362a82b365a3b86d8110ce5be6b",
+          "gitBlobSha": "8181fbb8113908216c591c046acd99a798f20a01",
           "dimensions": [
             360,
             640
@@ -778,7 +797,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "97d1a4b360f5c25fbc2267897459b1f940da29c376444d5f82d5c05b74cce155",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -849,9 +868,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-still.webp",
           "format": "WEBP",
-          "bytes": 30754,
-          "sha256": "6580e9459a27d2b9730e43b18171ef67af36d3f5fcd1d82233857e17c75ec88c",
-          "gitBlobSha": "a0d28b93144d296ebf8aee9b49c7ea85f5f198b2",
+          "bytes": 42712,
+          "sha256": "4ac2d555934881ee0415835c32c125f6eb9aeceb44154de5a49ff94c9abe9a0e",
+          "gitBlobSha": "261f6e8d22cf594694efe52bca0ef7804ead6a66",
           "dimensions": [
             360,
             640
@@ -867,9 +886,9 @@
         "productMotion": {
           "path": "squad/art-concepts/br-character/eutteum/eutteum-serious-gemini-v02-transparent-v05-product.webp",
           "format": "WEBP",
-          "bytes": 624220,
-          "sha256": "2735be259f5a62d6791a5c0ec3a2b9d4e2d4bd83b5d2f2ced4f2e0235ebec43f",
-          "gitBlobSha": "aed975c464e2ce35aec2908566a4ef76b9dc9ee4",
+          "bytes": 975764,
+          "sha256": "e1bbbfb76259ca9d8b30923c4cf8714b4936331ff07aab00683962fda5850a36",
+          "gitBlobSha": "e8effb8b2f1b29e6fc2674a8f3fc51930c257b15",
           "dimensions": [
             360,
             640
@@ -882,7 +901,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "9403207ab5205afa773bbcc61457ba58e125c8037f537628e3226fd50230b45e",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -953,9 +972,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-still.webp",
           "format": "WEBP",
-          "bytes": 31440,
-          "sha256": "44cddd13657fed66dcc9f7f6eb7b866135de4e149dc3b1adb08145dc096adfb0",
-          "gitBlobSha": "16e1fa935c9dd2e4b1da31801aed91a8a5597ea2",
+          "bytes": 45290,
+          "sha256": "d0abf7d55d5327b467db086dd134f9f9d776e61b466c10c39514a0556a7bd5fd",
+          "gitBlobSha": "fd393026bf635e1f2069886045972b6a46e834e6",
           "dimensions": [
             360,
             640
@@ -971,9 +990,9 @@
         "productMotion": {
           "path": "squad/art-concepts/br-character/eutteum/eutteum-signature-gemini-v01-transparent-v05-product.webp",
           "format": "WEBP",
-          "bytes": 655234,
-          "sha256": "3ffdc72d78596ff14a58927055aa1027dabddf79d607b3204aa1e55de339c593",
-          "gitBlobSha": "1fb3acb82380883230c8ababe7153b7f832a9110",
+          "bytes": 1070356,
+          "sha256": "14ee229a7a4a0690f3a1097009fc97fc25d2a4b50f63b928d62694b30493d40d",
+          "gitBlobSha": "e9099a8a446fbb2754992de7f91d5e09bf78c403",
           "dimensions": [
             360,
             640
@@ -986,7 +1005,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "117b3ad9ad63b35c540c390ef19fa25d3da082bf675e0f43e366a30eb5cfec44",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       }
     ],
