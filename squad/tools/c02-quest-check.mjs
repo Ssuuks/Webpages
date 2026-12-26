@@ -3,9 +3,10 @@
 import {prepareC02CampaignLevel} from '../assets/mode/c02-campaign.js';
 import {createProductBattleContent} from '../assets/battle/product.js';
 import {createCampaignSession} from '../assets/battle/campaign-session.js';
-import {c02RegionAt} from '../assets/c02.js';
-import {BOSS_GAP,START_N,expectAt,parFor,starGoals} from '../assets/core.js';
+import {BOSS_GAP,parFor,starGoals} from '../assets/core.js';
 import {QUESTS,questDone} from '../assets/quest.js';
+import {arenaBot} from './boss-duel-check.mjs';
+import {playStage} from './map-type-check.mjs';
 import {QUEST_TEXT} from '../assets/story.js';
 
 const mid=o=>(o.x0+o.x1)/2;
@@ -40,28 +41,31 @@ function steer(level,view,seek){
   return pick?mid(pick):0;
 }
 
-export function playQuest(L,content,seek){
-  const level=prepareC02CampaignLevel(L),step=c02RegionAt(L).index*2,e=expectAt(115);
+export function playQuest(L,content,seek,seed=1){
+  // The product's rules, and the squad C02 is fitted to (c02-balance.js): open upgrades bought, the bosses dodged with a normal delay.
+  const level=prepareC02CampaignLevel(L),dodge=arenaBot({react:.5,miss:.25,seed});
   const s=createCampaignSession({content,level,runId:'c02-quest:'+L,biome:level.mapId,bossGap:BOSS_GAP,
-    star3Troops:starGoals(parFor(level),level).three,start:START_N+2*(e.start+step),fire:e.fire+step,weapon:'rifle',growthV3:false,
-    hero:{id:'mungchi',lv:Math.min(7,e.heroLv+Math.floor(step/4)),charge:35},supports:[],specials:[]});
+    star3Troops:starGoals(parFor(level),level).three,start:52,fire:20,weapon:'rifle',growthV3:true,spitLead:true,troopPromotion:true,
+    hero:{id:'mungchi',lv:7,charge:35},supports:[],specials:[]});
   let heroUses=0;
   for(let t=0;t<9500&&!s.result();t++){
-    s.step({tx:steer(level,s.view(),seek),skill:false,autoSkill:true});
+    const v=s.view();s.step({tx:v.phase==='arena'?dodge(v):steer(level,v,seek),skill:false,autoSkill:true});
     for(const c of s.cues())if(c.kind==='allied'&&c.source==='hero'&&c.what==='skill'&&c.ok)heroUses++;
   }
   const end=s.settlementFacts();
   if(!end)return {won:false,done:false};
-  const f={...end.questFacts,heroUses};
-  return {won:end.outcome==='won',done:questDone(QUESTS[L],{questFacts:f,
-    stats:{flips:f.flips,crates:f.crates,treasure:f.treasure,luck:f.luck},squad:{n:f.end,peak:f.peak,sp:Array(f.specials)}})};
+  return {won:end.outcome==='won',done:earned(L,{...end.questFacts,heroUses})};
 }
+const earned=(L,f)=>questDone(QUESTS[L],{questFacts:f,stats:{flips:f.flips,crates:f.crates,treasure:f.treasure,luck:f.luck},squad:{n:f.end,peak:f.peak,sp:Array(f.specials)}});
+/** The bot above walks into every third row; quests about what is left are also judged on a player that reads the gates. */
+const playReader=(L,content,seed)=>{const r=playStage(content,L,{hero:'mungchi',unit:'medic',seed});return {won:r.won,done:!!r.facts&&earned(L,{heroUses:0,...r.facts})};};
 
 if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file://').href){
   const [from,to=from]=(process.argv[2]??'1-60').split('-').map(Number);
   const content=await createProductBattleContent(),failed=[];
   for(let L=from;L<=to;L++){
-    const q=QUESTS[L],seek=seekOf(q),runs=[playQuest(L,content),...(seek?[playQuest(L,content,seek)]:[])];
+    const q=QUESTS[L],seek=seekOf(q),runs=[];
+    for(let seed=1;seed<=3&&!runs.some(r=>r.won&&r.done);seed++)runs.push(playQuest(L,content,undefined,seed),...(seek?[playQuest(L,content,seek,seed)]:[]),playReader(L,content,seed));
     const ok=runs.some(r=>r.won&&r.done);if(!ok)failed.push(L);
     console.log(`L${L} ${ok?'가능':'불가'} · ${QUEST_TEXT[q.t](q)}`);
   }
