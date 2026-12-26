@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "scope": "town-cg-backgrounds",
+  "sourceCommit": "33433e7df8c13a33a9f9e3ad1732cfb2d2d76731",
+  "cgCommit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe",
+  "notes": [
+    "#721 합성에 쓴 인물 없는 배경의 가공 전 원본과 #719 콩이 벽 그림을 보관한다. 제품 배경과 장면 연결은 별도로 관리한다.",
+    "시간대는 그림에 보이는 빛을 기준으로 분류했다. 장면 간 해금 순서는 플레이에 따라 달라진다. flow는 검수 순서이며 frameNumbers는 장면 안에서 1부터 센다."
+  ],
+  "assets": [
+    {
+      "id": "bori-infirmary-day",
+      "role": "cg-background",
+      "path": "squad/art-concepts/ap-vn-bg/town-cg-backgrounds/v01/bori-infirmary-day-v01.webp",
+      "width": 941,
+      "height": 1672,
+      "bytes": 1509196,
+      "sha256": "f2f0c17c955017d3eb8f905a7a49105b354a3ad5b8c83773ed6cc975827ae278",
+      "gitBlobSha": "832356861afc1b229dfd6c63f4b6331b81aba985",
+      "generatedPng": "exec-f98eb5d5-7608-4086-b593-9fd4817659ae.png",
+      "generatedPngSha256": "3a1d4c20b45b4ea71b41faef5df9e5895efbe4040cd0d3b843275760d5fedaf9"
+    },
+    {
+      "id": "bori-plaza-day",
+      "role": "cg-background",
+      "path": "squad/art-concepts/ap-vn-bg/town-cg-backgrounds/v01/bori-plaza-day-v01.webp",
+      "width": 941,
+      "height": 1672,
+      "bytes": 1897814,
+      "sha256": "2cdf97e212cd49fa4f586bfee03a5624d8630ada63bf6765b83bc6dbcefea81e",
+      "gitBlobSha": "95701cb6920151f7a4df7760316cbaefa25b0a47",
+      "generatedPng": "exec-1cebf8bf-c2b2-4261-a86d-18de9256ca70.png",
+      "generatedPngSha256": "a54354d3ba443d932dc0d36e55e45aedb22e15c7b7d77c1f7c73ace1957132bc"
+    },
+    {
+      "id": "moru-training-dusk",
+      "role": "cg-background",
+      "path": "squad/art-concepts/ap-vn-bg/town-cg-backgrounds/v01/moru-training-dusk-v01.webp",
+      "width": 941,
+      "height": 1672,
+      "bytes": 1602980,
+      "sha256": "6b86c7e3de2f07fcf142204eeeab91347ad568e42129a286dffd36b04c5e0a8d",
+      "gitBlobSha": "df26dbd18c32d3a4947d76106c7e747c1a5cb3ae",
+      "generatedPng": "exec-a17cab2d-446e-411b-b181-2de406cbabff.png",
+      "generatedPngSha256": "21bc290d3972b047a2ce514e15079e4227f4d44aef05fd0d52c61811efdeb313"
+    },
+    {
+      "id": "mungchi-plaza-day",
+      "role": "cg-background",
+      "path": "squad/art-concepts/ap-vn-bg/town-cg-backgrounds/v01/mungchi-plaza-day-v01.webp",
+      "width": 941,
+      "height": 1672,
+      "bytes": 2098920,
+      "sha256": "29b7e245dd26db8d6bcc7bae9d30fff1ba68b8a9f4e6695718c4b0019fee51cb",
+      "gitBlobSha": "8be15cd1834d909f2e99dc07722d99438ec2613f",
+      "generatedPng": "exec-65325e25-4924-4200-86b4-fe20bae85cb8.png",
+      "generatedPngSha256": "c2bbaa5ef643744837ccbd718333706d6bc20682ae0e8e90672b0b9750fdfd75"
+    },
+    {
+      "id": "kongi-wall-drawing",
+      "role": "wall-art",
+      "path": "squad/art-concepts/ap-vn-bg/town-cg-backgrounds/v01/kongi-wall-drawing-v01.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1783388,
+      "sha256": "95d3fe8dae0bbcfe648d6947391a19a7de32a2461ab594774cb6946839efb6c2",
+      "gitBlobSha": "c315f497a9b9c4ddc6ba877c5ed35d9a74313c40",
+      "generatedPng": "exec-969474f9-8637-47e7-9695-18456941839e.png",
+      "generatedPngSha256": "9daa902c8e74ed630d573acfd570b12fc4471b9d8ab2b67d74d983b1dcb1d8b2"
+    }
+  ],
+  "byTime": {
+    "day": [
+      "bori-infirmary-day",
+      "bori-plaza-day",
+      "mungchi-plaza-day"
+    ],
+    "dusk": [
+      "moru-training-dusk"
+    ]
+  },
+  "flow": [
+    {
+      "order": 1,
+      "scene": "p01_settlement",
+      "frameNumbers": [
+        6
+      ],
+      "cg": "p01-settlement-bag",
+      "time": "day",
+      "backgroundAsset": null,
+      "referencePath": "squad/assets/town/story-town-first-site.webp",
+      "cgPath": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/p01-settlement-bag-v02.webp",
+      "cgGitBlobSha": "29b2a14280fd86947833baf5d1e0286df99adaa9",
+      "edit": "정착 전 낮 빈터를 참조해 인물 포함 원화를 직접 편집했다. 독립 배경은 생성하지 않았다."
+    },
+    {
+      "order": 2,
+      "scene": "br_bori_bond_02",
+      "frameNumbers": [
+        5
+      ],
+      "cg": "bori-bond02-record",
+      "time": "day",
+      "backgroundAsset": "bori-infirmary-day",
+      "referencePath": "squad/assets/town/story-town-infirmary.webp",
+      "cgPath": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/bori-bond02-record-v02.webp",
+      "cgGitBlobSha": "20490b44361795ba90dae3b454feaa8eb3a65f16",
+      "edit": "창가와 약장을 중심으로 확대하고 초점을 부드럽게 조정했다."
+    },
+    {
+      "order": 3,
+      "scene": "br_bori_bond_05",
+      "frameNumbers": [
+        7
+      ],
+      "cg": "bori-bond05-doodles",
+      "time": "day",
+      "backgroundAsset": "bori-plaza-day",
+      "referencePath": "squad/assets/town/story-town-plaza.webp",
+      "cgPath": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/bori-bond05-doodles-v02.webp",
+      "cgGitBlobSha": "6d5c86d0b47f55143f6d8c2f8cb3d1e77bf2b142",
+      "edit": "벤치와 그림책은 원화에서 유지하고 화면 아래는 별도 보완했다."
+    },
+    {
+      "order": 4,
+      "scene": "br_fox_bond_05",
+      "frameNumbers": [
+        9
+      ],
+      "cg": "moru-bond05-carry",
+      "time": "dusk",
+      "backgroundAsset": "moru-training-dusk",
+      "referencePath": "squad/assets/town/story-town-training.webp",
+      "cgPath": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/moru-bond05-carry-v02.webp",
+      "cgGitBlobSha": "871c9cb574e9a93d77ec2dd9be5000ac1b8c924e",
+      "edit": "훈련이 끝난 뒤의 따뜻한 역광에 맞춰 어둡게 조정했다."
+    },
+    {
+      "order": 5,
+      "scene": "br_mungchi_bond_02",
+      "frameNumbers": [
+        1,
+        2
+      ],
+      "cg": "mungchi-bond02-old-photo",
+      "time": "day",
+      "backgroundAsset": "mungchi-plaza-day",
+      "referencePath": "squad/assets/town/story-town-plaza.webp",
+      "cgPath": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-old-photo-v02.webp",
+      "cgGitBlobSha": "37d913101a6ed9f8d6c4ecb4cf487999b1d34197",
+      "edit": "사진과 두 손에 초점을 맞춰 광장을 더 흐리게 처리했다."
+    },
+    {
+      "order": 6,
+      "scene": "br_mungchi_bond_02",
+      "frameNumbers": [
+        9
+      ],
+      "cg": "mungchi-bond02-pose",
+      "time": "day",
+      "backgroundAsset": "mungchi-plaza-day",
+      "referencePath": "squad/assets/town/story-town-plaza.webp",
+      "cgPath": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-pose-v02.webp",
+      "cgGitBlobSha": "d1144c0bf7150fee972b6cb3dab0ec1e4be82258",
+      "edit": "앞 사진과 같은 광장에 부츠 그림자를 추가했다."
+    }
+  ],
+  "wallArt": {
+    "asset": "kongi-wall-drawing",
+    "canon": {
+      "commit": "ebb0e8b6dfa993ed48a44bf053069f77dc58793a",
+      "path": "squad/art-concepts/br-character/kongi/kongi-fullbody-v01.webp",
+      "sha256": "feb48069ceac049a1ce05379168fb805929b018bb98c430b8db822bdb63218be"
+    },
+    "target": {
+      "path": "squad/assets/town/story-town-infirmary.webp",
+      "commit": "0df9d017db174ebb036532179fc95ec27773f0bf",
+      "scene": "c1p01_town_clinic",
+      "x": 658,
+      "y": 560,
+      "width": 100,
+      "height": 91
+    },
+    "note": "침대 위 오른쪽 아래 그림. #721 보건소 배경은 이 그림을 붙이기 전의 창가 시점이다."
+  }
+}

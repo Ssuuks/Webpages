@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.147.0';
+const VERSION = 'squad-v2.147.1';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -295,6 +295,24 @@ const SHELL = [
   './assets/town/story-town-lit.webp',
   './assets/town/story-town-night.webp',
   './assets/town/story-town-plaza.webp',
+  './assets/town/story-town-infirmary-window.webp',
+  './assets/town/story-town-plaza-bench.webp',
+  './assets/town/story-town-plaza-open.webp',
+  './assets/town/story-town-training-dusk.webp',
+  './assets/town/story-town-comms.webp',
+  './assets/town/story-town-herb.webp',
+  './assets/town/story-town-soup.webp',
+  './assets/town/story-town-first-site.webp',
+  './assets/town/story-town-first-night.webp',
+  './assets/town/story-town-memorial.webp',
+  './assets/town/story-town-training.webp',
+  './assets/town/story-town-workshop.webp',
+  './assets/town/story-town-lab.webp',
+  './assets/town/story-town-dorm.webp',
+  './assets/town/story-town-dining.webp',
+  './assets/town/story-town-market.webp',
+  './assets/town/story-town-broadcast.webp',
+  './assets/town/story-town-watch.webp',
   './assets/town/story-campfire.webp', './assets/town/story-mask.webp', './assets/town/story-festival.webp', './assets/town/story-dawn.webp',
   './assets/battle-art/cutin-mungchi.webp', './assets/battle-art/cutin-fox.webp', './assets/battle-art/cutin-bori.webp', './assets/battle-art/cutin-penguin.webp', './assets/battle-art/cutin-nabi.webp', './assets/battle-art/cutin-cat.webp', './assets/battle-art/cutin-sprite.webp', './assets/battle-art/cutin-newt.webp', './assets/battle-art/cutin-puppy.webp',
   // 전투 HD 도트 원본(pix/hd-sheets.js — tools/battle-hd.mjs 생성; 지역 없는 것만. 지역 원본은 그 지역에 갈 때 받는다)

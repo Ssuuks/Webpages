@@ -143,7 +143,7 @@ export const SCENE_ART = {
   confession: 'town-campfire',
   br_p06_empty_costume: 'p06-plaza',
   ending1: 'p06-reopened',
-  'narrative-scene:br_p03_city_entry': 'town-plaza',
+  'narrative-scene:br_p03_city_entry': 'town-soup',
   'narrative-scene:br_p04_forest_entry': 'p04-forest',
   'narrative-scene:br_p05_volcano_entry': 'town-night',
   prologue2: 'festival',
@@ -153,7 +153,7 @@ export const SCENE_ART = {
 export const SCENE_CUTS = {
   join_fox: [[2, 'p01-rest-interior']],
   br_infirmary_approach: [[3, 'p01-infirmary']],
-  dawn1_1: [[2, 'p01-dawn'], [5, 'town-plaza']],
+  dawn1_1: [[2, 'p01-dawn'], [5, 'town-first-site']],
   dawn1_2: [[3, 'p02-dawn'], [4, 'p02-comms']],
   dawn1_3: [[8, 'p03-archive'], [17, 'p03-open-road']],
   'narrative-scene:br_p04_forest_entry': [[4, 'p04-deep']],

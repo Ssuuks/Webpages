@@ -583,7 +583,25 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.art-concepts.br-character.sprite.sprite-vn-base-v02-proportion": "./art-concepts/br-character/sprite/sprite-vn-base-v02-proportion.webp",
   "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion": "./art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
   "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01": "./art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp",
-  "product.art-concepts.br-character.kongi.kongi-vn-base-v01": "./art-concepts/br-character/kongi/kongi-vn-base-v01.webp"
+  "product.art-concepts.br-character.kongi.kongi-vn-base-v01": "./art-concepts/br-character/kongi/kongi-vn-base-v01.webp",
+  "product.assets.town.story-town-soup": "./assets/town/story-town-soup.webp",
+  "product.assets.town.story-town-first-site": "./assets/town/story-town-first-site.webp",
+  "product.assets.town.story-town-first-night": "./assets/town/story-town-first-night.webp",
+  "product.assets.town.story-town-memorial": "./assets/town/story-town-memorial.webp",
+  "product.assets.town.story-town-training": "./assets/town/story-town-training.webp",
+  "product.assets.town.story-town-workshop": "./assets/town/story-town-workshop.webp",
+  "product.assets.town.story-town-lab": "./assets/town/story-town-lab.webp",
+  "product.assets.town.story-town-dorm": "./assets/town/story-town-dorm.webp",
+  "product.assets.town.story-town-dining": "./assets/town/story-town-dining.webp",
+  "product.assets.town.story-town-market": "./assets/town/story-town-market.webp",
+  "product.assets.town.story-town-broadcast": "./assets/town/story-town-broadcast.webp",
+  "product.assets.town.story-town-watch": "./assets/town/story-town-watch.webp",
+  "product.assets.town.story-town-comms": "./assets/town/story-town-comms.webp",
+  "product.assets.town.story-town-herb": "./assets/town/story-town-herb.webp",
+  "product.assets.town.story-town-infirmary-window": "./assets/town/story-town-infirmary-window.webp",
+  "product.assets.town.story-town-plaza-bench": "./assets/town/story-town-plaza-bench.webp",
+  "product.assets.town.story-town-plaza-open": "./assets/town/story-town-plaza-open.webp",
+  "product.assets.town.story-town-training-dusk": "./assets/town/story-town-training-dusk.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {
