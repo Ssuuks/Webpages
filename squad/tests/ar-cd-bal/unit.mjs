@@ -301,7 +301,7 @@ test('뭉치 support: +share of what a positive gate gives, whole troops rounded
   assert.equal(cross({op:'add',v:-20},true),0);
 });
 
-// 2026-12-22: V3 firepower and the #643 boss HP table meet in one place (C1_BOSS_HP / C02_BOSS_HP). Played, not computed:
+// 2026-12-22: V3 firepower and the #643 boss HP table meet in one place (C1_BOSS_HP / C02_FIT). Played, not computed:
 // the boss shows its own fight, a player who moves wins, and a formation that never moves loses.
 import {runBossStage} from '../../tools/boss-duel-check.mjs';
 // That a squad standing still loses to these same bosses is checked in ar-boss-duel, from three places on the road.

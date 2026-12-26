@@ -4,7 +4,7 @@ export {C02_LEVELS};
 import {chapterStageCandidates} from './chapter-stages.js';
 import {prepareDonorLevel,levelTag,levelTagInfo} from '../core.js';
 import {mainStoryLevel} from '../battle/campaign-session.js';
-import {tuneC02Stage,C02_MAP_TYPES} from './c02-balance.js';
+import {tuneC02Stage,C02_MAP_TYPES,C02_START,c02BossAttack} from './c02-balance.js';
 import {mapRecipe,buildMap} from './map-types.js';
 
 export const C02_STAGES=Object.freeze(C02_REGIONS.flatMap(region=>chapterStageCandidates(region,region.start-1,{finaleBossId:C02_FINAL_BOSS})));
@@ -29,7 +29,7 @@ export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   const identity=shell=>({...shell,tag,params:{...shell.params,tag},L,cycle:2,mapId:profile.mapId,bossId:profile.bossId,stageId:profile.id,
     sourceLevel:profile.sourceLevel,battleProfile:profile});
   const typed=C02_MAP_TYPES[profile.id];
-  if(typed)return {...buildMap(mapRecipe({preset:typed.type,seed:typed.seed,vars:typed.vars}),identity(structuredClone(prepareDonor(profile.sourceLevel,1))),{bossSecs:typed.bossSecs}),
+  if(typed)return {...buildMap(mapRecipe({preset:typed.type,seed:typed.seed,vars:typed.vars}),identity(structuredClone(prepareDonor(profile.sourceLevel,1))),{start:C02_START,bossSecs:typed.bossSecs,bossAttack:c02BossAttack(L,profile.bossId)}),
     ...(typed.line?{mapLine:typed.line}:{}),...(typed.fits?{mapFits:typed.fits}:{})};
   // Apply only routes already suitable for the donor's legacy rules, before
   // reidentifying it. Never replay a C01 scope check against C02 progress.

@@ -43,7 +43,7 @@ export function arenaBot({react,miss=0,seed=1}){
 }
 export function runBossStage(content,L,{profile='average',bot='careful',restoreEvery=0,chapter=1,captain=null,hpMul=1}={}){
   const second=chapter===2,growthV3=growthV3Stage(L,chapter);
-  const {start,fire,hero:standard}=second?{start:32,fire:10,hero:{id:'mungchi',lv:5,charge:35}}:standardFormations(L,{locked:true}).find(x=>x.profile===profile).loadout;
+  const {start,fire,hero:standard}=second?{start:52,fire:20,hero:{id:'mungchi',lv:7,charge:35}}:standardFormations(L,{locked:true}).find(x=>x.profile===profile).loadout;
   const hero=captain&&standard?{...standard,id:captain}:standard;
   const level=second?prepareC02CampaignLevel(L):prepareC01CampaignLevel(L);
   if(hpMul!==1)level.bossHp*=hpMul; // trial multiplier on top of the product tables, for fitting only

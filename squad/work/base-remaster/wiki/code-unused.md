@@ -20,6 +20,7 @@
 | --- | --- | --- |
 | [catalog/narrative-data.js](code/catalog/narrative-data.md) | `vnSceneJSON` | 시험·도구만 |
 | [domain/scene.js](code/domain/scene.md) | `scenePresentationList` | 시험·도구만 |
+| [mode/c02-balance.js](code/mode/c02-balance.md) | `c02BossHpMul` | 시험·도구만 |
 | [pix/bg3-infantry.js](code/pix/bg3-infantry.md) | `needsShotgunSource` | 시험·도구만 |
 | [pix/bg3-infantry.js](code/pix/bg3-infantry.md) | `shotgunPilotSheets` | 시험·도구만 |
 | [pix/bg3-vfx.js](code/pix/bg3-vfx.md) | `recoil` | 시험·도구만 |

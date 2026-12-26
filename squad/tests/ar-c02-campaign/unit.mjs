@@ -1,8 +1,9 @@
+import {readFileSync} from 'node:fs';
 import {sendOpen} from '../../assets/send.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {C02_LEVELS,C02_REGIONS,c02RegionAt,c02ChaptersCleared,c02Playable} from '../../assets/c02.js';
-import {c02BalanceIds,c02BossHpMul,C02_MAP_TYPES} from '../../assets/mode/c02-balance.js';
+import {c02BalanceIds,c02BossHpMul,c02RoadHp,C02_MAP_TYPES} from '../../assets/mode/c02-balance.js';
 import {prepareC02CampaignLevel,c02StageAt} from '../../assets/mode/c02-campaign.js';
 import {createCampaignSession,mainStoryLevel,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
@@ -31,7 +32,9 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
     const profile=c02StageAt(L), level=prepareC02CampaignLevel(L);
     const donor=mainStoryLevel(prepareDonorLevel(profile.sourceLevel));
     if(!c02BalanceIds.includes(profile.id)&&!C02_MAP_TYPES[profile.id]){
-      assert.deepEqual(level.foes,donor.foes);
+      // APPROVED-DIFF (2026-12-26, full balance): C02 is fitted to the squad its open upgrades allow, so road foes carry one HP curve. Bodies, places and kinds stay the donor's.
+      const hard=x=>Math.max(1,Math.round(x*c02RoadHp(L)));
+      assert.deepEqual(level.foes,donor.foes.map(f=>({...f,hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})})));
       assert.deepEqual(level.rows,donor.rows);
     }
     // APPROVED-DIFF (2026-12-22/23, user): twelve stages are drawn by map type instead of a donor road (ar-map-types).
@@ -53,6 +56,11 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
   }
 });
 
+test('C02 is fitted to the upgrades its opening sells, and a defeat below them recommends upgrading',async()=>{
+  const {C02_GEAR,C02_START}=await import('../../assets/mode/c02-balance.js'),{START_N}=await import('../../assets/core.js'),{CAPS}=await import('../../assets/roster.js');
+  assert.deepEqual(C02_GEAR,{start:CAPS.upgOpen,fire:CAPS.upgOpen});assert.equal(C02_START,START_N+2*C02_GEAR.start);
+  assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/cyc===2\?C02_GEAR:expectAt\(L,cyc\)/);
+});
 test('C02 targeted tuning changes only declared encounters and preserves donor geometry',()=>{
   const expected={20:21,38:69,41:76,44:79,45:81,85:110,90:115};
   assert.deepEqual([...c02BalanceIds].sort(),Object.keys(expected).map(L=>c02StageAt(+L).id).sort());
@@ -62,7 +70,7 @@ test('C02 targeted tuning changes only declared encounters and preserves donor g
     assert.equal(level.arenaZ,base.arenaZ);
     assert.equal(level.foes.length,base.foes.length);
     assert.equal(level.rows.length,base.rows.length);
-    if(+L===44)assert.ok(level.foes.some((f,i)=>f.hp<base.foes[i].hp));
+    if(+L===44)assert.ok(level.foes.some((f,i)=>f.hp<Math.round(base.foes[i].hp*c02RoadHp(44))));
   }
   assert.equal(prepareLevel(110,1).bossHp,10596);
 });
@@ -136,7 +144,7 @@ test('old cycle2 L60 never substitutes the parade skin on a reordered C02 stage'
 test('P02 frost subject is a single actual BR roadside foe, not more enemies or a C01 change',async()=>{
   const base=mainStoryLevel(prepareLevel(21,1)), frost=prepareC02CampaignLevel(20);
   assert.equal(base.foes.find(f=>f.id===4).elite,'toxic');
-  assert.deepEqual(frost.foes,base.foes.map(f=>f.id===4?{...f,elite:'ice'}:f));
+  assert.deepEqual(frost.foes.map(({hp,max,...f})=>f),base.foes.map(({hp,max,...f})=>f.id===4?{...f,elite:'ice'}:f));
   const content=await createProductBattleContent();
   const {stage}=projectCampaignStage(content,frost);
   assert.equal(stage.foes.filter(f=>f.def==='bfoe:ice').length,1);
