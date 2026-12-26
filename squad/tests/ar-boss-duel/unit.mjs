@@ -278,11 +278,21 @@ test('a boss never walks up behind something it threw: the strike and a rolling 
   }
 });
 
+// 2026-12-26 full balance: the snow bosses were still past 20 m when their bodies fell, so 산탄총 (16 m) never reached the opening it had earned.
+test('a boss that sends rows or walls down the road follows them into 산탄총 reach, first wave included',()=>{
+  for(const id of ['snow','city','mid-yeti','mid-demolition']){
+    const nearest=[];let was=false;
+    play(id,{seconds:40,hp:9e5,troops:600,each:s=>{const v=s.view(),on=!!v.boss&&v.foes.length>0;if(on&&!was)nearest.push(99);if(on)nearest[nearest.length-1]=Math.min(nearest.at(-1),v.boss.z-v.squad.z);was=on;}});
+    assert.ok(nearest.length>=2&&nearest.slice(0,2).every(d=>d<=14),id+' '+nearest.map(d=>d.toFixed(1)));
+  }
+});
+
 test('half HP lost during an advance never leaves the boss in the squad\'s face: it walks back before it calls anyone',()=>{
   for(const id of ['snow','snow-king','grand']){
     let during=0,called=0;
-    for(const hp of [5e3,7e3,9e3,12e3,16e3,2e4,25e3,3e4,4e4]){
-      const {s}=arena(id,{troops:300,hp});let visiting=false;
+    // APPROVED-DIFF 2026-12-26: the boss follows its bodies down, so half HP falls at other moments; two more squads keep the king's case covered.
+    for(const [hp,troops=300] of [[5e3],[7e3],[9e3],[12e3],[16e3],[2e4],[25e3],[3e4],[4e4],[1e4,150],[15e3,600]]){
+      const {s}=arena(id,{troops,hp});let visiting=false;
       for(let i=0;i<60*40&&!s.result();i++){s.step({tx:0});const v=s.view();if(!v.boss)continue;const gap=v.boss.z-v.squad.z;
         for(const c of s.cues()){if(c.kind==='bossPhase'&&visiting)during++;if(c.kind==='pattern'&&c.ok&&['rollcall','split'].includes(roles(id)[c.pat])){called++;assert.ok(gap>=9,`${id} hp ${hp} called from ${gap.toFixed(1)}`);}}
         visiting=gap<14&&!v.boss.duel.act;}
@@ -318,8 +328,9 @@ test('no free time: walking in or out and rolling walls or balls, the boss asks 
 });
 test('a throw never traps the squad: none starts while a wall is too near to come back or still beside it, and dodging costs nothing',()=>{
   for(const id of ['mid-demolition','city']){
+    // APPROVED-DIFF 2026-12-26: 40 → 45 s. The boss now stands nearer to the wall it rolled and waits for it a little more often.
     const {s}=arena(id,{troops:900,hp:9e5}),steer=arenaBot({react:.2});let thrown=0,last=null,wall=0,jab=0;
-    for(let i=0;i<60*40&&!s.result();i++){const v=s.view(),t=v.telegraphs.find(t=>t.quick);
+    for(let i=0;i<60*45&&!s.result();i++){const v=s.view(),t=v.telegraphs.find(t=>t.quick);
       if(t&&t.at!==last){last=t.at;thrown++;for(const f of v.foes)if(f.def.startsWith('bfoe:wall')){const dz=f.z-v.squad.z,touch=f.r+1.3;assert.ok(dz<-touch||(dz-touch)/f.speed>=1.4,`${id} thrown with a wall at ${dz.toFixed(1)} m`);}}
       s.step({tx:v.boss?steer(v):0});for(const c of s.cues())if(c.kind==='loss'){if(c.cause==='foe')wall+=c.amount;else jab+=c.amount;}}
     assert.ok(thrown>=12,id+' threw '+thrown);if(id==='mid-demolition')assert.equal(wall+jab,0,id); // the city walls also ask for fire; ar-boss-warning checks every boss for a way out

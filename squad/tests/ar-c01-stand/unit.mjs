@@ -48,16 +48,16 @@ if(!isMainThread){
     assert.deepEqual(runs.filter(r=>r.hold===null?!r.won:!r.troops||r.won).map(r=>`L${r.L} ${r.unit}@${r.hold} ${r.left}/${r.troops}`),[]);
   });
   // 2026-12-26: the other two guns were never measured standing still, and 소총 won that way on every third stage. These are the stages
-  // where one of them did; both must lose there now, and a squad that moves must still win with 기관단총.
+  // where one of them did; both must lose there now, and a squad that moves must still win with 기관단총. L45·48·50·53·112 joined when the boss began to follow its bodies down.
   test('the same holds with 산탄총 and 소총 on the stages they used to win standing still',async()=>{
-    const still=[30,35,56,58,61,64,65,66,69,70,73,74,84,88,92,93,95,96,101,103,104,106,109,114],moving=[35,70,88,95,106,109];
+    const still=[30,35,45,48,50,53,56,58,61,64,65,66,69,70,73,74,84,88,92,93,95,96,101,103,104,106,109,112,114],moving=[35,70,88,95,106,109];
     const runs=await play([...still.flatMap(L=>['shotgun','marksman'].flatMap(gun=>[[0,'sniper'],[-3,'medic'],[3,'medic']].map(([hold,unit])=>({L,hold,unit,gun})))),...moving.map(L=>({L,hold:null}))]);
     assert.deepEqual(runs.filter(r=>r.hold===null?!r.won:r.won).map(r=>`L${r.L} ${r.gun} ${r.unit}@${r.hold} ${r.left}/${r.troops}`),[]);
   });
   // 2026-12-26 review: with the gun roles split, a weakly upgraded squad lost roads that 산탄총 used to carry. The gun that fits must
   // still carry it, and the two late bosses must fall to each gun with standard upgrades.
   test('a half-upgraded squad still clears with the gun that fits; late bosses fall to every gun',async()=>{
-    const half=[[49,'mungchi'],[59,'mungchi'],[70,'fox'],[71,'mungchi'],[75,'mungchi'],[87,'mungchi'],[107,'mungchi'],[115,'mungchi']];
+    const half=[[34,'fox'],[49,'mungchi'],[59,'mungchi'],[70,'fox'],[71,'mungchi'],[75,'mungchi'],[87,'mungchi'],[98,'fox'],[107,'mungchi'],[108,'mungchi'],[113,'mungchi'],[115,'mungchi']];
     const runs=await play([...half.flatMap(([L,hero])=>['rifle','shotgun','marksman'].map(gun=>({L,hold:null,gun,hero,half:true}))),...[104,109].flatMap(L=>['rifle','shotgun','marksman'].map(gun=>({L,hold:null,gun,hero:'bori'})))]);
     assert.deepEqual(half.filter(([L])=>!runs.some(r=>r.L===L&&r.won)).map(([L])=>L),[]);
     assert.ok(runs.find(r=>r.L===70&&r.gun==='shotgun').won);
