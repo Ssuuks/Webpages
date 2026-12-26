@@ -1,13 +1,13 @@
 /* 방어전 결과 보관함 — 끝난 방어전의 결과를 정산이 저장될 때까지 이 기기에 잠깐 둔다. 진행 저장과 백업은 app/ · persistence/가 맡는다. */
-// AR-I-A01 direct defense / repair outbox (v2). Not canonical state: it only
+// AR-I-A01 direct defense outbox (v2). Not canonical state: it only
 // keeps the terminal facts of a finished S04 battle until the app commits
 // them once (command id raid:<id>). The receipt, not this outbox, prevents replay.
 const RAID_OUTBOX_KEY='squad.raid.result.v2';
 const unitRoll=x=>Number.isFinite(x)&&x>=0&&x<1;
 export function validRaidOutbox(p){
   return !!p&&p.v===2&&typeof p.id==='string'&&!!p.id&&!!p.facts&&typeof p.facts==='object'&&p.facts.runId===p.id&&
-    !!p.rec&&typeof p.rec==='object'&&typeof p.lead==='string'&&typeof p.scar==='string'&&
-    Number.isSafeInteger(p.sleep)&&p.sleep>=0&&Array.isArray(p.rolls)&&p.rolls.length===2&&p.rolls.every(unitRoll);
+    !!p.rec&&typeof p.rec==='object'&&typeof p.lead==='string'&&
+    Array.isArray(p.rolls)&&p.rolls.length===2&&p.rolls.every(unitRoll);
 }
 /** 보관해 둔 방어전 결과를 읽는다. 없거나 망가졌으면 null. */
 export function loadRaidOutbox(ls=globalThis.localStorage){

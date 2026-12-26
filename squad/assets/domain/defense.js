@@ -1,13 +1,11 @@
 // AR-I-M03: permanent defense owner. Legacy policy queries are reused over a
-// detached read projection; Wallet owns ALL balances, knowledge and kit stock.
+// detached read projection; Wallet owns ALL balances and blueprint knowledge.
 // No writer, no receipt journal, no battle simulation, no implicit RNG.
-import {GUARD,CLASS,classReward,BLUEPRINTS,raidDue,guardOn,unitSlots,unitLv,unitMax,
-  classOpen,baseB,recruitCost,gearCost,unitCost,promoteCost,raidReward,loseRaid,healSortie,syncRaid,recordSettle} from '../guard.js';
-import {FAC,KIT,KITS,facLv,facCount,facSlots,facCost,facUnlocked,scarred,autoOpen,hireOpen,autoCalc,autoCost,
-  hireCost,consFix,consCost,sideReward,applyLoss,hurtLess,syncDefense,needRepair,repairCost,repair,trainCost,trainedToday,
-  kitCost} from '../defense.js';
+import {GUARD,classReward,openClass,BLUEPRINTS,raidDue,guardOn,unitSlots,
+  baseB,raidReward,syncRaid,recordSettle} from '../guard.js';
+import {FAC,facLv,facCost,facUnlocked,squadCost,autoOpen,autoCalc,autoCost,sideReward,syncDefense} from '../defense.js';
 import {raidL} from '../core.js';
-import {WALLET_IDS as W,blueprintId,kitId} from '../catalog/wallet-data.js';
+import {WALLET_IDS as W,blueprintId} from '../catalog/wallet-data.js';
 import {deepFreeze} from './roster.js';
 import {count,positive,reject} from './progress.js';
 
@@ -16,7 +14,7 @@ const own=(o,k)=>Object.hasOwn(o,k);
 const validRoll=x=>Number.isFinite(x)&&x>=0&&x<1;
 /** 방어전 · 수비대 · 방어시설 기록의 처음 값을 만든다. */
 export function createDefense(){
-  return deepFreeze({guard:null,raid:{c:1,done:{},rec:{},coin:[],woke:0,pend:[],news:[]},fort:{fac:{},scar:[],sleep:0,fixed:{}}});
+  return deepFreeze({guard:null,raid:{c:1,done:{},rec:{},coin:[],woke:0},fort:{fac:{}}});
 }
 /** Read adapter for shared existing policy. No balances copied into owner state.
  * ctx.progress = M01 owner snapshot, ctx.town and ctx.quest = M05 facts.
@@ -27,17 +25,16 @@ function projection(state,ctx,wallet){
   guardStock(d.guard,wallet);
   return d;
 }
-/** Legacy guard.bp / guard.kits read fields, derived from M04 balances (never stored in M03).
+/** guard.bp read field, derived from M04 balances (never stored in M03).
  * Shared by this owner's policy projection and the A01 product read view. Mutates the detached copy. */
 export function guardStock(guard,wallet){
   if(!guard)return guard;
   guard.bp=Object.fromEntries(BLUEPRINTS.filter(b=>wallet.balance(blueprintId(b.id))===1).map(b=>[b.id,1]));
-  guard.kits=Object.fromEntries(KITS.map(k=>[k.id,wallet.balance(kitId(k.id))]).filter(([,n])=>n>0));
   return guard;
 }
 function snapshot(d){
   const next={guard:d.guard,raid:d.raid,fort:d.fort};
-  if(next.guard){delete next.guard.bp;delete next.guard.kits;}
+  if(next.guard)delete next.guard.bp;
   // A01 P01 receipts replace the old bounded per-defense attempt history.
   delete next.raid.drSettled;
   return next;
@@ -48,12 +45,10 @@ const cost=(changes,c,reason)=>{
 };
 const credit=(changes,id,n,reason)=>{if(n)changes.push({id,delta:n,reason});};
 function reward(changes,r,reason){credit(changes,W.coins,r.coin,reason);credit(changes,W.parts,r.parts,reason);}
-function xp(d,n){
-  for(const u of d.guard.units)if(!(u.hurt>0)){u.xp+=n;u.lv=unitLv(u);}
-}
 function opens(d,k){
   const ids=classReward(d,k).map(x=>x.id);
-  d.guard.open.push(...ids);return ids;
+  for(const id of ids)openClass(d,id);
+  return ids;
 }
 const validAlert=(d,cmd)=>{const a=raidDue(d);return a&&a.c===cmd.c&&a.k===cmd.k;};
 const blocked=()=>reject('BLOCKED');
@@ -80,106 +75,67 @@ export function reduceDefense(state,ctx,cmd,wallet){
       recordSettle(d,cmd.coins);break;
     case 'sync-defense':
       outcome={changed:syncDefense(d)};break;
-    case 'heal-sortie':
-      healSortie(d);break;
-    case 'take-news':
-      outcome=copy(d.raid.news??[]);d.raid.news=[];break;
-    case 'recruit':{
-      const c=recruitCost(d);if(!c)return blocked();
-      cost(changes,c,'guard-recruit');g.n+=c.n;outcome={n:c.n};break;}
-    case 'gear':{
-      if(!['gun','armor'].includes(id))return reject('INVALID_ID');
-      const c=gearCost(d,id);if(!c)return blocked();
-      cost(changes,c,'guard-gear');g[id]=c.t;outcome={t:c.t};break;}
-    case 'hire-unit':{
-      if(!g||!own(CLASS,id)||!classOpen(d,id)||g.units.length>=unitSlots(d))return blocked();
-      cost(changes,unitCost(d),'guard-unit');g.uid++;
-      g.units.push({id:'u'+g.uid,cls:id,grade:1,lv:1,xp:0,kit:'',hurt:0});break;}
     case 'promote':{
-      const u=findUnit(d,cmd.uid),c=promoteCost(d,u);
-      if(!c?.ready||!c.bpOk)return blocked();
-      cost(changes,c,'guard-promote');u.grade=c.to;u.lv=unitLv(u);outcome={grade:u.grade};break;}
-    case 'train':{
-      const u=findUnit(d,cmd.uid);if(!u||trainedToday(d)||u.hurt>0||unitMax(u))return blocked();
-      const c=trainCost(d,u);cost(changes,c,'guard-train');u.xp+=c.xp;u.lv=unitLv(u);
-      g.train=d.town.day??0;outcome={lv:u.lv};break;}
-    case 'craft-kit':
-      if(!g||!own(KIT,id)||!g.bp[id])return blocked();
-      cost(changes,kitCost(d),'guard-kit');credit(changes,kitId(id),1,'guard-kit');break;
-    case 'equip-kit':{
-      const u=findUnit(d,cmd.uid);if(!u||typeof id!=='string'||(id&&(!own(KIT,id)||!(g.kits[id]>0))))return blocked();
-      if(u.kit&&own(KIT,u.kit))credit(changes,kitId(u.kit),1,'unequip-kit');
-      if(id)credit(changes,kitId(id),-1,'equip-kit');u.kit=id;break;}
+      const u=findUnit(d,cmd.uid);
+      if(!u||cmd.expectedGrade!==u.grade)return reject('STALE');
+      const c=squadCost(d,u);if(!c?.bpOk)return blocked();
+      cost(changes,c,'guard-promote');u.grade=c.lv;outcome={grade:u.grade};break;}
+    case 'set-team':{
+      const ids=cmd.uids;
+      if(!g||!Array.isArray(ids)||new Set(ids).size!==ids.length||!ids.every(x=>findUnit(d,x))||ids.length>unitSlots(d))return blocked();
+      for(const u of g.units)u.out=ids.includes(u.id);
+      outcome={n:ids.length};break;}
     case 'build-facility':{
       if(!own(FAC,id)||!count(cmd.expectedLv)||cmd.expectedLv!==facLv(d,id))return reject('STALE');
-      if(!facUnlocked(d,id)||!guardOn(d)||raidDue(d)||scarred(d,id))return blocked();
+      if(!facUnlocked(d,id)||!guardOn(d))return blocked();
       const c=facCost(d,id);
-      if(!c||!c.bpOk||(c.lv===1&&!FAC[id].dedicated&&facCount(d)>=facSlots(d)))return blocked();
+      if(!c?.bpOk)return blocked();
       cost(changes,c,'facility');d.fort.fac[id]=c.lv;outcome={lv:c.lv};break;}
-    case 'repair-pay':
-      if(!needRepair(d))return blocked();
-      if(cmd.scar!==(d.fort.scar[0]??'')||cmd.sleep!==d.fort.sleep)return reject('STALE');
-      cost(changes,repairCost(d),'repair');outcome=repair(d,'run');break;
-    case 'direct-cons':{
-      if(!validAlert(d,cmd))return reject('STALE');
-      const cons=consFix(d,cmd.c,cmd.k,cmd.pick??{});
-      cost(changes,consCost(d,cons),'raid-direct-cons');outcome={cons};break;}
-    case 'auto':
-    case 'hire':{
+    case 'auto':{
       syncRaid(d);
       if(!validAlert(d,cmd))return reject('STALE');
-      const {c,k}=cmd,L=raidL(k),B=baseB(d),isAuto=cmd.type==='auto';
-      if(isAuto?!autoOpen(d):!hireOpen(d))return blocked();
-      const calc=isAuto?autoCalc(d,c,k,cmd.pick??{}):null;
-      const cc=isAuto?consCost(d,calc.cons,B):{coin:0,parts:0};
-      cost(changes,{coin:(isAuto?autoCost(d,B):hireCost(d,k,B))+cc.coin,parts:cc.parts},'raid-'+cmd.type);
+      const {c,k}=cmd,L=raidL(k),B=baseB(d);
+      if(!autoOpen(d))return blocked();
+      const calc=autoCalc(d,c,k);
+      cost(changes,{coin:autoCost(d,B)},'raid-auto');
       // Reject before asking for an RNG outcome; costs are not published yet.
       const affordable=payPlan(wallet,changes);if(!affordable.ok)return reject(affordable.error.code);
-      const won=!isAuto||rnd()<calc.p;
-      outcome={won,c,k,...(isAuto?{R:calc.R,p:calc.p,cons:calc.cons}:{})};
+      const won=rnd()<calc.p;
+      outcome={won,c,k,R:calc.R,p:calc.p};
       if(won){
-        const rw=sideReward(d,c,k,cmd.type,B);reward(changes,rw,'raid-'+cmd.type);
-        xp(d,rw.xp);d.raid.woke+=rw.woke;Object.assign(outcome,rw,{open:opens(d,k)});d.raid.done[L]=cmd.type;
-      }else outcome.loss=applyLoss(d,c,k,calc.R,rnd);   // 지면 경보가 남는다 — 이길 때까지 다시 막는다
-      emit('DefenseResolved',{how:cmd.type,...outcome});break;}
+        const rw=sideReward(d,c,k,'auto',B);reward(changes,rw,'raid-auto');
+        d.raid.woke+=rw.woke;Object.assign(outcome,rw,{open:opens(d,k)});d.raid.done[L]='auto';
+      }   // 지면 경보가 남는다 — 잃는 것은 값뿐이고, 이길 때까지 다시 막는다
+      emit('DefenseResolved',{how:'auto',...outcome});break;}
     case 'terminal':{
       const f=cmd.facts;
-      if(!f||!['defense','repair'].includes(f.kind)||typeof f.runId!=='string'||!f.runId||
+      if(!f||f.kind!=='defense'||typeof f.runId!=='string'||!f.runId||
         typeof cmd.receipt!=='boolean'||!['won','lost'].includes(f.outcome)||
-        !!f.fix!==(f.kind==='repair')||!positive(f.cycle)||!positive(f.k)||f.k>12||
+        !positive(f.cycle)||!positive(f.k)||f.k>12||
         !Array.isArray(f.facilities)||f.facilities.some((x,i)=>x.index!==i||!['town','run-only'].includes(x.scope)))
         return reject('INVALID_RESULT');
       if(cmd.receipt)return deepFreeze({ok:true,already:true,changes:[],events:[]});
       const won=f.outcome==='won',c=f.cycle,k=f.k,L=raidL(k);
-      if(f.fix){
-        if(won){
-          if(!needRepair(d)||cmd.scar!==(d.fort.scar[0]??'')||cmd.sleep!==d.fort.sleep)return reject('STALE');
-          outcome=repair(d,'run');
-        }
-      }else{
-        if(!validAlert(d,{c,k}))return reject('STALE');
-        if(won){
-          if(!cmd.rec||['p','a','f'].some(key=>cmd.rec[key]!==undefined&&cmd.rec[key]!==1))return reject('INVALID_RECORD');
-          syncRaid(d);
-          const rw=raidReward(d,c,k);reward(changes,rw,'raid-direct');
-          let bp='';
-          if(rw.bp==='chance'){
-            if(rnd()<GUARD.reward.bpAgain){
-              const left=BLUEPRINTS.filter(b=>!d.guard.bp[b.id]);bp=left[Math.min(left.length-1,Math.floor(rnd()*left.length))].id;
-            }
-          }else if(rw.bp)bp=rw.bp;
-          if(bp)credit(changes,blueprintId(bp),1,'raid-direct-blueprint');
-          xp(d,rw.xp);d.raid.woke+=rw.woke;
-          const open=opens(d,k),was=d.raid.rec[L]??{},got={};
-          for(const key of ['p','a','f'])if(cmd.rec[key]&&!was[key])got[key]=1;
-          if(Object.keys(got).length)d.raid.rec[L]={...was,...got};
-          d.raid.done[L]='direct';outcome={...rw,bp,open,rec:got};
-        }else outcome=loseRaid(d,hurtLess(d));
-        // Direct defeat injures; neither victory nor defeat converts G03
-        // BROKEN town/run-only rows into permanent scar. S04 policy preserved.
-        emit('DefenseVillageResult',{runId:f.runId,won,lead:cmd.lead??''});
-      }
-      emit('DefenseTerminal',{runId:f.runId,won,fix:f.fix,c,k,result:copy(outcome),facilities:copy(f.facilities)});
+      if(!validAlert(d,{c,k}))return reject('STALE');
+      if(won){
+        if(!cmd.rec||['p','a','f'].some(key=>cmd.rec[key]!==undefined&&cmd.rec[key]!==1))return reject('INVALID_RECORD');
+        syncRaid(d);
+        const rw=raidReward(d,c,k);reward(changes,rw,'raid-direct');
+        let bp='';
+        if(rw.bp==='chance'){
+          if(rnd()<GUARD.reward.bpAgain){
+            const left=BLUEPRINTS.filter(b=>!d.guard.bp[b.id]);bp=left[Math.min(left.length-1,Math.floor(rnd()*left.length))].id;
+          }
+        }else if(rw.bp)bp=rw.bp;
+        if(bp)credit(changes,blueprintId(bp),1,'raid-direct-blueprint');
+        d.raid.woke+=rw.woke;
+        const open=opens(d,k),was=d.raid.rec[L]??{},got={};
+        for(const key of ['p','a','f'])if(cmd.rec[key]&&!was[key])got[key]=1;
+        if(Object.keys(got).length)d.raid.rec[L]={...was,...got};
+        d.raid.done[L]='direct';outcome={...rw,bp,open,rec:got};
+      }else outcome={};   // 져도 수비대 · 시설은 줄지 않는다. 판 안에서 부서진 시설은 다음 판에 멀쩡하다
+      emit('DefenseVillageResult',{runId:f.runId,won,lead:cmd.lead??''});
+      emit('DefenseTerminal',{runId:f.runId,won,c,k,result:copy(outcome),facilities:copy(f.facilities)});
       break;}
     default:return reject('UNKNOWN_COMMAND');
     }

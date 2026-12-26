@@ -55,7 +55,7 @@
 | 출격 시작 | `begin(L)`(방어전 판은 빼고) | `bumpDay` · `healSortie` · `village.onBegin(d, run)` — `dayDeco` · `daySend` 뒤 인연 단계, 꾸미기 순서로 맞춘다 |
 | 캠페인 판 끝 | `finish()` — 정산 · 별 · `recordRoll` · `joinByProgress` 뒤, `save` 앞 | `recordSettle` · `village.bonusCoins` · `syncDefense` · `village.onFinish(d, res)` — 인연(함께 출격) · 현장 의뢰 판정 · 꾸미기 · 만족도. 돌려준 `news`를 결과 화면 · 마을이 쓴다 |
 | 원정 판 끝 | `settleEndless`의 `paid` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 · `village.onEndless(d, res)` — 인연 · 여명의 지도 꾸미기 · 연구소 판 밖 몫 |
-| 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(수리 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
+| 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤 | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
 | 마을을 열 때 | 알림 사슬의 `showTownNews`(장면 · 합류 · 엔딩 · 안내 다음) | `village.townNews(d, 1)` — 쌓인 알림을 하나 꺼내 지운다. `village.newsLeft(d)`가 남은 수를 낸다 |
 | 마을 소식을 확인할 때 | 띠의 × · 소식 목록을 열 때(갈 화면이 없는 소식만) · 그 소식의 화면(의뢰 · 파견 · 연구)을 열 때 · 인연 이야기를 본 뒤 | N03 `ack-news` — `br.newsRows(d)`의 token 하나를 확인(`confirm` · `move`)하거나 보여 준 token들만 한 번에 확인(`confirm-rows`)한다. 그 뒤에 온 소식은 남는다. 화면별 대응은 `newsview.newsSeenAt` · `newsReadByList` |
 | 알림 점을 그릴 때 | 아래 줄 · 탭 · 동료 이름 · 항목, 결과의 ‘마을로’, 출격 카드 | `alerts.villageAlerts(d, flags)` · `alerts.prepAlerts(d, rows)` — 저장 없이 지금 할 일을 `{ kind: 'event' \| 'growth', path }`로 낸다. 화면은 `alertAt(alerts, ...path)`만 묻는다. 일을 마치면 셈에서 빠져 꺼지고, 열린 기능 화면의 탭과 아래 줄은 저장이 확정될 때마다 `paintMenuAlerts`로 다시 그린다 |
@@ -81,7 +81,7 @@
 | `mates.js` | 동료 · 덱 · 성 · 신호 · 공명 · 호출 | `mates` `deck` `parts` `call` |
 | `chronicle.js` | 장면 차례 · 명부 · 기억할 이름 · 첫 출격(#59) | `story` `roll` |
 | `guard.js` | 밤 행렬 경보 · 수비대 · 방어 보상 · B · 다음 행렬 · 정찰 패턴 · 특별 기록 목록 | `guard` `raid` |
-| `defense.js` | 자동 · 위임 · 시설 · 소모품 · 지면 · 복구 · 훈련 | `fort` |
+| `defense.js` | 자동 방어의 확률 · 시설 · 분대 등급 값 · 직접 방어 옵션 | `fort` |
 
 **1차에서 더한 것**(지시서는 `work/done/`)
 
@@ -236,7 +236,7 @@ P01_BROWSER_DEPS=/tmp/p01 CHROMIUM_PATH=<크롬 실행 파일> node squad/tests/
 
 ### D8 고정 전선 (10-E6, opt-in)
 
-`newRaid({ ...opt, fixedFront: true })`는 수리 의뢰를 제외한 직접 방어에서 `s.raid.front`를 만든다. `s.squad.z = 0`, `vz = 0`을 유지하고 기존 적 배치를 시간별 대기열로 전환하여 고정 상단에서 등장·진격한다. `lineZ`를 통과한 적도 기존 병력 손실/바리케이드/방탄으로 처리한다. 전진 게이트·길 함정은 후보에서 제외했고 기존 배치의 적 구성·판 길이는 유지하되 체력은 기본 수비대 DPS 기준 별도 후보 예산(웨이브 12~30초, 우두머리 6~8초)으로 재산정한다. 플레이어의 실제 강화 수준에 따라 적 체력이 증가하지 않는다. Test B 독립 검증에서 36/36 후보(31 Node, 5 기존 V8)와 36/36 legacy 비교를 확보했다. N400 시드 777777..778176, sloppy0.1, 승률 70~85%·승리 시간 중앙값 30~45초. 최종 통합 후보를 `RAID_FRONT_TUNE`에 그대로 적용하며, 증거는 [#117 최종 댓글](https://github.com/Ssuuks/Webpages/pull/117#issuecomment-7506558825) 및 `tools/raidfront-verified-36.json`에 보존한다. 1~3회차 12행렬만 검증됐으며 그 밖의 회차는 기존 fallback을 유지한다. 실제 런타임 일치 및 필수 독립 회귀 확인 전 기본 활성화하지 않는다. 기존 표 덮어쓰기 금지. 저장 스키마·캠페인/원정/수리는 변경하지 않는다.
+`newRaid({ ...opt, fixedFront: true })`는 직접 방어에서 `s.raid.front`를 만든다. `s.squad.z = 0`, `vz = 0`을 유지하고 기존 적 배치를 시간별 대기열로 전환하여 고정 상단에서 등장·진격한다. `lineZ`를 통과한 적도 기존 병력 손실/바리케이드/방탄으로 처리한다. 전진 게이트·길 함정은 후보에서 제외했고 기존 배치의 적 구성·판 길이는 유지하되 체력은 기본 수비대 DPS 기준 별도 후보 예산(웨이브 12~30초, 우두머리 6~8초)으로 재산정한다. 플레이어의 실제 강화 수준에 따라 적 체력이 증가하지 않는다. Test B 독립 검증에서 36/36 후보(31 Node, 5 기존 V8)와 36/36 legacy 비교를 확보했다. N400 시드 777777..778176, sloppy0.1, 승률 70~85%·승리 시간 중앙값 30~45초. 그때의 후보 값은 2026-12-26 마을 방어 개편에서 `raidtable.js`의 `front`(적 체력 wave · 우두머리 체력 boss · 적 공격 bite)로 다시 맞췄고, 옛 증거는 [#117 최종 댓글](https://github.com/Ssuuks/Webpages/pull/117#issuecomment-7506558825) 및 `tools/raidfront-verified-36.json`에 보존한다. 1·2장 12행렬만 맞췄고 그 밖의 장은 마지막 장의 줄을 쓴다. 실제 런타임 일치 및 필수 독립 회귀 확인 전 기본 활성화하지 않는다. 기존 표 덮어쓰기 금지. 저장 스키마·캠페인/원정/수리는 변경하지 않는다.
 
 ## 전투 성장 V3: CG-01·02 집계 기반
 

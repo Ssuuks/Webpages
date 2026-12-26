@@ -12,6 +12,7 @@ CD-E04/E05-C BD — raid/defence facilities (CD-E03 §7.5, E03-C): 8 kinds from 
 | --- | --- | --- | --- |
 | `absorbLoss` | 공개 |  | BS loss stage 4 (§7.1): a contact unit's whole soldiers k first meet READY barricades in loadout order… |
 | `attackOf` |  |  |  |
+| `baseAttack` |  |  | Base attack: the floor, or perTroop x squad start N when that is larger (same start the 'troops' durability… |
 | `breakFac` |  |  |  |
 | `createRaidFac` | 공개 |  | 방어전 시설 목록과 표적 표시의 빈 상태를 만든다 |
 | `credit` | 공개 |  | Damage credit of a facility source (registry record of the damage event's source) |

@@ -123,7 +123,8 @@ test('off keeps current rules; a simultaneous manual press takes priority and sp
 
 test('defense uses actual active attack facility; deterministic resume adds no checkpoint fields',()=>{
   const f={def:'bfacility:tower',x:0,z:0,level:1};
-  const b=mk('cat',{foes:[unit(6)],facilities:[f],kitMode:'defense'});
+  // 감시탑이 병력에 맞춰 세져(perTroop) 체력 100은 첫 발에 쓰러진다. 스킬을 쓸 적이 남아 있게 한다.
+  const b=mk('cat',{foes:[{...unit(6),hp:5000}],facilities:[f],kitMode:'defense'});
   const restored=restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
   go(b,AUTO,10);go(restored,AUTO,10);
   assert.equal(casts(b),1);

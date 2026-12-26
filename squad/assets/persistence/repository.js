@@ -212,7 +212,7 @@ export function createRepository({ adapter, identity, writerId, priorIdentities=
     /** Non-resumable terminal: owner state and permanent run receipt share the CAS. */
     settleDirect: safely(async (token, input, { signal, command } = {}) => {
       input = copy(input);
-      check(id(input?.runId) && ['defense','repair'].includes(input.source) && id(input.cmdId) && record(input.game));
+      check(id(input?.runId) && input.source==='defense' && id(input.cmdId) && record(input.game));
       const current = await get();
       if (!current) return fail('missing');
       if (!same(token, current) || current.writerId !== writerId || current.lineage !== input.lineage) return stale(current);

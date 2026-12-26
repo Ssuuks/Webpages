@@ -202,7 +202,7 @@ function admitConfig(c, content) {
   if (start !== undefined) {
     if (!start || typeof start !== 'object' || Array.isArray(start) ||
         Object.keys(start).some(k => !['troops','cap','weapon','attackMul','lossMul','heroCharge'].includes(k))) bad('config.initial', 'unknown initial fields');
-    if (start.lossMul !== undefined) bounded(start.lossMul,Number.MIN_VALUE,1,'config.initial.lossMul');
+    if (start.lossMul !== undefined) bounded(start.lossMul,Number.MIN_VALUE,40,'config.initial.lossMul');
     if (start.attackMul !== undefined) bounded(start.attackMul, Number.MIN_VALUE, MAX_MAGNITUDE, 'config.initial.attackMul');
   }
   const sq = initialSquad(c, content);
@@ -729,7 +729,8 @@ function runtime(cfg, content, st0, l20, ports) {
       const hero=st.forces.hero?.id===r.src?st.forces.hero:null;
       const source=special?'special':hero?'hero':null;
       cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability,
-        ...(source?{source,sourceId:r.src,sourceDef:(special??hero).def,sourceOrder:special?.order??null}:{}) });
+        ...(source?{source,sourceId:r.src,sourceDef:(special??hero).def,sourceOrder:special?.order??null}:{}),
+        ...(r.kind==='facility'?{facility:st.raidFac.list.findIndex(f=>f.id===r.src),...(Number.isFinite(r.x)?{x:r.x,z:r.z}:{})}:{}) });
     }
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.

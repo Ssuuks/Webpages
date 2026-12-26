@@ -64,9 +64,9 @@ export function paintBust(img, id, mood = 'base', still = () => false) {
 }
 /** 모닥불의 선택한 동료 전신을 그린다. */
 export const paintCamp = (img, id, mood = 'base', still) => paintMotion(img, `product.campfire.${id}.${mood}`, still);
-/** 모닥불 동료의 표정: 할 이야기가 있으면 대표 동작, 오늘 이야기를 나눴으면 기쁨, 밤 행렬 경보면 진지, 마을에 고칠 곳이 있으면 슬픔. */
-export const campMood = ({ story = false, talked = false, alarm = false, hurt = false } = {}) =>
-  story ? 'signature' : talked ? 'happy' : alarm ? 'serious' : hurt ? 'sad' : 'base';
+/** 모닥불 동료의 표정: 할 이야기가 있으면 대표 동작, 오늘 이야기를 나눴으면 기쁨, 밤 행렬 경보면 진지. */
+export const campMood = ({ story = false, talked = false, alarm = false } = {}) =>
+  story ? 'signature' : talked ? 'happy' : alarm ? 'serious' : 'base';
 function paintMotion(img, key, still = () => false) {
   const poster = PRODUCT_IMAGE_ROLES[key + '.still'], motion = PRODUCT_IMAGE_ROLES[key + '.motion'];
   img.hidden = !poster;

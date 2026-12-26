@@ -133,6 +133,6 @@ export const BUILDINGS = [
   { id: 'lodge', name: '동료 숙소', who: '보리', opens: 'hero' },
   { id: 'armory', name: '무기고', who: '뭉치', opens: 'upg', only: 'ammo' },
   { id: 'radio', name: '무전탑', who: '방울', opens: 'pet' },
-  { id: 'guard', name: '수비대 막사', who: '뭉치', opens: 'guard' },   // 단계 5: 첫 행렬(수비대 결성) 뒤에 열린다 — 병력 모집 · 공용 장비 · 병과 조 · 승급
-  { id: 'fort', name: '방어 시설', who: '쪽지', opens: 'fort' },   // 단계 6: 첫 행렬 뒤 — 시설 칸 · 짓기 · 침식 흔적 · 복구
+  { id: 'guard', name: '마을 방어', who: '뭉치', opens: 'guard' },   // 첫 행렬(수비대 결성) 뒤에 열린다 — 분대 · 방어 시설
+  { id: 'fort', name: '방어 시설', who: '쪽지', opens: 'guard' },   // 같은 화면의 시설 칸. 꾸미기 자리로도 쓴다
 ];

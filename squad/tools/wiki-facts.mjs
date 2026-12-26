@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {GUNS,AMMO,ammoText} from '../assets/roster.js';
 import {ammoLiveText} from '../assets/catalog/combat-tuning.js';
 import {MATES_DATA} from '../assets/catalog/roster-legacy-data.js';
-import {UNLOCK} from '../assets/core.js';
+import {UNLOCK,RAID} from '../assets/core.js';
 import {C1_LEVELS,RAID_AT,worldEnd,growthV3Stage} from '../assets/c1.js';
 import {C02_LEVELS,c02RewardLevel,c02AmmoEvent} from '../assets/c02.js';
 import {C02_MAP_TYPES,c02BalanceIds} from '../assets/mode/c02-balance.js';
@@ -48,6 +48,7 @@ export const ammoEffect=key=>key==='acid'?ammoLiveText('acid',0).replace(/초당
 export const FACTS={
   'c01.levels':C1_LEVELS+'판','c02.levels':C02_LEVELS+'판','story.levels':C1_LEVELS+C02_LEVELS+'판',
   'c01.settle':'L'+worldEnd(0),'c01.raid':'L'+RAID_AT[0],
+  'raid.folk':RAID.folk.groups+'무리, 한 무리는 시작 병력의 '+Math.round(RAID.folk.frac*100)+'%('+RAID.folk.min+'명 이상)',
   'v3.scope':v3.filter(x=>x.on).map(x=>x.cycle+'장 L1–'+x.count).join('·'),
   'routes.count':routeLevels.length+'판','routes.levels':byGroup(routeLevels.map(([c,L])=>['C0'+c,L])),
   'c02.balance':c02BalanceIds.join(' · '),

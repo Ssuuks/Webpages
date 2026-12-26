@@ -10,7 +10,6 @@ import { worldStart, worldEnd, settledBy } from './c1.js';
 import { townDay, BUILDINGS, dawnLoops, dawnPop, DAWN } from './town.js';
 import { guardOn, raidDue } from './guard.js';
 import { pityOf } from './mates.js';
-import { DEF, scarred } from './defense.js';
 import { bondLv } from './bond.js';
 import { JOY_LINES } from './story.js';
 
@@ -107,7 +106,7 @@ export function decoOwned(d) {
   }
   return out;
 }
-/* 꾸미기를 놓을 수 있는 건물(화면의 잠금과 같다 — townview lockedById): 무전탑은 1회차 엔딩 뒤, 막사 · 방어 시설은 수비대 결성 뒤 */
+/* 꾸미기를 놓을 수 있는 건물(화면의 잠금과 같다 — townview lockedById): 무전탑은 1회차 엔딩 뒤, 마을 방어는 수비대 결성 뒤 */
 /* BT-C: 첫 정착(P01 L15 승리) 전에는 마을이 없어 꾸미기도 놓지 못한다 */
 export const settledTown = (d) => maxCycle(d) > 1 || endedCycles(d) >= 1 || settledBy(d.maxL);
 export function placeOpen(d, bid) {
@@ -155,7 +154,6 @@ export const shopOpen = (d) => endedCycles(d) >= 1;
 export function buy(d, id) {
   if (!shopOpen(d)) return { ok: false, why: '1장 엔딩 필요' };
   if (raidDue(d)) return { ok: false, why: '비상이에요 — 행렬을 막은 뒤에 열려요' };
-  if (scarred(d, 'shop')) return { ok: false, why: '방어 시설에서 수리 필요' };
   const x = DECO_BY_ID[id];
   if (!x || x.kind !== 'shop') return { ok: false, why: '상점에 없는 꾸미기예요' };
   const n = (d.town && d.town.buy && d.town.buy[id]) | 0;
@@ -171,7 +169,7 @@ export function regionN(d, b, owned = decoOwned(d)) {
   return DECOS.filter((x) => x.biome === b && (x.kind === 'base' || x.kind === 'star' || x.kind === 'sp')).reduce((n, x) => n + (owned[x.id] || 0), 0);
 }
 export function lifeInfo(d, owned = decoOwned(d)) {
-  return LIFE.map((x) => { const scar = scarred(d, x.id); return { ...x, lv: scar ? 0 : DECO.life.filter((n) => regionN(d, x.biome, owned) >= n).length, scar }; });
+  return LIFE.map((x) => ({ ...x, lv: DECO.life.filter((n) => regionN(d, x.biome, owned) >= n).length }));
 }
 export function joyScore(d, owned = decoOwned(d)) {
   let n = 0;
@@ -202,12 +200,12 @@ export function decoInfo(d) {
   const owned = decoOwned(d), progress = progressOwned(d), t = d.town || {};
   const placed = {};
   for (const bid of PLACES) placed[bid] = placedOf(d, bid);
-  const shopWhy = !shopOpen(d) ? '1장 엔딩 필요' : raidDue(d) ? '비상이에요 — 행렬을 막은 뒤에 열려요' : scarred(d, 'shop') ? '방어 시설에서 수리 필요' : '';
+  const shopWhy = !shopOpen(d) ? '1장 엔딩 필요' : raidDue(d) ? '비상이에요 — 행렬을 막은 뒤에 열려요' : '';
   return {
     owned: DECOS.filter((x) => owned[x.id] > 0).map((x) => ({ id: x.id, name: x.name, kind: x.kind, biome: x.biome, mate: x.mate, n: owned[x.id], placed: PLACES.reduce((n, bid) => n + placed[bid].filter((id) => id === x.id).length, 0), from: x.kind !== 'shop' && t.found && t.found[x.id] && !progress[x.id] ? FROM.found : FROM[x.kind] })),
     slots: Object.fromEntries(PLACES.map((bid) => [bid, slotsOf(d, bid)])), place: placed,
     shop: { open: shopOpen(d), why: shopWhy, items: DECOS.filter((x) => x.kind === 'shop').map((x) => ({ id: x.id, name: x.name, price: x.price, n: (t.buy && t.buy[x.id]) | 0, max: DECO.shopMax })) },
-    fx: { coin: coinPct(d, owned), pity: pityOf(d), train: DEF.trainDeco.cut * Math.min(DEF.trainDeco.max, placedN(d, 'guard')) * 100, lodge: placedN(d, 'lodge') },
+    fx: { coin: coinPct(d, owned), pity: pityOf(d), lodge: placedN(d, 'lodge') },
   };
 }
 const townOf = (d) => {
