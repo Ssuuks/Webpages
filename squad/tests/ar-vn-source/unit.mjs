@@ -210,7 +210,7 @@ test('real cast YAML parses approved original lines and rejects reference-only',
 
 test('P03 city entry and L45 transport follow the actual sortie and join order',()=>{
  const scenes=productNarrativeDefinitions(),get=id=>scenes.find(x=>x.id==='narrative-scene:'+id).data;
- assert.ok(get('br_p03_city_entry').frames.every(f=>f.visual.background==='town-soup'));
+ assert.ok(get('br_p03_city_entry').frames.every(f=>f.visual.background==='town-camp-soup'));
  const pre=get('br_cat_sortie'),join=get('join_cat'),home=get('c1p03_ep2');
  assert.equal(pre.trigger,'card');assert.equal(pre.condition.children.find(x=>x.metric.kind==='trigger-level').value,45);
  assert.equal(join.trigger,'event');
@@ -460,7 +460,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
+ const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-yard-fire", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);
@@ -496,10 +496,25 @@ test('first defense restores the established night backdrop and preserves the re
  assert.equal(woods.data.frames.length,5);
  assert.ok(woods.data.frames.every(f=>f.who!=='bogeul'));
  assert.match(raid.data.frames.at(-1).text,/마을은 저희가 지킬게요/);
- assert.ok(raid.data.frames.slice(0,-1).every(f=>f.visual.background==='town-night'));
- assert.equal(raid.data.frames.at(-1).visual.background,'town-plaza');
+ assert.ok(raid.data.frames.every(f=>f.visual.background==='town-yard-fire'));   // 같은 밤, 같은 모닥불 앞
  assert.ok(before.data.frames.some(f=>f.visual.background==='p01-dawn'));
  assert.ok(later.data.frames.every(f=>f.visual.background==='town-lit'));
+});
+
+test('마을 배경은 그 장면 때의 발전 단계를 따른다',()=>{
+ const defs=[...productNarrativeDefinitions(),...C02_PREVIEW_REGIONS.flatMap(r=>r.scenes.map(s=>({id:'narrative-scene:'+s.id,data:s})))];
+ const used=(id,from=0,to)=>[...new Set(defs.find(d=>d.id==='narrative-scene:'+id).data.frames.slice(from,to).map(f=>f.visual.background))];
+ for(const [ids,key] of [
+  [['c1p01_town_soup','c1p02_town_bell'],'town-camp-soup'],
+  [['br_p02_roof','br_p02_chief','br_p02_familiar_face'],'town-yard'],
+  [['c1p02_town_lamp'],'town-yard-fire'],[['c1p02_nabi_training'],'town-range'],[['c1_unlock_medic'],'town-clinic-front'],
+  [['c1p03_ep3','c1p03_ep7'],'town-lane'],[['br_cat_bond_03'],'town-office'],
+  [['c1p05_ep3','c1p05_ep3_l15','br_newt_bond_02'],'town-garage'],[['c02p04_watch'],'town-gate'],
+ ])for(const id of ids)assert.deepEqual(used(id),[key],id);
+ assert.deepEqual(used('c1p02_ep0',0,14),['town-camp-soup']);
+ assert.deepEqual(used('br_p05_volcano_entry'),['town-lit','town-lane-outage']);   // 전등이 꺼진 다음 줄부터 어둡다
+ assert.deepEqual(used('c1p02_town_crater'),['town-training']);   // 과녁이 사라진 장면이라 과녁이 그려진 빈터를 쓰지 않는다
+ assert.deepEqual(used('ending2',38,43),['town-memorial','town-square']);
 });
 
 test('power return and P06 restore the established lit village backdrop',()=>{

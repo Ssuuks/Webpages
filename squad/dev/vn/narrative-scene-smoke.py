@@ -64,15 +64,15 @@ cases = [
         {"text": "함성이 터졌다", "background": "p01-dawn", "count": 0},
     ]},
     {"name": "raid-form", "scene": "raid_form", "sizes": all_sizes, "steps": [
-        {"text": "부상자를 옮기던 참이었다", "background": "town-night", "actor": "resident", "first": True},
-        {"text": "원정대는 지금 싸울 여력도 없잖아요", "background": "town-night", "actor": "resident"},
-        {"text": "마을은 저희가 지킬게요", "background": "town-plaza", "actor": "resident"},
+        {"text": "부상자를 옮기던 참이었다", "background": "town-yard-fire", "actor": "resident", "first": True},
+        {"text": "원정대는 지금 싸울 여력도 없잖아요", "background": "town-yard-fire", "actor": "resident"},
+        {"text": "마을은 저희가 지킬게요", "background": "town-yard-fire", "actor": "resident"},
     ]},
     {"name": "park-guide", "scene": "narrative-scene:c1p06_ep1", "sizes": all_sizes, "steps": [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
     ]},
     {"name": "city-map", "scene": "narrative-scene:br_p03_city_entry", "sizes": wide, "steps": [
-        {"text": "기지에서 가져온 지도를 펼쳤다", "background": "town-soup", "actor": "penguin"},
+        {"text": "기지에서 가져온 지도를 펼쳤다", "background": "town-camp-soup", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
         {"text": "불이 하나씩 켜졌다", "background": "town-lit", "actor": None},
@@ -131,12 +131,12 @@ cases.extend([
         {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-training-dusk", "count": 0},
     ]},
     {"name": "p02-village-volunteers", "scene": "narrative-scene:raid_form", "sizes": all_sizes, "steps": [
-        {"text": "우리 아직 경비대 없지?", "background": "town-night", "actor": "mungchi", "count": 1, "framing": "upper"},
-        {"text": "출격을 말렸던 주민이 먼저 손을 들었다.", "background": "town-night", "actor": "resident", "count": 1},
-        {"text": "멀리 가는 건 여전히 싫어요. 그래도 여긴 제 집이잖아요.", "background": "town-night", "actor": "resident", "count": 1},
-        {"text": "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
-        {"text": "여덟, 아홉, 열", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},
-        {"text": "오늘부터 너희는 우리 마을 수비대야", "background": "town-night", "actor": "mungchi", "count": 1},
+        {"text": "우리 아직 경비대 없지?", "background": "town-yard-fire", "actor": "mungchi", "count": 1, "framing": "upper"},
+        {"text": "출격을 말렸던 주민이 먼저 손을 들었다.", "background": "town-yard-fire", "actor": "resident", "count": 1},
+        {"text": "멀리 가는 건 여전히 싫어요. 그래도 여긴 제 집이잖아요.", "background": "town-yard-fire", "actor": "resident", "count": 1},
+        {"text": "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.", "cg": "p02-village-volunteers", "fallback": "town-yard-fire", "count": 0},
+        {"text": "여덟, 아홉, 열", "cg": "p02-village-volunteers", "fallback": "town-yard-fire", "count": 0},
+        {"text": "오늘부터 너희는 우리 마을 수비대야", "background": "town-yard-fire", "actor": "mungchi", "count": 1},
     ]},
     {"name": "p04-drying-cloth", "scene": "narrative-scene:c1p04_ep8", "sizes": all_sizes, "steps": [
         {"text": "이슬의 천이 깨끗하게 널려 있었다", "cg": "p04-drying-cloth", "fallback": "p04-memorial", "count": 0, "first": True},

@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.149.2';
+const VERSION = 'squad-v2.149.3';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -302,6 +302,17 @@ const SHELL = [
   './assets/town/story-town-comms.webp',
   './assets/town/story-town-herb.webp',
   './assets/town/story-town-soup.webp',
+  './assets/town/story-town-camp-soup.webp',
+  './assets/town/story-town-yard.webp',
+  './assets/town/story-town-yard-fire.webp',
+  './assets/town/story-town-range.webp',
+  './assets/town/story-town-clinic-front.webp',
+  './assets/town/story-town-lane.webp',
+  './assets/town/story-town-lane-outage.webp',
+  './assets/town/story-town-office.webp',
+  './assets/town/story-town-garage.webp',
+  './assets/town/story-town-gate.webp',
+  './assets/town/story-town-square.webp',
   './assets/town/story-town-first-site.webp',
   './assets/town/story-town-first-night.webp',
   './assets/town/story-town-memorial.webp',
@@ -422,7 +433,13 @@ const SHELL = [
 ];
 // 큰 원화는 해당 단계 마을을 열 때 오프라인 캐시에 담는다.
 const TOWN_PLATES = new Set([
-  './assets/town/town-b-v1.webp', './assets/town/town-b-v2.webp', './assets/town/town-b-v3.webp', './assets/town/town-b-v4.webp',
+  './assets/town/town-b-v1.webp', './assets/town/town-b-v2.webp', './assets/town/town-b-v3.webp',
+  './assets/town/home-v1-day.webp', './assets/town/home-v1-night.webp',
+  './assets/town/home-v2-day.webp', './assets/town/home-v2-night.webp',
+  './assets/town/home-v2-power-day.webp', './assets/town/home-v2-power-night.webp',
+  './assets/town/home-v3-day.webp', './assets/town/home-v3-night.webp',
+  './assets/town/home-v4-day.webp', './assets/town/home-v4-night.webp',
+  './assets/town/home-v5-day.webp', './assets/town/home-v5-night.webp',
   './assets/town/story-mungchi-bond02-old-photo.webp', './assets/town/story-p06-empty-costume.webp',
   './assets/town/story-p06-empty-chair.webp',
   './assets/town/story-p01-settlement-bag.webp',

@@ -17,7 +17,7 @@ import {c02NarrativeDefinitions} from '../assets/c02-scenes.js';
 import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.js';
 import {FACS} from '../assets/defense.js';
 import {FACILITY_UNLOCK,FACILITY_C02_REWARD} from '../assets/facilities.js';
-import {TOWN_STAGES} from '../assets/town.js';
+import {TOWN_STAGES,TOWN_POWER} from '../assets/town.js';
 import {FACTS,ammoEffect} from './wiki-facts.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)), W='squad/work/base-remaster/wiki', O=W+'/objects';
@@ -152,7 +152,7 @@ for(const f of FACS){
 for(const t of TOWN_STAGES.filter(Boolean)){
  object('villages','v'+t.n,'village:V'+t.n,t.name,['V'+t.n,t.tier],L=>[
    '- 마을 단계 '+t.n+' · 그림 키 '+code(t.tier)+'. 현재 화면은 정적 그림+선택 메뉴이며 실제 이동형 도시 맵 아니다.',
-   '- 현재 단계 조건: '+(t.n===1?'C01 L'+(TOWN_STAGES[2].after)+' 승리 전':t.after?'C01 L'+t.after+' 승리 이후':'C02 엔딩 이후')+'.',
+   '- 현재 단계 조건: '+(t.n===1?'C01 L'+TOWN_STAGES[2].clear[1]+' 승리 전':'C0'+t.clear[0]+' L'+t.clear[1]+' 승리 이후')+'.'+(t.n===2?' C01 L'+TOWN_POWER+' 승리부터는 같은 단계에서 전기가 들어온 그림으로 바뀐다.':''),
    '- 겉모습 단계 결정은 '+L(asset('town.js'),'TOWN_STAGES / townStageInfo')+' → '+L(asset('townview.js'),'홈 기능/표시')+' · '+L(asset('settlementart.js'),'이미지 선택')+'. 강화·영웅 레벨 상한과 방어·분대 칸은 '+L(asset('store.js'),'capStage')+'가 따로 정하고, 각 시설·인연·연구도 자신의 조건이 남는다.',
    '- '+L('squad/art-concepts/ART-DELIVERY.json','승인/제품 바인딩')+' · '+L(WIKI('art.md'),'이미지 조회')+' · '+L(WIKI('engine.md#마을-기능해금현재-분류'),'마을 기능·해금')+'.'
  ],[[objectFile('systems','village-home'),'마을 홈'],[WIKI('guide/story.md'),'정착 서사']]);

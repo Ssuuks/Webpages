@@ -4,8 +4,15 @@ import {VN_STILLS} from './vn-pose.js';
 import {JOIN_ART, JOIN_SCENE_MOTION, joinCrop} from './join-art.js';
 const PORTRAIT_SLOTS = ['mungchi', 'bori', 'nabi', 'fox', 'penguin', 'cat', 'sprite', 'newt', 'puppy'];
 export const PORTRAITS_SRC = productImage('product.assets.town.portraits');
-// First settlement plate (settlement.css --town-stage-art). Warmed on the title screen so the village paints at once.
-export const VILLAGE_ART = Object.freeze([productImage('product.assets.town.v1')]);
+/* 모래 고개 홈 배경(2026-12-27 사용자 채택, art-concepts/br-town/five-stages): 단계와 하루의 때로 한 장을 고른다.
+   노을은 같은 건물이 그려진 B안 노을 원화(V1~V3)를 쓰고, 없는 단계는 불 켜진 밤 그림에 노을빛만 덧입힌다(settlement.css data-glow). */
+const DUSK_ART = { v1: 'v1', v2: 'v2', v3: 'v3' };
+/** 마을 단계와 때에 맞는 배경 { art: 등록 번호, glow: 노을빛을 덧입힐지 }. */
+export function villagePlate({ n, lit }, phase = 'day') {
+  const stage = 'v' + n + (n === 2 && lit ? '-power' : '');
+  const painted = phase === 'dusk' && DUSK_ART[stage];
+  return { art: 'product.assets.town.' + (painted || `home-${stage}-${phase === 'night' || phase === 'dusk' ? 'night' : 'day'}`), glow: phase === 'dusk' && !painted };
+}
 // Existing SSD icon slots: four bottom tabs and three upgrade rows. Use the
 // product registry, never substitute a separate icon library or duplicate asset.
 export const VILLAGE_UI_ART = Object.freeze([
@@ -125,8 +132,8 @@ export const SCENE_ART = {
   join_bori: 'p01-infirmary',
   br_urak_standoff: 'p01-shuttle',
   dawn1_1: 'p01-shuttle',
-  raid_form: 'town-night',
-  br_p02_chief: 'town-plaza',
+  raid_form: 'town-yard-fire',
+  br_p02_chief: 'town-yard',
   br_penguin_discover: 'p02-comms',
   join_penguin: 'p02-comms',
   join_nabi: 'p02-watchtower',
@@ -143,9 +150,9 @@ export const SCENE_ART = {
   confession: 'town-campfire',
   br_p06_empty_costume: 'p06-plaza',
   ending1: 'p06-reopened',
-  'narrative-scene:br_p03_city_entry': 'town-soup',
+  'narrative-scene:br_p03_city_entry': 'town-camp-soup',
   'narrative-scene:br_p04_forest_entry': 'p04-forest',
-  'narrative-scene:br_p05_volcano_entry': 'town-night',
+  'narrative-scene:br_p05_volcano_entry': 'town-lane-outage',
   prologue2: 'festival',
   ending2: 'dawn',
 };

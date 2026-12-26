@@ -209,3 +209,30 @@
 ### 보건소 벽의 콩이
 
 [콩이 그림 원본](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/kongi-wall-drawing-v01.webp)은 [#720 정본](../../art-concepts/br-character/kongi/kongi-fullbody-v01.webp)을 보고 그린 소품이다. [제품 보건소](../../assets/town/story-town-infirmary.webp) 침대 위 네 장 중 오른쪽 아래에 들어간다. 위의 보리 창가 배경은 벽 그림을 붙이기 전에 제작했다.
+
+## BG13 발전 단계에 맞춘 배경 11장 (2026-12-27)
+
+[다섯 단계 정본](../../art-concepts/br-town/five-stages/README.md)을 장면에 연결했다. 아래 장면은 위 표보다 이 표가 우선한다. 원고·해금·음악은 바꾸지 않았다.
+
+| 배경 키 | 때 | 장면 |
+|---|---|---|
+| `town-camp-soup` | V1 아침 | `c1p02_ep0`(기지로 넘어가는 마지막 줄 제외), `c1p01_town_soup`, `c1p02_town_bell`, `br_p03_city_entry` |
+| `town-yard` | V1 낮 | `br_p02_roof`, `br_p02_chief`, `br_p02_familiar_face` |
+| `town-yard-fire` | V1 밤 | `raid_form`, `c1p02_town_lamp` |
+| `town-range` | V1 낮 | `c1p02_nabi_training` |
+| `town-clinic-front` | V2 낮 | `c1_unlock_medic` |
+| `town-lane` | V2 낮 | `c1p03_ep2` 첫 줄, `c1p03_ep3`, `c1p03_ep7` |
+| `town-lane-outage` | V2 정전 | `br_p05_volcano_entry` 둘째 줄부터 |
+| `town-office` | V2 낮 | `br_cat_bond_03` |
+| `town-garage` | V2 낮 | `c1p05_ep3`, `c1p05_ep3_l15`, `br_newt_bond_02` |
+| `town-gate` | V4 낮 | `c02p04_watch` |
+| `town-square` | V5 낮 | `ending2`에서 추모비를 옮긴 다음 줄부터 |
+
+![적용 전후 1](../../art-concepts/br-town/five-stages/boards/applied-story-1.webp)
+
+![적용 전후 2](../../art-concepts/br-town/five-stages/boards/applied-story-2.webp)
+
+- `br_p02_chief`·`br_p02_familiar_face`는 #732 표에 없었지만 같은 시기의 같은 마당이라 함께 바꿨다. 두지 않으면 완성된 광장과 빈 마당이 번갈아 나온다.
+- `raid_form`의 마지막 줄은 같은 밤의 대사인데 낮 광장이 나와 모닥불 앞으로 맞췄다.
+- `c1p02_town_crater`는 #732 표에 있었지만 그대로 두었다. 과녁이 날아간 장면인데 새 그림에는 멀쩡한 과녁이 보인다.
+- 후일담 국밥집은 맞는 장면이 없어 제품에 넣지 않았다.

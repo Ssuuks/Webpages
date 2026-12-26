@@ -6360,7 +6360,7 @@
       ],
       "owner": "VD",
       "status": "READY",
-      "notes": "모래 고개 B안 사용자 승인, 전체 프레임 유지."
+      "notes": "모래 고개 B안 사용자 승인, 전체 프레임 유지. 2026-12-27 다섯 단계 정본으로 대체해 제품에서 내리고 보관."
     },
     {
       "demandId": "demand.background.vn.p04-memorial-clean",
@@ -6855,6 +6855,374 @@
       "owner": "A3",
       "status": "READY",
       "notes": "훈련 마당 해질녘. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.town.home-v2-power-day",
+      "assetKey": "background.town.home-v2-power-day",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v2-power-day",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V2 낮 홈 배경. 변압기와 진입로 가로등, 창문과 작업등"
+    },
+    {
+      "demandId": "demand.background.town.home-v2-power-night",
+      "assetKey": "background.town.home-v2-power-night",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v2-power-night",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V2 밤 홈 배경. 변압기와 진입로 가로등, 창문과 작업등"
+    },
+    {
+      "demandId": "demand.background.town.home-v4-day",
+      "assetKey": "background.town.home-v4-day",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v4-day",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V4 낮 홈 배경. 외벽과 쌍탑 성문"
+    },
+    {
+      "demandId": "demand.background.town.home-v4-night",
+      "assetKey": "background.town.home-v4-night",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v4-night",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V4 밤 홈 배경. 외벽과 쌍탑 성문"
+    },
+    {
+      "demandId": "demand.background.town.home-v5-day",
+      "assetKey": "background.town.home-v5-day",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v5-day",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V5 낮 홈 배경. 저층 주거와 상점, 추모비"
+    },
+    {
+      "demandId": "demand.background.town.home-v5-night",
+      "assetKey": "background.town.home-v5-night",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v5-night",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V5 밤 홈 배경. 저층 주거와 상점, 추모비"
+    },
+    {
+      "demandId": "demand.background.town.home-v1-day",
+      "assetKey": "background.town.home-v1-day",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v1-day",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V1 낮 홈 배경. 피난 캠프와 첫 불자리"
+    },
+    {
+      "demandId": "demand.background.town.home-v1-night",
+      "assetKey": "background.town.home-v1-night",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v1-night",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V1 밤 홈 배경. 피난 캠프와 첫 불자리"
+    },
+    {
+      "demandId": "demand.background.town.home-v2-day",
+      "assetKey": "background.town.home-v2-day",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v2-day",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V2 낮 홈 배경. 입구의 목재와 국소 등불"
+    },
+    {
+      "demandId": "demand.background.town.home-v2-night",
+      "assetKey": "background.town.home-v2-night",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v2-night",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V2 밤 홈 배경. 입구의 목재와 국소 등불"
+    },
+    {
+      "demandId": "demand.background.town.home-v3-day",
+      "assetKey": "background.town.home-v3-day",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v3-day",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V3 낮 홈 배경. 공동 훈련·식사·정비 공간"
+    },
+    {
+      "demandId": "demand.background.town.home-v3-night",
+      "assetKey": "background.town.home-v3-night",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "background",
+      "subjectId": "town-home-v3-night",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+      ],
+      "owner": "VD",
+      "status": "READY",
+      "notes": "모래 고개 V3 밤 홈 배경. 공동 훈련·식사·정비 공간"
+    },
+    {
+      "demandId": "demand.background.vn.town-camp-soup",
+      "assetKey": "background.vn.town-camp-soup",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-camp-soup",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "정착 직후 임시 취사장. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-yard",
+      "assetKey": "background.vn.town-yard",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-yard",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "정착 직후 공동 마당 낮. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-yard-fire",
+      "assetKey": "background.vn.town-yard-fire",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-yard-fire",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "같은 마당의 모닥불 밤. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-range",
+      "assetKey": "background.vn.town-range",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-range",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "초기 사격 연습 빈터. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-lane",
+      "assetKey": "background.vn.town-lane",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-lane",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "자재 확보 뒤 새 집 골목. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-lane-outage",
+      "assetKey": "background.vn.town-lane-outage",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-lane-outage",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "같은 골목의 정전 저녁. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-office",
+      "assetKey": "background.vn.town-office",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-office",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "컨테이너 본부 회의실. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-garage",
+      "assetKey": "background.vn.town-garage",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-garage",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "첫 작업대를 들인 창고. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-gate",
+      "assetKey": "background.vn.town-gate",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-gate",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "고갯성 성문. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-square",
+      "assetKey": "background.vn.town-square",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-square",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "추모비를 옮긴 뒤의 생활 광장. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-clinic-front",
+      "assetKey": "background.vn.town-clinic-front",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-clinic-front",
+      "refs": [
+        "source:squad/art-concepts/br-town/five-stages/manifest.json",
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "보건소 앞. 장면 연결은 AP-VN-BG 작업표를 따른다."
     }
   ],
   "assets": [
@@ -32160,7 +32528,7 @@
         "commit": "d6babd876c8e21d999f1112c7f86c568ddc7d7eb"
       },
       "file": {
-        "path": "squad/assets/town/town-b-v4.webp",
+        "path": "squad/archive/assets/town/town-b-v4.webp",
         "mime": "image/webp",
         "bytes": 481730,
         "sha256": "f6c04617e892b4678402f630adb33f861aa1f23aa4b7a85a697ebdbd5e619f87",
@@ -34320,6 +34688,1088 @@
           }
         ],
         "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v2-power-day.d017f8a1da1d",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v2_power_day_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v2-power-day.webp",
+        "mime": "image/webp",
+        "bytes": 377198,
+        "sha256": "16913717ed05c5fda66378c98779307e37c56dbb5a87092756c0f931a7ff49cd",
+        "gitBlobSha": "d017f8a1da1d6244541026d45cb293b116f005e3",
+        "width": 781,
+        "height": 1006
+      },
+      "semantic": {
+        "subjectId": "town-home-v2-power-day",
+        "variant": "v2-power-day"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v2_power_day_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v2-power-night.06da6dc10139",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v2_power_night_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v2-power-night.webp",
+        "mime": "image/webp",
+        "bytes": 297424,
+        "sha256": "4aab258bc8f1a7359176ae10879c467ea139abbb4776493be184bd67c833a4dd",
+        "gitBlobSha": "06da6dc10139eda65e7269025eb680bbd5e0eb10",
+        "width": 781,
+        "height": 1006
+      },
+      "semantic": {
+        "subjectId": "town-home-v2-power-night",
+        "variant": "v2-power-night"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v2_power_night_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v4-day.7079c0ef337a",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v4_day_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v4-day.webp",
+        "mime": "image/webp",
+        "bytes": 401174,
+        "sha256": "a8f9a863460300e9e362499b95aaf77a926dc8ea6caf1fdc6f6f1ecd9b8bfb9c",
+        "gitBlobSha": "7079c0ef337abe3e7c9e0daf5c82b91a331870ce",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-home-v4-day",
+        "variant": "v4-day"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v4_day_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v4-night.733e68164746",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v4_night_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v4-night.webp",
+        "mime": "image/webp",
+        "bytes": 367438,
+        "sha256": "d964e91dbe25dcb2c0a980bc16017f5fc22bf1b365f4903a84258cc2360e5055",
+        "gitBlobSha": "733e68164746156b90adbb791becf976d54461d0",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-home-v4-night",
+        "variant": "v4-night"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v4_night_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v5-day.dc89a0e8867f",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v5_day_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v5-day.webp",
+        "mime": "image/webp",
+        "bytes": 415828,
+        "sha256": "fbf9a99079fcd0920d4be685cee402afccdf926612c7fff1048db9b476f27244",
+        "gitBlobSha": "dc89a0e8867f52af96fe0eb5f98252ff7b9ba34d",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-home-v5-day",
+        "variant": "v5-day"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v5_day_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v5-night.db130b3f0803",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v5_night_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v5-night.webp",
+        "mime": "image/webp",
+        "bytes": 388844,
+        "sha256": "6521360c291f7df56668ba93044e3538c4275aedf02b5761d6e5a54b3ac9f171",
+        "gitBlobSha": "db130b3f0803c55cfeacd957ed441b1129a36c95",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-home-v5-night",
+        "variant": "v5-night"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v5_night_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v1-day.fc38bb1fb230",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v1_day_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v1-day.webp",
+        "mime": "image/webp",
+        "bytes": 343106,
+        "sha256": "08fd6b5443435c7a926f227225c1547c64c72b38a81a472d3b39d4d96e7397b9",
+        "gitBlobSha": "fc38bb1fb2307706f09c33af5498abb472f23bee",
+        "width": 733,
+        "height": 1071
+      },
+      "semantic": {
+        "subjectId": "town-home-v1-day",
+        "variant": "v1-day"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v1_day_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v1-night.8649edbf8998",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v1_night_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v1-night.webp",
+        "mime": "image/webp",
+        "bytes": 257594,
+        "sha256": "395035641e6a1c127b5f82bddd8d760946cc4bdf2aa31672c0302a548aeaa5e8",
+        "gitBlobSha": "8649edbf8998442400d48048a9672a74b4189b50",
+        "width": 733,
+        "height": 1071
+      },
+      "semantic": {
+        "subjectId": "town-home-v1-night",
+        "variant": "v1-night"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v1_night_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v2-day.285ab7e6df16",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v2_day_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v2-day.webp",
+        "mime": "image/webp",
+        "bytes": 354914,
+        "sha256": "c3c0ba51660ecc6e533bf02cf6887c28fa8ad0cbdf055a304d0cf1a6740d6f18",
+        "gitBlobSha": "285ab7e6df16b356db0d07d63841e539b425d57b",
+        "width": 781,
+        "height": 1005
+      },
+      "semantic": {
+        "subjectId": "town-home-v2-day",
+        "variant": "v2-day"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v2_day_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v2-night.fc02bfa92714",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v2_night_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v2-night.webp",
+        "mime": "image/webp",
+        "bytes": 271830,
+        "sha256": "ced96c254f1e05daafe8ad37ad56faca1bbc39707390cc581dd78b0e01d2fa58",
+        "gitBlobSha": "fc02bfa92714530aeb1019995ade277a6b342513",
+        "width": 781,
+        "height": 1005
+      },
+      "semantic": {
+        "subjectId": "town-home-v2-night",
+        "variant": "v2-night"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v2_night_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v3-day.3dc983386743",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v3_day_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v3-day.webp",
+        "mime": "image/webp",
+        "bytes": 421216,
+        "sha256": "2aaf22160888b485164dbab608afea53e744d4116234768ff0b892d8f15eae09",
+        "gitBlobSha": "3dc983386743665badcbe5b71888f861886d66a1",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-home-v3-day",
+        "variant": "v3-day"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v3_day_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "product.background.town.home-v3-night.e2b99d7cc26d",
+      "category": "background",
+      "owner": "VD",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_v3_night_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/home-v3-night.webp",
+        "mime": "image/webp",
+        "bytes": 381702,
+        "sha256": "8e9e6d0f27eeab3c57ac0e11baaf93110aaad2075d4bdec1335c252a53aae22f",
+        "gitBlobSha": "e2b99d7cc26d46b798503073695485fdfc1d0634",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-home-v3-night",
+        "variant": "v3-night"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "town"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_v3_night_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-camp-soup.e33b53276b96",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_soup_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-camp-soup.webp",
+        "mime": "image/webp",
+        "bytes": 304226,
+        "sha256": "bfe615939089908bc2649634fbba291afe62afbd7cc651c4102435a7d769969c",
+        "gitBlobSha": "e33b53276b9656d667988793c6e78b40112f9173",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-camp-soup"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_soup_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-yard.3a5db8a8e40e",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_yard_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-yard.webp",
+        "mime": "image/webp",
+        "bytes": 311948,
+        "sha256": "4a86b7f8aa820f7332f5be129ce8c1cddd0cdd719d5b6254e414bb4274429b73",
+        "gitBlobSha": "3a5db8a8e40e93e71b21ab7e2697c79595beaf10",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-yard"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_yard_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-yard-fire.6e2e8e6e8db5",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_fire_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-yard-fire.webp",
+        "mime": "image/webp",
+        "bytes": 234386,
+        "sha256": "67e73c7867a3e64b2229d9e0e128b62c960e9c9f8ff3d1755f1c0cfe78ac157b",
+        "gitBlobSha": "6e2e8e6e8db5517ce240259b2a266c67cb69dcf5",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-yard-fire"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_fire_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-range.c1b1ccc3c478",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_range_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-range.webp",
+        "mime": "image/webp",
+        "bytes": 264218,
+        "sha256": "a3ea3e43e6a5cf1703c53a38d644d83608794e97badcf72bcccbf0eecd9fbdd2",
+        "gitBlobSha": "c1b1ccc3c47891caaf90fb740b4db4059b190aaa",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-range"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_range_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-lane.09b936352a54",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_lane_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-lane.webp",
+        "mime": "image/webp",
+        "bytes": 296500,
+        "sha256": "031bb06cf3b30d92ea89aa3f1ee2cebfe531e0cdf110d7b2f184edb95f71c510",
+        "gitBlobSha": "09b936352a54ea22aaee4985b056d0c9ca7b730f",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-lane"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_lane_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-lane-outage.113c5c0f51c9",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_outage_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-lane-outage.webp",
+        "mime": "image/webp",
+        "bytes": 220332,
+        "sha256": "12dfac5273937ba544213843b98a4ba99966e8567d136fe6e2a935c30709f7eb",
+        "gitBlobSha": "113c5c0f51c9ac65e90ab02f5de7a5855f6bbdb7",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-lane-outage"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_outage_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-office.9a6c2b9f767b",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_office_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-office.webp",
+        "mime": "image/webp",
+        "bytes": 174176,
+        "sha256": "f5fab5d9403bcc08253797afe59d8b13bf3ac0758ba8e52f706b74fc3ff5d5c7",
+        "gitBlobSha": "9a6c2b9f767b089acbee6814fe83d4a0d978db9a",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-office"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_office_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-garage.fffd903a2245",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_garage_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-garage.webp",
+        "mime": "image/webp",
+        "bytes": 175310,
+        "sha256": "67b758ed8c29916975da53509736a5bb8c4c9d83950ca1b267a4b55a46e2d175",
+        "gitBlobSha": "fffd903a224564161b0ef427a4aaaf777f73c34a",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-garage"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_garage_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-gate.fa43032d29c2",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_gate_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-gate.webp",
+        "mime": "image/webp",
+        "bytes": 367402,
+        "sha256": "57fdfb6ac51921f4648f7a05a6a7eb1338e76087925ff9ceadc589002a70042a",
+        "gitBlobSha": "fa43032d29c22e319e850fbc8797305cc0cceda1",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-gate"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_gate_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-square.abef1407338d",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_square_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-square.webp",
+        "mime": "image/webp",
+        "bytes": 291432,
+        "sha256": "b87ccf3a396feb63e355b917dfc7c8d655af48d3cdfe17ccb58ad7a4379a61ad",
+        "gitBlobSha": "abef1407338d420437c3cc89d78ee9f2fb4deb26",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-square"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_square_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-clinic-front.1e34b8df720c",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+        "recordId": "br_a3_sand_pass_clinic_v01",
+        "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-clinic-front.webp",
+        "mime": "image/webp",
+        "bytes": 268342,
+        "sha256": "7b94fd9cf602a17b14aab56880e2e599fbe9f94aa6314eb0e79e3dbe807b988c",
+        "gitBlobSha": "1e34b8df720c463da4d104fdeff522dbc37580d7",
+        "width": 664,
+        "height": 1182
+      },
+      "semantic": {
+        "subjectId": "town-clinic-front"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/732",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-town/five-stages/manifest.json",
+            "recordId": "br_a3_sand_pass_clinic_v01",
+            "commit": "185ac731e745a07fbda11d53f93b7f3c9b63df65"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
       }
     }
   ],
@@ -36629,6 +38079,190 @@
       "visibilityRef": "public",
       "assetId": "ap-vn.bg.town-training-dusk.3bcd67f482dc",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.town.home-v2-power-day",
+      "assetKey": "background.town.home-v2-power-day",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v2-power-day.d017f8a1da1d",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v2-power-night",
+      "assetKey": "background.town.home-v2-power-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v2-power-night.06da6dc10139",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v4-day",
+      "assetKey": "background.town.home-v4-day",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v4-day.7079c0ef337a",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v4-night",
+      "assetKey": "background.town.home-v4-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v4-night.733e68164746",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v5-day",
+      "assetKey": "background.town.home-v5-day",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v5-day.dc89a0e8867f",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v5-night",
+      "assetKey": "background.town.home-v5-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v5-night.db130b3f0803",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v1-day",
+      "assetKey": "background.town.home-v1-day",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v1-day.fc38bb1fb230",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v1-night",
+      "assetKey": "background.town.home-v1-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v1-night.8649edbf8998",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v2-day",
+      "assetKey": "background.town.home-v2-day",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v2-day.285ab7e6df16",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v2-night",
+      "assetKey": "background.town.home-v2-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v2-night.fc02bfa92714",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v3-day",
+      "assetKey": "background.town.home-v3-day",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v3-day.3dc983386743",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.town.home-v3-night",
+      "assetKey": "background.town.home-v3-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "product.background.town.home-v3-night.e2b99d7cc26d",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-camp-soup",
+      "assetKey": "background.vn.town-camp-soup",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-camp-soup.e33b53276b96",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-yard",
+      "assetKey": "background.vn.town-yard",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-yard.3a5db8a8e40e",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-yard-fire",
+      "assetKey": "background.vn.town-yard-fire",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-yard-fire.6e2e8e6e8db5",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-range",
+      "assetKey": "background.vn.town-range",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-range.c1b1ccc3c478",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-lane",
+      "assetKey": "background.vn.town-lane",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-lane.09b936352a54",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-lane-outage",
+      "assetKey": "background.vn.town-lane-outage",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-lane-outage.113c5c0f51c9",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-office",
+      "assetKey": "background.vn.town-office",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-office.9a6c2b9f767b",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-garage",
+      "assetKey": "background.vn.town-garage",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-garage.fffd903a2245",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-gate",
+      "assetKey": "background.vn.town-gate",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-gate.fa43032d29c2",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-square",
+      "assetKey": "background.vn.town-square",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-square.abef1407338d",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
+    },
+    {
+      "demandId": "demand.background.vn.town-clinic-front",
+      "assetKey": "background.vn.town-clinic-front",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-clinic-front.1e34b8df720c",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/732"
     }
   ],
   "specialArt": {
@@ -38532,10 +40166,6 @@
       "source": "delivery:product.background.town.v3.36193da5d607"
     },
     {
-      "id": "product.assets.town.v4",
-      "source": "delivery:product.background.town.v4.f962ce025bf7"
-    },
-    {
       "id": "product.assets.town.story-p04-memorial-clean",
       "source": "delivery:ap-vn.bg.p04-memorial-clean.611315dbae28"
     },
@@ -39462,6 +41092,98 @@
     {
       "id": "product.assets.town.story-town-training-dusk",
       "source": "delivery:ap-vn.bg.town-training-dusk.3bcd67f482dc"
+    },
+    {
+      "id": "product.assets.town.home-v2-power-day",
+      "source": "delivery:product.background.town.home-v2-power-day.d017f8a1da1d"
+    },
+    {
+      "id": "product.assets.town.home-v2-power-night",
+      "source": "delivery:product.background.town.home-v2-power-night.06da6dc10139"
+    },
+    {
+      "id": "product.assets.town.home-v4-day",
+      "source": "delivery:product.background.town.home-v4-day.7079c0ef337a"
+    },
+    {
+      "id": "product.assets.town.home-v4-night",
+      "source": "delivery:product.background.town.home-v4-night.733e68164746"
+    },
+    {
+      "id": "product.assets.town.home-v5-day",
+      "source": "delivery:product.background.town.home-v5-day.dc89a0e8867f"
+    },
+    {
+      "id": "product.assets.town.home-v5-night",
+      "source": "delivery:product.background.town.home-v5-night.db130b3f0803"
+    },
+    {
+      "id": "product.assets.town.home-v1-day",
+      "source": "delivery:product.background.town.home-v1-day.fc38bb1fb230"
+    },
+    {
+      "id": "product.assets.town.home-v1-night",
+      "source": "delivery:product.background.town.home-v1-night.8649edbf8998"
+    },
+    {
+      "id": "product.assets.town.home-v2-day",
+      "source": "delivery:product.background.town.home-v2-day.285ab7e6df16"
+    },
+    {
+      "id": "product.assets.town.home-v2-night",
+      "source": "delivery:product.background.town.home-v2-night.fc02bfa92714"
+    },
+    {
+      "id": "product.assets.town.home-v3-day",
+      "source": "delivery:product.background.town.home-v3-day.3dc983386743"
+    },
+    {
+      "id": "product.assets.town.home-v3-night",
+      "source": "delivery:product.background.town.home-v3-night.e2b99d7cc26d"
+    },
+    {
+      "id": "product.assets.town.story-town-camp-soup",
+      "source": "delivery:ap-vn.bg.town-camp-soup.e33b53276b96"
+    },
+    {
+      "id": "product.assets.town.story-town-yard",
+      "source": "delivery:ap-vn.bg.town-yard.3a5db8a8e40e"
+    },
+    {
+      "id": "product.assets.town.story-town-yard-fire",
+      "source": "delivery:ap-vn.bg.town-yard-fire.6e2e8e6e8db5"
+    },
+    {
+      "id": "product.assets.town.story-town-range",
+      "source": "delivery:ap-vn.bg.town-range.c1b1ccc3c478"
+    },
+    {
+      "id": "product.assets.town.story-town-lane",
+      "source": "delivery:ap-vn.bg.town-lane.09b936352a54"
+    },
+    {
+      "id": "product.assets.town.story-town-lane-outage",
+      "source": "delivery:ap-vn.bg.town-lane-outage.113c5c0f51c9"
+    },
+    {
+      "id": "product.assets.town.story-town-office",
+      "source": "delivery:ap-vn.bg.town-office.9a6c2b9f767b"
+    },
+    {
+      "id": "product.assets.town.story-town-garage",
+      "source": "delivery:ap-vn.bg.town-garage.fffd903a2245"
+    },
+    {
+      "id": "product.assets.town.story-town-gate",
+      "source": "delivery:ap-vn.bg.town-gate.fa43032d29c2"
+    },
+    {
+      "id": "product.assets.town.story-town-square",
+      "source": "delivery:ap-vn.bg.town-square.abef1407338d"
+    },
+    {
+      "id": "product.assets.town.story-town-clinic-front",
+      "source": "delivery:ap-vn.bg.town-clinic-front.1e34b8df720c"
     }
   ]
 }
