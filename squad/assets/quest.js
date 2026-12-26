@@ -5,7 +5,6 @@ import { raidDue } from './guard.js';
 import { MATES, BIOMES } from './roster.js';
 import { QUEST_WHO, QUEST_TEXT, QUEST_DONE_TEXT } from './story.js';
 import { RESCUE } from './town.js';
-import { scarred } from './defense.js';
 import { C02_REGIONS, c02RegionAt } from './c02.js';
 
 export const QUEST = { cycle: 2, bond: 2 };   // [초안]
@@ -101,9 +100,8 @@ export const QUEST_REGIONS = C02_REGIONS.map((r) => ({ biome: QUEST_MAPS.indexOf
   levels: Object.keys(QUESTS).map(Number).filter((L) => L >= r.start && L <= r.end) })).filter((r) => r.levels.length);
 /** 모은 현장 노트 수. */
 export const notes = (d) => Object.keys(d.quest || {}).length;
-/** 밤 행렬 경보나 고장 때문에 의뢰 판정을 멈춰야 하는지 본다. */
+/** 밤 행렬 경보 때문에 의뢰 판정을 멈춰야 하는지 본다. */
 export function boardShut(d, res) {
-  if (scarred(d, 'quests')) return true;
   const due = raidDue(d);
   if (!due) return false;
   return !(due.c === res.cycle && due.L === res.L + 1 && !res.prevStars);
@@ -113,7 +111,7 @@ export function questInfo(d, c, L) {
   const q = QUESTS[L];
   if (c !== QUEST.cycle || !q) return { on: false };
   const who = QUEST_WHO[QUEST_MAPS.indexOf(c02RegionAt(L).mapId)];
-  return { on: true, shut: !!raidDue(d) || scarred(d, 'quests'), scar: scarred(d, 'quests'), done: !!(d.quest || {})[L], who, name: MATES[who].name, text: QUEST_TEXT[q.t](q) };
+  return { on: true, shut: !!raidDue(d), done: !!(d.quest || {})[L], who, name: MATES[who].name, text: QUEST_TEXT[q.t](q) };
 }
 /** 의뢰별 완료 여부와 노트 수를 모은다. */
 export function notesInfo(d) {

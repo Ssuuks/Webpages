@@ -354,7 +354,7 @@ export const battleContracts = Object.freeze({
       effects: arr(rule('bmodEffect'), 1, 8) }, semantic: semanticMod },
     // Facility (§7.5 E03-C): behaviour kind + data (absent = attack, the E04 slice). dur: durability base (per 'troops'
     // = x squad start N), level scale 1 + 0.3(lv - 1); attack/heal scale 1 + 0.25(lv - 1). breach: takes breach cost.
-    bfacility: { fields: { label: str, ability: opt(str), select: opt(enm(TARGET_POLICIES)), attack: pos(MAX_MAGNITUDE), behavior: opt(rule('bfacBehavior')),
+    bfacility: { fields: { label: str, ability: opt(str), select: opt(enm(TARGET_POLICIES)), attack: pos(MAX_MAGNITUDE), perTroop: opt(pos(1e6)), behavior: opt(rule('bfacBehavior')),
       dur: opt(obj({ value: pos(1e6), per: enm(['flat', 'troops']) })), breach: opt(bool) }, semantic: semanticFacility },
     // Loss-unit policy owned by the root ability's domain definition (§7.1). Absent = {hit|inherit, normal}.
     // share: the loss is at least this part of the troops now, once per tick however many of these overlap.

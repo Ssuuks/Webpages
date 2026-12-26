@@ -15,7 +15,7 @@ AR-I-M03: permanent defense owner
 | `createDefense` | 공개 |  | 방어전 · 수비대 · 방어시설 기록의 처음 값을 만든다 |
 | `credit` |  |  |  |
 | `findUnit` |  |  |  |
-| `guardStock` | 공개 |  | Legacy guard.bp / guard.kits read fields, derived from M04 balances (never stored in M03) |
+| `guardStock` | 공개 |  | guard.bp read field, derived from M04 balances (never stored in M03) |
 | `opens` |  |  |  |
 | `own` |  |  |  |
 | `payPlan` |  |  |  |
@@ -25,4 +25,3 @@ AR-I-M03: permanent defense owner
 | `snapshot` |  |  |  |
 | `validAlert` |  |  |  |
 | `validRoll` |  |  |  |
-| `xp` |  |  |  |

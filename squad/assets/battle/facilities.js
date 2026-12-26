@@ -26,7 +26,9 @@ function spawnBody(ctx, f) {
   ctx.link(l2, { role: 'facility:' + d.label, def: f.def, kind: 'facility', id: f.id });
   f.l2 = l2;
 }
-const attackOf = (ctx, f) => finiteProduct([ctx.def(f.def).attack * powerScale(f.lv), ...ctx.at('facility.attack').map(c => c.v)], 1e15);
+/** Base attack: the floor, or perTroop x squad start N when that is larger (same start the 'troops' durability uses). */
+const baseAttack = (ctx, d) => Math.max(d.attack, (d.perTroop ?? 0) * ctx.sqDef.start);
+const attackOf = (ctx, f) => finiteProduct([baseAttack(ctx, ctx.def(f.def)) * powerScale(f.lv), ...ctx.at('facility.attack').map(c => c.v)], 1e15);
 /** Creation: one record per loadout entry {def, x, z, level?, active?}. durMax = dur.value (x squad start N for
  *  'troops') x durScale(lv) x facility.dur (whole, at least 1 when the facility has durability). */
 export function spawnFacilities(ctx) {

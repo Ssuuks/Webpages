@@ -24,8 +24,8 @@ function cardFor(e,key){
   switch(e.type){
     case 'RunEnded':return {token:key,type:e.type,...fields(e,['runId','won','cycle','L','stars','coins','baseCoins','joyCoins','parts','firstClear','newStars','newAmmo','newGun','perfectNew','record','bosses','prev','msMul','msEggs','msRelics','bossParts','prevT','t','opened','paid'])};
     case 'RunAbandoned':return {token:key,type:e.type,...fields(e,['runId','cycle','L','countedFailure'])};
-    case 'DefenseResolved':return {token:key,type:e.type,...fields(e,['how','won','c','k','coin','parts','woke','open','loss'])};
-    case 'DefenseTerminal':return {token:key,type:e.type,...fields(e,['runId','won','fix','c','k','result'])};
+    case 'DefenseResolved':return {token:key,type:e.type,...fields(e,['how','won','c','k','coin','parts','woke','open'])};
+    case 'DefenseTerminal':return {token:key,type:e.type,...fields(e,['runId','won','c','k','result'])};
     case 'FirstEndingGift':return {token:key,type:e.type,...fields(e,['cycle','parts'])};
     case 'FirstSignal':return {token:key,type:e.type,...fields(e,['id','source'])};
     default:return null;
@@ -121,14 +121,6 @@ export function reduceNotice(state,ctx,cmd){
       const i=s.results.findIndex(x=>x.token===cmd.token);
       if(i<0)return reject('STALE_NOTICE');
       s.results.splice(i,1);return done({changed:true});
-    }
-    case 'ack-defense-news': {
-      // M03 owns its legacy defense news (not part of the village FIFO).
-      // Compare exact displayed list before requesting M03 clear.
-      const current=d.raid?.news??[];
-      if(!current.length||cmd.expected!==JSON.stringify(current))return reject('STALE_NOTICE');
-      steps.push({owner:'M03',command:{type:'take-news'}});
-      return done({changed:true});
     }
     default:return reject('UNKNOWN_COMMAND');
   }

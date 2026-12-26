@@ -71,10 +71,10 @@
 
 - [바리케이드](objects/facilities/barricade.md) · `facility:barricade`
 - [감시탑](objects/facilities/tower.md) · `facility:tower`
-- [조명등](objects/facilities/lamp.md) · `facility:lamp`
 - [종탑](objects/facilities/bell.md) · `facility:bell`
-- [탄약고](objects/facilities/magazine.md) · `facility:magazine`
+- [조명등](objects/facilities/lamp.md) · `facility:lamp`
 - [의무실](objects/facilities/infirmary.md) · `facility:infirmary`
+- [탄약고](objects/facilities/magazine.md) · `facility:magazine`
 - [기관총탑](objects/facilities/mg_tower.md) · `facility:mg_tower`
 - [박격포](objects/facilities/mortar.md) · `facility:mortar`
 

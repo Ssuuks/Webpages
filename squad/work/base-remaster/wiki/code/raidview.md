@@ -4,14 +4,15 @@
 
 [코드 지도](../code-index.md) · [코드 열기](../../../../assets/raidview.js)
 
-밤 행렬 화면(STORY.md 7.1 · 7.3 · 7.7 — PLAN.md 단계 5): 마을 비상(보랏빛 · 띠 · 북소리) · 방어 시트 · 수비대 막사 · 방어전 결과
+밤 행렬 화면: 마을 비상(보랏빛 · 띠 · 북소리) · 마을 방어(오늘 밤 · 분대 · 시설을 한 화면에) · 방어전 결과
 
 ## 함수
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `$` |  |  |  |
-| `createRaidView` | 공개 |  | 밤 행렬 경보 · 수비대 막사 · 방어 결과 화면을 만든다 |
+| `bpFrom` |  |  |  |
+| `createRaidView` | 공개 |  | 밤 행렬 경보 · 마을 방어 · 방어 결과 화면을 만든다 |
 | `fmt` |  |  |  |
 | `price` |  |  |  |
 | `rewardText` |  |  |  |
@@ -21,35 +22,32 @@
 
 - `D`
 - `act`
-- `box`
-- `can`
+- `actions`
+- `auto`
+- `build`
 - `card`
-- `costText`
 - `drawGate`
 - `due`
-- `fillSheet`
-- `fillSide`
+- `el`
+- `facilities`
 - `finish`
-- `go`
+- `gains`
 - `guide`
 - `joined`
-- `launch`
 - `li`
-- `line`
+- `list`
+- `lostLines`
 - `nameOf`
-- `openBarracks`
+- `night`
+- `offer`
 - `openSheet`
-- `partsText`
-- `popText`
-- `recruitHint`
-- `rememberBriefing`
+- `promote`
+- `render`
 - `renderBand`
-- `renderBarracks`
 - `restart`
 - `result`
-- `sec`
-- `showNews`
-- `showNewsList`
-- `side`
+- `resultBox`
+- `section`
+- `showResult`
+- `squads`
 - `start`
-- `startOwned`

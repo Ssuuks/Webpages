@@ -17,14 +17,14 @@ test('three stable village groups; unlock adds internal tabs only',()=>{
  assert.deepEqual(ids(unlocked),ids({settled:true}));
  const tabs=(id,flags)=>groups(flags).find(x=>x.id===id).tabs.map(x=>x.id);
  assert.deepEqual(tabs('operations',{settled:true}),['levels']);
- assert.deepEqual(tabs('operations',{settled:true,guardOpen:true}),['levels','guard','fort']);
+ assert.deepEqual(tabs('operations',{settled:true,guardOpen:true}),['levels','guard']);
  assert.ok(!tabs('operations',unlocked).some(x=>recordTabs.some(r=>r.id===x)));
  for(const r of recordTabs)assert.equal(villageMenus(d,unlocked).filter(x=>x.id===r.id).length,1);
  assert.deepEqual(tabs('training',{settled:true}),['status','hero','upg','ammo']); // SSD7(#613): 부대 현황이 훈련소 첫 탭
  assert.deepEqual(tabs('social',{settled:true}),['daily']);
  assert.deepEqual(recordTabs.map(t=>t.id),['past','log']);
- assert.deepEqual(tabs('operations',unlocked).filter(x=>['guard','fort','pet'].includes(x)),['guard','fort','pet']);
- assert.deepEqual(tabs('operations',{settled:true,guardOpen:true}).slice(-2),['guard','fort']);
+ assert.deepEqual(tabs('operations',unlocked).filter(x=>['guard','pet'].includes(x)),['guard','pet']);
+ assert.deepEqual(tabs('operations',{settled:true,guardOpen:true}).slice(-1),['guard']);
  assert.deepEqual(tabs('operations',{settled:true,petOpen:true}).slice(-1),['pet']);
  assert.ok(!villageMenus(d,unlocked).some(x=>['deco','roll'].includes(x.id)));
  assert.ok(tabs('operations',unlocked).includes('dawn'));
@@ -49,12 +49,13 @@ test('record labels keep authored titles and resolve manuscript keys for the ful
  assert.deepEqual(villageMenus({}, {settled:false}),[]);
 });
 
-// 2026-12-25 사용자 결정: 수비대는 작전본부에만, 주민 수는 방어 화면에만 둔다.
-test('the village home repeats neither the guard tab nor the resident count',()=>{
+// 2026-12-26 사용자 결정: 주민의 10%가 수비대 병력이므로 주민 수를 마을 첫 화면에도 늘 보인다. 들어가는 길은 작전본부 하나.
+test('the village home always shows the residents and the guard; the way in stays in operations',()=>{
  const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
  const home=html.slice(html.indexOf('<section id="scrTown"'),html.indexOf('</section>',html.indexOf('<section id="scrTown"')));
- assert.doesNotMatch(home,/btnTownDefense|townPop|주민 /);
- assert.match(home,/id="btnTownLog"/);
+ assert.doesNotMatch(home,/btnTownDefense/);
+ assert.match(home,/id="townPop"/);assert.match(home,/id="btnTownLog"/);
+ assert.match(readFileSync(new URL('../../assets/townview.js',import.meta.url),'utf8'),/'주민 '\+townPop\(d\).*' · 수비대 '\+guardN\(d\)/);
  assert.match(html.slice(html.indexOf('<section id="scrRaid"')),/id="rdPop"/);
 });
 

@@ -79,7 +79,7 @@
 | `currentVillageTab` |  |  |  |
 | `cycName` |  |  |  |
 | `deckOfRun` |  |  | 이 판의 덱(대장 → 지원 차례) — 판 상태에서 읽는다(이어하기에도 같다) |
-| `defensePanels` |  |  | Keep the selected section when a purchase refreshes the cards |
+| `defensePanels` |  |  | 고른 칸은 사고 난 뒤 다시 그려도 남는다 |
 | `deferSettlement` |  |  |  |
 | `deltaOf` |  |  |  |
 | `discardUnusable` |  |  | 다시 이을 수 없는 battle 기록(규칙 변경 · 손상)은 정산 없이 비운다 — 진 판으로 세지 않는다(기존 정책) |
@@ -321,10 +321,10 @@
 | `setHudLevel` |  |  |  |
 | `setJoinDetails` |  |  |  |
 | `setSkillFace` |  |  |  |
+| `settleAutoRaid` |  |  | 자동 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정) |
 | `settleEndless` |  |  | 무한모드 판 정산(전멸·포기·다시 시작): G02 판내 원장(보스별 적립) + 종료 사실 → M01 정산 계획을 앱 서비스가 한 번에 확정한다 |
 | `settleIfOver` |  |  | 승패가 정해진 뒤 결과 화면 전(1~2초 연출 중)에 페이지를 떠나면 그 자리에서 정산한다 |
 | `settleNews` |  |  | 확인 저장 하나. 다른 탭이 먼저 읽었으면(stale) 지금 목록으로 다시 그린다 |
-| `settleSideRaid` |  |  | 자동 · 위임 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정) |
 | `settlementPending` |  |  |  |
 | `shipLog` |  |  |  |
 | `show` |  |  |  |
@@ -369,7 +369,7 @@
 | `storageMode` |  |  |  |
 | `storageText` |  |  |  |
 | `storyBeforeResult` |  |  | 이긴 직후: 깬 뒤 장면 → 합류 장면과 합류 화면을 결과 화면보다 먼저 보여 준다(2026-12-25 사용자 지시) |
-| `storyFirst` |  |  | 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(결과 화면의 수비대 막사, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다 |
+| `storyFirst` |  |  | 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(마을 방어 화면, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다 |
 | `storyPage` |  |  | 긴 이야기는 한 문단씩 넘겨 본다 |
 | `supplyNow` |  |  | 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost } |
 | `supplyText` |  |  |  |

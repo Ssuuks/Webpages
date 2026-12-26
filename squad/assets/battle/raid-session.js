@@ -17,9 +17,32 @@ export function raidSettlementFacts(result,sources,raid) {
     return Object.freeze({...f,index,id:src.id,scope:src.scope,broke:f.broke?Object.freeze({...f.broke}):null});
   }));
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
-  return Object.freeze({runId:result.runId,kind:result.mode.kind,level:result.mode.level,cycle:result.mode.cycle,k:raid.k,fix:raid.fix,
+  return Object.freeze({runId:result.runId,kind:result.mode.kind,level:result.mode.level,cycle:result.mode.cycle,k:raid.k,
     grade:result.mode.grade,outcome:result.outcome,cause:result.cause,troops:result.troops,kills,facilities,
     townFacilities:Object.freeze(facilities.filter(f=>f.scope==='town')),runOnlyFacilities:Object.freeze(facilities.filter(f=>f.scope==='run-only'))});
+}
+
+/** 걸어오는 홀린 주민: 맞이하면 병력이 늘고(grantTroops), 지나치면 마을로 들어간다. 적의 표적도 아군의 표적도 아니다. */
+function folkRunner(battle,front) {
+  const rule=front?.folkRule, groups=(front?.folk??[]).map((g,id)=>({id,...g,state:'wait',tick:-1}));
+  const view=()=>Object.freeze(groups.filter(g=>g.state!=='wait').map(g=>Object.freeze({...g})));
+  return {view,joined:()=>groups.reduce((n,g)=>n+(g.state==='join'?g.n:0),0),
+    step(facts) {
+      if(facts.phase!=='run'&&facts.phase!=='arena')return;
+      let squad=null;
+      for(const g of groups) {
+        if(g.state==='wait'){if(facts.phase==='run'&&facts.tick*DT>=g.at)g.state='walk';continue;}
+        if(g.state!=='walk')continue;
+        g.z-=rule.speed*DT;
+        if(g.z<=rule.homeZ){g.state='home';continue;}
+        if(g.z>rule.meetZ)continue;
+        squad??=battle.view().squad;
+        if(Math.abs(g.x-squad.x)>rule.reach)continue;
+        const r=battle.command({kind:'grantTroops',n:g.n,why:'crate'});
+        if(!r.ok)throw new Error('Raid folk: '+r.reason);
+        g.state='join';g.tick=facts.tick;
+      }
+    }};
 }
 
 /** 몰려오는 적과 마을 방어시설로 방어전 한 판을 만든다. */
@@ -28,7 +51,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const layout=screen.raid.facilities??[];
   const facilities=layout.map(f=>({def:'bfacility:'+f.id,x:f.x,z:f.z,level:f.level,active:f.active}));
   const sources=layout.map(f=>({def:'bfacility:'+f.id,id:f.id,level:f.level,scope:'town'}));
-  const raid=Object.freeze({k:screen.raid.k,fix:!!screen.raid.fix});
+  const raid=Object.freeze({k:screen.raid.k});
   // Permanent town barricade stays first for the display/ledger mapping. The
   // equipped engineer owns a separate run-only protection layer.
   if(screen.raid.wall>0){
@@ -47,8 +70,8 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const start=screen.squad.n, hero=screen.hero?'bhero:'+screen.hero.id:undefined;
   const specials=screen.squad.sp.map(f=>'bspecial:'+f.k);
   const config={runId,seed:level.seed>>>0,squad:'bsquad:main',stage,
-    mode:{win:'boss',kind:screen.raid.fix?'repair':'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.raid},
-    initial:{troops:start,cap:MAX_N,attackMul:1+.05*screen.fireLv,lossMul:1/(1+armorPerLevel*screen.raid.armor),
+    mode:{win:'boss',kind:'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.raid},
+    initial:{troops:start,cap:MAX_N,attackMul:1+.05*screen.fireLv,lossMul:(front?.bite??1)/(1+armorPerLevel*screen.raid.armor),
       ...(hero?{heroCharge:35}:{})},
     loadout:{specialCap:3,specials,specialLevels:Object.fromEntries(screen.squad.sp.map(f=>['bspecial:'+f.k,f.lv])),facilities,
       kitMode:'defense',referenceTroops:start,...(hero?{hero,kitLevels:{[hero]:screen.hero.lv}}:{})}};
@@ -63,13 +86,15 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   }}});
   const equip=b.command({kind:'setMods',add:[{src:'raid:launch',mod:'bmod:ally-saw-special-guard'}]});
   if(!equip.ok)throw new Error('Raid loadout: '+equip.reason);
-  return Object.freeze({view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>raidSettlementFacts(b.result(),sources,raid),
+  const folk=folkRunner(b,front);
+  return Object.freeze({folk:folk.view,folkJoined:folk.joined,view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>raidSettlementFacts(b.result(),sources,raid),
     rewardInfo:key=>rewards[key]?Object.freeze({...rewards[key]}):null,
     step(input){
       const f=b.facts();
       if(front&&f.phase==='run'&&f.tick*DT>=front.bossAt){
         const r=b.command(arena);if(!r.ok)throw new Error('Raid arena: '+r.reason);
       }
+      folk.step(f);
       return b.step(input);
     },
   });

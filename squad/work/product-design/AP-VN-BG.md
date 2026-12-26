@@ -111,3 +111,29 @@
 | BG09-PLAZA | 광장, 맑은 낮 | 원형 돌바닥 광장, 가운데 불 꺼진 화덕과 나무 벤치, 뒤로 적십자 표시가 있는 작은 보건소와 나무 망루 |
 | BG09-FIRE | 광장 모닥불, 밤 | 같은 광장을 더 가까이. 켜진 모닥불과 벤치, 전구 줄, 뒤로 불 켜진 건물 창과 어두운 골짜기 |
 | BG09-NIGHT | 마을 야경 | 고갯길에서 올려다본 마을. 테라스마다 불 켜진 건물, 위쪽 본부, 망루, 달. 먼 산에 옅은 보랏빛 |
+
+## BG10 서사 장면 대조와 추가 배경 4장 (2026-12-26)
+
+마을이 나오는 장면 원고를 새 배경과 대조해 모자란 4장을 추가했다. 그림만 있고 제품 연결은 하지 않았다.
+
+| ID | 파일 | 쓰일 장면 | 상태 |
+|---|---|---|---|
+| BG10-STREET | [`space-town-street-lit-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-street-lit-v01.webp) | `town-lit` 키를 쓰는 11장면(`dawn1_5`, `ending1` 등) | 그림 있음 · 제품 연결 대기 |
+| BG10-SOUP | [`space-town-soup-front-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-soup-front-v01.webp) | `c1p01_town_soup`, `br_p03_city_entry` | 그림 있음 · 제품 연결 대기 |
+| BG10-SITE | [`space-town-first-site-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-first-site-v01.webp) | `p01_settlement` | 그림 있음 · 제품 연결 대기 |
+| BG10-MEM | [`space-town-plaza-memorial-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-plaza-memorial-v01.webp) | `ending2`의 추모비를 광장으로 옮긴 부분 | 그림 있음 · 제품 연결 대기 |
+
+### 기존 새 그림으로 바꿀 장면
+
+지금 `town-plaza`나 `town-hq`를 쓰지만 원고의 장소가 다른 장면이다.
+
+| 새 그림 | 장면 |
+|---|---|
+| BG08-TR-01 훈련 마당 | `br_fox_bond_03`, `br_fox_bond_05`, `c1p02_nabi_training`, `c1p02_town_crater` |
+| BG08-WS-01 정비고 | `c1p05_ep3`, `c1p05_ep3_l15` |
+| BG08-LAB-01 연구 별실 | `c02p05_research`, `br_eutteum_progress_c2_01`~`05` |
+| BG08-DORM-01 숙소 | `br_mungchi_bond_05`, `br_penguin_bond_02` |
+| BG08-ED-01·02 식당 | `br_fox_bond_04`, `c02p01_meal` |
+| BG08-MED-01 보건소 | `c1p01_town_clinic`, `c1p04_infirmary_after`, `dawn2_2` |
+| BG08-MKT-01 시장 | `c02p04_half`, `c02p05_guest`, `br_click_pair_puppy_01` |
+| BG08-BRD-01 방송실 | `br_click_pair_penguin_01` |

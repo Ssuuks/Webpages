@@ -42,7 +42,7 @@ export function narrativeFacts(d,extra={}){
         case 'member-owned':return key?own(d.mates,key):undefined;
         case 'member-present':return key?own(d.mates,key)&&!isAway(d,key):undefined;
         case 'no-alarm':return !raidDue(d);
-        case 'guard-formed':return !!(d.guard&&d.guard.n>0);
+        case 'guard-formed':return !!d.guard;
         case 'feature-new':return VILLAGE_FEATURES.includes(f.id)?featureNew(d,f.id):undefined;
         case 'first-raid-safe-return':return extra.safeVillage===true&&d.story.seen.includes('raid_form')&&firstRaidSafeReturn(d);
         default:return undefined;

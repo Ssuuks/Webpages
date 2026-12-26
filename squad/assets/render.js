@@ -25,6 +25,7 @@ import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-
 import { SPECIAL_ART, SPECIAL_CAPTIVE_SHEET, specialArt, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { Raster, frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS } from './pix/townprops.js';
+import { folkCell, FOLK_SHEET, FOLK_CELL, FOLK_FOOT, FOLK_TALL } from './pix/folk.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
@@ -2164,7 +2165,7 @@ export function createRenderer(cvs, opt = {}) {
     const R = radius(Math.max(1, q.n));
     const sp = q.sp || [];
     for (const e of ev) {
-      if(s.raid?.facilityState && typeof e.t==='string' && e.t.startsWith('fac_') && FACILITY_ART_IDS.includes(e.id)){
+      if(s.raid?.facilities && typeof e.t==='string' && e.t.startsWith('fac_') && FACILITY_ART_IDS.includes(e.id)){
         facilityEvents++; facilityEventTypes[e.t]=(facilityEventTypes[e.t]||0)+1;
         if(facilityFx.length>=64)facilityFx.shift();
         facilityFx.push({...e,drawTick:s.tick});
@@ -2543,6 +2544,11 @@ export function createRenderer(cvs, opt = {}) {
         case 'lose':
           screenFlash(0.45, '200,30,50');
           shake(0.5);
+          break;
+        case 'folkJoin':
+          countTint = 1;
+          float(e.x, 2.4, e.z, '+' + e.n, '#DDF3FF', { icon: 'men', out: PANEL.good.out, life: 1.1 });
+          ring(e.x, e.z, 0.3, 1.6, 0.35, '#FFE9A0');
           break;
         case 'spGet':
           pendingGet.push({ k: e.k, x: e.x ?? q.x, z: e.z ?? q.z, t: time });
@@ -6983,8 +6989,32 @@ export function createRenderer(cvs, opt = {}) {
     if (raidFacilities.magazine) shown('magazine', 'crates', ROAD * 0.78, z + 17, 1.35);
   }
 
+  /* 홀린 주민 한 무리: 셋까지 그리고 머리 위에 합류하는 사람 수를 적는다. 등불 빛으로 밤길에서 먼저 눈에 띈다.
+     그림은 방어전에서 처음 쓸 때 받는다. 받는 동안에는 등불 빛과 숫자만 보인다. */
+  const folkLabels = [];
+  let folkArt = null;
+  function drawFolk(s, g, lag) {
+    if (!folkArt && typeof Image === 'function') { folkArt = new Image(); folkArt.decoding = 'async'; folkArt.onload = () => { dirty = true; }; folkArt.src = new URL(FOLK_SHEET, new URL('../', import.meta.url)).href; }
+    const z = g.z + s.raid.front.folkRule.speed * lag, step = reduce ? 0 : Math.floor(s.t * 9), shown = Math.min(3, g.n);
+    let top = null;
+    for (const i of [1, 0, 2]) {   // 가운데 사람이 한 걸음 뒤
+      if (i >= shown) continue;
+      const dx = (i - (shown - 1) / 2) * 0.95, dz = i === 1 && shown > 2 ? 0.7 : 0;
+      if (!project(view, g.x + dx, 0, z + dz)) continue;
+      const k = 1.7 * P.s / FOLK_TALL, size = Math.max(6, Math.round(FOLK_CELL * k)), x = Math.round(P.x - size / 2), y = Math.round(P.y - FOLK_FOOT * k), cell = folkCell(g.id, i, step), label = P.y - FOLK_TALL * k;
+      shadowAt(g.x + dx, z + dz, 0.4, 'rgba(20,12,28,.35)');
+      ctx.save();
+      ctx.globalAlpha = 0.16; ctx.fillStyle = '#FFD36B'; ellipse(x + size * 0.68, y + FOLK_FOOT * k, size * 0.24, size * 0.08);
+      ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = k < 1;
+      if (folkArt?.naturalWidth) ctx.drawImage(folkArt, cell.sx, cell.sy, FOLK_CELL, FOLK_CELL, x, y, size, size);
+      ctx.restore();
+      top = Math.min(top ?? Infinity, label);
+    }
+    if (top !== null && project(view, g.x, 0, z)) folkLabels.push({ text: '+' + g.n, x: P.x, y: Math.round(top) - 8 });   // 총알에 가리지 않게 맨 위에서
+  }
+
   function drawFacilityFx(s){
-    if(!s.raid?.facilityState)return;
+    if(!s.raid?.facilities)return;
     const tick=s.tick;
     facilityFx=facilityFx.filter(e=>tick-e.drawTick<=Math.max(24,(e.impactTick||0)-e.drawTick));
     const at=(x,z,y=0)=>project(view,x,y,z)?[P.x,P.y]:null;
@@ -7131,6 +7161,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const w of wrecks) if (w.on) { if (w.z < view.camZ + 1.5) w.on = false; else if (w.z < zMax) push(w.z - 0.3, 14, w); }
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
     for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
+    for (const g of s.folk ?? []) if (g.state === 'walk' && g.z < zMax && g.z > view.camZ + 1.5) push(g.z, 19, g);
     const chargePose=reduce?null:bossChargePose(s.bossCharge,s.boss,s.t-lag);
     if (s.boss?.hp > 0) for (const o of s.bossClones ?? []) push(o.z, 15, o);
     if (s.boss && (s.boss.hp > 0 || bossDeath)) { const z=chargePose?.z??s.boss.z; push(z, 5, s.boss); push(z + 0.05, 11, null); }
@@ -7194,6 +7225,7 @@ export function createRenderer(cvs, opt = {}) {
         case 11: if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, 'behind'); break;
         case 17: drawShotgunBlasts(s, alpha); break;
         case 18: drawShotgunTracer(s, it.o, alpha); break;
+        case 19: drawFolk(s, it.o, lag); break;
         default:
       }
     }
@@ -7238,6 +7270,7 @@ export function createRenderer(cvs, opt = {}) {
     if (hitboxOn) drawHitbox(s, qx, lag);
     for(const l of gateLabels){ctx.globalAlpha=l.a;cellLabel(l.c,l.st,l.mx,l.my,l.pw,l.ph,l.sel);}
     ctx.globalAlpha=1;
+    for (const l of folkLabels.splice(0)) drawIconText('men', l.text, l.x, l.y, '#DDF3FF', PANEL.good.out);
     drawCount(s, rdt, qx);
     drawFloats(rdt, !cardOn && s.t > 0);   // 게이트 숫자는 말풍선 위에(R3·V4), 출발 전에는 안 그린다(V6)
     drawFlips(rdt, !cardOn);
