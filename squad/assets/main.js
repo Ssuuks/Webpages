@@ -2042,7 +2042,7 @@ $('mapChapter').addEventListener('change',event=>{
   if(chapter){ sfx.click(); jumpToLevel(chapter); }
 });
 function renderLevels() {
-  const root = presettled() && mode === 'title';
+  const root = presettled();
   $('scrLevels').toggleAttribute('data-root', root);
   $('levelsBack').dataset.back = root ? 'landing' : 'title';
   $('levelsBack').textContent = root ? '타이틀로' : '마을로';
@@ -2295,6 +2295,8 @@ async function openBackup(kind) {
   }
 }
 function heroCount(d) { return Object.keys((d.heroes && d.heroes.lv) || {}).length; }
+// 백업 비교는 현재 대장 목록(옛 heroes.lv에는 일부만 있음)을 기준으로 센다.
+function backupHeroCount(d) { return LEAD_IDS.filter(id => heroLvOf(d, id) > 0).length; }
 /* 어디까지 왔나: '레벨 12' 또는 '2회차 레벨 12' */
 function reachText(d) {
   const {cycle, level, complete} = campaignReach(d);
@@ -2318,7 +2320,7 @@ async function checkImport() {
     try { d = legacyView(app.catalog, peek.game); } catch { throw new BackupCodeError('이 게임 버전과 맞지 않는 백업이에요. 게임을 새로고침한 뒤 다시 넣어 주세요.', 'incompatible'); }
     pendingImport = { text, same: peek.lineage === app.lineage };
     $('bkRows').innerHTML = cmpRow('진행', reachText(data), reachText(d)) + cmpRow('별', totalStars(data), totalStars(d))
-      + cmpRow('코인', data.coins.toLocaleString('ko'), d.coins.toLocaleString('ko')) + cmpRow('대장', heroCount(data), heroCount(d));
+      + cmpRow('코인', data.coins.toLocaleString('ko'), d.coins.toLocaleString('ko')) + cmpRow('대장', backupHeroCount(data), backupHeroCount(d));
     $('bkWarn').hidden = !(totalStars(d) < totalStars(data) || reachRank(d) < reachRank(data));
     $('bkCompare').hidden = false;
     $('bkCompare').scrollIntoView?.({block:'nearest'});
