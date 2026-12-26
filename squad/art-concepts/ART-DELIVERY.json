@@ -6174,6 +6174,22 @@
       "owner": "A1",
       "status": "READY",
       "notes": "VN 전신 감정 serious. 기존 얼굴 표정과 별도 포즈. 로드 실패 시 기존 전신 사용."
+    },
+    {
+      "demandId": "demand.fullbody.kongi.vn.base",
+      "assetKey": "fullbody.kongi.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "kongi",
+      "refs": [
+        "actor:kongi",
+        "source:squad/art-concepts/br-character/kongi/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "C02 VN의 콩이. 정본 원화를 사람 키의 약 1/3로 줄여 대사창 위에 세운 파생본. 대사는 없고 그림으로만 나온다."
     }
   ],
   "assets": [
@@ -32748,6 +32764,64 @@
         ],
         "approvalRef": "squad/art-concepts/vn-pose/README.md#촌장과-콩이-정본"
       }
+    },
+    {
+      "assetId": "fullbody.kongi.vn.base.aab3e1db357c",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/kongi/vn-pose-manifest.json",
+        "recordId": "normal.vnDerived",
+        "commit": "09e10b55acc26720187759f2913c148fa76cd261"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/kongi/kongi-vn-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 294880,
+        "sha256": "aab3e1db357ca8e2ccc65832403b035b1ed140b7b290ebe4b6ac4c390c2a4d1a",
+        "gitBlobSha": "c0ee039566f3216757133730efd0b8dbeadd4f63",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "kongi",
+        "actorId": "kongi",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/kongi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/kongi/kongi-vn-base-v01.webp",
+          "squad/art-concepts/br-character/kongi/kongi-fullbody-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/kongi/kongi-fullbody-v01.webp",
+            "recordId": "kongi",
+            "commit": "09e10b55acc26720187759f2913c148fa76cd261"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#촌장과-콩이-정본"
+      }
     }
   ],
   "bindings": [
@@ -34903,6 +34977,14 @@
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:chief",
       "assetId": "fullbody.chief.vn.pose.serious.83be39709242",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#촌장과-콩이-정본"
+    },
+    {
+      "demandId": "demand.fullbody.kongi.vn.base",
+      "assetKey": "fullbody.kongi.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:kongi",
+      "assetId": "fullbody.kongi.vn.base.aab3e1db357c",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#촌장과-콩이-정본"
     }
   ],
@@ -37661,6 +37743,10 @@
     {
       "id": "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01",
       "source": "delivery:fullbody.chief.vn.pose.serious.83be39709242"
+    },
+    {
+      "id": "product.art-concepts.br-character.kongi.kongi-vn-base-v01",
+      "source": "delivery:fullbody.kongi.vn.base.aab3e1db357c"
     }
   ]
 }

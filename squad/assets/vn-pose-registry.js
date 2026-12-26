@@ -71,6 +71,7 @@ export const VN_POSE_ART = {
   }
 };
 export const VN_DIALOGUE_BASE_ART = {
+  "kongi": "./art-concepts/br-character/kongi/kongi-vn-base-v01.webp",
   "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp",
   "newt": "./art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
   "penguin": "./art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp",

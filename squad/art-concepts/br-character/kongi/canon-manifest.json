@@ -19,9 +19,9 @@
     "actorId": "kongi",
     "name": "콩이",
     "status": "APPROVED_CANON",
-    "product": "reference-only",
+    "product": "vn-derived",
     "method": "imagegen-motif-reinterpretation-lossless",
     "source": "2026-12-26 user approved final concept",
-    "notes": "여섯 다리·붉은 목도리·버섯과 이끼, 둥근 괴물의 얼굴. 신규 게임 등장/연출이나 화자 등록은 하지 않는다."
+    "notes": "여섯 다리·붉은 목도리·버섯과 이끼, 둥근 괴물의 얼굴. 원화는 참조 정본이며 게임에는 vn-pose-manifest의 VN 파생본만 나온다. 화자 등록은 하지 않는다."
   }
 }

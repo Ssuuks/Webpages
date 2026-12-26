@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "actorId": "kongi",
+  "standard": "AP-VN-POSE",
+  "normal": {
+    "path": "squad/art-concepts/br-character/kongi/kongi-fullbody-v01.webp",
+    "sha256": "feb48069ceac049a1ce05379168fb805929b018bb98c430b8db822bdb63218be",
+    "status": "REUSE_SOURCE",
+    "vnDerived": {
+      "assetKey": "fullbody.kongi.vn.base",
+      "path": "squad/art-concepts/br-character/kongi/kongi-vn-base-v01.webp",
+      "sha256": "aab3e1db357ca8e2ccc65832403b035b1ed140b7b290ebe4b6ac4c390c2a4d1a",
+      "bytes": 294880,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sourcePath": "squad/art-concepts/br-character/kongi/kongi-fullbody-v01.webp",
+      "sourceSha256": "feb48069ceac049a1ce05379168fb805929b018bb98c430b8db822bdb63218be",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1099
+      },
+      "method": "uniform-alpha-canvas-transform",
+      "visibleHeight": 480,
+      "footLine": 1100
+    }
+  },
+  "slots": {}
+}

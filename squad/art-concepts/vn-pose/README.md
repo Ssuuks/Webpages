@@ -40,4 +40,4 @@
 
 2026-12-26 사용자 승인: 촌장 진지 전신 표정은 기존 기본 전신과 동일한 인물·복장을 유지하며 VN 진지 슬롯에 등록한다. 기본 포즈 및 다른 표정의 fallback은 유지한다. [촌장 진지](../br-character/chief/chief-vn-pose-serious-v01.webp) · [manifest](../br-character/chief/vn-pose-manifest.json).
 
-콩이는 강아지 모티브를 재해석한 여섯발 괴물로, 보건소 벽 그림과 보리 설정에 맞춘 최종 시안을 정본 승인했다. [콩이 원화](../br-character/kongi/kongi-fullbody-v01.webp) · [manifest](../br-character/kongi/canon-manifest.json). 제품 배경·화자·서사 장면은 별도 승인 전 변경하지 않는다. 두 원본 PNG 및 이전 시안은 보존하며 저장소에는 채택본 무손실 WebP만 추가했다.
+콩이는 강아지 모티브를 재해석한 여섯발 괴물로, 보건소 벽 그림과 보리 설정에 맞춘 최종 시안을 정본 승인했다. [콩이 원화](../br-character/kongi/kongi-fullbody-v01.webp) · [manifest](../br-character/kongi/canon-manifest.json). 2026-12-26 사용자 추가 승인으로 C02 VN에 연결한다. 사람 키의 약 1/3로 줄여 대사창 위(발선 y=1100)에 세운 [VN 파생본](../br-character/kongi/kongi-vn-base-v01.webp)을 콩이 첫 등장·세 번째 붕대·마지막 준비에 쓴다. 대사·화자 이름은 없고, 자는 장면(경계 중)과 엔딩에는 넣지 않는다. 촌장 진지는 회사 본사 뒤 마을, 20시 41분, 촌장의 고백, 손님 명단 장면에 쓴다. 두 원본 PNG 및 이전 시안은 보존하며 저장소에는 채택본 무손실 WebP만 추가했다.

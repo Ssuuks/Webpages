@@ -198,18 +198,49 @@ test('Bangul, Iseul and Yeongcha use new static VN-only proportion sets, keeping
  }
 });
 
-test('chief serious resolves independently and Kongi is canonical art only',()=>{
+test('chief serious resolves independently and is staged in the four grave C02 scenes',async()=>{
  const p=VN_POSE_ART.chief.serious;
  const base=VN_FULLBODY_ART.chief;
  const actor=poseVisual({actors:[{who:'chief',art:'clean:chief'}]},{who:'chief',expression:'serious'}).actors[0];
  assert.equal(resolvePoseArt(actor.art),p);
  assert.equal(resolvePoseArt(actor.fallbackArt),base);
  assert.equal(resolvePoseArt('fullbody.chief.vn.pose.happy'),base);
+ assert.ok(read('squad/sw.js').toString().includes(p));
+ const {C02_PREVIEW_REGIONS}=await import('../../assets/catalog/c02-vn.generated.js');
+ const grave=new Set();
+ for(const s of C02_PREVIEW_REGIONS.flatMap(r=>r.scenes))for(const f of s.frames)
+  for(const a of f.visual.actors??[])if(a.who==='chief'){assert.equal(a.expression,'serious',s.id);grave.add(s.id);}
+ assert.deepEqual([...grave].sort(),['c02p05_records','chief56','deulkkak','ending2']);
+});
+
+test('Kongi ships as a small standee, only where the text has her awake, and keeps the canon original out of the product',async()=>{
  const sw=read('squad/sw.js').toString();
- assert.ok(sw.includes(p));
- const k=JSON.parse(read('squad/art-concepts/br-character/kongi/canon-manifest.json')).asset;
- assert.equal(sha(read(k.path)),k.sha256);
- assertAlphaWebp(read(k.path),...k.dimensions);
- assert.ok(!sw.includes(k.path.slice(6)));
- assert.equal(resolvePoseArt('kongi'),null);
+ const canon=JSON.parse(read('squad/art-concepts/br-character/kongi/canon-manifest.json')).asset;
+ assert.equal(sha(read(canon.path)),canon.sha256);
+ assertAlphaWebp(read(canon.path),...canon.dimensions);
+ assert.ok(!sw.includes(canon.path.slice(6)));
+ const m=JSON.parse(read('squad/art-concepts/br-character/kongi/vn-pose-manifest.json')),s=m.normal.vnDerived;
+ const path='./'+s.path.slice(6),bytes=read(s.path);
+ assert.equal(sha(bytes),s.sha256);
+ assert.equal(sha(read(s.sourcePath)),s.sourceSha256);
+ assertAlphaWebp(bytes,1024,1536);
+ assert.equal(resolvePoseArt('kongi'),path);
+ assert.ok(sw.includes("'"+path+"'"));
+ assert.ok(!Object.hasOwn(VN_POSE_ART,'kongi'));
+ // she never speaks: the player keys listener dimming on the speaker name, so she has none
+ const {WHO}=await import('../../assets/story.js');
+ assert.ok(!WHO.kongi);
+ assert.match(read('squad/assets/vn-player.js').toString(),/vn-listening'.*safeName\(img\.dataset\.actor\)/);
+ const binding=delivery.bindings.find(x=>x.assetKey===s.assetKey);
+ assert.equal(binding?.status,'APPROVED_ASSET');
+ assert.equal(delivery.assets.find(x=>x.assetId===binding.assetId)?.file.sha256,s.sha256);
+ const {C02_PREVIEW_REGIONS}=await import('../../assets/catalog/c02-vn.generated.js');
+ const seen=new Set();
+ for(const scene of C02_PREVIEW_REGIONS.flatMap(r=>r.scenes))for(const f of scene.frames){
+  if(!(f.visual.actors??[]).some(a=>a.who==='kongi'))continue;
+  seen.add(scene.id);
+  // a close shot is scaled for people and would push her off screen
+  assert.ok(!f.framing,scene.id);
+ }
+ assert.deepEqual([...seen].sort(),['c02p03_kong','c02p06_bite','parade']);
 });

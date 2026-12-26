@@ -141,9 +141,9 @@ export const C02_VN_PLAN = {
     ])),
     daily(7,scene('c02p03_kong','길에서 따라왔어요','safeReturn','dawn2_2','town-plaza',[
       f('- **콩이.** (`c02p03_kong`','보리가 뭔가를 안고 돌아왔다.','narr',null,show('bori:happy')),
-      f('- **콩이.** (`c02p03_kong`',0,'bori',null,close('upper','bori:happy')),
-      f('- **콩이.** (`c02p03_kong`',1,'fox',null,show('bori:happy','fox:serious')),
-      f('- **콩이.** (`c02p03_kong`',2,'bori',null,close('upper','bori')),
+      f('- **콩이.** (`c02p03_kong`',0,'bori',null,show('bori:happy','kongi')),
+      f('- **콩이.** (`c02p03_kong`',1,'fox',null,show('fox:serious','kongi')),
+      f('- **콩이.** (`c02p03_kong`',2,'bori',null,show('bori','kongi')),
     ])),
     daily(10,scene('c02p03_relics','그건 돌이에요','safeReturn','dawn2_2','town-hq',[
       f('- **원정 유물 첫 확인.**','이건 원정에서 확인한 유물이에요.','cat',null,show('cat','sprite')),
@@ -275,7 +275,7 @@ export const C02_VN_PLAN = {
       f('**승리 뒤 · 회사 본사.**',6,'cat',null,show('cat:sad','mungchi:serious')),
       f('**승리 뒤 · 회사 본사.**','쪽지가 서류철을 품에 안았다.','narr',null,show('cat:sad')), f('**승리 뒤 · 회사 본사.**',7,'mungchi',null,close('upper','mungchi:sad')),
       f('**승리 뒤 · 회사 본사.**',8,'cat',null,show('cat:serious','mungchi:serious')),
-      f('**귀환 · 마을.**',0,'chief','town-hq'), f('**귀환 · 마을.**',1,'cat','town-hq'),
+      f('**귀환 · 마을.**',0,'chief','town-hq',show('chief:serious')), f('**귀환 · 마을.**',1,'cat','town-hq'),
     ]),
     scene('c02p05_records','20시 41분','safeReturn','deulkkak','town-hq',[
       f('쪽지: “20시 41분.',0,'cat'),
@@ -284,7 +284,7 @@ export const C02_VN_PLAN = {
       f('쪽지: “그런데 손님들은',0,'cat'),
       f('딸깍: “정문에 사람이',0,'click',null,show('click:serious')),
       f('모루: “문을 닫으라고',0,'fox',null,show('fox:serious')), f('딸깍: “운영 쪽 무전이었어.',0,'click',null,show('click:serious')),
-      f('(촌장이 잠깐 고개를','촌장이 잠깐 고개를 들었다. 아무 말도 하지 않았다.','narr',null,show('chief')),
+      f('(촌장이 잠깐 고개를','촌장이 잠깐 고개를 들었다. 아무 말도 하지 않았다.','narr',null,show('chief:serious')),
       f('뭉치: “난 하루 말대로',0,'mungchi',null,show('mungchi:serious','click:serious')),
       f('딸깍: “…옆 출구도?',0,'click',null,show('mungchi:serious','click:sad')),
       f('보리: “그럼 남은 손님들은',0,'bori',null,close('upper','bori:sad')),
@@ -321,7 +321,7 @@ export const C02_VN_PLAN = {
     ['shock','전격탄',5],['research','연구소',10],['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
   ],[
     afterStage(2,scene('chief56','출구를 닫으라 한 사람','safeReturn','lastline','town-night',[
-      f('1. 밤. 촌장이','촌장이 등불을 들고 광장 한가운데 섰다. 사람들이 모였다.','narr',null,show('chief')), f('1. 밤. 촌장이',0,'chief'), f('2. 촌장 ',0,'chief'), f('3. 촌장 ',0,'chief'), f('4. 촌장 ',0,'chief'), f('5. 촌장이 나를','촌장이 나를 봤다.','narr',null,show('chief')), f('5. 촌장이 나를',0,'chief',null,show('chief')), f('6. 촌장 ',0,'chief'),
+      f('1. 밤. 촌장이','촌장이 등불을 들고 광장 한가운데 섰다. 사람들이 모였다.','narr',null,show('chief:serious')), f('1. 밤. 촌장이',0,'chief',null,show('chief:serious')), f('2. 촌장 ',0,'chief',null,show('chief:serious')), f('3. 촌장 ',0,'chief',null,show('chief:serious')), f('4. 촌장 ',0,'chief',null,show('chief:serious')), f('5. 촌장이 나를','촌장이 나를 봤다.','narr',null,show('chief:serious')), f('5. 촌장이 나를',0,'chief',null,show('chief:serious')), f('6. 촌장 ',0,'chief',null,show('chief:serious')),
       f('7. 딸깍 ',0,'click',null,close('upper','click:sad')), f('7. 딸깍 ',1,'mungchi',null,close('upper','mungchi:sad')),
       f('7. 딸깍 ','셋이 있는 데로 가서 섰다.','narr'),
     ])),
@@ -329,7 +329,7 @@ export const C02_VN_PLAN = {
     daily(3,scene('c02p06_bite','세 번째 붕대','safeReturn','chief56','town-plaza',[
       f('- **세 번째 붕대.**','보리 손에 붕대가 감겨 있었다.','narr',null,show('bori:happy')),
       f('- **세 번째 붕대.**',0,'nabi',null,show('bori:happy','nabi:serious')),
-      f('- **세 번째 붕대.**',1,'bori',null,close('upper','bori:happy')),
+      f('- **세 번째 붕대.**',1,'bori',null,show('bori:happy','kongi')),
       f('- **세 번째 붕대.**',2,'nabi',null,show('bori:happy','nabi:serious')),
       f('- **세 번째 붕대.**',3,'bori',null,close('upper','bori')),
     ])),
@@ -368,8 +368,8 @@ export const C02_VN_PLAN = {
       f('- 영차: “…그럼 기름은',0,'newt','town-plaza',close('thigh','newt:serious')),
       f('- 방울: “무전기는 두',0,'penguin','town-plaza',show('penguin:happy')), f('- 으뜸: “유도등 여분',0,'eutteum','town-plaza'),
       f('- 보리: “손님들, 오래',0,'bori','town-plaza'),
-      f('- 보리: “으뜸 씨, 콩이',0,'bori','town-plaza',show('bori:happy','eutteum')), f('- 으뜸: “세 번이나?',0,'eutteum','town-plaza',show('bori:happy','eutteum:serious')),
-      f('- 보리: “다리가 여섯',0,'bori','town-plaza',close('upper','bori:happy')),
+      f('- 보리: “으뜸 씨, 콩이',0,'bori','town-plaza',show('bori:happy','kongi')), f('- 으뜸: “세 번이나?',0,'eutteum','town-plaza',show('bori:happy','eutteum:serious')),
+      f('- 보리: “다리가 여섯',0,'bori','town-plaza',show('bori:happy','kongi')),
       f('- 이슬: “비석에 있는 이름',0,'sprite','town-plaza',close('upper','sprite:serious')), f('- 쪽지: “촌장님이 부르시면',0,'cat','town-plaza'),
       f('- 짤랑: “오늘은 표',0,'puppy','town-plaza',close('upper','puppy:signature')),
       f('- 모루: “길은 제가',0,'fox','town-plaza',show('fox:serious')), f('- 나비: “……뒤는 내가',0,'nabi','town-plaza',close('upper','nabi:serious')),
@@ -387,7 +387,7 @@ export const C02_VN_PLAN = {
       f('1. 곰곰이 탈이 수레에서',0,'haru'), f('1. 곰곰이 탈이 수레에서',1,'mungchi',null,close('upper','mungchi:sad')),
       f('2. 출구를 열었다.','출구를 열었다. 방송실에서 딸깍이 마이크를 켰다.','narr',null,{cue:fx(lit),beats:{1:show('click:serious')}}),
       f('2. 출구를 열었다.',0,'click',null,{actors:['click:serious'],beats:{1:close('upper','click:serious')}}),
-      f('3. 줄 서 있던 손님들이','줄 서 있던 손님들이 출구로 왔다. 모루와 나비가 길 양옆을 지켰다. 촌장이 손님 명단을 펴고 이름을 하나씩 읽었다. 이슬이 이름을 따라 부르고, 쪽지가 한 줄씩 짚었다. 어떤 이름에서는 이슬의 목소리가 떨렸다. 한 사람씩 셌다.','narr',null,{beats:{1:show('fox:serious','nabi:serious'),2:show('chief'),3:show('sprite:serious','cat:serious'),4:show('sprite:sad')}}),
+      f('3. 줄 서 있던 손님들이','줄 서 있던 손님들이 출구로 왔다. 모루와 나비가 길 양옆을 지켰다. 촌장이 손님 명단을 펴고 이름을 하나씩 읽었다. 이슬이 이름을 따라 부르고, 쪽지가 한 줄씩 짚었다. 어떤 이름에서는 이슬의 목소리가 떨렸다. 한 사람씩 셌다.','narr',null,{beats:{1:show('fox:serious','nabi:serious'),2:show('chief:serious'),3:show('sprite:serious','cat:serious'),4:show('sprite:sad')}}),
       f('3. 줄 서 있던 손님들이','1, 2, 3… 41','narr',null,{cue:{type:'center_text',blackout:false,emphasis:true}}),
       f('4. 손님이 다 나간 광장.',0,'mungchi',null,close('upper','mungchi')),
       f('4. 손님이 다 나간 광장.','뭉치가 확성기를 들었다. 곰곰이 탈이 그 옆에 섰다. 뭉치가 한 손을 번쩍 들고 빙글 돌았다. 곰곰이도 똑같이 돌았다. 둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다.','narr',null,{actors:['mungchi:signature'],beats:{2:show('mungchi:happy'),3:show('mungchi:happy'),4:show('mungchi:happy')}}),

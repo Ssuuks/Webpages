@@ -582,7 +582,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.art-concepts.br-character.penguin.penguin-vn-base-v02-proportion": "./art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp",
   "product.art-concepts.br-character.sprite.sprite-vn-base-v02-proportion": "./art-concepts/br-character/sprite/sprite-vn-base-v02-proportion.webp",
   "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion": "./art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
-  "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01": "./art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp"
+  "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01": "./art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp",
+  "product.art-concepts.br-character.kongi.kongi-vn-base-v01": "./art-concepts/br-character/kongi/kongi-vn-base-v01.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {

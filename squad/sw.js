@@ -172,6 +172,7 @@ const SHELL = [
   './art-concepts/br-character/bogeul/bogeul-fullbody-v01-transparent.png',
   './art-concepts/br-character/chief/chief-fullbody-v01-transparent.png',
   './art-concepts/br-character/chief/chief-vn-pose-serious-v01.webp',
+  './art-concepts/br-character/kongi/kongi-vn-base-v01.webp',
   './art-concepts/br-character/hareuruk/hareuruk-fullbody-v01-transparent.png',
   './art-concepts/br-character/jangchang/jangchang-fullbody-v01-transparent.png',
   './art-concepts/br-character/medic/medic-fullbody-v01-transparent.png',
