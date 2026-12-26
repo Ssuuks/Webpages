@@ -943,19 +943,14 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "cat",
           "text": "…저한테요.",
+          "framing": "upper",
           "visual": {
             "background": "p03-street",
             "actors": [
               {
                 "who": "cat",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:cat",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -1117,7 +1112,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "jangchang",
@@ -1270,20 +1265,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "cat",
           "text": "…이번엔 더 깊이 박겠습니다.",
+          "framing": "upper",
           "visual": {
             "background": "p03-street",
             "actors": [
               {
                 "who": "cat",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:cat",
                 "expression": "serious"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "happy"
               }
             ]
           }
@@ -1435,20 +1425,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "sprite",
           "text": "……이슬은 이 일을 기억할 것입니다.",
+          "framing": "upper",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:sprite",
                 "expression": "serious"
-              },
-              {
-                "who": "bogeul",
-                "slot": "right",
-                "art": "fullbody.bogeul.vn.general",
-                "expression": "normal"
               }
             ]
           }
@@ -2312,6 +2297,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“좋아, 너 오늘부터 지휘관!”",
+          "framing": "upper",
           "visual": {
             "background": "p01-dawn",
             "actors": [
@@ -2348,6 +2334,7 @@ export const productNarrativeDefinitions=()=>([
               "target": "speaker"
             }
           ],
+          "framing": "thigh",
           "visual": {
             "background": "p01-dawn",
             "actors": [
@@ -2497,7 +2484,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -2589,7 +2576,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -2814,6 +2801,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“…어? 너 말할 줄 알아?!”",
+          "framing": "upper",
           "visual": {
             "background": "p01-shuttle",
             "actors": [
@@ -2889,6 +2877,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“말이 통하는 줄 알았는데!”",
+          "framing": "upper",
           "visual": {
             "background": "p01-shuttle",
             "actors": [
@@ -3074,12 +3063,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“우와, 풀이다! 모래 아니고 풀!”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "happy"
               }
@@ -3203,20 +3193,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“…파?”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "serious"
-              },
-              {
-                "who": "p01Elder",
-                "slot": "right",
-                "art": "fullbody.p01Elder.vn.base",
-                "expression": "normal"
               }
             ]
           }
@@ -3409,19 +3394,14 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“…그럼 파 클 때까지만 있을까?”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
-                "who": "p01Elder",
-                "slot": "right",
-                "art": "fullbody.p01Elder.vn.base",
                 "expression": "normal"
               }
             ]
@@ -3933,12 +3913,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“…해 지기 전에 올게.”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "serious"
               }
@@ -4005,12 +3986,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“헤헤. 나 방금 ‘다녀올게’ 했다.”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "happy"
               }
@@ -4627,6 +4609,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“……아, 우리 아직 경비대 없지?”",
+          "framing": "upper",
           "visual": {
             "background": "town-night",
             "actors": [
@@ -5038,7 +5021,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -5235,19 +5218,14 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "nabi",
           "text": "…나는 안 건드려. 그냥 보고 지나가.",
+          "framing": "upper",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
               {
                 "who": "nabi",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -5269,7 +5247,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -5501,19 +5479,14 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "nabi",
           "text": "“네 건 앞에 놓고. 저건 내 거.”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "nabi",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "resident",
-                "slot": "right",
-                "art": "fullbody.resident.vn.base",
                 "expression": "normal"
               }
             ]
@@ -5729,20 +5702,15 @@ export const productNarrativeDefinitions=()=>([
               "intensity": "medium"
             }
           ],
+          "framing": "upper",
           "visual": {
             "background": "p02-comms",
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "signature"
-              },
-              {
-                "who": "penguin",
-                "slot": "right",
-                "art": "clean:penguin",
-                "expression": "serious"
               }
             ]
           }
@@ -5750,18 +5718,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "penguin",
           "text": "“으앗! 뭉치님! 귀 아파요!”",
+          "framing": "upper",
           "visual": {
             "background": "p02-comms",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
                 "who": "penguin",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:penguin",
                 "expression": "sad"
               }
@@ -5896,20 +5859,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "penguin",
           "text": "전 밤엔 무서워서 못 나가요. 누가 문 앞에 서 있거든요.",
+          "framing": "upper",
           "visual": {
             "background": "p02-comms",
             "actors": [
               {
                 "who": "penguin",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:penguin",
                 "expression": "sad"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "normal"
               }
             ]
           }
@@ -5930,7 +5888,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -6144,20 +6102,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“야, 그건 왜 알려 줘!”",
+          "framing": "upper",
           "visual": {
             "background": "p02-outskirts",
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "serious"
-              },
-              {
-                "who": "penguin",
-                "slot": "right",
-                "art": "clean:penguin",
-                "expression": "happy"
               }
             ]
           }
@@ -6296,20 +6249,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "penguin",
           "text": "…이제 문 앞 눈은 누가 치우죠.",
+          "framing": "upper",
           "visual": {
             "background": "p02-dawn",
             "actors": [
               {
                 "who": "penguin",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:penguin",
                 "expression": "sad"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "normal"
               }
             ]
           }
@@ -6338,19 +6286,14 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "penguin",
           "text": "아, 맞다!",
+          "framing": "upper",
           "visual": {
             "background": "p02-dawn",
             "actors": [
               {
                 "who": "penguin",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:penguin",
-                "expression": "happy"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
                 "expression": "happy"
               }
             ]
@@ -6413,7 +6356,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "right",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -6696,7 +6639,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -6704,20 +6647,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "nabi",
           "text": "…싫어. 추워.",
+          "framing": "upper",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
               {
                 "who": "nabi",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:nabi",
                 "expression": "serious"
-              },
-              {
-                "who": "penguin",
-                "slot": "right",
-                "art": "clean:penguin",
-                "expression": "normal"
               }
             ]
           }
@@ -7004,18 +6942,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "“…나도 파 심을걸.”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "sad"
               }
@@ -7250,12 +7183,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "bori",
           "text": "“어머, 정말 나으셨네!”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "bori",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:bori",
                 "expression": "happy"
               }
@@ -7418,7 +7352,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "left",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "resident",
@@ -7531,20 +7465,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "penguin",
           "text": "“그럼 진짜 종을 구해 올 거예요!”",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "penguin",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:penguin",
                 "expression": "happy"
-              },
-              {
-                "who": "fox",
-                "slot": "right",
-                "art": "clean:fox",
-                "expression": "normal"
               }
             ]
           }
@@ -7617,7 +7546,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -7888,7 +7817,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -7924,7 +7853,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "sad"
               },
               {
                 "who": "fox",
@@ -8224,19 +8153,14 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "nabi",
           "text": "“……좀 시끄럽긴 해.”",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
                 "who": "nabi",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "penguin",
-                "slot": "right",
-                "art": "clean:penguin",
                 "expression": "normal"
               }
             ]
@@ -8462,7 +8386,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "resident",
@@ -8800,20 +8724,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "fox",
           "text": "…올리는 건 또 저고요.",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
                 "who": "fox",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:fox",
                 "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "happy"
               }
             ]
           }
@@ -8925,7 +8844,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -9180,18 +9099,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "nabi",
           "text": "…그거 박격포야.",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
               {
-                "who": "chief",
-                "slot": "left",
-                "art": "fullbody.chief.vn.base",
-                "expression": "normal"
-              },
-              {
                 "who": "nabi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:nabi",
                 "expression": "normal"
               }
@@ -9803,7 +9717,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "resident",
@@ -10303,18 +10217,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "이야! 진짜 우리 집이다!",
+          "framing": "upper",
           "visual": {
             "background": "p03-home",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "happy"
               }
@@ -10642,12 +10551,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "cat",
           "text": "혼자서는 밤새 고민했거든요.",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
                 "who": "cat",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:cat",
                 "expression": "happy"
               }
@@ -10750,12 +10660,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "cat",
           "text": "오늘 회의가 잘 진행됐는지 검토하는 회의입니다!",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
                 "who": "cat",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:cat",
                 "expression": "happy"
               }
@@ -11029,20 +10940,15 @@ export const productNarrativeDefinitions=()=>([
               "target": "speaker"
             }
           ],
+          "framing": "upper",
           "visual": {
             "background": "p03-office",
             "actors": [
               {
                 "who": "cat",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:cat",
                 "expression": "serious"
-              },
-              {
-                "who": "jangchang",
-                "slot": "right",
-                "art": "fullbody.jangchang.vn.general",
-                "expression": "normal"
               }
             ]
           }
@@ -11181,20 +11087,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "cat",
           "text": "아니요. 여기 있습니다.",
+          "framing": "upper",
           "visual": {
             "background": "p03-office",
             "actors": [
               {
                 "who": "cat",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:cat",
                 "expression": "serious"
-              },
-              {
-                "who": "jangchang",
-                "slot": "right",
-                "art": "fullbody.jangchang.vn.king",
-                "expression": "normal"
               }
             ]
           }
@@ -11342,6 +11243,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "cat",
           "text": "드디어 지도를 다시 그릴 필요가 없어졌습니다!",
+          "framing": "upper",
           "visual": {
             "background": "p03-open-road",
             "actors": [
@@ -11533,20 +11435,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "cat",
           "text": "서류는 버리는 거 아닙니다.",
+          "framing": "upper",
           "visual": {
             "background": "p03-archive",
             "actors": [
               {
                 "who": "cat",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:cat",
                 "expression": "serious"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "normal"
               }
             ]
           }
@@ -11892,6 +11789,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "좋아! 이번엔 먹을 거 찾으러 가자!",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -12090,6 +11988,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "nabi",
           "text": "……저건 어디가 머리야?",
+          "framing": "upper",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -12419,7 +12318,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "left",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "mungchi",
@@ -12895,18 +12794,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "sprite",
           "text": "……이슬은 이 일을 기억할 것입니다.",
+          "framing": "upper",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              },
-              {
                 "who": "sprite",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:sprite",
                 "expression": "serious"
               }
@@ -13311,20 +13205,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "sprite",
           "text": "……내일도 있어?",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
                 "who": "sprite",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -13437,19 +13326,14 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "fox",
           "text": "어디가요?",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
                 "who": "fox",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -14149,7 +14033,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -14164,7 +14048,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "sprite",
                 "slot": "left",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "mungchi",
@@ -14178,20 +14062,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "sprite",
           "text": "비석. 맨날 닦는데 맨날 또 이래.",
+          "framing": "upper",
           "visual": {
             "background": "p04-memorial",
             "actors": [
               {
                 "who": "sprite",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -14706,20 +14585,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "sprite",
           "text": "싫어! 나 여기 산단 말이야!",
+          "framing": "upper",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:sprite",
                 "expression": "serious"
-              },
-              {
-                "who": "bogeul",
-                "slot": "right",
-                "art": "fullbody.bogeul.vn.king",
-                "expression": "normal"
               }
             ]
           }
@@ -15154,7 +15028,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "right",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -15217,7 +15091,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "right",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "sad"
               }
             ]
           }
@@ -15300,6 +15174,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "nabi",
           "text": "……나도 봤어. 밤마다 저쪽만 너무 밝아.",
+          "framing": "upper",
           "visual": {
             "background": "town-night",
             "actors": [
@@ -15931,13 +15806,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -15952,13 +15827,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -15973,13 +15848,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16567,7 +16442,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "left",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "hareuruk",
@@ -16588,7 +16463,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "left",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "hareuruk",
@@ -16615,7 +16490,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16630,13 +16505,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16651,13 +16526,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16679,7 +16554,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "left",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "hareuruk",
@@ -16700,13 +16575,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16721,13 +16596,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16742,13 +16617,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16763,13 +16638,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16784,13 +16659,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16811,7 +16686,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16832,7 +16707,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -16840,6 +16715,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "bori",
           "text": "데인 곳부터 볼게요. 괜찮다고 하시는 분이 먼저예요!",
+          "framing": "upper",
           "visual": {
             "background": "p05-plant",
             "actors": [
@@ -16862,7 +16738,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "newt",
@@ -16954,7 +16830,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "left",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "hareuruk",
@@ -16975,7 +16851,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "left",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "hareuruk",
@@ -16996,7 +16872,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "left",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "hareuruk",
@@ -17017,7 +16893,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "left",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "hareuruk",
@@ -17186,7 +17062,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -17354,7 +17230,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -17761,20 +17637,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "sprite",
           "text": "……이슬은 이 일을 기억할 것입니다.",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
                 "who": "sprite",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "newt",
-                "slot": "right",
-                "art": "clean:newt",
-                "expression": "happy"
+                "expression": "serious"
               }
             ]
           }
@@ -18125,18 +17996,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "……곰곰이.",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "serious"
               }
@@ -18266,7 +18132,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -18274,6 +18140,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "곰곰이를 찾아야 할 것 같아. 왜인지는 모르겠는데.",
+          "framing": "upper",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -18281,7 +18148,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -18849,18 +18716,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "…곰곰이?",
+          "framing": "upper",
           "visual": {
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "gomgom",
-                "slot": "left",
-                "art": "fullbody.gomgom.vn.general",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "serious"
               }
@@ -18946,7 +18808,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -19872,20 +19734,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "sprite",
           "text": "……이슬은 이 일을 기억할 것입니다.",
+          "framing": "upper",
           "visual": {
             "background": "p06-entrance",
             "actors": [
               {
                 "who": "sprite",
-                "slot": "left",
+                "slot": "center",
                 "art": "clean:sprite",
                 "expression": "serious"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "happy"
               }
             ]
           }
@@ -19933,7 +19790,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "happy"
+                "expression": "signature"
               }
             ]
           }
@@ -19948,7 +19805,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "happy"
+                "expression": "signature"
               }
             ]
           }
@@ -19956,6 +19813,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "puppy",
           "text": "역시 단골손님이 최고예요~",
+          "framing": "upper",
           "visual": {
             "background": "p06-entrance",
             "actors": [
@@ -19963,7 +19821,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "happy"
+                "expression": "signature"
               }
             ]
           }
@@ -20005,7 +19863,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "right",
                 "art": "clean:puppy",
-                "expression": "happy"
+                "expression": "signature"
               }
             ]
           }
@@ -20026,7 +19884,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "right",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -20041,7 +19899,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "happy"
+                "expression": "signature"
               }
             ]
           }
@@ -20098,7 +19956,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "puppy",
@@ -20241,7 +20099,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "sprite",
@@ -20376,6 +20234,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "…나 저 동작 알아. 저기서 내가 말을 걸어 주면 됐었는데.",
+          "framing": "upper",
           "visual": {
             "background": "p06-plaza",
             "actors": [
@@ -20469,7 +20328,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -20477,6 +20336,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "이상하네. 저 곰 말고… 내 옆에 꼭 누가 있었던 것 같은데.",
+          "framing": "upper",
           "visual": {
             "background": "p06-plaza",
             "actors": [
@@ -20499,7 +20359,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "fox",
@@ -20594,7 +20454,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -20624,7 +20484,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -20632,6 +20492,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "…생각났어.",
+          "framing": "upper",
           "visual": {
             "background": "town-campfire",
             "actors": [
@@ -20654,7 +20515,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -20669,7 +20530,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -20684,7 +20545,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -20699,7 +20560,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -21151,6 +21012,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "이번에는 내가 앞에 설게.",
+          "framing": "upper",
           "visual": {
             "background": "p06-plaza",
             "actors": [
@@ -21158,7 +21020,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "center",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -21173,7 +21035,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "fox",
@@ -21430,7 +21292,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -21453,6 +21315,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "puppy",
           "text": "…오늘은 문 닫아야겠다.",
+          "framing": "upper",
           "visual": {
             "background": "p06-entrance",
             "actors": [
@@ -21682,20 +21545,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "cat",
           "text": "…그럼 식사 후에 하겠습니다.",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
                 "who": "cat",
                 "art": "clean:cat",
                 "expression": "normal",
-                "slot": "right"
+                "slot": "center"
               }
             ]
           }
@@ -21940,18 +21798,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "…국밥 한 그릇 더!",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
               {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:mungchi",
                 "expression": "normal"
               }
@@ -22220,6 +22073,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "chief",
           "text": "여긴 우리한테 맡기고, 자네는 자네 할 일을 하게.",
+          "framing": "upper",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -22350,6 +22204,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "mungchi",
           "text": "좋아! 앞으로 너는 숫자를 세고, 내가 사람들을 부를게.",
+          "framing": "upper",
           "visual": {
             "background": "p01-pass",
             "actors": [
@@ -28480,7 +28335,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "right",
                 "art": "fullbody.bori.vn.base",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -28501,7 +28356,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "bori",
                 "slot": "right",
                 "art": "fullbody.bori.vn.base",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -31633,18 +31488,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "nabi",
           "text": "난 나비. 저격은 잘해. 나머진 기대하지 마.",
+          "framing": "upper",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
                 "who": "nabi",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:nabi",
                 "expression": "normal"
               }
@@ -33827,6 +33677,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "penguin",
           "text": "수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!",
+          "framing": "upper",
           "visual": {
             "background": "p02-comms",
             "actors": [
@@ -40378,18 +40229,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "sprite",
           "text": "난 이슬! 여기 살아! 난 어제 자다가 덮였어.",
+          "framing": "upper",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
                 "who": "sprite",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:sprite",
                 "expression": "happy"
               }
@@ -40553,18 +40399,13 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "sprite",
           "text": "……이슬은 이 일을 기억할 것입니다.",
+          "framing": "upper",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              },
-              {
                 "who": "sprite",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:sprite",
                 "expression": "serious"
               }
@@ -46064,7 +45905,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -46072,6 +45913,7 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "puppy",
           "text": "하나, 둘, 셋… 아휴, 예뻐라~",
+          "framing": "upper",
           "visual": {
             "background": "p06-entrance",
             "actors": [
@@ -46079,7 +45921,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -46109,7 +45951,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "puppy",
@@ -46136,7 +45978,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "right",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -46151,7 +45993,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "puppy",
@@ -46172,13 +46014,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "puppy",
                 "slot": "right",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -46193,7 +46035,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "puppy",
@@ -46207,20 +46049,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "puppy",
           "text": "돈인데? 자, 예쁘지?",
+          "framing": "upper",
           "visual": {
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
                 "who": "puppy",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -46235,7 +46072,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "puppy",
@@ -46283,7 +46120,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "right",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }
@@ -46298,7 +46135,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "normal"
+                "expression": "serious"
               },
               {
                 "who": "puppy",
@@ -46325,7 +46162,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "right",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -46333,20 +46170,15 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "puppy",
           "text": "아직 손님 한 분도 안 가셨는걸요.",
+          "framing": "upper",
           "visual": {
             "background": "p06-entrance",
             "actors": [
               {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
                 "who": "puppy",
-                "slot": "right",
+                "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "serious"
               }
             ]
           }
@@ -46361,7 +46193,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "puppy",
                 "slot": "center",
                 "art": "clean:puppy",
-                "expression": "normal"
+                "expression": "signature"
               }
             ]
           }

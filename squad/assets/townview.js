@@ -47,8 +47,9 @@ export const PAST_TYPES = Object.freeze([{id:'story',label:'본편'},{id:'villag
 const archiveTown = new Set([
   'raid_form','br_p02_chief','c1p03_ep3','c1p03_ep7',
   'br_eutteum_pair_mungchi_01','c02p01_slot2','c02p01_meal','br_click_settle',
-  'c02p03_dispatch','c02p03_relics','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
-  'c02p04_slot3','br_cat_daily_19','c02p05_research','br_click_pair_penguin_01'
+  'c02p03_dispatch','c02p03_kong','c02p03_relics','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
+  'c02p04_half','c02p04_slot3','c02p04_watch','c02p05_guest','br_cat_daily_19',
+  'c02p06_bite','c02p06_late','c02p05_research','br_click_pair_penguin_01'
 ]);
 const conditionLeaves = c => c?.children ? c.children.flatMap(conditionLeaves) : c ? [c] : [];
 /** 이미 본 특별·동료 대화는 모닥불의 해당 동료에서 다시 볼 수 있다. */

@@ -82,6 +82,35 @@ test('late chapter two keeps the order in which people learn things, and Haru st
   assert.doesNotMatch(scenes.flatMap(s=>s.frames).map(f=>f.text).join(' '),/영혼|성불|묶여 있|마흔한 장|표, 한 장도/);
 });
 
+// 2026-12-26 사용자 승인: 2장의 가벼운 장면. 웃음은 정해진 자리에만 두고, 마지막에 한 번 뒤집힌다.
+test('light chapter-two beats set up the parade line and the ending, and stay out of the grave scenes',()=>{
+  const at=id=>scenes.indexOf(byId(id));
+  for(const [id,after,stage] of [['c02p03_kong','dawn2_2',7],['c02p04_half','c02p03_memorial',3],['c02p04_watch','c02p03_memorial',13],
+    ['c02p05_guest','c02p04_evidence',7],['c02p06_bite','chief56',3],['c02p06_late','chief56',8]]){
+    const s=byId(id);assert.deepEqual([s.after,s.afterStage,s.optional],[after,stage,true],id);
+  }
+  // 짤랑이 괴물을 손님이라고 부른 뒤에야, 진짜 손님을 먼저 알아보는 L90이 뒤집힌다.
+  assert.match(text('c02p05_guest'),/그 손님.*때려눕힌 괴물.*모루 씨가 내세요/);
+  assert.match(text('parade'),/손님들이 줄 서 계세요\. 짤랑, 또 괴물 보고…\. 꽃수레 앞에 정말 사람들이/);
+  assert.ok(at('c02p05_guest')<at('parade'));
+  // 뭉치의 지각은 엔딩의 첫마디보다 먼저 나온다.
+  assert.match(text('c02p06_late'),/칼같잖아.*하루가 너 찾으러 다녔잖아/);
+  assert.ok(at('c02p06_late')<at('ending2'));
+  // 콩이는 끝까지 변한 모습 그대로 마을에 남고, 엔딩에는 나오지 않는다.
+  assert.match(text('c02p03_kong'),/강아지예요!.*다리가 여섯 개인데요/);
+  assert.match(text('c02p04_watch'),/강아지 콩이도 자고 있었다/);
+  for(const id of ['lastline','chief56','c02p06_haru','ending2'])assert.doesNotMatch(text(id),/콩이|쇳조각|괴물|반값/,id);
+  // 태연한 짤랑에게는 대표 표정을 쓴다.
+  for(const [id,re] of [['c02p04_half',/반값/],['c02p05_guest',/내세요/],['parade',/줄 서 계세요/]]){
+    const f=byId(id).frames.find(f=>f.who==='puppy'&&re.test(f.text));
+    assert.equal(f.visual.actors.find(a=>a.who==='puppy').expression,'signature',id);
+  }
+});
+test('a close shot holds through the sentences of one line',()=>{
+  const f=byId('dawn2_1').frames.filter(f=>/다들 괜찮아요|우리 가게로 다 왔어요/.test(f.text));
+  assert.deepEqual(f.map(x=>x.framing),['upper','upper']);
+});
+
 test('P01 return shows authored NPC settlement and Click discovery before P02 without a combat grant',()=>{
   const puppy=byId('br_puppy_settle'),discover=byId('br_click_discover'),settle=byId('br_click_settle');
   assert.equal(puppy.source.path,'work/base-remaster/cast/puppy.md');
@@ -351,8 +380,9 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
 
 test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
   const daily=scenes.filter(s=>s.optional);
-  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_dispatch','c02p03_relics',
-    'br_click_pair_puppy_01','c02p04_slot3','br_cat_daily_19','br_click_pair_penguin_01','c02p06_haru']);
+  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_dispatch','c02p03_kong','c02p03_relics',
+    'c02p04_half','br_click_pair_puppy_01','c02p04_slot3','c02p04_watch','c02p05_guest','br_cat_daily_19',
+    'c02p06_bite','c02p06_late','br_click_pair_penguin_01','c02p06_haru']);
   for(const s of daily){
     assert.ok(!scenes.some(x=>x.after===s.id),s.id);
     const region=regions.find(r=>r.scenes.includes(s)), end=regions.slice(0,regions.indexOf(region)+1).reduce((n,r)=>n+r.provisionalStageCount,0);
