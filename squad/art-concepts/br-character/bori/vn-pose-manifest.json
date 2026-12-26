@@ -105,7 +105,8 @@
           1024,
           1536
         ],
-        "format": "PNG"
+        "format": "PNG",
+        "driveFileId": "1kv30tZXVtiineABMOcq9LEgcYScU94iB"
       },
       "canonicalDerivatives": {
         "thigh": {
@@ -149,7 +150,8 @@
               1254,
               1254
             ],
-            "format": "PNG"
+            "format": "PNG",
+            "driveFileId": "1KIKc3guvIpXjocNnIrpeg8hohyjuGWio"
           },
           "productApplied": false
         }

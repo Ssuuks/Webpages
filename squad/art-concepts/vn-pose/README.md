@@ -45,3 +45,5 @@
 ## 보리 특별 표정 책 정본
 
 2026-12-27 사용자 승인: 보리 특별 표정(한 권의 책, 내용은 보리 쪽으로만 보이고 독자에게는 표지와 책등만 보임)을 v03으로 교체. [전신](../br-character/bori/bori-signature-fullbody-v03.webp) · [허벅지 구도](../br-character/bori/bori-signature-thigh-v03.webp) · [상반신 재생성](../br-character/bori/bori-signature-bust-v04.webp) · [manifest](../br-character/bori/vn-pose-manifest.json). 허벅지 구도는 동일 픽셀 크롭, 상반신은 화질을 위해 1254×1254 정방형으로 다시 그린 별도 원화. PNG 원본은 Library 보존, 모든 파생 WebP는 무손실(완전 투명 픽셀 RGB만 0). 기존 모션 제작의 sourceStill과 전투·합류 그림은 유지. 전신 정지 VN 슬롯의 기존 binding만 교체, 두 파생본은 후속 모션·화면 제작 정본으로 등록하되 아직 제품 미연결.
+
+새 특별 표정 모션(2026-12-27, 사용자 제작 요청): [전신](../br-character/bori/bori-signature-fullbody-v04-motion-candidate.webp), [허벅지](../br-character/bori/bori-signature-thigh-v05-motion-candidate.webp), [상반신](../br-character/bori/bori-signature-bust-v05-motion-candidate.webp). 얼굴 참고와 단색 크로마키 원화를 Gemini에 각각 전달, 30프레임·3초 반복. 원본 GIF는 전용 Drive 보관 후 SHA-256 대조. 무손실 투명 WebP와 고정 원본/크롭 증거는 보리 제작 manifest의 signatureReplacementCandidates에 등록. 기존 모션 제품 연결은 시안 사용자 검수 이후 별도 갱신.
