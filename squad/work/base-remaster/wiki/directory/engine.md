@@ -4,7 +4,7 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-엔진 구조, 데이터·전투 규칙, 성능과 인수 분석 · 원본 93개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+엔진 구조, 데이터·전투 규칙, 성능과 인수 분석 · 원본 94개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - **squad/**
   - [ARSENAL.md](../../../../ARSENAL.md)
@@ -117,6 +117,8 @@
       - **cd-bal-v3-spit-2026-12-23/**
         - [README.md](../../../combat-design/cd-bal-v3-spit-2026-12-23/README.md)
         - [summary.md](../../../combat-design/cd-bal-v3-spit-2026-12-23/summary.md)
+      - **cd-bal2-raid-2026-12-26/**
+        - [README.md](../../../combat-design/cd-bal2-raid-2026-12-26/README.md)
     - **defense-remaster/**
       - [DESIGN.md](../../../defense-remaster/DESIGN.md)
       - [ENGINE-TRIAL.md](../../../defense-remaster/ENGINE-TRIAL.md)

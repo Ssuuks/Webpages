@@ -182,6 +182,12 @@ function ensureRaid(d) {
 }
 /* 결성: 첫 경보에 수비대가 생긴다. 분대는 행렬을 막으며 하나씩 온다 */
 export const formGuard = () => ({ units: [], open: [], uid: 0 });
+/* 상한 단계가 오르면(2장 열림 · 별 모두 · 2장 엔딩) 출전 자리가 는다. 비어 있는 자리는 대기 중인 분대로 채운다: 고르지 않은 자리가 빈 채로 밤을 맞지 않게. 이미 출전 중인 분대는 그대로 */
+function fillTeam(d) {
+  const out = unitsOut(d);
+  let room = unitSlots(d) - out.length;
+  if (room > 0) for (const u of d.guard.units) u.out = out.includes(u) || room-- > 0;
+}
 /** 분대가 열리면 1등급으로 바로 합류한다. 자리가 있으면 오늘 밤부터 함께 나간다. */
 export function openClass(d, id) {
   const g = d.guard;
@@ -221,5 +227,6 @@ export function syncRaid(d) {
   if (d.guard) for (const x of CLASSES) {
     if (c > 1 || (x.afterL ? d.maxL > x.afterL : top > x.k)) openClass(d, x.id);
   }
+  if (d.guard) fillTeam(d);
   return had !== JSON.stringify([d.raid, d.guard || null, d.fort || null]);
 }

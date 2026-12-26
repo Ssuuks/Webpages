@@ -201,6 +201,17 @@ test('a squad joins by itself the moment its night is held; a new guard starts e
  syncRaid(existing);assert.ok(existing.guard.open.includes('sniper'));assert.equal(existing.guard.units[0].cls,'sniper');
 });
 
+test('a place that opens later is taken by a waiting squad; the squads already going stay',async()=>{
+ const {syncRaid,unitsOut,unitSlots}=await import('../../assets/guard.js');
+ const unit=(id,cls,out)=>({id,cls,grade:2,out}),units=[unit('u1','sniper',false),unit('u2','heavy',true),unit('u3','engineer',true),unit('u4','medic',false)];
+ const first=village({L:80,open:units.map(u=>u.cls),units:structuredClone(units)});
+ syncRaid(first);assert.equal(unitSlots(first),2);assert.deepEqual(unitsOut(first).map(u=>u.cls),['heavy','engineer'],'full: the choice stays');
+ const second=structuredClone(first);Object.assign(second,{maxL:116,endSeen:1,cyc:{2:{maxL:1}}});
+ assert.equal(unitSlots(second),3);assert.equal(unitsOut(second).length,2,'the new place is empty until the village syncs');
+ syncRaid(second);assert.deepEqual(unitsOut(second).map(u=>u.cls),['sniper','heavy','engineer']);
+ const again=structuredClone(second);assert.equal(syncRaid(again),false,'one pass is enough');
+});
+
 test('C01 sniper and rocket cages follow their hero and precede the village squad',async()=>{
   const {prepareCampaignStageDefinition}=await import('../../assets/mode/campaign-stage-definition.js');
   const first={};
