@@ -41,3 +41,9 @@
 2026-12-26 사용자 승인: 촌장 진지 전신 표정은 기존 기본 전신과 동일한 인물·복장을 유지하며 VN 진지 슬롯에 등록한다. 기본 포즈 및 다른 표정의 fallback은 유지한다. [촌장 진지](../br-character/chief/chief-vn-pose-serious-v01.webp) · [manifest](../br-character/chief/vn-pose-manifest.json).
 
 콩이는 강아지 모티브를 재해석한 여섯발 괴물로, 보건소 벽 그림과 보리 설정에 맞춘 최종 시안을 정본 승인했다. [콩이 원화](../br-character/kongi/kongi-fullbody-v01.webp) · [manifest](../br-character/kongi/canon-manifest.json). 2026-12-26 사용자 추가 승인으로 C02 VN에 연결한다. 사람 키의 약 1/3로 줄여 대사창 위(발선 y=1100)에 세운 [VN 파생본](../br-character/kongi/kongi-vn-base-v01.webp)을 콩이 첫 등장·세 번째 붕대·마지막 준비에 쓴다. 대사·화자 이름은 없고, 자는 장면(경계 중)과 엔딩에는 넣지 않는다. 촌장 진지는 회사 본사 뒤 마을, 20시 41분, 촌장의 고백, 손님 명단 장면에 쓴다. 두 원본 PNG 및 이전 시안은 보존하며 저장소에는 채택본 무손실 WebP만 추가했다.
+
+## 보리 특별 표정 책 정본
+
+2026-12-27 사용자 승인: 보리 특별 표정(한 권의 책, 내용은 보리 쪽으로만 보이고 독자에게는 표지와 책등만 보임)을 v03으로 교체. [전신](../br-character/bori/bori-signature-fullbody-v03.webp) · [허벅지 구도](../br-character/bori/bori-signature-thigh-v03.webp) · [상반신 재생성](../br-character/bori/bori-signature-bust-v04.webp) · [manifest](../br-character/bori/vn-pose-manifest.json). 허벅지 구도는 동일 픽셀 크롭, 상반신은 화질을 위해 1254×1254 정방형으로 다시 그린 별도 원화. PNG 원본은 Library 보존, 모든 파생 WebP는 무손실(완전 투명 픽셀 RGB만 0). 기존 모션 제작의 sourceStill과 전투·합류 그림은 유지. 전신 정지 VN 슬롯의 기존 binding만 교체, 두 파생본은 후속 모션·화면 제작 정본으로 등록하되 아직 제품 미연결.
+
+새 특별 표정 모션(2026-12-27, 사용자 제작 요청): [전신](../br-character/bori/bori-signature-fullbody-v04-display.webp), [허벅지](../br-character/bori/bori-signature-thigh-v05-display.webp), [상반신](../br-character/bori/bori-signature-bust-v05-display.webp). 얼굴 참고와 단색 크로마키 원화를 Gemini에 각각 전달, 30프레임·3초 반복. 원본 GIF는 전용 Drive 보관 후 SHA-256 대조. 무손실 투명 WebP와 고정 원본/크롭 증거는 보리 제작 manifest의 expressionMotions / thighExpressionMotions / bustExpressionMotions 및 signatureMotionCanon에 정본 확정. 사용자 승인에 따라 모닥불 대표 모션과 정지 첫 컷을 교체. 허벅지·상반신 대표 모션은 현재 제품 사용처 없이 정본 보관하며 기존 네 상반신 표정과 서사 정지 표시 규칙은 유지.

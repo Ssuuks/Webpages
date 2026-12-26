@@ -1858,8 +1858,8 @@
   },
   "bondCgCanon": {
     "status": "APPROVED_CANONICAL_ART_REFERENCE",
-    "date": "2026-12-26",
-    "userDecision": "이 5장은 이슬 서사 정본으로 기존 pr에 업데이트해줘 / 배경블러함 (02, 05 최신 제공본)",
+    "date": "2026-12-27",
+    "userDecision": "이건 인연용 (2026-12-27 사용자 제공 5장; 01~04 재확인, 05 신규 원본 교체)",
     "scope": "이슬 인연 01~05 서사 그림 사용자 제공 정본",
     "productApplied": false,
     "referenceOnly": true,
@@ -1891,7 +1891,8 @@
           "sha256": "8fd705449bdfd4b067ec8f95b8542bb6096231a044562d5d5bd4f7cda2a29b62",
           "storage": "user-provided original PNG (Library)"
         },
-        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification"
+        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
+        "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치"
       },
       {
         "sceneId": "br_sprite_bond_02",
@@ -1931,7 +1932,7 @@
           "storage": "user-provided original PNG (Library)",
           "reason": "사용자가 후속 배경 블러 버전 제공"
         },
-        "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치"
+        "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치; 2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치"
       },
       {
         "sceneId": "br_sprite_bond_03",
@@ -1959,7 +1960,8 @@
           "sha256": "c2b251d613dcb21db47b31efc82370371eed75edbe9b623bc49562324b379f52",
           "storage": "user-provided original PNG (Library)"
         },
-        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification"
+        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
+        "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치"
       },
       {
         "sceneId": "br_sprite_bond_04",
@@ -1987,7 +1989,8 @@
           "sha256": "d17633c2f5c0e5eb934c9b5766d39f7e99641b6adeb7dcec61e4021c3f0088f6",
           "storage": "user-provided original PNG (Library)"
         },
-        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification"
+        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
+        "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치"
       },
       {
         "sceneId": "br_sprite_bond_05",
@@ -1997,37 +2000,54 @@
         "referenceOnly": true,
         "productApplied": false,
         "dimensions": [
-          754,
-          1306
+          756,
+          1344
         ],
         "mode": "RGB",
-        "bytes": 1058304,
-        "sha256": "526ae84f9790d4961ad5e5383dc50370fdaa8c1755fa89fd102293383806e039",
-        "gitBlobSha": "2b7bf5d6b567a53e4024df788e5395d25cf5d276",
+        "bytes": 1359734,
+        "sha256": "ccd7671d99aa6958eec37ce63d682ec7b60e0cb9c8320e298f845c12a12e782e",
+        "gitBlobSha": "123d5d68a347752d690c00adb37798759d312ddb",
         "encoding": "WebP lossless (VP8L)",
         "sourceOriginal": {
-          "filename": "1000100298(1).png",
+          "filename": "7c80ce32-ea04-49b9-b506-a4ab1200ae9a-1_all_175763.png",
           "dimensions": [
-            754,
-            1306
+            756,
+            1344
           ],
-          "bytes": 2016959,
-          "sha256": "5fd4983760107773b76aaca4be2c5be2bef556b0bd5c3bb5cbce879d37385cfd",
+          "bytes": 2356281,
+          "sha256": "bedde2442cbf5d298c259685d029d52f8f7b91701af81bff8b4d63b78338c293",
           "storage": "user-provided original PNG (Library)"
         },
         "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
-        "supersededSourceOriginal": {
-          "filename": "1000100298.png",
-          "dimensions": [
-            754,
-            1306
-          ],
-          "bytes": 2432552,
-          "sha256": "e4d3e5a527f0e7af38afbc13e130d6d7d0c334eebe0c22ffa046aafda5279c00",
-          "storage": "user-provided original PNG (Library)",
-          "reason": "사용자가 후속 배경 블러 버전 제공"
-        },
-        "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치"
+        "revisionNote": "2026-12-27 사용자 후속 정본으로 교체; 원본 PNG와 RGB 픽셀 일치, 원본의 표식 포함 구도 그대로",
+        "previousCanon": {
+          "sourceOriginal": {
+            "filename": "1000100298(1).png",
+            "dimensions": [
+              754,
+              1306
+            ],
+            "bytes": 2016959,
+            "sha256": "5fd4983760107773b76aaca4be2c5be2bef556b0bd5c3bb5cbce879d37385cfd",
+            "storage": "user-provided original PNG (Library)"
+          },
+          "file": "../../bond-cg/v01/br_sprite_bond_05-v01.webp",
+          "sha256": "526ae84f9790d4961ad5e5383dc50370fdaa8c1755fa89fd102293383806e039",
+          "gitBlobSha": "2b7bf5d6b567a53e4024df788e5395d25cf5d276",
+          "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치",
+          "supersededSourceOriginal": {
+            "filename": "1000100298.png",
+            "dimensions": [
+              754,
+              1306
+            ],
+            "bytes": 2432552,
+            "sha256": "e4d3e5a527f0e7af38afbc13e130d6d7d0c334eebe0c22ffa046aafda5279c00",
+            "storage": "user-provided original PNG (Library)",
+            "reason": "사용자가 후속 배경 블러 버전 제공"
+          },
+          "reason": "2026-12-27 사용자가 새 빵 장면 PNG 제공"
+        }
       }
     ]
   }

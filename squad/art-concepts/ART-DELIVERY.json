@@ -7085,20 +7085,20 @@
       }
     },
     {
-      "assetId": "fullbody.bori.vn.pose.signature.94e3250a0151",
+      "assetId": "fullbody.bori.vn.pose.signature.df03241e1be5",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/bori/vn-pose-manifest.json",
         "recordId": "slots.signature",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "31d8dc16556a1b0fff64b78bf4dbe90d48f63152"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp",
+        "path": "squad/art-concepts/br-character/bori/bori-signature-fullbody-v03.webp",
         "mime": "image/webp",
-        "bytes": 219518,
-        "sha256": "94e3250a01515273c5254d7d519240e8833d8cd03694a987e92d28093ec33ff6",
-        "gitBlobSha": "f117519c2a6583efd3cc6a8227b6260a15662545",
+        "bytes": 753540,
+        "sha256": "df03241e1be5ad2c2fd7a29907f13eb0f4fcf87a53e3ba507f2270fc6374f0ee",
+        "gitBlobSha": "d1b000eb619e3e2963b30b1102cc023a1c93fb15",
         "width": 1024,
         "height": 1536
       },
@@ -7129,16 +7129,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/bori/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp"
+          "squad/art-concepts/br-character/bori/bori-signature-fullbody-v03.webp"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
-            "recordId": "adopted-clean",
-            "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
+            "path": "squad/art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp",
+            "recordId": "superseded-signature",
+            "commit": "31d8dc16556a1b0fff64b78bf4dbe90d48f63152"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#보리-특별-표정-책-정본"
       }
     },
     {
@@ -34361,8 +34361,8 @@
       "assetKey": "fullbody.bori.vn.pose.signature",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:bori",
-      "assetId": "fullbody.bori.vn.pose.signature.94e3250a0151",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.bori.vn.pose.signature.df03241e1be5",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#보리-특별-표정-책-정본"
     },
     {
       "demandId": "demand.fullbody.cat.vn.pose.happy",
@@ -37058,7 +37058,7 @@
     },
     {
       "id": "product.art-concepts.br-character.bori.bori-vn-pose-signature-v01",
-      "source": "delivery:fullbody.bori.vn.pose.signature.94e3250a0151"
+      "source": "delivery:fullbody.bori.vn.pose.signature.df03241e1be5"
     },
     {
       "id": "product.art-concepts.br-character.bori.bori-vn-serious-v01",
@@ -38789,11 +38789,11 @@
     },
     {
       "id": "product.campfire.bori.signature.motion",
-      "source": "current:art-concepts/br-character/bori/bori-signature-gemini-v02-transparent-v04-product.webp"
+      "source": "current:art-concepts/br-character/bori/bori-signature-fullbody-v04-product.webp"
     },
     {
       "id": "product.campfire.bori.signature.still",
-      "source": "current:art-concepts/br-character/bori/bori-signature-gemini-v02-transparent-v04-still.webp"
+      "source": "current:art-concepts/br-character/bori/bori-signature-fullbody-v04-still.webp"
     },
     {
       "id": "product.bust.nabi.base.motion",
