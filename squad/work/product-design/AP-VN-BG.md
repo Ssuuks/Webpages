@@ -123,7 +123,7 @@
 | BG10-SITE | [`story-town-first-site.webp`](../../assets/town/story-town-first-site.webp) | `p01_settlement` | 연결 |
 | BG10-MEM | [`story-town-memorial.webp`](../../assets/town/story-town-memorial.webp) | `ending2`의 추모비를 광장으로 옮긴 부분 | 연결 |
 
-## BG11 제품 연결 (2026-12-26 사용자 지시, v2.146.1)
+## BG11 제품 연결 (2026-12-26 사용자 지시, v2.146.2)
 
 사용자 지시로 후보를 제품에 연결했다. 위 BG08의 "미배정", "후보는 대체 자동 적용 금지", "연결은 바꾸지 않았다"는 연결 전 기록이며 이 절이 우선한다. 연결한 그림은 `squad/assets/town/story-<키>.webp`로 옮겼다. 연결하지 않은 `dining-return`, `herb-terrace`, `comms-room` 세 장만 후보 폴더에 남긴다.
 
