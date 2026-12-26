@@ -1099,9 +1099,7 @@
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
-      "assetKeys": [
-        "product.campfire.penguin.base.motion"
-      ],
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01.gif",
         "originalSha256": "4f9fc98dbb612022ec8008cf8cf4ab1fed2f351e4ea257ca1583d3ce00bb03f6",
@@ -1144,9 +1142,9 @@
       "productStill": {
         "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-still.webp",
         "format": "WEBP",
-        "bytes": 27572,
-        "sha256": "4c2abed55e082c1f7ec9c0d237d8b8d6a9a43e7f4df14d6d6a9a03266d9afa76",
-        "gitBlobSha": "37fde1ce4807f2099e7f051831ae44b19db421a4",
+        "bytes": 35100,
+        "sha256": "4537ee33b95bb56ea7b071f7638be83752d3efcdc966680507b092e03c994662",
+        "gitBlobSha": "e3109cf7b6c88301a7d2e0fe6c1c49c23c1215ab",
         "dimensions": [
           360,
           640
@@ -1156,6 +1154,27 @@
           "product.campfire.penguin.base.still"
         ],
         "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      },
+      "productApproval": "2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
+      "productMotion": {
+        "path": "squad/art-concepts/br-character/penguin/bangul-headset-loop-v01-transparent-v04-camp-product.webp",
+        "format": "WEBP",
+        "bytes": 829570,
+        "sha256": "d5867746bc19f97c2e68e7d9c517d16da5ec36737107af98dcde3ee5dac15865",
+        "gitBlobSha": "ed1bfdbb3bdf1f27f807d15e6768d0a1e50063cc",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.penguin.base.motion"
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "sourceSha256": "2db6e4980effddf484e83b34c5fe3588cd4a9cbcd678a6e09bebbd1ad91d4c3f",
+        "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -1317,9 +1336,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/penguin/bangul-happy-gemini-v02-transparent-v05-still.webp",
           "format": "WEBP",
-          "bytes": 27462,
-          "sha256": "ce9c4c945f55eae292b62227c3339ec4ffe021749c90aeac421f352353414796",
-          "gitBlobSha": "1675333cc15ea4aaeb1824489a128f8a2feaf6f4",
+          "bytes": 31730,
+          "sha256": "a79db305b14dcdab8dda0242df249da5b5bb0031c5802e9fed090d59d56e4f2c",
+          "gitBlobSha": "dc202a325b17264bb8d7980f19dafe6149baf1fc",
           "dimensions": [
             360,
             640
@@ -1331,13 +1350,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/penguin/bangul-happy-gemini-v02-transparent-v05-product.webp",
           "format": "WEBP",
-          "bytes": 534394,
-          "sha256": "de868635359cc9144ba7930747f6a27f7bca1dfcd183a87ed2a8a67a52d0788a",
-          "gitBlobSha": "9389eddf0255496f8a4eee367bd9a20c110b1931",
+          "bytes": 698138,
+          "sha256": "50fd125b697fd1419c5c25fef5978b38f9e439c928107ebeb8773f0c2d5ac2dd",
+          "gitBlobSha": "7e304926e697c9ad69c618c4ae2b7940aac7c6bd",
           "dimensions": [
             360,
             640
@@ -1350,7 +1369,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "88b81bd8b24a8a27158406c593be7fb0d13b36e6f1156440a62323fa42053e8b",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -1421,9 +1440,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/penguin/bangul-sad-gemini-v01-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 24482,
-          "sha256": "871285ca3e37a508a59c9756140d7187bdfa08c3f4a52dd7b3fe276533071370",
-          "gitBlobSha": "9a739da044696b4425fc776022537cccbc07f6a8",
+          "bytes": 27522,
+          "sha256": "2d5cd3e0d176441c1dfdffcdffcd79512c81fb1ceb96cf796c0e190042f1b057",
+          "gitBlobSha": "d8746c285c74fc3b8a45d2e74a37abdada12a281",
           "dimensions": [
             360,
             640
@@ -1435,13 +1454,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/penguin/bangul-sad-gemini-v01-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 490682,
-          "sha256": "6cb941a738659e0292bbd37ca78e5d4c0dc3674766a8966166b3cdb27f6171a8",
-          "gitBlobSha": "119cc9e611beb19dc59ebdd5a52a3f4a13e6bf90",
+          "bytes": 614566,
+          "sha256": "ea703d9dbad2ecb54e4de7ae8c3c42ef34abc67c3167013e6dc0bdba8ac62c9d",
+          "gitBlobSha": "d750eb7d7036951618e8d69f4cbe535e9ea5a149",
           "dimensions": [
             360,
             640
@@ -1454,7 +1473,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "23390558d8f4a97088a3dcd3d4a5b9557b31150981e398190d357a72a1a2f8e1",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -1525,9 +1544,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/penguin/bangul-serious-gemini-v02-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 29484,
-          "sha256": "d00cff8378b3032faabf7d7fdc7c46b2ce4f2b1c5d50f9c7fedda435f24d2341",
-          "gitBlobSha": "84b5bd6f206f7c8809991f18058edb41a37ea998",
+          "bytes": 34048,
+          "sha256": "11edcda127c6e727e1efe78167bd2e3f1481517d5ef49c0eb4408226dbd6234e",
+          "gitBlobSha": "8a89906ecb8b8e567e62383a1b117ab1879ac370",
           "dimensions": [
             360,
             640
@@ -1539,13 +1558,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/penguin/bangul-serious-gemini-v02-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 563810,
-          "sha256": "f5d43c062ff683016b5e0e8cd8a1e86be2df678c100058a64b32d6c38bc6c3bd",
-          "gitBlobSha": "5b94593d85b02c4b48ee6096b7f5817b95d4b872",
+          "bytes": 751856,
+          "sha256": "7bd48eef994fa693d495b8e9bf40bb716ffa59335e62cdf31ed238467d56fa77",
+          "gitBlobSha": "58b5d39cbec2678808955bfcdcdfc5c548a85a92",
           "dimensions": [
             360,
             640
@@ -1558,7 +1577,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "8933dc3c3b468d8e505e77958cfd3925209c6c86cf52f5c2d9a05ccfe1b22bee",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -1629,9 +1648,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/penguin/bangul-signature-gemini-v01-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 25498,
-          "sha256": "b3d627f1aa4856b800b9e58c239ede966786a2d9115cb71504f7e54481be88bf",
-          "gitBlobSha": "0a38a5b7c6c7613cb047327c5313965fc55e0bd3",
+          "bytes": 31664,
+          "sha256": "2c08f64891a06495f616972cad8c69417eb1b2d64fed82b9258f2949d13b8e69",
+          "gitBlobSha": "defdf9341e980ed80157e2441f31b4ce3aa995ff",
           "dimensions": [
             360,
             640
@@ -1643,13 +1662,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/penguin/bangul-signature-gemini-v01-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 513012,
-          "sha256": "913b5172a633c0e7dbc3bb37a50f2a049d15e08e3ea9e542994583c25c04dd3b",
-          "gitBlobSha": "06c27e0fd8ed1aff6302dfdeb1ed1a65a9270ba4",
+          "bytes": 718198,
+          "sha256": "cd811135664ed17521730c42de92155c5e636ca657c504ffb8f9b11151389837",
+          "gitBlobSha": "d9b79d023b99867b675ddd022b210a5d436ccc45",
           "dimensions": [
             360,
             640
@@ -1662,7 +1681,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "4b82391d8d3204351efd00f124c9d3bdc6847b29404dd60451ee073bfd4917f8",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       }
     ],

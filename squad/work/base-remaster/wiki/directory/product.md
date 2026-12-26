@@ -4,7 +4,7 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-제품 트랙, UI, 마을과 플레이 흐름 설계 · 원본 13개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+제품 트랙, UI, 마을과 플레이 흐름 설계 · 원본 14개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - **squad/**
   - **work/**
@@ -16,6 +16,8 @@
       - [UX-DESIGN-STANDARD.md](../../../product-design/UX-DESIGN-STANDARD.md)
       - [UX-FUNCTION-FIRST-PLAN.md](../../../product-design/UX-FUNCTION-FIRST-PLAN.md)
       - [UX-R-PRODUCT-PLAN.md](../../../product-design/UX-R-PRODUCT-PLAN.md)
+      - **campfire-size-2026-12-26/**
+        - [README.md](../../../product-design/campfire-size-2026-12-26/README.md)
       - **ux-a/**
         - [README.md](../../../product-design/ux-a/README.md)
       - **ux-reference/**

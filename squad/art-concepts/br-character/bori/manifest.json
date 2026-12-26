@@ -343,9 +343,7 @@
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
-      "assetKeys": [
-        "product.campfire.bori.base.motion"
-      ],
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04.gif",
         "originalSha256": "f3821e003d895cd7fd42fcbe3898537a7c4364a0e9f1d11123f225fb7bf9a0a9",
@@ -388,9 +386,9 @@
       "productStill": {
         "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-still.webp",
         "format": "WEBP",
-        "bytes": 40658,
-        "sha256": "05860573c0789876d77b5c2072d83608697fc90c14ce71a95c12a86b4ad68055",
-        "gitBlobSha": "e6a04410e78bd286d44ed204108f065215102503",
+        "bytes": 46780,
+        "sha256": "3cbb659c5d8e2efca8d3929f376febe135eafda408d339c08d3e2b9ab58f01f2",
+        "gitBlobSha": "531f20c6d166c428b51e623fc33f12def54a30cc",
         "dimensions": [
           360,
           640
@@ -400,6 +398,27 @@
           "product.campfire.bori.base.still"
         ],
         "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      },
+      "productApproval": "2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
+      "productMotion": {
+        "path": "squad/art-concepts/br-character/bori/bori-gemini-notebook-green-v04-transparent-v04-camp-product.webp",
+        "format": "WEBP",
+        "bytes": 1001038,
+        "sha256": "75c4511e5e16f73742489ba55ced1ee800fd729101bb802c17f87f6f38bb205a",
+        "gitBlobSha": "7b568871c6834f3f3b12e0b151d51f51de3ab00c",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.bori.base.motion"
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "sourceSha256": "66f90d76635d344817eaa90f18f30403ec598b0801919208cfcf75f2b406b5ae",
+        "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -561,9 +580,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/bori/bori-happy-gemini-v01-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 36094,
-          "sha256": "b414788160616b32fdb5e21da0d28a2d97689b243466aedb45b445a468f79ff8",
-          "gitBlobSha": "7d9cc99ada114dff7a32d60e24f812affebf6b42",
+          "bytes": 35854,
+          "sha256": "e9b7084fffefc46ddb9bd9f11c5206b89fc4a5d3af4cca0dc711b4bfcfd89449",
+          "gitBlobSha": "f6df75fedcec84c74a48eb4e63e5a4028a1789c0",
           "dimensions": [
             360,
             640
@@ -575,13 +594,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/bori/bori-happy-gemini-v01-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 731344,
-          "sha256": "b172d0f6d8f64e057ff1e54030d00ca7bf13447eac352c69e1abae8d5158692c",
-          "gitBlobSha": "45139fd1d3893ce814ded59cdca8e23888981d35",
+          "bytes": 731858,
+          "sha256": "39483ae65a91d3889ec8b535bd92e5640301899c0ef4f60ad58ea5b8eb07dd84",
+          "gitBlobSha": "73ae56534fce54bf526430f0faabb666b04763fd",
           "dimensions": [
             360,
             640
@@ -594,7 +613,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "b9daff5fa35a62c7ad04bf93b0b23e134a07fe0ed50424b057929a3bca6cd4f4",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -665,9 +684,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/bori/bori-sad-gemini-v01-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 28234,
-          "sha256": "5feef16c433825dceae24a9ca00bca762d42037e9a73518c576b9968d096f52b",
-          "gitBlobSha": "d976097fddb6c1945e2f7a3009becc37ae73091e",
+          "bytes": 28210,
+          "sha256": "862b85ce82d853727ccaa0f5911932b4487f4b40c32d151e5a418977599f1643",
+          "gitBlobSha": "2792baa7fd3031a1aaddf2d36f53deac74a709e2",
           "dimensions": [
             360,
             640
@@ -679,13 +698,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/bori/bori-sad-gemini-v01-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 571148,
-          "sha256": "39b9b07d81aa3a92eeef0be5c2fad2d87bea7c205233391d551c1bf203e7daa9",
-          "gitBlobSha": "5be3e02215deb9112f10971aff141aceb7efebd9",
+          "bytes": 570642,
+          "sha256": "49593dfece85b4ee9e8ec6453500c16d9860b2a2f633651b8a7ffd107dd0d431",
+          "gitBlobSha": "b1267bf06886399babbda4366c8e53559a65fffd",
           "dimensions": [
             360,
             640
@@ -698,7 +717,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "71c6ffb06fb91d3c3fe395e5a2ac5b4b61f2f85179ed96e90f62095f9fced5f0",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -769,9 +788,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/bori/bori-serious-gemini-v02-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 34294,
-          "sha256": "9f9676a1d5a3eaaf2981c02d3ab018f0a33161765b313dddb4bbc7d9eaeb7925",
-          "gitBlobSha": "9ea3b1ebc812b5da6006efe8589d1d89b3d5670e",
+          "bytes": 34296,
+          "sha256": "ae4c0c38f80b097d35cff93d54cccff2bfb57f7deda8eebf86d136e5f08ade10",
+          "gitBlobSha": "ee3fb6f3c7a6aed6c25f280005da35e5e3356d98",
           "dimensions": [
             360,
             640
@@ -783,13 +802,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/bori/bori-serious-gemini-v02-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 693230,
-          "sha256": "d80a9414d6c914186bb48a5cd760ee3f1b89dffa0ff8f34839fbb7c3562d677f",
-          "gitBlobSha": "8ed6a46ad68283d5e09864bdccaa2d719ddeeceb",
+          "bytes": 690558,
+          "sha256": "e92eb32a4696a455afe5977638921d03327d718a83d1b47cbfc73906a083ee2f",
+          "gitBlobSha": "26b3baa22c7539e9ca20fd45adf72b5f9bcb9426",
           "dimensions": [
             360,
             640
@@ -802,7 +821,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "c78ccce18406d4f4bc722aefdac55b614a7bb165702b4dc6f7f58fe6a2e5c246",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -874,9 +893,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/bori/bori-signature-gemini-v02-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 34946,
-          "sha256": "17bbc37089b82d6555a8924b674653b7ec1f2cbc5dd4e006cb9fd5fd2af3a96f",
-          "gitBlobSha": "2d38ec441abb4f740ad36c1b48ef3251d7661688",
+          "bytes": 34776,
+          "sha256": "80bdd27404881b2f44008d434ec76025c6cb903ea4967a8b2de8f1b05c222eb3",
+          "gitBlobSha": "218cf7ef6e7f55f71e201a531322be3dc2de033e",
           "dimensions": [
             360,
             640
@@ -888,13 +907,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/bori/bori-signature-gemini-v02-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 715902,
-          "sha256": "8383df54825a25560bcbd0a8392461bd6ecfd96ec0d84ab8382ffbc61b7c5a65",
-          "gitBlobSha": "ff4c886f666b6a177a84f0e2fb16228ad8d15c52",
+          "bytes": 716242,
+          "sha256": "f0185edf7b6c669ded3c91db7936447a4bc964431def80012cfdf657bfed54fa",
+          "gitBlobSha": "037e5363d830253a3aacdda8049d77ec5a454bbb",
           "dimensions": [
             360,
             640
@@ -907,7 +926,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "e1ed30fb95abb09ce66a86762e90b0fd205f5aac414bf1887ecbb49ce1b1e6b6",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       }
     ],

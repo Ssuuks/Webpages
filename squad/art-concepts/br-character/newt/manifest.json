@@ -513,9 +513,7 @@
       "status": "ADOPTED",
       "referenceOnly": false,
       "productApplied": true,
-      "assetKeys": [
-        "product.campfire.newt.base.motion"
-      ],
+      "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/newt/yeongcha-front-v08.gif",
         "originalSha256": "c05f5308ce0770c19ec5fc71a1fb8ed98c1a7512077ea5b66b8ffb80785ab65c",
@@ -558,9 +556,9 @@
       "productStill": {
         "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-still.webp",
         "format": "WEBP",
-        "bytes": 45024,
-        "sha256": "90dacdce958434df337a0b221601e2d705959589d934bc02b1e6ab4fcb13c3ca",
-        "gitBlobSha": "4a8fdbeb1365e49335e4fd608a089cbb4df487b5",
+        "bytes": 44922,
+        "sha256": "ade397578aea57ce158cc09e88d6e68422cceaf5412f13ea4654ea8b0830f4ec",
+        "gitBlobSha": "918adbab27a451d982a833390e707531a5aac3ef",
         "dimensions": [
           360,
           640
@@ -570,6 +568,27 @@
           "product.campfire.newt.base.still"
         ],
         "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+      },
+      "productApproval": "2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
+      "productMotion": {
+        "path": "squad/art-concepts/br-character/newt/yeongcha-front-v08-transparent-v03-camp-product.webp",
+        "format": "WEBP",
+        "bytes": 952962,
+        "sha256": "aaa24144fdc76a5bb8322e72756efdde42f1ebe9f72535d4028b4da9a131e556",
+        "gitBlobSha": "0fc04380c74c4571ce45949294030ced40eefdd5",
+        "dimensions": [
+          360,
+          640
+        ],
+        "alpha": true,
+        "assetKeys": [
+          "product.campfire.newt.base.motion"
+        ],
+        "frameCount": 30,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "sourceSha256": "71d6386b0ababee977248c8c6906fee88291af88a98317d1bbcb04ac89cab14e",
+        "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
       }
     },
     "campfireMotionBeforeDisplayCleanup": {
@@ -731,9 +750,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 36260,
-          "sha256": "bffbb59e2d26fb0bba00247f1365b99ca41d95da591b6387bd7f0659387742ff",
-          "gitBlobSha": "ef9063b8fb3d0ca9afb882e270a71b7f0c2b2877",
+          "bytes": 36796,
+          "sha256": "d59b787ef613df80783279e51f35c4230b7d2b275c9b7edc715693df80d7a395",
+          "gitBlobSha": "e625a38cf16564de9c501cb446624cdda75a9030",
           "dimensions": [
             360,
             640
@@ -745,13 +764,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/newt/yeongcha-happy-gemini-v02-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 740978,
-          "sha256": "c529747c0b702b76431b99d6e0ab2e16c28d6b166751e739515e4c9f8948f80f",
-          "gitBlobSha": "e34b6c3e1ae22446e51f54538e8491bf9b9706bc",
+          "bytes": 741168,
+          "sha256": "ae4cb18af209037459600964039bd7b8ba67b96b67a95573a619fb9e98b083aa",
+          "gitBlobSha": "e76628c65949f1cab42187f40a91e71ee02a034b",
           "dimensions": [
             360,
             640
@@ -764,7 +783,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "ced598f1d2a3c2de26c2063d56c2fb67575348050ce54a363c8a2b2f52a2da17",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -835,9 +854,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-still.webp",
           "format": "WEBP",
-          "bytes": 30434,
-          "sha256": "a7b169c306ce1822531f8ffa2d71f2ac0064ca4b59863a440c3cad2e5e2c3b3a",
-          "gitBlobSha": "c6ae0dfc1c57c4818d0e55eea242ec0cb4462787",
+          "bytes": 30376,
+          "sha256": "84bf7b775bf35f04ac87e452f2ac9a0ac56381f3eacd4c0894868d72a935fedd",
+          "gitBlobSha": "2907caf6fbf043a0b6ef1b11a41fc060ab2c287c",
           "dimensions": [
             360,
             640
@@ -849,13 +868,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/newt/yeongcha-sad-gemini-user-v01-transparent-v05-product.webp",
           "format": "WEBP",
-          "bytes": 610966,
-          "sha256": "cdb31139e100b5a9d42dd104e9fcfed7c2f15102ce99bfe3899abfde3cd0574e",
-          "gitBlobSha": "9fa700a3c3f12bfeec3281b0639dda4874abf68c",
+          "bytes": 610824,
+          "sha256": "3aedc63b92438d015c87352af3525c4fef7658763cf00934b842b7d3b4ce8ad7",
+          "gitBlobSha": "ee11412eb481c740e40d784fa5e7fb19fd0dd37f",
           "dimensions": [
             360,
             640
@@ -868,7 +887,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "34aa8bd7e537c6754b0dd7b327fcc174151e21e88cb61c3a4b2be6a971ca6478",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -939,9 +958,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 38802,
-          "sha256": "4056505e09534fff40f1c2ed9f861a19f0802fd9be71e1778fca79a89b4935fd",
-          "gitBlobSha": "f63fbb0c22f0e58d134ffe883047226cd79af3c9",
+          "bytes": 38184,
+          "sha256": "52a1560aa1c777ab775d856c63f9514c1d691d4c8aaf730112bccfc75ced4913",
+          "gitBlobSha": "d8c427196bc972fb7f6353af5db6e3f2bf722367",
           "dimensions": [
             360,
             640
@@ -953,13 +972,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/newt/yeongcha-serious-gemini-v01-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 781796,
-          "sha256": "f1575a503b0a72d83b9182e77137668afa649252458126670e6e0ad5c79e1a85",
-          "gitBlobSha": "dd4e51383f8d8a9d25a066697ea45ce4b9818136",
+          "bytes": 781620,
+          "sha256": "2e0a6e05789f103087637e7157e7dfd36cfe27a6db5898d1a4f51ff87d62c195",
+          "gitBlobSha": "d87e775a034c855ada6f66c0edb12fb8065dcdd8",
           "dimensions": [
             360,
             640
@@ -972,7 +991,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "0e94d855b99733e1ce839ab5cc1af28ffdaacf2812e729d62c127e626be6c355",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       },
       {
@@ -1043,9 +1062,9 @@
         "productStill": {
           "path": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01-transparent-v04-still.webp",
           "format": "WEBP",
-          "bytes": 37732,
-          "sha256": "0cd72d1c286210ab193372fdadf3961677223310437c5e016b03ede2aac771e4",
-          "gitBlobSha": "7bf6a89e8495da826e617aa97028efae7953d48c",
+          "bytes": 52720,
+          "sha256": "ed135509a0d6f02cfbf9fba618127a9d43482d06750ae919aa1bd708a3009a16",
+          "gitBlobSha": "d28a40c70e6c72a3fdea976248bdfc74ac7c26d0",
           "dimensions": [
             360,
             640
@@ -1057,13 +1076,13 @@
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
         "productApplied": true,
-        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시.",
+        "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/newt/yeongcha-signature-gemini-v01-transparent-v04-product.webp",
           "format": "WEBP",
-          "bytes": 784562,
-          "sha256": "9ff37ca76062b208e84a96add765faf0365405e0bf7cf914ebc48da9a1e8d6c8",
-          "gitBlobSha": "fbaf744806179e1bd0469957387eb097dd96d42d",
+          "bytes": 1163278,
+          "sha256": "f9cba777292d08d39c57366c176af90d8aeeebbe223b054908e244536d063b87",
+          "gitBlobSha": "8193129f97b2980516b6571b535ba8027a391c7c",
           "dimensions": [
             360,
             640
@@ -1076,7 +1095,7 @@
           "durationMs": 3000,
           "loop": "infinite",
           "sourceSha256": "e2609df34e030a99363f6968a0a2decedfddf1913d9feb9841ac3c866c9482d5",
-          "derivation": "투명 GIF 정본을 WebP q80(알파 100)으로 재압축. 크기·프레임·시간·반복 동일."
+          "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
         }
       }
     ],

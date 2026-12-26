@@ -185,10 +185,12 @@ test('campfire heroes keep a still cut from the same motion for every mood, regi
     const folder={fox:'moru-sol'}[id]||id,pilot=JSON.parse(read(`art-concepts/br-character/${folder}/manifest.json`)).motionPilot;
     for(const mood of ['base','happy','sad','serious','signature']){
       const still=PRODUCT_IMAGE_ROLES[`product.campfire.${id}.${mood}.still`],motion=PRODUCT_IMAGE_ROLES[`product.campfire.${id}.${mood}.motion`];
-      const entry=mood==='base'?pilot.campfireMotion:pilot.expressionMotions.find(x=>x.expression===mood),made=mood==='base'?entry:entry.productMotion;
+      const entry=mood==='base'?pilot.campfireMotion:pilot.expressionMotions.find(x=>x.expression===mood),made=entry.productMotion;
+      // 크기·바닥선을 맞춘 파생본만 싣는다. 반복을 고친 세 동작만 프레임 수가 다르다(12-26 승인)
+      const count={sprite:16,eutteum:36}[mood==='base'?id:'']??30;
       assert.equal('squad/'+still.slice(2),entry.productStill.path);assert.equal('squad/'+motion.slice(2),made.path);
       assert.equal(sha(still),entry.productStill.sha256);assert.equal(sha(motion),made.sha256);
-      assert.deepEqual([entry.productStill.dimensions,made.dimensions,made.frameCount,made.durationMs],[[360,640],[360,640],30,3000]);
+      assert.deepEqual([entry.productStill.dimensions,made.dimensions,made.frameCount,made.durationMs],[[360,640],[360,640],count,count*100]);
       assert.ok(shell.includes(`'${still}'`)&&!shell.includes(`'${motion}'`),id+mood);
       assert.ok(lazy.includes(`['${motion}', '${made.sha256.slice(0,16)}']`),'업데이트 때 내용을 가리는 해시: '+id+mood);
     }
