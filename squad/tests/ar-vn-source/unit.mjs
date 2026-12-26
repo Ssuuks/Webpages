@@ -374,8 +374,8 @@ test('P01 optional episode repairs preserve the established reveal and event con
  assert.doesNotMatch(text('br_mungchi_bond_02'),/오랜만에 하니까|하루/);
  for(const id of ['br_mungchi_bond_04','br_mungchi_bond_05'])
    assert.ok(byId.get(id).condition.children.some(c=>c.fact?.kind==='scene-seen'&&c.fact.id==='confession'),id);
- for(const id of ['br_bori_bond_01','br_bori_bond_05'])
-   assert.ok(byId.get(id).frames.every(f=>f.visual.background==='town-plaza'),id);
+ for(const [id,bg] of [['br_bori_bond_01','town-plaza'],['br_bori_bond_05','town-plaza-bench']])
+   assert.ok(byId.get(id).frames.every(f=>f.visual.background===bg),id);
  assert.match(text('br_fox_daily_13'),/내기에서 지면/);
  assert.doesNotMatch(text('br_fox_daily_13'),/오늘은 내가 졌어요/);
 });
@@ -434,7 +434,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
  assert.ok(fox.frames[1].effects.some(x=>x.type==='shake'));
  assert.equal(fox.frames[2].visual.actors[0].art,'clean:fox');
  assert.equal(photo.frames[1].type,'center_text');
- assert.equal(photo.frames[1].visual.background,'town-plaza');
+ assert.equal(photo.frames[1].visual.background,'town-plaza-open');
  assert.ok(photo.frames.slice(0,2).every(f=>f.visual.cg==='mungchi-bond02-old-photo'&&!f.visual.actors.length));
  assert.match(photo.frames[2].text,/언제였는진 모르겠어/);
  assert.equal(empty.frames[0].type,'center_text');
@@ -457,7 +457,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 4, "bori-bond02-record", "town-infirmary", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
+ const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 4, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);

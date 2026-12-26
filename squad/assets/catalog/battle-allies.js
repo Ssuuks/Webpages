@@ -30,7 +30,7 @@ export function bodyWeaponId(rosterKey) {
 // The two chosen guns have their own attack types: heroes and arcs of the 'rifle'/'shotgun' types keep their affinity when a gun is tuned.
 const guns = [
   { key: 'rifle', type: 'light', hz: 10, range: 30, pad: 0.42, speed: 45, coef: GUN_ROUND.rifle },
-  { key: 'shotgun', type: 'body-shotgun', hz: 4, range: 16, pad: 0, spread: 12, speed: 40, sweep: 2, coef: GUN_ROUND.shotgun, pierce: GUN_PIERCE.shotgun },
+  { key: 'shotgun', type: 'body-shotgun', hz: 2.8, range: 16, pad: 0, spread: 12, speed: 40, sweep: 2, coef: GUN_ROUND.shotgun, pierce: GUN_PIERCE.shotgun },
   { key: 'marksman', type: 'body-rifle', hz: 3, range: 40, pad: 0.12, speed: 120, coef: GUN_ROUND.marksman },
 ];
 const profiles = ['pierce'];

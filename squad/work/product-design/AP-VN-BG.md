@@ -178,7 +178,16 @@
 
 ## BG12 이야기 일러스트 합성용 배경과 콩이 벽 그림
 
-[#721](https://github.com/Ssuuks/Webpages/pull/721) 작업에 사용한 배경은 [manifest.json](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/manifest.json)에 시간대와 장면별로 기록했다. 그림은 확대·흐림·인물 합성 전의 무손실 원본이다. 게임은 BG11의 배경을 계속 사용한다.
+[#721](https://github.com/Ssuuks/Webpages/pull/721) 작업에 사용한 배경은 [manifest.json](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/manifest.json)에 시간대와 장면별로 기록했다. 그림은 확대·흐림·인물 합성 전의 무손실 원본이다. 2026-12-26 사용자 지시로 네 장을 제품용으로 압축해 해당 인연 장면의 배경에 연결했다. 일러스트가 나오기 전후의 대화도 같은 장소와 시간으로 보인다.
+
+| 배경 키 | 원본 | 장면 |
+|---|---|---|
+| `town-infirmary-window` | `bori-infirmary-day` | `br_bori_bond_02` |
+| `town-plaza-bench` | `bori-plaza-day` | `br_bori_bond_05` |
+| `town-plaza-open` | `mungchi-plaza-day` | `br_mungchi_bond_02` |
+| `town-training-dusk` | `moru-training-dusk` | `br_fox_bond_05` |
+
+이 네 장면은 위 BG11 표보다 이 표가 우선한다. #721의 일러스트 6장 교체는 별도로 연결한다.
 
 | 낮 · 보건소 창가 | 낮 · 광장 벤치 뒤 | 낮 · 광장 전신 구도 | 해질녘 · 훈련장 |
 |---|---|---|---|
