@@ -203,7 +203,7 @@ test('the campfire hero starts from the first frame, keeps playing across redraw
   paintCamp(a,'bori','happy');assert.equal(a.src,camp('bori','happy','still'));wait();await done(-1,false);assert.equal(a.src,camp('bori','happy','still'),'못 받으면 정지 컷');
   const n=loads.length;paintCamp(a,'bori','sad',()=>true);wait();assert.equal(a.src,camp('bori','sad','still'));assert.equal(loads.length,n,'저사양 · 동작 줄이기');
   assert.equal(paintCamp(a,'folk','base'),false);assert.equal(a.hidden,true);
-  assert.deepEqual([campMood(),campMood({hurt:true}),campMood({hurt:true,alarm:true}),campMood({alarm:true,talked:true}),campMood({talked:true,story:true})],['base','sad','serious','happy','signature']);
+  assert.deepEqual([campMood(),campMood({alarm:true}),campMood({alarm:true,talked:true}),campMood({talked:true,story:true})],['base','serious','happy','signature']);
 }));
 
 test('result motions are fetched one at a time during battle, and stop when stilled or no longer needed',()=>bustStage(async({img,loads,done,wait})=>{
@@ -221,7 +221,7 @@ test('the hero-motion setting reaches every bust screen, not only the campfire',
   const calls=main.match(/paintBust\((?:[^()]|\([^()]*\))*\)/g).filter(c=>!c.startsWith('paintBust(id'));
   assert.match(main,/paintCamp\(campActor,id,.*,stillHero\)/);
   assert.equal(calls.length,3);for(const c of calls)assert.match(c,/stillHero\)$/);
-  assert.equal(main.match(/still: stillHero,\n  data:/g).length,2,'수비대 · 방어 시설 화면');
+  assert.equal(main.match(/still: stillHero,\n  data:/g).length,1,'마을 방어 화면');
 });
 
 test('defense guides show only joined speakers; results stand the speaker or the acting hero with the outcome mood',()=>bustStage(({img})=>{
@@ -236,7 +236,7 @@ test('defense guides show only joined speakers; results stand the speaker or the
     el=line();b=img();resultGuide(el,b,RAID_LINES.won,'주민',{still,actor:'nabi',won:true});
     assert.equal(b.src,role('nabi','happy','still'));assert.equal(el.children.length,2,'주민 대사에는 주민 얼굴');
     b=img();resultGuide(el,b,RAID_LINES.lost,'보리',{still,joined:true,actor:'nabi'});assert.equal(b.src,role('bori','sad','still'));
-    b=img();resultGuide(el,b,RAID_LINES.hurt,'주민',{still,actor:''});assert.equal(b.hidden,true);
+    b=img();resultGuide(el,b,RAID_LINES.won,'주민',{still,actor:''});assert.equal(b.hidden,true);
     for(const L of Object.values(RAID_LINES))if(L.mood)assert.ok(role(L.who,L.mood,'motion'),L.who+L.mood);
   }finally{globalThis.document=oldDoc;}
 }));

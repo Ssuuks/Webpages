@@ -131,7 +131,7 @@ cases.extend([
         {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-hq", "count": 0},
     ]},
     {"name": "p02-village-volunteers", "scene": "narrative-scene:raid_form", "sizes": all_sizes, "steps": [
-        {"text": "우리 아직 경비대 없지?", "background": "town-night", "actor": "mungchi", "count": 1},
+        {"text": "우리 아직 경비대 없지?", "background": "town-night", "actor": "mungchi", "count": 1, "framing": "upper"},
         {"text": "출격을 말렸던 주민이 먼저 손을 들었다.", "background": "town-night", "actor": "resident", "count": 1},
         {"text": "멀리 가는 건 여전히 싫어요. 그래도 여긴 제 집이잖아요.", "background": "town-night", "actor": "resident", "count": 1},
         {"text": "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.", "cg": "p02-village-volunteers", "fallback": "town-night", "count": 0},

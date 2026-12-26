@@ -139,7 +139,6 @@ export function reduceVillage(state,ctx,cmd,wallet){
           !count(cmd.expectedDay)||cmd.expectedDay!==state.town.day)return reject('STALE_DAY');
         if(state.town.day>=dayMax)return reject('OVERFLOW');
         T.bumpDay(d);
-        step('M03',{type:'heal-sortie'});
         D.dayDeco(d,news,n=>money(W.parts,n,'festival',{day:d.town.day}));
         S.daySend(d,news,(x,coin,sig,parts)=>{
           const meta={to:x.to,mate:x.id,at:x.at,day:d.town.day};

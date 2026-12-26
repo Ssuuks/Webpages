@@ -32,7 +32,7 @@ test('G01 launch options and real campaign terminal after JSON restore',()=>{
   for(let i=0;i<4&&!a.result();i++){a.step({tx:0});b.step({tx:0});}
   assert.equal(a.result()?.outcome,'lost');assert.deepEqual(a.checkpoint(),b.checkpoint());assert.deepEqual(a.settlementFacts(),b.settlementFacts());assert.equal(a.settlementFacts().grade,bossGrade(lv.tag));
 });
-test('G03 36 D8 rows, front, repair, leader and layout',()=>{
+test('G03 D8 rows, front, leader and layout',()=>{
   for(let c=1;c<=3;c++)for(let k=1;k<=12;k++){
     const row=raidRow(c,k);assert.ok(row.n>0);assert.ok(raidPlan(k,c).length>0);
     const lv=buildRaid(k,c),s=newRaid({k,c,n:120,gun:3,armor:3,fixedFront:true,facilities:layout,units:[{cls:'engineer',grade:1}],lead:{id:'mungchi'}});
@@ -41,13 +41,12 @@ test('G03 36 D8 rows, front, repair, leader and layout',()=>{
     assert.deepEqual(s.raid.facilities.map(f=>f.id),ids);assert.equal(s.raid.facilities[7].state,'INACTIVE');assert.ok(s.raid.wall>0);
   }
   const base={k:1,c:1,n:120,gun:3,armor:3,facilities:layout};assert.ok(newRaid(base).rows.length>0);
-  const repair=newRaid({...base,fix:true,fixedFront:true});assert.equal(repair.raid.front,undefined);assert.ok(repair.rows.length>0);
 });
 test('G03 duplicate barricade scopes, inactive vs broken',()=>{
   const fac=(state,lv)=>({def:'bfacility:barricade',lv,state,dur:state==='BROKEN'?0:10,durMax:10,broke:state==='BROKEN'?{t:1,why:'breach'}:null});
   const result={runId:'r',mode:{kind:'defense',level:5,cycle:1,grade:'elite'},outcome:'won',troops:{start:10,end:2},kills:{byDef:{'bfoe:grunt':2,'bboss:desert':1}},facilities:[fac('INACTIVE',2),fac('BROKEN',1)]};
   const sources=[{id:'barricade',scope:'town',def:'bfacility:barricade',level:2},{id:'run-wall',scope:'run-only',def:'bfacility:barricade',level:1}];
-  assert.equal(raidSettlementFacts(null,sources,{k:1,fix:false}),null);const facts=raidSettlementFacts(result,sources,{k:1,fix:false});assert.equal(facts.kills,2);assert.equal(facts.townFacilities[0].state,'INACTIVE');assert.equal(facts.runOnlyFacilities[0].state,'BROKEN');assert.ok(Object.isFrozen(facts.runOnlyFacilities[0]));assert.throws(()=>raidSettlementFacts(result,sources.slice(0,1),{k:1,fix:false}),/mismatch/);
+  assert.equal(raidSettlementFacts(null,sources,{k:1}),null);const facts=raidSettlementFacts(result,sources,{k:1});assert.equal(facts.kills,2);assert.equal(facts.townFacilities[0].state,'INACTIVE');assert.equal(facts.runOnlyFacilities[0].state,'BROKEN');assert.ok(Object.isFrozen(facts.runOnlyFacilities[0]));assert.throws(()=>raidSettlementFacts(result,sources.slice(0,1),{k:1}),/mismatch/);
 });
 test('G03 actual fixed-front terminal ledger and no checkpoint',()=>{
   const opt={k:1,c:1,n:120,gun:3,armor:3,fixedFront:true,facilities:layout,units:[{cls:'engineer',grade:1}]};

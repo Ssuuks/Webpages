@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {Worker,isMainThread,parentPort} from 'node:worker_threads';
 import {availableParallelism} from 'node:os';
 import {createProductBattleContent} from '../../assets/battle/product.js';
+import {START_N} from '../../assets/core.js';
 import {C1_LEVELS,P01_END,c1BossDef,isMidBossDef} from '../../assets/c1.js';
 import {standardFormations} from '../../tools/combat-stage-recipes.mjs';
 import {playStage} from '../../tools/map-type-check.mjs';
@@ -13,9 +14,11 @@ if(!isMainThread){
   const content=await createProductBattleContent();
   parentPort.on('message',job=>{
     if(!job)return parentPort.close();
-    const {L,hold,unit='medic',gun}=job,f=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout;
+    const {L,hold,unit='medic',gun,hero,half}=job,b=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout;
+    // half = a squad with half of the upgrades a normal player owns there (L70: 22 troops, fire 5, captain Lv2)
+    const f=half?{start:START_N+2*Math.floor((b.start-START_N)/4),fire:Math.floor(b.fire/2),hero:{id:hero??b.hero.id,lv:Math.max(1,Math.floor(b.hero.lv/2))}}:{...b,hero:hero?{...b.hero,id:hero}:b.hero};
     const r=playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit,hold,...(gun?{weapon:gun}:{})});
-    parentPort.postMessage({L,hold,unit,gun,won:r.won,left:r.left,troops:r.troops,seconds:r.seconds});
+    parentPort.postMessage({L,hold,unit,gun,hero,won:r.won,left:r.left,troops:r.troops,seconds:r.seconds});
   });
   parentPort.postMessage(null);
 }else{
@@ -50,5 +53,14 @@ if(!isMainThread){
     const still=[30,35,56,58,61,64,65,66,69,70,73,74,84,88,92,93,95,96,101,103,104,106,109,114],moving=[35,70,88,95,106,109];
     const runs=await play([...still.flatMap(L=>['shotgun','marksman'].flatMap(gun=>[[0,'sniper'],[-3,'medic'],[3,'medic']].map(([hold,unit])=>({L,hold,unit,gun})))),...moving.map(L=>({L,hold:null}))]);
     assert.deepEqual(runs.filter(r=>r.hold===null?!r.won:r.won).map(r=>`L${r.L} ${r.gun} ${r.unit}@${r.hold} ${r.left}/${r.troops}`),[]);
+  });
+  // 2026-12-26 review: with the gun roles split, a weakly upgraded squad lost roads that 산탄총 used to carry. The gun that fits must
+  // still carry it, and the two late bosses must fall to each gun with standard upgrades.
+  test('a half-upgraded squad still clears with the gun that fits; late bosses fall to every gun',async()=>{
+    const half=[[49,'mungchi'],[59,'mungchi'],[70,'fox'],[71,'mungchi'],[75,'mungchi'],[87,'mungchi'],[107,'mungchi'],[115,'mungchi']];
+    const runs=await play([...half.flatMap(([L,hero])=>['rifle','shotgun','marksman'].map(gun=>({L,hold:null,gun,hero,half:true}))),...[104,109].flatMap(L=>['rifle','shotgun','marksman'].map(gun=>({L,hold:null,gun,hero:'bori'})))]);
+    assert.deepEqual(half.filter(([L])=>!runs.some(r=>r.L===L&&r.won)).map(([L])=>L),[]);
+    assert.ok(runs.find(r=>r.L===70&&r.gun==='shotgun').won);
+    assert.deepEqual(runs.filter(r=>r.L===104||r.L===109).filter(r=>!r.won).map(r=>`L${r.L} ${r.gun}`),[]);
   });
 }

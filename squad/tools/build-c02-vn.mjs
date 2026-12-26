@@ -125,7 +125,9 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
         const texts=beatsOf(who,x.text), beats=f.beats??{};
         if(Object.keys(beats).some(k=>!(Number(k)<texts.length)))throw Error('Unknown C02 beat: '+s.id+' '+x.text);
         return texts.map((text,i)=>{
-          const cue=i===0||!f.cue?{...f.cue,...beats[i]?.cue}:{...beats[i]?.cue};
+          // Effects fire once, but a close shot holds until the speaker finishes or the beat is restaged.
+          const held=f.cue?.framing&&!beats[i]?.actors?{framing:f.cue.framing}:{};
+          const cue=i===0||!f.cue?{...f.cue,...beats[i]?.cue}:{...held,...beats[i]?.cue};
           if(Object.keys(cue).some(k=>!cueKeys.has(k)))throw Error('Invalid C02 cue: '+s.id);
           return {who,text,...cue,visual:visualFor(beats[i]??{})};
         });

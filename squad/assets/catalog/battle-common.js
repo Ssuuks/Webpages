@@ -9,8 +9,8 @@ const affinity = [
   // The squad's chosen guns only (2026-12-26 user decision: each gun has its own character, 기관단총 = 'light' is the plain reference).
   // 소총 takes down shields and brutes but is weak on a crowd and on doors; 산탄총 breaks crowds and doors but is weak on shields and brutes.
   // Last column: bosses, apart from brutes, so the elite role does not decide every boss fight.
-  ['body-rifle', 0.9, 1.8, 1.6, 0.85, 1.2],
-  ['body-shotgun', 2.1, 0.6, 0.9, 2.2, 1.6],
+  ['body-rifle', 0.9, 1.8, 1.6, 0.85, 1.1],
+  ['body-shotgun', 2.1, 0.6, 0.9, 2.2, 1.8],
   ['heavy', 0.8, 1.2, 1.5, 1.5],
   ['sniper', 1.2, 1.5, 1.3, 0.5],
 ];

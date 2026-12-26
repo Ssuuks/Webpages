@@ -1,6 +1,7 @@
 /* Static village illustration + unlocked functional menus. No map engine,
    object placement, camera, geometry or new progress state. */
-import { BUILDINGS, townDay, townStageInfo, dayPhase } from './town.js';
+import { guardOn, guardN } from './guard.js';
+import { BUILDINGS, townPop, townDay, townStageInfo, dayPhase } from './town.js';
 import { alertAt } from './alerts.js';
 import { labOpen } from './lab.js';
 import { boardOpen } from './fieldview.js';
@@ -46,8 +47,9 @@ export const PAST_TYPES = Object.freeze([{id:'story',label:'본편'},{id:'villag
 const archiveTown = new Set([
   'raid_form','br_p02_chief','c1p03_ep3','c1p03_ep7',
   'br_eutteum_pair_mungchi_01','c02p01_slot2','c02p01_meal','br_click_settle',
-  'c02p03_dispatch','c02p03_relics','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
-  'c02p04_slot3','br_cat_daily_19','c02p05_research','br_click_pair_penguin_01'
+  'c02p03_dispatch','c02p03_kong','c02p03_relics','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
+  'c02p04_half','c02p04_slot3','c02p04_watch','c02p05_guest','br_cat_daily_19',
+  'c02p06_bite','c02p06_late','c02p05_research','br_click_pair_penguin_01'
 ]);
 const conditionLeaves = c => c?.children ? c.children.flatMap(conditionLeaves) : c ? [c] : [];
 /** 이미 본 특별·동료 대화는 모닥불의 해당 동료에서 다시 볼 수 있다. */
@@ -132,7 +134,7 @@ export function villageGroups(d, flags = {}) {
   if(flags.endlessMapOpen)ops.tabs.push(tab('dawn','원정','scrDawn'));
   if(flags.ammoOpen===false)training.tabs=training.tabs.filter(t=>t.id!=='ammo');
   if(labOpen(d))training.tabs.push(tab('lab','연구','scrLab'));
-  if(flags.guardOpen)ops.tabs.push(tab('guard','수비대','scrGuard'),tab('fort','방어 시설','scrFort'));
+  if(flags.guardOpen)ops.tabs.push(tab('guard','마을 방어','scrRaid'));
   if(flags.petOpen)ops.tabs.push(tab('pet','호출·파견','scrPet'));
   return groups;
 }
@@ -169,6 +171,8 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     root.dataset.phase=dayPhase(d).id;
     $('townStage').textContent=settled?biomeOf(P01_END).name:'정착 전'; // 첫 정착지(P01 끝 지역) 이름
     $('townDay').textContent=(townDay(d)+1)+'일째 · '+dayPhase(d).name;
+    $('townPop').hidden=!settled;
+    $('townPop').textContent='주민 '+townPop(d).toLocaleString('ko')+'명'+(guardOn(d)?' · 수비대 '+guardN(d).toLocaleString('ko')+'명':'');
     const groups=villageGroups(d,flags);
     const groupAlert=g=>alertAt(alerts,g.id);
     $('townNext').textContent=settled?'마을에서 이용할 장소를 선택하세요':'';

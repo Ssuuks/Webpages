@@ -10,12 +10,32 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
 const read=p=>readFileSync(resolve(root,p));
 const delivery=JSON.parse(read('squad/art-concepts/ART-DELIVERY.json'));
 const sha=(bytes,algorithm='sha256')=>createHash(algorithm).update(bytes).digest('hex');
-test('44 full-body poses have distinct files, matching delivery and source hashes',()=>{
+// Alpha can be carried by either extended WebP (VP8X) or lossless simple WebP (VP8L).
+function assertAlphaWebp(bytes,width,height){
+ assert.equal(bytes.toString('ascii',0,4),'RIFF');
+ assert.equal(bytes.toString('ascii',8,12),'WEBP');
+ const kind=bytes.toString('ascii',12,16);
+ if(kind==='VP8L'){
+  assert.equal(bytes[20],0x2f);
+  const flags=bytes.readUInt32LE(21);
+  assert.ok(flags&(1<<28),'alpha channel');
+  assert.equal((flags&0x3fff)+1,width);
+  assert.equal(((flags>>>14)&0x3fff)+1,height);
+ }else{
+  assert.equal(kind,'VP8X');
+  assert.ok(bytes[20]&0x10,'alpha channel');
+  assert.equal(bytes.readUIntLE(24,3)+1,width);
+  assert.equal(bytes.readUIntLE(27,3)+1,height);
+ }
+}
+
+test('44 hero poses and chief serious have distinct files, matching delivery and source hashes',()=>{
   const keys=['happy','sad','serious','signature'], hashes=new Set();
-  assert.equal(Object.keys(VN_POSE_ART).length,11);
+  assert.equal(Object.keys(VN_POSE_ART).length,12);
   for(const [actor,slots] of Object.entries(VN_POSE_ART)){
-    assert.deepEqual(Object.keys(slots).sort(),[...keys].sort());
-    for(const key of keys){
+    const expected=actor==='chief'?['serious']:keys;
+    assert.deepEqual(Object.keys(slots).sort(),[...expected].sort());
+    for(const key of expected){
       const assetKey='fullbody.'+actor+'.vn.pose.'+key;
       const binding=delivery.bindings.find(x=>x.assetKey===assetKey);
       assert.equal(binding?.status,'APPROVED_ASSET');
@@ -26,11 +46,7 @@ test('44 full-body poses have distinct files, matching delivery and source hashe
       const bytes=read(asset.file.path);
       assert.equal(sha(bytes),asset.file.sha256);
       assert.equal(sha(Buffer.concat([Buffer.from('blob '+bytes.length),Buffer.from([0]),bytes]),'sha1'),asset.file.gitBlobSha);
-      assert.equal(bytes.toString('ascii',0,4),'RIFF');
-      assert.equal(bytes.toString('ascii',12,16),'VP8X');
-      assert.ok(bytes[20]&0x10,'alpha channel');
-      assert.equal(bytes.readUIntLE(24,3)+1,asset.file.width);
-      assert.equal(bytes.readUIntLE(27,3)+1,asset.file.height);
+      assertAlphaWebp(bytes,asset.file.width,asset.file.height);
       assert.ok(!hashes.has(asset.file.sha256),'duplicate image');
       hashes.add(asset.file.sha256);
       const source=asset.review.reviewedSourceRefs[0];
@@ -38,7 +54,7 @@ test('44 full-body poses have distinct files, matching delivery and source hashe
       assert.equal(sha(read(source.path)),sourceSlot.sourceSha256);
     }
   }
-  assert.equal(hashes.size,44);
+  assert.equal(hashes.size,45);
 });
 test('poses follow the speaker and preserve explicit art, motion and CG',()=>{
   const visual={actors:[{who:'mungchi',art:'clean:mungchi'},{who:'bori',art:'clean:bori'}]};
@@ -145,4 +161,86 @@ test('Mungchi VN has a normalized neutral and four poses, while join and portrai
   assert.deepEqual(s.normalizedFrom.offset,d.offset);
   assert.equal(sha(read(s.normalizedFrom.path)),s.normalizedFrom.sha256);
  }
+});
+
+test('Bangul, Iseul and Yeongcha use new static VN-only proportion sets, keeping join art and original sources',async()=>{
+ const {JOIN_ART}=await import('../../assets/join-art.js');
+ const limits={penguin:[1390,1470],sprite:[1360,1460],newt:[1470,1520]};
+ const ship=read('squad/sw.js').toString();
+ for(const [actor,[min,max]] of Object.entries(limits)){
+  const m=JSON.parse(read('squad/art-concepts/br-character/'+actor+'/vn-pose-manifest.json'));
+  const base=m.normal.vnDerived;
+  assert.equal(VN_STILLS[actor],JOIN_ART[actor].still);
+  assert.equal(sha(read(m.normal.path)),m.normal.sha256);
+  assert.equal(resolvePoseArt('clean:'+actor),VN_DIALOGUE_BASE_ART[actor]);
+  for(const [expression,s] of [['base',base],...Object.entries(m.slots)]){
+   const path='./'+s.path.slice(6), bytes=read(s.path);
+   assert.equal(sha(bytes),s.sha256);
+   assert.equal(sha(read(s.sourcePath)),s.sourceSha256);
+   assert.deepEqual(s.dimensions,[1024,1536]);
+   assertAlphaWebp(bytes,1024,1536);
+   assert.match(s.generatedPngSha256,/^[0-9a-f]{64}$/);
+   const [x0,y0,x1,y1]=s.opaqueBoundsAlpha128;
+   assert.ok(x0>0&&y0>0&&x1<1024&&y1<1536);
+   assert.ok(y1-y0>=min&&y1-y0<max);
+   assert.equal(s.anchor.y,y1-1);
+   assert.ok(ship.includes("'"+path+"'"));
+   const binding=delivery.bindings.find(x=>x.assetKey===s.assetKey);
+   const asset=delivery.assets.find(x=>x.assetId===binding.assetId);
+   assert.equal(asset.file.path,s.path);
+   assert.equal(asset.file.sha256,s.sha256);
+   if(expression==='base')assert.equal(path,VN_DIALOGUE_BASE_ART[actor]);
+   else{
+    assert.equal(path,VN_POSE_ART[actor][expression]);
+    assert.equal(sha(read(s.referencePose.path)),s.referencePose.sha256);
+   }
+  }
+ }
+});
+
+test('chief serious resolves independently and is staged in the four grave C02 scenes',async()=>{
+ const p=VN_POSE_ART.chief.serious;
+ const base=VN_FULLBODY_ART.chief;
+ const actor=poseVisual({actors:[{who:'chief',art:'clean:chief'}]},{who:'chief',expression:'serious'}).actors[0];
+ assert.equal(resolvePoseArt(actor.art),p);
+ assert.equal(resolvePoseArt(actor.fallbackArt),base);
+ assert.equal(resolvePoseArt('fullbody.chief.vn.pose.happy'),base);
+ assert.ok(read('squad/sw.js').toString().includes(p));
+ const {C02_PREVIEW_REGIONS}=await import('../../assets/catalog/c02-vn.generated.js');
+ const grave=new Set();
+ for(const s of C02_PREVIEW_REGIONS.flatMap(r=>r.scenes))for(const f of s.frames)
+  for(const a of f.visual.actors??[])if(a.who==='chief'){assert.equal(a.expression,'serious',s.id);grave.add(s.id);}
+ assert.deepEqual([...grave].sort(),['c02p05_records','chief56','deulkkak','ending2']);
+});
+
+test('Kongi ships as a small standee, only where the text has her awake, and keeps the canon original out of the product',async()=>{
+ const sw=read('squad/sw.js').toString();
+ const canon=JSON.parse(read('squad/art-concepts/br-character/kongi/canon-manifest.json')).asset;
+ assert.equal(sha(read(canon.path)),canon.sha256);
+ assertAlphaWebp(read(canon.path),...canon.dimensions);
+ assert.ok(!sw.includes(canon.path.slice(6)));
+ const m=JSON.parse(read('squad/art-concepts/br-character/kongi/vn-pose-manifest.json')),s=m.normal.vnDerived;
+ const path='./'+s.path.slice(6),bytes=read(s.path);
+ assert.equal(sha(bytes),s.sha256);
+ assert.equal(sha(read(s.sourcePath)),s.sourceSha256);
+ assertAlphaWebp(bytes,1024,1536);
+ assert.equal(resolvePoseArt('kongi'),path);
+ assert.ok(sw.includes("'"+path+"'"));
+ assert.ok(!Object.hasOwn(VN_POSE_ART,'kongi'));
+ // she never speaks: the player keys listener dimming on the speaker name, so she has none
+ const {WHO}=await import('../../assets/story.js');
+ assert.ok(!WHO.kongi);
+ assert.match(read('squad/assets/vn-player.js').toString(),/vn-listening'.*safeName\(img\.dataset\.actor\)/);
+ const binding=delivery.bindings.find(x=>x.assetKey===s.assetKey);
+ assert.equal(binding?.status,'APPROVED_ASSET');
+ assert.equal(delivery.assets.find(x=>x.assetId===binding.assetId)?.file.sha256,s.sha256);
+ const {C02_PREVIEW_REGIONS}=await import('../../assets/catalog/c02-vn.generated.js');
+ const seen=new Set();
+ for(const scene of C02_PREVIEW_REGIONS.flatMap(r=>r.scenes))for(const f of scene.frames){
+  if(!(f.visual.actors??[]).some(a=>a.who==='kongi'))continue;
+  seen.add(scene.id);
+  // a close shot is scaled for people and would push her off screen
+  assert.ok(!f.framing,scene.id);
+ }
+ assert.deepEqual([...seen].sort(),['c02p03_kong','c02p06_bite','parade']);
 });

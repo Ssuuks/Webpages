@@ -182,7 +182,7 @@ test('전격탄 second evolution reaches at most three other foes from the struc
 test('gun affinity belongs to the chosen guns only: heroes, arcs and everything else keep the shared rifle and shotgun rows',()=>{
   const row=t=>{const {attack,...r}=content.l2.require('l2affinity',content.affinity).data.rows.find(r=>r.attack==='l2attack:'+t);return JSON.parse(JSON.stringify(Object.values(r)));};
   assert.deepEqual(row('rifle'),[1,1.2,1.2,1]);assert.deepEqual(row('shotgun'),[1.5,.7,1,1.5]);
-  assert.deepEqual(row('body-rifle'),[.9,1.8,1.6,.85,[{label:'boss',value:1.2}]]);assert.deepEqual(row('body-shotgun'),[2.1,.6,.9,2.2,[{label:'boss',value:1.6}]]);
+  assert.deepEqual(row('body-rifle'),[.9,1.8,1.6,.85,[{label:'boss',value:1.1}]]);assert.deepEqual(row('body-shotgun'),[2.1,.6,.9,2.2,[{label:'boss',value:1.8}]]);
   for(const t of ['light','heavy','sniper'])assert.equal(row(t).length,4,t);   // only the two chosen guns count a boss apart
   for(const a of content.l2.list('l2ability'))if(String(a.data.attackType).startsWith('l2attack:body-'))
     assert.ok(content.battle.list('bweapon').some(w=>[w.data.template,...w.data.profiles.map(p=>p.template)].includes(a.id.split('~')[0])),a.id);   // ~xN = the same gun split for a large squad
@@ -216,5 +216,5 @@ test('보스는 거구와 따로 센다: 총 상성만, 다른 공격은 그대�
     const src=l2.spawn(still('squad','ally',0,0,{attack:100,abilities:[{ability:ab,auto:false,riders:[]}]})),id=l2.spawn(still(label,'enemy',0,3,{defense:'large',r:1.8}));
     l2.activate(src,ab);for(let i=0;i<40;i++)l2.step();return 1e7-l2.entity(id).hp;};
   near(hit('rifle','boss')/hit('rifle','foe'),1,'smg');
-  near(hit('shotgun','boss')/hit('shotgun','foe'),1.6/.9,'shotgun');near(hit('marksman','boss')/hit('marksman','foe'),1.2/1.6,'rifle');
+  near(hit('shotgun','boss')/hit('shotgun','foe'),1.8/.9,'shotgun');near(hit('marksman','boss')/hit('marksman','foe'),1.1/1.6,'rifle');
 });

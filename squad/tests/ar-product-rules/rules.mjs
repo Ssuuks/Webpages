@@ -68,7 +68,6 @@ test('마을은 자재를 얻은 L45, 전기가 들어온 L95, 2장 엔딩에 �
   assert.equal(T.townStage(cleared(1)), T.townStage(cleared(3)));
   for (const L of [45, 95]) {
     assert.equal(S.capStage(at(L)), 1);
-    assert.equal(D.facSlots(at(L)), D.facSlots(at(15)));
     assert.equal(G.unitSlots(at(L)), G.unitSlots(at(15)));
   }
 });
@@ -111,80 +110,34 @@ test('막을 확률: 다섯 점(0.6 → 20% · 0.8 → 45% · 1.0 → 70% · 1.2
   for (let r = 0, prev = -1; r <= 1.6; r += 0.01) { const p = D.raidOdds(r); assert.ok(p >= prev); prev = p; }
 });
 
-test('위협은 그 행렬 기본 수비대 전투력 ÷ 1.2 — 기본 수비대는 시설 없이 90%, 뒤로 갈수록 크다', () => {
-  for (const [c, k] of [[1, 1], [1, 6], [1, 9], [1, 12], [2, 4], [3, 12]]) {
-    const row = C.raidRow(c, k), d = upTo(33);
-    d.guard = { n: row.n, hurt: 0, heal: 0, gun: row.gun, armor: row.armor, units: row.units.map((u, i) => ({ id: 'u' + i, cls: u.cls, grade: u.grade, xp: 0, lv: 1, kit: '', hurt: 0 })), kits: {}, bp: {}, open: [], uid: 9 };
-    d.fort = { fac: {}, scar: [], sleep: 0, fixed: {} };
-    const a = D.autoCalc(d, c, k, {});
-    assert.ok(near(a.R, D.DEF.r0) && near(a.p, 0.9) && a.T > 0, `c${c} k${k} R ${a.R}`);
+test('자동 방어: 기준 수비대는 시설 없이 R = r0, 시설과 유리한 분대가 확률을 올린다', () => {
+  for (let c = 1; c <= 2; c++) for (let k = 1; k <= 12; k++) {
+    const row = C.raidRow(c, k), P = D.powerOf(row, D.raidKinds(c, k, row.units.some((u) => u.cls === 'scout'))).P;
+    assert.ok(near(P / D.threatOf(c, k), D.DEF.r0), `${c}장 ${k}번째`);
+    assert.ok(row.front.wave > 0 && row.front.boss > 0, `${c}장 ${k}번째 세기`);
   }
   const all = Array.from({ length: 12 }, (_, i) => D.threatOf(1, i + 1));
   assert.ok(all[11] > 5 * all[0], all.join(' '));
-});
-
-test('방어 시트의 셈 글에 적힌 수가 그대로 셈이다', () => {
-  const d = withTower();
-  d.coins = 99999;
+  const d = withTower(), p0 = D.autoCalc(d, 1, 2);
+  assert.ok(near(p0.R, (p0.P + p0.Q) / p0.T) && near(p0.p, D.raidOdds(p0.R)));
   D.ensureFort(d).fac.barricade = 1;
-  const a = D.autoCalc(d, 1, 6, { guard: 1, ammo: 1 });
-  const nums = (re) => { const m = a.line.match(re); assert.ok(m, `${re} — ${a.line}`); return m.slice(1).map(Number); };
-  const [n] = nums(/병력 (\d+)명/), [, gun] = nums(/총 (\d+)단계 ([\d.]+)/), [, armor] = nums(/방탄 (\d+)단계 ([\d.]+)/);
-  const [fac] = nums(/시설 ([\d.]+)/), [threat, R0] = nums(/위협 (\d+) = ([\d.]+)/), [R, pct] = nums(/R ([\d.]+) → 막을 확률 (\d+)%/);
-  const share = /분대 ([\d.]+)/.test(a.line) ? nums(/분대 ([\d.]+)/)[0] : 1;
-  assert.equal(n, d.guard.n - G.hurtN(d));
-  assert.ok(Math.abs((n * gun * armor * share + fac) / threat - R0) < 0.03, a.line);
-  assert.ok(near(a.R0, (a.P + a.Q) / a.T));
-  assert.deepEqual([R0, R, pct], [+a.R0.toFixed(2), +a.R.toFixed(2), Math.round(100 * a.p)]);
-  assert.ok(near(a.R - a.R0, 0.15), '임시 경비 0.10 + 탄약 0.05');
-  assert.match(a.line, /임시 경비 \+0\.10 · 탄약 \+0\.05/);
-  assert.ok(near(a.p, D.raidOdds(a.R)));
+  const p1 = D.autoCalc(d, 1, 2); assert.ok(p1.R > p0.R);
+  const good = D.powerOf({ n: 10, gun: 1, armor: 1, units: [{ cls: 'sniper', grade: 1 }] }, D.raidKinds(1, 2)), plain = D.powerOf({ n: 10, gun: 1, armor: 1, units: [{ cls: 'medic', grade: 1 }] }, D.raidKinds(1, 2));
+  assert.ok(good.P > plain.P, '거구 행렬에는 저격조가 유리하다');
 });
 
-// 2026-12-25 사용자 결정: 지면 이길 때까지 다시 막는다. 거듭 져도 고장 · 홀린 주민 · 쉬는 조가 쌓이지 않고 감시탑(자동 방어)은 남는다.
-test('지면 R에 따라 잃는다: 0.9 이상은 홀린 주민만, 아래는 고장 한 곳(바리케이드 먼저)과 부상 — 거듭 져도 더 나빠지지 않는다', () => {
+test('시설 · 정찰조 조명탄 · 확성기가 방어전 판의 옵션이 된다', () => {
   const d = withTower();
-  Object.assign(D.ensureFort(d).fac, { barricade: 1, lamp: 1 });
-  const soft = D.applyLoss(d, 1, 6, 0.95, () => 0);
-  assert.deepEqual([soft.sleep, soft.scar, d.fort.sleep, d.fort.scar], [9, '', 9, []]);
-  const hurt = d.guard.hurt | 0;
-  assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0).scar, 'barricade');
-  assert.ok((d.guard.hurt | 0) > hurt);
-  assert.equal(D.facOn(d, 'barricade'), 0, '침식된 시설은 멈춘다');
-  const once = structuredClone([d.fort, d.guard]);
-  for (let i = 0; i < 5; i++) assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0).scar, '');
-  assert.deepEqual([d.fort, d.guard], once, '다섯 번 더 져도 그대로');
-  d.fort.fac = { lamp: 1, tower: 1 }; d.fort.scar = [];
-  assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0.99).scar, 'lamp');
-  d.fort.fac = { tower: 1 }; d.fort.scar = [];
-  assert.equal(D.applyLoss(d, 1, 6, 0.5, () => 0).scar, '', '감시탑은 고장 나지 않는다');
-  assert.equal(D.autoOpen(d), true);
-  const e = withTower();
-  e.guard.units.push({ id: 'e1', cls: 'engineer', grade: 1, xp: 0, lv: 1, kit: '', hurt: 0 });
-  e.fort.fac.barricade = 1;
-  assert.equal(D.applyLoss(e, 1, 6, 0.5, () => 0).blocked, 'engineer');
-  assert.deepEqual(e.fort.scar, []);
-  const f = withTower();
-  f.fort.fac.bell = 1;
-  assert.equal(D.applyLoss(f, 1, 6, 0.95).woke, 'bell');
-  assert.equal(f.fort.sleep, 0);
-});
-
-test('시설 · 소모품 · 단 장비가 방어전 판의 옵션이 되고 침식된 시설은 빠진다', () => {
-  const d = withTower();
-  Object.assign(d.fort.fac, { barricade: 2, lamp: 1, magazine: 1, infirmary: 1 });
-  d.guard.units = [{ id: 'a', cls: 'sniper', grade: 1, xp: 0, lv: 1, kit: 'scope', hurt: 0 }, { id: 'b', cls: 'heavy', grade: 1, xp: 0, lv: 1, kit: 'sandbag', hurt: 0 }];
-  const { opt, cons } = D.raidOpts(d, 1, 6, { guard: 1, ammo: 2, flare: 1 });
-  assert.deepEqual(cons, { guard: 1, ammo: 2 }, '조명탄은 정예 · 대왕만, 탄약고가 있으면 탄약 2개');
-  const { facilities, facilityAmmo, ...rest } = opt;
-  assert.deepEqual(rest, { fire: 3, wall: 2, lamp: 1, medic: 1, guardN: 1, armorUp: 1, spUp: { sniper: 1 } });
-  assert.deepEqual(facilities, D.getDefenseLayout(d));
-  assert.equal(facilityAmmo, 2);
-  d.fort.scar.push('barricade');
-  assert.equal(D.raidOpts(d, 1, 6).opt.wall, undefined);
-  d.fort.scar = [];
-  assert.deepEqual(D.consFix(d, 1, 4, { guard: 1, ammo: 2, flare: 1 }), { guard: 1, ammo: 2 }, '소모품은 3개까지');
-  assert.deepEqual(D.consFix(d, 1, 4, { guard: 1, ammo: 1, flare: 1 }), { guard: 1, ammo: 1, flare: 1 });
+  Object.assign(d.fort.fac, { barricade: 2, lamp: 1 });
+  d.guard.units = [{ id: 'a', cls: 'sniper', grade: 2, out: true }, { id: 'b', cls: 'scout', grade: 2, out: true }];
+  d.guard.bp = {};
+  assert.deepEqual(D.raidOpts(d), { facilities: D.getDefenseLayout(d), flare: 2 });
+  d.guard.bp.megaphone = 1;
+  assert.equal(D.raidOpts(d).call, 1);
+  const play = (o) => C.newRaid({ k: 4, c: 1, n: 40, gun: 3, armor: 3, fixedFront: true, ...o });
+  assert.ok(play({ flare: 3 }).bossHp < play({ flare: 1 }).bossHp && play({ flare: 1 }).bossHp < play({}).bossHp);
+  assert.ok(play({ call: 1 }).raid.front.folkRule.reach > play({}).raid.front.folkRule.reach);
+  assert.deepEqual([1, 2, 3].map((grade) => play({ units: [{ cls: 'heavy', grade }] }).squad.sp[0].lv), [1, 2, 3], '분대 등급이 특수병 레벨');
 });
 
 test('값의 기준 B는 최근 캠페인 정산 다섯의 평균, 기록이 없으면 마지막으로 깬 레벨의 기대 정산', () => {
@@ -204,12 +157,12 @@ test('방어전 글: 행렬 · 병과 · 설계도 · 시설 · 대사의 이름
   for (let k = 1; k <= 12; k++) for (const ch of C.raidPlan(k, 1)) assert.ok(G.RAID_CHUNK_NAME[ch], ch);
   assert.deepEqual(G.CLASSES.map((c) => c.id), ['sniper', 'heavy', 'engineer', 'medic', 'scout']);
   assert.equal(G.BLUEPRINTS.length, 12);
-  for (const k of D.KITS) assert.ok(G.BLUEPRINTS.some((x) => x.id === k.id), k.id);
+  for (const c of G.CLASSES) assert.ok(G.BP[G.SQUAD_BP[c.id]], c.id);
   for (const f of D.FACS) assert.ok(G.BP[FACILITY_BP[f.id] || f.id], f.id);
   assert.equal(RAID_LINES.boss.length, 6);
-  const lines = ['sheet', 'won', 'lost', 'hurt', 'barracks', 'recruit', 'auto', 'hire', 'hired', 'scar', 'fixed', 'fort', 'tower'].map((id) => RAID_LINES[id]);
+  const lines = ['sheet', 'won', 'lost', 'barracks', 'auto', 'fort'].map((id) => RAID_LINES[id]);
   for (const l of [...lines, ...RAID_LINES.boss]) assert.ok(l && WHO[l.who]?.name && l.text, JSON.stringify(l));
-  for (const id of ['guard', 'fort']) assert.equal(T.BUILDINGS.find((b) => b.id === id)?.opens, id);
+  for (const id of ['guard', 'fort']) assert.equal(T.BUILDINGS.find((b) => b.id === id)?.opens, 'guard', id);
 });
 
 /* ---------- 의뢰 ---------- */
