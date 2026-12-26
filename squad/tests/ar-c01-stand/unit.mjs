@@ -7,18 +7,22 @@ import {availableParallelism} from 'node:os';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {START_N} from '../../assets/core.js';
 import {C1_LEVELS,P01_END,c1BossDef,isMidBossDef} from '../../assets/c1.js';
+import {prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
 import {standardFormations} from '../../tools/combat-stage-recipes.mjs';
 import {playStage} from '../../tools/map-type-check.mjs';
 
+// The stage with its first ÷2 row taken wrong whatever the squad does: both sides halve.
+const slipped=L=>{const level=structuredClone(prepareC01CampaignLevel(L)),row=level.rows.find(r=>r.cells.some(c=>c.op==='div')),bad=row.cells.find(c=>c.op==='div');
+  for(const c of row.cells)Object.assign(c,structuredClone(bad),{x0:c.x0,x1:c.x1});return level;};
 if(!isMainThread){
   const content=await createProductBattleContent();
   parentPort.on('message',job=>{
     if(!job)return parentPort.close();
-    const {L,hold,unit='medic',gun,hero,half}=job,b=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout;
+    const {L,hold,unit='medic',gun,hero,half,slip,seed=1}=job,b=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout;
     // half = a squad with half of the upgrades a normal player owns there (L70: 22 troops, fire 5, captain Lv2)
     const f=half?{start:START_N+2*Math.floor((b.start-START_N)/4),fire:Math.floor(b.fire/2),hero:{id:hero??b.hero.id,lv:Math.max(1,Math.floor(b.hero.lv/2))}}:{...b,hero:hero?{...b.hero,id:hero}:b.hero};
-    const r=playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit,hold,...(gun?{weapon:gun}:{})});
-    parentPort.postMessage({L,hold,unit,gun,hero,won:r.won,left:r.left,troops:r.troops,seconds:r.seconds});
+    const r=playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit,hold,seed,...(gun?{weapon:gun}:{}),...(slip?{level:slipped(L)}:{})});
+    parentPort.postMessage({L,hold,unit,gun,hero,slip,won:r.won,left:r.left,troops:r.troops,seconds:r.seconds});
   });
   parentPort.postMessage(null);
 }else{
@@ -62,5 +66,11 @@ if(!isMainThread){
     assert.deepEqual(half.filter(([L])=>!runs.some(r=>r.L===L&&r.won)).map(([L])=>L),[]);
     assert.ok(runs.find(r=>r.L===70&&r.gun==='shotgun').won);
     assert.deepEqual(runs.filter(r=>r.L===104||r.L===109).filter(r=>!r.won).map(r=>`L${r.L} ${r.gun}`),[]);
+  });
+  // 2026-12-26: on nine stages the road opens with ÷2, and one wrong step there ended the run in six seconds at any growth.
+  test('one wrong ÷2 at the opening hurts but does not decide the run',async()=>{
+    const stages=[41,55,69,83,97,111],runs=await play(stages.flatMap(L=>['rifle','shotgun','marksman'].flatMap(gun=>[['mungchi','sniper',2],['bori','rocket',3],['nabi','medic',4]].map(([hero,unit,seed])=>({L,hold:null,gun,hero,unit,seed,slip:true})))));
+    assert.deepEqual(stages.filter(L=>runs.filter(r=>r.L===L&&r.won).length<2),[]);
+    assert.ok(runs.filter(r=>r.won).length>=runs.length/2,`${runs.filter(r=>r.won).length}/${runs.length}`);
   });
 }
