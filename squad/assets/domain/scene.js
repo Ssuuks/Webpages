@@ -47,12 +47,12 @@ const read=(d,w,catalog)=>{
 };
 function entry(id,where,priority=0){return {id,sceneId:id,where:copy(where),priority,recall:false};}
 function pending(d,s,where,catalog){
-  const defs=catalogEntries(catalog);
+  const defs=catalogEntries(catalog), facts=read(d,where,catalog);   // one lookup for every candidate, not one per scene
   const out=[];
   for(const def of defs){
     const id=narrativeSceneId(def);
     if(where.only!==undefined&&id!==where.only)continue;   // one named scene of this event
-    if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,read(d,where,catalog)))
+    if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,facts))
       out.push(entry(id,where,def.data.priority));
   }
   // Stable source order for equal priority follows the catalog order.
