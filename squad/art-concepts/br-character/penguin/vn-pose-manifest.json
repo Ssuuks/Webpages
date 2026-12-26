@@ -5,14 +5,39 @@
   "normal": {
     "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
     "sha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
-    "status": "REUSE_SOURCE"
+    "status": "REUSE_SOURCE",
+    "vnDerived": {
+      "assetKey": "fullbody.penguin.vn.base",
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp",
+      "sha256": "47c3461595890cafed390e2a20d3e1648858dce333c6b01089315ca7709c3123",
+      "bytes": 994358,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+      "sourceSha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1508
+      },
+      "method": "imagegen-proportion-regenerated-lossless",
+      "generatedPngSha256": "93a61c9e52a226f1db009b9a67fcd1dae3dd7d4e77aefa60d775956eb9b1db47",
+      "generatedPngBytes": 1603693,
+      "opaqueBoundsAlpha128": [
+        281,
+        84,
+        748,
+        1509
+      ]
+    }
   },
   "slots": {
     "happy": {
       "assetKey": "fullbody.penguin.vn.pose.happy",
-      "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v01.webp",
-      "sha256": "2d8625728490c3a5a77357bca6bec32a14b5f23fb35534c0e8412c9aed97736c",
-      "bytes": 167822,
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v02-proportion.webp",
+      "sha256": "c5cd7151a328c124fca052bf11d77e2f86484264af2b7aefb3c3aa94a58ccd8f",
+      "bytes": 966918,
       "dimensions": [
         1024,
         1536
@@ -20,20 +45,32 @@
       "expression": "happy",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1524
+        "y": 1493
       },
       "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
       "sourceSha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "imagegen-proportion-regenerated-lossless",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "generatedPngSha256": "c5f171030e315d51c81053a16cbd72a78ba82c29ff0ac8339d3d80f220e7a155",
+      "generatedPngBytes": 1575672,
+      "opaqueBoundsAlpha128": [
+        288,
+        90,
+        880,
+        1494
+      ],
+      "referencePose": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v01.webp",
+        "sha256": "2d8625728490c3a5a77357bca6bec32a14b5f23fb35534c0e8412c9aed97736c"
+      }
     },
     "sad": {
       "assetKey": "fullbody.penguin.vn.pose.sad",
-      "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-sad-v01.webp",
-      "sha256": "632a775c5f5d2dccc89d4f8e94117acb9cc705d7b10cfd2dc560f4104768ec1e",
-      "bytes": 137378,
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-sad-v02-proportion.webp",
+      "sha256": "644954ded98804a035fd335b6cab813e3e3850eff465dd18cfb0f9043b9edb5c",
+      "bytes": 906356,
       "dimensions": [
         1024,
         1536
@@ -41,20 +78,32 @@
       "expression": "sad",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1524
+        "y": 1496
       },
       "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
       "sourceSha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "imagegen-proportion-regenerated-lossless",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "generatedPngSha256": "21d256acf2de047b236ba8fb7bb46ec393058b24621e0151aa115104578f63b5",
+      "generatedPngBytes": 1471540,
+      "opaqueBoundsAlpha128": [
+        319,
+        91,
+        669,
+        1497
+      ],
+      "referencePose": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-sad-v01.webp",
+        "sha256": "632a775c5f5d2dccc89d4f8e94117acb9cc705d7b10cfd2dc560f4104768ec1e"
+      }
     },
     "serious": {
       "assetKey": "fullbody.penguin.vn.pose.serious",
-      "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-serious-v01.webp",
-      "sha256": "02c2c3d4872acd445759aab2d471ef7599170e5cbfbb5c75067d8596f84c4824",
-      "bytes": 161858,
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-serious-v02-proportion.webp",
+      "sha256": "7ee733a4532278f022f5b236732804ee213b86cbe1a3fcc7151fede1d5b47280",
+      "bytes": 1009586,
       "dimensions": [
         1024,
         1536
@@ -62,20 +111,32 @@
       "expression": "serious",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1524
+        "y": 1507
       },
       "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
       "sourceSha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "imagegen-proportion-regenerated-lossless",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "generatedPngSha256": "5ee2a0cc8a25c17d2eaf6cd6c899e715224cd2727585f7b2f48bc393d51e3d03",
+      "generatedPngBytes": 1632175,
+      "opaqueBoundsAlpha128": [
+        250,
+        93,
+        809,
+        1508
+      ],
+      "referencePose": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-serious-v01.webp",
+        "sha256": "02c2c3d4872acd445759aab2d471ef7599170e5cbfbb5c75067d8596f84c4824"
+      }
     },
     "signature": {
       "assetKey": "fullbody.penguin.vn.pose.signature",
-      "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-signature-v01.webp",
-      "sha256": "f317f7d91da7dcfa5104ca61258236abdaf9864abf79b4c6add5eae77eab14fd",
-      "bytes": 178488,
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-signature-v02-proportion.webp",
+      "sha256": "8a4cd339af5409e5ebcd05650bab6cacc94521c5444ce6dc1462df10bdcba910",
+      "bytes": 1181690,
       "dimensions": [
         1024,
         1536
@@ -83,14 +144,26 @@
       "expression": "signature",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1524
+        "y": 1518
       },
       "sourcePath": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
       "sourceSha256": "425625c2b62dc33d84065bf28f1432ffe3c69667a6607c2f0c15b9ae5537ae25",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "imagegen-proportion-regenerated-lossless",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "generatedPngSha256": "6463c47332a523ab74254b56a7c0e6dfe2d3c03c7144a9e8ed434b171f7bd9a1",
+      "generatedPngBytes": 1908246,
+      "opaqueBoundsAlpha128": [
+        176,
+        64,
+        884,
+        1519
+      ],
+      "referencePose": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-signature-v01.webp",
+        "sha256": "f317f7d91da7dcfa5104ca61258236abdaf9864abf79b4c6add5eae77eab14fd"
+      }
     }
   }
 }

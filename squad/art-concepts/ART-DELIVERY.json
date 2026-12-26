@@ -6110,6 +6110,54 @@
       "owner": "A1",
       "status": "READY",
       "notes": "VN 전용 기본 전신 투명 여백 정규화. 기존 합류·편성·전투 정본 유지."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.base",
+      "assetKey": "fullbody.penguin.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 전용 신장·머리 비율 수정. 기존 합류·편성·전투 정본 유지."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.base",
+      "assetKey": "fullbody.sprite.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 전용 신장·머리 비율 수정. 기존 합류·편성·전투 정본 유지."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.base",
+      "assetKey": "fullbody.newt.vn.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 전용 신장·머리 비율 수정. 기존 합류·편성·전투 정본 유지."
     }
   ],
   "assets": [
@@ -7769,20 +7817,20 @@
       }
     },
     {
-      "assetId": "fullbody.newt.vn.pose.happy.d6ecec51fc30",
+      "assetId": "fullbody.newt.vn.pose.happy.7cb6458bcf23",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
         "recordId": "slots.happy",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v01.webp",
+        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 223922,
-        "sha256": "d6ecec51fc30258a8d39000f11f01501190af709ed64d80bbe030215c01affcf",
-        "gitBlobSha": "fd02b9e3a218ddf55b398449b48c7d94bb7f6893",
+        "bytes": 1349648,
+        "sha256": "7cb6458bcf231e89ab68870207cba41f8ab63fa9c67017e882cb3e900a0cf286",
+        "gitBlobSha": "dc2ec7d6d5a1418af0e1df14e32c312119155d22",
         "width": 1024,
         "height": 1536
       },
@@ -7813,7 +7861,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v01.webp"
+          "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v02-proportion.webp",
+          "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -7822,24 +7871,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.newt.vn.pose.sad.b7ce5f0ae883",
+      "assetId": "fullbody.newt.vn.pose.sad.72b3c150ca25",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
         "recordId": "slots.sad",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v01.webp",
+        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 188746,
-        "sha256": "b7ce5f0ae88346d14782291c55216c1cc6714b49e31632b186205ce3daa2a714",
-        "gitBlobSha": "a54964ddf098723777163563b1fa1f8fc89a3f06",
+        "bytes": 1232970,
+        "sha256": "72b3c150ca258fd2a906119776c4d959441d11204dd39e8cc6a15daea9bc4730",
+        "gitBlobSha": "68d9ab03ba7971b1b51dd4bbd6dfb4c690645047",
         "width": 1024,
         "height": 1536
       },
@@ -7870,7 +7919,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v01.webp"
+          "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v02-proportion.webp",
+          "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -7879,24 +7929,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.newt.vn.pose.serious.7920edc57f22",
+      "assetId": "fullbody.newt.vn.pose.serious.5c63dfed2f9f",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
         "recordId": "slots.serious",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v01.webp",
+        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 245338,
-        "sha256": "7920edc57f22c006368143fc2a05486692f4e8f08139f55cd776588844f41396",
-        "gitBlobSha": "496eec036600318700bba46b48956993a81fe269",
+        "bytes": 1438798,
+        "sha256": "5c63dfed2f9f551bc5637fa1d549aa3bd85e67347751413b75de0868b8f43d70",
+        "gitBlobSha": "52e1a2c2e49491a37c9a39266de2147655615913",
         "width": 1024,
         "height": 1536
       },
@@ -7927,7 +7977,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v01.webp"
+          "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v02-proportion.webp",
+          "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -7936,24 +7987,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.newt.vn.pose.signature.3ebf4c3e0983",
+      "assetId": "fullbody.newt.vn.pose.signature.f9fdbdf3454e",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
         "recordId": "slots.signature",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v01.webp",
+        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 249776,
-        "sha256": "3ebf4c3e0983a28397c3949a13d5a71ba9ba04b8317043a1c3b2f66e4365e6cf",
-        "gitBlobSha": "db70fb6a8bd5e816eaff295ddd6c8ccfef32c817",
+        "bytes": 1474760,
+        "sha256": "f9fdbdf3454e0bbf627f9cac9d3585afefb5ecbb8c1c1825ad18d464bf7a59cd",
+        "gitBlobSha": "e73dfab53981ac2168acd88d9d8d775fd08a0d16",
         "width": 1024,
         "height": 1536
       },
@@ -7984,7 +8035,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v01.webp"
+          "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v02-proportion.webp",
+          "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -7993,24 +8045,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.penguin.vn.pose.happy.2d8625728490",
+      "assetId": "fullbody.penguin.vn.pose.happy.c5cd7151a328",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
         "recordId": "slots.happy",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v01.webp",
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 167822,
-        "sha256": "2d8625728490c3a5a77357bca6bec32a14b5f23fb35534c0e8412c9aed97736c",
-        "gitBlobSha": "6d0886534144f2e2eafe18b3070d281ad76f62b2",
+        "bytes": 966918,
+        "sha256": "c5cd7151a328c124fca052bf11d77e2f86484264af2b7aefb3c3aa94a58ccd8f",
+        "gitBlobSha": "50917bd14556c24bf1e9d282033ad2973ebf64c6",
         "width": 1024,
         "height": 1536
       },
@@ -8041,7 +8093,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v01.webp"
+          "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v02-proportion.webp",
+          "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -8050,24 +8103,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.penguin.vn.pose.sad.632a775c5f5d",
+      "assetId": "fullbody.penguin.vn.pose.sad.644954ded988",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
         "recordId": "slots.sad",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-sad-v01.webp",
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-sad-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 137378,
-        "sha256": "632a775c5f5d2dccc89d4f8e94117acb9cc705d7b10cfd2dc560f4104768ec1e",
-        "gitBlobSha": "d6e34deaef7ea482d34fbfb8700ea11b8bada920",
+        "bytes": 906356,
+        "sha256": "644954ded98804a035fd335b6cab813e3e3850eff465dd18cfb0f9043b9edb5c",
+        "gitBlobSha": "4db514238d9d12c26786dccd04fe5432d616fba0",
         "width": 1024,
         "height": 1536
       },
@@ -8098,7 +8151,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/penguin/penguin-vn-pose-sad-v01.webp"
+          "squad/art-concepts/br-character/penguin/penguin-vn-pose-sad-v02-proportion.webp",
+          "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -8107,24 +8161,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.penguin.vn.pose.serious.02c2c3d4872a",
+      "assetId": "fullbody.penguin.vn.pose.serious.7ee733a45322",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
         "recordId": "slots.serious",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-serious-v01.webp",
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-serious-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 161858,
-        "sha256": "02c2c3d4872acd445759aab2d471ef7599170e5cbfbb5c75067d8596f84c4824",
-        "gitBlobSha": "a37a8994b9d5969553e8594f9dbd198fa02bdce3",
+        "bytes": 1009586,
+        "sha256": "7ee733a4532278f022f5b236732804ee213b86cbe1a3fcc7151fede1d5b47280",
+        "gitBlobSha": "afcf66c857f5f8b98d046411f0631b221af5104b",
         "width": 1024,
         "height": 1536
       },
@@ -8155,7 +8209,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/penguin/penguin-vn-pose-serious-v01.webp"
+          "squad/art-concepts/br-character/penguin/penguin-vn-pose-serious-v02-proportion.webp",
+          "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -8164,24 +8219,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.penguin.vn.pose.signature.f317f7d91da7",
+      "assetId": "fullbody.penguin.vn.pose.signature.8a4cd339af54",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
         "recordId": "slots.signature",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-signature-v01.webp",
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-signature-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 178488,
-        "sha256": "f317f7d91da7dcfa5104ca61258236abdaf9864abf79b4c6add5eae77eab14fd",
-        "gitBlobSha": "5b099454ff18908d9bb2f76dd6d196c225a41631",
+        "bytes": 1181690,
+        "sha256": "8a4cd339af5409e5ebcd05650bab6cacc94521c5444ce6dc1462df10bdcba910",
+        "gitBlobSha": "576318e87c21452674904af5faacc4864361debb",
         "width": 1024,
         "height": 1536
       },
@@ -8212,7 +8267,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/penguin/penguin-vn-pose-signature-v01.webp"
+          "squad/art-concepts/br-character/penguin/penguin-vn-pose-signature-v02-proportion.webp",
+          "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -8221,7 +8277,7 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
@@ -8453,20 +8509,20 @@
       }
     },
     {
-      "assetId": "fullbody.sprite.vn.pose.happy.71f6a9777eba",
+      "assetId": "fullbody.sprite.vn.pose.happy.4b37a31e1ecc",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
         "recordId": "slots.happy",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-happy-v01.webp",
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-happy-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 265846,
-        "sha256": "71f6a9777ebaf4c5642c1970801ca0768b73d857aa6dcd478de175465a7ab7ab",
-        "gitBlobSha": "54e03b1f4bbd788e4768f33dececb886fec3524e",
+        "bytes": 1297926,
+        "sha256": "4b37a31e1ecccab293149976243e4ecbef805ca820736509a64a25103f20437b",
+        "gitBlobSha": "96478221a968455190b6111d8dccca02e1997f74",
         "width": 1024,
         "height": 1536
       },
@@ -8497,7 +8553,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/sprite/sprite-vn-pose-happy-v01.webp"
+          "squad/art-concepts/br-character/sprite/sprite-vn-pose-happy-v02-proportion.webp",
+          "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -8506,24 +8563,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.sprite.vn.pose.sad.d7dc3eea470a",
+      "assetId": "fullbody.sprite.vn.pose.sad.f84f905a82fd",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
         "recordId": "slots.sad",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-sad-v01.webp",
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-sad-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 230252,
-        "sha256": "d7dc3eea470a67e1d2dcac5ef351f4425e0f8bc3003a38004c4099ce9353106e",
-        "gitBlobSha": "3c54d210080a48f6a0f095f03c7d670cc7a3e86c",
+        "bytes": 1191872,
+        "sha256": "f84f905a82fd68154bb1b626d843c9e220fabf6ab40aea931fd2b35f078cc8ef",
+        "gitBlobSha": "c29775889ca1aa7e16988be1b2fd25ca1f92b081",
         "width": 1024,
         "height": 1536
       },
@@ -8554,7 +8611,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/sprite/sprite-vn-pose-sad-v01.webp"
+          "squad/art-concepts/br-character/sprite/sprite-vn-pose-sad-v02-proportion.webp",
+          "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -8563,24 +8621,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.sprite.vn.pose.serious.9d30311c55be",
+      "assetId": "fullbody.sprite.vn.pose.serious.b5016a3c1f8e",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
         "recordId": "slots.serious",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-serious-v01.webp",
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-serious-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 262610,
-        "sha256": "9d30311c55be60fde6a63cf89658bc55871e7d4a9815a0b16a7863cfd0aea457",
-        "gitBlobSha": "042d700bddb58ed41ac07926f52a5f4208d08bad",
+        "bytes": 1296992,
+        "sha256": "b5016a3c1f8eeb5d18f8ea4854907ac3ffcc88c6849fa9fa2725cf245f844717",
+        "gitBlobSha": "230df10d46f5cc1315557a9124280c405527d69a",
         "width": 1024,
         "height": 1536
       },
@@ -8611,7 +8669,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/sprite/sprite-vn-pose-serious-v01.webp"
+          "squad/art-concepts/br-character/sprite/sprite-vn-pose-serious-v02-proportion.webp",
+          "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -8620,24 +8679,24 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
-      "assetId": "fullbody.sprite.vn.pose.signature.f1a151e00a64",
+      "assetId": "fullbody.sprite.vn.pose.signature.ee92a869d1f6",
       "category": "fullbody",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
         "recordId": "slots.signature",
-        "commit": "ab04f54bcb649a179c74f47176e235c9beae722b"
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
       },
       "file": {
-        "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-signature-v01.webp",
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-signature-v02-proportion.webp",
         "mime": "image/webp",
-        "bytes": 276194,
-        "sha256": "f1a151e00a648461171f5349aef87696d9a14762379ce848e9724c32f64c32a6",
-        "gitBlobSha": "aebbd347706f4bdbeb431f7b201c7b944d15e3cf",
+        "bytes": 1484418,
+        "sha256": "ee92a869d1f62e5575b429bf7db8b42e472803438596fc7aab63dc1f309b1f41",
+        "gitBlobSha": "8926a512dff7d6eee6575366cf4503b30d56bec3",
         "width": 1024,
         "height": 1536
       },
@@ -8668,7 +8727,8 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
-          "squad/art-concepts/br-character/sprite/sprite-vn-pose-signature-v01.webp"
+          "squad/art-concepts/br-character/sprite/sprite-vn-pose-signature-v02-proportion.webp",
+          "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png"
         ],
         "reviewedSourceRefs": [
           {
@@ -8677,7 +8737,7 @@
             "commit": "d143cccf06c801e741c790ec927ba2e90dafeda4"
           }
         ],
-        "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
       }
     },
     {
@@ -32440,6 +32500,180 @@
         ],
         "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
       }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.base.47c346159589",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+        "recordId": "normal",
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp",
+        "mime": "image/webp",
+        "bytes": 994358,
+        "sha256": "47c3461595890cafed390e2a20d3e1648858dce333c6b01089315ca7709c3123",
+        "gitBlobSha": "89e3e5a27c0bb20b7f05693f0b6de81ee22120e0",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp",
+          "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
+      }
+    },
+    {
+      "assetId": "fullbody.sprite.vn.base.946009bcb150",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "recordId": "normal",
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-base-v02-proportion.webp",
+        "mime": "image/webp",
+        "bytes": 1337714,
+        "sha256": "946009bcb150eba4e00b482433e841e23d5b60a2ffeafb2a9a5decc31ab5f05c",
+        "gitBlobSha": "f51328546ec8de682b3149cd7baaa22fdbcb142e",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "sprite",
+        "actorId": "sprite",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/sprite/sprite-vn-base-v02-proportion.webp",
+          "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
+      }
+    },
+    {
+      "assetId": "fullbody.newt.vn.base.4f270ee470a8",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+        "recordId": "normal",
+        "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
+        "mime": "image/webp",
+        "bytes": 1437766,
+        "sha256": "4f270ee470a865f2b0f364805e20d9126ad1affd105dc1c01a4f69af41c1f226",
+        "gitBlobSha": "623feb287a72d621629a645b67dc0f49f44a531a",
+        "width": 1024,
+        "height": 1536
+      },
+      "semantic": {
+        "subjectId": "newt",
+        "actorId": "newt",
+        "variant": "vn-base",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
+          "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+            "recordId": "adopted-clean",
+            "commit": "52ada2e67e66544213a179018f2cc37d08ffc868"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
+      }
     }
   ],
   "bindings": [
@@ -32680,64 +32914,64 @@
       "assetKey": "fullbody.newt.vn.pose.happy",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:newt",
-      "assetId": "fullbody.newt.vn.pose.happy.d6ecec51fc30",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.newt.vn.pose.happy.7cb6458bcf23",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.newt.vn.pose.sad",
       "assetKey": "fullbody.newt.vn.pose.sad",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:newt",
-      "assetId": "fullbody.newt.vn.pose.sad.b7ce5f0ae883",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.newt.vn.pose.sad.72b3c150ca25",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.newt.vn.pose.serious",
       "assetKey": "fullbody.newt.vn.pose.serious",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:newt",
-      "assetId": "fullbody.newt.vn.pose.serious.7920edc57f22",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.newt.vn.pose.serious.5c63dfed2f9f",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.newt.vn.pose.signature",
       "assetKey": "fullbody.newt.vn.pose.signature",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:newt",
-      "assetId": "fullbody.newt.vn.pose.signature.3ebf4c3e0983",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.newt.vn.pose.signature.f9fdbdf3454e",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.penguin.vn.pose.happy",
       "assetKey": "fullbody.penguin.vn.pose.happy",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:penguin",
-      "assetId": "fullbody.penguin.vn.pose.happy.2d8625728490",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.penguin.vn.pose.happy.c5cd7151a328",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.penguin.vn.pose.sad",
       "assetKey": "fullbody.penguin.vn.pose.sad",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:penguin",
-      "assetId": "fullbody.penguin.vn.pose.sad.632a775c5f5d",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.penguin.vn.pose.sad.644954ded988",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.penguin.vn.pose.serious",
       "assetKey": "fullbody.penguin.vn.pose.serious",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:penguin",
-      "assetId": "fullbody.penguin.vn.pose.serious.02c2c3d4872a",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.penguin.vn.pose.serious.7ee733a45322",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.penguin.vn.pose.signature",
       "assetKey": "fullbody.penguin.vn.pose.signature",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:penguin",
-      "assetId": "fullbody.penguin.vn.pose.signature.f317f7d91da7",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.penguin.vn.pose.signature.8a4cd339af54",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.puppy.vn.pose.happy",
@@ -32776,32 +33010,32 @@
       "assetKey": "fullbody.sprite.vn.pose.happy",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:sprite",
-      "assetId": "fullbody.sprite.vn.pose.happy.71f6a9777eba",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.sprite.vn.pose.happy.4b37a31e1ecc",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.sprite.vn.pose.sad",
       "assetKey": "fullbody.sprite.vn.pose.sad",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:sprite",
-      "assetId": "fullbody.sprite.vn.pose.sad.d7dc3eea470a",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.sprite.vn.pose.sad.f84f905a82fd",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.sprite.vn.pose.serious",
       "assetKey": "fullbody.sprite.vn.pose.serious",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:sprite",
-      "assetId": "fullbody.sprite.vn.pose.serious.9d30311c55be",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.sprite.vn.pose.serious.b5016a3c1f8e",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.fullbody.sprite.vn.pose.signature",
       "assetKey": "fullbody.sprite.vn.pose.signature",
       "status": "APPROVED_ASSET",
       "visibilityRef": "actor:sprite",
-      "assetId": "fullbody.sprite.vn.pose.signature.f1a151e00a64",
-      "approvalRef": "squad/art-concepts/vn-pose/README.md#검수"
+      "assetId": "fullbody.sprite.vn.pose.signature.ee92a869d1f6",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     },
     {
       "demandId": "demand.portrait.mungchi.default.neutral",
@@ -34564,6 +34798,30 @@
       "visibilityRef": "actor:mungchi",
       "assetId": "fullbody.mungchi.vn.base.e100dd560f42",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#뭉치-전신-여백-규격"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.base",
+      "assetKey": "fullbody.penguin.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.base.47c346159589",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.base",
+      "assetKey": "fullbody.sprite.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:sprite",
+      "assetId": "fullbody.sprite.vn.base.946009bcb150",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.base",
+      "assetKey": "fullbody.newt.vn.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:newt",
+      "assetId": "fullbody.newt.vn.base.4f270ee470a8",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#방울이슬영차-전신-비율"
     }
   ],
   "specialArt": {
@@ -35173,19 +35431,19 @@
     },
     {
       "id": "product.art-concepts.br-character.newt.newt-vn-pose-happy-v01",
-      "source": "delivery:fullbody.newt.vn.pose.happy.d6ecec51fc30"
+      "source": "delivery:fullbody.newt.vn.pose.happy.7cb6458bcf23"
     },
     {
       "id": "product.art-concepts.br-character.newt.newt-vn-pose-sad-v01",
-      "source": "delivery:fullbody.newt.vn.pose.sad.b7ce5f0ae883"
+      "source": "delivery:fullbody.newt.vn.pose.sad.72b3c150ca25"
     },
     {
       "id": "product.art-concepts.br-character.newt.newt-vn-pose-serious-v01",
-      "source": "delivery:fullbody.newt.vn.pose.serious.7920edc57f22"
+      "source": "delivery:fullbody.newt.vn.pose.serious.5c63dfed2f9f"
     },
     {
       "id": "product.art-concepts.br-character.newt.newt-vn-pose-signature-v01",
-      "source": "delivery:fullbody.newt.vn.pose.signature.3ebf4c3e0983"
+      "source": "delivery:fullbody.newt.vn.pose.signature.f9fdbdf3454e"
     },
     {
       "id": "product.art-concepts.br-character.newt.newt-vn-serious-v01",
@@ -35201,19 +35459,19 @@
     },
     {
       "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-happy-v01",
-      "source": "delivery:fullbody.penguin.vn.pose.happy.2d8625728490"
+      "source": "delivery:fullbody.penguin.vn.pose.happy.c5cd7151a328"
     },
     {
       "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-sad-v01",
-      "source": "delivery:fullbody.penguin.vn.pose.sad.632a775c5f5d"
+      "source": "delivery:fullbody.penguin.vn.pose.sad.644954ded988"
     },
     {
       "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-serious-v01",
-      "source": "delivery:fullbody.penguin.vn.pose.serious.02c2c3d4872a"
+      "source": "delivery:fullbody.penguin.vn.pose.serious.7ee733a45322"
     },
     {
       "id": "product.art-concepts.br-character.penguin.penguin-vn-pose-signature-v01",
-      "source": "delivery:fullbody.penguin.vn.pose.signature.f317f7d91da7"
+      "source": "delivery:fullbody.penguin.vn.pose.signature.8a4cd339af54"
     },
     {
       "id": "product.art-concepts.br-character.penguin.penguin-vn-serious-v01",
@@ -35253,19 +35511,19 @@
     },
     {
       "id": "product.art-concepts.br-character.sprite.sprite-vn-pose-happy-v01",
-      "source": "delivery:fullbody.sprite.vn.pose.happy.71f6a9777eba"
+      "source": "delivery:fullbody.sprite.vn.pose.happy.4b37a31e1ecc"
     },
     {
       "id": "product.art-concepts.br-character.sprite.sprite-vn-pose-sad-v01",
-      "source": "delivery:fullbody.sprite.vn.pose.sad.d7dc3eea470a"
+      "source": "delivery:fullbody.sprite.vn.pose.sad.f84f905a82fd"
     },
     {
       "id": "product.art-concepts.br-character.sprite.sprite-vn-pose-serious-v01",
-      "source": "delivery:fullbody.sprite.vn.pose.serious.9d30311c55be"
+      "source": "delivery:fullbody.sprite.vn.pose.serious.b5016a3c1f8e"
     },
     {
       "id": "product.art-concepts.br-character.sprite.sprite-vn-pose-signature-v01",
-      "source": "delivery:fullbody.sprite.vn.pose.signature.f1a151e00a64"
+      "source": "delivery:fullbody.sprite.vn.pose.signature.ee92a869d1f6"
     },
     {
       "id": "product.art-concepts.br-character.sprite.sprite-vn-serious-v01",
@@ -37301,6 +37559,18 @@
     {
       "id": "product.campfire.click.signature.still",
       "source": "current:art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-base-v02-proportion",
+      "source": "delivery:fullbody.penguin.vn.base.47c346159589"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-base-v02-proportion",
+      "source": "delivery:fullbody.sprite.vn.base.946009bcb150"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion",
+      "source": "delivery:fullbody.newt.vn.base.4f270ee470a8"
     }
   ]
 }
