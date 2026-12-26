@@ -111,7 +111,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-p04-memorial-clean.webp`
 - **참조:** `squad/assets/town/story-p04-memorial.webp` (이 그림을 편집하는 방식 우선)
-- **나오는 대사 (자동으로 연결됨):** `dawn1_4` 전체. `c1p04_ep8`의 "어? 내 천인데."부터 끝까지.
+- **나오는 대사 (자동으로 연결됨):** 2장 버섯 숲 `c02p03_memorial`의 "쪽지가 비석 맨 위를 읽었다."부터 끝까지. (2026-12-25: 1장에서는 비석 글을 보여 주지 않는다)
 
 **생성 요청**
 
@@ -125,7 +125,7 @@ git push
 
 - **저장될 파일:** `squad/art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png`
 - **참조:** `squad/art-concepts/br-boss/urak/urak-human-v01.webp` (승인된 사람 모습. 디자인을 새로 하지 않는다)
-- **나오는 대사 (자동으로 연결됨):** `c02p01_meal`의 "곱빼기 달란 말도 안 했는데.", "계산은 다음에……", "기사님이 빈 그릇을 두 손으로 내밀었다."
+- **나오는 대사 (자동으로 연결됨):** `c02p01_meal`의 "배고파서 못 눕겠어.", "곱빼기 달란 말도 안 했는데.", "…내가 사람들 앞길을 막았다며.", "계산은 다음에……", "기사님이 빈 그릇을 두 손으로 내밀었다."
 
 **생성 요청**
 
@@ -139,7 +139,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p01-driver-rescue.webp`
 - **참조:** 우락이 `squad/art-concepts/br-boss/urak/urak-human-v01.webp`, 보리 `squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png`, 장소 `squad/assets/town/story-p01-shuttle.webp`
-- **나오는 대사 (자동으로 연결됨):** `dawn2_1`의 "그 자리에 사람이 누워 있었다.", "……다 탔어? 사람들 말이야.", "기사님은 다른 사람부터 보내려고 했다."
+- **나오는 대사 (자동으로 연결됨):** `dawn2_1`의 "그 안에서 사람이 나왔다.", "……으응?? 어떻게 된 거지?", "사람들은? 사람들은 괜찮나???"
 
 **생성 요청**
 
@@ -153,7 +153,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p02-captain-relief.webp`
 - **참조:** 빙수 `squad/art-concepts/br-boss/bingsu/bingsu-human-board-v01.webp`(왼쪽 전신과 오른쪽 얼굴만 참고, 글자와 색상표는 무시), 나비 `squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png`, 방울 `squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png`, 장소 `squad/assets/town/story-p02-watchtower.webp`
-- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……많이 기다렸지. 미안하다."
+- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……점호. 하나.", "……다 있군.", "내가 남으라고 했지. ……많이 기다렸다. 미안하다."
 
 **생성 요청**
 
@@ -214,7 +214,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p06-last-parade.webp`
 - **참조:** `squad/art-concepts/br-boss/parade/parade-final-boss-v04.webp`(승인된 외형. 디자인을 새로 하지 않는다), `squad/assets/town/story-p06-entrance.webp`
-- **나오는 대사 (자동으로 연결됨):** `parade`의 "수레 쪽을 봤다."
+- **나오는 대사 (자동으로 연결됨):** `parade`의 "꽃수레에 매달린 곰곰이 탈이 손을 흔들었다.", "수레 쪽을 봤다."
 
 **생성 요청**
 
@@ -228,7 +228,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p06-farewell.webp`
 - **참조:** 뭉치 `squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png`, 곰곰이 `squad/art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png`, 장소 `squad/assets/town/story-p06-reopened.webp`
-- **나오는 대사 (자동으로 연결됨):** `ending2`의 "곰곰이 탈이 그 옆에 섰다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다."
+- **나오는 대사 (자동으로 연결됨):** `ending2`의 "곰곰이 탈이 그 옆에 섰다.", "뭉치가 한 손을 번쩍 들고 빙글 돌았다.", "곰곰이도 똑같이 돌았다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다."
 
 **생성 요청**
 

@@ -1220,7 +1220,7 @@
         "condition: \"joined(mungchi) AND seen(dawn1_2) AND 마을에서 뭉치 현장 가능\"",
         "requiredJoins: [\"mungchi\"]",
         "requiredSeen: [\"dawn1_2\"]",
-        "purpose: \"레이더·지워진 무전 이후 직접 반응\"",
+        "purpose: \"빙수에게 가짜 교대가 통하지 않은 뒤 직접 반응\"",
         "cue: \"장면 내용을 생각하며 지휘관에게 말함\"",
         "skipReplay: \"선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음\"",
         "variants: \"나비·방울의 동시 소유 전제 없음; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체\""
@@ -12878,7 +12878,7 @@
         "condition: \"joined(newt) AND 현장 가능 AND NOT alarm AND 안전 장소 AND seen(dawn1_5)\"",
         "requiredJoins: [\"newt\"]",
         "requiredSeen: [\"dawn1_5\"]",
-        "purpose: \"불씨의 낮잠\"",
+        "purpose: \"화덕 불은 약하게\"",
         "cue: \"기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD\"",
         "skipReplay: \"스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음\"",
         "variants: \"기존 화덕/불씨 조건이 실제 충족될 때만 확장 표시; 기존 원문 대조. 불씨 행동은 총괄 검수. 미개방 시 생략.\""

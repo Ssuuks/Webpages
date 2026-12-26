@@ -922,14 +922,14 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_3"]
 
 ```yaml
 sceneID: "br_bori_progress_04"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"c02p03_memorial","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_4) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(c02p03_memorial) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
 requiredJoins: []
-requiredSeen: ["dawn1_4"]
+requiredSeen: ["c02p03_memorial"]
 cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
@@ -941,7 +941,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_4"]
+canonRefs: ["TIMELINE.md","SCENARIO.md","SCENARIO.md C2-P03"]
 ```
 
 ### br_bori_progress_05 — 승리 파티

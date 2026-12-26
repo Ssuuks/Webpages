@@ -1037,14 +1037,14 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_3","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_05"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"c02p03_memorial","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
 event: "progress_reaction"
-condition: "joined(fox) AND seen(dawn1_4) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+condition: "joined(fox) AND seen(c02p03_memorial) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
 requiredJoins: ["fox"]
-requiredSeen: ["dawn1_4"]
+requiredSeen: ["c02p03_memorial"]
 cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
 location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
@@ -1056,7 +1056,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_4","CANON.md"]
+canonRefs: ["TIMELINE.md","SCENARIO.md C2-P03","CANON.md"]
 ```
 
 ### br_fox_progress_06

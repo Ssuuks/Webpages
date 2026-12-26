@@ -1250,7 +1250,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum"]
 purpose: "반례가 남긴 것"
 conflictActionDecision: ["반례가 남긴 것","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"숲에서 돌아오자 으뜸이 시험표 한 장을 밀어 두고 두 번째 장을 펼쳤다."},{"who":"eutteum","text":"첫 장만 보면 실패지. 조금 뒤에 보라고 했잖아."},{"who":"narr","text":"두 번째 표가 끝까지 펴졌다."},{"who":"eutteum","text":"기다리는 시간까지 내가 맞혔어. 그 칸도 체크해."}]
+lines: [{"who":"narr","text":"출격에서 돌아와 보니 으뜸이 표적 두 개를 나란히 세워 두었다."},{"who":"eutteum","text":"이쪽은 방금 맞힌 거야. 멀쩡해 보이지?"},{"who":"narr","text":"옆에 있는 표적은 반쯤 녹아 있었다."},{"who":"eutteum","text":"그쪽은 아까 맞힌 거. 기다리면 알아서 녹아. 부식탄이야!"}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 30
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
