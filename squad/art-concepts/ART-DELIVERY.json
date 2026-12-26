@@ -6190,6 +6190,276 @@
       "owner": "A1",
       "status": "READY",
       "notes": "C02 VN의 콩이. 정본 원화를 사람 키의 약 1/3로 줄여 대사창 위에 세운 파생본. 대사는 없고 그림으로만 나온다."
+    },
+    {
+      "demandId": "demand.background.vn.town-soup",
+      "assetKey": "background.vn.town-soup",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-soup",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "모루의 국밥집 앞. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-first-site",
+      "assetKey": "background.vn.town-first-site",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-first-site",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "정착 전 빈터. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-first-night",
+      "assetKey": "background.vn.town-first-night",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-first-night",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "정착 전 빈터의 밤. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-memorial",
+      "assetKey": "background.vn.town-memorial",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-memorial",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "추모비가 놓인 광장. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-training",
+      "assetKey": "background.vn.town-training",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-training",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "훈련 마당. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-workshop",
+      "assetKey": "background.vn.town-workshop",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-workshop",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "정비고. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-lab",
+      "assetKey": "background.vn.town-lab",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-lab",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "연구 별실. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-dorm",
+      "assetKey": "background.vn.town-dorm",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-dorm",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "공용 숙소. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-dining",
+      "assetKey": "background.vn.town-dining",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-dining",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "공동 식당. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-market",
+      "assetKey": "background.vn.town-market",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-market",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "시장. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-broadcast",
+      "assetKey": "background.vn.town-broadcast",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-broadcast",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "방송실. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-watch",
+      "assetKey": "background.vn.town-watch",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-watch",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "경계 초소. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-comms",
+      "assetKey": "background.vn.town-comms",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-comms",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "마을 통신실. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-herb",
+      "assetKey": "background.vn.town-herb",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-herb",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "약초 테라스. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-infirmary-window",
+      "assetKey": "background.vn.town-infirmary-window",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-infirmary-window",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "보건소 창가 낮. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-plaza-bench",
+      "assetKey": "background.vn.town-plaza-bench",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-plaza-bench",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "광장 벤치 뒤 낮. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-plaza-open",
+      "assetKey": "background.vn.town-plaza-open",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-plaza-open",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "광장 전신 구도 낮. 장면 연결은 AP-VN-BG 작업표를 따른다."
+    },
+    {
+      "demandId": "demand.background.vn.town-training-dusk",
+      "assetKey": "background.vn.town-training-dusk",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "town-training-dusk",
+      "refs": [
+        "source:squad/work/product-design/AP-VN-BG.md"
+      ],
+      "owner": "A3",
+      "status": "READY",
+      "notes": "훈련 마당 해질녘. 장면 연결은 AP-VN-BG 작업표를 따른다."
     }
   ],
   "assets": [
@@ -15546,231 +15816,6 @@
           {
             "path": "squad/art-concepts/br-world/c1-p06/manifest.json",
             "recordId": "world",
-            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-          }
-        ],
-        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
-      }
-    },
-    {
-      "assetId": "ap-vn.bg.town-campfire.eabf0bef6b5a",
-      "category": "background",
-      "owner": "narrative",
-      "sourceRef": {
-        "path": "squad/archive/assets/vd04/layout.js",
-        "recordId": "VD04",
-        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-      },
-      "file": {
-        "path": "squad/assets/town/story-town-campfire.webp",
-        "mime": "image/webp",
-        "bytes": 533214,
-        "sha256": "eabf0bef6b5a0856a3fe8f6343b81827ce19d7937663b76a06af625e46fb9afb",
-        "gitBlobSha": "20204ba1f2f22ca1e785492547f4477642c73057",
-        "width": 1672,
-        "height": 941
-      },
-      "semantic": {
-        "subjectId": "town-campfire"
-      },
-      "render": {
-        "fit": "cover",
-        "focalPoint": [
-          0.5,
-          0.5
-        ],
-        "alpha": "opaque"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "squad/work/product-design/AP-VN-BG.md"
-        ],
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/archive/assets/vd04/layout.js",
-            "recordId": "VD04",
-            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-          }
-        ],
-        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
-      }
-    },
-    {
-      "assetId": "ap-vn.bg.town-hq.31c0a2d8af2a",
-      "category": "background",
-      "owner": "narrative",
-      "sourceRef": {
-        "path": "squad/archive/assets/vd04/layout.js",
-        "recordId": "VD04",
-        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-      },
-      "file": {
-        "path": "squad/assets/town/story-town-hq.webp",
-        "mime": "image/webp",
-        "bytes": 507458,
-        "sha256": "31c0a2d8af2ad9485ddbc345e8536efaebdb9d6bba998c0d014de855a65634ea",
-        "gitBlobSha": "2b271dbb84bdc64fdee628d2bc6e6fdae88bfa48",
-        "width": 1672,
-        "height": 941
-      },
-      "semantic": {
-        "subjectId": "town-hq"
-      },
-      "render": {
-        "fit": "cover",
-        "focalPoint": [
-          0.5,
-          0.5
-        ],
-        "alpha": "opaque"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "squad/work/product-design/AP-VN-BG.md"
-        ],
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/archive/assets/vd04/layout.js",
-            "recordId": "VD04",
-            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-          }
-        ],
-        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
-      }
-    },
-    {
-      "assetId": "ap-vn.bg.town-lit.814a6f6a7ca3",
-      "category": "background",
-      "owner": "narrative",
-      "sourceRef": {
-        "path": "squad/archive/assets/vd04/layout.js",
-        "recordId": "VD04",
-        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-      },
-      "file": {
-        "path": "squad/assets/town/story-town-lit.webp",
-        "mime": "image/webp",
-        "bytes": 640258,
-        "sha256": "814a6f6a7ca3c11c57ea8787cbf46dc1650b4bb060fe92ac243f0eb43b767723",
-        "gitBlobSha": "8dc703542e8f036ddde81e415aa0fda055675ca2",
-        "width": 1672,
-        "height": 941
-      },
-      "semantic": {
-        "subjectId": "town-lit"
-      },
-      "render": {
-        "fit": "cover",
-        "focalPoint": [
-          0.5,
-          0.5
-        ],
-        "alpha": "opaque"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "squad/work/product-design/AP-VN-BG.md"
-        ],
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/archive/assets/vd04/layout.js",
-            "recordId": "VD04",
-            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-          }
-        ],
-        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
-      }
-    },
-    {
-      "assetId": "ap-vn.bg.town-night.352f8457dce0",
-      "category": "background",
-      "owner": "narrative",
-      "sourceRef": {
-        "path": "squad/archive/assets/vd04/layout.js",
-        "recordId": "VD04",
-        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-      },
-      "file": {
-        "path": "squad/assets/town/story-town-night.webp",
-        "mime": "image/webp",
-        "bytes": 407192,
-        "sha256": "352f8457dce06f2e435788741fea5db0cf8b441f95956af522d46776bbc360d3",
-        "gitBlobSha": "0cc2b974f39970f809e18f82a107286fd2c511b3",
-        "width": 1672,
-        "height": 941
-      },
-      "semantic": {
-        "subjectId": "town-night"
-      },
-      "render": {
-        "fit": "cover",
-        "focalPoint": [
-          0.5,
-          0.5
-        ],
-        "alpha": "opaque"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "squad/work/product-design/AP-VN-BG.md"
-        ],
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/archive/assets/vd04/layout.js",
-            "recordId": "VD04",
-            "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-          }
-        ],
-        "approvalRef": "squad/work/product-design/AP-VN-BG.md"
-      }
-    },
-    {
-      "assetId": "ap-vn.bg.town-plaza.fe2477176cde",
-      "category": "background",
-      "owner": "narrative",
-      "sourceRef": {
-        "path": "squad/archive/assets/vd04/layout.js",
-        "recordId": "VD04",
-        "commit": "61128373b8c36187a044337495387ae8b0e060f0"
-      },
-      "file": {
-        "path": "squad/assets/town/story-town-plaza.webp",
-        "mime": "image/webp",
-        "bytes": 639258,
-        "sha256": "fe2477176cde08b5dc1fba344d7039648b1563ed3360fcddbafd2137c6ed26b0",
-        "gitBlobSha": "b578a164d52942ba393378682492793292c3e037",
-        "width": 1672,
-        "height": 941
-      },
-      "semantic": {
-        "subjectId": "town-plaza"
-      },
-      "render": {
-        "fit": "cover",
-        "focalPoint": [
-          0.5,
-          0.5
-        ],
-        "alpha": "opaque"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "squad/work/product-design/AP-VN-BG.md"
-        ],
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/archive/assets/vd04/layout.js",
-            "recordId": "VD04",
             "commit": "61128373b8c36187a044337495387ae8b0e060f0"
           }
         ],
@@ -32138,51 +32183,6 @@
       }
     },
     {
-      "assetId": "ap-vn.bg.town-infirmary.c21224e6fb7c",
-      "category": "background",
-      "owner": "narrative",
-      "sourceRef": {
-        "path": "squad/work/base-remaster/vn-art-slots.json",
-        "recordId": "slot 5",
-        "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
-      },
-      "file": {
-        "path": "squad/assets/town/story-town-infirmary.webp",
-        "mime": "image/webp",
-        "bytes": 275338,
-        "sha256": "c21224e6fb7c3914d78795623cccec88b47e3eadc5c091f706a2b0d3331afc0a",
-        "gitBlobSha": "175174341e0543ae28c530aaf575192491832ad4",
-        "width": 1536,
-        "height": 864
-      },
-      "semantic": {
-        "subjectId": "town-infirmary"
-      },
-      "render": {
-        "fit": "cover",
-        "focalPoint": [
-          0.5,
-          0.5
-        ],
-        "alpha": "opaque"
-      },
-      "review": {
-        "artReview": "PASS",
-        "adoption": "APPROVED",
-        "evidenceRefs": [
-          "https://github.com/Ssuuks/Webpages/pull/640"
-        ],
-        "reviewedSourceRefs": [
-          {
-            "path": "squad/work/base-remaster/vn-art-slots.json",
-            "recordId": "slot 5",
-            "commit": "dd8ec309316b919ce0c6f7f55be2eecc1f69b941"
-          }
-        ],
-        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
-      }
-    },
-    {
       "assetId": "ap-vn.bg.c02-p06-rift.315fa33de926",
       "category": "background",
       "owner": "narrative",
@@ -32821,6 +32821,1110 @@
           }
         ],
         "approvalRef": "squad/art-concepts/vn-pose/README.md#촌장과-콩이-정본"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-campfire.c31806aa3049",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG09-FIRE",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-campfire.webp",
+        "mime": "image/webp",
+        "bytes": 259390,
+        "sha256": "c31806aa3049601e6c2da1356298bd1d79629dfaf8266b43730f18c8b105cc32",
+        "gitBlobSha": "bdc679c9fa8a7f64d6de8c727d3734d41ddb0350",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-campfire"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG09-FIRE",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-hq.116d6a981be2",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-HQ-01",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-hq.webp",
+        "mime": "image/webp",
+        "bytes": 367038,
+        "sha256": "116d6a981be25665f432ae7e4a3591757486c99bbde5b470c62b7a51ee27d192",
+        "gitBlobSha": "bb67dadd0755f5a5debf1f78aea5e5f772510feb",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-hq"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-HQ-01",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-lit.70094c6207d1",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG10-STREET",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-lit.webp",
+        "mime": "image/webp",
+        "bytes": 431506,
+        "sha256": "70094c6207d10b2ccf7abca6b462f9bf5469af1e23f416c4371023cef52fc03e",
+        "gitBlobSha": "02a5d007a963f99c12e3870c6e0cf362306b65d9",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-lit"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG10-STREET",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-night.224a84fd338b",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG09-NIGHT",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-night.webp",
+        "mime": "image/webp",
+        "bytes": 311196,
+        "sha256": "224a84fd338bc044f6217af24eaf091ec7c54df366bed1f6bc1879b9186b72e7",
+        "gitBlobSha": "0a858f28c43a701e063c1a47032dc1a7bcceca73",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-night"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG09-NIGHT",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-plaza.63c84e7c2449",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG09-PLAZA",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-plaza.webp",
+        "mime": "image/webp",
+        "bytes": 410056,
+        "sha256": "63c84e7c244953ee81eda9f05e30f647eb2becf6a44296135a16e19dc27ea030",
+        "gitBlobSha": "dc704869012221f229ac20c65a15d280a3a064bc",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-plaza"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG09-PLAZA",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-infirmary.c530cf29f656",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-MED-01",
+        "commit": "92349053afccd9d9d115c850ecdee9f334d34d57"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-infirmary.webp",
+        "mime": "image/webp",
+        "bytes": 394254,
+        "sha256": "c530cf29f656034745a5582a273ec5bdb2bd50b810878321522d93d4bcedaadb",
+        "gitBlobSha": "4be1d1f9a243c57b5eb8c5f266a4e92ebdc0f68a",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-infirmary"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-MED-01",
+            "commit": "92349053afccd9d9d115c850ecdee9f334d34d57"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-soup.77c632c3e682",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG10-SOUP",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-soup.webp",
+        "mime": "image/webp",
+        "bytes": 507058,
+        "sha256": "77c632c3e682069c38eea36c94eda96bf624e1d1ecfeff55dd28df24b5de67b0",
+        "gitBlobSha": "ad3963bfc327f0e7eafcefe16a3fd92748ee98d3",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-soup"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG10-SOUP",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-first-site.112f5d13435d",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG10-SITE",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-first-site.webp",
+        "mime": "image/webp",
+        "bytes": 511802,
+        "sha256": "112f5d13435daef52212e4f047c7a648b44eff9a06b89b84d31f54c37118d881",
+        "gitBlobSha": "52a81680d050b2ca720627cf0dba3f136ba7ca74",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-first-site"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG10-SITE",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-first-night.ba73099dc8d0",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG10-SITE",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-first-night.webp",
+        "mime": "image/webp",
+        "bytes": 261340,
+        "sha256": "ba73099dc8d07fcef2c98a2113e7a1013bb78d2ff3c12859b4f2de6353dff3d9",
+        "gitBlobSha": "39235f3e3c9b3e857719da03fa63e74da5eed86c",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-first-night"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG10-SITE",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-memorial.23a6150427ca",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG10-MEM",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-memorial.webp",
+        "mime": "image/webp",
+        "bytes": 315088,
+        "sha256": "23a6150427ca2feb9eb4b114a2a2ce3b8c31908b2cca039ff90079394e5a1008",
+        "gitBlobSha": "b6a4e96729589c55a193d56bf07a86abc213a344",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-memorial"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG10-MEM",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-training.fa9c4153507a",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-TR-01",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-training.webp",
+        "mime": "image/webp",
+        "bytes": 438276,
+        "sha256": "fa9c4153507a4458cb02884e7d0b89da52e1235d2909476c2b0c74ef33a04d1a",
+        "gitBlobSha": "3f8b2ef27bf338d260bb75f8b90dc970e4250f62",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-training"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-TR-01",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-workshop.43ae541d5ea9",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-WS-01",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-workshop.webp",
+        "mime": "image/webp",
+        "bytes": 418712,
+        "sha256": "43ae541d5ea93745f90671b9993c8ea266ab3b8e799e3cc6622d7c5c603f7c22",
+        "gitBlobSha": "d3dadc8346bfd084465f143b125e0dbdca29c8bc",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-workshop"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-WS-01",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-lab.1d9d3948eb39",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-LAB-01",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-lab.webp",
+        "mime": "image/webp",
+        "bytes": 536224,
+        "sha256": "1d9d3948eb39b04c32de5651fe98f189d51a564b20b71b69a90cdadf92d21b20",
+        "gitBlobSha": "4c6b1a4612276bdc4228222e7b00898c0dd50903",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-lab"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-LAB-01",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-dorm.22f10db2415e",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-DORM-01",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-dorm.webp",
+        "mime": "image/webp",
+        "bytes": 412788,
+        "sha256": "22f10db2415e1165b899665e1b555581cdb82b247b30f2737511c779f1345c6c",
+        "gitBlobSha": "c2da5ea6d1f3c7da7bc104b9f3a6d81fc8354d0e",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-dorm"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-DORM-01",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-dining.3eb046d67a5e",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-ED-01",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-dining.webp",
+        "mime": "image/webp",
+        "bytes": 373072,
+        "sha256": "3eb046d67a5e915c10d9cc0901f430a587b0823193c829e422c14d04803c6a52",
+        "gitBlobSha": "264c75c63c1b7b4955c3a981ef176d52d7785fb0",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-dining"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-ED-01",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-market.2f1e0122db0c",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-MKT-01",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-market.webp",
+        "mime": "image/webp",
+        "bytes": 636080,
+        "sha256": "2f1e0122db0cabb9dc18f9ef827c1dbe3eea40caa729573a63d01d9348f53c04",
+        "gitBlobSha": "7a025f98071401fbbf47762ea42d67f8cdf29dbb",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-market"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-MKT-01",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-broadcast.f067c9d457bc",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-BRD-01",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-broadcast.webp",
+        "mime": "image/webp",
+        "bytes": 469012,
+        "sha256": "f067c9d457bce699c8f6f9208a16dba1fbedb230a7d199216eaf6f0e8d673441",
+        "gitBlobSha": "9918b07d1294c569f153b7c65634f19f1b469a51",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-broadcast"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-BRD-01",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-watch.87f847697470",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-WATCH-01",
+        "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-watch.webp",
+        "mime": "image/webp",
+        "bytes": 487860,
+        "sha256": "87f847697470745ba99b04e6413ec02ec94f4f99ea5e854cec893cc05aaf3fa3",
+        "gitBlobSha": "5c3de5604313f2bd1777b2c60fe2cbb3bc1e1d81",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-watch"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-WATCH-01",
+            "commit": "04c47e3f53493876999b1d5d59cbc2049815d47b"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-comms.d0a67b8f35c6",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-COM-01",
+        "commit": "f3f4445a847554bb570afc6568149500110e4fcb"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-comms.webp",
+        "mime": "image/webp",
+        "bytes": 344316,
+        "sha256": "d0a67b8f35c6e5bd729c4552f64d0bad3b120213f738e1f6bbabb4fb53dd66ae",
+        "gitBlobSha": "f164f5c274734847d88510203051fccb9a45ea02",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-comms"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-COM-01",
+            "commit": "f3f4445a847554bb570afc6568149500110e4fcb"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-herb.85d8649cf74f",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG08-HERB-01",
+        "commit": "f3f4445a847554bb570afc6568149500110e4fcb"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-herb.webp",
+        "mime": "image/webp",
+        "bytes": 608696,
+        "sha256": "85d8649cf74f6adc66e63b8dcab6e09ae03188083cde04fbe0e5fed7a6503848",
+        "gitBlobSha": "4c851dfe03fa2ba2ca1550c49278a84c2b204f7a",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-herb"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG08-HERB-01",
+            "commit": "f3f4445a847554bb570afc6568149500110e4fcb"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-infirmary-window.a1e241a814d0",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG12",
+        "commit": "7e50f492cf18b38b4aa843b5f1ade924cbf9e605"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-infirmary-window.webp",
+        "mime": "image/webp",
+        "bytes": 164162,
+        "sha256": "a1e241a814d03e566d5c14a647df28d4c91d5e41f515a9e9c97c21ee53a919cc",
+        "gitBlobSha": "878b77268c2a2bd1a03ef30a27ea6df80083b399",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-infirmary-window"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG12",
+            "commit": "7e50f492cf18b38b4aa843b5f1ade924cbf9e605"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-plaza-bench.003dad7898f5",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG12",
+        "commit": "7e50f492cf18b38b4aa843b5f1ade924cbf9e605"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-plaza-bench.webp",
+        "mime": "image/webp",
+        "bytes": 310438,
+        "sha256": "003dad7898f5b12359c996d0aad7a7d9151c7ac043ff7d1d1fd3d59265cbffdb",
+        "gitBlobSha": "a6ef0e7fa55b13950ec7289b1365cfb8270b6e75",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-plaza-bench"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG12",
+            "commit": "7e50f492cf18b38b4aa843b5f1ade924cbf9e605"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-plaza-open.eed33b14e838",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG12",
+        "commit": "7e50f492cf18b38b4aa843b5f1ade924cbf9e605"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-plaza-open.webp",
+        "mime": "image/webp",
+        "bytes": 393354,
+        "sha256": "eed33b14e838b6dd295a4d9504df3010c9236123c8540f7b558232d99cf2868a",
+        "gitBlobSha": "0d16cb78e901362fff6557bf0b31b90a5c1e3146",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-plaza-open"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG12",
+            "commit": "7e50f492cf18b38b4aa843b5f1ade924cbf9e605"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+      }
+    },
+    {
+      "assetId": "ap-vn.bg.town-training-dusk.3bcd67f482dc",
+      "category": "background",
+      "owner": "narrative",
+      "sourceRef": {
+        "path": "squad/work/product-design/AP-VN-BG.md",
+        "recordId": "BG12",
+        "commit": "7e50f492cf18b38b4aa843b5f1ade924cbf9e605"
+      },
+      "file": {
+        "path": "squad/assets/town/story-town-training-dusk.webp",
+        "mime": "image/webp",
+        "bytes": 225542,
+        "sha256": "3bcd67f482dce4590f7d3b157268e740b853cb0618331fad1a517b245de3f71b",
+        "gitBlobSha": "7f11826f9d3962f0d8917262b0146edcc0e813e2",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "town-training-dusk"
+      },
+      "render": {
+        "fit": "cover",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/719",
+          "squad/work/product-design/AP-VN-BG.md"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/product-design/AP-VN-BG.md",
+            "recordId": "BG12",
+            "commit": "7e50f492cf18b38b4aa843b5f1ade924cbf9e605"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
       }
     }
   ],
@@ -34394,40 +35498,40 @@
       "assetKey": "background.vn.town-campfire",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-vn.bg.town-campfire.eabf0bef6b5a",
-      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      "assetId": "ap-vn.bg.town-campfire.c31806aa3049",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
     },
     {
       "demandId": "demand.background.vn.town-hq",
       "assetKey": "background.vn.town-hq",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-vn.bg.town-hq.31c0a2d8af2a",
-      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      "assetId": "ap-vn.bg.town-hq.116d6a981be2",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
     },
     {
       "demandId": "demand.background.vn.town-lit",
       "assetKey": "background.vn.town-lit",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-vn.bg.town-lit.814a6f6a7ca3",
-      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      "assetId": "ap-vn.bg.town-lit.70094c6207d1",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
     },
     {
       "demandId": "demand.background.vn.town-night",
       "assetKey": "background.vn.town-night",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-vn.bg.town-night.352f8457dce0",
-      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      "assetId": "ap-vn.bg.town-night.224a84fd338b",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
     },
     {
       "demandId": "demand.background.vn.town-plaza",
       "assetKey": "background.vn.town-plaza",
       "status": "APPROVED_ASSET",
       "visibilityRef": "public",
-      "assetId": "ap-vn.bg.town-plaza.fe2477176cde",
-      "approvalRef": "squad/work/product-design/AP-VN-BG.md"
+      "assetId": "ap-vn.bg.town-plaza.63c84e7c2449",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
     },
     {
       "demandId": "demand.fullbody.bcast.vn.base",
@@ -34884,14 +35988,6 @@
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
     },
     {
-      "demandId": "demand.background.vn.town-infirmary",
-      "assetKey": "background.vn.town-infirmary",
-      "status": "APPROVED_ASSET",
-      "visibilityRef": "scene:dawn2_2",
-      "assetId": "ap-vn.bg.town-infirmary.c21224e6fb7c",
-      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
-    },
-    {
       "demandId": "demand.background.vn.c02-p06-rift",
       "assetKey": "background.vn.c02-p06-rift",
       "status": "APPROVED_ASSET",
@@ -34986,6 +36082,158 @@
       "visibilityRef": "actor:kongi",
       "assetId": "fullbody.kongi.vn.base.aab3e1db357c",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#촌장과-콩이-정본"
+    },
+    {
+      "demandId": "demand.background.vn.town-infirmary",
+      "assetKey": "background.vn.town-infirmary",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-infirmary.c530cf29f656",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-soup",
+      "assetKey": "background.vn.town-soup",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-soup.77c632c3e682",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-first-site",
+      "assetKey": "background.vn.town-first-site",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-first-site.112f5d13435d",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-first-night",
+      "assetKey": "background.vn.town-first-night",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-first-night.ba73099dc8d0",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-memorial",
+      "assetKey": "background.vn.town-memorial",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-memorial.23a6150427ca",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-training",
+      "assetKey": "background.vn.town-training",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-training.fa9c4153507a",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-workshop",
+      "assetKey": "background.vn.town-workshop",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-workshop.43ae541d5ea9",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-lab",
+      "assetKey": "background.vn.town-lab",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-lab.1d9d3948eb39",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-dorm",
+      "assetKey": "background.vn.town-dorm",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-dorm.22f10db2415e",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-dining",
+      "assetKey": "background.vn.town-dining",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-dining.3eb046d67a5e",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-market",
+      "assetKey": "background.vn.town-market",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-market.2f1e0122db0c",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-broadcast",
+      "assetKey": "background.vn.town-broadcast",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-broadcast.f067c9d457bc",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-watch",
+      "assetKey": "background.vn.town-watch",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-watch.87f847697470",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-comms",
+      "assetKey": "background.vn.town-comms",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-comms.d0a67b8f35c6",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-herb",
+      "assetKey": "background.vn.town-herb",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-herb.85d8649cf74f",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-infirmary-window",
+      "assetKey": "background.vn.town-infirmary-window",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-infirmary-window.a1e241a814d0",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-plaza-bench",
+      "assetKey": "background.vn.town-plaza-bench",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-plaza-bench.003dad7898f5",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-plaza-open",
+      "assetKey": "background.vn.town-plaza-open",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-plaza-open.eed33b14e838",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
+    },
+    {
+      "demandId": "demand.background.vn.town-training-dusk",
+      "assetKey": "background.vn.town-training-dusk",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "ap-vn.bg.town-training-dusk.3bcd67f482dc",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/719"
     }
   ],
   "specialArt": {
@@ -36467,23 +37715,23 @@
     },
     {
       "id": "product.assets.town.story-town-campfire",
-      "source": "delivery:ap-vn.bg.town-campfire.eabf0bef6b5a"
+      "source": "delivery:ap-vn.bg.town-campfire.c31806aa3049"
     },
     {
       "id": "product.assets.town.story-town-hq",
-      "source": "delivery:ap-vn.bg.town-hq.31c0a2d8af2a"
+      "source": "delivery:ap-vn.bg.town-hq.116d6a981be2"
     },
     {
       "id": "product.assets.town.story-town-lit",
-      "source": "delivery:ap-vn.bg.town-lit.814a6f6a7ca3"
+      "source": "delivery:ap-vn.bg.town-lit.70094c6207d1"
     },
     {
       "id": "product.assets.town.story-town-night",
-      "source": "delivery:ap-vn.bg.town-night.352f8457dce0"
+      "source": "delivery:ap-vn.bg.town-night.224a84fd338b"
     },
     {
       "id": "product.assets.town.story-town-plaza",
-      "source": "delivery:ap-vn.bg.town-plaza.fe2477176cde"
+      "source": "delivery:ap-vn.bg.town-plaza.63c84e7c2449"
     },
     {
       "id": "product.assets.town.town-cast",
@@ -36906,7 +38154,7 @@
     },
     {
       "id": "product.assets.town.story-town-infirmary",
-      "source": "delivery:ap-vn.bg.town-infirmary.c21224e6fb7c"
+      "source": "delivery:ap-vn.bg.town-infirmary.c530cf29f656"
     },
     {
       "id": "product.assets.town.story-c02-p06-rift",
@@ -36935,26 +38183,6 @@
     {
       "id": "product.art-concepts.br-character.mungchi.mungchi-vn-base-v02-standard",
       "source": "delivery:fullbody.mungchi.vn.base.e100dd560f42"
-    },
-    {
-      "id": "product.art-concepts.br-character.penguin.penguin-vn-base-v02-proportion",
-      "source": "delivery:fullbody.penguin.vn.base.47c346159589"
-    },
-    {
-      "id": "product.art-concepts.br-character.sprite.sprite-vn-base-v02-proportion",
-      "source": "delivery:fullbody.sprite.vn.base.946009bcb150"
-    },
-    {
-      "id": "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion",
-      "source": "delivery:fullbody.newt.vn.base.4f270ee470a8"
-    },
-    {
-      "id": "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01",
-      "source": "delivery:fullbody.chief.vn.pose.serious.83be39709242"
-    },
-    {
-      "id": "product.art-concepts.br-character.kongi.kongi-vn-base-v01",
-      "source": "delivery:fullbody.kongi.vn.base.aab3e1db357c"
     },
     {
       "id": "product.bust.mungchi.base.motion",
@@ -37747,6 +38975,98 @@
     {
       "id": "product.campfire.click.signature.still",
       "source": "current:art-concepts/br-character/click/click-signature-gemini-v02-transparent-v05-still.webp"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-base-v02-proportion",
+      "source": "delivery:fullbody.penguin.vn.base.47c346159589"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-base-v02-proportion",
+      "source": "delivery:fullbody.sprite.vn.base.946009bcb150"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-base-v02-proportion",
+      "source": "delivery:fullbody.newt.vn.base.4f270ee470a8"
+    },
+    {
+      "id": "product.art-concepts.br-character.chief.chief-vn-pose-serious-v01",
+      "source": "delivery:fullbody.chief.vn.pose.serious.83be39709242"
+    },
+    {
+      "id": "product.art-concepts.br-character.kongi.kongi-vn-base-v01",
+      "source": "delivery:fullbody.kongi.vn.base.aab3e1db357c"
+    },
+    {
+      "id": "product.assets.town.story-town-soup",
+      "source": "delivery:ap-vn.bg.town-soup.77c632c3e682"
+    },
+    {
+      "id": "product.assets.town.story-town-first-site",
+      "source": "delivery:ap-vn.bg.town-first-site.112f5d13435d"
+    },
+    {
+      "id": "product.assets.town.story-town-first-night",
+      "source": "delivery:ap-vn.bg.town-first-night.ba73099dc8d0"
+    },
+    {
+      "id": "product.assets.town.story-town-memorial",
+      "source": "delivery:ap-vn.bg.town-memorial.23a6150427ca"
+    },
+    {
+      "id": "product.assets.town.story-town-training",
+      "source": "delivery:ap-vn.bg.town-training.fa9c4153507a"
+    },
+    {
+      "id": "product.assets.town.story-town-workshop",
+      "source": "delivery:ap-vn.bg.town-workshop.43ae541d5ea9"
+    },
+    {
+      "id": "product.assets.town.story-town-lab",
+      "source": "delivery:ap-vn.bg.town-lab.1d9d3948eb39"
+    },
+    {
+      "id": "product.assets.town.story-town-dorm",
+      "source": "delivery:ap-vn.bg.town-dorm.22f10db2415e"
+    },
+    {
+      "id": "product.assets.town.story-town-dining",
+      "source": "delivery:ap-vn.bg.town-dining.3eb046d67a5e"
+    },
+    {
+      "id": "product.assets.town.story-town-market",
+      "source": "delivery:ap-vn.bg.town-market.2f1e0122db0c"
+    },
+    {
+      "id": "product.assets.town.story-town-broadcast",
+      "source": "delivery:ap-vn.bg.town-broadcast.f067c9d457bc"
+    },
+    {
+      "id": "product.assets.town.story-town-watch",
+      "source": "delivery:ap-vn.bg.town-watch.87f847697470"
+    },
+    {
+      "id": "product.assets.town.story-town-comms",
+      "source": "delivery:ap-vn.bg.town-comms.d0a67b8f35c6"
+    },
+    {
+      "id": "product.assets.town.story-town-herb",
+      "source": "delivery:ap-vn.bg.town-herb.85d8649cf74f"
+    },
+    {
+      "id": "product.assets.town.story-town-infirmary-window",
+      "source": "delivery:ap-vn.bg.town-infirmary-window.a1e241a814d0"
+    },
+    {
+      "id": "product.assets.town.story-town-plaza-bench",
+      "source": "delivery:ap-vn.bg.town-plaza-bench.003dad7898f5"
+    },
+    {
+      "id": "product.assets.town.story-town-plaza-open",
+      "source": "delivery:ap-vn.bg.town-plaza-open.eed33b14e838"
+    },
+    {
+      "id": "product.assets.town.story-town-training-dusk",
+      "source": "delivery:ap-vn.bg.town-training-dusk.3bcd67f482dc"
     }
   ]
 }

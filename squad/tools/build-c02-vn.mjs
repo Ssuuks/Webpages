@@ -16,7 +16,10 @@ const ROOT=new URL('../',import.meta.url);
 const OUTPUT=new URL('assets/catalog/c02-vn.generated.js',ROOT);
 const META_OUTPUT=new URL('assets/catalog/c02-regions.generated.js',ROOT);
 const validPhase=new Set(['entry','preBoss','postClear','safeReturn','ending']);
-const knownBg=new Set(['black',...productNarrativeDefinitions().flatMap(s=>s.data.frames.map(f=>f.visual?.background).filter(Boolean))]);
+// Shipped = already staged in C1, or an approved background in the delivery ledger.
+const approvedBg=JSON.parse(readFileSync(new URL('art-concepts/ART-DELIVERY.json',ROOT),'utf8')).bindings
+  .filter(b=>b.status==='APPROVED_ASSET'&&b.assetKey.startsWith('background.vn.')).map(b=>b.assetKey.slice('background.vn.'.length));
+const knownBg=new Set(['black',...approvedBg,...productNarrativeDefinitions().flatMap(s=>s.data.frames.map(f=>f.visual?.background).filter(Boolean))]);
 const noPortrait=new Set(['cmd','haru','bcast','urak','bingsu','jangchang']);
 const sourceLines=readFileSync(new URL(SOURCE,ROOT),'utf8').split(/\r?\n/);
 const cueKeys=new Set(['type','framing','emphasis','blackout','effects','bgm']);

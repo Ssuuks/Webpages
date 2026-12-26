@@ -72,7 +72,7 @@ cases = [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
     ]},
     {"name": "city-map", "scene": "narrative-scene:br_p03_city_entry", "sizes": wide, "steps": [
-        {"text": "기지에서 가져온 지도를 펼쳤다", "background": "town-plaza", "actor": "penguin"},
+        {"text": "기지에서 가져온 지도를 펼쳤다", "background": "town-soup", "actor": "penguin"},
     ]},
     {"name": "power-return", "scene": "dawn1_5", "sizes": all_sizes, "steps": [
         {"text": "불이 하나씩 켜졌다", "background": "town-lit", "actor": None},
@@ -109,15 +109,15 @@ cases.extend([
         {"text": "다친 주민을 받쳤다", "background": "p01-rest-stop", "actor": "fox", "framing": "thigh"},
     ]},
     {"name": "mungchi-old-photo", "scene": "narrative-scene:br_mungchi_bond_02", "sizes": all_sizes, "steps": [
-        {"text": "낡은 사진 한 장", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "first": True},
-        {"text": "반짝이는 푸른 옷", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza", "count": 0, "caption": True},
-        {"text": "이게 언제였는진 모르겠어", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
-        {"text": "사인이 큼직하게 남았다", "background": "town-plaza", "actor": "mungchi", "framing": "upper"},
-        {"text": "나중에 내가 더 유명해지면", "background": "town-plaza", "actor": "mungchi"},
+        {"text": "낡은 사진 한 장", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza-open", "count": 0, "first": True},
+        {"text": "반짝이는 푸른 옷", "cg": "mungchi-bond02-old-photo", "fallback": "town-plaza-open", "count": 0, "caption": True},
+        {"text": "이게 언제였는진 모르겠어", "background": "town-plaza-open", "actor": "mungchi", "framing": "upper"},
+        {"text": "사인이 큼직하게 남았다", "background": "town-plaza-open", "actor": "mungchi", "framing": "upper"},
+        {"text": "나중에 내가 더 유명해지면", "background": "town-plaza-open", "actor": "mungchi"},
     ]},
     {"name": "bori-bond05-doodles", "scene": "narrative-scene:br_bori_bond_05", "sizes": all_sizes, "steps": [
-        {"text": "보리의 눈이 점점 반짝인다.", "cg": "bori-bond05-doodles", "fallback": "town-plaza", "count": 0},
-        {"text": "오히려 좋은데요?", "background": "town-plaza", "actor": "bori"},
+        {"text": "보리의 눈이 점점 반짝인다.", "cg": "bori-bond05-doodles", "fallback": "town-plaza-bench", "count": 0},
+        {"text": "오히려 좋은데요?", "background": "town-plaza-bench", "actor": "bori"},
     ]},
     {"name": "p06-empty-quiet", "scene": "narrative-scene:c1p06_empty_costume_after", "sizes": all_sizes, "steps": [
         {"text": "안은 비어 있었다", "cg": "p06-empty-costume", "fallback": "p06-plaza", "count": 0, "caption": True, "first": True},
@@ -125,10 +125,10 @@ cases.extend([
         {"text": "나도 그 자리에 섰다", "background": "p06-plaza", "actor": "fox", "count": 2},
     ]},
     {"name": "l15-settlement-bag", "scene": "narrative-scene:p01_settlement", "sizes": all_sizes, "steps": [
-        {"text": "보따리를 내려놓고", "cg": "p01-settlement-bag", "fallback": "town-plaza", "count": 0},
+        {"text": "보따리를 내려놓고", "cg": "p01-settlement-bag", "fallback": "town-first-site", "count": 0},
     ]},
     {"name": "moru-bond05-carry", "scene": "narrative-scene:br_fox_bond_05", "sizes": all_sizes, "steps": [
-        {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-hq", "count": 0},
+        {"text": "모루 어깨에 기댔다", "cg": "moru-bond05-carry", "fallback": "town-training-dusk", "count": 0},
     ]},
     {"name": "p02-village-volunteers", "scene": "narrative-scene:raid_form", "sizes": all_sizes, "steps": [
         {"text": "우리 아직 경비대 없지?", "background": "town-night", "actor": "mungchi", "count": 1, "framing": "upper"},
