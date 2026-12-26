@@ -28703,8 +28703,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/nabi.md",
         "regionId": "C2-P02",
-        "fingerprint": "0cc679efaf69699b",
-        "approval": "user-approved-2026-12-26-bond"
+        "fingerprint": "74c6ada48d0cbf1e",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "아무 일도 없어",
@@ -28742,7 +28742,11 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-watch",
+          "actors": []
+        },
+        {
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28753,7 +28757,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28764,7 +28768,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28775,7 +28779,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28786,7 +28790,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28797,7 +28801,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28808,7 +28812,18 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28819,7 +28834,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28830,7 +28845,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28841,18 +28856,7 @@
           ]
         },
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28863,7 +28867,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28874,13 +28878,24 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
               "slot": "center",
               "art": "clean:nabi",
-              "expression": "happy"
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-watch",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
             }
           ]
         }
@@ -41644,8 +41659,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/newt.md",
         "regionId": "C1-P05",
-        "fingerprint": "ac07e53a2446d5e1",
-        "approval": "VN-I02-user-approved-C1"
+        "fingerprint": "64df58947a9a8673",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "이런 아줌마가 뭐가 좋다고",
@@ -41700,6 +41715,17 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
               "expression": "happy"
             }
           ]
@@ -41712,6 +41738,17 @@
               "slot": "center",
               "art": "clean:newt",
               "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "happy"
             }
           ]
         },
@@ -49450,8 +49487,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "0901527cd49a2ed7",
-        "approval": "user-approved-2026-12-26-bond"
+        "fingerprint": "845d7f2dd10f5dd1",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "오히려 좋아",
@@ -49612,8 +49649,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "594070dab5425024",
-        "approval": "user-approved-2026-12-26-bond"
+        "fingerprint": "57802a978406e957",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "너니까 괜찮아",
@@ -49711,6 +49748,10 @@
         },
         {
           "background": "town-dorm",
+          "actors": []
+        },
+        {
+          "background": "town-dorm",
           "actors": [
             {
               "who": "click",
@@ -49774,8 +49815,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "48c14cc5f53285c2",
-        "approval": "user-approved-2026-12-26-bond"
+        "fingerprint": "2831c1d5b0bbf12a",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "오늘은 데이트",
@@ -49889,6 +49930,28 @@
               "who": "click",
               "slot": "center",
               "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
               "expression": "happy"
             }
           ]
@@ -49955,7 +50018,40 @@
               "who": "click",
               "slot": "center",
               "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
             }
           ]
         },

@@ -32716,7 +32716,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_nabi_bond_05",
-    "source": "work/base-remaster/cast/nabi.md:228 #0cc679efaf69699b",
+    "source": "work/base-remaster/cast/nabi.md:228 #74c6ada48d0cbf1e",
     "data": {
       "title": "아무 일도 없어",
       "trigger": "event",
@@ -32753,39 +32753,17 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "자리를 옮겼다. 나비가 따라왔다.",
+          "text": "밤 당번을 서러 감시탑에 올랐다. 계단이 길었다.",
           "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "background": "town-watch",
+            "actors": []
           }
         },
         {
           "who": "narr",
-          "text": "한 번 더 옮겼다. 나비가 또 따라왔다.",
+          "text": "뒤에서 발소리가 따라 올라왔다. 나비였다.",
           "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "뒤를 돌아봤다.",
-          "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -32800,7 +32778,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "……",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -32815,22 +32793,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "cmd",
           "text": "……",
           "visual": {
-            "background": "town-plaza",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "nabi",
-          "text": "왜?",
-          "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -32843,9 +32806,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "고개를 갸웃했다.",
+          "text": "무슨 일이냐는 듯 쳐다봤다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -32860,7 +32823,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "아무 일도 없어.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -32875,7 +32838,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "그냥 네 옆에 있고 싶어서.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -32888,24 +32851,84 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "나비가 옆에 앉아 눈을 감았다. 옅게 웃었다.",
+          "text": "나비가 어둠 속을 한 번 훑어보고는 난간에 등을 기댔다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
                 "slot": "center",
                 "art": "clean:nabi",
-                "expression": "happy"
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "초소에선 제대로 자 본 적 없어.",
+          "visual": {
+            "background": "town-watch",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "교대할 사람이 없었거든.",
+          "visual": {
+            "background": "town-watch",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "일어나려는데 소매가 잡혀 있었다.",
+          "text": "나비가 나를 봤다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "지금은 너 있잖아.",
+          "visual": {
+            "background": "town-watch",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "center",
+                "art": "clean:nabi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "나비가 눈을 감았다. 내 소매가 잡혀 있었다.",
+          "visual": {
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -32920,7 +32943,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "nabi",
           "text": "……십 분만.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
@@ -32933,15 +32956,15 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "한 시간이 지났다.",
+          "text": "해가 떴다.",
           "visual": {
-            "background": "town-plaza",
+            "background": "town-watch",
             "actors": [
               {
                 "who": "nabi",
                 "slot": "center",
                 "art": "clean:nabi",
-                "expression": "happy"
+                "expression": "normal"
               }
             ]
           }
@@ -47043,7 +47066,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_newt_bond_05",
-    "source": "work/base-remaster/cast/newt.md:242 #ac07e53a2446d5e1",
+    "source": "work/base-remaster/cast/newt.md:242 #64df58947a9a8673",
     "data": {
       "title": "이런 아줌마가 뭐가 좋다고",
       "trigger": "event",
@@ -47081,6 +47104,21 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "narr",
           "text": "쉬는 날. 영차가 평소보다 말끔한 차림으로 나왔다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "옷깃에 마른 꽃 한 송이가 꽂혀 있었다. 내가 준 꽃이었다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -47139,8 +47177,23 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
+          "who": "newt",
+          "text": "자, 젊은 사람은 젊은 사람들이랑 놀아야지!",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "newt",
+                "slot": "center",
+                "art": "clean:newt",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
           "who": "narr",
-          "text": "영차가 동료들이 모인 광장을 가리켰다. 영차 옆에 앉았다.",
+          "text": "영차가 광장 쪽으로 내 등을 떠밀었다. 몇 걸음 갔다가 돌아왔다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -47185,7 +47238,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "영차에게 조금 더 가까이 앉았다.",
+          "text": "또 떠밀었다. 이번엔 꿈쩍도 안 했다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -55487,7 +55540,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_03",
-    "source": "work/base-remaster/cast/click.md:201 #0901527cd49a2ed7",
+    "source": "work/base-remaster/cast/click.md:201 #845d7f2dd10f5dd1",
     "data": {
       "title": "오히려 좋아",
       "trigger": "event",
@@ -55577,7 +55630,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "선선한 바람이 불었다. 딸깍이 빵 두 개를 꺼냈다.",
+          "text": "선선한 바람이 불었다. 딸깍이 바구니에서 카메라부터 꺼냈다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -55592,7 +55645,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "click",
-          "text": "여기 시원하고, 비 오는 것도 예쁘고, 빵도 안 젖었어.",
+          "text": "여기 시원하고, 비 오는 것도 예쁘고, 카메라도 안 젖었어.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -55686,7 +55739,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_04",
-    "source": "work/base-remaster/cast/click.md:230 #594070dab5425024",
+    "source": "work/base-remaster/cast/click.md:230 #57802a978406e957",
     "data": {
       "title": "너니까 괜찮아",
       "trigger": "event",
@@ -55716,7 +55769,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "쉬는 날. 딸깍이 헐렁한 생활복 차림으로 간식을 뜯고 있었다.",
+          "text": "쉬는 날. 딸깍이 헐렁한 생활복 차림으로 바닥에 늘어져 있었다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -55806,7 +55859,15 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "잠시 뒤 손을 내리고 옆자리를 비워 줬다.",
+          "text": "눈을 감고 돌아섰다. 한참 조용했다.",
+          "visual": {
+            "background": "town-dorm",
+            "actors": []
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 등을 톡톡 두드렸다. 돌아보니 손을 내리고 있었다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -55836,7 +55897,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "click",
-          "text": "나 오늘 아무것도 하기 싫어. 이리 와, 같이 뒹굴자.",
+          "text": "나 오늘 아무것도 하기 싫어. 같이 뒹굴자.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -55851,7 +55912,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "간식 봉지가 내 쪽으로 밀려왔다.",
+          "text": "딸깍이 탁자 위 카메라를 엎어 놓았다.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -55866,7 +55927,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "click",
-          "text": "근데 이건 맛있어. 너도 먹어 봐!",
+          "text": "대신 오늘은 사진 금지! 이건 너만 봐.",
           "visual": {
             "background": "town-dorm",
             "actors": [
@@ -55885,7 +55946,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_05",
-    "source": "work/base-remaster/cast/click.md:259 #48c14cc5f53285c2",
+    "source": "work/base-remaster/cast/click.md:259 #2831c1d5b0bbf12a",
     "data": {
       "title": "오늘은 데이트",
       "trigger": "event",
@@ -55915,7 +55976,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "딸깍이 한껏 꾸미고 광장 입구에서 손을 흔들었다.",
+          "text": "딸깍이 한껏 꾸미고 광장 입구에서 손을 흔들었다. 노란 리본도 달았다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -55975,7 +56036,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "딸깍이 손을 내밀었다. 간식을 나눠 먹으며 마을길을 걸었다.",
+          "text": "딸깍이 손을 내밀었다. 손을 잡고 마을을 한 바퀴 돌았다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -56005,7 +56066,22 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "노을이 내렸다. 딸깍이 작은 카메라를 꺼냈다.",
+          "text": "노을이 내렸다. 딸깍이 카메라 가방을 열었다.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "안쪽에 사진이 붙어 있었다. 그날 찍은, 뒤집힌 내 손이었다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -56020,7 +56096,22 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "click",
-          "text": "좀 더 가까이 와 봐. 더더~!",
+          "text": "앗, 보지 마! 그건… 그냥 귀여워서 붙인 거야!",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "자, 찍자! 좀 더 가까이 와 봐. 더더~!",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -56095,7 +56186,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "딸깍이 살짝 붉어진 얼굴로 웃으며 카메라를 낮췄다.",
+          "text": "찰칵. 하필 그때 셔터가 눌렸다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -56110,7 +56201,22 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "click",
-          "text": "잠깐만. 한 장만 더 찍자.",
+          "text": "……다시 찍을까?",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "고개를 저었다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -56125,7 +56231,37 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "click",
-          "text": "이번엔… 그냥 이렇게.",
+          "text": "그럼 이건 네가 갖고 있어! 나 못 보겠어!",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "딸깍이 사진을 내 손에 쥐여 주고 얼굴을 가렸다.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "click",
+                "slot": "center",
+                "art": "clean:click",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "click",
+          "text": "…잃어버리면 안 돼!",
           "visual": {
             "background": "town-lit",
             "actors": [
