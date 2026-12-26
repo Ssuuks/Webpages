@@ -175,3 +175,28 @@
 | `town-market` | `br_puppy_bond_01`, `br_puppy_bond_02`, `br_puppy_bond_03`, `br_puppy_bond_04`, `br_puppy_bond_05`, `br_puppy_daily_01`, `br_puppy_daily_03`, `br_puppy_daily_04`, `br_puppy_daily_05`, `br_puppy_daily_06`, `br_puppy_daily_07`, `br_puppy_daily_08`, `br_puppy_daily_09`, `br_puppy_daily_10`, `br_puppy_daily_11`, `br_puppy_daily_12`, `br_puppy_daily_13`, `br_puppy_daily_14`, `br_puppy_daily_15`, `br_puppy_daily_17`, `br_puppy_daily_18`, `br_puppy_daily_19`, `br_puppy_daily_20`, `br_puppy_daily_21`, `br_puppy_daily_22` |
 
 - `br_sprite_bond_01`·`02`·`05`는 숲 연못·비 오는 숲·이슬의 숲속 거처, `br_sprite_bond_04`는 추모비이므로 숲 배경을 그대로 쓴다.
+
+## BG12 이야기 일러스트 합성용 배경과 콩이 벽 그림
+
+[#721](https://github.com/Ssuuks/Webpages/pull/721) 작업에 사용한 배경은 [manifest.json](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/manifest.json)에 시간대와 장면별로 기록했다. 그림은 확대·흐림·인물 합성 전의 무손실 원본이다. 게임은 BG11의 배경을 계속 사용한다.
+
+| 낮 · 보건소 창가 | 낮 · 광장 벤치 뒤 | 낮 · 광장 전신 구도 | 해질녘 · 훈련장 |
+|---|---|---|---|
+| ![보리와 환자 기록](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/bori-infirmary-day-v01.webp) | ![보리와 몬스터 그림](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/bori-plaza-day-v01.webp) | ![뭉치의 사진과 브이 포즈](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/mungchi-plaza-day-v01.webp) | ![모루의 훈련 마당](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/moru-training-dusk-v01.webp) |
+
+### 일러스트 검수 순서
+
+프레임은 각 장면의 첫 줄을 1로 센다. 인연 장면은 플레이에 따라 다른 순서로 열린다.
+
+| 순서 | 그림 | 장면 | 프레임 | 배경 |
+|---|---|---|---|---|
+| 1 | 할머니 보따리 | `p01_settlement` | 6 | [낮 빈터](../../assets/town/story-town-first-site.webp) 참조, 원화 직접 편집 |
+| 2 | 보리와 환자 기록 | `br_bori_bond_02` | 5 | `bori-infirmary-day` |
+| 3 | 보리와 몬스터 그림 | `br_bori_bond_05` | 7 | `bori-plaza-day` |
+| 4 | 모루가 안아 드는 장면 | `br_fox_bond_05` | 9 | `moru-training-dusk` |
+| 5 | 뭉치의 옛 사진 | `br_mungchi_bond_02` | 1·2 | `mungchi-plaza-day` |
+| 6 | 뭉치의 브이 포즈 | `br_mungchi_bond_02` | 9 | `mungchi-plaza-day` |
+
+### 보건소 벽의 콩이
+
+[콩이 그림 원본](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/kongi-wall-drawing-v01.webp)은 [#720 정본](../../art-concepts/br-character/kongi/kongi-fullbody-v01.webp)을 보고 그린 소품이다. [제품 보건소](../../assets/town/story-town-infirmary.webp) 침대 위 네 장 중 오른쪽 아래에 들어간다. 위의 보리 창가 배경은 벽 그림을 붙이기 전에 제작했다.
