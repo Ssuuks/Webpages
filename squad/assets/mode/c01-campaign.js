@@ -95,23 +95,23 @@ const BLUE_GATE=Object.freeze({104:Object.freeze([.77,.98]),105:Object.freeze([.
 /** Upgrades a normal player owns when the stage is first played: none before the first settlement, which opens the shop. */
 export const c01Growth=L=>L<=P01_END?{start:0,fire:0,heroLv:1}:expectAt(L);
 /** Stages whose drawing came out harder than their neighbours for the bots. */
-const EASE=Object.freeze({17:1.108,21:.85,22:.68,23:.9,24:.95,27:.8,33:.68,34:.95,41:.78,46:.88,49:.76,51:.9,54:.88,59:.76,64:.85,66:.9,67:.75,73:.75,74:.8,87:.63,94:.88,98:.7,99:.95,101:.8,102:.84,103:.8,104:.71,107:.94,108:.92,111:.66,112:.825,113:.74,114:.72});
+const EASE=Object.freeze({17:1.108,21:.85,22:.68,23:.9,24:.95,27:.8,33:.68,34:.95,41:.78,46:.88,49:.76,51:.9,54:.88,59:.76,64:.85,66:.9,67:.75,73:.75,74:.8,87:.63,94:.88,98:.58,99:.95,101:.8,102:.84,103:.8,104:.71,107:.94,108:.92,111:.66,112:.825,113:.74,114:.72});
 /** Story stages are the hard ones. Road HP against a plain stage at the same place, fitted by bots so an average formation still wins
  *  but keeps about seven of ten troops (two stars). Below 1 = the pieces of that stage alone are hard enough. */
-const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.23,20:1.4,25:1.32,30:1.6,35:1.4,40:1.2,45:1.4,50:1.47,55:1.4,60:1.58,65:1.27,70:.9,71:.38,75:.65,
-  80:.65,85:1.15,90:1.56,91:1.6,95:.7,100:1.0912,105:.72,106:1.16,110:1.6,115:.69});
+const STORY_TOUGH=Object.freeze({5:1,10:1.2,15:1.23,20:1.4,25:1.32,30:1.6,35:1.4,40:1.2,45:1.4,50:1.47,55:1.4,60:1.58,65:1.05,70:.74,71:.38,75:.65,
+  80:.65,85:1.15,90:.85,91:1.6,95:.7,100:.87,105:.72,106:1.16,110:1.6,115:.69});
 /** From the first settlement on nobody wins by standing still in front of a boss (user decision 2026-12-23), and a player who moves keeps
  *  most troops. [share of BOSS_SECS, the boss's own attack where its definition is too light]. A gate-keeper strikes seldom, so its blow
  *  is heavy. Fitted by bots: average formation, three opening units, three standing places, three dodging players; since 2026-12-26
  *  with each gun a player can own there (산탄총 from L17, 소총 from L30). */
 const BOSS_FIT=Object.freeze({5:[1.09,12],40:[2],55:[1.484],20:[1.1],
-  16:[1.93,23], 17:[1.575,19.8], 18:[1.54,20], 19:[1.71,16], 21:[1.15,28], 22:[1.18,36], 23:[1.89,26], 24:[1.67,23], 25:[1.2], 26:[1.75,16], 27:[1.08,30.6], 28:[2.36,22], 29:[1.681,22.1], 30:[1.09],
-  31:[2.23,15.3], 32:[2.01,18], 33:[2.11,18], 34:[2.33,27], 35:[1.38], 36:[3.25,36], 37:[2.2,25], 38:[4.77,31.5], 39:[2.376,25], 41:[3,25], 42:[4.75,28.8], 43:[2.99,33], 44:[3.472,27.5],
+  16:[1.93,23], 17:[1.654,21.4], 18:[1.232,20], 19:[1.71,16], 21:[1.15,28], 22:[1.062,36], 23:[1.701,22.9], 24:[1.67,23], 25:[1.2], 26:[1.75,13.6], 27:[1.08,30.6], 28:[2.36,22], 29:[1.597,21], 30:[1.09],
+  31:[2.23,15.3], 32:[2.01,18], 33:[1.793,15.3], 34:[2.33,27], 35:[1.38], 36:[3.25,36], 37:[2.2,25], 38:[4.77,31.5], 39:[2.661,25], 41:[3.54,26.2], 42:[4.75,28.8], 43:[2.99,33], 44:[3.472,27.5],
   45:[2.145,14.1], 46:[5.018,33.6], 47:[2.8,30], 48:[3.53,27.5], 49:[3.714,31.2], 50:[2.392,16], 51:[3.08,27.5], 52:[3.52,27.5], 53:[4.38,32.5], 54:[5.7,33.6], 56:[1.68,19.7], 57:[1.5,16],
-  58:[1.5,21.2], 59:[1,16], 61:[1.5,23.3], 62:[1.6,19], 63:[1,16], 64:[1.68,18.6], 65:[1.48], 66:[1.62,22], 67:[1,16], 68:[1.6,17], 69:[1.5,24.6], 70:[1.976,12.6],
-  71:[.8], 72:[1.54,19.7], 73:[1.5,20.9], 74:[1.512,23.3], 76:[2.96,25], 77:[2.6,25], 78:[3.35,25], 79:[2.17,25], 81:[2.4,25], 82:[4.1745,33.6], 83:[2.7,25], 84:[3.3,32.1],
-  85:[1.23], 86:[3.31,25], 87:[2.15,26.4], 88:[2.96,31.3], 89:[2.61,25], 90:[2.25,17], 92:[2.9,27], 93:[2.8,24.8], 94:[3.798,32.4], 95:[1.05], 96:[2.92,46], 97:[3.2184,33.6], 98:[3.15,28.1],
-  99:[3.132,30], 101:[2.16,36.3], 102:[3.3,30], 103:[1.87,33.8], 104:[3.337,38.2], 105:[3.29,24], 106:[1.165], 107:[2.3,25], 108:[3.42,31.6], 109:[3.622,29.7], 110:[1.04], 111:[1.95,39.6], 112:[4.51,29.4], 113:[4.125,28],
+  58:[1.5,21.2], 59:[1,16], 61:[1.575,23.3], 62:[1.6,19], 63:[1,16], 64:[1.68,18.6], 65:[1.48], 66:[1.62,22], 67:[1,16], 68:[1.6,17], 69:[1.5,24.6], 70:[2.134,13.1],
+  71:[.8], 72:[1.54,19.7], 73:[1.5,20.9], 74:[1.512,23.3], 76:[2.96,25], 77:[2.6,25], 78:[3.35,25], 79:[2.17,25], 81:[2.4,25], 82:[3.548,28.6], 83:[2.7,25], 84:[2.805,27.3],
+  85:[1.23], 86:[2.979,21.2], 87:[2.15,26.4], 88:[2.96,31.3], 89:[2.506,24.2], 90:[3.262,22.1], 91:[.85], 92:[2.9,27], 93:[2.8,24.8], 94:[3.418,28.5], 95:[1.05], 96:[2.92,46], 97:[3.2184,33.6], 98:[3.15,28.1],
+  99:[3.132,30], 101:[2.16,36.3], 102:[3.3,30], 103:[1.982,34.5], 104:[3.337,38.2], 105:[3.29,24], 106:[1.165], 107:[2.3,25], 108:[3.42,31.6], 109:[3.622,29.7], 110:[1.04], 111:[2.106,37.2], 112:[4.51,29.4], 113:[4.125,28],
   114:[2.9,34.3]});
 /** BOSS_FIT blows were fitted when a gate-keeper struck seldom. It now also throws between them (boss-duel.js quick), so
  *  each hit is lighter where that made a moving player lose much more (factor per region). */
@@ -126,6 +126,9 @@ const toughAt=L=>{const i=Math.max(1,TOUGH.findIndex(([l])=>L<=l)),[a,x]=TOUGH[i
 /** What bots did clearly better with on these roads. The other types showed no steady difference here, so their card advises nothing. */
 const FITS=Object.freeze({elite:Object.freeze({guns:['marksman'],ammo:[],heroes:[]})});
 const NO_FITS=Object.freeze({guns:[],ammo:[],heroes:[]});
+/** One wrong ÷2 in the first half of the gates must hurt, not end the run: the two waves behind it carry this share of their HP. Before,
+ *  every growth lost there within six seconds on nine stages that open with ÷2 (17 23 41 55 69 83 90 97 111). */
+const AFTER_HALF=Object.freeze([.4,.7]);
 /** Help after three defeats, as a share of the usual departure; core supportFor adds what the player's own formation lacks. */
 const HELP=.5;
 const known=(kind,list,L)=>list.filter(k=>C01_FIRST[kind][k]<=L);
@@ -161,7 +164,7 @@ export function c01Map(L){
   const late=L>P01_END?(L-P01_END)/(C1_LEVELS-P01_END):0,pace=1+FOE_PACE*late,pursuit=late?Math.min(1.5,1+.55*late):undefined;
   const [bossShare,bossAttack]=BOSS_FIT[L]??[1],kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid',bossBodies=kind==='mid'?MID_BODIES[worldOf(L)]:null;
   const line=story?.line??(vars.traps?'':vars.walls?'여러 적과 벽이 섞인 보통 길':'적을 헤치고 달리는 보통 길');
-  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack:kind==='mid'?Math.round(bossAttack*MID_BLOW[worldOf(L)]):bossAttack}:{}),...(bossBodies?{bossBodies}:{}),units,ramp:true,...(BLUE_GATE[L]?{blue:BLUE_GATE[L]}:{}),pace,...(pursuit===undefined?{}:{pursuit})},hard,line};
+  return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack:kind==='mid'?Math.round(bossAttack*MID_BLOW[worldOf(L)]):bossAttack}:{}),...(bossBodies?{bossBodies}:{}),units,ramp:true,...(BLUE_GATE[L]?{blue:BLUE_GATE[L]}:{}),pace,afterHalf:AFTER_HALF,...(pursuit===undefined?{}:{pursuit})},hard,line};
 }
 /** The campaign level of a chapter one stage. The older generator still lends the shell (number, speed, tag, boss walk). */
 export function prepareC01CampaignLevel(L,{prepareShell=prepareLevel}={}){
