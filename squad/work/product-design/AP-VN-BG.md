@@ -98,9 +98,9 @@
 |---|---|---|---|
 | `town-hq` | 천막 본부 | BG08-HQ-01 | 그림 있음 · 제품 연결 대기 |
 | `town-infirmary` | 천막 의료실 | BG08-MED-01 | 그림 있음 · 제품 연결 대기 |
-| `town-plaza` | 풀밭의 큰 천막(낮) | BG09-PLAZA | 새 그림 필요 |
-| `town-campfire` | 천막 옆 모닥불(밤) | BG09-FIRE | 새 그림 필요 |
-| `town-night` | 천막촌 야경 | BG09-NIGHT | 새 그림 필요 |
+| `town-plaza` | 풀밭의 큰 천막(낮) | BG09-PLAZA | 그림 있음 · 제품 연결 대기 |
+| `town-campfire` | 천막 옆 모닥불(밤) | BG09-FIRE | 그림 있음 · 제품 연결 대기 |
+| `town-night` | 천막촌 야경 | BG09-NIGHT | 그림 있음 · 제품 연결 대기 |
 
 ### 새 그림 3장 제작 지시
 
