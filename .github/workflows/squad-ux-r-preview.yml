@@ -55,6 +55,7 @@ jobs:
             sleep 1
           done
           python squad/dev/ux-r/mobile-review.py
+          UX_PRODUCT_URL=http://127.0.0.1:8024/squad/ SHOTS="$UX_REVIEW_DIR" python squad/dev/ux-p/qa-nav-backup-smoke.py
       - name: UX-P before/after captures (base vs head, same flow)
         if: always()
         env:
