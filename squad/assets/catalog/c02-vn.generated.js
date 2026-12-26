@@ -2830,15 +2830,19 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "bori",
             "text": "길에서 따라왔어요. 강아지예요!",
-            "framing": "upper",
             "visual": {
               "background": "town-plaza",
               "actors": [
                 {
                   "who": "bori",
                   "art": "bori",
-                  "slot": "center",
+                  "slot": "left",
                   "expression": "happy"
+                },
+                {
+                  "who": "kongi",
+                  "art": "kongi",
+                  "slot": "right"
                 }
               ]
             }
@@ -2850,16 +2854,15 @@ export const C02_PREVIEW_REGIONS = [
               "background": "town-plaza",
               "actors": [
                 {
-                  "who": "bori",
-                  "art": "bori",
-                  "slot": "left",
-                  "expression": "happy"
-                },
-                {
                   "who": "fox",
                   "art": "fox",
-                  "slot": "right",
+                  "slot": "left",
                   "expression": "serious"
+                },
+                {
+                  "who": "kongi",
+                  "art": "kongi",
+                  "slot": "right"
                 }
               ]
             }
@@ -2867,14 +2870,18 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "bori",
             "text": "…잘 뛰겠죠?",
-            "framing": "upper",
             "visual": {
               "background": "town-plaza",
               "actors": [
                 {
                   "who": "bori",
                   "art": "bori",
-                  "slot": "center"
+                  "slot": "left"
+                },
+                {
+                  "who": "kongi",
+                  "art": "kongi",
+                  "slot": "right"
                 }
               ]
             }
@@ -6058,7 +6065,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -6310,7 +6318,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -6324,7 +6333,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7198,7 +7208,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7212,7 +7223,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7226,7 +7238,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7240,7 +7253,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7254,7 +7268,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7268,7 +7283,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7282,7 +7298,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7296,7 +7313,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7310,7 +7328,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7324,7 +7343,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7338,7 +7358,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7352,7 +7373,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }
@@ -7451,15 +7473,19 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "bori",
             "text": "콩이가 반가워서 그런 거예요.",
-            "framing": "upper",
             "visual": {
               "background": "town-plaza",
               "actors": [
                 {
                   "who": "bori",
                   "art": "bori",
-                  "slot": "center",
+                  "slot": "left",
                   "expression": "happy"
+                },
+                {
+                  "who": "kongi",
+                  "art": "kongi",
+                  "slot": "right"
                 }
               ]
             }
@@ -8258,8 +8284,8 @@ export const C02_PREVIEW_REGIONS = [
                   "expression": "happy"
                 },
                 {
-                  "who": "eutteum",
-                  "art": "eutteum",
+                  "who": "kongi",
+                  "art": "kongi",
                   "slot": "right"
                 }
               ]
@@ -8289,15 +8315,19 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "bori",
             "text": "다리가 여섯 개잖아요.",
-            "framing": "upper",
             "visual": {
               "background": "town-plaza",
               "actors": [
                 {
                   "who": "bori",
                   "art": "bori",
-                  "slot": "center",
+                  "slot": "left",
                   "expression": "happy"
+                },
+                {
+                  "who": "kongi",
+                  "art": "kongi",
+                  "slot": "right"
                 }
               ]
             }
@@ -8742,7 +8772,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "chief",
                   "art": "chief",
-                  "slot": "center"
+                  "slot": "center",
+                  "expression": "serious"
                 }
               ]
             }

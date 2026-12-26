@@ -5,14 +5,39 @@
   "normal": {
     "path": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
     "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
-    "status": "REUSE_SOURCE"
+    "status": "REUSE_SOURCE",
+    "vnDerived": {
+      "assetKey": "fullbody.newt.vn.base",
+      "path": "squad/art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
+      "sha256": "4f270ee470a865f2b0f364805e20d9126ad1affd105dc1c01a4f69af41c1f226",
+      "bytes": 1437766,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+      "sourceSha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
+      "anchor": {
+        "type": "foot-baseline",
+        "y": 1516
+      },
+      "method": "imagegen-proportion-regenerated-lossless",
+      "generatedPngSha256": "1dd6c85cfddeec5affba1fa626d6f5f639adf05014d724644689bfe6b1590c7f",
+      "generatedPngBytes": 2137649,
+      "opaqueBoundsAlpha128": [
+        154,
+        15,
+        854,
+        1517
+      ]
+    }
   },
   "slots": {
     "happy": {
       "assetKey": "fullbody.newt.vn.pose.happy",
-      "path": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v01.webp",
-      "sha256": "d6ecec51fc30258a8d39000f11f01501190af709ed64d80bbe030215c01affcf",
-      "bytes": 223922,
+      "path": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v02-proportion.webp",
+      "sha256": "7cb6458bcf231e89ab68870207cba41f8ab63fa9c67017e882cb3e900a0cf286",
+      "bytes": 1349648,
       "dimensions": [
         1024,
         1536
@@ -20,20 +45,32 @@
       "expression": "happy",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1461
+        "y": 1500
       },
       "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
       "sourceSha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "imagegen-proportion-regenerated-lossless",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "generatedPngSha256": "da9972cadc198632cc90a2416ba677ad142f53a14ee8e0fc347d0cfbf8e3c199",
+      "generatedPngBytes": 2024199,
+      "opaqueBoundsAlpha128": [
+        103,
+        8,
+        828,
+        1501
+      ],
+      "referencePose": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v01.webp",
+        "sha256": "d6ecec51fc30258a8d39000f11f01501190af709ed64d80bbe030215c01affcf"
+      }
     },
     "sad": {
       "assetKey": "fullbody.newt.vn.pose.sad",
-      "path": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v01.webp",
-      "sha256": "b7ce5f0ae88346d14782291c55216c1cc6714b49e31632b186205ce3daa2a714",
-      "bytes": 188746,
+      "path": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v02-proportion.webp",
+      "sha256": "72b3c150ca258fd2a906119776c4d959441d11204dd39e8cc6a15daea9bc4730",
+      "bytes": 1232970,
       "dimensions": [
         1024,
         1536
@@ -41,20 +78,32 @@
       "expression": "sad",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1461
+        "y": 1507
       },
       "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
       "sourceSha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "imagegen-proportion-regenerated-lossless",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "generatedPngSha256": "5c07cb75e12040daa3328992f867e00ee3825e8ad252dd74faf97684af10b17a",
+      "generatedPngBytes": 1860098,
+      "opaqueBoundsAlpha128": [
+        289,
+        26,
+        712,
+        1508
+      ],
+      "referencePose": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v01.webp",
+        "sha256": "b7ce5f0ae88346d14782291c55216c1cc6714b49e31632b186205ce3daa2a714"
+      }
     },
     "serious": {
       "assetKey": "fullbody.newt.vn.pose.serious",
-      "path": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v01.webp",
-      "sha256": "7920edc57f22c006368143fc2a05486692f4e8f08139f55cd776588844f41396",
-      "bytes": 245338,
+      "path": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v02-proportion.webp",
+      "sha256": "5c63dfed2f9f551bc5637fa1d549aa3bd85e67347751413b75de0868b8f43d70",
+      "bytes": 1438798,
       "dimensions": [
         1024,
         1536
@@ -62,20 +111,32 @@
       "expression": "serious",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1461
+        "y": 1508
       },
       "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
       "sourceSha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "imagegen-proportion-regenerated-lossless",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "generatedPngSha256": "caa5e239ae8ce7b14065acd54e8f1ab0b8bf60b550ea8232a65c3dd43e18db7c",
+      "generatedPngBytes": 2153439,
+      "opaqueBoundsAlpha128": [
+        171,
+        24,
+        848,
+        1509
+      ],
+      "referencePose": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v01.webp",
+        "sha256": "7920edc57f22c006368143fc2a05486692f4e8f08139f55cd776588844f41396"
+      }
     },
     "signature": {
       "assetKey": "fullbody.newt.vn.pose.signature",
-      "path": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v01.webp",
-      "sha256": "3ebf4c3e0983a28397c3949a13d5a71ba9ba04b8317043a1c3b2f66e4365e6cf",
-      "bytes": 249776,
+      "path": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v02-proportion.webp",
+      "sha256": "f9fdbdf3454e0bbf627f9cac9d3585afefb5ecbb8c1c1825ad18d464bf7a59cd",
+      "bytes": 1474760,
       "dimensions": [
         1024,
         1536
@@ -83,14 +144,26 @@
       "expression": "signature",
       "anchor": {
         "type": "foot-baseline",
-        "y": 1461
+        "y": 1509
       },
       "sourcePath": "squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
       "sourceSha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
+      "method": "imagegen-proportion-regenerated-lossless",
       "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "product": "vn-pose-registry",
+      "generatedPngSha256": "091ef5dc687d47cabe4d3c4dc33b9605655bc1fc972aa2b33564a6789653544b",
+      "generatedPngBytes": 2183122,
+      "opaqueBoundsAlpha128": [
+        108,
+        11,
+        902,
+        1510
+      ],
+      "referencePose": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v01.webp",
+        "sha256": "3ebf4c3e0983a28397c3949a13d5a71ba9ba04b8317043a1c3b2f66e4365e6cf"
+      }
     }
   }
 }

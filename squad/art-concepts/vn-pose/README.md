@@ -11,3 +11,33 @@
 ## 뭉치 전신 여백 규격
 
 사용자 승인(2026-12-23): VN 기본·표정 4종은 1024×1536 투명 캔버스에서 동일한 균일 확대(1485/1360) 및 이동으로 정규화한다. 알파 실루엣은 높이 약 1485px, 발 기준 y=1504~1505. 머리 위 여백을 약 20px로 맞춘다. 신규 생성·왜곡 없이 기존 승인 원화를 재표본화한 납품 파생본이며, 기존 원본 파일과 합류·편성 얼굴 크롭은 유지한다. 원본·파생 SHA와 변환은 캐릭터 manifest, 제품 binding은 ART-DELIVERY에 기록한다. VN은 정규화된 기본 전신을 표정 로드 실패 시에도 사용한다. 1인/2인 및 표정 전환 때 인물별 CSS 확대를 적용하지 않는다.
+
+## 방울이슬영차 전신 비율
+
+2026-12-24 사용자 승인 방향을 2026-12-26 생성 재개로 마무리. 방울·이슬은 나비보다 조금 작게, 영차는 모루와 같은 장신 그룹. 1024×1536 원본 PNG를 재생성 후 픽셀·알파 그대로 lossless WebP로 저장한다. 기존 합류·편성·전투 도트, VN 상반신/전신 애니메이션 파일은 교체하지 않는다. 원본 PNG는 비공개 보존. 전신 제품 경로와 안정적인 런타임 역할 ID만 업데이트. 구버전 정본은 저장소에 보존.
+
+| 영웅 | 표정 | 알파≥128 가시 영역 (x0,y0,x1,y1) | 원본 PNG SHA-256 |
+|---|---|---|---|
+| penguin | base | [281, 84, 748, 1509] | `93a61c9e52a226f1db009b9a67fcd1dae3dd7d4e77aefa60d775956eb9b1db47` |
+| penguin | happy | [288, 90, 880, 1494] | `c5f171030e315d51c81053a16cbd72a78ba82c29ff0ac8339d3d80f220e7a155` |
+| penguin | sad | [319, 91, 669, 1497] | `21d256acf2de047b236ba8fb7bb46ec393058b24621e0151aa115104578f63b5` |
+| penguin | serious | [250, 93, 809, 1508] | `5ee2a0cc8a25c17d2eaf6cd6c899e715224cd2727585f7b2f48bc393d51e3d03` |
+| penguin | signature | [176, 64, 884, 1519] | `6463c47332a523ab74254b56a7c0e6dfe2d3c03c7144a9e8ed434b171f7bd9a1` |
+| sprite | base | [152, 118, 856, 1515] | `2ca80eddba2c4bba37dccc8a744efc855efce737b817ea7d5cd77fe59f7c578a` |
+| sprite | happy | [154, 81, 787, 1502] | `e835376d49cee2e9d5ca8ba40e2ee4fe3c93db5310151918db1187b26ae4320a` |
+| sprite | sad | [188, 101, 728, 1500] | `7bd5d0ab1161455f1afb52c55fa38bc8d8fe5c0635f361125d5cab8c665eb617` |
+| sprite | serious | [149, 82, 787, 1493] | `fefb8b190bd4460dfcff9994d75637c1b3654f0325b9c781d4db3f0c2cc33bec` |
+| sprite | signature | [149, 142, 869, 1504] | `77cb1d04a9c0c51bb6cfa2d1e0ddef9244ee69e0a5ede0ac1af97176efbb8f59` |
+| newt | base | [154, 15, 854, 1517] | `1dd6c85cfddeec5affba1fa626d6f5f639adf05014d724644689bfe6b1590c7f` |
+| newt | happy | [103, 8, 828, 1501] | `da9972cadc198632cc90a2416ba677ad142f53a14ee8e0fc347d0cfbf8e3c199` |
+| newt | sad | [289, 26, 712, 1508] | `5c07cb75e12040daa3328992f867e00ee3825e8ad252dd74faf97684af10b17a` |
+| newt | serious | [171, 24, 848, 1509] | `caa5e239ae8ce7b14065acd54e8f1ab0b8bf60b550ea8232a65c3dd43e18db7c` |
+| newt | signature | [108, 11, 902, 1510] | `091ef5dc687d47cabe4d3c4dc33b9605655bc1fc972aa2b33564a6789653544b` |
+
+이슬 대표 자세 보완: 사용자가 직접 선택한 기존 그림을 94% 균일 축소(Lanczos), 발선 보존 후 무손실 WebP로 저장하였다. 축소 전 PNG 및 WebP는 비공개 보존/Git 이력에서 유지한다.
+
+## 촌장과 콩이 정본
+
+2026-12-26 사용자 승인: 촌장 진지 전신 표정은 기존 기본 전신과 동일한 인물·복장을 유지하며 VN 진지 슬롯에 등록한다. 기본 포즈 및 다른 표정의 fallback은 유지한다. [촌장 진지](../br-character/chief/chief-vn-pose-serious-v01.webp) · [manifest](../br-character/chief/vn-pose-manifest.json).
+
+콩이는 강아지 모티브를 재해석한 여섯발 괴물로, 보건소 벽 그림과 보리 설정에 맞춘 최종 시안을 정본 승인했다. [콩이 원화](../br-character/kongi/kongi-fullbody-v01.webp) · [manifest](../br-character/kongi/canon-manifest.json). 2026-12-26 사용자 추가 승인으로 C02 VN에 연결한다. 사람 키의 약 1/3로 줄여 대사창 위(발선 y=1100)에 세운 [VN 파생본](../br-character/kongi/kongi-vn-base-v01.webp)을 콩이 첫 등장·세 번째 붕대·마지막 준비에 쓴다. 대사·화자 이름은 없고, 자는 장면(경계 중)과 엔딩에는 넣지 않는다. 촌장 진지는 회사 본사 뒤 마을, 20시 41분, 촌장의 고백, 손님 명단 장면에 쓴다. 두 원본 PNG 및 이전 시안은 보존하며 저장소에는 채택본 무손실 WebP만 추가했다.

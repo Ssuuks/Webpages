@@ -416,7 +416,8 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
       img.classList.toggle('vn-thigh',actors.length===1&&frame?.framing==='thigh');
       img.classList.toggle('vn-upper',actors.length===1&&frame?.framing==='upper');
       img.classList.toggle('vn-speaking',img===speaker);
-      img.classList.toggle('vn-listening',actors.length===2&&!!speaker&&img!==speaker);
+      // 이름표가 없는 그림(말하지 않는 동물 등)은 '듣는 쪽'이 아니라 어둡게 하지 않는다.
+      img.classList.toggle('vn-listening',actors.length===2&&!!speaker&&img!==speaker&&!!safeName(img.dataset.actor));
     }
   }
   // Warm the next few beats so a background or portrait change is already decoded when the player taps.
