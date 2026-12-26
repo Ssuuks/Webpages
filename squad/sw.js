@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.149.2';
+const VERSION = 'squad-v2.149.3';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -120,7 +120,7 @@ const SHELL = [
   './art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp',
   './art-concepts/br-character/bori/bori-vn-pose-sad-v01.webp',
   './art-concepts/br-character/bori/bori-vn-pose-serious-v01.webp',
-  './art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp',
+  './art-concepts/br-character/bori/bori-signature-fullbody-v03.webp',
   './art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp',
   './art-concepts/br-character/cat/cat-vn-pose-sad-v01.webp',
   './art-concepts/br-character/cat/cat-vn-pose-serious-v01.webp',

@@ -9,7 +9,7 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.art-concepts.br-character.bori.bori-vn-pose-happy-v01": "./art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp",
   "product.art-concepts.br-character.bori.bori-vn-pose-sad-v01": "./art-concepts/br-character/bori/bori-vn-pose-sad-v01.webp",
   "product.art-concepts.br-character.bori.bori-vn-pose-serious-v01": "./art-concepts/br-character/bori/bori-vn-pose-serious-v01.webp",
-  "product.art-concepts.br-character.bori.bori-vn-pose-signature-v01": "./art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp",
+  "product.art-concepts.br-character.bori.bori-vn-pose-signature-v01": "./art-concepts/br-character/bori/bori-signature-fullbody-v03.webp",
   "product.art-concepts.br-character.bori.bori-vn-serious-v01": "./art-concepts/br-character/bori/bori-vn-serious-v01.webp",
   "product.art-concepts.br-character.cat.cat-fullbody-v14-transparent": "./art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
   "product.art-concepts.br-character.cat.cat-vn-pose-happy-v01": "./art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp",

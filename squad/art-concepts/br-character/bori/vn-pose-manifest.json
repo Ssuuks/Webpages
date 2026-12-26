@@ -73,9 +73,9 @@
     },
     "signature": {
       "assetKey": "fullbody.bori.vn.pose.signature",
-      "path": "squad/art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp",
-      "sha256": "94e3250a01515273c5254d7d519240e8833d8cd03694a987e92d28093ec33ff6",
-      "bytes": 219518,
+      "path": "squad/art-concepts/br-character/bori/bori-signature-fullbody-v03.webp",
+      "sha256": "df03241e1be5ad2c2fd7a29907f13eb0f4fcf87a53e3ba507f2270fc6374f0ee",
+      "bytes": 753540,
       "dimensions": [
         1024,
         1536
@@ -85,12 +85,75 @@
         "type": "foot-baseline",
         "y": 1504
       },
-      "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
-      "sourceSha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
-      "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-fullbody-alpha-normalized",
-      "review": "VISUAL_80_SELF_REVIEW",
-      "product": "vn-pose-registry"
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp",
+      "sourceSha256": "94e3250a01515273c5254d7d519240e8833d8cd03694a987e92d28093ec33ff6",
+      "sourceCommit": "31d8dc16556a1b0fff64b78bf4dbe90d48f63152",
+      "method": "imagegen-local-notebook-edit-lossless-webp",
+      "review": "USER_APPROVED",
+      "product": "vn-pose-registry",
+      "status": "ADOPTED",
+      "approvalDate": "2026-12-27",
+      "approvalNote": "사용자 승인: 책은 한 권, 책 표지·책등만 보이는 보리 특별 표정 v03. 파생 허벅지·상반신 정본 갱신 요청.",
+      "supersedes": {
+        "path": "squad/art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp",
+        "sha256": "94e3250a01515273c5254d7d519240e8833d8cd03694a987e92d28093ec33ff6"
+      },
+      "original": {
+        "libraryFileId": "libfile_66aca137a3dc81918b54a318c38ebed8",
+        "sha256": "a6b4004e0099dd0cbf39322f0938008c84fd81170d5f2885d12bafcb3080fe55",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "format": "PNG"
+      },
+      "canonicalDerivatives": {
+        "thigh": {
+          "path": "squad/art-concepts/br-character/bori/bori-signature-thigh-v03.webp",
+          "sha256": "ac3dd880c5f1d7ee25a9362f9cf9147450bf891100f69d30e43e4eba94f4e585",
+          "bytes": 597910,
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "gitBlobSha": "9bf534570bfccc77661fcc0d79ddb5fc2d9e828d",
+          "status": "ADOPTED",
+          "sourcePath": "squad/art-concepts/br-character/bori/bori-signature-fullbody-v03.webp",
+          "sourceSha256": "df03241e1be5ad2c2fd7a29907f13eb0f4fcf87a53e3ba507f2270fc6374f0ee",
+          "cropRect": [
+            0,
+            0,
+            1024,
+            1024
+          ],
+          "method": "exact-pixel-crop-lossless-webp",
+          "productApplied": false
+        },
+        "bust": {
+          "path": "squad/art-concepts/br-character/bori/bori-signature-bust-v04.webp",
+          "sha256": "506876385509bd2149790c6a1fa437e2fc95426e1485233300545c118e9ff332",
+          "bytes": 1678658,
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "gitBlobSha": "ebc84a44cbd3a98653449f4caa2c0f42cce57fd3",
+          "status": "ADOPTED",
+          "sourcePath": "squad/art-concepts/br-character/bori/bori-signature-fullbody-v03.webp",
+          "sourceSha256": "df03241e1be5ad2c2fd7a29907f13eb0f4fcf87a53e3ba507f2270fc6374f0ee",
+          "method": "imagegen-native-square-upper-body-from-approved-signature",
+          "original": {
+            "libraryFileId": "libfile_16dee56c3e8481919c47e3304bda12d9",
+            "sha256": "2371123c759ce099be9a1b4569506c64eff8cb8d3a563ba213bbe4ba16141aaf",
+            "dimensions": [
+              1254,
+              1254
+            ],
+            "format": "PNG"
+          },
+          "productApplied": false
+        }
+      }
     }
   }
 }
