@@ -17,7 +17,7 @@
 | 영차–모루 | 새 생활 후보, 짐/밥→휴식 나누기 | 공구 나르기/휴식 배식 | newt / fox |
 | 나비–이슬 | 새 생활 후보, 고요한 경계와 손→무언 신뢰 | 차와 감시 자리; 안전한 지상 대체 | nabi / sprite |
 | 짤랑–보리 | 새 생활 후보, 가격/필요→필요한 사람 돌보기 | 재고 정리/물품 이름표(실제 재화 이전 없음) | bori / puppy |
-| 뭉치–하루 | 마지막 퍼레이드 약속→데려오겠다는 희망→배웅 | confession/ending1/ending2 + 하루 언급은 c02p03_memorial·c02p05_records·lastline·chief56·c02p06_haru·parade(생사 단정 금지), 얼굴/새 대사 없음 | 총괄 / mungchi |
+| 뭉치–하루 | 마지막 퍼레이드 약속→데려오겠다는 희망→배웅 | confession/ending1/ending2 + 하루 언급은 c02p03_memorial·c02p05_records·lastline·chief56·c02p06_late·c02p06_haru·parade(생사 단정 금지), 얼굴/새 대사 없음 | 총괄 / mungchi |
 | 지휘관–촌장/딸깍 | 문/이름, 지시/방송→책임 | lastline/chief56/ending2 | 총괄 |
 | 쪽지–와장창 | 원래대로→사실 기록 | dawn1_3 이후 게시판 및 안전모 장식 후보(보스 생환 아님) | cat / 총괄 |
 | 이슬–뽀글이 | 친자매 같은 산속 이웃, 공동 추모비→망각/이름 보존 | C1 정체 미공개, C2 잔재로 확인 | sprite / 총괄 |
