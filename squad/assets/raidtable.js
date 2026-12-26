@@ -24,7 +24,7 @@ export const RAID_TABLE = {
       2: { n: 122, gun: 8, armor: 8, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.95, boss: 1, bite: 3.47 } },
       3: { n: 129, gun: 8, armor: 8, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.45, boss: 1.15, bite: 3.6 } },
       4: { n: 138, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.35, boss: 1, bite: 2.14 } },
-      5: { n: 146, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.28, boss: 1, bite: 2.59 } },
+      5: { n: 146, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.28, boss: 1, bite: 2.2 } },
       6: { n: 154, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.6, boss: 1, bite: 3.59 } },
       7: { n: 162, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.19, boss: 1, bite: 1.99 } },
       8: { n: 175, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 2.22, boss: 1, bite: 1.95 } },

@@ -17,6 +17,7 @@
 | `ensureRaid` |  |  | 결성 · 지나감 — 저장을 지금 진행에 맞춘다(불러온 뒤 · 판 끝마다, 멱등) |
 | `expectB` | 공개 |  | 그 레벨의 기대 정산 코인(첫 출격 전 · 기록이 없을 때의 B) |
 | `facSum` | 공개 |  | 지은 방어 시설 단계의 합 |
+| `fillTeam` |  |  | 상한 단계가 오르면(2장 열림 · 별 모두 · 2장 엔딩) 출전 자리가 는다 |
 | `firstRaidSafeReturn` | 공개 |  | A real settlement (including an auto loss) can be a safe return |
 | `formGuard` | 공개 |  | 결성: 첫 경보에 수비대가 생긴다 |
 | `guardGear` | 공개 |  | 수비대 장비 단계(화력과 방탄에 함께 쓴다) — 시설을 지을수록 오른다 |
