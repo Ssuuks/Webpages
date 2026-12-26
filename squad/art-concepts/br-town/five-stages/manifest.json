@@ -1,8 +1,10 @@
 {
   "baseCommit": "31d8dc16556a1b0fff64b78bf4dbe90d48f63152",
-  "scope": "BR-A3 · 모래 고개 · 미승인 제작 후보와 검수판",
+  "scope": "BR-A3 · 모래 고개 · 채택 정본과 검수판",
   "region": "sand-pass",
-  "status": "CANDIDATE_ONLY",
+  "status": "ADOPTED",
+  "adoptedOn": "2026-12-27",
+  "adoption": "사용자 결정: 점검 후 정본으로 채택(#732). 제품 연결은 별도 PR.",
   "productApplied": false,
   "sourceStatus": "ImageGen PNG / private Drive archive",
   "conversion": "ImageMagick 7, cropXYWH, +repage, webp:method=6 quality=94, no resize",
@@ -295,7 +297,7 @@
       "gitBlobSha": "d017f8a1da1d6244541026d45cb293b116f005e3",
       "width": 781,
       "height": 1006,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -318,7 +320,7 @@
       "gitBlobSha": "06da6dc10139eda65e7269025eb680bbd5e0eb10",
       "width": 781,
       "height": 1006,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -341,7 +343,8 @@
       "gitBlobSha": "7079c0ef337abe3e7c9e0daf5c82b91a331870ce",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "HOLD_HOME_CROP",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "applyHold": "HOME_CROP",
       "appliedStatus": false
     },
     {
@@ -364,7 +367,8 @@
       "gitBlobSha": "733e68164746156b90adbb791becf976d54461d0",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "HOLD_HOME_CROP",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "applyHold": "HOME_CROP",
       "appliedStatus": false
     },
     {
@@ -387,7 +391,8 @@
       "gitBlobSha": "dc89a0e8867f52af96fe0eb5f98252ff7b9ba34d",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "HOLD_HOME_CROP",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "applyHold": "HOME_CROP",
       "appliedStatus": false
     },
     {
@@ -410,7 +415,8 @@
       "gitBlobSha": "db130b3f0803c55cfeacd957ed441b1129a36c95",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "HOLD_HOME_CROP",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "applyHold": "HOME_CROP",
       "appliedStatus": false
     },
     {
@@ -433,7 +439,7 @@
       "gitBlobSha": "fc38bb1fb2307706f09c33af5498abb472f23bee",
       "width": 733,
       "height": 1071,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -456,7 +462,7 @@
       "gitBlobSha": "8649edbf8998442400d48048a9672a74b4189b50",
       "width": 733,
       "height": 1071,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -479,7 +485,7 @@
       "gitBlobSha": "285ab7e6df16b356db0d07d63841e539b425d57b",
       "width": 781,
       "height": 1005,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -502,7 +508,7 @@
       "gitBlobSha": "fc02bfa92714530aeb1019995ade277a6b342513",
       "width": 781,
       "height": 1005,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -525,7 +531,8 @@
       "gitBlobSha": "3dc983386743665badcbe5b71888f861886d66a1",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "HOLD_HOME_CROP",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "applyHold": "HOME_CROP",
       "appliedStatus": false
     },
     {
@@ -548,7 +555,8 @@
       "gitBlobSha": "e2b99d7cc26d46b798503073695485fdfc1d0634",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "HOLD_HOME_CROP",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "applyHold": "HOME_CROP",
       "appliedStatus": false
     },
     {
@@ -576,7 +584,7 @@
       "gitBlobSha": "e33b53276b9656d667988793c6e78b40112f9173",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -601,7 +609,7 @@
       "gitBlobSha": "3a5db8a8e40e93e71b21ab7e2697c79595beaf10",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -627,7 +635,7 @@
       "gitBlobSha": "6e2e8e6e8db5517ce240259b2a266c67cb69dcf5",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -653,7 +661,7 @@
       "gitBlobSha": "c1b1ccc3c47891caaf90fb740b4db4059b190aaa",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -680,7 +688,7 @@
       "gitBlobSha": "09b936352a54ea22aaee4985b056d0c9ca7b730f",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -705,7 +713,7 @@
       "gitBlobSha": "113c5c0f51c9ac65e90ab02f5de7a5855f6bbdb7",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -730,7 +738,7 @@
       "gitBlobSha": "9a6c2b9f767b089acbee6814fe83d4a0d978db9a",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -757,7 +765,7 @@
       "gitBlobSha": "fffd903a224564161b0ef427a4aaaf777f73c34a",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -782,7 +790,7 @@
       "gitBlobSha": "fa43032d29c22e319e850fbc8797305cc0cceda1",
       "width": 941,
       "height": 1672,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -807,7 +815,7 @@
       "gitBlobSha": "abef1407338d420437c3cc89d78ee9f2fb4deb26",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -832,7 +840,7 @@
       "gitBlobSha": "1e34b8df720c463da4d104fdeff522dbc37580d7",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "REVIEWED_CANDIDATE",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
       "appliedStatus": false
     },
     {
@@ -855,7 +863,8 @@
       "gitBlobSha": "74d9917a4a9ce9474a874f02706b20352b99cfb5",
       "width": 664,
       "height": 1182,
-      "reviewStatus": "HOLD_UNASSIGNED",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "applyHold": "UNASSIGNED_SCENE",
       "appliedStatus": false
     }
   ],

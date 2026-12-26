@@ -2,7 +2,7 @@
 
 [위키 홈](index.md) · [아트 원본 전체 트리](directory/art.md). 초안, 디자인 채택, 납품, 제품 사용, 화면 검수는 다른 단계다.
 
-[모래 고개 발전 비교와 VN 공간 후보](../../../art-concepts/br-town/five-stages/README.md) · [장소별 장면과 시간대](../../../art-concepts/br-town/five-stages/MATRIX.md). 전력 복구 전후, 마을 어귀와 광장 이장을 비교하기 위한 미승인 그림이다. 현재 [마을 홈](objects/systems/village-home.md)의 진행과 [제품 배경](../../../art-concepts/remaster/village-b-product-manifest.json)은 그대로다.
+[모래 고개 발전 5단계와 VN 공간 정본](../../../art-concepts/br-town/five-stages/README.md) · [장소별 장면과 시간대](../../../art-concepts/br-town/five-stages/MATRIX.md). 전력 복구 전후, 마을 어귀와 광장 이장을 나눠 그린 전경 12장과 이야기 배경 12장이며 2026-12-27 사용자가 채택했다. 제품 연결 전까지 현재 [마을 홈](objects/systems/village-home.md)의 진행과 [제품 배경](../../../art-concepts/remaster/village-b-product-manifest.json)은 그대로다.
 
 ## UX 작업 전 정본 확인
 

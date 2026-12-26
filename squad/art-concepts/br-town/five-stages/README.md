@@ -1,6 +1,8 @@
-# 모래 고개 · 다섯 단계 공간 후보
+# 모래 고개 · 다섯 단계 공간 정본
 
-**미승인 · 제품 미연결**　|　[장소와 시간대](MATRIX.md) · [장면별 프레임](scenes.tsv) · [제작 기록](manifest.json) · [비공개 원본 보관함](https://drive.google.com/drive/folders/1n1jLAO-TwofYkTg0s_i5Tw6r7mvc51W5)
+**정본 · 2026-12-27 사용자 채택**　|　제품 연결은 별도 PR　|　[장소와 시간대](MATRIX.md) · [장면별 프레임](scenes.tsv) · [제작 기록](manifest.json) · [비공개 원본 보관함](https://drive.google.com/drive/folders/1n1jLAO-TwofYkTg0s_i5Tw6r7mvc51W5)
+
+전경 12장과 VN 12장이 모래 고개의 마을·이야기 배경 정본이다. 다시 그리거나 다른 후보로 바꾸지 않고 이 폴더의 파일과 [제작 기록](manifest.json)의 SHA-256을 쓴다. 제품 납품·연결 상태는 [ART-DELIVERY](../../ART-DELIVERY.json)만 따른다. 비교판의 DRAFT 표시와 아래의 ‘후보·제안’은 채택 전 검수 기록이다. 후일담 국밥집(`vn/diner.webp`)은 그림만 정본이고 맞는 장면이 생길 때까지 배정하지 않는다.
 
 전경 12장과 VN 12장을 제작했다. [기존 장면 376개에서 뽑은 386개 장면·배경 조합](scenes.tsv) 중 시대와 장소 차이가 큰 장면을 먼저 비교했다. 한 장면에서 같은 배경이 반복되면 한 행에 묶었다.
 
@@ -56,4 +58,4 @@ V1·V2는 승인 크롭을 기준으로 현행 `contain` 영역 안에서 확인
 - 원본 PNG는 게임 전용 비공개 Drive ZIP에 보존했다. 쌍으로 만든 원화는 중앙 경계 한두 열을 제외하고 나눴다. 그 외에는 원본 크기를 유지했다. [manifest](manifest.json)의 입력 경로와 원본 SHA-256, 잘라낸 범위, 후보의 SHA-256·Git blob, 보드의 지문을 기준으로 대조한다. 좌표는 원본 왼쪽 위부터 x, y, 너비, 높이 순이다. 보드는 해상도 검사용 원본으로 쓰지 않는다.
 - Chromium 320×568, 360×640, 390×844. [홈 시험](../../../tests/ar-vd06/mobile.py)의 격리된 저장을 준비한 뒤 `/squad/`에서 시작을 눌러 마을로 진입했다. 검수 세션의 `#scrTown` 표시 단계와 `#townWorld` 배경 변수만 바꿔 비교했다. VN은 `/squad/testlab/vn.html?scene=narrative-scene:c1p02_ep0` 등 [장면표](MATRIX.md)의 ID로 재생해 `.vn-bg` 이미지에만 후보를 넣었다. 공통 화면의 실제 인물·대사 가림을 확인했다. 자동 진행, 시간대 연동, 기기 성능과 실기기는 미검증이다.
 - **기존 시험 실패**. `python squad/tests/ar-vd06/mobile.py`는 두 번째 상태에 `maxL:116`을 넣고 wood를 기대하지만 현행은 stone이다. 홈 진입과 조작 뒤 단계 단언에서 멈췄다. 별도 실측에서 `maxL` 45/46/95/96은 tent/wood/wood/stone으로 확인했다. 시험 수정은 범위 밖이며 UX 시험 담당이 확인할 항목이다.
-- [기존 VN 검사](../../../dev/vn/narrative-scene-smoke.py)에서 raid-form, city-map, p05-same-village-lights, l15-settlement-bag 네 사례 19화면이 통과했다. `node --test squad/tests/ar-vd06/unit.mjs squad/tests/ar-vn-{bg,source}/unit.mjs` 38건, 서사 생성기 두 개의 `--check`도 통과했다. 배경 채택·제품 적용은 별도 결정이다.
+- [기존 VN 검사](../../../dev/vn/narrative-scene-smoke.py)에서 raid-form, city-map, p05-same-village-lights, l15-settlement-bag 네 사례 19화면이 통과했다. `node --test squad/tests/ar-vd06/unit.mjs squad/tests/ar-vn-{bg,source}/unit.mjs` 38건, 서사 생성기 두 개의 `--check`도 통과했다. 그림 24장은 2026-12-27 채택됐고 제품 적용은 별도 PR이다.

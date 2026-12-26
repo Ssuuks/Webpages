@@ -1,6 +1,6 @@
 # 모래 고개 · 공간과 장면
 
-[검수판](README.md) · [원고](../../../lore/SCENARIO.md) · [시설 위치와 #719 이후 키](../../../work/product-design/AP-VN-BG.md) · [실제 장면별 배경 목록](scenes.tsv)
+[정본 안내](README.md) · [원고](../../../lore/SCENARIO.md) · [시설 위치와 #719 이후 키](../../../work/product-design/AP-VN-BG.md) · [실제 장면별 배경 목록](scenes.tsv)
 
 `town-`을 생략한 영문 키는 [현행 VN 파일](../../../assets/town/) 이름에서 `story-town-`과 확장자를 뺀 것이다. 장면 ID에서는 `narrative-scene:`을 생략했다. **굵은 글씨**는 제작 대상. 열의 시기는 미술 검토용이고, 선택·인연 장면은 실제 열람 시점이 달라질 수 있어 최초 장면의 상황을 따른다. 시간대가 명시되지 않은 경우 그림의 광원에 맞춘 제안이다.
 
