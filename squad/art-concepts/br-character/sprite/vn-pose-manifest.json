@@ -134,9 +134,9 @@
     },
     "signature": {
       "assetKey": "fullbody.sprite.vn.pose.signature",
-      "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-signature-v02-proportion.webp",
-      "sha256": "ee92a869d1f62e5575b429bf7db8b42e472803438596fc7aab63dc1f309b1f41",
-      "bytes": 1484418,
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-signature-v03-proportion.webp",
+      "sha256": "96d36d7cbcb9777296fe88562984b43cc5095f34f0c469afab3b123f008aed54",
+      "bytes": 996762,
       "dimensions": [
         1024,
         1536
@@ -149,20 +149,31 @@
       "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png",
       "sourceSha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc",
       "sourceCommit": "d143cccf06c801e741c790ec927ba2e90dafeda4",
-      "method": "imagegen-proportion-regenerated-lossless",
+      "method": "approved-proportion-raster-downscale-lossless",
       "review": "VISUAL_80_SELF_REVIEW",
       "product": "vn-pose-registry",
-      "generatedPngSha256": "9efdd80af270360199b85c8a36fd4fcb98982d001d9542289a8289c0ba2c92cb",
-      "generatedPngBytes": 2190869,
+      "generatedPngSha256": "77cb1d04a9c0c51bb6cfa2d1e0ddef9244ee69e0a5ede0ac1af97176efbb8f59",
+      "generatedPngBytes": 3455462,
       "opaqueBoundsAlpha128": [
-        127,
-        55,
-        893,
+        149,
+        142,
+        869,
         1504
       ],
       "referencePose": {
         "path": "squad/art-concepts/br-character/sprite/sprite-vn-pose-signature-v01.webp",
         "sha256": "f1a151e00a648461171f5349aef87696d9a14762379ce848e9724c32f64c32a6"
+      },
+      "transformedFrom": {
+        "sourcePngSha256": "9efdd80af270360199b85c8a36fd4fcb98982d001d9542289a8289c0ba2c92cb",
+        "priorWebpSha256": "ee92a869d1f62e5575b429bf7db8b42e472803438596fc7aab63dc1f309b1f41",
+        "scale": 0.94,
+        "canvasOffset": [
+          30,
+          90
+        ],
+        "filter": "Lanczos",
+        "reason": "forward-leaning signature pose; preserve foot baseline"
       }
     }
   }

@@ -77,7 +77,7 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.art-concepts.br-character.sprite.sprite-vn-pose-happy-v01": "./art-concepts/br-character/sprite/sprite-vn-pose-happy-v02-proportion.webp",
   "product.art-concepts.br-character.sprite.sprite-vn-pose-sad-v01": "./art-concepts/br-character/sprite/sprite-vn-pose-sad-v02-proportion.webp",
   "product.art-concepts.br-character.sprite.sprite-vn-pose-serious-v01": "./art-concepts/br-character/sprite/sprite-vn-pose-serious-v02-proportion.webp",
-  "product.art-concepts.br-character.sprite.sprite-vn-pose-signature-v01": "./art-concepts/br-character/sprite/sprite-vn-pose-signature-v02-proportion.webp",
+  "product.art-concepts.br-character.sprite.sprite-vn-pose-signature-v01": "./art-concepts/br-character/sprite/sprite-vn-pose-signature-v03-proportion.webp",
   "product.art-concepts.br-character.sprite.sprite-vn-serious-v01": "./art-concepts/br-character/sprite/sprite-vn-serious-v01.webp",
   "product.art-concepts.br-character.urak.urak-fullbody-king-v01-transparent": "./art-concepts/br-character/urak/urak-fullbody-king-v01-transparent.png",
   "product.art-concepts.br-character.urak.urak-fullbody-v01-transparent": "./art-concepts/br-character/urak/urak-fullbody-v01-transparent.png",

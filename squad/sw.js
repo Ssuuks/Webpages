@@ -164,7 +164,7 @@ const SHELL = [
   './art-concepts/br-character/sprite/sprite-vn-pose-happy-v02-proportion.webp',
   './art-concepts/br-character/sprite/sprite-vn-pose-sad-v02-proportion.webp',
   './art-concepts/br-character/sprite/sprite-vn-pose-serious-v02-proportion.webp',
-  './art-concepts/br-character/sprite/sprite-vn-pose-signature-v02-proportion.webp',
+  './art-concepts/br-character/sprite/sprite-vn-pose-signature-v03-proportion.webp',
   './art-concepts/br-character/click/click-fullbody-v15-transparent.png', './art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png',
   // AP-NPC/AP-BOSS-VN: approved supporting cast and boss-form VN portraits.
   './art-concepts/br-character/bcast/bcast-fullbody-v01-transparent.png',

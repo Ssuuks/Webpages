@@ -27,9 +27,11 @@
 | sprite | happy | [154, 81, 787, 1502] | `e835376d49cee2e9d5ca8ba40e2ee4fe3c93db5310151918db1187b26ae4320a` |
 | sprite | sad | [188, 101, 728, 1500] | `7bd5d0ab1161455f1afb52c55fa38bc8d8fe5c0635f361125d5cab8c665eb617` |
 | sprite | serious | [149, 82, 787, 1493] | `fefb8b190bd4460dfcff9994d75637c1b3654f0325b9c781d4db3f0c2cc33bec` |
-| sprite | signature | [127, 55, 893, 1504] | `9efdd80af270360199b85c8a36fd4fcb98982d001d9542289a8289c0ba2c92cb` |
+| sprite | signature | [149, 142, 869, 1504] | `77cb1d04a9c0c51bb6cfa2d1e0ddef9244ee69e0a5ede0ac1af97176efbb8f59` |
 | newt | base | [154, 15, 854, 1517] | `1dd6c85cfddeec5affba1fa626d6f5f639adf05014d724644689bfe6b1590c7f` |
 | newt | happy | [103, 8, 828, 1501] | `da9972cadc198632cc90a2416ba677ad142f53a14ee8e0fc347d0cfbf8e3c199` |
 | newt | sad | [289, 26, 712, 1508] | `5c07cb75e12040daa3328992f867e00ee3825e8ad252dd74faf97684af10b17a` |
 | newt | serious | [171, 24, 848, 1509] | `caa5e239ae8ce7b14065acd54e8f1ab0b8bf60b550ea8232a65c3dd43e18db7c` |
 | newt | signature | [108, 11, 902, 1510] | `091ef5dc687d47cabe4d3c4dc33b9605655bc1fc972aa2b33564a6789653544b` |
+
+이슬 대표 자세 보완: 사용자가 직접 선택한 기존 그림을 94% 균일 축소(Lanczos), 발선 보존 후 무손실 WebP로 저장하였다. 축소 전 PNG 및 WebP는 비공개 보존/Git 이력에서 유지한다.

@@ -64,7 +64,7 @@ export const VN_POSE_ART = {
     "happy": "./art-concepts/br-character/sprite/sprite-vn-pose-happy-v02-proportion.webp",
     "sad": "./art-concepts/br-character/sprite/sprite-vn-pose-sad-v02-proportion.webp",
     "serious": "./art-concepts/br-character/sprite/sprite-vn-pose-serious-v02-proportion.webp",
-    "signature": "./art-concepts/br-character/sprite/sprite-vn-pose-signature-v02-proportion.webp"
+    "signature": "./art-concepts/br-character/sprite/sprite-vn-pose-signature-v03-proportion.webp"
   }
 };
 export const VN_DIALOGUE_BASE_ART = {
