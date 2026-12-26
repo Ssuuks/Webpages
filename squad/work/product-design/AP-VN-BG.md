@@ -44,3 +44,46 @@
 기존 `story-camp.webp`는 프롤로그에 재사용한다. 지휘관 첫 발화와 잡음의 의도적 암전은 유지한다. 공연장·퍼레이드 예비본은 실제 해당 장소의 원고가 생길 때 연결한다. C2와 미승인 원고는 제외했다.
 
 검증 범위는 파일·캐시·장면 매핑 및 9:16 중앙 크롭 이미지 확인이다. 관련 Node 시험을 실행했다. 로컬 브라우저 실험실은 접속 정책으로 확인하지 못했으며 모바일 실기기 검수는 남아 있다.
+
+## BG08 마을 공용 서사용 배경 후보 — 지도 연속성 검토 (2026-12-26)
+
+이 절은 V1~V4 지도에 놓인 같은 시설의 서사용 근접 배경 후보를 기록한다. 기존 지형·고갯능선·진입로·광장·시설 배치는 `squad/assets/town/town-b-v1.webp`~`town-b-v4.webp`를 그대로 기준으로 삼는다. 현행 단계 조건은 V1(C01 L45 승리 전) → V2(L45 이후, L95 전) → V3(L95 이후, C02 엔딩 전) → V4(C02 엔딩 이후)이며, 이 후보는 해금이나 단계 규칙을 추가하지 않는다.
+
+### 기존 연결 배경 재확인
+
+- `story-town-hq.webp`는 V1 피난 캠프의 천막 본부 내부, `story-town-infirmary.webp`는 천막 의료실이다. V3 지도에서는 본부가 왼쪽 위 테라스의 단단한 사무동으로, 보건소는 광장 옆 적십자 건물로 보인다. 두 그림은 초기에 머물던 시점의 연결 배경으로 보존한다. 새 사무실·보건소 후보는 V3 공간 시점의 별도 디자인 검토본이며 현재 승인 연결을 대체하지 않는다.
+- `story-town-plaza.webp`는 캠프파이어가 있는 공동 광장 배경이다. 광장과 모닥불 위치는 모든 단계에서 같은 중심 공간으로 유지한다. 기존 연결 및 원화는 그대로 둔다.
+- 새 이미지는 모두 인물 없는 세로 배경 후보(약 941×1672, 9:16)다. 각 후보는 V3 지도상 공간을 가까이 본 시점이며, 창밖 풍경은 커튼·유리 난반사·거리 흐림으로 정리하고 창틀의 강한 그림자를 피한다. 야외 훈련장·시장·초소의 열린 시야는 시설 기능에 필요한 경우에만 둔다.
+
+### 고정 배치와 생활 동선
+
+| 지도 위치 | 후보 공간과 관계 |
+|---|---|
+| 왼쪽 위 본부 테라스 | 본부의 작전·회의·기록실. 무전실은 본부에 붙은 작은 통신 별실로 둔다. 본부 바로 옆 훈련 마당은 야외다. |
+| 중심 광장 | 기존 모닥불 광장을 유지한다. 공동 식당은 광장 가장자리에 두고, 주민 방송 부스는 별도 통신탑이 아니라 공동 홀에 붙인다. 딸깍 합류 이후의 사용을 전제로 한 공간 구상이며 새 해금은 만들지 않는다. |
+| 광장 오른쪽의 적십자 건물 | 보건소·검사·환자 돌봄 공간. V3 지도에서 보이는 위치에 맞춰 침대·진료·기록을 한 실내에서 운영한다. |
+| 아래쪽 주거 테라스 | 공용 숙소와 약초·정원 작업 공간. 식당이나 광장을 대신하지 않는 생활 구역이다. |
+| 아래 서비스 도로 테라스 | 차량 정비 공방과 그 안쪽/옆쪽 연구 작업대. 연구실을 별도 대형 건물로 키우지 않는다. |
+| 진입로 굽이와 바깥 테두리 | 회수 물자 거래대는 진입 동선에 붙이고, 감시 초소는 외곽에서 진입로를 내려다보게 한다. |
+
+### 공간 후보 인덱스
+
+아래 `BG08-*`는 이 문서에서만 쓰는 디자인 후보 ID다. 제품 `assetKey`나 장면 ID가 아니다. `장면` 칸이 미배정인 항목은 장면을 새로 만들거나 기존 장면에 연결하지 않는다. `dawn2_2`는 기존 승인 보건소 배경이 이미 연결된 장면이므로, 해당 후보도 별도 시각 승인 전까지 연결을 건드리지 않는다.
+
+| 후보 ID | 파일 | 지도 위치·역할 | 시각 기준 | 기존 장면 참조 | 생성 PNG 원본 |
+|---|---|---|---|---|---|
+| BG08-HQ-01 | [`space-town-hq-office-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-hq-office-v01.webp) | 왼쪽 위 본부 테라스 · 작전 지도·공지·회의 | V3 | 미배정; 기존 `story-town-hq.webp` 유지 | `exec-afa1f4a0-5008-43b9-93b4-1ce193e9d26b.png` |
+| BG08-TR-01 | [`space-town-training-yard-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-training-yard-v01.webp) | 본부 옆 야외 훈련 마당 | V3 | 미배정 | `exec-df03af35-f84c-432c-9912-7d3b51c5670e.png` |
+| BG08-ED-01 | [`space-town-dining-main-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-main-v01.webp) | 중심 광장 가장자리 · 공동 주방·식탁 정면 | V2→V3 연속 | 미배정 | `exec-193178e5-5afd-4ee8-914a-06b34aabae03.png` |
+| BG08-ED-02 | [`space-town-dining-return-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-return-v01.webp) | BG08-ED-01과 같은 방의 반대편 시점 후보 | V2→V3 연속 | 미배정 | `exec-f38067ee-523c-436e-ac15-db1df4a05c0d.png` |
+| BG08-MED-01 | [`space-town-infirmary-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-infirmary-v01.webp) | 광장 오른쪽 적십자 보건소 · 환자 침대·진료 | V3 | `scene:dawn2_2`는 기존 승인 연결; 후보는 대체 자동 적용 금지 | `exec-89c0cf66-cb08-4a48-930b-c70b494aa1ff.png` |
+| BG08-COM-01 | [`space-town-comms-room-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-comms-room-v01.webp) | 본부 안 통신 별실 · 무전기·지도·헤드셋 | V3 | 미배정; P02의 별도 통신 장소와 혼동하지 않음 | `exec-6dc6b2a8-b8ed-4c9b-8d86-cd282b299548.png` |
+| BG08-LAB-01 | [`space-town-research-annex-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-research-annex-v01.webp) | 공방에 붙은 연구 별실 · 시험 작업대 | V3 | 미배정 | `exec-d8eb7ef6-3f7f-46bd-8a01-63c3425efff2.png` |
+| BG08-BRD-01 | [`space-town-broadcast-room-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-broadcast-room-v01.webp) | 중심 공동 홀의 방송·음향 부스 | V3 이후 공간 구상 | 미배정; 딸깍 합류 이후 사용 구상, 해금 불변 | `exec-6a76c52a-8aa3-49cc-9201-6745a0b600c5.png` |
+| BG08-HERB-01 | [`space-town-herb-terrace-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-herb-terrace-v01.webp) | 아래 주거 테라스 · 약초 건조·정원 | V2→V3 연속 | 미배정 | `exec-289097e1-1796-4f81-b029-3cf8fb1aa87b.png` |
+| BG08-DORM-01 | [`space-town-shared-dorm-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-shared-dorm-v01.webp) | 아래쪽 주거 구역 · 공용 숙소 | V2→V3 연속 | 미배정 | `exec-20152284-3e66-49fe-9852-d31671d5b720.png` |
+| BG08-WS-01 | [`space-town-workshop-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-workshop-v01.webp) | 아래 서비스 도로 테라스 · 차량 정비·회수 부품 | V3 | 미배정 | `exec-d73b1ad0-0d91-416d-a7ca-b22eedc83c04.png` |
+| BG08-MKT-01 | [`space-town-market-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-market-v01.webp) | 진입로 굽이 · 회수 물자 거래대 | V2→V3 연속 | 미배정 | `exec-872a92f1-3b50-4080-918d-5a2e6c8c1886.png` |
+| BG08-WATCH-01 | [`space-town-watch-post-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-watch-post-v01.webp) | 외곽 테두리 · 진입로 감시·장비 점검 | V2→V3 연속 | 미배정 | `exec-ef6701d5-140e-485e-9c79-31270fb5781c.png` |
+
+상태: 디자인 후보만 추가. 기존 승인 배경·`SCENE_ART`·ART-DELIVERY 수요/바인딩·해금·원고는 바꾸지 않았다. 식당 두 시점의 벽·창·가구 고정점은 채택 전 연속성 검수 대상으로 남긴다.
