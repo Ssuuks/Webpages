@@ -892,20 +892,19 @@
           "actors": [
             {
               "who": "cat",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:cat",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "6": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "p03_l15_boss_encounter",
@@ -1027,7 +1026,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "jangchang",
@@ -1184,20 +1183,19 @@
           "actors": [
             {
               "who": "cat",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:cat",
               "expression": "serious"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "happy"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "3": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "boss_p04_l05",
@@ -1345,15 +1343,9 @@
           "actors": [
             {
               "who": "sprite",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:sprite",
               "expression": "serious"
-            },
-            {
-              "who": "bogeul",
-              "slot": "right",
-              "art": "fullbody.bogeul.vn.general",
-              "expression": "normal"
             }
           ]
         },
@@ -1460,7 +1452,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "2": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "boss_p04_l16",
@@ -2199,13 +2196,17 @@
             }
           ]
         },
+        "5": {
+          "framing": "upper"
+        },
         "7": {
           "effects": [
             {
               "type": "zoom",
               "target": "speaker"
             }
-          ]
+          ],
+          "framing": "thigh"
         }
       }
     },
@@ -2289,7 +2290,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         }
@@ -2364,7 +2365,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -2616,6 +2617,9 @@
             }
           ]
         },
+        "8": {
+          "framing": "upper"
+        },
         "11": {
           "type": "center_text",
           "emphasis": true,
@@ -2626,6 +2630,9 @@
               "intensity": "strong"
             }
           ]
+        },
+        "12": {
+          "framing": "upper"
         }
       }
     },
@@ -2799,7 +2806,7 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "happy"
             }
@@ -2900,15 +2907,9 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "serious"
-            },
-            {
-              "who": "p01Elder",
-              "slot": "right",
-              "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal"
             }
           ]
         },
@@ -3049,14 +3050,8 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "p01Elder",
-              "slot": "right",
-              "art": "fullbody.p01Elder.vn.base",
               "expression": "normal"
             }
           ]
@@ -3123,6 +3118,12 @@
             }
           ]
         },
+        "1": {
+          "framing": "upper"
+        },
+        "8": {
+          "framing": "upper"
+        },
         "9": {
           "effects": [
             {
@@ -3139,6 +3140,9 @@
               "target": "scene"
             }
           ]
+        },
+        "19": {
+          "framing": "upper"
         }
       }
     },
@@ -3514,7 +3518,7 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "serious"
             }
@@ -3570,7 +3574,7 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "happy"
             }
@@ -3581,7 +3585,15 @@
           "actors": []
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "9": {
+          "framing": "upper"
+        },
+        "13": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "br_p02_chief",
@@ -4270,7 +4282,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "17": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p02_bingsu_first",
@@ -4500,7 +4517,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -4710,14 +4727,8 @@
           "actors": [
             {
               "who": "nabi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -4735,7 +4746,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -4757,7 +4768,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "4": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p02_nabi_training",
@@ -4934,14 +4950,8 @@
           "actors": [
             {
               "who": "nabi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "resident",
-              "slot": "right",
-              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -4964,6 +4974,9 @@
               "target": "scene"
             }
           ]
+        },
+        "7": {
+          "framing": "upper"
         }
       }
     },
@@ -5151,15 +5164,9 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "signature"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "serious"
             }
           ]
         },
@@ -5167,14 +5174,8 @@
           "background": "p02-comms",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
               "who": "penguin",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:penguin",
               "expression": "sad"
             }
@@ -5190,7 +5191,11 @@
               "target": "scene",
               "intensity": "medium"
             }
-          ]
+          ],
+          "framing": "upper"
+        },
+        "9": {
+          "framing": "upper"
         }
       }
     },
@@ -5312,15 +5317,9 @@
           "actors": [
             {
               "who": "penguin",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:penguin",
               "expression": "sad"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
             }
           ]
         },
@@ -5337,7 +5336,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -5355,6 +5354,9 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "5": {
+          "framing": "upper"
+        },
         "7": {
           "effects": [
             {
@@ -5501,15 +5503,9 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "serious"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "happy"
             }
           ]
         }
@@ -5527,6 +5523,9 @@
               "intensity": "medium"
             }
           ]
+        },
+        "7": {
+          "framing": "upper"
         }
       }
     },
@@ -5651,15 +5650,9 @@
           "actors": [
             {
               "who": "penguin",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:penguin",
               "expression": "sad"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
             }
           ]
         },
@@ -5685,14 +5678,8 @@
           "actors": [
             {
               "who": "penguin",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:penguin",
-              "expression": "happy"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
               "expression": "happy"
             }
           ]
@@ -5707,6 +5694,12 @@
               "target": "scene"
             }
           ]
+        },
+        "5": {
+          "framing": "upper"
+        },
+        "7": {
+          "framing": "upper"
         }
       }
     },
@@ -5747,7 +5740,7 @@
               "who": "penguin",
               "slot": "right",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -5951,7 +5944,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -5960,15 +5953,9 @@
           "actors": [
             {
               "who": "nabi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:nabi",
               "expression": "serious"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
             }
           ]
         },
@@ -6047,6 +6034,9 @@
               "intensity": "strong"
             }
           ]
+        },
+        "13": {
+          "framing": "upper"
         }
       }
     },
@@ -6263,21 +6253,20 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "sad"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "9": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p01_town_clinic",
@@ -6481,14 +6470,19 @@
           "actors": [
             {
               "who": "bori",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:bori",
               "expression": "happy"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "9": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p02_town_bell",
@@ -6631,7 +6625,7 @@
               "who": "penguin",
               "slot": "left",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "resident",
@@ -6725,20 +6719,19 @@
           "actors": [
             {
               "who": "penguin",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:penguin",
               "expression": "happy"
-            },
-            {
-              "who": "fox",
-              "slot": "right",
-              "art": "clean:fox",
-              "expression": "normal"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "11": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p02_town_crater",
@@ -6799,7 +6792,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -7037,7 +7030,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -7065,7 +7058,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "sad"
             },
             {
               "who": "fox",
@@ -7347,14 +7340,8 @@
           "actors": [
             {
               "who": "nabi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:nabi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
               "expression": "normal"
             }
           ]
@@ -7411,7 +7398,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "6": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1_unlock_sniper",
@@ -7551,7 +7543,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "resident",
@@ -7838,15 +7830,9 @@
           "actors": [
             {
               "who": "fox",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:fox",
               "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "happy"
             }
           ]
         }
@@ -7861,6 +7847,9 @@
               "intensity": "weak"
             }
           ]
+        },
+        "10": {
+          "framing": "upper"
         }
       }
     },
@@ -7964,7 +7953,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -8186,14 +8175,8 @@
           "background": "town-plaza",
           "actors": [
             {
-              "who": "chief",
-              "slot": "left",
-              "art": "fullbody.chief.vn.base",
-              "expression": "normal"
-            },
-            {
               "who": "nabi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:nabi",
               "expression": "normal"
             }
@@ -8262,7 +8245,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "5": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1_unlock_magazine",
@@ -8738,7 +8726,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "resident",
@@ -9150,14 +9138,8 @@
           "background": "p03-home",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "happy"
             }
@@ -9175,7 +9157,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "6": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p03_ep3",
@@ -9440,7 +9427,7 @@
           "actors": [
             {
               "who": "cat",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:cat",
               "expression": "happy"
             }
@@ -9524,7 +9511,7 @@
           "actors": [
             {
               "who": "cat",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:cat",
               "expression": "happy"
             }
@@ -9567,7 +9554,10 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "33": {
+        "14": {
+          "framing": "upper"
+        },
+        "20": {
           "framing": "upper"
         }
       }
@@ -9739,15 +9729,9 @@
           "actors": [
             {
               "who": "cat",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:cat",
               "expression": "serious"
-            },
-            {
-              "who": "jangchang",
-              "slot": "right",
-              "art": "fullbody.jangchang.vn.general",
-              "expression": "normal"
             }
           ]
         },
@@ -9852,15 +9836,9 @@
           "actors": [
             {
               "who": "cat",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:cat",
               "expression": "serious"
-            },
-            {
-              "who": "jangchang",
-              "slot": "right",
-              "art": "fullbody.jangchang.vn.king",
-              "expression": "normal"
             }
           ]
         },
@@ -9899,7 +9877,8 @@
               "type": "zoom",
               "target": "speaker"
             }
-          ]
+          ],
+          "framing": "upper"
         },
         "10": {
           "effects": [
@@ -9913,6 +9892,9 @@
               "intensity": "strong"
             }
           ]
+        },
+        "15": {
+          "framing": "upper"
         }
       }
     },
@@ -10085,6 +10067,9 @@
               "target": "scene"
             }
           ]
+        },
+        "5": {
+          "framing": "upper"
         }
       }
     },
@@ -10201,15 +10186,9 @@
           "actors": [
             {
               "who": "cat",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:cat",
               "expression": "serious"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
             }
           ]
         },
@@ -10248,7 +10227,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "5": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "dawn1_3",
@@ -10550,7 +10534,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "8": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "br_p04_forest_entry",
@@ -10699,6 +10688,9 @@
               "intensity": "medium"
             }
           ]
+        },
+        "6": {
+          "framing": "upper"
         }
       }
     },
@@ -10932,7 +10924,7 @@
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "mungchi",
@@ -11320,21 +11312,20 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            },
-            {
               "who": "sprite",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:sprite",
               "expression": "serious"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "23": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p04_bogeul_basket",
@@ -11675,16 +11666,10 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
               "who": "sprite",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -11778,14 +11763,8 @@
           "actors": [
             {
               "who": "fox",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
               "expression": "normal"
             }
           ]
@@ -11859,7 +11838,15 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "7": {
+          "framing": "upper"
+        },
+        "13": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p04_ep4",
@@ -12360,7 +12347,7 @@
               "who": "sprite",
               "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -12371,7 +12358,7 @@
               "who": "sprite",
               "slot": "left",
               "art": "clean:sprite",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "mungchi",
@@ -12386,15 +12373,9 @@
           "actors": [
             {
               "who": "sprite",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -12463,6 +12444,9 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "2": {
+          "framing": "upper"
+        },
         "4": {
           "effects": [
             {
@@ -12821,15 +12805,9 @@
           "actors": [
             {
               "who": "sprite",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:sprite",
               "expression": "serious"
-            },
-            {
-              "who": "bogeul",
-              "slot": "right",
-              "art": "fullbody.bogeul.vn.king",
-              "expression": "normal"
             }
           ]
         },
@@ -12865,6 +12843,9 @@
               "intensity": "strong"
             }
           ]
+        },
+        "7": {
+          "framing": "upper"
         }
       }
     },
@@ -13213,7 +13194,7 @@
               "who": "penguin",
               "slot": "right",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -13264,7 +13245,7 @@
               "who": "penguin",
               "slot": "right",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
@@ -13357,6 +13338,9 @@
               "duration": 900
             }
           ]
+        },
+        "11": {
+          "framing": "upper"
         }
       }
     },
@@ -13823,13 +13807,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -13840,13 +13824,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -13857,13 +13841,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14414,7 +14398,7 @@
               "who": "newt",
               "slot": "left",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "hareuruk",
@@ -14431,7 +14415,7 @@
               "who": "newt",
               "slot": "left",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "hareuruk",
@@ -14454,7 +14438,7 @@
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14465,13 +14449,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14482,13 +14466,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14499,7 +14483,7 @@
               "who": "newt",
               "slot": "left",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "hareuruk",
@@ -14516,13 +14500,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14533,13 +14517,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14550,13 +14534,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14567,13 +14551,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14584,13 +14568,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14607,7 +14591,7 @@
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14624,7 +14608,7 @@
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -14646,7 +14630,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "newt",
@@ -14667,6 +14651,9 @@
               "intensity": "medium"
             }
           ]
+        },
+        "15": {
+          "framing": "upper"
         }
       }
     },
@@ -14724,7 +14711,7 @@
               "who": "newt",
               "slot": "left",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "hareuruk",
@@ -14741,7 +14728,7 @@
               "who": "newt",
               "slot": "left",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "hareuruk",
@@ -14758,7 +14745,7 @@
               "who": "newt",
               "slot": "left",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "hareuruk",
@@ -14775,7 +14762,7 @@
               "who": "newt",
               "slot": "left",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "hareuruk",
@@ -14894,7 +14881,7 @@
               "who": "newt",
               "slot": "right",
               "art": "clean:newt",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -15069,7 +15056,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -15421,15 +15408,9 @@
           "actors": [
             {
               "who": "sprite",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:sprite",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "happy"
+              "expression": "serious"
             }
           ]
         },
@@ -15709,14 +15690,8 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "serious"
             }
@@ -15779,6 +15754,9 @@
             }
           ]
         },
+        "13": {
+          "framing": "upper"
+        },
         "26": {
           "effects": [
             {
@@ -15787,6 +15765,9 @@
               "duration": 900
             }
           ]
+        },
+        "30": {
+          "framing": "upper"
         }
       }
     },
@@ -15832,7 +15813,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -15843,7 +15824,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -16226,6 +16207,9 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "2": {
+          "framing": "upper"
+        },
         "16": {
           "effects": [
             {
@@ -16295,14 +16279,8 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "gomgom",
-              "slot": "left",
-              "art": "fullbody.gomgom.vn.general",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "serious"
             }
@@ -16372,7 +16350,7 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -16428,7 +16406,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "2": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p04_covered_road",
@@ -17099,20 +17082,19 @@
           "actors": [
             {
               "who": "sprite",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:sprite",
               "expression": "serious"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "happy"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "10": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p06_ep3",
@@ -17159,7 +17141,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "happy"
+              "expression": "signature"
             }
           ]
         },
@@ -17170,7 +17152,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "happy"
+              "expression": "signature"
             }
           ]
         },
@@ -17181,7 +17163,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "happy"
+              "expression": "signature"
             }
           ]
         },
@@ -17215,7 +17197,7 @@
               "who": "puppy",
               "slot": "right",
               "art": "clean:puppy",
-              "expression": "happy"
+              "expression": "signature"
             }
           ]
         },
@@ -17232,7 +17214,7 @@
               "who": "puppy",
               "slot": "right",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -17243,7 +17225,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "happy"
+              "expression": "signature"
             }
           ]
         },
@@ -17288,7 +17270,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "puppy",
@@ -17310,7 +17292,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "2": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p06_ep4",
@@ -17395,7 +17382,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "sprite",
@@ -17539,6 +17526,9 @@
               "intensity": "weak"
             }
           ]
+        },
+        "11": {
+          "framing": "upper"
         }
       }
     },
@@ -17573,7 +17563,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -17595,7 +17585,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "fox",
@@ -17606,7 +17596,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "1": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1p06_theatre_after",
@@ -17702,7 +17697,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -17724,7 +17719,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -17746,7 +17741,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -17757,7 +17752,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -17768,7 +17763,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -17779,7 +17774,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -17962,6 +17957,9 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "3": {
+          "framing": "upper"
+        },
         "16": {
           "framing": "upper"
         },
@@ -18109,7 +18107,7 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -18120,7 +18118,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "fox",
@@ -18191,6 +18189,9 @@
               "intensity": "medium"
             }
           ]
+        },
+        "9": {
+          "framing": "upper"
         }
       }
     },
@@ -18361,7 +18362,7 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -18395,6 +18396,9 @@
           "blackout": false
         },
         "1": {
+          "framing": "upper"
+        },
+        "11": {
           "framing": "upper"
         }
       }
@@ -18590,16 +18594,10 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
               "who": "cat",
               "art": "clean:cat",
               "expression": "normal",
-              "slot": "right"
+              "slot": "center"
             }
           ]
         },
@@ -18793,14 +18791,8 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
               "who": "mungchi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "normal"
             }
@@ -18860,12 +18852,18 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "9": {
+          "framing": "upper"
+        },
         "15": {
           "framing": "thigh"
         },
         "17": {
           "type": "center_text",
           "blackout": false
+        },
+        "22": {
+          "framing": "upper"
         }
       }
     },
@@ -19053,7 +19051,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "9": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "join_mungchi",
@@ -19184,7 +19187,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "6": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "br_mungchi_bond_01",
@@ -24770,7 +24778,7 @@
               "who": "bori",
               "slot": "right",
               "art": "fullbody.bori.vn.base",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -24787,7 +24795,7 @@
               "who": "bori",
               "slot": "right",
               "art": "fullbody.bori.vn.base",
-              "expression": "normal"
+              "expression": "serious"
             }
           ]
         },
@@ -27648,14 +27656,8 @@
           "background": "p02-watchtower",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
               "who": "nabi",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:nabi",
               "expression": "normal"
             }
@@ -27696,7 +27698,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "15": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "br_nabi_bond_01",
@@ -29795,7 +29802,12 @@
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "1": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "br_penguin_bond_01",
@@ -35715,14 +35727,8 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
               "who": "sprite",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:sprite",
               "expression": "happy"
             }
@@ -35851,14 +35857,8 @@
           "background": "p04-forest",
           "actors": [
             {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            },
-            {
               "who": "sprite",
-              "slot": "right",
+              "slot": "center",
               "art": "clean:sprite",
               "expression": "serious"
             }
@@ -35929,6 +35929,9 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "4": {
+          "framing": "upper"
+        },
         "9": {
           "effects": [
             {
@@ -35937,6 +35940,9 @@
               "intensity": "strong"
             }
           ]
+        },
+        "12": {
+          "framing": "upper"
         }
       }
     },
@@ -41033,7 +41039,18 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "signature"
             }
           ]
         },
@@ -41052,21 +41069,10 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "puppy",
@@ -41089,7 +41095,7 @@
               "who": "puppy",
               "slot": "right",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -41100,7 +41106,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "puppy",
@@ -41117,13 +41123,13 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "puppy",
               "slot": "right",
               "art": "clean:puppy",
-              "expression": "normal"
+              "expression": "signature"
             }
           ]
         },
@@ -41134,126 +41140,7 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "puppy",
-              "slot": "right",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "puppy",
-              "slot": "right",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "puppy",
-              "slot": "right",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "puppy",
-              "slot": "right",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "puppy",
-              "slot": "right",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "puppy",
-              "slot": "right",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "puppy",
-              "slot": "right",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
+              "expression": "serious"
             },
             {
               "who": "puppy",
@@ -41270,12 +41157,130 @@
               "who": "puppy",
               "slot": "center",
               "art": "clean:puppy",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "puppy",
+              "slot": "right",
+              "art": "clean:puppy",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p06-entrance",
+          "actors": [
+            {
+              "who": "puppy",
+              "slot": "center",
+              "art": "clean:puppy",
+              "expression": "signature"
             }
           ]
         }
       ],
-      "visualDirection": "VN-I03"
+      "visualDirection": "VN-I03",
+      "cues": {
+        "1": {
+          "framing": "upper"
+        },
+        "8": {
+          "framing": "upper"
+        },
+        "14": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "br_puppy_bond_01",

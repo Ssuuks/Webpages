@@ -7,8 +7,8 @@ v3_growth_role: "운영형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P06"]
 c01_scene_count: 32
-c02_regions: ["C02-P01","C02-P02","C02-P04","C02-P06"]
-c02_scene_count: 6
+c02_regions: ["C02-P01","C02-P02","C02-P04","C02-P05","C02-P06"]
+c02_scene_count: 9
 join_kind: "c02-clear"
 join_at: 15
 support_eligible: true
@@ -55,8 +55,9 @@ hd3_status: "제품 HD3 등록"
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
 - [C02-P01](../objects/phases/c02-p01.md) (2장면) · `c02p01_crossing` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P02](../objects/phases/c02-p02.md) (1장면) · `join_puppy` · [원고](../../cast/puppy.md)
-- [C02-P04](../objects/phases/c02-p04.md) (2장면) · `c02p04_depart` · [원고](../../../../lore/SCENARIO.md)
-- [C02-P06](../objects/phases/c02-p06.md) (1장면) · `parade` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P04](../objects/phases/c02-p04.md) (3장면) · `c02p04_depart` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P05](../objects/phases/c02-p05.md) (1장면) · `c02p05_guest` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P06](../objects/phases/c02-p06.md) (2장면) · `c02p06_late` · [원고](../../../../lore/SCENARIO.md)
 
 [동료·편성·지원](../objects/systems/formation-roster.md) · [자동 발동](../objects/systems/hero-automation.md)
 
