@@ -60,7 +60,6 @@
 - br_cat_pair_newt_01 — C1-P05 after newt join and existing guard
 - br_cat_pair_newt_02 — after_both_eligible_and_existing_guard
 - br_sprite_daily_12 — C2-gated; C2-P01
-- br_sprite_daily_15 — C2-gated; C2-P01
 - br_sprite_daily_18 — C2-gated; C2-P04
 - br_sprite_pair_bori_01 — C1-P04_L11_19_after_settle
 - br_sprite_pair_bori_02 — C2-gated; C2-P01

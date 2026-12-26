@@ -799,12 +799,12 @@ test('P02 appointment waits for a settled first defense and safe town, never a s
   assert.deepEqual(sc.data.condition,{kind:'fact',fact:{kind:'first-raid-safe-return'}});
   assert.ok(productFrames('br_p02_chief').length>0);
 });
-test('P02 boss aftermath: record gap is mandatory at L35 and absent speakers are replaced',async()=>{
+test('P02 boss aftermath closes L35 with the companions it involves',async()=>{
   assert.equal(productScene('dawn1_2').data.trigger,'after');
   assert.equal(conditionFor('dawn1_2','max-cleared-level').value,35);
   assert.ok(productFrames('c1p02_bingsu_before').some(x=>x.who==='penguin'&&x.text.includes('이상해요. 교대한 표시가 하나도 없어요.')));
   assert.ok(productFrames('dawn1_2').some(x=>x.who==='bingsu'));
-  assert.ok(productFrames('dawn1_2').some(x=>x.who==='nabi'));
+  assert.ok(productFrames('dawn1_2').some(x=>x.who==='penguin'));
 });
 
 test('P02 first defense and appointment through actual owners: loss blocks, saved win permits one scene',async()=>{
@@ -850,13 +850,12 @@ test('P02 first defense and appointment through actual owners: loss blocks, save
 });
 
 test('C1 later anchors: scoped cards, first-clear scenes and no C2 reveal',async()=>{
-  for(const [id,L] of [['dawn1_3',55],['dawn1_4',75],['dawn1_5',95],['confession',110]]){
+  for(const [id,L] of [['dawn1_3',55],['c1p04_ep6',75],['dawn1_5',95],['confession',110]]){
     assert.equal(productScene(id).data.trigger,'after');
     assert.equal(conditionFor(id,'max-cleared-level').op,'eq');
     assert.equal(conditionFor(id,'max-cleared-level').value,L);
   }
   assert.ok(productFrames('dawn1_3').length>0);
-  assert.ok(productFrames('dawn1_4').some(l=>l.text.includes('그날 돌아오지 못한')));
   assert.ok(productFrames('c1p05_ep6').some(l=>l.text.includes('20:41')));
   const newt=productScene('join_newt');
   assert.ok(newt.data.condition.children.some(x=>x.metric?.kind==='trigger-event'&&x.value==='join:newt'));

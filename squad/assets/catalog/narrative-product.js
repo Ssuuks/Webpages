@@ -6,7 +6,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p01_l05",
-    "source": "lore/SCENARIO.md:1469 #62183cbce74b18db",
+    "source": "lore/SCENARIO.md:1461 #62183cbce74b18db",
     "data": {
       "title": "C1-P01 네임드 조우 뒤",
       "trigger": "after",
@@ -198,7 +198,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p01_l10",
-    "source": "lore/SCENARIO.md:1480 #366abc86d37c510a",
+    "source": "lore/SCENARIO.md:1472 #366abc86d37c510a",
     "data": {
       "title": "C1-P01 네임드 조우 뒤",
       "trigger": "after",
@@ -306,7 +306,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p02_l05",
-    "source": "lore/SCENARIO.md:1487 #4b7f8f2fb9d06cc3",
+    "source": "lore/SCENARIO.md:1479 #de26ebe6d437d6cf",
     "data": {
       "title": "C1-P02 네임드 조우 뒤",
       "trigger": "after",
@@ -344,6 +344,12 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "left",
                 "art": "fullbody.bingsu.vn.general",
                 "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
               }
             ]
           }
@@ -351,21 +357,6 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "bingsu",
           "text": "교대!! 교대 안 왔어!!",
-          "visual": {
-            "background": "p02-watchtower",
-            "actors": [
-              {
-                "who": "bingsu",
-                "slot": "left",
-                "art": "fullbody.bingsu.vn.general",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "야, 빙수! 너도 좀 쉬어!",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
@@ -385,8 +376,8 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "narr",
-          "text": "눈이 어깨에 쌓이는데도 빙수는 털지 않았다.",
+          "who": "mungchi",
+          "text": "우리 아니라고 했잖아!",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
@@ -395,6 +386,12 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "left",
                 "art": "fullbody.bingsu.vn.general",
                 "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "serious"
               }
             ]
           }
@@ -405,7 +402,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p02_l10",
-    "source": "lore/SCENARIO.md:1493 #b0718a08ebbdda4e",
+    "source": "lore/SCENARIO.md:1484 #04cce12bd4a279ec",
     "data": {
       "title": "C1-P02 네임드 조우 뒤",
       "trigger": "after",
@@ -434,14 +431,20 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "경계탑으로 가는 길이 열렸다. 빙수는 탑 위를 한 번 올려다보고 돌아섰다.",
+          "text": "경계탑으로 가는 길이 열렸다.",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
               {
                 "who": "bingsu",
-                "slot": "center",
+                "slot": "left",
                 "art": "fullbody.bingsu.vn.general",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -455,24 +458,36 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "bingsu",
-                "slot": "center",
+                "slot": "left",
                 "art": "fullbody.bingsu.vn.general",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
           }
         },
         {
-          "who": "narr",
-          "text": "근무표는 비어 있었다. 경계등만 계속 돌았다.",
+          "who": "mungchi",
+          "text": "그만 좀 물어봐!",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
               {
                 "who": "bingsu",
-                "slot": "center",
+                "slot": "left",
                 "art": "fullbody.bingsu.vn.general",
                 "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "sad"
               }
             ]
           }
@@ -483,7 +498,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p02_l15",
-    "source": "lore/SCENARIO.md:1498 #33ed427c3887ab32",
+    "source": "lore/SCENARIO.md:1489 #4b55adebb0b2ac66",
     "data": {
       "title": "C1-P02 네임드 조우 뒤",
       "trigger": "after",
@@ -518,24 +533,126 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "bingsu",
+                "slot": "left",
                 "art": "fullbody.bingsu.vn.general",
-                "expression": "normal",
-                "slot": "center"
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "야, 빙수! 교대 왔다!",
+          "visual": {
+            "background": "p02-comms",
+            "actors": [
+              {
+                "who": "bingsu",
+                "slot": "left",
+                "art": "fullbody.bingsu.vn.general",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "signature"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bingsu",
+          "text": "교대?!",
+          "effects": [
+            {
+              "type": "zoom",
+              "target": "speaker"
+            }
+          ],
+          "visual": {
+            "background": "p02-comms",
+            "actors": [
+              {
+                "who": "bingsu",
+                "slot": "left",
+                "art": "fullbody.bingsu.vn.general",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "signature"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "빙수는 이번에도 자리로 돌아갔다.",
+          "text": "빙수가 뭉치를 위아래로 봤다.",
           "visual": {
             "background": "p02-comms",
             "actors": [
               {
                 "who": "bingsu",
+                "slot": "left",
                 "art": "fullbody.bingsu.vn.general",
-                "expression": "normal",
-                "slot": "center"
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bingsu",
+          "text": "……교대 아니야.",
+          "visual": {
+            "background": "p02-comms",
+            "actors": [
+              {
+                "who": "bingsu",
+                "slot": "left",
+                "art": "fullbody.bingsu.vn.general",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "쳇, 안 속네.",
+          "visual": {
+            "background": "p02-comms",
+            "actors": [
+              {
+                "who": "bingsu",
+                "slot": "left",
+                "art": "fullbody.bingsu.vn.general",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "sad"
               }
             ]
           }
@@ -543,13 +660,26 @@ export const productNarrativeDefinitions=()=>([
         {
           "who": "bingsu",
           "text": "근무!! 계속 근무!!",
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ],
           "visual": {
             "background": "p02-comms",
             "actors": [
               {
                 "who": "bingsu",
-                "slot": "center",
+                "slot": "left",
                 "art": "fullbody.bingsu.vn.general",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -561,7 +691,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p03_l05",
-    "source": "lore/SCENARIO.md:1503 #e0d116e72525d231",
+    "source": "lore/SCENARIO.md:1498 #e0d116e72525d231",
     "data": {
       "title": "C1-P03 네임드 조우 뒤",
       "trigger": "after",
@@ -657,7 +787,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p03_l10",
-    "source": "lore/SCENARIO.md:1508 #be1c2fd4bc4629c1",
+    "source": "lore/SCENARIO.md:1503 #be1c2fd4bc4629c1",
     "data": {
       "title": "C1-P03 네임드 조우 뒤",
       "trigger": "after",
@@ -837,7 +967,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:p03_l15_boss_encounter",
-    "source": "lore/SCENARIO.md:1517 #1780c73857433266",
+    "source": "lore/SCENARIO.md:1512 #b0500257a01100f8",
     "data": {
       "title": "표지판 다섯 개",
       "trigger": "card",
@@ -1053,7 +1183,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p03_l15",
-    "source": "lore/SCENARIO.md:1517 #1780c73857433266",
+    "source": "lore/SCENARIO.md:1512 #b0500257a01100f8",
     "data": {
       "title": "C1-P03 네임드 조우 뒤",
       "trigger": "after",
@@ -1082,7 +1212,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "방어 장비를 챙겼다. 와장창은 도시 안쪽으로 물러났다.",
+          "text": "방어 장비를 챙겼다. 와장창이 표지판을 전부 안고 달아났다.",
           "visual": {
             "background": "p03-street",
             "actors": [
@@ -1094,6 +1224,69 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "cat",
+          "text": "제 표지판!!",
+          "visual": {
+            "background": "p03-street",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "left",
+                "art": "clean:cat",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "또 만들면 되지!",
+          "visual": {
+            "background": "p03-street",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "left",
+                "art": "clean:cat",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "…이번엔 더 깊이 박겠습니다.",
+          "visual": {
+            "background": "p03-street",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "left",
+                "art": "clean:cat",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
         }
       ]
     }
@@ -1101,7 +1294,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p04_l05",
-    "source": "lore/SCENARIO.md:1528 #6ac700cd75090fd6",
+    "source": "lore/SCENARIO.md:1526 #d4bb1abc31167207",
     "data": {
       "title": "C1-P04 네임드 조우 뒤",
       "trigger": "after",
@@ -1130,7 +1323,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "뽀글이가 숲 안쪽으로 굴러갔다. 머리에 바구니를 얹은 채였다.",
+          "text": "뽀글이가 데굴데굴 굴러갔다. 길이 온통 하얘졌다.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -1145,7 +1338,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "내 바구니!",
+          "text": "어디가 길이에요, 이거?",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -1163,27 +1356,6 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
-        },
-        {
-          "who": "mungchi",
-          "text": "쫓아가자! 저녁밥이 도망간다!",
-          "visual": {
-            "background": "p04-forest",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "serious"
-              },
-              {
-                "who": "bogeul",
-                "slot": "right",
-                "art": "fullbody.bogeul.vn.general",
-                "expression": "normal"
-              }
-            ]
-          }
         }
       ]
     }
@@ -1191,7 +1363,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p04_l10",
-    "source": "lore/SCENARIO.md:1533 #90d5d122d7e435f3",
+    "source": "lore/SCENARIO.md:1530 #e52992387720675c",
     "data": {
       "title": "C1-P04 네임드 조우 뒤",
       "trigger": "after",
@@ -1220,7 +1392,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "뽀글이가 바구니를 떨어뜨리고 굴러갔다.",
+          "text": "뽀글이가 굴러가면서 이슬 머리에 하얀 걸 씌웠다.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -1240,21 +1412,63 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "fox",
-          "text": "내 바구니! …어? 처음보다 많은데?",
+          "who": "mungchi",
+          "text": "푸하하! 이슬이 버섯 됐다!",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……이슬은 이 일을 기억할 것입니다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
                 "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "bogeul",
+                "slot": "right",
+                "art": "fullbody.bogeul.vn.general",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bogeul",
+          "text": "잊어~",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "bogeul",
+                "slot": "right",
+                "art": "fullbody.bogeul.vn.general",
                 "expression": "normal"
               }
             ]
@@ -1262,20 +1476,41 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "걔 맨날 그래. 뺏어 가 놓고 더 넣어 줘.",
+          "text": "기억할 것입니다!",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
+                "art": "clean:sprite",
+                "expression": "serious"
               },
               {
-                "who": "sprite",
+                "who": "bogeul",
                 "slot": "right",
+                "art": "fullbody.bogeul.vn.general",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bogeul",
+          "text": "잊어~",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
                 "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "bogeul",
+                "slot": "right",
+                "art": "fullbody.bogeul.vn.general",
                 "expression": "normal"
               }
             ]
@@ -1283,20 +1518,20 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "…좋은 놈이야, 나쁜 놈이야?",
+          "text": "…둘이 친해?",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
+                "art": "clean:sprite",
+                "expression": "serious"
               },
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -1304,20 +1539,41 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "버섯이야!",
+          "text": "아니거든!",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "sprite",
                 "slot": "left",
+                "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
                 "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "이리 와. 떼어 줄게.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
                 "expression": "normal"
               },
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "happy"
               }
             ]
@@ -1329,7 +1585,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p04_l16",
-    "source": "lore/SCENARIO.md:1540 #2bc88f30509551e6",
+    "source": "lore/SCENARIO.md:1541 #37d41d6a5d224a74",
     "data": {
       "title": "C1-P04 네임드 조우 뒤",
       "trigger": "after",
@@ -1358,30 +1614,9 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "뽀글이가 비석 뒤로 굴러갔다. 비석은 반쯤 하얀 채였다.",
+          "text": "뽀글이가 굴러간 자리마다 하얘졌다.",
           "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "bogeul",
-                "slot": "right",
-                "art": "fullbody.bogeul.vn.general",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bogeul",
-          "text": "잊어……. 안 아파……. 잊어…….",
-          "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -1400,20 +1635,62 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "반이나 닦았다! 내일 마저 닦자!",
+          "text": "저쪽은 개구리 연못인데!",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
                 "slot": "left",
                 "art": "clean:sprite",
-                "expression": "happy"
+                "expression": "serious"
               },
               {
-                "who": "bogeul",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "fullbody.bogeul.vn.general",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "개구리도 덮는 거야?",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "안 돼! 빨리 가자!",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -1425,7 +1702,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p05_l05",
-    "source": "lore/SCENARIO.md:1545 #2ca66c5b4884005b",
+    "source": "lore/SCENARIO.md:1547 #2ca66c5b4884005b",
     "data": {
       "title": "C1-P05 네임드 조우 뒤",
       "trigger": "after",
@@ -1518,7 +1795,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p05_l10",
-    "source": "lore/SCENARIO.md:1551 #91b57e8c45567d0b",
+    "source": "lore/SCENARIO.md:1553 #7c512f25d76bce7f",
     "data": {
       "title": "C1-P05 네임드 조우 뒤",
       "trigger": "after",
@@ -1610,7 +1887,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "hareuruk",
-          "text": "더!! 하나 더!!",
+          "text": "잘했어!! 하나 더!!",
           "visual": {
             "background": "p05-plant",
             "actors": [
@@ -1631,7 +1908,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "newt",
-          "text": "저 소리 믿고 안 쉬다가 허리만 나갔네.",
+          "text": "허허. 퇴근길에 일 주는 사람이 제일 무섭네.",
           "visual": {
             "background": "p05-plant",
             "actors": [
@@ -1645,7 +1922,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "right",
                 "art": "clean:newt",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -1656,7 +1933,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p05_l16",
-    "source": "lore/SCENARIO.md:1558 #77b9b47fb7b65cee",
+    "source": "lore/SCENARIO.md:1560 #77b9b47fb7b65cee",
     "data": {
       "title": "C1-P05 네임드 조우 뒤",
       "trigger": "after",
@@ -1773,7 +2050,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p06_l05",
-    "source": "lore/SCENARIO.md:1564 #c2ebcbd521882277",
+    "source": "lore/SCENARIO.md:1566 #c2ebcbd521882277",
     "data": {
       "title": "C1-P06 네임드 조우 뒤",
       "trigger": "after",
@@ -1848,7 +2125,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p06_l11",
-    "source": "lore/SCENARIO.md:1568 #10761444d1d8d156",
+    "source": "lore/SCENARIO.md:1570 #10761444d1d8d156",
     "data": {
       "title": "C1-P06 네임드 조우 뒤",
       "trigger": "after",
@@ -1896,7 +2173,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:boss_p06_l15",
-    "source": "lore/SCENARIO.md:1571 #219d31e54dd854fe",
+    "source": "lore/SCENARIO.md:1573 #219d31e54dd854fe",
     "data": {
       "title": "C1-P06 네임드 조우 뒤",
       "trigger": "after",
@@ -3219,7 +3496,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p02_roof",
-    "source": "lore/SCENARIO.md:471 #b84d00b63f850be3",
+    "source": "lore/SCENARIO.md:465 #b84d00b63f850be3",
     "data": {
       "title": "지붕 한 칸",
       "trigger": "event",
@@ -4452,7 +4729,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_bingsu_first",
-    "source": "lore/SCENARIO.md:1578 #e031069b00c4bfc1",
+    "source": "lore/SCENARIO.md:1580 #e031069b00c4bfc1",
     "data": {
       "title": "교대인가?",
       "trigger": "card",
@@ -4851,7 +5128,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_nabi_bingsu",
-    "source": "lore/SCENARIO.md:1589 #689496b4416779ec",
+    "source": "lore/SCENARIO.md:1591 #689496b4416779ec",
     "data": {
       "title": "밤마다 한 바퀴",
       "trigger": "event",
@@ -5497,7 +5774,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_penguin_bingsu",
-    "source": "lore/SCENARIO.md:1598 #fe0927d0b94db1e6",
+    "source": "lore/SCENARIO.md:1600 #fe0927d0b94db1e6",
     "data": {
       "title": "문 앞의 눈",
       "trigger": "event",
@@ -5891,7 +6168,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_2",
-    "source": "lore/SCENARIO.md:421 #5b7cd6987090490a",
+    "source": "lore/SCENARIO.md:422 #973f4a6f3b8e4f91",
     "data": {
       "title": "dawn1_2",
       "trigger": "after",
@@ -5932,16 +6209,16 @@ export const productNarrativeDefinitions=()=>([
               },
               {
                 "who": "bingsu",
+                "slot": "right",
                 "art": "fullbody.bingsu.vn.king",
-                "expression": "normal",
-                "slot": "right"
+                "expression": "normal"
               }
             ]
           }
         },
         {
           "who": "bingsu",
-          "text": "“교대 왔어? …그럼 이제 녹아도 돼?”",
+          "text": "교대 왔어? …그럼 이제 녹아도 돼?",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
@@ -5953,16 +6230,16 @@ export const productNarrativeDefinitions=()=>([
               },
               {
                 "who": "bingsu",
+                "slot": "right",
                 "art": "fullbody.bingsu.vn.king",
-                "expression": "normal",
-                "slot": "right"
+                "expression": "normal"
               }
             ]
           }
         },
         {
           "who": "mungchi",
-          "text": "“교대? 무슨 소리야?”",
+          "text": "…이번엔 나 아무 말도 안 했는데?",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
@@ -5983,27 +6260,6 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "빙수가 나비와 방울을 한 번씩 돌아봤다.",
-          "visual": {
-            "background": "p02-watchtower",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "bingsu",
-                "art": "fullbody.bingsu.vn.king",
-                "expression": "normal",
-                "slot": "right"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
           "text": "눈보라가 짙어지더니 더는 보이지 않았다.",
           "visual": {
             "background": "p02-watchtower",
@@ -6016,9 +6272,9 @@ export const productNarrativeDefinitions=()=>([
               },
               {
                 "who": "bingsu",
+                "slot": "right",
                 "art": "fullbody.bingsu.vn.king",
-                "expression": "normal",
-                "slot": "right"
+                "expression": "normal"
               }
             ]
           }
@@ -6039,7 +6295,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "“…이제 문 앞 눈은 누가 치우죠.”",
+          "text": "…이제 문 앞 눈은 누가 치우죠.",
           "visual": {
             "background": "p02-dawn",
             "actors": [
@@ -6048,15 +6304,21 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "left",
                 "art": "clean:penguin",
                 "expression": "sad"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
               }
             ]
           }
         },
         {
-          "who": "narr",
-          "text": "방울이 날짜별 무전 기록을 넘겼다. 빼곡하던 칸이 한 군데만 비어 있었다.",
+          "who": "mungchi",
+          "text": "너 이제 우리 마을 살잖아!",
           "visual": {
-            "background": "p02-comms",
+            "background": "p02-dawn",
             "actors": [
               {
                 "who": "penguin",
@@ -6065,115 +6327,31 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               },
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "“여기만 이상해요. 앞뒤 날짜는 다 있는데…”",
-          "visual": {
-            "background": "p02-comms",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
-                "who": "nabi",
-                "slot": "right",
-                "art": "clean:nabi",
-                "expression": "normal"
+                "art": "clean:mungchi",
+                "expression": "happy"
               }
             ]
           }
         },
         {
           "who": "penguin",
-          "text": "“대침식 무렵 것만 비어 있어요.”",
+          "text": "아, 맞다!",
           "visual": {
-            "background": "p02-comms",
+            "background": "p02-dawn",
             "actors": [
               {
                 "who": "penguin",
                 "slot": "left",
                 "art": "clean:penguin",
-                "expression": "normal"
+                "expression": "happy"
               },
               {
-                "who": "nabi",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "나비가 어깨 너머로 기록을 봤다. 졸린 눈이 조금 커졌다.",
-          "visual": {
-            "background": "p02-comms",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
-                "who": "nabi",
-                "slot": "right",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "“언니, 혹시 뭔가 알아요?”",
-          "visual": {
-            "background": "p02-comms",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "normal"
-              },
-              {
-                "who": "nabi",
-                "slot": "right",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "nabi",
-          "text": "“……일단 챙겨. 나중에 보자.”",
-          "visual": {
-            "background": "p02-comms",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "left",
-                "art": "clean:penguin",
-                "expression": "serious"
-              },
-              {
-                "who": "nabi",
-                "slot": "right",
-                "art": "clean:nabi",
-                "expression": "normal"
+                "art": "clean:mungchi",
+                "expression": "happy"
               }
             ]
           }
@@ -6184,7 +6362,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_bingsu_before",
-    "source": "lore/SCENARIO.md:403 #954efc2659c39915",
+    "source": "lore/SCENARIO.md:403 #8d244319940a135b",
     "data": {
       "title": "눈보라 속의 점호",
       "trigger": "card",
@@ -6221,7 +6399,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "penguin",
-          "text": "“이상해요. 교대한 표시가 하나도 없어요.”",
+          "text": "이상해요. 교대한 표시가 하나도 없어요.",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
@@ -6235,14 +6413,14 @@ export const productNarrativeDefinitions=()=>([
                 "who": "penguin",
                 "slot": "right",
                 "art": "clean:penguin",
-                "expression": "sad"
+                "expression": "normal"
               }
             ]
           }
         },
         {
-          "who": "mungchi",
-          "text": "“저 사람들, 계속 저기 서 있었던 거야?”",
+          "who": "narr",
+          "text": "빙수가 얼어붙은 보초들 앞에 섰다.",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
@@ -6253,17 +6431,24 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               },
               {
-                "who": "mungchi",
+                "who": "bingsu",
                 "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "sad"
+                "art": "fullbody.bingsu.vn.general",
+                "expression": "normal"
               }
             ]
           }
         },
         {
-          "who": "narr",
-          "text": "빙수가 얼어붙은 보초들을 하나씩 불렀다.",
+          "who": "bingsu",
+          "text": "점호!! 하나!!",
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ],
           "visual": {
             "background": "p02-watchtower",
             "actors": [
@@ -6304,77 +6489,8 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "narr",
-          "text": "빙수의 눈이 나비와 방울에게서 멈췄다.",
-          "visual": {
-            "background": "p02-watchtower",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "bingsu",
-                "slot": "right",
-                "art": "fullbody.bingsu.vn.general",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bingsu",
-          "text": "“…둘. 둘 있다.”",
-          "effects": [
-            {
-              "type": "zoom",
-              "target": "speaker"
-            }
-          ],
-          "visual": {
-            "background": "p02-watchtower",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "bingsu",
-                "slot": "right",
-                "art": "fullbody.bingsu.vn.general",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "penguin",
-          "text": "“저, 저희요?”",
-          "visual": {
-            "background": "p02-watchtower",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "penguin",
-                "slot": "right",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
-          }
-        },
-        {
           "who": "mungchi",
-          "text": "“얘네는 이제 우리랑 가는데?”",
+          "text": "……둘!",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
@@ -6388,7 +6504,49 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "serious"
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "…네가 왜 해.",
+          "visual": {
+            "background": "p02-watchtower",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "left",
+                "art": "clean:nabi",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "아무도 안 하니까….",
+          "visual": {
+            "background": "p02-watchtower",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "left",
+                "art": "clean:nabi",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "sad"
               }
             ]
           }
@@ -6426,71 +6584,77 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "bingsu",
-          "text": "“그 둘은 내 쪽이다.”",
-          "visual": {
-            "background": "p02-watchtower",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "bingsu",
-                "slot": "right",
-                "art": "fullbody.bingsu.vn.king",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "“…쟤도 말을 해?”",
-          "visual": {
-            "background": "p02-watchtower",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "serious"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bingsu",
-          "text": "“교대가 올 때까지 내가 지킨다. 누구도 데려가지 못한다.”",
-          "visual": {
-            "background": "p02-watchtower",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "left",
-                "art": "clean:nabi",
-                "expression": "normal"
-              },
-              {
-                "who": "bingsu",
-                "slot": "right",
-                "art": "fullbody.bingsu.vn.king",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
           "who": "narr",
-          "text": "빙수가 둘과 우리 사이를 막아섰다.",
+          "text": "빙수가 나비와 방울을 봤다.",
+          "visual": {
+            "background": "p02-watchtower",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "left",
+                "art": "clean:nabi",
+                "expression": "normal"
+              },
+              {
+                "who": "bingsu",
+                "slot": "right",
+                "art": "fullbody.bingsu.vn.king",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bingsu",
+          "text": "둘. 여기 둘 있다.",
+          "effects": [
+            {
+              "type": "zoom",
+              "target": "speaker"
+            }
+          ],
+          "visual": {
+            "background": "p02-watchtower",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "left",
+                "art": "clean:nabi",
+                "expression": "normal"
+              },
+              {
+                "who": "bingsu",
+                "slot": "right",
+                "art": "fullbody.bingsu.vn.king",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "저, 저희요?",
+          "visual": {
+            "background": "p02-watchtower",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "left",
+                "art": "clean:nabi",
+                "expression": "normal"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "bingsu",
+          "text": "둘은 남아라. 교대가 올 때까지 아무도 못 간다.",
           "effects": [
             {
               "type": "shake",
@@ -6517,31 +6681,85 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "narr",
-          "text": "나비가 저격총을 들었다. 방아쇠에 손가락을 걸고 한참 있었다.",
+          "who": "mungchi",
+          "text": "쟤도 말을 해?!",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
               {
                 "who": "nabi",
-                "slot": "center",
+                "slot": "left",
                 "art": "clean:nabi",
-                "expression": "serious"
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
               }
             ]
           }
         },
         {
           "who": "nabi",
-          "text": "“…저 보초들부터 구하자.”",
+          "text": "…싫어. 추워.",
           "visual": {
             "background": "p02-watchtower",
             "actors": [
               {
                 "who": "nabi",
-                "slot": "center",
+                "slot": "left",
                 "art": "clean:nabi",
                 "expression": "serious"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "penguin",
+          "text": "저도요! 저도 추워요, 오버!",
+          "visual": {
+            "background": "p02-watchtower",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "left",
+                "art": "clean:nabi",
+                "expression": "serious"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "둘 다 싫대! 가자!",
+          "visual": {
+            "background": "p02-watchtower",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "left",
+                "art": "clean:nabi",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "signature"
               }
             ]
           }
@@ -6552,7 +6770,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p01_town_soup",
-    "source": "lore/SCENARIO.md:447 #730246c4f2ca642d",
+    "source": "lore/SCENARIO.md:441 #730246c4f2ca642d",
     "data": {
       "title": "솥 앞의 줄",
       "trigger": "event",
@@ -6810,7 +7028,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p01_town_clinic",
-    "source": "lore/SCENARIO.md:459 #0ee5f8249615f0f8",
+    "source": "lore/SCENARIO.md:453 #0ee5f8249615f0f8",
     "data": {
       "title": "제일 귀여운 애들",
       "trigger": "event",
@@ -7050,7 +7268,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_town_bell",
-    "source": "lore/SCENARIO.md:481 #485279e18343033c",
+    "source": "lore/SCENARIO.md:475 #485279e18343033c",
     "data": {
       "title": "솥뚜껑",
       "trigger": "event",
@@ -7337,7 +7555,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_town_crater",
-    "source": "lore/SCENARIO.md:495 #544828519c33aa31",
+    "source": "lore/SCENARIO.md:489 #544828519c33aa31",
     "data": {
       "title": "사라진 과녁",
       "trigger": "event",
@@ -7593,7 +7811,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_town_lamp",
-    "source": "lore/SCENARIO.md:508 #c5bb3efb748f887a",
+    "source": "lore/SCENARIO.md:502 #c5bb3efb748f887a",
     "data": {
       "title": "캄캄한 길목",
       "trigger": "event",
@@ -7828,7 +8046,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p02_town_high_place",
-    "source": "lore/SCENARIO.md:520 #0e2b0324d24a07c2",
+    "source": "lore/SCENARIO.md:514 #0e2b0324d24a07c2",
     "data": {
       "title": "제일 높은 자리",
       "trigger": "event",
@@ -8093,7 +8311,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_sniper",
-    "source": "lore/SCENARIO.md:546 #66e4eff25aa22a62",
+    "source": "lore/SCENARIO.md:540 #66e4eff25aa22a62",
     "data": {
       "title": "지붕에서 안 내려오는 사람",
       "trigger": "event",
@@ -8345,7 +8563,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_mg_tower",
-    "source": "lore/SCENARIO.md:573 #58cc5724dcc15ec4",
+    "source": "lore/SCENARIO.md:567 #58cc5724dcc15ec4",
     "data": {
       "title": "들고 뛸 사람",
       "trigger": "event",
@@ -8606,7 +8824,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_engineer",
-    "source": "lore/SCENARIO.md:586 #990fa4b9dc1c00e1",
+    "source": "lore/SCENARIO.md:580 #990fa4b9dc1c00e1",
     "data": {
       "title": "식탁이 없다",
       "trigger": "event",
@@ -8813,7 +9031,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_mortar",
-    "source": "lore/SCENARIO.md:598 #4ae7c57dd0019be7",
+    "source": "lore/SCENARIO.md:592 #4ae7c57dd0019be7",
     "data": {
       "title": "굴뚝 아니고",
       "trigger": "event",
@@ -9064,7 +9282,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_magazine",
-    "source": "lore/SCENARIO.md:610 #61fa009a3d5ac215",
+    "source": "lore/SCENARIO.md:604 #61fa009a3d5ac215",
     "data": {
       "title": "한곳에 모아 두죠",
       "trigger": "event",
@@ -9167,7 +9385,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_medic",
-    "source": "lore/SCENARIO.md:615 #84c9eecc9dd0385f",
+    "source": "lore/SCENARIO.md:609 #84c9eecc9dd0385f",
     "data": {
       "title": "그저께 다친 팔",
       "trigger": "event",
@@ -9435,7 +9653,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1_unlock_scout",
-    "source": "lore/SCENARIO.md:559 #a6d5c16ea9b07904",
+    "source": "lore/SCENARIO.md:553 #a6d5c16ea9b07904",
     "data": {
       "title": "안 물어보셨잖아요",
       "trigger": "event",
@@ -9728,7 +9946,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p03_city_entry",
-    "source": "lore/SCENARIO.md:708 #0fac8162185d7824",
+    "source": "lore/SCENARIO.md:702 #0fac8162185d7824",
     "data": {
       "title": "집을 지으러 가자",
       "trigger": "card",
@@ -9949,7 +10167,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep2",
-    "source": "lore/SCENARIO.md:725 #2722ac0c29ec160d",
+    "source": "lore/SCENARIO.md:719 #2722ac0c29ec160d",
     "data": {
       "title": "L10 건축 물자 완료",
       "trigger": "event",
@@ -10124,7 +10342,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep3",
-    "source": "lore/SCENARIO.md:736 #09d2c31258a67fff",
+    "source": "lore/SCENARIO.md:730 #09d2c31258a67fff",
     "data": {
       "title": "EP3 — L15 마을 행정부",
       "trigger": "after",
@@ -10592,7 +10810,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep4",
-    "source": "lore/SCENARIO.md:764 #520e4857c6f21dc2",
+    "source": "lore/SCENARIO.md:758 #520e4857c6f21dc2",
     "data": {
       "title": "누가 허락했지?",
       "trigger": "card",
@@ -11008,7 +11226,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep4_after",
-    "source": "lore/SCENARIO.md:783 #1d5a3d12195eac4c",
+    "source": "lore/SCENARIO.md:777 #1d5a3d12195eac4c",
     "data": {
       "title": "길과 표지판이 남았다",
       "trigger": "after",
@@ -11199,7 +11417,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep5",
-    "source": "lore/SCENARIO.md:797 #d47467686072ce63",
+    "source": "lore/SCENARIO.md:791 #ae951f5d634fdca0",
     "data": {
       "title": "오래된 경위서",
       "trigger": "after",
@@ -11264,7 +11482,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "쪽지가 한 장을 집었다. 놀이공원 축제 때 서류였다.",
+          "text": "쪽지가 한 장을 서류철에 끼웠다.",
           "visual": {
             "background": "p03-archive",
             "actors": [
@@ -11285,38 +11503,15 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "‘일시적인 전력 이상으로 행사를 중단함.’",
+          "text": "‘놀이공원 축제. 사상자 없음.’",
           "visual": {
             "background": "p03-archive",
             "actors": []
-          }
-        },
-        {
-          "who": "narr",
-          "text": "‘사상자 없음.’",
-          "visual": {
-            "background": "p03-archive",
-            "actors": []
-          }
-        },
-        {
-          "who": "narr",
-          "text": "쪽지가 그 줄을 한참 봤다.",
-          "visual": {
-            "background": "p03-archive",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "serious"
-              }
-            ]
           }
         },
         {
           "who": "mungchi",
-          "text": "재밌는 거야?",
+          "text": "그건 왜 챙겨?",
           "visual": {
             "background": "p03-archive",
             "actors": [
@@ -11324,7 +11519,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "cat",
                 "slot": "left",
                 "art": "clean:cat",
-                "expression": "serious"
+                "expression": "normal"
               },
               {
                 "who": "mungchi",
@@ -11337,7 +11532,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "……아뇨. 이건 제가 보관하겠습니다.",
+          "text": "서류는 버리는 거 아닙니다.",
           "visual": {
             "background": "p03-archive",
             "actors": [
@@ -11355,6 +11550,48 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "mungchi",
+          "text": "그럼 이거 다?!",
+          "visual": {
+            "background": "p03-archive",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "left",
+                "art": "clean:cat",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "…몇 장만 더요.",
+          "visual": {
+            "background": "p03-archive",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "left",
+                "art": "clean:cat",
+                "expression": "happy"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "sad"
+              }
+            ]
+          }
         }
       ]
     }
@@ -11362,7 +11599,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_3",
-    "source": "lore/SCENARIO.md:808 #3341c5b9ca46406c",
+    "source": "lore/SCENARIO.md:803 #3341c5b9ca46406c",
     "data": {
       "title": "송신탑의 불",
       "trigger": "after",
@@ -11463,7 +11700,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_ep7",
-    "source": "lore/SCENARIO.md:815 #8ff2e3742eba3bd2",
+    "source": "lore/SCENARIO.md:810 #8ff2e3742eba3bd2",
     "data": {
       "title": "솥 바닥이 보인다",
       "trigger": "after",
@@ -11694,7 +11931,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p04_forest_entry",
-    "source": "lore/SCENARIO.md:873 #bb1a165ba2dd3649",
+    "source": "lore/SCENARIO.md:870 #bb1a165ba2dd3649",
     "data": {
       "title": "숲으로",
       "trigger": "card",
@@ -11886,9 +12123,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_bogeul_first",
-    "source": "lore/SCENARIO.md:1622 #07de017523de0773",
+    "source": "lore/SCENARIO.md:1624 #b8ac5339f74b9815",
     "data": {
-      "title": "저것도 따 가자",
+      "title": "저거 따 가자",
       "trigger": "card",
       "priority": 0,
       "condition": {
@@ -11923,7 +12160,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "모루의 바구니에 버섯이 가득 찼다.",
+          "text": "모루의 바구니에 버섯이 겨우 세 개 담겼다.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -11944,7 +12181,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "이 정도면 국밥 백 그릇은 나오겠는데요?",
+          "text": "이걸로는 국밥 한 그릇도 안 나오겠는데요.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -11952,7 +12189,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "fox",
                 "slot": "left",
                 "art": "clean:fox",
-                "expression": "happy"
+                "expression": "serious"
               },
               {
                 "who": "mungchi",
@@ -11965,7 +12202,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "저기 더 큰 거 있다! 저것도 따 가자!",
+          "text": "저기 엄청 큰 거 있다! 저거 따 가자!",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -12137,9 +12374,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep2",
-    "source": "lore/SCENARIO.md:886 #96839c59426a2dd7",
+    "source": "lore/SCENARIO.md:883 #67bfddd6b047b104",
     "data": {
-      "title": "이슬의 장보기",
+      "title": "콧수염 나무 어디 갔어?",
       "trigger": "card",
       "priority": 0,
       "condition": {
@@ -12173,8 +12410,8 @@ export const productNarrativeDefinitions=()=>([
       },
       "frames": [
         {
-          "who": "narr",
-          "text": "한참을 쫓아가다 배가 고파서 둘러앉았다.",
+          "who": "sprite",
+          "text": "콧수염 나무에서 왼쪽! …어? 콧수염 나무 어디 갔어?",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -12185,9 +12422,93 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "나무가 어딜 가?",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "진짜야! 요즘 자꾸 이래. 자고 일어나면 다 덮여 있어.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "뭉치 배에서 꼬르륵 소리가 났다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "…밥부터 먹고 찾아요.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
                 "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -12200,15 +12521,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12221,15 +12542,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12242,15 +12563,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12263,15 +12584,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12284,16 +12605,16 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
                 "who": "fox",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:fox",
                 "expression": "serious"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
               }
             ]
           }
@@ -12305,15 +12626,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12326,15 +12647,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12347,15 +12668,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12368,15 +12689,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12389,15 +12710,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12410,15 +12731,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12431,15 +12752,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:fox",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
@@ -12452,16 +12773,142 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
+                "who": "fox",
                 "slot": "left",
+                "art": "clean:fox",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
                 "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "근데 마을에선 밥 먹기 전에 대장한테 경례해야 돼.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
-                "who": "fox",
+                "who": "sprite",
                 "slot": "right",
-                "art": "clean:fox",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "그래?",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 뭉치에게 척 경례했다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
                 "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "nabi",
+          "text": "…그런 거 없어.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "nabi",
+                "slot": "left",
+                "art": "clean:nabi",
+                "expression": "normal"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "푸하하! 진짜 했어!",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……이슬은 이 일을 기억할 것입니다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "serious"
               }
             ]
           }
@@ -12472,7 +12919,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_bogeul_basket",
-    "source": "lore/SCENARIO.md:1634 #77dcb5385d2db181",
+    "source": "lore/SCENARIO.md:1636 #afe495f7018e9052",
     "data": {
       "title": "숨 쉬는 언덕",
       "trigger": "card",
@@ -12508,71 +12955,29 @@ export const productNarrativeDefinitions=()=>([
       },
       "frames": [
         {
-          "who": "narr",
-          "text": "하얀 언덕 꼭대기에 모루의 바구니가 얹혀 있었다.",
+          "who": "sprite",
+          "text": "여기서 쉬자! 나 맨날 여기서 낮잠 자!",
           "visual": {
             "background": "p04-forest",
             "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
               {
                 "who": "sprite",
-                "slot": "right",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "fox",
-          "text": "찾았다!",
-          "visual": {
-            "background": "p04-forest",
-            "actors": [
-              {
-                "who": "fox",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:sprite",
                 "expression": "happy"
               },
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "sprite",
-          "text": "쉿! 저거 언덕 아니야.",
-          "visual": {
-            "background": "p04-forest",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
-                "who": "sprite",
-                "slot": "right",
-                "art": "clean:sprite",
-                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "언덕이 숨을 쉬었다.",
+          "text": "이슬이 하얀 언덕에 벌렁 누웠다. 언덕이 숨을 쉬었다.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -12593,7 +12998,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "…살금살금 가서 집어 올게. 나 그런 거 잘해.",
+          "text": "…살금살금 내려가자. 나 그런 거 잘해.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -12730,7 +13135,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep3",
-    "source": "lore/SCENARIO.md:904 #bb8abf7f7bbff6b8",
+    "source": "lore/SCENARIO.md:911 #5afd505208fb17c2",
     "data": {
       "title": "새로운 단골",
       "trigger": "event",
@@ -13052,7 +13457,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "그릇을 비운 이슬이 식탁에 바구니를 올렸다.",
+          "text": "그릇을 비운 이슬이 식탁에 자기 바구니를 올렸다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -13140,9 +13545,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep4",
-    "source": "lore/SCENARIO.md:926 #6670b19ca12cab85",
+    "source": "lore/SCENARIO.md:933 #76fe0698b4754e12",
     "data": {
-      "title": "대답하는 버섯",
+      "title": "대답하는 바위",
       "trigger": "card",
       "priority": 0,
       "condition": {
@@ -13197,8 +13602,29 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
+          "who": "sprite",
+          "text": "…어? 여기 원래 바위 없는데?",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
           "who": "narr",
-          "text": "뭉치가 하얀 언덕을 두드려 봤다. 똑똑.",
+          "text": "뭉치가 하얀 바위를 두드려 봤다. 똑똑.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -13240,7 +13666,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "…버섯이 대답했어?",
+          "text": "…바위가 대답했어?",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -13455,7 +13881,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_infirmary_after",
-    "source": "lore/SCENARIO.md:941 #8417560d687c93b6",
+    "source": "lore/SCENARIO.md:949 #f66b9078ecc18ec9",
     "data": {
       "title": "바닥이 편해요",
       "trigger": "event",
@@ -13590,7 +14016,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "의료 인력이 열쇠를 흔들며 들어왔다.",
+          "text": "모루가 침대를 번쩍 들고 들어왔다.",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13601,17 +14027,17 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               },
               {
-                "who": "medic",
+                "who": "fox",
                 "slot": "right",
-                "art": "fullbody.medic.vn.base",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
           }
         },
         {
-          "who": "medic",
-          "text": "옆집이 비었대요. 거기 침대 놓을까요?",
+          "who": "fox",
+          "text": "옆집이 비었던데요. 이거 거기 놓으면 되죠?",
           "visual": {
             "background": "town-plaza",
             "actors": [
@@ -13622,10 +14048,10 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               },
               {
-                "who": "medic",
+                "who": "fox",
                 "slot": "right",
-                "art": "fullbody.medic.vn.base",
-                "expression": "normal"
+                "art": "clean:fox",
+                "expression": "happy"
               }
             ]
           }
@@ -13643,9 +14069,9 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "happy"
               },
               {
-                "who": "medic",
+                "who": "fox",
                 "slot": "right",
-                "art": "fullbody.medic.vn.base",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -13678,9 +14104,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep5",
-    "source": "lore/SCENARIO.md:953 #2b432429fa22f799",
+    "source": "lore/SCENARIO.md:961 #e5caf61eb20b532a",
     "data": {
-      "title": "버섯한테 지고 있다",
+      "title": "맨날 또 이래",
       "trigger": "card",
       "priority": 0,
       "condition": {
@@ -13715,15 +14141,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "숲 한가운데 하얗게 덮인 비석이 있었다.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": []
-          }
-        },
-        {
-          "who": "narr",
-          "text": "이슬이 달려가 천으로 문질렀다.",
+          "text": "이슬이 하얀 비석 앞에 멈춰서 천으로 닦았다.",
           "visual": {
             "background": "p04-memorial",
             "actors": [
@@ -13759,28 +14177,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "내가 맨날 닦는 거! 쟤가 맨날 덮거든.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "닦은 자리가 금세 다시 하얘졌다.",
+          "text": "비석. 맨날 닦는데 맨날 또 이래.",
           "visual": {
             "background": "p04-memorial",
             "actors": [
@@ -13801,7 +14198,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "아, 진짜! 방금 닦았잖아!",
+          "text": "가자! 저쪽이야!",
           "visual": {
             "background": "p04-memorial",
             "actors": [
@@ -13816,151 +14213,26 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "right",
                 "art": "clean:mungchi",
                 "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "비켜 봐! 둘이 하면 이겨!",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "serious"
               }
             ]
           }
         },
         {
           "who": "narr",
-          "text": "모루까지 셋이 달라붙었다. 하얀 게 더 빨리 번졌다.",
+          "text": "땅이 들썩였다.",
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "medium"
+            }
+          ],
           "visual": {
             "background": "p04-memorial",
             "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "serious"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "serious"
-              }
-            ]
-          }
-        },
-        {
-          "who": "fox",
-          "text": "…우리 지금 버섯한테 지고 있는 거예요?",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "serious"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "뭐? 안 져!",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "serious"
-              }
-            ]
-          }
-        },
-        {
-          "who": "fox",
-          "text": "그럼 걸레 놓고 저놈부터 잡읍시다.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "serious"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "그 말을 기다렸어!",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "signature"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "균사 더미가 들썩였다. 뽀글이가 나타났다.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
               {
                 "who": "bogeul",
-                "slot": "right",
+                "slot": "center",
                 "art": "fullbody.bogeul.vn.general",
                 "expression": "normal"
               }
@@ -13974,9 +14246,9 @@ export const productNarrativeDefinitions=()=>([
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
@@ -13989,15 +14261,15 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "sprite",
-          "text": "싫거든!",
+          "who": "mungchi",
+          "text": "또 너야?!",
           "visual": {
             "background": "p04-memorial",
             "actors": [
               {
-                "who": "sprite",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:sprite",
+                "art": "clean:mungchi",
                 "expression": "serious"
               },
               {
@@ -14244,9 +14516,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_bogeul_last",
-    "source": "lore/SCENARIO.md:1646 #ac7b0b875639599f",
+    "source": "lore/SCENARIO.md:1646 #1fa44e4f574933a4",
     "data": {
-      "title": "너도 덮어 줄게",
+      "title": "나 여기 산단 말이야",
       "trigger": "card",
       "priority": 0,
       "condition": {
@@ -14281,19 +14553,13 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "비석이 통째로 하얬다. 뽀글이가 그 위에 올라앉아 있었다.",
+          "text": "숲이 전부 하얬다. 뽀글이가 한가운데 앉아 있었다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
                 "who": "bogeul",
-                "slot": "right",
+                "slot": "center",
                 "art": "fullbody.bogeul.vn.general",
                 "expression": "normal"
               }
@@ -14302,9 +14568,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "야! 거기서 내려와!",
+          "text": "야! 그만 좀 덮어!",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -14323,9 +14589,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "bogeul",
-          "text": "이름…… 아파……. 잊어…….",
+          "text": "잊어~ 잊어~",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -14338,48 +14604,6 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "right",
                 "art": "fullbody.bogeul.vn.general",
                 "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bori",
-          "text": "아프세요? 어디가요?!",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "left",
-                "art": "clean:bori",
-                "expression": "normal"
-              },
-              {
-                "who": "bogeul",
-                "slot": "right",
-                "art": "fullbody.bogeul.vn.general",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "보리! 저건 환자 아니야!",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "left",
-                "art": "clean:bori",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "serious"
               }
             ]
           }
@@ -14399,7 +14623,7 @@ export const productNarrativeDefinitions=()=>([
             }
           ],
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -14418,30 +14642,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "bogeul",
-          "text": "이름이 있으면 자꾸 아프잖아.",
+          "text": "가만있어. 내가 다 덮어 줄게.",
           "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "serious"
-              },
-              {
-                "who": "bogeul",
-                "slot": "right",
-                "art": "fullbody.bogeul.vn.king",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bogeul",
-          "text": "그러니까 내가 다 덮어 줄게.",
-          "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -14462,7 +14665,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "……너, 말할 줄 알았어?",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -14481,9 +14684,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "bogeul",
-          "text": "너도 덮어 줄게. 그럼 하나도 안 아파.",
+          "text": "그럼 하나도 안 아파.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -14501,17 +14704,10 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
-          "who": "narr",
-          "text": "하얀 게 파도처럼 밀려왔다.",
-          "effects": [
-            {
-              "type": "shake",
-              "target": "scene",
-              "intensity": "medium"
-            }
-          ],
+          "who": "sprite",
+          "text": "싫어! 나 여기 산단 말이야!",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -14530,21 +14726,21 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "이슬이는 안 돼! 숫자부대, 돌격!",
+          "text": "들었지? 숫자부대, 돌격!",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "serious"
-              },
-              {
                 "who": "mungchi",
-                "slot": "right",
+                "slot": "left",
                 "art": "clean:mungchi",
                 "expression": "signature"
+              },
+              {
+                "who": "bogeul",
+                "slot": "right",
+                "art": "fullbody.bogeul.vn.king",
+                "expression": "normal"
               }
             ]
           }
@@ -14555,9 +14751,9 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep6",
-    "source": "lore/SCENARIO.md:983 #66dd6a8e3bc1573a",
+    "source": "lore/SCENARIO.md:983 #0de522ce6b00c58c",
     "data": {
-      "title": "뽀글이",
+      "title": "콧수염 나무다!",
       "trigger": "after",
       "priority": 0,
       "condition": {
@@ -14584,240 +14780,88 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "뽀글이가 주저앉았다. 숲을 덮던 균사가 축 늘어졌다.",
+          "text": "뽀글이가 푹 꺼졌다. 하얀 게 스르르 걷혔다.",
           "visual": {
-            "background": "p04-memorial",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "bogeul",
-                "art": "fullbody.bogeul.vn.king",
-                "expression": "normal",
-                "slot": "center"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "뽀글이가 비석에 붙은 균사를 걷어 냈다.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "bogeul",
-                "art": "fullbody.bogeul.vn.king",
-                "expression": "normal",
-                "slot": "center"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bogeul",
-          "text": "……또 지저분해졌네.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "bogeul",
-                "art": "fullbody.bogeul.vn.king",
-                "expression": "normal",
-                "slot": "center"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "이슬이 잠깐 멈칫했다.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
                 "slot": "center",
-                "art": "clean:sprite",
-                "expression": "sad"
-              }
-            ]
-          }
-        },
-        {
-          "who": "bogeul",
-          "text": "이름이 아파……. 그래도 남겨 둘게.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "bogeul",
                 "art": "fullbody.bogeul.vn.king",
-                "expression": "normal",
-                "slot": "right"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "뽀글이가 움직임을 멈췄다. 이슬이 비석으로 달려갔다.",
-          "visual": {
-            "background": "p04-memorial",
-            "actors": [
-              {
-                "who": "bogeul",
-                "art": "fullbody.bogeul.vn.king",
-                "expression": "normal",
-                "slot": "left"
-              },
-              {
-                "who": "sprite",
-                "slot": "right",
-                "art": "clean:sprite",
                 "expression": "normal"
               }
             ]
           }
-        }
-      ]
-    }
-  },
-  {
-    "namespace": "narrative-scene",
-    "id": "narrative-scene:dawn1_4",
-    "source": "lore/SCENARIO.md:993 #e7537c724f84b86e",
-    "data": {
-      "title": "비석에 적힌 이름",
-      "trigger": "after",
-      "priority": 5,
-      "condition": {
-        "kind": "all",
-        "children": [
-          {
-            "kind": "compare",
-            "metric": {
-              "kind": "trigger-cycle"
-            },
-            "op": "eq",
-            "value": 1
-          },
-          {
-            "kind": "compare",
-            "metric": {
-              "kind": "max-cleared-level"
-            },
-            "op": "eq",
-            "value": 75
-          }
-        ]
-      },
-      "frames": [
-        {
-          "who": "narr",
-          "text": "균사가 걷힌 자리에 글자가 드러났다.",
-          "visual": {
-            "background": "p04-memorial-clean",
-            "actors": []
-          }
         },
         {
           "who": "narr",
-          "text": "‘한밤 놀이공원 — 마지막 퍼레이드의 밤.",
+          "text": "어디선가 개구리가 울었다.",
           "visual": {
-            "background": "p04-memorial-clean",
-            "actors": []
-          }
-        },
-        {
-          "who": "narr",
-          "text": "그날 돌아오지 못한 사람들을 기억하며.’",
-          "visual": {
-            "background": "p04-memorial-clean",
-            "actors": []
-          }
-        },
-        {
-          "who": "narr",
-          "text": "그 아래로 이름이 길게 이어졌다.",
-          "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": []
           }
         },
         {
           "who": "sprite",
-          "text": "……이제 다 보인다.",
+          "text": "콧수염 나무다!",
           "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
                 "slot": "left",
                 "art": "clean:sprite",
-                "expression": "serious"
+                "expression": "happy"
               },
               {
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "serious"
+                "expression": "normal"
               }
             ]
           }
         },
         {
           "who": "mungchi",
-          "text": "……놀이공원?",
+          "text": "…진짜 콧수염이네?",
           "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
                 "slot": "left",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "happy"
               },
               {
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "serious"
+                "expression": "normal"
               }
             ]
           }
         },
         {
-          "who": "narr",
-          "text": "쪽지가 서류철을 꺼내려다 도로 넣었다.",
+          "who": "sprite",
+          "text": "거봐! 여기서 왼쪽이라니까!",
           "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
-                "who": "cat",
+                "who": "sprite",
                 "slot": "left",
-                "art": "clean:cat",
-                "expression": "serious"
+                "art": "clean:sprite",
+                "expression": "happy"
               },
               {
                 "who": "mungchi",
                 "slot": "right",
                 "art": "clean:mungchi",
-                "expression": "serious"
+                "expression": "normal"
               }
             ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "나도 한참 이름을 읽었다.",
-          "visual": {
-            "background": "p04-memorial-clean",
-            "actors": []
           }
         }
       ]
@@ -14826,7 +14870,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_ep8",
-    "source": "lore/SCENARIO.md:1003 #21cd04508ecdbe57",
+    "source": "lore/SCENARIO.md:992 #a87ca5109ddb031b",
     "data": {
       "title": "내일 또 오자",
       "trigger": "after",
@@ -14855,7 +14899,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
-          "text": "비석 둘레를 치웠다. 나뭇가지에 이슬의 천이 깨끗하게 널려 있었다.",
+          "text": "바구니가 가득 찼다. 나뭇가지에 이슬의 천이 깨끗하게 널려 있었다.",
           "visual": {
             "background": "p04-memorial",
             "cg": "p04-drying-cloth",
@@ -14866,7 +14910,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "어? 내 천인데.",
           "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -14887,85 +14931,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "알아. 빨았어.",
           "visual": {
-            "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "fox",
-                "slot": "right",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "이슬이 바구니를 열어 봤다. 비어 있었다.",
-          "visual": {
-            "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "sprite",
-          "text": "……오늘은 버섯이 없네.",
-          "visual": {
-            "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "sad"
-              },
-              {
-                "who": "fox",
-                "slot": "right",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "fox",
-          "text": "배고파? 국밥 먹으러 가자.",
-          "visual": {
-            "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "fox",
-                "slot": "right",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "sprite",
-          "text": "내일 또 닦아야 하는데.",
-          "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -14984,9 +14950,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "그럼 내일 또 오면 되지.",
+          "text": "내일 또 따러 와야겠네.",
           "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -15007,7 +14973,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "같이?",
           "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -15026,9 +14992,9 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "그래. 도시락 싸 줄 테니까 아침 일찍 출발하자.",
+          "text": "그럼. 네가 길 알잖아.",
           "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -15049,7 +15015,7 @@ export const productNarrativeDefinitions=()=>([
           "who": "sprite",
           "text": "국밥도 싸 줘?",
           "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
@@ -15070,40 +15036,19 @@ export const productNarrativeDefinitions=()=>([
           "who": "fox",
           "text": "하하하! 어떻게 싸 가려고, 그걸!",
           "visual": {
-            "background": "p04-memorial-clean",
+            "background": "p04-forest",
             "actors": [
               {
                 "who": "sprite",
                 "slot": "left",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "happy"
               },
               {
                 "who": "fox",
                 "slot": "right",
                 "art": "clean:fox",
                 "expression": "happy"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "이슬이 모루 옆에 바짝 붙어 걸었다.",
-          "visual": {
-            "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "fox",
-                "slot": "right",
-                "art": "clean:fox",
-                "expression": "normal"
               }
             ]
           }
@@ -15114,7 +15059,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p05_volcano_entry",
-    "source": "lore/SCENARIO.md:1054 #d0bf1526dcef9642",
+    "source": "lore/SCENARIO.md:1040 #d0bf1526dcef9642",
     "data": {
       "title": "불이 모자란 마을",
       "trigger": "card",
@@ -15388,7 +15333,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_hareuruk_first",
-    "source": "lore/SCENARIO.md:1660 #65673b425fd16e3b",
+    "source": "lore/SCENARIO.md:1657 #65673b425fd16e3b",
     "data": {
       "title": "뭐든 옮겨!",
       "trigger": "card",
@@ -15628,7 +15573,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep2",
-    "source": "lore/SCENARIO.md:1075 #5451a310d52d3a7f",
+    "source": "lore/SCENARIO.md:1061 #5451a310d52d3a7f",
     "data": {
       "title": "바쁘게 아무것도 안 하는 기계",
       "trigger": "card",
@@ -16082,7 +16027,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep3",
-    "source": "lore/SCENARIO.md:1098 #97ac523c34af9a81",
+    "source": "lore/SCENARIO.md:1084 #97ac523c34af9a81",
     "data": {
       "title": "힘을 아껴야 또 쓰지",
       "trigger": "after",
@@ -16409,7 +16354,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep3_l15",
-    "source": "lore/SCENARIO.md:1098 #97ac523c34af9a81",
+    "source": "lore/SCENARIO.md:1084 #97ac523c34af9a81",
     "data": {
       "title": "기술이 마을에 남는다",
       "trigger": "after",
@@ -16547,7 +16492,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep4",
-    "source": "lore/SCENARIO.md:1125 #3bc1a3fe61bd5ca9",
+    "source": "lore/SCENARIO.md:1111 #3bc1a3fe61bd5ca9",
     "data": {
       "title": "일보다 사람이 먼저",
       "trigger": "card",
@@ -16934,7 +16879,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep5",
-    "source": "lore/SCENARIO.md:1145 #13b23e4e740ecaa7",
+    "source": "lore/SCENARIO.md:1131 #13b23e4e740ecaa7",
     "data": {
       "title": "덜 해서 그래",
       "trigger": "card",
@@ -17273,7 +17218,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_ep6",
-    "source": "lore/SCENARIO.md:1162 #f80f4f2fd11b69b5",
+    "source": "lore/SCENARIO.md:1148 #17ca5ee5151f2f93",
     "data": {
       "title": "발전소가 조용해졌다",
       "trigger": "after",
@@ -17302,6 +17247,63 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "narr",
+          "text": "보랏빛이 걷혔다.",
+          "effects": [
+            {
+              "type": "flash",
+              "target": "scene"
+            }
+          ],
+          "visual": {
+            "background": "p05-plant",
+            "actors": [
+              {
+                "who": "hareuruk",
+                "slot": "center",
+                "art": "fullbody.hareuruk.vn.general",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "hareuruk",
+          "text": "……벌써 끝났어? 그럼 하나 더…….",
+          "visual": {
+            "background": "p05-plant",
+            "actors": [
+              {
+                "who": "hareuruk",
+                "slot": "center",
+                "art": "fullbody.hareuruk.vn.general",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "쟤는 지고도 저래?",
+          "visual": {
+            "background": "p05-plant",
+            "actors": [
+              {
+                "who": "hareuruk",
+                "slot": "left",
+                "art": "fullbody.hareuruk.vn.general",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
           "text": "화르륵이 안쪽 어둠으로 물러났다.",
           "visual": {
             "background": "p05-plant",
@@ -17309,7 +17311,7 @@ export const productNarrativeDefinitions=()=>([
               {
                 "who": "hareuruk",
                 "slot": "center",
-                "art": "fullbody.hareuruk.vn.king",
+                "art": "fullbody.hareuruk.vn.general",
                 "expression": "normal"
               }
             ]
@@ -17322,15 +17324,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-control",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               },
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -17343,15 +17345,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-control",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               },
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -17364,15 +17366,15 @@ export const productNarrativeDefinitions=()=>([
             "background": "p05-control",
             "actors": [
               {
-                "who": "mungchi",
+                "who": "newt",
                 "slot": "left",
-                "art": "clean:mungchi",
+                "art": "clean:newt",
                 "expression": "normal"
               },
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -17391,30 +17393,9 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               },
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "narr",
-          "text": "한 줄에 ‘20:41’이 남아 있었다.",
-          "visual": {
-            "background": "p05-control",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "left",
-                "art": "clean:cat",
-                "expression": "normal"
-              },
-              {
-                "who": "newt",
-                "slot": "right",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -17422,7 +17403,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "cat",
-          "text": "……이 일지는 가져가겠습니다.",
+          "text": "다 번졌네요. ‘20:41’만 보여요.",
           "visual": {
             "background": "p05-control",
             "actors": [
@@ -17433,17 +17414,17 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               },
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
           }
         },
         {
-          "who": "narr",
-          "text": "영차는 말없이 고개를 끄덕였다.",
+          "who": "mungchi",
+          "text": "그것도 가져가?",
           "visual": {
             "background": "p05-control",
             "actors": [
@@ -17454,9 +17435,30 @@ export const productNarrativeDefinitions=()=>([
                 "expression": "normal"
               },
               {
-                "who": "newt",
+                "who": "mungchi",
                 "slot": "right",
-                "art": "clean:newt",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "cat",
+          "text": "기록은 버리는 게 아니에요.",
+          "visual": {
+            "background": "p05-control",
+            "actors": [
+              {
+                "who": "cat",
+                "slot": "left",
+                "art": "clean:cat",
+                "expression": "happy"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
                 "expression": "normal"
               }
             ]
@@ -17468,7 +17470,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:dawn1_5",
-    "source": "lore/SCENARIO.md:1173 #3e22a17eccf58c3f",
+    "source": "lore/SCENARIO.md:1163 #3e22a17eccf58c3f",
     "data": {
       "title": "오늘은 불을 켜고 밥을 먹자",
       "trigger": "after",
@@ -18204,7 +18206,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep1",
-    "source": "lore/SCENARIO.md:1257 #c60703d01754f97e",
+    "source": "lore/SCENARIO.md:1247 #c60703d01754f97e",
     "data": {
       "title": "다시 켜진 불빛",
       "trigger": "card",
@@ -18773,7 +18775,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_gomgom_first",
-    "source": "lore/SCENARIO.md:1672 #066b95cd3e981265",
+    "source": "lore/SCENARIO.md:1669 #945e020f4ca6d246",
     "data": {
       "title": "똑같이 도는 둘",
       "trigger": "card",
@@ -18840,6 +18842,48 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "right",
                 "art": "clean:sprite",
                 "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "…곰곰이?",
+          "visual": {
+            "background": "p06-entrance",
+            "actors": [
+              {
+                "who": "gomgom",
+                "slot": "left",
+                "art": "fullbody.gomgom.vn.general",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "쟤가 곰곰이예요?",
+          "visual": {
+            "background": "p06-entrance",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "left",
+                "art": "clean:fox",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "serious"
               }
             ]
           }
@@ -18976,7 +19020,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p04_covered_road",
-    "source": "lore/SCENARIO.md:1686 #94f13399d0affa00",
+    "source": "lore/SCENARIO.md:1685 #94f13399d0affa00",
     "data": {
       "title": "똑똑, 계세요?",
       "trigger": "card",
@@ -19179,7 +19223,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_cart_road",
-    "source": "lore/SCENARIO.md:1696 #4b1924a8a538034e",
+    "source": "lore/SCENARIO.md:1695 #32ca6db444c4d15c",
     "data": {
       "title": "수레가 돌아 나오는 길",
       "trigger": "card",
@@ -19308,7 +19352,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "newt",
-          "text": "어디까지 찼는지는 안쪽에 들어가 봐야 알겠네.",
+          "text": "불 넘칠 때만 피하면 되네.",
           "visual": {
             "background": "p05-plant",
             "actors": [
@@ -19329,7 +19373,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "반장님도 모르시는 거였어요?",
+          "text": "언제 넘치는데요?",
           "visual": {
             "background": "p05-plant",
             "actors": [
@@ -19350,7 +19394,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "newt",
-          "text": "허허, 그러니 같이 가자는 걸세.",
+          "text": "그건 저 양반 마음일세.",
           "visual": {
             "background": "p05-plant",
             "actors": [
@@ -19358,7 +19402,7 @@ export const productNarrativeDefinitions=()=>([
                 "who": "newt",
                 "slot": "left",
                 "art": "clean:newt",
-                "expression": "happy"
+                "expression": "normal"
               },
               {
                 "who": "mungchi",
@@ -19375,7 +19419,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p05_shutter_road",
-    "source": "lore/SCENARIO.md:1706 #3e798b91edd567fc",
+    "source": "lore/SCENARIO.md:1705 #3e798b91edd567fc",
     "data": {
       "title": "세기 전에 닫혔어",
       "trigger": "card",
@@ -19593,7 +19637,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_shortcut_road",
-    "source": "lore/SCENARIO.md:1717 #503c9d16180f19ab",
+    "source": "lore/SCENARIO.md:1716 #929753ffc5c03cc7",
     "data": {
       "title": "아는 지름길",
       "trigger": "card",
@@ -19680,7 +19724,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "뭉치 씨, 여기 와 본 적 있어요?",
+          "text": "뭉치 씨, 진짜 여기서 일했던 거 아니에요?",
           "visual": {
             "background": "p06-entrance",
             "actors": [
@@ -19701,7 +19745,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "아니? …어, 그럼 내가 왜 알지?",
+          "text": "그런가? …근데 왜 기억이 안 나지.",
           "visual": {
             "background": "p06-entrance",
             "actors": [
@@ -19803,6 +19847,48 @@ export const productNarrativeDefinitions=()=>([
               }
             ]
           }
+        },
+        {
+          "who": "mungchi",
+          "text": "맞으면 네 고기 내 거다!",
+          "visual": {
+            "background": "p06-entrance",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "normal"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……이슬은 이 일을 기억할 것입니다.",
+          "visual": {
+            "background": "p06-entrance",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "serious"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              }
+            ]
+          }
         }
       ]
     }
@@ -19810,7 +19896,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep3",
-    "source": "lore/SCENARIO.md:1291 #56d7f5ac77a251eb",
+    "source": "lore/SCENARIO.md:1281 #56d7f5ac77a251eb",
     "data": {
       "title": "단골손님",
       "trigger": "after",
@@ -20044,7 +20130,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep4",
-    "source": "lore/SCENARIO.md:1307 #dc8a7a03df567d3c",
+    "source": "lore/SCENARIO.md:1297 #dc8a7a03df567d3c",
     "data": {
       "title": "손님 어디 계세요?",
       "trigger": "card",
@@ -20338,7 +20424,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_memory_before",
-    "source": "lore/SCENARIO.md:1326 #314d3c036dd7e13a",
+    "source": "lore/SCENARIO.md:1316 #0f08c4e98ed39340",
     "data": {
       "title": "함께 서 있던 사람",
       "trigger": "card",
@@ -20405,7 +20491,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "지금 당장 다 생각해 낼 필요는 없잖아. 이 앞부터 정리하자.",
+          "text": "지금 당장 다 생각해 낼 필요는 없잖아요. 이 앞부터 정리해요.",
           "visual": {
             "background": "p06-plaza",
             "actors": [
@@ -20430,7 +20516,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_theatre_after",
-    "source": "lore/SCENARIO.md:1323 #f8a5237cd2ca37ab",
+    "source": "lore/SCENARIO.md:1313 #f8a5237cd2ca37ab",
     "data": {
       "title": "공연장 통로",
       "trigger": "after",
@@ -20471,7 +20557,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:confession",
-    "source": "lore/SCENARIO.md:1332 #c1ae14b06e999ad6",
+    "source": "lore/SCENARIO.md:1322 #2ccce6dc4fd21f5e",
     "data": {
       "title": "둘만의 약속",
       "trigger": "after",
@@ -20545,7 +20631,22 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "나 여기서 일했어. 퍼레이드 맨 앞, 곰곰이 옆에서.",
+          "text": "…생각났어.",
+          "visual": {
+            "background": "town-campfire",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "center",
+                "art": "clean:mungchi",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "나 거기서 일했어. 퍼레이드 맨 앞, 곰곰이 옆에서.",
           "visual": {
             "background": "town-campfire",
             "actors": [
@@ -20787,7 +20888,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "저 탈 안에 누가 있는지 확인하고 싶어.",
+          "text": "그 탈 안에 누가 있는지 확인하고 싶어.",
           "visual": {
             "background": "town-campfire",
             "actors": [
@@ -20852,7 +20953,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_p06_empty_costume",
-    "source": "lore/SCENARIO.md:1361 #6fc0c8b267cdd7ed",
+    "source": "lore/SCENARIO.md:1352 #6fc0c8b267cdd7ed",
     "data": {
       "title": "빈 탈",
       "trigger": "card",
@@ -21131,7 +21232,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_empty_costume_after",
-    "source": "lore/SCENARIO.md:1377 #9fbc6695c88fbc61",
+    "source": "lore/SCENARIO.md:1368 #9fbc6695c88fbc61",
     "data": {
       "title": "빈 탈",
       "trigger": "ending",
@@ -21370,7 +21471,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:ending1",
-    "source": "lore/SCENARIO.md:1393 #f57af563a17839b7",
+    "source": "lore/SCENARIO.md:1384 #1a1986f0df1141df",
     "data": {
       "title": "우리가 해냈다",
       "trigger": "ending",
@@ -21559,7 +21660,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "밥부터 먹어. 다 식겠다.",
+          "text": "밥부터 먹어요. 다 식겠어요.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -21706,7 +21807,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "거기 서서 뭐 해. 네 자리 비워 놨잖아.",
+          "text": "거기 서서 뭐 해요. 자리 비워 놨잖아요.",
           "framing": "thigh",
           "visual": {
             "background": "town-lit",
@@ -21775,7 +21876,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "네가 제일 먼저 밥 먹어.",
+          "text": "뭉치 씨부터 밥 먹어요.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -21816,6 +21917,27 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
+          "who": "sprite",
+          "text": "자, 고기. 맞는 길이었잖아.",
+          "visual": {
+            "background": "town-lit",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "left",
+                "art": "clean:sprite",
+                "expression": "happy"
+              },
+              {
+                "who": "mungchi",
+                "slot": "right",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
           "who": "mungchi",
           "text": "…국밥 한 그릇 더!",
           "visual": {
@@ -21838,7 +21960,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "fox",
-          "text": "벌써?",
+          "text": "벌써요?",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -21859,7 +21981,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "narr",
-          "text": "뭉치가 웃었다. 빈 의자를 당겨 앉았다.",
+          "text": "뭉치가 웃었다. 나도 빈 의자를 당겨 앉았다.",
           "visual": {
             "background": "town-lit",
             "actors": [
@@ -21905,7 +22027,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p06_ep9",
-    "source": "lore/SCENARIO.md:1421 #0169159c0fc37a42",
+    "source": "lore/SCENARIO.md:1413 #0169159c0fc37a42",
     "data": {
       "title": "이제는 맡길 수 있다",
       "trigger": "ending",
@@ -36576,7 +36698,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c1p03_jangchang_first",
-    "source": "lore/SCENARIO.md:1608 #7256d780f65c5bd4",
+    "source": "lore/SCENARIO.md:1610 #7256d780f65c5bd4",
     "data": {
       "title": "나 방금 치워진 거야?",
       "trigger": "card",
@@ -40154,7 +40276,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_discover",
-    "source": "work/base-remaster/cast/sprite.md:48 #3062bf153ce3cbc4",
+    "source": "work/base-remaster/cast/sprite.md:48 #99b3293874159938",
     "data": {
       "title": "br_sprite_discover",
       "trigger": "after",
@@ -40189,8 +40311,14 @@ export const productNarrativeDefinitions=()=>([
             "actors": [
               {
                 "who": "mungchi",
-                "slot": "center",
+                "slot": "left",
                 "art": "clean:mungchi",
+                "expression": "normal"
+              },
+              {
+                "who": "fox",
+                "slot": "right",
+                "art": "clean:fox",
                 "expression": "normal"
               }
             ]
@@ -40198,7 +40326,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "푸하하! 너희도 뺏겼구나!",
+          "text": "푸하하! 너도 덮였네!",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40249,7 +40377,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "난 이슬! 이 숲에 살아!",
+          "text": "난 이슬! 여기 살아! 난 어제 자다가 덮였어.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40270,14 +40398,14 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "쟤 맨날 그래. 어제는 내 저녁밥도 가져갔어.",
+          "text": "근데 그건 뭐야?",
           "visual": {
             "background": "p04-forest",
             "actors": [
               {
-                "who": "fox",
+                "who": "mungchi",
                 "slot": "left",
-                "art": "clean:fox",
+                "art": "clean:mungchi",
                 "expression": "normal"
               },
               {
@@ -40290,8 +40418,177 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
+          "who": "mungchi",
+          "text": "이거? 귀에 대면 바다 소리 나.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "진짜?",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "happy"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 확성기에 귀를 바짝 댔다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "돌겨어어억!!",
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "strong"
+            }
+          ],
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "signature"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "narr",
+          "text": "이슬이 뒤로 발라당 넘어졌다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "normal"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "sad"
+              }
+            ]
+          }
+        },
+        {
+          "who": "mungchi",
+          "text": "푸하하! 진짜 갖다 댔어!",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……이슬은 이 일을 기억할 것입니다.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "happy"
+              },
+              {
+                "who": "sprite",
+                "slot": "right",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
           "who": "fox",
-          "text": "그럼 어디로 가는지도 알겠네?",
+          "text": "뭉치 씨, 애 놀리지 마요.",
+          "visual": {
+            "background": "p04-forest",
+            "actors": [
+              {
+                "who": "fox",
+                "slot": "center",
+                "art": "clean:fox",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
+          "who": "fox",
+          "text": "이슬아, 혹시 먹을 거 많이 나는 데 알아?",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40312,7 +40609,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "sprite",
-          "text": "알지! 나도 장 보러 가던 참이야. 따라와!",
+          "text": "알지! 콧수염 나무 옆에 엄청 많아! 따라와!",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40333,7 +40630,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "mungchi",
-          "text": "좋아! 숫자부대, 밥 찾으러 돌격!",
+          "text": "콧수염… 뭐?",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -40341,13 +40638,13 @@ export const productNarrativeDefinitions=()=>([
                 "who": "mungchi",
                 "slot": "left",
                 "art": "clean:mungchi",
-                "expression": "signature"
+                "expression": "normal"
               },
               {
                 "who": "sprite",
                 "slot": "right",
                 "art": "clean:sprite",
-                "expression": "normal"
+                "expression": "happy"
               }
             ]
           }
@@ -40358,7 +40655,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:join_sprite",
-    "source": "work/base-remaster/cast/sprite.md:74 #ada0f62e71ccce08",
+    "source": "work/base-remaster/cast/sprite.md:74 #f4c0bb802bd4d200",
     "data": {
       "title": "join_sprite",
       "trigger": "event",
@@ -40386,28 +40683,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "fox",
-          "text": "이 정도면 마을 사람들 다 먹겠다.",
-          "visual": {
-            "background": "p04-forest",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
-                "who": "sprite",
-                "slot": "right",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "fox",
-          "text": "이슬이 너도 와. 한 그릇 줄게.",
+          "text": "…이슬이 너도 가자. 국밥 한 그릇 줄게.",
           "visual": {
             "background": "p04-forest",
             "actors": [
@@ -41038,7 +41314,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_bond_04",
-    "source": "work/base-remaster/cast/sprite.md:216 #fc79c4f231453874",
+    "source": "work/base-remaster/cast/sprite.md:216 #5d1d65817052bf9d",
     "data": {
       "title": "br_sprite_bond_04",
       "trigger": "event",
@@ -41069,13 +41345,6 @@ export const productNarrativeDefinitions=()=>([
             },
             "op": "gte",
             "value": 4
-          },
-          {
-            "kind": "fact",
-            "fact": {
-              "kind": "scene-seen",
-              "id": "dawn1_4"
-            }
           }
         ]
       },
@@ -41489,7 +41758,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_camp_03",
-    "source": "work/base-remaster/cast/sprite.md:328 #01f302dc6d83b6b3",
+    "source": "work/base-remaster/cast/sprite.md:328 #e57c8062cbbcbc86",
     "data": {
       "title": "br_sprite_camp_03",
       "trigger": "event",
@@ -42445,6 +42714,89 @@ export const productNarrativeDefinitions=()=>([
   },
   {
     "namespace": "narrative-scene",
+    "id": "narrative-scene:br_sprite_daily_15",
+    "source": "work/base-remaster/cast/sprite.md:719 #7d1aa9b383c95c98",
+    "data": {
+      "title": "br_sprite_daily_15",
+      "trigger": "event",
+      "priority": 240,
+      "condition": {
+        "kind": "all",
+        "children": [
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-event"
+            },
+            "op": "eq",
+            "value": "daily:sprite"
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "member-owned",
+              "id": "mate:sprite"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "scene-seen",
+              "id": "narrative-scene:br_sprite_daily_14"
+            }
+          },
+          {
+            "kind": "fact",
+            "fact": {
+              "kind": "no-alarm"
+            }
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "max-cleared-level"
+            },
+            "op": "gte",
+            "value": 75
+          }
+        ]
+      },
+      "frames": [
+        {
+          "who": "sprite",
+          "text": "으악! …너 방금 일부러 놀래켰지?",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "normal"
+              }
+            ]
+          }
+        },
+        {
+          "who": "sprite",
+          "text": "……이슬은 이 일을 기억할 것입니다.",
+          "visual": {
+            "background": "town-plaza",
+            "actors": [
+              {
+                "who": "sprite",
+                "slot": "center",
+                "art": "clean:sprite",
+                "expression": "serious"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "namespace": "narrative-scene",
     "id": "narrative-scene:br_sprite_daily_16",
     "source": "work/base-remaster/cast/sprite.md:745 #75dcbfbdd00b457e",
     "data": {
@@ -42473,7 +42825,7 @@ export const productNarrativeDefinitions=()=>([
             "kind": "fact",
             "fact": {
               "kind": "scene-seen",
-              "id": "narrative-scene:br_sprite_daily_14"
+              "id": "narrative-scene:br_sprite_daily_15"
             }
           },
           {
@@ -44451,7 +44803,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_newt_daily_04",
-    "source": "work/base-remaster/cast/newt.md:444 #c20c0cfe85c56385",
+    "source": "work/base-remaster/cast/newt.md:444 #c5ff9f3f7c73477c",
     "data": {
       "title": "br_newt_daily_04",
       "trigger": "event",
@@ -44514,7 +44866,7 @@ export const productNarrativeDefinitions=()=>([
       "frames": [
         {
           "who": "newt",
-          "text": "불씨 녀석이 화덕에서 꾸벅꾸벅 졸더구먼. 쉬엄쉬엄 타야 오래 탄다나.",
+          "text": "화덕 불은 약하게 두게. 쉬엄쉬엄 타야 오래 타지.",
           "visual": {
             "background": "p05-workshop",
             "actors": [

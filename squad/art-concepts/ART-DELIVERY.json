@@ -5976,8 +5976,7 @@
       "kind": "background",
       "subjectId": "p04-memorial-clean",
       "refs": [
-        "scene:dawn1_4",
-        "scene:c1p04_ep8",
+        "scene:c02p03_memorial",
         "source:squad/work/base-remaster/vn-art-slots.json"
       ],
       "owner": "A3",
@@ -34482,7 +34481,7 @@
       "demandId": "demand.background.vn.p04-memorial-clean",
       "assetKey": "background.vn.p04-memorial-clean",
       "status": "APPROVED_ASSET",
-      "visibilityRef": "scene:dawn1_4",
+      "visibilityRef": "scene:c02p03_memorial",
       "assetId": "ap-vn.bg.p04-memorial-clean.611315dbae28",
       "approvalRef": "https://github.com/Ssuuks/Webpages/pull/640"
     },
