@@ -19,7 +19,7 @@ export const GUIDE_GAP=1.5,CALM_GAP=8,HERO_WAIT=3,CALM_CLEAR=14,CALM_MAX=2,GUIDE
 const g=(head,text)=>Object.freeze({head,text});
 /** 적: 화면에 처음 다가올 때. 열쇠는 적 id. */
 export const FOE_GUIDES=Object.freeze({
-  shield:g('방패 좀비','산탄총은 30% 덜 들어가요 — 소총과 저격수가 잘 뚫어요'),
+  shield:g('방패 좀비','산탄총은 40% 덜 들어가요 — 소총과 저격수가 잘 뚫어요'),
   ice:g('얼음 좀비','쓰러지면 옆 좀비가 느려져요 — 방패처럼 단단해 산탄총은 덜 들어가요'),
   bomb:g('자폭 좀비','부대에 닿으면 터져요 — 먼저 쏘아 잡으면 옆 좀비만 다쳐요'),
   cart:g('수레 좀비','쓰러지면 그 자리에서 터져요 — 가까이 오기 전에 쏴요'),
@@ -37,7 +37,7 @@ export const FOE_GUIDES=Object.freeze({
 });
 /** 길에 놓인 것. 열쇠는 화면 상태의 prop 종류. 벽 · 톱날 · 상자 · 철창은 보면 알 수 있어 뺀다. */
 export const PROP_GUIDES=Object.freeze({
-  door:g('장갑문','산탄총과 로켓병이 잘 뚫어요 — 피해 1.5배예요. 저격수는 절반만 들어가요'),
+  door:g('장갑문','산탄총과 로켓병이 잘 뚫어요 — 소총과 저격수는 약해요'),
   shutter:g('셔터','3초마다 잠깐 열려요 — 열릴 때 지나가거나 쏴서 부숴요'),
   drum:g('폭발 드럼통','쏘면 터져 옆 좀비도 다쳐요 — 부대 가까이에서 터지면 병력도 잃어요'),
   roll:g('굴러오는 드럼통','부대 쪽으로 굴러와요 — 좀비 무리 속에 있을 때 쏘면 함께 터져요'),

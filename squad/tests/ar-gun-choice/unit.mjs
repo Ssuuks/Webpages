@@ -1,6 +1,8 @@
 // 2026-12-22 user decisions: a gun opened by stars is selectable in the campaign too, and the gun trade-off is one rule
 // for every mode (소총 fires 8% slower, 산탄총 hits 20% harder). 2026-12-23: 산탄총 is the short area gun — 16 m, pierces
 // 3 bodies and fires left and right in turn, so it is strong through a crowd and reaches a boss only when it closes in.
+// 2026-12-26 user decision: each gun has its own character. 기관단총 is the plain fast reference whose ammo effects land best;
+// 산탄총 is slow and heavy (crowds and doors, weak on shields and brutes); 소총 is the elite gun (weak on crowds and doors).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareLevel,BOSS_GAP} from '../../assets/core.js';
@@ -26,21 +28,21 @@ test('campaign sorties carry the chosen gun; no choice keeps 기관단총',()=>{
     assert.equal(launch(gun).view().squad.weapon,id);
 });
 test('trade-off table: only 소총 and 산탄총 are tuned, range data untouched',()=>{
-  assert.deepEqual(JSON.parse(JSON.stringify(BODY_WEAPON_TUNING)),{'bweapon:rifle':{rate:.92,power:1},'bweapon:shotgun':{rate:1,power:1.2}});
-  assert.deepEqual({...bodyWeaponTuning('bweapon:smg')},{rate:1,power:1});
+  assert.deepEqual(JSON.parse(JSON.stringify(BODY_WEAPON_TUNING)),{'bweapon:rifle':{rate:.92,power:1,bodies:1},'bweapon:shotgun':{rate:1,power:1.2,bodies:1.4}});
+  assert.deepEqual({...bodyWeaponTuning('bweapon:smg')},{rate:1,power:1,bodies:1});
   const range=id=>content.l2.require('l2ability',content.battle.require('bweapon',id).data.template).data.range.value;
   assert.deepEqual(['bweapon:shotgun','bweapon:smg','bweapon:rifle'].map(range),[16,30,40]);
 });
-test('산탄총 hits 20% harder per shot; the smg stays the plain reference',()=>{
-  const plain=(gun,L)=>{const b=launch(gun,L).checkpoint().battle;return b.forces.body.atk/bodyWeaponTuning(b.forces.body.weapon).power;};
-  for(const L of [12,60])assert.ok(Math.abs(launch('shotgun',L).checkpoint().battle.forces.body.atk/plain('shotgun',L)-1.2)<1e-12);
+test('산탄총 hits 20% harder per shot and pays for the bodies it pierces; the smg stays the plain reference',()=>{
+  const plain=(gun,L)=>{const b=launch(gun,L).checkpoint().battle;const g=bodyWeaponTuning(b.forces.body.weapon);return b.forces.body.atk/g.power*g.bodies;};
+  for(const L of [12,60])assert.ok(Math.abs(launch('shotgun',L).checkpoint().battle.forces.body.atk/plain('shotgun',L)-1.2/1.4)<1e-12);
   assert.equal(launch('rifle').checkpoint().battle.forces.body.atk,plain('rifle',12));
 });
-test('산탄총 fires from the left and the right half in turn, four times a second; a restored run keeps the beat',()=>{
+test('산탄총 fires from the left and the right half in turn, 2.8 times a second; a restored run keeps the beat',()=>{
   const fire=(s,sec)=>{const acts=new Map();for(let i=0;i<sec*60;i++){s.step({tx:0});
     for(const p of s.view().projectiles)if(p.source==='body'&&!acts.has(p.act))acts.set(p.act,s.view().projectiles.filter(q=>q.act===p.act));}return [...acts.values()];};
   const s=launch('shotgun'),volley=fire(s,3);
-  assert.ok(volley.length===12||volley.length===13,volley.length+' volleys in 3 s');
+  assert.ok(volley.length===8||volley.length===9,volley.length+' volleys in 3 s');
   const sides=volley.map(v=>{const left=v.every(p=>p.x<=1e-9),right=v.every(p=>p.x>=-1e-9);assert.ok(left!==right,'one half only');
     assert.ok(v.every(p=>p.dx*p.x>=-1e-9),'leans outward');return left?-1:1;});
   assert.equal(sides[0],-1);sides.forEach((side,i)=>assert.equal(side,i%2?1:-1,'volley '+i));
@@ -58,7 +60,7 @@ test('산탄 폭발 방향: 15 FPS 로 보며 좌우로 움직여도 쏜 쪽이 
       for(const p of s.view().projectiles)if(p.source==='body'&&!seen.has(p.act))(rows.get(p.act)??rows.set(p.act,[]).get(p.act)).push(p);
       for(const [act,row] of rows){seen.add(act);sides.push(shotgunSide(row.reduce((n,p)=>n+p.dx,0),row.length));}
     }
-    assert.ok(sides.length>=78,sides.length+' volleys');
+    assert.ok(sides.length>=54,sides.length+' volleys');
     sides.forEach((side,i)=>assert.equal(side,i%2?1:-1,`phase ${phase} volley ${i}`));
   }
 });
@@ -134,8 +136,8 @@ const oneRound=(gun,riders,foes,{template,sec=.6,defense='human',wide=false}={})
   return {lost:ids.map(id=>1e7-l2.entity(id).hp),round:100*plan.coefficient*row(plan.attackType),row};
 };
 const near=(a,b,msg)=>assert.ok(Math.abs(a-b)<1e-6*Math.max(1,b),`${msg}: ${a} != ${b}`);
-test('부식탄 text states the rounds per second each gun really deals: 10 / 5 / 4',()=>{
-  for(const [gun,n] of [['rifle',10],['shotgun',5],['marksman',4]])for(const defense of ['human','shield','large']){
+test('부식탄 text states the rounds per second each gun really deals: 10 / 2.5 / 2.5',()=>{
+  for(const [gun,n] of [['rifle',10],['shotgun',2.5],['marksman',2.5]])for(const defense of ['human','shield','large']){
     const {lost,round}=oneRound(gun,['l2effect:ally-acid'],[[0,3]],{sec:4,defense});
     near((lost[0]-round)/round,n*AMMO_LIVE.acid[0].time,gun+' '+defense);
     assert.match(ammoLiveText('acid',0,gun),new RegExp(`초당 ${n}발분`));
@@ -178,11 +180,41 @@ test('전격탄 second evolution reaches at most three other foes from the struc
   }
 });
 test('gun affinity belongs to the chosen guns only: heroes, arcs and everything else keep the shared rifle and shotgun rows',()=>{
-  const row=t=>{const {attack,...r}=content.l2.require('l2affinity',content.affinity).data.rows.find(r=>r.attack==='l2attack:'+t);return Object.values(r);};
+  const row=t=>{const {attack,...r}=content.l2.require('l2affinity',content.affinity).data.rows.find(r=>r.attack==='l2attack:'+t);return JSON.parse(JSON.stringify(Object.values(r)));};
   assert.deepEqual(row('rifle'),[1,1.2,1.2,1]);assert.deepEqual(row('shotgun'),[1.5,.7,1,1.5]);
-  assert.deepEqual(row('body-rifle'),[1,1.35,1.35,1]);assert.deepEqual(row('body-shotgun'),[1.7,.7,1,1.5]);
+  assert.deepEqual(row('body-rifle'),[.9,1.8,1.6,.85,[{label:'boss',value:1.1}]]);assert.deepEqual(row('body-shotgun'),[2.1,.6,.9,2.2,[{label:'boss',value:1.8}]]);
+  for(const t of ['light','heavy','sniper'])assert.equal(row(t).length,4,t);   // only the two chosen guns count a boss apart
   for(const a of content.l2.list('l2ability'))if(String(a.data.attackType).startsWith('l2attack:body-'))
     assert.ok(content.battle.list('bweapon').some(w=>[w.data.template,...w.data.profiles.map(p=>p.template)].includes(a.id.split('~')[0])),a.id);   // ~xN = the same gun split for a large squad
   for(const w of ['bweapon:shotgun','bweapon:rifle'])for(const t of [content.battle.require('bweapon',w).data].flatMap(d=>[d.template,...d.profiles.map(p=>p.template)]))
     assert.equal(content.l2.require('l2ability',t).data.attackType,'l2attack:body-'+w.split(':')[1],t);
+});
+
+/* ---- 2026-12-26 gun characters, measured on real sorties in units of 기관단총 ---- */
+const damage=(gun,edit,ammo='')=>{const l=level(12);l.speed=.01;edit(l);const s=createCampaignSession({content,level:l,runId:'role:'+gun+ammo,biome:biomeOf(12).id,bossGap:BOSS_GAP,
+    ...campaignLaunchOptions({start:120,fire:0,hero:null,pets:[],ammo,gun},{cycle:1,L:12})});
+  const hp=()=>{const v=s.view();return [...v.foes,...v.field.props].reduce((n,x)=>n+x.hp,0);};
+  for(let i=0;i<180;i++)s.step({tx:0});const from=hp();for(let i=0;i<360;i++)s.step({tx:0});return from-hp();};
+const foe=(kind,z,x=0,i=0)=>({id:9000+i,kind,alive:true,awake:false,hitT:-9,cd:0,seed:1,r:kind==='brute'?.95:.42,spd:.0001,home:0,homeDist:1,x,z,hp:1e9,max:1e9});
+const crowd=l=>{l.foes=Array.from({length:12},(_,i)=>foe('grunt',8+Math.floor(i/4)*1.2,-1.8+(i%4)*1.2,i));};
+const wall=l=>{l.props=[{id:8000,kind:'wall',x0:-4.5,x1:4.5,z:9,hp:1e9,max:1e9}];};
+test('총의 특성: 산탄총은 무리와 벽, 소총은 방패와 거구에 강하고 서로 반대쪽이 약하다',()=>{
+  const ratio=(gun,edit)=>damage(gun,edit)/damage('rifle',edit),one=kind=>l=>{l.foes=[foe(kind,8)];};
+  const s={crowd:ratio('shotgun',crowd),wall:ratio('shotgun',wall),shield:ratio('shotgun',one('shield')),brute:ratio('shotgun',one('brute'))};
+  const r={crowd:ratio('marksman',crowd),wall:ratio('marksman',wall),shield:ratio('marksman',one('shield')),brute:ratio('marksman',one('brute'))};
+  assert.ok(s.crowd>3.5&&s.wall>1.3&&s.shield<.6&&s.brute<.8,JSON.stringify(s));
+  assert.ok(r.crowd<.85&&r.wall<.9&&r.shield>1.7&&r.brute>1.6,JSON.stringify(r));
+});
+test('작렬탄과 전격탄은 빠른 기관단총에 가장 많이 얹힌다',()=>{
+  for(const ammo of ['burst','shock']){
+    const add=gun=>damage(gun,crowd,ammo)/damage(gun,crowd),smg=add('rifle');
+    for(const gun of ['shotgun','marksman'])assert.ok(smg>add(gun)+.2,`${ammo} ${gun}: ${smg} vs ${add(gun)}`);
+  }
+});
+test('보스는 거구와 따로 센다: 총 상성만, 다른 공격은 그대로',()=>{
+  const hit=(gun,label)=>{const l2=createL2Session({catalog:content.l2,affinity:content.affinity,seed:1}),ab=content.battle.require('bweapon',BODY_WEAPON_IDS[gun]).data.template;
+    const src=l2.spawn(still('squad','ally',0,0,{attack:100,abilities:[{ability:ab,auto:false,riders:[]}]})),id=l2.spawn(still(label,'enemy',0,3,{defense:'large',r:1.8}));
+    l2.activate(src,ab);for(let i=0;i<40;i++)l2.step();return 1e7-l2.entity(id).hp;};
+  near(hit('rifle','boss')/hit('rifle','foe'),1,'smg');
+  near(hit('shotgun','boss')/hit('shotgun','foe'),1.8/.9,'shotgun');near(hit('marksman','boss')/hit('marksman','foe'),1.1/1.6,'rifle');
 });
