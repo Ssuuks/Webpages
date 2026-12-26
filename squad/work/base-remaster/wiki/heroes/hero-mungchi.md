@@ -8,7 +8,7 @@ c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
 c01_scene_count: 114
 c02_regions: ["C02-P01","C02-P02","C02-P03","C02-P04","C02-P05","C02-P06"]
-c02_scene_count: 21
+c02_scene_count: 23
 join_kind: "clear"
 join_at: 1
 support_eligible: true
@@ -62,8 +62,8 @@ hd3_status: "제품 HD3 등록"
 - [C02-P02](../objects/phases/c02-p02.md) (2장면) · `br_eutteum_progress_c2_01` · [원고](../../cast/eutteum.md)
 - [C02-P03](../objects/phases/c02-p03.md) (4장면) · `c02p03_approach` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P04](../objects/phases/c02-p04.md) (2장면) · `c02p04_depart` · [원고](../../../../lore/SCENARIO.md)
-- [C02-P05](../objects/phases/c02-p05.md) (3장면) · `c02p05_hq_approach` · [원고](../../../../lore/SCENARIO.md)
-- [C02-P06](../objects/phases/c02-p06.md) (4장면) · `chief56` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P05](../objects/phases/c02-p05.md) (4장면) · `c02p05_hq_approach` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P06](../objects/phases/c02-p06.md) (5장면) · `chief56` · [원고](../../../../lore/SCENARIO.md)
 
 [동료·편성·지원](../objects/systems/formation-roster.md) · [자동 발동](../objects/systems/hero-automation.md)
 

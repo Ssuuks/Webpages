@@ -77,7 +77,7 @@ export const PICK = {
   br_click_pair_puppy_01: 'day', c02p04_slot3: 'day', c02p04_shutdown: 'tense', c02p04_evidence: 'sad',
   c02p05_depart: 'tense', br_eutteum_progress_c2_05: 'day', c02p05_hq_approach: 'day',
   deulkkak: 'sad', c02p05_records: 'tense', lastline: 'sad',
-  chief56: 'sad', br_eutteum_progress_c2_03: 'day', c02p05_research: 'day', br_click_pair_penguin_01: 'day',
+  chief56: 'sad', br_eutteum_progress_c2_03: 'day', c02p05_research: 'day', br_click_pair_penguin_01: 'day', c02p06_haru: 'sad',
   parade: 'resolve',
   ending2: [['', 'resolve'], ['하루야. 손님 다', 'sad']],
 };

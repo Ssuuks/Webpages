@@ -31,21 +31,55 @@ test('unresolved source, duplicate scene, or out-of-order dependency fails close
   order['C02-P05'].scenes[0].after='ending2';
   assert.throws(()=>compileC02Preview({plan:order}),/Invalid C02 preview scene/);
 });
-test('P03 leaves one distinct missing person; P05 proves identity; P06 remembers own choice and closes',()=>{
-  assert.match(text('c02p03_memorial'),/마흔하나.*별도로.*안전요원 한 사람/);
+test('P03 asks what happened to the staff; P05 proves identity; P06 remembers own choice and closes',()=>{
+  // 2026-12-26 사용자 승인: 아무도 모르는 '안전요원 한 사람'을 지문이 먼저 말하지 않는다. 뭉치가 하루를 찾고, 이슬과 쪽지가 아는 만큼만 답한다.
+  assert.match(text('c02p03_memorial'),/마흔하나.*나도 같이 세고 있었다.*하루 이름은 없네.*여긴 놀러 왔던 사람들만 있어.*일하던 사람들은 어떻게 됐을까요/);
+  assert.doesNotMatch(text('c02p03_memorial'),/안전요원 한 사람|실종/);
   assert.doesNotMatch(text('c02p03_memorial'),/지휘관님이에요/);
-  assert.match(text('c02p03_memorial'),/직원 기록은 회사에 따로 있겠죠.*그 일지에 20시 41분이라고 적혀 있었죠.*그때 발전소에 무슨 일이 있었는지부터 확인해 봐요/);
+  assert.match(text('c02p03_memorial'),/직원 기록은 회사에 따로 있겠죠.*‘일시적인 전력 이상’으로 행사를 멈췄다고.*발전소부터 확인해 봐요/);
+  // 1장의 일지는 번져서 날짜가 없다. 사고 난 밤의 기록이라는 것은 발전소에서 날짜를 맞춰 본 뒤에만 말한다.
+  assert.match(text('c02p04_depart'),/20시 41분만 남았어요.*사고 난 밤 기록인지/);
+  assert.match(text('c02p04_evidence'),/20시 41분이 있어요.*날짜도 사고 난 날이에요/);
   assert.equal(byId('c02p04_depart').after,'c02p03_memorial');
-  assert.match(text('lastline'),/본사에서 따로 보관한 실종 보고서.*별개예요.*지휘관님이에요/);
+  assert.match(text('deulkkak'),/한 장에서 멈췄다.*돌아가서 말할게요.*제가 쳤습니다.*네가\?.*서류를 하나도 못 버렸구나/);
+  assert.match(text('lastline'),/회사가 따로 보관한 실종 보고서.*안전요원 한 분.*사진 속 사람은 나였다.*이거 너잖아.*3년 전 그날 밤에 실종/);
+  assert.ok(byId('lastline').frames.every(f=>f.visual.background==='town-campfire'));
   assert.deepEqual(['chief56','parade','ending2'].map(id=>byId(id).after),['lastline','chief56','parade']);
   assert.match(text('c02p01_crossing'),/내려놓았던 자리에서 멈췄다.*탈은 없었다/);
   assert.match(text('parade'),/꽃수레에 매달린 곰곰이 탈.*하루 탈이야.*수레는 내가 맡을게/);
   assert.match(text('ending2'),/늦었잖아, 뭉치.*미안. 좀 늦었지.*출구를 열었다/);
   assert.match(text('ending2'),/빙글 돌았다.*곰곰이도 똑같이 돌았다.*둘만의 마지막 퍼레이드/);
   assert.match(text('parade'),/내 뒤에 아직 사람이 있었다.*그래서 남았다/);
-  assert.match(text('ending2'),/1, 2, 3… 41.*둘만의 마지막 퍼레이드.*별도 실종 기록에 있던 내 이름이 주민 명부/);
+  assert.match(text('ending2'),/1, 2, 3… 41.*둘만의 마지막 퍼레이드.*쪽지가 실종 보고서를 꺼냈다.*주민 명부에 내 이름이 적혔다/);
   assert.equal(byId('ending2').frames.filter(f=>f.who==='haru').map(f=>f.text).join(' '),'늦었잖아, 뭉치. 고마워. 이제 가.');
   assert.ok(scenes.flatMap(s=>s.frames).every(f=>!f.visual.actors?.some(a=>['haru','cmd'].includes(a.who))));
+});
+
+// 2026-12-26 사용자 지시: 대사는 말하는 사람이 그때 아는 일만 말한다(SCENARIO '2장 후반 지식표').
+test('late chapter two keeps the order in which people learn things, and Haru stays an open hope until the ending',()=>{
+  const at=id=>scenes.indexOf(byId(id)), before=id=>scenes.slice(0,at(id)).flatMap(s=>s.frames).map(f=>f.text).join(' ');
+  // 숫자부대는 하루의 생사를 모른다. 엔딩 전에는 죽었다거나 못 데려온다고 단정하지 않는다.
+  assert.doesNotMatch(before('ending2'),/하루[^.?!]*(죽었어|죽었다\.|못 데려|못 돌아)/);
+  assert.match(text('lastline'),/마흔하나까지.*그래도 넌 돌아왔잖아\. 그럼 하루도\?.*하루 이름은 없었다.*죽었다고 적힌 것도 없는.*이번엔 하루도 데려오자/);
+  const haru=byId('c02p06_haru');
+  assert.deepEqual([haru.after,haru.afterStage,haru.optional],['chief56',17,true]);
+  assert.match(text('c02p06_haru'),/3년 만에 왔잖아.*대답하지 못했다.*데리러 갈 거야/);
+  assert.match(text('parade'),/손님들도, 하루도!.*하루 탈이야.*하루 데리고 갈게/);
+  // 정체는 lastline에서 처음 나온다. 쪽지는 본사에서 멈칫하기만 하고, 촌장은 고백 때 전해 들은 말로 꺼낸다.
+  assert.doesNotMatch(before('lastline'),/실종 보고서|이거 너잖아|지휘관님이에요/);
+  assert.match(text('chief56'),/자네도 그날 그 안에 있었다며/);
+  // 문을 닫으라고 한 사람은 촌장이 직접 말하기 전까지 운영 쪽 무전으로만 안다.
+  assert.match(text('c02p05_records'),/운영 쪽 무전이었어.*촌장이 잠깐 고개를 들었다/);
+  assert.doesNotMatch(before('chief56'),/운영 부장이 나|출구를 닫으라 한 사람도/);
+  // 사고를 맞춰 보는 장면은 설명이 아니라 방송의 결과를 처음 안 딸깍에서 끝난다.
+  assert.match(text('c02p05_records'),/계속 기다린 거예요\?.*아무도 대답하지 못했다.*내가 기다리라고 했잖아.*그날부터였어요.*우리가 끝내자/);
+  // 왜 남았는지는 L70에 묻고 L90에 본인이 떠올린다.
+  assert.match(text('lastline'),/왜 못 나왔어\?.*그것도 생각나지 않았다/);
+  assert.match(text('parade'),/그래서 남았다/);
+  // 기다리는 손님은 엔딩보다 먼저 보인다. 부대는 그들이 무엇인지 모른다.
+  assert.match(text('parade'),/줄지어 서 있었다.*아무도 움직이지 않았다.*아직도 기다리고 있었어/);
+  assert.match(text('ending2'),/줄 서 있던 손님들이 출구로 왔다/);
+  assert.doesNotMatch(scenes.flatMap(s=>s.frames).map(f=>f.text).join(' '),/영혼|성불|묶여 있|마흔한 장|표, 한 장도/);
 });
 
 test('P01 return shows authored NPC settlement and Click discovery before P02 without a combat grant',()=>{
@@ -213,7 +247,7 @@ test('Eutteum introduces applicable research in the next region, after the event
 
 test('C02 main line keeps its reasons and stages approved boss forms and effects',()=>{
   assert.match(text('c02p02_relay'),/확인 못 한 초소/);
-  assert.match(text('c02p03_approach'),/사상자 없음.*못 돌아온 사람들 이름, 비석에 다 있는데/);
+  assert.match(text('c02p03_approach'),/사상자 없음.*못 돌아온 사람들 이름, 비석에 있는데/);
   // Chapter one no longer explains these, so chapter two has to introduce each link before it pays off.
   assert.match(text('c02p03_trace'),/‘잊어~’ 하고 도망갔어.*잊어…….*……언니\?/);
   assert.match(text('c02p04_shutdown'),/곱슬머리!.*그 말버릇.*하나 더.*잘하니까 더 주지.*본사가 미루랬어.*아니\. 도장 찍은 건 나야/);
@@ -318,7 +352,7 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
 test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
   const daily=scenes.filter(s=>s.optional);
   assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_dispatch','c02p03_relics',
-    'br_click_pair_puppy_01','c02p04_slot3','br_cat_daily_19','br_click_pair_penguin_01']);
+    'br_click_pair_puppy_01','c02p04_slot3','br_cat_daily_19','br_click_pair_penguin_01','c02p06_haru']);
   for(const s of daily){
     assert.ok(!scenes.some(x=>x.after===s.id),s.id);
     const region=regions.find(r=>r.scenes.includes(s)), end=regions.slice(0,regions.indexOf(region)+1).reduce((n,r)=>n+r.provisionalStageCount,0);
