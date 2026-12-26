@@ -135,8 +135,12 @@ jobs:
               files.append(path.name)
           if not files:
               raise SystemExit('No valid screenshot evidence to publish')
-          if len(files) > 60:
+          # The new smoke adds at most two named evidence images per viewport.
+          qa_files = [name for name in files if re.fullmatch(r'(390x844|360x640|320x568)-qa-(backup|region)\.png', name)]
+          if len(files) - len(qa_files) > 60 or len(qa_files) > 6:
               raise SystemExit('Unexpected screenshot count')
+          if result == 'success' and len(qa_files) != 6:
+              raise SystemExit('Missing QA navigation/backup screenshot evidence')
           lines = ['<!-- ux-r-ci-gallery -->', '# UX-R 모바일 화면 검수', '',
                    f'제품 커밋: `{head}` · 캡처 결과: **{result}**',
                    f'[Actions 실행](https://github.com/{repo}/actions/runs/{run})', '',
