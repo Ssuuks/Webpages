@@ -1,0 +1,1201 @@
+{
+  "baseCommit": "31d8dc16556a1b0fff64b78bf4dbe90d48f63152",
+  "scope": "BR-A3 · 모래 고개 · 미승인 제작 후보와 검수판",
+  "region": "sand-pass",
+  "status": "CANDIDATE_ONLY",
+  "productApplied": false,
+  "sourceStatus": "ImageGen PNG / private Drive archive",
+  "conversion": "ImageMagick 7, cropXYWH, +repage, webp:method=6 quality=94, no resize",
+  "matrix": "MATRIX.md",
+  "archives": {
+    "home": {
+      "file": "sand-pass-home-v01.zip",
+      "driveId": "1eJAu4bxUWKWxRUq1eDEd1oCU2Obza2by",
+      "bytes": 19987382,
+      "sha256": "bd746e83b9201736b6aca0f679a5d31ae6c1d83464cdc9df03ac2f4ce872404d"
+    },
+    "vn": {
+      "file": "sand-pass-vn-v01.zip",
+      "driveId": "1PAzIqQk-stZzU6t2L7llSH4ReW4uMUqh",
+      "bytes": 18525608,
+      "sha256": "4e65172b7528bddfb0549d7446bf08e2f402e5640d0cb9c1066b1af7038d241e"
+    }
+  },
+  "originals": [
+    {
+      "entry": "camp.png",
+      "archive": "home",
+      "generatedAs": "exec-803b950d-405c-4add-94f0-7b6b60e61ba9.png",
+      "bytes": 2955203,
+      "sha256": "2aadda6d95ee16afd6ac661a8200accfd1761a9e53f373ae0db9e4c89eaaede3",
+      "width": 1469,
+      "height": 1071,
+      "sourceRefs": [
+        "squad/assets/town/town-b-v1.webp"
+      ],
+      "prompt": "Create a clean game art lighting study, edge to edge diptych with TWO exactly equal portrait panels touching at vertical center. No letters, no seam, no UI. Copy the ENTIRE illustration of reference 1 in each half with identical terrain, perspective, wildflowers, distant hazy skyline, river, purple scar on the right ridge, pink flowering bough at upper left and equipment. Rich painterly anime landscape in exactly the original style. Left half bright spring morning with clean blue sky and white clouds, lamp flames off, sunlight and readable sky. Right half clear indigo starlit night, lit ONLY by a few small amber oil lanterns and a bonfire in the camp, faint moonlight in grass, softly luminous purple scars on far ridge. No electric grid anywhere, no streetlamps, no glowing windows or electric town lights. Preserve wide central framing and keep buildings between 45 and 80 percent down the canvas. Landscape canvas 1.37:1 ratio. Each painting is a 590:860 portrait of the early refugee encampment. Faithfully trace the little single rust red shipping container radio hut with roof dish, green army tents flanking it, three tiny seated villagers warming themselves, supply crates under tarp at right, open wooden stockade gate. Preserve sparsity and feeling of sanctuary. No towers, no houses or further buildings."
+    },
+    {
+      "entry": "build.png",
+      "archive": "home",
+      "generatedAs": "exec-3f6ea0fb-9f2a-42a5-acbf-a141bc4602fb.png",
+      "bytes": 3052342,
+      "sha256": "203ec8f992a915a32270fd1a06cd6dad4dce9c18e047a1348e9dc508815b44d3",
+      "width": 1565,
+      "height": 1005,
+      "sourceRefs": [
+        "squad/assets/town/town-b-v2.webp",
+        "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png"
+      ],
+      "prompt": "Create a clean game art lighting study, edge to edge diptych with TWO exactly equal portrait panels touching at vertical center. No letters, no seam, no UI. Copy the ENTIRE illustration of reference 1 in each half with identical terrain, perspective, wildflowers, distant hazy skyline, river, purple scar on the right ridge, pink flowering bough at upper left and equipment. Rich painterly anime landscape in exactly the original style. Left half bright spring morning with clean blue sky and white clouds, lamp flames off, sunlight and readable sky. Right half clear indigo starlit night, lit ONLY by a few small amber oil lanterns and a bonfire in the camp, faint moonlight in grass, softly luminous purple scars on far ridge. No electric grid anywhere, no streetlamps, no glowing windows or electric town lights. Preserve wide central framing and keep buildings between 45 and 80 percent down the canvas. Landscape canvas 1.558:1 ratio, each portrait 765:982. Use the EXACT stacked shipping container HQ with small navy banner (gold winged star from emblem reference), camera, low left shed with tractor, trading canopy, right watchtower, fire and red-cross clinic, wooden gate. A neat small stack of recovered lumber and a few salvaged beams just inside fence are the only new details. No buildings added, no paving, no power grid. No people or text."
+    },
+    {
+      "entry": "power.png",
+      "archive": "home",
+      "generatedAs": "exec-b838d624-4816-4852-8dce-df61643394e3.png",
+      "bytes": 3191048,
+      "sha256": "5671175c5c71f805fa8423d2e3dad0a7db6a30a01522b36c7c81a50ff206592b",
+      "width": 1564,
+      "height": 1006,
+      "sourceRefs": [
+        "squad/assets/town/town-b-v2.webp",
+        "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png"
+      ],
+      "prompt": "Produce a precise lighting study for this game background. A full bleed diptych, landscape 1.558:1 canvas, exactly two equal 765:982 portrait panels touching at the center, no lines, dividers or text. Repeat the entire first reference illustration in EACH half, with the same fixed camera and identical geometry right down to the fences. Keep all architecture, tents, positions and proportions and the painted anime RPG finish. Golden winged star on navy as in second image stays small. Change ONLY time and installed power. Both AFTER power restoration. Left clear spring morning (bright blue sky, crisp white clouds, vivid grass, lilac mountain fissures, NO sunset), right true deep indigo NIGHT, faint stars and moonlight, atmospheric distance. In both halves install the SAME small gray pole transformer with insulators and a short run of overhead wires from the HQ down along the path, and three identical slim curved electric streetlights at gate, switchback, and square. In the daytime the lamps are off and equipment clear. At night the electric lights are on and cast distinct connected pools of warm white illumination onto the dirt road. Many luminous panes on the container HQ, workshop interior lit with a bright work light, clinic windows lit. Bonfire is a separate small orange light source. Preserve exact top left pink flowering branch, distant old skyline, river and purple volcanic scar on right, top-left stacked cargo HQ, left repair shed, right plaza fire with clinic and watchtower, centered open timber gate at bottom. Keep image uncluttered, no crowds, no captions, no UI, no watermark. Do not transform this into a modern town."
+    },
+    {
+      "entry": "community.png",
+      "archive": "home",
+      "generatedAs": "exec-5a28582a-7ea5-4204-9d39-dfec6fc8ba87.png",
+      "bytes": 3595810,
+      "sha256": "1c2cef33fd0da25cbe509dd7979141e03e615e5eed21dde7b2de86f8bfaec338",
+      "width": 1330,
+      "height": 1182,
+      "sourceRefs": [
+        "squad/assets/town/town-b-v3.webp",
+        "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png"
+      ],
+      "prompt": "Full bleed 9:8 almost square diptych, TWO separate tall 9:16 mobile paintings of the very same map side by side, absolutely equal width, edge to edge touching at the vertical center, no separator or text. Duplicate the entire reference art in EACH half, exact camera and identical details. Time alone differs: LEFT sunny clear spring midday blue sky broken white clouds, lights off; RIGHT deep sapphire NIGHT sky with stars, electric lamps casting warm pools of light along the road, lit windows. Reproduce exquisite softly textured hand painted anime game landscape, restrained detail, pink blossom branch top left, river and distant hazy skyline left and mountains right, tiny far Ferris wheel. Match original camera and entire S curve asphalt road from the gate near bottom center to the HQ at upper left. Preserve in place the HQ with satellite dish and tiny navy golden winged star flag from emblem ref, training yard to left and round campfire plaza on right with red cross clinic to right, large garage on next level down with yellow loader, further downhill homes left, market right. No UI, lettering, border, labels, or watermarks. This is the early prospering settlement at the end of chapter one. Unlike a military fortress it only has low perimeter panels and a small roadside booth. Keep in the same proportions and places the outdoor training yard with a few tiny people exercising, several neighbors sharing dinner at a long common table by the fire, more residents tending two low timber cottages with laundry near the bottom left. Maintain an uncluttered silhouette and generous road. Keep purple glowing fissures in the far mountain. No memorial, no towers other than the two original watchtowers, no big fortified gate, no new asphalt highways or blocks."
+    },
+    {
+      "entry": "fort.png",
+      "archive": "home",
+      "generatedAs": "exec-e30bf8cf-afc9-49d3-8548-aa8d93c2e720.png",
+      "bytes": 3547957,
+      "sha256": "0a5564c045893c365b7021f004e4a33372b2c28d286d7bdd5827b34af0b21739",
+      "width": 1330,
+      "height": 1182,
+      "sourceRefs": [
+        "squad/assets/town/town-b-v4.webp",
+        "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png"
+      ],
+      "prompt": "Full bleed 9:8 almost square diptych, TWO separate tall 9:16 mobile paintings of the very same map side by side, absolutely equal width, edge to edge touching at the vertical center, no separator or text. Duplicate the entire reference art in EACH half, exact camera and identical details. Time alone differs: LEFT sunny clear spring midday blue sky broken white clouds, lights off; RIGHT deep sapphire NIGHT sky with stars, electric lamps casting warm pools of light along the road, lit windows. Reproduce exquisite softly textured hand painted anime game landscape, restrained detail, pink blossom branch top left, river and distant hazy skyline left and mountains right, tiny far Ferris wheel. Match original camera and entire S curve asphalt road from the gate near bottom center to the HQ at upper left. Preserve in place the HQ with satellite dish and tiny navy golden winged star flag from emblem ref, training yard to left and round campfire plaza on right with red cross clinic to right, large garage on next level down with yellow loader, further downhill homes left, market right. No UI, lettering, border, labels, or watermarks. Edit this exact town into a fortified mountain pass. Keep the violet glowing scar on the distant ridge, all city buildings intact. Main focus: modern fortified defenses. Replace flimsy lower fence with a substantial continuous gray reinforced concrete rampart that follows the lower hillside, a clearly readable open fortified central gateway spanning the entrance road at 80-86% image height with sturdy lintel, two short square flanking observation towers with windows and guard rails, shutter raised, road passes through it. Add protective parapets along cliffs, strong lookout tower right. Keep it practical and friendly. No medieval, castle spires, weapons, war, sci-fi, graves, monuments or skyscrapers in town. Do not obscure the S road or village."
+    },
+    {
+      "entry": "town.png",
+      "archive": "home",
+      "generatedAs": "exec-a094c4d2-a1c7-4d1f-b126-2f4327cd8e6e.png",
+      "bytes": 3644122,
+      "sha256": "f9b53e918c6fd30a09e7aa7f6c72b70641655c4f1871aca0a1f5626148307abf",
+      "width": 1330,
+      "height": 1182,
+      "sourceRefs": [
+        {
+          "derivedInput": "fort-day.png",
+          "bytes": 1679115,
+          "sha256": "aa9c016fe8e5cfd2b210f8bb39571886a0b7240f48ac861e268fce51b108fdc6",
+          "width": 664,
+          "height": 1182,
+          "from": "fort.png 664x1182+0+0"
+        },
+        "squad/assets/town/story-town-memorial.webp",
+        "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png"
+      ],
+      "prompt": "Full bleed 9:8 almost square diptych, TWO separate tall 9:16 mobile paintings of the very same map side by side, absolutely equal width, edge to edge touching at the vertical center, no separator or text. Duplicate the entire reference art in EACH half, exact camera and identical details. Time alone differs: LEFT sunny clear spring midday blue sky broken white clouds, lights off; RIGHT deep sapphire NIGHT sky with stars, electric lamps casting warm pools of light along the road, lit windows. Reproduce exquisite softly textured hand painted anime game landscape, restrained detail, pink blossom branch top left, river and distant hazy skyline left and mountains right, tiny far Ferris wheel. Match original camera and entire S curve asphalt road from the gate near bottom center to the HQ at upper left. Preserve in place the HQ with satellite dish and tiny navy golden winged star flag from emblem ref, training yard to left and round campfire plaza on right with red cross clinic to right, large garage on next level down with yellow loader, further downhill homes left, market right. No UI, lettering, border, labels, or watermarks. Evolve the town from first reference into a peaceful contemporary small mountain town years later. Key change is life, not scale. Former concrete gate below becomes an OPEN low stone garden entrance lined with trees and flowers, no guards. Replace lower shacks by a few modern 2-3 story cream stucco apartments with brick, laundry balconies, street level grocer, small café with terracotta awning and tables, flower baskets and bicycles, one small bus shelter. An understated glass community center addition to HQ, the same watchtower becomes a viewing platform, tidy garage retained. Clearly show a small rounded moss-rimmed stone memorial like in the second image in the central plaza BEHIND the fire circle immediately left of the clinic, within central 68% of frame, with white flowers at base, no writing. No other memorial. Road stays open, a few tiny residents strolling. Mountain stays recognizable, violet scar now very faint, no smoke. Soft, painterly and warm, pretty tiled roofs, comfortable uncluttered shapes and foliage. No dense city, no tall buildings except FAR distant old skyline, no sci-fi, no large signs, no magical effects."
+    },
+    {
+      "entry": "settle.png",
+      "archive": "vn",
+      "generatedAs": "exec-e7ae5d4e-abbb-4545-b1a7-8aa926cc3bc5.png",
+      "bytes": 3021094,
+      "sha256": "6de174c1c2e5f8370a42ae17898b1f0fd8a7b56647c09ffa7e345d712fb28c00",
+      "width": 1330,
+      "height": 1182,
+      "sourceRefs": [
+        "squad/assets/town/story-town-soup.webp",
+        "squad/assets/town/story-town-plaza.webp",
+        "squad/assets/town/story-town-first-site.webp",
+        "squad/assets/town/town-b-v1.webp"
+      ],
+      "prompt": "Paint two distinct mobile visual novel plates in ONE full-bleed 9:8 canvas, exact vertical split at 50%, equal edge-to-edge 9:16 portrait backgrounds. No gap, no divider, no border, no logo, no text or UI. Absolutely NO people or characters, silhouettes, pets, captions, letters or numbers. Each scene is seen at eye level, NOT a bird's-eye map. Faithfully follow the provided painted anime background style, soft brushwork, natural atmospheric light, crisp readable silhouettes and uncluttered shapes. Reduce small details. In each portrait keep the important storytelling cue around 30-40% DOWN from the top near the middle, clear space for two characters at sides and a quiet ground plane without important objects across the bottom 38% for dialogue. Both scenes are at the same just-settled mountain clearing on a fresh sunny spring morning. Clear blue sky, pink cherry blossom bough near top, distant layered green mountains. Adapt images 1 and 2 to the humble dawn of image 3's clearing. Image 4 for geography only; DO NOT include tents. LEFT portrait: first morning field kitchen. Large black cast iron cauldron with white steam at the center of the upper third on a simple salvaged metal stove, stacked white bowls, ladle, and two bowls of Korean rice soup on a rough plank table with stools. Open view to mountain behind. Just a small corrugated iron lean-to on raw wooden posts on left. No storefront, no shop, no buildings behind. RIGHT portrait: nascent community square, humble unlit stone fire circle and plank seats, stacked beams and a partly built shed with bare roof rafters behind it, improvised wooden fence with hazy mountains beyond, the well of reference 3 to one side. Both floors uneven warm packed earth, spring grass, sparse petals. No stone paving, finished village, high towers, street lamps, electric lights, overhead wires, signage or flags."
+    },
+    {
+      "entry": "alarm.png",
+      "archive": "vn",
+      "generatedAs": "exec-a9f39d66-8dc5-4cea-a591-128171fb12da.png",
+      "bytes": 2664237,
+      "sha256": "9d5df2c49c2f58b138d084011e3bd4129378973e263005263ea8d38750953014",
+      "width": 1330,
+      "height": 1182,
+      "sourceRefs": [
+        {
+          "derivedInput": "yard.png",
+          "bytes": 1410661,
+          "sha256": "9bf0a8acbb7432315ec30ffd2dc57b7e6832f5335742e9610e679eca7fb4e543",
+          "width": 664,
+          "height": 1182,
+          "from": "settle.png 664x1182+666+0"
+        },
+        "squad/assets/town/story-town-campfire.webp",
+        "squad/assets/town/story-town-training.webp"
+      ],
+      "prompt": "Paint two distinct mobile visual novel plates in ONE full-bleed 9:8 canvas, exact vertical split at 50%, equal edge-to-edge 9:16 portrait backgrounds. No gap, no divider, no border, no logo, no text or UI. Absolutely NO people or characters, silhouettes, pets, captions, letters or numbers. Each scene is seen at eye level, NOT a bird's-eye map. Faithfully follow the provided painted anime background style, soft brushwork, natural atmospheric light, crisp readable silhouettes and uncluttered shapes. Reduce small details. In each portrait keep the important storytelling cue around 30-40% DOWN from the top near the middle, clear space for two characters at sides and a quiet ground plane without important objects across the bottom 38% for dialogue. Two scenes from the same early rustic hilltop refugee settlement. LEFT portrait: relight the first reference exactly as a starlit night. Preserve polygon of well at left, bare rafters right, cherry branch, unobstructed ridge, wood fence, benches and stone fire ring. Make a lovely campfire rise prominently in the ring, warm reflected glow on the bench and dirt, blue shadows, nocturnal indigo. No electric bulbs or houses. RIGHT portrait: bright morning in a dirt training clearing beside the same camp. A makeshift large archery target with concentric blue-white-red rings mounted on a simple wooden stand at the END of a short outdoor range with an earthen backstop centered about 32 percent down, a rustic shed roof peeking at one side, one training hurdle, a few tires, a salvaged cargo net to the right. Distant mountain, flowering branches and light breezy spring morning, restrained natural sunlight. No hanging electric lamps or wires, no paving, no fancy buildings, no tents. No weapons."
+    },
+    {
+      "entry": "street.png",
+      "archive": "vn",
+      "generatedAs": "exec-66a6a62a-99bb-46ab-b019-d5e2d0634e2d.png",
+      "bytes": 2777527,
+      "sha256": "b01138ce628252e9d1f7f87b2948a61c593be9311aebe22c65c0c84953472ec2",
+      "width": 1330,
+      "height": 1182,
+      "sourceRefs": [
+        "squad/assets/town/story-town-lit.webp",
+        "squad/assets/town/story-town-soup.webp",
+        "squad/assets/town/town-b-v2.webp"
+      ],
+      "prompt": "Paint two distinct mobile visual novel plates in ONE full-bleed 9:8 canvas, exact vertical split at 50%, equal edge-to-edge 9:16 portrait backgrounds. No gap, no divider, no border, no logo, no text or UI. Absolutely NO people or characters, silhouettes, pets, captions, letters or numbers. Each scene is seen at eye level, NOT a bird's-eye map. Faithfully follow the provided painted anime background style, soft brushwork, natural atmospheric light, crisp readable silhouettes and uncluttered shapes. Reduce small details. In each portrait keep the important storytelling cue around 30-40% DOWN from the top near the middle, clear space for two characters at sides and a quiet ground plane without important objects across the bottom 38% for dialogue. Repaint the existing soup lane in image 1 at an earlier stage. Camera at standing eye height looking along this same gently bending dirt lane. TWO IDENTICAL copies of that exact camera view in left and right panel, time of day and light only difference. Preserve black steaming soup kettle and unlit single hanging bare bulb under eave of the modest open front wooden kitchen at left, bowls and table. At right, three newly built single story salvaged timber homes with mixed corrugated roofs, a neat stack of planks, signs of new life like laundry. Unpaved road, mountain vista with remote watchtower, foreground pink blossoms. LEFT fresh daytime, blue sky and spring sunshine, houses lit ONLY by daylight. RIGHT early evening blue hour immediately after local power cuts out, peach horizon against indigo skies, the SAME bulb dangling prominent and dark, NO lit windows or streetlamps anywhere. Only a single tiny warm oil lamp set on a table with an orange glow near the soup cauldron, enough ambient evening light to see the roofs clearly. No stalls or objects on lower center, no electrical grid yet, no tents."
+    },
+    {
+      "entry": "rooms.png",
+      "archive": "vn",
+      "generatedAs": "exec-182ad6ce-3442-4b4c-8b3f-ff12e10c3a80.png",
+      "bytes": 2347083,
+      "sha256": "591f29c4c2a0782a8af839bb727466fd15e12e7010ca2c66f81c768bdf035971",
+      "width": 1330,
+      "height": 1182,
+      "sourceRefs": [
+        "squad/assets/town/town-b-v2.webp",
+        "squad/assets/town/story-town-hq.webp",
+        "squad/assets/town/story-town-workshop.webp",
+        "squad/assets/town/story-town-comms.webp"
+      ],
+      "prompt": "Paint two distinct mobile visual novel plates in ONE full-bleed 9:8 canvas, exact vertical split at 50%, equal edge-to-edge 9:16 portrait backgrounds. No gap, no divider, no border, no logo, no text or UI. Absolutely NO people or characters, silhouettes, pets, captions, letters or numbers. Each scene is seen at eye level, NOT a bird's-eye map. Faithfully follow the provided painted anime background style, soft brushwork, natural atmospheric light, crisp readable silhouettes and uncluttered shapes. Reduce small details. In each portrait keep the important storytelling cue around 30-40% DOWN from the top near the middle, clear space for two characters at sides and a quiet ground plane without important objects across the bottom 38% for dialogue. Two warm and believable small INTERIORS during the recovery phase BEFORE grid power in the first reference, early spring. Simplify furniture in the other reference images to an earlier stage. NO glowing electric lamps, no large buildings in view through windows, no electronic screens. LEFT portrait: makeshift operations meeting room INSIDE a salvaged red steel shipping container. Ribbed wall and steel ribs softened with painted plywood. A broad paper map with pins and sketchy river and several unreadable white notes on a corkboard on the rear wall at upper third, small field radio, wooden table with three simple mismatched chairs, a few ration forms. Daylight filtered by cream curtains over the small hazed side window, exterior hidden. RIGHT portrait: a nearly empty small corrugated roof storage shed just converted into the first repair workshop. Exposed wooden cross beams, simple bench with a bright red open toolbox, one vise and four hand tools hanging on rear wall, one tiny yellow tractor similar to the left workshop of first image parked off to the side, soft beams of daylight through hazy frosted clerestory windows, open floor in front. No readable text, symbols, flags, characters or wall emblems. These are two distinct rooms, not connected."
+    },
+    {
+      "entry": "arrival.png",
+      "supersededCrop": {
+        "cropXYWH": [
+          0,
+          0,
+          664,
+          1182
+        ],
+        "reason": "V5 상점과 기와가 일찍 등장해 별도 성문 보정",
+        "replacedBy": "entry.png"
+      },
+      "archive": "vn",
+      "generatedAs": "exec-448cb02a-7ef1-407b-aa03-679d5a37f45b.png",
+      "bytes": 2858231,
+      "sha256": "5f9bb5f5e4f5103e3eb6e8302dcfba5fab2d4d29307364c148a78d064c4931d0",
+      "width": 1330,
+      "height": 1182,
+      "sourceRefs": [
+        {
+          "derivedInput": "fort-day.png",
+          "bytes": 1679115,
+          "sha256": "aa9c016fe8e5cfd2b210f8bb39571886a0b7240f48ac861e268fce51b108fdc6",
+          "width": 664,
+          "height": 1182,
+          "from": "fort.png 664x1182+0+0"
+        },
+        {
+          "derivedInput": "town-day.png",
+          "bytes": 1695127,
+          "sha256": "2e51f7f40e50f99eefb14d923f5f3ea9310c9d53cb1adf2de1c800f2c138f89c",
+          "width": 664,
+          "height": 1182,
+          "from": "town.png 664x1182+0+0"
+        },
+        "squad/assets/town/story-town-memorial.webp",
+        "squad/assets/town/story-town-plaza.webp"
+      ],
+      "prompt": "Paint two distinct mobile visual novel plates in ONE full-bleed 9:8 canvas, exact vertical split at 50%, equal edge-to-edge 9:16 portrait backgrounds. No gap, no divider, no border, no logo, no text or UI. Absolutely NO people or characters, silhouettes, pets, captions, letters or numbers. Each scene is seen at eye level, NOT a bird's-eye map. Faithfully follow the provided painted anime background style, soft brushwork, natural atmospheric light, crisp readable silhouettes and uncluttered shapes. Reduce small details. In each portrait keep the important storytelling cue around 30-40% DOWN from the top near the middle, clear space for two characters at sides and a quiet ground plane without important objects across the bottom 38% for dialogue. DAYLIGHT at a hilltop settlement in spring. Two DISTINCT close-up views from ground level like reference 3. LEFT: the village entrance, looking IN through the wide OPEN rectangular checkpoint gate near the bottom of map reference 1. Strong practical modern gray concrete wall and two matching short squat flanking guard towers, dark glass and handrails with yellow hazard stripes. Through the open aperture glimpse the rising curving asphalt road, modest homes, mountains and pink blossoms. A short empty wooden seat in the shade against the wall for a guard to nap on. Keep the gate lintel and tower windows above the character zone. RIGHT: a quiet inhabited memorial square years later from map 2, softened afternoon sunlight. Precisely match reference 3 layout and viewpoint. Keep the single humble round-topped stone memorial visible behind the unlit circular stone fire pit, white daisies at its foot, wood benches, a lookout on left, clinic with a red cross on right. Refurbish the clinic into a small modern single-story white and wood neighborhood clinic with broad windows softened by sheer curtains and flower boxes. See a couple of 2-story tile roof homes in warm cream stucco and small shop awning down the street. No skyscrapers. Maintain the mountain view between rooftops. The memorial is a moss-edged stone tablet with faint unreadable surface texture, no lettering. No added monuments. No flags, squad insignia, people or animals."
+    },
+    {
+      "entry": "daily.png",
+      "archive": "vn",
+      "generatedAs": "exec-67ae276a-7833-4067-a268-a58a00a2bc39.png",
+      "bytes": 2508478,
+      "sha256": "0494692f2e2ab5bd33c45db1de55b8ddb4fdd8fc8bb9c54c5fcf49ddb30ee0d5",
+      "width": 1330,
+      "height": 1182,
+      "sourceRefs": [
+        "squad/assets/town/town-b-v2.webp",
+        "squad/assets/town/story-town-plaza.webp",
+        {
+          "derivedInput": "lane.png",
+          "bytes": 1369703,
+          "sha256": "745177fda05b4835f140b45378c60fce52c04cbd335acaa506f6c7284ad6e313",
+          "width": 664,
+          "height": 1182,
+          "from": "street.png 664x1182+0+0"
+        },
+        "squad/assets/town/story-town-dining.webp"
+      ],
+      "prompt": "Paint two distinct mobile visual novel plates in ONE full-bleed 9:8 canvas, exact vertical split at 50%, equal edge-to-edge 9:16 portrait backgrounds. No gap, no divider, no border, no logo, no text or UI. Absolutely NO people or characters, silhouettes, pets, captions, letters or numbers. Each scene is seen at eye level, NOT a bird's-eye map. Faithfully follow the provided painted anime background style, soft brushwork, natural atmospheric light, crisp readable silhouettes and uncluttered shapes. Reduce small details. In each portrait keep the important storytelling cue around 30-40% DOWN from the top near the middle, clear space for two characters at sides and a quiet ground plane without important objects across the bottom 38% for dialogue. Two separate visual novel locations in the same springtime mountain village at different stages of its story. LEFT portrait is OUTDOORS before power restoration, a modest one story rustic CLINIC seen close from the dirt square like the right hut of map 1 and the building of image 2, partly open wood door, faded cream curtains across small windows, unlit sconces, timber planks and salvaged corrugated metal roof, a prominent red cross sign on a square white plate high above the door near the center of this portrait, a simple wooden waiting bench slightly to the side, small pot of flowers, blue ridge and cherry bough to one side. No paving, no electric lights or string bulbs, no tents, no stone monuments. RIGHT portrait is INDOORS years later at the heart of a warm modern family Korean gukbap restaurant evolved from the same black soup pot in reference 3. Modest local neighborhood eatery in a refurbished low-rise shop. Clean wood joinery, soft off-white plaster, warm pendant lamps, large black steaming cauldron centered behind a serving counter with stacked white bowls and a long ladle. Two steaming bowls of rice soup, one a generous double portion, on a wooden table midground, two stools, open foreground. Sheer curtains and lightly frosted window diffusing daylight, no visible exterior buildings. Friendly, simple, lived in but uncluttered. No writing or posters. No medic emblems in diner."
+    },
+    {
+      "entry": "entry.png",
+      "archive": "vn",
+      "generatedAs": "exec-4871153c-d57d-4a1c-8a1a-bac9a1e4f334.png",
+      "bytes": 2347906,
+      "sha256": "f2207d7a20d4f478f3d95a68b58ddc294ec428a1d161ec0a1a95b5df0b7b2aa7",
+      "width": 941,
+      "height": 1672,
+      "sourceRefs": [
+        {
+          "derivedInput": "gate-first.png",
+          "bytes": 1272222,
+          "sha256": "814f711c3cc109c00a1fcc71008bee6b4ef1d9c70ce3a2dec5b7495de392cf68",
+          "width": 664,
+          "height": 1182,
+          "from": "arrival.png 664x1182+0+0"
+        },
+        {
+          "derivedInput": "fort-day.png",
+          "bytes": 1679115,
+          "sha256": "aa9c016fe8e5cfd2b210f8bb39571886a0b7240f48ac861e268fce51b108fdc6",
+          "width": 664,
+          "height": 1182,
+          "from": "fort.png 664x1182+0+0"
+        }
+      ],
+      "prompt": "Perform one localized continuity fix to the FIRST vertical portrait game background. One full-bleed 9:16 vertical portrait, no text. Preserve exact same eye level street camera, original gate, two round guard towers, bench, stripes, above-gate scenery, mountain and pink blossoms, asphalt road, blue sky and the same anime brushwork. Replace ONLY the inappropriate red roof houses and striped shop awning seen THROUGH the center of the gate. Make the glimpse through the opening precisely match the early defensive hill town from image 2: on left a single modest tin-roof cottage with a few garden greens and hanging laundry, on right a gray low corrugated-metal vehicle repair shed with a small yellow tractor visible inside. Keep winding road through gate clear. No orange tile roofs or store, no shops, no awnings, no people, no flags, no letters, no UI, no extra gates, no aerial perspective. Upper third for the gate lintel, lower third simple empty road for VN dialogue. No split screen."
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "br_a3_sand_pass_v2_power_day_v01",
+      "stage": "V2",
+      "purpose": "변압기와 진입로 가로등, 창문과 작업등",
+      "time": "day",
+      "visibility": "C01 L95 이후",
+      "sceneIDs": [],
+      "originalPath": "power.png",
+      "cropXYWH": [
+        0,
+        0,
+        781,
+        1006
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v2-power-day.webp",
+      "bytes": 377198,
+      "sha256": "16913717ed05c5fda66378c98779307e37c56dbb5a87092756c0f931a7ff49cd",
+      "gitBlobSha": "d017f8a1da1d6244541026d45cb293b116f005e3",
+      "width": 781,
+      "height": 1006,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v2_power_night_v01",
+      "stage": "V2",
+      "purpose": "변압기와 진입로 가로등, 창문과 작업등",
+      "time": "night",
+      "visibility": "C01 L95 이후",
+      "sceneIDs": [],
+      "originalPath": "power.png",
+      "cropXYWH": [
+        783,
+        0,
+        781,
+        1006
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v2-power-night.webp",
+      "bytes": 297424,
+      "sha256": "4aab258bc8f1a7359176ae10879c467ea139abbb4776493be184bd67c833a4dd",
+      "gitBlobSha": "06da6dc10139eda65e7269025eb680bbd5e0eb10",
+      "width": 781,
+      "height": 1006,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v4_day_v01",
+      "stage": "V4",
+      "purpose": "외벽과 쌍탑 성문",
+      "time": "day",
+      "visibility": "C02 L53 귀환 제안",
+      "sceneIDs": [],
+      "originalPath": "fort.png",
+      "cropXYWH": [
+        0,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v4-day.webp",
+      "bytes": 401174,
+      "sha256": "a8f9a863460300e9e362499b95aaf77a926dc8ea6caf1fdc6f6f1ecd9b8bfb9c",
+      "gitBlobSha": "7079c0ef337abe3e7c9e0daf5c82b91a331870ce",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "HOLD_HOME_CROP",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v4_night_v01",
+      "stage": "V4",
+      "purpose": "외벽과 쌍탑 성문",
+      "time": "night",
+      "visibility": "C02 L53 귀환 제안",
+      "sceneIDs": [],
+      "originalPath": "fort.png",
+      "cropXYWH": [
+        666,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v4-night.webp",
+      "bytes": 367438,
+      "sha256": "d964e91dbe25dcb2c0a980bc16017f5fc22bf1b365f4903a84258cc2360e5055",
+      "gitBlobSha": "733e68164746156b90adbb791becf976d54461d0",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "HOLD_HOME_CROP",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v5_day_v01",
+      "stage": "V5",
+      "purpose": "저층 주거와 상점, 추모비",
+      "time": "day",
+      "visibility": "C02 엔딩 및 광장 이장 뒤",
+      "sceneIDs": [],
+      "originalPath": "town.png",
+      "cropXYWH": [
+        0,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v5-day.webp",
+      "bytes": 415828,
+      "sha256": "fbf9a99079fcd0920d4be685cee402afccdf926612c7fff1048db9b476f27244",
+      "gitBlobSha": "dc89a0e8867f52af96fe0eb5f98252ff7b9ba34d",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "HOLD_HOME_CROP",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v5_night_v01",
+      "stage": "V5",
+      "purpose": "저층 주거와 상점, 추모비",
+      "time": "night",
+      "visibility": "C02 엔딩 및 광장 이장 뒤",
+      "sceneIDs": [],
+      "originalPath": "town.png",
+      "cropXYWH": [
+        666,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v5-night.webp",
+      "bytes": 388844,
+      "sha256": "6521360c291f7df56668ba93044e3538c4275aedf02b5761d6e5a54b3ac9f171",
+      "gitBlobSha": "db130b3f0803c55cfeacd957ed441b1129a36c95",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "HOLD_HOME_CROP",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v1_day_v01",
+      "stage": "V1",
+      "purpose": "피난 캠프와 첫 불자리",
+      "time": "day",
+      "visibility": "C01 L15 이후",
+      "sceneIDs": [],
+      "originalPath": "camp.png",
+      "cropXYWH": [
+        0,
+        0,
+        733,
+        1071
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v1-day.webp",
+      "bytes": 343106,
+      "sha256": "08fd6b5443435c7a926f227225c1547c64c72b38a81a472d3b39d4d96e7397b9",
+      "gitBlobSha": "fc38bb1fb2307706f09c33af5498abb472f23bee",
+      "width": 733,
+      "height": 1071,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v1_night_v01",
+      "stage": "V1",
+      "purpose": "피난 캠프와 첫 불자리",
+      "time": "night",
+      "visibility": "C01 L15 이후",
+      "sceneIDs": [],
+      "originalPath": "camp.png",
+      "cropXYWH": [
+        735,
+        0,
+        733,
+        1071
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v1-night.webp",
+      "bytes": 257594,
+      "sha256": "395035641e6a1c127b5f82bddd8d760946cc4bdf2aa31672c0302a548aeaa5e8",
+      "gitBlobSha": "8649edbf8998442400d48048a9672a74b4189b50",
+      "width": 733,
+      "height": 1071,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v2_day_v01",
+      "stage": "V2",
+      "purpose": "입구의 목재와 국소 등불",
+      "time": "day",
+      "visibility": "C01 L45 이후",
+      "sceneIDs": [],
+      "originalPath": "build.png",
+      "cropXYWH": [
+        0,
+        0,
+        781,
+        1005
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v2-day.webp",
+      "bytes": 354914,
+      "sha256": "c3c0ba51660ecc6e533bf02cf6887c28fa8ad0cbdf055a304d0cf1a6740d6f18",
+      "gitBlobSha": "285ab7e6df16b356db0d07d63841e539b425d57b",
+      "width": 781,
+      "height": 1005,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v2_night_v01",
+      "stage": "V2",
+      "purpose": "입구의 목재와 국소 등불",
+      "time": "night",
+      "visibility": "C01 L45 이후",
+      "sceneIDs": [],
+      "originalPath": "build.png",
+      "cropXYWH": [
+        783,
+        0,
+        781,
+        1005
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v2-night.webp",
+      "bytes": 271830,
+      "sha256": "ced96c254f1e05daafe8ad37ad56faca1bbc39707390cc581dd78b0e01d2fa58",
+      "gitBlobSha": "fc02bfa92714530aeb1019995ade277a6b342513",
+      "width": 781,
+      "height": 1005,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v3_day_v01",
+      "stage": "V3",
+      "purpose": "공동 훈련·식사·정비 공간",
+      "time": "day",
+      "visibility": "C01 엔딩 뒤",
+      "sceneIDs": [],
+      "originalPath": "community.png",
+      "cropXYWH": [
+        0,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v3-day.webp",
+      "bytes": 421216,
+      "sha256": "2aaf22160888b485164dbab608afea53e744d4116234768ff0b892d8f15eae09",
+      "gitBlobSha": "3dc983386743665badcbe5b71888f861886d66a1",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "HOLD_HOME_CROP",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_v3_night_v01",
+      "stage": "V3",
+      "purpose": "공동 훈련·식사·정비 공간",
+      "time": "night",
+      "visibility": "C01 엔딩 뒤",
+      "sceneIDs": [],
+      "originalPath": "community.png",
+      "cropXYWH": [
+        666,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/home/v3-night.webp",
+      "bytes": 381702,
+      "sha256": "8e9e6d0f27eeab3c57ac0e11baaf93110aaad2075d4bdec1335c252a53aae22f",
+      "gitBlobSha": "e2b99d7cc26d46b798503073695485fdfc1d0634",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "HOLD_HOME_CROP",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_soup_v01",
+      "stage": "V1",
+      "purpose": "임시 국밥 취사장",
+      "time": "morning",
+      "visibility": "MATRIX.md · soup",
+      "sceneIDs": [
+        "c1p02_ep0",
+        "c1p01_town_soup",
+        "c1p02_town_bell",
+        "br_p03_city_entry"
+      ],
+      "originalPath": "settle.png",
+      "cropXYWH": [
+        0,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/soup.webp",
+      "bytes": 304226,
+      "sha256": "bfe615939089908bc2649634fbba291afe62afbd7cc651c4102435a7d769969c",
+      "gitBlobSha": "e33b53276b9656d667988793c6e78b40112f9173",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_yard_v01",
+      "stage": "V1",
+      "purpose": "광장 골조",
+      "time": "day",
+      "visibility": "MATRIX.md · yard",
+      "sceneIDs": [
+        "br_p02_roof"
+      ],
+      "originalPath": "settle.png",
+      "cropXYWH": [
+        666,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/yard.webp",
+      "bytes": 311948,
+      "sha256": "4a86b7f8aa820f7332f5be129ce8c1cddd0cdd719d5b6254e414bb4274429b73",
+      "gitBlobSha": "3a5db8a8e40e93e71b21ab7e2697c79595beaf10",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_fire_v01",
+      "stage": "V1",
+      "purpose": "전력 없는 불자리",
+      "time": "night",
+      "visibility": "MATRIX.md · fire",
+      "sceneIDs": [
+        "raid_form",
+        "c1p02_town_lamp"
+      ],
+      "originalPath": "alarm.png",
+      "cropXYWH": [
+        0,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/fire.webp",
+      "bytes": 234386,
+      "sha256": "67e73c7867a3e64b2229d9e0e128b62c960e9c9f8ff3d1755f1c0cfe78ac157b",
+      "gitBlobSha": "6e2e8e6e8db5517ce240259b2a266c67cb69dcf5",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_range_v01",
+      "stage": "V1",
+      "purpose": "야외 과녁",
+      "time": "day",
+      "visibility": "MATRIX.md · range",
+      "sceneIDs": [
+        "c1p02_nabi_training",
+        "c1p02_town_crater"
+      ],
+      "originalPath": "alarm.png",
+      "cropXYWH": [
+        666,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/range.webp",
+      "bytes": 264218,
+      "sha256": "a3ea3e43e6a5cf1703c53a38d644d83608794e97badcf72bcccbf0eecd9fbdd2",
+      "gitBlobSha": "c1b1ccc3c47891caaf90fb740b4db4059b190aaa",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_lane_v01",
+      "stage": "V2",
+      "purpose": "주거 골목",
+      "time": "day",
+      "visibility": "MATRIX.md · lane",
+      "sceneIDs": [
+        "c1p03_ep2",
+        "c1p03_ep3",
+        "c1p03_ep7"
+      ],
+      "originalPath": "street.png",
+      "cropXYWH": [
+        0,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/lane.webp",
+      "bytes": 296500,
+      "sha256": "031bb06cf3b30d92ea89aa3f1ee2cebfe531e0cdf110d7b2f184edb95f71c510",
+      "gitBlobSha": "09b936352a54ea22aaee4985b056d0c9ca7b730f",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_outage_v01",
+      "stage": "V2",
+      "purpose": "꺼진 거리",
+      "time": "evening",
+      "visibility": "MATRIX.md · outage",
+      "sceneIDs": [
+        "br_p05_volcano_entry"
+      ],
+      "originalPath": "street.png",
+      "cropXYWH": [
+        666,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/outage.webp",
+      "bytes": 220332,
+      "sha256": "12dfac5273937ba544213843b98a4ba99966e8567d136fe6e2a935c30709f7eb",
+      "gitBlobSha": "113c5c0f51c9ac65e90ab02f5de7a5855f6bbdb7",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_office_v01",
+      "stage": "V2",
+      "purpose": "본부 회의실",
+      "time": "day",
+      "visibility": "MATRIX.md · office",
+      "sceneIDs": [
+        "br_cat_bond_03"
+      ],
+      "originalPath": "rooms.png",
+      "cropXYWH": [
+        0,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/office.webp",
+      "bytes": 174176,
+      "sha256": "f5fab5d9403bcc08253797afe59d8b13bf3ac0758ba8e52f706b74fc3ff5d5c7",
+      "gitBlobSha": "9a6c2b9f767b089acbee6814fe83d4a0d978db9a",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_garage_v01",
+      "stage": "V2",
+      "purpose": "첫 정비 작업대",
+      "time": "day",
+      "visibility": "MATRIX.md · garage",
+      "sceneIDs": [
+        "c1p05_ep3",
+        "c1p05_ep3_l15",
+        "br_newt_bond_02"
+      ],
+      "originalPath": "rooms.png",
+      "cropXYWH": [
+        666,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/garage.webp",
+      "bytes": 175310,
+      "sha256": "67b758ed8c29916975da53509736a5bb8c4c9d83950ca1b267a4b55a46e2d175",
+      "gitBlobSha": "fffd903a224564161b0ef427a4aaaf777f73c34a",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_gate_v01",
+      "stage": "V4",
+      "purpose": "경계 근무",
+      "time": "day",
+      "visibility": "MATRIX.md · gate",
+      "sceneIDs": [
+        "c02p04_watch"
+      ],
+      "originalPath": "entry.png",
+      "cropXYWH": [
+        0,
+        0,
+        941,
+        1672
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/gate.webp",
+      "bytes": 367402,
+      "sha256": "57fdfb6ac51921f4648f7a05a6a7eb1338e76087925ff9ceadc589002a70042a",
+      "gitBlobSha": "fa43032d29c22e319e850fbc8797305cc0cceda1",
+      "width": 941,
+      "height": 1672,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_square_v01",
+      "stage": "V5",
+      "purpose": "이장 후 광장",
+      "time": "day",
+      "visibility": "MATRIX.md · square",
+      "sceneIDs": [
+        "ending2"
+      ],
+      "originalPath": "arrival.png",
+      "cropXYWH": [
+        666,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/square.webp",
+      "bytes": 291432,
+      "sha256": "b87ccf3a396feb63e355b917dfc7c8d655af48d3cdfe17ccb58ad7a4379a61ad",
+      "gitBlobSha": "abef1407338d420437c3cc89d78ee9f2fb4deb26",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_clinic_v01",
+      "stage": "V2",
+      "purpose": "마을 보건소 앞",
+      "time": "day",
+      "visibility": "MATRIX.md · clinic",
+      "sceneIDs": [
+        "c1_unlock_medic"
+      ],
+      "originalPath": "daily.png",
+      "cropXYWH": [
+        0,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/clinic.webp",
+      "bytes": 268342,
+      "sha256": "7b94fd9cf602a17b14aab56880e2e599fbe9f94aa6314eb0e79e3dbe807b988c",
+      "gitBlobSha": "1e34b8df720c463da4d104fdeff522dbc37580d7",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "REVIEWED_CANDIDATE",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_a3_sand_pass_diner_v01",
+      "stage": "V5",
+      "purpose": "선택 후일담 국밥집 · 원고만 존재",
+      "time": "day",
+      "visibility": "MATRIX.md · diner",
+      "sceneIDs": [],
+      "originalPath": "daily.png",
+      "cropXYWH": [
+        666,
+        0,
+        664,
+        1182
+      ],
+      "convertedPath": "squad/art-concepts/br-town/five-stages/vn/diner.webp",
+      "bytes": 177122,
+      "sha256": "30e40d6230f5ecbee4a44affe276a622eb6e36e074095ee9232806d43595ab39",
+      "gitBlobSha": "74d9917a4a9ce9474a874f02706b20352b99cfb5",
+      "width": 664,
+      "height": 1182,
+      "reviewStatus": "HOLD_UNASSIGNED",
+      "appliedStatus": false
+    }
+  ],
+  "boards": [
+    {
+      "path": "squad/art-concepts/br-town/five-stages/boards/growth.webp",
+      "bytes": 1024192,
+      "sha256": "fb7e6ab9d440955402733a1cadd3efffada5968e06124a83225681a460400d17",
+      "gitBlobSha": "9df80d30e085a4d72e8e96d89cc464c10e97cc52",
+      "width": 1800,
+      "height": 1870
+    },
+    {
+      "path": "squad/art-concepts/br-town/five-stages/boards/home.webp",
+      "bytes": 754080,
+      "sha256": "c2b68db091b51ce7d4ab11fa57454bbdb7bda029023af10e581c4d63e47734a4",
+      "gitBlobSha": "ecb35e5f0fa304d9492928c7f7d98fc52f5e481f",
+      "width": 1890,
+      "height": 1662
+    },
+    {
+      "path": "squad/art-concepts/br-town/five-stages/boards/places.webp",
+      "bytes": 294942,
+      "sha256": "323630d38f55a7535d34d776734d56f6dc55176c83419c6aa9adbadb908e2c2a",
+      "gitBlobSha": "360be916df2a5f9c16b178583d2fb1a9977cf40d",
+      "width": 1750,
+      "height": 1144
+    },
+    {
+      "path": "squad/art-concepts/br-town/five-stages/boards/soup.webp",
+      "bytes": 351980,
+      "sha256": "09a93cf8393d59d7a3e90e631746dda41153537cce08c5f803f71b48366c881d",
+      "gitBlobSha": "a6a1acac0848d1522efef1b8010c44abe75c643b",
+      "width": 1690,
+      "height": 1258
+    },
+    {
+      "path": "squad/art-concepts/br-town/five-stages/boards/vn-early.webp",
+      "bytes": 684594,
+      "sha256": "a40061ea2d84f84f09e017511833d79e4f2bb0eaf854866e39ca8976b6aa86df",
+      "gitBlobSha": "e829caba8fd5adcaf3dd6c3d729c182d42048b35",
+      "width": 1560,
+      "height": 1898
+    },
+    {
+      "path": "squad/art-concepts/br-town/five-stages/boards/vn-late.webp",
+      "bytes": 595818,
+      "sha256": "f12a9f8bd603c4a36539b51eda665ebef402551193411fbb0c1dfb7fe3637c37",
+      "gitBlobSha": "7332c07e20bab6e9622ce09951e9c423852cc954",
+      "width": 1560,
+      "height": 1898
+    }
+  ],
+  "references": [
+    {
+      "path": "squad/assets/town/story-p03-home.webp",
+      "bytes": 354812,
+      "sha256": "e9aa91acd465b7ff221a792f47bf91db89a14264fa2715704db129275a87218b",
+      "gitBlobSha": "b14a7f22c6f90fa81e9e31292315fd03fd4bf7e6",
+      "width": 1672,
+      "height": 941,
+      "assetId": "ap-vn.bg.p03-home.e9aa91acd465"
+    },
+    {
+      "path": "squad/assets/town/story-p04-memorial-clean.webp",
+      "bytes": 499872,
+      "sha256": "611315dbae28e7984496dd2f19e45bf6cc5305e17afe5c0d3446e04827f53248",
+      "gitBlobSha": "115b962e8b46bfc74ed3b145109fbcf2d9a4f6f2",
+      "width": 1672,
+      "height": 940,
+      "assetId": "ap-vn.bg.p04-memorial-clean.611315dbae28"
+    },
+    {
+      "path": "squad/assets/town/story-p04-memorial.webp",
+      "bytes": 490144,
+      "sha256": "b548fecc81152633991713f8a94660bf2552b904c7d90c990180380a0c787d70",
+      "gitBlobSha": "7b99d1b829abd56c93441740e878a4df99338a5c",
+      "width": 1672,
+      "height": 941,
+      "assetId": "ap-vn.bg.p04-memorial.b548fecc8115"
+    },
+    {
+      "path": "squad/assets/town/story-town-broadcast.webp",
+      "bytes": 469012,
+      "sha256": "f067c9d457bce699c8f6f9208a16dba1fbedb230a7d199216eaf6f0e8d673441",
+      "gitBlobSha": "9918b07d1294c569f153b7c65634f19f1b469a51",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-broadcast.f067c9d457bc"
+    },
+    {
+      "path": "squad/assets/town/story-town-campfire.webp",
+      "bytes": 259390,
+      "sha256": "c31806aa3049601e6c2da1356298bd1d79629dfaf8266b43730f18c8b105cc32",
+      "gitBlobSha": "bdc679c9fa8a7f64d6de8c727d3734d41ddb0350",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-campfire.c31806aa3049"
+    },
+    {
+      "path": "squad/assets/town/story-town-comms.webp",
+      "bytes": 344316,
+      "sha256": "d0a67b8f35c6e5bd729c4552f64d0bad3b120213f738e1f6bbabb4fb53dd66ae",
+      "gitBlobSha": "f164f5c274734847d88510203051fccb9a45ea02",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-comms.d0a67b8f35c6"
+    },
+    {
+      "path": "squad/assets/town/story-town-dining.webp",
+      "bytes": 373072,
+      "sha256": "3eb046d67a5e915c10d9cc0901f430a587b0823193c829e422c14d04803c6a52",
+      "gitBlobSha": "264c75c63c1b7b4955c3a981ef176d52d7785fb0",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-dining.3eb046d67a5e"
+    },
+    {
+      "path": "squad/assets/town/story-town-dorm.webp",
+      "bytes": 412788,
+      "sha256": "22f10db2415e1165b899665e1b555581cdb82b247b30f2737511c779f1345c6c",
+      "gitBlobSha": "c2da5ea6d1f3c7da7bc104b9f3a6d81fc8354d0e",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-dorm.22f10db2415e"
+    },
+    {
+      "path": "squad/assets/town/story-town-first-night.webp",
+      "bytes": 261340,
+      "sha256": "ba73099dc8d07fcef2c98a2113e7a1013bb78d2ff3c12859b4f2de6353dff3d9",
+      "gitBlobSha": "39235f3e3c9b3e857719da03fa63e74da5eed86c",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-first-night.ba73099dc8d0"
+    },
+    {
+      "path": "squad/assets/town/story-town-first-site.webp",
+      "bytes": 511802,
+      "sha256": "112f5d13435daef52212e4f047c7a648b44eff9a06b89b84d31f54c37118d881",
+      "gitBlobSha": "52a81680d050b2ca720627cf0dba3f136ba7ca74",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-first-site.112f5d13435d"
+    },
+    {
+      "path": "squad/assets/town/story-town-herb.webp",
+      "bytes": 608696,
+      "sha256": "85d8649cf74f6adc66e63b8dcab6e09ae03188083cde04fbe0e5fed7a6503848",
+      "gitBlobSha": "4c851dfe03fa2ba2ca1550c49278a84c2b204f7a",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-herb.85d8649cf74f"
+    },
+    {
+      "path": "squad/assets/town/story-town-hq.webp",
+      "bytes": 367038,
+      "sha256": "116d6a981be25665f432ae7e4a3591757486c99bbde5b470c62b7a51ee27d192",
+      "gitBlobSha": "bb67dadd0755f5a5debf1f78aea5e5f772510feb",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-hq.116d6a981be2"
+    },
+    {
+      "path": "squad/assets/town/story-town-infirmary-window.webp",
+      "bytes": 164162,
+      "sha256": "a1e241a814d03e566d5c14a647df28d4c91d5e41f515a9e9c97c21ee53a919cc",
+      "gitBlobSha": "878b77268c2a2bd1a03ef30a27ea6df80083b399",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-infirmary-window.a1e241a814d0"
+    },
+    {
+      "path": "squad/assets/town/story-town-infirmary.webp",
+      "bytes": 394254,
+      "sha256": "c530cf29f656034745a5582a273ec5bdb2bd50b810878321522d93d4bcedaadb",
+      "gitBlobSha": "4be1d1f9a243c57b5eb8c5f266a4e92ebdc0f68a",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-infirmary.c530cf29f656"
+    },
+    {
+      "path": "squad/assets/town/story-town-lab.webp",
+      "bytes": 536224,
+      "sha256": "1d9d3948eb39b04c32de5651fe98f189d51a564b20b71b69a90cdadf92d21b20",
+      "gitBlobSha": "4c6b1a4612276bdc4228222e7b00898c0dd50903",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-lab.1d9d3948eb39"
+    },
+    {
+      "path": "squad/assets/town/story-town-lit.webp",
+      "bytes": 431506,
+      "sha256": "70094c6207d10b2ccf7abca6b462f9bf5469af1e23f416c4371023cef52fc03e",
+      "gitBlobSha": "02a5d007a963f99c12e3870c6e0cf362306b65d9",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-lit.70094c6207d1"
+    },
+    {
+      "path": "squad/assets/town/story-town-market.webp",
+      "bytes": 636080,
+      "sha256": "2f1e0122db0cabb9dc18f9ef827c1dbe3eea40caa729573a63d01d9348f53c04",
+      "gitBlobSha": "7a025f98071401fbbf47762ea42d67f8cdf29dbb",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-market.2f1e0122db0c"
+    },
+    {
+      "path": "squad/assets/town/story-town-memorial.webp",
+      "bytes": 315088,
+      "sha256": "23a6150427ca2feb9eb4b114a2a2ce3b8c31908b2cca039ff90079394e5a1008",
+      "gitBlobSha": "b6a4e96729589c55a193d56bf07a86abc213a344",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-memorial.23a6150427ca"
+    },
+    {
+      "path": "squad/assets/town/story-town-night.webp",
+      "bytes": 311196,
+      "sha256": "224a84fd338bc044f6217af24eaf091ec7c54df366bed1f6bc1879b9186b72e7",
+      "gitBlobSha": "0a858f28c43a701e063c1a47032dc1a7bcceca73",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-night.224a84fd338b"
+    },
+    {
+      "path": "squad/assets/town/story-town-plaza-bench.webp",
+      "bytes": 310438,
+      "sha256": "003dad7898f5b12359c996d0aad7a7d9151c7ac043ff7d1d1fd3d59265cbffdb",
+      "gitBlobSha": "a6ef0e7fa55b13950ec7289b1365cfb8270b6e75",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-plaza-bench.003dad7898f5"
+    },
+    {
+      "path": "squad/assets/town/story-town-plaza-open.webp",
+      "bytes": 393354,
+      "sha256": "eed33b14e838b6dd295a4d9504df3010c9236123c8540f7b558232d99cf2868a",
+      "gitBlobSha": "0d16cb78e901362fff6557bf0b31b90a5c1e3146",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-plaza-open.eed33b14e838"
+    },
+    {
+      "path": "squad/assets/town/story-town-plaza.webp",
+      "bytes": 410056,
+      "sha256": "63c84e7c244953ee81eda9f05e30f647eb2becf6a44296135a16e19dc27ea030",
+      "gitBlobSha": "dc704869012221f229ac20c65a15d280a3a064bc",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-plaza.63c84e7c2449"
+    },
+    {
+      "path": "squad/assets/town/story-town-soup.webp",
+      "bytes": 507058,
+      "sha256": "77c632c3e682069c38eea36c94eda96bf624e1d1ecfeff55dd28df24b5de67b0",
+      "gitBlobSha": "ad3963bfc327f0e7eafcefe16a3fd92748ee98d3",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-soup.77c632c3e682"
+    },
+    {
+      "path": "squad/assets/town/story-town-training-dusk.webp",
+      "bytes": 225542,
+      "sha256": "3bcd67f482dce4590f7d3b157268e740b853cb0618331fad1a517b245de3f71b",
+      "gitBlobSha": "7f11826f9d3962f0d8917262b0146edcc0e813e2",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-training-dusk.3bcd67f482dc"
+    },
+    {
+      "path": "squad/assets/town/story-town-training.webp",
+      "bytes": 438276,
+      "sha256": "fa9c4153507a4458cb02884e7d0b89da52e1235d2909476c2b0c74ef33a04d1a",
+      "gitBlobSha": "3f8b2ef27bf338d260bb75f8b90dc970e4250f62",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-training.fa9c4153507a"
+    },
+    {
+      "path": "squad/assets/town/story-town-watch.webp",
+      "bytes": 487860,
+      "sha256": "87f847697470745ba99b04e6413ec02ec94f4f99ea5e854cec893cc05aaf3fa3",
+      "gitBlobSha": "5c3de5604313f2bd1777b2c60fe2cbb3bc1e1d81",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-watch.87f847697470"
+    },
+    {
+      "path": "squad/assets/town/story-town-workshop.webp",
+      "bytes": 418712,
+      "sha256": "43ae541d5ea93745f90671b9993c8ea266ab3b8e799e3cc6622d7c5c603f7c22",
+      "gitBlobSha": "d3dadc8346bfd084465f143b125e0dbdca29c8bc",
+      "width": 941,
+      "height": 1672,
+      "assetId": "ap-vn.bg.town-workshop.43ae541d5ea9"
+    },
+    {
+      "path": "squad/assets/town/town-b-v1.webp",
+      "bytes": 150964,
+      "sha256": "d635234e6a0cbcdcc2dcdfda00f189270243c531362a866a912a72e52e0668e3",
+      "gitBlobSha": "36f388de9ddc2ea675826260b20a43bee9c11eaf",
+      "width": 590,
+      "height": 860,
+      "assetId": "product.background.town.v1.36f388de9ddc"
+    },
+    {
+      "path": "squad/assets/town/town-b-v2.webp",
+      "bytes": 209144,
+      "sha256": "ec9b21742d0a2c863cba1a829e9fcd350989cf2269a63c8d16036538d22c3c73",
+      "gitBlobSha": "f9f9b11db80c7862c3ee344b774e049939f33a1a",
+      "width": 765,
+      "height": 982,
+      "assetId": "product.background.town.v2.f9f9b11db80c"
+    },
+    {
+      "path": "squad/assets/town/town-b-v3.webp",
+      "bytes": 488840,
+      "sha256": "0cbe4adf9d1d91803fa62d89627bdab8bbd213c0e7fe8f5d6b2bf4dd9cd3b2d9",
+      "gitBlobSha": "36193da5d6079b66f20751127f535807433a900d",
+      "width": 900,
+      "height": 1600,
+      "assetId": "product.background.town.v3.36193da5d607"
+    },
+    {
+      "path": "squad/assets/town/town-b-v4.webp",
+      "bytes": 481730,
+      "sha256": "f6c04617e892b4678402f630adb33f861aa1f23aa4b7a85a697ebdbd5e619f87",
+      "gitBlobSha": "f962ce025bf74dfd40da2da950b3db8dcc0f1d3c",
+      "width": 900,
+      "height": 1600,
+      "assetId": "product.background.town.v4.f962ce025bf7"
+    },
+    {
+      "path": "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png",
+      "bytes": 1593729,
+      "sha256": "2bddd3988f32046f65a6d18d066923d08370d31e17315727179254d27bcd1eb5",
+      "gitBlobSha": "ace050916fe9874642b38a8acc09a52c8a0e27e4",
+      "width": 2007,
+      "height": 783
+    }
+  ]
+}
