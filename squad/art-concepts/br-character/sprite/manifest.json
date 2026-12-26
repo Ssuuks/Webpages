@@ -18,29 +18,38 @@
   ],
   "adoption": {
     "status": "ADOPTED",
-    "date": "2026-12-13",
-    "revision": "v08",
-    "userDecision": "마무리",
-    "superseded": "v06 기존 채택본 백업, v07 비교 미채택, v01~05 검토 이력",
+    "date": "2026-12-27",
+    "revision": "v09",
+    "userDecision": "이걸로 이슬 5장 정본 교체",
+    "superseded": "기존 V08 제작용 전신 기준 및 이전 전신 표정 제작 참조. 기존 제품 VN 슬롯과 모션은 별도 승인 이전 유지.",
     "previous": {
       "status": "ADOPTED",
       "date": "2026-12-13",
-      "revision": "v06",
-      "userDecision": "오키 이슬 끝",
-      "superseded": "v01~05 및 사용자 제공 중간 시안"
+      "revision": "v08",
+      "userDecision": "마무리",
+      "superseded": "v06 기존 채택본 백업, v07 비교 미채택, v01~05 검토 이력",
+      "previous": {
+        "status": "ADOPTED",
+        "date": "2026-12-13",
+        "revision": "v06",
+        "userDecision": "오키 이슬 끝",
+        "superseded": "v01~05 및 사용자 제공 중간 시안"
+      }
     }
   },
   "sourceOriginal": {
-    "filename": "버섯을 든 숲의 탐험가 이슬.png",
+    "filename": "1798327703424.png",
+    "format": "PNG",
+    "storage": "USER_PROVIDED_CHATGPT_LIBRARY_ORIGINAL",
+    "bytes": 1958083,
+    "sha256": "222fa5ce06ca92ac10bb4d2e4bf6c3d27220f3ae98c4ba0e7db09438b703c2c2",
     "dimensions": [
-      1024,
-      1536
+      919,
+      2048
     ],
-    "mode": "RGB",
-    "bytes": 2409116,
-    "sha256": "0cff6a430ba7d5f563963b402c35e628dc5efe94e420d12cb0e4715477dec77b",
-    "gitBlobSha": "165c2787228e8aedf8f8a56ce68d0f6c150ce2d4",
-    "sourceStatus": "원본 PNG 개인 보관; repository에는 WebP 및 검증 metadata만 등록"
+    "sourceUnchanged": true,
+    "mode": "RGBA",
+    "sourceStatus": "사용자 제공 PNG 원본 Library 보존; 새 전신 기준은 lossless WebP."
   },
   "productApplied": false,
   "visibility": "C1-P04 실제 발견 이전 외형 공개 금지. 가족 및 추모비 관련 후속 서사 공개 조건 유지.",
@@ -49,7 +58,7 @@
       "subjectId": "sprite",
       "role": "representative-fullbody",
       "file": "sprite-fullbody-v08.webp",
-      "status": "ADOPTED",
+      "status": "SUPERSEDED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -61,7 +70,9 @@
       "sha256": "de210afe77a5b6acb663d12d7f6797d601d489667495637b19a29b63641e4ec8",
       "gitBlobSha": "da07cf8644ce30ab1e6f12acc4fc9e7a80790ab6",
       "derivedFrom": "sprite-fullbody-v06.webp",
-      "source": "imagegen V06 색감 보정; 생성 원본 Library 개인 보관"
+      "source": "imagegen V06 색감 보정; 생성 원본 Library 개인 보관",
+      "defaultGenerationReference": false,
+      "supersededBy": "sprite-fullbody-base-v09-canon.webp"
     },
     {
       "subjectId": "sprite",
@@ -157,7 +168,7 @@
       "subjectId": "sprite",
       "role": "representative-fullbody-clean-derivative",
       "file": "sprite-fullbody-v08-transparent.png",
-      "status": "ADOPTED",
+      "status": "SUPERSEDED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -207,12 +218,245 @@
         "approvalDate": "2026-12-14",
         "approvalScope": "사용자 결정: 투명 마스터 완성, 후속 제작 기본 입력으로 채택. 제품 납품/표시 승인 아님."
       },
+      "defaultGenerationReference": false,
+      "supersededBy": "sprite-fullbody-base-v09-canon.webp"
+    },
+    {
+      "subjectId": "sprite",
+      "role": "representative-fullbody-clean-derivative",
+      "expression": "base",
+      "file": "sprite-fullbody-base-v09-canon.webp",
+      "status": "ADOPTED",
+      "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "dimensions": [
+        919,
+        2048
+      ],
+      "mode": "RGBA",
+      "bytes": 1181274,
+      "sha256": "75f51917fd99f9e3fe51e19d03eda7c9920aab828c5a8b921649e6ec08ded499",
+      "gitBlobSha": "07c8ef4698f5630993a52e8e65e19743de163f6e",
+      "source": {
+        "filename": "1798327703424.png",
+        "format": "PNG",
+        "storage": "USER_PROVIDED_CHATGPT_LIBRARY_ORIGINAL",
+        "bytes": 1958083,
+        "sha256": "222fa5ce06ca92ac10bb4d2e4bf6c3d27220f3ae98c4ba0e7db09438b703c2c2",
+        "dimensions": [
+          919,
+          2048
+        ],
+        "sourceUnchanged": true
+      },
+      "verification": {
+        "losslessRgbaExact": true,
+        "opaqueBoundsAlpha128": [
+          6,
+          7,
+          914,
+          2044
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "noCropOrResize": true
+      },
+      "approval": "2026-12-27 08:46 KST 사용자: 이걸로 이슬 5장 정본 교체",
       "defaultGenerationReference": true
+    },
+    {
+      "subjectId": "sprite",
+      "role": "fullbody-expression-canonical-reference",
+      "expression": "happy",
+      "file": "sprite-fullbody-happy-v09-canon.webp",
+      "status": "ADOPTED",
+      "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "dimensions": [
+        1027,
+        2042
+      ],
+      "mode": "RGBA",
+      "bytes": 1285838,
+      "sha256": "49e52bf3b35d588ce2286b5d269dde7e65d89602bc83966add3d5c137d314573",
+      "gitBlobSha": "bd146d24ff6020461ef3e7e98ecf3d9346057626",
+      "source": {
+        "filename": "1798289972447.png",
+        "format": "PNG",
+        "storage": "USER_PROVIDED_CHATGPT_LIBRARY_ORIGINAL",
+        "bytes": 2111839,
+        "sha256": "3b00f18a13a6f2914ba8b00e35f3b42ff24cd23c96125b7354269f13eb100eb8",
+        "dimensions": [
+          1027,
+          2042
+        ],
+        "sourceUnchanged": true
+      },
+      "verification": {
+        "losslessRgbaExact": true,
+        "opaqueBoundsAlpha128": [
+          2,
+          7,
+          1027,
+          2040
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "noCropOrResize": true
+      },
+      "approval": "2026-12-27 08:46 KST 사용자: 이걸로 이슬 5장 정본 교체"
+    },
+    {
+      "subjectId": "sprite",
+      "role": "fullbody-expression-canonical-reference",
+      "expression": "sad",
+      "file": "sprite-fullbody-sad-v09-canon.webp",
+      "status": "ADOPTED",
+      "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "dimensions": [
+        794,
+        2048
+      ],
+      "mode": "RGBA",
+      "bytes": 1033460,
+      "sha256": "60f240cb11e7bf41c7ec11d2f4270fc70e0b1a045b9fb8028161701267961d2b",
+      "gitBlobSha": "3627ec28b89b63ee12e056795a297e474e1889d3",
+      "source": {
+        "filename": "1798296463451.png",
+        "format": "PNG",
+        "storage": "USER_PROVIDED_CHATGPT_LIBRARY_ORIGINAL",
+        "bytes": 1703678,
+        "sha256": "4c996c6f106e158ab41d121da88f83ec43609e652b65757f4062c4c259dcbe0b",
+        "dimensions": [
+          794,
+          2048
+        ],
+        "sourceUnchanged": true
+      },
+      "verification": {
+        "losslessRgbaExact": true,
+        "opaqueBoundsAlpha128": [
+          3,
+          6,
+          791,
+          2046
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "noCropOrResize": true
+      },
+      "approval": "2026-12-27 08:46 KST 사용자: 이걸로 이슬 5장 정본 교체"
+    },
+    {
+      "subjectId": "sprite",
+      "role": "fullbody-expression-canonical-reference",
+      "expression": "serious",
+      "file": "sprite-fullbody-serious-v09-canon.webp",
+      "status": "ADOPTED",
+      "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "dimensions": [
+        925,
+        2048
+      ],
+      "mode": "RGBA",
+      "bytes": 1187800,
+      "sha256": "96283e9842eecd39a285705e56ff6ff591dabd61b8df7b06b5cfb896b6368cbe",
+      "gitBlobSha": "65a9134830c11686f47348e85b9f85322119ce64",
+      "source": {
+        "filename": "1798328604791.png",
+        "format": "PNG",
+        "storage": "USER_PROVIDED_CHATGPT_LIBRARY_ORIGINAL",
+        "bytes": 1954859,
+        "sha256": "3b795e2a9ef6e81d98bcf91910bef5b59cfab679d39be10cdae09948b0d53b5b",
+        "dimensions": [
+          925,
+          2048
+        ],
+        "sourceUnchanged": true
+      },
+      "verification": {
+        "losslessRgbaExact": true,
+        "opaqueBoundsAlpha128": [
+          1,
+          7,
+          924,
+          2046
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "noCropOrResize": true
+      },
+      "approval": "2026-12-27 08:46 KST 사용자: 이걸로 이슬 5장 정본 교체"
+    },
+    {
+      "subjectId": "sprite",
+      "role": "fullbody-expression-canonical-reference",
+      "expression": "signature",
+      "file": "sprite-fullbody-signature-v09-canon.webp",
+      "status": "ADOPTED",
+      "artCanonStatus": "APPROVED_CANONICAL_ART_REFERENCE",
+      "referenceOnly": true,
+      "productApplied": false,
+      "assetKeys": [],
+      "dimensions": [
+        1053,
+        1991
+      ],
+      "mode": "RGBA",
+      "bytes": 1326548,
+      "sha256": "0638ac98e31ada160f86ba4c9207d9c5433595dee430c192f1fb4f84b579db26",
+      "gitBlobSha": "0e376985847b084cdc2559534b4f0b41eaac6a98",
+      "source": {
+        "filename": "1798327247558.png",
+        "format": "PNG",
+        "storage": "USER_PROVIDED_CHATGPT_LIBRARY_ORIGINAL",
+        "bytes": 2210936,
+        "sha256": "e8f60590a50e63dbe36e8e98a0ddc32dbf60f30f85c0c34d76147c75fc776459",
+        "dimensions": [
+          1053,
+          1991
+        ],
+        "sourceUnchanged": true
+      },
+      "verification": {
+        "losslessRgbaExact": true,
+        "opaqueBoundsAlpha128": [
+          6,
+          9,
+          1050,
+          1988
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "noCropOrResize": true
+      },
+      "approval": "2026-12-27 08:46 KST 사용자: 이걸로 이슬 5장 정본 교체"
     }
   ],
   "review": {
     "visual": "AP1-C04 V08 사용자 최종 채택. V06 구도·표정·복장·탐험가 실루엣과 16세 연령 적합 비성적 표현 유지, 포레스트 그린과 적갈색 대비 개선. V07 포즈 변경은 미채택. 기존 초상 V02 참조 유지.",
-    "technical": "V08 WebP RGB 1024×1536 디코딩, SHA-256·Git blob SHA 확인. 제품 표시 규격 미검증."
+    "technical": "V08 WebP RGB 1024×1536 디코딩, SHA-256·Git blob SHA 확인. 제품 표시 규격 미검증.",
+    "latestFullbody": "2026-12-27 v09 승인 전신 정본 5종; 원본 크기/픽셀/투명도 그대로 유지한 lossless WebP."
   },
   "palette": {
     "primary": "forest green",
@@ -1855,5 +2099,69 @@
         "serious"
       ]
     }
-  }
+  },
+  "fullbodyExpressionCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "approval": "2026-12-27 08:46 KST 사용자 5장 승인",
+    "expressions": {
+      "base": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-canon.webp",
+        "sha256": "75f51917fd99f9e3fe51e19d03eda7c9920aab828c5a8b921649e6ec08ded499",
+        "dimensions": [
+          919,
+          2048
+        ]
+      },
+      "happy": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-canon.webp",
+        "sha256": "49e52bf3b35d588ce2286b5d269dde7e65d89602bc83966add3d5c137d314573",
+        "dimensions": [
+          1027,
+          2042
+        ]
+      },
+      "sad": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-canon.webp",
+        "sha256": "60f240cb11e7bf41c7ec11d2f4270fc70e0b1a045b9fb8028161701267961d2b",
+        "dimensions": [
+          794,
+          2048
+        ]
+      },
+      "serious": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-canon.webp",
+        "sha256": "96283e9842eecd39a285705e56ff6ff591dabd61b8df7b06b5cfb896b6368cbe",
+        "dimensions": [
+          925,
+          2048
+        ]
+      },
+      "signature": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-canon.webp",
+        "sha256": "0638ac98e31ada160f86ba4c9207d9c5433595dee430c192f1fb4f84b579db26",
+        "dimensions": [
+          1053,
+          1991
+        ]
+      }
+    },
+    "defaultGenerationReference": "base",
+    "rule": "후속 전신/표정 제작은 이 세트를 참조. 기존 v08, VN 제품 슬롯, 모션은 이전 이력으로 보존하며 제품 연결·변환 별도 승인.",
+    "productApplied": false,
+    "sourceOriginals": "사용자 제공 PNG 원본은 ChatGPT Library 보존. WebP는 RGBA 픽셀 및 원본 크기 동일."
+  },
+  "sourceOriginalHistory": [
+    {
+      "filename": "버섯을 든 숲의 탐험가 이슬.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 2409116,
+      "sha256": "0cff6a430ba7d5f563963b402c35e628dc5efe94e420d12cb0e4715477dec77b",
+      "gitBlobSha": "165c2787228e8aedf8f8a56ce68d0f6c150ce2d4",
+      "sourceStatus": "원본 PNG 개인 보관; repository에는 WebP 및 검증 metadata만 등록"
+    }
+  ]
 }

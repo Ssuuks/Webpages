@@ -668,7 +668,8 @@
       "subjectId": "sprite",
       "refs": [
         "actor:sprite",
-        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "source:squad/art-concepts/br-character/sprite/manifest.json"
       ],
       "owner": "A1",
       "status": "READY",
@@ -684,7 +685,8 @@
       "subjectId": "sprite",
       "refs": [
         "actor:sprite",
-        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "source:squad/art-concepts/br-character/sprite/manifest.json"
       ],
       "owner": "A1",
       "status": "READY",
@@ -700,7 +702,8 @@
       "subjectId": "sprite",
       "refs": [
         "actor:sprite",
-        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "source:squad/art-concepts/br-character/sprite/manifest.json"
       ],
       "owner": "A1",
       "status": "READY",
@@ -716,7 +719,8 @@
       "subjectId": "sprite",
       "refs": [
         "actor:sprite",
-        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "source:squad/art-concepts/br-character/sprite/manifest.json"
       ],
       "owner": "A1",
       "status": "READY",
@@ -6532,7 +6536,8 @@
       "subjectId": "sprite",
       "refs": [
         "actor:sprite",
-        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "source:squad/art-concepts/br-character/sprite/manifest.json"
       ],
       "owner": "A1",
       "status": "READY",

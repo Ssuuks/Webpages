@@ -2,11 +2,21 @@
 
 원고 정본: [sprite.md](../../../work/base-remaster/cast/sprite.md) · 통합 색인: [manifest.json](../manifest.json) · 아트 총괄 작업판: [ART-DIRECTOR-BOARD.md](../ART-DIRECTOR-BOARD.md)
 
-상태: 후보를 자체 추천한 것이며 **사용자 채택 전**입니다. 제품 적용은 없습니다. 장면 기준은 최신 cast 원고와 sceneID입니다.
+상태: 아래 초기 인연 후보 기록은 사용자 채택과 별개입니다. 2026-12-27 전신 표정 5종은 사용자 채택 완료, 제품 연결은 별도입니다. 장면 기준은 최신 cast 원고와 sceneID입니다.
 
-## 대표 원화
+## 대표 원화 · 최신 전신 표정 정본
 
-대표 원화 후보 없음. 제작 결손입니다.
+2026-12-27 사용자 승인: 전신 정본 5종 교체. [제작 manifest](manifest.json)의 `fullbodyExpressionCanon`이 후속 전신·표정 제작 기준이다.
+
+| 표정 | 정본 |
+|---|---|
+| 기본 | [sprite-fullbody-base-v09-canon.webp](sprite-fullbody-base-v09-canon.webp) |
+| 기쁨 | [sprite-fullbody-happy-v09-canon.webp](sprite-fullbody-happy-v09-canon.webp) |
+| 슬픔 | [sprite-fullbody-sad-v09-canon.webp](sprite-fullbody-sad-v09-canon.webp) |
+| 진지 | [sprite-fullbody-serious-v09-canon.webp](sprite-fullbody-serious-v09-canon.webp) |
+| 대표 | [sprite-fullbody-signature-v09-canon.webp](sprite-fullbody-signature-v09-canon.webp) |
+
+원본 PNG는 사용자 Library에 보존하고, WebP는 무손실 RGBA·원래 캔버스 크기 유지. 기존 게임에서 쓰는 VN·합류·모닥불 모션과 인연 CG는 별도 승인 전 변경하지 않는다.
 
 ## 대화용 초상
 
