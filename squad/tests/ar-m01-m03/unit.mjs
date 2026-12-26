@@ -13,6 +13,8 @@ import {CALL} from '../../assets/roster.js';
 import * as G from '../../assets/guard.js';
 import * as D from '../../assets/defense.js';
 import {townPop} from '../../assets/town.js';
+import {RAID} from '../../assets/core.js';
+import {planFolk} from '../../assets/mode/defense.js';
 
 const C='currency:coins',P='currency:parts',T='currency:relic-ticket';
 const must=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
@@ -201,6 +203,11 @@ test('M03 the guard grows with the village: a tenth of the residents, one gear s
  assert.ok(G.guardN(many)>G.guardN(few));
  assert.deepEqual([{},{tower:1},{tower:1,bell:1},{tower:3,bell:2},Object.fromEntries(D.FACS.map(f=>[f.id,3]))].map(fac=>G.guardGear(at(2,fac))),[1,1,2,3,G.GUARD.gearMax]);
  const ready=G.guardReady(at(2,{tower:3,bell:1}));assert.deepEqual([ready.gun,ready.armor],[3,3]);
+ // Everyone who walks in on a held night moves into the village: joined or not, and 70% of them when the guard was sent alone.
+ for(const d of [few,many]){
+  const due=G.raidDue(d),walked=planFolk(RAID.folk,{start:G.guardN(d),k:due.k,bossAt:30,spawnZ:36}).reduce((n,x)=>n+x.n,0);
+  assert.equal(G.raidReward(d,due.c,due.k).woke,walked);assert.equal(D.sideReward(d,due.c,due.k,'auto').woke,Math.round(walked*.7));
+ }
  // More squads than places: the chosen ones go. Too many, unknown or repeated names are refused.
  const g=s.guard,slots=G.unitSlots(few);assert.ok(g.units.length>slots);assert.equal(G.unitsOut(few).length,slots);
  const pick=g.units.slice(-slots).map(u=>u.id),a=must(reduceDefense(s,ctx,{type:'set-team',uids:pick},port(w)));

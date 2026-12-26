@@ -366,7 +366,7 @@
   gap: 6px;
   margin: 0 0 10px;
 }
-.raid-readiness > div {
+.raid-readiness > button {
   padding: 8px 3px 7px;
   border: 1px solid #d7b18148;
   border-radius: 8px;

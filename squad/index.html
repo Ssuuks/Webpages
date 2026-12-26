@@ -903,7 +903,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="town-top">
       <div class="town-identity">
         <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
-        <div class="town-chips"><b id="townStage"></b><span id="townDay"></span><span id="townPop"></span></div>
+        <div class="town-chips"><b id="townStage"></b><span id="townDay"></span><button type="button" id="townPop" data-about="folk" aria-expanded="false" aria-controls="resourceHint" hidden></button></div>
       </div>
     </div>
     <div class="town-res">
@@ -1352,9 +1352,9 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
       <button class="back" id="rdBack" data-back="title">닫기</button>
     </div>
     <div class="raid-readiness" role="group" aria-label="마을과 수비대 현황">
-      <div><span>주민</span><b id="rdPop"></b><small>명</small><em>별을 모으면 늘어요</em></div>
-      <div><span>수비대 병력</span><b id="rdN"></b><small>명</small><em>주민 10명마다 +1</em></div>
-      <div><span>수비대 장비</span><b id="rdGear"></b><small>단계</small><em>시설 2단계마다 +1</em></div>
+      <button type="button" data-about="folk" aria-expanded="false" aria-controls="resourceHint"><span>주민</span><b id="rdPop"></b><small>명</small></button>
+      <button type="button" data-about="guard" aria-expanded="false" aria-controls="resourceHint"><span>수비대 병력</span><b id="rdN"></b><small>명</small></button>
+      <button type="button" data-about="gear" aria-expanded="false" aria-controls="resourceHint"><span>수비대 장비</span><b id="rdGear"></b><small>단계</small></button>
     </div>
     <div class="defense-tabs" id="rdTabs" role="group" aria-label="마을 방어 항목"><button type="button" data-panel="night" aria-controls="rdBody">오늘 밤</button><button type="button" data-panel="units" aria-controls="rdBody">분대</button><button type="button" data-panel="facs" aria-controls="rdBody">시설</button></div>
     <div class="ld-window ld-list"><div id="rdScroll" class="ssd-scroll"><div>

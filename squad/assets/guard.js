@@ -8,6 +8,7 @@ import { RAID, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, lev
 import { townPop, RESCUE } from './town.js';
 import { maxCycle, capStage } from './store.js';
 import { BIOMES } from './roster.js';
+import { folkSize } from './mode/defense.js';
 import { worldOf, RAID_AT, midBossLabel, midBossOf } from './c1.js';
 export { RAID_AT };
 
@@ -20,7 +21,6 @@ export const GUARD = {
   gradeMax: 3,                                  // 분대 등급 1 · 2 · 3 = 그 특수병의 Lv. 2등급부터 설계도(SQUAD_BP)
   slots: [0, 2, 3, 4, 5],                       // 상한 단계(store.capStage) → 함께 나가는 분대 수
   reward: { coin: 2, parts: 8, bpAgain: 0.3 },  // 직접 막으면: 코인 2B · 부품 8 · 설계도(처음 막은 행렬은 반드시, 다시 막으면 30%)
-  woke: (k) => 2 + k,                           // 행렬에 홀려 따라가다 구한 사람(주민 — 1 · 2회차만, 구조처럼)
   coinKeep: 5,                                  // B = 최근 캠페인 정산 다섯의 평균
   close: 0.15, fast: 0.6,                       // 기록: 아슬아슬(남은 병력 ≤ 시작 15%) · 우두머리 빨리(우두머리전 ≤ bossKill × 0.6초)
 };
@@ -153,6 +153,8 @@ export function recordSettle(d, coins) {
   while (d.raid.coin.length > GUARD.coinKeep) d.raid.coin.shift();
 }
 /* ---------- 방어전 결과 ---------- */
+/** 그날 밤 걸어오는 홀린 주민 모두. 막으면 함께 싸웠든 마을로 바로 들어갔든 그대로 마을 주민이 된다(1 · 2장만, 구조처럼). */
+export const raidFolk = (d, c) => (c <= RESCUE.cycles ? RAID.folk.groups * folkSize(RAID.folk, guardN(d)) : 0);
 /* 직접 막았을 때 받는 것(미리 보기 — 설계도는 '반드시'인지 '30%'인지) */
 export function raidReward(d, c, k0, B = baseB(d)) {
   const k = raidK(k0);
@@ -161,7 +163,7 @@ export function raidReward(d, c, k0, B = baseB(d)) {
   const left = BLUEPRINTS.filter((b) => !(d.guard && d.guard.bp[b.id])).length;
   return {
     coin: Math.round(GUARD.reward.coin * B), parts: GUARD.reward.parts,
-    bp: have ? (left ? 'chance' : '') : own.id, woke: c <= RESCUE.cycles ? GUARD.woke(k) : 0,
+    bp: have ? (left ? 'chance' : '') : own.id, woke: raidFolk(d, c),
   };
 }
 /* 판 하나의 기록(완벽 · 아슬아슬 · 우두머리 빨리). s = 끝난 방어전 상태 */

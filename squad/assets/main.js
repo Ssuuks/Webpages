@@ -81,7 +81,7 @@ const SKILL_FACE_CROP = Object.freeze({
   "eutteum": [0.47, 0.072, 0.31],
   "click": [0.5, 0.043, 0.27]
 });
-import { upgState, heroLimitOf, townPop, townStageInfo } from './town.js';
+import { upgState, heroLimitOf, townPop, townPopInfo, townStageInfo } from './town.js';
 import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
 import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, pastStoryGroups, campfirePastRecords, HOME } from './townview.js';
 import { canSup, supLv, deckIds, resForRun, runSig, lapPick, sigLine, leadStar, joined as mateJoined } from './mates.js';
@@ -94,7 +94,7 @@ import { canLead as mateCanLead, isAway as mateAway } from './mates.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, chiefSceneDue, bossBand, patName } from './chronicle.js';
-import { raidRecord, raidDue, raidBlocks } from './guard.js';
+import { raidRecord, raidDue, raidBlocks, guardN, guardGear, facSum } from './guard.js';
 import { FACS, facLv } from './defense.js';
 import { newsBand, labOpt } from './village.js';
 import { newsFeed, newsSeenAt, newsReadByList, renderNewsList } from './newsview.js';
@@ -490,6 +490,12 @@ const resourceHelp = {
   coins: ['코인', '부대 강화와 동료 성장에 써요.'],
   parts: ['부품', '마을 방어 보상 등으로 얻어요. 방어 시설을 강화할 때 써요.'],
   stars: ['별', '병력을 많이 남기면 더 받아요. 써도 줄지 않아요.'],
+  folk: ['주민', () => {
+    const p = townPopInfo(data), rest = p.quest + p.dawn + p.mig, row = (name, n) => `${name} ${n.toLocaleString('ko-KR')}명`;
+    return [row('레벨에서 구한 사람', p.rescued), row('되찾은 지역에서 온 사람', p.migrants), row('밤 행렬에서 구한 사람', p.woke), rest ? row('의뢰 · 원정 등', rest) : '', '별을 더 받으면 레벨에서 더 구해요.'].filter(Boolean).join('\n');
+  }, () => townPop(data)],
+  guard: ['수비대 병력', '주민 10명마다 1명 늘어요.', () => guardN(data)],
+  gear: ['수비대 장비', () => `방어 시설 2단계마다 1단계 올라요.\n지금 시설 모두 ${facSum(data)}단계`, () => guardGear(data)],
 };
 let resourceButton;
 function closeResourceHint() {
@@ -499,16 +505,16 @@ function closeResourceHint() {
   $('resourceHint').hidden = true;
 }
 document.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-resource],#mapHelp');
+  const button = event.target.closest('button[data-resource],button[data-about],#mapHelp');
   const same = button === resourceButton;
   closeResourceHint();
   if (!button || same) return;
-  const key = button.dataset.resource;
-  const [name, description] = resourceHelp[key] ?? ['난이도 표시','불꽃 하나: 어려움\n불꽃 둘: 매우 어려움\n쉼: 쉬어 가는 판'];
+  const key = button.dataset.resource ?? button.dataset.about;
+  const [name, about, value] = resourceHelp[key] ?? ['난이도 표시','불꽃 하나: 어려움\n불꽃 둘: 매우 어려움\n쉼: 쉬어 가는 판'];
   const hint = $('resourceHint');
   const title = document.createElement('strong');
-  title.textContent = key ? name + ' ' + (key === 'stars' ? totalStars(data) : data[key]).toLocaleString('ko-KR') : name;
-  hint.replaceChildren(title, description);
+  title.textContent = key ? name + ' ' + (value ? value() : key === 'stars' ? totalStars(data) : data[key]).toLocaleString('ko-KR') : name;
+  hint.replaceChildren(title, typeof about === 'function' ? about() : about);
   hint.hidden = false;
   resourceButton = button;
   button.setAttribute('aria-expanded', 'true');

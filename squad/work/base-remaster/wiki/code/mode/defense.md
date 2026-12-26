@@ -10,6 +10,7 @@ G03 selection and fixed-front admission; shared deterministic generation is supp
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `folkSize` | 공개 |  | 홀린 주민 한 무리의 사람 수(시작 병력에 비례) |
 | `initRaidFront` |  |  |  |
 | `planFolk` | 공개 |  | 홀린 주민 무리의 차례: 우두머리가 나오기 전에 모두 도착하도록 고르게 나눈다 |
 | `prepareRaidScreen` | 공개 |  | 수비대 · 장비 · 시설을 반영한 방어전 시작 상태를 만든다 |

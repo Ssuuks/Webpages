@@ -57,10 +57,12 @@ export function prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_S
 /* D8: stationary world. */
 const RAID_FRONT = Object.freeze({ spawnZ: 36, lineZ: -2 });
 
+/** 홀린 주민 한 무리의 사람 수(시작 병력에 비례). */
+export const folkSize = (folk, start) => Math.max(folk.min, Math.round(start * folk.frac));
 /** 홀린 주민 무리의 차례: 우두머리가 나오기 전에 모두 도착하도록 고르게 나눈다. 밤마다 좌우를 바꾼다(난수 없음). */
 export function planFolk(folk,{start,k,bossAt,spawnZ}) {
   if (!folk || !(folk.groups > 0)) return [];
-  const n = Math.max(folk.min, Math.round(start * folk.frac)), side = k % 2 ? 1 : -1;
+  const n = folkSize(folk, start), side = k % 2 ? 1 : -1;
   const last = bossAt - (spawnZ - folk.meetZ) / folk.speed - 1, span = Math.max(0, last - folk.first);
   return Array.from({ length: folk.groups }, (_, i) => ({
     n, at: folk.first + (folk.groups > 1 ? span * i / (folk.groups - 1) : 0),

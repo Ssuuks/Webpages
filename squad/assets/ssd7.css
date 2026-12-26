@@ -40,8 +40,8 @@ body #scrLanding{background-position:center,center calc(-1 * max(0px, min(138.5v
 #scrTown[data-static-village] .town-chips b::after{display:none}
 #scrTown[data-static-village] .town-chips span{font:650 14px/1.3 var(--ui-system-font);color:var(--ssd-muted)}
 #scrTown[data-static-village] .town-chips #townDay{display:inline}
-#scrTown[data-static-village] .town-chips #townPop{color:var(--ssd-text);font-variant-numeric:tabular-nums}
-.town-chips #townPop:empty{display:none}
+#townPop{justify-self:start;min-height:44px;margin:-10px 0 -12px;padding:0;border:0;background:none;color:var(--ssd-text);font:650 14px/1.3 var(--ui-system-font);font-variant-numeric:tabular-nums;text-align:left;text-shadow:inherit;text-decoration:underline dotted #ffffff80;text-underline-offset:4px;cursor:pointer}
+#townPop[hidden]{display:none}
 #scrTown[data-static-village] .town-chips{grid-template-columns:auto auto;column-gap:6px}
 #scrTown[data-static-village] .town-chips :is(b,#townPop){grid-column:1/-1}
 #scrTown[data-static-village] .town-next{display:none}
@@ -823,7 +823,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrRaid .raid-banner-copy h2{font:800 23px/1.2 var(--ui-system-font);color:#ffe099;margin:4px 0 0}
 #scrRaid .raid-banner-copy p{margin:0}
 #scrRaid .raid-readiness{margin:0;gap:5px}
-#scrRaid .raid-readiness div{padding:6px 2px;background:#102039;border-color:#3b5876}
+#scrRaid .raid-readiness button{padding:6px 2px;background:#102039;border-color:#3b5876}
 #scrRaid .raid-readiness span{color:#c8daed;font-size:12px}
 #scrRaid .raid-readiness b{font:750 18px/1.1 var(--ui-system-font);color:#ffe19b}
 #scrRaid .raid-action{padding:8px 10px;gap:3px 6px}
@@ -1155,13 +1155,15 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrRaid .raid-banner-copy h2{color:#fffdfa;text-shadow:0 2px 3px #010815}
 #scrRaid .raid-banner-copy p{color:#ffda7c;font:600 13px/1.4 var(--ui-system-font)}
 #scrRaid .raid-readiness{gap:0;padding:6px 0;border-block:1px solid #d9ecff30}
-#scrRaid .raid-readiness div{padding:2px;border:0;border-radius:0;background:none}
-#scrRaid .raid-readiness div+div{border-left:1px solid #d9ecff30}
+#scrRaid .raid-readiness button{padding:2px;border:0;border-radius:0;background:none}
+#scrRaid .raid-readiness button+button{border-left:1px solid #d9ecff30}
 #scrRaid .raid-box{color:#cbd6e6;font:500 13px/1.5 var(--ui-system-font)}
 #scrRaid .raid-box{padding:8px 0;border:0;border-top:1px solid #d9ecff20;border-radius:0;background:none}
 :is(#scrRaid,#scrRaidRes) .raid-line{padding:6px 0;border:0;border-radius:0;background:none;color:#dceaf8}
 
-#scrRaid .raid-readiness em{display:block;margin-top:2px;color:var(--ssd-muted);font:500 11px/1.3 var(--ui-system-font)}
+#scrRaid .raid-readiness button{min-height:48px;color:inherit;cursor:pointer}
+#scrRaid .raid-readiness button[aria-expanded=true] span{color:#ffda7c}
+#scrRaid .raid-readiness b{text-decoration:underline dotted #ffda7c80;text-underline-offset:4px}
 #scrRaid .raid-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 #scrRaid .raid-actions[hidden]{display:none}
 #scrRaid .raid-action{grid-template-columns:1fr;align-content:center;gap:1px;min-height:64px;padding:7px 10px;border:1px solid #45607c;border-radius:9px;background:#152740;color:#edf5ff;text-align:center}

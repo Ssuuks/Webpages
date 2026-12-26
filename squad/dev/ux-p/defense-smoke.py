@@ -35,6 +35,10 @@ def check(page):
             elif loc(until).is_visible():return
             else:page.wait_for_timeout(150)
     expect(loc('#townPop')).to_contain_text('주민')
+    loc('#townPop').tap()
+    for part in ['레벨에서 구한 사람','되찾은 지역에서 온 사람','밤 행렬에서 구한 사람']:
+        expect(loc('#resourceHint')).to_contain_text(part)
+    shot('village-folk'); loc('#townPop').tap(); expect(loc('#resourceHint')).to_be_hidden()
     shot('village-alarm')
     loc('#raidBand').tap()
     talk('#scrRaid')
@@ -59,6 +63,9 @@ def check(page):
     loc('#raidBand').tap()
     expect(loc('#rdAutoOdds')).to_contain_text('막을 확률')
     shot('late-night','#scrRaid')
+    for key in ['guard','gear','folk']:
+        loc(f'#scrRaid .raid-readiness [data-about="{key}"]').tap(); expect(loc('#resourceHint')).to_be_visible()
+    shot('late-folk'); loc('#rdTitle').tap(); expect(loc('#resourceHint')).to_be_hidden()
     loc('#rdTabs [data-panel="units"]').tap()
     picks=loc('#rdBody .rd-pick')
     expect(loc('#rdBody .rd-pick[aria-pressed="true"]')).to_have_count(2)

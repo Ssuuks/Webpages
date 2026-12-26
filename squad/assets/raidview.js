@@ -292,10 +292,10 @@ export function createRaidView(ctx) {
     $('rrBody').append(el('h3', '', won ? '받은 것' : '마을'), ul);
     return ul;
   }
-  function gains(ul, res) {
+  function gains(ul, res, joined = 0) {
     li(ul, rewardText({ ...res, woke: 0 }));
     if (res.bp) li(ul, `${BP[res.bp].name} 설계도를 얻었어요`);
-    if (res.woke) li(ul, `새 주민 +${res.woke}명 — 밤 행렬에 홀린 사람을 구했어요`);
+    if (res.woke) li(ul, `새 주민 +${res.woke}명${joined ? ` (함께 싸운 ${joined}명 포함)` : ''} — 밤 행렬에 홀린 사람을 구했어요`);
     for (const id of res.open || []) li(ul, `새 분대: ${CLASS[id].name} 합류`);
   }
   function lostLines(ul, info) {
@@ -332,10 +332,9 @@ export function createRaidView(ctx) {
     const won = s.phase === 'won', info = raidInfo(s.raid.c, s.raid.k), ul = resultBox(won);
     if (won) {
       result(RAID_LINES.won, true, s.hero?.id);
-      gains(ul, res);
+      gains(ul, res, s.folkJoined);
       const recs = Object.keys(res.rec).map((k) => REC[k]);
       if (recs.length) li(ul, `새 기록: ${recs.join(' · ')}`);
-      if (s.folkJoined) li(ul, `함께 싸운 주민 ${s.folkJoined}명`);
       li(ul, `남은 병력 ${s.squad.n}명 (나갈 때 ${(run && run.start) || s.squad.n}명)`);
     } else {
       result(RAID_LINES.lost, false, s.hero?.id);

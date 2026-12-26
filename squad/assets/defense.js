@@ -11,7 +11,7 @@ export { getDefenseLayout, getFacilityResultStats } from './facilities.js';
 import { RAID, raidK, raidRow, raidMix, raidTwist } from './core.js';
 import { MUTATIONS } from './roster.js';
 import { endedCycles } from './store.js';
-import { GUARD, CLASS, SQUAD_BP, BP, guardOn, guardReady, baseB, raidInfo, syncRaid } from './guard.js';
+import { GUARD, CLASS, SQUAD_BP, BP, guardOn, guardReady, baseB, raidFolk, raidInfo, syncRaid } from './guard.js';
 
 /* ---------- 수치 ---------- */
 export const DEF = {
@@ -98,7 +98,7 @@ export const autoCost = (d, B = baseB(d)) => up(B * DEF.auto);
 /* 자동으로 막았을 때 받는 것 — 직접 보상(guard.raidReward)의 몫 */
 export function sideReward(d, c, k, how, B = baseB(d)) {
   const W = DEF.reward[how];
-  return { coin: Math.round(GUARD.reward.coin * B * W.coin), parts: W.parts, woke: c <= 2 ? Math.round(GUARD.woke(raidK(k)) * W.woke) : 0 };
+  return { coin: Math.round(GUARD.reward.coin * B * W.coin), parts: W.parts, woke: Math.round(raidFolk(d, c) * W.woke) };
 }
 
 /* ---------- 진행에 맞추기(불러온 뒤 · 판 끝 — 멱등) ---------- */

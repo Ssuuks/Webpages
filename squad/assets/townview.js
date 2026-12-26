@@ -170,7 +170,8 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     root.dataset.phase=dayPhase(d).id;
     $('townStage').textContent=settled?biomeOf(P01_END).name:'정착 전'; // 첫 정착지(P01 끝 지역) 이름
     $('townDay').textContent=(townDay(d)+1)+'일째 · '+dayPhase(d).name;
-    $('townPop').textContent=settled?'주민 '+townPop(d).toLocaleString('ko')+'명'+(guardOn(d)?' · 수비대 '+guardN(d).toLocaleString('ko')+'명':''):'';
+    $('townPop').hidden=!settled;
+    $('townPop').textContent='주민 '+townPop(d).toLocaleString('ko')+'명'+(guardOn(d)?' · 수비대 '+guardN(d).toLocaleString('ko')+'명':'');
     const groups=villageGroups(d,flags);
     const groupAlert=g=>alertAt(alerts,g.id);
     $('townNext').textContent=settled?'마을에서 이용할 장소를 선택하세요':'';
