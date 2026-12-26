@@ -73,7 +73,7 @@
 | 후보 ID | 파일 | 지도 위치·역할 | 시각 기준 | 기존 장면 참조 | 생성 PNG 원본 |
 |---|---|---|---|---|---|
 | BG08-HQ-01 | [`space-town-hq-office-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-hq-office-v01.webp) | 왼쪽 위 본부 테라스 · 작전 지도·공지·회의 | V3 | 미배정; 기존 `story-town-hq.webp` 유지 | `exec-f9f9a43b-8b63-4adf-b9e6-a6d663bc0b24.png` · 게시판 깃발은 [약식 부대 문장](../../art-concepts/common-emblem/README.md)(남색·황금)을 참조해 재작화 |
-| BG08-TR-01 | [`space-town-training-yard-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-training-yard-v01.webp) | 본부 옆 야외 훈련 마당 | V3 | 미배정 | `exec-9938afb9-194c-401f-84b5-2d590a09b59d.png` |
+| BG08-TR-01 | [`space-town-training-yard-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-training-yard-v01.webp) | 본부 옆 야외 훈련 마당 | V3 | 미배정 | `exec-3c346134-402b-4750-9aef-2b8a21e277e4.png` |
 | BG08-ED-01 | [`space-town-dining-main-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-main-v01.webp) | 중심 광장 가장자리 · 공동 주방·식탁 정면 | V2→V3 연속 | 미배정 | `exec-1f6a53e2-c8a2-4995-b8e9-7253859f5c9c.png` |
 | BG08-ED-02 | [`space-town-dining-return-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-dining-return-v01.webp) | BG08-ED-01과 같은 방의 반대편 시점 후보 | V2→V3 연속 | 미배정 | `exec-a1bff176-71ee-461c-9620-ce665adc0e49.png` |
 | BG08-MED-01 | [`space-town-infirmary-v01.webp`](../../art-concepts/ap-vn-bg/town-space-candidates/v01/space-town-infirmary-v01.webp) | 광장 오른쪽 적십자 보건소 · 환자 침대·진료 | V3 | `scene:dawn2_2`는 기존 승인 연결; 후보는 대체 자동 적용 금지 | `exec-319820b5-a21c-4fe0-9ef9-e7f63d1ad524.png` |
