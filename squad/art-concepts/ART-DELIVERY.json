@@ -1498,11 +1498,12 @@
         "scene:br_mungchi_bond_01",
         "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_01",
         "source:squad/art-concepts/br-character/mungchi/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "작아진 빵 두 조각을 내밀며 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “자, 얼른 골라! 더 먹기 전에!” · 배경 town-plaza-bench. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 뭉치 1편.\n작아진 빵 두 조각을 내밀며 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_02.cg.main",
@@ -1517,11 +1518,12 @@
         "scene:br_mungchi_bond_02",
         "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_02",
         "source:squad/art-concepts/br-character/mungchi/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "사인 단독 CG는 제품 미채택. 기존 배우·지문·사인하는 흐름을 유지한다. 추후 별도 삽화가 필요하면 사인 글씨 자체보다 뭉치의 표정이나 행동을 살리는 연출을 검토. 하루·사고 미공개 및 지휘관 비식별."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “네 건 특별히 사인도 해 줄게.” · 배경 town-plaza-open. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 뭉치 2편.\n사인 단독 CG는 제품 미채택. 기존 배우·지문·사인하는 흐름을 유지한다. 추후 별도 삽화가 필요하면 사인 글씨 자체보다 뭉치의 표정이나 행동을 살리는 연출을 검토. 하루·사고 미공개 및 지휘관 비식별."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_03.cg.main",
@@ -1536,11 +1538,12 @@
         "scene:br_mungchi_bond_03",
         "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_03",
         "source:squad/art-concepts/br-character/mungchi/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "양동이를 알아차려 안도·머쓱함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “아으…… 진짜 무서웠다.” · 배경 town-night. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 뭉치 3편.\n양동이를 알아차려 안도·머쓱함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_04.cg.main",
@@ -1555,11 +1558,12 @@
         "scene:br_mungchi_bond_04",
         "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_04",
         "source:squad/art-concepts/br-character/mungchi/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "밤 벤치, 모자를 무릎에 두고 먼저 손을 잡음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “그러니까 꼭 돌아와. 알았지?” · 배경 town-night. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 뭉치 4편.\n밤 벤치, 모자를 무릎에 두고 먼저 손을 잡음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_05.cg.main",
@@ -1574,11 +1578,12 @@
         "scene:br_mungchi_bond_05",
         "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_05",
         "source:squad/art-concepts/br-character/mungchi/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "생활복, 편하게 기대어 옆자리를 두드림; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “자, 이리 와. 너도 좀 쉬어.” · 배경 town-dorm. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 뭉치 5편.\n생활복, 편하게 기대어 옆자리를 두드림; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_fox_bond_02.cg.main",
@@ -1593,11 +1598,12 @@
         "scene:br_fox_bond_02",
         "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_02",
         "source:squad/art-concepts/br-character/moru-sol/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "인형 소품과 당당한 표정에서 작은 미소; 기존 추천 후보 재검수; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “자, 지휘관도 하나 맡아요.” · 배경 town-dorm. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 모루 2편.\n인형 소품과 당당한 표정에서 작은 미소; 기존 추천 후보 재검수; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_fox_bond_03.cg.main",
@@ -1612,11 +1618,12 @@
         "scene:br_fox_bond_03",
         "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_03",
         "source:squad/art-concepts/br-character/moru-sol/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "복싱복과 가드를 올린 자신감 있는 모루; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “자, 한 대라도 맞히면 소원 하나 들어줄게요.” · 배경 town-training. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 모루 3편.\n복싱복과 가드를 올린 자신감 있는 모루; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_fox_bond_04.cg.main",
@@ -1631,11 +1638,12 @@
         "scene:br_fox_bond_04",
         "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_04",
         "source:squad/art-concepts/br-character/moru-sol/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "클래식 흑백 메이드복, 국밥집에서 장난스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “그래서, 어때요? 잘 어울려요?” · 배경 town-dining. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 모루 4편.\n클래식 흑백 메이드복, 국밥집에서 장난스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_fox_bond_05.cg.main",
@@ -1669,11 +1677,12 @@
         "scene:br_bori_bond_01",
         "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_01",
         "source:squad/art-concepts/br-character/bori/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "탁자의 그림을 보며 눈을 반짝임; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “잠깐만요. 아직 서른 장 정도 더 있어요!” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 보리 1편.\n탁자의 그림을 보며 눈을 반짝임; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_bori_bond_02.cg.main",
@@ -1688,11 +1697,12 @@
         "scene:br_bori_bond_02",
         "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_02",
         "source:squad/art-concepts/br-character/bori/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "오래된 환자 기록과 아련한 표정, 이름/환자 비식별; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “다들 이름이 있었고, 제가 잘 아는 분들이었어요.” · 배경 town-infirmary-window. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 보리 2편.\n오래된 환자 기록과 아련한 표정, 이름/환자 비식별; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_bori_bond_03.cg.main",
@@ -1707,11 +1717,12 @@
         "scene:br_bori_bond_03",
         "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_03",
         "source:squad/art-concepts/br-character/bori/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "특이한 반투명 허물을 품에 안고 행복해함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “평생 소중하게 간직할게요!” · 배경 town-infirmary. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 보리 3편.\n특이한 반투명 허물을 품에 안고 행복해함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_bori_bond_04.cg.main",
@@ -1726,11 +1737,12 @@
         "scene:br_bori_bond_04",
         "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_04",
         "source:squad/art-concepts/br-character/bori/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "청진기를 건넨 뒤 가까이 다가오는 근거리 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “……조금 빠르다고요?” · 배경 town-infirmary. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 보리 4편.\n청진기를 건넨 뒤 가까이 다가오는 근거리 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_bori_bond_05.cg.main",
@@ -1764,11 +1776,12 @@
         "scene:br_penguin_bond_01",
         "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_01",
         "source:squad/art-concepts/br-character/penguin/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "휴대 무전기 수신을 확인하며 활짝 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “무슨 일이냐고요? 없어요!” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 방울 1편.\n휴대 무전기 수신을 확인하며 활짝 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_02.cg.main",
@@ -1783,11 +1796,12 @@
         "scene:br_penguin_bond_02",
         "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_02",
         "source:squad/art-concepts/br-character/penguin/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "모자를 들어 눌린 머리를 들킨 민망한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “……정정합니다. 앞에서만 봐 주세요!” · 배경 town-dorm. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 방울 2편.\n모자를 들어 눌린 머리를 들킨 민망한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_03.cg.main",
@@ -1802,11 +1816,12 @@
         "scene:br_penguin_bond_03",
         "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_03",
         "source:squad/art-concepts/br-character/penguin/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "암호 메모·무전기, 진지한 척하다 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “와, 진짜 빨리 오셨다!” · 배경 town-plaza-bench. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 방울 3편.\n암호 메모·무전기, 진지한 척하다 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_04.cg.main",
@@ -1821,11 +1836,12 @@
         "scene:br_penguin_bond_04",
         "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_04",
         "source:squad/art-concepts/br-character/penguin/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "무전기를 가슴 가까이 들고 차분히 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “……수신 양호!” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 방울 4편.\n무전기를 가슴 가까이 들고 차분히 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_05.cg.main",
@@ -1840,11 +1856,12 @@
         "scene:br_penguin_bond_05",
         "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_05",
         "source:squad/art-concepts/br-character/penguin/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "노을 벤치에서 지휘관을 바라보며 행복하게 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “저한테는 그게 제일 좋은 소식인데요?” · 배경 town-plaza-bench. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 방울 5편.\n노을 벤치에서 지휘관을 바라보며 행복하게 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_cat_bond_02.cg.main",
@@ -1859,11 +1876,12 @@
         "scene:br_cat_bond_02",
         "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_02",
         "source:squad/art-concepts/br-character/cat/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "별 표시가 있는 수첩과 자랑스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “이쪽은 요약할 생각 없습니다. 헤헤.” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 쪽지 2편.\n별 표시가 있는 수첩과 자랑스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_cat_bond_03.cg.main",
@@ -1878,11 +1896,12 @@
         "scene:br_cat_bond_03",
         "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_03",
         "source:squad/art-concepts/br-character/cat/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "수정 흔적 종이 또는 밝은 미소; 감정 중심; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “반대 한 명. …접니다.” · 배경 town-hq. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 쪽지 3편.\n수정 흔적 종이 또는 밝은 미소; 감정 중심; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_cat_bond_04.cg.main",
@@ -1897,11 +1916,12 @@
         "scene:br_cat_bond_04",
         "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_04",
         "source:squad/art-concepts/br-character/cat/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "꽃밭에서 종이비행기를 날리며 환하게 웃음; 사복 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “이겼다!” · 배경 town-herb. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 쪽지 4편.\n꽃밭에서 종이비행기를 날리며 환하게 웃음; 사복 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_cat_bond_05.cg.main",
@@ -1916,11 +1936,12 @@
         "scene:br_cat_bond_05",
         "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_05",
         "source:squad/art-concepts/br-character/cat/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "축제 조명 아래 수첩과 환한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “내일은 회의가 없어도 만나러 가도 됩니까?” · 배경 town-lit. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 쪽지 5편.\n축제 조명 아래 수첩과 환한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_01.cg.main",
@@ -1935,11 +1956,12 @@
         "scene:br_eutteum_bond_01",
         "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_01",
         "source:squad/art-concepts/br-character/eutteum/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "거대 기계·계란과 진지한 불만; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “너 같은 사람들이 과학의 발전을 막는 거야.” · 배경 town-lab. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 으뜸 1편.\n거대 기계·계란과 진지한 불만; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_02.cg.main",
@@ -1954,11 +1976,12 @@
         "scene:br_eutteum_bond_02",
         "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_02",
         "source:squad/art-concepts/br-character/eutteum/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "해 질 녘 퍼즐 탁자와 즐거운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “내일 다시 하자.” · 배경 town-lab. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 으뜸 2편.\n해 질 녘 퍼즐 탁자와 즐거운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_03.cg.main",
@@ -1973,11 +1996,12 @@
         "scene:br_eutteum_bond_03",
         "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_03",
         "source:squad/art-concepts/br-character/eutteum/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "두 필체의 연구 수첩, 이름·사진 금지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “왜?” … “……뭐.” · 배경 town-lab. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 으뜸 3편.\n두 필체의 연구 수첩, 이름·사진 금지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_04.cg.main",
@@ -1992,11 +2016,12 @@
         "scene:br_eutteum_bond_04",
         "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_04",
         "source:squad/art-concepts/br-character/eutteum/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "연구 수첩과 미완 계획서, 굳은 손; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “……틀렸어. 처음부터 끝까지.” · 배경 town-lab. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 으뜸 4편.\n연구 수첩과 미완 계획서, 굳은 손; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_05.cg.main",
@@ -2011,11 +2036,12 @@
         "scene:br_eutteum_bond_05",
         "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_05",
         "source:squad/art-concepts/br-character/eutteum/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "계획서, 오만한 미소, 글자 UI 별도; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “영광인 줄 알아.” · 배경 town-lab. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 으뜸 5편.\n계획서, 오만한 미소, 글자 UI 별도; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_01.cg.main",
@@ -2030,11 +2056,12 @@
         "scene:br_click_bond_01",
         "source:squad/work/base-remaster/cast/click.md#br_click_bond_01",
         "source:squad/art-concepts/br-character/click/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "갸루피스와 밝은 표정, 근접 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “아, 여기 진짜 감동인데? 이 손!” · 배경 town-plaza-bench. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 딸깍 1편.\n갸루피스와 밝은 표정, 근접 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_02.cg.main",
@@ -2049,11 +2076,12 @@
         "scene:br_click_bond_02",
         "source:squad/work/base-remaster/cast/click.md#br_click_bond_02",
         "source:squad/art-concepts/br-character/click/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "낡은 패션 잡지와 천·장신구, 가까이 기울인 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “짜잔. 2호는 나야.” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 딸깍 2편.\n낡은 패션 잡지와 천·장신구, 가까이 기울인 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_03.cg.main",
@@ -2068,11 +2096,12 @@
         "scene:br_click_bond_03",
         "source:squad/work/base-remaster/cast/click.md#br_click_bond_03",
         "source:squad/art-concepts/br-character/click/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "처마 빗줄기, 젖은 앞머리와 솔직한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “아, 머리는 망했다.” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 딸깍 3편.\n처마 빗줄기, 젖은 앞머리와 솔직한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_04.cg.main",
@@ -2087,11 +2116,12 @@
         "scene:br_click_bond_04",
         "source:squad/work/base-remaster/cast/click.md#br_click_bond_04",
         "source:squad/art-concepts/br-character/click/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "생얼과 흐트러진 헤어, 생활복, 부끄러운 미소; 성인 외형 유지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “…뭐 어때. 너잖아.” · 배경 town-dorm. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 딸깍 4편.\n생얼과 흐트러진 헤어, 생활복, 부끄러운 미소; 성인 외형 유지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_05.cg.main",
@@ -2106,11 +2136,12 @@
         "scene:br_click_bond_05",
         "source:squad/work/base-remaster/cast/click.md#br_click_bond_05",
         "source:squad/art-concepts/br-character/click/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "노을 역광, 데이트복, 직접 시선과 자연스러운 미소; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “나 왜 떨리지?” · 배경 town-lit. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 딸깍 5편.\n노을 역광, 데이트복, 직접 시선과 자연스러운 미소; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.c1-p06.empty-suit.cg.main",
@@ -3183,11 +3214,12 @@
         "scene:br_fox_bond_01",
         "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_01",
         "source:squad/art-concepts/br-character/moru-sol/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “잠깐, 벌써 시작한 거예요?” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 모루 1편.\nA1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_nabi_bond_02.cg.main",
@@ -3202,11 +3234,12 @@
         "scene:br_nabi_bond_02",
         "source:squad/work/base-remaster/cast/nabi.md#br_nabi_bond_02",
         "source:squad/art-concepts/br-character/nabi/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “네 자리 저기.” · 배경 town-plaza-bench. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 나비 2편.\nA1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_puppy_bond_04.cg.main",
@@ -3221,11 +3254,373 @@
         "scene:br_puppy_bond_04",
         "source:squad/work/base-remaster/cast/puppy.md#br_puppy_bond_04",
         "source:squad/art-concepts/br-character/puppy/manifest.json",
-        "source:squad/art-concepts/br-character/manifest.json"
+        "source:squad/art-concepts/br-character/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “지금은 한 장도 못 팔아도 괜찮아요.” · 배경 town-market. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 짤랑 4편.\nA1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
+    },
+    {
+      "demandId": "demand.scene.br_nabi_bond_01.cg.main",
+      "assetKey": "scene.br_nabi_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "scene:br_nabi_bond_01",
+        "source:squad/work/base-remaster/cast/nabi.md#br_nabi_bond_01",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “너랑은 말이 잘 통하네.” · 배경 town-plaza-bench. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 나비 1편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_nabi_bond_03.cg.main",
+      "assetKey": "scene.br_nabi_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "scene:br_nabi_bond_03",
+        "source:squad/work/base-remaster/cast/nabi.md#br_nabi_bond_03",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “기다렸잖아.” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 나비 3편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_nabi_bond_04.cg.main",
+      "assetKey": "scene.br_nabi_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "scene:br_nabi_bond_04",
+        "source:squad/work/base-remaster/cast/nabi.md#br_nabi_bond_04",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “지휘관.” … “응. 됐어.” · 배경 town-plaza-bench. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 나비 4편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_nabi_bond_05.cg.main",
+      "assetKey": "scene.br_nabi_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "scene:br_nabi_bond_05",
+        "source:squad/work/base-remaster/cast/nabi.md#br_nabi_bond_05",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “……십 분만.” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 나비 5편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_cat_bond_01.cg.main",
+      "assetKey": "scene.br_cat_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "scene:br_cat_bond_01",
+        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_01",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “……저를 인원수에 넣지 않았군요.” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 쪽지 1편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_sprite_bond_01.cg.main",
+      "assetKey": "scene.br_sprite_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "scene:br_sprite_bond_01",
+        "source:squad/work/base-remaster/cast/sprite.md#br_sprite_bond_01",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “그건 너 가져. 제일 큰 거란 말이야.” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 이슬 1편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_sprite_bond_02.cg.main",
+      "assetKey": "scene.br_sprite_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "scene:br_sprite_bond_02",
+        "source:squad/work/base-remaster/cast/sprite.md#br_sprite_bond_02",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “아, 그건 나야. 매번 거기 나더라.” · 배경 p04-forest. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 이슬 2편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_sprite_bond_03.cg.main",
+      "assetKey": "scene.br_sprite_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "scene:br_sprite_bond_03",
+        "source:squad/work/base-remaster/cast/sprite.md#br_sprite_bond_03",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “……주인 있는 거였어?” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 이슬 3편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_sprite_bond_04.cg.main",
+      "assetKey": "scene.br_sprite_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "scene:br_sprite_bond_04",
+        "source:squad/work/base-remaster/cast/sprite.md#br_sprite_bond_04",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “고마워. 혼자 할 때보다 훨씬 좋다.” · 배경 p04-memorial-clean. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 이슬 4편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_sprite_bond_05.cg.main",
+      "assetKey": "scene.br_sprite_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "scene:br_sprite_bond_05",
+        "source:squad/work/base-remaster/cast/sprite.md#br_sprite_bond_05",
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “지휘관, 나한테 넌 이제 가족이야.” · 배경 p04-forest. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 이슬 5편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_newt_bond_01.cg.main",
+      "assetKey": "scene.br_newt_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "scene:br_newt_bond_01",
+        "source:squad/work/base-remaster/cast/newt.md#br_newt_bond_01",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “자네 잘 만났네. 아직 쉰 개쯤 남았거든!” · 배경 town-dining. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 영차 1편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_newt_bond_02.cg.main",
+      "assetKey": "scene.br_newt_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "scene:br_newt_bond_02",
+        "source:squad/work/base-remaster/cast/newt.md#br_newt_bond_02",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “어딜 가져가나! 이미 내 건데!” · 배경 town-workshop. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 영차 2편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_newt_bond_03.cg.main",
+      "assetKey": "scene.br_newt_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "scene:br_newt_bond_03",
+        "source:squad/work/base-remaster/cast/newt.md#br_newt_bond_03",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “……정말 나 주는 건가?” · 배경 town-night. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 영차 3편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_newt_bond_04.cg.main",
+      "assetKey": "scene.br_newt_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "scene:br_newt_bond_04",
+        "source:squad/work/base-remaster/cast/newt.md#br_newt_bond_04",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “허허…… 이거 참, 웃어야 하는데.” · 배경 town-workshop. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 영차 4편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_newt_bond_05.cg.main",
+      "assetKey": "scene.br_newt_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "scene:br_newt_bond_05",
+        "source:squad/work/base-remaster/cast/newt.md#br_newt_bond_05",
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “……나라도 괜찮겠어?” · 배경 town-plaza. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 영차 5편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_puppy_bond_01.cg.main",
+      "assetKey": "scene.br_puppy_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "scene:br_puppy_bond_01",
+        "source:squad/work/base-remaster/cast/puppy.md#br_puppy_bond_01",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “어머, 제가 구조받은 쪽이었죠?” · 배경 town-market. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 짤랑 1편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_puppy_bond_02.cg.main",
+      "assetKey": "scene.br_puppy_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "scene:br_puppy_bond_02",
+        "source:squad/work/base-remaster/cast/puppy.md#br_puppy_bond_02",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “아, 잠깐. 손부터 씻고 오세요.” · 배경 town-market. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 짤랑 2편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_puppy_bond_03.cg.main",
+      "assetKey": "scene.br_puppy_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "scene:br_puppy_bond_03",
+        "source:squad/work/base-remaster/cast/puppy.md#br_puppy_bond_03",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “내일은 네 번 와 주세요. 목표 매출이에요!” · 배경 town-market. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 짤랑 3편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_puppy_bond_05.cg.main",
+      "assetKey": "scene.br_puppy_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "scene:br_puppy_bond_05",
+        "source:squad/work/base-remaster/cast/puppy.md#br_puppy_bond_05",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/art-concepts/bond-cg/README.md"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "2026-12-26 아트디렉팅: 그릴 순간 “아, 오늘 사진도 아직 안 찍었네요!” · 배경 town-market. 구도·표정·금지는 squad/art-concepts/bond-cg/README.md의 짤랑 5편. 독립 CG 승인·납품 전 HOLD. 지휘관 비식별."
     },
     {
       "demandId": "demand.scene.c1-p06.celebration.cg.main",

@@ -7,14 +7,17 @@ import {VN_STILLS,poseVisual} from '../../assets/vn-pose.js';
 import {selectVNVisual} from '../../assets/vn-player.js';
 import {applySlots} from '../../tools/lib/vn-art-slots.mjs';
 import {C02_PREVIEW_REGIONS} from '../../assets/catalog/c02-vn.generated.js';
+import {appCatalog} from '../../assets/app/catalog.js';
+import {SCENES} from '../../assets/story.js';
+import {narrativeSceneId} from '../../assets/domain/scene.js';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const manifest=JSON.parse(read('work/base-remaster/narrative-intake.json'));
 test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,342);
- assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>e.source.approval==='VN-I02-user-approved-C1'));
+ assert.equal(defs.length,413);
+ assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily'].includes(e.source.approval)));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
   assert.ok(d.data.frames.every(f=>f.visual.background||f.visual.cg));
@@ -23,7 +26,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
   assert.ok(defs.some(d=>d.id===id),id);
  for(const id of ['br_cat_discover','br_sprite_discover','br_puppy_discover'])
   assert.ok(defs.some(d=>d.id==='narrative-scene:'+id),id);
- for(const id of ['br_mungchi_discover','br_newt_discover','br_nabi_bond_04','br_nabi_bond_05','br_nabi_camp_03','br_eutteum_discover'])
+ for(const id of ['br_mungchi_discover','br_newt_discover','br_eutteum_discover'])
   assert.ok(!defs.some(d=>d.id==='narrative-scene:'+id),id);
  const first=manifest.entries.find(e=>e.id==='prologue'),firstDef=defs.find(d=>d.id==='narrative-scene:prologue');
  const rows=parseSource(sourceBlock(read(first.source.path),first),first,manifest.voices);
@@ -41,9 +44,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 342 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 413 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,342);
+ assert.equal(manifest.entries.length,413);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -114,7 +117,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,1780);
+ assert.equal(frames.length,2204);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -356,7 +359,7 @@ test('daily continuations use the published save identity and keep their gamepla
  const facts=(c)=>[...(c.kind==='fact'?[c.fact]:[]),...(c.children??[]).flatMap(facts),...(c.child?facts(c.child):[])];
  const daily=defs.filter(d=>/^narrative-scene:br_[a-z]+_daily_\d+$/.test(d.id));
  const edges=daily.flatMap(d=>facts(d.data.condition).filter(f=>f.kind==='scene-seen'&&/_daily_\d+$/.test(f.id)));
- assert.equal(edges.length,151);
+ assert.equal(edges.length,109);
  assert.ok(edges.every(f=>f.id.startsWith('narrative-scene:')&&byId.has(f.id)));
  const second=byId.get('narrative-scene:br_mungchi_daily_02').data;
  assert.ok(facts(second.condition).some(f=>f.id==='narrative-scene:br_mungchi_daily_01'));
@@ -422,8 +425,8 @@ test('P01 settlement, optional dialogue and combat joining communicate distinct 
  assert.match(daily,/"value":115/);
  // Puppy joins in C02, so the rest of the chain may not wait for her line.
  const next=JSON.stringify(defs.br_mungchi_daily_05.condition);
- assert.match(next,/narrative-scene:br_mungchi_daily_03/);
- assert.doesNotMatch(next,/br_mungchi_daily_04/);
+ // Talks that open earlier never wait behind one that opens later; order comes from priority.
+ assert.doesNotMatch(next,/br_mungchi_daily_0/);
 });
 
 test('editorial key beats reuse admitted portrait/background keys and keep story conditions',()=>{
@@ -457,7 +460,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 4, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 6, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝인다"]];
+ const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);
@@ -571,4 +574,57 @@ test('a visible person keeps one side while speakers change, and close framing i
    previousActor=cast.find(a=>a.who===frame.who)?.who??(cast.length===1?cast[0].who:cast.find(a=>a.who===previousActor)?.who)??null;
   });
  }
+});
+
+test('all 55 bond episodes are published, titled, told by the commander and gated without early reveals',()=>{
+ const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.slice(16),d.data]));
+ const mates=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt','puppy','eutteum','click'];
+ for(const mate of mates)for(let n=1;n<=5;n++){
+  const id=`br_${mate}_bond_0${n}`,d=defs.get(id);
+  assert.ok(d,id);assert.doesNotMatch(d.title,/^br_/,id);
+  // The commander tells the story: no narration names them as a third person.
+  for(const f of d.frames)if(f.who==='narr'&&!/^‘/.test(f.text))assert.doesNotMatch(f.text,/지휘관(이|은|을|의|에게|과|도)(?=\s|$)|두 사람/,id+': '+f.text);
+  assert.ok(d.condition.children.some(c=>c.metric?.kind==='bond-stage'&&c.metric.id==='mate:'+mate&&c.value===n),id);
+ }
+ const seen=id=>defs.get(id).condition.children.filter(c=>c.fact?.kind==='scene-seen').map(c=>c.fact.id);
+ assert.deepEqual(seen('br_cat_bond_03'),['narrative-scene:deulkkak']);
+ assert.deepEqual(seen('br_newt_bond_04'),['narrative-scene:c02p04_evidence']);
+ assert.deepEqual(seen('br_puppy_bond_04'),['narrative-scene:lastline']);
+ const text=id=>defs.get(id).frames.map(f=>f.text).join('\n');
+ // How long Bangul was alone is never counted, and her answer finally comes from the commander.
+ assert.doesNotMatch(text('br_penguin_bond_04'),/사흘|\d+일/);
+ assert.match(text('br_penguin_bond_04'),/기지에 혼자 있을 때[\s\S]*수신 양호/);
+ for(const [id,line] of [['br_mungchi_bond_05',/너랑 같이하길 잘했다/],['br_fox_bond_02',/내 거예요/],['br_bori_bond_02',/다들 이름이 있었고/],['br_nabi_bond_05',/그냥 네 옆에 있고 싶어서/],
+  ['br_cat_bond_03',/한마디라도 했어야/],['br_cat_bond_05',/회의가 없어도 만나러/],['br_sprite_bond_04',/혼자 할 때보다 훨씬 좋다/],['br_sprite_bond_05',/넌 이제 가족이야/],
+  ['br_newt_bond_04',/마음 놓고 쉬어도 되겠군/],['br_puppy_bond_04',/무사히 집에 돌아갔으면/],['br_eutteum_bond_04',/그게 분해/],['br_click_bond_01',/우리 좀 귀엽지 않아/]])assert.match(text(id),line,id);
+ // The memorial scene keeps Iseul's running joke out.
+ assert.doesNotMatch(text('br_sprite_bond_04'),/기억할 것/);
+});
+test('every daily and campfire manuscript reaches the product, and a talk that opens later never holds back the rest',()=>{
+ const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.slice(16),d.data]));
+ const mates=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt','puppy','eutteum','click'];
+ for(const mate of mates){
+  const ids=[...read(`work/base-remaster/cast/${mate}.md`).matchAll(new RegExp(`^### (br_${mate}_(?:daily|camp)_\\w+)`,'gm'))].map(m=>m[1]);
+  // Chapter 2 plays this one on the main line, so it is not repeated at the campfire.
+  for(const id of ids)assert.equal(defs.has(id),id!=='br_cat_daily_19',id);
+  assert.equal(ids.filter(id=>id.includes('_camp_')).length,3,mate);
+ }
+ const leaves=c=>c.children?c.children.flatMap(leaves):[c];
+ const gate=d=>{let level=0;const more=new Set();
+  for(const c of leaves(d.condition)){
+   if(c.metric?.kind==='max-cleared-level')level=Math.max(level,c.value+(c.metric.cycle===2?115:0));
+   else if(c.metric?.kind==='bond-stage')more.add('bond:'+c.value);
+   else if(c.fact?.kind==='member-owned')more.add(c.fact.id);
+   else if(c.fact?.kind==='scene-seen'&&!/_daily_/.test(c.fact.id))more.add(c.fact.id);
+  }return {level,more};};
+ for(const [id,d] of defs)if(/_daily_/.test(id))for(const c of leaves(d.condition))if(c.fact?.kind==='scene-seen'&&/_daily_/.test(c.fact.id)){
+  const before=gate(defs.get(c.fact.id.slice(16))),self=gate(d);
+  // The village guard forms at L20, so guard-only talks may follow anything open by then.
+  assert.ok(before.level<=Math.max(self.level,20)&&[...before.more].every(x=>self.more.has(x)),`${id} waits behind ${c.fact.id}`);
+ }
+});
+test('no condition waits for a scene that does not exist',()=>{
+ const defs=appCatalog.list('narrative-scene'),known=new Set([...SCENES.map(s=>s.id),...defs.map(d=>d.id),...defs.map(narrativeSceneId)]);
+ const leaves=c=>c?.children?c.children.flatMap(leaves):c?.child?leaves(c.child):[c];
+ for(const d of defs)for(const c of leaves(d.data.condition))if(c?.fact?.kind==='scene-seen')assert.ok(known.has(c.fact.id),`${d.id} waits for ${c.fact.id}`);
 });

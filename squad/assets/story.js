@@ -483,11 +483,11 @@ export const BOND_LINES = {
     },
     {
       "text": "",
-      "need": "tape2"
+      "need": "narrative-scene:dawn2_2"
     },
     {
       "text": "",
-      "need": "tape2"
+      "need": "narrative-scene:dawn2_2"
     }
   ],
   "fox": [
@@ -598,8 +598,44 @@ export const BOND_LINES = {
       "text": "",
       "need": "narrative-scene:lastline"
     }
+  ],
+  "eutteum": [
+    {
+      "text": ""
+    },
+    {
+      "text": ""
+    },
+    {
+      "text": ""
+    },
+    {
+      "text": ""
+    },
+    {
+      "text": ""
+    }
+  ],
+  "click": [
+    {
+      "text": ""
+    },
+    {
+      "text": ""
+    },
+    {
+      "text": ""
+    },
+    {
+      "text": ""
+    },
+    {
+      "text": ""
+    }
   ]
 };
+/** 합류하기 전에도 이 장면을 본 뒤부터 모닥불에서 만나 인연을 쌓는 동료. */
+export const BOND_MEET = { click: 'narrative-scene:br_click_settle' };
 /* 광장 방문 문구는 신규 카탈로그 원고에서 재생한다. */
 // Plaza dialogue is sourced from the approved catalog manuscript.
 export const PLAZA_LINES = {
@@ -801,7 +837,7 @@ export const CAMP_LINES = {
         ]
       ],
       "big": 0,
-      "need": "tape2"
+      "need": "narrative-scene:dawn2_2"
     }
   ],
   "fox": [
@@ -1070,6 +1106,94 @@ export const CAMP_LINES = {
       ],
       "big": 0,
       "need": "narrative-scene:lastline"
+    }
+  ],
+  "eutteum": [
+    {
+      "q": "",
+      "a": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "big": 0
+    },
+    {
+      "q": "",
+      "a": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "big": 0
+    },
+    {
+      "q": "",
+      "a": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "big": 0
+    }
+  ],
+  "click": [
+    {
+      "q": "",
+      "a": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "big": 0
+    },
+    {
+      "q": "",
+      "a": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "big": 0
+    },
+    {
+      "q": "",
+      "a": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "big": 0
     }
   ]
 };

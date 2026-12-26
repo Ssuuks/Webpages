@@ -4,7 +4,7 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-시각 기준, 제작 원화와 작업 이력, 등록·납품 · 원본 166개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+시각 기준, 제작 원화와 작업 이력, 등록·납품 · 원본 167개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - **squad/**
   - **art-concepts/**
@@ -59,6 +59,8 @@
         - [README.md](../../../../art-concepts/bg3-sd-roster-v2/revision-v5/README.md)
       - **weapons/**
         - [README.md](../../../../art-concepts/bg3-sd-roster-v2/weapons/README.md)
+    - **bond-cg/**
+      - [README.md](../../../../art-concepts/bond-cg/README.md)
     - **br-boss/**
       - **bingsu/**
         - [DESIGN.md](../../../../art-concepts/br-boss/bingsu/DESIGN.md)

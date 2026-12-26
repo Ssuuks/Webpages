@@ -144,8 +144,8 @@ location: "마을 광장"
 cast: ["bori","cmd"]
 purpose: "취향 공유"
 conflictActionDecision: ["취향 공유","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
-lines: [{"who":"narr","text":"탁자 한가득 몬스터 그림이 펼쳐져 있다."},{"who":"bori","text":"어머, 지휘관님! 마침 잘 오셨어요."},{"who":"bori","text":"둘 중에 어느 쪽이 더 귀여워요?"},{"who":"narr","text":"눈이 큰 쪽 대신, 다리가 여섯 달린 쪽을 가리킨다."},{"who":"bori","text":"역시! 저도 얘가 더 귀엽다고 생각했어요."},{"who":"bori","text":"특히 이 다리요. 관절이 반대로 꺾이는 게 너무 귀엽지 않아요?"},{"who":"narr","text":"보리가 가방을 뒤적인다."},{"who":"bori","text":"그럼 얘랑 얘 중에서는요? 잠깐만요. 아직 서른 장 정도 더 있어요!"}]
-cue: "탁자에 펼친 그림과 눈을 반짝이는 보리. 중거리, 그림은 탁자에 두고 손가락 클로즈업 없이 표정과 선택 행동 중심."
+lines: [{"who":"narr","text":"탁자 한가득 몬스터 그림이 펼쳐져 있었다."},{"who":"bori","text":"어머, 지휘관님! 마침 잘 오셨어요."},{"who":"bori","text":"둘 중에 어느 쪽이 더 귀여워요?"},{"who":"narr","text":"눈이 큰 쪽 대신, 다리가 여섯 달린 쪽을 가리켰다."},{"who":"bori","text":"역시! 저도 얘가 더 귀엽다고 생각했어요."},{"who":"bori","text":"특히 이 다리요."},{"who":"bori","text":"관절이 반대로 꺾이는 게 너무 귀엽지 않아요?"},{"who":"narr","text":"보리가 가방을 뒤적였다."},{"who":"bori","text":"그럼 얘랑 얘 중에서는요?"},{"who":"bori","text":"잠깐만요. 아직 서른 장 정도 더 있어요!"}]
+cue: "그릴 순간: “잠깐만요. 아직 서른 장 정도 더 있어요!” / 화면: 탁자 가득 깔린 몬스터 그림 너머로 가방에서 그림 뭉치를 꺼내는 보리 / 표정: 눈이 반짝이는 신난 얼굴 / 주의: 앞에 놓인 그림은 다리 여섯 달린 녀석. 콩이의 실제 모습과 같게 그리지 않는다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 33
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 그림의 실제 적 모델과 맞지 않으면 소품 작화 후보로 제한."
@@ -172,9 +172,9 @@ cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 �
 location: "보건소 창가"
 cast: ["bori","cmd"]
 purpose: "과거와 탐구 계기"
-conflictActionDecision: ["과거와 탐구 계기","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
-lines: [{"who":"narr","text":"보리가 오래된 환자 기록을 한 장씩 정리한다."},{"who":"bori","text":"사고가 난 뒤였어요. 그때 저는 보건소에서 실습하던 학생이었어요."},{"who":"bori","text":"아무리 자도 피곤하다거나, 꿈에서 깨기 힘들다는 분들이 찾아오셨어요."},{"who":"bori","text":"그런데 아무도 이유를 몰랐어요. 평범한 수면 문제인 줄 알고 그냥 돌아가는 분들을 봤죠."},{"who":"narr","text":"보리의 시선이 낡은 기록 한 장에 멈춘다."},{"who":"bori","text":"늘 같은 시간에 오시던 분도 있었고, 올 때마다 간식을 챙겨 주시던 분도 있었어요."},{"who":"bori","text":"다들 이름이 있었고, 제가 잘 아는 분들이었어요."},{"who":"bori","text":"그래서 공부하기 시작했어요. 대체 무슨 일이 일어나고 있는 건지 알고 싶어서요."},{"who":"bori","text":"지금은…… 너무 좋아하게 된 것 같지만요."},{"who":"narr","text":"보리가 살짝 웃는다."}]
-cue: "오래된 환자 기록을 무릎이나 탁자에 둔 보리. 따뜻한 오후 햇살, 아련한 표정. 이름·환자 외형 비식별."
+conflictActionDecision: ["병명 칸이 빈 옛 기록과 메모를 발견함","이름을 아는 환자들이라 이유를 알고 싶었다고 말함","지휘관의 기록도 쓰고 있던 것을 들킴"]
+lines: [{"who":"narr","text":"보리가 오래된 환자 기록을 정리하고 있었다."},{"who":"narr","text":"한 장을 집어 들었다. 병명 칸이 비어 있었다."},{"who":"narr","text":"그 아래 작은 글씨. ‘곶감 두 개. 또 챙겨 주심.’"},{"who":"bori","text":"어머, 그건 제가 실습생 때 쓴 거예요."},{"who":"bori","text":"아무리 자도 피곤하다고 오신 분들이었어요."},{"who":"bori","text":"아무도 이유를 몰라서, 그냥 집으로 보내 드렸고요."},{"who":"narr","text":"보리의 시선이 낡은 기록 한 장에 멈췄다."},{"who":"bori","text":"다들 이름이 있었고, 제가 잘 아는 분들이었어요."},{"who":"bori","text":"무슨 일인지 알고 싶어서 공부하기 시작했어요."},{"who":"bori","text":"지금은…… 너무 좋아하게 된 것 같지만요."},{"who":"narr","text":"보리가 기록을 서랍에 넣었다. 맨 앞 장이 보였다."},{"who":"narr","text":"‘지휘관님. 괜찮다고 하시면 안 괜찮은 것.’"},{"who":"narr","text":"‘물 두 잔 드시면 졸린 것. 하품이 귀여우심.’"},{"who":"bori","text":"그, 그건 의료 기록이에요!"}]
+cue: "그릴 순간: “다들 이름이 있었고, 제가 잘 아는 분들이었어요.” / 화면: 기존 그림 유지(창가의 보리와 기록) / 표정: 그리워하는 잔잔한 웃음 / 주의: 기록 속 글자와 환자 얼굴은 읽히지 않게. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 45
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 실습 당시 의료진 판단, 보리 독자 진단/귀가 지시 아님. 첫 환자와 우락이 연결/인간 정체 확증 금지."
@@ -203,8 +203,8 @@ location: "보건소"
 cast: ["bori","cmd"]
 purpose: "특별한 선물과 애착"
 conflictActionDecision: ["특별한 선물과 애착","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
-lines: [{"who":"narr","text":"조사용으로 가져온 탈피 껍질을 건넨다."},{"who":"bori","text":"어머! 지휘관님, 오늘 제 생일인 거 어떻게 아셨어요?!"},{"who":"narr","text":"보리가 껍질을 두 손으로 받쳐 든다."},{"who":"bori","text":"세상에…… 이렇게 온전한 건 처음 봐요!"},{"who":"bori","text":"여기 보세요. 발가락 모양까지 그대로 남아 있어요!"},{"who":"narr","text":"조사용이라고 말하려다 입을 다문다."},{"who":"bori","text":"정말 감사합니다. 평생 소중하게 간직할게요!"},{"who":"narr","text":"보리가 껍질을 꼭 끌어안는다."}]
-cue: "상반신 중심, 특이한 관절과 여러 마디가 남은 반투명한 허물을 품에 안고 행복해하는 보리. 보석·사체·결정체 아님. 손 클로즈업 금지."
+lines: [{"who":"narr","text":"조사용으로 가져온 탈피 껍질을 건넸다."},{"who":"bori","text":"어머! 지휘관님, 오늘 제 생일인 거 어떻게 아셨어요?!"},{"who":"narr","text":"보리가 껍질을 두 손으로 받쳐 들었다."},{"who":"bori","text":"세상에…… 이렇게 온전한 건 처음 봐요!"},{"who":"bori","text":"여기 보세요. 발가락 모양까지 그대로 남아 있어요!"},{"who":"narr","text":"조사용이라고 말하려다 입을 다물었다."},{"who":"bori","text":"정말 감사합니다. 평생 소중하게 간직할게요!"},{"who":"narr","text":"보리가 껍질을 꼭 끌어안았다."}]
+cue: "그릴 순간: “평생 소중하게 간직할게요!” / 화면: 커다란 탈피 껍질을 두 팔로 꼭 끌어안은 보리 / 표정: 세상에서 제일 행복한 얼굴 / 주의: 껍질은 마른 허물. 피나 사체, 보석처럼 보이지 않게. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 30
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 생일이라는 장면 내 설정만, 실제 달력/아이템 지급/조사 해명 불필요."
@@ -233,8 +233,8 @@ location: "보건소"
 cast: ["bori","cmd"]
 purpose: "의학적 익숙함과 무자각 설렘"
 conflictActionDecision: ["의학적 익숙함과 무자각 설렘","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
-lines: [{"who":"narr","text":"보리가 청진기를 꺼낸다."},{"who":"bori","text":"자, 힘 빼세요. 숨 크게 들이마시고요."},{"who":"bori","text":"좋아요. 아주 건강한 소리네요."},{"who":"bori","text":"심장이 쉬지도 않고 하루에 십만 번 가까이 뛴다는 거 아세요? 생각해 보면 정말 신기하지 않아요?"},{"who":"narr","text":"청진기를 가리킨다."},{"who":"bori","text":"어머, 제 것도 들어 보고 싶으세요? 좋아요!"},{"who":"narr","text":"청진기를 받아 든다. 보리가 몸을 가까이한다."},{"who":"bori","text":"어때요? 잘 들려요?"},{"who":"narr","text":"맥박이 빠르다고 손짓한다."},{"who":"bori","text":"……조금 빠르다고요?"},{"who":"narr","text":"보리의 볼이 살짝 붉어진다."},{"who":"bori","text":"제가 너무 신나서 그런가 봐요. 헤헤."}]
-cue: "최우선 독립 CG. 청진기를 건넨 뒤 가까이 다가오는 근거리 POV, 기존 간호복, 옅은 홍조와 자연스러운 미소. 노출·성적 행위·손 접점 클로즈업 없음."
+lines: [{"who":"narr","text":"보리가 청진기를 꺼냈다."},{"who":"bori","text":"자, 힘 빼세요. 숨 크게 들이마시고요."},{"who":"bori","text":"좋아요. 아주 건강한 소리네요."},{"who":"bori","text":"심장이 하루에 십만 번 가까이 뛴다는 거 아세요?"},{"who":"bori","text":"쉬지도 않고요. 생각해 보면 정말 신기하지 않아요?"},{"who":"narr","text":"청진기를 가리켰다."},{"who":"bori","text":"어머, 제 것도 들어 보고 싶으세요? 좋아요!"},{"who":"narr","text":"청진기를 받아 들었다. 보리가 몸을 가까이했다."},{"who":"bori","text":"어때요? 잘 들려요?"},{"who":"narr","text":"맥박이 빠르다고 손짓했다."},{"who":"bori","text":"……조금 빠르다고요?"},{"who":"narr","text":"보리의 볼이 살짝 붉어졌다."},{"who":"bori","text":"제가 너무 신나서 그런가 봐요. 헤헤."}]
+cue: "그릴 순간: “……조금 빠르다고요?” / 화면: 내가 청진기를 귀에 꽂은 시점. 바로 앞까지 다가온 보리 / 표정: 옅은 홍조, 본인도 몰랐다는 놀람 / 주의: 청진기 닿는 곳을 확대하지 않는다. 간호복은 평소대로. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 36
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 정상 지휘관 검진과 보리의 일시적 설렘만. 지휘관의 비정상 맥박/정체 추론 금지."
@@ -263,8 +263,8 @@ location: "마을 벤치"
 cast: ["bori","cmd"]
 purpose: "형태와 무관한 애정"
 conflictActionDecision: ["형태와 무관한 애정","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
-lines: [{"who":"narr","text":"보리와 나란히 앉아 몬스터 그림을 펼쳐 본다."},{"who":"bori","text":"그러고 보니 지휘관님. 만약에 지휘관님도 좀비가 되시면 어떨까요?"},{"who":"narr","text":"보리가 잠깐 말을 멈춘다."},{"who":"bori","text":"저는 괜찮아요. 어떤 모습이 되셔도 지휘관님은 지휘관님인걸요."},{"who":"narr","text":"보리와 눈이 마주친다."},{"who":"bori","text":"눈이 하나 더 생겨도 좋고, 팔이 네 개가 돼도……."},{"who":"narr","text":"보리의 눈이 점점 반짝인다."},{"who":"bori","text":"……어? 오히려 좋은데요?"},{"who":"narr","text":"보리가 활짝 웃는다."},{"who":"bori","text":"아, 그래도 지금 모습도 정말 좋아해요!"}]
-cue: "노을 속 벤치에서 지휘관을 바라보며 웃는 보리. 그림은 무릎에. 지휘관 외형·변이·그림자·정체 암시 연출 금지."
+lines: [{"who":"narr","text":"보리와 나란히 앉아 몬스터 그림을 펼쳐 봤다."},{"who":"bori","text":"그러고 보니 지휘관님."},{"who":"bori","text":"만약에 지휘관님도 좀비가 되시면 어떨까요?"},{"who":"narr","text":"보리가 잠깐 말을 멈췄다."},{"who":"bori","text":"저는 괜찮아요."},{"who":"bori","text":"어떤 모습이 되셔도 지휘관님은 지휘관님인걸요."},{"who":"narr","text":"보리와 눈이 마주쳤다."},{"who":"bori","text":"눈이 하나 더 생겨도 좋고, 팔이 네 개가 돼도……."},{"who":"narr","text":"보리의 눈이 점점 반짝였다."},{"who":"bori","text":"……어? 오히려 좋은데요?"},{"who":"narr","text":"보리가 활짝 웃었다."},{"who":"bori","text":"아, 그래도 지금 모습도 정말 좋아해요!"}]
+cue: "그릴 순간: “……어? 오히려 좋은데요?” / 화면: 기존 그림 유지(벤치의 보리와 그림책) / 표정: 위로하다 진심으로 반한 얼굴 / 주의: 변한 지휘관의 모습을 그림에 넣지 않는다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 31
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 가정법 농담만. 직접 고백·관계 확정·지휘관 감정 확정 금지."
@@ -688,9 +688,9 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_13"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "bori"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
 condition: "settled(bori) AND 실제 현장 가능·비경보"
@@ -701,7 +701,7 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "귀여운 취향"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"이 아이는 화나면 몸이 동그래져요. 너무 귀엽지 않아요?"}]
+lines: [{"who":"narr","text":"보리가 그림 속 몬스터를 가리켰다."},{"who":"bori","text":"이 아이는 화나면 몸이 동그래져요."},{"who":"bori","text":"너무 귀엽지 않아요?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
@@ -766,9 +766,9 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_16"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "bori"
-status: "proposed"
+status: "approved"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
 condition: "settled(bori) AND 실제 현장 가능·비경보"
@@ -779,7 +779,7 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "개인적 즐거움"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"가끔은 아무 생각 없이 맛있는 거 먹는 게 제일 좋아요."}]
+lines: [{"who":"narr","text":"보리가 모처럼 수첩 없이 밥을 먹고 있었다."},{"who":"bori","text":"가끔은 아무 생각 없이 맛있는 거 먹는 게 제일 좋아요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"

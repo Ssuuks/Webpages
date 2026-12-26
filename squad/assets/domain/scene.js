@@ -3,7 +3,7 @@
 import * as C from '../chronicle.js';
 import {endedCycles,maxCycle,cycLevels} from '../store.js';
 import {reject,count,positive} from './progress.js';
-import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
+import {accepted,copy,frozen,record,token,narrativeProjection,own,legacyMate} from './narrative-context.js';
 import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
 /** 장면 기록(본 장면 · 대기 줄 · 이력)의 빈 상태를 만든다. */
 export const createScene=()=>frozen({seen:[],queue:[],history:{}});
@@ -22,10 +22,10 @@ function definition(id,catalog){
   return current?.data??null;
 }
 /** 장면을 재생할 제목 · 대사 · 배경음악을 꺼낸다(없으면 null). */
-export function catalogScenePresentation(id,catalog){
+export function catalogScenePresentation(id,catalog,history=null){
   const def=catalogEntry(id,catalog);
   if(!def)return null;
-  return {id,title:def.data.title,lines:def.data.frames,catalogVisual:true,...(def.data.bgm?{bgm:def.data.bgm}:{})};
+  return {id,title:def.data.title,lines:campReplayFrames(def.data,history)??def.data.frames,catalogVisual:true,...(def.data.bgm?{bgm:def.data.bgm}:{})};
 }
 export function scenePresentationList(catalog){
   return catalogEntries(catalog).map(x=>catalogScenePresentation(narrativeSceneId(x),catalog));
@@ -47,16 +47,26 @@ const read=(d,w,catalog)=>{
 };
 function entry(id,where,priority=0){return {id,sceneId:id,where:copy(where),priority,recall:false};}
 function pending(d,s,where,catalog){
-  const defs=catalogEntries(catalog);
+  const defs=catalogEntries(catalog), facts=read(d,where,catalog);   // one lookup for every candidate, not one per scene
   const out=[];
   for(const def of defs){
     const id=narrativeSceneId(def);
     if(where.only!==undefined&&id!==where.only)continue;   // one named scene of this event
-    if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,read(d,where,catalog)))
+    if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,facts))
       out.push(entry(id,where,def.data.priority));
   }
   // Stable source order for equal priority follows the catalog order.
   return out.sort((a,b)=>a.priority-b.priority);
+}
+// The actual answer is stored, not inferred from points or the question count.
+function campReplayFrames(def,history){
+  const choice=history?.choices?.['0'];
+  if(!def.camp||!['0','1'].includes(choice))return null;
+  const first=def.frames[0], selected=def.camp.choices[Number(choice)];
+  if(!first||!selected)return null;
+  const visual=copy(first.visual), cue=first.bgm?{bgm:first.bgm}:{};
+  return [...copy(def.frames),{who:'cmd',text:selected.choice,visual,...cue},
+    {who:first.who,text:selected.reply,visual,...cue}];
 }
 function frames(def,d,recall){return copy(recall?def.recallFrames??def.frames:def.frames);}
 function openPast(d,s,id,catalog){
@@ -143,6 +153,21 @@ export function reduceScene(state,ctx,cmd,catalog=null){
   if(ctx.receipt)return done(true);
   const idle=()=>active===null;
   switch(cmd.type){
+    case 'record-camp-answer': {
+      // Only a successful N02 answer may write this record. Do not expose it
+      // as a UI command, enqueue another scene, or award points a second time.
+      const mate=legacyMate(cmd.id);
+      if(ctx.internal!==true||!idle()||!mate||!count(cmd.index)||![0,1].includes(cmd.choice)||
+        ctx.relationship?.members?.[cmd.id]?.q!==cmd.index+1)return reject('INVALID_CAMP_RECORD');
+      const id='narrative-scene:br_'+mate+'_camp_'+String(cmd.index+1).padStart(2,'0');
+      const def=definition(id,catalog);
+      if(!def?.camp?.choices?.[cmd.choice])return reject('INVALID_CAMP_RECORD');
+      s.history[id]={sceneId:id,recall:false,read:true,skipped:false,omitted:false,choices:{'0':String(cmd.choice)}};
+      if(!s.seen.includes(id)){s.seen.push(id);events.push({type:'SceneSeen',id});}
+      s.queue=s.queue.filter(e=>e.id!==id);
+      events.push({type:'SceneCompleted',id,skipped:false});
+      return done();
+    }
     case 'enqueue-scenes': {
       if(!idle()||ctx.internal!==true||!whereValid(cmd.where,d)||!validContinuation(cmd.continuation??null,d))return reject('INVALID_TRIGGER');
       const released=reconcile(s,d,catalog,cmd.where,events);
@@ -182,11 +207,12 @@ export function reduceScene(state,ctx,cmd,catalog=null){
         if(p==='omit'||p==='defer')return reject(p==='omit'?'STALE_OCCURRENCE':'LOCKED');
         if(p==='recall')recall=true;
       }
-      const fs=frames(def,d,recall);
+      const campFrames=replay?campReplayFrames(def,s.history[cmd.id]):null;
+      const fs=campFrames??frames(def,d,recall);
       if(!Array.isArray(fs))return reject('INVALID_VARIANT');
       active={kind:'scene',occurrenceId:cmd.id,sessionId:cmd.sessionId,cursor:0,frames:fs,replay,recall,
         title:def.title,noise:false,band:null,
-        choices:replay?copy(s.history[cmd.id]?.choices??{}):{},followups:[],continuation:replay?null:pendingRoute(s)};
+        choices:replay&&!campFrames?copy(s.history[cmd.id]?.choices??{}):{},followups:[],continuation:replay?null:pendingRoute(s)};
       return done();
     }
   }

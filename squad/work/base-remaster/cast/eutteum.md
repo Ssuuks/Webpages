@@ -143,11 +143,11 @@ compactFallback: "다음에 침식으로 들어갈 땐 나도 데려가. 내 장
 
 ```yaml
 sceneID: "br_eutteum_bond_01"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=0 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[0] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[0]"
 event: "bond_01"
 condition: "joined(eutteum) AND syncBond 순서 p>=0 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -157,8 +157,8 @@ location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "과학의 적"
 conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"작업대 위에 거대한 기계와 삶은 계란 두 개가 놓여 있다."},{"who":"eutteum","text":"인류는 수천 년 동안 이 사소한 박피 공정을 수작업에 의존해 왔어. 기술적 정체의 전형이지."},{"who":"eutteum","text":"그 비생산적 관행을 오늘 종식시킨다."},{"who":"narr","text":"으뜸이 기계를 작동시킨다. 잠시 요란한 소리가 나더니 접시에 으깬 계란이 떨어진다."},{"who":"eutteum","text":"……산출물의 형상 보존에 다소 문제가 있군."},{"who":"narr","text":"지휘관이 남은 계란의 껍질을 손으로 벗겨 접시에 올린다."},{"who":"narr","text":"으뜸이 매끈한 계란과 기계를 번갈아 본다."},{"who":"eutteum","text":"너 같은 사람들이 과학의 발전을 막는 거야."}]
-cue: "CG 후보 P1: 거대 기계/으깬 계란/온전한 계란. 표정은 진지한 불만, 안전한 생활 발명"
+lines: [{"who":"narr","text":"작업대 위에 거대한 기계와 삶은 계란 두 개가 있었다."},{"who":"eutteum","text":"인류는 수천 년 동안 이 사소한 박피 공정을 수작업에 의존해 왔어."},{"who":"eutteum","text":"기술적 정체의 전형이지."},{"who":"eutteum","text":"그 비생산적 관행을 오늘 종식시킨다."},{"who":"narr","text":"기계가 요란하게 돌았다. 접시에 으깬 계란이 떨어졌다."},{"who":"eutteum","text":"……산출물의 형상 보존에 다소 문제가 있군."},{"who":"narr","text":"남은 계란을 손으로 까서 접시에 올렸다."},{"who":"narr","text":"으뜸이 매끈한 계란과 기계를 번갈아 봤다."},{"who":"eutteum","text":"너 같은 사람들이 과학의 발전을 막는 거야."}]
+cue: "그릴 순간: “너 같은 사람들이 과학의 발전을 막는 거야.” / 화면: 거대한 기계와 으깬 계란 접시, 그 옆 매끈한 계란. 팔짱 낀 으뜸 / 표정: 진지하게 억울한 얼굴 / 주의: 기계가 부서지거나 다친 표현 금지. 결과만 우습게. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 36
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
@@ -172,11 +172,11 @@ compactFallback: "기술적 정체의 전형이지. …너 같은 사람들이 �
 
 ```yaml
 sceneID: "br_eutteum_bond_02"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=10 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[1] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[1]"
 event: "bond_02"
 condition: "joined(eutteum) AND syncBond 순서 p>=10 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -186,8 +186,8 @@ location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "귀무가설"
 conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"으뜸이 지휘관 앞에 자체 제작한 퍼즐 상자를 놓는다. 옆에 봉인된 문제 묶음과 판정표가 있다."},{"who":"eutteum","text":"일반인의 추론 능력을 기준으로 난도를 조정했어. 네가 풀 수 있는지는 별개지만."},{"who":"narr","text":"지휘관이 첫 퍼즐을 예상보다 빠르게 완성한다."},{"who":"eutteum","text":"우연이라는 대립 설명을 배제하지 못했어. 통계적 유의성이 확보될 때까지 계속한다."},{"who":"narr","text":"으뜸이 처음부터 준비해 둔 문제 묶음을 펼친다. 지휘관이 문제를 풀 때마다 으뜸은 판정표를 확인한다."},{"who":"eutteum","text":"이번에는 공간적 추론. 그다음은 귀납. 문제 사이에 공통 해법은 없도록 했어."},{"who":"narr","text":"해가 저물고 마지막 퍼즐이 풀린다. 으뜸이 사전에 정해 둔 판정표를 대조한다."},{"who":"eutteum","text":"……귀무가설 기각."},{"who":"narr","text":"으뜸이 빈 종이를 끌어온다."},{"who":"eutteum","text":"내일 다시 하자."}]
-cue: "CG 후보 P1: 해 질 녘 퍼즐이 쌓인 탁자, 입가에 즐거운 미소. 실제 퍼즐 기능 불필요"
+lines: [{"who":"narr","text":"으뜸이 직접 만든 퍼즐 상자를 내 앞에 놓았다."},{"who":"eutteum","text":"일반인의 추론 능력을 기준으로 난도를 조정했어."},{"who":"eutteum","text":"네가 풀 수 있는지는 별개지만."},{"who":"narr","text":"첫 퍼즐을 금방 풀었다."},{"who":"eutteum","text":"우연이라는 대립 설명을 배제하지 못했어."},{"who":"eutteum","text":"통계적 유의성이 확보될 때까지 계속한다."},{"who":"narr","text":"으뜸이 미리 준비해 둔 문제 묶음을 펼쳤다."},{"who":"eutteum","text":"이번에는 공간적 추론. 그다음은 귀납."},{"who":"eutteum","text":"문제 사이에 공통 해법은 없도록 했어."},{"who":"narr","text":"해가 저물고 마지막 퍼즐이 풀렸다. 으뜸이 판정표를 봤다."},{"who":"eutteum","text":"……귀무가설 기각."},{"who":"narr","text":"으뜸이 빈 종이를 끌어왔다."},{"who":"eutteum","text":"내일 다시 하자."}]
+cue: "그릴 순간: “내일 다시 하자.” / 화면: 해 질 녘 퍼즐이 쌓인 탁자. 새 종이를 끌어당기며 이쪽을 보는 으뜸 / 표정: 숨기지 못한 즐거움, 살짝 올라간 입꼬리 / 주의: 판정표 글자는 읽히지 않게. 다정하게 풀어진 얼굴은 금지. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 49
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
@@ -201,11 +201,11 @@ compactFallback: "……귀무가설 기각. 내일 다시 하자."
 
 ```yaml
 sceneID: "br_eutteum_bond_03"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=30 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[2] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[2]"
 event: "bond_03"
 condition: "joined(eutteum) AND syncBond 순서 p>=30 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -215,8 +215,8 @@ location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "유일한 예외"
 conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"지휘관이 떨어진 오래된 연구 수첩을 집어 준다. 본문마다 다른 필체의 수정 표시가 빼곡하다."},{"who":"eutteum","text":"내 논문에 첨삭을 할 자격이 있었던 유일한 인간의 필적이야."},{"who":"eutteum","text":"어릴 때는 문제 하나를 내면 상대가 풀 때까지 기다렸지. 못 풀면 그걸 평생 기억하고 있었어."},{"who":"eutteum","text":"오만하고 독선적이었어. 사소한 논리적 비약 하나에도 논증 전체를 무효로 판정하곤 했지."},{"who":"narr","text":"지휘관이 으뜸을 빤히 바라본다."},{"who":"eutteum","text":"왜?"},{"who":"narr","text":"지휘관은 여전히 말없이 바라본다."},{"who":"eutteum","text":"……뭐."}]
-cue: "CG 후보 P1: 서로 다른 두 필체의 연구 수첩. 이름/사진/친구 외형 금지"
+lines: [{"who":"narr","text":"떨어진 연구 수첩을 주웠다. 다른 필체의 수정 표시가 빼곡했다."},{"who":"eutteum","text":"내 논문에 첨삭을 할 자격이 있었던 유일한 인간의 필적이야."},{"who":"eutteum","text":"어릴 때는 문제 하나를 내면 상대가 풀 때까지 기다렸지."},{"who":"eutteum","text":"못 풀면 그걸 평생 기억하고 있었어."},{"who":"eutteum","text":"오만하고 독선적이었어."},{"who":"eutteum","text":"사소한 논리적 비약 하나에도 논증 전체를 무효로 판정하곤 했지."},{"who":"narr","text":"으뜸을 빤히 바라봤다."},{"who":"eutteum","text":"왜?"},{"who":"narr","text":"계속 바라봤다."},{"who":"eutteum","text":"……뭐."}]
+cue: "그릴 순간: “왜?” … “……뭐.” / 화면: 빨간 수정 표시가 빼곡한 수첩을 든 으뜸을 빤히 보는 시점 / 표정: 영문을 모르는 얼굴 / 주의: 친구의 이름, 사진, 모습 금지. 필체 두 종류만 구분되게. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 33
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
@@ -230,11 +230,11 @@ compactFallback: "오만하고 독선적이었어. 사소한 논리적 비약도
 
 ```yaml
 sceneID: "br_eutteum_bond_04"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=60 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[3] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[3]"
 event: "bond_04"
 condition: "joined(eutteum) AND syncBond 순서 p>=60 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -243,9 +243,9 @@ cycleLStars: "C2 엔딩 지급 후 실제 소유; 늦은 해금 허용"
 location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "인류 최대의 손실"
-conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"연구 수첩의 오래된 문제 옆에 으뜸이 새로운 식을 적다가 멈춘다."},{"who":"eutteum","text":"초기 침식 때 행방이 묘연해졌어. 그 인간 말이야."},{"who":"eutteum","text":"개인적인 애착을 배제하고 평가해도 인류에게 막대한 지적 자산의 손실이었지."},{"who":"eutteum","text":"내가 몇 년 동안 해결하지 못한 문제를, 그 애라면 하루 만에 풀었을지도 몰라."},{"who":"eutteum","text":"그랬다면 훨씬 많은 사람이 살아 돌아올 수 있었겠지."},{"who":"narr","text":"으뜸이 수정 표시 하나에 손을 얹는다."},{"who":"eutteum","text":"그게 분해."},{"who":"narr","text":"지휘관은 옆에 놓인 미완성 연구 계획서를 으뜸 앞으로 밀어 준다. 으뜸이 한동안 그것을 바라본다."},{"who":"eutteum","text":"……알아. 미해결이라는 판정은 불가능하다는 증명이 아니니까."},{"who":"narr","text":"으뜸이 수첩을 닫지 않고 계획서를 그 옆에 놓는다."}]
-cue: "CG P1: 연구 수첩과 미완 계획서. 무표정·굳은 손, 눈물/위로 강요 없음"
+conflictActionDecision: ["행방을 모르는 옛 친구의 빈자리를 분해함","지휘관이 대신 문제를 풀어 봄","틀린 답을 첨삭하고 계획서를 다시 편다"]
+lines: [{"who":"narr","text":"으뜸이 오래된 연구 수첩에 새 식을 적다 멈췄다."},{"who":"eutteum","text":"초기 침식 때 행방이 묘연해졌어. 이 필적의 주인 말이야."},{"who":"eutteum","text":"애착을 배제하고 평가해도 막대한 지적 자산의 손실이지."},{"who":"eutteum","text":"내가 몇 년째 못 푼 문제를 하루 만에 풀었을지도 몰라."},{"who":"eutteum","text":"그랬다면 훨씬 많은 사람이 살아 돌아왔겠지."},{"who":"narr","text":"으뜸이 수정 표시 하나에 손을 얹었다."},{"who":"eutteum","text":"그게 분해."},{"who":"narr","text":"빈 종이를 끌어와 그 문제를 풀어 봤다."},{"who":"eutteum","text":"……틀렸어. 처음부터 끝까지."},{"who":"narr","text":"으뜸이 내 종이를 빼곡하게 고쳤다."},{"who":"narr","text":"수첩의 수정 표시와 똑같은 모양이었다."},{"who":"narr","text":"미완성 연구 계획서를 으뜸 앞으로 밀었다."},{"who":"eutteum","text":"……알아. 미해결은 불가능하다는 증명이 아니니까."},{"who":"narr","text":"으뜸이 수첩을 닫지 않고 계획서를 그 옆에 놓았다."},{"who":"eutteum","text":"내일은 덜 틀려 와."}]
+cue: "그릴 순간: “……틀렸어. 처음부터 끝까지.” / 화면: 오래된 수첩과 내 종이가 나란히. 같은 모양의 빨간 표시를 그어 내려가는 으뜸의 손과 얼굴 / 표정: 무표정에 가까운 집중, 눈만 조금 풀렸다 / 주의: 눈물과 위로 금지. 두 종이의 표시가 같은 모양으로 보여야 한다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 46
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
@@ -259,11 +259,11 @@ compactFallback: "내가 몇 년 동안 해결하지 못한 문제를, 그 애�
 
 ```yaml
 sceneID: "br_eutteum_bond_05"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=100 AND C2 엔딩 완료"
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "신규 BOND_LINES.eutteum[4] 후보; 점수 need 기존 배열"
+status: "approved"
+runtimeMapping: "BOND_LINES.eutteum[4]"
 event: "bond_05"
 condition: "joined(eutteum) AND syncBond 순서 p>=100 AND C2 엔딩 완료"
 requiredJoins: ["eutteum"]
@@ -272,9 +272,9 @@ cycleLStars: "C2 엔딩 지급 후 실제 소유; 늦은 해금 허용"
 location: "안전한 작업대/초상·지문"
 cast: ["narr","eutteum"]
 purpose: "PROJECT SALUS"
-conflictActionDecision: ["구체 사건/소품","으뜸의 판단과 행동","상대 반응 및 으뜸의 선택"]
-lines: [{"who":"narr","text":"으뜸이 지휘관을 작업대로 부른다. 새 표지가 씌워진 계획서가 놓여 있다."},{"who":"narr","text":"표지: PROJECT SALUS / 인류 구원 계획 — REVISION II / 총괄 설계: 천재 으뜸 / 공동 책임자: 지휘관 / 최종 목표: 인류의 완전한 구원."},{"who":"eutteum","text":"인간의 지적 능력에는 분명 한계가 존재해. 나 역시 예외일 수는 없지."},{"who":"eutteum","text":"하지만 너는 내 능력의 한계를 한 번도 전제한 적이 없더군."},{"who":"eutteum","text":"그 비합리적인 신뢰를 내 계획의 공리로 채택하기로 했어."},{"who":"narr","text":"으뜸이 공동 책임자 항목을 손가락으로 짚는다."},{"who":"eutteum","text":"네 판단이 내 결론과 일치하리라는 보장은 없어. 합의에 실패하면 다시 논증하면 돼."},{"who":"narr","text":"처음 만났을 때와 똑같은, 오만한 미소를 짓는다."},{"who":"eutteum","text":"영광인 줄 알아. 인류 역사상 최초로 나와 동등한 책임을 지게 된 인간이니까."}]
-cue: "A1 핵심 CG P0: 계획서가 중심, 으뜸의 손과 오만한 미소, 지휘관 비식별 POV. 글자는 UI 별도. REVISION I의 내용/책임자 추정 금지"
+conflictActionDecision: ["공동 책임자로 지휘관을 적은 계획서를 보여 줌","무한한 신뢰를 계획의 공리로 채택함","틀리면 다시 논증하자며 책임을 나눔"]
+lines: [{"who":"narr","text":"으뜸이 나를 작업대로 불렀다. 계획서에 새 표지가 씌워져 있었다."},{"who":"narr","text":"‘PROJECT SALUS — 인류 구원 계획. REVISION II.’"},{"who":"narr","text":"‘총괄 설계: 천재 으뜸. 공동 책임자: 지휘관.’"},{"who":"narr","text":"‘최종 목표: 인류의 완전한 구원.’"},{"who":"eutteum","text":"인간의 지적 능력에는 분명 한계가 존재해. 나 역시 예외일 수는 없지."},{"who":"eutteum","text":"하지만 너는 내 능력의 한계를 한 번도 전제한 적이 없더군."},{"who":"eutteum","text":"그 비합리적인 신뢰를 내 계획의 공리로 채택하기로 했어."},{"who":"narr","text":"으뜸이 ‘공동 책임자’를 손가락으로 짚었다."},{"who":"eutteum","text":"네 판단이 내 결론과 일치하리라는 보장은 없어."},{"who":"eutteum","text":"합의에 실패하면 다시 논증하면 돼."},{"who":"narr","text":"계획서를 넘겼다. 내 이름이 적힌 쪽마다 벌써 빨간 수정 표시가 있었다."},{"who":"narr","text":"처음 만났을 때와 똑같은, 오만한 미소였다."},{"who":"eutteum","text":"영광인 줄 알아."},{"who":"eutteum","text":"인류 역사상 최초로 나와 동등한 책임을 지게 된 인간이니까."}]
+cue: "그릴 순간: “영광인 줄 알아.” / 화면: 표지를 씌운 계획서를 이쪽으로 내미는 으뜸. 한 장이 넘어가 빨간 수정 표시가 보인다 / 표정: 첫 만남과 똑같은 오만한 송곳니 미소 / 주의: 상냥한 얼굴로 바꾸지 않는다. 표지 글자는 화면 글로 처리하고 그림에는 넣지 않는다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 54
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
@@ -291,10 +291,10 @@ compactFallback: "그 비합리적인 신뢰를 내 계획의 공리로 채택�
 
 ```yaml
 sceneID: "br_eutteum_camp_01"
-placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+placement: {"state":"approved","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 effectiveCondition: "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=0"
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "CAMP_LINES.eutteum[0] 신규 후보"
 event: "camp"
 condition: "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=0"
@@ -320,10 +320,10 @@ big: 0
 
 ```yaml
 sceneID: "br_eutteum_camp_02"
-placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+placement: {"state":"approved","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 effectiveCondition: "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=1"
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "CAMP_LINES.eutteum[1] 신규 후보"
 event: "camp"
 condition: "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=1"
@@ -349,10 +349,10 @@ big: 0
 
 ```yaml
 sceneID: "br_eutteum_camp_03"
-placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+placement: {"state":"approved","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 effectiveCondition: "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=2"
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "CAMP_LINES.eutteum[2] 신규 후보"
 event: "camp"
 condition: "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=2"
@@ -381,9 +381,9 @@ NPC 정착 이후 실제 현장 조건 충족 시 아래 생활 원고 이용 �
 
 ```yaml
 sceneID: "br_eutteum_daily_01"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -394,7 +394,7 @@ location: "숙소/밤"
 cast: ["eutteum"]
 purpose: "아침의 결손"
 conflictActionDecision: ["아침의 결손","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"인지 처리 능력이 유의미하게 저하됐군. 수면이라는 비생산적 행위가 불가피하겠어."}]
+lines: [{"who":"narr","text":"으뜸이 같은 줄을 세 번째 읽고 있었다."},{"who":"eutteum","text":"인지 처리 능력이 유의미하게 저하됐군."},{"who":"eutteum","text":"수면이라는 비생산적 행위가 불가피하겠어."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -407,9 +407,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_02"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -420,7 +420,7 @@ location: "작업대/정리"
 cast: ["eutteum"]
 purpose: "서랍의 철학"
 conflictActionDecision: ["서랍의 철학","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"상호 배타성과 완전성을 동시에 만족시키는 분류 체계라니, 일상용품에 요구하기엔 가혹하군. 그래서 잔여 범주를 만들었어. …기타 서랍 말이야."}]
+lines: [{"who":"narr","text":"으뜸이 서랍마다 이름표를 붙이고 있었다."},{"who":"eutteum","text":"상호 배타성과 완전성을 모두 갖춘 분류 체계라니."},{"who":"eutteum","text":"일상용품에 요구하기엔 가혹하군."},{"who":"eutteum","text":"그래서 잔여 범주를 만들었어."},{"who":"eutteum","text":"…기타 서랍 말이야."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -433,9 +433,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_03"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -446,7 +446,7 @@ location: "광장/비 가능 시"
 cast: ["eutteum"]
 purpose: "날씨 예보"
 conflictActionDecision: ["날씨 예보","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"강수 확률과 강수량을 혼동하지 마. 우산을 가져올지 말지는 별개의 의사결정 문제야."}]
+lines: [{"who":"narr","text":"하늘을 보며 우산을 챙길지 망설였다."},{"who":"eutteum","text":"강수 확률과 강수량을 혼동하지 마."},{"who":"eutteum","text":"우산을 가져올지 말지는 별개의 의사결정 문제야."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -459,9 +459,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_04"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -472,7 +472,7 @@ location: "마을길/걷기"
 cast: ["eutteum"]
 purpose: "산책"
 conflictActionDecision: ["산책","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"목적지 없는 이동은 비효율적이야. …오늘은 주변 환경에 대한 비구조화 관측을 실시하지."}]
+lines: [{"who":"narr","text":"으뜸이 마을길을 천천히 걷고 있었다."},{"who":"eutteum","text":"목적지 없는 이동은 비효율적이야."},{"who":"eutteum","text":"…오늘은 주변 환경에 대한 비구조화 관측을 실시하지."},{"who":"narr","text":"산책이었다."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -485,9 +485,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_05"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -498,7 +498,7 @@ location: "식탁/자기 간식"
 cast: ["eutteum"]
 purpose: "간식 분배"
 conflictActionDecision: ["간식 분배","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"균등 분배와 공정한 분배는 동치가 아니야. 내가 두 개를 발명했으니 두 개 더 먹는 건 공정하지."}]
+lines: [{"who":"narr","text":"으뜸이 간식 접시를 자기 앞으로 당겼다."},{"who":"eutteum","text":"균등 분배와 공정한 분배는 동치가 아니야."},{"who":"eutteum","text":"이 간식은 내가 발명했어. 내가 두 개 더 먹는 게 공정하지."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -511,9 +511,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_06"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -524,7 +524,7 @@ location: "작업대/종이"
 cast: ["eutteum"]
 purpose: "빈 종이"
 conflictActionDecision: ["빈 종이","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"완성된 책보다 빈 종이가 좋아. 전자는 타인의 결론이고 후자는 내 가능성이니까."}]
+lines: [{"who":"narr","text":"으뜸이 빈 종이를 가지런히 쌓았다."},{"who":"eutteum","text":"완성된 책보다 빈 종이가 좋아."},{"who":"eutteum","text":"전자는 타인의 결론이고 후자는 내 가능성이니까."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -537,9 +537,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_07"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -550,7 +550,7 @@ location: "광장"
 cast: ["eutteum"]
 purpose: "좋은 질문"
 conflictActionDecision: ["좋은 질문","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"논증의 전제부터 성립하지 않는데 결론에 반박할 필요가 있나? Non sequitur. …그래도 질문 자체는 흥미롭군."}]
+lines: [{"who":"narr","text":"주민의 질문에 으뜸이 고개를 저었다."},{"who":"eutteum","text":"전제부터 성립하지 않는데 결론에 반박할 필요가 있나?"},{"who":"eutteum","text":"Non sequitur."},{"who":"eutteum","text":"…그래도 질문 자체는 흥미롭군."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -563,9 +563,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_08"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -576,7 +576,7 @@ location: "작업대/본인 메모 정정 장면"
 cast: ["eutteum"]
 purpose: "정정"
 conflictActionDecision: ["정정","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"내 지적 우월성과 판단의 무오류성은 별개의 명제야. 이번에는 내가 틀렸어."}]
+lines: [{"who":"narr","text":"으뜸이 자기 메모에 빨간 줄을 그었다."},{"who":"eutteum","text":"내 지적 우월성과 판단의 무오류성은 별개의 명제야."},{"who":"eutteum","text":"이번에는 내가 틀렸어."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -589,9 +589,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_09"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -602,7 +602,7 @@ location: "안전한 모형 시험"
 cast: ["eutteum"]
 purpose: "재현성"
 conflictActionDecision: ["재현성","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"재현성이 확보되지 않은 단발성 성공을 성과라고 부르는 건 학문적 모독이야."}]
+lines: [{"who":"narr","text":"으뜸의 모형이 한 번 날고는 다시 날지 않았다."},{"who":"eutteum","text":"재현되지 않는 단발성 성공은 성과가 아니야."},{"who":"eutteum","text":"그걸 성과라고 부르는 건 학문적 모독이지."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -615,9 +615,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_10"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -628,7 +628,7 @@ location: "어질러진 작업대"
 cast: ["eutteum"]
 purpose: "귀류"
 conflictActionDecision: ["귀류","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"정리란 눈에 보이는 물건을 전부 없애는 거라고? 그 정의대로라면 작업대를 통째로 버리는 게 최적해잖아. Reductio ad absurdum. 정의부터 다시 해."}]
+lines: [{"who":"narr","text":"어질러진 작업대를 치우려 하자 으뜸이 막았다."},{"who":"eutteum","text":"정리가 눈에 보이는 물건을 전부 없애는 거라고?"},{"who":"eutteum","text":"그렇다면 작업대를 통째로 버리는 게 최적해잖아."},{"who":"eutteum","text":"Reductio ad absurdum. 정의부터 다시 해."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 9
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -641,9 +641,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_11"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -654,7 +654,7 @@ location: "광장/음악 있는 경우"
 cast: ["eutteum"]
 purpose: "음악"
 conflictActionDecision: ["음악","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"박자도 정확한데 왜 여기서 다시 듣고 싶어지는 거지? 구조 분석으로 선호를 완전히 설명할 수는 없군."}]
+lines: [{"who":"narr","text":"광장에 음악이 흐르자 으뜸이 걸음을 멈췄다."},{"who":"eutteum","text":"박자도 정확한데 왜 여기서 다시 듣고 싶어지는 거지?"},{"who":"eutteum","text":"구조 분석으로 선호를 완전히 설명할 수는 없군."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -667,9 +667,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_12"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -680,7 +680,7 @@ location: "숙소/읽기"
 cast: ["eutteum"]
 purpose: "독서"
 conflictActionDecision: ["독서","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"각주가 본문보다 길어. 아주 건전한 지적 태도야. 저자가 본문에 쓸 말을 지나치게 아꼈군."}]
+lines: [{"who":"narr","text":"으뜸이 두꺼운 책의 맨 아래만 읽고 있었다."},{"who":"eutteum","text":"각주가 본문보다 길어. 아주 건전한 지적 태도야."},{"who":"eutteum","text":"저자가 본문에 쓸 말을 지나치게 아꼈군."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -693,9 +693,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_13"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -706,7 +706,7 @@ location: "책/책갈피"
 cast: ["eutteum"]
 purpose: "책갈피"
 conflictActionDecision: ["책갈피","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"페이지를 접는 것은 가역적 표지법이 아니야. 종이가 반론을 제기할 수 없다는 점이 유감이군."}]
+lines: [{"who":"narr","text":"책장 귀퉁이를 접으려다 으뜸과 눈이 마주쳤다."},{"who":"eutteum","text":"페이지를 접는 건 가역적 표지법이 아니야."},{"who":"eutteum","text":"종이가 반론을 제기할 수 없다는 점이 유감이군."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -719,10 +719,10 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_14"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"actualReadRequired":["br_eutteum_bond_02"],"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"actualReadRequired":["br_eutteum_bond_02"],"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 effectiveCondition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보 AND 인연2 실제 열람 AND joined(eutteum)"
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보 AND 인연2 실제 열람"
@@ -733,7 +733,7 @@ location: "작업대/인연2 열람 이후"
 cast: ["eutteum"]
 purpose: "손님"
 conflictActionDecision: ["손님","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"용건이 없다면 실험실을 방문할 필요도 없지. …네 경우에는 예외로 분류해 둘게."}]
+lines: [{"who":"narr","text":"볼일도 없이 작업대에 들렀다."},{"who":"eutteum","text":"용건이 없다면 실험실을 방문할 필요도 없지."},{"who":"eutteum","text":"…네 경우에는 예외로 분류해 둘게."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -746,9 +746,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_15"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -759,7 +759,7 @@ location: "작업대→식사"
 cast: ["eutteum"]
 purpose: "점심 휴전"
 conflictActionDecision: ["점심 휴전","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"생리적 필요를 충족시키고 돌아온다. 내 부재중에 지적 퇴행을 일으키지 않도록 해."}]
+lines: [{"who":"narr","text":"배에서 소리가 나자 으뜸이 펜을 내려놓았다."},{"who":"eutteum","text":"생리적 필요를 충족시키고 돌아온다."},{"who":"eutteum","text":"내 부재중에 지적 퇴행을 일으키지 않도록 해."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -772,9 +772,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_16"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"eutteum","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"eutteum","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -785,7 +785,7 @@ location: "개인 수첩/실제 입력 없음"
 cast: ["eutteum"]
 purpose: "비밀번호"
 conflictActionDecision: ["비밀번호","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"내 이름이 비밀번호일 것이라는 가설은 합리적이야. 그래서 다른 것으로 정했지."}]
+lines: [{"who":"narr","text":"으뜸의 수첩에 작은 자물쇠가 달려 있었다."},{"who":"eutteum","text":"내 이름이 비밀번호일 것이라는 가설은 합리적이야."},{"who":"eutteum","text":"그래서 다른 것으로 정했지."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -798,9 +798,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_17"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -811,7 +811,7 @@ location: "모형/전시"
 cast: ["eutteum"]
 purpose: "대조군"
 conflictActionDecision: ["대조군","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"내가 만든 것과 만들지 않은 것을 구분해 둬. 성능의 차이가 아니라 평가의 출발점이 다르니까."}]
+lines: [{"who":"narr","text":"으뜸이 모형마다 ‘내가 만든 것’이라는 표를 붙였다."},{"who":"eutteum","text":"내가 만든 것과 만들지 않은 것을 구분해 둬."},{"who":"eutteum","text":"성능의 차이가 아니라 평가의 출발점이 다르니까."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -824,9 +824,9 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_18"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보"
@@ -837,7 +837,7 @@ location: "작업대/관찰"
 cast: ["eutteum"]
 purpose: "작은 발견"
 conflictActionDecision: ["작은 발견","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"기존 분류의 경계에 걸치는 사례가 제일 재미있어. 분류 체계를 고칠 명분이 생기거든."}]
+lines: [{"who":"narr","text":"으뜸이 이상하게 생긴 돌을 들고 눈을 빛냈다."},{"who":"eutteum","text":"기존 분류의 경계에 걸치는 사례가 제일 재미있어."},{"who":"eutteum","text":"분류 체계를 고칠 명분이 생기거든."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -850,10 +850,10 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 
 ```yaml
 sceneID: "br_eutteum_daily_19"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R5","anchor":"after_settle_and_existing_guard","publicBondCandidate":5,"requiresActualCombatOwnership":true,"actualReadRequired":["br_eutteum_bond_05"],"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R5","anchor":"after_settle_and_existing_guard","publicBondCandidate":5,"requiresActualCombatOwnership":true,"actualReadRequired":["br_eutteum_bond_05"],"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 effectiveCondition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보 AND 인연5 실제 열람 AND joined(eutteum)"
 owner: "eutteum"
-status: "proposed"
+status: "approved"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
 event: "idle"
 condition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보 AND 인연5 실제 열람"
@@ -864,7 +864,7 @@ location: "작업대/인연5 실제 열람 후"
 cast: ["eutteum"]
 purpose: "공동 서명"
 conflictActionDecision: ["공동 서명","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"이 계획의 수정 사항은 공동 책임자에게도 열람 권한이 있어. 네가 읽을 수 있게 해 놓았지."}]
+lines: [{"who":"narr","text":"작업대에 우리 계획서가 펼쳐져 있었다."},{"who":"eutteum","text":"이 계획의 수정 사항은 공동 책임자에게도 열람 권한이 있어."},{"who":"eutteum","text":"네가 읽을 수 있게 해 놓았지."},{"who":"narr","text":"어려운 말마다 옆에 쉬운 풀이가 적혀 있었다."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."

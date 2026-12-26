@@ -9,7 +9,7 @@ import { featureNew } from './unlocks.js';
 import { QUEST, questInfo } from './quest.js';
 import { labOpen } from './lab.js';
 import { c02RewardLevel, c02AmmoEvent } from './c02.js';
-import { peekBond, lineOpen, plazaInfo } from './bond.js';
+import { bonding, peekBond, lineOpen, plazaInfo } from './bond.js';
 import { BOND_LINES } from './story.js';
 import { isSeen } from './chronicle.js';
 import { sendOpen } from './send.js';
@@ -71,7 +71,7 @@ export function storyGuard(d, gate = {}) {
 }
 /** 열린 인연 이야기의 대사를 고른다(긴 이야기, 짧은 이야기, 원래 대사 순). */
 export function bondEpisode(d,id,lv,episode=null) {
-  if (!knownMate(id)||!Number.isInteger(lv)||lv<1||lv>5||!joined(d,id)||(peekBond(d,id)?.s||0)<lv) return null;
+  if (!knownMate(id)||!Number.isInteger(lv)||lv<1||lv>5||!bonding(d,id)||(peekBond(d,id)?.s||0)<lv) return null;
   const original=BOND_LINES[id]?.[lv-1];
   if (!lineOpen(d,original)) return null;
   const compact = (v) => typeof v==='string' && v ? [{who:id,text:v}] : Array.isArray(v) && v.length && v.every(l=>l&&typeof l.who==='string'&&typeof l.text==='string'&&l.text) ? v.map(l=>({who:l.who,text:l.text})) : null;
