@@ -6,7 +6,6 @@ import { joined, canLead, canSup, isAway } from './mates.js';
 import { townStageInfo, dayPhase, BUILDINGS } from './town.js';
 import { raidDue, guardOn } from './guard.js';
 import { featureNew } from './unlocks.js';
-import { scarred } from './defense.js';
 import { QUEST, questInfo } from './quest.js';
 import { labOpen } from './lab.js';
 import { c02RewardLevel, c02AmmoEvent } from './c02.js';
@@ -50,7 +49,7 @@ export function lifeSnapshot(d) {
   const locked = { radio: endedCycles(d)<1, guard: !guardOn(d), fort: !guardOn(d), quests: maxCycle(d)<QUEST.cycle, lab: !labOpen(d), shop: endedCycles(d)<1 };
   return { stage: {...townStageInfo(d)}, phase: {...dayPhase(d)}, alarm: raidDue(d),
     mates: MATE_IDS.filter(id=>joined(d,id)).map(id=>({ id, away:isAway(d,id), present:!isAway(d,id), visitor:!isAway(d,id)&&visits.some(v=>v.id===id), bond:{...peekBond(d,id)} })),
-    facilities: Object.fromEntries(ids.map(id=>[id,{locked:!!locked[id],scar:scarred(d,id)}])),
+    facilities: Object.fromEntries(ids.map(id=>[id,{locked:!!locked[id]}])),
     seen: Array.isArray(d.story?.seen) ? d.story.seen.slice() : [] };
 }
 /* Only existing public gates; no author manuscript imported into runtime.
@@ -66,7 +65,7 @@ export function storyGuard(d, gate = {}) {
   if (gate.ended != null && (!Number.isInteger(gate.ended)||endedCycles(d)<gate.ended)) return false;
   if (gate.facility != null) {
     const f=lifeSnapshot(d).facilities[gate.facility];
-    if (!f || f.locked || f.scar) return false;
+    if (!f || f.locked) return false;
   }
   return true;
 }
@@ -97,7 +96,7 @@ export function newsAction(d,token=null) {
     case 'quest': {
       if(!Number.isInteger(n.L)||!questInfo(d,QUEST.cycle,n.L).on||!d.quest?.[n.L])return info(n.k,t,'completed-or-missing');
       if(maxCycle(d)<QUEST.cycle)return fallback('locked');
-      if(raidDue(d)||scarred(d,'quests'))return fallback(raidDue(d)?'alarm':'scar');
+      if(raidDue(d))return fallback('alarm');
       return route(n.k,t,'quests',n.L,'의뢰 게시판');
     }
     case 'send':
@@ -105,7 +104,7 @@ export function newsAction(d,token=null) {
       if(!sendOpen(d)||isAway(d,n.id))return route(n.k,t,'mate',n.id,'동료 보기',isAway(d,n.id)?'away':'locked','mate');
       return route(n.k,t,'radio',n.id,'돌아온 동료 보기');
     case 'lab':
-      if(!labOpen(d)||scarred(d,'lab'))return fallback(!labOpen(d)?'locked':'scar');
+      if(!labOpen(d))return fallback('locked');
       return route(n.k,t,'lab',null,'연구소 보기');
     case 'joy': return route(n.k,t,'town',null,'마을 보기');
     case 'mig': case 'fest': return info(n.k,t);
@@ -117,20 +116,20 @@ export function newsAction(d,token=null) {
 const ammoRow = (id,name,text,scene) => ({id,cycle:2,L:c02RewardLevel(id),event:c02AmmoEvent(id)!==null,icon:'fx_'+id,name,text,scene,label:'탄종 고르기',section:'ldAmmoWrap'});
 /* 1·2장 마을 기능: 열리면(featureNew) 해금 장면이 나오고 바로 뒤에 이 안내가 이어진다. 장면과 안내가 같은 판정을 읽는다. */
 const featureRow = (feature,name,text,scene,facility,id=(facility?'fac-':'class-')+feature,cycle=1) => ({id,cycle,L:0,event:true,feature,facility,icon:facility?'gear':'crew',name,text,scene,
-  label:facility?'방어 시설 보기':'수비대 보기',opens:facility?'fort':'guard'});
+  label:facility?'시설 보기':'분대 보기',opens:'guard',panel:facility?'facs':'units'});
 export const MAJOR_UNLOCKS = Object.freeze([
-  {id:'watchtower',cycle:1,L:FACILITY_UNLOCK.tower-1,icon:'gear',name:'감시탑',text:'자동 방어를 할 수 있어요',label:'방어 시설 보기',opens:'fort'},
+  {id:'watchtower',cycle:1,L:FACILITY_UNLOCK.tower-1,icon:'gear',name:'감시탑',text:'자동 방어를 할 수 있어요',label:'시설 보기',opens:'guard',panel:'facs'},
   featureRow('sniper','저격조','밤 행렬을 막을 때 저격수가 함께 나가요','c1_unlock_sniper',false),
   featureRow('heavy','중화기조','밤 행렬을 막을 때 로켓병이 함께 나가요','c1p02_town_crater',false),
   featureRow('engineer','공병조','길에 바리케이드를 세워 앞의 손실을 먼저 받아요','c1_unlock_engineer',false),
-  featureRow('medic','의무조','밤 행렬을 막을 때 의무병이 함께 나가고 부상이 빨리 나아요','c1_unlock_medic',false),
-  featureRow('scout','정찰조','밤 행렬에 무엇이 오는지 미리 알려 줘요','c1_unlock_scout',false),
+  featureRow('medic','의무조','밤 행렬을 막을 때 의무병이 전투 손실을 되살려요','c1_unlock_medic',false),
+  featureRow('scout','정찰조','무엇이 오는지 미리 알리고 조명탄으로 보스를 약하게 해요','c1_unlock_scout',false),
   featureRow('bell','종탑','행렬을 막다 위험해지면 예비 병력이 돌아와요','c1p02_town_bell',true),
   featureRow('lamp','조명등','불빛 안으로 들어온 적이 느려져요','c1p02_town_lamp',true),
-  featureRow('infirmary','의무실','행렬을 막다 다친 병력 일부가 회복해요','c1p04_infirmary_after',true),
+  featureRow('infirmary','의무실','행렬을 막다 잃은 병력을 조금씩 되살려요','c1p04_infirmary_after',true),
   featureRow('mg_tower','기관총탑','마을 방어 시설로 지을 수 있어요','c1_unlock_mg_tower',true,'mg_tower',2),
   featureRow('mortar','박격포','마을 방어 시설로 지을 수 있어요','c1_unlock_mortar',true,'mortar',2),
-  featureRow('magazine','탄약고','탄약을 두 개까지 챙기고 값을 아껴요','c1_unlock_magazine',true),
+  featureRow('magazine','탄약고','잠깐씩 모두가 더 빨리 쏴요','c1_unlock_magazine',true),
   {id:'pierce',cycle:2,L:0,icon:'fx_pierce',name:'관통탄',text:'좀비를 뚫고 뒤까지 맞혀요',label:'탄종 고르기',section:'ldAmmoWrap'},
   {id:'slot1',cycle:2,L:0,icon:'crew',name:'지원 동료 1명',text:'대장과 함께 출격할 동료를 골라요',label:'편성하기',section:'ldHeroWrap'},
   {id:'quests',cycle:2,L:1,icon:'map',name:'현장 의뢰',text:'지역마다 조건을 채우고 보상을 받아요',label:'의뢰 보기',opens:'quests'},
@@ -164,7 +163,7 @@ export function majorNotices(d) {
 /** 밤 행렬이 왔을 때 수비대로 가는 바로가기(없으면 null). */
 export function alarmAction(d) {
   const a=raidDue(d);
-  return a&&guardOn(d)?route('alarm','alarm:'+a.c+':'+a.k,'guard',null,'수비대 보기'):null;
+  return a&&guardOn(d)?route('alarm','alarm:'+a.c+':'+a.k,'guard',null,'마을 방어 보기'):null;
 }
 /* Recompute immediately at click/commit, never route from stale payload.
    Caller owns screen success; move requires exact current destination and target.

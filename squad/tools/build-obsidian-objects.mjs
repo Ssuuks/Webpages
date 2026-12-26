@@ -144,9 +144,9 @@ for(const [i,key] of regionIds.entries()){
 }
 for(const f of FACS){
  object('facilities',f.id,'facility:'+f.id,f.name,[f.id,'bfacility:'+f.id],L=>[
-   '- 직접 방어: '+f.direct+' · 자동 방어: '+f.auto,
-   '- '+(FACILITY_C02_REWARD[f.id]?'C02 L'+c02RewardLevel(FACILITY_C02_REWARD[f.id])+' 승리 뒤 지을 수 있다. 이전에 지은 저장은 그대로 쓴다.':FACILITY_UNLOCK[f.id]?'C01 L'+(FACILITY_UNLOCK[f.id]-1)+' 승리 뒤 지을 수 있다. 그 전에 지은 저장은 그대로 쓴다. 비용·설계도·시설 칸은 별도로 확인.':'수비대/방어 시설 메뉴 개방 이후 비용·설계도·시설 칸과 실제 건설 조건 확인.')+' 침식된 시설은 작동 단계 0; 그림만 존재한다고 소유·활성 상태가 아니다.',
-   '- '+L(asset('defense.js'),'FACS/비용/해금/침식/자동 방어')+' · '+L(asset('facilities.js'),'시설 배치·정의')+' · '+L(asset('catalog/battle-facilities.js'),'직접 방어 효과')+' · '+L(asset('domain/defense.js'),'M03 상태·명령')+' · '+L(asset('fortview.js'),'시설 UI')+'.'
+   '- 하는 일: '+f.direct+' · 자동 방어에서는 단계만큼 막을 확률을 올린다. 단계 합 2마다 수비대 장비가 1단계 오른다.',
+   '- '+(FACILITY_C02_REWARD[f.id]?'C02 L'+c02RewardLevel(FACILITY_C02_REWARD[f.id])+' 승리 뒤 지을 수 있다. 이전에 지은 저장은 그대로 쓴다.':FACILITY_UNLOCK[f.id]?'C01 L'+(FACILITY_UNLOCK[f.id]-1)+' 승리 뒤 지을 수 있다. 그 전에 지은 저장은 그대로 쓴다. 비용·설계도는 별도로 확인.':'마을 방어 메뉴 개방 이후 비용·설계도와 실제 건설 조건 확인.')+' 방어전에서 부서져도 다음 판에는 멀쩡하다.',
+   '- '+L(asset('defense.js'),'FACS/비용/해금/자동 방어')+' · '+L(asset('facilities.js'),'시설 배치·정의')+' · '+L(asset('catalog/battle-facilities.js'),'직접 방어 효과')+' · '+L(asset('domain/defense.js'),'M03 상태·명령')+' · '+L(asset('raidview.js'),'마을 방어 화면')+'.'
  ],[[objectFile('systems','defense-raid'),'밤 행렬·수비대'],[WIKI('engine.md#마을'),'마을 엔진']]);
 }
 for(const t of TOWN_STAGES.filter(Boolean)){

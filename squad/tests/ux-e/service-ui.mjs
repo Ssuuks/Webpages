@@ -11,7 +11,7 @@ function dom(){
  set textContent(v){this._text=v;this.children=[];}get textContent(){return this._text;}
  append(...c){this.children.push(...c);}appendChild(c){this.append(c);return c;}prepend(...c){this.children.unshift(...c);}
  replaceChildren(...c){this.children=c;}get childElementCount(){return this.children.length;}
- setAttribute(k,v){this.attrs[k]=v;}addEventListener(k,fn){this.listeners[k]=fn;}
+ setAttribute(k,v){this.attrs[k]=v;}toggleAttribute(){}addEventListener(k,fn){this.listeners[k]=fn;}
  click(){if(!this.disabled)this.listeners.click?.({currentTarget:this});}
  focus(){}closest(){return this;}querySelector(q){return walk(this).find(e=>e.className?.split(' ').includes(q.slice(1)))??null;}
  getContext(){return {createImageData:()=>({data:new Uint8ClampedArray(4)}),putImageData(){},drawImage(){},fillRect(){}};}
@@ -42,26 +42,25 @@ test('research choice pending lock, rejection, committed refresh',async()=>{
  choices()[1].click();chosen='b';p.resolve({ok:true});await flush();assert.equal(choices()[1].attrs['aria-pressed'],'true');assert.equal(choices()[1].disabled,true);
  can=false;view.openLab();assert.ok(choices().every(e=>e.disabled));
 });
-test('facility repair/build pending lock, rejection, committed refresh',async()=>{
- const {document,get}=dom(),p=port();const d={coins:1000,parts:5,fort:{scar:['tower'],sleep:2},deck:{}};
- const create=load('fortview.js','createFortView',{document,...textKit,WHO:{},RAID_LINES:{},GUARD:{slots:[2]},BLUEPRINTS:[],FAC:{tower:{name:'탑'}},FACS:[{id:'tower',name:'탑'}],facLv:()=>0,scarred:()=>false,facSlots:()=>2,facCount:()=>0,facCost:()=>({coin:100,parts:0,lv:1,bpOk:true}),facUnlocked:()=>true,needRepair:x=>!!(x.fort.scar.length||x.fort.sleep),repairCost:()=>({coin:50,parts:0}),guardOn:()=>true,baseB:()=>1,raidDue:()=>null,syncDefense:()=>false,defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:()=>document.createElement()});
- const view=create({data:()=>d,defense:p.send,purchaseFacility:(id,lv)=>p.send({type:'build-facility',id,expectedLv:lv}),compact:String,sfx:p.sfx,toast:p.toast,open(){},start(){throw Error('launch during pending');}});
- view.open();const root=get('ftBody'),pay=button(root,'재화로 수리'),build=button(root,'짓기'),run=button(root,'수리 의뢰 · 무료');
- pay.click();pay.click();build.click();run.click();assert.deepEqual(p.calls,[{type:'repair-pay',scar:'tower',sleep:2}]);
- assert.ok(button(root,'재화로 수리').disabled&&button(root,'짓기').disabled);
- p.resolve({ok:false,why:'STALE'});await flush();assert.ok(p.messages.includes('STALE'));assert.equal(button(root,'재화로 수리').disabled,false);
- button(root,'재화로 수리').click();d.fort.scar=[];d.fort.sleep=0;d.coins=950;p.resolve({ok:true,value:{outcome:{fixed:'tower',woke:2}}});await flush();
- assert.ok(!walk(root).some(e=>e.textContent==='재화로 수리'));
- button(root,'짓기').click();assert.equal(p.calls.at(-1).type,'build-facility');p.resolve({ok:false,why:'실패'});await flush();assert.equal(button(root,'짓기').disabled,false);
-});
-test('barracks recruit/gear commands pending lock, rejection, committed refresh',async()=>{
- const {document,get}=dom(),p=port();const d={coins:1000,parts:0,guard:{n:10,gun:1,armor:1,units:[],kits:{},bp:{}}};
- const create=load('raidview.js','createRaidView',{document,...textKit,RAID:{armor:0.1},WHO:{},RAID_LINES:{recruit:{text:'모집 완료'}},syncDefense:()=>false,baseB:()=>1,recruitCost:()=>({coin:100,parts:0,n:2}),guardCap:()=>30,townPop:()=>300,hurtN:()=>0,guardReady:x=>({n:x.guard.n}),gearCost:()=>({coin:200,parts:0,t:2}),unitSlots:()=>0,unitCost:()=>({coin:50}),CLASSES:[],KITS:[],BLUEPRINTS:[],bpCount:()=>0,GUARD:{slots:[0]},kitCost:()=>({coin:0,parts:0})});
- const view=create({data:()=>d,defense:p.send,sfx:p.sfx,toast:p.toast,open(){},compact:String});
- view.openBarracks();const root=get('gdBody'),recruit=button(root,'100'),gear=button(root,'200');
- recruit.click();gear.click();recruit.click();assert.deepEqual(p.calls,[{type:'recruit'}]);assert.ok(button(root,'100').disabled&&button(root,'200').disabled);
- d.guard.n=12;d.coins=900;p.resolve({ok:true});await flush();assert.ok(walk(root).some(e=>e.textContent==='출전 가능 12명'));
- button(root,'200').click();p.resolve({ok:false,why:'재화 부족'});await flush();assert.ok(p.messages.includes('재화 부족'));assert.equal(button(root,'200').disabled,false);
+test('village defence: building, promoting and picking squads lock while saving, show refusals and refresh',async()=>{
+ const {document,get}=dom(),p=port();
+ const squad=(id,cls,grade=1)=>({id,cls,grade}),d={coins:1000,parts:50,fort:{fac:{}},guard:{units:[squad('u1','sniper'),squad('u2','medic')],bp:{}},deck:{}};
+ const CLASS={sniper:{id:'sniper',name:'저격조',what:''},medic:{id:'medic',name:'의무조',what:''}},FACS=[{id:'tower',name:'탑',direct:''}];let out=['u1'],due={c:1,k:1,L:5};
+ const canvas=()=>Object.assign(document.createElement(),{getContext:()=>({drawImage(){}})});
+ const create=load('raidview.js','createRaidView',{document,...textKit,WHO:{},RAID_GATES:'',RAID_LINES:{sheet:{},boss:[]},SCENES:[],Image:class{addEventListener(){}},raidGateTile:()=>[0,0,1,1],townStageInfo:()=>({n:1}),townPop:()=>300,guardN:()=>30,guardGear:()=>1,baseB:()=>1,
+  CLASSES:Object.values(CLASS),CLASS,classOpen:()=>true,classReward:()=>[],GUARD:{reward:{}},BLUEPRINTS:[],BP:{},RAID_CHUNK_NAME:{},raidInfo:()=>({name:'거구',what:'',lead:'',plan:[],region:0}),raidDue:()=>due,guardOn:()=>true,unitSlots:()=>1,unitsOut:x=>x.guard.units.filter(u=>out.includes(u.id)),guardReady:()=>({n:30}),hasScout:()=>false,raidReward:()=>({coin:1,parts:1}),
+  autoCalc:()=>({p:.7}),autoOpen:()=>true,autoWhy:()=>'',autoCost:()=>50,sideReward:()=>({coin:1,parts:1}),raidOpts:()=>({}),raidTwistInfo:()=>null,raidKinds:()=>({good:[]}),unitGood:()=>false,facLv:x=>x.fort.fac.tower|0,facCost:x=>x.fort.fac.tower?null:{lv:1,coin:100,parts:0,bpOk:true},facUnlocked:()=>true,squadCost:(x,u)=>({lv:u.grade+1,coin:200,parts:10,bpOk:true}),FACS,FAC:{tower:FACS[0]},syncDefense:()=>false,FACILITY_UNLOCK:{},FACILITY_C02_REWARD:{},defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:canvas});
+ get('rdGate').getContext=()=>({drawImage(){}});
+ const view=create({data:()=>d,defense:p.send,purchaseFacility:async(id,lv)=>{const r=await p.send({type:'build-facility',id,expectedLv:lv});return r.ok?{ok:true,lv:1}:r;},storyFirst:async()=>{},sfx:p.sfx,toast:p.toast,open(){},goTitle(){},panels(){},story:{},settleAuto:p.send,start(){throw Error('launch during pending');},withWriter:f=>f()});
+ view.openSheet();const root=get('rdBody'),btn=t=>button(root,t),picks=()=>walk(root).filter(e=>e.className==='rd-pick');
+ btn('짓기').click();btn('짓기').click();btn('2등급으로').click();get('rdGo').click();get('rdAuto').click();
+ assert.deepEqual(p.calls,[{type:'build-facility',id:'tower',expectedLv:0}]);assert.ok(btn('짓기').disabled&&btn('2등급으로').disabled&&get('rdGo').disabled&&get('rdAuto').disabled);
+ p.resolve({ok:false,why:'STALE'});await flush();assert.ok(p.messages.includes('STALE'));assert.equal(btn('짓기').disabled,false);
+ btn('짓기').click();d.fort.fac.tower=1;p.resolve({ok:true});await flush();assert.ok(p.messages.some(x=>x.startsWith('탑 1단계!')));assert.ok(!walk(root).some(e=>e.textContent==='짓기'));
+ btn('2등급으로').click();await flush();assert.deepEqual(p.calls.at(-1),{type:'promote',uid:'u1',expectedGrade:1});p.resolve({ok:true});await flush();
+ const n=p.calls.length;picks()[1].click();assert.equal(p.calls.length,n,'one place: the other squad steps back first');
+ picks()[0].click();assert.deepEqual(p.calls.at(-1),{type:'set-team',uids:[]});out=[];p.resolve({ok:true});await flush();
+ picks()[1].click();assert.deepEqual(p.calls.at(-1),{type:'set-team',uids:['u2']});out=['u2'];p.resolve({ok:true});await flush();assert.equal(picks()[1].attrs['aria-pressed'],'true');
 });
 
 test('mate leader cannot support itself; growth, lineup and dispatch use committed state',async()=>{

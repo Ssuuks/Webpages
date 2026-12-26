@@ -11,9 +11,9 @@ aliases: ["mg_tower","bfacility:mg_tower"]
 
 현행 제품 정의 · 실제 출격/보유/화면은 조건별로 확인
 
-- 직접 방어: 근거리 연속 사격 · 자동 방어: 독립 시설 전력
-- C02 L15 승리 뒤 지을 수 있다. 이전에 지은 저장은 그대로 쓴다. 침식된 시설은 작동 단계 0; 그림만 존재한다고 소유·활성 상태가 아니다.
-- [FACS/비용/해금/침식/자동 방어](../../../../../assets/defense.js) · [시설 배치·정의](../../../../../assets/facilities.js) · [직접 방어 효과](../../../../../assets/catalog/battle-facilities.js) · [M03 상태·명령](../../../../../assets/domain/defense.js) · [시설 UI](../../../../../assets/fortview.js).
+- 하는 일: 가까운 적을 계속 쏴요 · 자동 방어에서는 단계만큼 막을 확률을 올린다. 단계 합 2마다 수비대 장비가 1단계 오른다.
+- C02 L15 승리 뒤 지을 수 있다. 이전에 지은 저장은 그대로 쓴다. 방어전에서 부서져도 다음 판에는 멀쩡하다.
+- [FACS/비용/해금/자동 방어](../../../../../assets/defense.js) · [시설 배치·정의](../../../../../assets/facilities.js) · [직접 방어 효과](../../../../../assets/catalog/battle-facilities.js) · [M03 상태·명령](../../../../../assets/domain/defense.js) · [마을 방어 화면](../../../../../assets/raidview.js).
 
 ## 관련 객체
 

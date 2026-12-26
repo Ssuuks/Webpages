@@ -55,20 +55,16 @@ test('합류 카드: 새 동료는 한 번만 기록되고 카드에 역할 · �
   assert.match(M.sigLine(d, 'bori', 3), new RegExp(`^${R.MATES.bori.name} \\+3 · 2성`));
 });
 
-test('마을 요약: 열린 시설 · 고장 · 경보 · 나와 있는 동료가 진행을 따른다', () => {
+test('마을 요약: 열린 시설 · 경보 · 나와 있는 동료가 진행을 따른다', () => {
   const early = BR.lifeSnapshot(progress(3));
   assert.equal(early.alarm, null);
   assert.ok(early.facilities.radio.locked && early.facilities.guard.locked && early.facilities.lab.locked);
   assert.equal(BR.alarmAction(progress(3)), null);
   const d = progress(33); D.syncDefense(d);
-  d.fort.scar.push('barricade');
   const life = BR.lifeSnapshot(d);
   assert.equal(life.facilities.guard.locked, false);
-  assert.ok(life.alarm && BR.alarmAction(d), '경보가 와 있으면 수비대로 가는 안내가 있다');
+  assert.ok(life.alarm && BR.alarmAction(d), '경보가 와 있으면 마을 방어로 가는 안내가 있다');
   assert.match(D.autoWhy(progress(3)), /감시탑/);
-  assert.equal(D.autoWhy(d), '감시탑 수리 필요');
-  assert.equal(D.raidBellReturned({ raid: { front: true, facilities: [{ id: 'bell', contribution: { returned: 4 } }] }, stats: {} }, d), 4);
-  assert.equal(D.raidBellReturned({ raid: { front: true }, stats: {} }, d), 0);
 });
 
 test('만족도와 여명의 지도: 놓은 것이 없으면 처음 단계, 무한모드 기록만큼 되찾은 지역이 는다', () => {

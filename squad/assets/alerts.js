@@ -9,6 +9,7 @@ import { canLead } from './mates.js';
 import { campInfo } from './bond.js';
 import { labInfo } from './lab.js';
 import { newsRows } from './brstate.js';
+import { canStrengthen } from './defense.js';
 
 /* 갈 화면이 있는 소식. 그 화면을 열어 볼 때까지 남는다(newsview.newsSeenAt) */
 const NEWS_PATH = { quest: ['operations', 'quests'], send: ['operations', 'pet'], lab: ['training', 'lab'] };
@@ -30,7 +31,7 @@ export function villageAlerts(d, flags = {}) {
   if (!flags.settled) return [];
   const out = [], camp = campInfo(d), cap = heroLimitOf(d).cap;
   if (flags.guardOpen && flags.guardDot) out.push(alert('event', 'operations', 'guard'));
-  if (flags.guardOpen && flags.fortDot) out.push(alert('event', 'operations', 'fort'));
+  if (flags.guardOpen && canStrengthen(d)) out.push(alert('growth', 'operations', 'guard'));
   for (const kind of new Set(newsRows(d).map((x) => x.news.k))) if (NEWS_PATH[kind]) out.push(alert('event', ...NEWS_PATH[kind]));
   if (flags.petOpen && canCall(d)) out.push(alert('growth', 'operations', 'pet'));
   if (flags.newHero) out.push(alert('event', 'training', 'hero'));

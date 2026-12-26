@@ -36044,6 +36044,10 @@
       "source": "current:assets/join-ui/title-laurel.svg"
     },
     {
+      "id": "product.assets.pix.folk-walk",
+      "source": "current:assets/pix/folk-walk.webp"
+    },
+    {
       "id": "product.assets.pix.native-actors.boss-mid-mid-coal-8x1",
       "source": "current:assets/pix/native-actors/boss-mid-mid-coal-8x1.png"
     },

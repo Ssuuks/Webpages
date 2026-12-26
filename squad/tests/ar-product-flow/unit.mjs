@@ -13,8 +13,7 @@ import { createCommands, sceneUpcoming } from '../../assets/app/commands.js';
 import { appCatalog } from '../../assets/app/catalog.js';
 import { createMemoryAdapter } from '../../assets/app/memory.js';
 import { encodeBackupCode } from '../../assets/app/backup.js';
-import { FACS, needRepair } from '../../assets/defense.js';
-import { legacyView } from '../../assets/app/game.js';
+import { FACS } from '../../assets/defense.js';
 import { raidDue } from '../../assets/guard.js';
 
 install();
@@ -259,7 +258,7 @@ async function otherDeviceCode(more = () => {}) {
   return encodeBackupCode(b.backup);
 }
 
-test('device move through the backup screen, direct defense, raid hire and shop purchase go through owners', async (t) => {
+test('device move through the backup screen, direct and automatic defense and shop purchase go through owners', async (t) => {
   const code = await otherDeviceCode();
   click('bkEnter');
   el('bkInput').value = code;
@@ -283,7 +282,7 @@ test('device move through the backup screen, direct defense, raid hire and shop 
   assert.equal(rev(), r0);
   assert.equal(view().coins, 50000);
 
-  // Real raid screen: open the band (the raid_form scene plays first and is skipped), pick the sure guard.
+  // Real raid screen: open the band (the raid_form scene plays first and is skipped).
   click('raidBand');
   await settle();
   await clearOverlays();
@@ -308,19 +307,18 @@ test('device move through the backup screen, direct defense, raid hire and shop 
   click('rrTown');
   await settle();
   await clearOverlays();
-  if (!directWon) {
+  // The lost raid stays at the gate: send the guard alone until it holds (each try pays its price once).
+  for (let tries = 0; !directWon && raidDue(sq.data) && tries < 40; tries++) {
     click('raidBand');
     await settle();
     await clearOverlays();
-  }
-  const before = { rev: rev(), coins: view().coins };
-  if (!directWon) click('rdHire');
-  if (!directWon) {
+    const before = { rev: rev(), coins: view().coins };
     el('scrRaidRes').hidden = true;
-    for (let i = 0; i < 60 && el('scrRaidRes').hidden !== false; i++) { await pump(2); await wait(25); }
-    assert.equal(el('scrRaidRes').hidden, false, 'hire result shown after commit');
-    assert.equal(rev(), before.rev + 1, 'hire settled in one transaction');
-    assert.notEqual(view().coins, before.coins, 'hire cost and return applied');
+    click('rdAuto');
+    for (let n = 0; n < 60 && el('scrRaidRes').hidden !== false; n++) { await pump(2); await wait(25); }
+    assert.equal(el('scrRaidRes').hidden, false, 'automatic result shown after commit');
+    assert.equal(rev(), before.rev + 1, 'settled in one transaction');
+    assert.notEqual(view().coins, before.coins, 'price and reward applied');
     click('rrTown');
     await settle();
     await clearOverlays();
@@ -336,7 +334,7 @@ test('device move through the backup screen, direct defense, raid hire and shop 
 });
 
 test('every town screen opens on the moved progress; upgrade and facility purchases commit once or refuse cleanly', async (t) => {
-  for (const opens of ['levels', 'hero', 'pet', 'guard', 'fort', 'quests', 'lab', 'deco', 'upg']) {
+  for (const opens of ['levels', 'hero', 'pet', 'guard', 'quests', 'lab', 'deco', 'upg']) {
     const before = errors.length;
     sq.screen(opens);
     await settle(150);
@@ -434,57 +432,6 @@ test('endless: launch, save and quit, then end the run from the title settles on
   assert.equal(view().endless.runs, runs0 + 1, 'counted once');
   oneRecordedRun('endless',runId);
   assert.ok(view().coins >= coins0, 'collected coins paid, nothing taken');
-});
-
-// 복구전: a lost delegated defense leaves residents asleep on another device; after the move the fort screen's free
-// repair run is played and settles like a direct defense (no resume, raid outbox v2 + defense.terminal, one commit).
-test('recovery run from the fort screen: launch, play, one terminal commit, residents woken on a win', async (t) => {
-  const code = await otherDeviceCode((tx) => {
-    tx.run('M03', { type: 'sync-defense' }, { internal: true });
-    const due = raidDue(legacyView(appCatalog, tx.game));
-    const out = tx.run('M03', { type: 'auto', c: due.c, k: due.k, rolls: Array(16).fill(0.9999) }, { internal: true });
-    assert.equal(out.won, false, 'seeded delegated defense lost');
-  });
-  sq.title();
-  await settle(100);
-  click('bkEnter');
-  el('bkInput').value = code;
-  click('bkCheck');
-  for (let i = 0; i < 40 && el('bkCompare').hidden !== false && !el('bkErr').textContent; i++) await wait(25);
-  assert.equal(el('bkErr').textContent, '');
-  click('bkApply');
-  for (let i = 0; i < 60 && sq.mode === 'backup'; i++) { await pump(2); await wait(25); }
-  assert.equal(el('bkErr').textContent, '');
-  await settle(300);
-  await clearOverlays();
-  assert.equal(needRepair(sq.data), true, 'moved state needs repair');
-  const ids0 = new Set(sq.app.commandIds());
-  const f0 = { rev: rev(), sleep: sq.data.fort.sleep, scar: sq.data.fort.scar.length, coins: view().coins };
-  sq.screen('fort');
-  await settle(150);
-  await clearOverlays();
-  sq.fort.fix();
-  assert.ok(await waitMode('play'), 'recovery run started');
-  assert.equal(sq.state.mode, 'raid');
-  sq.auto = true;
-  for (let i = 0; i < 400 && el('scrRaidRes').hidden !== false; i++) await pump(60);
-  sq.auto = false;
-  await settle(300);
-  assert.equal(el('scrRaidRes').hidden, false, 'recovery result shown after commit');
-  assert.equal(localStorage.getItem('squad.raid.result.v2'), null, 'outbox cleared after the receipt commit');
-  // First-seen tips/codex marks may commit alongside (debounced app.* marks); the terminal itself is one receipt.
-  const fresh = sq.app.commandIds().filter((id) => !ids0.has(id));
-  assert.equal(fresh.filter((id) => id.startsWith('raid:')).length, 1, 'recovery settled in one terminal transaction');
-  assert.equal(fresh.length, rev() - f0.rev, 'one receipt per commit');
-  assert.equal(view().coins, f0.coins, 'recovery is free');
-  assert.equal(sq.app.receipts().filter(x=>x.source==='repair').length,1);
-  oneRecordedRun('repair');
-  t.diagnostic(`recovery ${sq.state.phase}: sleep ${f0.sleep}→${sq.data.fort.sleep}, scar ${f0.scar}→${sq.data.fort.scar.length}`);
-  if (sq.state.phase === 'won') assert.ok(sq.data.fort.sleep < f0.sleep, 'a won recovery wakes the residents');
-  else assert.equal(sq.data.fort.sleep, f0.sleep, 'a lost recovery changes nothing permanent');
-  click('rrTown');
-  await settle();
-  await clearOverlays();
 });
 
 test('no stray errors and no rejected launch on the product path', () => {

@@ -187,6 +187,7 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.join-ui.quote-frame": "./assets/join-ui/quote-frame.svg",
   "product.assets.join-ui.sparkles": "./assets/join-ui/sparkles.svg",
   "product.assets.join-ui.title-laurel": "./assets/join-ui/title-laurel.svg",
+  "product.assets.pix.folk-walk": "./assets/pix/folk-walk.webp",
   "product.assets.pix.native-actors.boss-mid-mid-coal-8x1": "./assets/pix/native-actors/boss-mid-mid-coal-8x1.png",
   "product.assets.pix.native-actors.boss-mid-mid-conductor-8x1": "./assets/pix/native-actors/boss-mid-mid-conductor-8x1.png",
   "product.assets.pix.native-actors.boss-mid-mid-demolition-8x1": "./assets/pix/native-actors/boss-mid-mid-demolition-8x1.png",

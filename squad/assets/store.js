@@ -50,10 +50,10 @@ export function defaults() {
     deck: { lead: '', sup: [] },     // 덱: 대장 하나 + 지원(열린 칸 pets.slots까지)
     parts: 0,                        // 부품(알이 나오던 자리)
     call: { pity: 0, pick: 0, packDay: -1, packN: 0 },   // 무전탑: 천장 셈 · 고르는 신호(아직 안 준 것) · 부품 꾸러미를 산 날 · 그날 산 수
-    /* 밤 행렬 · 수비대(STORY.md 7 · 11절 — PLAN.md 단계 5): guard는 첫 경보에 생긴다(guard.syncRaid — 그 전에는 null). 수비대는 줄지 않는다 */
-    guard: null,                     // { n 병력, hurt 다친 수, heal 낫기까지 출격 수, gun · armor 공용 장비 단계, units [{ id, cls, grade, lv, xp, kit, hurt }], kits, bp 설계도, open 열린 병과, uid }
-    raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0, pend: [], news: [] },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'auto' | 'hire' | 'pass' | 'lost'), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 깨운 주민, 단계 6: pend 정리할 지나간 행렬 [{ c, k }] · news 정리 소식(화면이 보이고 지운다)
-    fort: { fac: {}, scar: [], sleep: 0, fixed: {} },   // 방어 시설(STORY.md 7.4 · 7.8 — 단계 6): 시설id → 단계, 침식 흔적(시설id), 잠든 주민 수, 고친 자리(판자 그림), gift(감시탑을 받았다)
+    /* 밤 행렬 · 수비대(guard.js): guard는 첫 경보에 생긴다(그 전에는 null). 병력 · 장비는 저장하지 않고 주민 수와 시설에서 셈한다 */
+    guard: null,                     // { units: [{ id, cls, grade 1~3, out 함께 나감 }], open: [합류한 분대], uid }
+    raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0 },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'auto' | 'pass'), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 구한 주민
+    fort: { fac: {} },               // 방어 시설: 시설id → 단계, gift(감시탑을 받았다)
     bond: {},                        // 인연(STORY.md 10.2 — bond.js): 동료id → { p 점수, s 알림을 낸 단계, t 광장에서 누른 날, q 들은 모닥불 수 }. 합류한 동료만
     quest: {},                       // 현장 의뢰(STORY.md 10.1 — quest.js): 2회차에서 이룬 레벨 → 1(현장 노트)
     send: [],                        // 파견(STORY.md 10.3 — send.js): [{ id, to, back, at }]
@@ -209,7 +209,7 @@ export function sceneReached(d, when) {
   if (when.unlock === 'first') return (d.plays | 0) > 0 || (d.maxL | 0) > 1 || totalStars(d) > 0;
   if (when.minClear && (d.maxL | 0) <= when.minClear) return false;
   if (when.join) return !!d.mates?.[when.join];
-  if (when.guard) return !!(d.guard && d.guard.n > 0);   // 밤 행렬: 수비대가 생겼다(첫 경보 — guard.syncRaid)
+  if (when.guard) return !!d.guard;   // 밤 행렬: 수비대가 생겼다(첫 경보 — guard.syncRaid)
   const c = when.cycle | 0;
   if (when.ending) return endedCycles(d) >= c;
   const P = c <= 1 ? d : d.cyc && d.cyc[c];
