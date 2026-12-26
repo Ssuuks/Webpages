@@ -5,7 +5,7 @@ import {loadRaidOutbox,stageRaidOutbox,clearRaidOutbox} from '../../assets/save.
 test('E08 S04: the finished raid waits in its outbox until settled: one at a time, unchanged on retry, refused when malformed',()=>{
   const rows=new Map();let deny=false;
   const ls={getItem:k=>rows.get(k)??null,setItem:(k,v)=>{if(deny)throw new DOMException('write failure','QuotaExceededError');rows.set(k,v);},removeItem:k=>rows.delete(k)};
-  const p={v:2,id:'raid-1',facts:{runId:'raid-1',won:true},rec:{p:1},rolls:[.2,.7],lead:'',scar:'tower',sleep:3};
+  const p={v:2,id:'raid-1',facts:{runId:'raid-1',won:true},rec:{p:1},rolls:[.2,.7],lead:''};
   assert.equal(loadRaidOutbox(ls),null);
   deny=true;assert.equal(stageRaidOutbox(p,ls),false);assert.equal(loadRaidOutbox(ls),null);
   deny=false;assert.equal(stageRaidOutbox(p,ls),true);assert.deepEqual(loadRaidOutbox(ls),p);
@@ -14,7 +14,7 @@ test('E08 S04: the finished raid waits in its outbox until settled: one at a tim
   assert.equal(stageRaidOutbox({...p,id:'raid-2',facts:{runId:'raid-2'}},ls),false);
   clearRaidOutbox('raid-2',ls);assert.deepEqual(loadRaidOutbox(ls),p);
   clearRaidOutbox('raid-1',ls);assert.equal(loadRaidOutbox(ls),null);
-  for(const bad of [null,{...p,v:1},{...p,facts:{runId:'other'}},{...p,rolls:[.2]},{...p,rolls:[.2,1]},{...p,sleep:-1},{...p,rec:null}])
+  for(const bad of [null,{...p,v:1},{...p,facts:{runId:'other'}},{...p,rolls:[.2]},{...p,rolls:[.2,1]},{...p,lead:null},{...p,rec:null}])
     assert.equal(stageRaidOutbox(bad,ls),false,JSON.stringify(bad));
   rows.set('squad.raid.result.v2','{broken');assert.equal(loadRaidOutbox(ls),null);
 });

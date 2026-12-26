@@ -1909,6 +1909,7 @@ file:squad/assets/join-ui/motion-frame.svg	product.assets.join-ui.motion-frame	p
 file:squad/assets/join-ui/quote-frame.svg	product.assets.join-ui.quote-frame	product-export	3ccc8e6aa8f4d9723a851b1c87672f1137135892	current:assets/join-ui/quote-frame.svg
 file:squad/assets/join-ui/sparkles.svg	product.assets.join-ui.sparkles	product-export	099b14a61f787ee13465e7390b2ad4ed8f3875c7	current:assets/join-ui/sparkles.svg
 file:squad/assets/join-ui/title-laurel.svg	product.assets.join-ui.title-laurel	product-export	d429f9a699c2b0b2280aeb0872010c9de4a22a53	current:assets/join-ui/title-laurel.svg
+file:squad/assets/pix/folk-walk.webp	product.assets.pix.folk-walk	product-export	601cbc8069308a98c7c396298e4601c15c602cea	current:assets/pix/folk-walk.webp
 file:squad/assets/pix/native-actors/boss-mid-mid-coal-8x1.png	product.assets.pix.native-actors.boss-mid-mid-coal-8x1	product-export	d0440dde374e070164f2cd1ccf512373aa7e9d0e	current:assets/pix/native-actors/boss-mid-mid-coal-8x1.png
 file:squad/assets/pix/native-actors/boss-mid-mid-conductor-8x1.png	product.assets.pix.native-actors.boss-mid-mid-conductor-8x1	product-export	5d269d2cbc154a26a381c5fb546d67cdbf6256f0	current:assets/pix/native-actors/boss-mid-mid-conductor-8x1.png
 file:squad/assets/pix/native-actors/boss-mid-mid-demolition-8x1.png	product.assets.pix.native-actors.boss-mid-mid-demolition-8x1	product-export	5a53c686cdd65cb25213f6a15f44d24012e8ee10	current:assets/pix/native-actors/boss-mid-mid-demolition-8x1.png
@@ -2249,6 +2250,9 @@ file:squad/work/combat-design/cd-bal-v3-all-2026-12-22/battle-hud.jpg		other-rep
 file:squad/work/combat-design/cd-bal-v3-all-2026-12-22/rest-training.jpg		other-repository	2a5de0be935f2f41e8bec9dadf3852863f6bbdf7	-
 file:squad/work/combat-design/hud-four-areas-2026-12-23/before-after.jpg		other-repository	57c499125e2d8d52f209762ed2d3547b7bb956b6	-
 file:squad/work/combat-design/hud-four-areas-2026-12-23/review-fix.jpg		other-repository	53beb2bd937bd3458932e9bcb7c0db538f51212b	-
+file:squad/work/product-design/alert-inbox-2026-12-26/after-scroll-320.jpg		other-repository	820e9e8412b36f75a19005c0ed6e777ee476998c	-
+file:squad/work/product-design/alert-inbox-2026-12-26/after.jpg		other-repository	677f0aeeaa8aac0b80f3ebd4e08e78b90e3952ab	-
+file:squad/work/product-design/alert-inbox-2026-12-26/before.jpg		other-repository	cd5a7b23b5b3017af4344cca4130f66fb51861a0	-
 file:squad/work/product-design/boss-band-2026-12-24/bands-320.jpg		other-repository	9fd22afdd975e1651325af99d8ad2e7a5dbd263c	-
 file:squad/work/product-design/boss-band-2026-12-24/bingsu-320.jpg		other-repository	49c32c620100841d74282f1e63f3c0ceb13f2f40	-
 file:squad/work/product-design/boss-band-2026-12-24/bingsu-390.jpg		other-repository	5cd6ca008be2fe60b640fa4ceb7438fc0fd6660d	-
@@ -2266,6 +2270,9 @@ file:squad/work/product-design/ux-references/ux-02-records.webp		other-repositor
 file:squad/work/product-design/ux-references/ux-03-camp-ending.webp		other-repository	5083c2d73b37facd0b9317545bad9972538a274a	-
 file:squad/work/product-design/ux-references/ux-04-hub-growth.webp		other-repository	5f16e7ebfe49b1b8ef72191cd2e6fbecec77cb0e	-
 file:squad/work/product-design/ux-references/ux-05-battle-village.webp		other-repository	1723afb496e6387b11fd282556e0ab79fc4c255b	-
+file:squad/work/village-design/growth-2026-12-26/gate-after.webp		other-repository	a10e921347c8a028b0271a4b234261f459246f15	-
+file:squad/work/village-design/growth-2026-12-26/home-after.webp		other-repository	19d12d46e3615ec83c3414b6b82d3a9c22548c29	-
+file:squad/work/village-design/growth-2026-12-26/home-before.webp		other-repository	a80d9ff6712ae6a224d040aad9f6885ec59fd9b5	-
 file:squad/work/village-design/layer-study-01/V4.webp		other-repository	4f9f5a8313f79f09ed3954c00d8b5467ab0fcaab	-
 file:squad/work/village-design/layer-study-01/detail.jpg		other-repository	90da5b0f67a040b4aa84bd76efd0895f1f119a1e	-
 file:squad/work/village-design/layer-study-01/fire.png		other-repository	a266b64747f44d0734dcb60508305ac8dd2e0b61	-

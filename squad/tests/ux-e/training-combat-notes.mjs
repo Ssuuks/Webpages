@@ -78,7 +78,7 @@ test('player-facing growth copy drops internal role/version jargon but leaves wi
 });
 
 // 짧게 줄인 문구가 기준 · 대상 · 조건을 잃지 않는지 본다(#671 검토, 2026-12-23).
-test('short effect copy keeps the reference troops, the mode, the gate kind and the repair rule',async()=>{
+test('short effect copy keeps the reference troops, the mode, the gate kind and the broken-wall rule',async()=>{
   const {GROWTH_PACE,WORLD_UNIT_MM,MAX_GROWTH_BONUS_PCT}=await import('../../assets/battle/growth.js');
   const {trainingCombatNotes}=await import('../../assets/training-guide.js');
   const {HEROES}=await import('../../assets/roster.js');
@@ -99,8 +99,8 @@ test('short effect copy keeps the reference troops, the mode, the gate kind and 
   assert.match(trainingCombatNotes('mungchi',1).support,/증원 게이트로 얻는 병력/);
   const {readFile}=await import('node:fs/promises');
   const raid=await readFile(new URL('../../assets/raidview.js',import.meta.url),'utf8');
-  assert.match(raid,/BROKEN'\?' · 파손 \(다음 방어전 자동 복구\)':f\.state==='INACTIVE'\?' · 고장 \(수리 필요\)'/);
-  // 분대는 자동 방어 · 경비 고용으로 막아도 열린다(domain/defense.js opens)
+  assert.match(raid,/BROKEN' \? ' · 파손 \(다음 방어전 자동 복구\)'/);
+  // 분대는 자동 방어로 막아도 열린다(domain/defense.js opens)
   assert.match(raid,/번째 밤 행렬 방어 성공 필요/);
   for(const f of ['raidview.js','guard.js','domain/defense.js'])assert.doesNotMatch(await readFile(new URL('../../assets/'+f,import.meta.url),'utf8'),/직접 막기 필요/,f);
 });

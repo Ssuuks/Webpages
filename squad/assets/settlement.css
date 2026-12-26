@@ -305,8 +305,8 @@
 }
 
 /* 밤 행렬의 짧은 브리핑과 성문 앞 전장. */
-#scrRaid, #scrRaidRes, #scrGuard, #scrFort { background: #201627da; }
-#scrRaid .sheet, #scrRaidRes .sheet, .defense-sheet {
+#scrRaid, #scrRaidRes { background: #201627da; }
+#scrRaid .sheet, #scrRaidRes .sheet {
   background: linear-gradient(145deg, #382a3d, #241c2e 57%);
   border: 1px solid #bd908179;
   border-radius: 13px;
@@ -375,19 +375,8 @@
 }
 .raid-readiness span { display: block; margin-bottom: 4px; font-size: 11px; color: #e0c8bf; }
 .raid-readiness b { font: 400 23px/1 var(--display); color: #ffd491; font-variant-numeric: tabular-nums; }
-.raid-readiness b, .raid-action strong { overflow-wrap: anywhere; }
+.raid-readiness b { overflow-wrap: anywhere; }
 .raid-readiness small { margin-left: 2px; font-size: 10px; color: #e0c8bf; }
-.raid-threat {
-  display: grid;
-  gap: 4px;
-  margin-bottom: 13px;
-  padding: 3px 0 3px 9px;
-  border-left: 2px solid #ce91ae;
-  font-size: 13px;
-  line-height: 1.45;
-}
-.raid-threat span { margin-right: 4px; color: #e0c8bf; font-size: 11px; }
-.raid-threat b { color: #ffe1ae; }
 .raid-actions { display: grid; gap: 7px; margin-bottom: 14px; }
 .raid-action {
   display: grid;
@@ -403,42 +392,13 @@
   text-align: left;
 }
 .raid-action b { font: 400 19px/1.15 var(--display); }
-.raid-action strong {
-  max-width: 100%;
-  color: #f4d2ff;
-  font-size: 12px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
 .raid-action small { grid-column: 1 / -1; color: #ebd9e7; font-size: 12px; line-height: 1.3; }
-.raid-action .raid-payout { font-weight: 700; }
 .raid-action-direct { background: linear-gradient(105deg, #ffc98c, #efae72); border-color: #ffd3a3; }
-.raid-action-direct, .raid-action-direct strong, .raid-action-direct small { color: #3e252e; }
+.raid-action-direct, .raid-action-direct small { color: #3e252e; }
 .raid-action-direct b { font-size: 21px; }
 .raid-action:disabled { background: #2a2333; border-color: #795e7a88; cursor: default; color: #e0cde1; }
 .raid-action:disabled small { color: #ebd9e7; }
-.raid-action:disabled strong { color: #f4d2ff; }
 .raid-action:not(:disabled):active { transform: translateY(1px); }
-.raid-odds {
-  grid-column: 1 / -1;
-  height: 4px;
-  margin-top: 2px;
-  overflow: hidden;
-  border-radius: 4px;
-  background: #211729;
-}
-.raid-odds i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b37ed9, #f2b5e2); }
-.raid-detail { margin-top: 6px; padding: 0 10px; border: 1px solid #9f82936b; border-radius: 8px; background: #1d1726a8; }
-.rd-cons button > span { white-space: pre-line; }
-.raid-detail summary { min-height: 44px; padding: 12px 0; cursor: pointer; color: #f7dbc5; font-size: 13px; font-weight: 700; }
-.raid-detail summary span { float: right; color: #e8badd; font-size: 12px; font-variant-numeric: tabular-nums; }
-.raid-detail[open] { padding-bottom: 10px; }
-.raid-detail > p:not(.raid-line) { margin: 0 0 7px; color: #e1cbdc; font-size: 12px; line-height: 1.5; }
-.raid-detail .rd-cons button { min-height: 44px; }
-.raid-detail .rd-cons button:disabled { opacity: 1; color: #c9b9c8; background: #241d2c; }
-.raid-detail #rdCalc, .raid-detail .raid-detail-note { margin: 8px 0 0; }
-.raid-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.raid-shortcuts .btn, #rdClearCons { min-height: 44px; border: 1px solid #a185ad75; border-radius: 8px; background: #412e4b; box-shadow: none; }
 #scrRaid .raid-box, #scrRaidRes .raid-box, .defense-sheet .upg {
   background: #bb8c9514;
   border: 1px solid #c8a49345;
@@ -447,20 +407,13 @@
 }
 #scrRaid .raid-box h3, #scrRaidRes .raid-box h3 { color: #f3bf8c; }
 #scrRaid .raid-box li, #scrRaidRes .raid-box li { line-height: 1.45; font-size: 13px; }
-#scrRaid .raid-line, #scrRaidRes .raid-line, #scrGuard .raid-line { background: #a276871f; border-left-color: #cd8eac; }
+#scrRaid .raid-line, #scrRaidRes .raid-line { background: #a276871f; border-left-color: #cd8eac; }
 #scrRaidRes .raid-banner-art:has(.raid-title.won) { background-image: linear-gradient(90deg, #211b2bf5, transparent), var(--product-assets-town-ridge); }
 #scrRaidRes .raid-banner-art .raid-title.won { color: #ffdc9c; }
 
 .defense-sheet .upg { grid-template-columns: minmax(0, 1fr) minmax(92px, 38%); }
-.defense-sheet .upg.hurt { opacity: 1; border-left-color: #f4a698; }
-.defense-sheet .upg.scar { border-color: #c994f7; box-shadow: none; }
 .defense-sheet .upg-head { gap: 4px 8px; }
-.defense-sheet .gd-kits button { min-height: 44px; }
 .defense-sheet .buy small { overflow-wrap: anywhere; }
-.defense-sheet .row2 .btn { flex-direction: column; gap: 2px; }
-.defense-sheet .row2 .btn small { font: 700 12px/1.3 var(--body); }
-.defense-sheet .row2 .btn:disabled { opacity: 1; background: #32283d; color: #e0cde1; box-shadow: none; }
-.defense-status-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .defense-status {
   display: inline-flex; align-items: center; gap: 5px; width: fit-content; max-width: 100%;
   padding: 3px 7px; border: 1px solid #ffffff38; border-radius: 7px; background: #241b2e;
@@ -470,14 +423,8 @@
 .defense-status[data-state="locked"]::before {
   clip-path: polygon(0 45%, 19% 45%, 19% 20%, 35% 4%, 65% 4%, 81% 20%, 81% 45%, 64% 45%, 64% 24%, 36% 24%, 36% 45%, 100% 45%, 100% 94%, 0 94%);
 }
-.defense-status[data-state="hurt"] { color: #ffc1b1; }
-.defense-status[data-state="hurt"]::before { clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
-.defense-status[data-state="scar"] { color: #e6bcff; }
-.defense-status[data-state="scar"]::before { clip-path: polygon(40% 0, 100% 0, 71% 43%, 100% 43%, 30% 100%, 45% 57%, 10% 57%); }
 .defense-status[data-state="fixed"] { color: #bfe3a6; }
 .defense-status[data-state="fixed"]::before { clip-path: polygon(0 45%, 14% 30%, 40% 55%, 84% 8%, 100% 23%, 42% 88%); }
-.defense-status[data-state="sleep"]::before { clip-path: polygon(40% 0, 96% 12%, 96% 38%, 57% 27%, 57% 80%, 48% 95%, 28% 100%, 9% 93%, 6% 77%, 20% 65%, 40% 65%); }   /* 홀린 주민: 북소리 음표 */
-.defense-sheet .upg > .defense-status { grid-column: 1 / -1; }
 
 #hud .hud-top { border-radius: 10px; }
 #hud .hud-lvl, #hud .hud-top { font-variant-numeric: tabular-nums; }
@@ -558,7 +505,7 @@
   font-weight: 400;
   font-display: swap;
 }
-#scrTown, #scrStory, #scrHero, #scrPet, #scrRaid, #scrRaidRes, #scrGuard {
+#scrTown, #scrStory, #scrHero, #scrPet, #scrRaid, #scrRaidRes {
   --display: "Gogae Jua", "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 #scrTown .town-world, #scrTown .tw-spot { touch-action: none; }

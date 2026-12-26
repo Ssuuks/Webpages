@@ -147,7 +147,7 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `newBld` |  |  | 71절: 기준 BUILD.fireRef(20) |
 | `newEndless` | 공개 |  | pre: 이 보스 뒤 카드 앞에 고른 장 수(유물·총 바꾸기) |
 | `newGame` |  |  |  |
-| `newRaid` | 공개 |  | 단계 6 선택 옵션(STORY.md 7.4 — 없으면 판 그대로): fix(복구 의뢰 판), fire(탄약고 · 탄약 — 화력 +), wall(바리케이드 — 앞의 손실을 먼저 받는 수,… |
+| `newRaid` | 공개 |  | 방어전 한 판의 상태. opt: { k, c, n(수비대 병력), gun, armor(장비 단계), units: ({ cls, grade })(함께 나가는 분대), lead: { id }(덱의… |
 | `nextSegment` |  |  | 보스가 쓰러진 뒤: 지나간 것을 버리고 다음 구간을 지금 자리 앞에 이어 붙인다(상태가 커지지 않는다) |
 | `obstacleMarks` |  |  | 처음 보는 장애물 알림 자리: 구간마다 종류별로 가장 앞의 것(장갑문은 그 갈림길의 코 — 고르는 자리) |
 | `offerOf` | 공개 |  | 지금 떠 있는 카드(없으면 null) |

@@ -1,4 +1,4 @@
-"""Exercise the first raid and both preparation screens without buying or settling."""
+"""마을 방어 화면: 첫 경보 준비 · 분대 · 시설(짓기 한 번) · 경보 뒤 마을 화면을 실제로 눌러 본다. RESULT_SHOTS에 화면을 남긴다."""
 from pathlib import Path
 from runpy import run_path
 import os
@@ -6,6 +6,8 @@ from playwright.sync_api import expect
 helpers=run_path(str(Path(__file__).with_name('training-detail-smoke.py')))
 
 def check(page):
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
     prime=helpers['prime']
     more=(prime.replace('async (last=1) =>','async ([first,last]) =>',1)
           .replace('for(let L=1;', 'for(let L=first;',1)
@@ -14,72 +16,78 @@ def check(page):
     page.evaluate(more,[16,21])
     helpers['home'](page)
     loc=page.locator
-    def tap(sel):
-        loc(sel).tap(timeout=4500)
-    def shot(screen,name):
-        page.wait_for_timeout(220)
+    def shot(name,screen=None):
+        page.wait_for_timeout(350)
         if os.getenv('RESULT_SHOTS'):
             page.screenshot(path=f"{os.environ['RESULT_SHOTS']}/{name}-{page.viewport_size['width']}.png")
-        assert loc(screen+' .sheet').evaluate("""el=>{
-          const sc=el.querySelector('.ssd-scroll');
-          return sc.clientHeight>95 && sc.scrollWidth<=sc.clientWidth+1 && el.scrollHeight<=el.clientHeight+1 &&
-            el.scrollWidth<=el.clientWidth+1 && sc.parentElement.classList.contains('has-scroll')===(sc.scrollHeight>sc.clientHeight+1);
-        }"""),name
-    tap('#raidBand')
-    for _ in range(70):
-        if loc('#scrRaid').is_visible():break
-        nxt=loc('#storyVN [data-vn="next"]').first
-        if nxt.is_visible():nxt.tap()
-        else:page.wait_for_timeout(150)
-    expect(loc('#scrRaid')).to_be_visible()
-    state="JSON.stringify([__squad.data.coins,__squad.data.parts,__squad.data.guard,__squad.data.fort,__squad.data.raid])"
-    before=page.evaluate(state)
-    shot('#scrRaid','briefing')
-    tap('#rdConsBox summary')
-    loc('#rdConsBox').evaluate('el=>el.scrollIntoView({block:"start"})')
-    tap('#rdCons button:first-child')
-    expect(loc('#rdConsN')).to_have_text('1/3 선택')
-    shot('#scrRaid','consumables')
-    tap('#rdConsBox summary')
-    tap('#rdIntel summary')
-    loc('#rdScroll').evaluate('el=>el.scrollTop=el.scrollHeight')
-    page.wait_for_timeout(150)
-    offset=loc('#rdScroll').evaluate('el=>el.scrollTop')
-    for key,prefix,screen,panels in [('rdBarracks','gd','#scrGuard',['team','units','kits','plans']),('rdFort','ft','#scrFort',['base','attack'])]:
-        tap('#'+key)
-        expect(loc(screen+' .village-tabs')).to_be_hidden()
-        for panel in panels:
-            tap(f'#{prefix}Tabs [data-panel="{panel}"]')
-            shot(screen,panel)
-            expect(loc(f'#{prefix}Body [data-section="{panel}"]').first).to_be_visible()
-            expect(loc('#'+prefix+'Back')).to_be_in_viewport(ratio=1)
-        for name in ['coins','parts','stars']:
-            button=f'{screen} [data-resource="{name}"]'
-            tap(button)
-            expect(loc('#resourceHint')).to_be_visible()
-            tap(button)
-        tap('#'+prefix+'Back')
-        expect(loc('#scrRaid')).to_be_visible()
-        expect(loc('#rdConsN')).to_have_text('1/3 선택')
-        assert abs(loc('#rdScroll').evaluate('el=>el.scrollTop')-offset)<2
-    assert page.evaluate(state)==before
-    tap('#rdBack')
-    tap('#btnTownDefense')
-    shot('#scrGuard','town-guard')
-
-    tap('#scrGuard [data-village-tab="fort"]')
-    shot('#scrFort','town-fort')
-    expect(loc('#ftTabs [data-panel="repair"]')).to_be_hidden()
-    assert page.evaluate(state)==before
-    # Temporary damage in the isolated test page only. No purchase or repair command.
-    tap('#scrFort [data-village-tab="guard"]')
-    page.evaluate('''() => {
-      const f=__squad.data.fort;
-      f.sleep=3; f.scar=['tower']; f.fac.tower=1;
-    }''')
-    tap('#scrGuard [data-village-tab="fort"]')
-    shot('#scrFort','repair-options')
-    expect(loc('#ftBody .row2 button')).to_have_count(2)
-    expect(loc('#ftTabs [data-panel="repair"]')).to_have_attribute('aria-pressed','true')
+        if screen:
+            assert loc(screen+' .sheet').evaluate("""el=>{
+              const sc=el.querySelector('.ssd-scroll');
+              return sc.clientHeight>95 && sc.scrollWidth<=sc.clientWidth+1 && el.scrollHeight<=el.clientHeight+1 && el.scrollWidth<=el.clientWidth+1;
+            }"""),name
+            small=page.evaluate("""s=>[...document.querySelectorAll(s+' button')].filter(b=>b.offsetParent).map(b=>[b.textContent,b.getBoundingClientRect().height]).filter(x=>x[1]<43.5)""",screen)
+            assert not small,(name,small)
+    def talk(until):
+        """이야기가 나오면 끝까지 넘긴다."""
+        for _ in range(140):
+            nxt=loc('#storyVN [data-vn="next"]').first
+            if nxt.is_visible():nxt.tap()
+            elif loc(until).is_visible():return
+            else:page.wait_for_timeout(150)
+    expect(loc('#townPop')).to_contain_text('주민')
+    shot('village-alarm')
+    loc('#raidBand').tap()
+    talk('#scrRaid')
+    expect(loc('#scrRaid .village-tabs')).to_be_hidden()
+    expect(loc('#rdGo')).to_be_in_viewport(ratio=1)
+    expect(loc('#rdAuto')).to_be_disabled()
+    shot('night','#scrRaid')
+    loc('#rdTabs [data-panel="units"]').tap(); shot('units','#scrRaid')
+    loc('#rdTabs [data-panel="facs"]').tap(); shot('facs','#scrRaid')
+    wall=loc('#rdBody [data-facility="barricade"] .buy')
+    if wall.is_enabled():
+        wall.tap()
+        expect(loc('#rdBody [data-facility="barricade"] b')).to_have_text('바리케이드 1단계')
+        expect(loc('#rdTabs [data-panel="facs"]')).to_have_attribute('aria-pressed','true')
+        shot('facs-built','#scrRaid')
+    loc('#rdBack').tap()
+    expect(loc('#raidBand')).to_be_visible()
+    # 7번째 밤까지 진행한 마을: 지나간 밤의 분대가 모두 합류해 있고, 고를 분대가 자리보다 많다
+    page.evaluate(more,[22,70])
+    helpers['home'](page)
+    shot('village-late')
+    loc('#raidBand').tap()
+    expect(loc('#rdAutoOdds')).to_contain_text('막을 확률')
+    shot('late-night','#scrRaid')
+    loc('#rdTabs [data-panel="units"]').tap()
+    picks=loc('#rdBody .rd-pick')
+    expect(loc('#rdBody .rd-pick[aria-pressed="true"]')).to_have_count(2)
+    picks.first.tap(); page.wait_for_timeout(500)
+    expect(loc('#rdBody .rd-pick[aria-pressed="true"]')).to_have_count(1)
+    shot('late-units','#scrRaid')
+    loc('#rdTabs [data-panel="facs"]').tap()
+    for _ in range(12):
+        buy=loc('#rdBody [data-section="facs"] .buy:enabled').first
+        if not buy.count():break
+        buy.tap(); page.wait_for_timeout(450); talk('#scrRaid')
+    page.wait_for_timeout(2400)
+    shot('late-facs','#scrRaid')
+    # 경보가 없는 마을: 이기거나 질 때까지 자동 방어를 누르고, 막으면 마을 화면으로
+    for _ in range(12):
+        if not loc('#rdAuto').is_enabled():break
+        loc('#rdAuto').tap(); expect(loc('#scrRaidRes')).to_be_visible(); page.wait_for_timeout(300)
+        if loc('#rrTitle.won').count():break
+        shot('auto-lost'); loc('#rrAgain').tap(); page.wait_for_timeout(300)
+    shot('auto-result')
+    if not loc('#rrTitle.won').count():return
+    loc('#rrTown').tap(); page.wait_for_timeout(900)
+    talk('#scrTown'); page.wait_for_timeout(900); talk('#scrTown')
+    page.evaluate("()=>{document.querySelector('#scrNotice').hidden=true}")   # 한꺼번에 지나온 레벨의 해금 안내
+    loc('#townFacilityList [data-group="operations"]').tap(); page.wait_for_timeout(300)
+    loc('[data-village-tab="guard"]:visible').tap()
+    expect(loc('#rdActions')).to_be_hidden()
+    expect(loc('#rdTabs [data-panel="night"]')).to_be_hidden()
+    shot('calm','#scrRaid')
+    assert not errors,errors
 
 helpers['run'](check)

@@ -12,6 +12,7 @@ import {runSig,lapPick,campaignParts} from '../../assets/mates.js';
 import {CALL} from '../../assets/roster.js';
 import * as G from '../../assets/guard.js';
 import * as D from '../../assets/defense.js';
+import {townPop} from '../../assets/town.js';
 
 const C='currency:coins',P='currency:parts',T='currency:relic-ticket';
 const must=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
@@ -126,11 +127,11 @@ const sync=(ctx,w=rich())=>must(reduceDefense(createDefense(),ctx,{type:'sync-de
 // The flat save shape the shared price and odds functions read.
 const flat=(ctx,state,w)=>{
  const d={...defaults(),...structuredClone(ctx.progress),town:structuredClone(ctx.town),quest:structuredClone(ctx.quest),...structuredClone(state),coins:w.balances[C],parts:w.balances[P]};
- if(d.guard){d.guard.bp=Object.fromEntries(G.BLUEPRINTS.filter(b=>w.balances['blueprint:'+b.id]).map(b=>[b.id,1]));d.guard.kits=Object.fromEntries(D.KITS.filter(k=>w.balances['item:guard-kit:'+k.id]).map(k=>[k.id,w.balances['item:guard-kit:'+k.id]]));}
+ if(d.guard)d.guard.bp=Object.fromEntries(G.BLUEPRINTS.filter(b=>w.balances['blueprint:'+b.id]).map(b=>[b.id,1]));
  return d;
 };
-const raidFact=(outcome='won',fix=false)=>({kind:fix?'repair':'defense',runId:'raid-1',outcome,fix,cycle:1,k:1,facilities:[{id:'barricade',index:0,scope:'town',state:'BROKEN'},{id:'barricade',index:1,scope:'run-only',state:'BROKEN'}]});
-test('M03 alarm, settlement history, direct reward and defeat; battle damage is not permanent scar',()=>{
+const raidFact=(outcome='won')=>({kind:'defense',runId:'raid-1',outcome,cycle:1,k:1,facilities:[{id:'barricade',index:0,scope:'town',state:'BROKEN'},{id:'barricade',index:1,scope:'run-only',state:'BROKEN'}]});
+test('M03 alarm, settlement history, direct reward and defeat; a loss takes nothing from the village',()=>{
  const ctx=ctxAt(),w=rich(),s=sync(ctx,w),d=flat(ctx,s,w);
  {const {L,k,c}=G.raidDue(d);assert.deepEqual({L,k,c},{L:5,k:1,c:1});}
  const f=raidFact(),cmd={type:'terminal',facts:f,receipt:false,rec:{p:1},rolls:[0.1,0.2],lead:'mungchi'};
@@ -138,118 +139,80 @@ test('M03 alarm, settlement history, direct reward and defeat; battle damage is 
  assert.deepEqual(a.outcome.rec,{p:1});assert.equal(a.outcome.woke,rw.woke);assert.equal(a.defense.raid.done[5],'direct');
  assert.equal(a.outcome.coin,rw.coin);assert.equal(a.outcome.parts,rw.parts);assert.equal(a.outcome.bp,rw.bp);
  assert.equal(a.wallet.balances['blueprint:'+rw.bp],1);assert.equal(a.wallet.balances[C]-w.balances[C],rw.coin);
- assert.deepEqual(a.defense.fort.scar,[]);assert.ok(!('bp' in a.defense.guard));assert.ok(!('kits' in a.defense.guard));
+ assert.deepEqual(a.defense.fort,s.fort);assert.ok(!('bp' in a.defense.guard));
  assert.deepEqual(reduceDefense(s,ctx,cmd,port(w)),a);
  assert.equal(must(reduceDefense(a.defense,ctx,{...cmd,receipt:true},port(a.wallet))).already,true);
  assert.equal(reduceDefense(a.defense,ctx,cmd,port(a.wallet)).code,'STALE');
  const loss=must(reduceDefense(s,ctx,{...cmd,facts:raidFact('lost')},port(w)));
- const old=flat(ctx,s,w),h=G.loseRaid(old,D.hurtLess(old));
- assert.deepEqual(loss.outcome,h);assert.deepEqual(loss.defense.fort.scar,[]);
- assert.deepEqual(G.raidDue(flat(ctx,loss.defense,w)),G.raidDue(old));
+ assert.deepEqual(loss.defense,s);assert.deepEqual(loss.wallet,w);
+ assert.deepEqual(G.raidDue(flat(ctx,loss.defense,w)),G.raidDue(d));
+ for(const kind of ['repair','campaign'])assert.equal(reduceDefense(s,ctx,{...cmd,facts:{...f,kind}},port(w)).code,'INVALID_RESULT');
+ // Beating a night again draws one of the blueprints still missing.
+ const w2=wallet({[C]:50000,[P]:1000,'blueprint:sandbag':1}),got=must(reduceDefense(s,ctx,{...cmd,rec:{},rolls:[0.1,0]},port(w2)));
+ assert.equal(got.outcome.bp,'scope');assert.equal(got.drawsUsed,2);assert.equal(got.wallet.balances['blueprint:scope'],1);
 });
-test('M03 auto / hire charge the quoted price, pay the side reward and record how the night ended',()=>{
- for(const how of ['auto','hire'])for(const roll of [0,0.9999]){
-  const ctx=ctxAt(116),w=rich(),s=structuredClone(sync(ctx,w));s.fort.fac.tower=1;s.fort.scar=s.fort.scar.filter(id=>id!=='tower');
-  const d=flat(ctx,s,w),due=G.raidDue(d);assert.ok(due);
-  const cmd={type:how,c:due.c,k:due.k,pick:{guard:1},rolls:[roll,0.2]};
-  const a=must(reduceDefense(s,ctx,cmd,port(w))),auto=how==='auto';
-  const calc=D.autoCalc(d,due.c,due.k,cmd.pick),fee=auto?D.consCost(d,calc.cons):{coin:0,parts:0},won=!auto||roll<calc.p;
-  assert.equal(a.outcome.won,won);
-  const rw=won?D.sideReward(d,due.c,due.k,how):{coin:0,parts:0,woke:0};
-  assert.equal(a.wallet.balances[C],d.coins-(auto?D.autoCost(d):D.hireCost(d,due.k))-fee.coin+rw.coin);
-  assert.equal(a.wallet.balances[P],d.parts-fee.parts+(rw.parts??0));
-  assert.equal(a.defense.raid.done[due.L],won?how:undefined);assert.equal(a.defense.raid.woke,s.raid.woke+(rw.woke??0));
-  if(won)assert.deepEqual(a.defense.fort,s.fort);
-  else { // a loss keeps the alarm: the same raid can be tried again until it is stopped (2026-12-25 user decision)
-   assert.ok(a.outcome.loss);const after=flat(ctx,a.defense,w);
-   assert.deepEqual(G.raidDue(after),due);assert.equal(G.raidBlocks(after,due.c,1e3),true);assert.equal(D.autoOpen(after),true);
-   const again=must(reduceDefense(a.defense,ctx,{...cmd,rolls:[0,0.2]},port(w)));
-   assert.equal(again.outcome.won,true);assert.equal(G.raidDue(flat(ctx,again.defense,w)),null);
+test('M03 automatic defence charges the quoted price with the shown odds; a loss costs only that price',()=>{
+ for(const [L,roll] of [[116,0],[116,0.9999],[61,0]]){
+  const ctx=ctxAt(L),w=rich(),s=structuredClone(sync(ctx,w)),d=flat(ctx,s,w),due=G.raidDue(d);assert.ok(due);assert.equal(D.autoOpen(d),true);
+  const cmd={type:'auto',c:due.c,k:due.k,rolls:[roll,0.2]},calc=D.autoCalc(d,due.c,due.k),won=roll<calc.p;
+  const a=must(reduceDefense(s,ctx,cmd,port(w)));
+  assert.deepEqual([a.outcome.p,a.outcome.R,a.outcome.won],[calc.p,calc.R,won]);
+  const rw=won?D.sideReward(d,due.c,due.k,'auto'):{coin:0,parts:0,woke:0};
+  assert.equal(a.wallet.balances[C],d.coins-D.autoCost(d)+rw.coin);assert.equal(a.wallet.balances[P],d.parts+rw.parts);
+  assert.equal(a.defense.raid.done[due.L],won?'auto':undefined);assert.equal(a.defense.raid.woke,s.raid.woke+rw.woke);
+  assert.deepEqual(a.defense.fort,s.fort);
+  if(!won){ // the alarm stays: the same raid can be tried again until it is stopped (2026-12-25 user decision)
+   assert.deepEqual(a.defense.guard,s.guard);const after=flat(ctx,a.defense,w);
+   assert.deepEqual(G.raidDue(after),due);assert.equal(G.raidBlocks(after,due.c,1e3),true);
+   assert.equal(must(reduceDefense(a.defense,ctx,{...cmd,rolls:[0,0.2]},port(w))).outcome.won,true);
   }
   assert.equal(reduceDefense(s,ctx,cmd,port(wallet())).ok,false);
+  const noTower=structuredClone(s);noTower.fort.fac={};assert.equal(reduceDefense(noTower,ctx,cmd,port(w)).code,'BLOCKED');
  }
 });
-test('M03 eight facility levels, dedicated slots, blueprint not spent, repair stale and failed costs',()=>{
- const ctx={...ctxAt(),progress:level(2,71)};let w=wallet({[C]:100000,[P]:1000,...Object.fromEntries(G.BLUEPRINTS.map(b=>['blueprint:'+b.id,1]))});
- let s=structuredClone(sync(ctx,w));let due=G.raidDue(flat(ctx,s,w));
- s.raid.done[due.L]='direct';
- for(const id of D.FACS.map(f=>f.id)){
-  // Isolated purchase vector for each of the eight facilities and all three levels.
-  let t=structuredClone(s);t.fort.fac={};let money=w;
-  for(let lv=0;lv<3;lv++){
-   const d=flat(ctx,t,money),expected=D.facCost(d,id);
-   const a=must(reduceDefense(t,ctx,{type:'build-facility',id,expectedLv:lv},port(money)));
-   assert.equal(a.defense.fort.fac[id],lv+1);
-   assert.equal(money.balances[C]-a.wallet.balances[C],expected.coin);
-   assert.equal(money.balances[P]-a.wallet.balances[P],expected.parts);
+test('M03 facilities and squads grow on one price table: blueprint kept, stale and unpaid refused, also during an alarm',()=>{
+ const ctx={...ctxAt(),progress:level(2,71)};const w=wallet({[C]:100000,[P]:1000,...Object.fromEntries(G.BLUEPRINTS.map(b=>['blueprint:'+b.id,1]))});
+ const s=structuredClone(sync(ctx,w));assert.ok(G.raidDue(flat(ctx,s,w)));s.fort.fac={};
+ const grow=(read,quote,command,from,to)=>{
+  let t=structuredClone(s),money=w;
+  for(let lv=from;lv<to;lv++){
+   const expected=quote(flat(ctx,t,money)),cmd=command(t,lv);
+   assert.equal(reduceDefense(t,ctx,cmd,port(wallet({[C]:100000,[P]:1000}))).ok,!expected.bp,'blueprint gate '+lv);
+   assert.equal(reduceDefense(t,ctx,cmd,port(wallet({...w.balances,[C]:0}))).ok,false);
+   const a=must(reduceDefense(t,ctx,cmd,port(money)));assert.equal(read(a.defense),lv+1);
+   assert.equal(money.balances[C]-a.wallet.balances[C],expected.coin);assert.equal(money.balances[P]-a.wallet.balances[P],expected.parts);
    for(const b of G.BLUEPRINTS)assert.equal(a.wallet.balances['blueprint:'+b.id],1);
+   assert.equal(reduceDefense(a.defense,ctx,cmd,port(money)).code,'STALE');
    t=a.defense;money=a.wallet;
   }
-  assert.equal(reduceDefense(t,ctx,{type:'build-facility',id,expectedLv:0},port(money)).code,'STALE');
- }
- s.fort.fac={barricade:1,tower:1};s.fort.scar=['barricade','tower'];s.fort.sleep=5;
- const r={type:'repair-pay',scar:'barricade',sleep:5};
- assert.equal(reduceDefense(s,ctx,r,port(wallet())).ok,false);
- const a=must(reduceDefense(s,ctx,r,port(w)));
- assert.deepEqual(a.defense.fort.scar,['tower']);assert.equal(a.defense.fort.sleep,0);
- assert.equal(reduceDefense(a.defense,ctx,r,port(a.wallet)).code,'STALE');
- const b=must(reduceDefense(s,ctx,{type:'terminal',facts:raidFact('won',true),receipt:false,scar:'barricade',sleep:5},port(w)));
- assert.deepEqual(b.defense.fort.scar,['tower']);assert.deepEqual(b.wallet,w);
-});
-
-test('M03 guard recruitment, gear, training, promotion and kits cost the quoted price and change only their own field',()=>{
- const ctx=ctxAt(61);ctx.town.day=7;
- let w=wallet({[C]:100000,[P]:1000,...Object.fromEntries(G.BLUEPRINTS.map(b=>['blueprint:'+b.id,1]))});
- let s=structuredClone(sync(ctx,w));
- s.guard.n=10;s.guard.gun=1;s.guard.armor=1;s.guard.units=[];s.guard.open=['sniper'];s.guard.uid=0;s.guard.hurt=0;s.guard.heal=0;
- // Enough rescued people to raise the recruit cap.
- ctx.progress.stars=Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,3]));
- const unit=g=>g.units[0],stock=id=>({['item:guard-kit:'+id]:1}),free=()=>({coin:0,parts:0});
- const cases=[
-  [{type:'recruit'},d=>G.recruitCost(d),(g,c)=>{g.n+=c.n;}],
-  [{type:'gear',id:'gun'},d=>G.gearCost(d,'gun'),(g,c)=>{g.gun=c.t;}],
-  [{type:'hire-unit',id:'sniper'},d=>G.unitCost(d),g=>{g.uid=1;g.units.push({id:'u1',cls:'sniper',grade:1,lv:1,xp:0,kit:'',hurt:0});}],
-  [{type:'train',uid:'u1'},d=>D.trainCost(d,unit(d.guard)),(g,c)=>{unit(g).xp+=c.xp;unit(g).lv=G.unitLv(unit(g));g.train=7;}],
-  [{type:'promote',uid:'u1'},d=>G.promoteCost(d,unit(d.guard)),(g,c)=>{unit(g).grade=c.to;unit(g).lv=G.unitLv(unit(g));}],
-  [{type:'craft-kit',id:'scope'},d=>D.kitCost(d),()=>{},stock('scope')],
-  [{type:'equip-kit',uid:'u1',id:'scope'},free,g=>{unit(g).kit='scope';},{'item:guard-kit:scope':-1}],
-  [{type:'equip-kit',uid:'u1',id:''},free,g=>{unit(g).kit='';},stock('scope')],
- ];
- for(const [cmd,price,change,items={}] of cases){
-  const before=structuredClone(s),c=price(flat(ctx,s,w)),want=structuredClone(s.guard);assert.ok(c,cmd.type);
-  const a=must(reduceDefense(s,ctx,cmd,port(w)));change(want,c);
-  assert.deepEqual(s,before);assert.deepEqual(a.defense.guard,want,cmd.type);
-  assert.equal(w.balances[C]-a.wallet.balances[C],c.coin,cmd.type);assert.equal(w.balances[P]-a.wallet.balances[P],c.parts??0,cmd.type);
-  for(const k of D.KITS)assert.equal(a.wallet.balances['item:guard-kit:'+k.id]-w.balances['item:guard-kit:'+k.id],items['item:guard-kit:'+k.id]??0);
-  s=a.defense;w=a.wallet;
+  assert.equal(quote(flat(ctx,t,money)),null);assert.equal(reduceDefense(t,ctx,command(t,to),port(money)).code,'BLOCKED');
+ };
+ for(const {id} of D.FACS)grow(x=>x.fort.fac[id],d=>D.facCost(d,id),(t,lv)=>({type:'build-facility',id,expectedLv:lv}),0,3);
+ assert.equal(s.guard.units.length,G.CLASSES.length);
+ for(const {id:uid} of s.guard.units){
+  const unit=x=>x.guard.units.find(u=>u.id===uid);
+  grow(x=>unit(x).grade,d=>D.squadCost(d,unit(d)),(t,lv)=>({type:'promote',uid,expectedGrade:lv}),1,3);
  }
 });
-test('M03 direct admission consumable cost, free repair, repeated-blueprint draw and healing',()=>{
- const ctx=ctxAt(),w=wallet({[C]:50000,[P]:1000,'blueprint:sandbag':1}),s=sync(ctx,w);
- const d=flat(ctx,s,w),ro=D.raidOpts(d,1,1,{guard:1,ammo:1});assert.deepEqual(ro.cons,{guard:1,ammo:1});
- const pay=must(reduceDefense(s,ctx,{type:'direct-cons',c:1,k:1,pick:{guard:1,ammo:1}},port(w)));
- assert.equal(w.balances[C]-pay.wallet.balances[C],D.consCost(d,ro.cons).coin);
- const terminal={type:'terminal',receipt:false,facts:raidFact(),rec:{},rolls:[0.1,0]};
- const got=must(reduceDefense(s,ctx,terminal,port(w)));
- assert.equal(got.outcome.bp,'scope');assert.equal(got.drawsUsed,2);
- assert.equal(got.wallet.balances['blueprint:sandbag'],1);assert.equal(got.wallet.balances['blueprint:scope'],1);
- const lose=must(reduceDefense(s,ctx,{...terminal,facts:raidFact('lost')},port(w)));
- const healed=must(reduceDefense(lose.defense,ctx,{type:'heal-sortie'},port(w)));
- assert.equal(healed.defense.guard.heal,Math.max(0,lose.defense.guard.heal-1));
- const repair=structuredClone(s);repair.fort.sleep=3;repair.fort.scar=['tower'];
- const loss=must(reduceDefense(repair,ctx,{type:'terminal',receipt:false,facts:raidFact('lost',true)},port(w)));
- assert.deepEqual(loss.defense,repair);assert.deepEqual(loss.wallet,w);
+test('M03 the guard grows with the village: a tenth of the residents, one gear step per two facility levels',()=>{
+ const ctx=ctxAt(61),w=rich(),s=structuredClone(sync(ctx,w)),at=(stars,fac)=>{const d=flat(ctx,{...s,fort:{fac}},w);d.stars=Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,stars]));return d;};
+ const few=at(1,{}),many=at(3,{});
+ for(const d of [few,many])assert.equal(G.guardN(d),Math.max(G.GUARD.min,Math.floor(townPop(d)/10)));
+ assert.ok(G.guardN(many)>G.guardN(few));
+ assert.deepEqual([{},{tower:1},{tower:1,bell:1},{tower:3,bell:2},Object.fromEntries(D.FACS.map(f=>[f.id,3]))].map(fac=>G.guardGear(at(2,fac))),[1,1,2,3,G.GUARD.gearMax]);
+ const ready=G.guardReady(at(2,{tower:3,bell:1}));assert.deepEqual([ready.gun,ready.armor],[3,3]);
+ // More squads than places: the chosen ones go. Too many, unknown or repeated names are refused.
+ const g=s.guard,slots=G.unitSlots(few);assert.ok(g.units.length>slots);assert.equal(G.unitsOut(few).length,slots);
+ const pick=g.units.slice(-slots).map(u=>u.id),a=must(reduceDefense(s,ctx,{type:'set-team',uids:pick},port(w)));
+ assert.deepEqual(G.unitsOut(flat(ctx,a.defense,w)).map(u=>u.id),pick);assert.deepEqual(a.wallet,w);
+ for(const uids of [g.units.map(u=>u.id),['u99'],[pick[0],pick[0]],null])assert.equal(reduceDefense(s,ctx,{type:'set-team',uids},port(w)).code,'BLOCKED');
 });
-
-test('M03 shown odds follow the chosen consumables and are the odds the automatic defence really uses (L61)',()=>{
- const ctx=ctxAt(61),w=rich(),s=structuredClone(sync(ctx,w)),due=G.raidDue(flat(ctx,s,w));assert.ok(due);assert.equal(due.k,6);
- // Guarantee auto is open for comparison; the gift tower can be scarred in a fixture.
- s.fort.fac.tower=1;s.fort.scar=s.fort.scar.filter(id=>id!=='tower');
- const before=structuredClone({ctx,s,w}),d=flat(ctx,s,w);
- assert.ok(D.autoCalc(d,due.c,due.k,{guard:1}).p>D.autoCalc(d,due.c,due.k,{}).p);
- for(const pick of [{},{guard:1},{ammo:9,flare:9},{guard:1,ammo:2,flare:1}]){
-  const q=D.autoCalc(d,due.c,due.k,pick),actual=must(reduceDefense(s,ctx,{type:'auto',c:due.c,k:due.k,pick,rolls:[0,0]},port(w)));
-  assert.deepEqual([q.p,q.R,q.cons],[actual.outcome.p,actual.outcome.R,actual.outcome.cons]);
- }
- assert.deepEqual({ctx,s,w},before);
+test('M03 a save from the days of recruiting keeps its squads and facilities, and drops hurt soldiers and broken walls',()=>{
+ const ctx=ctxAt(61),w=rich(),old={guard:{n:44,hurt:9,heal:2,gun:5,armor:4,kits:{},units:[{id:'u1',cls:'sniper',grade:5,lv:9,xp:200,kit:'scope',hurt:1},{id:'u2',cls:'engineer',grade:2,lv:3,xp:20,kit:'',hurt:0}],open:['sniper','engineer','heavy'],uid:2,train:4},
+  raid:{c:1,done:{5:'direct',10:'lost'},rec:{},coin:[300],woke:7,pend:[{c:1,k:2}],news:[{k:2}]},fort:{fac:{tower:2,barricade:1},scar:['barricade'],sleep:4,fixed:{tower:1},gift:1}};
+ const s=must(reduceDefense(old,ctx,{type:'sync-defense'},port(w))).defense;
+ assert.deepEqual(s.fort,{fac:{tower:2,barricade:1},gift:1});assert.deepEqual(Object.keys(s.guard).sort(),['open','uid','units']);
+ assert.deepEqual(s.guard.units.slice(0,3).map(u=>[u.cls,u.grade]),[['sniper',3],['engineer',2],['heavy',1]]);
+ assert.ok(!('pend' in s.raid)&&!('news' in s.raid));assert.equal(s.raid.woke,7);
+ assert.deepEqual(must(reduceDefense(s,ctx,{type:'sync-defense'},port(w))).defense,s,'one pass is enough');
 });

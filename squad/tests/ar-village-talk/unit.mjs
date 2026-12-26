@@ -2,6 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {newsRows} from '../../assets/brstate.js';
+import {newsSeenAt} from '../../assets/newsview.js';
 import {boot} from '../ar-a01/fixtures.mjs';
 import {sceneUpcoming} from '../../assets/app/commands.js';
 import {TOWN_TALK,TOWN_UNLOCK} from '../../assets/c02-scenes.js';
@@ -56,7 +59,7 @@ const village=({L=36,C2=1,seen=[],open=[],units=[],fac={},tips={}}={})=>{
   const d={...defaults(),maxL:L,tips};
   if(C2>1){d.maxL=116;d.endSeen=1;d.cyc={2:{maxL:C2}};}
   d.story={...d.story,seen:seen.map(id=>'narrative-scene:'+id)};
-  d.guard={n:10,gun:1,armor:1,units,coins:0,parts:0,open,woke:0};
+  d.guard={units,open,uid:units.length};
   d.fort={...d.fort,fac};
   return d;
 };
@@ -75,10 +78,11 @@ test('every C1 village feature has one scene and one notice, both on the same un
       assert.ok(rules(d).some(r=>r.fact?.kind==='member-owned'&&r.fact.id==='mate:'+who),x.id+' '+who);
   }
 });
-test('a feature is new from the moment it opens until it is hired or built',()=>{
+test('a feature is new from the moment it opens until it is promoted or built',()=>{
   assert.equal(featureNew(village(),'sniper'),false,'still locked');
   assert.equal(featureNew(village({open:['sniper']}),'sniper'),true);
-  assert.equal(featureNew(village({open:['sniper'],units:[{id:1,cls:'sniper'}]}),'sniper'),false,'already hired');
+  assert.equal(featureNew(village({open:['sniper'],units:[{id:'u1',cls:'sniper',grade:1}]}),'sniper'),true,'just joined');
+  assert.equal(featureNew(village({open:['sniper'],units:[{id:'u1',cls:'sniper',grade:2}]}),'sniper'),false,'already promoted');
   assert.equal(featureNew(village(),'bell'),true);assert.equal(featureNew(village({fac:{bell:1}}),'bell'),false,'already built');
   assert.equal(featureNew(village({L:116}),'mg_tower'),false);
   assert.equal(featureNew(village({C2:15}),'mg_tower'),false);assert.equal(featureNew(village({C2:16}),'mg_tower'),true);
@@ -96,7 +100,7 @@ test('a feature is new from the moment it opens until it is hired or built',()=>
 test('winning the defence that opens a class makes its scene due, whatever the stage; one per return',async()=>{
   const app=await boot(), g=structuredClone(app.game());
   g.progress.maxL=31;g.scene.seen=['br_p02_chief'];
-  g.defense.guard={n:10,gun:1,armor:1,units:[],coins:0,parts:0,open:[],woke:0,bp:{}};
+  g.defense.guard={units:[],open:[],uid:0};
   g.defense.fort={...g.defense.fort,fac:{bell:1,lamp:1,infirmary:1,mg_tower:1}};
   g.defense.raid={...g.defense.raid,c:1,done:{5:'direct',10:'direct',15:'direct'}};
   assert.equal(sceneUpcoming(app.catalog,g,UNLOCK),false);
@@ -106,7 +110,7 @@ test('winning the defence that opens a class makes its scene due, whatever the s
   const next=()=>reduceScene(g.scene,{...narrativeCtx(app.catalog,g,{active:null}),internal:true},{type:'enqueue-scenes',where:UNLOCK},app.catalog).scene.queue.map(x=>x.id);
   assert.deepEqual(next(),['narrative-scene:c1p02_town_crater']);
   g.scene.seen.push('narrative-scene:c1p02_town_crater');assert.deepEqual(next(),['narrative-scene:c1_unlock_engineer']);
-  g.progress.maxL=90;g.defense.guard.units=[{id:1,cls:'engineer'}];g.defense.fort.fac.mortar=1;g.defense.fort.fac.magazine=1;
+  g.progress.maxL=90;g.defense.guard.units=[{id:'u1',cls:'engineer',grade:2}];g.defense.fort.fac.mortar=1;g.defense.fort.fac.magazine=1;
   assert.equal(sceneUpcoming(app.catalog,g,UNLOCK),false,'nothing new is left');
 });
 // User decision: Sniper now opens after Nabi (L25), at the third raid (L30). Scout is unchanged. Settle every stage and
@@ -169,7 +173,7 @@ test('the notice follows its scene only while the thing is really available and 
 
 test('using a feature for the first time plays its scene first, from every door',()=>{
   const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
-  assert.match(main,/if \(c\.type === 'hire-unit'\) await storyFirst\(c\.id\); return ownerAct\('M03', c\);/);
+  assert.match(readFileSync(new URL('../../assets/raidview.js',import.meta.url),'utf8'),/await ctx\.storyFirst\(u\.cls\); return ctx\.defense\(\{ type: 'promote'/);
   assert.match(main,/if \(!expectedLv\) await storyFirst\(id\);\s*const r = await ownerAct\('M03', \{ type: 'build-facility'/);
 });
 test('the return flow runs talk before the notice, only after a finished sortie',()=>{
@@ -180,17 +184,20 @@ test('the return flow runs talk before the notice, only after a finished sortie'
   assert.match(main,/goTitle\(true, false, true\);/,'the village scene opens on arrival, before the menu shows');
   assert.match(main,/let townTalked = true;/,'opening the app never covers the village menu');
   assert.match(main,/if \(paid\) townTalked = false;/);
-  assert.match(main,/story\.hasDue\(TOWN_NEW\) \? TOWN_NEW : story\.hasDue\(TALK\)/,'unlock scenes come first');
+  assert.match(main,/\(!townTalked \|\| unlockOwed\) && story\.hasDue\(TOWN_NEW\) \? TOWN_NEW : !townTalked && story\.hasDue\(TALK\)/,
+    'unlock scenes come first and survive a restart; daily talk stays return-only');
+  assert.match(main,/let unlockOwed = true;/);
   assert.match(main,/clearRaidSettlement\(p\.id\);townTalked=false;/,'a defence win counts as a return');
   assert.equal(conditionValue({kind:'fact',fact:{kind:'feature-new',id:'heavy'}},()=>undefined),undefined);
 });
 
-test('new guard formation cannot grant sniper before third raid is won; old unlocked soldiers remain',async()=>{
- const {formGuard,CLASS,syncRaid}=await import('../../assets/guard.js');
- assert.equal(CLASS.sniper.k,2);assert.equal(CLASS.heavy.k,4);
- for(const k of [1,2]){const g=formGuard(1,k);assert.ok(!g.open.includes('sniper'));assert.ok(!g.units.some(u=>u.cls==='sniper'));}
- assert.ok(formGuard(1,3).open.includes('sniper'));for(const k of [1,2,3,4])assert.ok(!formGuard(1,k).open.includes('heavy'));assert.ok(formGuard(1,5).open.includes('heavy'));
- const existing=village({L:26,open:['sniper'],units:[{id:'u1',cls:'sniper',grade:1,lv:1,xp:10,hurt:0,kit:''}]});
+test('a squad joins by itself the moment its night is held; a new guard starts empty and squads already there remain',async()=>{
+ const {formGuard,openClass,CLASS,syncRaid,unitsOut}=await import('../../assets/guard.js');
+ assert.equal(CLASS.sniper.k,2);assert.equal(CLASS.heavy.k,4);assert.deepEqual(formGuard(),{units:[],open:[],uid:0});
+ const d=village({L:29});assert.equal(openClass(d,'sniper'),true);assert.equal(openClass(d,'sniper'),false);
+ assert.deepEqual(d.guard,{units:[{id:'u1',cls:'sniper',grade:1,out:true}],open:['sniper'],uid:1});
+ openClass(d,'heavy');openClass(d,'medic');assert.deepEqual(unitsOut(d).map(u=>u.cls),['sniper','heavy'],'the village has two places for now');
+ const existing=village({L:26,open:['sniper'],units:[{id:'u1',cls:'sniper',grade:1,out:true}]});
  syncRaid(existing);assert.ok(existing.guard.open.includes('sniper'));assert.equal(existing.guard.units[0].cls,'sniper');
 });
 
@@ -244,4 +251,27 @@ test('a pending raid blocks only levels that are not cleared yet, and every way 
  const start=main.slice(main.indexOf('function tryStart('),main.indexOf('const withRunSettlement'));
  assert.match(start,/if \(!opts\.sceneRoute && raidBlocks\(data, cyc, L\)\) \{ openForcedRaid\(\); return; \}/);
  assert.ok(start.indexOf('raidBlocks')<start.indexOf('startLevel('),'checked before any battle starts');
+});
+
+
+test('a fast inbox shortcut still acknowledges the destination while the read mark is saving',async()=>{
+  const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  const code=main.slice(main.indexOf('function readNewsAt(screen)'),main.indexOf('let renderingSceneRoute = false;'));
+  assert.ok(code.includes('async function settleNews'));
+  const data={town:{news:[{k:'quest',L:1},{k:'send',id:'mungchi'}],newsIds:[7,8],newsSerial:8}};
+  const questToken=newsRows(data)[0].token;
+  let release;const mark=new Promise(resolve=>release=resolve),calls=[];
+  const app={readOnly:false};
+  const fixture={mode:'quest',newsWritePending:false,shownTownNews:null,app,data,
+    BR:{newsRows},newsSeenAt,bondWaiting:()=>true,renderTitle(){},showTownNews(){},toast(){},
+    brActions:{confirmNewsRows(tokens){calls.push([...tokens]);return mark;}}};
+  const api=vm.runInNewContext(code+';({readNewsAt,settleNews})',fixture);
+  const saving=api.settleNews(()=>mark);
+  assert.equal(fixture.newsWritePending,true);
+  api.readNewsAt('scrQuests');
+  assert.deepEqual(calls,[[questToken]],'queue only the quest row even if marking the inbox read is still pending');
+  app.readOnly=true;api.readNewsAt('scrPet');
+  assert.equal(calls.length,1,'read-only tabs cannot acknowledge rows');
+  release({ok:true});await saving;
+  assert.equal(fixture.newsWritePending,false);
 });

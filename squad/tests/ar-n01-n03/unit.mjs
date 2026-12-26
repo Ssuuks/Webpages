@@ -16,7 +16,7 @@ import * as B from '../../assets/bond.js';
 import {BOND_LINES,SCENES} from '../../assets/story.js';
 import {narrativeSceneId} from '../../assets/domain/scene.js';
 import {appCatalog} from '../../assets/app/catalog.js';
-import {newsRows,newsHead,newsAction} from '../../assets/br.js';
+import {newsRows,newsHead,newsAction,inboxRows} from '../../assets/br.js';
 import {newsFeed,newsSeenAt,newsReadByList} from '../../assets/newsview.js';
 
 function context(maxL=11,day=0,ids=['mungchi','fox']){
@@ -375,4 +375,28 @@ test('catalog replacement owns trigger, text and replay identity; no legacy dupl
   assert.equal(past.length,1);assert.equal(past[0].title,'NEW');
   scene(fresh,{type:'replay-scene',id,sessionId:'replay-new'},catalog);
   assert.equal(fresh.active.frames[0].text,'NEW');
+});
+
+test('알림함: 확인한 소식은 지워지지 않고 끝난 것으로 남고, 합쳐서 20개를 넘으면 오래된 것부터 빠진다',()=>{
+  const c=context(1,0),add=(id,from,n)=>({type:'project-events',receiptId:id,events:Array.from({length:n},(_,i)=>entry('M05',{type:'VillageNotice',item:{k:'mig',n:from+i}}))});
+  const box=s=>inboxRows({town:{news:s.news,newsIds:s.newsIds,newsSerial:s.newsSerial,newsLog:s.newsLog,newsSeen:s.newsSeen}});
+  let s=notice(createNotice(),c,add('a1',1,3)).notice;
+  assert.deepEqual(box(s).map(x=>[x.news.n,x.unread,x.done]),[[3,true,false],[2,true,false],[1,true,false]]);
+  s=notice(s,c,{type:'see-news',ids:[box(s)[0].id]}).notice;
+  assert.deepEqual(box(s).map(x=>x.unread),[false,true,true]);
+  s=notice(s,c,{type:'ack-news',token:headOf(s).token,action:{kind:'confirm'}}).notice;
+  assert.deepEqual(box(s).map(x=>[x.news.n,x.unread,x.done]),[[3,false,false],[2,true,false],[1,false,true]]);
+  s=notice(s,c,add('a2',4,30)).notice;
+  assert.equal(box(s).length,20);
+  assert.deepEqual([box(s)[0].news.n,box(s).at(-1).news.n],[33,14]);
+  assert.equal(s.news.length,16);
+});
+test('알림함: 창으로 보여 준 해금 안내는 본 것으로 한 번만 남는다',()=>{
+  const c=context(1,0),cmd={type:'log-notice',items:['class-engineer']};
+  let s=notice(createNotice(),c,cmd).notice;
+  s=notice(s,c,cmd).notice;
+  assert.equal(s.newsLog.length,1);
+  assert.equal(s.newsLog[0].n.k,'unlock');
+  assert.deepEqual(s.newsSeen,[s.newsLog[0].id]);
+  assert.equal(reduceNotice(s,c,{type:'log-notice',items:['nope']}).ok,false);
 });

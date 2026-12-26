@@ -214,7 +214,7 @@ bullet.c(크리티컬) · bullet.r(사거리) · bullet.w(넓게 쏘기로 더�
 
 | 판 상태 | 언제 생기나 | 화면이 읽는 것 |
 |---|---|---|
-| `s.mode = 'raid'` · `s.raid { k, c, armor, wall, fix? }` | 방어전 · 수리 의뢰 판(`newRaid`) | 성벽 `rwall` · 행렬 우두머리 · 결과(`raidview`) |
+| `s.mode = 'raid'` · `s.raid { k, c, armor, wall }` | 방어전(`newRaid`) | 성벽 `rwall` · 행렬 우두머리 · 결과(`raidview`) |
 | `s.hero.star` | 대장 3성 이상 | 성 특성(첫 나팔 · 손발) |
 | `s.res` | 원정 · 공명 1 이상 | (그림 없음 — 셈만) |
 | `s.endless.dawn` | 구 원정 이어하기·연구 옵션 전용(10-E2) | 신규 원정 미주입, 여명 몫 카드 표시 금지; `dawnPick`은 구 판 호환·연구용 |

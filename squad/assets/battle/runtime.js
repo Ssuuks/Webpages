@@ -202,7 +202,7 @@ function admitConfig(c, content) {
   if (start !== undefined) {
     if (!start || typeof start !== 'object' || Array.isArray(start) ||
         Object.keys(start).some(k => !['troops','cap','weapon','attackMul','lossMul','heroCharge'].includes(k))) bad('config.initial', 'unknown initial fields');
-    if (start.lossMul !== undefined) bounded(start.lossMul,Number.MIN_VALUE,1,'config.initial.lossMul');
+    if (start.lossMul !== undefined) bounded(start.lossMul,Number.MIN_VALUE,40,'config.initial.lossMul');
     if (start.attackMul !== undefined) bounded(start.attackMul, Number.MIN_VALUE, MAX_MAGNITUDE, 'config.initial.attackMul');
   }
   const sq = initialSquad(c, content);

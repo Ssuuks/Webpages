@@ -79,11 +79,11 @@
 | `currentVillageTab` |  |  |  |
 | `cycName` |  |  |  |
 | `deckOfRun` |  |  | 이 판의 덱(대장 → 지원 차례) — 판 상태에서 읽는다(이어하기에도 같다) |
-| `defensePanels` |  |  | Keep the selected section when a purchase refreshes the cards |
+| `defensePanels` |  |  | 고른 칸은 사고 난 뒤 다시 그려도 남는다 |
 | `deferSettlement` |  |  |  |
 | `deltaOf` |  |  |  |
 | `discardUnusable` |  |  | 다시 이을 수 없는 battle 기록(규칙 변경 · 손상)은 정산 없이 비운다 — 진 판으로 세지 않는다(기존 정책) |
-| `dismissTownNews` |  |  |  |
+| `dismissTownNews` |  |  | ×: 띠에 보이는 소식 하나를 봤다고 표시한다 |
 | `endTutorial` |  |  |  |
 | `endlessBest` |  |  |  |
 | `endlessMapOpen` |  |  | BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만) |
@@ -199,7 +199,7 @@
 | `openPick` |  |  | 카드를 띄운다('offer' 이벤트, 또는 이어하기·일시정지 뒤 아직 떠 있는 카드) |
 | `openSaveSlot` |  |  |  |
 | `openSocial` |  |  | back: 편성에서 왔으면 뒤로가 편성(고르던 칸 그대로)으로 간다 |
-| `openTownNews` |  |  | 알림 띠를 누르면 쌓인 소식을 모두 연다 |
+| `openTownNews` |  |  | 알림 띠를 누르면 알림함을 연다 |
 | `openUpg` |  |  |  |
 | `openVillagePast` |  |  |  |
 | `ownLoadout` |  |  | 이 저장이 실제로 들고 가는 강화(3패 지원 크기: 기대 강화보다 모자라면 그만큼 더 준다) |
@@ -207,7 +207,7 @@
 | `ownerAct` |  |  |  |
 | `ownsRun` |  |  |  |
 | `pSpMore` |  |  | 일시정지와 이어하기 모두 목록 맨 위에서 공통 스크롤 표시를 갱신한다 |
-| `paintTownNews` |  |  | 띠 그리기만. 읽지 않은 소식이 있으면 마을에 있는 동안 늘 보인다(renderTitle) |
+| `paintTownNews` |  |  | 띠 그리기만. 알림함에 남은 것이 있으면 마을에 있는 동안 늘 보인다(renderTitle) |
 | `partName` |  |  |  |
 | `patIcons` |  |  | 보스 이름 옆 패턴 아이콘(23.5): 일반 보스 1개, 대왕은 다섯 — 켜짐(on)·지나감(past)·아직(next) |
 | `pause` |  |  |  |
@@ -321,10 +321,10 @@
 | `setHudLevel` |  |  |  |
 | `setJoinDetails` |  |  |  |
 | `setSkillFace` |  |  |  |
+| `settleAutoRaid` |  |  | 자동 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정) |
 | `settleEndless` |  |  | 무한모드 판 정산(전멸·포기·다시 시작): G02 판내 원장(보스별 적립) + 종료 사실 → M01 정산 계획을 앱 서비스가 한 번에 확정한다 |
 | `settleIfOver` |  |  | 승패가 정해진 뒤 결과 화면 전(1~2초 연출 중)에 페이지를 떠나면 그 자리에서 정산한다 |
 | `settleNews` |  |  | 확인 저장 하나. 다른 탭이 먼저 읽었으면(stale) 지금 목록으로 다시 그린다 |
-| `settleSideRaid` |  |  | 자동 · 위임 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정) |
 | `settlementPending` |  |  |  |
 | `shipLog` |  |  |  |
 | `show` |  |  |  |
@@ -369,7 +369,7 @@
 | `storageMode` |  |  |  |
 | `storageText` |  |  |  |
 | `storyBeforeResult` |  |  | 이긴 직후: 깬 뒤 장면 → 합류 장면과 합류 화면을 결과 화면보다 먼저 보여 준다(2026-12-25 사용자 지시) |
-| `storyFirst` |  |  | 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(결과 화면의 수비대 막사, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다 |
+| `storyFirst` |  |  | 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(마을 방어 화면, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다 |
 | `storyPage` |  |  | 긴 이야기는 한 문단씩 넘겨 본다 |
 | `supplyNow` |  |  | 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost } |
 | `supplyText` |  |  |  |

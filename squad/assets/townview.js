@@ -1,11 +1,17 @@
 /* Static village illustration + unlocked functional menus. No map engine,
    object placement, camera, geometry or new progress state. */
-import { BUILDINGS, townDay, townStageInfo, dayPhase } from './town.js';
+import { guardOn, guardN } from './guard.js';
+import { BUILDINGS, townPop, townDay, townStageInfo, dayPhase } from './town.js';
 import { alertAt } from './alerts.js';
 import { labOpen } from './lab.js';
 import { boardOpen } from './fieldview.js';
-import { biomeOf, MATES } from './roster.js';
-import { P01_END } from './c1.js';
+import { biomeOf, MATES, BIOMES } from './roster.js';
+import { P01_END, C1_LEVELS, worldOf, RAID_AT } from './c1.js';
+import { C02_REGIONS, C02_LEVELS, c02RegionAt, c02RewardLevel } from './c02.js';
+import { MATES_DATA } from './catalog/roster-legacy-data.js';
+import { FACILITY_UNLOCK, FACILITY_C02_REWARD } from './facilities.js';
+import { CLASS } from './guard.js';
+import { narrativeSceneId } from './domain/scene.js';
 import { fillBottomNav } from './bottomnav.js';
 
 
@@ -36,6 +42,78 @@ export function recordTitle(title,id=''){
   return (MATES[mate||joined]?.name??'동료')+' · '+label+(n?' '+Number(n):'');
 }
 
+// Replays are a presentation-only projection of N01's existing visible history.
+export const PAST_TYPES = Object.freeze([{id:'story',label:'본편'},{id:'village',label:'마을'}]);
+const archiveTown = new Set([
+  'raid_form','br_p02_chief','c1p03_ep3','c1p03_ep7',
+  'br_eutteum_pair_mungchi_01','c02p01_slot2','c02p01_meal','br_click_settle',
+  'c02p03_dispatch','c02p03_relics','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
+  'c02p04_slot3','br_cat_daily_19','c02p05_research','br_click_pair_penguin_01'
+]);
+const conditionLeaves = c => c?.children ? c.children.flatMap(conditionLeaves) : c ? [c] : [];
+/** 이미 본 특별·동료 대화는 모닥불의 해당 동료에서 다시 볼 수 있다. */
+export function campfirePastRecords(catalog, visibleIds, mateId) {
+  return catalog.list('narrative-scene').filter(def=>{
+    if(def.data.trigger!=='event'||!visibleIds.has(narrativeSceneId(def)))return false;
+    return conditionLeaves(def.data.condition).some(c=>{
+      if(c.metric?.kind!=='trigger-event'||c.op!=='eq')return false;
+      const [kind,...parts]=c.value.split(':');
+      return kind==='camp'&&parts[0]===mateId||kind==='pair'&&parts.includes(mateId);
+    });
+  }).sort((a,b)=>a.data.priority-b.data.priority||a.id.localeCompare(b.id));
+}
+function archiveKey(def) {
+  const d=def.data, id=def.id.slice('narrative-scene:'.length), leaves=conditionLeaves(d.condition);
+  const events=leaves.filter(x=>x.metric?.kind==='trigger-event'&&x.op==='eq').map(x=>x.value);
+  // Only the conversations really served by the campfire: do not erase C2
+  // campaign scenes that happen to have a daily/pair manuscript key.
+  if(d.trigger==='event'&&events.some(e=>/^(daily|bond|camp|pair):/.test(e)))return null;
+  const joins=events.find(e=>e.startsWith('join:'))?.slice(5);
+  const mate=MATES_DATA.find(m=>m.key===joins);
+  const feature=leaves.find(x=>x.fact?.kind==='feature-new')?.fact.id;
+  const c2=leaves.some(x=>x.metric?.kind==='trigger-cycle'&&x.value===2||
+    x.metric?.kind==='max-cleared-level'&&x.metric.cycle===2||
+    x.metric?.kind==='ended-cycles'&&x.op==='gte'&&x.value>=1);
+  const cycle=c2||mate?.joinKind==='c02-clear'||mate?.joinKind==='c02-ending'||mate?.joinKind==='c01-c02-perfect'?2:1;
+  const type=events.some(e=>['town-talk','town-unlock','sortie-prep'].includes(e))||archiveTown.has(id)?'village':'story';
+  const clear=leaves.filter(x=>x.metric?.kind==='max-cleared-level'&&['eq','gte'].includes(x.op)&&typeof x.value==='number').map(x=>x.value);
+  const target=leaves.find(x=>x.metric?.kind==='trigger-level'&&x.op==='eq')?.value;
+  let L=d.trigger==='first'?0:d.trigger==='card'?target:d.trigger==='ending'?(cycle===1?C1_LEVELS:C02_LEVELS):clear.length?Math.max(...clear):null;
+  if(L==null&&mate)L=mate.joinKind==='stars'?Math.ceil(mate.joinAt/3):mate.joinAt;
+  if(L==null&&feature) {
+    const unit=CLASS[feature];
+    if(unit)L=Math.max(RAID_AT[unit.k-1],unit.afterL??0);
+    else if(FACILITY_C02_REWARD[feature])L=c02RewardLevel(FACILITY_C02_REWARD[feature]);
+    else if(FACILITY_UNLOCK[feature])L=FACILITY_UNLOCK[feature]-1;
+  }
+  const safeReturn=leaves.some(x=>x.fact?.kind==='first-raid-safe-return');
+  if(L==null&&safeReturn)L=RAID_AT[0];
+  // Unanchored future scenes remain visible in their chapter, after known events.
+  if(!Number.isFinite(L))L=cycle===1?C1_LEVELS:C02_LEVELS;
+  const region=cycle===1?worldOf(Math.max(1,L)):c02RegionAt(Math.max(1,L))?.index??C02_REGIONS.length-1;
+  const title=cycle===1?BIOMES[region]?.name:C02_REGIONS[region]?.title;
+  const phase=safeReturn?3:({first:-1,card:0,after:1,ending:3,event:2,followup:2}[d.trigger]??4);
+  return {type,cycle,L,phase,priority:d.priority,region,title};
+}
+/** 지난 이야기: 본편·마을을 장·지역·진행 기준으로 묶는다(저장/해금은 수정하지 않음). */
+export function pastStoryGroups(catalog, visible) {
+  const entries=new Map(visible.map(s=>[s.id,s]));
+  const rows=catalog.list('narrative-scene').flatMap((def,order)=>{
+    const entry=entries.get(narrativeSceneId(def)),key=entry&&archiveKey(def);
+    return key?[{...key,order,entry}]:[];
+  }).sort((a,b)=>a.cycle-b.cycle||a.L-b.L||a.phase-b.phase||a.priority-b.priority||a.order-b.order);
+  return Object.fromEntries(PAST_TYPES.map(({id:kind})=>{
+    const groups=[];
+    for(const row of rows.filter(r=>r.type===kind)){
+      const key=row.cycle+':'+row.region;
+      let group=groups.at(-1);
+      if(group?.key!==key){group={key,title:row.cycle+'장 · '+(row.title??'기타 이야기'),entries:[]};groups.push(group);}
+      group.entries.push(row.entry);
+    }
+    return [kind,groups];
+  }));
+}
+
 // One navigation inventory: three stable groups; unlocked tabs derive from existing rules.
 export const recordTabs = [
   {id:'past',name:'지난 이야기',opens:'past',screen:'scrPast'},
@@ -55,7 +133,7 @@ export function villageGroups(d, flags = {}) {
   if(flags.endlessMapOpen)ops.tabs.push(tab('dawn','원정','scrDawn'));
   if(flags.ammoOpen===false)training.tabs=training.tabs.filter(t=>t.id!=='ammo');
   if(labOpen(d))training.tabs.push(tab('lab','연구','scrLab'));
-  if(flags.guardOpen)ops.tabs.push(tab('guard','수비대','scrGuard'),tab('fort','방어 시설','scrFort'));
+  if(flags.guardOpen)ops.tabs.push(tab('guard','마을 방어','scrRaid'));
   if(flags.petOpen)ops.tabs.push(tab('pet','호출·파견','scrPet'));
   return groups;
 }
@@ -92,6 +170,7 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     root.dataset.phase=dayPhase(d).id;
     $('townStage').textContent=settled?biomeOf(P01_END).name:'정착 전'; // 첫 정착지(P01 끝 지역) 이름
     $('townDay').textContent=(townDay(d)+1)+'일째 · '+dayPhase(d).name;
+    $('townPop').textContent=settled?'주민 '+townPop(d).toLocaleString('ko')+'명'+(guardOn(d)?' · 수비대 '+guardN(d).toLocaleString('ko')+'명':''):'';
     const groups=villageGroups(d,flags);
     const groupAlert=g=>alertAt(alerts,g.id);
     $('townNext').textContent=settled?'마을에서 이용할 장소를 선택하세요':'';
@@ -108,7 +187,10 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
   return {
     render,
     showFirstReturn(){if(settled)firstReturn.hidden=false;},
-    showNews(text,remaining=0){news.hidden=false;newsText.textContent=text;newsCount.hidden=remaining<=0;newsCount.textContent=remaining>0?remaining+'개 더':'';newsClose.setAttribute('aria-label',remaining>0?'다음 마을 소식':'마을 소식 닫기');},
+    /* unread>0: 새 소식 글과 안 읽은 개수. 0: 지난 소식을 다시 여는 작은 칸만 남긴다. */
+    showNews(text,unread=0){news.hidden=false;news.classList.toggle('is-quiet',!unread);newsText.textContent=unread?text:'';newsClose.hidden=!unread;
+      newsCount.hidden=!unread;newsCount.textContent=unread?String(unread):'';newsCount.setAttribute('aria-label','안 읽은 소식 '+unread+'개');
+      newsClose.setAttribute('aria-label',unread>1?'다음 마을 소식':'마을 소식 확인');},
     hideNews(){news.hidden=true;},
     setActive(on){if(!on){selectMenu(false);firstReturn.hidden=true;news.hidden=true;}},
   };

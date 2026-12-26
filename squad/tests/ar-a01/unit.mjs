@@ -373,16 +373,15 @@ test('backup code: round trip, typo and legacy codes are rejected with a reason'
   await assert.rejects(decodeBackupCode('hello'),e=>e.code==='shape');
 });
 
-test('product read view derives guard blueprints and kits from M04, never from M03 state',async()=>{
+test('product read view derives guard blueprints from M04, never from M03 state',async()=>{
   const {createGame,legacyView}=await import('../../assets/app/game.js');
   const {formGuard}=await import('../../assets/guard.js');
-  const {blueprintId,kitId}=await import('../../assets/catalog/wallet-data.js');
+  const {blueprintId}=await import('../../assets/catalog/wallet-data.js');
   const g=structuredClone(createGame(appCatalog));
-  g.defense.guard=formGuard(1,1);delete g.defense.guard.bp;delete g.defense.guard.kits;
-  g.wallet.balances[blueprintId('sandbag')]=1;g.wallet.balances[kitId('scope')]=2;
+  g.defense.guard=formGuard();
+  g.wallet.balances[blueprintId('sandbag')]=1;
   const d=legacyView(appCatalog,g);
   assert.deepEqual(d.guard.bp,{sandbag:1});
-  assert.deepEqual(d.guard.kits,{scope:2});
   assert.equal(g.defense.guard.bp,undefined,'owner snapshot untouched');
   const none=structuredClone(createGame(appCatalog));
   assert.equal(legacyView(appCatalog,none).guard,null);
@@ -393,7 +392,7 @@ test('screen ports: every ctx.story.* a view calls exists on the story view API'
   const src=f=>readFileSync(new URL('../../assets/'+f,import.meta.url),'utf8');
   const story=src('storyview.js');
   const api=story.slice(story.lastIndexOf('return {'));
-  for(const f of ['raidview.js','fortview.js','fieldview.js','matesview.js','townview.js']){
+  for(const f of ['raidview.js','fieldview.js','matesview.js','townview.js']){
     for(const [,name] of src(f).matchAll(/ctx\.story\.([A-Za-z]+)/g))
       assert.match(api,new RegExp('\\b'+name+'\\b'),f+' uses story.'+name);
   }

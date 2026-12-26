@@ -144,16 +144,16 @@ for(const [i,key] of regionIds.entries()){
 }
 for(const f of FACS){
  object('facilities',f.id,'facility:'+f.id,f.name,[f.id,'bfacility:'+f.id],L=>[
-   '- 직접 방어: '+f.direct+' · 자동 방어: '+f.auto,
-   '- '+(FACILITY_C02_REWARD[f.id]?'C02 L'+c02RewardLevel(FACILITY_C02_REWARD[f.id])+' 승리 뒤 지을 수 있다. 이전에 지은 저장은 그대로 쓴다.':FACILITY_UNLOCK[f.id]?'C01 L'+(FACILITY_UNLOCK[f.id]-1)+' 승리 뒤 지을 수 있다. 그 전에 지은 저장은 그대로 쓴다. 비용·설계도·시설 칸은 별도로 확인.':'수비대/방어 시설 메뉴 개방 이후 비용·설계도·시설 칸과 실제 건설 조건 확인.')+' 침식된 시설은 작동 단계 0; 그림만 존재한다고 소유·활성 상태가 아니다.',
-   '- '+L(asset('defense.js'),'FACS/비용/해금/침식/자동 방어')+' · '+L(asset('facilities.js'),'시설 배치·정의')+' · '+L(asset('catalog/battle-facilities.js'),'직접 방어 효과')+' · '+L(asset('domain/defense.js'),'M03 상태·명령')+' · '+L(asset('fortview.js'),'시설 UI')+'.'
+   '- 하는 일: '+f.direct+' · 자동 방어에서는 단계만큼 막을 확률을 올린다. 단계 합 2마다 수비대 장비가 1단계 오른다.',
+   '- '+(FACILITY_C02_REWARD[f.id]?'C02 L'+c02RewardLevel(FACILITY_C02_REWARD[f.id])+' 승리 뒤 지을 수 있다. 이전에 지은 저장은 그대로 쓴다.':FACILITY_UNLOCK[f.id]?'C01 L'+(FACILITY_UNLOCK[f.id]-1)+' 승리 뒤 지을 수 있다. 그 전에 지은 저장은 그대로 쓴다. 비용·설계도는 별도로 확인.':'마을 방어 메뉴 개방 이후 비용·설계도와 실제 건설 조건 확인.')+' 방어전에서 부서져도 다음 판에는 멀쩡하다.',
+   '- '+L(asset('defense.js'),'FACS/비용/해금/자동 방어')+' · '+L(asset('facilities.js'),'시설 배치·정의')+' · '+L(asset('catalog/battle-facilities.js'),'직접 방어 효과')+' · '+L(asset('domain/defense.js'),'M03 상태·명령')+' · '+L(asset('raidview.js'),'마을 방어 화면')+'.'
  ],[[objectFile('systems','defense-raid'),'밤 행렬·수비대'],[WIKI('engine.md#마을'),'마을 엔진']]);
 }
 for(const t of TOWN_STAGES.filter(Boolean)){
  object('villages','v'+t.n,'village:V'+t.n,t.name,['V'+t.n,t.tier],L=>[
    '- 마을 단계 '+t.n+' · 그림 키 '+code(t.tier)+'. 현재 화면은 정적 그림+선택 메뉴이며 실제 이동형 도시 맵 아니다.',
-   '- 현재 단계 조건: '+({1:'C01 첫 엔딩 확인 전',2:'C01 엔딩 이후, C02 엔딩 전, 어느 챕터도 전체 별3 완수하지 않음',3:'C02 엔딩 전이며 어느 한 챕터 전체 별3 완수',4:'C02 엔딩 확인 이후'}[t.n])+'.',
-   '- 단계 결정은 '+L(asset('store.js'),'capStage')+' → '+L(asset('town.js'),'TOWN_STAGES / townStageInfo')+' → '+L(asset('townview.js'),'홈 기능/표시')+' · '+L(asset('settlementart.js'),'이미지 선택')+'. 단계가 높아도 각 시설·인연·연구는 자신의 조건이 남는다.',
+   '- 현재 단계 조건: '+(t.n===1?'C01 L'+(TOWN_STAGES[2].after)+' 승리 전':t.after?'C01 L'+t.after+' 승리 이후':'C02 엔딩 이후')+'.',
+   '- 겉모습 단계 결정은 '+L(asset('town.js'),'TOWN_STAGES / townStageInfo')+' → '+L(asset('townview.js'),'홈 기능/표시')+' · '+L(asset('settlementart.js'),'이미지 선택')+'. 강화·영웅 레벨 상한과 방어·분대 칸은 '+L(asset('store.js'),'capStage')+'가 따로 정하고, 각 시설·인연·연구도 자신의 조건이 남는다.',
    '- '+L('squad/art-concepts/ART-DELIVERY.json','승인/제품 바인딩')+' · '+L(WIKI('art.md'),'이미지 조회')+' · '+L(WIKI('engine.md#마을-기능해금현재-분류'),'마을 기능·해금')+'.'
  ],[[objectFile('systems','village-home'),'마을 홈'],[WIKI('guide/story.md'),'정착 서사']]);
 }

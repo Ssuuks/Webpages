@@ -32,7 +32,7 @@ test('level-up is its own kind and yields to real news on the same button',()=>{
   assert.equal(alertAt(a),'growth','the result screen asks for event only');
   assert.equal(alertAt(villageAlerts(d,{...on,bonds:[{id:'mungchi',lv:1}]}),'social'),'event');
 });
-test('call and star-up are growth; raid, repair, recruit and returned news are events',()=>{
+test('call, star-up and defence building are growth; raid, recruit and returned news are events',()=>{
   const at=(o,flags,...path)=>alertAt(villageAlerts(save(o),{...on,...flags}),...path);
   assert.equal(at({parts:10},{},'operations','pet'),'growth');
   assert.equal(at({parts:9},{},'operations','pet'),'');
@@ -41,7 +41,11 @@ test('call and star-up are growth; raid, repair, recruit and returned news are e
   assert.equal(at({mates:{fox:{lv:1,star:2,sig:9,res:0}}},{},'operations','pet'),'growth');
   assert.equal(at({mates:{fox:{lv:1,star:2,sig:8,res:0}}},{},'operations','pet'),'');
   assert.equal(at({},{guardDot:true},'operations','guard'),'event');
-  assert.equal(at({},{fortDot:true},'operations','fort'),'event');
+  const rich={guard:{units:[{id:'u1',cls:'sniper',grade:1}],open:['sniper'],uid:1,bp:{}},coins:99999,parts:0};
+  assert.equal(at(rich,{},'operations','guard'),'growth','a wall can be built');
+  assert.equal(at({...rich,coins:0},{},'operations','guard'),'');
+  assert.equal(at({...rich,fort:{fac:{barricade:1}}},{},'operations','guard'),'','the rest waits for blueprints');
+  assert.equal(at({...rich,parts:10,fort:{fac:{barricade:1}},guard:{...rich.guard,bp:{scope:1}}},{},'operations','guard'),'growth','a squad can be promoted');
   assert.equal(at({},{newHero:true},'training','hero'),'event');
   const town=news=>({town:{...defaults().town,news}});
   assert.equal(at(town([{k:'quest',L:4}]),{},'operations','quests'),'event');

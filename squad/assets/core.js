@@ -2917,7 +2917,7 @@ function newGame(lv, opt = {}) {
      실제 수비대가 기본보다 크면 그만큼 쉽고, 작으면 어렵다(판은 수비대를 따라 커지지 않는다).
    - s.L = 우두머리 그림의 레벨(그 지역 정예 L10i+5, 마지막 행렬은 L60 대왕) — 렌더러가 지역 그림 · 왕관을 고른다.
      게이트는 캠페인 것(CHUNK.gate), 위협은 방어전 전용(RAID_CHUNK)으로만 만든다 — 캠페인 · 원정의 배치 · 난수는 그대로.
-   - 분대 = 수비대: 시작 병력(다친 사람 빼고) · 총(화력 단계) · 방탄(잃는 병사 ÷(1 + armor × 단계)) · 병과 조(저격 · 중화기 · 의무 = 특수병,
+   - 분대 = 수비대: 시작 병력 · 장비(화력 단계) · 방탄(잃는 병사 ÷(1 + armor × 단계)) · 병과 조(저격 · 중화기 · 의무 = 특수병,
      공병 = 앞의 손실을 먼저 받는 아군 바리케이드) · 대장(덱의 대장 — 레벨 · 성과 상관없이 Lv3). 강화 · 탄종 · 지원은 들지 않는다.
    - 상태: s.mode = 'raid', s.raid = { k, c, armor, wall } — 방어전 판에만 있다(캠페인 · 원정 해시 그대로) */
 export const RAID = {
@@ -2939,9 +2939,9 @@ export const RAID = {
   gate: 1.2,               // 게이트 줄이 노리는 골든 패스 성장(줄마다 — 방어전 게이트는 함정 없이 조금 키운다)
   heroLv: 3,               // 대장은 레벨 · 성과 상관없이 Lv3 몫
   gunMax: 10,              // 공용 장비 단계 상한
-  armor: 0.05,             // 방탄 한 단계: 잃는 병사 ÷(1 + 0.05 × 단계)
+  armor: 0.05,             // 장비 한 단계: 잃는 병사 ÷(1 + 0.05 × 단계)
   wall: 0.05,              // 공병조: 아군 바리케이드가 먼저 받는 병사 = 시작 병력 × 0.05 × 등급(2명 이상)
-  spLv: [1, 1, 2, 2, 3],   // 병과 조 등급 → 특수병 레벨
+  spLv: [1, 2, 3],         // 분대 등급 → 특수병 레벨
   bossM: 0.6, bossKill: 6, bossC: 1.4,   // 우두머리 체력 = 골든 도착 병력 × bossM의 화력 × bossKill초, 닿기까지 bossC × bossKill초
   cycStep: 1.6,            // 표에 없는 회차: 표의 마지막 회차 줄 × cycStep^(넘친 회차 수)
   bossKill2: 4.5,          // 단계 6: 2회차부터는 우두머리 패턴 · 좁은 몸이 들어 우두머리전이 길다 — 기준 시간을 4.5초로
@@ -2951,13 +2951,10 @@ export const RAID = {
   learnEvery: 6, learnMax: 2,
   muts: ['armor', 'rush', 'tunnel', 'sawroad', 'thieves', 'rollroad', 'minefield', 'fireroad'],   // 판을 만들 때 걸 수 있는 변이(roster.MUTATIONS — 1단계)
   mutN: (c) => (c >= 3 ? 2 : c === 2 ? 1 : 0),   // 2회차 하나 · 순찰(메아리 행렬) 둘
-  // 단계 6: 복구 의뢰(STORY.md 7.8 — 마을 안 아주 짧은 판): 게이트 · 졸개 무리 · 게이트, 위협은 그 행렬 판의 fixMul, 우두머리는 짧게
-  fix: { plan: ['gate', 'drill', 'gate'], mul: 0.55, bossKill: 4 },
-  // 단계 6(STORY.md 7.4): 시설 · 소모품의 판 효과 — newRaid 옵션이 있을 때만(없으면 판 그대로)
-  fac: { wall: 0.05, lamp: 0.035, flare: 0.15, guardN: 0.1 },
+  flare: 0.05,             // 정찰조 조명탄: 등급마다 우두머리 체력 −5%
   // 홀린 주민(2026-12-26 사용자 결정): 적 사이에 섞여 걸어오고, 맞으러 간 쪽이면 부대에 합류한다. 놓쳐도 마을로 들어가 손해가 없다.
-  // groups 무리가 우두머리가 나오기 전에 고르게 온다. 한 무리 = 시작 병력 × frac(min명 이상), lanes = 걷는 자리(m), reach = 맞이하는 폭(m)
-  folk: { groups: 4, frac: 0.1, min: 2, first: 3, speed: 4.5, reach: 1.8, meetZ: 1.2, homeZ: -6, lanes: [-3, 2.8, -1.4, 3.2] },
+  // groups 무리가 우두머리가 나오기 전에 고르게 온다. 한 무리 = 시작 병력 × frac(min명 이상), lanes = 걷는 자리(m), reach = 맞이하는 폭(m), call = 확성기가 있을 때의 폭
+  folk: { groups: 4, frac: 0.1, min: 2, first: 3, speed: 4.5, reach: 1.8, call: 2.6, meetZ: 1.2, homeZ: -6, lanes: [-3, 2.8, -1.4, 3.2] },
 };
 
 /* 병과 조 → 방어전의 특수병(공병 · 정찰은 특수병이 아니다 — 공병은 바리케이드, 정찰은 화면에서 행렬을 미리 보인다) */
@@ -3110,39 +3107,37 @@ function raidMutate(lv, g, ids, n0) {
   if (on('fireroad') && fresh()) for (let i = 0; i < M.fireroad.n[0]; i++) { const r = pickRow(); if (!r) break; const side = rand(g) < 0.5 ? -1 : 1; (lv.fires || (lv.fires = [])).push({ x: side * ROAD / 2, z: r.z + 10, w: ROAD, len: TRAP3.fire.len }); }
 }
 
-/* 행렬 k · 회차 c의 판. opt.fix = 복구 의뢰(STORY.md 7.8 — 아주 짧은 판)
+/* 행렬 k · 회차 c의 판.
    RCAP: 판 중 step이 바꾸므로 만들 때마다 그 판의 몸으로 건다(2회차부터 좁은 몸 — buildLevel과 같다). 앞서 돈 판에 따라 판이 달라지지 않게 */
-export function buildRaid(k0, c0 = 1, opt = {}) {
+export function buildRaid(k0, c0 = 1) {
   const prev = RCAP;
-  RCAP = !(opt && opt.fix) && Math.floor(c0) >= 2 ? BUILD.narrow : R_MAX;
-  try { return buildRaid0(k0, c0, opt); } finally { RCAP = prev; }
+  RCAP = Math.floor(c0) >= 2 ? BUILD.narrow : R_MAX;
+  try { return buildRaid0(k0, c0); } finally { RCAP = prev; }
 }
 
-function buildRaid0(k0, c0, opt) {
+function buildRaid0(k0, c0) {
   const k = raidK(k0), c = Math.max(1, Math.floor(c0) || 1);
-  const fix = !!(opt && opt.fix);
   const row = raidRow(c, k);
   const look = raidLook(k,c);
   const p = levelParams(look);
   p.raid = k;
   p.maxMul = 1;   // 마지막 게이트 줄의 ×2 하나
-  p.bossKill = fix ? RAID.fix.bossKill : c >= 2 ? RAID.bossKill2 : RAID.bossKill;
+  p.bossKill = c >= 2 ? RAID.bossKill2 : RAID.bossKill;
   p.bossWalk = BOSS_WALK_DIST / (RAID.bossC * p.bossKill);
   p.boss = { mode: 'raid', m: RAID.bossM, c: RAID.bossC };
-  const tw = fix ? null : raidTwist(k, c);
-  const threats = fix ? RAID.fix.plan.slice(1, -1) : raidPlan(k, c);
+  const tw = raidTwist(k, c);
+  const threats = raidPlan(k, c);
   const plan = ['gate', ...threats, 'gate'];
   p.chunks = plan.length;
   const n0 = Math.max(1, Math.round(row.n) || 1), FE = clamp(row.gun | 0, 0, RAID.gunMax);
-  const mul = (row.mul > 0 ? row.mul : 1) * (fix ? RAID.fix.mul : 1);
-  const g = fix ? { rs: hash(VERSION, 'raidfix', c, k) } : { rs: hash(VERSION, 'raid', c, k) };
+  const mul = row.mul > 0 ? row.mul : 1;
+  const g = { rs: hash(VERSION, 'raid', c, k) };
   const lv = {
-    L: look, attempt: 0, seed: fix ? hash(VERSION, 'raidfix-run', c, k) : hash(VERSION, 'raid-run', c, k), speed: p.speed, params: p, tag: p.tag,
+    L: look, attempt: 0, seed: hash(VERSION, 'raid-run', c, k), speed: p.speed, params: p, tag: p.tag,
     rows: [], foes: [], props: [], saws: [], plan, golden: [], chunks: [], nextId: 1,
     arenaZ: 0, bossHp: 0, par: 0, arrive: 0, helpStart: 0,
     startE: n0, fireE: FE, heroE: null, marks: [], bare: true, raid: { k, c, mul },
   };
-  if (fix) lv.raid.fix = 1;
   if (tw) { lv.cycle = c; if (tw.learn) lv.learn = tw.learn; lv.raid.foes = tw.foes; lv.raid.muts = tw.muts; }   // 2회차부터: 그 회차의 판 규칙 · 우두머리 패턴(newGame → s.cyc · s.learn)
   lv.force = new Set();
   const ctx = { mulLeft: p.maxMul, reserve: 1, lessBad: look >= UNLOCK.div ? 1 : 0, late: false, last: false, force: lv.force, hold: [0, 0, 0], rows3: 0, mid3: 0, rows: 0 };
@@ -3180,14 +3175,13 @@ function buildRaid0(k0, c0, opt) {
   delete lv.gh;
   const Gn = lv.golden[lv.golden.length - 1] || n0;
   lv.arrive = Gn;
-  lv.bossHp = Math.max(30, Math.round(dps(Gn * RAID.bossM, 0, FE) * p.bossKill * bossHitFrac(Gn) * Math.pow(mul, RAID.bossPow) * (fix ? 1 : row.boss || 1)));   // row.boss: 45초를 넘던 칸만
+  lv.bossHp = Math.max(30, Math.round(dps(Gn * RAID.bossM, 0, FE) * p.bossKill * bossHitFrac(Gn) * Math.pow(mul, RAID.bossPow) * (row.boss || 1)));   // row.boss: 45초를 넘던 칸만
   lv.missing = [];
   return lv;
 }
 
-/* 방어전 한 판의 상태. opt: { k, c, n(나가는 병력 — 다친 사람 빼고), gun, armor(공용 장비 단계), units: [{ cls, grade }](다치지 않은 병과 조), lead: { id }(덱의 대장) } */
-/* 단계 6 선택 옵션(STORY.md 7.4 — 없으면 판 그대로): fix(복구 의뢰 판), fire(탄약고 · 탄약 — 화력 +), wall(바리케이드 — 앞의 손실을 먼저 받는 수, 공병조에 더한다),
-   lamp(조명등 단계 — 적 · 벽 · 상자 체력 −lamp × 3.5%), medic(의무실 — 의무병 Lv1로 시작), guardN(임시 경비 — 시작 병력 +10%), flare(조명탄 — 우두머리 체력 −15%), armorUp(모래주머니 — 방탄 +) */
+/* 방어전 한 판의 상태. opt: { k, c, n(수비대 병력), gun, armor(장비 단계), units: [{ cls, grade }](함께 나가는 분대), lead: { id }(덱의 대장),
+   facilities(지은 시설), flare(정찰조 등급 — 우두머리 체력 −5% × 등급), call(확성기 — 주민을 더 넓게 맞는다), fixedFront(제자리에서 막는 판) } */
 export function newRaid(opt={}){return prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_SP,spMax:SP_MAX,spLvMax,raidRow,raidK,dps});}
 
 function emit(s, e) { s.ev.push(e); }

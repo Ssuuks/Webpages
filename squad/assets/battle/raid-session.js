@@ -17,7 +17,7 @@ export function raidSettlementFacts(result,sources,raid) {
     return Object.freeze({...f,index,id:src.id,scope:src.scope,broke:f.broke?Object.freeze({...f.broke}):null});
   }));
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
-  return Object.freeze({runId:result.runId,kind:result.mode.kind,level:result.mode.level,cycle:result.mode.cycle,k:raid.k,fix:raid.fix,
+  return Object.freeze({runId:result.runId,kind:result.mode.kind,level:result.mode.level,cycle:result.mode.cycle,k:raid.k,
     grade:result.mode.grade,outcome:result.outcome,cause:result.cause,troops:result.troops,kills,facilities,
     townFacilities:Object.freeze(facilities.filter(f=>f.scope==='town')),runOnlyFacilities:Object.freeze(facilities.filter(f=>f.scope==='run-only'))});
 }
@@ -51,7 +51,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const layout=screen.raid.facilities??[];
   const facilities=layout.map(f=>({def:'bfacility:'+f.id,x:f.x,z:f.z,level:f.level,active:f.active}));
   const sources=layout.map(f=>({def:'bfacility:'+f.id,id:f.id,level:f.level,scope:'town'}));
-  const raid=Object.freeze({k:screen.raid.k,fix:!!screen.raid.fix});
+  const raid=Object.freeze({k:screen.raid.k});
   // Permanent town barricade stays first for the display/ledger mapping. The
   // equipped engineer owns a separate run-only protection layer.
   if(screen.raid.wall>0){
@@ -70,8 +70,8 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const start=screen.squad.n, hero=screen.hero?'bhero:'+screen.hero.id:undefined;
   const specials=screen.squad.sp.map(f=>'bspecial:'+f.k);
   const config={runId,seed:level.seed>>>0,squad:'bsquad:main',stage,
-    mode:{win:'boss',kind:screen.raid.fix?'repair':'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.raid},
-    initial:{troops:start,cap:MAX_N,attackMul:1+.05*screen.fireLv,lossMul:1/(1+armorPerLevel*screen.raid.armor),
+    mode:{win:'boss',kind:'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.raid},
+    initial:{troops:start,cap:MAX_N,attackMul:1+.05*screen.fireLv,lossMul:(front?.bite??1)/(1+armorPerLevel*screen.raid.armor),
       ...(hero?{heroCharge:35}:{})},
     loadout:{specialCap:3,specials,specialLevels:Object.fromEntries(screen.squad.sp.map(f=>['bspecial:'+f.k,f.lv])),facilities,
       kitMode:'defense',referenceTroops:start,...(hero?{hero,kitLevels:{[hero]:screen.hero.lv}}:{})}};

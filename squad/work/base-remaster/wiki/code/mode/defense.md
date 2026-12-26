@@ -13,7 +13,6 @@ G03 selection and fixed-front admission; shared deterministic generation is supp
 | `initRaidFront` |  |  |  |
 | `planFolk` | 공개 |  | 홀린 주민 무리의 차례: 우두머리가 나오기 전에 모두 도착하도록 고르게 나눈다 |
 | `prepareRaidScreen` | 공개 |  | 수비대 · 장비 · 시설을 반영한 방어전 시작 상태를 만든다 |
-| `raidFrontTuning` |  |  |  |
 | `selectRaidMix` | 공개 |  | 방어전 단계에 섞여 나오는 적 무리 종류 |
 | `selectRaidPlan` | 공개 |  | 무리 종류에 맞춰 적 물결의 차례를 정한다 |
 | `selectRaidRow` | 공개 |  | 회차 · 단계에 맞는 방어전 기준 병력과 장비(표에 없으면 가까운 회차에서 늘려 잡는다) |

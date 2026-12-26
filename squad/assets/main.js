@@ -83,7 +83,7 @@ const SKILL_FACE_CROP = Object.freeze({
 });
 import { upgState, heroLimitOf, townPop, townStageInfo } from './town.js';
 import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
-import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, HOME } from './townview.js';
+import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, pastStoryGroups, campfirePastRecords, HOME } from './townview.js';
 import { canSup, supLv, deckIds, resForRun, runSig, lapPick, sigLine, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView, joinCardQuote } from './matesview.js';
 import { createTrainingView } from './trainingview.js';
@@ -95,7 +95,7 @@ import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, chiefSceneDue, bossBand, patName } from './chronicle.js';
 import { raidRecord, raidDue, raidBlocks } from './guard.js';
-import { FACS, facOn, facLv, needRepair } from './defense.js';
+import { FACS, facLv } from './defense.js';
 import { newsBand, labOpt } from './village.js';
 import { newsFeed, newsSeenAt, newsReadByList, renderNewsList } from './newsview.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond, pairLine } from './bond.js';
@@ -105,7 +105,6 @@ import { questInfo, notesInfo } from './quest.js';
 import { decoInfo, joyInfo, dawnMap, coinPct as decoCoinPct } from './deco.js';
 import { labInfo } from './lab.js';
 import { createFieldView } from './fieldview.js';
-import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { SRC_NAME, LOSS_NAME, recentDamageShares } from './playlog.js';
 import { josa, cardNews, keepTogether, effectLines, packLines, fillLines, summaryLines } from './text-lines.js';
@@ -185,7 +184,7 @@ const marks = createMarks(app);
 const readView = () => marks.apply(app.view());
 let data = readView();
 let topbar = null;   // 공통 상단(topbar.js) — 저장이 바뀔 때마다 자원을 다시 쓴다
-let refreshAlerts = null;   // 알림 점 — 저장이 바뀔 때마다 보이는 메뉴의 점을 다시 쓴다(읽음 · 연구 선택 · 호출 · 수리 뒤 점이 남지 않게)
+let refreshAlerts = null;   // 알림 점 — 저장이 바뀔 때마다 보이는 메뉴의 점을 다시 쓴다(읽음 · 연구 선택 · 호출 · 시설 건설 뒤 점이 남지 않게)
 const storageMode = () => storageModeOf(app);
 let ownedRunId = null;           // 이 탭이 지금 돌리는 판(체크포인트를 쓸 수 있는 판)
 const ownsRun = (id) => !!id && id === ownedRunId && !app.readOnly;
@@ -597,10 +596,10 @@ function notice(title, text, buttons, { rows = [], dismiss = null } = {}) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
+const SCREENS = ['scrLanding', 'scrTown', 'scrSocial', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrRaidRes', 'scrQuests', 'scrLab', 'scrDawn'];
 // 시설과 하위 화면은 진입한 장소를 유지한다. 실제 출격/전투/정산은 마을 배경을 끊는다.
-const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
-const TOPBAR_SCREENS = new Set(['scrSocial', 'scrLevels', 'scrPast', 'scrLog', 'scrHero', 'scrUpg', 'scrLoad', 'scrSet', 'scrBackup', 'scrNotes', 'scrPet', 'scrRaid', 'scrGuard', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
+const TOWN_SUBSCREENS = new Set(['scrSocial', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrRaidRes', 'scrQuests', 'scrLab', 'scrDawn']);
+const TOPBAR_SCREENS = new Set(['scrSocial', 'scrLevels', 'scrPast', 'scrLog', 'scrHero', 'scrUpg', 'scrLoad', 'scrSet', 'scrBackup', 'scrNotes', 'scrPet', 'scrRaid', 'scrQuests', 'scrLab', 'scrDawn']);
 let townSceneVisible = false;
 let vnBattleReveal;
 /* 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 */
@@ -691,7 +690,7 @@ function show(id) {
   coverEntry(id);
   prepareStories(id);
   readNewsAt(id);
-  const scrollId={scrEnding:'endScroll',scrCard:'briefScroll',scrLevels:'mapScroll',scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrGuard:'gdScroll',scrFort:'ftScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll',scrPet:'petScroll',scrQuests:'fieldQuestBody',scrLab:'fieldLabBody',scrDawn:'fieldDawnBody'}[id];
+  const scrollId={scrEnding:'endScroll',scrCard:'briefScroll',scrLevels:'mapScroll',scrResult:'resScroll',scrRaidRes:'rrScroll',scrPick:'pickScroll',scrRaid:'rdScroll',scrSet:'setScroll',scrBackup:'bkScroll',scrNotes:'notesScroll',scrPet:'petScroll',scrQuests:'fieldQuestBody',scrLab:'fieldLabBody',scrDawn:'fieldDawnBody'}[id];
   if(scrollId){
     if(id==='scrBackup'||id==='scrNotes'||id==='scrCard'||id==='scrEnding')$(scrollId).scrollTop=0;
     trainingView.track($(scrollId));
@@ -903,7 +902,7 @@ function startAttract() {
   // 뒤 배경은 늘 1회차 배치로(회차 표가 없는 회차의 그 자리 보정을 첫 화면에서 돌리지 않는다)
   const L = Math.min(cycLevels(data.cycle), curProg().cur);
   setTimeout(() => {
-    if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending', 'past', 'roll', 'raid', 'guard', 'fort'].includes(mode)) return;
+    if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending', 'past', 'roll', 'raid'].includes(mode)) return;
     lv = campaignLevel(L);
     s = campaignScreen(lv, {start: START_N + 2 * upgOf('start'), fire: upgOf('fire'), hero: heroForRun(L, data.cycle)}, {id:'attract',kind:'attract'});
     prevZ = s.squad.z;
@@ -913,7 +912,7 @@ function startAttract() {
 
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
 const townFlags = () => ({ settled: !presettled(), ammoOpen: campaignAmmoIds().some(id => ammoOpenOf(data, id)), endlessMapOpen: endlessMapOpen(), petOpen: endlessOpen(), newHero: newlyEarned().length > 0,
-  guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
+  guardOpen: !!data.guard, guardDot: raidView.dot(data) });
 /* 열렸지만 아직 안 본 인연 이야기. 소식은 볼 때까지 남기고, 점은 지금 볼 수 있을 때만 찍는다(눌러도 안 열리는 점을 만들지 않는다). */
 const bondWaiting = (id, lv) => { const e = bondEpisode(id, lv); return !!e?.lines?.length && !data.story?.seen?.includes(e.sceneId); };
 const waitingBonds = () => Object.keys(MATES).filter((id) => mateJoined(data, id)).flatMap((id) => [1, 2, 3, 4, 5].filter((lv) => bondWaiting(id, lv) && !bondEpisode(id, lv).wait).map((lv) => ({ id, lv })));
@@ -1036,8 +1035,7 @@ function renderVillageTabs(id,inTown) {
   }
   if(!inTown||presettled()||(id==='scrHero'&&heroPickFromCard))return;
   if(id==='scrLog'&&$('scrLog').querySelector('[data-back]').dataset.back==='set')return;
-  if(id==='scrGuard'&&$('gdBack').dataset.back!=='title')return;
-  if(id==='scrFort'&&$('ftBack').dataset.back!=='title')return;
+  if(id==='scrRaid'&&raidDue(data))return;   // 경보 중에는 막을 준비만 한 화면에 가득
   if(id==='scrUpg'&&$('upgBack').dataset.back!=='title')return;
   const active=currentVillageTab(id);
   const records=recordTabs.some(t=>t.id===active);
@@ -1088,7 +1086,7 @@ function renderSocial(){
   const unlocked=new Set(sceneNow(app.catalog,app.game()).past.map(entry=>entry.id));
   const bond=matesView.renderBond(data,id,unlocked);
   const story=info.id===id||waitingBonds().some(x=>x.id===id),talked=who.some(v=>v.id===id&&v.tapped);
-  if(paintCamp(campActor,id,campMood({story,talked,alarm:!!raidDue(data),hurt:needRepair(data)}),stillHero))scene.append(campActor);
+  if(paintCamp(campActor,id,campMood({story,talked,alarm:!!raidDue(data)}),stillHero))scene.append(campActor);
   const title=document.createElement('h3');
   title.textContent=name;scene.append(title);
   if(bond)scene.append(bond.progress);
@@ -1153,6 +1151,17 @@ function renderSocial(){
   const pair=pairLine(data,deckIds(data));
   if(pair?.ids.includes(id)&&narrativeEventScenes('pair:'+pair.ids.slice().sort().join(':')).length)
     list.append(button('동료 이야기','camp-talk',showPairScene));
+  // 오늘의 대화 뒤, 긴 인연·일상 목록보다 앞에서 지난 대화에 접근한다.
+  const previous=campfirePastRecords(app.catalog,unlocked,id);
+  if(previous.length){
+    const archive=document.createElement('details'),heading=document.createElement('summary');
+    archive.className='camp-past';heading.textContent='지난 특별·동료 대화';archive.append(heading);
+    for(const def of previous){
+      const key=narrativeSceneId(def);
+      archive.append(button(recordTitle(def.data.title,key),'ux-bond-stage',()=>replayRecord(key)));
+    }
+    list.append(archive);
+  }
   if(bond){for(const {lv} of waitingBonds().filter(x=>x.id===id))markAlert(bond.episodes.querySelector(`[data-bond="${lv}"] b`),'event');list.append(bond.episodes);}
   for(const def of narrativeEventScenes('daily:'+id)){
     const key=narrativeSceneId(def);
@@ -1177,8 +1186,7 @@ function openBuilding(b) {
   else if (b.opens === 'hero') openHero('hero', b.mate || data.deck.lead);
   else if (b.opens === 'status') openHero('status');
   else if (b.opens === 'pet') openPet();
-  else if (b.opens === 'guard') raidView.openBarracks();
-  else if (b.opens === 'fort') fortView.open();
+  else if (b.opens === 'guard') raidView.openSheet(b.panel);
   else if (b.opens === 'quests') fieldView.openBoard();
   else if (b.opens === 'lab') fieldView.openLab();
   else if (b.opens==='daily') openSocial(b.mate);
@@ -1342,6 +1350,7 @@ const story = createStoryView({
     definition: id => catalogScenePresentation(id,app.catalog),
     recordTitle,
     catalogPast: () => sceneNow(app.catalog,app.game()).past.filter(s=>s.catalog),
+    recordGroups: entries => pastStoryGroups(app.catalog,entries),
 
     next: () => { const q = sceneNow(app.catalog, app.game()); return q.active ? null : q.nextId; },
     start: async (id) => { const sessionId = 'scene-' + randomSeed().toString(36) + Date.now().toString(36); const r = await ownerAct('N01', { type: 'start-scene', id, sessionId }); return { ...r, sessionId }; },
@@ -1354,29 +1363,29 @@ const story = createStoryView({
   onFirstRecall: () => { if (mode === 'title' && firstVillageUnlocked()) townView.showFirstReturn(); },
   onStale: () => goTitle(),
 });
-/* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
-/* 자동 · 위임 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정). 확률 값은 명령과 함께 간다(재전달에도 같은 결과) */
-async function settleSideRaid(how, expected, pick) {
-  const r = await ownerAct('M03', { type: how === 'hire' ? 'hire' : 'auto', c: expected.c, k: expected.k, pick: { ...(pick || {}) }, rolls: [Math.random(), Math.random()] });
+/* 밤 행렬(raidview.js): 비상 띠 · 마을 방어 · 방어전 결과. 셈은 guard.js · defense.js, 판은 core.newRaid */
+/* 자동 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정). 확률 값은 명령과 함께 간다(재전달에도 같은 결과) */
+async function settleAutoRaid(expected) {
+  const r = await ownerAct('M03', { type: 'auto', c: expected.c, k: expected.k, rolls: [Math.random(), Math.random()] });
   if (!r.ok) return { ok: false, stale: r.code === 'STALE', why: r.storage ? '' : r.code === 'STALE' ? '이미 끝난 행렬이에요' : (r.why || '지금은 맡길 수 없어요') };
   townTalked = false;
-  const o = r.value?.outcome || {};
-  return { ok: true, ...o, news: newsOf(r) };
+  return { ok: true, ...(r.value?.outcome || {}) };
 }
-// Keep the selected section when a purchase refreshes the cards. Repair disappears once finished.
-function defensePanels(prefix) {
+// 고른 칸은 사고 난 뒤 다시 그려도 남는다. want가 있으면 그 칸을 연다.
+function defensePanels(prefix, onPanel) {
   const tabs=$(prefix+'Tabs'), list=$(prefix+'Body'), scroll=$(prefix+'Scroll');
-  let current;
-  function sync(reset=false){
+  let current, told;
+  function sync(reset=false, want){
     const sections=[...list.querySelectorAll('[data-section]')];
     const buttons=[...tabs.querySelectorAll('button')];
     for(const b of buttons)b.hidden=!sections.some(s=>s.dataset.section===b.dataset.panel);
     tabs.hidden=!sections.length;
-    const next=(!reset&&buttons.find(b=>!b.hidden&&b.dataset.panel===current))||buttons.find(b=>!b.hidden);
+    const next=(want&&buttons.find(b=>!b.hidden&&b.dataset.panel===want))||(!reset&&buttons.find(b=>!b.hidden&&b.dataset.panel===current))||buttons.find(b=>!b.hidden);
     if(reset||current!==next?.dataset.panel)scroll.scrollTop=0;
     current=next?.dataset.panel;
     for(const b of buttons)b.setAttribute('aria-pressed',String(b===next));
     for(const s of sections)s.hidden=s.dataset.section!==current;
+    if(reset||told!==current){told=current;onPanel(current);}
   }
   tabs.addEventListener('click',event=>{
     const b=event.target.closest('button[data-panel]');
@@ -1389,28 +1398,19 @@ function defensePanels(prefix) {
   return sync;
 }
 const raidView = createRaidView({
-  panels:defensePanels('gd'), still: stillHero,
-  data: () => data, defense: async (c) => { if (c.type === 'hire-unit') await storyFirst(c.id); return ownerAct('M03', c); }, notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), returnTown: () => goTitle(false, false, true), renderTitle: () => renderTitle(),
+  panels:defensePanels('rd', panel => raidView.guide(panel)), still: stillHero,
+  data: () => data, defense: (c) => ownerAct('M03', c), purchaseFacility, storyFirst: (id) => storyFirst(id), settleAuto: settleAutoRaid, sfx, vibe, toast, story, goTitle: () => goTitle(), returnTown: () => goTitle(false, false, true),
   open: (name, id) => { mode = name; show(id); armHistory(); },
-  openFort: () => fortView.open('raid'),
   withWriter: action => withRunSettlement(() => { if (app.active()) { toast('진행 중인 판을 먼저 끝내 주세요', 2200); return; } action(); }),
   start: (level, st, meta) => startRaid(level, st, meta),
-  fix: (st,res) => fortView.finish(st,res),
 });
-/* 방어 시설 · 복구(fortview.js — 단계 6). 셈은 defense.js, 복구 의뢰 판은 core.newRaid({ fix }) */
 /* 시설 구매는 M03 build-facility 한 명령. 화면은 보여 준 단계를 함께 보낸다(낡으면 거절) */
 async function purchaseFacility(id, expectedLv) {
   if (!expectedLv) await storyFirst(id);
   const r = await ownerAct('M03', { type: 'build-facility', id, expectedLv });
-  if (!r.ok) return { ok: false, why: r.storage ? '' : r.code === 'STALE' ? '다른 곳에서 이미 바뀌었어요' : (r.why || '지금은 지을 수 없어요') };
+  if (!r.ok) return { ok: false, storage: r.storage, why: r.storage ? '' : r.code === 'STALE' ? '다른 곳에서 이미 바뀌었어요' : (r.why || '지금은 지을 수 없어요') };
   return { ok: true, ...(r.value?.outcome || {}) };
 }
-const fortView = createFortView({
-  panels:defensePanels('ft'), still: stillHero,
-  data: () => data, defense: (c) => ownerAct('M03', c), purchaseFacility, sfx, toast, compact, goTitle: () => goTitle(),
-  open: (name, id) => { mode = name; show(id); armHistory(); },
-  start: (level, st, meta) => startRaid(level, st, meta),
-});
 const renderHero = () => { matesView.renderHouse(); renderTraining('scrHero'); };
 const renderPet = () => matesView.renderRadio();
 
@@ -1434,6 +1434,7 @@ const brActions = {
   confirmAcquisition: (token, chooseLead) => noticeAct({ type: 'ack-acquisition', token, ...(typeof chooseLead === 'boolean' ? { chooseLead } : {}) }),
   confirmSettlement: token => noticeAct({ type: 'ack-settlement', token, presented: true }),
   confirmNews: token => noticeAct({ type: 'ack-news', token }),
+  seeNews: ids => noticeAct({ type: 'see-news', ids }),
   confirmNewsRows: tokens => noticeAct({ type: 'ack-news', token: tokens.at(-1), action: { kind: 'confirm-rows', tokens } }),
   // Alarm is a separate read-only route. It never consumes the village FIFO.
   moveAlarm: async (token, open) => {
@@ -1489,54 +1490,70 @@ let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어�
    저장 변경은 기존 엔진 townNews() 호출로만 한다. */
 let shownTownNews = null;
 let newsWritePending = false;
-/* 띠 그리기만. 읽지 않은 소식이 있으면 마을에 있는 동안 늘 보인다(renderTitle). */
+/* 띠 그리기만. 알림함에 남은 것이 있으면 마을에 있는 동안 늘 보인다(renderTitle).
+   안 읽은 것이 있으면 가장 새 것과 개수를, 다 봤으면 다시 여는 칸만 보인다. */
 function paintTownNews() {
-  const head = BR.newsHead(data), text = head && newsBand(head.news);
-  shownTownNews = text ? head.token : null;
-  if (text) townView.showNews(text, head.remaining); else townView.hideNews();
-  return !!text;
+  const inbox = BR.inboxRows(data).filter((x) => newsBand(x.news));
+  const unread = inbox.filter((x) => x.unread), head = unread[0];
+  shownTownNews = head ? head.id : null;
+  if (inbox.length) townView.showNews(head ? newsBand(head.news) : '', unread.length); else townView.hideNews();
+  return !!head;
 }
 function showTownNews() {
   if (mode !== 'title' || presettled() || modalOpen()) return false;
   if (newsWritePending) return true;
-  const head = BR.newsHead(data);
-  if (paintTownNews()) return true;
-  if (!head) return false;
-  // Unknown old news: consume only the exact head, under the same lock.
-  newsWritePending = true;
-  brActions.confirmNews(head.token).then(result => {
-    newsWritePending = false;
-    if (mode === 'title' && (result.ok || result.why === 'stale')) {
-      renderTitle(); showTownNews();
-    }
-  });
-  return true;
+  // 글이 없는 옛 소식은 그 자리에서 치운다.
+  const stale = BR.newsRows(data).find((x) => !newsBand(x.news));
+  if (stale && !app.readOnly) {
+    newsWritePending = true;
+    brActions.confirmNews(stale.token).then(result => {
+      newsWritePending = false;
+      if (mode === 'title' && (result.ok || result.why === 'stale')) {
+        renderTitle(); showTownNews();
+      }
+    });
+    return true;
+  }
+  return paintTownNews();
 }
+/* ×: 띠에 보이는 소식 하나를 봤다고 표시한다. 지우지 않고 알림함에 회색으로 남는다. */
 async function dismissTownNews() {
-  if (newsWritePending || !shownTownNews) return false;
-  const token = shownTownNews;
+  if (newsWritePending || shownTownNews == null || app.readOnly) return false;
+  const id = shownTownNews;
   shownTownNews = null;
   newsWritePending = true;
-  const result = await brActions.confirmNews(token);
+  const result = await brActions.seeNews([id]);
   newsWritePending = false;
   if (mode !== 'title') return false;
   renderTitle();
   if (!result.ok && result.why !== 'stale') { toast('저장을 다시 확인해 주세요'); return false; }
   return showTownNews();
 }
-/* 알림 띠를 누르면 쌓인 소식을 모두 연다. 갈 화면이 없는 소식은 읽은 것으로 지우고, 갈 화면이 있는 소식은 거기서 볼일을 마칠 때까지 남긴다. */
+/* 알림 띠를 누르면 알림함을 연다. 새 것이 위, 본 것은 아래 회색. 갈 화면이 남은 소식은 회색이어도 누를 수 있다. */
 function openTownNews() {
   if (mode !== 'title' || presettled() || modalOpen() || newsWritePending) return;
-  const unread = BR.newsRows(data);
+  const inbox = BR.inboxRows(data), pending = BR.newsRows(data);
   const menus = villageMenus(data, townFlags());
-  const feed = newsFeed(unread, token => BR.newsAction(data, token), opens => menus.some(m => m.opens === opens));
+  const fresh = new Set(inbox.filter((x) => x.unread).map((x) => x.id));
+  const tokenOf = new Map(pending.map((x) => [Number(x.token.split(':')[1]), x.token]));
+  // newsFeed 는 오래된 것부터 받는다. 끝난 소식에는 갈 곳이 없다.
+  const part = (unread) => newsFeed(
+    inbox.filter((x) => fresh.has(x.id) === unread).reverse().map((x) => ({ token: tokenOf.get(x.id) ?? 'log:' + x.id, news: x.news })),
+    token => token.startsWith('log:') ? null : BR.newsAction(data, token),
+    opens => menus.some(m => m.opens === opens)).map((x) => ({ ...x, read: !unread, route: x.token.startsWith('log:') ? null : x.route }));
+  const feed = [...part(true), ...part(false)];
   if (!feed.length) { showTownNews(); return; }
   const { frame, scroll } = renderNewsList(feed, { faceEl: id => MATES[id] ? formationFaceEl(id, 2) : null, onOpen: item => followNews(item) });
   notice('마을 소식', '', [{ label: '확인', primary: true }], { rows: [frame] });
   trainingView.track(scroll);
   armHistory();
-  const read = newsReadByList(unread, feed);
-  if (!app.readOnly && read.length) settleNews(() => brActions.confirmNewsRows(read));
+  if (app.readOnly) return;
+  const read = newsReadByList(pending, feed);
+  if (fresh.size) settleNews(async () => {
+    const seen = await brActions.seeNews([...fresh]);
+    return seen.ok && read.length ? brActions.confirmNewsRows(read) : seen;
+  });
+  else if (read.length) settleNews(() => brActions.confirmNewsRows(read));
 }
 function followNews(item) {
   sfx.click();
@@ -1546,7 +1563,9 @@ function followNews(item) {
 /* 도착지(의뢰 · 파견 · 연구)를 열면 그 소식을 지운다. 어느 단추로 열든 지나는 show()가 부른다. 인연 소식은 이야기를 본 뒤에 지운다.
    실패하면 다음에 열 때 다시 한다. */
 function readNewsAt(screen) {
-  if (app.readOnly || newsWritePending) return;
+  if (app.readOnly) return;
+  // The app command queue serializes this with an in-flight inbox read. Capture
+  // the exact destination tokens at entry; do not lose a fast tap while saving.
   const tokens = newsSeenAt(BR.newsRows(data), screen, bondWaiting);
   if (tokens.length) void brActions.confirmNewsRows(tokens);
 }
@@ -1631,8 +1650,11 @@ const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ ki
 const TOWN_NEW = Object.freeze({ kind: 'event', event: TOWN_UNLOCK, limit: 1 });
 const TALK = Object.freeze({ kind: 'event', event: TOWN_TALK, limit: 1 });
 let townTalked = true;   // 출격(finishNow)이나 방어(commitRaidResult·settleSideRaid)를 마친 귀환에서만 한 번 연다. 앱을 켜서 들어온 마을에서는 메뉴를 막지 않는다
-const townScene = () => townTalked || raidDue(data) || story.hasDue({ kind: 'after' }) ? null : story.hasDue(TOWN_NEW) ? TOWN_NEW : story.hasDue(TALK) ? TALK : null;
-/* 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(결과 화면의 수비대 막사, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다. */
+/* 해금 장면은 귀환 전에 앱을 껐어도 다시 켠 마을에서 한 번 이어진다(일상 장면은 귀환에서만). */
+let unlockOwed = true;
+const townScene = () => raidDue(data) || story.hasDue({ kind: 'after' }) ? null
+  : (!townTalked || unlockOwed) && story.hasDue(TOWN_NEW) ? TOWN_NEW : !townTalked && story.hasDue(TALK) ? TALK : null;
+/* 해금 장면을 못 본 채 그 기능을 처음 쓰려 하면(마을 방어 화면, 앱을 다시 켠 마을 등) 그 장면을 먼저 보여 주고 이어서 처리한다. */
 const storyFirst = (feature) => new Promise((done) => {
   const scene = BR.MAJOR_UNLOCKS.find((x) => x.feature === feature)?.scene;
   const where = scene && { kind: 'event', event: TOWN_UNLOCK, only: 'narrative-scene:' + scene };
@@ -1641,8 +1663,9 @@ const storyFirst = (feature) => new Promise((done) => {
 function playTownEvent(after) {
   if (modalOpen() || presettled() || app.readOnly) return false;
   const where = townEventDue() ? { kind: 'event', event: TOWN_VISIT } : townScene();
-  if (!where || !story.playWhere(where, after)) return false;
-  townTalked = true;
+  if (!where) { if (!raidDue(data) && !story.hasDue({ kind: 'after' })) unlockOwed = false; return false; }
+  if (!story.playWhere(where, after)) return false;
+  townTalked = true; unlockOwed = false;
   return true;
 }
 /* 출격 준비에서 고르는 것(탄종 · 지원 자리)은 소개 장면도 알림도 출격 카드 위에서 나온다(2026-12-24 사용자 결정).
@@ -1663,7 +1686,12 @@ function offerMajorNotices(after = null) {
 }
 function showUnlocks(list, after, open) {
   if (!list.length) return false;
-  const seen = () => { noticeDismiss = null; for (const x of list) markTip(x.tip); };
+  const seen = () => {
+    noticeDismiss = null;
+    for (const x of list) markTip(x.tip);
+    const items = list.filter(x => x.id !== 'alarm').map(x => x.id);
+    if (items.length) void noticeAct({ type: 'log-notice', items }).then(r => { if (r.ok && mode === 'title') { renderTitle(); paintTownNews(); } });
+  };
   const confirm = () => { seen(); after?.(); };
   const rows = list.map(x => {
     const row = document.createElement('div'), icon = document.createElement('span'), name = document.createElement('b'),
@@ -2451,7 +2479,7 @@ const withRunSettlement=action=>{
 /* 방어전 · 복구전 종료 사실 보관함(save.js v2): 저장 전에 창이 닫혀도 같은 명령 ID(raid:판 번호)로 한 번만 정산한다 */
 function pendingRaidResult(){ return loadRaidSettlement(); }
 async function commitRaidResult(p){
-  const r=await act({type:'defense.terminal',cmdId:'raid:'+p.id,facts:p.facts,rec:p.rec,lead:p.lead,scar:p.scar,sleep:p.sleep,rolls:p.rolls,lineage:p.lineage,result:p.result,telemetry:p.telemetry});
+  const r=await act({type:'defense.terminal',cmdId:'raid:'+p.id,facts:p.facts,rec:p.rec,lead:p.lead,rolls:p.rolls,lineage:p.lineage,result:p.result,telemetry:p.telemetry});
   if(r.ok){clearRaidSettlement(p.id);townTalked=false;return {ok:true,already:!!r.duplicate&&!r.value,result:r.value?.outcome??null,events:r.events??[]};}
   if(['STALE','INVALID_RESULT','INVALID_RECORD','lineage-mismatch'].includes(r.code)){clearRaidSettlement(p.id);return {ok:false,stale:true};}
   return {ok:false,code:r.code};
@@ -2645,8 +2673,8 @@ function startRaid(level, st, meta) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
-  $('hudLbl').textContent = meta.fix ? '수리 의뢰' : '직접 방어';
-  $('hudL').textContent = meta.fix ? '' : meta.k;
+  $('hudLbl').textContent = '직접 방어';
+  $('hudL').textContent = meta.k;
   $('hudTime').hidden = true;
   $('hudGoal').hidden=true;
   $('bossBar').hidden = true;
@@ -2660,7 +2688,7 @@ function startRaid(level, st, meta) {
   ++startToken;
   prepBiome(level.L, 1, 'raid');   // 행렬의 지역은 회차와 상관없이 1회차 지역 표를 따른다(guard.raidInfo와 같게)
   lv = level;
-  run = { id: Math.random().toString(36).slice(2, 10), mode: 'raid', L: level.L, cycle: meta.c, k: meta.k, start: meta.n, fire: st.fireLv | 0, support: 0, hero: st.hero ? { id: st.hero.id, lv: st.hero.lv } : null, worst: null, arenaN: 0, fix: !!meta.fix };
+  run = { id: Math.random().toString(36).slice(2, 10), mode: 'raid', L: level.L, cycle: meta.c, k: meta.k, start: meta.n, fire: st.fireLv | 0, support: 0, hero: st.hero ? { id: st.hero.id, lv: st.hero.lv } : null, worst: null, arenaN: 0 };
   par = 0;
   s=st;
   const battle=createRaidSession({content:battleContent,level,screen:s,runId:run.id,
@@ -2670,10 +2698,10 @@ function startRaid(level, st, meta) {
   prevZ = s.squad.z;
   renderer.reset();
   renderer.setRaidGate(townStageInfo(data).n - 1, st.raid?.front
-    ? Object.fromEntries(FACS.map(({id}) => [id, facOn(data,id)])) : {});
+    ? Object.fromEntries(FACS.map(({id}) => [id, facLv(data,id)])) : {});
   sfx.click();
   begin(level.L);
-  toast(meta.label || `${meta.name} 행렬 · 수비대 ${meta.n}명`, 1800);
+  toast(`${meta.name} 행렬 · 수비대 ${meta.n}명`, 1800);
 }
 
 /* 보스 체력 막대는 보스 이름 띠(렌더러가 등장 0.2~1.6초에 HUD 바로 아래 그린다)가 지나간 뒤에 — 띠 글자와 겹치지 않게 */
@@ -2881,7 +2909,7 @@ function renderLog() {
   const S = summarizeTelemetry(log, q.parts, logVer);
   $('logMeta').textContent = [
     (logVer ? '이번 버전 ' : '전체 ')+S.runs+'판',
-    [['시나리오',S.campaign],['무한모드',S.endless],['방어전',S.defense],['수리',S.repair],['중단',S.quit]].filter(x=>x[1]).map(([k,n])=>k+' '+n).join(' · '),
+    [['시나리오',S.campaign],['무한모드',S.endless],['방어전',S.defense+S.repair],['중단',S.quit]].filter(x=>x[1]).map(([k,n])=>k+' '+n).join(' · '),
     S.coverage.bosses && '보스 평균 '+S.mean+'마리 · 최고 '+S.best+'마리',
   ].filter(Boolean).join('\n');
   $('logVersions').hidden=!log.length;
@@ -2913,7 +2941,7 @@ function renderLog() {
     const top = recentDamageShares(x.dmg).map(([k,v]) => `${k === null ? '기타' : srcName(k)} ${v}%`).join(' · ');
     const seg=x.death?.seg??x.seg;
     const stage = x.mode==='endless' ? ['무한모드',seg && seg+'구간',x.bosses!=null && '보스 '+x.bosses].filter(Boolean).join(' · ')
-      : x.mode==='defense'||x.mode==='raid' ? '방어전' : x.mode==='repair' ? '수리 의뢰'
+      : x.mode==='defense'||x.mode==='raid'||x.mode==='repair' ? '방어전'
       : x.L ? '레벨 '+x.L : '시나리오';
     const head=document.createElement('b');
     head.textContent=stage+' · '+d;
@@ -4043,7 +4071,6 @@ function begin(L, {fromVN=false,stageNotice=''}={}) {
         return;
       }
     }
-    if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
     await beginOwned(L, {fromVN,stageNotice});
   };
   withRunSettlement(()=>{owned=true;launch().finally(uncover);});
@@ -5002,9 +5029,8 @@ async function finishRaid(onWriteFailure){
     let facts=null;
     try{facts=brFor(st)?.settlementFacts()??null;}catch(error){console.warn('Raid settlement facts rejected',error);}
     if(!facts){onWriteFailure(true);return;}
-    const target=owner.repairTarget??{scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
     p=owner.raidSettlement={v:2,id:owner.id,lineage:owner.lineage,result:brFor(st)?.result(),telemetry:runTelemetry(),facts:JSON.parse(JSON.stringify(facts)),rec:raidRecord(st,owner.start||st.squad.n),
-      lead:st.hero?.id??'',scar:target.scar,sleep:target.sleep,rolls:[Math.random(),Math.random()]};
+      lead:st.hero?.id??'',rolls:[Math.random(),Math.random()]};
   }
   // 앞서 보관된 다른 방어전 결과가 있으면 그것부터(같은 명령 ID라 두 번 정산되지 않는다)
   const old=loadRaidSettlement();
@@ -5013,7 +5039,7 @@ async function finishRaid(onWriteFailure){
   if(!kept)console.warn('Raid outbox unavailable; committing without a local retry copy');
   const got=await commitRaidResult(p);
   if(st!==s)return;
-  if(got.stale){goTitle();toast(owner.fix?'이미 끝난 수리예요':'이미 끝난 행렬이에요',2200);return;}
+  if(got.stale){goTitle();toast('이미 끝난 행렬이에요',2200);return;}
   if(!got.ok){onWriteFailure(false,kept);return;}
   if(got.already){goTitle();toast('이미 저장된 결과예요',2200);return;}
   raidView.finish(st,owner,got.result);
@@ -5082,7 +5108,7 @@ async function showCampaignResult(rec, live = null) {
     if (resultView !== shown || mode !== 'result' || (live && live.st !== s)) return;
   }
   shown.firstTown = firstTown && firstVillageUnlocked();
-  if (shown.firstTown) townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
+  if (shown.firstTown) { townTalked = true; unlockOwed = false; }   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
   const P = prog(data, cyc);
   const coins = paid ? v.coins : 0;
   const egg = paid && v.parts > 0;
@@ -5768,8 +5794,6 @@ for (const b of document.querySelectorAll('[data-back]')) {
     if (to === 'quests') { fieldView.openBoard(false); return; }
     if (to === 'hero') { mode = 'hero'; renderHero(); show('scrHero'); return; }
     if (to === 'card') { heroPickFromCard = false; backToCard(); return; }
-    if (to === 'raid') { raidView.showSheet(); return; }   // 막사 → 방어 시트
-    if (to === 'raidres') { raidView.showResult(); return; }   // 막사 → 방어전 결과
     goTitle();
   });
 }
@@ -5797,7 +5821,7 @@ function restartRun(opts = {}) {
   if(!lv||!run)return;
   if(isRaid()){
     ownedRunId=null;
-    if(run.fix)fortView.runFix();else raidView.restart();
+    raidView.restart();
     return;
   }
   if(!ownsRun(run.id))return;
@@ -5819,7 +5843,7 @@ on('pHelp', () => restartRun({ support: Number($('pHelp').dataset.n) || 0 }));
 on('pSet', () => { sfx.click(); mode = 'set'; $('setBack').dataset.back = 'pause'; renderSet(true); show('scrSet'); armHistory(); });
 on('pSaveQuit', () => {
   sfx.click();
-  if (isRaid()) { toast(run.fix ? '수리 의뢰는 언제든 다시 할 수 있어요' : '행렬은 아직 마을 앞에 있어요', 2000); goTitle(); return; }
+  if (isRaid()) { toast('행렬은 아직 마을 앞에 있어요', 2000); goTitle(); return; }
   const saved=saveRunNow();
   Promise.resolve(saved||{ok:false}).then((r)=>{
     toast(r.ok && storageMode()==='ok' ? (presettled() ? '저장했어요. 출격 화면에서 이어 할 수 있어요.' : '저장했어요. 출격 화면 또는 마을에서 이어 할 수 있어요.') : '저장하지 못했어요. 마지막으로 저장된 자리부터 이어 할 수 있어요.',2600);
@@ -5843,7 +5867,7 @@ const storyBeforeResult = () => new Promise((done) => {
 });
 /* 최초의 마을. P01 L15(대왕 우락이)를 깨고 정착 장면을 끝내야 열린다 */
 function enterFirstTown() {
-  townTalked = true;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
+  townTalked = true; unlockOwed = false;   // 처음 마을에 들어선 자리는 첫 안내가 맡는다 — 마을 장면은 다음 귀환부터
   goTitle(true);
   if (firstVillageUnlocked()) townView.showFirstReturn();
   else toast('정착 시나리오 완료 필요');
@@ -6054,7 +6078,7 @@ window.__squad = {
   // 화면 열기·마을로·강화·시설 구매도 화면 버튼이 부르는 함수 그대로(시험 표면 — 새 경로 없음)
   screen: (opens, only) => openBuilding({ opens, only }), title: () => goTitle(),
   upgrade: (type, id) => buyUpgrade(type, id, () => true),
-  fort: { build: (id) => purchaseFacility(id, facLv(data, id)), fix: () => fortView.runFix() },
+  fort: { build: (id) => purchaseFacility(id, facLv(data, id)) },
   app: { get status() { return app.status; }, get revision() { return app.revision; }, get readOnly() { return app.readOnly; }, active: () => app.active(), game: () => app.game(), commandIds: () => app.commandIds(), receipts: () => app.receipts() },
 };
 if (hitboxParam) renderer.setHitbox(true);

@@ -18,7 +18,7 @@ const get=(s,id)=>walletBalance(c,s,id);
 test('catalog IDs, units, zero initial values, no mutable state or catalog alias',()=>{
   assert.equal(c.list('currency').length,4+R.MATE_IDS.length);
   assert.deepEqual(c.list('blueprint').map(x=>x.id).sort(),G.BLUEPRINTS.map(x=>blueprintId(x.id)).sort());
-  assert.deepEqual(c.list('item').map(x=>x.id).sort(),[...D.KITS.map(x=>kitId(x.id)),...T.DECOS.filter(x=>x.kind==='shop').map(x=>shopItemId(x.id))].sort());
+  assert.deepEqual(c.list('item').map(x=>x.id).sort(),[...['sandbag','scope','flare','ammo','kit','megaphone'].map(kitId),...T.DECOS.filter(x=>x.kind==='shop').map(x=>shopItemId(x.id))].sort());
   const d=S.defaults();
   assert.deepEqual([get(z,I.coins),get(z,I.parts),get(z,I.pick),get(z,I.relicTicket)],[d.coins,d.parts,d.call.pick,d.endless.rtix]);
   assert.equal(c.require('currency',I.coins).data.unit,'Coin');

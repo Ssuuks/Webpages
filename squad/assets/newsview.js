@@ -11,7 +11,7 @@ export const NEWS_ROUTES = Object.freeze({
 });
 /* 밤 행렬이나 파손으로 엔진이 마을로 돌려도(town) 그 화면은 열어 볼 수 있다. */
 const HOME = { quest: 'quests', send: 'radio', lab: 'lab' };
-const ICON = { quest: 'map', send: 'map', lab: 'lab', fest: 'gear' };
+const ICON = { quest: 'map', send: 'map', lab: 'lab', fest: 'gear', unlock: 'gear' };
 
 /* 열 화면이 없고 판마다 쌓이는 소식은 종류마다 한 줄로 묶어 합계를 보여 준다. */
 const FOLD = {
@@ -60,7 +60,7 @@ const el = (tag, cls, text) => {
 export function renderNewsList(feed, { faceEl, onOpen }) {
   const frame = el('div', 'ld-window ld-list news-list'), scroll = el('div', 'ssd-scroll');
   for (const item of feed) {
-    const row = el(item.route ? 'button' : 'div', 'ssd-item');
+    const row = el(item.route ? 'button' : 'div', 'ssd-item' + (item.read ? ' is-read' : ''));
     if (item.route) { row.type = 'button'; row.addEventListener('click', () => onOpen(item)); }
     row.dataset.news = item.kind;
     const face = item.mate && faceEl(item.mate);

@@ -15,12 +15,12 @@ export const UI_OWNER_COMMANDS=Object.freeze({
   M01:Object.freeze(['select-cycle']),
   M02:Object.freeze(['raise-upgrade','raise-final','raise-lead','raise-star','buy-pack','summon','give-pick',
     'set-lead','set-support','toggle-support','buy-slot','set-ammo','set-gun']),
-  M03:Object.freeze(['recruit','gear','hire-unit','promote','train','craft-kit','equip-kit','build-facility',
-    'repair-pay','auto','hire','direct-cons','sync-defense']),
+  M03:Object.freeze(['promote','set-team','build-facility','auto','sync-defense']),
   M05:Object.freeze(['buy-decor','dispatch','choose-research']),
   N01:Object.freeze(['start-scene','replay-scene','advance-scene','choose-scene','skip-scene','complete-scene']),
   N02:Object.freeze(['tap-plaza','answer-camp']),
-  N03:Object.freeze(['ack-acquisition','ack-settlement','ack-news','ack-result','ack-defense-news']),
+  N03:Object.freeze(['ack-acquisition','ack-settlement','ack-news','ack-result',
+    'see-news','log-notice']),
 });
 const RUN_SOURCES=Object.freeze(['campaign','endless']);
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -179,10 +179,10 @@ export function createCommands({catalog}){
       tx.patchApp(a=>{a.sceneRoute=null;});return {};
     },
     'progress.resumed'(tx){tx.editProgress(p=>{p.stats.resumes++;});return {};},
-    /** S04 direct defense / repair terminal (no resumable battle): one CAS. */
-    'defense.terminal'(tx,{facts,rec,lead,scar,sleep,rolls,result,telemetry}){
-      if(!record(facts)||typeof facts.runId!=='string'||!['defense','repair'].includes(facts.kind))return reject('INVALID_INPUT');
-      const outcome=tx.run('M03',{type:'terminal',facts,receipt:false,rec,lead,scar,sleep,rolls},{internal:true});
+    /** S04 direct defense terminal (no resumable battle): one CAS. */
+    'defense.terminal'(tx,{facts,rec,lead,rolls,result,telemetry}){
+      if(!record(facts)||typeof facts.runId!=='string'||facts.kind!=='defense')return reject('INVALID_INPUT');
+      const outcome=tx.run('M03',{type:'terminal',facts,receipt:false,rec,lead,rolls},{internal:true});
       return {value:{outcome},run:{facts,result,context:telemetry??{}}};
     },
   };
