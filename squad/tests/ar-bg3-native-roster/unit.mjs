@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {pixelGridAssetUrl} from '../../testlab/pixel-grid/adapter.js';
 import {createNativePixelGrid,BIOMES} from '../../assets/pix/bg3-native-roster.js';
+import {nativeBandPose} from '../../assets/render.js';
+import {productImage} from '../../assets/product-image-art.generated.js';
+import {createHash} from 'node:crypto';
 const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
 const rows=JSON.parse(readFileSync(new URL('../../testlab/pixel-grid/index.json',import.meta.url)));
 test('production avoids eagerly decoding unselected bosses and does not enable held candidates',()=>{
@@ -73,3 +76,33 @@ import './king-crest.mjs';
 import './lines.mjs';
 import './matte.mjs';
 import './product-lines.mjs';
+
+
+test('band uses two approved 64px presentation aliases and never adds foe types',()=>{
+ const a=createNativePixelGrid();
+ for(const [look,file] of [['band','enemy-band-walk-8x1'],['band-drum','enemy-band-drum-8x1']]){
+   const name=a.foeLooks[look],rel='./assets/pix/native-actors/'+file+'.png';
+   assert(a.looks().includes(name)); assert(!a.names().includes(name));
+   assert.deepEqual(a.layout[name],{cell:66,n:8,s:3});
+   assert.equal(productImage('product.assets.pix.native-actors.'+file),rel);
+   assert(sw.includes(rel));const png=readFileSync(new URL('../../'+rel.slice(2),import.meta.url));
+   assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[512,64]);
+ }
+ assert.equal(a.foes.band,undefined);
+ const walk=Array.from({length:8},(_,i)=>nativeBandPose({stride:i/8,halt:false},0));
+ assert.deepEqual(walk.map(x=>x.frame),[0,1,2,3,4,5,6,7]);assert(walk.every(x=>x.look==='band'));
+ const drum=Array.from({length:8},(_,i)=>nativeBandPose({stride:1,halt:true},(i+.1)/12));
+ assert.deepEqual(drum.map(x=>x.frame),[0,1,2,3,4,5,6,7]);assert(drum.every(x=>x.look==='band-drum'));
+ assert.deepEqual(nativeBandPose({stride:1,halt:true},2,true),{look:'band-drum',frame:1});
+ assert.deepEqual(nativeBandPose(null,2),{look:'band',frame:0});
+});
+
+test('approved resident and band art hashes and provenance stay pinned',()=>{
+ const manifest=JSON.parse(readFileSync(new URL('../../art-concepts/bg3-sd-roster-v2/engine-pilots/folk-band-review/manifest.json',import.meta.url)));
+ assert.equal(manifest.originals.length,2);assert.equal(manifest.products.length,3);
+ for(const row of [...manifest.originals,...manifest.products]){
+   const bytes=readFileSync(new URL('../../../'+row.path,import.meta.url));
+   assert.equal(bytes.length,row.bytes);
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256);
+ }
+});

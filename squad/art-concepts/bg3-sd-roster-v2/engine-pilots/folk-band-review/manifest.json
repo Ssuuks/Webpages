@@ -1,0 +1,59 @@
+{
+  "status": "USER_APPROVED_DESIGN_PRODUCT_CANDIDATE",
+  "date": "2026-12-27",
+  "sourceCommit": "b364a31bd562a53eb893359cb72eecac332ff812",
+  "source": "ImageGen; civilian v3 palette / conductor drummer candidate",
+  "originals": [
+    {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/folk-band-review/folk-approved-source.png",
+      "sha256": "885c8eb522d53946d8724ee1bc49d4b0e1c563c6775611a55f6fe88ebc78eb99",
+      "bytes": 1455536,
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "path": "squad/art-concepts/bg3-sd-roster-v2/engine-pilots/folk-band-review/band-approved-source.png",
+      "sha256": "00794c7e0d32d1faf8c2dbccbef797f71988314969c11c4810b4182992c74850",
+      "bytes": 1200680,
+      "width": 2172,
+      "height": 724
+    }
+  ],
+  "products": [
+    {
+      "path": "squad/assets/pix/folk-walk.webp",
+      "sha256": "99c9fdab40c423057079c071417c38c9ce1b8fa009d3ae0c4b7d93ce8b67de8e",
+      "bytes": 57508,
+      "width": 512,
+      "height": 192,
+      "cell": 64,
+      "foot": 62,
+      "rows": 3,
+      "frames": 8
+    },
+    {
+      "path": "squad/assets/pix/native-actors/enemy-band-walk-8x1.png",
+      "sha256": "e802cde1df9a7f7e250238e3388f2dd414ffe11998fafc08199dc4839236713f",
+      "bytes": 18038,
+      "width": 512,
+      "height": 64,
+      "cell": 64,
+      "foot": 62,
+      "rows": 1,
+      "frames": 8
+    },
+    {
+      "path": "squad/assets/pix/native-actors/enemy-band-drum-8x1.png",
+      "sha256": "5ee47e35ed8277b47459b6be24000e4db559a7b36069fc6a285cddc79e971b58",
+      "bytes": 18143,
+      "width": 512,
+      "height": 64,
+      "cell": 64,
+      "foot": 62,
+      "rows": 1,
+      "frames": 8
+    }
+  ],
+  "conversion": "Nearest-neighbor resample from authored 8-cell rows, binary transparency at threshold 128, shared center/sole anchor. Preserve pixels otherwise. Resident display only 95%; no gameplay changes.",
+  "presentation": "Band walk when moving, drum while march halt; fallback if art unavailable. Raider residents lantern held on viewer-left."
+}

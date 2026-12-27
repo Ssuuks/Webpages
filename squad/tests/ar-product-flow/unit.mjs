@@ -76,6 +76,21 @@ async function clearOverlays() {
   }
   return false;
 }
+// goTitle schedules its join/story/notice work after 600ms. Returning from
+// several screens can leave that work in flight; only count owner revisions
+// once the hub has been quiet longer than the longest scheduled callback.
+async function settleTownWrites() {
+  let previous = rev(), quiet = 0;
+  for (let i = 0; i < 80; i++) {
+    await settle(200);
+    assert.ok(await clearOverlays(), 'pending town stories and join cards can be closed');
+    const current = rev(), appState = sq.app.game().app;
+    quiet = current === previous && !appState.sceneSession && !appState.sceneRoute ? quiet + 1 : 0;
+    if (quiet >= 4) return;
+    previous = current;
+  }
+  assert.fail('town writes did not settle before the next action');
+}
 // Before the first settlement a won result only offers the next level, so there is no town to return to.
 async function toTown() { if (el('resMenu').hidden) return; click('resMenu'); await settle(); assert.ok(await clearOverlays(), 'overlays closed: '+JSON.stringify({mode:sq.mode,scene:sq.app.game().app.sceneSession?.occurrenceId,route:sq.app.game().app.sceneRoute,storyNext:el('storyNext').textContent})); }
 // Start a level and go through whatever stands before it: a scene, a join card, the level card. The stub has no
@@ -343,6 +358,7 @@ test('every town screen opens on the moved progress; upgrade and facility purcha
     sq.title();
     await settle(100);
   }
+  await settleTownWrites();
   for (const [label, run] of [['upgrade start', () => sq.upgrade('raise-upgrade', 'start')], ...FACS.slice(0, 3).map((f) => ['facility ' + f.id, () => sq.fort.build(f.id)])]) {
     const r0 = rev(), c0 = view().coins;
     const r = await run();
@@ -355,7 +371,7 @@ test('every town screen opens on the moved progress; upgrade and facility purcha
 });
 
 test('plaza talk and campfire go through N02 with the bond change and its notice in one commit', async (t) => {
-  await clearOverlays();
+  await settleTownWrites();
   const plaza = sq.village.plaza();
   t.diagnostic('plaza ' + JSON.stringify({ open: plaza.open, who: plaza.who.map((w) => w.id) }));
   assert.ok(plaza.open && plaza.who.length, 'mates visit the plaza after the first ending');
