@@ -1,32 +1,32 @@
 # 인연 그림의 배경 초점 검수
 
-[기준 커밋 63249214](https://github.com/Ssuuks/Webpages/commit/63249214ef65bd57bc1708d1d922d09019bfa2e3) 위에 적용한 제품 파생본이다. 55편 57장 중 이슬 5장은 제외했다. 나머지 52장 중 30장에 적용했다(약 10 · 중 18 · 강 2). 기존 12장과 2026-12-27 사용자가 승인한 짤랑·방울 v02 각 5장은 제공된 초점 그대로 유지한다. 독립 검토와 사용자 승인을 기다린다.
+[기준 커밋 63249214](https://github.com/Ssuuks/Webpages/commit/63249214ef65bd57bc1708d1d922d09019bfa2e3) 위에 적용한 제품 파생본이다. 55편 57장 중 이슬 5장은 제외했다. 나머지 52장 중 26장에 적용했다(약 10 · 중 16 · 강 0). 기존 11장과 2026-12-27 사용자가 승인한 짤랑·방울·영차 v02 각 5장은 제공된 초점 그대로 유지한다. 독립 검토와 사용자 승인을 기다린다.
 
 ## 비교판
 
-처음 다섯 장은 위에 기존 제품·새 제품·기존 VN·새 VN, 아래에 두 곳의 2배 확대 전후를 배치했다. 나머지 비교판은 동료별로 기존 제품·새 제품·실제 VN(390×844) 순이다. 짤랑·방울의 새 비교판은 각 교체 직전 #740 제품(`35689bd4`, `93c64f5`)과 v02 제품 2열 정적 비교이며 새 VN 캡처는 아직 확인하지 않았다. 비교용 축소판은 제품에서 읽지 않는다. 픽셀 판정에는 아래 표의 원본과 제품을 사용한다.
+처음 다섯 장은 위에 기존 제품·새 제품·기존 VN·새 VN, 아래에 두 곳의 2배 확대 전후를 배치했다. 나머지 비교판은 동료별로 기존 제품·새 제품·실제 VN(390×844) 순이다. 짤랑·방울·영차의 새 비교판은 각 교체 직전 #740 제품(`35689bd4`, `93c64f5`, `c9ffd6f`)과 v02 제품 2열 정적 비교이며 새 VN 캡처는 아직 확인하지 않았다. 비교용 축소판은 제품에서 읽지 않는다. 픽셀 판정에는 아래 표의 원본과 제품을 사용한다.
 
 | 첫 비교 | 확인한 경계 |
 | --- | --- |
 | [뭉치 1](boards/mungchi-bond01.webp) | 야외 원경의 산과 망루, 모자 옆 잔머리와 두 손에 든 빵 |
 | [모루 1](boards/fox-bond01.webp) | 근접 팔씨름, 묶은 머리와 맞잡은 손, 탁자 |
 | [보리 3](boards/bori-bond03.webp) | 실내 약병 선반, 양갈래 머리와 손가락, 끌어안은 빵 |
-| [영차 1](boards/newt-bond01.webp) | 실내 식탁, 고글 옆 머리카락과 장갑, 수첩 선 |
+| [영차 1 (이전 시안)](boards/newt-bond01.webp) | 기존 비교판이며 새 정본은 [영차 5장](boards/newt.webp)에서 확인 |
 | [딸깍 3](boards/click-bond03.webp) | 빗속의 손끝과 젖은 머리카락, 물방울과 카메라 |
 
 [이슬 2·5편](boards/sprite.webp)의 숲과 시장처럼 장소를 알아볼 수 있게 원경을 조정했다. 겹친 잔머리는 사이에 보이는 배경까지 일부 남겼다. 딸깍 3편은 팔 사이 배경을 잘라낸 뒤 물방울을 다시 보호했다. 영차 4편의 헬멧과 방울 1편의 모자 둘레는 보호선을 좁혔다. 뭉치 4편은 머리에 붙은 등불 전체를 보호했다.
 
-**모바일 확인 범위** · Chromium 터치 에뮬레이션에서 Test Lab의 제품 VN 재생기를 사용했다. 직전 #740 `35689bd4` 기준으로 320×568, 360×640, 390×844에서 각 그림의 첫 표시 지점 57개씩을 캡처했다. 이후 대체한 짤랑·방울 각 5장은 실제 VN 캡처를 다시 확인해야 한다. 이미지 디코딩과 크기·대사 패널 표시·가로 넘침·페이지 오류를 검사했다. 실기기는 확인하지 않았다.
+**모바일 확인 범위** · Chromium 터치 에뮬레이션에서 Test Lab의 제품 VN 재생기를 사용했다. 직전 #740 `35689bd4` 기준으로 320×568, 360×640, 390×844에서 각 그림의 첫 표시 지점 57개씩을 캡처했다. 이후 대체한 짤랑·방울·영차 각 5장은 실제 VN 캡처를 다시 확인해야 한다. 이미지 디코딩과 크기·대사 패널 표시·가로 넘침·페이지 오류를 검사했다. 실기기는 확인하지 않았다.
 
 **기존 구도에서 남는 제약** · [320×568 화면](boards/320.webp)에서 딸깍 4편 카메라, 으뜸 1편 달걀, 보리 1편 아래 스케치 일부가 대사·그라데이션과 겹친다. 짤랑 2편은 새 정본으로 바뀌었으므로 기존 캡처를 재검수 대상으로 표시했다. 인물과 이 소품의 원화 픽셀은 보호했다. 구도와 대사창은 그대로 두었다. 짤랑 2편은 새 정본의 구도를 유지했으며 실제 재생에서 소품 가림을 추가 검수한다.
 
 ## 제작과 검증
 
-- [장면 설정](scenes.json)에 원본 SHA-256, 이전 제품 SHA-256·Git blob·바이트, 처리 판단과 보호 영역을 기록했다. [납품 대장](../../ART-DELIVERY.json)의 원본 참조·승인 기록·제품 ID·연결을 유지하고 변경한 파일의 바이트·SHA-256·Git blob만 갱신했다. 이슬과 유지본 27장은 승인된 제품 해시를 검사한다. 짤랑·방울 v02 각 5장은 새 원본 참조와 제품 해시를 갱신했으며 `supersededFocus`·`comparisonPrevious`에 이전 설정과 비교 기준을 보존한다.
+- [장면 설정](scenes.json)에 원본 SHA-256, 이전 제품 SHA-256·Git blob·바이트, 처리 판단과 보호 영역을 기록했다. [납품 대장](../../ART-DELIVERY.json)의 원본 참조·승인 기록·제품 ID·연결을 유지하고 변경한 파일의 바이트·SHA-256·Git blob만 갱신했다. 이슬과 유지본 31장은 승인된 제품 해시를 검사한다. 짤랑·방울·영차 v02 각 5장은 새 원본 참조와 제품 해시를 갱신했으며 `supersededFocus`·`comparisonPrevious`에 이전 설정과 비교 기준을 보존한다.
 - [처리 스크립트](render.py)는 기존 제품을 다시 압축하지 않도록 항상 납품 대장의 정본에서 시작한다. 처리한 정본은 모두 900×1600이다. 모델·외부 API·추가 이용료 없이 CPU에서 동작한다.
 - 225×400 기준 좌표를 4배로 환산한다. 장면마다 수동 분할한 `protect` 다각형을 합치고 `gaps`를 빼고 `details`를 더한다. 4px 여유를 둔 뒤 바깥으로만 거리에 따라 합성 비율을 올린다(`feather` 10 또는 기본 19px). 인물 색이 배경으로 퍼지지 않게 배경의 색에 마스크를 곱하고 같은 커널로 흐린 마스크 값으로 나눈다.
 - `depth`는 장면에서 추정한 원경 끝과 근경 시작의 y좌표다. 근경 1.3px, 중간은 원경의 55%, 원경 약·중·강은 각각 3.2·4.8·6px 가우시안 표준편차다. 높이에 따라 인접한 두 결과를 보간한다. `keep`과 `reference`는 저장하지 않는다.
-- [변경 기록](manifest.json)은 제품 30장의 해시·용량과 보호 픽셀 통계다. 합성 직후 정본과 비교한 보호 영역 30,630,505픽셀 중 차이 0개. WebP q95 저장 후 다시 읽어 같은 영역에서 측정한 RGB 채널 평균 절대 오차는 0.709~1.482/255, PSNR은 40.84~45.90dB다. 30장 합계는 8,588,100 → 11,263,032바이트다. 최대 518,928바이트, 기존 지연 로딩을 유지한다.
+- [변경 기록](manifest.json)은 제품 26장의 해시·용량과 보호 픽셀 통계다. 합성 직후 정본과 비교한 보호 영역 27,227,674픽셀 중 차이 0개. WebP q95 저장 후 다시 읽어 같은 영역에서 측정한 RGB 채널 평균 절대 오차는 0.709~1.445/255, PSNR은 40.95~45.90dB다. 26장 합계는 7,204,526 → 9,620,700바이트다. 최대 518,928바이트, 기존 지연 로딩을 유지한다.
 - [제품 테스트](../../../tests/ar-product-rules/bond-cg.mjs)는 55편 지문과 57개 납품·제품 경로·서비스워커·원본 및 제품 해시를 대조한다. 성능이나 사용자 시각 승인을 대신하지 않는다.
 
 ## 다시 실행하기
@@ -98,11 +98,11 @@ python "$F/boards.py" "$R/squad/assets/town" "$R/before" "$R/after"
 | [나비](boards/nabi.webp) | [nabi-bond03](../../../assets/town/story-nabi-bond03.webp) | [원본](../../../art-concepts/bond-cg/v01/br_nabi_bond_03-v01.webp) | 유지 | 비 오는 창가·서류와 머리카락 근접 |
 | [나비](boards/nabi.webp) | [nabi-bond04](../../../assets/town/story-nabi-bond04.webp) | [원본](../../../art-concepts/bond-cg/v01/br_nabi_bond_04-v01.webp) | 약 | 손가락·총신·나비 머리핀 |
 | [나비](boards/nabi.webp) | [nabi-bond05](../../../assets/town/story-nabi-bond05.webp) | [원본](../../../art-concepts/bond-cg/v01/br_nabi_bond_05-v01.webp) | 유지 | 달빛 아래 잔머리와 총신·원경이 이미 흐림 |
-| [영차](boards/newt.webp) | [newt-bond01](../../../assets/town/story-newt-bond01.webp) | [원본](../../../art-concepts/bond-cg/v01/br_newt_bond_01-v01.webp) | 강 | 수첩·장갑·저녁 식탁 |
-| [영차](boards/newt.webp) | [newt-bond02](../../../assets/town/story-newt-bond02.webp) | [원본](../../../art-concepts/bond-cg/v01/br_newt_bond_02-v01.webp) | 강 | 옮기는 밥상·그릇·네 다리와 손 |
-| [영차](boards/newt.webp) | [newt-bond03](../../../assets/town/story-newt-bond03.webp) | [원본](../../../art-concepts/bond-cg/v01/br_newt_bond_03-v01.webp) | 중 | 꽃·맞잡은 손·그릇과 공구 |
-| [영차](boards/newt.webp) | [newt-bond04](../../../assets/town/story-newt-bond04.webp) | [원본](../../../art-concepts/bond-cg/v01/br_newt_bond_04-v01.webp) | 중 | 수건·손·정비 공구와 작업대 |
-| [영차](boards/newt.webp) | [newt-bond05](../../../assets/town/story-newt-bond05.webp) | [원본](../../../art-concepts/bond-cg/v01/br_newt_bond_05-v01.webp) | 유지 | 얼굴과 손 근접·기존 흐림 |
+| [영차](boards/newt.webp) | [newt-bond01](../../../assets/town/story-newt-bond01.webp) | [정본 v02](../v02/br_newt_bond_01-v02.jpg) | 유지 | 사용자 제공 수첩·저녁 식탁·웃음 |
+| [영차](boards/newt.webp) | [newt-bond02](../../../assets/town/story-newt-bond02.webp) | [정본 v02](../v02/br_newt_bond_02-v02.jpg) | 유지 | 사용자 제공 술상·술잔·양손·정비고 |
+| [영차](boards/newt.webp) | [newt-bond03](../../../assets/town/story-newt-bond03.webp) | [정본 v02](../v02/br_newt_bond_03-v02.jpg) | 유지 | 사용자 제공 꽃 한 송이·빈 그릇·밤 마을 |
+| [영차](boards/newt.webp) | [newt-bond04](../../../assets/town/story-newt-bond04.webp) | [정본 v02](../v02/br_newt_bond_04-v02.jpg) | 유지 | 사용자 제공 공구함·손·눈물 |
+| [영차](boards/newt.webp) | [newt-bond05](../../../assets/town/story-newt-bond05.webp) | [정본 v02](../v02/br_newt_bond_05-v02.jpg) | 유지 | 사용자 제공 외출복·옷깃 꽃·광장 |
 | [방울](boards/penguin.webp) | [penguin-bond01](../../../assets/town/story-penguin-bond01.webp) | [정본 v02](../v02/br_penguin_bond_01-v02.png) | 유지 | 사용자 승인 얼굴 보정·헤드셋·무전기·손짓 |
 | [방울](boards/penguin.webp) | [penguin-bond02](../../../assets/town/story-penguin-bond02.webp) | [정본 v02](../v02/br_penguin_bond_02-v02.jpg) | 유지 | 사용자 제공 모자·뻗친 머리·헤드셋 |
 | [방울](boards/penguin.webp) | [penguin-bond03](../../../assets/town/story-penguin-bond03.webp) | [정본 v02](../v02/br_penguin_bond_03-v02.jpg) | 유지 | 사용자 제공 두 무전기와 장갑·눈가 |
