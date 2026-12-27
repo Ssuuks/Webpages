@@ -142,41 +142,5 @@
     "changedBeforeEncoding": 0,
     "protectedPSNR": 43.24,
     "protectedMAE": 1.124
-  },
-  "fox-bond01": {
-    "bytes": 327484,
-    "sha256": "bd43daadc674c5cf1023f5df0fd7cd0f39fc3361d753d87e261645d0d70909c3",
-    "gitBlobSha": "ebff8c7d2a9348393f868143ce1ad890e13386fa",
-    "protectedPixels": 1136353,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 44.56,
-    "protectedMAE": 0.918
-  },
-  "fox-bond02": {
-    "bytes": 394048,
-    "sha256": "12b29f6cc47866c1688eb26080c3584e9057d2f9bc5368613eee2d21c26f6408",
-    "gitBlobSha": "1c70537c4993135375fe161f69225ad7dc054598",
-    "protectedPixels": 1260793,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 44.18,
-    "protectedMAE": 1.016
-  },
-  "fox-bond03": {
-    "bytes": 260660,
-    "sha256": "5f6b9ab943610c78985820573f67e016a2a93c5f0abce135ffb266c56dc024b3",
-    "gitBlobSha": "f14cbf4656f481bb3750a9cade53a76611b2d762",
-    "protectedPixels": 1199631,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 45.9,
-    "protectedMAE": 0.709
-  },
-  "fox-bond04": {
-    "bytes": 304954,
-    "sha256": "4044845e600431383d6e78fd4543b3d18b81dd130230d47a22321b60f13163f6",
-    "gitBlobSha": "f782c7a55e5d7e69aa5f42ef87492a63b1841e75",
-    "protectedPixels": 1026843,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 44.71,
-    "protectedMAE": 0.88
   }
 }
