@@ -2209,5 +2209,281 @@
         "serious"
       ]
     }
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-27",
+    "userDecision": "2026-12-27 사용자가 영차 인연 01~05 그림 다섯 장을 #740에 교체하도록 지시",
+    "scope": "영차 인연 5편의 원화와 제품 파생본",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "사용자 JPEG 원본을 v02에 그대로 보존. 기존 v01·제품 ID·서사·공개 조건 보존. 900×1600 WebP, 제공된 초점·색·구도 유지.",
+    "entries": [
+      {
+        "sceneId": "br_newt_bond_01",
+        "title": "드디어 알아주는 사람이!",
+        "file": "../../bond-cg/v02/br_newt_bond_01-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 722532,
+        "sha256": "81a6d7cad0fce62ed86740c58fdfda0de9776e894de4ac75065fb9932745541d",
+        "gitBlobSha": "1ebd6429b270871b61a90b8adfa09da8cd2b12b9",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_newt_bond_01-v01.webp",
+          "recordId": "br_newt_bond_01",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-newt-bond01.webp",
+          "mime": "image/webp",
+          "bytes": 457978,
+          "sha256": "52ab24886701ac6a604e57bd3fa4b56b05a30229f6e97bcaa60acdb2a55f6f3f",
+          "gitBlobSha": "f1c8c7c09b82a392964634688035240b6784b50b",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_newt_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-newt-bond01.webp",
+          "sourceSha256": "81a6d7cad0fce62ed86740c58fdfda0de9776e894de4ac75065fb9932745541d",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 466808,
+          "sha256": "2256e852694ca97b0bcf9fdcad1aa12f651cc8aed56696f3cc48bcc7da66ff60",
+          "gitBlobSha": "8f8ed59239e294b8bc1b884722fed176e44c3d77",
+          "psnrDbVsResampledCrop": 41.07,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_newt_bond_02",
+        "title": "반장 전용 술상",
+        "file": "../../bond-cg/v02/br_newt_bond_02-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 770779,
+        "sha256": "95ae8db991ea425e12df092dbf31d7645fb3c44b2d9c63a16895cb1475d5fb9b",
+        "gitBlobSha": "9d774dd78d7d6306fa9264d24c40cc0c6493ccdc",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_newt_bond_02-v01.webp",
+          "recordId": "br_newt_bond_02",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-newt-bond02.webp",
+          "mime": "image/webp",
+          "bytes": 397296,
+          "sha256": "e5cf8312d7ae0a2217a57cd90ff5bb93a96db99ba6af4545ed2631c2661a89b7",
+          "gitBlobSha": "90ef7f14a24fbfc4fdeec32837d765c9b2e5a898",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_newt_bond_02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-newt-bond02.webp",
+          "sourceSha256": "95ae8db991ea425e12df092dbf31d7645fb3c44b2d9c63a16895cb1475d5fb9b",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 500348,
+          "sha256": "caa42a12412f894f8743961dffe6083526d5ecc7b9e879ce1d8a16db28c88696",
+          "gitBlobSha": "918536c698e6d4b3a26058901a125236db584c17",
+          "psnrDbVsResampledCrop": 39.12,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_newt_bond_03",
+        "title": "아줌마를 놀리면 안 돼",
+        "file": "../../bond-cg/v02/br_newt_bond_03-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1152,
+          2048
+        ],
+        "mode": "RGB",
+        "bytes": 754135,
+        "sha256": "017120bf39b8fc0e66ab31f383da80b2686201d919af7747b285f0acc24882c4",
+        "gitBlobSha": "7cc38990e9a4350eb600727d1adf0187e99fd958",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_newt_bond_03-v01.webp",
+          "recordId": "br_newt_bond_03",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-newt-bond03.webp",
+          "mime": "image/webp",
+          "bytes": 346656,
+          "sha256": "9c7052b7ae098952bda7ddbbedd9a99f92353ab37053a717f8d682fc6cfc0ae4",
+          "gitBlobSha": "c5484f338c4f9b6b1856a6ab5faa3d3404340458",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_newt_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-newt-bond03.webp",
+          "sourceSha256": "017120bf39b8fc0e66ab31f383da80b2686201d919af7747b285f0acc24882c4",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1152.0,
+            2048.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 447434,
+          "sha256": "6138f289f6836e725311f59071616fc47eb36378a573f3ae0158286e4cd732fd",
+          "gitBlobSha": "55b657a2e26ecee8544233bea347dc12098e9bfd",
+          "psnrDbVsResampledCrop": 40.54,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_newt_bond_04",
+        "title": "오늘은 쉬어도 되겠군",
+        "file": "../../bond-cg/v02/br_newt_bond_04-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 700071,
+        "sha256": "774c2a432bd61ed0f8e96ccefda25a4bf4fa5ca7735fdbb67eb4576289127af5",
+        "gitBlobSha": "6ddf5835c812c054e450850e98fbc3e7afea9887",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_newt_bond_04-v01.webp",
+          "recordId": "br_newt_bond_04",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-newt-bond04.webp",
+          "mime": "image/webp",
+          "bytes": 440402,
+          "sha256": "faea7b123136e23090b7552258c2005f5bcee453e5d2a1e24c3e8b97ab8478b4",
+          "gitBlobSha": "5ab23b59a774a7ab0aeeded6d22fad6c70e1b1d2",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_newt_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-newt-bond04.webp",
+          "sourceSha256": "774c2a432bd61ed0f8e96ccefda25a4bf4fa5ca7735fdbb67eb4576289127af5",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 432570,
+          "sha256": "dedaf923fe2e663a5c44236bbfcb210e05906ada9d6c96cc5fb5ea40b8461083",
+          "gitBlobSha": "485e5e469a1409c46941bd96ced32687f099058b",
+          "psnrDbVsResampledCrop": 40.16,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_newt_bond_05",
+        "title": "이런 아줌마가 뭐가 좋다고",
+        "file": "../../bond-cg/v02/br_newt_bond_05-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 731124,
+        "sha256": "0ef769f8832d87525ba95ed7f83eed648d9e29113b3cac1202ee1fbe1426eeee",
+        "gitBlobSha": "edfac38bc9a540b0ff2b8a176f5b4b3558e1945b",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_newt_bond_05-v01.webp",
+          "recordId": "br_newt_bond_05",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-newt-bond05.webp",
+          "mime": "image/webp",
+          "bytes": 218012,
+          "sha256": "06614b7f77cd3b554c39e0ecd013d5cf5eef0e44cf166057d38534e19b46ee6b",
+          "gitBlobSha": "6c6c4970349ff2b6e57c954d3a745960bb55b35a",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_newt_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-newt-bond05.webp",
+          "sourceSha256": "0ef769f8832d87525ba95ed7f83eed648d9e29113b3cac1202ee1fbe1426eeee",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 442878,
+          "sha256": "4d807960953a97d9c8432195f1f6973a045f63ddf0b4317e6c3146f410eb741c",
+          "gitBlobSha": "613a33553f1b542dea3a3797443cc36d547eae5e",
+          "psnrDbVsResampledCrop": 39.04,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      }
+    ]
   }
 }

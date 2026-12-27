@@ -8,3 +8,4 @@ import './heroine-art.mjs';
 import './sound.mjs';
 import './vn-pose.mjs';
 import './vn-preview.mjs';
+import './bond-cg.mjs';

@@ -1755,5 +1755,340 @@
         "serious"
       ]
     }
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-27",
+    "userDecision": "2026-12-27 사용자가 뭉치 인연 5편 6장(2편 사진·포즈)을 #740에 교체하도록 지시",
+    "scope": "뭉치 인연 5편 6장 원화 및 제품 파생본",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "사용자 JPEG 원본을 v02에 그대로 보존. 기존 2편 두 CG 연결·제품 ID·서사·공개 조건 보존. 900×1600 WebP, 제공된 초점·색·구도 유지.",
+    "entries": [
+      {
+        "sceneId": "br_mungchi_bond_01",
+        "variant": "mungchi-bond01",
+        "title": "공평하게 반씩!",
+        "file": "../../bond-cg/v02/br_mungchi_bond_01-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          984,
+          1714
+        ],
+        "mode": "RGB",
+        "bytes": 823201,
+        "sha256": "02c6bc34765dcfa6dbe2658cfc7b6c456d83cdb966bf52d54ab0692dadeb16a3",
+        "gitBlobSha": "6dd90471c5d92ec3dd80ad74012da1770b71d051",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_01-v01.webp",
+          "recordId": "br_mungchi_bond_01",
+          "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-mungchi-bond01.webp",
+          "mime": "image/webp",
+          "bytes": 390160,
+          "sha256": "f96f6d0b3f8d16137039a5fa5bcfdc35650cb5c7fd6d72547479eabb793ff483",
+          "gitBlobSha": "f0f53d509f3e8b8828f03a38364151c653281711",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_mungchi_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-mungchi-bond01.webp",
+          "sourceSha256": "02c6bc34765dcfa6dbe2658cfc7b6c456d83cdb966bf52d54ab0692dadeb16a3",
+          "nativeCrop": [
+            9.9375,
+            0.0,
+            974.0625,
+            1714.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 621454,
+          "sha256": "622836c14500b8292eb542af2a20e7df4e557554431205234213d825a51d72ea",
+          "gitBlobSha": "e759f000c742ec2858532decd9b9ad096499d04a",
+          "psnrDbVsResampledCrop": 37.34,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_mungchi_bond_02",
+        "variant": "mungchi-bond02-old-photo",
+        "title": "대장님의 친필 사인 (옛 사진)",
+        "file": "../../bond-cg/v02/br_mungchi_bond_02-old-photo-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 526275,
+        "sha256": "97eef746ff4de571147363422550e75301ac4100dce71be7fdb4e2545580356f",
+        "gitBlobSha": "dd852dc5dad6b9df182d27723710a8f15232c73e",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-old-photo-v02.webp",
+          "recordId": "br_mungchi_bond_02",
+          "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-mungchi-bond02-old-photo.webp",
+          "mime": "image/webp",
+          "bytes": 135376,
+          "sha256": "ae400369bd062546a385dc814d8d87d684178f84b6b3f58645c4962907d57213",
+          "gitBlobSha": "2079e5c5f963de4e7aa3f7c4b361cac22b48dcdb",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_mungchi_bond_02.cg.photo-reveal",
+        "productDerivative": {
+          "path": "squad/assets/town/story-mungchi-bond02-old-photo.webp",
+          "sourceSha256": "97eef746ff4de571147363422550e75301ac4100dce71be7fdb4e2545580356f",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 292508,
+          "sha256": "9714f348239502da461c5bdbf6c5684ebec506894c60990a662eaac0e7ae0bd3",
+          "gitBlobSha": "5fd2a2c2d9edeb22f3d6bfd94e1040e42fcc28e8",
+          "psnrDbVsResampledCrop": 40.47,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_mungchi_bond_02",
+        "variant": "mungchi-bond02-pose",
+        "title": "대장님의 친필 사인 (포즈)",
+        "file": "../../bond-cg/v02/br_mungchi_bond_02-pose-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1152,
+          2048
+        ],
+        "mode": "RGB",
+        "bytes": 705502,
+        "sha256": "686a050b76c78d98b595da50c4d941d2f08ff72e15d5c01ede01e3927658fbc3",
+        "gitBlobSha": "8eda3077a3a98da60b1e9625d2027f4532fd7f09",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-pose-v02.webp",
+          "recordId": "br_mungchi_bond_02",
+          "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-mungchi-bond02-pose.webp",
+          "mime": "image/webp",
+          "bytes": 219742,
+          "sha256": "fa7edaa38394e8e4ed9b1d422bfb9ae21ab5ff54e2525d21c2621b8a2f0cb1a7",
+          "gitBlobSha": "70becd1e1249ecaa42c235ba5144e3c944ea5881",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br-mungchi-bond-02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-mungchi-bond02-pose.webp",
+          "sourceSha256": "686a050b76c78d98b595da50c4d941d2f08ff72e15d5c01ede01e3927658fbc3",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1152.0,
+            2048.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 369334,
+          "sha256": "e44124dd1ce4e669e9813163f3356e86168bf68019f1943858c02d0e0ef2fdad",
+          "gitBlobSha": "f1f9b11e225966cf3d3a5ea9dee01b60b5afa629",
+          "psnrDbVsResampledCrop": 38.21,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_mungchi_bond_03",
+        "variant": "mungchi-bond03",
+        "title": "대장님의 야간 순찰",
+        "file": "../../bond-cg/v02/br_mungchi_bond_03-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 642048,
+        "sha256": "f6a73dc0ef629e209087f5bc9a394c8accc6582cf80f91afafa796552ed39c3b",
+        "gitBlobSha": "7684f6644ca94bedc528d9f13b874a83541a8d69",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_03-v01.webp",
+          "recordId": "br_mungchi_bond_03",
+          "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-mungchi-bond03.webp",
+          "mime": "image/webp",
+          "bytes": 362912,
+          "sha256": "2a4e8cbb500cb2323ee65baf670df198f8152551144d68d40d12e9fad9696a16",
+          "gitBlobSha": "b39a39ba62e9d47052e792967a6ade71769172ce",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_mungchi_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-mungchi-bond03.webp",
+          "sourceSha256": "f6a73dc0ef629e209087f5bc9a394c8accc6582cf80f91afafa796552ed39c3b",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 419556,
+          "sha256": "90e6e4631821b60a1318d6e17cab81e40d43337c5530f82aafb53e4979073dac",
+          "gitBlobSha": "e1e8a972c247b86f594a2d608caa505254297811",
+          "psnrDbVsResampledCrop": 41.11,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_mungchi_bond_04",
+        "variant": "mungchi-bond04",
+        "title": "너도 돌아와야지",
+        "file": "../../bond-cg/v02/br_mungchi_bond_04-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          959,
+          1706
+        ],
+        "mode": "RGB",
+        "bytes": 622694,
+        "sha256": "369c3c50778bc9583f96791491a7ed9a3a338532b7049635c72abf60d9e85a56",
+        "gitBlobSha": "4053f051a0a4013d4aa4b790fac064753998cd72",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_04-v01.webp",
+          "recordId": "br_mungchi_bond_04",
+          "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-mungchi-bond04.webp",
+          "mime": "image/webp",
+          "bytes": 356710,
+          "sha256": "428d0e99a1ff242344e99d1069128fa4e7e059beea46ca44dc062b384f5d28bf",
+          "gitBlobSha": "f003c3cd8c690aae6e2507216d327c421ebaa63c",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_mungchi_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-mungchi-bond04.webp",
+          "sourceSha256": "369c3c50778bc9583f96791491a7ed9a3a338532b7049635c72abf60d9e85a56",
+          "nativeCrop": [
+            0.0,
+            0.5555555555555429,
+            959.0,
+            1705.4444444444443
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 501656,
+          "sha256": "45dc535c2bd5fa038b467ba788fcbec5e5fa0dc5a0fede46b182befb866daeee",
+          "gitBlobSha": "ed0f5f9a591f8c81da8bddc8afa1d2377c858b4b",
+          "psnrDbVsResampledCrop": 39.89,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_mungchi_bond_05",
+        "variant": "mungchi-bond05",
+        "title": "오늘은 둘 다 비번",
+        "file": "../../bond-cg/v02/br_mungchi_bond_05-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1092,
+          1966
+        ],
+        "mode": "RGB",
+        "bytes": 412918,
+        "sha256": "43a0e773dc94b4fd6e498b3b8916faa51ba60dc491c9c5c2162b2fb306a39089",
+        "gitBlobSha": "a3747a1c9308fc436ceecc51ad70b1958b176744",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_05-v01.webp",
+          "recordId": "br_mungchi_bond_05",
+          "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-mungchi-bond05.webp",
+          "mime": "image/webp",
+          "bytes": 275586,
+          "sha256": "e82d0ad0665cf515ccb2c8cc6b4870f43ae62e001b8f4ec40d15b4389f39f9df",
+          "gitBlobSha": "08b495a12ddc593ac9c603715f6ecc32a387d2b5",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_mungchi_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-mungchi-bond05.webp",
+          "sourceSha256": "43a0e773dc94b4fd6e498b3b8916faa51ba60dc491c9c5c2162b2fb306a39089",
+          "nativeCrop": [
+            0.0,
+            12.333333333333371,
+            1092.0,
+            1953.6666666666665
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 240344,
+          "sha256": "569088b97cdfac5d283d57f63422916ac5ccba38baa484d54d478e75a4d741a5",
+          "gitBlobSha": "1c9d59904a181573ca9d1a6ca9b4186bb95ec122",
+          "psnrDbVsResampledCrop": 44.16,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      }
+    ]
   }
 }

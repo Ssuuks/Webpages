@@ -4,7 +4,7 @@
 
 [모래 고개 발전 5단계와 VN 공간 정본](../../../art-concepts/br-town/five-stages/README.md) · [장소별 장면과 시간대](../../../art-concepts/br-town/five-stages/MATRIX.md). 전력 복구 전후, 마을 어귀와 광장 이장을 나눠 그린 전경 12장과 이야기 배경 12장이며 2026-12-27 사용자가 채택했다. 제품 연결 전까지 현재 [마을 홈](objects/systems/village-home.md)의 진행과 [제품 배경](../../../art-concepts/remaster/village-b-product-manifest.json)은 그대로다.
 
-[인연 55편과 첫 정착 삽화](../../../art-concepts/bond-cg/README.md#제품-연결) · [이슬 표정과 합류 그림](../../../art-concepts/br-character/sprite/README.md)
+[인연 배경 초점과 전후 비교](../../../art-concepts/bond-cg/focus/README.md) · [인연 55편과 첫 정착 삽화](../../../art-concepts/bond-cg/README.md#제품-연결) · [이슬 표정과 합류 그림](../../../art-concepts/br-character/sprite/README.md)
 
 ## UX 작업 전 정본 확인
 
@@ -69,7 +69,7 @@
 <!-- product-image-registry:begin -->
 ### 저장소 전체 이미지와 제품 적용 범위
 
-[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2577개**. 제품 내보내기 목록 **641개**, 제품 폴더 내 내보내기 미등록 **189개**, 아트 원본·시안 폴더(제품 목록 제외) **1610개**, 그 외 저장소 이미지 **137개**.
+[전체 파일 색인 TSV](image-inventory.tsv): Git에 등록된 **2646개**. 제품 내보내기 목록 **641개**, 제품 폴더 내 내보내기 미등록 **189개**, 아트 원본·시안 폴더(제품 목록 제외) **1679개**, 그 외 저장소 이미지 **137개**.
 
 바이트가 같은 그룹 **90개**, 추가 복사본 **90개**. 제품 내보내기 목록 안에서 같은 이미지가 두 경로에 들어 있는 그룹은 **0개**. 이는 제거 후보 수이지 삭제 승인이나 실제 용량 절감량이 아니다.
 

@@ -1855,5 +1855,286 @@
         "serious"
       ]
     }
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-27",
+    "userDecision": "2026-12-27 사용자가 으뜸 인연 5장 #740 교체 지시",
+    "scope": "으뜸 인연 원화 및 제품 파생본",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "사용자 JPEG/PNG 원본을 v02에 그대로 보존. 기존 제품 ID·서사·공개 조건 보존. 900×1600 WebP, 제공된 초점·색·구도 유지.",
+    "entries": [
+      {
+        "sceneId": "br_eutteum_bond_01",
+        "variant": "eutteum-bond01",
+        "title": "과학의 적",
+        "file": "../../bond-cg/v02/br_eutteum_bond_01-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1152,
+          2048
+        ],
+        "mode": "RGB",
+        "bytes": 726335,
+        "sha256": "be780101e8a2cfbc11464ee47de8ee92937771d9e4fec093e1d399ff93c3fc96",
+        "gitBlobSha": "8f80ac1946d6d38fe581089357b7e1a0b7118665",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_eutteum_bond_01-v01.webp",
+          "recordId": "br_eutteum_bond_01",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-eutteum-bond01.webp",
+          "mime": "image/webp",
+          "bytes": 375348,
+          "sha256": "3a6657d5bcd66abbba324be5cce711cdb3acf97d319d6d0eddac1721cf989a2c",
+          "gitBlobSha": "9362822392737a9fb3936f0e83fc40883fdc8425",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_eutteum_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-eutteum-bond01.webp",
+          "sourceSha256": "be780101e8a2cfbc11464ee47de8ee92937771d9e4fec093e1d399ff93c3fc96",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1152.0,
+            2048.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 388524,
+          "sha256": "9aa1d53bf4108f9c859236dffe3905487babe94dccd3ff17ea41d216e45ea48f",
+          "gitBlobSha": "00b892e7504c652a3fce44f22cc6eb636d458160",
+          "psnrDbVsResampledCrop": 40.52,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_eutteum_bond_02",
+        "variant": "eutteum-bond02",
+        "title": "귀무가설",
+        "file": "../../bond-cg/v02/br_eutteum_bond_02-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 743018,
+        "sha256": "290a628f8f2e26cec17cfc036dc11fe9cdf5842e7ef44e1990688755f2e15280",
+        "gitBlobSha": "7901a1abd089ac9c30bee53d8f1607e1f04e0f49",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_eutteum_bond_02-v01.webp",
+          "recordId": "br_eutteum_bond_02",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-eutteum-bond02.webp",
+          "mime": "image/webp",
+          "bytes": 347406,
+          "sha256": "ad2aa9be141c4c227fda2a0f7810aa78f1c9e3612307e2f4c0f11b44b106f232",
+          "gitBlobSha": "ac9c0c05549354e69d6e537394ba0cb415d9a27e",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_eutteum_bond_02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-eutteum-bond02.webp",
+          "sourceSha256": "290a628f8f2e26cec17cfc036dc11fe9cdf5842e7ef44e1990688755f2e15280",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 450522,
+          "sha256": "fbaec67dd20c97623e824165e6475c995b422d1748226af70fe424e53efaac53",
+          "gitBlobSha": "a8e7d2b9bcb898e17951898335efc005a3cb0867",
+          "psnrDbVsResampledCrop": 39.66,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_eutteum_bond_03",
+        "variant": "eutteum-bond03",
+        "title": "유일한 예외",
+        "file": "../../bond-cg/v02/br_eutteum_bond_03-v02.png",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1160,
+          2048
+        ],
+        "mode": "RGBA",
+        "bytes": 3833185,
+        "sha256": "6dec21364dfc22b842fb9f4cb5e232d5319ca6a0cb01d5c04bd7d5e305d464f5",
+        "gitBlobSha": "f49f79bffa77437cf36194b801b767ee504c6a75",
+        "encoding": "PNG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_eutteum_bond_03-v01.webp",
+          "recordId": "br_eutteum_bond_03",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-eutteum-bond03.webp",
+          "mime": "image/webp",
+          "bytes": 430350,
+          "sha256": "071d0a8bc47d40bc1f556586f4bfc6a4725fa1a9203244af15a047e547824cd8",
+          "gitBlobSha": "b0b86b44a0b11a547d45c4bd03ac7d419d378521",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_eutteum_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-eutteum-bond03.webp",
+          "sourceSha256": "6dec21364dfc22b842fb9f4cb5e232d5319ca6a0cb01d5c04bd7d5e305d464f5",
+          "nativeCrop": [
+            4.0,
+            0.0,
+            1156.0,
+            2048.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 361806,
+          "sha256": "d76dc94954012d12f3aab1c46ee592ecbdd8ecc3ee4289981ceba6ae3416bfc0",
+          "gitBlobSha": "c01df2617f07e268338545ef41d8459dbff1e4fc",
+          "psnrDbVsResampledCrop": 40.59,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_eutteum_bond_04",
+        "variant": "eutteum-bond04",
+        "title": "인류 최대의 손실",
+        "file": "../../bond-cg/v02/br_eutteum_bond_04-v02.png",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1151,
+          2048
+        ],
+        "mode": "RGBA",
+        "bytes": 4147252,
+        "sha256": "9a8aa0ced8591f907966bc27f2bc8cfe4adf70253148999f89e2820ab9abe298",
+        "gitBlobSha": "7a1a5119078d7b577463d648b7cdc4e15544feeb",
+        "encoding": "PNG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_eutteum_bond_04-v01.webp",
+          "recordId": "br_eutteum_bond_04",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-eutteum-bond04.webp",
+          "mime": "image/webp",
+          "bytes": 400444,
+          "sha256": "791847a3ec39ddfd9404c563f13b5ccc8c21fc5e7de0dc1c3b8093d36e3247cc",
+          "gitBlobSha": "f3e8a80207190262877d056a38e54202b7db4fdc",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_eutteum_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-eutteum-bond04.webp",
+          "sourceSha256": "9a8aa0ced8591f907966bc27f2bc8cfe4adf70253148999f89e2820ab9abe298",
+          "nativeCrop": [
+            0.0,
+            0.8888888888889142,
+            1151.0,
+            2047.111111111111
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 425642,
+          "sha256": "c9e2bcf4b1bedba2d0ae05a8d74e8e31edc8eefdb658f4731304a2dd886d6067",
+          "gitBlobSha": "5b46676d1a2af48c3b460aecf18b057b6d716f65",
+          "psnrDbVsResampledCrop": 40.87,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_eutteum_bond_05",
+        "variant": "eutteum-bond05",
+        "title": "PROJECT SALUS",
+        "file": "../../bond-cg/v02/br_eutteum_bond_05-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 748011,
+        "sha256": "2af10b92af3a72a09ecd4efb02a5bd7d07b8d13e6eaf6ccfbe22cb09f5b53db3",
+        "gitBlobSha": "f7dc27f8898cde6a06adb5e84762fe3b0fdc6c7c",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_eutteum_bond_05-v01.webp",
+          "recordId": "br_eutteum_bond_05",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-eutteum-bond05.webp",
+          "mime": "image/webp",
+          "bytes": 466190,
+          "sha256": "0b96b50165ac89e05519b55623979cd63b44073bd79995ef499d69d528cdbe27",
+          "gitBlobSha": "9d35f813a2eef7a983abdd45d19214847a48201d",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_eutteum_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-eutteum-bond05.webp",
+          "sourceSha256": "2af10b92af3a72a09ecd4efb02a5bd7d07b8d13e6eaf6ccfbe22cb09f5b53db3",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 471806,
+          "sha256": "54c12886c28209202a14d7d0a9c3d33bbc57ca7a741ac777e3bd606f7cd2cc8d",
+          "gitBlobSha": "959e05f394ebf3595f5750a50eafacac87f685dd",
+          "psnrDbVsResampledCrop": 40.7,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      }
+    ]
   }
 }

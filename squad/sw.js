@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.152.2';
+const VERSION = 'squad-v2.152.3';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -563,11 +563,11 @@ const HERO_MOTIONS = new Map([
   ['./art-concepts/br-character/sprite/sprite-happy-v01-square-product.webp', 'ec0689c1dc3eb826'],
   ['./art-concepts/br-character/sprite/sprite-sad-v01-square-product.webp', 'e2fff9a54b40eec4'],
   ['./art-concepts/br-character/sprite/sprite-serious-v01-square-product.webp', '74971304c21a0aaf'],
-  ['./art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-product.webp', '311da9c6388c48ae'],
-  ['./art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-product.webp', '22e0c936dc9c7b3d'],
-  ['./art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-product.webp', 'e0f877bfbda3dd0c'],
-  ['./art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-product.webp', '38aec18593b7ce64'],
-  ['./art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-product.webp', '9282a0e416dcda7b'],
+  ['./art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-product.webp', '72dfc52b5f19c635'],
+  ['./art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-product.webp', '8c1354a80c99f874'],
+  ['./art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-product.webp', '27cfdad6299c674b'],
+  ['./art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-product.webp', 'aa45c00bcc8957dc'],
+  ['./art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-product.webp', 'de293e35bb7453c8'],
   ['./art-concepts/br-character/newt/newt-base-v01-square-product.webp', '9b9670798eb2dcdf'],
   ['./art-concepts/br-character/newt/newt-happy-v04-square-product.webp', 'bb4c12a9b6ca5a52'],
   ['./art-concepts/br-character/newt/newt-sad-v04-square-product.webp', '6675fdab29bc8584'],

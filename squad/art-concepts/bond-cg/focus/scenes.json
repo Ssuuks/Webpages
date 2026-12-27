@@ -1,0 +1,4178 @@
+{
+  "bori-bond01": {
+    "sourceSha256": "eae2817ec416585c93aaf5ba22d152bf9d68cd9e6ac9403b8f56e9d7db3f7834",
+    "previous": {
+      "bytes": 483312,
+      "sha256": "fe4e5ae82b0e888675fc8bea5466d8bd02b953e9f81483b2ac118543d4115939",
+      "gitBlobSha": "0807222ac60582844808058250590249d9430570"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 몬스터 스케치·돋보기·약가방",
+    "comparisonPrevious": {
+      "bytes": 518928,
+      "sha256": "fc81d898dcf3809c6a9e937b8635398c26b64f2f5a5bee18de410043a7511645",
+      "gitBlobSha": "c3264e1e5c9fde0a5df1791ba761facaf8e45808"
+    },
+    "supersededFocus": {
+      "sourceSha256": "1fe7042a9bc2fa63a394f1bf4678fd8152b1c5235ba2ce99f553ed7a4c12a7dd",
+      "previous": {
+        "sha256": "711e0533041720ac91d171964e855c7730a9bbed409751897d35ab5228dd29e5",
+        "gitBlobSha": "adaa3d097789a7b5ee0255a91c44a01d3cac6842",
+        "bytes": 379822
+      },
+      "level": "medium",
+      "subject": "의자·약가방·스케치·돋보기",
+      "depth": [
+        92,
+        210
+      ],
+      "protect": [
+        [
+          0,
+          74,
+          8,
+          72,
+          11,
+          59,
+          22,
+          48,
+          34,
+          43,
+          30,
+          36,
+          41,
+          15,
+          58,
+          0,
+          111,
+          0,
+          108,
+          20,
+          127,
+          28,
+          135,
+          40,
+          155,
+          46,
+          162,
+          53,
+          162,
+          65,
+          154,
+          93,
+          161,
+          108,
+          197,
+          121,
+          188,
+          176,
+          225,
+          153,
+          225,
+          400,
+          0,
+          400,
+          0,
+          143,
+          46,
+          135,
+          57,
+          108,
+          39,
+          132,
+          0,
+          142
+        ],
+        [
+          0,
+          139,
+          35,
+          124,
+          56,
+          129,
+          62,
+          104,
+          0,
+          92
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "bori-bond02-record": {
+    "sourceSha256": "12bc253e54e6c754025acc34e41fb18e7506dba4f6830dde662fc66697c88b68",
+    "previous": {
+      "bytes": 340460,
+      "sha256": "5ee46641b66e7db8d045fddc463eeec2729b9f17dbee10e5a91cf057e762f79d",
+      "gitBlobSha": "a22441a78db4aed1720d08b403ab9e8bd39e7992"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 진료실·기록지",
+    "comparisonPrevious": {
+      "bytes": 181608,
+      "sha256": "5bb4e20e3738ec1774415ed538708e601eb50aae759491cc3346dcd1a963961f",
+      "gitBlobSha": "2ca5d6344f192b1d4997f2f9bb5ab6b02b0af364"
+    },
+    "supersededFocus": {
+      "sourceSha256": "05b3acb2c44d15098f5f2a019f06435e1fdfa5da72a1014cc9c3c7474128c860",
+      "previous": {
+        "sha256": "5bb4e20e3738ec1774415ed538708e601eb50aae759491cc3346dcd1a963961f",
+        "gitBlobSha": "2ca5d6344f192b1d4997f2f9bb5ab6b02b0af364",
+        "bytes": 181608
+      },
+      "level": "keep",
+      "subject": "이미 흐린 진료실과 기록지"
+    }
+  },
+  "bori-bond03": {
+    "sourceSha256": "36e61446d9f29c12daa4fb37658dd34bc6c47590cef92a49eec4725e71d816cd",
+    "previous": {
+      "bytes": 372646,
+      "sha256": "ed65febea16478685fa3eff7fec938156121294df5f90c84295e156cff27ec4a",
+      "gitBlobSha": "e646477a67867f2a0be15cc58f7fb3b0b41677d4"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 두 팔로 끌어안은 선물·기쁨",
+    "comparisonPrevious": {
+      "bytes": 349350,
+      "sha256": "d93c2b26f21bee99d4ddbfd152b35a36e8f5f9f9c8a9eced38d8cf6efa0a207d",
+      "gitBlobSha": "dfab58f85bdd5d4f97dcf154b76faccf458be904"
+    },
+    "supersededFocus": {
+      "sourceSha256": "2006b1f566214a34dce55dd6faa440ed72e55460c5203ca23120d9d9a16b3e49",
+      "previous": {
+        "sha256": "89de0fec93388d472c77a5bddfc8ebf2d1a8b837c1a831fe9047bd341619c690",
+        "gitBlobSha": "484e89d8757353ea64f9bf0e48264f2ab99ad76b",
+        "bytes": 248040
+      },
+      "level": "medium",
+      "subject": "양갈래 머리·빵·가방",
+      "depth": [
+        117,
+        377
+      ],
+      "protect": [
+        [
+          0,
+          93,
+          18,
+          87,
+          38,
+          69,
+          42,
+          58,
+          55,
+          49,
+          59,
+          34,
+          87,
+          11,
+          116,
+          9,
+          131,
+          17,
+          132,
+          33,
+          150,
+          30,
+          164,
+          39,
+          184,
+          42,
+          204,
+          42,
+          225,
+          61,
+          222,
+          82,
+          212,
+          87,
+          212,
+          104,
+          204,
+          106,
+          209,
+          119,
+          201,
+          165,
+          182,
+          182,
+          162,
+          195,
+          159,
+          209,
+          180,
+          233,
+          177,
+          239,
+          220,
+          273,
+          212,
+          294,
+          170,
+          317,
+          130,
+          400,
+          88,
+          400,
+          95,
+          382,
+          43,
+          348,
+          19,
+          378,
+          4,
+          374,
+          1,
+          353,
+          22,
+          305,
+          37,
+          304,
+          59,
+          321,
+          76,
+          326,
+          65,
+          311,
+          15,
+          282,
+          0,
+          272,
+          0,
+          225,
+          17,
+          205,
+          50,
+          189,
+          71,
+          164,
+          54,
+          145,
+          40,
+          153,
+          26,
+          137,
+          8,
+          149,
+          0,
+          137
+        ],
+        [
+          0,
+          120,
+          20,
+          125,
+          34,
+          146,
+          0,
+          145
+        ],
+        [
+          104,
+          378,
+          134,
+          380,
+          130,
+          400,
+          83,
+          400
+        ]
+      ]
+    }
+  },
+  "bori-bond04": {
+    "sourceSha256": "16252ae4eafe5ab2051a915c56cb72f98367ded38650e27de332266a61bdb024",
+    "previous": {
+      "bytes": 410452,
+      "sha256": "d2c7f875005d5b3e31ed40509444e1b71ae58e87cc20e531fac160cfaf067fc2",
+      "gitBlobSha": "6a94f5e0f59a3e0a578a6aa727fd5f4be49ffba5"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 청진기·놀란 얼굴",
+    "comparisonPrevious": {
+      "bytes": 246484,
+      "sha256": "e7c1008f33bc51a1b8cc6f36ebe5186500b8b1083a9c5fceea66c347e595e3cc",
+      "gitBlobSha": "7c647624b6fc1423659aac9c4903871dd07920c6"
+    },
+    "supersededFocus": {
+      "sourceSha256": "69777c9fa437b311741de1ee0c22d268442327016e4ae1eb043a4b2a69d4fa4a",
+      "previous": {
+        "sha256": "e7c1008f33bc51a1b8cc6f36ebe5186500b8b1083a9c5fceea66c347e595e3cc",
+        "gitBlobSha": "7c647624b6fc1423659aac9c4903871dd07920c6",
+        "bytes": 246484
+      },
+      "level": "keep",
+      "subject": "청진기 근접·배경이 이미 흐림"
+    }
+  },
+  "bori-bond05": {
+    "sourceSha256": "f1212446d8651c663a3e311c6afde920e99404b187e5cf708b907077e3b32f13",
+    "previous": {
+      "bytes": 558564,
+      "sha256": "e8b7a01ca96fc3c6f5ec1ccdcf6d4923bbb31083c9591801872a6cf69b07e4e0",
+      "gitBlobSha": "b2b4bc3d5d8de6fb9fcadb2802aad7a998f39fdb"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 노을 벤치·몬스터 그림책",
+    "comparisonPrevious": {
+      "bytes": 412082,
+      "sha256": "1891de4faed6932bca80a68a9276e637f10e73b107f74d1b85b402964a0fc10b",
+      "gitBlobSha": "8a1628989f20d93b6f4611aff25347f3ff16c199"
+    },
+    "supersededFocus": {
+      "sourceSha256": "9c6ca82e0c5e4980f3880d0cbe7ed7277de66e92a9ec3c01a5b27fc971570bbc",
+      "previous": {
+        "sha256": "e1f7779d37b7e2b178aa2054be8fb1bf3c1d7cba8cddf8c4f743f46688f88761",
+        "gitBlobSha": "1263e4868b66b8f89192748a22a2f8bd60d9ea70",
+        "bytes": 297096
+      },
+      "level": "light",
+      "subject": "그림책·손·벤치와 발끝",
+      "depth": [
+        115,
+        320
+      ],
+      "protect": [
+        [
+          0,
+          95,
+          10,
+          89,
+          10,
+          58,
+          21,
+          43,
+          33,
+          42,
+          26,
+          24,
+          34,
+          0,
+          164,
+          0,
+          185,
+          21,
+          191,
+          32,
+          201,
+          70,
+          192,
+          119,
+          179,
+          139,
+          169,
+          155,
+          177,
+          169,
+          197,
+          166,
+          217,
+          231,
+          185,
+          234,
+          168,
+          296,
+          148,
+          296,
+          139,
+          335,
+          157,
+          395,
+          81,
+          400,
+          69,
+          348,
+          77,
+          334,
+          75,
+          304,
+          80,
+          268,
+          28,
+          293,
+          25,
+          387,
+          0,
+          400
+        ],
+        [
+          66,
+          262,
+          87,
+          264,
+          91,
+          363,
+          73,
+          358
+        ]
+      ]
+    }
+  },
+  "bori-bond05-doodles": {
+    "sourceSha256": "eb4edd54a1f9388eb948e8e4e72f68a8bc281c6d4b9750662c4837346c47b77b",
+    "previous": {
+      "bytes": 476902,
+      "sha256": "5c683d680e985224fe8a38ac30c81fb339bed4ff1c2e52c1cd995e5b6ac03e00",
+      "gitBlobSha": "876b780bfdf513848c36a82d37e438a936024340"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 광장 벤치·괴물 그림책",
+    "comparisonPrevious": {
+      "bytes": 266096,
+      "sha256": "aafc29222cffbb48608568eb0fe5d57ee14f8490641fb9ad16c6a4201d6dc2bb",
+      "gitBlobSha": "9740c9ae0453e2c3dd7fac0e30b26604089ec05f"
+    },
+    "supersededFocus": {
+      "sourceSha256": "9b0e359b9927f10c0c66a48cd9d7e5fb3452eb13db7c70d3943f9d090048c4d0",
+      "previous": {
+        "sha256": "aafc29222cffbb48608568eb0fe5d57ee14f8490641fb9ad16c6a4201d6dc2bb",
+        "gitBlobSha": "9740c9ae0453e2c3dd7fac0e30b26604089ec05f",
+        "bytes": 266096
+      },
+      "level": "keep",
+      "subject": "광장과 망루가 이미 흐림"
+    }
+  },
+  "cat-bond01": {
+    "sourceSha256": "2c5d856fa7083805b67b88c9555b2e14cd0d6b9f35a7fafd519cfb0b5b971d14",
+    "previous": {
+      "bytes": 436982,
+      "sha256": "4a1d312f11d81951530f7283bf228132b09b2b761e98c5f38ea35e69c869b683",
+      "gitBlobSha": "7309272ff1e1c32e77f55983eb29cf940c16f4ff"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 배식표·빈 접시·간식",
+    "comparisonPrevious": {
+      "bytes": 348130,
+      "sha256": "fccc26ed0483d97cb3ae5faf166bbfbb32cf16f796570481a5ae0aafbc24c2a9",
+      "gitBlobSha": "8df94f4920c69e49d82546e70e653206955ec33e"
+    },
+    "supersededFocus": {
+      "sourceSha256": "8c32f4585bdb7e141b8717fc12846ba626c27868abcada3ab2f4df19cecb203f",
+      "previous": {
+        "sha256": "c337246539456a64b83e911eb3587bace5e8e09843c625667c269f61a11aac4d",
+        "gitBlobSha": "74d46dc0f46dc5831d75a4aee91fedc679c6aead",
+        "bytes": 248856
+      },
+      "level": "medium",
+      "subject": "메모·빵과 장갑·접시",
+      "depth": [
+        126,
+        226
+      ],
+      "protect": [
+        [
+          0,
+          117,
+          21,
+          112,
+          15,
+          94,
+          30,
+          58,
+          54,
+          20,
+          76,
+          10,
+          108,
+          16,
+          138,
+          47,
+          157,
+          91,
+          145,
+          139,
+          138,
+          149,
+          181,
+          146,
+          176,
+          161,
+          183,
+          191,
+          153,
+          226,
+          169,
+          216,
+          201,
+          207,
+          201,
+          187,
+          225,
+          184,
+          225,
+          400,
+          0,
+          400
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "cat-bond02": {
+    "sourceSha256": "2ea004df147ac4b996990e37b80ba9f579ef9d5ceb6b4fcb64c6f80e6b49f87c",
+    "previous": {
+      "bytes": 423810,
+      "sha256": "c938d700ab3927ddc315dc507b134c2be93fab9f4f73a5f54946a5cd04820381",
+      "gitBlobSha": "b7ed2191f2f7ee8dec39b739839ef0a143dd3d4e"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 큰 별이 그려진 수첩",
+    "comparisonPrevious": {
+      "bytes": 167286,
+      "sha256": "8da31651e79382c786c97201719206f31b9499ce0f6f1497e413419eec5a5848",
+      "gitBlobSha": "db72632ca5b74d6ad8b6462220973ddfaa87bcf7"
+    },
+    "supersededFocus": {
+      "sourceSha256": "bdceee2e682df40076eebaeb94e0d9e9b03971f9c30a852a0afce01f7b9a359c",
+      "previous": {
+        "sha256": "8da31651e79382c786c97201719206f31b9499ce0f6f1497e413419eec5a5848",
+        "gitBlobSha": "db72632ca5b74d6ad8b6462220973ddfaa87bcf7",
+        "bytes": 167286
+      },
+      "level": "keep",
+      "subject": "별 그림과 얼굴 근접·기존 흐림"
+    }
+  },
+  "cat-bond03": {
+    "sourceSha256": "8986fc9aac5689ae9a840942a5b98cad64d5cad52113c4c618c1c085c08166cf",
+    "previous": {
+      "bytes": 291146,
+      "sha256": "7432e07a1c945025e29dd98e457c7146a1d88f5e6c0fde28cff4a906fcea71bc",
+      "gitBlobSha": "ecacd61a44a900cef22b08a2e9c2442fe8edd43e"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 손을 든 쪽지·회의 계획서",
+    "comparisonPrevious": {
+      "bytes": 262916,
+      "sha256": "73eddd45c5cf95adeef9f398be67861f7e1dfb1a199884159ab73feb14d0dfa1",
+      "gitBlobSha": "d9322d2ddfeaaef0e3d01e9c54130740995edaf0"
+    },
+    "supersededFocus": {
+      "sourceSha256": "b4fde1135c7c5f0ecb18b0b6f171cfe271acc263e43f642db81cb0ab68ac35af",
+      "previous": {
+        "sha256": "0a1b822e4545617f4387f00ea3de72265ddf9698582ae2c73705996f1f0d8e39",
+        "gitBlobSha": "d1ca0b564606ba0cef64845c71490734e5e2a7da",
+        "bytes": 187976
+      },
+      "level": "medium",
+      "subject": "손든 팔·회의도와 책상",
+      "depth": [
+        106,
+        255
+      ],
+      "protect": [
+        [
+          0,
+          246,
+          34,
+          245,
+          24,
+          172,
+          52,
+          156,
+          30,
+          108,
+          28,
+          45,
+          30,
+          22,
+          45,
+          7,
+          55,
+          9,
+          53,
+          25,
+          60,
+          29,
+          48,
+          59,
+          57,
+          100,
+          61,
+          105,
+          70,
+          80,
+          78,
+          62,
+          101,
+          51,
+          130,
+          55,
+          151,
+          80,
+          151,
+          126,
+          140,
+          142,
+          181,
+          158,
+          191,
+          246,
+          225,
+          250,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          23,
+          76,
+          24,
+          15,
+          53,
+          4,
+          63,
+          33,
+          51,
+          76
+        ]
+      ]
+    }
+  },
+  "cat-bond04": {
+    "sourceSha256": "9808c52e7e96c0c05580620bdb7d225cd76cdfbf6c54efd994963115a32736a0",
+    "previous": {
+      "bytes": 488050,
+      "sha256": "3191cc734c9a616835ff653076b0c4c2efa57310f1f93612cd353aeed31fff93",
+      "gitBlobSha": "fb896db6fd2cb3d2f5865ad3792283c7442db495"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 종이비행기·꽃밭·보라색 사복",
+    "comparisonPrevious": {
+      "bytes": 384116,
+      "sha256": "11c17e4b1fa4bf3924849116d324c3dbbd1087d0881858bec7292524c94d5065",
+      "gitBlobSha": "f16734681ead50bde633e21b9d878ecced67a731"
+    },
+    "supersededFocus": {
+      "sourceSha256": "5f825787cef875227f172b5a494971c3866e1bce47dc7961042dac8768192805",
+      "previous": {
+        "sha256": "51b7428654db05e2e6443706fd9366a87b82c46cdb29bb7f5988cd38b3ae5713",
+        "gitBlobSha": "240d04a147d138798a7ed462781d51c6351cc9d3",
+        "bytes": 338884
+      },
+      "level": "light",
+      "subject": "종이비행기·피크닉 바구니와 돗자리",
+      "depth": [
+        128,
+        260
+      ],
+      "protect": [
+        [
+          40,
+          104,
+          45,
+          77,
+          66,
+          48,
+          85,
+          47,
+          105,
+          61,
+          114,
+          95,
+          120,
+          117,
+          127,
+          147,
+          110,
+          160,
+          124,
+          217,
+          132,
+          219,
+          195,
+          198,
+          201,
+          177,
+          225,
+          180,
+          225,
+          266,
+          178,
+          268,
+          125,
+          253,
+          96,
+          261,
+          63,
+          354,
+          83,
+          385,
+          46,
+          389,
+          38,
+          368,
+          54,
+          349,
+          39,
+          352,
+          20,
+          335,
+          24,
+          312,
+          63,
+          265,
+          17,
+          251,
+          2,
+          219,
+          48,
+          192,
+          68,
+          151,
+          64,
+          113
+        ],
+        [
+          155,
+          27,
+          202,
+          3,
+          185,
+          30,
+          170,
+          31,
+          131,
+          80,
+          129,
+          70
+        ],
+        [
+          107,
+          160,
+          121,
+          175,
+          120,
+          184,
+          101,
+          170,
+          99,
+          166
+        ]
+      ]
+    }
+  },
+  "cat-bond05": {
+    "sourceSha256": "9fd83646677d6e83f4ae4b1b83c69c696180c9460ee0abce36b30cc6aa05c2aa",
+    "previous": {
+      "bytes": 371494,
+      "sha256": "a41dacc0ef1c07015c64acd1f4da99c2128cfea7591a0649868b58fe9544f06d",
+      "gitBlobSha": "b2255c7204446f31823f2b574b483a1149e0dc92"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 축제 등불·수첩을 품은 얼굴",
+    "comparisonPrevious": {
+      "bytes": 204696,
+      "sha256": "e865facb7215308826a89ae8bd154bf68af2f72f27e3c22eca3f94f471bf6ba6",
+      "gitBlobSha": "a2f6491214effb89c0fd1be4384ed16b1f44944d"
+    },
+    "supersededFocus": {
+      "sourceSha256": "4a570bcc6adeefdd514b70ac835ab679bd95d1b1f1efca78a662e37d3ee55277",
+      "previous": {
+        "sha256": "e865facb7215308826a89ae8bd154bf68af2f72f27e3c22eca3f94f471bf6ba6",
+        "gitBlobSha": "a2f6491214effb89c0fd1be4384ed16b1f44944d",
+        "bytes": 204696
+      },
+      "level": "keep",
+      "subject": "봉투와 얼굴 근접·기존 보케"
+    }
+  },
+  "click-bond01": {
+    "sourceSha256": "79bc9768f555d991263e7e273c362be8f962cdf5426708e61ccb81796d47aa92",
+    "previous": {
+      "bytes": 457638,
+      "sha256": "852a9667e1af2263239a92443f092bbefac017b1df31a5b652c29acfd1531747",
+      "gitBlobSha": "3a86a7da8728952efafd813b8a7e977590bbabef"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 카메라·활짝 웃는 표정·머리핀",
+    "comparisonPrevious": {
+      "bytes": 429396,
+      "sha256": "df158b7277f6132f48593948332c2eff9af87638b64b5bd533893077fad38af8",
+      "gitBlobSha": "009d408f33120cc1dd9297740149e53dd3290fb0"
+    },
+    "supersededFocus": {
+      "sourceSha256": "8285be7938fa68214f61770aa0043925eaadca905a200ba768b2def6c15b76a4",
+      "previous": {
+        "sha256": "c14950ce89e4df52a2c2d9f95f59da4bd6e4fc8c4588cd85fa6fd90eeccbf793",
+        "gitBlobSha": "97e037fbf8f5db4c335af05080b228c1136f128e",
+        "bytes": 310268
+      },
+      "level": "light",
+      "subject": "카메라·벚꽃·건네는 손",
+      "depth": [
+        89,
+        244
+      ],
+      "protect": [
+        [
+          0,
+          115,
+          12,
+          110,
+          26,
+          99,
+          24,
+          82,
+          39,
+          49,
+          85,
+          10,
+          121,
+          9,
+          172,
+          28,
+          198,
+          62,
+          201,
+          110,
+          181,
+          116,
+          203,
+          131,
+          215,
+          210,
+          199,
+          264,
+          225,
+          277,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          0,
+          157,
+          28,
+          156,
+          28,
+          100,
+          10,
+          104
+        ]
+      ]
+    }
+  },
+  "click-bond02": {
+    "sourceSha256": "e9ec56e43902ba248c5b6c8e8653a7f25f7ffeba7dace4793e697497b253d3b4",
+    "previous": {
+      "bytes": 502984,
+      "sha256": "38cdc1bc340d182f69cff2d6d4ef2a4b7be210f8c1e4e76e656bbe0a1e9d9461",
+      "gitBlobSha": "8cde372dfeab57870c465a03f956e86388a534ce"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 노란 리본·광장",
+    "comparisonPrevious": {
+      "bytes": 391828,
+      "sha256": "c09c73f3e275cae116f1535769dc7c908dfbb6e05d5927a8e8cb45c4073d1f5e",
+      "gitBlobSha": "4f84d9457d1dedb76dc73705542f0fadd9b5fda4"
+    },
+    "supersededFocus": {
+      "sourceSha256": "9d01bc90a00f689cf6bb345e3a6a56c4406b7929e88391d261d9d8f9a02549c6",
+      "previous": {
+        "sha256": "5ac62b5aa03ab1c0a6d5290607670edf7102e24feaf77876efabe43fcedfcf1c",
+        "gitBlobSha": "b1d5699c3c533c075c60cb4d79f541a22d6a3dbc",
+        "bytes": 290880
+      },
+      "level": "medium",
+      "subject": "머리카락·리본·헤드폰과 카메라",
+      "depth": [
+        120,
+        241
+      ],
+      "protect": [
+        [
+          0,
+          319,
+          14,
+          305,
+          42,
+          286,
+          39,
+          259,
+          45,
+          235,
+          39,
+          207,
+          64,
+          151,
+          50,
+          143,
+          38,
+          119,
+          26,
+          109,
+          25,
+          96,
+          36,
+          95,
+          36,
+          85,
+          39,
+          73,
+          57,
+          43,
+          85,
+          19,
+          129,
+          19,
+          151,
+          28,
+          174,
+          48,
+          190,
+          52,
+          195,
+          61,
+          195,
+          108,
+          180,
+          122,
+          198,
+          138,
+          225,
+          162,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          51,
+          59,
+          96,
+          21,
+          131,
+          19,
+          159,
+          33,
+          177,
+          46,
+          189,
+          48,
+          198,
+          60,
+          131,
+          47
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "click-bond03": {
+    "sourceSha256": "2bf221fc93b6457f6b5c71c88129b055bac89225a4865fa98a8099c403319214",
+    "previous": {
+      "bytes": 462750,
+      "sha256": "922274b114d3144e3d41866a1329c710dd0ce683eb81421ba303885c22eeda55",
+      "gitBlobSha": "ff14ba87b735852a27f49b3275c82be3fa3648b5"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 비·젖은 머리카락·카메라",
+    "comparisonPrevious": {
+      "bytes": 416608,
+      "sha256": "cfc9143a827759dcb4aef74a75bb5031ead7f138e9238f9f6fb76a6f526ae418",
+      "gitBlobSha": "75490be446063f2220b5116d418bca8bd1c78f15"
+    },
+    "supersededFocus": {
+      "sourceSha256": "d30a154daa104df56fafcbca88c1a3d5001d060f295ead5e0fdf424d07af0d53",
+      "previous": {
+        "sha256": "9fd7d10e909cda8f0c62407bb464d66e7fc7b4fdf5789ee3102358adec199450",
+        "gitBlobSha": "28fa716188b439dfc501510b6a6693c80a4625d6",
+        "bytes": 316206
+      },
+      "level": "light",
+      "subject": "빗줄기 속 머리카락·손끝·카메라",
+      "depth": [
+        113,
+        343
+      ],
+      "protect": [
+        [
+          225,
+          86,
+          201,
+          60,
+          177,
+          49,
+          149,
+          44,
+          123,
+          59,
+          96,
+          82,
+          84,
+          77,
+          70,
+          66,
+          48,
+          71,
+          38,
+          80,
+          20,
+          147,
+          12,
+          213,
+          68,
+          220,
+          78,
+          231,
+          87,
+          229,
+          94,
+          265,
+          76,
+          305,
+          82,
+          319,
+          46,
+          379,
+          45,
+          400,
+          225,
+          400
+        ]
+      ],
+      "gaps": [
+        [
+          48,
+          144,
+          55,
+          112,
+          73,
+          94,
+          83,
+          86,
+          98,
+          93,
+          96,
+          126,
+          109,
+          161,
+          68,
+          174,
+          48,
+          183
+        ]
+      ],
+      "details": [
+        [
+          75,
+          81,
+          84,
+          81,
+          83,
+          115,
+          74,
+          115
+        ]
+      ]
+    }
+  },
+  "click-bond04": {
+    "sourceSha256": "53e7e6d0c2cc84b9b8adf706da9a2a6573f510d8dbd1aaac2472e0e061bf6aec",
+    "previous": {
+      "bytes": 455690,
+      "sha256": "211081ffb79bcc37bfb826b9db8d939c7e34064a478b23fab6752356d0ff3579",
+      "gitBlobSha": "368e82b0a98ee6755bfc7bfd36f207aa91d7f73c"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 생활복·탁자·엎은 카메라",
+    "comparisonPrevious": {
+      "bytes": 392428,
+      "sha256": "d008023a1e1c6ce88378edefd1ae877a347a07d2428acdedc4f49e5e3014bf04",
+      "gitBlobSha": "7b04c7510e844d131ca4b0d2bb0e3d3d2f1a9213"
+    },
+    "supersededFocus": {
+      "sourceSha256": "36c89f8cb30b5eb614be5dde3fb42685d5928a383aeb9f99e6bf912c29d765b7",
+      "previous": {
+        "sha256": "204853b8e5acd03219d6711a622c80e623eff647def31bdd17c58de8e564e425",
+        "gitBlobSha": "a55bc31bed6d0b564d1c9aca9ca893e74759824a",
+        "bytes": 243838
+      },
+      "level": "light",
+      "subject": "카메라·손바닥·탁자",
+      "depth": [
+        97,
+        242
+      ],
+      "protect": [
+        [
+          0,
+          246,
+          14,
+          217,
+          31,
+          193,
+          39,
+          166,
+          35,
+          134,
+          45,
+          109,
+          33,
+          93,
+          34,
+          64,
+          51,
+          37,
+          90,
+          3,
+          120,
+          4,
+          177,
+          43,
+          182,
+          83,
+          170,
+          97,
+          197,
+          110,
+          204,
+          188,
+          199,
+          227,
+          225,
+          247,
+          225,
+          400,
+          0,
+          400
+        ]
+      ]
+    }
+  },
+  "click-bond05": {
+    "sourceSha256": "eddc3f03b511a2030f9da0b7637833ca2b3e54e254f4c79e0a88a41b1c912ced",
+    "previous": {
+      "bytes": 547006,
+      "sha256": "d7a4d53d5f33bc5f83f6d8ff8e9b5a4cad4446320fb976e393b5038f8296801a",
+      "gitBlobSha": "7ac400a6dff4c1ff66c7a4357ac9b37a41e83970"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 노을 마을길·노란 리본·가방 속 사진",
+    "comparisonPrevious": {
+      "bytes": 420430,
+      "sha256": "5ff9d8986c532b52c9716171840d2b1a98fe11c2cd8b16693acdc7fb3a82de24",
+      "gitBlobSha": "9dd5692833851e0e3fb4cc1d23df6f403e87666d"
+    },
+    "supersededFocus": {
+      "sourceSha256": "469613ef5bc8f0b65691170ba653f1a443f4638d8ae39f1b044e5270930f8a1f",
+      "previous": {
+        "sha256": "e819ba482cfa8f0da1e64388ca7428e70ad2a0d448b0fa59fa2c9d69cfc6161f",
+        "gitBlobSha": "65891913299b72e0f3837d4d0b97ee913bae4498",
+        "bytes": 316260
+      },
+      "level": "medium",
+      "subject": "머리핀·헤드폰·열린 카메라 가방",
+      "depth": [
+        110,
+        296
+      ],
+      "protect": [
+        [
+          0,
+          32,
+          44,
+          0,
+          90,
+          0,
+          136,
+          45,
+          135,
+          80,
+          119,
+          102,
+          144,
+          118,
+          148,
+          143,
+          161,
+          163,
+          199,
+          218,
+          213,
+          284,
+          212,
+          339,
+          202,
+          348,
+          202,
+          400,
+          0,
+          400,
+          0,
+          266,
+          19,
+          199,
+          12,
+          166,
+          34,
+          121,
+          0,
+          100
+        ],
+        [
+          0,
+          0,
+          83,
+          0,
+          114,
+          24,
+          95,
+          58,
+          0,
+          105
+        ]
+      ]
+    }
+  },
+  "eutteum-bond01": {
+    "sourceSha256": "be780101e8a2cfbc11464ee47de8ee92937771d9e4fec093e1d399ff93c3fc96",
+    "previous": {
+      "bytes": 388524,
+      "sha256": "9aa1d53bf4108f9c859236dffe3905487babe94dccd3ff17ea41d216e45ea48f",
+      "gitBlobSha": "00b892e7504c652a3fce44f22cc6eb636d458160"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 팔짱·달걀·식탁",
+    "comparisonPrevious": {
+      "bytes": 375348,
+      "sha256": "3a6657d5bcd66abbba324be5cce711cdb3acf97d319d6d0eddac1721cf989a2c",
+      "gitBlobSha": "9362822392737a9fb3936f0e83fc40883fdc8425"
+    },
+    "supersededFocus": {
+      "sourceSha256": "0043f3fcc6e3cd8f687356b1419610abe07a97be754eb4958c906441b96780e5",
+      "previous": {
+        "sha256": "c4d3faa6af55ccfc6488e251c04a61aa4a9378af999223c4a267a76aa422da47",
+        "gitBlobSha": "3c4ac52122d779c9b34d29cfe9dc13ef3d9d482f",
+        "bytes": 259642
+      },
+      "level": "light",
+      "subject": "높은 머리와 달걀·식탁",
+      "depth": [
+        136,
+        277
+      ],
+      "protect": [
+        [
+          0,
+          214,
+          22,
+          173,
+          12,
+          149,
+          11,
+          91,
+          25,
+          74,
+          29,
+          46,
+          63,
+          30,
+          68,
+          0,
+          126,
+          0,
+          141,
+          21,
+          164,
+          23,
+          213,
+          82,
+          225,
+          119,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          53,
+          67,
+          118,
+          0,
+          147,
+          0,
+          199,
+          66,
+          221,
+          119,
+          158,
+          123
+        ]
+      ]
+    }
+  },
+  "eutteum-bond02": {
+    "sourceSha256": "290a628f8f2e26cec17cfc036dc11fe9cdf5842e7ef44e1990688755f2e15280",
+    "previous": {
+      "bytes": 450522,
+      "sha256": "fbaec67dd20c97623e824165e6475c995b422d1748226af70fe424e53efaac53",
+      "gitBlobSha": "a8e7d2b9bcb898e17951898335efc005a3cb0867"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 퍼즐·창가·새 종이",
+    "comparisonPrevious": {
+      "bytes": 347406,
+      "sha256": "ad2aa9be141c4c227fda2a0f7810aa78f1c9e3612307e2f4c0f11b44b106f232",
+      "gitBlobSha": "ac9c0c05549354e69d6e537394ba0cb415d9a27e"
+    },
+    "supersededFocus": {
+      "sourceSha256": "2adf52b7b107c7e648e3d7bb93cea5cb9f6dc668c4e18f8d12d51c8c8b8c6686",
+      "previous": {
+        "sha256": "33f0ec0c3cb0dfab876a16a503ffd526b2b0a8e6f0191b8d1d009085c3670be8",
+        "gitBlobSha": "d7a64c5fd64bece43b49b083f3dcaa0f9789c32d",
+        "bytes": 253800
+      },
+      "level": "medium",
+      "subject": "창가의 머리카락·펜과 장부 더미",
+      "depth": [
+        93,
+        209
+      ],
+      "protect": [
+        [
+          0,
+          61,
+          24,
+          48,
+          38,
+          38,
+          66,
+          30,
+          95,
+          38,
+          111,
+          66,
+          133,
+          69,
+          146,
+          90,
+          144,
+          117,
+          154,
+          127,
+          149,
+          156,
+          160,
+          153,
+          225,
+          153,
+          225,
+          400,
+          0,
+          400,
+          0,
+          206,
+          17,
+          154,
+          30,
+          141,
+          0,
+          136
+        ],
+        [
+          87,
+          122,
+          137,
+          119,
+          144,
+          158,
+          126,
+          174,
+          112,
+          169
+        ]
+      ]
+    }
+  },
+  "eutteum-bond03": {
+    "sourceSha256": "6dec21364dfc22b842fb9f4cb5e232d5319ca6a0cb01d5c04bd7d5e305d464f5",
+    "previous": {
+      "bytes": 361806,
+      "sha256": "d76dc94954012d12f3aab1c46ee592ecbdd8ecc3ee4289981ceba6ae3416bfc0",
+      "gitBlobSha": "c01df2617f07e268338545ef41d8459dbff1e4fc"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 빨간 수정 표시·펼친 기록장",
+    "comparisonPrevious": {
+      "bytes": 430350,
+      "sha256": "071d0a8bc47d40bc1f556586f4bfc6a4725fa1a9203244af15a047e547824cd8",
+      "gitBlobSha": "b0b86b44a0b11a547d45c4bd03ac7d419d378521"
+    },
+    "supersededFocus": {
+      "sourceSha256": "bc45d3bdf7a07276f553a547db569063c2167e909da78811d88fea36b693ca4b",
+      "previous": {
+        "sha256": "2a1898d1bd7fcc3f95232fcfd88253f3e9923373d86901aaba5e9bf04aa8b6ce",
+        "gitBlobSha": "95dbb4b2a32dac6594f03c3b56bb90ba050f056b",
+        "bytes": 309024
+      },
+      "level": "light",
+      "subject": "두 손과 펼친 기록장",
+      "depth": [
+        103,
+        246
+      ],
+      "protect": [
+        [
+          0,
+          180,
+          43,
+          178,
+          76,
+          159,
+          54,
+          121,
+          50,
+          74,
+          76,
+          50,
+          114,
+          31,
+          125,
+          0,
+          225,
+          0,
+          225,
+          400,
+          49,
+          400,
+          47,
+          366,
+          35,
+          353,
+          0,
+          350
+        ],
+        [
+          65,
+          77,
+          92,
+          42,
+          130,
+          31,
+          117,
+          108
+        ]
+      ]
+    }
+  },
+  "eutteum-bond04": {
+    "sourceSha256": "9a8aa0ced8591f907966bc27f2bc8cfe4adf70253148999f89e2820ab9abe298",
+    "previous": {
+      "bytes": 425642,
+      "sha256": "c9e2bcf4b1bedba2d0ae05a8d74e8e31edc8eefdb658f4731304a2dd886d6067",
+      "gitBlobSha": "5b46676d1a2af48c3b460aecf18b057b6d716f65"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 필기하는 손·수첩·밤 연구실",
+    "comparisonPrevious": {
+      "bytes": 400444,
+      "sha256": "791847a3ec39ddfd9404c563f13b5ccc8c21fc5e7de0dc1c3b8093d36e3247cc",
+      "gitBlobSha": "f3e8a80207190262877d056a38e54202b7db4fdc"
+    },
+    "supersededFocus": {
+      "sourceSha256": "6cf030f73c46e101e1c04a95fc4a3adaf97d63c6be3a9a9bfb925dbb8c075099",
+      "previous": {
+        "sha256": "46880b9e46eb0f2f4c5cd9628fe8950367b8873756d9160896a4e60578b5cf89",
+        "gitBlobSha": "cdc6d478f65c6a8a542491df650fa22e39d5b013",
+        "bytes": 285876
+      },
+      "level": "light",
+      "subject": "필기하는 손·펜과 두 권의 책",
+      "depth": [
+        92,
+        187
+      ],
+      "protect": [
+        [
+          0,
+          184,
+          73,
+          152,
+          81,
+          133,
+          70,
+          111,
+          82,
+          77,
+          95,
+          67,
+          96,
+          45,
+          137,
+          28,
+          146,
+          0,
+          225,
+          0,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          73,
+          127,
+          73,
+          74,
+          95,
+          68,
+          107,
+          37,
+          129,
+          40,
+          132,
+          112
+        ]
+      ]
+    }
+  },
+  "eutteum-bond05": {
+    "sourceSha256": "2af10b92af3a72a09ecd4efb02a5bd7d07b8d13e6eaf6ccfbe22cb09f5b53db3",
+    "previous": {
+      "bytes": 471806,
+      "sha256": "54c12886c28209202a14d7d0a9c3d33bbc57ca7a741ac777e3bd606f7cd2cc8d",
+      "gitBlobSha": "959e05f394ebf3595f5750a50eafacac87f685dd"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 내미는 계획서·송곳니 미소",
+    "comparisonPrevious": {
+      "bytes": 466190,
+      "sha256": "0b96b50165ac89e05519b55623979cd63b44073bd79995ef499d69d528cdbe27",
+      "gitBlobSha": "9d35f813a2eef7a983abdd45d19214847a48201d"
+    },
+    "supersededFocus": {
+      "sourceSha256": "1f05bb6b7cb3a5c758001b71ae7726a2b0a40e76593bde040a5971a038f7bf5a",
+      "previous": {
+        "sha256": "1b723d29828768f15b6338cb05886f46d3be3adbad899a66a22999fb4cc4d0d7",
+        "gitBlobSha": "acf8a548f09ba28ddda5197dec992cccb38e3fa5",
+        "bytes": 334828
+      },
+      "level": "medium",
+      "subject": "손을 뻗은 두꺼운 책과 머리끈",
+      "depth": [
+        120,
+        317
+      ],
+      "protect": [
+        [
+          0,
+          267,
+          13,
+          242,
+          12,
+          211,
+          33,
+          189,
+          38,
+          155,
+          54,
+          121,
+          27,
+          107,
+          26,
+          56,
+          47,
+          29,
+          59,
+          8,
+          124,
+          0,
+          181,
+          0,
+          225,
+          21,
+          225,
+          109,
+          208,
+          137,
+          185,
+          139,
+          173,
+          124,
+          158,
+          120,
+          141,
+          118,
+          148,
+          135,
+          164,
+          150,
+          179,
+          172,
+          215,
+          196,
+          212,
+          234,
+          186,
+          269,
+          214,
+          344,
+          190,
+          400,
+          11,
+          400,
+          20,
+          355,
+          0,
+          345
+        ],
+        [
+          52,
+          42,
+          83,
+          7,
+          170,
+          0,
+          190,
+          76
+        ]
+      ]
+    }
+  },
+  "fox-bond01": {
+    "sourceSha256": "e2dea4ff8708015a4c46d237c62bbb91cfd48692efd07561dc0fb4cce3db69ff",
+    "previous": {
+      "bytes": 321996,
+      "sha256": "1caa5c21a148679b89740634454f17cd0c717824de28d832d7870d9e1bb3e9ec",
+      "gitBlobSha": "93a18d85e166da91c891eef1b95bfb384d56eb76"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 팔씨름·양손·탁자",
+    "comparisonPrevious": {
+      "sha256": "408a03d2924a0c1ce47c35f0297420fadb4125b168ae39ce9d713ae0c06768a3",
+      "gitBlobSha": "017b02831cbd763cc2572be9179d228264f2e36c",
+      "bytes": 248652
+    },
+    "supersededFocus": {
+      "sourceSha256": "0d66b54265df142784f735afadd2648ee58a6714d8d098cd2f0455a861da0614",
+      "previous": {
+        "sha256": "408a03d2924a0c1ce47c35f0297420fadb4125b168ae39ce9d713ae0c06768a3",
+        "gitBlobSha": "017b02831cbd763cc2572be9179d228264f2e36c",
+        "bytes": 248652
+      },
+      "level": "medium",
+      "subject": "팔씨름하는 두 손과 탁자",
+      "depth": [
+        95,
+        239
+      ],
+      "protect": [
+        [
+          0,
+          171,
+          16,
+          155,
+          34,
+          148,
+          19,
+          137,
+          27,
+          112,
+          34,
+          91,
+          46,
+          80,
+          50,
+          64,
+          62,
+          56,
+          64,
+          41,
+          76,
+          35,
+          86,
+          34,
+          95,
+          30,
+          110,
+          30,
+          118,
+          37,
+          128,
+          37,
+          133,
+          45,
+          145,
+          48,
+          149,
+          55,
+          161,
+          61,
+          174,
+          72,
+          188,
+          97,
+          193,
+          105,
+          186,
+          114,
+          186,
+          135,
+          204,
+          141,
+          211,
+          159,
+          210,
+          183,
+          225,
+          214,
+          225,
+          400,
+          0,
+          400,
+          0,
+          222,
+          21,
+          218,
+          17,
+          211,
+          7,
+          190,
+          0,
+          194
+        ]
+      ],
+      "gaps": [
+        [
+          4,
+          191,
+          16,
+          209,
+          29,
+          191,
+          36,
+          180,
+          29,
+          197,
+          19,
+          215,
+          6,
+          218
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "fox-bond02": {
+    "sourceSha256": "56585efc13e2a34bfa3dc7f9ce7bd08937de55c0e1d4f961a1abcdd5eacfdab0",
+    "previous": {
+      "bytes": 415522,
+      "sha256": "456b26663616ce9e165683d9d518c4bfc95551542b0b2288e9e14ce3eab805a7",
+      "gitBlobSha": "8589b0fad81aca2611bbdaac03bc2d8945ac859f"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 곰인형·손·세숫대야와 비누",
+    "comparisonPrevious": {
+      "sha256": "85c66944b9c3786e1e3b51d2fb48e117705f4e660413a2b6c8f45238c8b5403e",
+      "gitBlobSha": "a462ba842b8668eb3828f7bbb5ed84eaad259f08",
+      "bytes": 271396
+    },
+    "supersededFocus": {
+      "sourceSha256": "6023bdfa29cb351dc40017e252fcef3ea9bab64920f02098a5d61f1e4442079e",
+      "previous": {
+        "sha256": "85c66944b9c3786e1e3b51d2fb48e117705f4e660413a2b6c8f45238c8b5403e",
+        "gitBlobSha": "a462ba842b8668eb3828f7bbb5ed84eaad259f08",
+        "bytes": 271396
+      },
+      "level": "light",
+      "subject": "곰인형·손·세숫대야와 비누",
+      "depth": [
+        62,
+        182
+      ],
+      "protect": [
+        [
+          0,
+          12,
+          28,
+          12,
+          34,
+          7,
+          73,
+          1,
+          114,
+          16,
+          153,
+          42,
+          164,
+          66,
+          180,
+          72,
+          196,
+          119,
+          212,
+          201,
+          200,
+          256,
+          225,
+          270,
+          225,
+          400,
+          0,
+          400
+        ]
+      ]
+    }
+  },
+  "fox-bond03": {
+    "sourceSha256": "f26fd6f477460b1d03ecad43fae4a37bb5fd63dc34b8ca973bcf300e34577a5e",
+    "previous": {
+      "bytes": 236796,
+      "sha256": "c9bb7c9b72a21805035e28ab254d6c8f88102c4cc301a263d743d87b1e1e1e6d",
+      "gitBlobSha": "7c1e86f6e4143cd8dac491046736fbb8c27d3942"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 두 글러브·리본과 링 로프",
+    "comparisonPrevious": {
+      "sha256": "a4a5b3d66b80a1e1f240f14b3584d93e21e04fbee4735fedde64f4b981c3d23b",
+      "gitBlobSha": "9cfb3545f9258217d316a1081df9c4487d78603b",
+      "bytes": 178208
+    },
+    "supersededFocus": {
+      "sourceSha256": "a6428c2465b10f1f2a290b18ebcc2d7098ab8593b1ba82934b31cb04dabce99b",
+      "previous": {
+        "sha256": "a4a5b3d66b80a1e1f240f14b3584d93e21e04fbee4735fedde64f4b981c3d23b",
+        "gitBlobSha": "9cfb3545f9258217d316a1081df9c4487d78603b",
+        "bytes": 178208
+      },
+      "level": "medium",
+      "subject": "글러브·리본과 링 로프",
+      "depth": [
+        90,
+        291
+      ],
+      "protect": [
+        [
+          0,
+          19,
+          20,
+          19,
+          52,
+          0,
+          141,
+          0,
+          165,
+          37,
+          179,
+          103,
+          200,
+          109,
+          225,
+          154,
+          225,
+          233,
+          184,
+          242,
+          218,
+          309,
+          225,
+          342,
+          225,
+          400,
+          173,
+          400,
+          109,
+          335,
+          52,
+          400,
+          0,
+          400,
+          0,
+          367,
+          20,
+          287,
+          76,
+          244,
+          50,
+          245,
+          31,
+          238,
+          28,
+          206,
+          54,
+          158,
+          60,
+          112,
+          0,
+          148
+        ],
+        [
+          0,
+          151,
+          68,
+          111,
+          82,
+          121,
+          32,
+          181,
+          0,
+          179
+        ],
+        [
+          0,
+          190,
+          47,
+          191,
+          47,
+          211,
+          0,
+          212
+        ],
+        [
+          0,
+          237,
+          83,
+          230,
+          142,
+          218,
+          225,
+          240,
+          225,
+          264,
+          140,
+          243,
+          0,
+          260
+        ]
+      ]
+    }
+  },
+  "fox-bond04": {
+    "sourceSha256": "33a7812b3a4f0a6beb0051537e32c4eed4617faf6dd7ee8a133b45227a094d66",
+    "previous": {
+      "bytes": 338484,
+      "sha256": "efc197b2165db9edc6f2ed608b6e93843c68e74f8aa11582dc5ec74711eb0280",
+      "gitBlobSha": "8fb06e6eaca138c7e7f2a2780ffe2a51bb2f72b9"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 국솥·메이드복·치맛자락",
+    "comparisonPrevious": {
+      "sha256": "eb1343dd2db7525a6f510b8421ee2acde695715d8ff112538f53662a6e49953e",
+      "gitBlobSha": "39b543ae745ed0260f777b3ba8061bc03ee30690",
+      "bytes": 210394
+    },
+    "supersededFocus": {
+      "sourceSha256": "6010602da6dd87446fcbe9d518684cc46b60a8824529a2fcc592c1017521bebb",
+      "previous": {
+        "sha256": "eb1343dd2db7525a6f510b8421ee2acde695715d8ff112538f53662a6e49953e",
+        "gitBlobSha": "39b543ae745ed0260f777b3ba8061bc03ee30690",
+        "bytes": 210394
+      },
+      "level": "medium",
+      "subject": "뜨거운 접시·양손과 앞치마",
+      "depth": [
+        119,
+        317
+      ],
+      "protect": [
+        [
+          0,
+          64,
+          25,
+          49,
+          32,
+          26,
+          68,
+          0,
+          116,
+          0,
+          153,
+          51,
+          156,
+          31,
+          225,
+          31,
+          225,
+          105,
+          205,
+          113,
+          205,
+          169,
+          188,
+          186,
+          162,
+          177,
+          183,
+          186,
+          191,
+          220,
+          209,
+          247,
+          202,
+          271,
+          171,
+          293,
+          134,
+          400,
+          73,
+          400,
+          71,
+          349,
+          45,
+          299,
+          0,
+          299,
+          0,
+          214,
+          45,
+          156,
+          53,
+          116,
+          29,
+          142,
+          0,
+          126
+        ],
+        [
+          0,
+          71,
+          22,
+          35,
+          39,
+          12,
+          72,
+          0,
+          111,
+          0,
+          148,
+          54,
+          127,
+          84,
+          0,
+          139
+        ],
+        [
+          0,
+          121,
+          34,
+          85,
+          68,
+          88,
+          28,
+          146,
+          0,
+          139
+        ]
+      ],
+      "gaps": [
+        [
+          22,
+          227,
+          78,
+          172,
+          89,
+          177,
+          66,
+          187,
+          32,
+          233
+        ]
+      ]
+    }
+  },
+  "moru-bond05-carry": {
+    "sourceSha256": "3df631b418d3432b081483fbbc8e09f83be5d4c04cb1d00d99e043c8d802c47e",
+    "previous": {
+      "bytes": 275314,
+      "sha256": "5ce4954bf0837ddf8497196b10ccac8b0fb6412cd18a7e49914d76afa21f36f2",
+      "gitBlobSha": "e9106c4cb3cb3f8fe458807c558c7c9f7d4af0af"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 근접 안기·손·훈련장",
+    "comparisonPrevious": {
+      "sha256": "0c55da21e4d72516f94ad063620192ac45e5001d14087d64d2274c236ac37dfc",
+      "gitBlobSha": "4b19ad7773842bb3f1777bddd97c4ac675aacc12",
+      "bytes": 126876
+    },
+    "supersededFocus": {
+      "sourceSha256": "1c5ec4ed51a572430576f7fd4020f639040bc7c7b1c825bdeeb1a115f29dfaf0",
+      "previous": {
+        "sha256": "0c55da21e4d72516f94ad063620192ac45e5001d14087d64d2274c236ac37dfc",
+        "gitBlobSha": "4b19ad7773842bb3f1777bddd97c4ac675aacc12",
+        "bytes": 126876
+      },
+      "level": "keep",
+      "subject": "부축하는 근접 장면·기존 흐림"
+    }
+  },
+  "mungchi-bond01": {
+    "sourceSha256": "02c6bc34765dcfa6dbe2658cfc7b6c456d83cdb966bf52d54ab0692dadeb16a3",
+    "previous": {
+      "bytes": 621454,
+      "sha256": "622836c14500b8292eb542af2a20e7df4e557554431205234213d825a51d72ea",
+      "gitBlobSha": "e759f000c742ec2858532decd9b9ad096499d04a"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 빵 두 조각·벤치·광장",
+    "comparisonPrevious": {
+      "sha256": "95fed45a4013477670c11386a84ed68006259a0eb4338b40d365a52c19759410",
+      "gitBlobSha": "d90acb0e1c89b17abf103a1b47ceaaa3e48f7d07",
+      "bytes": 387172
+    },
+    "supersededFocus": {
+      "sourceSha256": "2eb8a1ed46d29a17eca18f183207c35e735ac32fcc285475b2d991fa29a03921",
+      "previous": {
+        "sha256": "95fed45a4013477670c11386a84ed68006259a0eb4338b40d365a52c19759410",
+        "gitBlobSha": "d90acb0e1c89b17abf103a1b47ceaaa3e48f7d07",
+        "bytes": 387172
+      },
+      "level": "medium",
+      "subject": "모자·머플러·빵과 벤치",
+      "depth": [
+        98,
+        185
+      ],
+      "protect": [
+        [
+          0,
+          158,
+          41,
+          158,
+          33,
+          151,
+          33,
+          144,
+          15,
+          138,
+          10,
+          147,
+          9,
+          133,
+          19,
+          114,
+          42,
+          108,
+          49,
+          102,
+          60,
+          105,
+          57,
+          110,
+          63,
+          116,
+          57,
+          108,
+          64,
+          96,
+          56,
+          90,
+          57,
+          73,
+          68,
+          59,
+          85,
+          54,
+          106,
+          57,
+          118,
+          66,
+          119,
+          80,
+          128,
+          92,
+          128,
+          106,
+          115,
+          117,
+          120,
+          122,
+          122,
+          119,
+          123,
+          113,
+          137,
+          113,
+          149,
+          129,
+          148,
+          145,
+          157,
+          157,
+          211,
+          157,
+          217,
+          218,
+          211,
+          223,
+          213,
+          228,
+          225,
+          229,
+          225,
+          315,
+          183,
+          315,
+          177,
+          268,
+          168,
+          266,
+          194,
+          356,
+          159,
+          356,
+          135,
+          270,
+          130,
+          270,
+          126,
+          358,
+          84,
+          358,
+          91,
+          270,
+          34,
+          271,
+          32,
+          326,
+          0,
+          326
+        ],
+        [
+          84,
+          283,
+          101,
+          277,
+          109,
+          344,
+          112,
+          353,
+          83,
+          352
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "mungchi-bond02-old-photo": {
+    "sourceSha256": "97eef746ff4de571147363422550e75301ac4100dce71be7fdb4e2545580356f",
+    "previous": {
+      "bytes": 292508,
+      "sha256": "9714f348239502da461c5bdbf6c5684ebec506894c60990a662eaac0e7ae0bd3",
+      "gitBlobSha": "5fd2a2c2d9edeb22f3d6bfd94e1040e42fcc28e8"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 손에 든 사진·무대·광장",
+    "comparisonPrevious": {
+      "sha256": "ae400369bd062546a385dc814d8d87d684178f84b6b3f58645c4962907d57213",
+      "gitBlobSha": "2079e5c5f963de4e7aa3f7c4b361cac22b48dcdb",
+      "bytes": 135376
+    },
+    "supersededFocus": {
+      "sourceSha256": "478657658218eeaf0b645b9490b37992bb76f871ce9150d5287f389ccc1cfde0",
+      "previous": {
+        "sha256": "ae400369bd062546a385dc814d8d87d684178f84b6b3f58645c4962907d57213",
+        "gitBlobSha": "2079e5c5f963de4e7aa3f7c4b361cac22b48dcdb",
+        "bytes": 135376
+      },
+      "level": "keep",
+      "subject": "사진 바깥의 광장이 이미 흐림"
+    }
+  },
+  "mungchi-bond02-pose": {
+    "sourceSha256": "686a050b76c78d98b595da50c4d941d2f08ff72e15d5c01ede01e3927658fbc3",
+    "previous": {
+      "bytes": 369334,
+      "sha256": "e44124dd1ce4e669e9813163f3356e86168bf68019f1943858c02d0e0ef2fdad",
+      "gitBlobSha": "f1f9b11e225966cf3d3a5ea9dee01b60b5afa629"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 브이 포즈·전신·광장",
+    "comparisonPrevious": {
+      "sha256": "fa7edaa38394e8e4ed9b1d422bfb9ae21ab5ff54e2525d21c2621b8a2f0cb1a7",
+      "gitBlobSha": "70becd1e1249ecaa42c235ba5144e3c944ea5881",
+      "bytes": 219742
+    },
+    "supersededFocus": {
+      "sourceSha256": "144ff5b105645e19faf4799cfd9f3f142da8d7d0d9084778c93db10e76b1e336",
+      "previous": {
+        "sha256": "fa7edaa38394e8e4ed9b1d422bfb9ae21ab5ff54e2525d21c2621b8a2f0cb1a7",
+        "gitBlobSha": "70becd1e1249ecaa42c235ba5144e3c944ea5881",
+        "bytes": 219742
+      },
+      "level": "keep",
+      "subject": "브이 포즈와 머플러·기존 흐림"
+    }
+  },
+  "mungchi-bond03": {
+    "sourceSha256": "f6a73dc0ef629e209087f5bc9a394c8accc6582cf80f91afafa796552ed39c3b",
+    "previous": {
+      "bytes": 419556,
+      "sha256": "90e6e4631821b60a1318d6e17cab81e40d43337c5530f82aafb53e4979073dac",
+      "gitBlobSha": "e1e8a972c247b86f594a2d608caa505254297811"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 양동이·손전등·양손·야경",
+    "comparisonPrevious": {
+      "sha256": "7d22c6a4351584f662f46b320b7304b59e1f2c47e16e5f6ae9dff183e92f3a72",
+      "gitBlobSha": "1401046497e2a38dd9f25ae5f12a9c319a5ef61a",
+      "bytes": 291434
+    },
+    "supersededFocus": {
+      "sourceSha256": "f596d296caa9279be8b17f952f1f17dc6ad1722f0b98a71f7de3546b4ceffed7",
+      "previous": {
+        "sha256": "7d22c6a4351584f662f46b320b7304b59e1f2c47e16e5f6ae9dff183e92f3a72",
+        "gitBlobSha": "1401046497e2a38dd9f25ae5f12a9c319a5ef61a",
+        "bytes": 291434
+      },
+      "level": "medium",
+      "subject": "양손·양동이와 손전등",
+      "depth": [
+        104,
+        236
+      ],
+      "protect": [
+        [
+          0,
+          93,
+          19,
+          68,
+          31,
+          65,
+          34,
+          49,
+          47,
+          48,
+          58,
+          58,
+          55,
+          65,
+          68,
+          68,
+          65,
+          43,
+          68,
+          23,
+          85,
+          8,
+          121,
+          5,
+          144,
+          14,
+          167,
+          53,
+          161,
+          76,
+          179,
+          103,
+          205,
+          97,
+          225,
+          73,
+          225,
+          131,
+          196,
+          143,
+          174,
+          178,
+          156,
+          179,
+          198,
+          207,
+          216,
+          267,
+          124,
+          289,
+          0,
+          267
+        ],
+        [
+          0,
+          181,
+          28,
+          136,
+          64,
+          129,
+          70,
+          191,
+          0,
+          233
+        ],
+        [
+          0,
+          86,
+          24,
+          65,
+          57,
+          63,
+          80,
+          78,
+          55,
+          134,
+          0,
+          120
+        ]
+      ],
+      "gaps": [
+        [
+          0,
+          119,
+          14,
+          123,
+          40,
+          137,
+          15,
+          146,
+          0,
+          160
+        ]
+      ]
+    }
+  },
+  "mungchi-bond04": {
+    "sourceSha256": "369c3c50778bc9583f96791491a7ed9a3a338532b7049635c72abf60d9e85a56",
+    "previous": {
+      "bytes": 501656,
+      "sha256": "45dc535c2bd5fa038b467ba788fcbec5e5fa0dc5a0fede46b182befb866daeee",
+      "gitBlobSha": "ed0f5f9a591f8c81da8bddc8afa1d2377c858b4b"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 맞잡은 손·벤치·무릎 위 모자",
+    "comparisonPrevious": {
+      "sha256": "c9719ef22048d098c8790eff573e7c61c87dae7b52bd3ef402abb16364fa636a",
+      "gitBlobSha": "6fb10f90339c9ef4015c7701358aac0f7c345c68",
+      "bytes": 326048
+    },
+    "supersededFocus": {
+      "sourceSha256": "23d7390d187a1a869867f60909426c6ad6f67aaa8a2169725fd5c1c5cc0bff66",
+      "previous": {
+        "sha256": "c9719ef22048d098c8790eff573e7c61c87dae7b52bd3ef402abb16364fa636a",
+        "gitBlobSha": "6fb10f90339c9ef4015c7701358aac0f7c345c68",
+        "bytes": 326048
+      },
+      "level": "medium",
+      "subject": "맞잡은 손·모자·벤치",
+      "depth": [
+        79,
+        172
+      ],
+      "protect": [
+        [
+          0,
+          150,
+          70,
+          149,
+          72,
+          119,
+          87,
+          112,
+          74,
+          93,
+          79,
+          70,
+          91,
+          65,
+          98,
+          57,
+          112,
+          56,
+          131,
+          66,
+          145,
+          87,
+          137,
+          108,
+          157,
+          113,
+          170,
+          149,
+          225,
+          148,
+          225,
+          326,
+          211,
+          326,
+          207,
+          264,
+          133,
+          263,
+          144,
+          376,
+          65,
+          376,
+          73,
+          264,
+          27,
+          263,
+          20,
+          325,
+          0,
+          326
+        ],
+        [
+          64,
+          48,
+          70,
+          39,
+          72,
+          22,
+          83,
+          22,
+          86,
+          39,
+          91,
+          46,
+          89,
+          68,
+          80,
+          76,
+          69,
+          73
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "mungchi-bond05": {
+    "sourceSha256": "43a0e773dc94b4fd6e498b3b8916faa51ba60dc491c9c5c2162b2fb306a39089",
+    "previous": {
+      "bytes": 240344,
+      "sha256": "569088b97cdfac5d283d57f63422916ac5ccba38baa484d54d478e75a4d741a5",
+      "gitBlobSha": "1c9d59904a181573ca9d1a6ca9b4186bb95ec122"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 사복·침대·손짓",
+    "comparisonPrevious": {
+      "sha256": "86923548386dd8dbf96480695aba48682685905b2d818c47c599a7eaf2c0d5cc",
+      "gitBlobSha": "34faf65d5c2c6fe7fb82e245dbf649f22caa0877",
+      "bytes": 232570
+    },
+    "supersededFocus": {
+      "sourceSha256": "bc31084699f69b1c8f4770dba27e92e31b552eaabf6cee04d70ef6478cea5971",
+      "previous": {
+        "sha256": "86923548386dd8dbf96480695aba48682685905b2d818c47c599a7eaf2c0d5cc",
+        "gitBlobSha": "34faf65d5c2c6fe7fb82e245dbf649f22caa0877",
+        "bytes": 232570
+      },
+      "level": "medium",
+      "subject": "양팔·침대와 베개",
+      "depth": [
+        93,
+        227
+      ],
+      "protect": [
+        [
+          0,
+          195,
+          40,
+          201,
+          72,
+          132,
+          90,
+          99,
+          73,
+          88,
+          80,
+          57,
+          103,
+          29,
+          130,
+          33,
+          152,
+          55,
+          154,
+          90,
+          146,
+          96,
+          162,
+          110,
+          168,
+          153,
+          182,
+          141,
+          225,
+          133,
+          225,
+          315,
+          176,
+          316,
+          176,
+          389,
+          104,
+          388,
+          104,
+          321,
+          0,
+          327
+        ],
+        [
+          8,
+          218,
+          51,
+          185,
+          88,
+          117,
+          72,
+          207,
+          25,
+          234
+        ]
+      ]
+    }
+  },
+  "nabi-bond01": {
+    "sourceSha256": "ad1445ec6321e4c944a141b27c4ba964a416a2821a72e23fbe7a57b512a6c53a",
+    "previous": {
+      "bytes": 478242,
+      "sha256": "2a28b939c2fd06cd826cddb3b2c7e05cf100cbd83b4cb8cd7e5fea16fe7c664f",
+      "gitBlobSha": "c018b3a09e0960a3fdc58b51306771ad65ad3010"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 벤치·옆얼굴·광장",
+    "comparisonPrevious": {
+      "sha256": "49eb4227d6fc1fdb8f08c0ac7588854aabf7bf68b7b6ec9f83957dafba2009fd",
+      "gitBlobSha": "7b28fdd1b916a746c406a8af5544b8e335ce4923",
+      "bytes": 229218
+    },
+    "supersededFocus": {
+      "sourceSha256": "0adac4f2a82f813f0a7e81b903745adbb7852b65de1d4cb582befaf63c35bdc1",
+      "previous": {
+        "sha256": "49eb4227d6fc1fdb8f08c0ac7588854aabf7bf68b7b6ec9f83957dafba2009fd",
+        "gitBlobSha": "7b28fdd1b916a746c406a8af5544b8e335ce4923",
+        "bytes": 229218
+      },
+      "level": "medium",
+      "subject": "옆머리·장갑·벤치",
+      "depth": [
+        130,
+        260
+      ],
+      "protect": [
+        [
+          225,
+          65,
+          196,
+          52,
+          182,
+          44,
+          151,
+          40,
+          140,
+          35,
+          127,
+          44,
+          113,
+          60,
+          105,
+          78,
+          104,
+          98,
+          110,
+          127,
+          85,
+          146,
+          71,
+          160,
+          56,
+          167,
+          41,
+          186,
+          34,
+          224,
+          15,
+          249,
+          0,
+          279,
+          0,
+          400,
+          225,
+          400
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "nabi-bond02": {
+    "sourceSha256": "216d81af31fae5f70a74c05dd895de1399e97770459e97af1592108ec7fa09a5",
+    "previous": {
+      "bytes": 469266,
+      "sha256": "5e767880671804b9012f35601936222882a269a5f8b6e6fe5072331873b3c5d8",
+      "gitBlobSha": "2e6e7a8a95395781cdfae3ad0e4ccd50d8a44284"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 벤치·손가락·자연광",
+    "comparisonPrevious": {
+      "sha256": "e09ae9e4661246e1cc733c5058234f8eeb73ab8c254b9fb2b3578c8d1902f51c",
+      "gitBlobSha": "411e9b5c9147d61b7beac13c8bc23f669bcebfa4",
+      "bytes": 259376
+    },
+    "supersededFocus": {
+      "sourceSha256": "8dd1700bd33127a2a379d2881cb9c32f09dd52c88948ce7305147f5449238283",
+      "previous": {
+        "sha256": "e09ae9e4661246e1cc733c5058234f8eeb73ab8c254b9fb2b3578c8d1902f51c",
+        "gitBlobSha": "411e9b5c9147d61b7beac13c8bc23f669bcebfa4",
+        "bytes": 259376
+      },
+      "level": "keep",
+      "subject": "머리카락·부서진 벤치가 화면을 채우고 풀밭은 이미 부드러움"
+    }
+  },
+  "nabi-bond03": {
+    "sourceSha256": "e34689a00cdbea451d166b13c778a2b4236dd6e99b70db225634eb66aa5f6acd",
+    "previous": {
+      "bytes": 361912,
+      "sha256": "34ee9589d84ab4fa11e67616d0eb21075b3a204258771f1d842787efa3c58ad9",
+      "gitBlobSha": "576cae838acd9f4afad881efb5a07510944dbb12"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 책상·서운한 눈·머리카락",
+    "comparisonPrevious": {
+      "sha256": "e3e0b41eac457087ac631250d2cafe4388d7ba6757395d59df64740ba25d48a1",
+      "gitBlobSha": "6827d193a522839f2d02ab5b8ae1da464d3ccb90",
+      "bytes": 188392
+    },
+    "supersededFocus": {
+      "sourceSha256": "97f996b5d27d6499525d09bbd6653420d3be874191e86538d2cc2d0a25ee1f57",
+      "previous": {
+        "sha256": "e3e0b41eac457087ac631250d2cafe4388d7ba6757395d59df64740ba25d48a1",
+        "gitBlobSha": "6827d193a522839f2d02ab5b8ae1da464d3ccb90",
+        "bytes": 188392
+      },
+      "level": "keep",
+      "subject": "비 오는 창가·서류와 머리카락 근접"
+    }
+  },
+  "nabi-bond04": {
+    "sourceSha256": "b64cc7693fef15529cd0c9b326db5735b129d00e13a96f10f567eff3cdeae82e",
+    "previous": {
+      "bytes": 363946,
+      "sha256": "5c0e5b0c4cd4964209326f6c2ce49c5f28db6b659710b899d435f48d634fff83",
+      "gitBlobSha": "e2b94b395a25af929f385053cb65fbc50f051479"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 펴 보이는 손·옅은 웃음",
+    "comparisonPrevious": {
+      "sha256": "cfe6056c7c4e122ca23ff27763d0929b4b7f134ae999da631436ca1d507d2df5",
+      "gitBlobSha": "f83c49d4522e7065e6c4d92d8b5b387a00573670",
+      "bytes": 208138
+    },
+    "supersededFocus": {
+      "sourceSha256": "41e00d8d0da44b64ed4ec20ed63e42157780eb2ba1050a341ef3b4e07d3980bf",
+      "previous": {
+        "sha256": "cfe6056c7c4e122ca23ff27763d0929b4b7f134ae999da631436ca1d507d2df5",
+        "gitBlobSha": "f83c49d4522e7065e6c4d92d8b5b387a00573670",
+        "bytes": 208138
+      },
+      "level": "light",
+      "subject": "손가락·총신·나비 머리핀",
+      "depth": [
+        79,
+        180
+      ],
+      "protect": [
+        [
+          0,
+          159,
+          24,
+          145,
+          0,
+          119,
+          4,
+          97,
+          26,
+          88,
+          40,
+          100,
+          55,
+          59,
+          89,
+          17,
+          120,
+          11,
+          158,
+          16,
+          180,
+          53,
+          189,
+          91,
+          203,
+          112,
+          225,
+          108,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          184,
+          132,
+          211,
+          14,
+          225,
+          16,
+          225,
+          146
+        ],
+        [
+          0,
+          122,
+          0,
+          94,
+          26,
+          86,
+          47,
+          111,
+          29,
+          160
+        ]
+      ]
+    }
+  },
+  "nabi-bond05": {
+    "sourceSha256": "e1462ca8bf83d30ab4c6af415f3802f9e5331e51ab96a2be81389a5f0f28669f",
+    "previous": {
+      "bytes": 427734,
+      "sha256": "cdfe20104aaca31ce24c21c6a249437f7459c834d5771d51586026ccb1970569",
+      "gitBlobSha": "e1929524baab9cab9d996114c933d2a6db47c9d3"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 감시탑·난간·소매·야경",
+    "comparisonPrevious": {
+      "sha256": "5f148c41cffce4c6b8b46a2167690099d60cb2353ef018bf30f3619df55cd502",
+      "gitBlobSha": "aa0cec37c8a2edf106daeaab4f559aa6119d20d8",
+      "bytes": 250676
+    },
+    "supersededFocus": {
+      "sourceSha256": "d1456b07cb626f790085a20fb017a60670aff73ed0fc47f0f967d03de4e34950",
+      "previous": {
+        "sha256": "5f148c41cffce4c6b8b46a2167690099d60cb2353ef018bf30f3619df55cd502",
+        "gitBlobSha": "aa0cec37c8a2edf106daeaab4f559aa6119d20d8",
+        "bytes": 250676
+      },
+      "level": "keep",
+      "subject": "달빛 아래 잔머리와 총신·원경이 이미 흐림"
+    }
+  },
+  "newt-bond01": {
+    "sourceSha256": "81a6d7cad0fce62ed86740c58fdfda0de9776e894de4ac75065fb9932745541d",
+    "previous": {
+      "bytes": 466808,
+      "sha256": "2256e852694ca97b0bcf9fdcad1aa12f651cc8aed56696f3cc48bcc7da66ff60",
+      "gitBlobSha": "8f8ed59239e294b8bc1b884722fed176e44c3d77"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 수첩·저녁 식탁·웃음",
+    "comparisonPrevious": {
+      "sha256": "5c02d61769d6d87793695338c1def6752730203847aa2fa9575934fa38ac76e3",
+      "gitBlobSha": "d96d7b134dd2b1d8c846cbe2993f246815d26e62",
+      "bytes": 360894
+    },
+    "supersededFocus": {
+      "sourceSha256": "bdc3e33cfadd3d5b3238748c262aefae104ac2c9f4c82defca1fdcd70f23e776",
+      "previous": {
+        "sha256": "5c02d61769d6d87793695338c1def6752730203847aa2fa9575934fa38ac76e3",
+        "gitBlobSha": "d96d7b134dd2b1d8c846cbe2993f246815d26e62",
+        "bytes": 360894
+      },
+      "level": "strong",
+      "subject": "수첩·장갑·저녁 식탁",
+      "depth": [
+        130,
+        280
+      ],
+      "protect": [
+        [
+          0,
+          239,
+          27,
+          245,
+          43,
+          268,
+          72,
+          237,
+          65,
+          230,
+          42,
+          245,
+          20,
+          229,
+          25,
+          202,
+          43,
+          172,
+          43,
+          150,
+          62,
+          129,
+          85,
+          126,
+          63,
+          109,
+          65,
+          84,
+          87,
+          62,
+          96,
+          46,
+          123,
+          32,
+          147,
+          36,
+          174,
+          54,
+          173,
+          89,
+          178,
+          100,
+          167,
+          119,
+          165,
+          127,
+          193,
+          144,
+          216,
+          201,
+          210,
+          233,
+          194,
+          237,
+          199,
+          276,
+          225,
+          280,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          0,
+          234,
+          25,
+          241,
+          48,
+          270,
+          43,
+          297,
+          0,
+          297
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "newt-bond02": {
+    "sourceSha256": "95ae8db991ea425e12df092dbf31d7645fb3c44b2d9c63a16895cb1475d5fb9b",
+    "previous": {
+      "bytes": 500348,
+      "sha256": "caa42a12412f894f8743961dffe6083526d5ecc7b9e879ce1d8a16db28c88696",
+      "gitBlobSha": "918536c698e6d4b3a26058901a125236db584c17"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 술상·술잔·양손·정비고",
+    "comparisonPrevious": {
+      "sha256": "1d2ed93ff5119a4dd5508ab8376511277083f1b2687429ff27ae6e49b71c7039",
+      "gitBlobSha": "d1b37387418cf3a7532967f9d020fe39ee2e534a",
+      "bytes": 367546
+    },
+    "supersededFocus": {
+      "sourceSha256": "f3dd764c782e66f1f75378665aaa069f2600b68a3436d9d07c444d90977c446a",
+      "previous": {
+        "sha256": "1d2ed93ff5119a4dd5508ab8376511277083f1b2687429ff27ae6e49b71c7039",
+        "gitBlobSha": "d1b37387418cf3a7532967f9d020fe39ee2e534a",
+        "bytes": 367546
+      },
+      "level": "strong",
+      "subject": "옮기는 밥상·그릇·네 다리와 손",
+      "depth": [
+        122,
+        241
+      ],
+      "protect": [
+        [
+          0,
+          221,
+          22,
+          192,
+          19,
+          176,
+          52,
+          150,
+          63,
+          121,
+          77,
+          113,
+          92,
+          91,
+          116,
+          84,
+          140,
+          92,
+          156,
+          102,
+          159,
+          141,
+          176,
+          152,
+          187,
+          173,
+          212,
+          171,
+          225,
+          181,
+          225,
+          301,
+          203,
+          300,
+          225,
+          321,
+          225,
+          400,
+          159,
+          400,
+          153,
+          348,
+          129,
+          304,
+          123,
+          335,
+          109,
+          335,
+          111,
+          295,
+          99,
+          303,
+          85,
+          302,
+          76,
+          275,
+          65,
+          274,
+          39,
+          376,
+          23,
+          375,
+          30,
+          331,
+          0,
+          336
+        ],
+        [
+          0,
+          220,
+          14,
+          197,
+          39,
+          171,
+          66,
+          189,
+          45,
+          241,
+          0,
+          265
+        ],
+        [
+          117,
+          271,
+          131,
+          273,
+          133,
+          320,
+          126,
+          331,
+          113,
+          331
+        ]
+      ],
+      "gaps": [
+        [
+          34,
+          295,
+          45,
+          271,
+          38,
+          313,
+          34,
+          320
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "newt-bond03": {
+    "sourceSha256": "017120bf39b8fc0e66ab31f383da80b2686201d919af7747b285f0acc24882c4",
+    "previous": {
+      "bytes": 447434,
+      "sha256": "6138f289f6836e725311f59071616fc47eb36378a573f3ae0158286e4cd732fd",
+      "gitBlobSha": "55b657a2e26ecee8544233bea347dc12098e9bfd"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 꽃 한 송이·빈 그릇·밤 마을",
+    "comparisonPrevious": {
+      "sha256": "9ddebe70f14f22cc497f6f3ed4d5f8dc79dd6e90f49c5317b55d47864b90fd17",
+      "gitBlobSha": "a8b9326083762b69befb0568a6730c87be0bef22",
+      "bytes": 307528
+    },
+    "supersededFocus": {
+      "sourceSha256": "3801fcdae823dde442f95c4133cd8d446a343650465c79c8d0d6d9c7b55ae9e3",
+      "previous": {
+        "sha256": "9ddebe70f14f22cc497f6f3ed4d5f8dc79dd6e90f49c5317b55d47864b90fd17",
+        "gitBlobSha": "a8b9326083762b69befb0568a6730c87be0bef22",
+        "bytes": 307528
+      },
+      "level": "medium",
+      "subject": "꽃·맞잡은 손·그릇과 공구",
+      "depth": [
+        150,
+        347
+      ],
+      "protect": [
+        [
+          0,
+          141,
+          45,
+          117,
+          64,
+          96,
+          79,
+          101,
+          91,
+          81,
+          77,
+          63,
+          83,
+          43,
+          100,
+          33,
+          106,
+          14,
+          131,
+          13,
+          155,
+          31,
+          160,
+          57,
+          150,
+          76,
+          163,
+          91,
+          173,
+          140,
+          181,
+          174,
+          171,
+          201,
+          162,
+          214,
+          157,
+          313,
+          170,
+          381,
+          124,
+          383,
+          118,
+          242,
+          112,
+          249,
+          99,
+          383,
+          62,
+          383,
+          63,
+          335,
+          71,
+          318,
+          68,
+          295,
+          74,
+          250,
+          61,
+          180,
+          68,
+          158,
+          78,
+          156,
+          65,
+          134,
+          39,
+          151,
+          0,
+          183
+        ],
+        [
+          37,
+          118,
+          52,
+          102,
+          69,
+          91,
+          89,
+          98,
+          73,
+          138,
+          53,
+          146
+        ],
+        [
+          146,
+          180,
+          138,
+          92,
+          160,
+          85,
+          175,
+          132,
+          186,
+          177,
+          170,
+          211
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "newt-bond04": {
+    "sourceSha256": "774c2a432bd61ed0f8e96ccefda25a4bf4fa5ca7735fdbb67eb4576289127af5",
+    "previous": {
+      "bytes": 432570,
+      "sha256": "dedaf923fe2e663a5c44236bbfcb210e05906ada9d6c96cc5fb5ea40b8461083",
+      "gitBlobSha": "485e5e469a1409c46941bd96ced32687f099058b"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 공구함·손·눈물",
+    "comparisonPrevious": {
+      "sha256": "9bb345203fd3b08d0b5261bfaed2342c5ad70f186a58b5d3f8cef0c52eba5d2f",
+      "gitBlobSha": "d17a9a40180d578c29ec899324865316ae17400f",
+      "bytes": 347606
+    },
+    "supersededFocus": {
+      "sourceSha256": "c388f28b004700bec005bd83088ee8e222c870320623223acf5f35209084f13b",
+      "previous": {
+        "sha256": "9bb345203fd3b08d0b5261bfaed2342c5ad70f186a58b5d3f8cef0c52eba5d2f",
+        "gitBlobSha": "d17a9a40180d578c29ec899324865316ae17400f",
+        "bytes": 347606
+      },
+      "level": "medium",
+      "subject": "수건·손·정비 공구와 작업대",
+      "depth": [
+        127,
+        235
+      ],
+      "protect": [
+        [
+          0,
+          202,
+          22,
+          183,
+          44,
+          176,
+          46,
+          135,
+          65,
+          116,
+          59,
+          91,
+          62,
+          81,
+          68,
+          78,
+          70,
+          62,
+          76,
+          63,
+          86,
+          56,
+          96,
+          41,
+          111,
+          32,
+          127,
+          27,
+          146,
+          30,
+          160,
+          48,
+          169,
+          49,
+          178,
+          60,
+          174,
+          80,
+          176,
+          95,
+          173,
+          110,
+          184,
+          124,
+          191,
+          145,
+          204,
+          184,
+          225,
+          202,
+          225,
+          400,
+          0,
+          400
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "newt-bond05": {
+    "sourceSha256": "0ef769f8832d87525ba95ed7f83eed648d9e29113b3cac1202ee1fbe1426eeee",
+    "previous": {
+      "bytes": 442878,
+      "sha256": "4d807960953a97d9c8432195f1f6973a045f63ddf0b4317e6c3146f410eb741c",
+      "gitBlobSha": "613a33553f1b542dea3a3797443cc36d547eae5e"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 외출복·옷깃 꽃·광장",
+    "comparisonPrevious": {
+      "sha256": "06614b7f77cd3b554c39e0ecd013d5cf5eef0e44cf166057d38534e19b46ee6b",
+      "gitBlobSha": "6c6c4970349ff2b6e57c954d3a745960bb55b35a",
+      "bytes": 218012
+    },
+    "supersededFocus": {
+      "sourceSha256": "5caf2074764acaa7cfc1d8e656c2efff3024634f72062d8cf33228e78c0bd1c7",
+      "previous": {
+        "sha256": "06614b7f77cd3b554c39e0ecd013d5cf5eef0e44cf166057d38534e19b46ee6b",
+        "gitBlobSha": "6c6c4970349ff2b6e57c954d3a745960bb55b35a",
+        "bytes": 218012
+      },
+      "level": "keep",
+      "subject": "얼굴과 손 근접·기존 흐림"
+    }
+  },
+  "penguin-bond01": {
+    "sourceSha256": "c4971dde3f95bd3bf3accb255932eebc96a93cdb3a061d44133299dcc8ba477b",
+    "previous": {
+      "bytes": 326252,
+      "sha256": "61570fc8764d7c1be57a2db616af10eb91cf0baad8aefe024390647dc46a4c98",
+      "gitBlobSha": "29d438b713e1c827b7d77e1f46f7a11bea59e579"
+    },
+    "level": "keep",
+    "subject": "보정된 얼굴·헤드셋·무전기와 손짓, 기존 원경 흐림",
+    "comparisonPrevious": {
+      "sha256": "bea1f6ee8e492182f5604cd62655a52645e6de18308c69897167012faf3c596a",
+      "gitBlobSha": "7cffdd50a3c2fed217132dfb1bbf306eaa034932",
+      "bytes": 273310
+    },
+    "supersededFocus": {
+      "sourceSha256": "83c33a03c5daa1682f46aadb035ca0f9a2ab0d44e6fb0ed2f20b73aa39697e1e",
+      "previous": {
+        "sha256": "bea1f6ee8e492182f5604cd62655a52645e6de18308c69897167012faf3c596a",
+        "gitBlobSha": "7cffdd50a3c2fed217132dfb1bbf306eaa034932",
+        "bytes": 273310
+      },
+      "level": "medium",
+      "subject": "무전기·손짓·흰색 동작선",
+      "depth": [
+        125,
+        342
+      ],
+      "protect": [
+        [
+          53,
+          119,
+          62,
+          109,
+          66,
+          93,
+          73,
+          82,
+          90,
+          68,
+          103,
+          65,
+          117,
+          67,
+          132,
+          75,
+          144,
+          90,
+          150,
+          92,
+          159,
+          95,
+          164,
+          102,
+          171,
+          109,
+          177,
+          118,
+          184,
+          133,
+          201,
+          140,
+          225,
+          175,
+          217,
+          222,
+          194,
+          224,
+          217,
+          251,
+          204,
+          306,
+          172,
+          370,
+          177,
+          400,
+          85,
+          400,
+          95,
+          367,
+          68,
+          306,
+          51,
+          294,
+          59,
+          253,
+          51,
+          189,
+          45,
+          177
+        ],
+        [
+          0,
+          303,
+          24,
+          276,
+          42,
+          277,
+          55,
+          303,
+          57,
+          329,
+          45,
+          400,
+          0,
+          400
+        ],
+        [
+          51,
+          171,
+          62,
+          174,
+          79,
+          255,
+          49,
+          299,
+          46,
+          277,
+          56,
+          255,
+          60,
+          212
+        ],
+        [
+          156,
+          82,
+          164,
+          79,
+          170,
+          84,
+          177,
+          89,
+          181,
+          97,
+          182,
+          107,
+          173,
+          109,
+          167,
+          94,
+          157,
+          92
+        ]
+      ],
+      "feather": 10
+    }
+  },
+  "penguin-bond02": {
+    "sourceSha256": "a9099b17047449333cd1ca2fdf533d6e8c745477239f6365cd987564f93b7c7e",
+    "previous": {
+      "bytes": 394158,
+      "sha256": "f14699d5a1d9afbabac43b01bb623ed95a20c799421429ac892447e5cb5d0930",
+      "gitBlobSha": "a80f0fde67d83619559a0ab8a474ce286f00993e"
+    },
+    "level": "keep",
+    "subject": "모자·뻗친 머리·헤드셋, 기존 실내 흐림",
+    "comparisonPrevious": {
+      "sha256": "c83849395dc61a79ac98cd1264d695cb6e3889eeb6299320ee13fdf9af0067ea",
+      "gitBlobSha": "fc85cafa8b4cc594f00e982dcf42523b3fa4fa43",
+      "bytes": 213976
+    },
+    "supersededFocus": {
+      "sourceSha256": "325021b51faa6643bd71b9dc7d65b1ceecc49e9ea1c44daa96b9e62be2dc62fa",
+      "previous": {
+        "sha256": "c83849395dc61a79ac98cd1264d695cb6e3889eeb6299320ee13fdf9af0067ea",
+        "gitBlobSha": "fc85cafa8b4cc594f00e982dcf42523b3fa4fa43",
+        "bytes": 213976
+      },
+      "level": "light",
+      "subject": "모자·침대·무전기와 손전등",
+      "depth": [
+        81,
+        221
+      ],
+      "protect": [
+        [
+          0,
+          153,
+          23,
+          160,
+          35,
+          124,
+          36,
+          84,
+          53,
+          48,
+          64,
+          23,
+          93,
+          19,
+          106,
+          29,
+          157,
+          54,
+          177,
+          54,
+          202,
+          67,
+          196,
+          102,
+          153,
+          151,
+          181,
+          157,
+          208,
+          212,
+          178,
+          244,
+          225,
+          278,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          132,
+          221,
+          190,
+          201,
+          215,
+          222,
+          193,
+          248,
+          169,
+          250
+        ]
+      ]
+    }
+  },
+  "penguin-bond03": {
+    "sourceSha256": "f53b632a5d81aae316f3fa904a859055175070006d110bea81dd8b2b6db90a09",
+    "previous": {
+      "bytes": 362112,
+      "sha256": "5122b6ef34b89acdff12fd5bce8546cd423f499faa34de60da14821655d409fc",
+      "gitBlobSha": "77724b233938b34fde823282a8f5c7bac6711fb3"
+    },
+    "level": "keep",
+    "subject": "두 무전기·장갑과 눈가, 기존 야경 흐림",
+    "comparisonPrevious": {
+      "sha256": "9c9ee7a8666a552e2e9cc33aa45f9e7e6d45a9d5d7e51659d0a55b16404c4f19",
+      "gitBlobSha": "ebc284d9d409cc06881ed66e87beab8c87b9536d",
+      "bytes": 232458
+    },
+    "supersededFocus": {
+      "sourceSha256": "845970c54f7e10ab5738214b58e432b90b2fbe4910103a156bfed45aa57316ea",
+      "previous": {
+        "sha256": "9c9ee7a8666a552e2e9cc33aa45f9e7e6d45a9d5d7e51659d0a55b16404c4f19",
+        "gitBlobSha": "ebc284d9d409cc06881ed66e87beab8c87b9536d",
+        "bytes": 232458
+      },
+      "level": "medium",
+      "subject": "두 무전기와 양쪽 장갑",
+      "depth": [
+        149,
+        319
+      ],
+      "protect": [
+        [
+          0,
+          124,
+          12,
+          127,
+          11,
+          99,
+          29,
+          62,
+          60,
+          39,
+          102,
+          47,
+          134,
+          89,
+          132,
+          107,
+          153,
+          121,
+          160,
+          176,
+          182,
+          239,
+          173,
+          285,
+          144,
+          305,
+          151,
+          326,
+          177,
+          316,
+          187,
+          284,
+          204,
+          267,
+          225,
+          269,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          0,
+          120,
+          28,
+          123,
+          41,
+          172,
+          0,
+          177
+        ]
+      ]
+    }
+  },
+  "penguin-bond04": {
+    "sourceSha256": "e72f02743d17f3fbef29ef5c49058e524acbb186908c2914860f3deed22f3a58",
+    "previous": {
+      "bytes": 344188,
+      "sha256": "2c25bb0cd14ec8743cb87c4912c1a9cc1ae8a12acd1d16aaf6cb7ae845afd44f",
+      "gitBlobSha": "3dc480633dcef1542a024cca02ed706e84b50f33"
+    },
+    "level": "keep",
+    "subject": "손짓·무전기·헤드셋, 기존 야경 흐림",
+    "comparisonPrevious": {
+      "sha256": "41faaeb3efa0fe18bbf686cafcad203a6f13dc7ce6df339e148e1b2da01ac3ae",
+      "gitBlobSha": "dc619e6b35a6d4af06f592c8c14c6a512aea4dff",
+      "bytes": 158100
+    },
+    "supersededFocus": {
+      "sourceSha256": "c300b6769b37a6c90b64a96362e5d04257b77bab2cd359bd6b373da46e6600c1",
+      "previous": {
+        "sha256": "41faaeb3efa0fe18bbf686cafcad203a6f13dc7ce6df339e148e1b2da01ac3ae",
+        "gitBlobSha": "dc619e6b35a6d4af06f592c8c14c6a512aea4dff",
+        "bytes": 158100
+      },
+      "level": "keep",
+      "subject": "근접 무전기·기존 야경 보케"
+    }
+  },
+  "penguin-bond05": {
+    "sourceSha256": "02bae2679685364dae27f6d4a1aae094708d22cbe994afcf2b54a1f8dc38abb3",
+    "previous": {
+      "bytes": 380640,
+      "sha256": "2c435172723f681f6f27efb47fa0991993a8e59bd8317b71c7fe571a62cafd8e",
+      "gitBlobSha": "d773ff07ea686c28243a4f94e59329bfe140cf9e"
+    },
+    "level": "keep",
+    "subject": "뻗친 머리·무전기·웃음, 기존 야경 흐림",
+    "comparisonPrevious": {
+      "sha256": "ce48aaa2966a262183c376dbf292610a919b2d564ddfd6afcf7ad74c6f4e777e",
+      "gitBlobSha": "0f80d5b9a6ee53b2ae3fe28ca930b4fd0a755fe0",
+      "bytes": 208516
+    },
+    "supersededFocus": {
+      "sourceSha256": "5017de22b908fe84b8cad04dd30df1cb14639226135b7b22eb30dcd7e0d1a2f2",
+      "previous": {
+        "sha256": "ce48aaa2966a262183c376dbf292610a919b2d564ddfd6afcf7ad74c6f4e777e",
+        "gitBlobSha": "0f80d5b9a6ee53b2ae3fe28ca930b4fd0a755fe0",
+        "bytes": 208516
+      },
+      "level": "light",
+      "subject": "안테나·무전기와 어깨",
+      "depth": [
+        131,
+        298
+      ],
+      "protect": [
+        [
+          0,
+          207,
+          28,
+          232,
+          31,
+          165,
+          39,
+          147,
+          33,
+          135,
+          50,
+          110,
+          57,
+          89,
+          51,
+          58,
+          62,
+          16,
+          112,
+          3,
+          149,
+          12,
+          192,
+          35,
+          225,
+          94,
+          225,
+          283,
+          194,
+          366,
+          204,
+          400,
+          85,
+          400,
+          92,
+          362,
+          67,
+          313,
+          47,
+          308,
+          33,
+          289,
+          34,
+          269,
+          24,
+          252,
+          0,
+          232
+        ],
+        [
+          2,
+          76,
+          13,
+          70,
+          77,
+          165,
+          58,
+          174
+        ],
+        [
+          0,
+          220,
+          83,
+          400,
+          0,
+          400
+        ],
+        [
+          0,
+          200,
+          20,
+          224,
+          32,
+          265,
+          50,
+          315,
+          72,
+          371,
+          76,
+          400,
+          0,
+          400
+        ]
+      ]
+    }
+  },
+  "puppy-bond01": {
+    "sourceSha256": "39f7a657c8bd704aaedbebea188591e9076642cd42ba86f8be378ab61a383a7d",
+    "previous": {
+      "bytes": 434412,
+      "sha256": "d30dd8eab2ab2d239e5710930d5bb6600899c3aa13592e5f546dc13c94d9be20",
+      "gitBlobSha": "89f2619d440a8b99d39083fcb87ba06247becc2a"
+    },
+    "level": "keep",
+    "subject": "양갈래 머리·청구서와 가방, 기존 원경 흐림",
+    "comparisonPrevious": {
+      "sha256": "6585c4ba4ab5c66be4f090954d4c83e70053cbf0af9df18fc97290e129c84ae4",
+      "gitBlobSha": "70d5c41018e7bfc2a43df6f008d8c483e266157c",
+      "bytes": 285792
+    },
+    "supersededFocus": {
+      "sourceSha256": "0106ef06ca370724eee2162ac0739eb9d830c7b0e7ebab9ccc34c4a6293072d5",
+      "previous": {
+        "sha256": "6585c4ba4ab5c66be4f090954d4c83e70053cbf0af9df18fc97290e129c84ae4",
+        "gitBlobSha": "70d5c41018e7bfc2a43df6f008d8c483e266157c",
+        "bytes": 285792
+      },
+      "level": "medium",
+      "subject": "양갈래 머리·끈·가방",
+      "depth": [
+        106,
+        330
+      ],
+      "protect": [
+        [
+          0,
+          112,
+          27,
+          94,
+          36,
+          78,
+          14,
+          75,
+          20,
+          59,
+          48,
+          37,
+          61,
+          18,
+          93,
+          0,
+          127,
+          0,
+          145,
+          6,
+          152,
+          22,
+          175,
+          21,
+          183,
+          41,
+          200,
+          59,
+          201,
+          97,
+          225,
+          104,
+          216,
+          153,
+          198,
+          194,
+          166,
+          208,
+          151,
+          221,
+          195,
+          277,
+          188,
+          302,
+          197,
+          330,
+          165,
+          360,
+          139,
+          400,
+          66,
+          400,
+          40,
+          351,
+          4,
+          330,
+          12,
+          284,
+          0,
+          280,
+          0,
+          237,
+          46,
+          223,
+          63,
+          187,
+          18,
+          194,
+          8,
+          162
+        ],
+        [
+          0,
+          227,
+          53,
+          216,
+          81,
+          243,
+          55,
+          282,
+          0,
+          282
+        ],
+        [
+          129,
+          1,
+          151,
+          6,
+          154,
+          23,
+          173,
+          19,
+          182,
+          47,
+          206,
+          79,
+          196,
+          107,
+          138,
+          67
+        ]
+      ]
+    }
+  },
+  "puppy-bond02": {
+    "sourceSha256": "15776f9b076faac000dba4a04ec8467b639025ab8736ea8d230b6b5e4e35b21d",
+    "previous": {
+      "bytes": 405200,
+      "sha256": "b948acff8bf3c9bb52a72705599b1491d76c26b0842d143f2b8c71ef2ece6b5f",
+      "gitBlobSha": "30059e368ebf63263c70c4afad21b6dfbde46194"
+    },
+    "level": "keep",
+    "subject": "동전함·손·얼굴, 기존 실내 흐림",
+    "comparisonPrevious": {
+      "sha256": "f3c78513ace7f914623bd50b03a37e059fa94e1653b8b5bdea2f0c2ede0faf58",
+      "gitBlobSha": "e0a5222a63d73edd3cc100e78484bd43a69dbd63",
+      "bytes": 266498
+    },
+    "supersededFocus": {
+      "sourceSha256": "ec69fa316b2f767f15940b3354199d70552459b4cb48425874d2e2b359d6a078",
+      "previous": {
+        "sha256": "f3c78513ace7f914623bd50b03a37e059fa94e1653b8b5bdea2f0c2ede0faf58",
+        "gitBlobSha": "e0a5222a63d73edd3cc100e78484bd43a69dbd63",
+        "bytes": 266498
+      },
+      "level": "keep",
+      "subject": "동전함·손·얼굴이 화면을 채움"
+    }
+  },
+  "puppy-bond03": {
+    "sourceSha256": "819d63548e108862724abd3d64f6dddfd16e9cd905e4426e38b3b8a739c2843e",
+    "previous": {
+      "bytes": 678478,
+      "sha256": "0fcded24f71057c24bb26a0ba51cab64f2e1eb2aae039e4f2526010be1c4d567",
+      "gitBlobSha": "19c50b51faeb183f86d087ffb41771e4c49f51b9"
+    },
+    "level": "keep",
+    "subject": "도장판과 손가락, 기존 원경 흐림",
+    "comparisonPrevious": {
+      "sha256": "2688b3385fe8577a78634cc9e5dacef14defebe5a6c0d7282e46a2b0229b4379",
+      "gitBlobSha": "384f7a568fcccc482842b424cadf471b3bc28ce1",
+      "bytes": 269910
+    },
+    "supersededFocus": {
+      "sourceSha256": "50b63b7c4fbaba8750cc1a9eb5c823be1b1c2aaddd68cdcfb4eabb12791303e8",
+      "previous": {
+        "sha256": "2688b3385fe8577a78634cc9e5dacef14defebe5a6c0d7282e46a2b0229b4379",
+        "gitBlobSha": "384f7a568fcccc482842b424cadf471b3bc28ce1",
+        "bytes": 269910
+      },
+      "level": "keep",
+      "subject": "도장판과 손가락 근접·기존 흐림"
+    }
+  },
+  "puppy-bond04": {
+    "sourceSha256": "e9ee14dc186967fce698d3a69188b1cf76b406e02c6a439b4997ed0fdf7cde4d",
+    "previous": {
+      "bytes": 377044,
+      "sha256": "b7ed5441180dfcd780ab7f412b7b31d61c62bdb885be2ad6b66639b604f6ee63",
+      "gitBlobSha": "7fd50af550d118c1e1fb3a54446f4a42bb59d597"
+    },
+    "level": "keep",
+    "subject": "동전 봉투와 손·표, 기존 실내 흐림",
+    "comparisonPrevious": {
+      "sha256": "6c14372c7902df394668670fa63f907e2cadd6f8561a7830e39d498b982de309",
+      "gitBlobSha": "7cf263ea387e9d65b3eee7c3ede9e6a8854a19ec",
+      "bytes": 249416
+    },
+    "supersededFocus": {
+      "sourceSha256": "d81c21dcfdde949252afa096ce9bfac2cb740688f3f2de68a9fc22fb404ef40a",
+      "previous": {
+        "sha256": "6c14372c7902df394668670fa63f907e2cadd6f8561a7830e39d498b982de309",
+        "gitBlobSha": "7cf263ea387e9d65b3eee7c3ede9e6a8854a19ec",
+        "bytes": 249416
+      },
+      "level": "light",
+      "subject": "손에 든 물건·저울과 장부",
+      "depth": [
+        94,
+        193
+      ],
+      "protect": [
+        [
+          0,
+          153,
+          21,
+          137,
+          17,
+          107,
+          33,
+          77,
+          30,
+          58,
+          50,
+          49,
+          68,
+          29,
+          113,
+          24,
+          143,
+          33,
+          145,
+          45,
+          164,
+          48,
+          185,
+          87,
+          187,
+          110,
+          202,
+          135,
+          206,
+          118,
+          225,
+          110,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          0,
+          156,
+          16,
+          127,
+          60,
+          107,
+          45,
+          221,
+          0,
+          225
+        ]
+      ]
+    }
+  },
+  "puppy-bond05": {
+    "sourceSha256": "6c5cbd1e5f7e2028c9e732409917fc45086d062c7ade0f162f6b53f60fcfdfbc",
+    "previous": {
+      "bytes": 487220,
+      "sha256": "93f58a487db3cff48795e831444c329bb800afcb0d653bf8d2125f81b260163b",
+      "gitBlobSha": "c89bb4e78916c89b25d1097a1a1356f55fa36c24"
+    },
+    "level": "keep",
+    "subject": "카메라·사진벽·책·진열대, 사용자 제공 구도 보존",
+    "comparisonPrevious": {
+      "sha256": "1bf7a3c440b84d503461cae67e6042837553f6b1b5fcd8249c83d6d85669db92",
+      "gitBlobSha": "e8bf8224c90017213466a4b6d2c441dcc552b031",
+      "bytes": 311734
+    },
+    "supersededFocus": {
+      "sourceSha256": "0da779973fd7e7d34dfec466d9187be5d5eeebd44e3c30b695196b890f8b3512",
+      "previous": {
+        "sha256": "1bf7a3c440b84d503461cae67e6042837553f6b1b5fcd8249c83d6d85669db92",
+        "gitBlobSha": "e8bf8224c90017213466a4b6d2c441dcc552b031",
+        "bytes": 311734
+      },
+      "level": "light",
+      "subject": "카메라·사진벽과 기념품 진열대",
+      "depth": [
+        68,
+        173
+      ],
+      "protect": [
+        [
+          0,
+          71,
+          23,
+          54,
+          48,
+          34,
+          83,
+          36,
+          102,
+          55,
+          119,
+          57,
+          148,
+          80,
+          149,
+          104,
+          176,
+          105,
+          183,
+          129,
+          225,
+          107,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          173,
+          124,
+          225,
+          101,
+          225,
+          156,
+          178,
+          160
+        ]
+      ]
+    }
+  },
+  "sprite-bond01": {
+    "sourceSha256": "9d330380b114bab9a8cdf35236cc22f9913a010ffdcdc25d950e2c7f45128aee",
+    "previous": {
+      "sha256": "2d3100beb499833a9a615a58bbd1d5a9d672cd1ba75380055e4e7be07c62173f",
+      "gitBlobSha": "f2a8465fd4b3ae1e692b83f9df4808c69fc5281d",
+      "bytes": 476338
+    },
+    "level": "reference",
+    "subject": "이슬 1편 제외"
+  },
+  "sprite-bond02": {
+    "sourceSha256": "7c78755d8180af72ab42c6967aba99d0778c91ca6a31e967214728aa42d64ebd",
+    "previous": {
+      "sha256": "cd2569f444f87ff1486c2d5064efa3bb7f64458d413411dc1826ed933f3da35a",
+      "gitBlobSha": "a0592e4541c6a30e70e3ccf8db7dff3085c3e4d3",
+      "bytes": 496946
+    },
+    "level": "reference",
+    "subject": "이슬 2편 승인 기준"
+  },
+  "sprite-bond03": {
+    "sourceSha256": "360f91098f9057fb15ac482fad9b7a05a32e467260369d77ea930d147e1b85f3",
+    "previous": {
+      "sha256": "cec9cb5e768bbe61b46b5304952e28e056287535b3a2574e47776108ff272b87",
+      "gitBlobSha": "6b61fcbeb55df9cda0f42fe75565bbdbf5d02a14",
+      "bytes": 405380
+    },
+    "level": "reference",
+    "subject": "이슬 3편 제외"
+  },
+  "sprite-bond04": {
+    "sourceSha256": "b9f087c9d35017e151e3e76437a8081b24f9d64ef7fb400b052a1dee893739ca",
+    "previous": {
+      "sha256": "20d6d76a095edba81d0b541dd2770915e545e8191433b7dd7928aba81ed5f30b",
+      "gitBlobSha": "2f38a86f50968082161f0b52cedd31611118570c",
+      "bytes": 579594
+    },
+    "level": "reference",
+    "subject": "이슬 4편 비석 보존"
+  },
+  "sprite-bond05": {
+    "sourceSha256": "526ae84f9790d4961ad5e5383dc50370fdaa8c1755fa89fd102293383806e039",
+    "previous": {
+      "sha256": "9540e218de06210749859cfcb944d248db77a2e1045d60b9b93d6c598bf6e6b0",
+      "gitBlobSha": "ed2585e8123b4dc237ec999e6dc258a4267544ab",
+      "bytes": 372320
+    },
+    "level": "reference",
+    "subject": "이슬 5편 승인 기준"
+  }
+}

@@ -1775,5 +1775,286 @@
         "serious"
       ]
     }
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-27",
+    "userDecision": "2026-12-27 사용자가 딸깍 인연 1~5편 5장 #740 교체 지시",
+    "scope": "딸깍 인연 01~05 원화 및 제품 파생본",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "사용자 JPEG/PNG 원본을 v02에 그대로 보존. 기존 제품 ID·서사·공개 조건 보존. 900×1600 WebP, 제공된 초점·색·구도 유지.",
+    "entries": [
+      {
+        "sceneId": "br_click_bond_01",
+        "variant": "click-bond01",
+        "title": "우리 좀 귀엽지 않아?",
+        "file": "../../bond-cg/v02/br_click_bond_01-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 763432,
+        "sha256": "79bc9768f555d991263e7e273c362be8f962cdf5426708e61ccb81796d47aa92",
+        "gitBlobSha": "3e9139151eeafa95be2b72ca90555d4d4e83fef5",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_click_bond_01-v01.webp",
+          "recordId": "br_click_bond_01",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-click-bond01.webp",
+          "mime": "image/webp",
+          "bytes": 429396,
+          "sha256": "df158b7277f6132f48593948332c2eff9af87638b64b5bd533893077fad38af8",
+          "gitBlobSha": "009d408f33120cc1dd9297740149e53dd3290fb0",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_click_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-click-bond01.webp",
+          "sourceSha256": "79bc9768f555d991263e7e273c362be8f962cdf5426708e61ccb81796d47aa92",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 457638,
+          "sha256": "852a9667e1af2263239a92443f092bbefac017b1df31a5b652c29acfd1531747",
+          "gitBlobSha": "3a86a7da8728952efafd813b8a7e977590bbabef",
+          "psnrDbVsResampledCrop": 39.0,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_click_bond_02",
+        "variant": "click-bond02",
+        "title": "추구미가 너무 많아",
+        "file": "../../bond-cg/v02/br_click_bond_02-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 848492,
+        "sha256": "e9ec56e43902ba248c5b6c8e8653a7f25f7ffeba7dace4793e697497b253d3b4",
+        "gitBlobSha": "737656f7e6ffbde04ceb3143ba2338c8642eda98",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_click_bond_02-v01.webp",
+          "recordId": "br_click_bond_02",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-click-bond02.webp",
+          "mime": "image/webp",
+          "bytes": 391828,
+          "sha256": "c09c73f3e275cae116f1535769dc7c908dfbb6e05d5927a8e8cb45c4073d1f5e",
+          "gitBlobSha": "4f84d9457d1dedb76dc73705542f0fadd9b5fda4",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_click_bond_02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-click-bond02.webp",
+          "sourceSha256": "e9ec56e43902ba248c5b6c8e8653a7f25f7ffeba7dace4793e697497b253d3b4",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 502984,
+          "sha256": "38cdc1bc340d182f69cff2d6d4ef2a4b7be210f8c1e4e76e656bbe0a1e9d9461",
+          "gitBlobSha": "8cde372dfeab57870c465a03f956e86388a534ce",
+          "psnrDbVsResampledCrop": 37.55,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_click_bond_03",
+        "variant": "click-bond03",
+        "title": "오히려 좋아",
+        "file": "../../bond-cg/v02/br_click_bond_03-v02.png",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1151,
+          2048
+        ],
+        "mode": "RGBA",
+        "bytes": 3980738,
+        "sha256": "2bf221fc93b6457f6b5c71c88129b055bac89225a4865fa98a8099c403319214",
+        "gitBlobSha": "387703fd509e7826f8e56d1db6df0bbb01c59715",
+        "encoding": "PNG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_click_bond_03-v01.webp",
+          "recordId": "br_click_bond_03",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-click-bond03.webp",
+          "mime": "image/webp",
+          "bytes": 416608,
+          "sha256": "cfc9143a827759dcb4aef74a75bb5031ead7f138e9238f9f6fb76a6f526ae418",
+          "gitBlobSha": "75490be446063f2220b5116d418bca8bd1c78f15",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_click_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-click-bond03.webp",
+          "sourceSha256": "2bf221fc93b6457f6b5c71c88129b055bac89225a4865fa98a8099c403319214",
+          "nativeCrop": [
+            0.0,
+            0.8888888888889142,
+            1151.0,
+            2047.111111111111
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 462750,
+          "sha256": "922274b114d3144e3d41866a1329c710dd0ce683eb81421ba303885c22eeda55",
+          "gitBlobSha": "ff14ba87b735852a27f49b3275c82be3fa3648b5",
+          "psnrDbVsResampledCrop": 36.75,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_click_bond_04",
+        "variant": "click-bond04",
+        "title": "너니까 괜찮아",
+        "file": "../../bond-cg/v02/br_click_bond_04-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 723367,
+        "sha256": "53e7e6d0c2cc84b9b8adf706da9a2a6573f510d8dbd1aaac2472e0e061bf6aec",
+        "gitBlobSha": "2dea001223749fe927ac3561a49750c9bb02f22e",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_click_bond_04-v01.webp",
+          "recordId": "br_click_bond_04",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-click-bond04.webp",
+          "mime": "image/webp",
+          "bytes": 392428,
+          "sha256": "d008023a1e1c6ce88378edefd1ae877a347a07d2428acdedc4f49e5e3014bf04",
+          "gitBlobSha": "7b04c7510e844d131ca4b0d2bb0e3d3d2f1a9213",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_click_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-click-bond04.webp",
+          "sourceSha256": "53e7e6d0c2cc84b9b8adf706da9a2a6573f510d8dbd1aaac2472e0e061bf6aec",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 455690,
+          "sha256": "211081ffb79bcc37bfb826b9db8d939c7e34064a478b23fab6752356d0ff3579",
+          "gitBlobSha": "368e82b0a98ee6755bfc7bfd36f207aa91d7f73c",
+          "psnrDbVsResampledCrop": 39.83,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_click_bond_05",
+        "variant": "click-bond05",
+        "title": "오늘은 데이트",
+        "file": "../../bond-cg/v02/br_click_bond_05-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 1086393,
+        "sha256": "eddc3f03b511a2030f9da0b7637833ca2b3e54e254f4c79e0a88a41b1c912ced",
+        "gitBlobSha": "4e0d719100c8fc18ad78c5ecde6f3747dd8b63c8",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_click_bond_05-v01.webp",
+          "recordId": "br_click_bond_05",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-click-bond05.webp",
+          "mime": "image/webp",
+          "bytes": 420430,
+          "sha256": "5ff9d8986c532b52c9716171840d2b1a98fe11c2cd8b16693acdc7fb3a82de24",
+          "gitBlobSha": "9dd5692833851e0e3fb4cc1d23df6f403e87666d",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_click_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-click-bond05.webp",
+          "sourceSha256": "eddc3f03b511a2030f9da0b7637833ca2b3e54e254f4c79e0a88a41b1c912ced",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 547006,
+          "sha256": "d7a4d53d5f33bc5f83f6d8ff8e9b5a4cad4446320fb976e393b5038f8296801a",
+          "gitBlobSha": "7ac400a6dff4c1ff66c7a4357ac9b37a41e83970",
+          "psnrDbVsResampledCrop": 36.7,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      }
+    ]
   }
 }

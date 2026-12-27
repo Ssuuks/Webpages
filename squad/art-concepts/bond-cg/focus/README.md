@@ -1,0 +1,120 @@
+# 인연 그림의 배경 초점 검수
+
+[기준 커밋 63249214](https://github.com/Ssuuks/Webpages/commit/63249214ef65bd57bc1708d1d922d09019bfa2e3) 위에 적용한 제품 파생본이다. 55편 57장 중 이슬 5장은 제외했다. 나머지 52장은 모두 사용자가 새로 승인한 원본으로 교체했다. 별도의 배경 블러 합성 대상은 0장이다. 2026-12-27 사용자가 승인한 짤랑·방울·영차·나비·모루·으뜸·딸깍·쪽지 v02 각 5장 및 뭉치·보리 각 6장은 제공된 초점 그대로 유지한다. 제품 적용 후보 PR에서 원본·정본·제품 해시를 확인했으며, 최신 실제 VN 캡처 및 전체 CI 검수는 남아 있다.
+
+## 비교판
+
+처음 다섯 장은 위에 기존 제품·새 제품·기존 VN·새 VN, 아래에 두 곳의 2배 확대 전후를 배치했다. 나머지 비교판은 동료별로 기존 제품·새 제품·실제 VN(390×844) 순이다. 짤랑·방울·영차·나비·뭉치·모루·으뜸·딸깍·쪽지·보리의 새 비교판은 각 교체 직전 #740 제품(`35689bd4`, `93c64f5`, `c9ffd6f`, `b4fe0ff`, `4132f12`, `c736ad4`, `024a610`, `2974645`, `ef39a36`, `71bc4bc`)과 v02 제품 2열 정적 비교이며 새 VN 캡처는 아직 확인하지 않았다. 비교용 축소판은 제품에서 읽지 않는다. 픽셀 판정에는 아래 표의 원본과 제품을 사용한다.
+
+| 첫 비교 | 확인한 경계 |
+| --- | --- |
+| [뭉치 1 (이전 시안)](boards/mungchi-bond01.webp) | 기존 비교판이며 새 정본은 [뭉치 6장](boards/mungchi.webp)에서 확인 |
+| [모루 1 (이전 시안)](boards/fox-bond01.webp) | 기존 비교판이며 새 정본은 [모루 5장](boards/fox.webp)에서 확인 |
+| [보리 3 (이전 시안)](boards/bori-bond03.webp) | 기존 비교판이며 새 정본은 [보리 6장](boards/bori.webp)에서 확인 |
+| [영차 1 (이전 시안)](boards/newt-bond01.webp) | 기존 비교판이며 새 정본은 [영차 5장](boards/newt.webp)에서 확인 |
+| [딸깍 3 (이전 시안)](boards/click-bond03.webp) | 기존 비교판이며 새 정본은 [딸깍 5장](boards/click.webp)에서 확인 |
+
+[이슬 2·5편](boards/sprite.webp)의 숲과 시장처럼 장소를 알아볼 수 있게 원경을 조정했다. 겹친 잔머리는 사이에 보이는 배경까지 일부 남겼다. 딸깍 3편은 팔 사이 배경을 잘라낸 뒤 물방울을 다시 보호했다. 영차 4편의 헬멧과 방울 1편의 모자 둘레는 보호선을 좁혔다. 뭉치 4편은 머리에 붙은 등불 전체를 보호했다.
+
+**모바일 확인 범위** · Chromium 터치 에뮬레이션에서 Test Lab의 제품 VN 재생기를 사용했다. 직전 #740 `35689bd4` 기준으로 320×568, 360×640, 390×844에서 각 그림의 첫 표시 지점 57개씩을 캡처했다. 이후 대체한 짤랑·방울·영차·나비·모루·으뜸·딸깍·쪽지 v02 각 5장 및 뭉치·보리 각 6장은 실제 VN 캡처를 다시 확인해야 한다. 이미지 디코딩과 크기·대사 패널 표시·가로 넘침·페이지 오류를 검사했다. 실기기는 확인하지 않았다.
+
+**이전 구도 캡처에서 확인했던 제약** · [320×568 화면](boards/320.webp)에서 보리 1편 아래 스케치 일부가 대사·그라데이션과 겹친다. 짤랑 2편과 으뜸 1편 및 딸깍 4편, 보리 1편은 새 정본으로 바뀌었으므로 기존 캡처를 재검수 대상으로 표시했다. 인물과 이 소품의 원화 픽셀은 보호했다. 구도와 대사창은 그대로 두었다. 짤랑 2편은 새 정본의 구도를 유지했으며 실제 재생에서 소품 가림을 추가 검수한다.
+
+## 제작과 검증
+
+- [장면 설정](scenes.json)에 원본 SHA-256, 이전 제품 SHA-256·Git blob·바이트, 처리 판단과 보호 영역을 기록했다. [납품 대장](../../ART-DELIVERY.json)의 원본 참조·승인 기록·제품 ID·연결을 유지하고 변경한 파일의 바이트·SHA-256·Git blob만 갱신했다. 이슬 5장과 유지본 52장, 총 57장의 승인 제품 해시를 검사한다. 짤랑·방울·영차·나비·모루·으뜸·딸깍·쪽지 v02 각 5장 및 뭉치·보리 각 6장은 새 원본 참조와 제품 해시를 갱신했으며 `supersededFocus`·`comparisonPrevious`에 이전 설정과 비교 기준을 보존한다.
+- [처리 스크립트](render.py)는 기존 제품을 다시 압축하지 않도록 항상 납품 대장의 정본에서 시작한다. 처리한 정본은 모두 900×1600이다. 모델·외부 API·추가 이용료 없이 CPU에서 동작한다.
+- 225×400 기준 좌표를 4배로 환산한다. 장면마다 수동 분할한 `protect` 다각형을 합치고 `gaps`를 빼고 `details`를 더한다. 4px 여유를 둔 뒤 바깥으로만 거리에 따라 합성 비율을 올린다(`feather` 10 또는 기본 19px). 인물 색이 배경으로 퍼지지 않게 배경의 색에 마스크를 곱하고 같은 커널로 흐린 마스크 값으로 나눈다.
+- `depth`는 장면에서 추정한 원경 끝과 근경 시작의 y좌표다. 근경 1.3px, 중간은 원경의 55%, 원경 약·중·강은 각각 3.2·4.8·6px 가우시안 표준편차다. 높이에 따라 인접한 두 결과를 보간한다. `keep`과 `reference`는 저장하지 않는다.
+- [변경 기록](manifest.json): 모든 교체 정본을 그대로 사용하므로 별도 블러 처리 대상이 없다.
+- [제품 테스트](../../../tests/ar-product-rules/bond-cg.mjs)는 55편 지문과 57개 납품·제품 경로·서비스워커·원본 및 제품 해시를 대조한다. 성능이나 사용자 시각 승인을 대신하지 않는다.
+
+## 다시 실행하기
+
+저장소 루트에서 Python 3.12, Pillow 13.0.0(libwebp 1.6.0), NumPy 2.3.5, SciPy 1.17.0으로 실행했다. 인코더 버전이 다르면 제품 바이트가 달라질 수 있다. 기본 실행은 파일을 쓰지 않고 정본에서 재계산하여 대조한다.
+
+```sh
+F=squad/art-concepts/bond-cg/focus
+python "$F/render.py" --pilot /tmp/bond-pilot --masks /tmp/bond-masks
+python "$F/render.py"
+node --test squad/tests/ar-product-rules/unit.mjs
+# 설정 변경 후 제품과 납품 기록을 갱신할 때
+python "$F/render.py" --write
+git add squad/assets/town/story-*-bond*.webp squad/art-concepts/ART-DELIVERY.json "$F"
+node squad/tools/wiki.mjs
+node squad/tools/wiki.mjs check
+```
+
+비교판 재생성에는 Playwright, Chromium, DejaVu Sans가 필요하다. 별도 터미널에서 `python -m http.server 3021 --bind 127.0.0.1 --directory squad`를 실행한다. 아래는 같은 VN 재생기에서 기존 제품만 교체해 첫 다섯 장을 비교하는 방법이다.
+
+```sh
+R=$(mktemp -d)
+git archive 63249214ef65bd57bc1708d1d922d09019bfa2e3 'squad/assets/town/story-*-bond*.webp' | tar -x -C "$R"
+python squad/dev/vn/bond-focus.py "$R/before" --pilot --preview "$R/squad/assets/town"
+python squad/dev/vn/bond-focus.py "$R/after"
+python "$F/boards.py" "$R/squad/assets/town" "$R/before" "$R/after"
+```
+
+## 장면별 결과
+
+각 동료 이름은 비교판으로, 제품 이름은 실제 WebP로 연결된다. 이슬은 승인 기준으로만 포함했다.
+
+| 동료 | 제품 | 정본 | 처리 | 보호 대상 또는 유지 근거 |
+| --- | --- | --- | --- | --- |
+| [보리](boards/bori.webp) | [bori-bond01](../../../assets/town/story-bori-bond01.webp) | [원본](../../../art-concepts/bond-cg/v02/br_bori_bond_01-v02.jpg) | 유지 | 사용자 제공 몬스터 스케치·돋보기·약가방 |
+| [보리](boards/bori.webp) | [bori-bond02-record](../../../assets/town/story-bori-bond02-record.webp) | [원본](../../../art-concepts/bond-cg/v02/br_bori_bond_02-record-v02.jpg) | 유지 | 사용자 제공 진료실·기록지 |
+| [보리](boards/bori.webp) | [bori-bond03](../../../assets/town/story-bori-bond03.webp) | [원본](../../../art-concepts/bond-cg/v02/br_bori_bond_03-v02.jpg) | 유지 | 사용자 제공 두 팔로 끌어안은 선물·기쁨 |
+| [보리](boards/bori.webp) | [bori-bond04](../../../assets/town/story-bori-bond04.webp) | [원본](../../../art-concepts/bond-cg/v02/br_bori_bond_04-v02.jpg) | 유지 | 사용자 제공 청진기·놀란 얼굴 |
+| [보리](boards/bori.webp) | [bori-bond05](../../../assets/town/story-bori-bond05.webp) | [원본](../../../art-concepts/bond-cg/v02/br_bori_bond_05-v02.jpg) | 유지 | 사용자 제공 노을 벤치·몬스터 그림책 |
+| [보리](boards/bori.webp) | [bori-bond05-doodles](../../../assets/town/story-bori-bond05-doodles.webp) | [원본](../../../art-concepts/bond-cg/v02/br_bori_bond_05-doodles-v02.jpg) | 유지 | 사용자 제공 광장 벤치·괴물 그림책 |
+| [쪽지](boards/cat.webp) | [cat-bond01](../../../assets/town/story-cat-bond01.webp) | [원본](../../../art-concepts/bond-cg/v02/br_cat_bond_01-v02.jpg) | 유지 | 사용자 제공 배식표·빈 접시·간식 |
+| [쪽지](boards/cat.webp) | [cat-bond02](../../../assets/town/story-cat-bond02.webp) | [원본](../../../art-concepts/bond-cg/v02/br_cat_bond_02-v02.jpg) | 유지 | 사용자 제공 큰 별이 그려진 수첩 |
+| [쪽지](boards/cat.webp) | [cat-bond03](../../../assets/town/story-cat-bond03.webp) | [원본](../../../art-concepts/bond-cg/v02/br_cat_bond_03-v02.jpg) | 유지 | 사용자 제공 손을 든 쪽지·회의 계획서 |
+| [쪽지](boards/cat.webp) | [cat-bond04](../../../assets/town/story-cat-bond04.webp) | [원본](../../../art-concepts/bond-cg/v02/br_cat_bond_04-v02.jpg) | 유지 | 사용자 제공 종이비행기·꽃밭·보라색 사복 |
+| [쪽지](boards/cat.webp) | [cat-bond05](../../../assets/town/story-cat-bond05.webp) | [원본](../../../art-concepts/bond-cg/v02/br_cat_bond_05-v02.jpg) | 유지 | 사용자 제공 축제 등불·수첩을 품은 얼굴 |
+| [딸깍](boards/click.webp) | [click-bond01](../../../assets/town/story-click-bond01.webp) | [원본](../../../art-concepts/bond-cg/v02/br_click_bond_01-v02.jpg) | 유지 | 사용자 제공 카메라·활짝 웃는 표정·머리핀 |
+| [딸깍](boards/click.webp) | [click-bond02](../../../assets/town/story-click-bond02.webp) | [원본](../../../art-concepts/bond-cg/v02/br_click_bond_02-v02.jpg) | 유지 | 사용자 제공 노란 리본·광장 |
+| [딸깍](boards/click.webp) | [click-bond03](../../../assets/town/story-click-bond03.webp) | [원본](../../../art-concepts/bond-cg/v02/br_click_bond_03-v02.png) | 유지 | 사용자 제공 비·젖은 머리카락·카메라 |
+| [딸깍](boards/click.webp) | [click-bond04](../../../assets/town/story-click-bond04.webp) | [원본](../../../art-concepts/bond-cg/v02/br_click_bond_04-v02.jpg) | 유지 | 사용자 제공 생활복·탁자·엎은 카메라 |
+| [딸깍](boards/click.webp) | [click-bond05](../../../assets/town/story-click-bond05.webp) | [원본](../../../art-concepts/bond-cg/v02/br_click_bond_05-v02.jpg) | 유지 | 사용자 제공 노을 마을길·노란 리본·가방 속 사진 |
+| [으뜸](boards/eutteum.webp) | [eutteum-bond01](../../../assets/town/story-eutteum-bond01.webp) | [원본](../../../art-concepts/bond-cg/v02/br_eutteum_bond_01-v02.jpg) | 유지 | 사용자 제공 팔짱·달걀·식탁 |
+| [으뜸](boards/eutteum.webp) | [eutteum-bond02](../../../assets/town/story-eutteum-bond02.webp) | [원본](../../../art-concepts/bond-cg/v02/br_eutteum_bond_02-v02.jpg) | 유지 | 사용자 제공 퍼즐·창가·새 종이 |
+| [으뜸](boards/eutteum.webp) | [eutteum-bond03](../../../assets/town/story-eutteum-bond03.webp) | [원본](../../../art-concepts/bond-cg/v02/br_eutteum_bond_03-v02.png) | 유지 | 사용자 제공 빨간 수정 표시·펼친 기록장 |
+| [으뜸](boards/eutteum.webp) | [eutteum-bond04](../../../assets/town/story-eutteum-bond04.webp) | [원본](../../../art-concepts/bond-cg/v02/br_eutteum_bond_04-v02.png) | 유지 | 사용자 제공 필기하는 손·수첩·밤 연구실 |
+| [으뜸](boards/eutteum.webp) | [eutteum-bond05](../../../assets/town/story-eutteum-bond05.webp) | [원본](../../../art-concepts/bond-cg/v02/br_eutteum_bond_05-v02.jpg) | 유지 | 사용자 제공 내미는 계획서·송곳니 미소 |
+| [모루](boards/fox.webp) | [fox-bond01](../../../assets/town/story-fox-bond01.webp) | [정본 v02](../v02/br_fox_bond_01-v02.jpg) | 유지 | 사용자 제공 팔씨름·양손·탁자 |
+| [모루](boards/fox.webp) | [fox-bond02](../../../assets/town/story-fox-bond02.webp) | [정본 v02](../v02/br_fox_bond_02-v02.jpg) | 유지 | 사용자 제공 곰인형·손·세숫대야와 비누 |
+| [모루](boards/fox.webp) | [fox-bond03](../../../assets/town/story-fox-bond03.webp) | [정본 v02](../v02/br_fox_bond_03-v02.jpg) | 유지 | 사용자 제공 두 글러브·리본과 링 로프 |
+| [모루](boards/fox.webp) | [fox-bond04](../../../assets/town/story-fox-bond04.webp) | [정본 v02](../v02/br_fox_bond_04-v02.jpg) | 유지 | 사용자 제공 국솥·메이드복·치맛자락 |
+| [모루](boards/fox.webp) | [moru-bond05-carry](../../../assets/town/story-moru-bond05-carry.webp) | [정본 v02](../v02/br_fox_bond_05-carry-v02.jpg) | 유지 | 사용자 제공 근접 안기·손·훈련장 |
+| [뭉치](boards/mungchi.webp) | [mungchi-bond01](../../../assets/town/story-mungchi-bond01.webp) | [정본 v02](../v02/br_mungchi_bond_01-v02.jpg) | 유지 | 사용자 제공 빵 두 조각·벤치·광장 |
+| [뭉치](boards/mungchi.webp) | [mungchi-bond02-old-photo](../../../assets/town/story-mungchi-bond02-old-photo.webp) | [정본 v02](../v02/br_mungchi_bond_02-old-photo-v02.jpg) | 유지 | 사용자 제공 손에 든 사진·무대·광장 |
+| [뭉치](boards/mungchi.webp) | [mungchi-bond02-pose](../../../assets/town/story-mungchi-bond02-pose.webp) | [정본 v02](../v02/br_mungchi_bond_02-pose-v02.jpg) | 유지 | 사용자 제공 브이 포즈·전신·광장 |
+| [뭉치](boards/mungchi.webp) | [mungchi-bond03](../../../assets/town/story-mungchi-bond03.webp) | [정본 v02](../v02/br_mungchi_bond_03-v02.jpg) | 유지 | 사용자 제공 양동이·손전등·양손·야경 |
+| [뭉치](boards/mungchi.webp) | [mungchi-bond04](../../../assets/town/story-mungchi-bond04.webp) | [정본 v02](../v02/br_mungchi_bond_04-v02.jpg) | 유지 | 사용자 제공 맞잡은 손·벤치·무릎 위 모자 |
+| [뭉치](boards/mungchi.webp) | [mungchi-bond05](../../../assets/town/story-mungchi-bond05.webp) | [정본 v02](../v02/br_mungchi_bond_05-v02.jpg) | 유지 | 사용자 제공 사복·침대·손짓 |
+| [나비](boards/nabi.webp) | [nabi-bond01](../../../assets/town/story-nabi-bond01.webp) | [정본 v02](../v02/br_nabi_bond_01-v02.jpg) | 유지 | 사용자 제공 벤치·옆얼굴·광장 |
+| [나비](boards/nabi.webp) | [nabi-bond02](../../../assets/town/story-nabi-bond02.webp) | [정본 v02](../v02/br_nabi_bond_02-v02.jpg) | 유지 | 사용자 제공 벤치·손가락·자연광 |
+| [나비](boards/nabi.webp) | [nabi-bond03](../../../assets/town/story-nabi-bond03.webp) | [정본 v02](../v02/br_nabi_bond_03-v02.jpg) | 유지 | 사용자 제공 책상·서운한 눈·머리카락 |
+| [나비](boards/nabi.webp) | [nabi-bond04](../../../assets/town/story-nabi-bond04.webp) | [정본 v02](../v02/br_nabi_bond_04-v02.jpg) | 유지 | 사용자 제공 펴 보이는 손·옅은 웃음 |
+| [나비](boards/nabi.webp) | [nabi-bond05](../../../assets/town/story-nabi-bond05.webp) | [정본 v02](../v02/br_nabi_bond_05-v02.jpg) | 유지 | 사용자 제공 감시탑·난간·소매·야경 |
+| [영차](boards/newt.webp) | [newt-bond01](../../../assets/town/story-newt-bond01.webp) | [정본 v02](../v02/br_newt_bond_01-v02.jpg) | 유지 | 사용자 제공 수첩·저녁 식탁·웃음 |
+| [영차](boards/newt.webp) | [newt-bond02](../../../assets/town/story-newt-bond02.webp) | [정본 v02](../v02/br_newt_bond_02-v02.jpg) | 유지 | 사용자 제공 술상·술잔·양손·정비고 |
+| [영차](boards/newt.webp) | [newt-bond03](../../../assets/town/story-newt-bond03.webp) | [정본 v02](../v02/br_newt_bond_03-v02.jpg) | 유지 | 사용자 제공 꽃 한 송이·빈 그릇·밤 마을 |
+| [영차](boards/newt.webp) | [newt-bond04](../../../assets/town/story-newt-bond04.webp) | [정본 v02](../v02/br_newt_bond_04-v02.jpg) | 유지 | 사용자 제공 공구함·손·눈물 |
+| [영차](boards/newt.webp) | [newt-bond05](../../../assets/town/story-newt-bond05.webp) | [정본 v02](../v02/br_newt_bond_05-v02.jpg) | 유지 | 사용자 제공 외출복·옷깃 꽃·광장 |
+| [방울](boards/penguin.webp) | [penguin-bond01](../../../assets/town/story-penguin-bond01.webp) | [정본 v02](../v02/br_penguin_bond_01-v02.png) | 유지 | 사용자 승인 얼굴 보정·헤드셋·무전기·손짓 |
+| [방울](boards/penguin.webp) | [penguin-bond02](../../../assets/town/story-penguin-bond02.webp) | [정본 v02](../v02/br_penguin_bond_02-v02.jpg) | 유지 | 사용자 제공 모자·뻗친 머리·헤드셋 |
+| [방울](boards/penguin.webp) | [penguin-bond03](../../../assets/town/story-penguin-bond03.webp) | [정본 v02](../v02/br_penguin_bond_03-v02.jpg) | 유지 | 사용자 제공 두 무전기와 장갑·눈가 |
+| [방울](boards/penguin.webp) | [penguin-bond04](../../../assets/town/story-penguin-bond04.webp) | [정본 v02](../v02/br_penguin_bond_04-v02.jpg) | 유지 | 사용자 제공 손짓·무전기·헤드셋 |
+| [방울](boards/penguin.webp) | [penguin-bond05](../../../assets/town/story-penguin-bond05.webp) | [정본 v02](../v02/br_penguin_bond_05-v02.jpg) | 유지 | 사용자 제공 뻗친 머리·무전기·웃음 |
+| [짤랑](boards/puppy.webp) | [puppy-bond01](../../../assets/town/story-puppy-bond01.webp) | [정본 v02](../v02/br_puppy_bond_01-v02.jpg) | 유지 | 사용자 제공 구도와 초점·양갈래 머리·청구서·가방 |
+| [짤랑](boards/puppy.webp) | [puppy-bond02](../../../assets/town/story-puppy-bond02.webp) | [정본 v02](../v02/br_puppy_bond_02-v02.jpg) | 유지 | 사용자 제공 구도와 초점·동전함·손·얼굴 |
+| [짤랑](boards/puppy.webp) | [puppy-bond03](../../../assets/town/story-puppy-bond03.webp) | [정본 v02](../v02/br_puppy_bond_03-v02.jpg) | 유지 | 사용자 제공 구도와 초점·도장판·손가락 |
+| [짤랑](boards/puppy.webp) | [puppy-bond04](../../../assets/town/story-puppy-bond04.webp) | [정본 v02](../v02/br_puppy_bond_04-v02.jpg) | 유지 | 사용자 제공 구도와 초점·동전 봉투·손·표 |
+| [짤랑](boards/puppy.webp) | [puppy-bond05](../../../assets/town/story-puppy-bond05.webp) | [정본 v02](../v02/br_puppy_bond_05-v02.jpg) | 유지 | 사용자 제공 구도와 초점·카메라·사진벽·책·진열대 |
+| [이슬](boards/sprite.webp) | [sprite-bond01](../../../assets/town/story-sprite-bond01.webp) | [원본](../../../art-concepts/bond-cg/v01/br_sprite_bond_01-v01.webp) | 제외 | 이슬 1편 제외 |
+| [이슬](boards/sprite.webp) | [sprite-bond02](../../../assets/town/story-sprite-bond02.webp) | [원본](../../../art-concepts/bond-cg/v01/br_sprite_bond_02-v01.webp) | 제외 | 이슬 2편 승인 기준 |
+| [이슬](boards/sprite.webp) | [sprite-bond03](../../../assets/town/story-sprite-bond03.webp) | [원본](../../../art-concepts/bond-cg/v01/br_sprite_bond_03-v01.webp) | 제외 | 이슬 3편 제외 |
+| [이슬](boards/sprite.webp) | [sprite-bond04](../../../assets/town/story-sprite-bond04.webp) | [원본](../../../art-concepts/bond-cg/v01/br_sprite_bond_04-v01.webp) | 제외 | 이슬 4편 비석 보존 |
+| [이슬](boards/sprite.webp) | [sprite-bond05](../../../assets/town/story-sprite-bond05.webp) | [원본](../../../art-concepts/bond-cg/v01/br_sprite_bond_05-v01.webp) | 제외 | 이슬 5편 승인 기준 |

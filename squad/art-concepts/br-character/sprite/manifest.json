@@ -2187,9 +2187,9 @@
           "productStill": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-still.webp",
             "format": "WEBP",
-            "bytes": 45180,
-            "sha256": "71d5175f106d0d2221b1a6347606ae33179bd6c5f18d0769696736a9d5328e6e",
-            "gitBlobSha": "e8361e831e8f6babb96973fddc8056f4844007f2",
+            "bytes": 45022,
+            "sha256": "d9263665a9d4ca7111cbdd128f6c928c1f7d3100ac988b8c0059306d001dfb7c",
+            "gitBlobSha": "efecbcb4b1b1bfac38cd43693ca260d3f9f9ce86",
             "dimensions": [
               360,
               640
@@ -2198,15 +2198,27 @@
             "assetKeys": [
               "product.campfire.sprite.base.still"
             ],
-            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "71d5175f106d0d2221b1a6347606ae33179bd6c5f18d0769696736a9d5328e6e",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 0,
+              "maskPixelRange": [
+                229
+              ]
+            }
           },
           "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
           "productMotion": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-product.webp",
             "format": "WEBP",
-            "bytes": 1059832,
-            "sha256": "311da9c6388c48aeeb18adaca596d9586072e163fa41da504264107a8c2c1e37",
-            "gitBlobSha": "da0920872430b4135c043d564331532220a303d1",
+            "bytes": 1040636,
+            "sha256": "72dfc52b5f19c63556a9e4b6db8d410eca51536c64ee2b33b7e1e86971cccb6f",
+            "gitBlobSha": "eabac5599c8b33b05b9ad2a4b7081fa287bd2f77",
             "dimensions": [
               360,
               640
@@ -2219,7 +2231,20 @@
             "durationMs": 3000,
             "loop": "infinite",
             "sourceSha256": "ef32742ccb912e7e25b71bed8edf597e42a22d59743329d7b408c6a6e08dac38",
-            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "311da9c6388c48aeeb18adaca596d9586072e163fa41da504264107a8c2c1e37",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 0,
+              "maskPixelRange": [
+                228,
+                234
+              ]
+            }
           }
         },
         "happy": {
@@ -2297,9 +2322,9 @@
           "productStill": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-still.webp",
             "format": "WEBP",
-            "bytes": 46372,
-            "sha256": "ead4aecdf197b0fe856ee18b966a16b5d242bfd7862b6ae9efc77742e48b6a08",
-            "gitBlobSha": "35b4a387e08606302f3928dd735842594dd9f3e6",
+            "bytes": 46184,
+            "sha256": "fc1d7f02bfc8f2affd54214b7551d5980248009b8829af20d406f3af6e8111bf",
+            "gitBlobSha": "30696fcaedc807b8493579485bd86a8bc6606d7d",
             "dimensions": [
               360,
               640
@@ -2308,15 +2333,27 @@
             "assetKeys": [
               "product.campfire.sprite.happy.still"
             ],
-            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "ead4aecdf197b0fe856ee18b966a16b5d242bfd7862b6ae9efc77742e48b6a08",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 0,
+              "maskPixelRange": [
+                229
+              ]
+            }
           },
           "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
           "productMotion": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-product.webp",
             "format": "WEBP",
-            "bytes": 1126934,
-            "sha256": "22e0c936dc9c7b3dd3f6330a530f8f1aefb1d61831b23ea71f7e3ad25d24c7cb",
-            "gitBlobSha": "38ef97b8b32da02917dfbb38477674869f8cc118",
+            "bytes": 1103280,
+            "sha256": "8c1354a80c99f874efda4e73f6928ad7eb8018ffd9245ae7bc015f77d2d955bf",
+            "gitBlobSha": "354915fd5baee71365794348ee3fa123a1de7e20",
             "dimensions": [
               360,
               640
@@ -2329,7 +2366,20 @@
             "durationMs": 3000,
             "loop": "infinite",
             "sourceSha256": "f42c70d80142c73a269f7a6a6325da1fa8c60bd1e806b552f9a9f9d384e3f3bc",
-            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "22e0c936dc9c7b3dd3f6330a530f8f1aefb1d61831b23ea71f7e3ad25d24c7cb",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 0,
+              "maskPixelRange": [
+                226,
+                239
+              ]
+            }
           }
         },
         "sad": {
@@ -2407,9 +2457,9 @@
           "productStill": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-still.webp",
             "format": "WEBP",
-            "bytes": 37588,
-            "sha256": "bc07b7e8774d674c3a8d6530b2fadc62c3240280d258b59d58e0c8e0771f003d",
-            "gitBlobSha": "559681239d1f494d3c413eeb962ff3436971e134",
+            "bytes": 37518,
+            "sha256": "b3d3b1a07edcbb262c76082f8dc35cb4a0d12930673250d1dc08e14f6293f01c",
+            "gitBlobSha": "f54de42b446245589a596d7bdd32137329b7791e",
             "dimensions": [
               360,
               640
@@ -2418,15 +2468,27 @@
             "assetKeys": [
               "product.campfire.sprite.sad.still"
             ],
-            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "bc07b7e8774d674c3a8d6530b2fadc62c3240280d258b59d58e0c8e0771f003d",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 0,
+              "maskPixelRange": [
+                243
+              ]
+            }
           },
           "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
           "productMotion": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-product.webp",
             "format": "WEBP",
-            "bytes": 868830,
-            "sha256": "e0f877bfbda3dd0c780a85cee7954486a83788886ae040c4c8059fe802e6043e",
-            "gitBlobSha": "551d21105d3adbc021c5fe4d7ee1cc2a572081c5",
+            "bytes": 857056,
+            "sha256": "27cfdad6299c674b8c34ae5b03030af9936a223e955f6125038afc64a7ed1279",
+            "gitBlobSha": "1d31733a891e8a20031d4978148147d4eb881e77",
             "dimensions": [
               360,
               640
@@ -2439,7 +2501,20 @@
             "durationMs": 3000,
             "loop": "infinite",
             "sourceSha256": "439cac833e47e15afabc8653a7c3abfaa3aea3650c60854c51cb6908c90b1069",
-            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "e0f877bfbda3dd0c780a85cee7954486a83788886ae040c4c8059fe802e6043e",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 0,
+              "maskPixelRange": [
+                243,
+                253
+              ]
+            }
           }
         },
         "serious": {
@@ -2517,9 +2592,9 @@
           "productStill": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-still.webp",
             "format": "WEBP",
-            "bytes": 41936,
-            "sha256": "8b02b827d08df4957f8275d4e3643d74b535b121f22d17af1a1f2a661f6ac1da",
-            "gitBlobSha": "dd3871b2e97f75e91c3d4cd8dbc3bf8732874ebb",
+            "bytes": 41884,
+            "sha256": "2f5bf2fc1f9d6f5da68b21320351075d45537dc7925d6a76d61c6383c80ad1b2",
+            "gitBlobSha": "0c18d91af72f39c27f1ca937041974011d2f511d",
             "dimensions": [
               360,
               640
@@ -2528,15 +2603,27 @@
             "assetKeys": [
               "product.campfire.sprite.serious.still"
             ],
-            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "8b02b827d08df4957f8275d4e3643d74b535b121f22d17af1a1f2a661f6ac1da",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 0,
+              "maskPixelRange": [
+                193
+              ]
+            }
           },
           "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
           "productMotion": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-product.webp",
             "format": "WEBP",
-            "bytes": 952778,
-            "sha256": "38aec18593b7ce64a60a3699c89704ad9ad57891892e4ab2e5c2d98660957107",
-            "gitBlobSha": "7fdc392b956d7f26aa90fe686fddb4d95739f575",
+            "bytes": 943954,
+            "sha256": "aa45c00bcc8957dc970eef3228990e6b3a2c21c33eb0787fae2979a3e2064929",
+            "gitBlobSha": "47a35f1d6ab52f9cd57e93d14f96c156fb072e38",
             "dimensions": [
               360,
               640
@@ -2549,7 +2636,20 @@
             "durationMs": 3000,
             "loop": "infinite",
             "sourceSha256": "13c8a7ba98871379a6c7a6fb2e3bdc0121441488e8e3d444de76be200dbe86a1",
-            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "38aec18593b7ce64a60a3699c89704ad9ad57891892e4ab2e5c2d98660957107",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 0,
+              "maskPixelRange": [
+                191,
+                201
+              ]
+            }
           }
         },
         "signature": {
@@ -2627,9 +2727,9 @@
           "productStill": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-still.webp",
             "format": "WEBP",
-            "bytes": 46430,
-            "sha256": "b0aadc9c909cf01d9ada188a9a014f7700ea134bc63b4f9f06064e2669e7dd01",
-            "gitBlobSha": "543ef86713ba605b8ad54a2221a50a9ab36c57ec",
+            "bytes": 46378,
+            "sha256": "f019c1ec4d0d65cd7d319d434f1e76626b59095e46a57d66b1be5ec210f97358",
+            "gitBlobSha": "4f0f1ffaf2a341993b306ca8d946f7f3ed8234f9",
             "dimensions": [
               360,
               640
@@ -2638,15 +2738,27 @@
             "assetKeys": [
               "product.campfire.sprite.signature.still"
             ],
-            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "b0aadc9c909cf01d9ada188a9a014f7700ea134bc63b4f9f06064e2669e7dd01",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 8,
+              "maskPixelRange": [
+                219
+              ]
+            }
           },
           "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
           "productMotion": {
             "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-product.webp",
             "format": "WEBP",
-            "bytes": 1106524,
-            "sha256": "9282a0e416dcda7bde9470ff5ec96b70e660a4e30168555bd22e5548c23d1ea5",
-            "gitBlobSha": "2b675b53e2bb0b789c36c218bbead3c5d681f1f7",
+            "bytes": 1084120,
+            "sha256": "de293e35bb7453c846e0d757c2053ce81394ea05fcbef2409b7a065470b1ac70",
+            "gitBlobSha": "a0c02b4ca7c0584489c2de40528579fd924149dc",
             "dimensions": [
               360,
               640
@@ -2659,7 +2771,20 @@
             "durationMs": 3000,
             "loop": "infinite",
             "sourceSha256": "cb48c78f87c4501c2e11c4fd033a4e59c9877a1dcbaa79883a661f06d74d2e5a",
-            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER. 2026-12-27 제품 표시용 하단 별 잔여 알파만 정리; VP8 색상과 마스크 밖 RGBA 동일.",
+            "indicatorCleanup": {
+              "date": "2026-12-27",
+              "beforeSha256": "9282a0e416dcda7bde9470ff5ec96b70e660a4e30168555bd22e5548c23d1ea5",
+              "mask": "detached lower-right star; alpha-only, no RGB recompression",
+              "vp8ColorBitstreamExact": true,
+              "rgbaOutsideMaskExact": true,
+              "alphaForegroundExact": true,
+              "threshold": 8,
+              "maskPixelRange": [
+                213,
+                220
+              ]
+            }
           }
         }
       }
@@ -3178,11 +3303,11 @@
   "bondCgCanon": {
     "status": "APPROVED_CANONICAL_ART_REFERENCE",
     "date": "2026-12-27",
-    "userDecision": "이건 인연용 (2026-12-27 사용자 제공 5장; 01~04 재확인, 05 신규 원본 교체)",
+    "userDecision": "2026-12-27 사용자 01~04 정본 재확인; 05는 별 수정·아웃포커싱된 2026-12-26 승인 원본으로 되돌림",
     "scope": "이슬 인연 01~05 서사 그림 사용자 제공 정본",
     "productApplied": true,
     "referenceOnly": false,
-    "rule": "900×1600 배포 파생은 원본을 자르거나 늘리지 않고 가운데 정렬. 장면별 연결은 ART-DELIVERY.json 참조.",
+    "rule": "배포 파생만 원본 비율 유지 9:16 크롭 후 Lanczos 900×1600·WebP q95(700KB 이하). 얼굴·손·주요 소품 보존. 05는 별 없는 어제 아웃포커싱 원본 상하 전체 보존. 채택 원본과 이력은 별도 보존. 장면 연결은 ART-DELIVERY.json 참조.",
     "entries": [
       {
         "sceneId": "br_sprite_bond_01",
@@ -3212,7 +3337,27 @@
         },
         "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
         "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치",
-        "productAssetKey": "scene.br_sprite_bond_01.cg.main"
+        "productAssetKey": "scene.br_sprite_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-sprite-bond01.webp",
+          "sourceSha256": "9d330380b114bab9a8cdf35236cc22f9913a010ffdcdc25d950e2c7f45128aee",
+          "nativeCrop": [
+            148,
+            0,
+            821.3125,
+            1197
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WEBP quality 95",
+          "bytes": 476338,
+          "sha256": "2d3100beb499833a9a615a58bbd1d5a9d672cd1ba75380055e4e7be07c62173f",
+          "gitBlobSha": "f2a8465fd4b3ae1e692b83f9df4808c69fc5281d",
+          "psnrDbVsResampledCrop": 40.99,
+          "method": "비율 유지 9:16 크롭 → Lanczos 900×1600; 여백·재생성·원본 변경 없음. 05는 하단으로 표시 표식 제외."
+        }
       },
       {
         "sceneId": "br_sprite_bond_02",
@@ -3253,7 +3398,27 @@
           "reason": "사용자가 후속 배경 블러 버전 제공"
         },
         "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치; 2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치",
-        "productAssetKey": "scene.br_sprite_bond_02.cg.main"
+        "productAssetKey": "scene.br_sprite_bond_02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-sprite-bond02.webp",
+          "sourceSha256": "7c78755d8180af72ab42c6967aba99d0778c91ca6a31e967214728aa42d64ebd",
+          "nativeCrop": [
+            80,
+            0,
+            944.0,
+            1536
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WEBP quality 95",
+          "bytes": 496946,
+          "sha256": "cd2569f444f87ff1486c2d5064efa3bb7f64458d413411dc1826ed933f3da35a",
+          "gitBlobSha": "a0592e4541c6a30e70e3ccf8db7dff3085c3e4d3",
+          "psnrDbVsResampledCrop": 41.18,
+          "method": "비율 유지 9:16 크롭 → Lanczos 900×1600; 여백·재생성·원본 변경 없음. 05는 하단으로 표시 표식 제외."
+        }
       },
       {
         "sceneId": "br_sprite_bond_03",
@@ -3283,7 +3448,27 @@
         },
         "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
         "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치",
-        "productAssetKey": "scene.br_sprite_bond_03.cg.main"
+        "productAssetKey": "scene.br_sprite_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-sprite-bond03.webp",
+          "sourceSha256": "360f91098f9057fb15ac482fad9b7a05a32e467260369d77ea930d147e1b85f3",
+          "nativeCrop": [
+            70,
+            0,
+            747.8125,
+            1205
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WEBP quality 95",
+          "bytes": 405380,
+          "sha256": "cec9cb5e768bbe61b46b5304952e28e056287535b3a2574e47776108ff272b87",
+          "gitBlobSha": "6b61fcbeb55df9cda0f42fe75565bbdbf5d02a14",
+          "psnrDbVsResampledCrop": 41.65,
+          "method": "비율 유지 9:16 크롭 → Lanczos 900×1600; 여백·재생성·원본 변경 없음. 05는 하단으로 표시 표식 제외."
+        }
       },
       {
         "sceneId": "br_sprite_bond_04",
@@ -3313,7 +3498,27 @@
         },
         "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
         "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치",
-        "productAssetKey": "scene.br_sprite_bond_04.cg.main"
+        "productAssetKey": "scene.br_sprite_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-sprite-bond04.webp",
+          "sourceSha256": "b9f087c9d35017e151e3e76437a8081b24f9d64ef7fb400b052a1dee893739ca",
+          "nativeCrop": [
+            113,
+            0,
+            794.75,
+            1212
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WEBP quality 95",
+          "bytes": 579594,
+          "sha256": "20d6d76a095edba81d0b541dd2770915e545e8191433b7dd7928aba81ed5f30b",
+          "gitBlobSha": "2f38a86f50968082161f0b52cedd31611118570c",
+          "psnrDbVsResampledCrop": 41.08,
+          "method": "비율 유지 9:16 크롭 → Lanczos 900×1600; 여백·재생성·원본 변경 없음. 05는 하단으로 표시 표식 제외."
+        }
       },
       {
         "sceneId": "br_sprite_bond_05",
@@ -3323,55 +3528,82 @@
         "referenceOnly": false,
         "productApplied": true,
         "dimensions": [
-          756,
-          1344
+          754,
+          1306
         ],
         "mode": "RGB",
-        "bytes": 1359734,
-        "sha256": "ccd7671d99aa6958eec37ce63d682ec7b60e0cb9c8320e298f845c12a12e782e",
-        "gitBlobSha": "123d5d68a347752d690c00adb37798759d312ddb",
+        "bytes": 1058304,
+        "sha256": "526ae84f9790d4961ad5e5383dc50370fdaa8c1755fa89fd102293383806e039",
+        "gitBlobSha": "2b7bf5d6b567a53e4024df788e5395d25cf5d276",
         "encoding": "WebP lossless (VP8L)",
         "sourceOriginal": {
-          "filename": "7c80ce32-ea04-49b9-b506-a4ab1200ae9a-1_all_175763.png",
+          "filename": "1000100298(1).png",
+          "dimensions": [
+            754,
+            1306
+          ],
+          "bytes": 2016959,
+          "sha256": "5fd4983760107773b76aaca4be2c5be2bef556b0bd5c3bb5cbce879d37385cfd",
+          "storage": "user-provided original PNG (Library)"
+        },
+        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
+        "revisionNote": "2026-12-27 사용자 정정: 어제 별 수정 및 아웃포커싱 원본으로 복귀. 876d75f Git blob 원본 그대로.",
+        "previousCanon": {
+          "sourceOriginal": {
+            "filename": "7c80ce32-ea04-49b9-b506-a4ab1200ae9a-1_all_175763.png",
+            "dimensions": [
+              756,
+              1344
+            ],
+            "bytes": 2356281,
+            "sha256": "bedde2442cbf5d298c259685d029d52f8f7b91701af81bff8b4d63b78338c293",
+            "storage": "user-provided original PNG (Library)"
+          },
+          "file": "../../bond-cg/v01/br_sprite_bond_05-v01.webp",
           "dimensions": [
             756,
             1344
           ],
-          "bytes": 2356281,
-          "sha256": "bedde2442cbf5d298c259685d029d52f8f7b91701af81bff8b4d63b78338c293",
-          "storage": "user-provided original PNG (Library)"
+          "bytes": 1359734,
+          "sha256": "ccd7671d99aa6958eec37ce63d682ec7b60e0cb9c8320e298f845c12a12e782e",
+          "gitBlobSha": "123d5d68a347752d690c00adb37798759d312ddb",
+          "revisionNote": "2026-12-27 사용자 후속 정본으로 교체; 원본 PNG와 RGB 픽셀 일치, 원본의 표식 포함 구도 그대로",
+          "ref": "f690eb711fe8033a28a4601ebabae931365e5f00",
+          "reason": "2026-12-27 사용자 정정: 어제 별 수정·아웃포커싱 승인 원본으로 되돌림"
         },
-        "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
-        "revisionNote": "2026-12-27 사용자 후속 정본으로 교체; 원본 PNG와 RGB 픽셀 일치, 원본의 표식 포함 구도 그대로",
-        "previousCanon": {
-          "sourceOriginal": {
-            "filename": "1000100298(1).png",
-            "dimensions": [
-              754,
-              1306
-            ],
-            "bytes": 2016959,
-            "sha256": "5fd4983760107773b76aaca4be2c5be2bef556b0bd5c3bb5cbce879d37385cfd",
-            "storage": "user-provided original PNG (Library)"
-          },
-          "file": "../../bond-cg/v01/br_sprite_bond_05-v01.webp",
-          "sha256": "526ae84f9790d4961ad5e5383dc50370fdaa8c1755fa89fd102293383806e039",
-          "gitBlobSha": "2b7bf5d6b567a53e4024df788e5395d25cf5d276",
-          "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치",
-          "supersededSourceOriginal": {
-            "filename": "1000100298.png",
-            "dimensions": [
-              754,
-              1306
-            ],
-            "bytes": 2432552,
-            "sha256": "e4d3e5a527f0e7af38afbc13e130d6d7d0c334eebe0c22ffa046aafda5279c00",
-            "storage": "user-provided original PNG (Library)",
-            "reason": "사용자가 후속 배경 블러 버전 제공"
-          },
-          "reason": "2026-12-27 사용자가 새 빵 장면 PNG 제공"
+        "productAssetKey": "scene.br_sprite_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-sprite-bond05.webp",
+          "sourceSha256": "526ae84f9790d4961ad5e5383dc50370fdaa8c1755fa89fd102293383806e039",
+          "nativeCrop": [
+            9.6875,
+            0,
+            744.3125,
+            1306
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WEBP quality 95",
+          "bytes": 372320,
+          "sha256": "9540e218de06210749859cfcb944d248db77a2e1045d60b9b93d6c598bf6e6b0",
+          "gitBlobSha": "ed2585e8123b4dc237ec999e6dc258a4267544ab",
+          "psnrDbVsResampledCrop": 43.17,
+          "method": "별 수정·아웃포커싱된 어제 정본의 비율 유지 9:16 좌우 9.6875px 크롭 → Lanczos 900×1600; 상하 전체 보존, 여백·재생성 없음."
         },
-        "productAssetKey": "scene.br_sprite_bond_05.cg.main"
+        "supersededSourceOriginal": {
+          "filename": "1000100298.png",
+          "dimensions": [
+            754,
+            1306
+          ],
+          "bytes": 2432552,
+          "sha256": "e4d3e5a527f0e7af38afbc13e130d6d7d0c334eebe0c22ffa046aafda5279c00",
+          "storage": "user-provided original PNG (Library)",
+          "reason": "사용자가 후속 배경 블러 버전 제공"
+        },
+        "sourceRef": "876d75f38398d4510a698fa985c8f17201d0b37b"
       }
     ]
   },

@@ -3224,5 +3224,286 @@
         "serious"
       ]
     }
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-27",
+    "userDecision": "2026-12-27 사용자가 모루 인연 5장 #740 교체 지시",
+    "scope": "모루 인연 원화 및 제품 파생본",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "사용자 JPEG 원본을 v02에 그대로 보존. 기존 제품 ID·서사·공개 조건 보존. 900×1600 WebP, 제공된 초점·색·구도 유지.",
+    "entries": [
+      {
+        "sceneId": "br_fox_bond_01",
+        "variant": "fox-bond01",
+        "title": "두 손 써도 돼요",
+        "file": "../../bond-cg/v02/br_fox_bond_01-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 520510,
+        "sha256": "e2dea4ff8708015a4c46d237c62bbb91cfd48692efd07561dc0fb4cce3db69ff",
+        "gitBlobSha": "a1e947cfbb32d7b78e2d19e4e6bf016c9455810b",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_fox_bond_01-v01.webp",
+          "recordId": "br_fox_bond_01",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-fox-bond01.webp",
+          "mime": "image/webp",
+          "bytes": 327484,
+          "sha256": "bd43daadc674c5cf1023f5df0fd7cd0f39fc3361d753d87e261645d0d70909c3",
+          "gitBlobSha": "ebff8c7d2a9348393f868143ce1ad890e13386fa",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_fox_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-fox-bond01.webp",
+          "sourceSha256": "e2dea4ff8708015a4c46d237c62bbb91cfd48692efd07561dc0fb4cce3db69ff",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 321996,
+          "sha256": "1caa5c21a148679b89740634454f17cd0c717824de28d832d7870d9e1bb3e9ec",
+          "gitBlobSha": "93a18d85e166da91c891eef1b95bfb384d56eb76",
+          "psnrDbVsResampledCrop": 43.0,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_fox_bond_02",
+        "variant": "fox-bond02",
+        "title": "내 거예요",
+        "file": "../../bond-cg/v02/br_fox_bond_02-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 635600,
+        "sha256": "56585efc13e2a34bfa3dc7f9ce7bd08937de55c0e1d4f961a1abcdd5eacfdab0",
+        "gitBlobSha": "73b2424eefa417b0ecf0debd07c5a02bedd02cd5",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_fox_bond_02-v01.webp",
+          "recordId": "br_fox_bond_02",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-fox-bond02.webp",
+          "mime": "image/webp",
+          "bytes": 394048,
+          "sha256": "12b29f6cc47866c1688eb26080c3584e9057d2f9bc5368613eee2d21c26f6408",
+          "gitBlobSha": "1c70537c4993135375fe161f69225ad7dc054598",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_fox_bond_02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-fox-bond02.webp",
+          "sourceSha256": "56585efc13e2a34bfa3dc7f9ce7bd08937de55c0e1d4f961a1abcdd5eacfdab0",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 415522,
+          "sha256": "456b26663616ce9e165683d9d518c4bfc95551542b0b2288e9e14ce3eab805a7",
+          "gitBlobSha": "8589b0fad81aca2611bbdaac03bc2d8945ac859f",
+          "psnrDbVsResampledCrop": 42.23,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_fox_bond_03",
+        "variant": "fox-bond03",
+        "title": "한 대라도 맞히면",
+        "file": "../../bond-cg/v02/br_fox_bond_03-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1046,
+          1860
+        ],
+        "mode": "RGB",
+        "bytes": 380365,
+        "sha256": "f26fd6f477460b1d03ecad43fae4a37bb5fd63dc34b8ca973bcf300e34577a5e",
+        "gitBlobSha": "05ab1819b22ae17c899e499e0176112e0ff21378",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_fox_bond_03-v01.webp",
+          "recordId": "br_fox_bond_03",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-fox-bond03.webp",
+          "mime": "image/webp",
+          "bytes": 260660,
+          "sha256": "5f6b9ab943610c78985820573f67e016a2a93c5f0abce135ffb266c56dc024b3",
+          "gitBlobSha": "f14cbf4656f481bb3750a9cade53a76611b2d762",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_fox_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-fox-bond03.webp",
+          "sourceSha256": "f26fd6f477460b1d03ecad43fae4a37bb5fd63dc34b8ca973bcf300e34577a5e",
+          "nativeCrop": [
+            0.0,
+            0.2222222222221717,
+            1046.0,
+            1859.7777777777778
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 236796,
+          "sha256": "c9bb7c9b72a21805035e28ab254d6c8f88102c4cc301a263d743d87b1e1e1e6d",
+          "gitBlobSha": "7c1e86f6e4143cd8dac491046736fbb8c27d3942",
+          "psnrDbVsResampledCrop": 44.15,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_fox_bond_04",
+        "variant": "fox-bond04",
+        "title": "새로운 유니폼",
+        "file": "../../bond-cg/v02/br_fox_bond_04-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 551887,
+        "sha256": "33a7812b3a4f0a6beb0051537e32c4eed4617faf6dd7ee8a133b45227a094d66",
+        "gitBlobSha": "ca9b68b18128d036740e84231764c19cb44077f8",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_fox_bond_04-v01.webp",
+          "recordId": "br_fox_bond_04",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-fox-bond04.webp",
+          "mime": "image/webp",
+          "bytes": 304954,
+          "sha256": "4044845e600431383d6e78fd4543b3d18b81dd130230d47a22321b60f13163f6",
+          "gitBlobSha": "f782c7a55e5d7e69aa5f42ef87492a63b1841e75",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_fox_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-fox-bond04.webp",
+          "sourceSha256": "33a7812b3a4f0a6beb0051537e32c4eed4617faf6dd7ee8a133b45227a094d66",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 338484,
+          "sha256": "efc197b2165db9edc6f2ed608b6e93843c68e74f8aa11582dc5ec74711eb0280",
+          "gitBlobSha": "8fb06e6eaca138c7e7f2a2780ffe2a51bb2f72b9",
+          "psnrDbVsResampledCrop": 42.61,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_fox_bond_05",
+        "variant": "moru-bond05-carry",
+        "title": "소원 하나",
+        "file": "../../bond-cg/v02/br_fox_bond_05-carry-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 446586,
+        "sha256": "3df631b418d3432b081483fbbc8e09f83be5d4c04cb1d00d99e043c8d802c47e",
+        "gitBlobSha": "68387ccc4f640c4af3fc0b54b9147c7999e4e13e",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/moru-bond05-carry-v02.webp",
+          "recordId": "br_fox_bond_05",
+          "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-moru-bond05-carry.webp",
+          "mime": "image/webp",
+          "bytes": 126876,
+          "sha256": "0c55da21e4d72516f94ad063620192ac45e5001d14087d64d2274c236ac37dfc",
+          "gitBlobSha": "4b19ad7773842bb3f1777bddd97c4ac675aacc12",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_fox_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-moru-bond05-carry.webp",
+          "sourceSha256": "3df631b418d3432b081483fbbc8e09f83be5d4c04cb1d00d99e043c8d802c47e",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 275314,
+          "sha256": "5ce4954bf0837ddf8497196b10ccac8b0fb6412cd18a7e49914d76afa21f36f2",
+          "gitBlobSha": "e9106c4cb3cb3f8fe458807c558c7c9f7d4af0af",
+          "psnrDbVsResampledCrop": 42.9,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      }
+    ]
   }
 }
