@@ -604,3 +604,39 @@ test('melee reach and knockback are real, staggered, forward only, and exclude b
   assert.ok(s.activate(src,ab).ok);
   assert.ok(s.entity(foe).hp<100);assert.equal(s.entity(foe).z,12);
 });
+
+test('Nabi re-aims every straight burst shot when the target or shooter moves, without homing',()=>{
+  for(const move of ['stationary','target','shooter']){
+    const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7}),ab='l2ability:ally-hero-nabi';
+    const src=s.spawn(hr2spec('hero','ally',0,0,{attack:1,abilities:[{ability:ab,auto:false}]}));
+    const f=s.spawn(hr2spec('foe','enemy',0,20,{hp:1000,maxHp:1000}));
+    assert.ok(s.activate(src,ab,{targetId:f}).ok);
+    for(let i=0;i<14;i++){s.step();s.drainEvents();}
+    if(move==='target')s.place(f,2,20);if(move==='shooter')s.place(src,2,0);
+    const copy=restoreL2Session({catalog:C.l2,snapshot:s.snapshot()});
+    for(let i=0;i<160;i++){s.step();copy.step();assert.equal(s.digest(),copy.digest());assert.deepEqual(s.drainEvents(),copy.drainEvents());}
+    assert.equal(s.ledger()[src].byAbility[ab].hits,8,move);
+    assert.equal(s.snapshot().work,0);
+  }
+  const d=C.l2.require('l2ability','l2ability:ally-hero-nabi').data;
+  assert.equal(d.burst.count,8);assert.equal(d.burst.interval.value,.35);assert.equal(d.delivery.homing,undefined);
+  assert.equal(d.burst.reaim,true);
+  assert.equal(C.l2.require('l2ability','l2ability:ally-basic-nabi').data.burst.reaim,undefined);
+});
+
+test('Nabi picks the strongest remaining forward target and skips empty launches; no queued projectile leak',()=>{
+ for(const replacement of [false,true]) {
+   const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7}),ab='l2ability:ally-hero-nabi';
+   const src=s.spawn(hr2spec('hero','ally',0,0,{attack:1,abilities:[{ability:ab,auto:false}]}));
+   const f=s.spawn(hr2spec('foe','enemy',0,20,{hp:3,maxHp:3}));
+   const weak=replacement?s.spawn(hr2spec('foe','enemy',-3,15,{hp:50,maxHp:50})):null;
+   const strong=replacement?s.spawn(hr2spec('foe','enemy',3,20,{hp:1000,maxHp:1000})):null;
+   const behind=s.spawn(hr2spec('foe','enemy',0,-4,{hp:2000,maxHp:2000}));
+   assert.ok(s.activate(src,ab,{targetId:f}).ok);
+   hr2step(s,180);
+   assert.equal(s.ledger()[src].byAbility[ab].hits,replacement?8:1);
+   if(replacement){assert.ok(s.entity(strong).hp<1000);assert.equal(s.entity(weak).hp,50);}
+   assert.equal(s.entity(behind).hp,2000);
+   assert.equal(s.snapshot().work,0);
+ }
+});

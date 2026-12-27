@@ -86,7 +86,7 @@ export const l2 = [
   // Main-kit attacks. Ability/visual IDs are content metadata; no character switch in Battle Runtime.
   cone('hero-mungchi', 6, 2, 'HEROES'),
   healing('hero-bori', 6, 1, 'HEROES'),
-  aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35) }, delivery: projectile(120, 40) }, 'HEROES'),
+  aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35), reaim:true }, delivery: projectile(120, 40) }, 'HEROES'),
   // CD-HR2 2026-12-21: 모루 keeps the push only. The stun is removed from the captain strike.
   cone('hero-fox', 9, 5, 'HEROES', ['l2effect:direct', E('fox-finisher-push')]),
   ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: near('point'), delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),

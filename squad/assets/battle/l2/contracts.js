@@ -172,6 +172,7 @@ function semanticAbility(a, { get, fail }) {
     fail('period.value', 'RANGE', 'sustained scheduled work exceeds ' + MAX_SUSTAINED_WORK + ' records at attack speed 1');
   if ((a.burst.count > 1) !== (a.burst.interval.value > 0)) fail('burst.interval', 'COMBINATION', 'burst interval must be positive iff count > 1');
   if (a.burst.count > 1 && !tickOk(a.burst.interval.value)) fail('burst.interval.value', 'RANGE', 'burst interval must be at least one step');
+  if (a.burst.reaim === true && (mode !== 'target' || d !== 'projectile' || a.filter !== 'hostile' || a.burst.count <= 1 || a.delivery.homing)) fail('burst.reaim', 'COMBINATION', 'reaim is for straight hostile target bursts');
   if (d === 'projectile') {
     const p = a.delivery;
     if (mode === 'self') fail('targeting.mode', 'COMBINATION', 'projectile cannot be self-targeted');
@@ -246,7 +247,7 @@ export const l2Contracts = Object.freeze({
         // S9 (rules 6): lane is checked by laneProblem (fixed keys/ranges) so the same rule serves compile and restore.
         volley: obj({ count: countMax(64), spreadDeg: num({ min: 0, max: 180 }), lane: opt({ type: 'object', fields: {
           from: enm(['body', 'fixed']), pad: opt(num({ min: -1e9, max: 1e9 })), half: opt(num({ min: -1e9, max: 1e9 })), jitter: num({ min: -1e9, max: 1e9 }), sweep: opt(num({ min: -1e9, max: 1e9 })) } }) }),
-        burst: obj({ count: countMax(64), interval: q('Sec') }),
+        burst: obj({ count: countMax(64), interval: q('Sec'), reaim: opt({ type: 'boolean' }) }),
         delivery: rule('l2delivery'), shape: rule('l2shape'),
         effects: { type: 'array', min: 1, max: 16, items: { type: 'ref', namespace: 'l2effect' } },
         chain: opt(obj({ jumps: countMax(16), range: len(), falloff: num({ min: 0, max: 1 }) })),
