@@ -652,7 +652,7 @@ file:squad/art-concepts/bond-cg/focus/boards/mungchi-bond01.webp		art-source-tre
 file:squad/art-concepts/bond-cg/focus/boards/mungchi.webp		art-source-tree	a0d5da81ad6db662fc2199f6c376c9196a15a8d5	-
 file:squad/art-concepts/bond-cg/focus/boards/nabi.webp		art-source-tree	bda0b25734b630e6dd35847253bc803fc0e5ec16	-
 file:squad/art-concepts/bond-cg/focus/boards/newt-bond01.webp		art-source-tree	201862623190b3292dbb79d22e8e1f3468fe8e9c	-
-file:squad/art-concepts/bond-cg/focus/boards/newt.webp		art-source-tree	b3b60c5853af1d4223cc1ac247334713e34099fb	-
+file:squad/art-concepts/bond-cg/focus/boards/newt.webp		art-source-tree	6dd7fd35b63ef674acdcb29a05fa6333b26828b4	-
 file:squad/art-concepts/bond-cg/focus/boards/penguin.webp		art-source-tree	eaf7a44710c1241c86a67f8da03bbcc1c81e51e7	-
 file:squad/art-concepts/bond-cg/focus/boards/puppy.webp		art-source-tree	6ddae05b590da984731eed2c9f0095930696e337	-
 file:squad/art-concepts/bond-cg/focus/boards/sprite.webp		art-source-tree	61bb3b0ad983ce3018950ab99eb960533e0365c4	-
@@ -708,6 +708,11 @@ file:squad/art-concepts/bond-cg/v01/br_sprite_bond_02-v01.webp		art-source-tree	
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_03-v01.webp		art-source-tree	e40b29e759d3ec19ef0a6ee1200eb2d2a15ec25e	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_04-v01.webp		art-source-tree	307a71fa316579978a99c8cc8e543bc524548756	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_05-v01.webp		art-source-tree	2b7bf5d6b567a53e4024df788e5395d25cf5d276	-
+file:squad/art-concepts/bond-cg/v02/br_nabi_bond_01-v02.jpg		art-source-tree	0e15dc4b6d8367407d34cc05ff315f5e4b79c541	-
+file:squad/art-concepts/bond-cg/v02/br_nabi_bond_02-v02.jpg		art-source-tree	df3bbd854bfe8348b5586bb690de344963a40161	-
+file:squad/art-concepts/bond-cg/v02/br_nabi_bond_03-v02.jpg		art-source-tree	f2e2e44b46dc253a7dbf2afa797ff44ee8234633	-
+file:squad/art-concepts/bond-cg/v02/br_nabi_bond_04-v02.jpg		art-source-tree	41c82a1c223001185f168bcc37a96e480d94874a	-
+file:squad/art-concepts/bond-cg/v02/br_nabi_bond_05-v02.jpg		art-source-tree	79f516c18c58c8c9a661670b57ec58334de7647d	-
 file:squad/art-concepts/bond-cg/v02/br_newt_bond_01-v02.jpg		art-source-tree	1ebd6429b270871b61a90b8adfa09da8cd2b12b9	-
 file:squad/art-concepts/bond-cg/v02/br_newt_bond_02-v02.jpg		art-source-tree	9d774dd78d7d6306fa9264d24c40cc0c6493ccdc	-
 file:squad/art-concepts/bond-cg/v02/br_newt_bond_03-v02.jpg		art-source-tree	7cc38990e9a4350eb600727d1adf0187e99fd958	-
@@ -2229,16 +2234,16 @@ file:squad/assets/town/story-mungchi-bond03.webp	approved:scene.br_mungchi_bond_
 file:squad/assets/town/story-mungchi-bond04.webp	approved:scene.br_mungchi_bond_04.cg.main,delivery:ap-vn.cg.mungchi-bond04.c9719ef22048,product.assets.town.story-mungchi-bond04	product-export	f003c3cd8c690aae6e2507216d327c421ebaa63c	delivery:ap-vn.cg.mungchi-bond04.c9719ef22048
 file:squad/assets/town/story-mungchi-bond05.webp	approved:scene.br_mungchi_bond_05.cg.main,delivery:ap-vn.cg.mungchi-bond05.86923548386d,product.assets.town.story-mungchi-bond05	product-export	08b495a12ddc593ac9c603715f6ecc32a387d2b5	delivery:ap-vn.cg.mungchi-bond05.86923548386d
 file:squad/assets/town/story-mungchi-join-motion.webp		asset-outside-export	fe6fa78b11c107a84ea6499d27d0414b82619bb7	-
-file:squad/assets/town/story-nabi-bond01.webp	approved:scene.br_nabi_bond_01.cg.main,delivery:ap-vn.cg.nabi-bond01.49eb4227d6fc,product.assets.town.story-nabi-bond01	product-export	ae4b41740f0378019e7716c5b9d68403284d4b6c	delivery:ap-vn.cg.nabi-bond01.49eb4227d6fc
-file:squad/assets/town/story-nabi-bond02.webp	approved:scene.br_nabi_bond_02.cg.main,delivery:ap-vn.cg.nabi-bond02.e09ae9e46612,product.assets.town.story-nabi-bond02	product-export	411e9b5c9147d61b7beac13c8bc23f669bcebfa4	delivery:ap-vn.cg.nabi-bond02.e09ae9e46612
-file:squad/assets/town/story-nabi-bond03.webp	approved:scene.br_nabi_bond_03.cg.main,delivery:ap-vn.cg.nabi-bond03.e3e0b41eac45,product.assets.town.story-nabi-bond03	product-export	6827d193a522839f2d02ab5b8ae1da464d3ccb90	delivery:ap-vn.cg.nabi-bond03.e3e0b41eac45
-file:squad/assets/town/story-nabi-bond04.webp	approved:scene.br_nabi_bond_04.cg.main,delivery:ap-vn.cg.nabi-bond04.cfe6056c7c4e,product.assets.town.story-nabi-bond04	product-export	c51af3d0291cbeeea2b32ce74856ba88640ca242	delivery:ap-vn.cg.nabi-bond04.cfe6056c7c4e
-file:squad/assets/town/story-nabi-bond05.webp	approved:scene.br_nabi_bond_05.cg.main,delivery:ap-vn.cg.nabi-bond05.5f148c41cffc,product.assets.town.story-nabi-bond05	product-export	aa0cec37c8a2edf106daeaab4f559aa6119d20d8	delivery:ap-vn.cg.nabi-bond05.5f148c41cffc
-file:squad/assets/town/story-newt-bond01.webp	delivery:ap-vn.cg.newt-bond01.5c02d61769d6,product.assets.town.story-newt-bond01	product-export	f1c8c7c09b82a392964634688035240b6784b50b	delivery:ap-vn.cg.newt-bond01.5c02d61769d6
-file:squad/assets/town/story-newt-bond02.webp	delivery:ap-vn.cg.newt-bond02.1d2ed93ff511,product.assets.town.story-newt-bond02	product-export	90ef7f14a24fbfc4fdeec32837d765c9b2e5a898	delivery:ap-vn.cg.newt-bond02.1d2ed93ff511
-file:squad/assets/town/story-newt-bond03.webp	delivery:ap-vn.cg.newt-bond03.9ddebe70f14f,product.assets.town.story-newt-bond03	product-export	c5484f338c4f9b6b1856a6ab5faa3d3404340458	delivery:ap-vn.cg.newt-bond03.9ddebe70f14f
-file:squad/assets/town/story-newt-bond04.webp	delivery:ap-vn.cg.newt-bond04.9bb345203fd3,product.assets.town.story-newt-bond04	product-export	5ab23b59a774a7ab0aeeded6d22fad6c70e1b1d2	delivery:ap-vn.cg.newt-bond04.9bb345203fd3
-file:squad/assets/town/story-newt-bond05.webp	delivery:ap-vn.cg.newt-bond05.06614b7f77cd,product.assets.town.story-newt-bond05	product-export	6c6c4970349ff2b6e57c954d3a745960bb55b35a	delivery:ap-vn.cg.newt-bond05.06614b7f77cd
+file:squad/assets/town/story-nabi-bond01.webp	delivery:ap-vn.cg.nabi-bond01.49eb4227d6fc,product.assets.town.story-nabi-bond01	product-export	ae4b41740f0378019e7716c5b9d68403284d4b6c	delivery:ap-vn.cg.nabi-bond01.49eb4227d6fc
+file:squad/assets/town/story-nabi-bond02.webp	delivery:ap-vn.cg.nabi-bond02.e09ae9e46612,product.assets.town.story-nabi-bond02	product-export	411e9b5c9147d61b7beac13c8bc23f669bcebfa4	delivery:ap-vn.cg.nabi-bond02.e09ae9e46612
+file:squad/assets/town/story-nabi-bond03.webp	delivery:ap-vn.cg.nabi-bond03.e3e0b41eac45,product.assets.town.story-nabi-bond03	product-export	6827d193a522839f2d02ab5b8ae1da464d3ccb90	delivery:ap-vn.cg.nabi-bond03.e3e0b41eac45
+file:squad/assets/town/story-nabi-bond04.webp	delivery:ap-vn.cg.nabi-bond04.cfe6056c7c4e,product.assets.town.story-nabi-bond04	product-export	c51af3d0291cbeeea2b32ce74856ba88640ca242	delivery:ap-vn.cg.nabi-bond04.cfe6056c7c4e
+file:squad/assets/town/story-nabi-bond05.webp	delivery:ap-vn.cg.nabi-bond05.5f148c41cffc,product.assets.town.story-nabi-bond05	product-export	aa0cec37c8a2edf106daeaab4f559aa6119d20d8	delivery:ap-vn.cg.nabi-bond05.5f148c41cffc
+file:squad/assets/town/story-newt-bond01.webp	approved:scene.br_newt_bond_01.cg.main,delivery:ap-vn.cg.newt-bond01.5c02d61769d6,product.assets.town.story-newt-bond01	product-export	8f8ed59239e294b8bc1b884722fed176e44c3d77	delivery:ap-vn.cg.newt-bond01.5c02d61769d6
+file:squad/assets/town/story-newt-bond02.webp	approved:scene.br_newt_bond_02.cg.main,delivery:ap-vn.cg.newt-bond02.1d2ed93ff511,product.assets.town.story-newt-bond02	product-export	918536c698e6d4b3a26058901a125236db584c17	delivery:ap-vn.cg.newt-bond02.1d2ed93ff511
+file:squad/assets/town/story-newt-bond03.webp	approved:scene.br_newt_bond_03.cg.main,delivery:ap-vn.cg.newt-bond03.9ddebe70f14f,product.assets.town.story-newt-bond03	product-export	55b657a2e26ecee8544233bea347dc12098e9bfd	delivery:ap-vn.cg.newt-bond03.9ddebe70f14f
+file:squad/assets/town/story-newt-bond04.webp	approved:scene.br_newt_bond_04.cg.main,delivery:ap-vn.cg.newt-bond04.9bb345203fd3,product.assets.town.story-newt-bond04	product-export	485e5e469a1409c46941bd96ced32687f099058b	delivery:ap-vn.cg.newt-bond04.9bb345203fd3
+file:squad/assets/town/story-newt-bond05.webp	approved:scene.br_newt_bond_05.cg.main,delivery:ap-vn.cg.newt-bond05.06614b7f77cd,product.assets.town.story-newt-bond05	product-export	613a33553f1b542dea3a3797443cc36d547eae5e	delivery:ap-vn.cg.newt-bond05.06614b7f77cd
 file:squad/assets/town/story-p01-dawn.webp	approved:background.vn.p01-dawn,delivery:ap-vn.bg.p01-dawn.710709d75ac5,product.assets.town.story-p01-dawn	product-export	be9069abdd3a45ce1535c960b7579d2f37ce0481	delivery:ap-vn.bg.p01-dawn.710709d75ac5
 file:squad/assets/town/story-p01-infirmary.webp	approved:background.vn.p01-infirmary,delivery:ap-vn.bg.p01-infirmary.1292cb2c36f1,product.assets.town.story-p01-infirmary	product-export	ed248718afc403f95218345426dcbf155b077ad8	delivery:ap-vn.bg.p01-infirmary.1292cb2c36f1
 file:squad/assets/town/story-p01-pass.webp	approved:background.vn.p01-pass,delivery:ap-vn.bg.p01-pass.c49a67743295,product.assets.town.story-p01-pass	product-export	51d44e311d0e8ba43a23bcb90e24d110c2df521a	delivery:ap-vn.bg.p01-pass.c49a67743295

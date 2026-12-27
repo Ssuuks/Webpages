@@ -214,23 +214,5 @@
     "changedBeforeEncoding": 0,
     "protectedPSNR": 44.86,
     "protectedMAE": 0.885
-  },
-  "nabi-bond01": {
-    "bytes": 290852,
-    "sha256": "a3d2104ed2ff3a9faa771750e09b504e7fa0caedddffea2fe64afb3eaac938e3",
-    "gitBlobSha": "ae4b41740f0378019e7716c5b9d68403284d4b6c",
-    "protectedPixels": 1032132,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 45.76,
-    "protectedMAE": 0.837
-  },
-  "nabi-bond04": {
-    "bytes": 311384,
-    "sha256": "e40b659ed7cebda67379228b63696fbf55293f68b07dfb95305448af1f56482a",
-    "gitBlobSha": "c51af3d0291cbeeea2b32ce74856ba88640ca242",
-    "protectedPixels": 1280443,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 45.73,
-    "protectedMAE": 0.797
   }
 }

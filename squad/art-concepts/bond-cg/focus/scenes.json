@@ -2136,163 +2136,238 @@
     ]
   },
   "nabi-bond01": {
-    "sourceSha256": "0adac4f2a82f813f0a7e81b903745adbb7852b65de1d4cb582befaf63c35bdc1",
+    "sourceSha256": "ad1445ec6321e4c944a141b27c4ba964a416a2821a72e23fbe7a57b512a6c53a",
     "previous": {
+      "bytes": 478242,
+      "sha256": "2a28b939c2fd06cd826cddb3b2c7e05cf100cbd83b4cb8cd7e5fea16fe7c664f",
+      "gitBlobSha": "c018b3a09e0960a3fdc58b51306771ad65ad3010"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 벤치·옆얼굴·광장",
+    "comparisonPrevious": {
       "sha256": "49eb4227d6fc1fdb8f08c0ac7588854aabf7bf68b7b6ec9f83957dafba2009fd",
       "gitBlobSha": "7b28fdd1b916a746c406a8af5544b8e335ce4923",
       "bytes": 229218
     },
-    "level": "medium",
-    "subject": "옆머리·장갑·벤치",
-    "depth": [
-      130,
-      260
-    ],
-    "protect": [
-      [
-        225,
-        65,
-        196,
-        52,
-        182,
-        44,
-        151,
-        40,
-        140,
-        35,
-        127,
-        44,
-        113,
-        60,
-        105,
-        78,
-        104,
-        98,
-        110,
-        127,
-        85,
-        146,
-        71,
-        160,
-        56,
-        167,
-        41,
-        186,
-        34,
-        224,
-        15,
-        249,
-        0,
-        279,
-        0,
-        400,
-        225,
-        400
-      ]
-    ],
-    "feather": 10
+    "supersededFocus": {
+      "sourceSha256": "0adac4f2a82f813f0a7e81b903745adbb7852b65de1d4cb582befaf63c35bdc1",
+      "previous": {
+        "sha256": "49eb4227d6fc1fdb8f08c0ac7588854aabf7bf68b7b6ec9f83957dafba2009fd",
+        "gitBlobSha": "7b28fdd1b916a746c406a8af5544b8e335ce4923",
+        "bytes": 229218
+      },
+      "level": "medium",
+      "subject": "옆머리·장갑·벤치",
+      "depth": [
+        130,
+        260
+      ],
+      "protect": [
+        [
+          225,
+          65,
+          196,
+          52,
+          182,
+          44,
+          151,
+          40,
+          140,
+          35,
+          127,
+          44,
+          113,
+          60,
+          105,
+          78,
+          104,
+          98,
+          110,
+          127,
+          85,
+          146,
+          71,
+          160,
+          56,
+          167,
+          41,
+          186,
+          34,
+          224,
+          15,
+          249,
+          0,
+          279,
+          0,
+          400,
+          225,
+          400
+        ]
+      ],
+      "feather": 10
+    }
   },
   "nabi-bond02": {
-    "sourceSha256": "8dd1700bd33127a2a379d2881cb9c32f09dd52c88948ce7305147f5449238283",
+    "sourceSha256": "216d81af31fae5f70a74c05dd895de1399e97770459e97af1592108ec7fa09a5",
     "previous": {
+      "bytes": 469266,
+      "sha256": "5e767880671804b9012f35601936222882a269a5f8b6e6fe5072331873b3c5d8",
+      "gitBlobSha": "2e6e7a8a95395781cdfae3ad0e4ccd50d8a44284"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 벤치·손가락·자연광",
+    "comparisonPrevious": {
       "sha256": "e09ae9e4661246e1cc733c5058234f8eeb73ab8c254b9fb2b3578c8d1902f51c",
       "gitBlobSha": "411e9b5c9147d61b7beac13c8bc23f669bcebfa4",
       "bytes": 259376
     },
-    "level": "keep",
-    "subject": "머리카락·부서진 벤치가 화면을 채우고 풀밭은 이미 부드러움"
+    "supersededFocus": {
+      "sourceSha256": "8dd1700bd33127a2a379d2881cb9c32f09dd52c88948ce7305147f5449238283",
+      "previous": {
+        "sha256": "e09ae9e4661246e1cc733c5058234f8eeb73ab8c254b9fb2b3578c8d1902f51c",
+        "gitBlobSha": "411e9b5c9147d61b7beac13c8bc23f669bcebfa4",
+        "bytes": 259376
+      },
+      "level": "keep",
+      "subject": "머리카락·부서진 벤치가 화면을 채우고 풀밭은 이미 부드러움"
+    }
   },
   "nabi-bond03": {
-    "sourceSha256": "97f996b5d27d6499525d09bbd6653420d3be874191e86538d2cc2d0a25ee1f57",
+    "sourceSha256": "e34689a00cdbea451d166b13c778a2b4236dd6e99b70db225634eb66aa5f6acd",
     "previous": {
+      "bytes": 361912,
+      "sha256": "34ee9589d84ab4fa11e67616d0eb21075b3a204258771f1d842787efa3c58ad9",
+      "gitBlobSha": "576cae838acd9f4afad881efb5a07510944dbb12"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 책상·서운한 눈·머리카락",
+    "comparisonPrevious": {
       "sha256": "e3e0b41eac457087ac631250d2cafe4388d7ba6757395d59df64740ba25d48a1",
       "gitBlobSha": "6827d193a522839f2d02ab5b8ae1da464d3ccb90",
       "bytes": 188392
     },
-    "level": "keep",
-    "subject": "비 오는 창가·서류와 머리카락 근접"
+    "supersededFocus": {
+      "sourceSha256": "97f996b5d27d6499525d09bbd6653420d3be874191e86538d2cc2d0a25ee1f57",
+      "previous": {
+        "sha256": "e3e0b41eac457087ac631250d2cafe4388d7ba6757395d59df64740ba25d48a1",
+        "gitBlobSha": "6827d193a522839f2d02ab5b8ae1da464d3ccb90",
+        "bytes": 188392
+      },
+      "level": "keep",
+      "subject": "비 오는 창가·서류와 머리카락 근접"
+    }
   },
   "nabi-bond04": {
-    "sourceSha256": "41e00d8d0da44b64ed4ec20ed63e42157780eb2ba1050a341ef3b4e07d3980bf",
+    "sourceSha256": "b64cc7693fef15529cd0c9b326db5735b129d00e13a96f10f567eff3cdeae82e",
     "previous": {
+      "bytes": 363946,
+      "sha256": "5c0e5b0c4cd4964209326f6c2ce49c5f28db6b659710b899d435f48d634fff83",
+      "gitBlobSha": "e2b94b395a25af929f385053cb65fbc50f051479"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 펴 보이는 손·옅은 웃음",
+    "comparisonPrevious": {
       "sha256": "cfe6056c7c4e122ca23ff27763d0929b4b7f134ae999da631436ca1d507d2df5",
       "gitBlobSha": "f83c49d4522e7065e6c4d92d8b5b387a00573670",
       "bytes": 208138
     },
-    "level": "light",
-    "subject": "손가락·총신·나비 머리핀",
-    "depth": [
-      79,
-      180
-    ],
-    "protect": [
-      [
-        0,
-        159,
-        24,
-        145,
-        0,
-        119,
-        4,
-        97,
-        26,
-        88,
-        40,
-        100,
-        55,
-        59,
-        89,
-        17,
-        120,
-        11,
-        158,
-        16,
-        180,
-        53,
-        189,
-        91,
-        203,
-        112,
-        225,
-        108,
-        225,
-        400,
-        0,
-        400
+    "supersededFocus": {
+      "sourceSha256": "41e00d8d0da44b64ed4ec20ed63e42157780eb2ba1050a341ef3b4e07d3980bf",
+      "previous": {
+        "sha256": "cfe6056c7c4e122ca23ff27763d0929b4b7f134ae999da631436ca1d507d2df5",
+        "gitBlobSha": "f83c49d4522e7065e6c4d92d8b5b387a00573670",
+        "bytes": 208138
+      },
+      "level": "light",
+      "subject": "손가락·총신·나비 머리핀",
+      "depth": [
+        79,
+        180
       ],
-      [
-        184,
-        132,
-        211,
-        14,
-        225,
-        16,
-        225,
-        146
-      ],
-      [
-        0,
-        122,
-        0,
-        94,
-        26,
-        86,
-        47,
-        111,
-        29,
-        160
+      "protect": [
+        [
+          0,
+          159,
+          24,
+          145,
+          0,
+          119,
+          4,
+          97,
+          26,
+          88,
+          40,
+          100,
+          55,
+          59,
+          89,
+          17,
+          120,
+          11,
+          158,
+          16,
+          180,
+          53,
+          189,
+          91,
+          203,
+          112,
+          225,
+          108,
+          225,
+          400,
+          0,
+          400
+        ],
+        [
+          184,
+          132,
+          211,
+          14,
+          225,
+          16,
+          225,
+          146
+        ],
+        [
+          0,
+          122,
+          0,
+          94,
+          26,
+          86,
+          47,
+          111,
+          29,
+          160
+        ]
       ]
-    ]
+    }
   },
   "nabi-bond05": {
-    "sourceSha256": "d1456b07cb626f790085a20fb017a60670aff73ed0fc47f0f967d03de4e34950",
+    "sourceSha256": "e1462ca8bf83d30ab4c6af415f3802f9e5331e51ab96a2be81389a5f0f28669f",
     "previous": {
+      "bytes": 427734,
+      "sha256": "cdfe20104aaca31ce24c21c6a249437f7459c834d5771d51586026ccb1970569",
+      "gitBlobSha": "e1929524baab9cab9d996114c933d2a6db47c9d3"
+    },
+    "level": "keep",
+    "subject": "사용자 제공 감시탑·난간·소매·야경",
+    "comparisonPrevious": {
       "sha256": "5f148c41cffce4c6b8b46a2167690099d60cb2353ef018bf30f3619df55cd502",
       "gitBlobSha": "aa0cec37c8a2edf106daeaab4f559aa6119d20d8",
       "bytes": 250676
     },
-    "level": "keep",
-    "subject": "달빛 아래 잔머리와 총신·원경이 이미 흐림"
+    "supersededFocus": {
+      "sourceSha256": "d1456b07cb626f790085a20fb017a60670aff73ed0fc47f0f967d03de4e34950",
+      "previous": {
+        "sha256": "5f148c41cffce4c6b8b46a2167690099d60cb2353ef018bf30f3619df55cd502",
+        "gitBlobSha": "aa0cec37c8a2edf106daeaab4f559aa6119d20d8",
+        "bytes": 250676
+      },
+      "level": "keep",
+      "subject": "달빛 아래 잔머리와 총신·원경이 이미 흐림"
+    }
   },
   "newt-bond01": {
     "sourceSha256": "81a6d7cad0fce62ed86740c58fdfda0de9776e894de4ac75065fb9932745541d",

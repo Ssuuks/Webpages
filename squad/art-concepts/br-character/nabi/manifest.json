@@ -2010,5 +2010,281 @@
         "height": 1536
       }
     ]
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-27",
+    "userDecision": "2026-12-27 사용자가 나비 인연 01~05 그림 다섯 장을 #740에 교체하도록 지시",
+    "scope": "나비 인연 5편의 원화와 제품 파생본",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "사용자 JPEG 원본을 v02에 그대로 보존. 기존 v01·제품 ID·서사·공개 조건 보존. 900×1600 WebP, 제공된 초점·색·구도 유지.",
+    "entries": [
+      {
+        "sceneId": "br_nabi_bond_01",
+        "title": "말이 잘 통하네",
+        "file": "../../bond-cg/v02/br_nabi_bond_01-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 738745,
+        "sha256": "ad1445ec6321e4c944a141b27c4ba964a416a2821a72e23fbe7a57b512a6c53a",
+        "gitBlobSha": "0e15dc4b6d8367407d34cc05ff315f5e4b79c541",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_nabi_bond_01-v01.webp",
+          "recordId": "br_nabi_bond_01",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-nabi-bond01.webp",
+          "mime": "image/webp",
+          "bytes": 290852,
+          "sha256": "a3d2104ed2ff3a9faa771750e09b504e7fa0caedddffea2fe64afb3eaac938e3",
+          "gitBlobSha": "ae4b41740f0378019e7716c5b9d68403284d4b6c",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_nabi_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-nabi-bond01.webp",
+          "sourceSha256": "ad1445ec6321e4c944a141b27c4ba964a416a2821a72e23fbe7a57b512a6c53a",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 478242,
+          "sha256": "2a28b939c2fd06cd826cddb3b2c7e05cf100cbd83b4cb8cd7e5fea16fe7c664f",
+          "gitBlobSha": "c018b3a09e0960a3fdc58b51306771ad65ad3010",
+          "psnrDbVsResampledCrop": 40.96,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_nabi_bond_02",
+        "title": "지정석",
+        "file": "../../bond-cg/v02/br_nabi_bond_02-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 686623,
+        "sha256": "216d81af31fae5f70a74c05dd895de1399e97770459e97af1592108ec7fa09a5",
+        "gitBlobSha": "df3bbd854bfe8348b5586bb690de344963a40161",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_nabi_bond_02-v01.webp",
+          "recordId": "br_nabi_bond_02",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-nabi-bond02.webp",
+          "mime": "image/webp",
+          "bytes": 259376,
+          "sha256": "e09ae9e4661246e1cc733c5058234f8eeb73ab8c254b9fb2b3578c8d1902f51c",
+          "gitBlobSha": "411e9b5c9147d61b7beac13c8bc23f669bcebfa4",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_nabi_bond_02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-nabi-bond02.webp",
+          "sourceSha256": "216d81af31fae5f70a74c05dd895de1399e97770459e97af1592108ec7fa09a5",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 469266,
+          "sha256": "5e767880671804b9012f35601936222882a269a5f8b6e6fe5072331873b3c5d8",
+          "gitBlobSha": "2e6e7a8a95395781cdfae3ad0e4ccd50d8a44284",
+          "psnrDbVsResampledCrop": 42.49,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_nabi_bond_03",
+        "title": "오늘은 왜 안 와",
+        "file": "../../bond-cg/v02/br_nabi_bond_03-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 550521,
+        "sha256": "e34689a00cdbea451d166b13c778a2b4236dd6e99b70db225634eb66aa5f6acd",
+        "gitBlobSha": "f2e2e44b46dc253a7dbf2afa797ff44ee8234633",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_nabi_bond_03-v01.webp",
+          "recordId": "br_nabi_bond_03",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-nabi-bond03.webp",
+          "mime": "image/webp",
+          "bytes": 188392,
+          "sha256": "e3e0b41eac457087ac631250d2cafe4388d7ba6757395d59df64740ba25d48a1",
+          "gitBlobSha": "6827d193a522839f2d02ab5b8ae1da464d3ccb90",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_nabi_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-nabi-bond03.webp",
+          "sourceSha256": "e34689a00cdbea451d166b13c778a2b4236dd6e99b70db225634eb66aa5f6acd",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 361912,
+          "sha256": "34ee9589d84ab4fa11e67616d0eb21075b3a204258771f1d842787efa3c58ad9",
+          "gitBlobSha": "576cae838acd9f4afad881efb5a07510944dbb12",
+          "psnrDbVsResampledCrop": 43.47,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_nabi_bond_04",
+        "title": "대답 없는 점호",
+        "file": "../../bond-cg/v02/br_nabi_bond_04-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 563553,
+        "sha256": "b64cc7693fef15529cd0c9b326db5735b129d00e13a96f10f567eff3cdeae82e",
+        "gitBlobSha": "41c82a1c223001185f168bcc37a96e480d94874a",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_nabi_bond_04-v01.webp",
+          "recordId": "br_nabi_bond_04",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-nabi-bond04.webp",
+          "mime": "image/webp",
+          "bytes": 311384,
+          "sha256": "e40b659ed7cebda67379228b63696fbf55293f68b07dfb95305448af1f56482a",
+          "gitBlobSha": "c51af3d0291cbeeea2b32ce74856ba88640ca242",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_nabi_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-nabi-bond04.webp",
+          "sourceSha256": "b64cc7693fef15529cd0c9b326db5735b129d00e13a96f10f567eff3cdeae82e",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 363946,
+          "sha256": "5c0e5b0c4cd4964209326f6c2ce49c5f28db6b659710b899d435f48d634fff83",
+          "gitBlobSha": "e2b94b395a25af929f385053cb65fbc50f051479",
+          "psnrDbVsResampledCrop": 42.91,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_nabi_bond_05",
+        "title": "아무 일도 없어",
+        "file": "../../bond-cg/v02/br_nabi_bond_05-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 664784,
+        "sha256": "e1462ca8bf83d30ab4c6af415f3802f9e5331e51ab96a2be81389a5f0f28669f",
+        "gitBlobSha": "79f516c18c58c8c9a661670b57ec58334de7647d",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_nabi_bond_05-v01.webp",
+          "recordId": "br_nabi_bond_05",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-nabi-bond05.webp",
+          "mime": "image/webp",
+          "bytes": 250676,
+          "sha256": "5f148c41cffce4c6b8b46a2167690099d60cb2353ef018bf30f3619df55cd502",
+          "gitBlobSha": "aa0cec37c8a2edf106daeaab4f559aa6119d20d8",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_nabi_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-nabi-bond05.webp",
+          "sourceSha256": "e1462ca8bf83d30ab4c6af415f3802f9e5331e51ab96a2be81389a5f0f28669f",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 427734,
+          "sha256": "cdfe20104aaca31ce24c21c6a249437f7459c834d5771d51586026ccb1970569",
+          "gitBlobSha": "e1929524baab9cab9d996114c933d2a6db47c9d3",
+          "psnrDbVsResampledCrop": 42.23,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      }
+    ]
   }
 }
