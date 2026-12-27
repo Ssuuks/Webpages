@@ -2524,5 +2524,135 @@
       "gitBlobSha": "165c2787228e8aedf8f8a56ce68d0f6c150ce2d4",
       "sourceStatus": "원본 PNG 개인 보관; repository에는 WebP 및 검증 metadata만 등록"
     }
-  ]
+  ],
+  "thighExpressionCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "approval": "2026-12-27 09:40 KST 허벅지선 정지 원화 5종 사용자 승인",
+    "sourceField": "fullbodyExpressionCanon",
+    "defaultGenerationReference": "base",
+    "productApplied": false,
+    "rule": "허벅지선 전용 정지 원화. 기존 상반신·전신 제품 연결 유지; 허벅지선 GIF 별도 신규 생성 후 승인.",
+    "expressions": {
+      "base": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-canon.webp",
+        "sourceSha256": "75f51917fd99f9e3fe51e19d03eda7c9920aab828c5a8b921649e6ec08ded499",
+        "nativeCrop": [
+          0,
+          0,
+          919,
+          1340
+        ],
+        "scale": 0.7417910447761195,
+        "placement": [
+          171,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "061b5f1c31b3e22154610744e054bb7f4b37e7f570b3f80476b3167aaa535f5b",
+        "bytes": 632174,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-base-v09-canon.webp",
+        "gitBlobSha": "8106308c677e6b798d49f00e408dabaf542a6cd3",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      },
+      "happy": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-canon.webp",
+        "sourceSha256": "49e52bf3b35d588ce2286b5d269dde7e65d89602bc83966add3d5c137d314573",
+        "nativeCrop": [
+          0,
+          0,
+          1027,
+          1345
+        ],
+        "scale": 0.7390334572490707,
+        "placement": [
+          132,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "ab62da4a1910dab5f9a5b687e9c7b66c5a742dcd7aa7457efad16d2a84217e89",
+        "bytes": 670722,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-happy-v09-canon.webp",
+        "gitBlobSha": "ebf1a470abcf0209b8764b047d84d86c00833a1d",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      },
+      "sad": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-canon.webp",
+        "sourceSha256": "60f240cb11e7bf41c7ec11d2f4270fc70e0b1a045b9fb8028161701267961d2b",
+        "nativeCrop": [
+          0,
+          0,
+          794,
+          1385
+        ],
+        "scale": 0.7176895306859206,
+        "placement": [
+          227,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "8d6579729f211eb63dd2842170a43cd10c8ff70f3b4138215b811e5691034bc4",
+        "bytes": 518546,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-sad-v09-canon.webp",
+        "gitBlobSha": "72657b5f156209ef07794f49e1de818c14498d9d",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      },
+      "serious": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-canon.webp",
+        "sourceSha256": "96283e9842eecd39a285705e56ff6ff591dabd61b8df7b06b5cfb896b6368cbe",
+        "nativeCrop": [
+          0,
+          0,
+          925,
+          1370
+        ],
+        "scale": 0.7255474452554744,
+        "placement": [
+          176,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "39e721a15841cf76c7f99c6bd2bfc4d2a21a16b377617364aaea84a735dd30e6",
+        "bytes": 614322,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-serious-v09-canon.webp",
+        "gitBlobSha": "04dce095aaa041355696568be44b756cc910a124",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      },
+      "signature": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-canon.webp",
+        "sourceSha256": "0638ac98e31ada160f86ba4c9207d9c5433595dee430c192f1fb4f84b579db26",
+        "nativeCrop": [
+          0,
+          0,
+          1053,
+          1280
+        ],
+        "scale": 0.7765625,
+        "placement": [
+          103,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "fa22cbbffdc358699f7b13bfbad76d969d8a566b8d00de1f46956f9c6685133e",
+        "bytes": 730030,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-signature-v09-canon.webp",
+        "gitBlobSha": "6fdf969548af81dbabce27cbcf5a55f7e97198c8",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      }
+    }
+  }
 }
