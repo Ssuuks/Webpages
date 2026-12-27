@@ -577,3 +577,30 @@ test('Yeongcha intercepts an approaching enemy before it reaches the front line'
   assert.ok(swing<=10,JSON.stringify({swing,bite}));
   assert.ok(bite===null||swing<bite,JSON.stringify({swing,bite}));
 });
+
+test('melee reach and knockback are real, staggered, forward only, and exclude bosses',()=>{
+  for(const [key,range,push] of [['fox',9,1.2],['newt',10,3.5]]){
+    const {s,ab,src}=hr2session(key);
+    const ahead=s.spawn(hr2spec('foe','enemy',0,range-.8));
+    const behind=s.spawn(hr2spec('foe','enemy',0,-3));
+    const outside=s.spawn(hr2spec('foe','enemy',0,range+2));
+    const boss=s.spawn(hr2spec('boss','enemy',0,range-1,{displaceable:false}));
+    assert.ok(s.activate(src,ab).ok);
+    assert.ok(s.entity(ahead).hp<100,key);
+    assert.ok(Math.abs(s.entity(ahead).z-(range-.8+push))<1e-8,key);
+    assert.equal(s.entity(behind).hp,100);
+    assert.equal(s.entity(outside).hp,100);
+    assert.equal(s.entity(boss).z,range-1);
+    assert.equal(s.projectiles().length,0);
+    if(key==='fox'){
+      hr2step(s,21);s.place(ahead,0,range-.8);
+      assert.ok(s.activate(src,ab).ok);
+      assert.equal(s.entity(ahead).z,range-.8,'same target cannot be repeatedly knockback locked by fast punches');
+    }
+  }
+  const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7}),ab='l2ability:ally-hero-fox';
+  const src=s.spawn(hr2spec('hero','ally',0,0,{abilities:[{ability:ab,auto:false}]}));
+  const foe=s.spawn(hr2spec('foe','enemy',0,8));
+  assert.ok(s.activate(src,ab).ok);
+  assert.ok(s.entity(foe).hp<100);assert.equal(s.entity(foe).z,12);
+});
