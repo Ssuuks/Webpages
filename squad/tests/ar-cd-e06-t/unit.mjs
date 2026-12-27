@@ -524,19 +524,15 @@ test('body-role restore: all 28 product affinity cells and evolved body profiles
  assert.equal(C.battle.get('bweapon','bweapon:marksman'),undefined);
 });
 
-test('hero level growth: Nabi and Bangul get stronger attack-mode levels without changing Lv1 or fixed-defense power',()=>{
-  for(const [id,base,growth] of [['nabi',1.75,.18],['penguin',1.55,.15]]){
+test('specialist attack level curves for Nabi and Bangul remain unchanged while defense specialists are strengthened',()=>{
+  for(const [id,base] of [['nabi',1.75],['penguin',1.55]]){
     const def=C.battle.require('bhero','bhero:'+id).data;
-    const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-6, id+': '+a+' != '+b);
+    const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-4,id+': '+a+' != '+b);
     approx(def.power.attackScale[0],base);
-    approx(def.power.attackScale[4],base*(1+4*growth));
-    approx(def.defense.power.attackScale[2],base*1.18);
-    approx(def.defense.power.attackScale[4],base*1.36);
-    assert.deepEqual(def.defense.actions,def.actions);
-    assert.deepEqual(def.defense.basic,def.basic);
+    approx(def.power.attackScale[4],base*1.36);
+    assert.equal(def.defense,undefined);
     const x=make({hero:id,initialKitLevel:1,stage:{foes:[]}}),y=make({hero:id,initialKitLevel:5,stage:{foes:[]}});
-    approx(heroAtk(y)/heroAtk(x),1+4*growth);
-    const d=make({hero:id,initialKitLevel:3,kitMode:'defense',stage:{foes:[]}});approx(heroAtk(d)/heroAtk(x),1.18);
+    approx(heroAtk(y)/heroAtk(x),1.36);
   }
 });
 

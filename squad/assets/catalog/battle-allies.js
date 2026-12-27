@@ -156,12 +156,11 @@ const gauge = cd => ({chargeMax:100,chargePerSec:100/cd,cost:100,cd});
 const aimedBasic = ['mungchi','bori','nabi','penguin','cat','sprite','puppy','eutteum'];
 const visual = ['pistolShot','boxingHit','smgBurst','longRifle','radioBarrage','crossbowBolt','rootSnare','spannerSlam','erosionTrap','impactShot','sonicWave'];
 const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
-const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd,levelGrowth=0.09}={}) => {
-  const shared={label,...(crowd?{crowd}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*levelGrowth),troopInfluence},
+const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd}={}) => {
+  const shared={label,...(crowd?{crowd}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
     basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(id==='puppy'?{clearFront:true}:{}),...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
-  // Defense uses a fixed Lv3 captain; keep its original level curve while the campaign/endless captain levels grow.
   const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
-  return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:{...variant(defense.actions,defense.mods,defense.duration),power:{...shared.power,attackScale:curve(base,base*0.09)}}}:{})},'CD-HR');
+  return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:variant(defense.actions,defense.mods,defense.duration)}:{})},'CD-HR');
 };
 const effectSupport = (id,name,mods,defense) => {
   const shared={label:name+' 지원',...gauge(600)};
@@ -233,8 +232,8 @@ export const battle = [
   }),
   captain('fox','모루',15,2.2,0.22,[active('hero-fox'),scaled('fox-counter',3)],['fox-passive'],{duration:3}),
   captain('bori','보리',20,1.05,0.28,[active('hero-bori'),scaled('bori-guard',3)],['bori-passive'],{duration:3}),
-  captain('nabi','나비',15,1.75,0.3,[active('hero-nabi','highestHp')],['nabi-passive'],{duration:3,basicAim:'highestHp',levelGrowth:0.18,defense:{mods:['nabi-passive'],actions:[active('hero-nabi','highestHp')],duration:3}}),
-  captain('penguin','방울',16,1.55,0.36,[active('hero-penguin','densest')],['penguin-passive'],{duration:1.5,levelGrowth:0.15,defense:{mods:['penguin-passive'],actions:[active('hero-penguin','densest')],duration:1.5}}),
+  captain('nabi','나비',15,1.75,0.3,[active('hero-nabi','highestHp')],['nabi-passive'],{duration:3,basicAim:'highestHp'}),
+  captain('penguin','방울',16,1.55,0.36,[active('hero-penguin','densest')],['penguin-passive'],{duration:1.5}),
   captain('cat','쪽지',16,1.05,0.45,[{kind:'fieldAction',field:'gatePull'},{kind:'fieldAction',field:'pathGuard',dist:12}],['cat-passive'],{
     defense:{mods:['cat-defense'],actions:[scaled('cat-siege',5)],duration:5},
   }),
