@@ -110,9 +110,16 @@ test('lucky chest results and special levels are legible under the top progress 
   assert.match(source,/case 'spUp':[\s\S]*?battleRewardNotice\.push\(s,battleRewardNoticeModel\(e,LV\)\)/);
   assert.match(source,/e\.type === 'lucky'\) \{[\s\S]*?battleRewardNotice\.push\(s,battleRewardNoticeModel\(e,LV\)\)/);
   assert.match(source,/battleRewardNotice\.update\(s,dtReal,mode==='play'&&!guideHold&&!renderer\.bossIntroActive&&!renderer\.skillIntroActive/);
-  const msg=size=>battleRewardNoticeModel({t:'crate',type:'lucky',size,coin:size===1?13:0});
+  const msg=size=>battleRewardNoticeModel({t:'crate',type:'lucky',size,troops:[-20,10,30,40][size],coin:size===1?13:0,...(size===3?{rank:2}:{})});
   assert.deepEqual([0,1,2,3].map(size=>msg(size).text),[
-    '꽝! 독가스 · 병력 감소','행운 소! 병력 증원 · 코인 +13','행운 중! 병력 증원','행운 대! 병력 증원 · 무기 보상']);
+    '꽝! 독가스 · 병력 −20','행운 소! · 병력 +10 · 코인 +13','행운 중! · 병력 +30','행운 대! · 병력 +40 · 무기 2단계']);
+  const big=(props)=>battleRewardNoticeModel({t:'crate',type:'lucky',size:3, ...props}).text;
+  assert.equal(big({troops:40,stars:2}),'행운 대! · 병력 +40 · 무기 ★2');
+  assert.equal(big({troops:70}),'행운 대! · 병력 +70');
+  assert.equal(big({troops:40,ammo:'rapid',ammoLevel:2}),'행운 대! · 병력 +40 · 속사탄 Lv2');
+  assert.equal(big({troops:40,gun:'rifle',gunLevel:3}),'행운 대! · 병력 +40 · 기관단총 Lv3');
+  assert.equal(big({troops:40,coin:15}),'행운 대! · 병력 +40 · 코인 +15');
+  assert.equal(big({troops:0}),'행운 대! · 변화 없음');
   assert.equal(msg(0).kind,'bad');
   assert.equal(battleRewardNoticeModel({t:'crate',type:'coin'}),null);
   const up=battleRewardNoticeModel({t:'spUp',k:'sniper',lv:2});

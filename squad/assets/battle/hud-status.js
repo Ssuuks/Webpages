@@ -1,5 +1,5 @@
 // Shared read-only HUD presentation; never queries or advances the battle session.
-import {BOSS_PAT,HEROES,UNITS,PETS} from '../roster.js';
+import {BOSS_PAT,HEROES,UNITS,PETS,AMMO,GUNS} from '../roster.js';
 import {patName} from '../chronicle.js';
 import {ICONS} from '../pix/art.js';
 import {bossPatternStates} from './campaign-view.js';
@@ -57,9 +57,15 @@ export function battleRewardNoticeModel(e, displayLevel = n => n) {
   if (e?.t === 'spUp' && UNITS[e.k] && Number.isFinite(e.lv))
     return {kind:'upgrade',text:`${UNITS[e.k].name} Lv${displayLevel(e.lv)} 강화!`};
   if (e?.t === 'crate' && e.type === 'lucky' && Number.isInteger(e.size) && e.size >= 0 && e.size <= 3) {
-    const coin = Number.isSafeInteger(e.coin) && e.coin > 0 ? ` · 코인 +${number(e.coin)}` : ' · 코인 획득';
-    const text = ['꽝! 독가스 · 병력 감소','행운 소! 병력 증원'+coin,
-      '행운 중! 병력 증원','행운 대! 병력 증원 · 무기 보상'][e.size];
+    const terms=[];
+    if(Number.isSafeInteger(e.troops)&&e.troops!==0)terms.push(`병력 ${e.troops>0?'+':'−'}${number(Math.abs(e.troops))}`);
+    if(Number.isSafeInteger(e.rank)&&e.rank>0)terms.push(`무기 ${e.rank}단계`);
+    if(Number.isSafeInteger(e.stars)&&e.stars>0)terms.push(`무기 ★${e.stars}`);
+    if(AMMO[e.ammo])terms.push(`${AMMO[e.ammo].name}${Number.isFinite(e.ammoLevel)?' Lv'+displayLevel(e.ammoLevel):' 강화'}`);
+    if(GUNS[e.gun])terms.push(`${GUNS[e.gun].name}${Number.isFinite(e.gunLevel)?' Lv'+displayLevel(e.gunLevel):' 강화'}`);
+    if(Number.isSafeInteger(e.coin)&&e.coin>0)terms.push(`코인 +${number(e.coin)}`);
+    const grade=['꽝! 독가스','행운 소!','행운 중!','행운 대!'][e.size];
+    const text=grade+' · '+(terms.length?terms.join(' · '):'변화 없음');
     return {kind:e.size===0?'bad':'lucky',text};
   }
   return null;

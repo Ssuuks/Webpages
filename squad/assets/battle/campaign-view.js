@@ -134,6 +134,12 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
     gateEv.push({t:'tick',...at});
     if(c.v>=c.cap&&c.v0<0&&c.cap>0)gateEv.push({t:'capped',...at});
   }
+  // Near numeric previews use the runtime's full gate path, including a thief's drain of a static cell.
+  // Stamp with the view tick so a stale preview can never replace the historical renderer fallback.
+  for(const g of p.gatePreviews??[]){
+    const c=screen.rows[g.row]?.cells[g.cell];
+    if(c){c.v=g.value;c.previewN=g.n;c.previewTick=p.tick;}
+  }
   // Duel scenery keeps its own projection; all actual consecutive-tick hits retain the flash and sound cue.
   const liveStep=events&&p.tick===oldTick+1;
   // Campaign receipts are authoritative; a killed group sibling earns nothing.
@@ -266,7 +272,9 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
       const kill=i>=0&&battleCues[i+1]?.kind==='kill'&&battleCues[i+1]?.def===r.def?battleCues[i+1]:null;
       const prop=oldProps?.find(o=>o.id===r.id);
       if(kill)luckyKills.add(kill);
+      const outcome=battleCues.find(c=>c.kind==='rewardClaimed'&&c.id===r.id);
       ev.push({t:'crate',type:'lucky',size:reward.size,rawSize:reward.size,
+        troops:outcome?.troops,rank:outcome?.rank,
         grouped:!!reward.grouped,treasure:!!reward.treasure,coin:reward.size===1?13:0,
         tier:q.tier,x:kill?.x??(prop?(prop.x0+prop.x1)/2:q.x),z:kill?.z??prop?.z??q.z,receiptId:r.id});
     }

@@ -606,6 +606,7 @@ test('E07: campaign lucky group announces only its committed winner once, for al
     assert.equal(receipts.length,1); assert.equal(receipts[0].claimed,true);
     assert.equal(s.props.length,0,'the other two group members disappeared');
     assert.deepEqual(seen,[{t:'crate',type:'lucky',size,rawSize:size,grouped:true,treasure:false,
+      troops:[-18,6,18,36][size],rank:size===3?1:undefined,
       coin:size===1?13:0,tier:size===3?1:0,x:0,z:4,receiptId:receipts[0].id}]);
     assert.equal(b.view().n,[42,66,78,96][size]);
     assert.equal(s.stats.coins,size===1?13:0);
@@ -614,6 +615,49 @@ test('E07: campaign lucky group announces only its committed winner once, for al
     r.step({tx:0});syncCampaignView(restoredDisplay,r,{events:true});
     assert.ok(!restoredDisplay.ev.some(e=>e.t==='crate'&&e.type==='lucky'),'restored receipt must not replay');
     assert.deepEqual(b.checkpoint(),cp,'presentation never mutated authoritative battle or RNG');
+  }
+});
+
+test('E07: capped campaign lucky rank gives actual fallback troops, not weapon',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const level={...prepareLevel(1),speed:0,foes:[],rows:[],props:[
+    ...[4,6,8].map((z,i)=>({id:101+i,kind:'crate',x0:-1,x1:1,z,hp:1,reward:{type:'gun'}})),
+    {id:104,kind:'crate',x0:-1,x1:1,z:12,hp:1,reward:{type:'lucky',size:3}}
+  ]};
+  const b=launch(1,1,{level,start:100});
+  const s=syncCampaignView(newCampaignDisplay(level),b);
+  const seen=[];
+  for(let i=0;i<300;i++){ b.step({tx:0});syncCampaignView(s,b,{events:true});seen.push(...s.ev.filter(e=>e.t==='crate'&&e.type==='lucky')); }
+  assert.equal(seen.length,1);
+  assert.equal(seen[0].troops,70);
+  assert.equal(seen[0].rank,undefined);
+  assert.equal(b.view().n,170);
+});
+
+test('E07: endless big lucky crates at each weapon cap show the actual rank, ammo, gun level or coin',async()=>{
+  const {newEndless,tierMax}=await import('../../assets/core.js');
+  const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
+  const {BUILD}=await import('../../assets/roster.js');
+  for(const target of ['rank','fx','gunlv','coin']){
+    const screen=newEndless({seed:151,start:100,fire:10,build:2,unl:3,gun:'rifle',ammoOpen:target==='fx'?['rapid']:[]});
+    Object.assign(screen,{speed:0,foes:[],rows:[],props:[
+      {id:101,kind:'crate',x0:-1.2,x1:1.2,z:4,hp:1,reward:{type:'lucky',size:3}}
+    ]});
+    screen.squad.tier=target==='rank'?0:tierMax(screen);
+    if(target==='coin')screen.endless.bld.gl.rifle=BUILD.evo;
+    const p=makeEndlessProduct({content,screen,runId:'lucky-big-'+target});
+    const seen=[];
+    for(let i=0;i<30;i++){p.step({tx:0});seen.push(...p.screen.ev.filter(e=>e.t==='crate'&&e.type==='lucky'));}
+    assert.equal(seen.length,1,target);const [e]=seen;
+    assert.equal(e.troops,p.view().n-100,target);
+    assert.equal(e.troops,40,target);
+    if(target==='rank')assert.equal(e.stars,2);
+    if(target==='fx'){assert.equal(e.ammo,'rapid');assert.equal(e.ammoLevel,1);}
+    if(target==='gunlv'){assert.equal(e.gun,'rifle');assert.equal(e.gunLevel,3);}
+    if(target==='coin')assert.ok(e.coin>0);
+    assert.equal([e.stars,e.ammo,e.gun,e.coin||undefined].filter(x=>x!==undefined).length,1,target);
+    const resumed=makeEndlessProduct({content,checkpoint:p.checkpoint(),runId:'lucky-big-'+target});
+    resumed.step({tx:0});assert.ok(!resumed.screen.ev.some(e=>e.t==='crate'&&e.type==='lucky'),target);
   }
 });
 
@@ -638,6 +682,7 @@ test('E07: same-tick endless lucky crates retain every actual relic-adjusted res
   assert.equal(receipts.length,2);assert.ok(receipts.every(r=>r.claimed));
   assert.deepEqual(results.map(e=>e.receiptId),receipts.map(r=>r.id));
   assert.equal(p.screen.stats.coins,13);
+  assert.deepEqual(results.map(e=>e.troops),[20,66],'each receipt gets its actual committed gain, not the total of both');
   assert.deepEqual(p.screen.stats.luck,[1,1,0,0],'statistics retain authored grades');
   const cp=p.checkpoint(), r=makeEndlessProduct({content,checkpoint:structuredClone(cp),runId:'lucky-two-crates'});
   assert.deepEqual(r.checkpoint(),cp);

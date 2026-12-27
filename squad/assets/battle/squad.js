@@ -232,12 +232,25 @@ export function periodicHeal(sq, def, pipe, dt) {
 /** Number gate (BF -> BS 'gate' path): applyGateOperation semantics, no reduction/evade/special death/pool. Its own
  *  gate.reduce contributions compose their residuals (product of 1 - v) and cut a gate loss once, in whole soldiers
  *  (kept loss = ceil(loss x residual); no carry: gate arithmetic stays integer); gains are untouched. */
+export function gateNumberAfter(sq, op, value, def, pipe) {
+  const before = sq.n;
+  if (sq.wiped) return before;
+  let after = Math.floor(Math.max(0, applyGateOperation(before, op, value, def.nMax)));
+  if (after < before) { const r = residual(pipe?.at('gate.reduce') ?? [], () => true); after = before - Math.max(0, Math.ceil((before - after) * r - 1e-9)); }
+  return after;
+}
+/** Both the actual gate award and its read-only preview round the share of the realized gain once. */
+export const gateBonusAmount = (g, before, after) => g.bonus + Math.ceil(Math.max(0, after - before) * g.share - 1e-9);
+/** Current-state prediction, not a simulation of intervening ticks or new gate shots. */
+export function previewGateTroops(sq, g, def, pipe, specialAfter=sq.n) {
+  if (sq.wiped) return sq.n;
+  const after = g.special !== undefined ? specialAfter : gateNumberAfter(sq, g.op, g.value, def, pipe);
+  return after + gainAmount({n:after,wiped:after<=0}, gateBonusAmount(g,sq.n,after), 'rally',def,pipe);
+}
 export function applyGate(sq, op, value, def, pipe) {
   if (sq.wiped) return 0;
   const before = sq.n;
-  let after = Math.floor(Math.max(0, applyGateOperation(before, op, value, def.nMax)));
-  if (after < before) { const r = residual(pipe?.at('gate.reduce') ?? [], () => true); after = before - Math.max(0, Math.ceil((before - after) * r - 1e-9)); }
-  sq.n = after;
+  sq.n = gateNumberAfter(sq, op, value, def, pipe);
   if (sq.n > before) { bump(sq, 'gate', 'gained', sq.n - before); markPeak(sq); }
   else if (sq.n < before) bump(sq, 'gate', 'lost', before - sq.n);
   if (sq.n <= 0) { sq.n = 0; sq.wiped = true; }

@@ -3359,7 +3359,8 @@ export function createRenderer(cvs, opt = {}) {
       // 파고들기(SIM 9)의 'MAX+끝' 표는 그리지 않는다(사용자 판단: 너무 노골적 — 어느 빨간 칸이 빨리 오르는지는 쏴 보고 알아낸다). 규칙은 그대로
       void maxTag; void beamY;
       if (preview && c.op && dz < 40 && dz > 0 && ph > 16) {
-        const r = Math.max(0, applyOp(q.n, c.op, c.v, nMax(s)));
+        const r = c.previewTick===s.tick&&Number.isFinite(c.previewN)
+          ? c.previewN : Math.max(0, applyOp(q.n, c.op, c.v, nMax(s)));
         const t = '=' + shortN(r);
         if (font.measure(t, 'small') <= pw - 2) font.draw(ctx, t, mx, face.ay + 5, { size: 'small', fill: '#FFFFFF', out: st.out });
       }

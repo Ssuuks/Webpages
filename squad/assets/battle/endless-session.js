@@ -35,7 +35,15 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
     for(const e of got?.next?.events??[])if(e.t==='crate'&&e.type==='lucky'){
       const coin=Number.isFinite(got.next.crateCoins)&&Number.isFinite(base.crateCoins)
         ? Math.max(0,got.next.crateCoins-base.crateCoins):0;
-      luckyRewardEvents.push({...copy(e),rawSize:d.size,grouped:!!d.group,treasure:!!d.treasure,coin,receiptId});
+      // The inner event is the actual policy choice (rank, ammo, level or
+      // coins). The selected grade alone says nothing about this outcome.
+      const events=got.next.events;
+      const bonus=events.find(x=>x.t==='crate'&&['gun','fx','gunlv'].includes(x.type));
+      const policy=got.next.policy?.endless;
+      const effect=bonus?.type==='fx'?{ammo:bonus.a,ammoLevel:policy?.fx?.[bonus.a]}:
+        bonus?.type==='gunlv'?{gun:policy?.bld?.gt,gunLevel:policy?.bld?.gl?.[policy.bld.gt]}:
+        bonus?.type==='gun'?(policy?.bld?{stars:bonus.tier+1}:{rank:bonus.tier}):{};
+      luckyRewardEvents.push({...copy(e),...effect,rawSize:d.size,grouped:!!d.group,treasure:!!d.treasure,coin,receiptId});
     }
   };
   const offerToken=()=>mode.offer?JSON.stringify([mode.offer.id,mode.offerGeneration??0]):null;
@@ -88,13 +96,23 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
     if(pending){
       if(b.facts().hookRejected!==reject || (pending.offer&&b.facts().offer!==pending.offer.id)){blocked=true;throw new Error('Endless mode command rejected; ledger not committed');}
       mode=pending;pending=null;revision++;
+      for(const e of luckyRewardEvents){
+        const outcome=b.cues().find(c=>c.kind==='rewardClaimed'&&c.id===e.receiptId);
+        e.troops=outcome?.troops??0;
+      }
     }
     for(const q of queuedRewards){
       if(b.result())break;
       const got=policy.reward?.(copy(q.d),b.facts(),mode.segment,copy(mode),b.view(),b.activeModifiers());
       const commands=got?.commands??got??[];
       if(commands.length&&!b.command({kind:'claimReward',id:q.id,commands}).ok){blocked=true;throw new Error('Endless reward claim rejected; ledger not committed');}
-      if(got?.next){collectLuckyReward(q.d,q.id,mode,got);mode=got.next;revision++;}
+      if(got?.next){
+        collectLuckyReward(q.d,q.id,mode,got);
+        const outcome=commands.length?b.cues().find(c=>c.kind==='rewardClaimed'&&c.id===q.id):null;
+        const event=luckyRewardEvents.find(e=>e.receiptId===q.id);
+        if(event)event.troops=outcome?.troops??0;
+        mode=got.next;revision++;
+      }
     }
     queuedRewards=[];
     captureTerminal();
