@@ -68,7 +68,7 @@ def main():
         for i, name in enumerate(names):
             row = config[name]
             file = 'story-' + name + '.webp'
-            assert digest((args.previous / file).read_bytes()) == row['previous']['sha256']
+            assert digest((args.previous / file).read_bytes()) == row.get('comparisonPrevious', row['previous'])['sha256']
             before = Image.open(args.previous / file)
             after = Image.open(ROOT / 'squad/assets/town' / file)
             vn = Image.open(args.after / '390' / (name + '.png'))

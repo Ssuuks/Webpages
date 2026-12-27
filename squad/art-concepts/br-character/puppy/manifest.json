@@ -1830,5 +1830,281 @@
         "serious"
       ]
     }
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-27",
+    "userDecision": "2026-12-27 사용자가 짤랑 인연 01~05 JPEG 다섯 장을 #740에 반영하도록 지시",
+    "scope": "짤랑 인연 5편의 원화와 제품 파생본",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "사용자가 제공한 JPEG 원본을 v02에 그대로 보존. 기존 v01·제품 ID·서사·공개 조건 보존. 900×1600 WebP q95, 제공된 초점·색·구도 유지.",
+    "entries": [
+      {
+        "sceneId": "br_puppy_bond_01",
+        "title": "구조비 청구서",
+        "file": "../../bond-cg/v02/br_puppy_bond_01-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 701949,
+        "sha256": "39f7a657c8bd704aaedbebea188591e9076642cd42ba86f8be378ab61a383a7d",
+        "gitBlobSha": "8f52b4a30f2d18bcd2d2223c6c09a65695a968d2",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 신규 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_puppy_bond_01-v01.webp",
+          "recordId": "br_puppy_bond_01",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-puppy-bond01.webp",
+          "mime": "image/webp",
+          "bytes": 386114,
+          "sha256": "b95a45abed6a305a7bc0cbbb422176b2882cbbd925211937ef29b4c540e17a63",
+          "gitBlobSha": "2e2e38ba69e6c864e8a80e019e3ab600b51b110e",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_puppy_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-puppy-bond01.webp",
+          "sourceSha256": "39f7a657c8bd704aaedbebea188591e9076642cd42ba86f8be378ab61a383a7d",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 434412,
+          "sha256": "d30dd8eab2ab2d239e5710930d5bb6600899c3aa13592e5f546dc13c94d9be20",
+          "gitBlobSha": "89f2619d440a8b99d39083fcb87ba06247becc2a",
+          "psnrDbVsResampledCrop": 40.52,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_puppy_bond_02",
+        "title": "짤랑의 보물 상자",
+        "file": "../../bond-cg/v02/br_puppy_bond_02-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 666153,
+        "sha256": "15776f9b076faac000dba4a04ec8467b639025ab8736ea8d230b6b5e4e35b21d",
+        "gitBlobSha": "e7adb83f4df95d801a020d0b8d5b01a01441590e",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 신규 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_puppy_bond_02-v01.webp",
+          "recordId": "br_puppy_bond_02",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-puppy-bond02.webp",
+          "mime": "image/webp",
+          "bytes": 266498,
+          "sha256": "f3c78513ace7f914623bd50b03a37e059fa94e1653b8b5bdea2f0c2ede0faf58",
+          "gitBlobSha": "e0a5222a63d73edd3cc100e78484bd43a69dbd63",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_puppy_bond_02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-puppy-bond02.webp",
+          "sourceSha256": "15776f9b076faac000dba4a04ec8467b639025ab8736ea8d230b6b5e4e35b21d",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 405200,
+          "sha256": "b948acff8bf3c9bb52a72705599b1491d76c26b0842d143f2b8c71ef2ece6b5f",
+          "gitBlobSha": "30059e368ebf63263c70c4afad21b6dfbde46194",
+          "psnrDbVsResampledCrop": 40.59,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_puppy_bond_03",
+        "title": "단골 관리",
+        "file": "../../bond-cg/v02/br_puppy_bond_03-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 978224,
+        "sha256": "819d63548e108862724abd3d64f6dddfd16e9cd905e4426e38b3b8a739c2843e",
+        "gitBlobSha": "8c8a0e870d9a967922a11cad0d956a13e0891c34",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 신규 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_puppy_bond_03-v01.webp",
+          "recordId": "br_puppy_bond_03",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-puppy-bond03.webp",
+          "mime": "image/webp",
+          "bytes": 269910,
+          "sha256": "2688b3385fe8577a78634cc9e5dacef14defebe5a6c0d7282e46a2b0229b4379",
+          "gitBlobSha": "384f7a568fcccc482842b424cadf471b3bc28ce1",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_puppy_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-puppy-bond03.webp",
+          "sourceSha256": "819d63548e108862724abd3d64f6dddfd16e9cd905e4426e38b3b8a739c2843e",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 678478,
+          "sha256": "0fcded24f71057c24bb26a0ba51cab64f2e1eb2aae039e4f2526010be1c4d567",
+          "gitBlobSha": "19c50b51faeb183f86d087ffb41771e4c49f51b9",
+          "psnrDbVsResampledCrop": 38.59,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_puppy_bond_04",
+        "title": "환불할 수 없는 표",
+        "file": "../../bond-cg/v02/br_puppy_bond_04-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          944,
+          1678
+        ],
+        "mode": "RGB",
+        "bytes": 487768,
+        "sha256": "e9ee14dc186967fce698d3a69188b1cf76b406e02c6a439b4997ed0fdf7cde4d",
+        "gitBlobSha": "1856eb4970d7e7b881a73a09b1a545075009ebe1",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 신규 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_puppy_bond_04-v01.webp",
+          "recordId": "br_puppy_bond_04",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-puppy-bond04.webp",
+          "mime": "image/webp",
+          "bytes": 366104,
+          "sha256": "c3049370f4b432bc36136766fa139f54c1be14fd613ee9ba5f8c81c2fc0e3ff5",
+          "gitBlobSha": "24babeb7547b4a34bd85ca88a4216176a523346b",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_puppy_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-puppy-bond04.webp",
+          "sourceSha256": "e9ee14dc186967fce698d3a69188b1cf76b406e02c6a439b4997ed0fdf7cde4d",
+          "nativeCrop": [
+            0.0625,
+            0.0,
+            943.9375,
+            1678.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 377044,
+          "sha256": "b7ed5441180dfcd780ab7f412b7b31d61c62bdb885be2ad6b66639b604f6ee63",
+          "gitBlobSha": "7fd50af550d118c1e1fb3a54446f4a42bb59d597",
+          "psnrDbVsResampledCrop": 41.33,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_puppy_bond_05",
+        "title": "새로운 취미",
+        "file": "../../bond-cg/v02/br_puppy_bond_05-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 777342,
+        "sha256": "6c5cbd1e5f7e2028c9e732409917fc45086d062c7ade0f162f6b53f60fcfdfbc",
+        "gitBlobSha": "63a0bed70e3a685393373becc93320e0a14a3553",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 신규 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_puppy_bond_05-v01.webp",
+          "recordId": "br_puppy_bond_05",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-puppy-bond05.webp",
+          "mime": "image/webp",
+          "bytes": 425630,
+          "sha256": "e1038d6df3f4ba6cfe1f1633510337502cf9c48c684c91d3ced18247b9bd4e48",
+          "gitBlobSha": "e1e2f606404dba0ae3b42883a9b3eca2f1de95cd",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_puppy_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-puppy-bond05.webp",
+          "sourceSha256": "6c5cbd1e5f7e2028c9e732409917fc45086d062c7ade0f162f6b53f60fcfdfbc",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 487220,
+          "sha256": "93f58a487db3cff48795e831444c329bb800afcb0d653bf8d2125f81b260163b",
+          "gitBlobSha": "c89bb4e78916c89b25d1097a1a1356f55fa36c24",
+          "psnrDbVsResampledCrop": 40.44,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      }
+    ]
   }
 }

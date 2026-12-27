@@ -304,32 +304,5 @@
     "changedBeforeEncoding": 0,
     "protectedPSNR": 45.95,
     "protectedMAE": 0.759
-  },
-  "puppy-bond01": {
-    "bytes": 386114,
-    "sha256": "b95a45abed6a305a7bc0cbbb422176b2882cbbd925211937ef29b4c540e17a63",
-    "gitBlobSha": "2e2e38ba69e6c864e8a80e019e3ab600b51b110e",
-    "protectedPixels": 1051814,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 44.07,
-    "protectedMAE": 1.053
-  },
-  "puppy-bond04": {
-    "bytes": 366104,
-    "sha256": "c3049370f4b432bc36136766fa139f54c1be14fd613ee9ba5f8c81c2fc0e3ff5",
-    "gitBlobSha": "24babeb7547b4a34bd85ca88a4216176a523346b",
-    "protectedPixels": 1212575,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 44.15,
-    "protectedMAE": 1.016
-  },
-  "puppy-bond05": {
-    "bytes": 425630,
-    "sha256": "e1038d6df3f4ba6cfe1f1633510337502cf9c48c684c91d3ced18247b9bd4e48",
-    "gitBlobSha": "e1e2f606404dba0ae3b42883a9b3eca2f1de95cd",
-    "protectedPixels": 1189564,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 43.18,
-    "protectedMAE": 1.174
   }
 }

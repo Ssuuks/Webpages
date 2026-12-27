@@ -1,10 +1,10 @@
 # 인연 그림의 배경 초점 검수
 
-[기준 커밋 63249214](https://github.com/Ssuuks/Webpages/commit/63249214ef65bd57bc1708d1d922d09019bfa2e3) 위에 적용한 제품 파생본이다. 55편 57장 중 이슬 5장은 제외했다. 나머지 52장 중 37장에 적용했다(약 14 · 중 21 · 강 2). 이미 배경이 흐리거나 인물과 소품이 화면 대부분을 채운 15장은 유지했다. 독립 검토와 사용자 승인을 기다린다.
+[기준 커밋 63249214](https://github.com/Ssuuks/Webpages/commit/63249214ef65bd57bc1708d1d922d09019bfa2e3) 위에 적용한 제품 파생본이다. 55편 57장 중 이슬 5장은 제외했다. 나머지 52장 중 34장에 적용했다(약 12 · 중 20 · 강 2). 기존 13장과 2026-12-27 사용자가 제공해 채택한 짤랑 v02 5장은 제공된 초점 그대로 유지한다. 독립 검토와 사용자 승인을 기다린다.
 
 ## 비교판
 
-처음 다섯 장은 위에 기존 제품·새 제품·기존 VN·새 VN, 아래에 두 곳의 2배 확대 전후를 배치했다. 나머지 비교판은 동료별로 기존 제품·새 제품·실제 VN(390×844) 순이다. 비교용 축소판은 제품에서 읽지 않는다. 픽셀 판정에는 아래 표의 원본과 제품을 사용한다.
+처음 다섯 장은 위에 기존 제품·새 제품·기존 VN·새 VN, 아래에 두 곳의 2배 확대 전후를 배치했다. 나머지 비교판은 동료별로 기존 제품·새 제품·실제 VN(390×844) 순이다. 짤랑의 새 비교판만 직전 #740 `35689bd4` 제품과 v02 제품 2열 정적 비교이며 새 VN 캡처는 아직 확인하지 않았다. 비교용 축소판은 제품에서 읽지 않는다. 픽셀 판정에는 아래 표의 원본과 제품을 사용한다.
 
 | 첫 비교 | 확인한 경계 |
 | --- | --- |
@@ -16,17 +16,17 @@
 
 [이슬 2·5편](boards/sprite.webp)의 숲과 시장처럼 장소를 알아볼 수 있게 원경을 조정했다. 겹친 잔머리는 사이에 보이는 배경까지 일부 남겼다. 딸깍 3편은 팔 사이 배경을 잘라낸 뒤 물방울을 다시 보호했다. 영차 4편의 헬멧과 방울 1편의 모자 둘레는 보호선을 좁혔다. 뭉치 4편은 머리에 붙은 등불 전체를 보호했다.
 
-**모바일 확인 범위** · Chromium 터치 에뮬레이션에서 Test Lab의 제품 VN 재생기를 사용했다. 320×568, 360×640, 390×844에서 각 그림의 첫 표시 지점 57개씩을 캡처했다. 이미지 디코딩과 크기·대사 패널 표시·가로 넘침·페이지 오류를 검사했다. 실기기는 확인하지 않았다.
+**모바일 확인 범위** · Chromium 터치 에뮬레이션에서 Test Lab의 제품 VN 재생기를 사용했다. 직전 #740 `35689bd4` 기준으로 320×568, 360×640, 390×844에서 각 그림의 첫 표시 지점 57개씩을 캡처했다. 이후 대체한 짤랑 5장은 실제 VN 캡처를 다시 확인해야 한다. 이미지 디코딩과 크기·대사 패널 표시·가로 넘침·페이지 오류를 검사했다. 실기기는 확인하지 않았다.
 
-**기존 구도에서 남는 제약** · [320×568 화면](boards/320.webp)에서 딸깍 4편 카메라, 으뜸 1편 달걀, 짤랑 2편 동전, 보리 1편 아래 스케치 일부가 대사·그라데이션과 겹친다. 인물과 이 소품의 원화 픽셀은 보호했다. 구도와 대사창은 그대로 두었다. 짤랑 2편은 원래 제품 그대로다.
+**기존 구도에서 남는 제약** · [320×568 화면](boards/320.webp)에서 딸깍 4편 카메라, 으뜸 1편 달걀, 보리 1편 아래 스케치 일부가 대사·그라데이션과 겹친다. 짤랑 2편은 새 정본으로 바뀌었으므로 기존 캡처를 재검수 대상으로 표시했다. 인물과 이 소품의 원화 픽셀은 보호했다. 구도와 대사창은 그대로 두었다. 짤랑 2편은 새 정본의 구도를 유지했으며 실제 재생에서 소품 가림을 추가 검수한다.
 
 ## 제작과 검증
 
-- [장면 설정](scenes.json)에 원본 SHA-256, 이전 제품 SHA-256·Git blob·바이트, 처리 판단과 보호 영역을 기록했다. [납품 대장](../../ART-DELIVERY.json)의 원본 참조·승인 기록·제품 ID·연결을 유지하고 변경한 파일의 바이트·SHA-256·Git blob만 갱신했다. 이슬과 유지본 20장은 이전 해시를 검사한다.
+- [장면 설정](scenes.json)에 원본 SHA-256, 이전 제품 SHA-256·Git blob·바이트, 처리 판단과 보호 영역을 기록했다. [납품 대장](../../ART-DELIVERY.json)의 원본 참조·승인 기록·제품 ID·연결을 유지하고 변경한 파일의 바이트·SHA-256·Git blob만 갱신했다. 이슬과 유지본 23장은 승인된 제품 해시를 검사한다. 짤랑 v02 5장은 새 원본 참조와 제품 해시를 갱신했으며 `supersededFocus`·`comparisonPrevious`에 이전 설정과 비교 기준을 보존한다.
 - [처리 스크립트](render.py)는 기존 제품을 다시 압축하지 않도록 항상 납품 대장의 정본에서 시작한다. 처리한 정본은 모두 900×1600이다. 모델·외부 API·추가 이용료 없이 CPU에서 동작한다.
 - 225×400 기준 좌표를 4배로 환산한다. 장면마다 수동 분할한 `protect` 다각형을 합치고 `gaps`를 빼고 `details`를 더한다. 4px 여유를 둔 뒤 바깥으로만 거리에 따라 합성 비율을 올린다(`feather` 10 또는 기본 19px). 인물 색이 배경으로 퍼지지 않게 배경의 색에 마스크를 곱하고 같은 커널로 흐린 마스크 값으로 나눈다.
 - `depth`는 장면에서 추정한 원경 끝과 근경 시작의 y좌표다. 근경 1.3px, 중간은 원경의 55%, 원경 약·중·강은 각각 3.2·4.8·6px 가우시안 표준편차다. 높이에 따라 인접한 두 결과를 보간한다. `keep`과 `reference`는 저장하지 않는다.
-- [변경 기록](manifest.json)은 제품 37장의 해시·용량과 보호 픽셀 통계다. 합성 직후 정본과 비교한 보호 영역 38,187,298픽셀 중 차이 0개. WebP q95 저장 후 다시 읽어 같은 영역에서 측정한 RGB 채널 평균 절대 오차는 0.709~1.482/255, PSNR은 40.84~45.95dB다. 37장 합계는 10,363,302 → 13,706,356바이트다. 최대 518,928바이트, 기존 지연 로딩을 유지한다.
+- [변경 기록](manifest.json)은 제품 34장의 해시·용량과 보호 픽셀 통계다. 합성 직후 정본과 비교한 보호 영역 34,733,345픽셀 중 차이 0개. WebP q95 저장 후 다시 읽어 같은 영역에서 측정한 RGB 채널 평균 절대 오차는 0.709~1.482/255, PSNR은 40.84~45.95dB다. 34장 합계는 9,516,360 → 12,528,508바이트다. 최대 518,928바이트, 기존 지연 로딩을 유지한다.
 - [제품 테스트](../../../tests/ar-product-rules/bond-cg.mjs)는 55편 지문과 57개 납품·제품 경로·서비스워커·원본 및 제품 해시를 대조한다. 성능이나 사용자 시각 승인을 대신하지 않는다.
 
 ## 다시 실행하기
@@ -108,11 +108,11 @@ python "$F/boards.py" "$R/squad/assets/town" "$R/before" "$R/after"
 | [방울](boards/penguin.webp) | [penguin-bond03](../../../assets/town/story-penguin-bond03.webp) | [원본](../../../art-concepts/bond-cg/v01/br_penguin_bond_03-v01.webp) | 중 | 두 무전기와 양쪽 장갑 |
 | [방울](boards/penguin.webp) | [penguin-bond04](../../../assets/town/story-penguin-bond04.webp) | [원본](../../../art-concepts/bond-cg/v01/br_penguin_bond_04-v01.webp) | 유지 | 근접 무전기·기존 야경 보케 |
 | [방울](boards/penguin.webp) | [penguin-bond05](../../../assets/town/story-penguin-bond05.webp) | [원본](../../../art-concepts/bond-cg/v01/br_penguin_bond_05-v01.webp) | 약 | 안테나·무전기와 어깨 |
-| [짤랑](boards/puppy.webp) | [puppy-bond01](../../../assets/town/story-puppy-bond01.webp) | [원본](../../../art-concepts/bond-cg/v01/br_puppy_bond_01-v01.webp) | 중 | 양갈래 머리·끈·가방 |
-| [짤랑](boards/puppy.webp) | [puppy-bond02](../../../assets/town/story-puppy-bond02.webp) | [원본](../../../art-concepts/bond-cg/v01/br_puppy_bond_02-v01.webp) | 유지 | 동전함·손·얼굴이 화면을 채움 |
-| [짤랑](boards/puppy.webp) | [puppy-bond03](../../../assets/town/story-puppy-bond03.webp) | [원본](../../../art-concepts/bond-cg/v01/br_puppy_bond_03-v01.webp) | 유지 | 도장판과 손가락 근접·기존 흐림 |
-| [짤랑](boards/puppy.webp) | [puppy-bond04](../../../assets/town/story-puppy-bond04.webp) | [원본](../../../art-concepts/bond-cg/v01/br_puppy_bond_04-v01.webp) | 약 | 손에 든 물건·저울과 장부 |
-| [짤랑](boards/puppy.webp) | [puppy-bond05](../../../assets/town/story-puppy-bond05.webp) | [원본](../../../art-concepts/bond-cg/v01/br_puppy_bond_05-v01.webp) | 약 | 카메라·사진벽과 기념품 진열대 |
+| [짤랑](boards/puppy.webp) | [puppy-bond01](../../../assets/town/story-puppy-bond01.webp) | [정본 v02](../v02/br_puppy_bond_01-v02.jpg) | 유지 | 사용자 제공 구도와 초점·양갈래 머리·청구서·가방 |
+| [짤랑](boards/puppy.webp) | [puppy-bond02](../../../assets/town/story-puppy-bond02.webp) | [정본 v02](../v02/br_puppy_bond_02-v02.jpg) | 유지 | 사용자 제공 구도와 초점·동전함·손·얼굴 |
+| [짤랑](boards/puppy.webp) | [puppy-bond03](../../../assets/town/story-puppy-bond03.webp) | [정본 v02](../v02/br_puppy_bond_03-v02.jpg) | 유지 | 사용자 제공 구도와 초점·도장판·손가락 |
+| [짤랑](boards/puppy.webp) | [puppy-bond04](../../../assets/town/story-puppy-bond04.webp) | [정본 v02](../v02/br_puppy_bond_04-v02.jpg) | 유지 | 사용자 제공 구도와 초점·동전 봉투·손·표 |
+| [짤랑](boards/puppy.webp) | [puppy-bond05](../../../assets/town/story-puppy-bond05.webp) | [정본 v02](../v02/br_puppy_bond_05-v02.jpg) | 유지 | 사용자 제공 구도와 초점·카메라·사진벽·책·진열대 |
 | [이슬](boards/sprite.webp) | [sprite-bond01](../../../assets/town/story-sprite-bond01.webp) | [원본](../../../art-concepts/bond-cg/v01/br_sprite_bond_01-v01.webp) | 제외 | 이슬 1편 제외 |
 | [이슬](boards/sprite.webp) | [sprite-bond02](../../../assets/town/story-sprite-bond02.webp) | [원본](../../../art-concepts/bond-cg/v01/br_sprite_bond_02-v01.webp) | 제외 | 이슬 2편 승인 기준 |
 | [이슬](boards/sprite.webp) | [sprite-bond03](../../../assets/town/story-sprite-bond03.webp) | [원본](../../../art-concepts/bond-cg/v01/br_sprite_bond_03-v01.webp) | 제외 | 이슬 3편 제외 |
