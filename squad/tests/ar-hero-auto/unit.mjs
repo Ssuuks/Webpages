@@ -28,7 +28,6 @@ test('product registry: all eleven ready captains hold on empty field; no activa
   assert.deepEqual(heroes,['bori','cat','click','eutteum','fox','mungchi','nabi','newt','penguin','puppy','sprite']);
   for(const id of heroes){
     if(id==='click')continue;   // Click fires on usable room at once (see the click test below).
-    if(id==='penguin')continue; // 방울 is an immediate press: it fires once ready (see the 방울 immediate test below).
     const b=go(mk(id),AUTO,12);
     assert.equal(casts(b),0,id);
     assert.equal(charge(b),100,id);
@@ -78,9 +77,21 @@ test('no wasted cast: out of reach, area against one grunt, low-value gates, med
   }
 });
 
-test('방울 uses the immediate press: it fires once ready even with no target in reach',()=>{
+test('방울 holds a ready charge outside the barrage range; manual remains unconditional',()=>{
   const b=go(mk('penguin',{foes:[unit(55)]}),AUTO,12);
-  assert.ok(casts(b)>=1,JSON.stringify(b.cues()));
+  assert.equal(casts(b),0);
+  assert.equal(charge(b),100);
+  const manual=go(mk('penguin'),{skill:true,autoSkill:true});
+  assert.equal(casts(manual),1);
+  assert.ok(manual.cues().some(c=>c.kind==='skillSkipped'&&c.reason==='no-target'));
+});
+
+test('방울 auto uses one eligible point and retains charge if it disappears before execution',()=>{
+  const b=go(mk('penguin',{foes:[unit(29)]}),AUTO);
+  assert.equal(casts(b),1);
+  const gone=go(mk('penguin',{foes:[unit(.5,0,'bfoe:brute')]}),AUTO);
+  assert.equal(casts(gone),0);
+  assert.equal(charge(gone),100);
 });
 
 test('an R5 aim consumed by contact before R6b never spends the auto cast',()=>{
@@ -175,9 +186,9 @@ test('spec rows: each captain fires only on its written situation (policy level)
   assert.equal(auto('bori',{pool:3}),false,'3 of 40 is 7.5%, below 8%');
   assert.equal(auto('bori',{pool:4}),true,'4 of 40 is the 8% threshold');
   assert.equal(auto('nabi',{aimedTarget:()=>true}),true);
-  // 방울 keeps the immediate timing (independent review 2026-12-21): the 뭉치-type trigger wiped the squad at L32.
-  assert.equal(auto('penguin',{}),true,'immediate: fires whenever the gauge is ready');
-  assert.equal(auto('penguin',{aimedPoint:()=>false,engaged:()=>false}),true,'no situation needed');
+  assert.equal(auto('penguin',{}),false,'no eligible barrage point');
+  assert.equal(auto('penguin',{engaged:()=>true}),false,'use the barrage targeting contract, not general contact');
+  assert.equal(auto('penguin',{aimedPoint:()=>true}),true,'one eligible point suffices');
   assert.equal(auto('sprite',{aimedArea:()=>true}),true,'2+ foes or heavy/boss inside the area');
   assert.equal(auto('cat',{hasField:true,field:()=>true}),true);
   assert.equal(auto('cat',{hasField:true,field:()=>false,facility:()=>true}),false,'field kit uses field, not facility');

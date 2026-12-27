@@ -21,7 +21,9 @@
 @keyframes live-boss-warn{from{background:#181325d9}to{background:#60421be6;box-shadow:inset 0 0 7px #ffc93c}}
 @keyframes live-boss-fire{from{background:#9b6d35;box-shadow:inset 0 0 10px #fff1de}to{background:#382319dd}}
 .live-hud-paused .live-hud-boss-near>span,.bg3-hud-paused .live-hud-boss-near>span{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.live-hud-boss-near>span{animation:none!important}}
+@media(prefers-reduced-motion:reduce){
+ :where(:root:not(.ignore-system-reduced-motion)) .live-hud-boss-near>span {animation:none!important}
+}
 
 /* Product: preserve existing control IDs, skill/coin behavior and product CSS tokens. */
 #hud.live-hud-product{padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
@@ -55,7 +57,9 @@
 @keyframes live-skill-ready{50%{transform:translateY(calc(-50% - 4px))}}
 @keyframes live-skill-nope{25%{transform:translate(-4px,-50%)}75%{transform:translate(4px,-50%)}}
 @media(max-height:600px){#skillBtn,#skillMode{--skill-top:61%;--skill-size:76px}}
-@media(prefers-reduced-motion:reduce){#skillBtn.ready,#skillBtn.ready .face,#skillBtn.nope{animation:none}}
+@media(prefers-reduced-motion:reduce){
+ :where(:root:not(.ignore-system-reduced-motion)) #skillBtn.ready, :where(:root:not(.ignore-system-reduced-motion)) #skillBtn.ready .face, :where(:root:not(.ignore-system-reduced-motion)) #skillBtn.nope {animation:none}
+}
 #skillBtn #skillLbl{left:auto;right:0;transform:none;width:max-content;min-width:76px;max-width:112px;text-align:center;box-sizing:border-box;white-space:normal}
 /* The ready reinforcement number stays next to the skill name, not inside the mode toggle. */
 #skillBtn #skillLbl.has-gain{max-width:min(180px,calc(100vw - 24px));white-space:nowrap}
@@ -180,6 +184,13 @@ body:has(#guide:not([hidden])) #skillBtn:not(.guide-shown),body:has(#guide:not([
 #hudRecovery span:empty{display:none}
 #hudRecovery i{width:13px;height:13px;border-radius:2px;box-shadow:0 0 0 1px #120e24;   /* 녹색 의료 십자 */
   background:linear-gradient(#fff,#fff) center/9px 3px no-repeat,linear-gradient(#fff,#fff) center/3px 9px no-repeat,#2e8a48}
+/* Important battle receipts live directly beneath the progress/HP bar.
+   Normal flow reserves their height rather than covering a status column. */
+#battleRewardNotice{box-sizing:border-box;width:max-content;max-width:100%;margin:5px auto 0;padding:5px 12px;border:1px solid #e5bd62;border-radius:8px;
+  background:#17283ef5;color:#ffe3a2;font:750 13px/1.35 var(--ui-system-font,system-ui,sans-serif);text-align:center;overflow-wrap:anywhere;word-break:keep-all;pointer-events:none}
+#battleRewardNotice[data-kind="bad"]{border-color:#e27b78;color:#ffd3cc;background:#4a2634f5}
+#battleRewardNotice[hidden],#hud.live-hud-paused #battleRewardNotice,#hud.boss-intro #battleRewardNotice,#hud:has(.live-hud-skill-intro) #battleRewardNotice{display:none!important}
+
 /* 짧은 알림은 비운 아래쪽에 띄운다: 길 앞과 양옆 정보를 가리지 않는다 */
 #stageStartNotice{position:fixed;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px);width:max-content;max-width:90vw;box-sizing:border-box;
   padding:5px 10px;border-radius:8px;background:var(--amber);color:var(--amber-ink);

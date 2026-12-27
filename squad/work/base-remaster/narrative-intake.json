@@ -2870,37 +2870,13 @@
         },
         {
           "background": "town-first-site",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "p01Elder",
-              "slot": "right",
-              "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal"
-            }
-          ]
+          "cg": "p01-settlement-bag",
+          "actors": []
         },
         {
           "background": "town-first-site",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "p01Elder",
-              "slot": "right",
-              "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal"
-            }
-          ]
+          "cg": "p01-settlement-bag",
+          "actors": []
         },
         {
           "background": "town-first-site",
@@ -4255,31 +4231,13 @@
         },
         {
           "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            }
-          ]
+          "cg": "p02-village-volunteers",
+          "actors": []
         },
         {
           "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            },
-            {
-              "who": "resident",
-              "slot": "right",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal"
-            }
-          ]
+          "cg": "p02-village-volunteers",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03",
@@ -18999,20 +18957,8 @@
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "p06-empty-chair",
+          "actors": []
         },
         {
           "background": "town-lit",
@@ -19021,37 +18967,13 @@
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "serious"
-            }
-          ]
+          "cg": "p06-empty-chair",
+          "actors": []
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "p06-empty-chair",
+          "actors": []
         },
         {
           "background": "town-lit",
@@ -19835,25 +19757,13 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            }
-          ]
+          "cg": "mungchi-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "mungchi-bond01",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -19986,14 +19896,8 @@
         },
         {
           "background": "town-plaza-open",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            }
-          ]
+          "cg": "mungchi-bond02-pose",
+          "actors": []
         },
         {
           "background": "town-plaza-open",
@@ -20219,14 +20123,8 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "mungchi-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
@@ -20235,36 +20133,18 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "sad"
-            }
-          ]
+          "cg": "mungchi-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "mungchi-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "mungchi-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
@@ -20548,47 +20428,23 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "mungchi-bond04",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "mungchi-bond04",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "mungchi-bond04",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "mungchi-bond04",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -20773,36 +20629,18 @@
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            }
-          ]
+          "cg": "mungchi-bond05",
+          "actors": []
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            }
-          ]
+          "cg": "mungchi-bond05",
+          "actors": []
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "mungchi-bond05",
+          "actors": []
         },
         {
           "background": "town-dorm",
@@ -23055,14 +22893,8 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "cg": "fox-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -23220,14 +23052,8 @@
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "cg": "fox-bond02",
+          "actors": []
         },
         {
           "background": "town-dorm",
@@ -23236,14 +23062,8 @@
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "happy"
-            }
-          ]
+          "cg": "fox-bond02",
+          "actors": []
         },
         {
           "background": "town-dorm",
@@ -23406,14 +23226,8 @@
         },
         {
           "background": "town-training",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "cg": "fox-bond03",
+          "actors": []
         },
         {
           "background": "town-training",
@@ -23609,47 +23423,23 @@
         },
         {
           "background": "town-dining",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "signature"
-            }
-          ]
+          "cg": "fox-bond04",
+          "actors": []
         },
         {
           "background": "town-dining",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "signature"
-            }
-          ]
+          "cg": "fox-bond04",
+          "actors": []
         },
         {
           "background": "town-dining",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "happy"
-            }
-          ]
+          "cg": "fox-bond04",
+          "actors": []
         },
         {
           "background": "town-dining",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "happy"
-            }
-          ]
+          "cg": "fox-bond04",
+          "actors": []
         },
         {
           "background": "town-dining",
@@ -23800,25 +23590,8 @@
         },
         {
           "background": "town-training-dusk",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-training-dusk",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "cg": "moru-bond05-carry",
+          "actors": []
         },
         {
           "background": "town-training-dusk",
@@ -23827,36 +23600,23 @@
         },
         {
           "background": "town-training-dusk",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "happy"
-            }
-          ]
+          "cg": "moru-bond05-carry",
+          "actors": []
         },
         {
           "background": "town-training-dusk",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "normal"
-            }
-          ]
+          "cg": "moru-bond05-carry",
+          "actors": []
         },
         {
           "background": "town-training-dusk",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "center",
-              "art": "clean:fox",
-              "expression": "happy"
-            }
-          ]
+          "cg": "moru-bond05-carry",
+          "actors": []
+        },
+        {
+          "background": "town-training-dusk",
+          "cg": "moru-bond05-carry",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -25929,69 +25689,33 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
+          "cg": "bori-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
+          "cg": "bori-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "signature"
-            }
-          ]
+          "cg": "bori-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -26176,36 +25900,18 @@
         },
         {
           "background": "town-infirmary-window",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "sad"
-            }
-          ]
+          "cg": "bori-bond02-record",
+          "actors": []
         },
         {
           "background": "town-infirmary-window",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
+          "cg": "bori-bond02-record",
+          "actors": []
         },
         {
           "background": "town-infirmary-window",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond02-record",
+          "actors": []
         },
         {
           "background": "town-infirmary-window",
@@ -26352,58 +26058,28 @@
         },
         {
           "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond03",
+          "actors": []
         },
         {
           "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "signature"
-            }
-          ]
+          "cg": "bori-bond03",
+          "actors": []
         },
         {
           "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "signature"
-            }
-          ]
+          "cg": "bori-bond03",
+          "actors": []
         },
         {
           "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond03",
+          "actors": []
         },
         {
           "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond03",
+          "actors": []
         },
         {
           "background": "town-infirmary",
@@ -26566,47 +26242,8 @@
         },
         {
           "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
+          "cg": "bori-bond04",
+          "actors": []
         },
         {
           "background": "town-infirmary",
@@ -26615,14 +26252,23 @@
         },
         {
           "background": "town-infirmary",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond04",
+          "actors": []
+        },
+        {
+          "background": "town-infirmary",
+          "cg": "bori-bond04",
+          "actors": []
+        },
+        {
+          "background": "town-infirmary",
+          "cg": "bori-bond04",
+          "actors": []
+        },
+        {
+          "background": "town-infirmary",
+          "cg": "bori-bond04",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -26736,36 +26382,8 @@
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond05",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
@@ -26774,14 +26392,18 @@
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
+          "cg": "bori-bond05",
+          "actors": []
+        },
+        {
+          "background": "town-plaza-bench",
+          "cg": "bori-bond05",
+          "actors": []
+        },
+        {
+          "background": "town-plaza-bench",
+          "cg": "bori-bond05",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
@@ -26790,36 +26412,18 @@
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "signature"
-            }
-          ]
+          "cg": "bori-bond05-doodles",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond05-doodles",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "bori",
-              "slot": "center",
-              "art": "clean:bori",
-              "expression": "happy"
-            }
-          ]
+          "cg": "bori-bond05-doodles",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -28705,47 +28309,8 @@
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "nabi-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
@@ -28754,14 +28319,23 @@
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "happy"
-            }
-          ]
+          "cg": "nabi-bond01",
+          "actors": []
+        },
+        {
+          "background": "town-plaza-bench",
+          "cg": "nabi-bond01",
+          "actors": []
+        },
+        {
+          "background": "town-plaza-bench",
+          "cg": "nabi-bond01",
+          "actors": []
+        },
+        {
+          "background": "town-plaza-bench",
+          "cg": "nabi-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
@@ -28873,14 +28447,8 @@
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "happy"
-            }
-          ]
+          "cg": "nabi-bond02",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -28943,47 +28511,23 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "nabi-bond03",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "nabi-bond03",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "nabi-bond03",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "sad"
-            }
-          ]
+          "cg": "nabi-bond03",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -29089,36 +28633,18 @@
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "nabi-bond04",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "nabi-bond04",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "happy"
-            }
-          ]
+          "cg": "nabi-bond04",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -29300,14 +28826,8 @@
         },
         {
           "background": "town-watch",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "normal"
-            }
-          ]
+          "cg": "nabi-bond05",
+          "actors": []
         },
         {
           "background": "town-watch",
@@ -31468,47 +30988,23 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
+          "cg": "penguin-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond01",
+          "actors": []
         },
         {
           "background": "town-night",
@@ -31692,58 +31188,28 @@
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "signature"
-            }
-          ]
+          "cg": "penguin-bond02",
+          "actors": []
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond02",
+          "actors": []
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
+          "cg": "penguin-bond02",
+          "actors": []
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
+          "cg": "penguin-bond02",
+          "actors": []
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
+          "cg": "penguin-bond02",
+          "actors": []
         },
         {
           "background": "town-dorm",
@@ -31910,14 +31376,8 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
+          "cg": "penguin-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
@@ -31926,69 +31386,33 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "signature"
-            }
-          ]
+          "cg": "penguin-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
@@ -32215,14 +31639,8 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond04",
+          "actors": []
         },
         {
           "background": "town-night",
@@ -32231,25 +31649,13 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
+          "cg": "penguin-bond04",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
+          "cg": "penguin-bond04",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -32382,58 +31788,28 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
+          "cg": "penguin-bond05",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
+          "cg": "penguin-bond05",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond05",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
+          "cg": "penguin-bond05",
+          "actors": []
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "signature"
-            }
-          ]
+          "cg": "penguin-bond05",
+          "actors": []
         },
         {
           "background": "town-night",
@@ -35470,14 +34846,8 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "serious"
-            }
-          ]
+          "cg": "cat-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -35486,14 +34856,8 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "happy"
-            }
-          ]
+          "cg": "cat-bond01",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -35622,36 +34986,8 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "signature"
-            }
-          ]
+          "cg": "cat-bond02",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -35660,14 +34996,18 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "happy"
-            }
-          ]
+          "cg": "cat-bond02",
+          "actors": []
+        },
+        {
+          "background": "town-plaza",
+          "cg": "cat-bond02",
+          "actors": []
+        },
+        {
+          "background": "town-plaza",
+          "cg": "cat-bond02",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -35753,42 +35093,18 @@
         },
         {
           "background": "town-office",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "serious"
-            }
-          ]
+          "cg": "cat-bond03",
+          "actors": []
         },
         {
           "background": "town-office",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "left",
-              "art": "clean:cat",
-              "expression": "serious"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "serious"
-            }
-          ]
+          "cg": "cat-bond03",
+          "actors": []
         },
         {
           "background": "town-office",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
+          "cg": "cat-bond03",
+          "actors": []
         },
         {
           "background": "town-office",
@@ -36039,47 +35355,23 @@
         },
         {
           "background": "town-herb",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "happy"
-            }
-          ]
+          "cg": "cat-bond04",
+          "actors": []
         },
         {
           "background": "town-herb",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
+          "cg": "cat-bond04",
+          "actors": []
         },
         {
           "background": "town-herb",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
+          "cg": "cat-bond04",
+          "actors": []
         },
         {
           "background": "town-herb",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "happy"
-            }
-          ]
+          "cg": "cat-bond04",
+          "actors": []
         },
         {
           "background": "town-herb",
@@ -36275,69 +35567,33 @@
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
+          "cg": "cat-bond05",
+          "actors": []
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "happy"
-            }
-          ]
+          "cg": "cat-bond05",
+          "actors": []
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "normal"
-            }
-          ]
+          "cg": "cat-bond05",
+          "actors": []
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "signature"
-            }
-          ]
+          "cg": "cat-bond05",
+          "actors": []
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "sad"
-            }
-          ]
+          "cg": "cat-bond05",
+          "actors": []
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "cat",
-              "slot": "center",
-              "art": "clean:cat",
-              "expression": "serious"
-            }
-          ]
+          "cg": "cat-bond05",
+          "actors": []
         },
         {
           "background": "town-lit",
@@ -38530,14 +37786,8 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -38546,36 +37796,18 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "happy"
-            }
-          ]
+          "cg": "sprite-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -38737,113 +37969,53 @@
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "happy"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "happy"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "happy"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "serious"
-            }
-          ]
+          "cg": "sprite-bond02",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -38928,25 +38100,8 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond03",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -38955,25 +38110,18 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "sad"
-            }
-          ]
+          "cg": "sprite-bond03",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "sad"
-            }
-          ]
+          "cg": "sprite-bond03",
+          "actors": []
+        },
+        {
+          "background": "town-plaza",
+          "cg": "sprite-bond03",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -39146,25 +38294,8 @@
         },
         {
           "background": "p04-memorial-clean",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p04-memorial-clean",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond04",
+          "actors": []
         },
         {
           "background": "p04-memorial-clean",
@@ -39173,47 +38304,28 @@
         },
         {
           "background": "p04-memorial-clean",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond04",
+          "actors": []
         },
         {
           "background": "p04-memorial-clean",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "serious"
-            }
-          ]
+          "cg": "sprite-bond04",
+          "actors": []
         },
         {
           "background": "p04-memorial-clean",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond04",
+          "actors": []
         },
         {
           "background": "p04-memorial-clean",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "happy"
-            }
-          ]
+          "cg": "sprite-bond04",
+          "actors": []
+        },
+        {
+          "background": "p04-memorial-clean",
+          "cg": "sprite-bond04",
+          "actors": []
         },
         {
           "background": "p04-memorial-clean",
@@ -39364,58 +38476,28 @@
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond05",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond05",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
+          "cg": "sprite-bond05",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "happy"
-            }
-          ]
+          "cg": "sprite-bond05",
+          "actors": []
         },
         {
           "background": "p04-forest",
-          "actors": [
-            {
-              "who": "sprite",
-              "slot": "center",
-              "art": "clean:sprite",
-              "expression": "signature"
-            }
-          ]
+          "cg": "sprite-bond05",
+          "actors": []
         },
         {
           "background": "p04-forest",
@@ -41436,14 +40518,8 @@
         },
         {
           "background": "town-dining",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "signature"
-            }
-          ]
+          "cg": "newt-bond01",
+          "actors": []
         },
         {
           "background": "town-dining",
@@ -41550,14 +40626,8 @@
         },
         {
           "background": "town-garage",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "happy"
-            }
-          ]
+          "cg": "newt-bond02",
+          "actors": []
         },
         {
           "background": "town-garage",
@@ -41566,14 +40636,8 @@
         },
         {
           "background": "town-garage",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "serious"
-            }
-          ]
+          "cg": "newt-bond02",
+          "actors": []
         },
         {
           "background": "town-garage",
@@ -41702,25 +40766,8 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-night",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "serious"
-            }
-          ]
+          "cg": "newt-bond03",
+          "actors": []
         },
         {
           "background": "town-night",
@@ -41729,14 +40776,13 @@
         },
         {
           "background": "town-night",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "signature"
-            }
-          ]
+          "cg": "newt-bond03",
+          "actors": []
+        },
+        {
+          "background": "town-night",
+          "cg": "newt-bond03",
+          "actors": []
         },
         {
           "background": "town-workshop",
@@ -41898,25 +40944,8 @@
         },
         {
           "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "sad"
-            }
-          ]
-        },
-        {
-          "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "serious"
-            }
-          ]
+          "cg": "newt-bond04",
+          "actors": []
         },
         {
           "background": "town-workshop",
@@ -41925,36 +40954,23 @@
         },
         {
           "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "sad"
-            }
-          ]
+          "cg": "newt-bond04",
+          "actors": []
         },
         {
           "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "sad"
-            }
-          ]
+          "cg": "newt-bond04",
+          "actors": []
         },
         {
           "background": "town-workshop",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
+          "cg": "newt-bond04",
+          "actors": []
+        },
+        {
+          "background": "town-workshop",
+          "cg": "newt-bond04",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -42116,14 +41132,8 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "serious"
-            }
-          ]
+          "cg": "newt-bond05",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -42132,14 +41142,8 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "newt",
-              "slot": "center",
-              "art": "clean:newt",
-              "expression": "sad"
-            }
-          ]
+          "cg": "newt-bond05",
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -44235,14 +43239,8 @@
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "serious"
-            }
-          ]
+          "cg": "puppy-bond01",
+          "actors": []
         },
         {
           "background": "town-market",
@@ -44251,14 +43249,8 @@
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "happy"
-            }
-          ]
+          "cg": "puppy-bond01",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -44343,14 +43335,8 @@
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "happy"
-            }
-          ]
+          "cg": "puppy-bond02",
+          "actors": []
         },
         {
           "background": "town-market",
@@ -44359,14 +43345,8 @@
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "serious"
-            }
-          ]
+          "cg": "puppy-bond02",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -44462,25 +43442,8 @@
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "signature"
-            }
-          ]
-        },
-        {
-          "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "signature"
-            }
-          ]
+          "cg": "puppy-bond03",
+          "actors": []
         },
         {
           "background": "town-market",
@@ -44489,14 +43452,13 @@
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "happy"
-            }
-          ]
+          "cg": "puppy-bond03",
+          "actors": []
+        },
+        {
+          "background": "town-market",
+          "cg": "puppy-bond03",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -44610,14 +43572,8 @@
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
+          "cg": "puppy-bond04",
+          "actors": []
         },
         {
           "background": "town-market",
@@ -44626,47 +43582,23 @@
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "sad"
-            }
-          ]
+          "cg": "puppy-bond04",
+          "actors": []
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "serious"
-            }
-          ]
+          "cg": "puppy-bond04",
+          "actors": []
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "sad"
-            }
-          ]
+          "cg": "puppy-bond04",
+          "actors": []
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "normal"
-            }
-          ]
+          "cg": "puppy-bond04",
+          "actors": []
         },
         {
           "background": "town-market",
@@ -44829,29 +43761,18 @@
         },
         {
           "background": "town-market",
+          "cg": "puppy-bond05",
           "actors": []
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "happy"
-            }
-          ]
+          "cg": "puppy-bond05",
+          "actors": []
         },
         {
           "background": "town-market",
-          "actors": [
-            {
-              "who": "puppy",
-              "slot": "center",
-              "art": "clean:puppy",
-              "expression": "signature"
-            }
-          ]
+          "cg": "puppy-bond05",
+          "actors": []
         },
         {
           "background": "town-market",
@@ -46916,14 +45837,8 @@
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "serious"
-            }
-          ]
+          "cg": "eutteum-bond01",
+          "actors": []
         },
         {
           "background": "town-lab",
@@ -46932,14 +45847,8 @@
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "sad"
-            }
-          ]
+          "cg": "eutteum-bond01",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -47095,36 +46004,18 @@
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "serious"
-            }
-          ]
+          "cg": "eutteum-bond02",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond02",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "happy"
-            }
-          ]
+          "cg": "eutteum-bond02",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -47247,36 +46138,18 @@
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond03",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond03",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "serious"
-            }
-          ]
+          "cg": "eutteum-bond03",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -47416,14 +46289,8 @@
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "serious"
-            }
-          ]
+          "cg": "eutteum-bond04",
+          "actors": []
         },
         {
           "background": "town-lab",
@@ -47432,14 +46299,8 @@
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond04",
+          "actors": []
         },
         {
           "background": "town-lab",
@@ -47540,80 +46401,38 @@
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond05",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond05",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond05",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "serious"
-            }
-          ]
+          "cg": "eutteum-bond05",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond05",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond05",
+          "actors": []
         },
         {
           "background": "town-lab",
-          "actors": [
-            {
-              "who": "eutteum",
-              "slot": "center",
-              "art": "clean:eutteum",
-              "expression": "normal"
-            }
-          ]
+          "cg": "eutteum-bond05",
+          "actors": []
         },
         {
           "background": "town-lab",
@@ -49529,47 +48348,23 @@
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "happy"
-            }
-          ]
+          "cg": "click-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "normal"
-            }
-          ]
+          "cg": "click-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "signature"
-            }
-          ]
+          "cg": "click-bond01",
+          "actors": []
         },
         {
           "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "happy"
-            }
-          ]
+          "cg": "click-bond01",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -49693,25 +48488,13 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "signature"
-            }
-          ]
+          "cg": "click-bond02",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "happy"
-            }
-          ]
+          "cg": "click-bond02",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -49838,36 +48621,18 @@
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "serious"
-            }
-          ]
+          "cg": "click-bond03",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "happy"
-            }
-          ]
+          "cg": "click-bond03",
+          "actors": []
         },
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "happy"
-            }
-          ]
+          "cg": "click-bond03",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -49982,36 +48747,8 @@
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "normal"
-            }
-          ]
+          "cg": "click-bond04",
+          "actors": []
         },
         {
           "background": "town-dorm",
@@ -50020,14 +48757,18 @@
         },
         {
           "background": "town-dorm",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "happy"
-            }
-          ]
+          "cg": "click-bond04",
+          "actors": []
+        },
+        {
+          "background": "town-dorm",
+          "cg": "click-bond04",
+          "actors": []
+        },
+        {
+          "background": "town-dorm",
+          "cg": "click-bond04",
+          "actors": []
         }
       ],
       "visualDirection": "VN-I03"
@@ -50187,36 +48928,18 @@
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "normal"
-            }
-          ]
+          "cg": "click-bond05",
+          "actors": []
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "serious"
-            }
-          ]
+          "cg": "click-bond05",
+          "actors": []
         },
         {
           "background": "town-lit",
-          "actors": [
-            {
-              "who": "click",
-              "slot": "center",
-              "art": "clean:click",
-              "expression": "serious"
-            }
-          ]
+          "cg": "click-bond05",
+          "actors": []
         },
         {
           "background": "town-lit",

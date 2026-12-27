@@ -99,6 +99,15 @@ export function onPort(ctx, ev) {
   return true;
 }
 const dropGates = (ctx, keep) => { const fd = ctx.st.field; for (const g of fd.gates) if (!keep(g)) ctx.drop(g.l2); fd.gates = fd.gates.filter(keep); };
+/** Read the same live gate value and bonuses for crossing and presentation, without consuming the row. */
+export function gateCell(ctx, ri, ci) {
+  const fd = ctx.st.field, row = ctx.stage.rows[ri], c = row.cells[ci];
+  const g = fd.gates.find(x => x.row === ri && x.cell === ci), dr = fd.drain[ri + ':' + ci];
+  const value = dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
+  const bonusOf = share => ctx.at('gate.bonus').reduce((n, c) => n + ((c.e.of === 'gain') === share ? c.v : 0), 0);
+  const positive = (c.op === 'add' && value > 0) || (c.op === 'mul' && value > 1);
+  return { op:c.op,special:c.special,row:ri,cell:ci,value,z:row.z,bonus:positive?Math.floor(bonusOf(false)+1e-9):0,share:positive?bonusOf(true):0 };
+}
 /** R3: rows crossed by the squad this tick, in z order; the cell under the squad x (else the nearest) applies with its
  *  live value. gate.bonus (adds): a positive gate also grants v soldiers through the BS gain path (cause 'rally'). */
 export function crossGates(ctx, prevZ) {
@@ -112,12 +121,7 @@ export function crossGates(ctx, prevZ) {
       if (d < bd) { best = ci; bd = d; }
     });
     if (best === null) continue;
-    // A drained add cell (thief) applies its live value minus the drained amount, rounded down (gate arithmetic is whole).
-    const c = row.cells[best], g = fd.gates.find(x => x.row === ri && x.cell === best), dr = fd.drain[ri + ':' + best];
-    const value = dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
-    const bonusOf = share => ctx.at('gate.bonus').reduce((n, c) => n + ((c.e.of === 'gain') === share ? c.v : 0), 0);
-    const positive = (c.op === 'add' && value > 0) || (c.op === 'mul' && value > 1);
-    out.push({ op: c.op, special:c.special,row:ri,cell:best,value, z: row.z, bonus: positive ? Math.floor(bonusOf(false) + 1e-9) : 0, share: positive ? bonusOf(true) : 0 });
+    out.push(gateCell(ctx, ri, best));
   }
   dropGates(ctx, g => g.row >= fd.row);
   for (const k of Object.keys(fd.drain)) if (+k.slice(0, k.indexOf(':')) < fd.row) delete fd.drain[k];

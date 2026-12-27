@@ -41,3 +41,33 @@ test('rear hero follows the visible rear infantry row without entering the HUD',
   assert.equal(bg3RearHeroFootY(214,255,260,2),256.5);
   assert.equal(bg3RearHeroFootY(214,-Infinity,260,2),214);
 });
+
+test('rear escort places three full-size support cells around lead and skill control at narrow widths',async()=>{
+  const {supportEscortSlots,pickBuffer}=await import('../../assets/render.js');
+  for(const width of [320,360,390])for(const dpr of [1,2,3]){
+    const {BW,cssPer}=pickBuffer(width,640,dpr);
+    const floor=570/cssPer, foot=floor-12/cssPer;
+    const lead={left:BW/2-20,right:BW/2+2,top:foot-21,bottom:foot+2};
+    const skill={left:BW-68/cssPer,right:BW,top:foot-35,bottom:floor+10};
+    for(const cx of [BW*.15,BW*.5,BW*.85]){
+      const pos=supportEscortSlots(3,cx,foot,BW,floor,cssPer,[lead,skill]);
+      assert.equal(pos.length,3,[width,dpr,cx].join('/'));
+      for(const [i,p] of pos.entries()){
+        assert.ok(p.x-11>=2&&p.x+11<=BW-2);
+        assert.ok(p.y+2<=floor);
+        for(const r of [lead,skill,...pos.slice(0,i).map(p=>({left:p.x-11,right:p.x+11,top:p.y-21,bottom:p.y+2}))])
+          assert.ok(p.x+11<=r.left||p.x-11>=r.right||p.y-21>=r.bottom||p.y+2<=r.top);
+      }
+    }
+  }
+  // A rear specialist can block the same row as the lead and skill
+  // control. Use a second, staggered row rather than silently losing #3.
+  const dense=[{left:60,right:82,top:230,bottom:258},{left:125,right:160,top:218,bottom:270},
+    {left:31,right:50,top:225,bottom:249}];
+  for(let cx=30;cx<=129;cx++){
+    const pos=supportEscortSlots(3,cx,255,160,260,2,dense);
+    assert.equal(pos.length,3);
+    assert.ok(pos.every(p=>dense.every(r=>p.x+11<=r.left||p.x-11>=r.right||p.y-21>=r.bottom||p.y+2<=r.top)));
+  }
+  assert.deepEqual(supportEscortSlots(0,90,240,180,245,2),[]);
+});

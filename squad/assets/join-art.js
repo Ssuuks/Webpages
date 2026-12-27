@@ -54,11 +54,13 @@ export function presentJoinArt(stage,id,fallback) {
 }
 
 // This controller never reads or writes acquisitions, inventory, deck or save state.
-export function createJoinPresentation(root,{id,stillOnly=false,onReveal=()=>{},onPlay=()=>{}}) {
+export function createJoinPresentation(root,{id,stillOnly=false,ignoreDeviceMotion=()=>false,onReveal=()=>{},onPlay=()=>{}}) {
   const art=JOIN_ART[id], modal=root.querySelector('#joinMotion'),
     frame=root.querySelector('#joinMotionFrame'), replay=root.querySelector('#joinReplay');
   let playing=false, disposed=false, generation=0, timer=0, controller=null, objectURL=null, cached=null;
-  const allowed=()=>!stillOnly && !!art?.motion && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  // Keep this module import-free for the standalone product/export tool.
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const allowed=()=>!stillOnly && !!art?.motion && (!reduced?.matches || ignoreDeviceMotion()===true);
   function cleanup(){
     clearTimeout(timer);timer=0;
     controller?.abort();controller=null;
@@ -108,8 +110,7 @@ export function createJoinPresentation(root,{id,stillOnly=false,onReveal=()=>{},
     }
   }
   const skip=()=>{if(playing)reveal();};
-  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
-  const onReduced=()=>{if(reduced.matches&&playing)reveal();else replay.hidden=!allowed();};
+  const onReduced=()=>{if(!allowed()&&playing)reveal();else replay.hidden=!allowed();};
   reduced?.addEventListener?.('change',onReduced);
   return {get playing(){return playing;},start(){if(allowed())void play();else reveal(false);},play,skip,
     destroy(){disposed=true;generation++;playing=false;cleanup();cached=null;modal.hidden=true;replay.hidden=true;root.classList.remove('join-playing');reduced?.removeEventListener?.('change',onReduced);}};

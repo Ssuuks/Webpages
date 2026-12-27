@@ -3153,20 +3153,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "“할머니, 그 안에 뭐 들었어?”",
           "visual": {
             "background": "town-first-site",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
-                "who": "p01Elder",
-                "slot": "right",
-                "art": "fullbody.p01Elder.vn.base",
-                "expression": "normal"
-              }
-            ]
+            "cg": "p01-settlement-bag",
+            "actors": []
           }
         },
         {
@@ -3174,20 +3162,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "“파.”",
           "visual": {
             "background": "town-first-site",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              },
-              {
-                "who": "p01Elder",
-                "slot": "right",
-                "art": "fullbody.p01Elder.vn.base",
-                "expression": "normal"
-              }
-            ]
+            "cg": "p01-settlement-bag",
+            "actors": []
           }
         },
         {
@@ -4675,14 +4651,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "“좋아! 오늘부터 너희는 우리 마을 수비대야!”",
           "visual": {
             "background": "town-yard-fire",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "p02-village-volunteers",
+            "actors": []
           }
         },
         {
@@ -4690,20 +4660,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "“다음에 출격하실 땐, 마을은 저희가 지킬게요.”",
           "visual": {
             "background": "town-yard-fire",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              },
-              {
-                "who": "resident",
-                "slot": "right",
-                "art": "fullbody.resident.vn.base",
-                "expression": "normal"
-              }
-            ]
+            "cg": "p02-village-volunteers",
+            "actors": []
           }
         }
       ]
@@ -22033,20 +21991,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "지휘관! 여기!",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
-                "who": "sprite",
-                "slot": "right",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "p06-empty-chair",
+            "actors": []
           }
         },
         {
@@ -22065,20 +22011,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "자, 오늘은 아무도 출격 안 한다! 대장 명령이야!",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "serious"
-              }
-            ]
+            "cg": "p06-empty-chair",
+            "actors": []
           }
         },
         {
@@ -22086,20 +22020,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "뭉치 씨부터 밥 먹어요.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "left",
-                "art": "clean:fox",
-                "expression": "normal"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "p06-empty-chair",
+            "actors": []
           }
         },
         {
@@ -23008,14 +22930,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……아하하! 미안, 미안!",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "mungchi-bond01",
+            "actors": []
           }
         },
         {
@@ -23023,14 +22939,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "자, 얼른 골라! 더 먹기 전에!",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond01",
+            "actors": []
           }
         }
       ]
@@ -23205,14 +23115,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아하하! 사진이랑 비슷했어?",
           "visual": {
             "background": "town-plaza-open",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "mungchi-bond02-pose",
+            "actors": []
           }
         },
         {
@@ -23472,14 +23376,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……뭐야. 양동이였어?",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond03",
+            "actors": []
           }
         },
         {
@@ -23496,14 +23394,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아으…… 진짜 무서웠다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "sad"
-              }
-            ]
+            "cg": "mungchi-bond03",
+            "actors": []
           }
         },
         {
@@ -23511,14 +23403,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "웃음이 터졌다. 뭉치가 그제야 내 팔을 내려다봤다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond03",
+            "actors": []
           }
         },
         {
@@ -23526,14 +23412,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아, 웃지 마! 깜짝 놀랐단 말이야!",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond03",
+            "actors": []
           }
         },
         {
@@ -23898,14 +23778,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그러니까 꼭 돌아와. 알았지?",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond04",
+            "actors": []
           }
         },
         {
@@ -23913,14 +23787,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "뭉치의 손을 마주 잡고 고개를 끄덕였다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond04",
+            "actors": []
           }
         },
         {
@@ -23928,14 +23796,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……응. 나도.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond04",
+            "actors": []
           }
         },
         {
@@ -23943,14 +23805,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "나도 꼭 돌아올게.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond04",
+            "actors": []
           }
         }
       ]
@@ -24180,14 +24036,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "자, 이리 와. 너도 좀 쉬어.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "mungchi-bond05",
+            "actors": []
           }
         },
         {
@@ -24195,14 +24045,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "오늘은 나도 대장 안 할 거니까, 너도 지휘관 하지 마!",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "mungchi-bond05",
+            "actors": []
           }
         },
         {
@@ -24210,14 +24054,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "옆에 앉았다. 밖에서 “대장님, 쉬고 계시죠?” 했다.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond05",
+            "actors": []
           }
         },
         {
@@ -26569,14 +26407,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "잠깐, 벌써 시작한 거예요?",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "fox-bond01",
+            "actors": []
           }
         },
         {
@@ -26767,14 +26599,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "짜면 목 돌아가요. 톡톡 두드려야죠.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "fox-bond02",
+            "actors": []
           }
         },
         {
@@ -26791,14 +26617,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "자, 지휘관도 하나 맡아요. 걔는 낯가려요.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "happy"
-              }
-            ]
+            "cg": "fox-bond02",
+            "actors": []
           }
         },
         {
@@ -26998,14 +26818,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "자, 한 대라도 맞히면 소원 하나 들어줄게요.",
           "visual": {
             "background": "town-training",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "fox-bond03",
+            "actors": []
           }
         },
         {
@@ -27250,14 +27064,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그래서, 어때요? 잘 어울려요?",
           "visual": {
             "background": "town-dining",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "signature"
-              }
-            ]
+            "cg": "fox-bond04",
+            "actors": []
           }
         },
         {
@@ -27265,14 +27073,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "고개를 끄덕였다.",
           "visual": {
             "background": "town-dining",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "signature"
-              }
-            ]
+            "cg": "fox-bond04",
+            "actors": []
           }
         },
         {
@@ -27280,14 +27082,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그래요? 그럼 앞으로 종종 입어야겠네.",
           "visual": {
             "background": "town-dining",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "happy"
-              }
-            ]
+            "cg": "fox-bond04",
+            "actors": []
           }
         },
         {
@@ -27295,14 +27091,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "지휘관은 단골이니까 특별히 곱빼기!",
           "visual": {
             "background": "town-dining",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "happy"
-              }
-            ]
+            "cg": "fox-bond04",
+            "actors": []
           }
         },
         {
@@ -27486,14 +27276,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "모루의 팔이 등과 무릎 아래를 받쳤다. 두 발이 단숨에 바닥에서 떨어졌다.",
           "visual": {
             "background": "town-training-dusk",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "happy"
-              }
-            ]
+            "cg": "moru-bond05-carry",
+            "actors": []
           }
         },
         {
@@ -27501,14 +27285,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "왜요? 불편해요?",
           "visual": {
             "background": "town-training-dusk",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "moru-bond05-carry",
+            "actors": []
           }
         },
         {
@@ -27525,14 +27303,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "…하하. 의외로 마음에 드나 보네.",
           "visual": {
             "background": "town-training-dusk",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "happy"
-              }
-            ]
+            "cg": "moru-bond05-carry",
+            "actors": []
           }
         },
         {
@@ -27540,14 +27312,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "다음부터는 이런 걸로 소원 낭비하지 마요. 그냥 부탁하면 되니까.",
           "visual": {
             "background": "town-training-dusk",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "moru-bond05-carry",
+            "actors": []
           }
         },
         {
@@ -27555,14 +27321,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "모루가 웃으며 숙소 쪽으로 걸음을 옮겼다.",
           "visual": {
             "background": "town-training-dusk",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "happy"
-              }
-            ]
+            "cg": "moru-bond05-carry",
+            "actors": []
           }
         }
       ]
@@ -29707,14 +29467,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "어머, 지휘관님! 마침 잘 오셨어요.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond01",
+            "actors": []
           }
         },
         {
@@ -29722,14 +29476,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "둘 중에 어느 쪽이 더 귀여워요?",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond01",
+            "actors": []
           }
         },
         {
@@ -29737,14 +29485,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "눈이 큰 쪽 대신, 다리가 여섯 달린 쪽을 가리켰다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond01",
+            "actors": []
           }
         },
         {
@@ -29752,14 +29494,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "역시! 저도 얘가 더 귀엽다고 생각했어요.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond01",
+            "actors": []
           }
         },
         {
@@ -29767,14 +29503,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "특히 이 다리요.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond01",
+            "actors": []
           }
         },
         {
@@ -29782,14 +29512,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "관절이 반대로 꺾이는 게 너무 귀엽지 않아요?",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "signature"
-              }
-            ]
+            "cg": "bori-bond01",
+            "actors": []
           }
         },
         {
@@ -30011,14 +29735,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "다들 이름이 있었고, 제가 잘 아는 분들이었어요.",
           "visual": {
             "background": "town-infirmary-window",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "sad"
-              }
-            ]
+            "cg": "bori-bond02-record",
+            "actors": []
           }
         },
         {
@@ -30026,14 +29744,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "무슨 일인지 알고 싶어서 공부하기 시작했어요.",
           "visual": {
             "background": "town-infirmary-window",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond02-record",
+            "actors": []
           }
         },
         {
@@ -30041,14 +29753,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "지금은…… 너무 좋아하게 된 것 같지만요.",
           "visual": {
             "background": "town-infirmary-window",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond02-record",
+            "actors": []
           }
         },
         {
@@ -30216,14 +29922,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "보리가 껍질을 두 손으로 받쳐 들었다.",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond03",
+            "actors": []
           }
         },
         {
@@ -30231,14 +29931,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "세상에…… 이렇게 온전한 건 처음 봐요!",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "signature"
-              }
-            ]
+            "cg": "bori-bond03",
+            "actors": []
           }
         },
         {
@@ -30246,14 +29940,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "여기 보세요. 발가락 모양까지 그대로 남아 있어요!",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "signature"
-              }
-            ]
+            "cg": "bori-bond03",
+            "actors": []
           }
         },
         {
@@ -30261,14 +29949,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "조사용이라고 말하려다 입을 다물었다.",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond03",
+            "actors": []
           }
         },
         {
@@ -30276,14 +29958,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "정말 감사합니다. 평생 소중하게 간직할게요!",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond03",
+            "actors": []
           }
         },
         {
@@ -30475,14 +30151,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "청진기를 받아 들었다. 보리가 몸을 가까이했다.",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond04",
+            "actors": []
           }
         },
         {
@@ -30490,14 +30160,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "어때요? 잘 들려요?",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond04",
+            "actors": []
           }
         },
         {
@@ -30505,14 +30169,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "맥박이 빠르다고 손짓했다.",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond04",
+            "actors": []
           }
         },
         {
@@ -30520,14 +30178,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……조금 빠르다고요?",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond04",
+            "actors": []
           }
         },
         {
@@ -30544,14 +30196,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "제가 너무 신나서 그런가 봐요. 헤헤.",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond04",
+            "actors": []
           }
         }
       ]
@@ -30674,14 +30320,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "보리가 잠깐 말을 멈췄다.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond05",
+            "actors": []
           }
         },
         {
@@ -30689,14 +30329,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "저는 괜찮아요.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond05",
+            "actors": []
           }
         },
         {
@@ -30704,14 +30338,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "어떤 모습이 되셔도 지휘관님은 지휘관님인걸요.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond05",
+            "actors": []
           }
         },
         {
@@ -30728,14 +30356,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "눈이 하나 더 생겨도 좋고, 팔이 네 개가 돼도…….",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond05",
+            "actors": []
           }
         },
         {
@@ -30752,14 +30374,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……어? 오히려 좋은데요?",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "signature"
-              }
-            ]
+            "cg": "bori-bond05-doodles",
+            "actors": []
           }
         },
         {
@@ -30767,14 +30383,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "보리가 활짝 웃었다.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond05-doodles",
+            "actors": []
           }
         },
         {
@@ -30782,14 +30392,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아, 그래도 지금 모습도 정말 좋아해요!",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "happy"
-              }
-            ]
+            "cg": "bori-bond05-doodles",
+            "actors": []
           }
         }
       ]
@@ -32731,14 +32335,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond01",
+            "actors": []
           }
         },
         {
@@ -32746,14 +32344,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond01",
+            "actors": []
           }
         },
         {
@@ -32761,14 +32353,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond01",
+            "actors": []
           }
         },
         {
@@ -32776,14 +32362,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond01",
+            "actors": []
           }
         },
         {
@@ -32800,14 +32380,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "너랑은 말이 잘 통하네.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "nabi-bond01",
+            "actors": []
           }
         },
         {
@@ -32940,14 +32514,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "응. 거기.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "nabi-bond02",
+            "actors": []
           }
         }
       ]
@@ -33011,14 +32579,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond03",
+            "actors": []
           }
         },
         {
@@ -33026,14 +32588,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "고개를 갸웃했다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond03",
+            "actors": []
           }
         },
         {
@@ -33041,14 +32597,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "오늘은 왜 안 와?",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond03",
+            "actors": []
           }
         },
         {
@@ -33056,14 +32606,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "기다렸잖아.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "sad"
-              }
-            ]
+            "cg": "nabi-bond03",
+            "actors": []
           }
         },
         {
@@ -33190,14 +32734,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "지휘관.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond04",
+            "actors": []
           }
         },
         {
@@ -33205,14 +32743,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "나비를 바라봤다.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond04",
+            "actors": []
           }
         },
         {
@@ -33220,14 +32752,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "응. 됐어.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "nabi-bond04",
+            "actors": []
           }
         }
       ]
@@ -33458,14 +32984,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……십 분만.",
           "visual": {
             "background": "town-watch",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond05",
+            "actors": []
           }
         },
         {
@@ -35717,14 +35237,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "들렸다! 한 번은 ‘네’, 두 번은 ‘아니요’예요!",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond01",
+            "actors": []
           }
         },
         {
@@ -35732,14 +35246,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "무슨 일이냐는 듯 쳐다봤다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
+            "cg": "penguin-bond01",
+            "actors": []
           }
         },
         {
@@ -35747,14 +35255,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "없어요! 잘 들리나 궁금해서요. 헤헤.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond01",
+            "actors": []
           }
         },
         {
@@ -35762,14 +35264,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "재미있는 일 있으면 제일 먼저 알려 드릴게요!",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond01",
+            "actors": []
           }
         },
         {
@@ -36002,14 +35498,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "짜잔!",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "signature"
-              }
-            ]
+            "cg": "penguin-bond02",
+            "actors": []
           }
         },
         {
@@ -36017,14 +35507,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "앞머리는 완벽했다. 뒷머리가 하늘로 솟아 있었다.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond02",
+            "actors": []
           }
         },
         {
@@ -36032,14 +35516,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "어? 왜 웃으세요?",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
+            "cg": "penguin-bond02",
+            "actors": []
           }
         },
         {
@@ -36047,14 +35525,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "뒤통수를 가리켰다. 방울이 손으로 더듬었다.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
+            "cg": "penguin-bond02",
+            "actors": []
           }
         },
         {
@@ -36062,14 +35534,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……정정합니다. 앞에서만 봐 주세요!",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
+            "cg": "penguin-bond02",
+            "actors": []
           }
         },
         {
@@ -36269,14 +35735,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "버튼을 눌렀다. 치직.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
+            "cg": "penguin-bond03",
+            "actors": []
           }
         },
         {
@@ -36293,14 +35753,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……수신 양호!",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond03",
+            "actors": []
           }
         },
         {
@@ -36308,14 +35762,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "무전기에서 뭉치 목소리가 났다. “어! 여기도 잘 들려!”",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond03",
+            "actors": []
           }
         },
         {
@@ -36323,14 +35771,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "모루도, 촌장님도 대답했다. 한참 이어졌다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond03",
+            "actors": []
           }
         },
         {
@@ -36338,14 +35780,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……다들 들리네요. 헤헤.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond03",
+            "actors": []
           }
         },
         {
@@ -36353,14 +35789,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그래도 지휘관님이 제일 먼저였어요!",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "signature"
-              }
-            ]
+            "cg": "penguin-bond03",
+            "actors": []
           }
         },
         {
@@ -36368,14 +35798,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……한 번만 더요. 오버!",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond03",
+            "actors": []
           }
         },
         {
@@ -36655,14 +36079,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "버튼 세 번! 뜻은요…….",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond04",
+            "actors": []
           }
         },
         {
@@ -36679,14 +36097,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "고개를 끄덕였다. 방울의 귀가 빨갰다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
+            "cg": "penguin-bond04",
+            "actors": []
           }
         },
         {
@@ -36694,14 +36106,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그, 그건 진짜 그럴 때만 쓰기예요!",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
+            "cg": "penguin-bond04",
+            "actors": []
           }
         }
       ]
@@ -36867,14 +36273,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "방울이 무전기로 얼굴을 가렸다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
+            "cg": "penguin-bond05",
+            "actors": []
           }
         },
         {
@@ -36882,14 +36282,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "저 오늘 소식 엄청 모아 뒀거든요. 한꺼번에 말씀드리려고요.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
+            "cg": "penguin-bond05",
+            "actors": []
           }
         },
         {
@@ -36897,14 +36291,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "뭉치님이 사인 연습하다 얼굴에 잉크 묻힌 거랑…….",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond05",
+            "actors": []
           }
         },
         {
@@ -36912,14 +36300,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "모루 씨 인형은 하나하나 세탁법이 다르다는 거랑…….",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond05",
+            "actors": []
           }
         },
         {
@@ -36927,14 +36309,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "근데 방금 게 제일 좋은 소식이 됐어요!",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "signature"
-              }
-            ]
+            "cg": "penguin-bond05",
+            "actors": []
           }
         },
         {
@@ -40245,14 +39621,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……저를 인원수에 넣지 않았군요.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "serious"
-              }
-            ]
+            "cg": "cat-bond01",
+            "actors": []
           }
         },
         {
@@ -40269,14 +39639,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "감사합니다. 다음엔 제 몫도 넣을게요. 같이 먹어요.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "happy"
-              }
-            ]
+            "cg": "cat-bond01",
+            "actors": []
           }
         }
       ]
@@ -40430,14 +39794,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아, 그건 칭찬 기록입니다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "happy"
-              }
-            ]
+            "cg": "cat-bond02",
+            "actors": []
           }
         },
         {
@@ -40445,14 +39803,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "어제는 일정표를 보고 양손으로 엄지를 들어 주셨어요.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "happy"
-              }
-            ]
+            "cg": "cat-bond02",
+            "actors": []
           }
         },
         {
@@ -40460,14 +39812,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "평소에는 한 손인데요!",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "signature"
-              }
-            ]
+            "cg": "cat-bond02",
+            "actors": []
           }
         },
         {
@@ -40484,14 +39830,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이쪽은 요약할 생각 없습니다. 헤헤.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "happy"
-              }
-            ]
+            "cg": "cat-bond02",
+            "actors": []
           }
         }
       ]
@@ -40586,14 +39926,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "반대 한 명. …접니다.",
           "visual": {
             "background": "town-office",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "serious"
-              }
-            ]
+            "cg": "cat-bond03",
+            "actors": []
           }
         },
         {
@@ -40601,20 +39935,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "네가 짠 거잖아!",
           "visual": {
             "background": "town-office",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "left",
-                "art": "clean:cat",
-                "expression": "serious"
-              },
-              {
-                "who": "mungchi",
-                "slot": "right",
-                "art": "clean:mungchi",
-                "expression": "serious"
-              }
-            ]
+            "cg": "cat-bond03",
+            "actors": []
           }
         },
         {
@@ -40622,14 +39944,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그제야 여기저기서 손이 올라왔다.",
           "visual": {
             "background": "town-office",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
+            "cg": "cat-bond03",
+            "actors": []
           }
         },
         {
@@ -40949,14 +40265,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이런 데가 있었나요? ……그냥 여기서 놀까요?",
           "visual": {
             "background": "town-herb",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "happy"
-              }
-            ]
+            "cg": "cat-bond04",
+            "actors": []
           }
         },
         {
@@ -40964,14 +40274,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "쪽지가 주워 든 계획서를 종이비행기로 접었다.",
           "visual": {
             "background": "town-herb",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
+            "cg": "cat-bond04",
+            "actors": []
           }
         },
         {
@@ -40979,14 +40283,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "제가 만든 계획인데 제가 바꿔도 되잖아요.",
           "visual": {
             "background": "town-herb",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
+            "cg": "cat-bond04",
+            "actors": []
           }
         },
         {
@@ -40994,14 +40292,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "자, 누가 더 멀리 날리나 해 봅시다!",
           "visual": {
             "background": "town-herb",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "happy"
-              }
-            ]
+            "cg": "cat-bond04",
+            "actors": []
           }
         },
         {
@@ -41246,14 +40538,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "예전엔 지휘관님 손짓 하나도 여기 적었는데요.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
+            "cg": "cat-bond05",
+            "actors": []
           }
         },
         {
@@ -41261,14 +40547,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이제는 눈만 봐도 웬만한 건 알겠어요.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "happy"
-              }
-            ]
+            "cg": "cat-bond05",
+            "actors": []
           }
         },
         {
@@ -41276,14 +40556,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "불룩한 수첩 뒤쪽을 가리켰다.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
+            "cg": "cat-bond05",
+            "actors": []
           }
         },
         {
@@ -41291,14 +40565,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아, 칭찬 기록은 계속 채우고 있습니다!",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "signature"
-              }
-            ]
+            "cg": "cat-bond05",
+            "actors": []
           }
         },
         {
@@ -41306,14 +40574,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "내일부터는 준비 회의도 없겠네요. ……아쉽습니다.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "sad"
-              }
-            ]
+            "cg": "cat-bond05",
+            "actors": []
           }
         },
         {
@@ -41321,14 +40583,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "지휘관님. 내일은 회의가 없어도 만나러 가도 됩니까?",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "serious"
-              }
-            ]
+            "cg": "cat-bond05",
+            "actors": []
           }
         },
         {
@@ -43619,14 +42875,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이슬이 내 손에 커다란 개구리를 올려놓았다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond01",
+            "actors": []
           }
         },
         {
@@ -43643,14 +42893,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "푸하하! 너도 깜짝 놀라는구나!",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "happy"
-              }
-            ]
+            "cg": "sprite-bond01",
+            "actors": []
           }
         },
         {
@@ -43658,14 +42902,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "마을에선 친해지면 개구리를 준다며?",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond01",
+            "actors": []
           }
         },
         {
@@ -43673,14 +42911,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "고개를 저었다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond01",
+            "actors": []
           }
         },
         {
@@ -43879,14 +43111,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "얘가 모루! 제일 튼튼해.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -43894,14 +43120,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "얘는 나비. 맨날 누워 있어.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -43909,14 +43129,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "얘는 뭉치. 제일 시끄럽게 생겼지?",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "happy"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -43924,14 +43138,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "구석의 버섯을 가리켰다.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -43939,14 +43147,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그건 지휘관! 제일 늦게 나왔어.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -43954,14 +43156,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그 옆에 조그만 게 하나 더 붙어 있었다.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -43969,14 +43165,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아, 그건 나야. 매번 거기 나더라.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "happy"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -43984,14 +43174,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "비 오는 날엔 이런 걸 우리끼리 볼 수 있어.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -43999,14 +43183,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "다음에 비 오면 또 같이 나오자!",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "happy"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -44014,14 +43192,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "뭉치한텐 비밀이야. 들으면 시끄러워.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "serious"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         }
       ]
@@ -44115,14 +43287,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "네모? 하얀 거? 구석에 파란 줄 있고?",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond03",
+            "actors": []
           }
         },
         {
@@ -44130,14 +43296,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "고개를 끄덕였다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond03",
+            "actors": []
           }
         },
         {
@@ -44154,14 +43314,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……주인 있는 거였어?",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "sad"
-              }
-            ]
+            "cg": "sprite-bond03",
+            "actors": []
           }
         },
         {
@@ -44169,14 +43323,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "손수건은 예쁜 돌을 곱게 싸고 있었다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "sad"
-              }
-            ]
+            "cg": "sprite-bond03",
+            "actors": []
           }
         },
         {
@@ -44390,14 +43538,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "여기는 내가 닦을게. 다른 데 부탁해.",
           "visual": {
             "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond04",
+            "actors": []
           }
         },
         {
@@ -44405,14 +43547,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "우리 가족 이름이 여기 있거든.",
           "visual": {
             "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond04",
+            "actors": []
           }
         },
         {
@@ -44429,14 +43565,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이슬이 내가 닦은 데를 들여다봤다.",
           "visual": {
             "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond04",
+            "actors": []
           }
         },
         {
@@ -44444,14 +43574,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……여기, 다시.",
           "visual": {
             "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "serious"
-              }
-            ]
+            "cg": "sprite-bond04",
+            "actors": []
           }
         },
         {
@@ -44459,14 +43583,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "다시 닦았다. 이슬이 조금 웃었다.",
           "visual": {
             "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond04",
+            "actors": []
           }
         },
         {
@@ -44474,14 +43592,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "고마워. 혼자 할 때보다 훨씬 좋다.",
           "visual": {
             "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "happy"
-              }
-            ]
+            "cg": "sprite-bond04",
+            "actors": []
           }
         },
         {
@@ -44665,14 +43777,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "고개를 끄덕였다. 이슬이 빵 두 개를 꺼냈다.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond05",
+            "actors": []
           }
         },
         {
@@ -44680,14 +43786,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "전엔 뭐든 하나면 됐거든. 요즘은 두 개씩 챙겨.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond05",
+            "actors": []
           }
         },
         {
@@ -44695,14 +43795,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "너 올 거 생각하면 하나만 가져가기 아까워.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond05",
+            "actors": []
           }
         },
         {
@@ -44710,14 +43804,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "지휘관, 나한테 넌 이제 가족이야.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "happy"
-              }
-            ]
+            "cg": "sprite-bond05",
+            "actors": []
           }
         },
         {
@@ -44725,14 +43813,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그러니까 늦으면 네 것도 내가 먹을 거야!",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "signature"
-              }
-            ]
+            "cg": "sprite-bond05",
+            "actors": []
           }
         },
         {
@@ -46820,14 +45902,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "자네 잘 만났네. 아직 쉰 개쯤 남았거든!",
           "visual": {
             "background": "town-dining",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "signature"
-              }
-            ]
+            "cg": "newt-bond01",
+            "actors": []
           }
         },
         {
@@ -46951,14 +46027,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "허허허! 술 한 방울 안 마셨는데, 벌써 세상이 기우는구먼!",
           "visual": {
             "background": "town-garage",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "happy"
-              }
-            ]
+            "cg": "newt-bond02",
+            "actors": []
           }
         },
         {
@@ -46975,14 +46045,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "어딜 가져가나! 이미 내 건데!",
           "visual": {
             "background": "town-garage",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "serious"
-              }
-            ]
+            "cg": "newt-bond02",
+            "actors": []
           }
         },
         {
@@ -47136,14 +46200,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "꽃을 다시 내밀었다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
+            "cg": "newt-bond03",
+            "actors": []
           }
         },
         {
@@ -47151,14 +46209,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……정말 나 주는 건가?",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "serious"
-              }
-            ]
+            "cg": "newt-bond03",
+            "actors": []
           }
         },
         {
@@ -47175,14 +46227,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아줌마를 놀리면 안 돼.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "signature"
-              }
-            ]
+            "cg": "newt-bond03",
+            "actors": []
           }
         },
         {
@@ -47381,14 +46427,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "서류를 다시 내밀고 영차의 손을 잡았다.",
           "visual": {
             "background": "town-workshop",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "sad"
-              }
-            ]
+            "cg": "newt-bond04",
+            "actors": []
           }
         },
         {
@@ -47396,14 +46436,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……그래. 오늘은 자네가 확인해 줬지.",
           "visual": {
             "background": "town-workshop",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "serious"
-              }
-            ]
+            "cg": "newt-bond04",
+            "actors": []
           }
         },
         {
@@ -47420,14 +46454,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "허허…… 이거 참, 웃어야 하는데.",
           "visual": {
             "background": "town-workshop",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "sad"
-              }
-            ]
+            "cg": "newt-bond04",
+            "actors": []
           }
         },
         {
@@ -47435,14 +46463,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "영차는 한참 동안 내 손을 놓지 않았다.",
           "visual": {
             "background": "town-workshop",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "sad"
-              }
-            ]
+            "cg": "newt-bond04",
+            "actors": []
           }
         },
         {
@@ -47450,14 +46472,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "고맙네. 오늘은 마음 놓고 쉬어도 되겠군.",
           "visual": {
             "background": "town-workshop",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
+            "cg": "newt-bond04",
+            "actors": []
           }
         }
       ]
@@ -47656,14 +46672,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……나라도 괜찮겠어?",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "serious"
-              }
-            ]
+            "cg": "newt-bond05",
+            "actors": []
           }
         },
         {
@@ -47680,14 +46690,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아유, 내가 미쳤지, 진짜.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "sad"
-              }
-            ]
+            "cg": "newt-bond05",
+            "actors": []
           }
         },
         {
@@ -49830,14 +48834,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "어머, 제가 구조받은 쪽이었죠?",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "serious"
-              }
-            ]
+            "cg": "puppy-bond01",
+            "actors": []
           }
         },
         {
@@ -49854,14 +48852,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "방금 건 못 본 걸로 해요! 손님한테 빚지는 건 처음이라서요~",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "happy"
-              }
-            ]
+            "cg": "puppy-bond01",
+            "actors": []
           }
         }
       ]
@@ -49955,14 +48947,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "단골님도 하나 만져 보실래요?",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "happy"
-              }
-            ]
+            "cg": "puppy-bond02",
+            "actors": []
           }
         },
         {
@@ -49979,14 +48965,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아, 잠깐. 손부터 씻고 오세요. 비누로 두 번이요!",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "serious"
-              }
-            ]
+            "cg": "puppy-bond02",
+            "actors": []
           }
         }
       ]
@@ -50095,14 +49075,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "단골님이 저한테 오시는 횟수인데요?",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "signature"
-              }
-            ]
+            "cg": "puppy-bond03",
+            "actors": []
           }
         },
         {
@@ -50110,14 +49084,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "오늘 하나 더 채워 주시면 딱 맞겠어요.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "signature"
-              }
-            ]
+            "cg": "puppy-bond03",
+            "actors": []
           }
         },
         {
@@ -50134,14 +49102,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "내일은 네 번 와 주세요. 목표 매출이에요!",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "happy"
-              }
-            ]
+            "cg": "puppy-bond03",
+            "actors": []
           }
         }
       ]
@@ -50272,14 +49234,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "손님들 얼굴도 전부 기억해요.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "normal"
-              }
-            ]
+            "cg": "puppy-bond04",
+            "actors": []
           }
         },
         {
@@ -50296,14 +49252,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그때는 표를 많이 파는 게 제일 좋은 일이었거든요.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "sad"
-              }
-            ]
+            "cg": "puppy-bond04",
+            "actors": []
           }
         },
         {
@@ -50311,14 +49261,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "지금은 한 장도 못 팔아도 괜찮아요.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "serious"
-              }
-            ]
+            "cg": "puppy-bond04",
+            "actors": []
           }
         },
         {
@@ -50326,14 +49270,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "다들 무사히 집에 돌아갔으면 좋겠어요.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "sad"
-              }
-            ]
+            "cg": "puppy-bond04",
+            "actors": []
           }
         },
         {
@@ -50341,14 +49279,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그 손님들 배웅할 때 저도 함께할게요.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "normal"
-              }
-            ]
+            "cg": "puppy-bond04",
+            "actors": []
           }
         },
         {
@@ -50548,6 +49480,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "무심코 건넸던 물건들이 작은 유리 상자에 들어 있었다.",
           "visual": {
             "background": "town-market",
+            "cg": "puppy-bond05",
             "actors": []
           }
         },
@@ -50556,14 +49489,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "역시 사람은 추억을 쌓으면서 살아야 하나 봐요.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "happy"
-              }
-            ]
+            "cg": "puppy-bond05",
+            "actors": []
           }
         },
         {
@@ -50571,14 +49498,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아, 오늘 사진도 아직 안 찍었네요!",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "signature"
-              }
-            ]
+            "cg": "puppy-bond05",
+            "actors": []
           }
         },
         {
@@ -52643,14 +51564,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "남은 계란을 손으로 까서 접시에 올렸다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "serious"
-              }
-            ]
+            "cg": "eutteum-bond01",
+            "actors": []
           }
         },
         {
@@ -52667,14 +51582,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "너 같은 사람들이 과학의 발전을 막는 거야.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "sad"
-              }
-            ]
+            "cg": "eutteum-bond01",
+            "actors": []
           }
         }
       ]
@@ -52867,14 +51776,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……귀무가설 기각.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "serious"
-              }
-            ]
+            "cg": "eutteum-bond02",
+            "actors": []
           }
         },
         {
@@ -52882,14 +51785,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "으뜸이 빈 종이를 끌어왔다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond02",
+            "actors": []
           }
         },
         {
@@ -52897,14 +51794,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "내일 다시 하자.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "happy"
-              }
-            ]
+            "cg": "eutteum-bond02",
+            "actors": []
           }
         }
       ]
@@ -53052,14 +51943,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "왜?",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond03",
+            "actors": []
           }
         },
         {
@@ -53067,14 +51952,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "계속 바라봤다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond03",
+            "actors": []
           }
         },
         {
@@ -53082,14 +51961,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……뭐.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "serious"
-              }
-            ]
+            "cg": "eutteum-bond03",
+            "actors": []
           }
         }
       ]
@@ -53258,14 +52131,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "……틀렸어. 처음부터 끝까지.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "serious"
-              }
-            ]
+            "cg": "eutteum-bond04",
+            "actors": []
           }
         },
         {
@@ -53282,14 +52149,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "수첩의 수정 표시와 똑같은 모양이었다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond04",
+            "actors": []
           }
         },
         {
@@ -53407,14 +52268,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "‘PROJECT SALUS — 인류 구원 계획. REVISION II.’",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond05",
+            "actors": []
           }
         },
         {
@@ -53422,14 +52277,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "‘총괄 설계: 천재 으뜸. 공동 책임자: 지휘관.’",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond05",
+            "actors": []
           }
         },
         {
@@ -53437,14 +52286,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "‘최종 목표: 인류의 완전한 구원.’",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond05",
+            "actors": []
           }
         },
         {
@@ -53452,14 +52295,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "인간의 지적 능력에는 분명 한계가 존재해. 나 역시 예외일 수는 없지.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "serious"
-              }
-            ]
+            "cg": "eutteum-bond05",
+            "actors": []
           }
         },
         {
@@ -53467,14 +52304,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "하지만 너는 내 능력의 한계를 한 번도 전제한 적이 없더군.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond05",
+            "actors": []
           }
         },
         {
@@ -53482,14 +52313,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그 비합리적인 신뢰를 내 계획의 공리로 채택하기로 했어.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond05",
+            "actors": []
           }
         },
         {
@@ -53497,14 +52322,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "으뜸이 ‘공동 책임자’를 손가락으로 짚었다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond05",
+            "actors": []
           }
         },
         {
@@ -55629,14 +54448,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아, 여기 진짜 감동인데? 이 손!",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "happy"
-              }
-            ]
+            "cg": "click-bond01",
+            "actors": []
           }
         },
         {
@@ -55644,14 +54457,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "다시 찍자고 이번엔 제대로 된 손을 내밀었다.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond01",
+            "actors": []
           }
         },
         {
@@ -55659,14 +54466,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아니야, 이게 좋아. 우리 좀 귀엽지 않아?",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "signature"
-              }
-            ]
+            "cg": "click-bond01",
+            "actors": []
           }
         },
         {
@@ -55674,14 +54475,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이거 내가 갖고 있을래!",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "happy"
-              }
-            ]
+            "cg": "click-bond01",
+            "actors": []
           }
         }
       ]
@@ -55838,14 +54633,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "짜잔. 2호는 나야. 이건 우리만 있어!",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "signature"
-              }
-            ]
+            "cg": "click-bond02",
+            "actors": []
           }
         },
         {
@@ -55853,14 +54642,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "다음에도 네가 골라 줘!",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "happy"
-              }
-            ]
+            "cg": "click-bond02",
+            "actors": []
           }
         }
       ]
@@ -56016,14 +54799,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "아, 머리는 망했다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "serious"
-              }
-            ]
+            "cg": "click-bond03",
+            "actors": []
           }
         },
         {
@@ -56031,14 +54808,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이건 오늘치 서사 적립한 거야.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "happy"
-              }
-            ]
+            "cg": "click-bond03",
+            "actors": []
           }
         },
         {
@@ -56046,14 +54817,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "근데 이건 찍어야 돼. 오늘 너무 웃겨!",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "happy"
-              }
-            ]
+            "cg": "click-bond03",
+            "actors": []
           }
         }
       ]
@@ -56193,14 +54958,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "딸깍이 등을 톡톡 두드렸다. 돌아보니 손을 내리고 있었다.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond04",
+            "actors": []
           }
         },
         {
@@ -56208,14 +54967,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "…뭐 어때. 너잖아.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond04",
+            "actors": []
           }
         },
         {
@@ -56223,14 +54976,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "나 오늘 아무것도 하기 싫어. 같이 뒹굴자.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond04",
+            "actors": []
           }
         },
         {
@@ -56247,14 +54994,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "대신 오늘은 사진 금지! 이건 너만 봐.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "happy"
-              }
-            ]
+            "cg": "click-bond04",
+            "actors": []
           }
         }
       ]
@@ -56455,14 +55196,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "잠깐 말이 없었다.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond05",
+            "actors": []
           }
         },
         {
@@ -56470,14 +55205,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "…아, 뭐야.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "serious"
-              }
-            ]
+            "cg": "click-bond05",
+            "actors": []
           }
         },
         {
@@ -56485,14 +55214,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "나 왜 떨리지?",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "serious"
-              }
-            ]
+            "cg": "click-bond05",
+            "actors": []
           }
         },
         {

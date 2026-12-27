@@ -53,6 +53,7 @@ CD-E04/E05-A BR — Battle Runtime (CD-E03 §3~5, §6.1~6.10, §6.13, §10)
 - `fault`
 - `findMod`
 - `finish`
+- `gatePreviews`
 - `guard`
 - `init`
 - `kitAction`

@@ -100,8 +100,11 @@ const SAW_COLORS=[
   [232,195,127,255],[249,239,209,255],[101,107,115,255],
 ];
 export function fieldSawPose(t,reduce=false){
-  return reduce ? 0 : ((Math.floor(t*22)%SAW_POSES)+SAW_POSES)%SAW_POSES;
+  // 위험물의 작동 여부를 알아볼 수 있도록 움직임 줄이기에서도 절반 속도로 회전한다.
+  return ((Math.floor(t*(reduce?11:22))%SAW_POSES)+SAW_POSES)%SAW_POSES;
 }
+/** 기존 4칸 톱날 시트의 저사양/미로딩 대체도 정지시키지 않는다. */
+export function fieldSawFallbackPose(t,reduce=false){return Math.floor(t*(reduce?15:30))&3;}
 export function rasterFieldSaw(phase) {
   const rgba=new Uint8ClampedArray(SAW_CELL*SAW_CELL*4);
   const phaseAngle=phase*SAW_TURN/SAW_POSES;

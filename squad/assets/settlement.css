@@ -212,7 +212,8 @@
   .town-go-icon { width: 27px; height: 29px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #scrTown *, #scrStory *, #scrRaid * { animation-duration: 0s !important; transition-duration: 0s !important; }
+ :where(:root:not(.ignore-system-reduced-motion)) #scrTown *, :where(:root:not(.ignore-system-reduced-motion)) #scrStory *, :where(:root:not(.ignore-system-reduced-motion)) #scrRaid * { animation-duration: 0s !important; transition-duration: 0s !important; }
+
 }
 
 /* 삽화와 대사는 같은 화면에서 각자 자리를 가진다. */
@@ -803,7 +804,8 @@
   text-shadow: 0 0 12px #FF7A3C99;
 }
 @media (prefers-reduced-motion: reduce) {
-  .story-box.story-fire .story-body p { text-shadow: none; }
+ :where(:root:not(.ignore-system-reduced-motion)) .story-box.story-fire .story-body p { text-shadow: none; }
+
 }
 
 /* 8-U1 · 마을의 현장 의뢰, 연구소, 원정 지도 */
@@ -1009,7 +1011,9 @@
 }
 .formation-face--playing .formation-face-play { opacity:0; }
 #heroDeck .formation-face, .ld-opt .formation-face { --formation-size:32px !important; }
-@media (prefers-reduced-motion:reduce) { .formation-face-play { display:none; } }
+@media (prefers-reduced-motion:reduce) {
+ :where(:root:not(.ignore-system-reduced-motion)) .formation-face-play { display:none; }
+}
 
 /* 모래 고개 홈 배경: 단계와 때에 맞는 정지 그림 한 장. 그림은 townview.js가 settlementart.villagePlate로 고른다. */
 #scrTown[data-static-village] #townWorld {

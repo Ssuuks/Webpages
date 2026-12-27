@@ -420,12 +420,17 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 @keyframes boss-pat-warn-in { from { transform: scale(2.05); } to { transform: scale(1); } }
 @keyframes boss-pat-warn { from { opacity: 0.75; } to { opacity: 1; } }
 @keyframes boss-pat-fire { from { transform: scale(2.05); } to { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { #bossPats > span.pattern-warn { animation: none; } #bossPats > span.pattern-fire { animation: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+ :where(:root:not(.ignore-system-reduced-motion)) #bossPats > span.pattern-warn { animation: none; }
+ :where(:root:not(.ignore-system-reduced-motion)) #bossPats > span.pattern-fire { animation: none; transform: none; }
+}
 .boss-pats sup { position: absolute; right: -3px; bottom: -4px; font-size: 10px; line-height: 1; color: #FFFFFF; text-shadow: 0 1px 0 var(--edge), 1px 0 0 var(--edge), -1px 0 0 var(--edge); }
 .pick-next .boss-pats { display: inline-flex; vertical-align: middle; margin-left: 4px; }
 .guide-ic { display: inline-grid; place-items: center; vertical-align: middle; margin-right: 6px; }
 .guide-ic canvas { width: 27px; height: 27px; }
-@media (prefers-reduced-motion: reduce) { #bossBar b { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+ :where(:root:not(.ignore-system-reduced-motion)) #bossBar b { transition: none; }
+}
 #bossBar.rage .bar { animation: rage 0.5s ease-in-out infinite alternate; }
 @keyframes rage { to { box-shadow: 0 0 10px 2px rgba(255, 70, 50, 0.8); } }
 #spChips { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -474,7 +479,9 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 #tut .drag-track::after { content:""; position:absolute; top:50%; left:50%; width:18px; height:18px; border:2px solid #fff; border-radius:50%; background:#6cc0ff; transform:translate(-50%,-50%); animation:drag-hint 1.5s ease-in-out infinite alternate; }
 #tut p { margin-top:8px; padding-inline:12px; font-family:var(--display); font-size:clamp(17px,5vw,22px); text-shadow:0 2px 0 var(--edge),0 0 12px #000a; }
 @keyframes drag-hint { from { left:20%; } to { left:80%; } }
-@media(prefers-reduced-motion:reduce) { #tut .drag-track::after { animation:none; } }
+@media(prefers-reduced-motion:reduce) {
+ :where(:root:not(.ignore-system-reduced-motion)) #tut .drag-track::after { animation:none; }
+}
 #tip {
   position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 96px); left: 50%; transform: translateX(-50%); z-index: 12; pointer-events: none;
   width: max-content; max-width: min(420px, 90vw); padding: 10px 14px; border-radius: 14px; text-align: center;
@@ -550,7 +557,9 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
   #scrResult #resTitle { font-size: 42px; }
   #scrResult #resStars span { font-size: 34px; }
 }
-@media (prefers-reduced-motion: reduce) { #resStars span { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+ :where(:root:not(.ignore-system-reduced-motion)) #resStars span { transition: none; }
+}
 #resTitle { font-family: var(--display); font-size: 56px; text-align: center; color: var(--amber); line-height: 1.05; text-shadow: 0 4px 0 var(--amber-dark), 0 7px 0 var(--edge); }
 #scrResult.lost #resTitle { color: var(--red); text-shadow: 0 4px 0 #A92644, 0 7px 0 var(--edge); }
 #resStars { display: flex; justify-content: center; gap: 10px; margin: 6px 0 10px; }
@@ -655,7 +664,9 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
 .story-band li span { font-size: 14px; color: var(--muted); }
 @keyframes story-blink { 50% { opacity: 0.35; } }
 @keyframes story-noise { 50% { transform: translateX(1px); opacity: 0.85; } }
-@media (prefers-reduced-motion: reduce) { .story-next, .story-box.noise .story-body p { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+ :where(:root:not(.ignore-system-reduced-motion)) .story-next, :where(:root:not(.ignore-system-reduced-motion)) .story-box.noise .story-body p { animation: none; }
+}
 .past-row { display: block; width: 100%; text-align: left; margin: 0 0 6px; font-size: 16px; }
 .roll-card { display: flex; gap: 10px; padding: 8px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 .roll-face { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: #2A2244; border: 2px solid var(--edge); overflow: hidden; }
@@ -826,7 +837,8 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+ :where(:root:not(.ignore-system-reduced-motion)), :where(:root:not(.ignore-system-reduced-motion))::before, :where(:root:not(.ignore-system-reduced-motion))::after, :where(:root:not(.ignore-system-reduced-motion)) *, :where(:root:not(.ignore-system-reduced-motion)) *::before, :where(:root:not(.ignore-system-reduced-motion)) *::after { animation: none !important; transition: none !important; }
+
 }
 </style>
 <link rel="preload" href="./assets/fonts/jua.woff" as="font" type="font/woff" crossorigin>
@@ -867,6 +879,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="prog" aria-hidden="true"><i id="hudBar"></i></div>
     <div id="bossBar" hidden><span id="bossName">보스</span><span id="bossPats" class="boss-pats" aria-label="보스 패턴"></span><div class="bar"><b id="bossGhost"></b><i id="bossFill"></i></div><span id="bossEta" hidden role="timer"><span id="bossEtaT"></span></span></div>
   </div><button id="btnPause" aria-label="일시정지" title="일시정지 (Esc)"></button></div>
+  <div id="battleRewardNotice" hidden role="status" aria-live="polite"></div>
   <!-- 왼쪽은 병력·무기 강화, 오른쪽은 영웅 성장 지표. -->
   <div class="hud-sides">
     <div class="hud-side" id="hudSideL">

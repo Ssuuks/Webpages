@@ -153,7 +153,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p02-captain-relief.webp`
 - **참조:** 빙수 `squad/art-concepts/br-boss/bingsu/bingsu-human-board-v01.webp`(왼쪽 전신과 오른쪽 얼굴만 참고, 글자와 색상표는 무시), 나비 `squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png`, 방울 `squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png`, 장소 `squad/assets/town/story-p02-watchtower.webp`
-- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.", "……점호. 하나.", "……다 있군.", "내가 남으라고 했지. ……많이 기다렸다. 미안하다."
+- **나오는 대사 (자동으로 연결됨):** `dawn2_2`의 "얼음이 떨어져 나간 자리에 사람 얼굴이 있었다."~"나비가 먼저 총을 내렸다.", "방울이 뒤늦게 알아봤다."~"……점호. 하나.", "……다 있군."~"이제 쉬셔도 됩니다." (각 구간 사이의 인물 확대 컷 유지)
 
 **생성 요청**
 
@@ -200,7 +200,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p03-sister-memorial.webp`
 - **참조:** 이슬 `squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png`, 보리 `squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png`, 비석 `squad/assets/town/story-p04-memorial.webp`
-- **나오는 대사 (자동으로 연결됨):** `c02p03_memorial`의 "보리가 이슬 옆에 앉았다."
+- **나오는 대사 (자동으로 연결됨):** `c02p03_memorial`의 "보리가 이슬 옆에 앉았다."부터 "조금만 더 있다 가도 돼?"까지 5컷
 
 **생성 요청**
 
@@ -228,7 +228,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p06-farewell.webp`
 - **참조:** 뭉치 `squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png`, 곰곰이 `squad/art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png`, 장소 `squad/assets/town/story-p06-reopened.webp`
-- **나오는 대사 (자동으로 연결됨):** `ending2`의 "곰곰이 탈이 그 옆에 섰다.", "뭉치가 한 손을 번쩍 들고 빙글 돌았다.", "곰곰이도 똑같이 돌았다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다."
+- **나오는 대사 (자동으로 연결됨):** `ending2`의 "곰곰이 탈이 그 옆에 섰다.", "뭉치가 한 손을 번쩍 들고 빙글 돌았다.", "곰곰이도 똑같이 돌았다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다.", "고마워.", "이제 가."
 
 **생성 요청**
 

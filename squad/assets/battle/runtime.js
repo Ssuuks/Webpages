@@ -667,6 +667,27 @@ function runtime(cfg, content, st0, l20, ports) {
     if(prior>=0)cues[prior]=cue;else cues.push(cue);
     return true;
   }
+  // Only the near, uncrossed rows that can display a preview are projected.
+  // All predictions use the current squad independently, never hypothetical earlier crossings.
+  function gatePreviews() {
+    const st=S.st, sq=st.squad, out=[];
+    if(st.clock.phase!=='run')return out;
+    const rows=ctx.stage.rows, p=pipe();
+    for(let ri=st.field.row;ri<rows.length&&rows[ri].z-sq.z<40;ri++){
+      if(rows[ri].z<=sq.z)continue;
+      for(let ci=0;ci<rows[ri].cells.length;ci++){
+        const g=BF.gateCell(ctx,ri,ci);
+        let specialAfter=sq.n;
+        if(g.special!==undefined){
+          const d=defOf(content,g.special,'bspecial'), have=sq.sp.find(x=>x.kind===g.special);
+          if(!(have&&have.lv<specialMaxLv(d))&&(have||sq.sp.length>=(st.mode.specialCap??cfg.loadout.specialCap)))
+            specialAfter+=BS.gainAmount(sq,d.fallback,'special',sqDef,p);
+        }
+        out.push({row:ri,cell:ci,value:g.value,n:BS.previewGateTroops(sq,g,sqDef,p,specialAfter)});
+      }
+    }
+    return out;
+  }
   function live(input, R, prevZ) {
     const st = S.st, sq = st.squad;
     let previousPeak=sq.peak;
@@ -677,7 +698,7 @@ function runtime(cfg, content, st0, l20, ports) {
       if (g.special !== undefined) {
         try { acquire(g.special); } catch (e) { if (!(e instanceof Reject)) throw e; cues.push({kind:'recruit',special:g.special,ok:false,reason:e.reason}); }
       } else BS.applyGate(sq, g.op, g.value, sqDef, pipe());
-      const bonus = g.bonus + Math.ceil(Math.max(0, sq.n - before) * g.share - 1e-9);
+      const bonus = BS.gateBonusAmount(g, before, sq.n);
       if (bonus > 0) BS.applyGain(sq, bonus, 'rally', sqDef, pipe());
       st.stats.activity.gates++;
       cues.push({ kind: 'gate', op:g.op, value:g.value, n:sq.n, before, row:g.row, cell:g.cell, z:g.z });
@@ -816,8 +837,19 @@ function runtime(cfg, content, st0, l20, ports) {
         const receipt = st.stats.rewards?.find(r => r.id === cmd.id);
         if (!receipt || receipt.claimed) reject('reward-not-available');
         // Same outer command transaction: a failed subcommand rolls back every grant and the claim flag.
-        for (const c of cmd.commands) apply(c);
+        const before=sq.n;
+        let rank;
+        for (const c of cmd.commands) {
+          const oldRank=c.kind==='raiseRank'?(findMod(c.mod,'cmd',c.src)?.lv??0):null;
+          apply(c);
+          if(oldRank!==null){
+            const newRank=findMod(c.mod,'cmd',c.src)?.lv??0;
+            if(newRank>oldRank)rank=newRank;
+          }
+        }
         receipt.claimed = true;
+        // Frame-local committed outcome; transact removes this cue on rollback.
+        cues.push({kind:'rewardClaimed',id:receipt.id,troops:sq.n-before,...(rank!==undefined?{rank}:{})});
         return;
       }
       case 'grantTroops':
@@ -1056,7 +1088,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content, sqDef.start,
-      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind), cfg.mode.troopPromotion===true, crowdNow(), skillGain(), contributions, ['run','arena'].includes(S.st.clock.phase)?BA.autoHealPulseRate(ctx):0),
+      ['run','arena'].includes(S.st.clock.phase) ? BS.periodicHealRate(S.st.squad, sqDef, pipe()) : 0, ctx.kit, ctx.stage.star3Troops, encounterHpScale, cfg.mode.growthV3!==undefined&&growthPace(cfg.mode.kind), cfg.mode.troopPromotion===true, crowdNow(), skillGain(), contributions, ['run','arena'].includes(S.st.clock.phase)?BA.autoHealPulseRate(ctx):0, gatePreviews()),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     growth: () => Object.freeze(growthFacts(S.st.growth, S.st.squad, S.st.forces.hero?.def, growthPace(cfg.mode.kind), crowdNow())),

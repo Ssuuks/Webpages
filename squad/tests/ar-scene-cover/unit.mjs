@@ -256,3 +256,32 @@ test('campfire motion override respects explicit or automatic low quality', asyn
   assert.match(main,/createSceneCover\(\$\('sceneCover'\), \{ still: stillScreen \}\)/);
   assert.match(main,/id: 'campfireMotion', name: '동료 모션 항상 재생'/);
 });
+
+test('device preference override is strictly opt-in and independent of low and hero settings',async()=>{
+  const {deviceMotionReduced,syncDeviceMotionClass}=await import('../../assets/motion-preference.js');
+  const {heroStillPolicy}=await import('../../assets/settlementart.js');
+  const root={classList:{toggle(name,on){assert.equal(name,'ignore-system-reduced-motion');root.ignore=on;}}};
+  for(const native of [false,true])for(const override of [undefined,false,true]){
+    syncDeviceMotionClass(override,root);
+    assert.equal(root.ignore,override===true);
+    const reduce=deviceMotionReduced(override,native);
+    assert.equal(reduce,native&&override!==true);
+    for(const low of [false,true])for(const autoLow of [false,true])for(const heroOverride of [false,true])
+      assert.equal(heroStillPolicy({low,autoLow,reduce,override:heroOverride}),low||autoLow||(native&&override!==true&&!heroOverride));
+  }
+});
+
+test('all product CSS device-reduced-motion declarations are gated by the override class',()=>{
+  const files=['index.html','assets/settlement.css','assets/battle/hud-status.css','assets/vn-player.css','assets/ssd7.css'];
+  let guarded=0;
+  for(const file of files){
+    const css=readFileSync(new URL('../../'+file,import.meta.url),'utf8');
+    const rules=[...css.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{((?:[^{}]*\{[^{}]*\}\s*)+)\}/g)];
+    assert.equal(rules.length,[...css.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)/g)].length,file);
+    for(const rule of rules)for(const group of rule[1].matchAll(/([^{}]+)\{/g))for(const selector of group[1].split(',')){
+      assert.ok(selector.trim().startsWith(':where(:root:not(.ignore-system-reduced-motion))'),file+': '+selector);
+      guarded++;
+    }
+  }
+  assert.ok(guarded>=18);
+});

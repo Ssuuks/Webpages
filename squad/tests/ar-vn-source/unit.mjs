@@ -69,7 +69,7 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  has('fox','그래요, 가 봐요. 틀리면 뭉치 씨 고기는 이슬이 거예요.');
  assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
  assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi','mungchi']);
- for(const f of frames)if(!closedDoor.includes(f)&&f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&f.visual.cg!=='prologue-awakening')assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
+ for(const f of frames)if(!closedDoor.includes(f)&&f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&!f.visual.cg)assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
 });
 test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
  const frameText=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.map(f=>f.text).join('\n');
@@ -454,7 +454,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
  assert.deepEqual(ending.frames[17].visual.actors,[]);
  assert.equal(ending.frames[17].visual.cg,'p06-empty-chair');
  assert.equal(ending.frames[17].visual.background,'town-lit');
- assert.deepEqual(ending.frames.flatMap((f,i)=>f.visual?.cg==='p06-empty-chair'?[i]:[]),[17]);
+ assert.deepEqual(ending.frames.flatMap((f,i)=>f.visual?.cg==='p06-empty-chair'?[i]:[]),[16,17,18,19]);
  for(const [id,s] of [['join_fox',fox],['br_mungchi_bond_02',photo],['c1p06_empty_costume_after',empty],['ending1',ending]]){
    const current=manifest.entries.find(x=>x.id===id).runtime;
    assert.deepEqual(s.condition,current.condition,id);
@@ -462,7 +462,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
  }
 });
 
-test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
+test('approved narrative CGs resolve from the delivery ledger to their witnessed beats',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
  const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-yard-fire", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
@@ -470,7 +470,7 @@ test('approved narrative CGs resolve from the delivery ledger to one witnessed b
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);
    assert.deepEqual(picked.visual,{background:bg,cg:slug,actors:[]},id);
-   assert.deepEqual(def.frames.flatMap((f,i)=>f.visual?.cg===slug?[i]:[]),id==='raid_form'?[frame,frame+1]:[frame],id);
+   assert.ok(def.frames.some(f=>f.visual.cg===slug),id);
    if(id==='raid_form'){
      assert.match(def.frames[18].text,/출격을 말렸던 주민이 먼저 손을 들었다/);
      assert.equal(def.frames[18].visual.cg,undefined);
@@ -596,7 +596,7 @@ test('a visible person keeps one side while speakers change, and close framing i
  }
 });
 
-test('all 55 bonds show their own delivered illustrations on narration, with a background if the download fails',()=>{
+test('all 55 bonds show their own delivered illustrations across adjacent story beats, with a background if the download fails',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const lazy=read('sw.js').split('const TOWN_PLATES =')[1].split('].map')[0];
  const bonds=productNarrativeDefinitions().filter(d=>/^narrative-scene:br_\w+_bond_0[1-5]$/.test(d.id));
@@ -607,8 +607,7 @@ test('all 55 bonds show their own delivered illustrations on narration, with a b
   const illustrations=frames.filter(f=>f.visual.cg);
   const keys=new Set(illustrations.map(f=>f.visual.cg));
   assert.equal(keys.size,['br_mungchi_bond_02','br_bori_bond_05'].includes(scene)?2:1,scene);
-  for(const {who,visual} of illustrations){
-   assert.equal(who,'narr',scene);
+  for(const {visual} of illustrations){
    assert.deepEqual(visual.actors,[],scene);
    assert.ok(visual.background&&visual.background!=='black',scene);
   }
@@ -687,4 +686,90 @@ test('no condition waits for a scene that does not exist',()=>{
  const defs=appCatalog.list('narrative-scene'),known=new Set([...SCENES.map(s=>s.id),...defs.map(d=>d.id),...defs.map(narrativeSceneId)]);
  const leaves=c=>c?.children?c.children.flatMap(leaves):c?.child?leaves(c.child):[c];
  for(const d of defs)for(const c of leaves(d.data.condition))if(c?.fact?.kind==='scene-seen')assert.ok(known.has(c.fact.id),`${d.id} waits for ${c.fact.id}`);
+});
+
+// Reviewed inclusive frame windows. A still can persist through dialogue, but
+// must not survive a framing cue, scene transition or its depicted action.
+const reviewedCgSpans={
+ 'prologue-awakening':['prologue',1,3],
+ 'p01-settlement-bag':['p01_settlement',5,7],
+ 'p02-village-volunteers':['raid_form',20,23],
+ 'p04-drying-cloth':['c1p04_ep8',0,0],
+ 'p06-empty-costume':['c1p06_empty_costume_after',0,0],
+ 'p06-empty-chair':['ending1',16,19],
+ 'mungchi-bond01':['br_mungchi_bond_01',6,8],
+ 'mungchi-bond02-old-photo':['br_mungchi_bond_02',0,1],
+ 'mungchi-bond02-pose':['br_mungchi_bond_02',8,9],
+ 'mungchi-bond03':['br_mungchi_bond_03',9,13],
+ 'mungchi-bond04':['br_mungchi_bond_04',16,20],
+ 'mungchi-bond05':['br_mungchi_bond_05',11,14],
+ 'moru-p01-rescue':['join_fox',1,1],
+ 'fox-bond01':['br_fox_bond_01',2,3],
+ 'fox-bond02':['br_fox_bond_02',7,9],
+ 'fox-bond03':['br_fox_bond_03',6,7],
+ 'fox-bond04':['br_fox_bond_04',6,10],
+ 'moru-bond05-carry':['br_fox_bond_05',6,11],
+ 'bori-bond01':['br_bori_bond_01',0,6],
+ 'bori-bond02-record':['br_bori_bond_02',6,9],
+ 'bori-bond03':['br_bori_bond_03',2,7],
+ 'bori-bond04':['br_bori_bond_04',7,12],
+ 'bori-bond05':['br_bori_bond_05',3,7],
+ 'bori-bond05-doodles':['br_bori_bond_05',8,11],
+ 'nabi-bond01':['br_nabi_bond_01',1,6],
+ 'nabi-bond02':['br_nabi_bond_02',4,5],
+ 'nabi-bond03':['br_nabi_bond_03',1,5],
+ 'nabi-bond04':['br_nabi_bond_04',4,7],
+ 'nabi-bond05':['br_nabi_bond_05',12,13],
+ 'penguin-bond01':['br_penguin_bond_01',4,8],
+ 'penguin-bond02':['br_penguin_bond_02',8,13],
+ 'penguin-bond03':['br_penguin_bond_03',8,15],
+ 'penguin-bond04':['br_penguin_bond_04',13,16],
+ 'penguin-bond05':['br_penguin_bond_05',8,13],
+ 'cat-bond01':['br_cat_bond_01',3,5],
+ 'cat-bond02':['br_cat_bond_02',7,11],
+ 'cat-bond03':['br_cat_bond_03',2,5],
+ 'cat-bond04':['br_cat_bond_04',6,10],
+ 'cat-bond05':['br_cat_bond_05',6,12],
+ 'sprite-bond01':['br_sprite_bond_01',1,5],
+ 'sprite-bond02':['br_sprite_bond_02',2,12],
+ 'sprite-bond03':['br_sprite_bond_03',3,7],
+ 'sprite-bond04':['br_sprite_bond_04',2,8],
+ 'sprite-bond05':['br_sprite_bond_05',8,13],
+ 'newt-bond01':['br_newt_bond_01',5,6],
+ 'newt-bond02':['br_newt_bond_02',3,5],
+ 'newt-bond03':['br_newt_bond_03',2,5],
+ 'newt-bond04':['br_newt_bond_04',9,14],
+ 'newt-bond05':['br_newt_bond_05',10,12],
+ 'puppy-bond01':['br_puppy_bond_01',3,5],
+ 'puppy-bond02':['br_puppy_bond_02',3,5],
+ 'puppy-bond03':['br_puppy_bond_03',4,7],
+ 'puppy-bond04':['br_puppy_bond_04',5,10],
+ 'puppy-bond05':['br_puppy_bond_05',6,9],
+ 'eutteum-bond01':['br_eutteum_bond_01',6,8],
+ 'eutteum-bond02':['br_eutteum_bond_02',9,12],
+ 'eutteum-bond03':['br_eutteum_bond_03',6,9],
+ 'eutteum-bond04':['br_eutteum_bond_04',8,10],
+ 'eutteum-bond05':['br_eutteum_bond_05',0,7],
+ 'click-bond01':['br_click_bond_01',8,12],
+ 'click-bond02':['br_click_bond_02',8,10],
+ 'click-bond03':['br_click_bond_03',7,10],
+ 'click-bond04':['br_click_bond_04',7,11],
+ 'click-bond05':['br_click_bond_05',10,13],
+};
+
+test('reviewed still CG windows are contiguous and never repeat a motion or hide a framing/actor cue',()=>{
+ const seen=new Set();
+ for(const {id,data:{frames}} of productNarrativeDefinitions()){
+  for(const key of new Set(frames.map(f=>f.visual.cg).filter(Boolean))){
+   const [scene,first,last]=reviewedCgSpans[key]??[];
+   assert.equal(id,'narrative-scene:'+scene,key);
+   assert.deepEqual(frames.flatMap((f,i)=>f.visual.cg===key?[i]:[]),Array.from({length:last-first+1},(_,j)=>first+j),key);
+   assert.ok(!seen.has(key),key);seen.add(key);
+   const cut=frames.slice(first,last+1);
+   assert.ok(cut.every(f=>!f.visual.cgMotion&&!f.framing),key);
+   assert.ok(cut.every(f=>f.visual.background===cut[0].visual.background),key);
+   assert.ok(cut.some(f=>f.who==='narr'),key);
+  }
+ }
+ assert.deepEqual(seen,new Set(Object.keys(reviewedCgSpans)));
 });

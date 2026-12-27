@@ -12,7 +12,7 @@ CD-E04/E05-A BS — squad troops N, movement, radius/shape, loss/gain/heal pipel
 | --- | --- | --- | --- |
 | `addSpecial` | 공개 |  | 특수병 한 명을 레벨 1로 더하고 그 순번을 돌려준다 |
 | `applyGain` | 공개 |  | 부대에 병력을 더하고 실제로 늘어난 수를 돌려준다 |
-| `applyGate` | 공개 |  | Number gate (BF -› BS 'gate' path): applyGateOperation semantics, no reduction/evade/special death/pool |
+| `applyGate` | 공개 |  |  |
 | `applyHeal` | 공개 |  | Port heal: fractional accumulator, returns at most the recovery pool (combat losses), cap nMax; after the… |
 | `applyLossUnit` | 공개 |  | Loss pipeline for ONE loss unit (§7.1), stages in fixed order: 1 reduction and 2 contact-only reduction… |
 | `beginRecoverySegment` | 공개 |  | 새 구간의 시작 병력과 최고 병력을 지금 병력으로 다시 잡는다 |
@@ -22,6 +22,8 @@ CD-E04/E05-A BS — squad troops N, movement, radius/shape, loss/gain/heal pipel
 | `escortCheck` | 공개 |  | Escort: below escortMin troops every special leaves (latest first) |
 | `evade` |  |  |  |
 | `gainAmount` | 공개 |  | Read-only: the troops a grant of 'amount' would add now (gain modifiers and the cap included) |
+| `gateBonusAmount` | 공개 |  | Both the actual gate award and its read-only preview round the share of the realized gain once |
+| `gateNumberAfter` | 공개 |  | Number gate (BF -› BS 'gate' path): applyGateOperation semantics, no reduction/evade/special death/pool |
 | `healAmount` |  |  |  |
 | `live` |  |  | A count-limited instance is checked when its contribution is applied: once its uses reach 0 its remaining… |
 | `markPeak` |  |  |  |
@@ -30,6 +32,7 @@ CD-E04/E05-A BS — squad troops N, movement, radius/shape, loss/gain/heal pipel
 | `periodicHeal` | 공개 |  | R5 periodic recovery (heal.periodic, soldiers per second): the same pool/accumulator as port heal |
 | `periodicHealRate` | 공개 |  | Read-only effective periodic recovery capacity per second |
 | `periodicRate` |  |  |  |
+| `previewGateTroops` | 공개 |  | Current-state prediction, not a simulation of intervening ticks or new gate shots |
 | `radiusOf` | 공개 |  | Formation radius with the single engine cap SQUAD_R_CAP = 1.4 (§6.15-3, V1-02) |
 | `recoverable` | 공개 |  | Read the shared outstanding-loss ledger with a consumer-specific cause filter |
 | `recoveryBasis` |  |  |  |

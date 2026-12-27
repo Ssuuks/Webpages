@@ -526,3 +526,19 @@ import './field.mjs';
 import './formation-depth.mjs';
 import './native-mole.mjs';
 import './squad-count-badge.mjs';
+
+test('operations HUD shows actual troop-proportional damage versus segment start, not a fabricated capped buff',()=>{
+  const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{add(){},toggle(){}},append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;}});
+  const old=globalThis.document;globalThis.document={createElement:make};
+  try{
+    const root=make(),portrait=make(),slots={hero:make(),kills:make(),distance:make(),effects:make()};portrait.id='skillFace';
+    const update=mountLiveStatus(root,null,portrait,slots);
+    const state={phase:'run',squad:{n:150,pool:0,z:104},hero:{id:'mungchi',lv:5},
+      growth:{role:'operations',segmentStart:100,segmentPeak:200,eligibleKills:20,distanceMm:104000,bonusPct:0,capped:false}};
+    update(state);const [,source,bonus]=root.children[0].children;
+    assert.equal(bonus.dataset.pair,'기본 피해 +50%');assert.equal(source.textContent,'병력 비례 · 구간 시작 대비');assert.equal(bonus.hidden,false);
+    update({...state,squad:{...state.squad,n:75}});assert.equal(bonus.dataset.pair,'기본 피해 −25%');
+    update({...state,hero:{id:'click',lv:5},growth:{...state.growth,bonusPct:10}});
+    assert.equal(bonus.dataset.pair,'추가 피해 +10%');assert.equal(source.textContent,'병력 성장');
+  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
+});

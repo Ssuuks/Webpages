@@ -74,3 +74,19 @@ test('in a real battle every sniper mark sits on a foe that lost health on that 
   }
   assert.ok(marks>0&&fired.size>0,JSON.stringify({marks,fired:fired.size}));
 });
+
+test('Yeongcha shows a live ready swing without combat cues, and real strike replaces it',()=>{
+  const plays=[], vfx=createHeroVfx({play(_g,ramp,clip){plays.push([ramp,clip]);}});
+  const {g}=ctx(), s={hero:{id:'newt'}};
+  const world=Object.freeze({id:'newt',act:0,live:true,R:1,squad:{x:0,z:0},hero:{x:0,z:2}});
+  vfx.draw(g,project,0,world);
+  vfx.draw(g,project,.4,world);
+  assert.deepEqual(plays,[['steel','spanner'],['steel','spanner']]);
+  assert.equal(vfx.size,0,'readiness creates no timed hit effects');
+  plays.length=0;
+  vfx.draw(g,project,.5,{...world,live:false});
+  assert.equal(plays.length,0);
+  vfx.events(s,[{t:'heroBasicVfx',phase:'instant',act:1,x:0,z:2}],.6,{shake(){},flash(){}});
+  vfx.draw(g,project,.6,world);
+  assert.equal(plays.filter(x=>x[1]==='spanner').length,1,'ready overlay must not double the real strike');
+});

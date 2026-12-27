@@ -227,7 +227,15 @@ export const HERO_FX = {
   },
   /* 영차: 스패너 · 노동요 */
   newt: {
-    sheet: true, reach: 6,
+    sheet: true, reach: 7,
+    // The ready swing has no impact / shake / target cue and consumes no
+    // combat cooldown. The real, full strike replaces it on the exact hit tick.
+    ready(t, w, time) {
+      const u = (time % 1.6) / 1.6, a = .72 * Math.sin(u * TAU);
+      const {x,z} = w.hero, o = t.p(x,1.15,z);
+      const q = t.p(x + Math.sin(a) * 1.35, 1.15 + .55 * Math.cos(u * TAU), z + Math.cos(a) * 1.35);
+      if (q && o) t.fx.play(t.g,'steel','spanner',.01,q.x,q.y,q.s*.95,Math.atan2(q.x-o.x,o.y-q.y),0);
+    },
     basic(e, add, n, fx) {
       if (e.phase === 'hit') { const k = fx.nth ? .8 : 1.05; fx.recoil(e, 1.4, .06); add(.3, (t, u, w, sec) => { const q = at(t, e), o = t.p(w.hero.x, 1, w.hero.z); if (q && o) t.fx.play(t.g, 'newt', 'clang', sec, q.x, q.y, q.s * k, heading(o, q), n % 3); }, .06 + fx.nth * .03); return; }
       if (e.phase !== 'instant') return;
@@ -237,7 +245,7 @@ export const HERO_FX = {
         if (k < 4) t.swipe(x, z, 2.7, side * [-1.3, -1.2, -.5, .5][k], a, .85, 'newt', k > 2);
         t.fx.play(t.g, 'steel', 'spanner', .01, q.x, q.y, q.s * 1.25, Math.atan2(q.x - o.x, o.y - q.y), 0);
       });
-      wave(add, { x: x0, z: z0 }, 'newt', { from: 2, to: 5, half: .85, T: .34, h: .4, seed: n % 7, gap: .2, delay: .07 });
+      wave(add, { x: x0, z: z0 }, 'newt', { from: 2, to: 7, half: 1.22, T: .34, h: .4, seed: n % 7, gap: .2, delay: .07 });
       for (let i = 0; i < 4; i++) { const b = (i / 1.5 - 1) * .75; add(.38, (t, u, w, sec) => { const q = t.p(x0 + Math.sin(b) * 3.6, 0, z0 + Math.cos(b) * 3.6); if (q) t.fx.play(t.g, 'newt', 'dust', sec, q.x, q.y, q.s * .95, 0, i % 3); }, .1); }
       fx.later(.07, () => fx.shake(.14));
     },
@@ -354,7 +362,7 @@ export function createHeroVfx(sheets = createFxSheets()) {
   const CAP = 90;
   let list = [], count = 0, acts = 0, lastAct = new Map(), pending = [], struck = null;
   const jolts = new Map();
-  let now = 0, hooks = { shake() {}, flash() {} }, foes = [];
+  let now = 0, newtStrikeAt = -Infinity, hooks = { shake() {}, flash() {} }, foes = [];
   const add = (dur, paint, delay = 0) => { if (list.length >= CAP) list.shift(); list.push({ born: now + delay, dur, paint }); };
   const jolt = (f, dx, dy, k, delay = .034) => { if (jolts.size > 64) jolts.delete(jolts.keys().next().value); jolts.set(f.id, { at: now + delay, dx, dy, k }); };
   const fx = {
@@ -368,7 +376,7 @@ export function createHeroVfx(sheets = createFxSheets()) {
     push(o, r, k = 1) { for (const f of foes) { const x = f.x - o.x, z = f.z - o.z, d = Math.hypot(x, z); if (z > 0 && d < r + 1) jolt(f, x / (d || 1), -z / (d || 1), (2.4 - d / r) * k, d * .012); } },
   };
   return {
-    reset() { list = []; count = acts = 0; lastAct.clear(); pending = []; jolts.clear(); struck = null; },
+    reset() { list = []; count = acts = 0; lastAct.clear(); pending = []; jolts.clear(); struck = null; newtStrikeAt = -Infinity; },
     get size() { return list.length; },
     /** 이 영웅의 연출에 쓰이는 장면을 rec(그림판의 rehearsal)에 모은다. */
     rehearse: (id, projects, rec) => rehearse(id, projects, rec),
@@ -391,6 +399,7 @@ export function createHeroVfx(sheets = createFxSheets()) {
         else if (e.t === 'heroBasicVfx' || e.t === 'heroSkillVfx') {
           const paint = e.t === 'heroSkillVfx' ? def.skill : def.basic;
           if (!paint) continue;
+          if (id === 'newt' && e.t === 'heroBasicVfx' && e.phase === 'instant') newtStrikeAt = time;
           fx.nth = 0;
           if (e.phase === 'hit') {   // 한 번의 공격이 여럿을 맞혀도 타격 표시는 셋까지
             const key = e.t + ':' + e.act, seen = lastAct.get(key) ?? 0;
@@ -405,11 +414,13 @@ export function createHeroVfx(sheets = createFxSheets()) {
     draw(g, project, time, world) {
       now = time;
       if (pending.length) { const due = pending.filter(o => time >= o.at); pending = pending.filter(o => time < o.at); for (const o of due) o.run(); }
-      if (!list.length && !(world.act > 0)) return;
+      const ready = world.id === 'newt' && world.live === true && !(world.act > 0) && !world.cut && time-newtStrikeAt >= .22;
+      if (!list.length && !(world.act > 0) && !ready) return;
       const t = tools(g, project, sheets);
       if (world.cut) t.word = () => {};   // 컷인이 스킬 이름을 보여 주는 동안에는 외침 글자를 겹치지 않는다
       g.save(); g.imageSmoothingEnabled = false;
       if (world.act > 0) HERO_FX[world.id]?.aura?.(t, world, time);
+      else if (ready) HERO_FX.newt.ready(t, world, time);
       list = list.filter(o => time - o.born <= o.dur);
       for (const o of list) if (time >= o.born) { o.paint(t, clamp((time - o.born) / o.dur), world, time - o.born); g.globalAlpha = 1; }
       g.restore();

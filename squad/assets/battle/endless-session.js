@@ -26,6 +26,26 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   // planned before the first is applied repeats its diff (e.g. the same ammo swap -> 'unknown-mod'). Claim the first
   // in the tick's hook as before and the rest right after the tick, one command each, against the updated state.
   let pending=null, blocked=false, planned,revision=0, rewardInTick=false, queuedRewards=[];
+  // Frame-local display only: each policy result can emit a relic-adjusted
+  // lucky grade. Preserve every outcome, not just the last mode.events array.
+  // Neither this queue nor its consumption participates in BR/checkpoint state.
+  let luckyRewardEvents=[];
+  const collectLuckyReward=(d,receiptId,base,got)=>{
+    if(d?.type!=='lucky')return;
+    for(const e of got?.next?.events??[])if(e.t==='crate'&&e.type==='lucky'){
+      const coin=Number.isFinite(got.next.crateCoins)&&Number.isFinite(base.crateCoins)
+        ? Math.max(0,got.next.crateCoins-base.crateCoins):0;
+      // The inner event is the actual policy choice (rank, ammo, level or
+      // coins). The selected grade alone says nothing about this outcome.
+      const events=got.next.events;
+      const bonus=events.find(x=>x.t==='crate'&&['gun','fx','gunlv'].includes(x.type));
+      const policy=got.next.policy?.endless;
+      const effect=bonus?.type==='fx'?{ammo:bonus.a,ammoLevel:policy?.fx?.[bonus.a]}:
+        bonus?.type==='gunlv'?{gun:policy?.bld?.gt,gunLevel:policy?.bld?.gl?.[policy.bld.gt]}:
+        bonus?.type==='gun'?(policy?.bld?{stars:bonus.tier+1}:{rank:bonus.tier}):{};
+      luckyRewardEvents.push({...copy(e),...effect,rawSize:d.size,grouped:!!d.group,treasure:!!d.treasure,coin,receiptId});
+    }
+  };
   const offerToken=()=>mode.offer?JSON.stringify([mode.offer.id,mode.offerGeneration??0]):null;
   const ports={planChoice:()=>planned,onFact(f,live){
     if(['won','lost','aborted'].includes(live.phase))return [];
@@ -36,7 +56,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
       if(rewardInTick){queuedRewards.push({id:f.receipt.id,d:copy(d)});return [];}
       rewardInTick=true;
       const got=policy.reward?.(copy(d),live,base.segment,copy(base),b.view(),b.activeModifiers());
-      if(got?.next){ pending=got.next; }
+      if(got?.next){ collectLuckyReward(d,f.receipt.id,base,got); pending=got.next; }
       const commands=got?.commands??got??[];
       return commands.length?[{kind:'claimReward',id:f.receipt.id,commands}]:[];
     }
@@ -70,19 +90,29 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   captureTerminal();
   const step=input=>{
     if(blocked)throw new Error('Endless BR transaction is blocked');
-    pending=null;rewardInTick=false;queuedRewards=[];
+    pending=null;rewardInTick=false;queuedRewards=[];luckyRewardEvents=[];
     const reject=b.facts().hookRejected;
     b.step(input);
     if(pending){
       if(b.facts().hookRejected!==reject || (pending.offer&&b.facts().offer!==pending.offer.id)){blocked=true;throw new Error('Endless mode command rejected; ledger not committed');}
       mode=pending;pending=null;revision++;
+      for(const e of luckyRewardEvents){
+        const outcome=b.cues().find(c=>c.kind==='rewardClaimed'&&c.id===e.receiptId);
+        e.troops=outcome?.troops??0;
+      }
     }
     for(const q of queuedRewards){
       if(b.result())break;
       const got=policy.reward?.(copy(q.d),b.facts(),mode.segment,copy(mode),b.view(),b.activeModifiers());
       const commands=got?.commands??got??[];
       if(commands.length&&!b.command({kind:'claimReward',id:q.id,commands}).ok){blocked=true;throw new Error('Endless reward claim rejected; ledger not committed');}
-      if(got?.next){mode=got.next;revision++;}
+      if(got?.next){
+        collectLuckyReward(q.d,q.id,mode,got);
+        const outcome=commands.length?b.cues().find(c=>c.kind==='rewardClaimed'&&c.id===q.id):null;
+        const event=luckyRewardEvents.find(e=>e.receiptId===q.id);
+        if(event)event.troops=outcome?.troops??0;
+        mode=got.next;revision++;
+      }
     }
     queuedRewards=[];
     captureTerminal();
@@ -90,6 +120,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   return Object.freeze({
     step,view:b.view,facts:b.facts,growth:b.growth,cues:b.cues,result:b.result,
     mode:()=>copy(mode),revision:()=>revision,offerToken,
+    takeLuckyRewardEvents:()=>{const out=luckyRewardEvents;luckyRewardEvents=[];return copy(out);},
     choose(i,drop,expected=offerToken()){
       const o=mode.offer,pick=o?.options[i];
       if(blocked||!Number.isInteger(i)||!pick||expected!==offerToken())return false;
