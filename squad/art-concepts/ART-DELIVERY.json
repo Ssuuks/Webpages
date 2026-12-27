@@ -37148,7 +37148,7 @@
       }
     },
     {
-      "assetId": "ap-vn.cg.sprite-bond01.a0397f2bd343",
+      "assetId": "ap-vn.cg.sprite-bond01.2d3100beb499",
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
@@ -37159,9 +37159,9 @@
       "file": {
         "path": "squad/assets/town/story-sprite-bond01.webp",
         "mime": "image/webp",
-        "bytes": 266264,
-        "sha256": "a0397f2bd343e885ba1663bbf95532fa3d8ad084272caedccba1687db6dc79fb",
-        "gitBlobSha": "30cc2561d737870d5368b2991067855c9cfb1fd5",
+        "bytes": 476338,
+        "sha256": "2d3100beb499833a9a615a58bbd1d5a9d672cd1ba75380055e4e7be07c62173f",
+        "gitBlobSha": "f2a8465fd4b3ae1e692b83f9df4808c69fc5281d",
         "width": 900,
         "height": 1600
       },
@@ -37198,7 +37198,7 @@
       }
     },
     {
-      "assetId": "ap-vn.cg.sprite-bond02.0c79d31b1aea",
+      "assetId": "ap-vn.cg.sprite-bond02.cd2569f444f8",
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
@@ -37209,9 +37209,9 @@
       "file": {
         "path": "squad/assets/town/story-sprite-bond02.webp",
         "mime": "image/webp",
-        "bytes": 303304,
-        "sha256": "0c79d31b1aea834d7458813985fcf93cc917004786ea33befe78f85308574978",
-        "gitBlobSha": "2e814f584db200fcb481b3396b33fbe312e98f9e",
+        "bytes": 496946,
+        "sha256": "cd2569f444f87ff1486c2d5064efa3bb7f64458d413411dc1826ed933f3da35a",
+        "gitBlobSha": "a0592e4541c6a30e70e3ccf8db7dff3085c3e4d3",
         "width": 900,
         "height": 1600
       },
@@ -37248,7 +37248,7 @@
       }
     },
     {
-      "assetId": "ap-vn.cg.sprite-bond03.49707c66f001",
+      "assetId": "ap-vn.cg.sprite-bond03.cec9cb5e768b",
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
@@ -37259,9 +37259,9 @@
       "file": {
         "path": "squad/assets/town/story-sprite-bond03.webp",
         "mime": "image/webp",
-        "bytes": 198960,
-        "sha256": "49707c66f00110a2cc850a2e24649e4a66a5ee54acc0f559e66835b5a8d9783d",
-        "gitBlobSha": "f993f5022403316f749f360deb693e2a94826209",
+        "bytes": 405380,
+        "sha256": "cec9cb5e768bbe61b46b5304952e28e056287535b3a2574e47776108ff272b87",
+        "gitBlobSha": "6b61fcbeb55df9cda0f42fe75565bbdbf5d02a14",
         "width": 900,
         "height": 1600
       },
@@ -37298,7 +37298,7 @@
       }
     },
     {
-      "assetId": "ap-vn.cg.sprite-bond04.9afb598e6ffb",
+      "assetId": "ap-vn.cg.sprite-bond04.20d6d76a095e",
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
@@ -37309,9 +37309,9 @@
       "file": {
         "path": "squad/assets/town/story-sprite-bond04.webp",
         "mime": "image/webp",
-        "bytes": 315934,
-        "sha256": "9afb598e6ffb36df322775d0c4c6603323220de9b863f33054e7b53ea4944a08",
-        "gitBlobSha": "42429cbf61c5d939ebcef24ee62e04a64f54f620",
+        "bytes": 579594,
+        "sha256": "20d6d76a095edba81d0b541dd2770915e545e8191433b7dd7928aba81ed5f30b",
+        "gitBlobSha": "2f38a86f50968082161f0b52cedd31611118570c",
         "width": 900,
         "height": 1600
       },
@@ -37348,20 +37348,20 @@
       }
     },
     {
-      "assetId": "ap-vn.cg.sprite-bond05.68e90a02c74b",
+      "assetId": "ap-vn.cg.sprite-bond05.9540e218de06",
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
         "path": "squad/art-concepts/bond-cg/v01/br_sprite_bond_05-v01.webp",
         "recordId": "br_sprite_bond_05",
-        "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+        "commit": "876d75f38398d4510a698fa985c8f17201d0b37b"
       },
       "file": {
         "path": "squad/assets/town/story-sprite-bond05.webp",
         "mime": "image/webp",
-        "bytes": 306142,
-        "sha256": "68e90a02c74bca8cb082a4f0b4b3ab6509d59279a7e9380c26da518ac90796e0",
-        "gitBlobSha": "1fc2d83e1df5d136162d44a140aa8bc41ca4629f",
+        "bytes": 372320,
+        "sha256": "9540e218de06210749859cfcb944d248db77a2e1045d60b9b93d6c598bf6e6b0",
+        "gitBlobSha": "ed2585e8123b4dc237ec999e6dc258a4267544ab",
         "width": 900,
         "height": 1600
       },
@@ -37391,7 +37391,7 @@
           {
             "path": "squad/art-concepts/bond-cg/v01/br_sprite_bond_05-v01.webp",
             "recordId": "br_sprite_bond_05",
-            "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+            "commit": "876d75f38398d4510a698fa985c8f17201d0b37b"
           }
         ],
         "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
@@ -41110,7 +41110,7 @@
       "assetKey": "scene.br_sprite_bond_01.cg.main",
       "status": "APPROVED_ASSET",
       "visibilityRef": "scene:br_sprite_bond_01",
-      "assetId": "ap-vn.cg.sprite-bond01.a0397f2bd343",
+      "assetId": "ap-vn.cg.sprite-bond01.2d3100beb499",
       "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
     },
     {
@@ -41118,7 +41118,7 @@
       "assetKey": "scene.br_sprite_bond_02.cg.main",
       "status": "APPROVED_ASSET",
       "visibilityRef": "scene:br_sprite_bond_02",
-      "assetId": "ap-vn.cg.sprite-bond02.0c79d31b1aea",
+      "assetId": "ap-vn.cg.sprite-bond02.cd2569f444f8",
       "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
     },
     {
@@ -41126,7 +41126,7 @@
       "assetKey": "scene.br_sprite_bond_03.cg.main",
       "status": "APPROVED_ASSET",
       "visibilityRef": "scene:br_sprite_bond_03",
-      "assetId": "ap-vn.cg.sprite-bond03.49707c66f001",
+      "assetId": "ap-vn.cg.sprite-bond03.cec9cb5e768b",
       "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
     },
     {
@@ -41134,7 +41134,7 @@
       "assetKey": "scene.br_sprite_bond_04.cg.main",
       "status": "APPROVED_ASSET",
       "visibilityRef": "scene:br_sprite_bond_04",
-      "assetId": "ap-vn.cg.sprite-bond04.9afb598e6ffb",
+      "assetId": "ap-vn.cg.sprite-bond04.20d6d76a095e",
       "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
     },
     {
@@ -41142,7 +41142,7 @@
       "assetKey": "scene.br_sprite_bond_05.cg.main",
       "status": "APPROVED_ASSET",
       "visibilityRef": "scene:br_sprite_bond_05",
-      "assetId": "ap-vn.cg.sprite-bond05.68e90a02c74b",
+      "assetId": "ap-vn.cg.sprite-bond05.9540e218de06",
       "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
     },
     {
@@ -44336,23 +44336,23 @@
     },
     {
       "id": "product.assets.town.story-sprite-bond01",
-      "source": "delivery:ap-vn.cg.sprite-bond01.a0397f2bd343"
+      "source": "delivery:ap-vn.cg.sprite-bond01.2d3100beb499"
     },
     {
       "id": "product.assets.town.story-sprite-bond02",
-      "source": "delivery:ap-vn.cg.sprite-bond02.0c79d31b1aea"
+      "source": "delivery:ap-vn.cg.sprite-bond02.cd2569f444f8"
     },
     {
       "id": "product.assets.town.story-sprite-bond03",
-      "source": "delivery:ap-vn.cg.sprite-bond03.49707c66f001"
+      "source": "delivery:ap-vn.cg.sprite-bond03.cec9cb5e768b"
     },
     {
       "id": "product.assets.town.story-sprite-bond04",
-      "source": "delivery:ap-vn.cg.sprite-bond04.9afb598e6ffb"
+      "source": "delivery:ap-vn.cg.sprite-bond04.20d6d76a095e"
     },
     {
       "id": "product.assets.town.story-sprite-bond05",
-      "source": "delivery:ap-vn.cg.sprite-bond05.68e90a02c74b"
+      "source": "delivery:ap-vn.cg.sprite-bond05.9540e218de06"
     },
     {
       "id": "product.assets.town.story-newt-bond01",
