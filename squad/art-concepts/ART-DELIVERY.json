@@ -35809,9 +35809,9 @@
       "file": {
         "path": "squad/assets/town/story-mungchi-bond01.webp",
         "mime": "image/webp",
-        "bytes": 387172,
-        "sha256": "95fed45a4013477670c11386a84ed68006259a0eb4338b40d365a52c19759410",
-        "gitBlobSha": "d90acb0e1c89b17abf103a1b47ceaaa3e48f7d07",
+        "bytes": 390160,
+        "sha256": "f96f6d0b3f8d16137039a5fa5bcfdc35650cb5c7fd6d72547479eabb793ff483",
+        "gitBlobSha": "f0f53d509f3e8b8828f03a38364151c653281711",
         "width": 900,
         "height": 1600
       },
@@ -35859,9 +35859,9 @@
       "file": {
         "path": "squad/assets/town/story-mungchi-bond03.webp",
         "mime": "image/webp",
-        "bytes": 291434,
-        "sha256": "7d22c6a4351584f662f46b320b7304b59e1f2c47e16e5f6ae9dff183e92f3a72",
-        "gitBlobSha": "1401046497e2a38dd9f25ae5f12a9c319a5ef61a",
+        "bytes": 362912,
+        "sha256": "2a4e8cbb500cb2323ee65baf670df198f8152551144d68d40d12e9fad9696a16",
+        "gitBlobSha": "b39a39ba62e9d47052e792967a6ade71769172ce",
         "width": 900,
         "height": 1600
       },
@@ -35909,9 +35909,9 @@
       "file": {
         "path": "squad/assets/town/story-mungchi-bond04.webp",
         "mime": "image/webp",
-        "bytes": 326048,
-        "sha256": "c9719ef22048d098c8790eff573e7c61c87dae7b52bd3ef402abb16364fa636a",
-        "gitBlobSha": "6fb10f90339c9ef4015c7701358aac0f7c345c68",
+        "bytes": 356710,
+        "sha256": "428d0e99a1ff242344e99d1069128fa4e7e059beea46ca44dc062b384f5d28bf",
+        "gitBlobSha": "f003c3cd8c690aae6e2507216d327c421ebaa63c",
         "width": 900,
         "height": 1600
       },
@@ -35959,9 +35959,9 @@
       "file": {
         "path": "squad/assets/town/story-mungchi-bond05.webp",
         "mime": "image/webp",
-        "bytes": 232570,
-        "sha256": "86923548386dd8dbf96480695aba48682685905b2d818c47c599a7eaf2c0d5cc",
-        "gitBlobSha": "34faf65d5c2c6fe7fb82e245dbf649f22caa0877",
+        "bytes": 275586,
+        "sha256": "e82d0ad0665cf515ccb2c8cc6b4870f43ae62e001b8f4ec40d15b4389f39f9df",
+        "gitBlobSha": "08b495a12ddc593ac9c603715f6ecc32a387d2b5",
         "width": 900,
         "height": 1600
       },
@@ -36009,9 +36009,9 @@
       "file": {
         "path": "squad/assets/town/story-fox-bond01.webp",
         "mime": "image/webp",
-        "bytes": 248652,
-        "sha256": "408a03d2924a0c1ce47c35f0297420fadb4125b168ae39ce9d713ae0c06768a3",
-        "gitBlobSha": "017b02831cbd763cc2572be9179d228264f2e36c",
+        "bytes": 327484,
+        "sha256": "bd43daadc674c5cf1023f5df0fd7cd0f39fc3361d753d87e261645d0d70909c3",
+        "gitBlobSha": "ebff8c7d2a9348393f868143ce1ad890e13386fa",
         "width": 900,
         "height": 1600
       },
@@ -36059,9 +36059,9 @@
       "file": {
         "path": "squad/assets/town/story-fox-bond02.webp",
         "mime": "image/webp",
-        "bytes": 271396,
-        "sha256": "85c66944b9c3786e1e3b51d2fb48e117705f4e660413a2b6c8f45238c8b5403e",
-        "gitBlobSha": "a462ba842b8668eb3828f7bbb5ed84eaad259f08",
+        "bytes": 394048,
+        "sha256": "12b29f6cc47866c1688eb26080c3584e9057d2f9bc5368613eee2d21c26f6408",
+        "gitBlobSha": "1c70537c4993135375fe161f69225ad7dc054598",
         "width": 900,
         "height": 1600
       },
@@ -36109,9 +36109,9 @@
       "file": {
         "path": "squad/assets/town/story-fox-bond03.webp",
         "mime": "image/webp",
-        "bytes": 178208,
-        "sha256": "a4a5b3d66b80a1e1f240f14b3584d93e21e04fbee4735fedde64f4b981c3d23b",
-        "gitBlobSha": "9cfb3545f9258217d316a1081df9c4487d78603b",
+        "bytes": 260660,
+        "sha256": "5f6b9ab943610c78985820573f67e016a2a93c5f0abce135ffb266c56dc024b3",
+        "gitBlobSha": "f14cbf4656f481bb3750a9cade53a76611b2d762",
         "width": 900,
         "height": 1600
       },
@@ -36159,9 +36159,9 @@
       "file": {
         "path": "squad/assets/town/story-fox-bond04.webp",
         "mime": "image/webp",
-        "bytes": 210394,
-        "sha256": "eb1343dd2db7525a6f510b8421ee2acde695715d8ff112538f53662a6e49953e",
-        "gitBlobSha": "39b543ae745ed0260f777b3ba8061bc03ee30690",
+        "bytes": 304954,
+        "sha256": "4044845e600431383d6e78fd4543b3d18b81dd130230d47a22321b60f13163f6",
+        "gitBlobSha": "f782c7a55e5d7e69aa5f42ef87492a63b1841e75",
         "width": 900,
         "height": 1600
       },
@@ -36209,9 +36209,9 @@
       "file": {
         "path": "squad/assets/town/story-bori-bond01.webp",
         "mime": "image/webp",
-        "bytes": 379822,
-        "sha256": "711e0533041720ac91d171964e855c7730a9bbed409751897d35ab5228dd29e5",
-        "gitBlobSha": "adaa3d097789a7b5ee0255a91c44a01d3cac6842",
+        "bytes": 518928,
+        "sha256": "fc81d898dcf3809c6a9e937b8635398c26b64f2f5a5bee18de410043a7511645",
+        "gitBlobSha": "c3264e1e5c9fde0a5df1791ba761facaf8e45808",
         "width": 900,
         "height": 1600
       },
@@ -36259,9 +36259,9 @@
       "file": {
         "path": "squad/assets/town/story-bori-bond03.webp",
         "mime": "image/webp",
-        "bytes": 248040,
-        "sha256": "89de0fec93388d472c77a5bddfc8ebf2d1a8b837c1a831fe9047bd341619c690",
-        "gitBlobSha": "484e89d8757353ea64f9bf0e48264f2ab99ad76b",
+        "bytes": 349350,
+        "sha256": "d93c2b26f21bee99d4ddbfd152b35a36e8f5f9f9c8a9eced38d8cf6efa0a207d",
+        "gitBlobSha": "dfab58f85bdd5d4f97dcf154b76faccf458be904",
         "width": 900,
         "height": 1600
       },
@@ -36359,9 +36359,9 @@
       "file": {
         "path": "squad/assets/town/story-bori-bond05.webp",
         "mime": "image/webp",
-        "bytes": 297096,
-        "sha256": "e1f7779d37b7e2b178aa2054be8fb1bf3c1d7cba8cddf8c4f743f46688f88761",
-        "gitBlobSha": "1263e4868b66b8f89192748a22a2f8bd60d9ea70",
+        "bytes": 412082,
+        "sha256": "1891de4faed6932bca80a68a9276e637f10e73b107f74d1b85b402964a0fc10b",
+        "gitBlobSha": "8a1628989f20d93b6f4611aff25347f3ff16c199",
         "width": 900,
         "height": 1600
       },
@@ -36409,9 +36409,9 @@
       "file": {
         "path": "squad/assets/town/story-nabi-bond01.webp",
         "mime": "image/webp",
-        "bytes": 229218,
-        "sha256": "49eb4227d6fc1fdb8f08c0ac7588854aabf7bf68b7b6ec9f83957dafba2009fd",
-        "gitBlobSha": "7b28fdd1b916a746c406a8af5544b8e335ce4923",
+        "bytes": 290852,
+        "sha256": "a3d2104ed2ff3a9faa771750e09b504e7fa0caedddffea2fe64afb3eaac938e3",
+        "gitBlobSha": "ae4b41740f0378019e7716c5b9d68403284d4b6c",
         "width": 900,
         "height": 1600
       },
@@ -36559,9 +36559,9 @@
       "file": {
         "path": "squad/assets/town/story-nabi-bond04.webp",
         "mime": "image/webp",
-        "bytes": 208138,
-        "sha256": "cfe6056c7c4e122ca23ff27763d0929b4b7f134ae999da631436ca1d507d2df5",
-        "gitBlobSha": "f83c49d4522e7065e6c4d92d8b5b387a00573670",
+        "bytes": 311384,
+        "sha256": "e40b659ed7cebda67379228b63696fbf55293f68b07dfb95305448af1f56482a",
+        "gitBlobSha": "c51af3d0291cbeeea2b32ce74856ba88640ca242",
         "width": 900,
         "height": 1600
       },
@@ -36659,9 +36659,9 @@
       "file": {
         "path": "squad/assets/town/story-penguin-bond01.webp",
         "mime": "image/webp",
-        "bytes": 273310,
-        "sha256": "bea1f6ee8e492182f5604cd62655a52645e6de18308c69897167012faf3c596a",
-        "gitBlobSha": "7cffdd50a3c2fed217132dfb1bbf306eaa034932",
+        "bytes": 333074,
+        "sha256": "bcf548465396b4407121a81bd616772e435857d22a793d16cb61888f448ce34f",
+        "gitBlobSha": "deaaa92ddb92272bc3201a453a4ca6784a42a445",
         "width": 900,
         "height": 1600
       },
@@ -36709,9 +36709,9 @@
       "file": {
         "path": "squad/assets/town/story-penguin-bond02.webp",
         "mime": "image/webp",
-        "bytes": 213976,
-        "sha256": "c83849395dc61a79ac98cd1264d695cb6e3889eeb6299320ee13fdf9af0067ea",
-        "gitBlobSha": "fc85cafa8b4cc594f00e982dcf42523b3fa4fa43",
+        "bytes": 325088,
+        "sha256": "1781246f807fc928474be6befbeec8f76107eabd55931c90bb69b8a13811f722",
+        "gitBlobSha": "27c5a550f3707bbc3fa8e6c1d3dd0c267458d054",
         "width": 900,
         "height": 1600
       },
@@ -36759,9 +36759,9 @@
       "file": {
         "path": "squad/assets/town/story-penguin-bond03.webp",
         "mime": "image/webp",
-        "bytes": 232458,
-        "sha256": "9c9ee7a8666a552e2e9cc33aa45f9e7e6d45a9d5d7e51659d0a55b16404c4f19",
-        "gitBlobSha": "ebc284d9d409cc06881ed66e87beab8c87b9536d",
+        "bytes": 301544,
+        "sha256": "063fc46abc6cb3fb2869e3e431bf8f811fd5e6faa56e948977580617a21adf9a",
+        "gitBlobSha": "4c55aeedda97d70d34da57cb49ad636cfecce310",
         "width": 900,
         "height": 1600
       },
@@ -36859,9 +36859,9 @@
       "file": {
         "path": "squad/assets/town/story-penguin-bond05.webp",
         "mime": "image/webp",
-        "bytes": 208516,
-        "sha256": "ce48aaa2966a262183c376dbf292610a919b2d564ddfd6afcf7ad74c6f4e777e",
-        "gitBlobSha": "0f80d5b9a6ee53b2ae3fe28ca930b4fd0a755fe0",
+        "bytes": 305770,
+        "sha256": "1eb8c5cb12fc987a9575a8e632b0e7fc460c87927aefe5cb6669ac500892ef2e",
+        "gitBlobSha": "db5234f7414f21671c563b56784141c40b682e7f",
         "width": 900,
         "height": 1600
       },
@@ -36909,9 +36909,9 @@
       "file": {
         "path": "squad/assets/town/story-cat-bond01.webp",
         "mime": "image/webp",
-        "bytes": 248856,
-        "sha256": "c337246539456a64b83e911eb3587bace5e8e09843c625667c269f61a11aac4d",
-        "gitBlobSha": "74d46dc0f46dc5831d75a4aee91fedc679c6aead",
+        "bytes": 348130,
+        "sha256": "fccc26ed0483d97cb3ae5faf166bbfbb32cf16f796570481a5ae0aafbc24c2a9",
+        "gitBlobSha": "8df94f4920c69e49d82546e70e653206955ec33e",
         "width": 900,
         "height": 1600
       },
@@ -37009,9 +37009,9 @@
       "file": {
         "path": "squad/assets/town/story-cat-bond03.webp",
         "mime": "image/webp",
-        "bytes": 187976,
-        "sha256": "0a1b822e4545617f4387f00ea3de72265ddf9698582ae2c73705996f1f0d8e39",
-        "gitBlobSha": "d1ca0b564606ba0cef64845c71490734e5e2a7da",
+        "bytes": 262916,
+        "sha256": "73eddd45c5cf95adeef9f398be67861f7e1dfb1a199884159ab73feb14d0dfa1",
+        "gitBlobSha": "d9322d2ddfeaaef0e3d01e9c54130740995edaf0",
         "width": 900,
         "height": 1600
       },
@@ -37059,9 +37059,9 @@
       "file": {
         "path": "squad/assets/town/story-cat-bond04.webp",
         "mime": "image/webp",
-        "bytes": 338884,
-        "sha256": "51b7428654db05e2e6443706fd9366a87b82c46cdb29bb7f5988cd38b3ae5713",
-        "gitBlobSha": "240d04a147d138798a7ed462781d51c6351cc9d3",
+        "bytes": 384116,
+        "sha256": "11c17e4b1fa4bf3924849116d324c3dbbd1087d0881858bec7292524c94d5065",
+        "gitBlobSha": "f16734681ead50bde633e21b9d878ecced67a731",
         "width": 900,
         "height": 1600
       },
@@ -37409,9 +37409,9 @@
       "file": {
         "path": "squad/assets/town/story-newt-bond01.webp",
         "mime": "image/webp",
-        "bytes": 360894,
-        "sha256": "5c02d61769d6d87793695338c1def6752730203847aa2fa9575934fa38ac76e3",
-        "gitBlobSha": "d96d7b134dd2b1d8c846cbe2993f246815d26e62",
+        "bytes": 457978,
+        "sha256": "52ab24886701ac6a604e57bd3fa4b56b05a30229f6e97bcaa60acdb2a55f6f3f",
+        "gitBlobSha": "f1c8c7c09b82a392964634688035240b6784b50b",
         "width": 900,
         "height": 1600
       },
@@ -37459,9 +37459,9 @@
       "file": {
         "path": "squad/assets/town/story-newt-bond02.webp",
         "mime": "image/webp",
-        "bytes": 367546,
-        "sha256": "1d2ed93ff5119a4dd5508ab8376511277083f1b2687429ff27ae6e49b71c7039",
-        "gitBlobSha": "d1b37387418cf3a7532967f9d020fe39ee2e534a",
+        "bytes": 397296,
+        "sha256": "e5cf8312d7ae0a2217a57cd90ff5bb93a96db99ba6af4545ed2631c2661a89b7",
+        "gitBlobSha": "90ef7f14a24fbfc4fdeec32837d765c9b2e5a898",
         "width": 900,
         "height": 1600
       },
@@ -37509,9 +37509,9 @@
       "file": {
         "path": "squad/assets/town/story-newt-bond03.webp",
         "mime": "image/webp",
-        "bytes": 307528,
-        "sha256": "9ddebe70f14f22cc497f6f3ed4d5f8dc79dd6e90f49c5317b55d47864b90fd17",
-        "gitBlobSha": "a8b9326083762b69befb0568a6730c87be0bef22",
+        "bytes": 346656,
+        "sha256": "9c7052b7ae098952bda7ddbbedd9a99f92353ab37053a717f8d682fc6cfc0ae4",
+        "gitBlobSha": "c5484f338c4f9b6b1856a6ab5faa3d3404340458",
         "width": 900,
         "height": 1600
       },
@@ -37559,9 +37559,9 @@
       "file": {
         "path": "squad/assets/town/story-newt-bond04.webp",
         "mime": "image/webp",
-        "bytes": 347606,
-        "sha256": "9bb345203fd3b08d0b5261bfaed2342c5ad70f186a58b5d3f8cef0c52eba5d2f",
-        "gitBlobSha": "d17a9a40180d578c29ec899324865316ae17400f",
+        "bytes": 440402,
+        "sha256": "faea7b123136e23090b7552258c2005f5bcee453e5d2a1e24c3e8b97ab8478b4",
+        "gitBlobSha": "5ab23b59a774a7ab0aeeded6d22fad6c70e1b1d2",
         "width": 900,
         "height": 1600
       },
@@ -37659,9 +37659,9 @@
       "file": {
         "path": "squad/assets/town/story-puppy-bond01.webp",
         "mime": "image/webp",
-        "bytes": 285792,
-        "sha256": "6585c4ba4ab5c66be4f090954d4c83e70053cbf0af9df18fc97290e129c84ae4",
-        "gitBlobSha": "70d5c41018e7bfc2a43df6f008d8c483e266157c",
+        "bytes": 386114,
+        "sha256": "b95a45abed6a305a7bc0cbbb422176b2882cbbd925211937ef29b4c540e17a63",
+        "gitBlobSha": "2e2e38ba69e6c864e8a80e019e3ab600b51b110e",
         "width": 900,
         "height": 1600
       },
@@ -37809,9 +37809,9 @@
       "file": {
         "path": "squad/assets/town/story-puppy-bond04.webp",
         "mime": "image/webp",
-        "bytes": 249416,
-        "sha256": "6c14372c7902df394668670fa63f907e2cadd6f8561a7830e39d498b982de309",
-        "gitBlobSha": "7cf263ea387e9d65b3eee7c3ede9e6a8854a19ec",
+        "bytes": 366104,
+        "sha256": "c3049370f4b432bc36136766fa139f54c1be14fd613ee9ba5f8c81c2fc0e3ff5",
+        "gitBlobSha": "24babeb7547b4a34bd85ca88a4216176a523346b",
         "width": 900,
         "height": 1600
       },
@@ -37859,9 +37859,9 @@
       "file": {
         "path": "squad/assets/town/story-puppy-bond05.webp",
         "mime": "image/webp",
-        "bytes": 311734,
-        "sha256": "1bf7a3c440b84d503461cae67e6042837553f6b1b5fcd8249c83d6d85669db92",
-        "gitBlobSha": "e8bf8224c90017213466a4b6d2c441dcc552b031",
+        "bytes": 425630,
+        "sha256": "e1038d6df3f4ba6cfe1f1633510337502cf9c48c684c91d3ced18247b9bd4e48",
+        "gitBlobSha": "e1e2f606404dba0ae3b42883a9b3eca2f1de95cd",
         "width": 900,
         "height": 1600
       },
@@ -37909,9 +37909,9 @@
       "file": {
         "path": "squad/assets/town/story-eutteum-bond01.webp",
         "mime": "image/webp",
-        "bytes": 259642,
-        "sha256": "c4d3faa6af55ccfc6488e251c04a61aa4a9378af999223c4a267a76aa422da47",
-        "gitBlobSha": "3c4ac52122d779c9b34d29cfe9dc13ef3d9d482f",
+        "bytes": 375348,
+        "sha256": "3a6657d5bcd66abbba324be5cce711cdb3acf97d319d6d0eddac1721cf989a2c",
+        "gitBlobSha": "9362822392737a9fb3936f0e83fc40883fdc8425",
         "width": 900,
         "height": 1600
       },
@@ -37959,9 +37959,9 @@
       "file": {
         "path": "squad/assets/town/story-eutteum-bond02.webp",
         "mime": "image/webp",
-        "bytes": 253800,
-        "sha256": "33f0ec0c3cb0dfab876a16a503ffd526b2b0a8e6f0191b8d1d009085c3670be8",
-        "gitBlobSha": "d7a64c5fd64bece43b49b083f3dcaa0f9789c32d",
+        "bytes": 347406,
+        "sha256": "ad2aa9be141c4c227fda2a0f7810aa78f1c9e3612307e2f4c0f11b44b106f232",
+        "gitBlobSha": "ac9c0c05549354e69d6e537394ba0cb415d9a27e",
         "width": 900,
         "height": 1600
       },
@@ -38009,9 +38009,9 @@
       "file": {
         "path": "squad/assets/town/story-eutteum-bond03.webp",
         "mime": "image/webp",
-        "bytes": 309024,
-        "sha256": "2a1898d1bd7fcc3f95232fcfd88253f3e9923373d86901aaba5e9bf04aa8b6ce",
-        "gitBlobSha": "95dbb4b2a32dac6594f03c3b56bb90ba050f056b",
+        "bytes": 430350,
+        "sha256": "071d0a8bc47d40bc1f556586f4bfc6a4725fa1a9203244af15a047e547824cd8",
+        "gitBlobSha": "b0b86b44a0b11a547d45c4bd03ac7d419d378521",
         "width": 900,
         "height": 1600
       },
@@ -38059,9 +38059,9 @@
       "file": {
         "path": "squad/assets/town/story-eutteum-bond04.webp",
         "mime": "image/webp",
-        "bytes": 285876,
-        "sha256": "46880b9e46eb0f2f4c5cd9628fe8950367b8873756d9160896a4e60578b5cf89",
-        "gitBlobSha": "cdc6d478f65c6a8a542491df650fa22e39d5b013",
+        "bytes": 400444,
+        "sha256": "791847a3ec39ddfd9404c563f13b5ccc8c21fc5e7de0dc1c3b8093d36e3247cc",
+        "gitBlobSha": "f3e8a80207190262877d056a38e54202b7db4fdc",
         "width": 900,
         "height": 1600
       },
@@ -38109,9 +38109,9 @@
       "file": {
         "path": "squad/assets/town/story-eutteum-bond05.webp",
         "mime": "image/webp",
-        "bytes": 334828,
-        "sha256": "1b723d29828768f15b6338cb05886f46d3be3adbad899a66a22999fb4cc4d0d7",
-        "gitBlobSha": "acf8a548f09ba28ddda5197dec992cccb38e3fa5",
+        "bytes": 466190,
+        "sha256": "0b96b50165ac89e05519b55623979cd63b44073bd79995ef499d69d528cdbe27",
+        "gitBlobSha": "9d35f813a2eef7a983abdd45d19214847a48201d",
         "width": 900,
         "height": 1600
       },
@@ -38159,9 +38159,9 @@
       "file": {
         "path": "squad/assets/town/story-click-bond01.webp",
         "mime": "image/webp",
-        "bytes": 310268,
-        "sha256": "c14950ce89e4df52a2c2d9f95f59da4bd6e4fc8c4588cd85fa6fd90eeccbf793",
-        "gitBlobSha": "97e037fbf8f5db4c335af05080b228c1136f128e",
+        "bytes": 429396,
+        "sha256": "df158b7277f6132f48593948332c2eff9af87638b64b5bd533893077fad38af8",
+        "gitBlobSha": "009d408f33120cc1dd9297740149e53dd3290fb0",
         "width": 900,
         "height": 1600
       },
@@ -38209,9 +38209,9 @@
       "file": {
         "path": "squad/assets/town/story-click-bond02.webp",
         "mime": "image/webp",
-        "bytes": 290880,
-        "sha256": "5ac62b5aa03ab1c0a6d5290607670edf7102e24feaf77876efabe43fcedfcf1c",
-        "gitBlobSha": "b1d5699c3c533c075c60cb4d79f541a22d6a3dbc",
+        "bytes": 391828,
+        "sha256": "c09c73f3e275cae116f1535769dc7c908dfbb6e05d5927a8e8cb45c4073d1f5e",
+        "gitBlobSha": "4f84d9457d1dedb76dc73705542f0fadd9b5fda4",
         "width": 900,
         "height": 1600
       },
@@ -38259,9 +38259,9 @@
       "file": {
         "path": "squad/assets/town/story-click-bond03.webp",
         "mime": "image/webp",
-        "bytes": 316206,
-        "sha256": "9fd7d10e909cda8f0c62407bb464d66e7fc7b4fdf5789ee3102358adec199450",
-        "gitBlobSha": "28fa716188b439dfc501510b6a6693c80a4625d6",
+        "bytes": 416608,
+        "sha256": "cfc9143a827759dcb4aef74a75bb5031ead7f138e9238f9f6fb76a6f526ae418",
+        "gitBlobSha": "75490be446063f2220b5116d418bca8bd1c78f15",
         "width": 900,
         "height": 1600
       },
@@ -38309,9 +38309,9 @@
       "file": {
         "path": "squad/assets/town/story-click-bond04.webp",
         "mime": "image/webp",
-        "bytes": 243838,
-        "sha256": "204853b8e5acd03219d6711a622c80e623eff647def31bdd17c58de8e564e425",
-        "gitBlobSha": "a55bc31bed6d0b564d1c9aca9ca893e74759824a",
+        "bytes": 392428,
+        "sha256": "d008023a1e1c6ce88378edefd1ae877a347a07d2428acdedc4f49e5e3014bf04",
+        "gitBlobSha": "7b04c7510e844d131ca4b0d2bb0e3d3d2f1a9213",
         "width": 900,
         "height": 1600
       },
@@ -38359,9 +38359,9 @@
       "file": {
         "path": "squad/assets/town/story-click-bond05.webp",
         "mime": "image/webp",
-        "bytes": 316260,
-        "sha256": "e819ba482cfa8f0da1e64388ca7428e70ad2a0d448b0fa59fa2c9d69cfc6161f",
-        "gitBlobSha": "65891913299b72e0f3837d4d0b97ee913bae4498",
+        "bytes": 420430,
+        "sha256": "5ff9d8986c532b52c9716171840d2b1a98fe11c2cd8b16693acdc7fb3a82de24",
+        "gitBlobSha": "9dd5692833851e0e3fb4cc1d23df6f403e87666d",
         "width": 900,
         "height": 1600
       },
