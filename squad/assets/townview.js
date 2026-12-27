@@ -5,7 +5,6 @@ import { BUILDINGS, townPop, townDay, townStageInfo, dayPhase } from './town.js'
 import { alertAt } from './alerts.js';
 import { labOpen } from './lab.js';
 import { boardOpen } from './fieldview.js';
-import { QUEST } from './quest.js';
 import { biomeOf, MATES, BIOMES } from './roster.js';
 import { P01_END, C1_LEVELS, worldOf, RAID_AT } from './c1.js';
 import { C02_REGIONS, C02_LEVELS, c02RegionAt, c02RewardLevel } from './c02.js';
@@ -86,7 +85,7 @@ function archiveKey(def) {
   if(L==null&&feature) {
     const unit=CLASS[feature];
     if(unit)L=Math.max(RAID_AT[unit.k-1],unit.afterL??0);
-    else if(feature==='quests')L=QUEST.open;
+    else if(feature==='quests')L=C02_LEVELS;
     else if(FACILITY_C02_REWARD[feature])L=c02RewardLevel(FACILITY_C02_REWARD[feature]);
     else if(FACILITY_UNLOCK[feature])L=FACILITY_UNLOCK[feature]-1;
   }

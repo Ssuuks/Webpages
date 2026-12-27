@@ -8264,7 +8264,7 @@
         "excludeLines": [
           ""
         ],
-        "fingerprint": "f22f387aaa110198"
+        "fingerprint": "4e236488586f75a3"
       },
       "runtime": {
         "title": "밥 먹다 붙인 부탁",
@@ -8369,7 +8369,41 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
-              "expression": "serious"
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "fox",
+              "slot": "right",
+              "art": "clean:fox",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
             },
             {
               "who": "fox",

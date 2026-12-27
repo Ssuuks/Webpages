@@ -9,7 +9,7 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **415개 장면 · 2259프레임 · 배경 키 57개 · 배우 아트 키 30개.** C02 별도 실제 등록: **47개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **415개 장면 · 2261프레임 · 배경 키 57개 · 배우 아트 키 30개.** C02 별도 실제 등록: **47개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
 C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 16 · 대장과 동료 9 · 해금 장면 12 · 마을 귀환 7 · 합류 11 · 인연 55 · 모닥불 33 · 일상 212
 <!-- narrative-summary:end -->
@@ -199,7 +199,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 16 · �
 | [`c1_unlock_mg_tower`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MG-TOWER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:mg_tower 그리고 member-owned:mate:nabi)` | 11 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` · `clean:mungchi` · `clean:nabi` |
 | [`c1_unlock_engineer`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-ENGINEER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:engineer)` | 10 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` · `clean:mungchi` |
 | [`c1_unlock_mortar`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MORTAR` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:mortar 그리고 member-owned:mate:nabi)` | 10 | `town-plaza` | `fullbody.chief.vn.base` · `fullbody.resident.vn.base` · `clean:nabi` · `clean:mungchi` |
-| [`c2_unlock_quests`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-QUESTS` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:quests 그리고 member-owned:mate:cat)` | 10 | `town-dining` | `clean:mungchi` · `clean:fox` · `clean:cat` |
+| [`c2_unlock_quests`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-QUESTS` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:quests 그리고 member-owned:mate:cat)` | 12 | `town-dining` | `clean:mungchi` · `clean:fox` · `clean:cat` |
 | [`c1_unlock_magazine`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MAGAZINE` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:magazine)` | 3 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` |
 | [`c1_unlock_medic`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MEDIC` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:medic)` | 12 | `town-clinic-front` | `fullbody.resident.vn.base` · `clean:bori` · `fullbody.medic.vn.base` |
 | [`c1_unlock_scout`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-SCOUT` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:scout 그리고 member-owned:mate:cat)` | 12 | `town-plaza` | `clean:cat` · `fullbody.resident.vn.base` · `clean:mungchi` |

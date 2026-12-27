@@ -210,9 +210,9 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       if (!boardOpen(data())) return;
       sfx.click();
       if (reset) {
-        const max = data().cyc?.[QUEST.cycle]?.maxL || 1;
-        const at = QUEST_REGIONS.findIndex(({ levels }) => max <= levels.at(-1));
-        region = at < 0 ? QUEST_REGIONS.length - 1 : at;
+        // 엔딩 뒤에 처음부터 다시 도는 목표라, 의뢰가 남은 첫 지역을 연다
+        const at = QUEST_REGIONS.findIndex(({ levels }) => levels.some((L) => !data().quest?.[L]));
+        region = Math.max(0, at);
       }
       renderBoard();
       open('quests', 'scrQuests');

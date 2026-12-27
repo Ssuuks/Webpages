@@ -101,16 +101,18 @@ test('field requests stay out of sight until their scene is seen: board, sortie 
   const {questsReady,questsOpen,QUEST}=await import('../../assets/quest.js');
   const {boardOpen}=await import('../../assets/fieldview.js');
   const {villageGroups}=await import('../../assets/townview.js');
-  const at=(cleared,seen=[],tips={})=>village({C2:cleared+1,seen,tips:{'open:watchtower':1,...tips}});
+  const at=(endSeen,seen=[],tips={})=>({...village({C2:91,seen,tips}),endSeen});
   const tab=d=>villageGroups(d,{settled:true})[0].tabs.some(x=>x.id==='quests'), told=d=>majorNotices(d).some(x=>x.id==='quests');
-  for(const [n,ready] of [[0,false],[2,false],[3,true]]){
-    const d=at(n);assert.equal(questsReady(d),ready,'L'+n);
-    assert.deepEqual([questsOpen(d),boardOpen(d),tab(d),told(d)],[false,false,false,false],'L'+n+' before the scene');
+  // They are a reason to go back out, so they wait for the C02 ending even when every stage is won.
+  for(const [n,ready] of [[1,false],[2,true]]){
+    const d=at(n);assert.equal(questsReady(d),ready,'ending '+n);
+    assert.deepEqual([questsOpen(d),boardOpen(d),tab(d),told(d)],[false,false,false,false],'ending '+n+' before the scene');
     assert.equal(featureNew(d,'quests'),ready);
   }
-  const open=at(3,['c2_unlock_quests']);
+  const open=at(2,['c2_unlock_quests']);
   assert.deepEqual([questsOpen(open),boardOpen(open),tab(open),told(open)],[true,true,true,true]);
-  assert.equal(told(at(3,['c2_unlock_quests'],{'open:quests':1})),false,'announced once');
+  assert.equal(questsOpen(at(1,['c2_unlock_quests'])),false);
+  assert.equal(told(at(2,['c2_unlock_quests'],{'open:quests':1})),false,'announced once');
   assert.equal(QUEST.scene,'narrative-scene:c2_unlock_quests');
 });
 test('winning the defence that opens a class makes its scene due, whatever the stage; one per return',async()=>{

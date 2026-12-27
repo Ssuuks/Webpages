@@ -65,7 +65,7 @@ function runOne(catalog,g,owner,command,{internal,revision}){
     }
     case 'M05':{
       const r=reduceVillage(g.village,{progress:g.progress,roster:g.roster,defense:g.defense,
-        bond:bondProjection(g.relationship),questsOpen:questsOpen({cyc:g.progress.cyc,story:{seen:g.scene.seen}}),receipt:false},command,port);
+        bond:bondProjection(g.relationship),questsOpen:questsOpen({endSeen:g.progress.endSeen,story:{seen:g.scene.seen}}),receipt:false},command,port);
       if(!r.ok)fail(r,owner,command);
       g.village=r.village;return {steps:r.steps,events:r.events,outcome:r.outcome};
     }

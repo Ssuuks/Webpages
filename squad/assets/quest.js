@@ -7,9 +7,9 @@ import { QUEST_WHO, QUEST_TEXT, QUEST_DONE_TEXT } from './story.js';
 import { RESCUE } from './town.js';
 import { C02_REGIONS, c02RegionAt } from './c02.js';
 
-export const QUEST = { cycle: 2, bond: 2, open: 3, scene: 'narrative-scene:c2_unlock_quests' };   // [초안]
-/** 의뢰가 마을에 붙을 때가 됐는지 본다(2장 L3 승리 뒤). 소개 장면이 이 판정을 읽는다. */
-export const questsReady = (d) => (d.cyc?.[QUEST.cycle]?.maxL ?? 1) > QUEST.open;
+export const QUEST = { cycle: 2, bond: 2, scene: 'narrative-scene:c2_unlock_quests' };   // [초안]
+/** 의뢰가 마을에 붙을 때가 됐는지 본다(2장 엔딩 뒤 — 지난 판에 다시 나갈 이유, 2026-12-28 사용자 제안). 소개 장면이 이 판정을 읽는다. */
+export const questsReady = (d) => (d.endSeen | 0) >= QUEST.cycle;
 /** 게시판을 쓸 수 있는지 본다. 소개 장면을 본 뒤부터이고, 그 전에는 게시판 · 출격 카드 · 판정이 모두 없다. */
 export const questsOpen = (d) => questsReady(d) && !!d.story?.seen?.includes(QUEST.scene);
 export const QUESTS = {

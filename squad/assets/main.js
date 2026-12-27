@@ -1981,6 +1981,7 @@ async function openEndingScreen(c) {
   const firstEnding=(data.endSeen|0)<c;
   const endingResult = await act({ type: 'campaign.ending', cycle: c });
   if (mode !== 'ending') return false;
+  if (firstEnding && endingResult.ok) townTalked = false;   // 엔딩을 보고 돌아가는 것도 귀환이다(앱을 다시 켜서 본 엔딩 포함)
   $('endTitle').textContent = c > 1 ? `${cycName(c)} 완료!` : '작전 완료!';
   $('endLine').textContent = c > 1 ? `마지막 퍼레이드를 마치고 마을로 돌아왔어요.` : '대왕 곰곰이를 물리치고 여섯 지역을 모두 되찾았어요!';
   const st = data.stats;
