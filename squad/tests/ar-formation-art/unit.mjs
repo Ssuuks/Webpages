@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {BUST_TOP,campMood,paintCamp,disposeMotion,formationPortrait,guideLine,paintBust,resultGuide,warmBusts} from '../../assets/settlementart.js';
+import {BUST_TOP,BUST_X,campMood,paintCamp,disposeMotion,formationPortrait,guideLine,paintBust,resultGuide,warmBusts} from '../../assets/settlementart.js';
 import {PRODUCT_IMAGE_ROLES} from '../../assets/product-image-art.generated.js';
 import {RAID_LINES} from '../../assets/story.js';
 import {VN_STILLS} from '../../assets/vn-pose.js';
@@ -269,3 +269,20 @@ test('defense guides show only joined speakers; results stand the speaker or the
     for(const L of Object.values(RAID_LINES))if(L.mood)assert.ok(role(L.who,L.mood,'motion'),L.who+L.mood);
   }finally{globalThis.document=oldDoc;}
 }));
+test('hero figures are never faded with a mask, so the scene cannot show through their bodies',()=>{
+  for(const file of ['ssd7','settlement','ux-r']){
+    const css=readFileSync(new URL(`../../assets/${file}.css`,import.meta.url),'utf8').replace(/\/\*[\s\S]*?\*\//g,'');
+    for(const [,selector,body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if(/(\.bust|\.guide-bust|\.ssd-actor|#campScene>img)(?![\w-])/.test(selector)&&!/::(after|before)/.test(selector))
+        assert.doesNotMatch(body,/mask/,`${file}.css ${selector.trim()}: 인물 대신 인물과 배경을 함께 덮는 그늘을 쓴다`);
+  }
+});
+test('centred heroes line up by their torso, not by the picture that also holds a cape or a prop',()=>{
+  assert.deepEqual(Object.keys(BUST_X),Object.keys(BUST_TOP));
+  for(const [id,xs] of Object.entries(BUST_X)){assert.equal(xs.length,4,id);for(const x of xs)assert.ok(x>.25&&x<.75,id);}
+  const set={},img={classList:{add(){}},style:{setProperty:(k,v)=>{set[k]=v;}},dataset:{},removeAttribute(){}};
+  assert.ok(paintBust(img,'mungchi','sad',()=>true));
+  assert.equal(set['--bust-x'],BUST_X.mungchi[2]);
+  const css=readFileSync(new URL('../../assets/ssd7.css',import.meta.url),'utf8');
+  assert.match(css,/\.result-head \.bust\{left:50%;transform:translateX\(calc\(-100%\*var\(--bust-x,\.5\)\)\)\}/);
+});

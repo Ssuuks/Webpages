@@ -33,6 +33,12 @@ export const BUST_TOP = {
   penguin: [.13, .13, .09, .1], cat: [.12, .11, .12, .12], sprite: [.17, .16, .16, .09], newt: [.16, .15, .13, .15],
   puppy: [.12, .11, .13, .13], eutteum: [.08, .09, .1, .09], click: [.16, .17, .13, .1],
 };
+/* 원본에서 몸통(목과 두 어깨)의 가운데(너비 비율). 망토 · 소품 때문에 그림의 가운데와 달라, 가운데 세우는 화면은 이 값을 화면 가운데에 맞춘다 */
+export const BUST_X = {
+  mungchi: [.6, .69, .7, .67], fox: [.55, .6, .61, .58], bori: [.51, .51, .54, .49], nabi: [.54, .53, .49, .56],
+  penguin: [.51, .4, .52, .48], cat: [.45, .31, .5, .48], sprite: [.55, .54, .64, .6], newt: [.52, .48, .49, .49],
+  puppy: [.54, .57, .54, .56], eutteum: [.48, .58, .45, .48], click: [.53, .56, .47, .48],
+};
 const MOTION_WAIT = 250;   // 동료를 빠르게 넘기는 동안에는 큰 모션을 받지 않는다
 const motionSeen = new Map();   // 받은 모션(id → 그림). 최근 것만 들고 있어 다시 고르면 정지 컷 없이 바로 이어진다
 const MOTION_KEEP = 12;
@@ -67,6 +73,7 @@ export function paintBust(img, id, mood = 'base', still = () => false) {
   if (!paintMotion(img, `product.bust.${id}.${mood}`, still)) return false;
   img.classList.add('bust');
   img.style.setProperty('--bust-top', BUST_TOP[id][BUST_MOODS.indexOf(mood)]);
+  img.style.setProperty('--bust-x', BUST_X[id][BUST_MOODS.indexOf(mood)]);
   return true;
 }
 /** 모닥불의 선택한 동료 전신을 그린다. */
