@@ -53,42 +53,6 @@
     "protectedPSNR": 41.99,
     "protectedMAE": 1.247
   },
-  "click-bond01": {
-    "bytes": 429396,
-    "sha256": "df158b7277f6132f48593948332c2eff9af87638b64b5bd533893077fad38af8",
-    "gitBlobSha": "009d408f33120cc1dd9297740149e53dd3290fb0",
-    "protectedPixels": 1234816,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 42.83,
-    "protectedMAE": 1.093
-  },
-  "click-bond02": {
-    "bytes": 391828,
-    "sha256": "c09c73f3e275cae116f1535769dc7c908dfbb6e05d5927a8e8cb45c4073d1f5e",
-    "gitBlobSha": "4f84d9457d1dedb76dc73705542f0fadd9b5fda4",
-    "protectedPixels": 1091197,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 42.17,
-    "protectedMAE": 1.169
-  },
-  "click-bond03": {
-    "bytes": 416608,
-    "sha256": "cfc9143a827759dcb4aef74a75bb5031ead7f138e9238f9f6fb76a6f526ae418",
-    "gitBlobSha": "75490be446063f2220b5116d418bca8bd1c78f15",
-    "protectedPixels": 895306,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 43.1,
-    "protectedMAE": 1.123
-  },
-  "click-bond04": {
-    "bytes": 392428,
-    "sha256": "d008023a1e1c6ce88378edefd1ae877a347a07d2428acdedc4f49e5e3014bf04",
-    "gitBlobSha": "7b04c7510e844d131ca4b0d2bb0e3d3d2f1a9213",
-    "protectedPixels": 1147036,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 43.91,
-    "protectedMAE": 1.091
-  },
   "click-bond05": {
     "bytes": 420430,
     "sha256": "5ff9d8986c532b52c9716171840d2b1a98fe11c2cd8b16693acdc7fb3a82de24",

@@ -644,7 +644,7 @@ file:squad/art-concepts/bond-cg/focus/boards/bori-bond03.webp		art-source-tree	5
 file:squad/art-concepts/bond-cg/focus/boards/bori.webp		art-source-tree	156b0968e31797198d06a54dad366633b200f0d4	-
 file:squad/art-concepts/bond-cg/focus/boards/cat.webp		art-source-tree	e56a733cb4e354234a348a40d5c793c3fc92f8a1	-
 file:squad/art-concepts/bond-cg/focus/boards/click-bond03.webp		art-source-tree	9a550956727e8ef4f2ea3cc55c0b80fdd3f06ad9	-
-file:squad/art-concepts/bond-cg/focus/boards/click.webp		art-source-tree	c8c7a8ed77f34c2bb6676fd8536351300ec06ffb	-
+file:squad/art-concepts/bond-cg/focus/boards/click.webp		art-source-tree	de718839a269a5e13549a2ff3b1fec104382eb9c	-
 file:squad/art-concepts/bond-cg/focus/boards/eutteum.webp		art-source-tree	de37142b6016c9b99385279412954cdfafbcda71	-
 file:squad/art-concepts/bond-cg/focus/boards/fox-bond01.webp		art-source-tree	34b26ed8be90359b63643473036f28c2ac80e08b	-
 file:squad/art-concepts/bond-cg/focus/boards/fox.webp		art-source-tree	b945247f646a281bb51ba69a4d6f700c84e6767c	-
@@ -708,6 +708,10 @@ file:squad/art-concepts/bond-cg/v01/br_sprite_bond_02-v01.webp		art-source-tree	
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_03-v01.webp		art-source-tree	e40b29e759d3ec19ef0a6ee1200eb2d2a15ec25e	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_04-v01.webp		art-source-tree	307a71fa316579978a99c8cc8e543bc524548756	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_05-v01.webp		art-source-tree	2b7bf5d6b567a53e4024df788e5395d25cf5d276	-
+file:squad/art-concepts/bond-cg/v02/br_click_bond_01-v02.jpg		art-source-tree	3e9139151eeafa95be2b72ca90555d4d4e83fef5	-
+file:squad/art-concepts/bond-cg/v02/br_click_bond_02-v02.jpg		art-source-tree	737656f7e6ffbde04ceb3143ba2338c8642eda98	-
+file:squad/art-concepts/bond-cg/v02/br_click_bond_03-v02.png		art-source-tree	387703fd509e7826f8e56d1db6df0bbb01c59715	-
+file:squad/art-concepts/bond-cg/v02/br_click_bond_04-v02.jpg		art-source-tree	2dea001223749fe927ac3561a49750c9bb02f22e	-
 file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_01-v02.jpg		art-source-tree	8f80ac1946d6d38fe581089357b7e1a0b7118665	-
 file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_02-v02.jpg		art-source-tree	7901a1abd089ac9c30bee53d8f1607e1f04e0f49	-
 file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_03-v02.png		art-source-tree	f49f79bffa77437cf36194b801b767ee504c6a75	-
@@ -2224,10 +2228,10 @@ file:squad/assets/town/story-cat-bond02.webp	approved:scene.br_cat_bond_02.cg.ma
 file:squad/assets/town/story-cat-bond03.webp	approved:scene.br_cat_bond_03.cg.main,delivery:ap-vn.cg.cat-bond03.0a1b822e4545,product.assets.town.story-cat-bond03	product-export	d9322d2ddfeaaef0e3d01e9c54130740995edaf0	delivery:ap-vn.cg.cat-bond03.0a1b822e4545
 file:squad/assets/town/story-cat-bond04.webp	approved:scene.br_cat_bond_04.cg.main,delivery:ap-vn.cg.cat-bond04.51b7428654db,product.assets.town.story-cat-bond04	product-export	f16734681ead50bde633e21b9d878ecced67a731	delivery:ap-vn.cg.cat-bond04.51b7428654db
 file:squad/assets/town/story-cat-bond05.webp	approved:scene.br_cat_bond_05.cg.main,delivery:ap-vn.cg.cat-bond05.e865facb7215,product.assets.town.story-cat-bond05	product-export	a2f6491214effb89c0fd1be4384ed16b1f44944d	delivery:ap-vn.cg.cat-bond05.e865facb7215
-file:squad/assets/town/story-click-bond01.webp	approved:scene.br_click_bond_01.cg.main,delivery:ap-vn.cg.click-bond01.c14950ce89e4,product.assets.town.story-click-bond01	product-export	009d408f33120cc1dd9297740149e53dd3290fb0	delivery:ap-vn.cg.click-bond01.c14950ce89e4
-file:squad/assets/town/story-click-bond02.webp	approved:scene.br_click_bond_02.cg.main,delivery:ap-vn.cg.click-bond02.5ac62b5aa03a,product.assets.town.story-click-bond02	product-export	4f84d9457d1dedb76dc73705542f0fadd9b5fda4	delivery:ap-vn.cg.click-bond02.5ac62b5aa03a
-file:squad/assets/town/story-click-bond03.webp	approved:scene.br_click_bond_03.cg.main,delivery:ap-vn.cg.click-bond03.9fd7d10e909c,product.assets.town.story-click-bond03	product-export	75490be446063f2220b5116d418bca8bd1c78f15	delivery:ap-vn.cg.click-bond03.9fd7d10e909c
-file:squad/assets/town/story-click-bond04.webp	approved:scene.br_click_bond_04.cg.main,delivery:ap-vn.cg.click-bond04.204853b8e5ac,product.assets.town.story-click-bond04	product-export	7b04c7510e844d131ca4b0d2bb0e3d3d2f1a9213	delivery:ap-vn.cg.click-bond04.204853b8e5ac
+file:squad/assets/town/story-click-bond01.webp	approved:scene.br_click_bond_01.cg.main,delivery:ap-vn.cg.click-bond01.c14950ce89e4,product.assets.town.story-click-bond01	product-export	3a86a7da8728952efafd813b8a7e977590bbabef	delivery:ap-vn.cg.click-bond01.c14950ce89e4
+file:squad/assets/town/story-click-bond02.webp	approved:scene.br_click_bond_02.cg.main,delivery:ap-vn.cg.click-bond02.5ac62b5aa03a,product.assets.town.story-click-bond02	product-export	8cde372dfeab57870c465a03f956e86388a534ce	delivery:ap-vn.cg.click-bond02.5ac62b5aa03a
+file:squad/assets/town/story-click-bond03.webp	approved:scene.br_click_bond_03.cg.main,delivery:ap-vn.cg.click-bond03.9fd7d10e909c,product.assets.town.story-click-bond03	product-export	ff14ba87b735852a27f49b3275c82be3fa3648b5	delivery:ap-vn.cg.click-bond03.9fd7d10e909c
+file:squad/assets/town/story-click-bond04.webp	approved:scene.br_click_bond_04.cg.main,delivery:ap-vn.cg.click-bond04.204853b8e5ac,product.assets.town.story-click-bond04	product-export	368e82b0a98ee6755bfc7bfd36f207aa91d7f73c	delivery:ap-vn.cg.click-bond04.204853b8e5ac
 file:squad/assets/town/story-click-bond05.webp	approved:scene.br_click_bond_05.cg.main,delivery:ap-vn.cg.click-bond05.e819ba482cfa,product.assets.town.story-click-bond05	product-export	9dd5692833851e0e3fb4cc1d23df6f403e87666d	delivery:ap-vn.cg.click-bond05.e819ba482cfa
 file:squad/assets/town/story-dawn.webp	product.assets.town.story-dawn	product-export	ab471ad2131fb4485b88765ca909c343779a316c	current:assets/town/story-dawn.webp
 file:squad/assets/town/story-eutteum-bond01.webp	approved:scene.br_eutteum_bond_01.cg.main,delivery:ap-vn.cg.eutteum-bond01.c4d3faa6af55,product.assets.town.story-eutteum-bond01	product-export	00b892e7504c652a3fce44f22cc6eb636d458160	delivery:ap-vn.cg.eutteum-bond01.c4d3faa6af55

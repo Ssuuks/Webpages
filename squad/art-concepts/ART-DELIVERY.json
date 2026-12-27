@@ -38152,16 +38152,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_click_bond_01-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_click_bond_01-v02.jpg",
         "recordId": "br_click_bond_01",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "8a079d69c8271258a8ad682a2eac732e3fa6a582"
       },
       "file": {
         "path": "squad/assets/town/story-click-bond01.webp",
         "mime": "image/webp",
-        "bytes": 429396,
-        "sha256": "df158b7277f6132f48593948332c2eff9af87638b64b5bd533893077fad38af8",
-        "gitBlobSha": "009d408f33120cc1dd9297740149e53dd3290fb0",
+        "bytes": 457638,
+        "sha256": "852a9667e1af2263239a92443f092bbefac017b1df31a5b652c29acfd1531747",
+        "gitBlobSha": "3a86a7da8728952efafd813b8a7e977590bbabef",
         "width": 900,
         "height": 1600
       },
@@ -38185,16 +38185,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_click_bond_01-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_click_bond_01-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_click_bond_01-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_click_bond_01-v02.jpg",
             "recordId": "br_click_bond_01",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "8a079d69c8271258a8ad682a2eac732e3fa6a582"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#딸깍"
       }
     },
     {
@@ -38202,16 +38202,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_click_bond_02-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_click_bond_02-v02.jpg",
         "recordId": "br_click_bond_02",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "8a079d69c8271258a8ad682a2eac732e3fa6a582"
       },
       "file": {
         "path": "squad/assets/town/story-click-bond02.webp",
         "mime": "image/webp",
-        "bytes": 391828,
-        "sha256": "c09c73f3e275cae116f1535769dc7c908dfbb6e05d5927a8e8cb45c4073d1f5e",
-        "gitBlobSha": "4f84d9457d1dedb76dc73705542f0fadd9b5fda4",
+        "bytes": 502984,
+        "sha256": "38cdc1bc340d182f69cff2d6d4ef2a4b7be210f8c1e4e76e656bbe0a1e9d9461",
+        "gitBlobSha": "8cde372dfeab57870c465a03f956e86388a534ce",
         "width": 900,
         "height": 1600
       },
@@ -38235,16 +38235,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_click_bond_02-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_click_bond_02-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_click_bond_02-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_click_bond_02-v02.jpg",
             "recordId": "br_click_bond_02",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "8a079d69c8271258a8ad682a2eac732e3fa6a582"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#딸깍"
       }
     },
     {
@@ -38252,16 +38252,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_click_bond_03-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_click_bond_03-v02.png",
         "recordId": "br_click_bond_03",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "8a079d69c8271258a8ad682a2eac732e3fa6a582"
       },
       "file": {
         "path": "squad/assets/town/story-click-bond03.webp",
         "mime": "image/webp",
-        "bytes": 416608,
-        "sha256": "cfc9143a827759dcb4aef74a75bb5031ead7f138e9238f9f6fb76a6f526ae418",
-        "gitBlobSha": "75490be446063f2220b5116d418bca8bd1c78f15",
+        "bytes": 462750,
+        "sha256": "922274b114d3144e3d41866a1329c710dd0ce683eb81421ba303885c22eeda55",
+        "gitBlobSha": "ff14ba87b735852a27f49b3275c82be3fa3648b5",
         "width": 900,
         "height": 1600
       },
@@ -38285,16 +38285,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_click_bond_03-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_click_bond_03-v02.png"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_click_bond_03-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_click_bond_03-v02.png",
             "recordId": "br_click_bond_03",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "8a079d69c8271258a8ad682a2eac732e3fa6a582"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#딸깍"
       }
     },
     {
@@ -38302,16 +38302,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_click_bond_04-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_click_bond_04-v02.jpg",
         "recordId": "br_click_bond_04",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "8a079d69c8271258a8ad682a2eac732e3fa6a582"
       },
       "file": {
         "path": "squad/assets/town/story-click-bond04.webp",
         "mime": "image/webp",
-        "bytes": 392428,
-        "sha256": "d008023a1e1c6ce88378edefd1ae877a347a07d2428acdedc4f49e5e3014bf04",
-        "gitBlobSha": "7b04c7510e844d131ca4b0d2bb0e3d3d2f1a9213",
+        "bytes": 455690,
+        "sha256": "211081ffb79bcc37bfb826b9db8d939c7e34064a478b23fab6752356d0ff3579",
+        "gitBlobSha": "368e82b0a98ee6755bfc7bfd36f207aa91d7f73c",
         "width": 900,
         "height": 1600
       },
@@ -38335,16 +38335,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_click_bond_04-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_click_bond_04-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_click_bond_04-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_click_bond_04-v02.jpg",
             "recordId": "br_click_bond_04",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "8a079d69c8271258a8ad682a2eac732e3fa6a582"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#딸깍"
       }
     },
     {
