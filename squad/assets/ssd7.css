@@ -542,7 +542,7 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
   width:auto;max-width:none;aspect-ratio:1;pointer-events:none}
 .bust[hidden]{display:none}
 .result-head{--bust-size:.86}
-.result-head .bust{left:50%;transform:translateX(-50%)}
+.result-head .bust{left:50%;transform:translateX(calc(-100%*var(--bust-x,.5)))}
 /* 인물이 서면 머리 부분 끝에서 배경도 함께 끝난다(그늘 아래로 배경이 다시 드러나지 않게) */
 .sheet:has(>.result-head>.bust:not([hidden])){--result-dark:calc(var(--result-head,clamp(175px,39dvh,340px)) + 8px)}
 .result-head:has(>.bust:not([hidden]))::after{content:"";position:absolute;inset:0 -6%;z-index:-1;pointer-events:none;
