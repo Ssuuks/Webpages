@@ -31903,16 +31903,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-old-photo-v02.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_02-old-photo-v02.jpg",
         "recordId": "br_mungchi_bond_02",
-        "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+        "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
       },
       "file": {
         "path": "squad/assets/town/story-mungchi-bond02-old-photo.webp",
         "mime": "image/webp",
-        "bytes": 135376,
-        "sha256": "ae400369bd062546a385dc814d8d87d684178f84b6b3f58645c4962907d57213",
-        "gitBlobSha": "2079e5c5f963de4e7aa3f7c4b361cac22b48dcdb",
+        "bytes": 292508,
+        "sha256": "9714f348239502da461c5bdbf6c5684ebec506894c60990a662eaac0e7ae0bd3",
+        "gitBlobSha": "5fd2a2c2d9edeb22f3d6bfd94e1040e42fcc28e8",
         "width": 900,
         "height": 1600
       },
@@ -31937,16 +31937,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-old-photo-v02.webp"
+          "squad/art-concepts/bond-cg/v02/br_mungchi_bond_02-old-photo-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-old-photo-v02.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_02-old-photo-v02.jpg",
             "recordId": "br_mungchi_bond_02",
-            "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+            "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#뭉치"
       }
     },
     {
@@ -32306,16 +32306,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-pose-v02.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_02-pose-v02.jpg",
         "recordId": "br_mungchi_bond_02",
-        "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+        "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
       },
       "file": {
         "path": "squad/assets/town/story-mungchi-bond02-pose.webp",
         "mime": "image/webp",
-        "bytes": 219742,
-        "sha256": "fa7edaa38394e8e4ed9b1d422bfb9ae21ab5ff54e2525d21c2621b8a2f0cb1a7",
-        "gitBlobSha": "70becd1e1249ecaa42c235ba5144e3c944ea5881",
+        "bytes": 369334,
+        "sha256": "e44124dd1ce4e669e9813163f3356e86168bf68019f1943858c02d0e0ef2fdad",
+        "gitBlobSha": "f1f9b11e225966cf3d3a5ea9dee01b60b5afa629",
         "width": 900,
         "height": 1600
       },
@@ -32340,16 +32340,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-pose-v02.webp"
+          "squad/art-concepts/bond-cg/v02/br_mungchi_bond_02-pose-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/mungchi-bond02-pose-v02.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_02-pose-v02.jpg",
             "recordId": "br_mungchi_bond_02",
-            "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+            "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#뭉치"
       }
     },
     {
@@ -35802,16 +35802,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_01-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_01-v02.jpg",
         "recordId": "br_mungchi_bond_01",
-        "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+        "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
       },
       "file": {
         "path": "squad/assets/town/story-mungchi-bond01.webp",
         "mime": "image/webp",
-        "bytes": 390160,
-        "sha256": "f96f6d0b3f8d16137039a5fa5bcfdc35650cb5c7fd6d72547479eabb793ff483",
-        "gitBlobSha": "f0f53d509f3e8b8828f03a38364151c653281711",
+        "bytes": 621454,
+        "sha256": "622836c14500b8292eb542af2a20e7df4e557554431205234213d825a51d72ea",
+        "gitBlobSha": "e759f000c742ec2858532decd9b9ad096499d04a",
         "width": 900,
         "height": 1600
       },
@@ -35835,16 +35835,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_mungchi_bond_01-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_mungchi_bond_01-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_01-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_01-v02.jpg",
             "recordId": "br_mungchi_bond_01",
-            "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+            "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#뭉치"
       }
     },
     {
@@ -35852,16 +35852,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_03-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_03-v02.jpg",
         "recordId": "br_mungchi_bond_03",
-        "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+        "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
       },
       "file": {
         "path": "squad/assets/town/story-mungchi-bond03.webp",
         "mime": "image/webp",
-        "bytes": 362912,
-        "sha256": "2a4e8cbb500cb2323ee65baf670df198f8152551144d68d40d12e9fad9696a16",
-        "gitBlobSha": "b39a39ba62e9d47052e792967a6ade71769172ce",
+        "bytes": 419556,
+        "sha256": "90e6e4631821b60a1318d6e17cab81e40d43337c5530f82aafb53e4979073dac",
+        "gitBlobSha": "e1e8a972c247b86f594a2d608caa505254297811",
         "width": 900,
         "height": 1600
       },
@@ -35885,16 +35885,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_mungchi_bond_03-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_mungchi_bond_03-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_03-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_03-v02.jpg",
             "recordId": "br_mungchi_bond_03",
-            "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+            "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#뭉치"
       }
     },
     {
@@ -35902,16 +35902,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_04-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_04-v02.jpg",
         "recordId": "br_mungchi_bond_04",
-        "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+        "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
       },
       "file": {
         "path": "squad/assets/town/story-mungchi-bond04.webp",
         "mime": "image/webp",
-        "bytes": 356710,
-        "sha256": "428d0e99a1ff242344e99d1069128fa4e7e059beea46ca44dc062b384f5d28bf",
-        "gitBlobSha": "f003c3cd8c690aae6e2507216d327c421ebaa63c",
+        "bytes": 501656,
+        "sha256": "45dc535c2bd5fa038b467ba788fcbec5e5fa0dc5a0fede46b182befb866daeee",
+        "gitBlobSha": "ed0f5f9a591f8c81da8bddc8afa1d2377c858b4b",
         "width": 900,
         "height": 1600
       },
@@ -35935,16 +35935,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_mungchi_bond_04-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_mungchi_bond_04-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_04-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_04-v02.jpg",
             "recordId": "br_mungchi_bond_04",
-            "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+            "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#뭉치"
       }
     },
     {
@@ -35952,16 +35952,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_05-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_05-v02.jpg",
         "recordId": "br_mungchi_bond_05",
-        "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+        "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
       },
       "file": {
         "path": "squad/assets/town/story-mungchi-bond05.webp",
         "mime": "image/webp",
-        "bytes": 275586,
-        "sha256": "e82d0ad0665cf515ccb2c8cc6b4870f43ae62e001b8f4ec40d15b4389f39f9df",
-        "gitBlobSha": "08b495a12ddc593ac9c603715f6ecc32a387d2b5",
+        "bytes": 240344,
+        "sha256": "569088b97cdfac5d283d57f63422916ac5ccba38baa484d54d478e75a4d741a5",
+        "gitBlobSha": "1c9d59904a181573ca9d1a6ca9b4186bb95ec122",
         "width": 900,
         "height": 1600
       },
@@ -35985,16 +35985,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_mungchi_bond_05-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_mungchi_bond_05-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_mungchi_bond_05-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_mungchi_bond_05-v02.jpg",
             "recordId": "br_mungchi_bond_05",
-            "commit": "f690eb711fe8033a28a4601ebabae931365e5f00"
+            "commit": "c164cefdde0491d0834518078f3ecf1966d96dd8"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#뭉치"
       }
     },
     {

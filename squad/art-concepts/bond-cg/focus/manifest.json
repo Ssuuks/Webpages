@@ -178,41 +178,5 @@
     "changedBeforeEncoding": 0,
     "protectedPSNR": 44.71,
     "protectedMAE": 0.88
-  },
-  "mungchi-bond01": {
-    "bytes": 390160,
-    "sha256": "f96f6d0b3f8d16137039a5fa5bcfdc35650cb5c7fd6d72547479eabb793ff483",
-    "gitBlobSha": "f0f53d509f3e8b8828f03a38364151c653281711",
-    "protectedPixels": 733514,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 40.95,
-    "protectedMAE": 1.437
-  },
-  "mungchi-bond03": {
-    "bytes": 362912,
-    "sha256": "2a4e8cbb500cb2323ee65baf670df198f8152551144d68d40d12e9fad9696a16",
-    "gitBlobSha": "b39a39ba62e9d47052e792967a6ade71769172ce",
-    "protectedPixels": 756526,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 41.67,
-    "protectedMAE": 1.347
-  },
-  "mungchi-bond04": {
-    "bytes": 356710,
-    "sha256": "428d0e99a1ff242344e99d1069128fa4e7e059beea46ca44dc062b384f5d28bf",
-    "gitBlobSha": "f003c3cd8c690aae6e2507216d327c421ebaa63c",
-    "protectedPixels": 713070,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 41.02,
-    "protectedMAE": 1.445
-  },
-  "mungchi-bond05": {
-    "bytes": 275586,
-    "sha256": "e82d0ad0665cf515ccb2c8cc6b4870f43ae62e001b8f4ec40d15b4389f39f9df",
-    "gitBlobSha": "08b495a12ddc593ac9c603715f6ecc32a387d2b5",
-    "protectedPixels": 819319,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 44.86,
-    "protectedMAE": 0.885
   }
 }
