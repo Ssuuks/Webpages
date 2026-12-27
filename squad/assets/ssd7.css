@@ -1168,7 +1168,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrRaid .raid-readiness button[aria-expanded=true] span{color:#ffda7c}
 #scrRaid .raid-readiness b{text-decoration:underline dotted #ffda7c80;text-underline-offset:4px}
 /* 막는 방법은 위아래로: 금색 원화는 표준 3-slice(높이 56 · 양옆 45, UX-DESIGN-STANDARD §9)라 반 폭에 넣으면 월계수가 눌린다 */
-#scrRaid .raid-actions{grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+#scrRaid .raid-actions{grid-template-columns:minmax(0,1fr);gap:8px;margin:8px 0 0}
 #scrRaid .raid-actions[hidden]{display:none}
 #scrRaid .raid-action{
   display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 4px;min-height:56px;padding:0 2px;
@@ -1194,22 +1194,40 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
   #scrRaid:not([data-alarm]) #rdArrival{display:none}
   #scrRaid:not([data-alarm]) .raid-banner-art[data-bust].raid-banner-art{min-height:96px}
 }
+/* 낮은 화면의 경보: 대사 길이와 상관없이 무대 높이를 고정해 탭을 바꿔도 탭 줄이 움직이지 않는다. 인물이 서 있으면 이름 줄은 뺀다 */
+@media(max-height:700px){
+  #scrRaid[data-alarm] .sheet>.raid-banner-art.raid-banner-art:is(*,[data-bust]){height:116px;min-height:0;overflow:hidden}
+  #scrRaid[data-alarm] .raid-banner-copy.raid-banner-copy.raid-banner-copy{padding:2px 0}
+  #scrRaid[data-alarm] #rdLine{padding:2px 0 0}
+  #scrRaid[data-alarm] #rdArrival{white-space:nowrap;text-shadow:0 0 3px #010815,0 0 3px #010815,0 1px 6px #010815}
+  @media(max-width:340px){#scrRaid[data-alarm] #rdArrival{font-size:12px;letter-spacing:-.02em}}
+  #scrRaid[data-alarm] [data-bust] #rdLine .speaker-words>b{display:none}
+}
 #scrRaid .raid-box li+li{margin-top:2px}
 #scrRaid .rd-good{display:flex;flex-wrap:wrap;gap:4px 14px;padding-top:4px}
 #scrRaid .rd-why{grid-column:1/-1;margin:0;color:#ffcfa6;font:600 13px/1.4 var(--ui-system-font)}
-/* 분대 상태와 강화는 같은 줄의 양쪽에 두고, 비용 부족 사유는 전체 폭으로 쓴다. */
+/* 분대 카드는 두 줄: 이름 옆에 출전 체크, 까닭 옆에 강화. 낮은 화면에서도 출전을 스크롤 없이 고른다 */
 #rdBody .gd-sec,#rdBody .upg,#rdBody .raid-box{margin-top:0}
 #rdBody .raid-box:first-child{padding-top:0;border:0}
 #rdBody .raid-box li,#rdBody .rd-good{font-size:14px}
 #rdBody .upg{grid-template-columns:minmax(0,1fr) fit-content(40%);gap:4px 8px}
-#rdBody .upg:has(.rd-pick) :is(.upg-head,.upg-eff),#rdBody .locked :is(.upg-head,.upg-eff){grid-column:1/-1}
-#rdBody .upg:has(.rd-pick) .buy{grid-row:3}
+#rdBody .locked :is(.upg-head,.upg-eff){grid-column:1/-1}
+#rdBody .upg:has(.rd-pick){grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 0}
+#rdBody .upg:has(.rd-pick) .upg-head{grid-area:1/1}
+#rdBody .upg:has(.rd-pick) .upg-eff{grid-area:2/1}
+#rdBody .upg:has(.rd-pick) .rd-why{grid-area:3/1;align-self:center}
+#rdBody .upg:has(.rd-pick) .buy{grid-area:3/2}
+#rdBody .upg:has(.rd-pick) .buy:disabled{min-height:44px;margin:-2px 0 -6px}
 #rdBody .rd-pick{
-  grid-area:3/1;justify-self:start;min-width:72px;min-height:48px;padding:0 8px;
-  border:0;border-bottom:2px solid var(--ssd-hair);border-radius:0;background:none;color:var(--ssd-muted);font:700 15px/1.2 var(--ui-system-font)
+  grid-area:1/2/3/3;align-self:center;justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:76px;min-height:48px;padding:0;
+  border:0;border-radius:0;background:none;color:var(--ssd-muted);font:700 15px/1.2 var(--ui-system-font)
 }
-#rdBody .rd-pick[aria-pressed=true]{border-color:currentColor;color:var(--ssd-accent)}
-#rdBody .rd-pick[aria-pressed=true]::before{content:'✓ '}
+#rdBody .rd-pick::before{content:'';flex:none;width:24px;height:24px;background:var(--product-assets-ui-controls-control-checkbox-unchecked) center/contain no-repeat}
+#rdBody .rd-pick[aria-pressed=true]{color:var(--ssd-accent)}
+#rdBody .rd-pick[aria-pressed=true]::before{background-image:var(--product-assets-ui-controls-control-checkbox-checked)}
+#rdBody h3:has(+.rd-slots){display:inline-block;margin-right:8px}
+#rdBody .rd-slots{display:inline-block;margin:0 0 4px}
+#rdBody .rd-slots b{color:var(--ssd-accent)}
 #rdBody .buy:enabled{color:var(--ssd-accent)}
 #scrRaid :is(.rd-pick,.buy,.defense-tabs button):enabled:active{background:#9bdbff1a}
 #scrRaid .raid-banner-art:not([data-bust]) canvas{display:none}
@@ -1218,6 +1236,8 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrRaid .rd-fac.off{opacity:.45}
 /* 상태 표시: 알약 박스 대신 색 글자 */
 .defense-status{padding:0;border:0;border-radius:0;background:none;color:#cbd6e6;font:600 13px/1.4 var(--ui-system-font)}
+.defense-status[data-state=wait]{color:#ffcfa6}
+.defense-status[data-state=wait]::before{width:9px;height:9px;border:2px solid currentColor;border-radius:50%;background:none}
 /* 의뢰 · 연구 진행: 막대 위에 이름과 수 */
 .ssd-frame :is(#fieldQuestCount,#fieldLabNotes){color:#ffda7c;font:750 16px/1.35 var(--ui-system-font)}
 .ssd-frame .field-notice{padding:8px 0;border:0;border-radius:0;background:none;color:#ffceab}

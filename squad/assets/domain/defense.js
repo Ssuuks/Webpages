@@ -2,7 +2,7 @@
 // detached read projection; Wallet owns ALL balances and blueprint knowledge.
 // No writer, no receipt journal, no battle simulation, no implicit RNG.
 import {GUARD,classReward,openClass,BLUEPRINTS,raidDue,guardOn,unitSlots,
-  baseB,raidReward,syncRaid,recordSettle} from '../guard.js';
+  baseB,raidReward,owedBlueprints,syncRaid,recordSettle} from '../guard.js';
 import {FAC,facLv,facCost,facUnlocked,squadCost,autoOpen,autoCalc,autoCost,sideReward,syncDefense} from '../defense.js';
 import {raidL} from '../core.js';
 import {WALLET_IDS as W,blueprintId} from '../catalog/wallet-data.js';
@@ -45,6 +45,13 @@ const cost=(changes,c,reason)=>{
 };
 const credit=(changes,id,n,reason)=>{if(n)changes.push({id,delta:n,reason});};
 function reward(changes,r,reason){credit(changes,W.coins,r.coin,reason);credit(changes,W.parts,r.parts,reason);}
+/* 막은 밤의 설계도(직접 · 자동 같다): 처음이면 그 밤의 것, 이미 있으면 확률로 아직 없는 것 하나 */
+function drawBlueprint(d,bp,rnd){
+  if(bp!=='chance')return bp;
+  if(rnd()>=GUARD.reward.bpAgain)return '';
+  const left=BLUEPRINTS.filter(b=>!d.guard.bp[b.id]);
+  return left[Math.min(left.length-1,Math.floor(rnd()*left.length))].id;
+}
 function opens(d,k){
   const ids=classReward(d,k).map(x=>x.id);
   for(const id of ids)openClass(d,id);
@@ -74,7 +81,10 @@ export function reduceDefense(state,ctx,cmd,wallet){
       if(!count(cmd.coins))return reject('INVALID_AMOUNT');
       recordSettle(d,cmd.coins);break;
     case 'sync-defense':
-      outcome={changed:syncDefense(d)};break;
+      outcome={changed:syncDefense(d)};
+      // 자동 방어가 설계도를 주지 않던 때에 막은 밤의 것을 채운다(가진 뒤에는 더 주지 않는다)
+      for(const bp of owedBlueprints(d)){credit(changes,blueprintId(bp),1,'raid-blueprint');outcome.changed=true;}
+      break;
     case 'promote':{
       const u=findUnit(d,cmd.uid);
       if(!u||cmd.expectedGrade!==u.grade)return reject('STALE');
@@ -103,8 +113,9 @@ export function reduceDefense(state,ctx,cmd,wallet){
       const won=rnd()<calc.p;
       outcome={won,c,k,R:calc.R,p:calc.p};
       if(won){
-        const rw=sideReward(d,c,k,'auto',B);reward(changes,rw,'raid-auto');
-        d.raid.woke+=rw.woke;Object.assign(outcome,rw,{open:opens(d,k)});d.raid.done[L]='auto';
+        const rw=sideReward(d,c,k,'auto',B),bp=drawBlueprint(d,raidReward(d,c,k,B).bp,rnd);reward(changes,rw,'raid-auto');
+        if(bp)credit(changes,blueprintId(bp),1,'raid-blueprint');
+        d.raid.woke+=rw.woke;Object.assign(outcome,rw,{bp,open:opens(d,k)});d.raid.done[L]='auto';
       }   // 지면 경보가 남는다 — 잃는 것은 값뿐이고, 이길 때까지 다시 막는다
       emit('DefenseResolved',{how:'auto',...outcome});break;}
     case 'terminal':{
@@ -121,13 +132,8 @@ export function reduceDefense(state,ctx,cmd,wallet){
         if(!cmd.rec||['p','a','f'].some(key=>cmd.rec[key]!==undefined&&cmd.rec[key]!==1))return reject('INVALID_RECORD');
         syncRaid(d);
         const rw=raidReward(d,c,k);reward(changes,rw,'raid-direct');
-        let bp='';
-        if(rw.bp==='chance'){
-          if(rnd()<GUARD.reward.bpAgain){
-            const left=BLUEPRINTS.filter(b=>!d.guard.bp[b.id]);bp=left[Math.min(left.length-1,Math.floor(rnd()*left.length))].id;
-          }
-        }else if(rw.bp)bp=rw.bp;
-        if(bp)credit(changes,blueprintId(bp),1,'raid-direct-blueprint');
+        const bp=drawBlueprint(d,rw.bp,rnd);
+        if(bp)credit(changes,blueprintId(bp),1,'raid-blueprint');
         d.raid.woke+=rw.woke;
         const open=opens(d,k),was=d.raid.rec[L]??{},got={};
         for(const key of ['p','a','f'])if(cmd.rec[key]&&!was[key])got[key]=1;

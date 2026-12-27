@@ -7,7 +7,7 @@ import { isSeen } from './chronicle.js';
 import { townPop, townStageInfo } from './town.js';
 import { RAID_GATES, dashText, defenseBadge, guideLine, raidGateTile, resultGuide, speakerLine } from './settlementart.js';
 import {
-  GUARD, CLASSES, CLASS, classReward, BLUEPRINTS, BP, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardN, guardGear, unitSlots, unitsOut,
+  GUARD, CLASSES, CLASS, classReward, BP, blueprintFrom, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardN, guardGear, unitSlots, unitsOut,
   guardReady, classOpen, hasScout, baseB, raidReward,
 } from './guard.js';
 import {
@@ -28,7 +28,13 @@ const fmt = (n) => n.toLocaleString('ko');
 const price = (coin, parts) => [coin ? `${fmt(coin)}코인` : '', parts ? `부품 ${fmt(parts)}` : ''].filter(Boolean).join(' · ');
 const shortfall = (d, coin, parts = 0) => price(Math.max(0, coin - d.coins), Math.max(0, parts - (d.parts | 0)));
 const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt(rw.parts)}` : '', rw.woke ? `새 주민 +${fmt(rw.woke)}명` : ''].filter(Boolean).join(' · ');
-const bpFrom = (id) => `${BP[id].name} 설계도 필요 — ${BLUEPRINTS.findIndex((b) => b.id === id) + 1}번째 밤 행렬 직접 막기`;
+/* 설계도를 얻을 다음 밤. 이미 지나간 밤이면 다음 장의 같은 밤이나, 다시 나올 수 있는 밤(확률)을 적는다 */
+const bpFrom = (d, id) => {
+  const at = blueprintFrom(d, id);
+  const how = !at.c ? `1 · 2장 ${at.k}번째 밤이 모두 지나감`
+    : `${at.c > 1 ? `${at.c}장 ` : ''}${at.k}번째 밤 행렬 방어 성공${at.chance ? ` · ${Math.round(100 * GUARD.reward.bpAgain)}% 확률로 하나` : ''}`;
+  return `${BP[id].name} 설계도 필요 — ${how}`;
+};
 
 /** 밤 행렬 경보 · 마을 방어 · 방어 결과 화면을 만든다. */
 export function createRaidView(ctx) {
@@ -139,13 +145,14 @@ export function createRaidView(ctx) {
     const good = CLASSES.filter((C) => unitGood(C.id, kinds)), out = new Set(unitsOut(d).map((u) => u.cls));
     if (good.length) {
       const box = el('div', 'raid-box'), row = el('div', 'rd-good');
-      for (const C of good) row.append(defenseBadge(out.has(C.id) ? 'fixed' : 'locked', `${C.name}${out.has(C.id) ? ' 출전' : classOpen(d, C.id) ? ' 대기' : ' 합류 전'}`));
+      for (const C of good) row.append(defenseBadge(out.has(C.id) ? 'fixed' : classOpen(d, C.id) ? 'wait' : 'locked', `${C.name}${out.has(C.id) ? ' 출전' : classOpen(d, C.id) ? ' 대기' : ' 합류 전'}`));
       box.append(el('h3', '', '유리한 분대'), row); s.append(box);
     }
     const rw = raidReward(d, r.c, r.k), ul = list(s, '막으면 받는 것');
+    // 설계도는 어느 방법으로 막아도 같다
+    if (rw.bp === 'chance') li(ul, `새 설계도 (${Math.round(100 * GUARD.reward.bpAgain)}% 확률)`);
+    else if (rw.bp) li(ul, `${BP[rw.bp].name} 설계도${rw.bp === 'megaphone' ? ' — 홀린 주민을 더 넓게 맞아요' : ''}`);
     li(ul, `직접 막기: ${rewardText(rw)}`);
-    if (rw.bp === 'chance') li(ul, `직접 막기: 새 설계도 (${Math.round(100 * GUARD.reward.bpAgain)}% 확률)`);
-    else if (rw.bp) li(ul, `직접 막기: ${BP[rw.bp].name} 설계도${rw.bp === 'megaphone' ? ' — 홀린 주민을 더 넓게 맞아요' : ''}`);
     if (autoOpen(d)) li(ul, `자동 방어: ${rewardText(sideReward(d, r.c, r.k, 'auto', B))}`);
     const open = classReward(d, r.k);
     if (open.length) li(ul, `새 분대: ${open.map((x) => x.name).join(' · ')}`);
@@ -175,12 +182,16 @@ export function createRaidView(ctx) {
   /* 다음 단계 값 하나를 카드에 쓰는 말로: 설계도 → 재화 차례로 모자란 것을 적는다 */
   const offer = (d, c, label) => !c ? { label: '최고 단계', why: '' , done: true } : {
     label, cost: price(c.coin, c.parts),
-    why: !c.bpOk ? bpFrom(c.bp) : shortfall(d, c.coin, c.parts) ? `${shortfall(d, c.coin, c.parts)} 부족` : '',
+    why: !c.bpOk ? bpFrom(d, c.bp) : shortfall(d, c.coin, c.parts) ? `${shortfall(d, c.coin, c.parts)} 부족` : '',
   };
   function squads(body, d, kinds, B) {
     const s = section(body, 'units'), slots = unitSlots(d), units = d.guard.units, out = unitsOut(d), picks = units.length > slots;
     s.append(el('h3', '', `분대 ${units.length}/${CLASSES.length}`));
-    if (picks) s.append(el('p', 'muted', `한 번에 ${slots}개까지 출전 · ${slots + 1}개째는 ${NEXT_SLOT[slots]} 필요`));
+    if (picks) {
+      const p = el('p', 'muted rd-slots');
+      p.append(el('b', '', `출전 ${out.length}/${slots}`), ` · ${slots + 1}개째는 ${NEXT_SLOT[slots]} 필요`);
+      s.append(p);
+    }
     for (const u of units) {
       const C = CLASS[u.cls], c = squadCost(d, u, B), o = offer(d, c, `${u.grade + 1}등급으로`), on = out.includes(u);
       const box = card(s, { title: `${C.name} ${u.grade}등급`, eff: C.what, ...o, badge: kinds && unitGood(u.cls, kinds) ? defenseBadge('fixed', '오늘 유리') : null,

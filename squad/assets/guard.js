@@ -6,7 +6,7 @@
    판 규칙(core.js)은 읽기만 한다(행렬 판 · 표 · 경보 레벨). */
 import { RAID, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, levelTag } from './core.js';
 import { townPop, RESCUE } from './town.js';
-import { maxCycle, capStage } from './store.js';
+import { LAST_CAMPAIGN_CYCLE, maxCycle, capStage } from './store.js';
 import { BIOMES } from './roster.js';
 import { folkSize } from './mode/defense.js';
 import { worldOf, RAID_AT, midBossLabel, midBossOf } from './c1.js';
@@ -20,7 +20,7 @@ export const GUARD = {
   gearMax: RAID.gunMax,
   gradeMax: 3,                                  // 분대 등급 1 · 2 · 3 = 그 특수병의 Lv. 2등급부터 설계도(SQUAD_BP)
   slots: [0, 2, 3, 4, 5],                       // 상한 단계(store.capStage) → 함께 나가는 분대 수
-  reward: { coin: 2, parts: 8, bpAgain: 0.3 },  // 직접 막으면: 코인 2B · 부품 8 · 설계도(처음 막은 행렬은 반드시, 다시 막으면 30%)
+  reward: { coin: 2, parts: 8, bpAgain: 0.3 },  // 직접 막으면: 코인 2B · 부품 8. 설계도는 직접 · 자동 같다(처음 막은 행렬은 반드시, 다시 막으면 30%)
   coinKeep: 5,                                  // B = 최근 캠페인 정산 다섯의 평균
   close: 0.15, fast: 0.6,                       // 기록: 아슬아슬(남은 병력 ≤ 시작 15%) · 우두머리 빨리(우두머리전 ≤ bossKill × 0.6초)
 };
@@ -155,7 +155,7 @@ export function recordSettle(d, coins) {
 /* ---------- 방어전 결과 ---------- */
 /** 그날 밤 걸어오는 홀린 주민 모두. 막으면 함께 싸웠든 마을로 바로 들어갔든 그대로 마을 주민이 된다(1 · 2장만, 구조처럼). */
 export const raidFolk = (d, c) => (c <= RESCUE.cycles ? RAID.folk.groups * folkSize(RAID.folk, guardN(d)) : 0);
-/* 직접 막았을 때 받는 것(미리 보기 — 설계도는 '반드시'인지 '30%'인지) */
+/* 직접 막았을 때 받는 것(미리 보기 — 설계도는 '반드시'인지 '30%'인지. 설계도 칸은 자동 방어도 같다) */
 export function raidReward(d, c, k0, B = baseB(d)) {
   const k = raidK(k0);
   const own = BLUEPRINTS[k - 1];
@@ -165,6 +165,17 @@ export function raidReward(d, c, k0, B = baseB(d)) {
     coin: Math.round(GUARD.reward.coin * B), parts: GUARD.reward.parts,
     bp: have ? (left ? 'chance' : '') : own.id, woke: raidFolk(d, c),
   };
+}
+/** 이번 장에서 자동 방어로 막았는데 아직 없는 그 밤의 설계도(2026-12-27 전에는 자동 방어가 설계도를 주지 않았다). */
+export const owedBlueprints = (d) => !d.guard ? [] : BLUEPRINTS.filter((b, i) => d.raid?.done?.[raidL(i + 1)] === 'auto' && !d.guard.bp?.[b.id]).map((b) => b.id);
+/** 설계도 id를 얻을 다음 밤 { c, k, chance }. 그 밤이 이번 장에서 지나갔으면 다음 장의 같은 밤, 마지막 장이면 이미 가진 설계도의 남은 밤(확률). 더 없으면 c = 0. */
+export function blueprintFrom(d, id) {
+  const own = BLUEPRINTS.findIndex((b) => b.id === id) + 1, c = raidCycle(d), due = raidDue(d), top = raidTop(d, c);
+  const left = (k) => k > top || due?.k === k;   // 이번 장에서 아직 막을 수 있는 밤
+  if (left(own)) return { c, k: own, chance: false };
+  if (c < LAST_CAMPAIGN_CYCLE) return { c: c + 1, k: own, chance: false };
+  const again = BLUEPRINTS.findIndex((b, i) => left(i + 1) && d.guard?.bp?.[b.id]) + 1;
+  return again ? { c, k: again, chance: true } : { c: 0, k: own, chance: false };
 }
 /* 판 하나의 기록(완벽 · 아슬아슬 · 우두머리 빨리). s = 끝난 방어전 상태 */
 export function raidRecord(s, n0) {
