@@ -21,6 +21,7 @@
 | `visualClip` | 공개 |  | The one-shot clip a visual plays over its CG, if any (a path, or {clip, cut}) |
 | `visualImages` | 공개 |  | Every image a visual may show: background, CG and each actor with its fallback (motion renditions stay lazy) |
 | `visualMotions` | 공개 |  | Animated renditions a visual may play: the one-shot CG motion and actor motions (animated WebP or sheet) |
+| `vnCommandErrorMessage` | 공개 |  | 저장/진행 거절의 원인은 사용자에게 필요한 다음 행동만 안내한다 |
 | `warmClip` | 공개 |  |  |
 | `warmImage` | 공개 |  | urgent: 지금 화면이 기다리는 그림 |
 | `warmImages` | 공개 |  | 이야기에 쓸 그림들을 미리 받아 펼쳐 둔다 |
