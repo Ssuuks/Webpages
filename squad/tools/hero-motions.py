@@ -7,7 +7,7 @@
 모닥불 전신은 지금 VN 전신의 키 비율에 맞춰 크기 · 바닥선을 고친 파생본을 만든다(FIT_*, 12-26 승인). 정본은 그대로 둔다.
 sw.js에는 모션마다 내용 해시를 함께 적는다(업데이트 뒤 받아 둔 파일을 이어 쓸지 가린다).
 제품에서 쓰는 표정을 늘리려면 USED · CAMP_USED만 고친다. 등록 뒤에는 squad/tools/wiki.mjs로 생성물을 다시 만든다."""
-import hashlib, json, re, sys
+import argparse, hashlib, json, re
 from concurrent.futures import ProcessPoolExecutor
 from io import BytesIO
 from pathlib import Path
@@ -28,7 +28,6 @@ FIT_SHRINK = {('sprite', 'signature'): .92,       # 허리를 숙인 자세는 �
               ('mungchi', 'base'): .975}          # 확성기가 왼쪽 끝에서 잘리지 않게
 FIT_STRETCH = {('mungchi', 'base')}               # 다리를 모은 프레임의 발이 떠 있어, 머리는 두고 발까지 늘린다
 FIT_ORDER = {('mungchi', 'base'): [*range(16), *range(14, 0, -1)],            # 다리를 벌렸다가 되감으며 모은다
-             ('sprite', 'base'): [*range(16)],                                # 걸음 한 주기만 반복
              ('eutteum', 'base'): [*range(30), 18, 17, 16, 15, 14, 13]}       # 닫은 책을 다시 펴며 처음으로
 FIT_APPROVAL = '2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.'
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -104,18 +103,19 @@ def verify(entry, kinds):
             raise SystemExit(f"제품 파일이 기록과 다르다: {entry[kind]['path']}")
 
 
-def main(check):
+def main(check, only=None):
     rows, jobs, docs = [], [], []   # rows: (id, 모션, 정지 컷)
     for folder, hero in HEROES.items():
         path = ROOT / ART / folder / 'manifest.json'
         doc = json.loads(path.read_text('utf8'))
         pilot = doc['motionPilot']
+        start = len(jobs)
 
         def add(entry, source, key, still, light, canon, approval):
             if sha((ROOT / source['path']).read_bytes()) != source['sha256'] or not canon:
                 raise SystemExit(f"HOLD: {source['path']} 가 제작 정본과 다르다")
             rows.append((key, light, still))
-            if check:
+            if check or (only and not key.startswith(only + ".")):
                 verify(entry, ('productStill', 'productMotion'))
             else:
                 jobs.append((entry, source, key, still, light, approval))
@@ -126,22 +126,33 @@ def main(check):
                 add(entry, source, f"product.bust.{hero}.{entry['expression']}", source['path'].replace('-display.webp', '-still.webp'),
                     source['path'].replace('-display.webp', '-product.webp'), entry.get('artCanonStatus') == 'APPROVED_CANONICAL_ART_REFERENCE',
                     '2026-12-25 KST 사용자: 전투 결과·훈련소 편성 교체, 무전탑·방어 화면은 구성 변경까지 지시. 제품용 품질 80 재압축 승인.')
-        base = pilot['campfireMotion']
-        add(base, base, f'product.campfire.{hero}.base', base['path'].replace('-display.webp', '-still.webp'),
-            base['path'].replace('-display.webp', '-product.webp'), base['status'] == 'ADOPTED', FIT_APPROVAL)
-        for entry in pilot['expressionMotions']:
-            if entry['expression'] in CAMP_USED:
-                source = next(i for i in entry['images'] if i['path'].endswith(('-display.gif', '-display.webp')))
-                stem = source['path'].rsplit('-display.',1)[0]
-                add(entry, source, f"product.campfire.{hero}.{entry['expression']}", stem + '-still.webp',
-                    stem + '-product.webp', bool(entry.get('userApproval')), f'{CAMP_APPROVAL} {FIT_APPROVAL}')
-        if not check:
+        canon = pilot.get('fullbodyExpressionCanon', {})
+        if canon.get('productApplied'):
+            for mood in ('base', *CAMP_USED):
+                entry = canon['expressions'][mood]
+                source = entry['optimizedReference']
+                stem = source['path'].removesuffix('-canon.webp')
+                add(entry, source, f'product.campfire.{hero}.{mood}', stem + '-still.webp', stem + '-product.webp',
+                    entry['status'] == 'APPROVED_CANONICAL_ART_REFERENCE', canon['approval'])
+        else:
+            base = pilot['campfireMotion']
+            add(base, base, f'product.campfire.{hero}.base', base['path'].replace('-display.webp', '-still.webp'),
+                base['path'].replace('-display.webp', '-product.webp'), base['status'] == 'ADOPTED', FIT_APPROVAL)
+            for entry in pilot['expressionMotions']:
+                if entry['expression'] in CAMP_USED:
+                    source = next(i for i in entry['images'] if i['path'].endswith(('-display.gif', '-display.webp')))
+                    stem = source['path'].rsplit('-display.',1)[0]
+                    add(entry, source, f"product.campfire.{hero}.{entry['expression']}", stem + '-still.webp',
+                        stem + '-product.webp', bool(entry.get('userApproval')), f'{CAMP_APPROVAL} {FIT_APPROVAL}')
+        if len(jobs) > start:
             pilot['bustExpressionCanon'].update(productApplied=True, productExpressions=list(USED))
             docs.append((path, doc))
     if check:
         print(f'MOTION OK {len(rows)}')
         return
-    with ProcessPoolExecutor() as pool:
+    if only and not jobs:
+        raise SystemExit(f'등록 키 없음: {only}')
+    with ProcessPoolExecutor(max_workers=min(4, len(jobs))) as pool:
         keys = [tuple(key.split('.')[2:4]) if key.startswith('product.campfire.') else None for _, _, key, *_ in jobs]
         made = list(pool.map(derive, [source['path'] for _, source, *_ in jobs], keys))
     for (entry, source, key, still, light, approval), (still_data, light_data, size, times) in zip(jobs, made):
@@ -152,7 +163,9 @@ def main(check):
             entry['assetKeys'] = []
         else:
             source.update(referenceOnly=True, productApplied=False, assetKeys=[])
-        entry.update(status='ADOPTED', productApplied=True, productApproval=approval)
+        if 'optimizedReference' not in entry:
+            entry['status'] = 'ADOPTED'
+        entry.update(productApplied=True, productApproval=approval)
         entry['productMotion'] = record(light_data, light, key + '.motion', size, {
             'frameCount': len(times), 'durationMs': sum(times), 'loop': 'infinite', 'sourceSha256': source['sha256'],
             'derivation': ('모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER.'
@@ -163,11 +176,18 @@ def main(check):
     ledger = ROOT / 'squad/art-concepts/ART-DELIVERY.json'
     doc = json.loads(ledger.read_text('utf8'))
     short = lambda p: p.removeprefix('squad/')
-    keep = [r for r in doc['runtimeImages'] if not r['id'].startswith(('product.bust.', 'product.campfire.'))]
+    # Keep stable IDs in place so replacing one portrait does not reorder the ledger.
+    images = {r['id']: r for r in doc['runtimeImages']}
+    active = set()
     for key, motion, still in rows:
-        keep += [{'id': key + '.motion', 'source': 'current:' + short(motion)}, {'id': key + '.still', 'source': 'current:' + short(still)}]
-    doc['runtimeImages'] = keep
-    ledger.write_text(dump(doc), 'utf8')
+        for suffix, path in (('.motion', motion), ('.still', still)):
+            active.add(key + suffix)
+            images[key + suffix] = {'id': key + suffix, 'source': 'current:' + short(path)}
+    doc['runtimeImages'] = [row for key, row in images.items()
+                            if key in active or not key.startswith(('product.bust.', 'product.campfire.'))]
+    pending = ledger.with_suffix('.json.tmp')
+    pending.write_text(dump(doc), 'utf8')
+    pending.replace(ledger)
     sw = ROOT / 'squad/sw.js'
     text = sw.read_text('utf8')
     motions = ''.join(f"  ['./{short(m)}', '{sha((ROOT / m).read_bytes())[:16]}'],\n" for _, m, _ in rows)
@@ -185,4 +205,8 @@ def main(check):
 
 
 if __name__ == '__main__':
-    main('--check' in sys.argv)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--only', help='등록 키 접두사만 다시 만든다. 예: product.campfire.sprite')
+    args = parser.parse_args()
+    main(args.check, args.only)

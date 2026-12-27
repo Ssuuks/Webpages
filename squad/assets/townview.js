@@ -13,6 +13,7 @@ import { FACILITY_UNLOCK, FACILITY_C02_REWARD } from './facilities.js';
 import { CLASS } from './guard.js';
 import { narrativeSceneId } from './domain/scene.js';
 import { fillBottomNav } from './bottomnav.js';
+import { villagePlate } from './settlementart.js';
 
 
 // 제목이 원고 키인 장면에만 마을 기록용 이름을 붙인다.
@@ -167,8 +168,12 @@ export function createTownView({ root, host, onOpen, onNewsOpen, onNewsClose }) 
     settled=!!flags.settled;
     host.hidden=!settled;
     root.toggleAttribute('data-static-village',settled);
-    root.dataset.tier=settled?townStageInfo(d).tier:'tent';
-    root.dataset.phase=dayPhase(d).id;
+    const stage=townStageInfo(d),phase=dayPhase(d).id,plate=villagePlate(stage,phase);
+    root.dataset.tier=settled?stage.tier:'tent';
+    root.dataset.phase=phase;
+    root.dataset.plate=plate.art.split('.').pop()+(plate.glow?'-dusk':'');
+    host.style.setProperty('--town-stage-art','var(--'+plate.art.replaceAll('.','-')+')');
+    host.toggleAttribute('data-glow',plate.glow);
     $('townStage').textContent=settled?biomeOf(P01_END).name:'정착 전'; // 첫 정착지(P01 끝 지역) 이름
     $('townDay').textContent=(townDay(d)+1)+'일째 · '+dayPhase(d).name;
     $('townPop').hidden=!settled;

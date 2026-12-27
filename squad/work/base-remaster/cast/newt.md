@@ -243,28 +243,28 @@ bondStage: 4
 
 ```yaml
 sceneID: "br_newt_bond_05"
-placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "newt"
-status: "proposed"
+status: "approved"
 runtimeMapping: "BOND_LINES.newt[4] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
 event: "bond_05"
 condition: "joined(newt) AND 기존 syncBond 순서 p>=100 AND 앞 단계의 기존 공개 조건 충족; 열람 자체는 후속 공개 전제 아님"
 requiredJoins: ["newt"]
 requiredSeen: []
 cycleLStars: "전체 회차; 실제 소유·기존 공개 조건 유지"
-location: "안전한 광장/휴식 자리 또는 초상·지문"
+location: "안전한 광장"
 cast: ["narr","newt"]
-purpose: "이런 아줌마가 뭐가 좋다고"
-conflictActionDecision: ["휴일에 말끔한 옷차림으로 나옴","지휘관이 다른 동료들 대신 영차 옆에 앉음","능청스러운 농담이 진심 어린 확인과 포옹으로 변함"]
-lines: [{"who":"narr","text":"쉬는 날. 영차가 평소보다 말끔한 차림으로 나왔다."},{"who":"newt","text":"어떤가! 이래 봬도 꾸미면 제법이라네! 허허허!"},{"who":"narr","text":"엄지를 치켜세우자 영차가 신이 나서 한 바퀴 돌았다."},{"who":"newt","text":"허허! 사람 보는 눈이 아주 좋구먼!"},{"who":"narr","text":"영차가 동료들이 모인 광장을 가리켰다. 영차 옆에 앉았다."},{"who":"newt","text":"응? 오늘도 나랑 놀겠다고?"},{"who":"newt","text":"이런 아줌마가 뭐가 좋다고."},{"who":"narr","text":"영차에게 조금 더 가까이 앉았다."},{"who":"newt","text":"……나라도 괜찮겠어?"},{"who":"narr","text":"영차의 얼굴이 붉어졌다."},{"who":"newt","text":"아유, 내가 미쳤지, 진짜."},{"who":"narr","text":"영차가 나를 끌어당겨 꼭 안아 줬다."},{"who":"newt","text":"나중에 후회한다고 딴소리하기 없기다?"}]
-cue: "그릴 순간: “……나라도 괜찮겠어?” / 화면: 말끔한 차림의 영차가 바로 옆자리에서 이쪽을 본다. 뒤로 동료들이 모인 광장 / 표정: 농담이 무너진 붉은 얼굴 / 주의: 안전모와 작업복 없이 단정한 외출복. 포옹은 글로 남긴다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
+purpose: "젊은 사람들에게 가라고 떠밀어도 돌아오는 지휘관 앞에서 농담이 진심으로 무너진다. 인연3의 꽃을 회수한다"
+conflictActionDecision: ["3편에서 받은 꽃을 말려 달고 나옴","젊은 사람들과 놀라며 떠밀지만 지휘관이 돌아옴","떠밀어도 가지 않자 진심으로 되물음"]
+lines: [{"who":"narr","text":"쉬는 날. 영차가 평소보다 말끔한 차림으로 나왔다."},{"who":"narr","text":"옷깃에 마른 꽃 한 송이가 꽂혀 있었다. 내가 준 꽃이었다."},{"who":"newt","text":"어떤가! 이래 봬도 꾸미면 제법이라네! 허허허!"},{"who":"narr","text":"엄지를 치켜세우자 영차가 신이 나서 한 바퀴 돌았다."},{"who":"newt","text":"허허! 사람 보는 눈이 아주 좋구먼!"},{"who":"newt","text":"자, 젊은 사람은 젊은 사람들이랑 놀아야지!"},{"who":"narr","text":"영차가 광장 쪽으로 내 등을 떠밀었다. 몇 걸음 갔다가 돌아왔다."},{"who":"newt","text":"응? 오늘도 나랑 놀겠다고?"},{"who":"newt","text":"이런 아줌마가 뭐가 좋다고."},{"who":"narr","text":"또 떠밀었다. 이번엔 꿈쩍도 안 했다."},{"who":"newt","text":"……나라도 괜찮겠어?"},{"who":"narr","text":"영차의 얼굴이 붉어졌다."},{"who":"newt","text":"아유, 내가 미쳤지, 진짜."},{"who":"narr","text":"영차가 나를 끌어당겨 꼭 안아 줬다."},{"who":"newt","text":"나중에 후회한다고 딴소리하기 없기다?"}]
+cue: "그릴 순간: “……나라도 괜찮겠어?” / 화면: 말끔한 차림의 영차가 떠밀던 두 손을 내 어깨에 얹은 채 멈췄다. 옷깃에 마른 꽃 한 송이. 뒤로 멀리 동료들이 모인 광장 / 표정: 농담이 무너진 붉은 얼굴 / 주의: 안전모와 작업복 없이 단정한 외출복. 나란히 앉은 그림으로 바꾸지 않는다. 꽃은 3편에서 건넨 것과 같은 종류. 포옹은 글로 남긴다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 43
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
-variants: "사용자 승인 직접 밈 집중 장면. 인연3과 5에만 직접 밈을 쓰고 일상/전투에서는 반복하지 않는다. 확장/compact/원문 택일. 지휘관의 나이·성별·연애 확정이나 별도 선택/보상/방문 기능 없음. 가까이 앉는 행동과 포옹은 비성적 친밀감의 연출 후보; 지문 우선, 신규 동작 구현 HOLD. 전 단계 미열람·엔딩 이후 해금도 독립 성립."
+variants: "사용자 승인 직접 밈 집중 장면. 인연3과 5에만 직접 밈을 쓰고 일상/전투에서는 반복하지 않는다. 확장/compact/원문 택일. 지휘관의 나이·성별·연애 확정이나 별도 선택/보상/방문 기능 없음. 떠미는 행동과 포옹은 비성적 친밀감의 연출 후보; 지문 우선, 신규 동작 구현 HOLD. 꽃은 지문이 스스로 설명하므로 인연3을 잊어도 성립한다."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "약속하지. 다음 점검은 안 미뤄. 자네 쉬는 날도 내가 챙겨 줌세!"
-compactFallback: "허허! 사람 보는 눈이 아주 좋구먼! 이런 아줌마가 뭐가 좋다고. ……나라도 괜찮겠어? 아유, 내가 미쳤지, 진짜. 나중에 후회한다고 딴소리하기 없기다?"
+compactFallback: "자, 젊은 사람은 젊은 사람들이랑 놀아야지! 응? 오늘도 나랑 놀겠다고? 이런 아줌마가 뭐가 좋다고. ……나라도 괜찮겠어? 나중에 후회한다고 딴소리하기 없기다?"
 bondStage: 5
 ```
 

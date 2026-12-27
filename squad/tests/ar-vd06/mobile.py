@@ -44,20 +44,20 @@ with sync_playwright() as pw:
     world = town.locator("#townWorld")
     expect(world).to_be_visible()
     expect(town).to_have_attribute("data-tier", "tent")
-    def check_art(stage, size, small):
-        artwork = world.evaluate("""async (element, {stage, small}) => {
-            const css = getComputedStyle(element, small ? "::before" : null);
-            const bg = css.backgroundImage;
-            const expected = new URL('./assets/town/town-b-v' + stage + '.webp', document.baseURI).href;
-            if (bg !== 'url("' + expected + '")') return {bg, expected, width: 0};
+    def check_art(file, size):
+        artwork = world.evaluate("""async (element, file) => {
+            const bg = getComputedStyle(element, "::before").backgroundImage;
+            const expected = new URL('./assets/town/' + file, document.baseURI).href;
+            if (!bg.endsWith('url("' + expected + '")')) return {bg, expected, width: 0};
             const image = new Image();
             image.src = expected;
             await image.decode();
-            return {bg, expected, width: image.naturalWidth, height: image.naturalHeight, fit: css.backgroundSize};
-        }""", {"stage":stage, "small":small})
+            return {bg, expected, width: image.naturalWidth, height: image.naturalHeight};
+        }""", file)
         assert (artwork["width"],artwork["height"]) == size, artwork
-        assert artwork["fit"] == ("contain" if small else "cover"), artwork
-    check_art(1, (590,860), True)
+    plates = {"home-v1-day":(733,1071),"v1":(590,860),"home-v1-night":(733,1071)}
+    plate = town.get_attribute("data-plate")
+    check_art(("town-b-" if plate == "v1" else "") + plate + ".webp", plates[plate])
     assert page.evaluate("window.__squad.data.maxL") == 16
     assert buttons.evaluate_all("els=>els.map(e=>e.dataset.group)") == groups
     expect(town.locator(".camp-pin")).to_have_count(0)
@@ -109,21 +109,42 @@ with sync_playwright() as pw:
         const data = JSON.parse(JSON.stringify(window.__squad.data));
         const states = [
             data,
-            {...data,maxL:116,cyc:{},stars:{}},
+            {...data,maxL:46,cyc:{},stars:{}},
+            {...data,maxL:96,cyc:{},stars:{}},
             {...data,maxL:116,cyc:{},stars:Object.fromEntries(Array.from({length:115},(_,i)=>[i+1,3]))},
+            {...data,maxL:116,cyc:{2:{maxL:54,stars:{}}},stars:{}},
             {...data,maxL:116,cyc:{2:{maxL:91,stars:{}}},stars:{}}
         ];
-        return states.map(x=>(view.render(x,{settled:true}),root.dataset.tier));
+        return states.flatMap(x=>[0,1,2,3].map(day=>{
+            view.render({...x,town:{...x.town,day}},{settled:true});
+            const world = root.querySelector('#townWorld');
+            return {tier:root.dataset.tier,plate:root.dataset.plate,art:world.style.getPropertyValue('--town-stage-art'),glow:world.hasAttribute('data-glow')};
+        }));
     }""")
-    assert tiers == ["tent","wood","stone","steel"], tiers
+    assert [t["tier"] for t in tiers[::4]] == ["tent","wood","wood","stone","steel","city"], tiers
+    assert len({t["plate"] for t in tiers}) == 18, tiers
     for w,h in [(390,844),(360,640),(320,568)]:
         page.set_viewport_size({"width":w,"height":h})
-        for i,(tier,size) in enumerate(zip(tiers,[(590,860),(765,982),(900,1600),(900,1600)]),1):
-            town.evaluate("(root,tier)=>root.dataset.tier=tier",tier)
-            check_art(i,size,i<3)
+        for state in tiers:
+            shown = town.evaluate("""async (root,s)=>{
+                root.dataset.tier=s.tier;
+                const world=root.querySelector('#townWorld');
+                world.style.setProperty('--town-stage-art',s.art);world.toggleAttribute('data-glow',s.glow);
+                const css=getComputedStyle(world,'::before'), image=new Image();
+                image.src=css.backgroundImage.match(/url\\("([^"]+)"\\)/)[1];
+                await image.decode();
+                const top=world.getBoundingClientRect().top+new DOMMatrix(css.transform).m42;
+                const play=root.querySelector('#btnPlay').getBoundingClientRect().top;
+                return {ratio:image.naturalWidth/image.naturalHeight,width:parseFloat(css.width),height:parseFloat(css.height),top,play};
+            }""",state)
+            assert shown["width"] <= w+1, (w,h,state,shown)
+            assert abs(shown["width"]/shown["height"]-shown["ratio"]) < .02, (w,h,state,shown)
+            if state["tier"] in ("stone", "steel", "city"):
+                # The gate and shopfronts lie in the bottom fifth of the painting.
+                assert shown["top"] + .90 * shown["height"] <= shown["play"], (w,h,state,shown)
             if os.getenv("VD07_REVIEW_DIR"):
-                page.screenshot(path=str(out/f"b-v{i}-{w}x{h}.png"))
+                page.screenshot(path=str(out/f"{state['plate']}-{w}x{h}.png"))
     town.evaluate("(root)=>root.dataset.tier='tent'")
     assert not errors, errors
-    print("Village B: four stage images at three mobile sizes, first-settlement menus, training purchase and reload.")
+    print("Village: six stage states across four day phases at three mobile sizes, first-settlement menus, training purchase and reload.")
     browser.close()

@@ -147,7 +147,7 @@
 | `town-broadcast` | `br_click_pair_penguin_01` |
 | `town-watch` | `c1p02_town_high_place` |
 | `town-campfire` | `chief56`, `c02p06_haru`(밤 광장) |
-| `town-night` | `br_newt_bond_03`(마을 잔치인데 협곡 배경이던 것을 고침) |
+| `town-night` | `br_penguin_bond_03`, `br_penguin_bond_05`, `br_newt_bond_03`(마을 잔치인데 협곡 배경이던 것을 고침) |
 | `town-memorial` | `ending2`의 추모비를 광장으로 옮긴 뒤 |
 
 - 으뜸의 탄약 장면은 연구소가 생기기(`c02p05_research`) 전이라 연구 별실을 쓰지 않는다.
@@ -156,12 +156,14 @@
 
 ### 인연·일상 대화
 
+v2.149.5의 [인연 삽화 57장과 정착 장면](../../art-concepts/bond-cg/README.md#제품-연결)은 지문에서만 배경 위에 표시한다. 다운로드에 실패해도 같은 지문의 장소 배경은 남는다.
+
 합류한 동료의 인연·일상 대화 121개는 마을에서 일어나는데 구출하던 지역의 폐허가 배경이었다. `work/base-remaster/cast/*.md`의 `location`과 대사에 맞춰 마을 배경으로 바꿨다.
 
 | 배경 키 | 장면 |
 |---|---|
 | `town-infirmary` | `br_bori_bond_02`, `br_bori_bond_04`, `br_bori_daily_01`, `br_bori_daily_02`, `br_bori_daily_03`, `br_bori_daily_04`, `br_bori_daily_05`, `br_bori_daily_06`, `br_bori_daily_07`, `br_bori_daily_08`, `br_bori_daily_10`, `br_bori_daily_11`, `br_bori_daily_12`, `br_bori_daily_14`, `br_bori_daily_17` |
-| `town-plaza` | `br_bori_daily_15`, `br_penguin_bond_01`, `br_penguin_bond_03`, `br_penguin_bond_04`, `br_penguin_daily_01`, `br_penguin_daily_02`, `br_penguin_daily_03`, `br_penguin_daily_04`, `br_penguin_daily_05`, `br_penguin_daily_06`, `br_penguin_daily_07`, `br_penguin_daily_08`, `br_penguin_daily_09`, `br_penguin_daily_11`, `br_penguin_daily_12`, `br_penguin_daily_13`, `br_penguin_daily_17`, `br_penguin_daily_18`, `br_penguin_daily_19`, `br_cat_bond_02`, `br_cat_daily_01`, `br_cat_daily_03`, `br_cat_daily_04`, `br_cat_daily_09`, `br_cat_daily_15`, `br_sprite_daily_02`, `br_sprite_daily_04`, `br_sprite_daily_08`, `br_sprite_daily_09`, `br_sprite_daily_10`, `br_sprite_daily_11`, `br_sprite_daily_13`, `br_sprite_daily_14`, `br_sprite_daily_16`, `br_sprite_daily_19`, `br_newt_daily_01`, `br_newt_daily_02`, `br_newt_daily_03`, `br_newt_daily_12`, `br_newt_daily_13`, `br_newt_daily_14`, `br_newt_daily_18`, `br_newt_daily_20`, `br_puppy_daily_02` |
+| `town-plaza` | `br_bori_daily_15`, `br_penguin_bond_01`, `br_penguin_bond_04`(앞부분), `br_penguin_daily_01`, `br_penguin_daily_02`, `br_penguin_daily_03`, `br_penguin_daily_04`, `br_penguin_daily_05`, `br_penguin_daily_06`, `br_penguin_daily_07`, `br_penguin_daily_08`, `br_penguin_daily_09`, `br_penguin_daily_11`, `br_penguin_daily_12`, `br_penguin_daily_13`, `br_penguin_daily_17`, `br_penguin_daily_18`, `br_penguin_daily_19`, `br_cat_bond_02`, `br_cat_daily_01`, `br_cat_daily_03`, `br_cat_daily_04`, `br_cat_daily_09`, `br_cat_daily_15`, `br_sprite_daily_02`, `br_sprite_daily_04`, `br_sprite_daily_08`, `br_sprite_daily_09`, `br_sprite_daily_10`, `br_sprite_daily_11`, `br_sprite_daily_13`, `br_sprite_daily_14`, `br_sprite_daily_16`, `br_sprite_daily_19`, `br_newt_daily_01`, `br_newt_daily_02`, `br_newt_daily_03`, `br_newt_daily_12`, `br_newt_daily_13`, `br_newt_daily_14`, `br_newt_daily_18`, `br_newt_daily_20`, `br_puppy_daily_02` |
 | `town-training` | `br_nabi_daily_07` |
 | `town-watch` | `br_nabi_daily_08` |
 | `town-comms` | `br_penguin_daily_10`, `br_penguin_daily_14`, `br_penguin_daily_15`, `br_penguin_daily_16` |
@@ -209,3 +211,30 @@
 ### 보건소 벽의 콩이
 
 [콩이 그림 원본](../../art-concepts/ap-vn-bg/town-cg-backgrounds/v01/kongi-wall-drawing-v01.webp)은 [#720 정본](../../art-concepts/br-character/kongi/kongi-fullbody-v01.webp)을 보고 그린 소품이다. [제품 보건소](../../assets/town/story-town-infirmary.webp) 침대 위 네 장 중 오른쪽 아래에 들어간다. 위의 보리 창가 배경은 벽 그림을 붙이기 전에 제작했다.
+
+## BG13 발전 단계에 맞춘 배경 11장 (2026-12-27)
+
+[다섯 단계 정본](../../art-concepts/br-town/five-stages/README.md)을 장면에 연결했다. 아래 장면은 위 표보다 이 표가 우선한다. 원고·해금·음악은 바꾸지 않았다.
+
+| 배경 키 | 때 | 장면 |
+|---|---|---|
+| `town-camp-soup` | V1 아침 | `c1p02_ep0`(기지로 넘어가는 마지막 줄 제외), `c1p01_town_soup`, `c1p02_town_bell`, `br_p03_city_entry` |
+| `town-yard` | V1 낮 | `br_p02_roof`, `br_p02_chief`, `br_p02_familiar_face` |
+| `town-yard-fire` | V1 밤 | `raid_form`, `c1p02_town_lamp` |
+| `town-range` | V1 낮 | `c1p02_nabi_training` |
+| `town-clinic-front` | V2 낮 | `c1_unlock_medic` |
+| `town-lane` | V2 낮 | `c1p03_ep2` 첫 줄, `c1p03_ep3`, `c1p03_ep7` |
+| `town-lane-outage` | V2 정전 | `br_p05_volcano_entry` 둘째 줄부터 |
+| `town-office` | V2 낮 | `br_cat_bond_03` |
+| `town-garage` | V2 낮 | `c1p05_ep3`, `c1p05_ep3_l15`, `br_newt_bond_02` |
+| `town-gate` | V4 낮 | `c02p04_watch` |
+| `town-square` | V5 낮 | `ending2`에서 추모비를 옮긴 다음 줄부터 |
+
+![적용 전후 1](../../art-concepts/br-town/five-stages/boards/applied-story-1.webp)
+
+![적용 전후 2](../../art-concepts/br-town/five-stages/boards/applied-story-2.webp)
+
+- `br_p02_chief`·`br_p02_familiar_face`는 #732 표에 없었지만 같은 시기의 같은 마당이라 함께 바꿨다. 두지 않으면 완성된 광장과 빈 마당이 번갈아 나온다.
+- `raid_form`의 마지막 줄은 같은 밤의 대사인데 낮 광장이 나와 모닥불 앞으로 맞췄다.
+- `c1p02_town_crater`는 #732 표에 있었지만 그대로 두었다. 과녁이 날아간 장면인데 새 그림에는 멀쩡한 과녁이 보인다.
+- 후일담 국밥집은 맞는 장면이 없어 제품에 넣지 않았다.
