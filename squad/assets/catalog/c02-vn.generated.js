@@ -4272,7 +4272,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "나비가 마을 어귀에 앉아 있었다.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-gate",
               "actors": [
                 {
                   "who": "nabi",
@@ -4287,7 +4287,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "sprite",
             "text": "자?",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-gate",
               "actors": [
                 {
                   "who": "nabi",
@@ -4308,7 +4308,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "…경계 중.",
             "framing": "upper",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-gate",
               "actors": [
                 {
                   "who": "nabi",
@@ -4323,7 +4323,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "sprite",
             "text": "눈 감고?",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-gate",
               "actors": [
                 {
                   "who": "nabi",
@@ -4344,7 +4344,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "…얘가 보고 있어.",
             "framing": "upper",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-gate",
               "actors": [
                 {
                   "who": "nabi",
@@ -4359,7 +4359,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "강아지 콩이도 자고 있었다.",
             "visual": {
-              "background": "town-plaza",
+              "background": "town-gate",
               "actors": [
                 {
                   "who": "nabi",
@@ -9120,7 +9120,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "여기면 매일 닦을 수 있어.",
             "framing": "upper",
             "visual": {
-              "background": "town-memorial",
+              "background": "town-square",
               "actors": [
                 {
                   "who": "sprite",
@@ -9135,7 +9135,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "쪽지가 실종 보고서를 꺼냈다.",
             "visual": {
-              "background": "town-memorial",
+              "background": "town-square",
               "actors": [
                 {
                   "who": "cat",
@@ -9150,7 +9150,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "이제 실종이 아니시잖아요. 주민 명부로 옮길게요.",
             "framing": "upper",
             "visual": {
-              "background": "town-memorial",
+              "background": "town-square",
               "actors": [
                 {
                   "who": "cat",
@@ -9165,7 +9165,7 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "주민 명부에 내 이름이 적혔다.",
             "visual": {
-              "background": "town-memorial"
+              "background": "town-square"
             }
           },
           {

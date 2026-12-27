@@ -1011,23 +1011,36 @@
 #heroDeck .formation-face, .ld-opt .formation-face { --formation-size:32px !important; }
 @media (prefers-reduced-motion:reduce) { .formation-face-play { display:none; } }
 
-/* B안: 실제 진행 단계의 정지 배경 한 장만 표시. 지도·좌표나 새 진행 상태 없음. */
+/* 모래 고개 홈 배경: 단계와 때에 맞는 정지 그림 한 장. 그림은 townview.js가 settlementart.villagePlate로 고른다. */
 #scrTown[data-static-village] #townWorld {
-  --town-stage-art:var(--product-assets-town-v1);
-  background:var(--town-stage-art) center / cover no-repeat #16142b;
-  overflow:hidden;pointer-events:none;
+  --town-stage-art:var(--product-assets-town-home-v1-day);
+  background:#16142b;overflow:hidden;pointer-events:none;
 }
-#scrTown[data-static-village][data-tier="wood"] #townWorld { --town-stage-art:var(--product-assets-town-v2); }
-#scrTown[data-static-village][data-tier="stone"] #townWorld { --town-stage-art:var(--product-assets-town-v3); }
-#scrTown[data-static-village][data-tier="steel"] #townWorld { --town-stage-art:var(--product-assets-town-v4); }
-/* 사용자 지정 V1/V2 크롭을 화면 비율 때문에 다시 자르지 않는다. */
-#scrTown[data-static-village]:is([data-tier="tent"],[data-tier="wood"]) #townWorld { background:#16142b; }
-#scrTown[data-static-village][data-tier="tent"] #townWorld { --town-stage-ratio:590 / 860; }
-#scrTown[data-static-village][data-tier="wood"] #townWorld { --town-stage-ratio:765 / 982; }
+#scrTown[data-static-village] #townWorld::before {
+  content:"";position:absolute;left:50%;width:100%;height:auto;aspect-ratio:var(--town-stage-ratio);
+  background:var(--town-stage-art) center / cover no-repeat;
+}
+/* 피난 캠프·고갯마을은 전체가 보이게 가운데 둔다. */
+#scrTown[data-static-village][data-tier="tent"] #townWorld { --town-stage-ratio:733 / 1071; }
+#scrTown[data-static-village][data-tier="wood"] #townWorld { --town-stage-ratio:781 / 1005; }
 #scrTown[data-static-village]:is([data-tier="tent"],[data-tier="wood"]) #townWorld::before {
-  content:"";position:absolute;top:50%;left:50%;
-  width:100%;height:auto;max-height:100%;aspect-ratio:var(--town-stage-ratio);
-  transform:translate(-50%,-50%);
-  background:var(--town-stage-art) center / contain no-repeat;
+  top:50%;max-height:100%;transform:translate(-50%,-50%);
   mask-image:linear-gradient(transparent,#000 12%,#000 94%,transparent);
 }
+/* 고갯읍부터는 화면 너비에 맞추고 위에 붙인다. 아래쪽 성문과 상점이 출격 단추 위로 보인다. */
+#scrTown[data-static-village]:is([data-tier="stone"],[data-tier="steel"],[data-tier="city"]) #townWorld { --town-stage-ratio:664 / 1182; }
+#scrTown[data-static-village]:is([data-tier="stone"],[data-tier="steel"],[data-tier="city"]) #townWorld::before {
+  /* 짧은 화면은 아래 조작 영역에 가려질 만큼만 하늘을 덜어 낸다. */
+  top:0;transform:translate(-50%,clamp(-24%,calc(100dvh - 100% - 148px),0px));
+  mask-image:linear-gradient(#000 92%,transparent);
+}
+/* 노을 원화가 없는 단계는 불 켜진 밤 그림에 노을빛을 덧입힌다. 지평선 높이는 단계마다 다르다. */
+#scrTown[data-static-village] #townWorld[data-glow]::before {
+  background:
+    linear-gradient(#ff8a4c66,#ff9a5a55),
+    linear-gradient(#3c2a66,#a03e5a calc(var(--town-horizon) * .55),#e0703a var(--town-horizon),#4a2230 calc(var(--town-horizon) * 1.35),#1d1016 55%,#120a10),
+    var(--town-stage-art) center / cover no-repeat;
+  background-blend-mode:soft-light,screen;
+}
+#scrTown[data-static-village] #townWorld { --town-horizon:18%; }
+#scrTown[data-static-village][data-tier="wood"] #townWorld { --town-horizon:32%; }

@@ -238,12 +238,12 @@ condition: "joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(d
 requiredJoins: ["nabi"]
 requiredSeen: ["dawn2_2"]
 cycleLStars: "C2-P05 공개 이후/순찰; 기존 s 유지"
-location: "광장/열린 휴식 자리"
+location: "밤의 마을 감시탑 위"
 cast: ["nabi","cmd","narr"]
-purpose: "아무 일도 없어"
-conflictActionDecision: ["자리를 옮길 때마다 나비가 따라옴","이유를 묻자 그냥 옆에 있고 싶다고 말함","소매를 잡고 십 분만 있자고 함"]
-lines: [{"who":"narr","text":"자리를 옮겼다. 나비가 따라왔다."},{"who":"narr","text":"한 번 더 옮겼다. 나비가 또 따라왔다."},{"who":"narr","text":"뒤를 돌아봤다."},{"who":"nabi","text":"……"},{"who":"cmd","text":"……"},{"who":"nabi","text":"왜?"},{"who":"narr","text":"고개를 갸웃했다."},{"who":"nabi","text":"아무 일도 없어."},{"who":"nabi","text":"그냥 네 옆에 있고 싶어서."},{"who":"narr","text":"나비가 옆에 앉아 눈을 감았다. 옅게 웃었다."},{"who":"narr","text":"일어나려는데 소매가 잡혀 있었다."},{"who":"nabi","text":"……십 분만."},{"who":"narr","text":"한 시간이 지났다."}]
-cue: "그릴 순간: “……십 분만.” / 화면: 옆에 기대 눈을 감은 나비. 손이 내 소매 끝을 쥐고 있다 / 표정: 졸린 얼굴에 옅은 웃음 / 주의: 지휘관은 소매까지만. 끌어안는 구도 금지. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
+purpose: "귀찮은 걸 싫어하는 나비가 옆에 있으려고 스스로 움직인다. 교대할 사람이 없던 초소와 달리 이제는 맡기고 눈을 감는다"
+conflictActionDecision: ["귀찮은 걸 싫어하는 나비가 감시탑까지 따라 올라옴","그냥 옆에 있고 싶다고 말함","교대할 사람이 생겨 처음으로 마음 놓고 눈을 감음"]
+lines: [{"who":"narr","text":"밤 당번을 서러 감시탑에 올랐다. 계단이 길었다."},{"who":"narr","text":"뒤에서 발소리가 따라 올라왔다. 나비였다."},{"who":"nabi","text":"……"},{"who":"cmd","text":"……"},{"who":"narr","text":"무슨 일이냐는 듯 쳐다봤다."},{"who":"nabi","text":"아무 일도 없어."},{"who":"nabi","text":"그냥 네 옆에 있고 싶어서."},{"who":"narr","text":"나비가 어둠 속을 한 번 훑어보고는 난간에 등을 기댔다."},{"who":"nabi","text":"초소에선 제대로 자 본 적 없어."},{"who":"nabi","text":"교대할 사람이 없었거든."},{"who":"narr","text":"나비가 나를 봤다."},{"who":"nabi","text":"지금은 너 있잖아."},{"who":"narr","text":"나비가 눈을 감았다. 내 소매가 잡혀 있었다."},{"who":"nabi","text":"……십 분만."},{"who":"narr","text":"해가 떴다."}]
+cue: "그릴 순간: “……십 분만.” / 화면: 밤 감시탑 위. 난간에 등을 기대고 눈을 감은 나비, 옆에 세워 둔 저격총. 손이 내 소매 끝을 쥐고 있다. 뒤로 멀리 마을 불빛 / 표정: 처음 보는 편안한 얼굴, 옅은 웃음 / 주의: 지휘관은 소매까지만. 끌어안는 구도 금지. 벤치 그림으로 바꾸지 않는다. 총은 안전하게 세워 둔다. 공통 규격과 참조 그림은 art-concepts/bond-cg/README.md."
 estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "이동 애니메이션/침묵 UI 미지원 시 한 컷+compact. 엔딩2 이후도 현재 우정으로 성립. 지휘관의 새 발화 없음."

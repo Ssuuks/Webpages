@@ -29,6 +29,7 @@
 | `speakerFace` |  |  |  |
 | `speakerLine` | 공개 |  | 대사 한 줄: 얼굴 · 이름 · 말 |
 | `stopWaiting` |  |  |  |
+| `villagePlate` | 공개 |  | 마을 단계와 때에 맞는 배경 { art: 등록 번호, glow: 노을빛을 덧입힐지 } |
 | `warmBusts` | 공개 |  | 곧 보일 표정의 모션을 한 장씩 미리 받는다 |
 | `watchMotions` |  |  |  |
 
@@ -42,5 +43,4 @@
 | `RAID_GATES` | 공개 |  |  |
 | `SCENE_ART` | 공개 |  | Background keys resolve to assets/town/story-.webp |
 | `SCENE_CUTS` | 공개 |  | Cut at the original manuscript line index, before optional lines are filtered |
-| `VILLAGE_ART` | 공개 |  | First settlement plate (settlement.css --town-stage-art) |
 | `VILLAGE_UI_ART` | 공개 |  | Existing SSD icon slots: four bottom tabs and three upgrade rows |
