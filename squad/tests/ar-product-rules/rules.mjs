@@ -190,7 +190,7 @@ test('설계도 안내: 이번 장에서 아직 막을 수 있는 밤만 가리�
   assert.deepEqual(G.blueprintFrom(first, 'tower'), { c: 1, k: 7, chance: false });     // 아직 안 온 밤
   const seven = at(G.RAID_AT[6]);
   assert.deepEqual(G.blueprintFrom(seven, 'tower'), { c: 1, k: 7, chance: false });
-  assert.deepEqual(G.blueprintFrom(seven, 'sandbag'), { c: 2, k: 1, chance: false });   // 자동으로 막았거나 지나간 밤
+  assert.deepEqual(G.blueprintFrom(seven, 'sandbag'), { c: 2, k: 1, chance: false });   // 막지 않고 지나간 밤
   seven.raid.done[C.raidL(7)] = 'auto';
   assert.deepEqual(G.blueprintFrom(seven, 'tower'), { c: 2, k: 7, chance: false });
   // 2장: 지나간 밤의 설계도는, 설계도를 이미 가진 남은 밤에서만 확률로 나온다

@@ -32,7 +32,7 @@ const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt
 const bpFrom = (d, id) => {
   const at = blueprintFrom(d, id);
   const how = !at.c ? `1 · 2장 ${at.k}번째 밤이 모두 지나감`
-    : `${at.c > 1 ? `${at.c}장 ` : ''}${at.k}번째 밤 행렬 직접 막기${at.chance ? ` · ${Math.round(100 * GUARD.reward.bpAgain)}% 확률로 하나` : ''}`;
+    : `${at.c > 1 ? `${at.c}장 ` : ''}${at.k}번째 밤 행렬 방어 성공${at.chance ? ` · ${Math.round(100 * GUARD.reward.bpAgain)}% 확률로 하나` : ''}`;
   return `${BP[id].name} 설계도 필요 — ${how}`;
 };
 
@@ -149,9 +149,10 @@ export function createRaidView(ctx) {
       box.append(el('h3', '', '유리한 분대'), row); s.append(box);
     }
     const rw = raidReward(d, r.c, r.k), ul = list(s, '막으면 받는 것');
+    // 설계도는 어느 방법으로 막아도 같다
+    if (rw.bp === 'chance') li(ul, `새 설계도 (${Math.round(100 * GUARD.reward.bpAgain)}% 확률)`);
+    else if (rw.bp) li(ul, `${BP[rw.bp].name} 설계도${rw.bp === 'megaphone' ? ' — 홀린 주민을 더 넓게 맞아요' : ''}`);
     li(ul, `직접 막기: ${rewardText(rw)}`);
-    if (rw.bp === 'chance') li(ul, `직접 막기: 새 설계도 (${Math.round(100 * GUARD.reward.bpAgain)}% 확률)`);
-    else if (rw.bp) li(ul, `직접 막기: ${BP[rw.bp].name} 설계도${rw.bp === 'megaphone' ? ' — 홀린 주민을 더 넓게 맞아요' : ''}`);
     if (autoOpen(d)) li(ul, `자동 방어: ${rewardText(sideReward(d, r.c, r.k, 'auto', B))}`);
     const open = classReward(d, r.k);
     if (open.length) li(ul, `새 분대: ${open.map((x) => x.name).join(' · ')}`);

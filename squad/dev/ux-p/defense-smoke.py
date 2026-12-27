@@ -111,6 +111,7 @@ def check(page):
     expect(loc('#scrRaidRes')).to_be_visible()
     shot('auto-result')
     if not loc('#rrTitle.won').count():return
+    expect(loc('#rrBody')).to_contain_text('감시탑 설계도를 얻었어요')   # 자동으로 막아도 그 밤의 설계도
     loc('#rrTown').tap(); page.wait_for_timeout(900)
     talk('#scrTown'); page.wait_for_timeout(900); talk('#scrTown')
     page.evaluate("()=>{document.querySelector('#scrNotice').hidden=true}")   # 한꺼번에 지나온 레벨의 해금 안내
