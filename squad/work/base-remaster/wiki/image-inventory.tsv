@@ -644,7 +644,7 @@ file:squad/art-concepts/bond-cg/focus/boards/bori-bond03.webp		art-source-tree	5
 file:squad/art-concepts/bond-cg/focus/boards/bori.webp		art-source-tree	156b0968e31797198d06a54dad366633b200f0d4	-
 file:squad/art-concepts/bond-cg/focus/boards/cat.webp		art-source-tree	e56a733cb4e354234a348a40d5c793c3fc92f8a1	-
 file:squad/art-concepts/bond-cg/focus/boards/click-bond03.webp		art-source-tree	9a550956727e8ef4f2ea3cc55c0b80fdd3f06ad9	-
-file:squad/art-concepts/bond-cg/focus/boards/click.webp		art-source-tree	de718839a269a5e13549a2ff3b1fec104382eb9c	-
+file:squad/art-concepts/bond-cg/focus/boards/click.webp		art-source-tree	33d6a67b5329af311a27adb750972fa2c5f5c830	-
 file:squad/art-concepts/bond-cg/focus/boards/eutteum.webp		art-source-tree	de37142b6016c9b99385279412954cdfafbcda71	-
 file:squad/art-concepts/bond-cg/focus/boards/fox-bond01.webp		art-source-tree	34b26ed8be90359b63643473036f28c2ac80e08b	-
 file:squad/art-concepts/bond-cg/focus/boards/fox.webp		art-source-tree	b945247f646a281bb51ba69a4d6f700c84e6767c	-
@@ -712,6 +712,7 @@ file:squad/art-concepts/bond-cg/v02/br_click_bond_01-v02.jpg		art-source-tree	3e
 file:squad/art-concepts/bond-cg/v02/br_click_bond_02-v02.jpg		art-source-tree	737656f7e6ffbde04ceb3143ba2338c8642eda98	-
 file:squad/art-concepts/bond-cg/v02/br_click_bond_03-v02.png		art-source-tree	387703fd509e7826f8e56d1db6df0bbb01c59715	-
 file:squad/art-concepts/bond-cg/v02/br_click_bond_04-v02.jpg		art-source-tree	2dea001223749fe927ac3561a49750c9bb02f22e	-
+file:squad/art-concepts/bond-cg/v02/br_click_bond_05-v02.jpg		art-source-tree	4e0d719100c8fc18ad78c5ecde6f3747dd8b63c8	-
 file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_01-v02.jpg		art-source-tree	8f80ac1946d6d38fe581089357b7e1a0b7118665	-
 file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_02-v02.jpg		art-source-tree	7901a1abd089ac9c30bee53d8f1607e1f04e0f49	-
 file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_03-v02.png		art-source-tree	f49f79bffa77437cf36194b801b767ee504c6a75	-
@@ -2232,7 +2233,7 @@ file:squad/assets/town/story-click-bond01.webp	approved:scene.br_click_bond_01.c
 file:squad/assets/town/story-click-bond02.webp	approved:scene.br_click_bond_02.cg.main,delivery:ap-vn.cg.click-bond02.5ac62b5aa03a,product.assets.town.story-click-bond02	product-export	8cde372dfeab57870c465a03f956e86388a534ce	delivery:ap-vn.cg.click-bond02.5ac62b5aa03a
 file:squad/assets/town/story-click-bond03.webp	approved:scene.br_click_bond_03.cg.main,delivery:ap-vn.cg.click-bond03.9fd7d10e909c,product.assets.town.story-click-bond03	product-export	ff14ba87b735852a27f49b3275c82be3fa3648b5	delivery:ap-vn.cg.click-bond03.9fd7d10e909c
 file:squad/assets/town/story-click-bond04.webp	approved:scene.br_click_bond_04.cg.main,delivery:ap-vn.cg.click-bond04.204853b8e5ac,product.assets.town.story-click-bond04	product-export	368e82b0a98ee6755bfc7bfd36f207aa91d7f73c	delivery:ap-vn.cg.click-bond04.204853b8e5ac
-file:squad/assets/town/story-click-bond05.webp	approved:scene.br_click_bond_05.cg.main,delivery:ap-vn.cg.click-bond05.e819ba482cfa,product.assets.town.story-click-bond05	product-export	9dd5692833851e0e3fb4cc1d23df6f403e87666d	delivery:ap-vn.cg.click-bond05.e819ba482cfa
+file:squad/assets/town/story-click-bond05.webp	approved:scene.br_click_bond_05.cg.main,delivery:ap-vn.cg.click-bond05.e819ba482cfa,product.assets.town.story-click-bond05	product-export	7ac400a6dff4c1ff66c7a4357ac9b37a41e83970	delivery:ap-vn.cg.click-bond05.e819ba482cfa
 file:squad/assets/town/story-dawn.webp	product.assets.town.story-dawn	product-export	ab471ad2131fb4485b88765ca909c343779a316c	current:assets/town/story-dawn.webp
 file:squad/assets/town/story-eutteum-bond01.webp	approved:scene.br_eutteum_bond_01.cg.main,delivery:ap-vn.cg.eutteum-bond01.c4d3faa6af55,product.assets.town.story-eutteum-bond01	product-export	00b892e7504c652a3fce44f22cc6eb636d458160	delivery:ap-vn.cg.eutteum-bond01.c4d3faa6af55
 file:squad/assets/town/story-eutteum-bond02.webp	approved:scene.br_eutteum_bond_02.cg.main,delivery:ap-vn.cg.eutteum-bond02.33f0ec0c3cb0,product.assets.town.story-eutteum-bond02	product-export	a8e7d2b9bcb898e17951898335efc005a3cb0867	delivery:ap-vn.cg.eutteum-bond02.33f0ec0c3cb0

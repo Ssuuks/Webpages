@@ -52,14 +52,5 @@
     "changedBeforeEncoding": 0,
     "protectedPSNR": 41.99,
     "protectedMAE": 1.247
-  },
-  "click-bond05": {
-    "bytes": 420430,
-    "sha256": "5ff9d8986c532b52c9716171840d2b1a98fe11c2cd8b16693acdc7fb3a82de24",
-    "gitBlobSha": "9dd5692833851e0e3fb4cc1d23df6f403e87666d",
-    "protectedPixels": 1074980,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 41.99,
-    "protectedMAE": 1.233
   }
 }
