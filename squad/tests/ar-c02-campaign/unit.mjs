@@ -70,6 +70,10 @@ test('full upgrades standing still lose to the gate-keepers that were made to hi
     assert.ok(run(null).won,`L${L} ${weapon} moving`);
   }
 });
+// 2026-12-27: L59 carried an ease that its map-type build never read.
+test('an eased road is only named on stages that read it',()=>{
+  for(let L=1;L<=90;L++)if(c02RoadHp(L)<1.2+.3*(L-1)/89-1e-9)assert.ok(!C02_MAP_TYPES[c02StageAt(L).id],`L${L} is a map-type stage`);
+});
 test('C02 targeted tuning changes only declared encounters and preserves donor geometry',()=>{
   // 42 (2026-12-26, v2.152.0): both cells of one row cost troops, and a squad without upgrades fell there.
   const expected={20:21,38:69,41:76,42:77,44:79,45:81,85:110,90:115};

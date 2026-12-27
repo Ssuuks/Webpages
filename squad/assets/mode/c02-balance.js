@@ -18,7 +18,7 @@ export const C02_GEAR=Object.freeze({start:20,fire:20}),C02_START=52;
 const across=(L,a,b)=>a+(b-a)*(L-1)/89;
 /** Road HP against the donor road, whose foes were fitted to 32 troops and fire 10. Less than the full rise in fire: the roads stay passable for a
  *  squad that has bought little, and the bosses ask for the upgrades. EASE: roads where one early row decided the run. */
-const ROAD_EASE=Object.freeze({29:.6,32:.5,38:.64,44:.75,46:.75,52:.52,59:.75,62:.8,64:.7,68:.6,69:.85,75:.6,77:.6,79:.43,84:.85,85:.43,90:.7});
+const ROAD_EASE=Object.freeze({29:.6,32:.5,38:.64,44:.75,46:.75,52:.52,62:.8,64:.7,68:.6,69:.85,75:.6,77:.6,79:.43,84:.85,85:.43,90:.7});
 export const c02RoadHp=L=>across(L,1.2,1.5)*(ROAD_EASE[L]??1);
 /** Per stage: [troops in front of the boss that stars are counted from, boss HP multiplier]. Fitted by bots with that squad: gate-keepers 11-15 s,
  *  region bosses 19-25 s, the last parade 20 s. The only boss HP rule on top of the shared V3 road scale. */
