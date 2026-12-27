@@ -93,3 +93,49 @@ export function tuneC02Stage(level){
   }
   return scaled(out);
 }
+// C02 route roster: reuse already shipped foe abilities and art. The selected
+// ordinary body is replaced, not appended: road HP, body count and gates stay fitted.
+// Stable C02 stage IDs and donor body IDs make changes explicit; stale donors fail loudly.
+export const C02_FOE_REPLACEMENTS = Object.freeze({
+  'C02-P02:3': {id:31, from:'grunt', to:'officer', speed:1.5},
+  'C02-P02:7': {id:33, from:'grunt', to:'officer', speed:1.5},
+  'C02-P02:8': {id:22, from:'grunt', to:'healer', speed:2},
+  'C02-P03:6': {id:25, from:'grunt', to:'leap', speed:3.2},
+  'C02-P03:8': {id:29, from:'grunt', to:'leap', speed:3.2},
+  'C02-P03:11':{id:22, from:'grunt', to:'healer', speed:2},
+  'C02-P04:3': {id:13, from:'grunt', to:'mole', speed:3.2},
+  'C02-P04:7': {id:26, from:'grunt', to:'mole', speed:3.2},
+  'C02-P05:2': {ids:[9,22], from:'spit', to:'cannon', speed:1.5},
+  'C02-P05:3': {id:70, from:'spit', to:'cannon', speed:1.5},
+  'C02-P05:6': {ids:[7,62], from:'spit', to:'cannon', speed:1.5},
+  'C02-P05:7': {id:65, from:'spit', to:'cannon', speed:1.5},
+  'C02-P05:8': {ids:[33,61], from:'spit', to:'cannon', speed:1.5},
+  'C02-P05:12':{id:4, from:'spit', to:'cannon', speed:1.5},
+  'C02-P05:13':{ids:[16,63], from:'spit', to:'cannon', speed:1.5},
+  // A thief stands before an optional positive add cell; another valid gain
+  // lane must remain. Never put one at a forced (only good) gate.
+  'C02-P06:3': {id:21, from:'grunt', to:'thief', speed:0, gate:{id:19,cell:2,value:19}},
+  'C02-P06:9': {id:13, from:'grunt', to:'thief', speed:0, gate:{id:21,cell:1,value:6}},
+});
+for(const plan of Object.values(C02_FOE_REPLACEMENTS)){if(plan.gate)Object.freeze(plan.gate);if(plan.ids)Object.freeze(plan.ids);Object.freeze(plan);}
+export function reuseC02Foes(level){
+  const plan=C02_FOE_REPLACEMENTS[level.stageId];
+  if(!plan)return level;
+  if(level.cycle!==2)throw new Error('C02 foe plan outside chapter 2');
+  const replacements=new Map();
+  for(const id of plan.ids??[plan.id]){
+    const row=level.foes.find(f=>f.id===id);
+    if(!row||row.elite||row.kind!==plan.from||row.z>=level.arenaZ)
+      throw new Error('Unexpected C02 foe donor for '+level.stageId);
+    let replacement={...row,elite:plan.to,spd:plan.speed};
+    if(plan.gate){
+      const g=level.rows.find(r=>r.id===plan.gate.id),c=g?.cells[plan.gate.cell];
+      const safe=g?.cells.some((other,i)=>i!==plan.gate.cell&&(other.op==='add'&&other.v>0||other.op==='mul'&&other.v>1));
+      if(!c||c.op!=='add'||c.v!==plan.gate.value||!safe||g.z>=level.arenaZ)
+        throw new Error('Unexpected C02 thief gate for '+level.stageId);
+      replacement={...replacement,x:(c.x0+c.x1)/2,z:g.z-3,home:0,homeDist:0};
+    }
+    replacements.set(row.id,replacement);
+  }
+  return {...level,foes:level.foes.map(f=>replacements.get(f.id)??f).sort((a,b)=>a.z-b.z||a.id-b.id)};
+}
