@@ -201,6 +201,28 @@ test('a squad joins by itself the moment its night is held; a new guard starts e
  syncRaid(existing);assert.ok(existing.guard.open.includes('sniper'));assert.equal(existing.guard.units[0].cls,'sniper');
 });
 
+test('a place that opens later is taken once by a waiting squad; a squad sent to wait stays waiting',async()=>{
+ const {syncRaid,unitsOut,unitSlots}=await import('../../assets/guard.js');
+ const {autoCalc}=await import('../../assets/defense.js');
+ const unit=(id,cls,out)=>({id,cls,grade:2,out}),units=[unit('u1','sniper',false),unit('u2','heavy',true),unit('u3','engineer',true),unit('u4','medic',false)];
+ const names=d=>unitsOut(d).map(u=>u.cls),grow=d=>Object.assign(structuredClone(d),{maxL:116,endSeen:1,cyc:{2:{maxL:1}}});
+ const first=village({L:80,open:units.map(u=>u.cls),units:structuredClone(units)});
+ syncRaid(first);assert.equal(unitSlots(first),2);assert.deepEqual(names(first),['heavy','engineer'],'full: the choice stays');
+ const second=grow(first);assert.equal(unitSlots(second),3);assert.deepEqual(names(second),['heavy','engineer']);
+ syncRaid(second);assert.deepEqual(names(second),['sniper','heavy','engineer'],'the grown place is filled');
+ // The player sends one to wait: a reload, a finished stage and automatic defense keep it, and the shown chance is the one that rolls.
+ for(const u of second.guard.units)u.out=u.cls==='heavy';
+ const shown=autoCalc(second,2,1).p;
+ for(let i=0;i<3;i++)assert.equal(syncRaid(second),false);
+ assert.deepEqual(names(second),['heavy']);assert.equal(autoCalc(second,2,1).p,shown);
+ // Growth fills only the places that grew: the one emptied before stays empty.
+ const benched=structuredClone(first);for(const u of benched.guard.units)u.out=u.cls==='engineer';
+ const grown=grow(benched);syncRaid(grown);assert.deepEqual(names(grown),['sniper','engineer']);
+ // A save from before this record: remember the count, change nobody.
+ const all=[...units,unit('u5','scout',false)],old=grow(village({L:80,open:all.map(u=>u.cls),units:structuredClone(all)}));
+ syncRaid(old);assert.deepEqual(names(old),['heavy','engineer']);assert.equal(syncRaid(old),false);
+});
+
 test('C01 sniper and rocket cages follow their hero and precede the village squad',async()=>{
   const {prepareCampaignStageDefinition}=await import('../../assets/mode/campaign-stage-definition.js');
   const first={};
