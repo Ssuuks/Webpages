@@ -44,7 +44,17 @@
 | 진지 | [sprite-thigh-serious-v09-canon.webp](sprite-thigh-serious-v09-canon.webp) |
 | 대표 | [sprite-thigh-signature-v09-canon.webp](sprite-thigh-signature-v09-canon.webp) |
 
-허벅지선 GIF는 각 정지 원화로 별도 생성; 기존 전신 모션에서 자르지 않으며 기존 제품 적용은 유지.
+허벅지선 GIF도 각 정지 원화로 별도 생성하여 2026-12-27 09:55 KST 완본 승인. 기존 전신 모션에서 자르지 않았고 기존 제품 적용은 유지.
+
+| 표정 | 승인 모션 저장소 표시 참조 |
+|---|---|
+| 기본 | [sprite-thigh-base-v09-motion-v01-canon.webp](sprite-thigh-base-v09-motion-v01-canon.webp) |
+| 기쁨 | [sprite-thigh-happy-v09-motion-v01-canon.webp](sprite-thigh-happy-v09-motion-v01-canon.webp) |
+| 슬픔 | [sprite-thigh-sad-v09-motion-v01-canon.webp](sprite-thigh-sad-v09-motion-v01-canon.webp) |
+| 진지 | [sprite-thigh-serious-v09-motion-v01-canon.webp](sprite-thigh-serious-v09-motion-v01-canon.webp) |
+| 대표 | [sprite-thigh-signature-v09-motion-v01-canon.webp](sprite-thigh-signature-v09-motion-v01-canon.webp) |
+
+360×360, 30프레임, 각 100ms, 3초 반복. 150프레임 무손실 알파·타이밍 일치 확인. Gemini 원본 GIF 및 승인 무손실 WebP/검수 GIF는 Drive 개인 보관소에 보존.
 
 ## 대화용 초상
 
