@@ -71,6 +71,12 @@ def check(page):
     loc('#raidBand').tap()
     expect(loc('#rdAutoOdds')).to_contain_text('막을 확률')
     shot('late-night','#scrRaid')
+    expect(loc('#rdBody .rd-good [data-state="wait"]')).to_have_text('정찰조 대기')
+    tops=[]   # 탭을 바꿔도 탭 줄은 제자리, 목록과 자동 방어 사이는 8px
+    for panel in ['units','facs','night']:
+        loc(f'#rdTabs [data-panel="{panel}"]').tap(); tops.append(loc('#rdTabs').bounding_box()['y'])
+        assert loc('#rdAuto').evaluate("b=>b.getBoundingClientRect().top-document.querySelector('#rdScroll').getBoundingClientRect().bottom")>=8
+    assert max(tops)-min(tops)<1,tops
     for key in ['guard','gear','folk']:
         loc(f'#scrRaid .raid-readiness [data-about="{key}"]').tap(); expect(loc('#resourceHint')).to_be_visible()
     shot('late-folk'); loc('#rdTitle').tap(); expect(loc('#resourceHint')).to_be_hidden()
@@ -78,11 +84,14 @@ def check(page):
     picks=loc('#rdBody .rd-pick')
     expect(loc('#rdBody .rd-pick[aria-pressed="true"]')).to_have_count(2)
     assert picks.first.evaluate("""b=>{
-      const buy=b.parentElement.querySelector('.buy');
-      return b.offsetHeight>=48 && Math.abs(b.getBoundingClientRect().top-buy.getBoundingClientRect().top)<2;
+      // 출전 체크는 이름 줄에 있고, 목록을 열자마자 보인다
+      const r=b.getBoundingClientRect(),view=document.querySelector('#rdScroll').getBoundingClientRect(),buy=b.parentElement.querySelector('.buy').getBoundingClientRect();
+      return r.height>=48 && r.bottom<=view.bottom && r.bottom<=buy.top+1;
     }""")
+    expect(loc('#rdBody .rd-slots')).to_contain_text('출전 2/2')
     picks.first.tap(); page.wait_for_timeout(500)
     expect(loc('#rdBody .rd-pick[aria-pressed="true"]')).to_have_count(1)
+    expect(loc('#rdBody .rd-slots')).to_contain_text('출전 1/2')
     shot('late-units','#scrRaid')
     loc('#rdTabs [data-panel="facs"]').tap()
     for _ in range(12):

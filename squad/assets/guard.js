@@ -6,7 +6,7 @@
    판 규칙(core.js)은 읽기만 한다(행렬 판 · 표 · 경보 레벨). */
 import { RAID, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, levelTag } from './core.js';
 import { townPop, RESCUE } from './town.js';
-import { maxCycle, capStage } from './store.js';
+import { LAST_CAMPAIGN_CYCLE, maxCycle, capStage } from './store.js';
 import { BIOMES } from './roster.js';
 import { folkSize } from './mode/defense.js';
 import { worldOf, RAID_AT, midBossLabel, midBossOf } from './c1.js';
@@ -165,6 +165,15 @@ export function raidReward(d, c, k0, B = baseB(d)) {
     coin: Math.round(GUARD.reward.coin * B), parts: GUARD.reward.parts,
     bp: have ? (left ? 'chance' : '') : own.id, woke: raidFolk(d, c),
   };
+}
+/** 설계도 id를 얻을 다음 밤 { c, k, chance }. 그 밤이 이번 장에서 지나갔으면 다음 장의 같은 밤, 마지막 장이면 이미 가진 설계도의 남은 밤(확률). 더 없으면 c = 0. */
+export function blueprintFrom(d, id) {
+  const own = BLUEPRINTS.findIndex((b) => b.id === id) + 1, c = raidCycle(d), due = raidDue(d), top = raidTop(d, c);
+  const left = (k) => k > top || due?.k === k;   // 이번 장에서 아직 막을 수 있는 밤
+  if (left(own)) return { c, k: own, chance: false };
+  if (c < LAST_CAMPAIGN_CYCLE) return { c: c + 1, k: own, chance: false };
+  const again = BLUEPRINTS.findIndex((b, i) => left(i + 1) && d.guard?.bp?.[b.id]) + 1;
+  return again ? { c, k: again, chance: true } : { c: 0, k: own, chance: false };
 }
 /* 판 하나의 기록(완벽 · 아슬아슬 · 우두머리 빨리). s = 끝난 방어전 상태 */
 export function raidRecord(s, n0) {

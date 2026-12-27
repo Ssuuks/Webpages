@@ -283,6 +283,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.ui.buttons.button-compact-navy": "./assets/ui/buttons/button-compact-navy.png",
   "product.assets.ui.buttons.button-primary-gold": "./assets/ui/buttons/button-primary-gold.png",
   "product.assets.ui.buttons.button-sortie-laurel": "./assets/ui/buttons/button-sortie-laurel.svg",
+  "product.assets.ui.controls.control-checkbox-checked": "./assets/ui/controls/control-checkbox-checked.png",
+  "product.assets.ui.controls.control-checkbox-unchecked": "./assets/ui/controls/control-checkbox-unchecked.png",
   "product.assets.ui.icons.icon-menu-campfire": "./assets/ui/icons/icon-menu-campfire.png",
   "product.assets.ui.icons.icon-roster-group-v01": "./assets/ui/icons/icon-roster-group-v01.png",
   "product.assets.ui.icons.icon-growth-progress-v01": "./assets/ui/icons/icon-growth-progress-v01.png",

@@ -42828,6 +42828,14 @@
       "source": "current:assets/ui/buttons/button-sortie-laurel.svg"
     },
     {
+      "id": "product.assets.ui.controls.control-checkbox-checked",
+      "source": "current:assets/ui/controls/control-checkbox-checked.png"
+    },
+    {
+      "id": "product.assets.ui.controls.control-checkbox-unchecked",
+      "source": "current:assets/ui/controls/control-checkbox-unchecked.png"
+    },
+    {
       "id": "product.assets.ui.icons.icon-menu-campfire",
       "source": "current:assets/ui/icons/icon-menu-campfire.png"
     },

@@ -182,6 +182,30 @@ test('방어전 글: 행렬 · 병과 · 설계도 · 시설 · 대사의 이름
   for (const id of ['guard', 'fort']) assert.equal(T.BUILDINGS.find((b) => b.id === id)?.opens, 'guard', id);
 });
 
+test('설계도 안내: 이번 장에서 아직 막을 수 있는 밤만 가리키고, 지나간 밤은 다음 장이나 확률로 안내한다', () => {
+  const at = (won) => { const d = S.defaults(); d.maxL = won + 1; D.syncDefense(d); return d; };
+  const first = at(G.RAID_AT[0]);
+  assert.deepEqual(G.raidDue(first).k, 1);
+  assert.deepEqual(G.blueprintFrom(first, 'sandbag'), { c: 1, k: 1, chance: false });   // 오늘 밤
+  assert.deepEqual(G.blueprintFrom(first, 'tower'), { c: 1, k: 7, chance: false });     // 아직 안 온 밤
+  const seven = at(G.RAID_AT[6]);
+  assert.deepEqual(G.blueprintFrom(seven, 'tower'), { c: 1, k: 7, chance: false });
+  assert.deepEqual(G.blueprintFrom(seven, 'sandbag'), { c: 2, k: 1, chance: false });   // 자동으로 막았거나 지나간 밤
+  seven.raid.done[C.raidL(7)] = 'auto';
+  assert.deepEqual(G.blueprintFrom(seven, 'tower'), { c: 2, k: 7, chance: false });
+  // 2장: 지나간 밤의 설계도는, 설계도를 이미 가진 남은 밤에서만 확률로 나온다
+  const two = cleared(1);
+  two.cyc = { 2: { maxL: C.raidL(3), cur: 1, stars: {}, best: {}, fails: {} } };
+  two.endSeen = 1;
+  D.syncDefense(two);
+  assert.deepEqual([G.raidDue(two).c, G.raidDue(two).k], [2, 3]);
+  assert.deepEqual(G.blueprintFrom(two, 'tower'), { c: 2, k: 7, chance: false });
+  assert.deepEqual(G.blueprintFrom(two, 'sandbag'), { c: 0, k: 1, chance: false });
+  two.guard.bp = { tower: 1 };
+  assert.deepEqual(G.blueprintFrom(two, 'sandbag'), { c: 2, k: 7, chance: true });
+  assert.equal(G.raidReward(two, 2, 7).bp, 'chance');
+});
+
 /* ---------- 의뢰 ---------- */
 test('의뢰 표: 레벨마다 글이 있고 처치 · 손실 이름이 모두 있다', () => {
   assert.deepEqual(Object.keys(Q.QUESTS).map(Number), Array.from({ length: Object.keys(Q.QUESTS).length }, (_, i) => i + 1));
