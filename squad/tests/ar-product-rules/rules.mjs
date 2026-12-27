@@ -263,3 +263,8 @@ test('sw.js · RULES.md 버전은 patch.js와 같고, 게임이 불러오는 모
   assert.ok(seen.size > 100, `${seen.size}개`);
   assert.deepEqual([...seen].filter((f) => !sw.includes(`'./${f}'`)), []);
 });
+
+ test('patch note groups contain no sparse slots after branch integration',async()=>{
+ const {PATCH}=await import('../../assets/patch.js');
+ for(const g of PATCH.groups){assert.ok(g?.title); assert.ok(Array.isArray(g.items)&&g.items.length>0);}
+ });

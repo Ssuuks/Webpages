@@ -23,6 +23,7 @@ CD-E04/E05-B BF — number gates (incl
 | `fieldShape` | 공개 |  | 가로 · 세로 크기를 충돌 판정용 원(하나 또는 여러 개)으로 바꾼다 |
 | `fillGate` |  |  | A full cell takes no more fire: shots fly on to what stands behind it (user decision 2026-12-25) |
 | `forwardMul` | 공개 |  | Forward speed factor of the pads under the squad (multiply) |
+| `gateCell` | 공개 |  | Read the same live gate value and bonuses for crossing and presentation, without consuming the row |
 | `gateShape` | 공개 |  | 게이트 한 칸의 충돌 모양 |
 | `gateWindow` | 공개 |  | R3: rows within the window spawn their shot-changed cells as hittable port bodies (allied fire changes the… |
 | `inRange` |  |  |  |

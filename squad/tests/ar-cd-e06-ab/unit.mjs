@@ -547,3 +547,33 @@ test('Moru receipt shares the detail skill shout and describes the live kit', as
   assert.match(joinCombatNotes('fox', 2, 3).skill, /47\.8%/, 'CD-HR2 2026-12-21: Lv10 cap 70%, Lv2 0.4778');
   assert.match(joinCombatNotes('fox', 2, 3).support, /17%/);
 });
+
+test('forward melee and sonic basics hold their cooldown for a target actually inside the cone',()=>{
+  for(const key of ['fox','newt','click']){
+    const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7}), ab='l2ability:ally-basic-'+key;
+    const d=C.l2.require('l2ability',ab).data;
+    const src=s.spawn(hr2spec('hero','ally',0,0,{abilities:[{ability:ab,auto:true}]}));
+    const side=s.spawn(hr2spec('foe','enemy',d.range.value*.6,.1));
+    s.step();
+    assert.equal(s.drainEvents().filter(e=>e.ab===ab&&e.type==='activate').length,0,key);
+    assert.equal(s.entity(side).hp,100,key);
+    const target=s.spawn(hr2spec('foe','enemy',0,2.5));
+    s.step();
+    assert.ok(s.entity(target).hp<100,key+' must hit on the first eligible tick');
+  }
+});
+
+test('Yeongcha intercepts an approaching enemy before it reaches the front line',()=>{
+  const b=make({stage:{speed:10,foes:[{...post,def:'bfoe:ab-contact',x:0,z:10}]},loadout:{hero:'bhero:newt'}});
+  let swing=null,bite=null;
+  for(let i=0;i<50&&!b.result();i++){
+    b.step();
+    for(const c of b.cues()){
+      if(c.kind==='heroBasicVfx'&&c.phase==='hit'&&swing===null)swing=b.view().tick;
+      if(c.kind==='contact'&&c.ok&&bite===null)bite=b.view().tick;
+    }
+  }
+  assert.ok(swing!==null,JSON.stringify({swing,bite}));
+  assert.ok(swing<=10,JSON.stringify({swing,bite}));
+  assert.ok(bite===null||swing<bite,JSON.stringify({swing,bite}));
+});

@@ -1,3 +1,4 @@
+import {deviceMotionQuery, deviceMotionReduced} from './motion-preference.js';
 // 마을 · 이야기 배경 · 방어전 화면이 쓰는 그림을 고른다.
 import {productImage, PRODUCT_IMAGE_ROLES} from './product-image-art.generated.js';
 import {VN_STILLS} from './vn-pose.js';
@@ -313,12 +314,13 @@ function formationClip(id) {
 }
 
 /** Same approved still for both formation screens; optional explicit play only in the detail pane. */
-export function formationPortrait(id, size, fallback, {detail=false,motion=true,name=id}={}) {
+export function formationPortrait(id, size, fallback, {detail=false,motion=true,ignoreDeviceMotion=()=>false,name=id}={}) {
   const src=Object.hasOwn(VN_STILLS,id)?VN_STILLS[id]:null;
   if(!src)return fallback;
   const clip=detail&&motion?formationClip(id):null;
-  const reduced=clip?window.matchMedia?.('(prefers-reduced-motion: reduce)'):null;
-  const playable=clip&&!reduced?.matches;
+  const reduced=clip?deviceMotionQuery():null;
+  const isReduced=()=>deviceMotionReduced(ignoreDeviceMotion(),!!reduced?.matches);
+  const playable=clip&&!isReduced();
   const frame=document.createElement(playable?'button':'span');
   frame.className='formation-face'+(detail?' formation-face--detail':'');
   frame.style.setProperty('--formation-size',size>1?'48px':'32px');
@@ -340,7 +342,7 @@ export function formationPortrait(id, size, fallback, {detail=false,motion=true,
   mark.className='formation-face-play';mark.setAttribute('aria-hidden','true');mark.textContent='▶';
   frame.append(mark);
   frame.addEventListener('click',async()=>{
-    if(reduced?.matches||document.hidden)return;
+    if(isReduced()||document.hidden)return;
     if(activeFormationMotion?.frame===frame){activeFormationMotion.stop();return;}
     activeFormationMotion?.stop();
     const shell=frame.closest('#scrHero'), controller=new AbortController();
@@ -349,24 +351,25 @@ export function formationPortrait(id, size, fallback, {detail=false,motion=true,
     function stop(){
       if(disposed)return;
       disposed=true;controller.abort();clearTimeout(timer);observer.disconnect();
-      reduced?.removeEventListener?.('change',stop);
+      reduced?.removeEventListener?.('change',onReduced);
       document.removeEventListener('visibilitychange',onVisibility);
       video?.remove();if(url)URL.revokeObjectURL(url);
       frame.classList.remove('formation-face--playing');frame.setAttribute('aria-label',label);
       if(activeFormationMotion?.frame===frame)activeFormationMotion=null;
     }
+    function onReduced(){if(isReduced())stop();}
     function onVisibility(){if(document.hidden)stop();}
     activeFormationMotion={frame,stop};frame.classList.add('formation-face--playing');
     frame.setAttribute('aria-label',name+' 합류 영상 정지');
     if(shell)observer.observe(shell,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});
-    reduced?.addEventListener?.('change',stop);
+    reduced?.addEventListener?.('change',onReduced);
     document.addEventListener('visibilitychange',onVisibility);
     timer=setTimeout(stop,8000);
     try {
       const res=await fetch(clip.clip,{signal:controller.signal});
       if(!res.ok)throw Error('motion load failed');
       const blob=await res.blob();
-      if(disposed||!frame.isConnected||shell?.hidden||reduced?.matches){stop();return;}
+      if(disposed||!frame.isConnected||shell?.hidden||isReduced()){stop();return;}
       url=URL.createObjectURL(blob);
       video=document.createElement('img');video.alt='';video.className='formation-face-motion';video.hidden=true;
       if(clip.cut)video.style.objectViewBox='inset(0 0 '+(100*clip.cut)+'% 0)';

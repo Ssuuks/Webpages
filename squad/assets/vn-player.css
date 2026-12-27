@@ -38,7 +38,9 @@
 .vn-actor.vn-listening{filter:brightness(.54) saturate(.76) drop-shadow(0 5px 10px #07121e44)}
 .vn-actor.vn-speaking{z-index:1}
 .vn[data-cast="2"] .vn-speaking{filter:brightness(1.05) drop-shadow(0 5px 10px #07121e44)}
-@media(prefers-reduced-motion:reduce){.vn-actor{transition:none}}
+@media(prefers-reduced-motion:reduce){
+ :where(:root:not(.ignore-system-reduced-motion)) .vn-actor {transition:none}
+}
 .vn .vn-toolbar,.vn .vn-log header{margin:0;padding:0;max-width:none}
 .vn:has(.vn-log:not([hidden])) :is(.vn-toolbar,.vn-panel,.vn-caption){visibility:hidden}
 .vn-toolbar{position:absolute;z-index:5;inset:var(--ssd-top) 4% auto;display:flex;justify-content:flex-end;gap:.3rem;align-items:center;pointer-events:none}

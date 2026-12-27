@@ -56,5 +56,5 @@ test('beveled saw: 128px transparent sprite, offline entry and reduced-motion fr
   const shell=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
   assert.ok(shell.includes("'./assets/battle-art/env/bg3-saw-beveled.png'"));
   assert.equal(new Set(Array.from({length:16},(_,i)=>fieldSawPose((i+.2)/22))).size,16);
-  assert.equal(fieldSawPose(.5,true),0);
+  assert.equal(fieldSawPose(.5,true),5);
 });

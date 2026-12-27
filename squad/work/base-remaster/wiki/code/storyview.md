@@ -33,6 +33,7 @@
 - `faceOf`
 - `isOpen`
 - `loadScene`
+- `lowMotion`
 - `nextScene`
 - `openPast`
 - `openRoll`
@@ -43,6 +44,7 @@
 - `playJSON`
 - `playWhere`
 - `prepare`
+- `reducedMotion`
 - `renderBand`
 - `renderLine`
 - `renderPast`

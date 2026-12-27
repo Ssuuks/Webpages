@@ -93,7 +93,10 @@ test('band uses two approved 64px presentation aliases and never adds foe types'
  assert.deepEqual(walk.map(x=>x.frame),[0,1,2,3,4,5,6,7]);assert(walk.every(x=>x.look==='band'));
  const drum=Array.from({length:8},(_,i)=>nativeBandPose({stride:1,halt:true},(i+.1)/12));
  assert.deepEqual(drum.map(x=>x.frame),[0,1,2,3,4,5,6,7]);assert(drum.every(x=>x.look==='band-drum'));
- assert.deepEqual(nativeBandPose({stride:1,halt:true},2,true),{look:'band-drum',frame:1});
+ assert.equal(new Set(Array.from({length:8},(_,i)=>nativeBandPose({stride:1,halt:true},(i+.1)/8,true).frame)).size,8);
+ assert.equal(new Set(Array.from({length:8},(_,i)=>nativeBandPose({stride:i/8,halt:false},0,true).frame)).size,8);
+ assert.deepEqual(nativeBandPose({stride:1,halt:true},2,true,true),{look:'band-drum',frame:1});
+ assert.deepEqual(nativeBandPose({stride:.5,halt:false},2,true,true),{look:'band',frame:0});
  assert.deepEqual(nativeBandPose(null,2),{look:'band',frame:0});
 });
 

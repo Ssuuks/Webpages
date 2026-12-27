@@ -581,3 +581,150 @@ test('BT-C: a real boss defeat emits one presentation cue including non-final na
     assert.equal(screen.phase,'won');
   }
 });
+
+test('E07: campaign lucky group announces only its committed winner once, for all four grades',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  for(const size of [0,1,2,3]){
+    const level={...prepareLevel(1),speed:0,foes:[],rows:[],props:[
+      {id:101,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'lucky',size},lg:'fixture'},
+      {id:102,kind:'crate',x0:2,x1:4,z:4,hp:10000,reward:{type:'lucky',size:2},lg:'fixture'},
+      {id:103,kind:'crate',x0:-4,x1:-2,z:4,hp:10000,reward:{type:'lucky',size:3},lg:'fixture'}
+    ]};
+    const b=launch(1,1,{level,start:60});
+    const s=syncCampaignView(newCampaignDisplay(level),b);
+    const seen=[];
+    for(let i=0;i<45;i++){
+      b.step({tx:0});syncCampaignView(s,b,{events:true});
+      const lucky=s.ev.filter(e=>e.t==='crate'&&e.type==='lucky');
+      if(lucky.length)assert.equal(s.ev.filter(e=>e.t==='propBreak').length,0,'winner sound must not repeat');
+      seen.push(...lucky);
+      // Reading/projecting the same tick is not a second opening.
+      syncCampaignView(s,b,{events:true});
+      assert.ok(!s.ev.some(e=>e.t==='crate'&&e.type==='lucky'));
+    }
+    const receipts=b.view().rewards;
+    assert.equal(receipts.length,1); assert.equal(receipts[0].claimed,true);
+    assert.equal(s.props.length,0,'the other two group members disappeared');
+    assert.deepEqual(seen,[{t:'crate',type:'lucky',size,rawSize:size,grouped:true,treasure:false,
+      troops:[-18,6,18,36][size],rank:size===3?1:undefined,
+      coin:size===1?13:0,tier:size===3?1:0,x:0,z:4,receiptId:receipts[0].id}]);
+    assert.equal(b.view().n,[42,66,78,96][size]);
+    assert.equal(s.stats.coins,size===1?13:0);
+    const cp=structuredClone(b.checkpoint());
+    const r=restore(b), restoredDisplay=syncCampaignView(newCampaignDisplay(level),r);
+    r.step({tx:0});syncCampaignView(restoredDisplay,r,{events:true});
+    assert.ok(!restoredDisplay.ev.some(e=>e.t==='crate'&&e.type==='lucky'),'restored receipt must not replay');
+    assert.deepEqual(b.checkpoint(),cp,'presentation never mutated authoritative battle or RNG');
+  }
+});
+
+test('E07: capped campaign lucky rank gives actual fallback troops, not weapon',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const level={...prepareLevel(1),speed:0,foes:[],rows:[],props:[
+    ...[4,6,8].map((z,i)=>({id:101+i,kind:'crate',x0:-1,x1:1,z,hp:1,reward:{type:'gun'}})),
+    {id:104,kind:'crate',x0:-1,x1:1,z:12,hp:1,reward:{type:'lucky',size:3}}
+  ]};
+  const b=launch(1,1,{level,start:100});
+  const s=syncCampaignView(newCampaignDisplay(level),b);
+  const seen=[];
+  for(let i=0;i<300;i++){ b.step({tx:0});syncCampaignView(s,b,{events:true});seen.push(...s.ev.filter(e=>e.t==='crate'&&e.type==='lucky')); }
+  assert.equal(seen.length,1);
+  assert.equal(seen[0].troops,70);
+  assert.equal(seen[0].rank,undefined);
+  assert.equal(b.view().n,170);
+});
+
+test('E07: endless big lucky crates at each weapon cap show the actual rank, ammo, gun level or coin',async()=>{
+  const {newEndless,tierMax}=await import('../../assets/core.js');
+  const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
+  const {BUILD}=await import('../../assets/roster.js');
+  for(const target of ['rank','fx','gunlv','coin']){
+    const screen=newEndless({seed:151,start:100,fire:10,build:2,unl:3,gun:'rifle',ammoOpen:target==='fx'?['rapid']:[]});
+    Object.assign(screen,{speed:0,foes:[],rows:[],props:[
+      {id:101,kind:'crate',x0:-1.2,x1:1.2,z:4,hp:1,reward:{type:'lucky',size:3}}
+    ]});
+    screen.squad.tier=target==='rank'?0:tierMax(screen);
+    if(target==='coin')screen.endless.bld.gl.rifle=BUILD.evo;
+    const p=makeEndlessProduct({content,screen,runId:'lucky-big-'+target});
+    const seen=[];
+    for(let i=0;i<30;i++){p.step({tx:0});seen.push(...p.screen.ev.filter(e=>e.t==='crate'&&e.type==='lucky'));}
+    assert.equal(seen.length,1,target);const [e]=seen;
+    assert.equal(e.troops,p.view().n-100,target);
+    assert.equal(e.troops,40,target);
+    if(target==='rank')assert.equal(e.stars,2);
+    if(target==='fx'){assert.equal(e.ammo,'rapid');assert.equal(e.ammoLevel,1);}
+    if(target==='gunlv'){assert.equal(e.gun,'rifle');assert.equal(e.gunLevel,3);}
+    if(target==='coin')assert.ok(e.coin>0);
+    assert.equal([e.stars,e.ammo,e.gun,e.coin||undefined].filter(x=>x!==undefined).length,1,target);
+    const resumed=makeEndlessProduct({content,checkpoint:p.checkpoint(),runId:'lucky-big-'+target});
+    resumed.step({tx:0});assert.ok(!resumed.screen.ev.some(e=>e.t==='crate'&&e.type==='lucky'),target);
+  }
+});
+
+test('E07: same-tick endless lucky crates retain every actual relic-adjusted result, no duplicates or restore replay',async()=>{
+  const {newEndless}=await import('../../assets/core.js');
+  const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
+  const screen=newEndless({seed:151,start:200,fire:10,build:2,unl:3,gun:'shotgun',relicsOpen:['lucky'],relics:['lucky']});
+  Object.assign(screen,{speed:0,foes:[],rows:[],props:[
+    {id:101,kind:'crate',x0:-1.2,x1:1.2,z:4,hp:1,reward:{type:'lucky',size:0}},
+    {id:102,kind:'crate',x0:-1.2,x1:1.2,z:4,hp:1,reward:{type:'lucky',size:1}}
+  ]});
+  const p=makeEndlessProduct({content,screen,runId:'lucky-two-crates'});
+  const results=[];
+  for(let i=0;i<30;i++){
+    p.step({tx:0});
+    const sameTick=p.screen.ev.filter(e=>e.t==='crate'&&e.type==='lucky');
+    if(sameTick.length)assert.equal(sameTick.length,2,'both policy outcomes committed during the same tick');
+    results.push(...sameTick);
+  }
+  assert.deepEqual(results.map(e=>[e.rawSize,e.size,e.coin,e.grouped]),[[0,1,13,false],[1,2,0,false]]);
+  const receipts=p.view().rewards;
+  assert.equal(receipts.length,2);assert.ok(receipts.every(r=>r.claimed));
+  assert.deepEqual(results.map(e=>e.receiptId),receipts.map(r=>r.id));
+  assert.equal(p.screen.stats.coins,13);
+  assert.deepEqual(results.map(e=>e.troops),[20,66],'each receipt gets its actual committed gain, not the total of both');
+  assert.deepEqual(p.screen.stats.luck,[1,1,0,0],'statistics retain authored grades');
+  const cp=p.checkpoint(), r=makeEndlessProduct({content,checkpoint:structuredClone(cp),runId:'lucky-two-crates'});
+  assert.deepEqual(r.checkpoint(),cp);
+  assert.deepEqual(r.screen.ev,[]);
+  r.step({tx:0});p.step({tx:0});
+  assert.ok(!r.screen.ev.some(e=>e.t==='crate'&&e.type==='lucky'));
+  assert.deepEqual(r.checkpoint(),p.checkpoint(),'event queue must not alter continuation');
+});
+
+test('equipped passive support identities project without adding attack, hitbox or saved state',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const level=prepareLevel(5,1);
+  const opt={hero:{id:'bori',lv:4,charge:35},supports:[{id:'fox',lv:3},{id:'cat',lv:1},{id:'newt',lv:2}]};
+  const session=launch(5,1,opt),screen=newCampaignDisplay(level,{hero:opt.hero,pets:[{id:'click',lv:10}]});
+  syncCampaignView(screen,session);
+  const cp=session.checkpoint();
+  assert.deepEqual(screen.supportHeroes.map(x=>x.id),['fox','cat','newt']);
+  const ids=screen.supportHeroes.map(x=>x.sourceId);
+  assert.equal(new Set(ids).size,3);
+  assert.ok(session.view().bodies.every(b=>!b.role?.startsWith('support:')));
+  tick(session,90);syncCampaignView(screen,session,{events:true});
+  assert.ok(session.view().projectiles.every(x=>x.source!=='support'));
+  const resumed=restore(session), before=resumed.checkpoint();
+  syncCampaignView(newCampaignDisplay(level),resumed);
+  assert.deepEqual(resumed.checkpoint(),before);
+  assert.deepEqual(resumed.view().supports.map(x=>x.id),ids);
+  assert.deepEqual(cp.battle.forces.supports.map(x=>x.id),ids);
+  const noSupport=launch(5);
+  syncCampaignView(screen,noSupport);
+  assert.deepEqual(screen.supportHeroes,[]);
+});
+
+
+test('selected endless rest-only support is visible without creating a BR attack kit',async()=>{
+  const {newEndless}=await import('../../assets/core.js');
+  const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
+  const content=await createProductBattleContent();
+  const screen=newEndless({seed:151,start:64,fire:10,hero:{id:'mungchi',lv:5},pets:[{id:'click',lv:3},{id:'cat',lv:2}],build:2,unl:3,gun:'rifle'});
+  const product=makeEndlessProduct({content,screen,runId:'visible-rest-support'});
+  assert.deepEqual(product.screen.supportHeroes.map(x=>x.id),['cat','click']);
+  assert.ok(product.session.view().supports.every(k=>k.def!=='bsupport:click'));
+  const cp=product.checkpoint(),restored=makeEndlessProduct({content,checkpoint:structuredClone(cp),runId:'visible-rest-support'});
+  assert.deepEqual(restored.screen.supportHeroes,product.screen.supportHeroes);
+  assert.deepEqual(restored.checkpoint(),cp);
+});

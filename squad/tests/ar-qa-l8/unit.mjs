@@ -102,3 +102,35 @@ test('renderer reserves the portrait, independent mode toggle and only the visib
 test('all eleven playable leaders use registered cached serious portraits rather than permanent pixel fallback',async()=>{const {LEAD_IDS}=await import('../../assets/roster.js');const {productImage}=await import('../../assets/product-image-art.generated.js');const map=slice('const SKILL_FACE_SOURCE = Object.freeze({','});');const entries=[...map.matchAll(/"([a-z]+)": productImage\('([^']+)'\)/g)];const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');assert.equal(LEAD_IDS.length,11);assert.deepEqual(entries.map(m=>m[1]).sort(),[...LEAD_IDS].sort());for(const [,id,art] of entries){const path=productImage(art);assert.ok(path.endsWith('.webp')&&path.includes('serious'),id);assert.ok(sw.includes("'"+path+"'"),id+' offline source');}assert.equal(productImage(entries.find(m=>m[1]==='eutteum')[2]),'./art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp');assert.equal(productImage(entries.find(m=>m[1]==='click')[2]),'./art-concepts/br-character/click/click-vn-pose-serious-v01.webp');});
 
 test('HUD face crop covers 11 leaders using one normalized square draw at identical 128px resolution',async()=>{const {LEAD_IDS}=await import('../../assets/roster.js');const block=slice('const SKILL_FACE_CROP = Object.freeze({','import { upgState');const crop=vm.runInNewContext(block+';SKILL_FACE_CROP');assert.deepEqual(Object.keys(crop).sort(),[...LEAD_IDS].sort());const actual=slice('function setSkillFace()','let skillState =');for(const id of LEAD_IDS){const [x,y,size]=crop[id];assert.ok(x-size/2>=0&&x+size/2<=1&&y>=0&&y+size<=1.5&&size>=.25&&size<=.32,id);for(const [w,h] of [[1024,1536],[1072,1608]]){const draw=[];let replaced;const fallback={isConnected:true,replaceWith:c=>{replaced=c;}};const face={appendChild:c=>assert.equal(c,fallback)};const lbl={};const canvas={getContext:()=>({drawImage:(...args)=>draw.push(args)})};let loaded;class Img{constructor(){this.naturalWidth=w;this.naturalHeight=h;}set src(v){loaded=this;this.onload();}}const fixture={$:x=>x==='skillFace'?face:lbl,faceEl:()=>fallback,document:{createElement:()=>canvas},s:{hero:{id}},skillState:'',SKILL_FACE_SOURCE:{[id]:'portrait'},SKILL_FACE_CROP:crop,HEROES:{[id]:{skill:{name:'skill'}}},Image:Img};vm.runInNewContext(actual+';setSkillFace()',fixture);assert.equal(replaced,canvas);assert.equal(canvas.width,128);assert.equal(canvas.height,128);assert.equal(draw.length,1);assert.equal(draw[0][0],loaded);const [,sx,sy,sw,sh,...dest]=draw[0];assert.ok(Math.abs(sx/w-(x-size/2))<1e-10&&Math.abs(sy/w-y)<1e-10&&Math.abs(sw/w-size)<1e-10&&sw===sh,id);assert.deepEqual(dest,[0,0,128,128]);assert.equal(lbl.textContent,'skill');}}});
+
+test('lucky chest results and special levels are legible under the top progress bar, even with multiple events',async()=>{
+  const {battleRewardNoticeModel,mountBattleRewardNotice}=await import('../../assets/battle/hud-status.js');
+  const {UNITS}=await import('../../assets/roster.js');
+  assert.match(html,/<\/button><\/div>\s*<div id="battleRewardNotice" hidden role="status" aria-live="polite"><\/div>\s*<!-- 왼쪽/);
+  assert.match(source,/case 'spUp':[\s\S]*?battleRewardNotice\.push\(s,battleRewardNoticeModel\(e,LV\)\)/);
+  assert.match(source,/e\.type === 'lucky'\) \{[\s\S]*?battleRewardNotice\.push\(s,battleRewardNoticeModel\(e,LV\)\)/);
+  assert.match(source,/battleRewardNotice\.update\(s,dtReal,mode==='play'&&!guideHold&&!renderer\.bossIntroActive&&!renderer\.skillIntroActive/);
+  const msg=size=>battleRewardNoticeModel({t:'crate',type:'lucky',size,troops:[-20,10,30,40][size],coin:size===1?13:0,...(size===3?{rank:2}:{})});
+  assert.deepEqual([0,1,2,3].map(size=>msg(size).text),[
+    '꽝! 독가스 · 병력 −20','행운 소! · 병력 +10 · 코인 +13','행운 중! · 병력 +30','행운 대! · 병력 +40 · 무기 2단계']);
+  const big=(props)=>battleRewardNoticeModel({t:'crate',type:'lucky',size:3, ...props}).text;
+  assert.equal(big({troops:40,stars:2}),'행운 대! · 병력 +40 · 무기 ★2');
+  assert.equal(big({troops:70}),'행운 대! · 병력 +70');
+  assert.equal(big({troops:40,ammo:'rapid',ammoLevel:2}),'행운 대! · 병력 +40 · 속사탄 Lv2');
+  assert.equal(big({troops:40,gun:'rifle',gunLevel:3}),'행운 대! · 병력 +40 · 기관단총 Lv3');
+  assert.equal(big({troops:40,coin:15}),'행운 대! · 병력 +40 · 코인 +15');
+  assert.equal(big({troops:0}),'행운 대! · 변화 없음');
+  assert.equal(msg(0).kind,'bad');
+  assert.equal(battleRewardNoticeModel({t:'crate',type:'coin'}),null);
+  const up=battleRewardNoticeModel({t:'spUp',k:'sniper',lv:2});
+  assert.equal(up.text,UNITS.sniper.name+' Lv2 강화!');
+  const root={hidden:true,textContent:'',dataset:{}},q=mountBattleRewardNotice(root),screen={};
+  q.push(screen,msg(1));q.push(screen,up);
+  q.update(screen,0,true,true);assert.equal(root.textContent,msg(1).text);assert.equal(root.hidden,false);
+  q.update(screen,1,true,true);q.update(screen,20,false,true);assert.equal(root.hidden,true);
+  q.update(screen,1,true,true);assert.equal(root.textContent,msg(1).text);
+  q.update(screen,1.9,true,true);assert.equal(root.textContent,up.text);
+  q.update(screen,2.9,true,true);assert.equal(root.hidden,true);
+  q.push(screen,msg(3));q.update(screen,0,true,true);assert.equal(root.hidden,false);
+  q.update({},0,true,true);assert.equal(root.hidden,true,'new run cannot show an old receipt');
+});

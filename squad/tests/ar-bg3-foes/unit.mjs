@@ -228,11 +228,17 @@ test('BR toxic warning and active outline project the actual world radius, with 
       assert.equal(c.fills.length,1);assert.equal(c.clips.length,0);assert.equal(texture.length,0);
       assert.ok(project(view,pl.x+pl.radius*.5,.02,pl.z));close(c.fills[0].points[0][0],P.x);close(c.fills[0].points[0][1],P.y);
     }else{
-      assert.equal(c.fills.length,2);assert.deepEqual(c.fills[0].points,pts);assert.equal(c.pixels.length,3);
+      assert.equal(c.fills.length,3);assert.deepEqual(c.fills[0].points,pts);assert.equal(c.pixels.length,9);
       assert.equal(c.clips.length,art?1:0);assert.equal(texture.length,art?1:0);
       if(art){assert.deepEqual(c.clips[0],pts);assert.equal(texture[0][0],'zone-poison');const ys=pts.map(p=>p[1]);close(texture[0][4],Math.max(...ys)-Math.min(...ys));}
     }
     assert.equal(c.ctx.globalAlpha,1);assert.equal(c.ctx.strokeStyle,'before');assert.equal(c.state.length,0);
+    if(phase==='active'){
+      const f1=canvas(),f2=canvas(),artNone={has:()=>false};
+      drawBattleToxicPool(f1.ctx,view,pl,.1,0,artNone,true);drawBattleToxicPool(f2.ctx,view,pl,.8,0,artNone,true);
+      assert.deepEqual(f1.pixels,f2.pixels,'reduced toxic bubbles stay visible and stationary');
+      assert.deepEqual(f1.strokes,f2.strokes,'reduced toxic outline remains stable');
+    }
   }
 });
 
@@ -278,21 +284,60 @@ test('fire zombie trail and death use the exact hostile pulse areas, separate fr
 });
 
 test('hostile fire shows true warning and active world circle even in low quality',async()=>{
-  const {drawBattleEnemyFire,lensOpt}=await import('../../assets/render.js');
+  const {drawBattleEnemyFire,drawBattleAllyFire,lensOpt}=await import('../../assets/render.js');
   const {makeView,fitView,project,P}=await import('../../assets/view.js');
   const {ROAD}=await import('../../assets/core.js');
-  for(const [w,h] of [[320,568],[360,640],[390,844]])for(const radius of [.8,1.2])for(const reduce of [false,true]){
+  for(const [w,h] of [[320,568],[360,640],[390,844]])for(const kind of ['fire-trail','fire-death'])for(const reduce of [false,true]){
+    const radius=kind==='fire-death'?1.2:.8;
     const view=makeView();fitView(view,w,h,ROAD,0,lensOpt(w,h,0));view.camX=.2;view.camZ=100-view.back;
-    const area={id:42,x:1,z:104,radius,from:1,until:3,warning:.2};
+    const area={id:42,x:1,z:104,radius,kind,from:1,until:3,warning:.2};
     const draws=[],pixels=[];let path=[],saved=0;
-    const ctx={save(){saved++;},restore(){saved--;},beginPath(){path=[];},moveTo(x,y){path=[[x,y]];},lineTo(x,y){path.push([x,y]);},closePath(){},fill(){draws.push({k:'fill',path:[...path]});},stroke(){draws.push({k:'stroke',path:[...path],color:this.strokeStyle});},fillRect(...a){pixels.push(a);}};
+    const ctx={save(){saved++;},restore(){saved--;},beginPath(){path=[];},moveTo(x,y){path=[[x,y]];},lineTo(x,y){path.push([x,y]);},closePath(){},fill(){draws.push({k:'fill',path:[...path],color:this.fillStyle,alpha:this.globalAlpha});},stroke(){draws.push({k:'stroke',path:[...path],color:this.strokeStyle});},fillRect(...a){pixels.push([...a,this.fillStyle]);}};
     for(const t of [.9,1,2.9,3.1]){
       draws.length=pixels.length=0;drawBattleEnemyFire(ctx,view,area,t,reduce);assert.equal(saved,0);
       if(t>area.until){assert.equal(draws.length,0);assert.equal(pixels.length,0);continue;}
       const rim=draws.find(d=>d.k==='stroke');assert.equal(rim.path.length,40);
       assert.ok(['#FF7347','#FF5A36'].includes(rim.color));
       for(let i=0;i<4;i++){const a=i*Math.PI/2;assert.ok(project(view,area.x+radius*Math.cos(a),.02,area.z+radius*Math.sin(a)));assert.ok(Math.abs(rim.path[i*10][0]-P.x)<1e-7);assert.ok(Math.abs(rim.path[i*10][1]-P.y)<1e-7);}
-      assert.equal(pixels.length,t<area.from?0:9);
+      if(t<area.from)assert.equal(pixels.length,0);else {assert.ok(pixels.length>20&&pixels.length<800);assert.equal(draws[0].color,kind==='fire-death'?'#61291C':'#AA2B1D');}
+      if(t>=area.from)assert.ok(pixels.some(p=>p[4]==='#FFE384'));
     }
+    // Both visual states use the exact same real radius; friendly art remains
+    // visible even when optional VFX/motion is reduced.
+    draws.length=pixels.length=0;drawBattleAllyFire(ctx,view,area,.9,reduce);assert.equal(draws.length,0);
+    drawBattleAllyFire(ctx,view,area,1,reduce);assert.equal(saved,0);
+    assert.equal(draws.find(d=>d.k==='stroke').color,'#FFF0BA');
+    assert.equal(draws.find(d=>d.k==='stroke').path.length,40);
+    assert.ok(pixels.length>20&&pixels.length<600);assert.ok(pixels.some(p=>p[4]==='#FFF3B6'));
+    const first=JSON.stringify({draws,pixels});
+    draws.length=pixels.length=0;drawBattleAllyFire(ctx,view,area,1.4,reduce);
+    assert.equal(reduce,JSON.stringify({draws,pixels})===first,'reduced flames are still visible but stable');
+    draws.length=pixels.length=0;drawBattleAllyFire(ctx,view,area,3.1,reduce);assert.equal(draws.length,0);assert.equal(pixels.length,0);
+  }
+});
+
+test('lava crust and molten pockets stay inside the real projected rectangle; reduced motion is stable',async()=>{
+  const {drawBattleLavaFloor,lensOpt}=await import('../../assets/render.js');
+  const {makeView,fitView,project,P}=await import('../../assets/view.js');
+  const {ROAD}=await import('../../assets/core.js');
+  for(const width of [320,390]){
+    const view=makeView();fitView(view,width,844,ROAD,0,lensOpt(width,844,0));view.camZ=100-view.back;
+    const zone={id:3,x:0,z:105,w:4.8,len:5,t:9};
+    const bounds=[];
+    for(const [x,z] of [[zone.x-zone.w/2,zone.z-zone.len/2],[zone.x+zone.w/2,zone.z-zone.len/2],[zone.x-zone.w/2,zone.z+zone.len/2],[zone.x+zone.w/2,zone.z+zone.len/2]]){assert.ok(project(view,x,.02,z));bounds.push([P.x,P.y]);}
+    const xs=bounds.map(a=>a[0]),ys=bounds.map(a=>a[1]);
+    let pixels=[],saved=0;
+    const ctx={save(){saved++;},restore(){saved--;},fillRect(x,y,w,h){pixels.push([x,y,w,h,this.fillStyle,this.globalAlpha]);}};
+    drawBattleLavaFloor(ctx,view,zone,1,true);
+    assert.equal(saved,0); assert.ok(pixels.length>100);
+    assert.ok(pixels.some(p=>p[4]==='#B63216'));assert.ok(pixels.some(p=>p[4]==='#FFAC43'));
+    assert.ok(pixels.some(p=>p[4]==='#FFBF41'));assert.ok(pixels.some(p=>['#3B2219','#4D2C1E'].includes(p[4])));
+    for(const [x,y,w,h] of pixels){
+      assert.ok(x>=Math.floor(Math.min(...xs))-1&&x+w<=Math.ceil(Math.max(...xs))+1);
+      assert.ok(y>=Math.floor(Math.min(...ys))-1&&y+h<=Math.ceil(Math.max(...ys))+1);
+    }
+    const first=JSON.stringify(pixels);pixels=[];drawBattleLavaFloor(ctx,view,zone,1.8,true);assert.equal(JSON.stringify(pixels),first);
+    pixels=[];drawBattleLavaFloor(ctx,view,zone,1.8,false);assert.notEqual(JSON.stringify(pixels),first);
+    pixels=[];drawBattleLavaFloor(ctx,view,{...zone,t:0},1,true);assert.equal(pixels.length,0);
   }
 });

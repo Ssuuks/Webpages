@@ -1447,7 +1447,9 @@ body:has(#noticeRows:not([hidden])):has(#scrNotice:not([hidden])) #toast{top:max
 .news-list .ssd-item>.ssd-icon{width:40px;height:40px;margin:0 4px}
 #scrNotice .notice-rows:has(>.news-list)+#noticeBtns .btn.btn{width:100%}
 @keyframes noticeReveal{from{opacity:0;transform:scale(.82)}}
-@media(prefers-reduced-motion:reduce){.notice-row{animation:none}}
+@media(prefers-reduced-motion:reduce){
+ :where(:root:not(.ignore-system-reduced-motion)) .notice-row {animation:none}
+}
 
 /* 방어전 대사와 결과: 얼굴은 왼쪽, 덧붙이는 말은 아랫줄 */
 .raid-line:not([hidden]){display:flex;align-items:center;gap:10px}

@@ -44,7 +44,10 @@
 | `createRenderer` | 공개 |  | 전투 화면 전체를 캔버스에 그리는 도구를 만든다 |
 | `crowdArrange` | 공개 |  |  |
 | `crowdPositions` |  |  |  |
+| `drawBattleAllyFire` | 공개 |  | 아군 화염병은 밝은 금·크림색 가장자리로 구별한다 |
 | `drawBattleEnemyFire` | 공개 |  | 불 좀비의 발자국과 사망 불: 실제 피해 원의 시작·종료를 그대로 표시한다 |
+| `drawBattleFireTongues` |  |  |  |
+| `drawBattleLavaFloor` | 공개 |  | Volcanic crust, crooked glowing fissures and molten pockets; the hostile lava floor never uses the same… |
 | `drawBattleToxicPool` | 공개 |  |  |
 | `drawCrateHit` | 공개 |  | Some canvas engines have no drawing filter |
 | `drawMungchiTracer` | 공개 |  |  |
@@ -65,6 +68,8 @@
 | `heroClearSlot` | 공개 |  | Reserve one presentation-only slot directly behind a forward hero in dense formations |
 | `heroZ` | 공개 |  | Projected engine offset is the source of truth; legacy/title previews retain their old rear position |
 | `isMungchiBasicProjectile` | 공개 |  |  |
+| `lavaCells` |  |  |  |
+| `lavaFloorPoly` |  |  | Draw a clipped convex floor polygon with integer scanlines, like groundQuad |
 | `lensOpt` | 공개 |  | 카메라 맞춤(순수 함수) |
 | `muzzleLean` | 공개 |  |  |
 | `muzzleOn` | 공개 |  |  |
@@ -99,8 +104,10 @@
 | `squadCountBadge` | 공개 |  | Logical pixels |
 | `squadMarch` | 공개 |  | 표시 전용(사용자 결정 2026-12-22): 살아 있는 부대는 서 있어도 언제나 걷는다 |
 | `steady` |  |  | k명 잃어도 나누기가 일어나지 않는가(병사가 k명 넘게 있고, 장 수·채우기가 버틴다) — 합친 직후 몇 명 잃었다고 바로 되돌지 않게 (잃는 흐름에 한 명 아물었다고 합쳤다가 곧 다시 나누지… |
+| `supportEscortSlots` | 공개 |  | Rear escort slots are measured in the renderer's logical pixels, never submitted to BR |
 | `towards` |  |  | 구성 a → b가 한쪽으로만 바뀌는가: dir 0이면 합치기·더하기만 |
 | `traceBattleGroundCircle` |  |  | BR 바닥 위험 영역은 실제 월드 원을 투영한다 |
+| `traceBattleGroundPatch` |  |  | Irregular, deterministic interior pigment; never expands the actual hazard radius |
 | `troopBoost` | 공개 |  | 지금 켜져 있는 병사 강화 효과(없으면 null) |
 | `walkBobDots` | 공개 |  |  |
 
@@ -192,6 +199,7 @@
 - `drawSnowball`
 - `drawSpecial`
 - `drawSpits`
+- `drawSupportEscort`
 - `drawSupportFaces`
 - `drawSurgeCue`
 - `drawSurges`
@@ -255,6 +263,7 @@
 - `nativeGroup`
 - `newUnit`
 - `noteBadgeActor`
+- `noteEscortObstacle`
 - `noteMemberMuzzle`
 - `notePixel`
 - `overlay`
@@ -281,6 +290,7 @@
 - `raidPiece`
 - `rankUnits`
 - `rays`
+- `refreshDeviceMotion`
 - `remap`
 - `remapCrowd`
 - `renderBossTitle`
@@ -296,6 +306,7 @@
 - `selectVfx`
 - `setBossBand`
 - `setCard`
+- `setDeviceMotionOverride`
 - `setFormationHudTop`
 - `setFrozen`
 - `setHD`

@@ -580,6 +580,11 @@ function runtime(catalog, plans, state) {
       if (!eligible(src.team, src.id, p, e) || !inRange(src, p, e)) continue;
       const forward = (e.z - src.z) * fz;
       if ((p.mode === 'forward' && forward < 0) || (frontOnly && forward <= 0)) continue;
+      // A forward instant cone must be able to hit now, not just have a body
+      // somewhere inside its radial range. Otherwise an empty swing burns
+      // its whole period just before a real target enters the arc.
+      if (p.mode === 'forward' && p.delivery.kind === 'instant' && p.shape.kind === 'cone' &&
+          !anyCircle(e, e, c => inCone(src.x, src.z, 0, fz, p.shape.radius, p.shape.angleDeg, c))) continue;
       if (p.select === 'mostInjured' && (e.vitals !== 'hp' || e.hp >= e.maxHp)) continue;
       // Untargeted slots need only proof that an eligible body is present;
       // the selected id/position never becomes part of this activation.

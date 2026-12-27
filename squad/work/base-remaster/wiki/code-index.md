@@ -34,6 +34,7 @@
 - [main.js](code/main.md) — 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장
 - [mates.js](code/mates.md) — 동료 · 덱 · 성 · 신호 · 공명 · 무전탑 호출(STORY.md 4 · 5 · 8.3 — PLAN.md 단계 3)
 - [matesview.js](code/matesview.md) — 동료 숙소(scrHero) · 무전탑(scrPet) 화면(STORY.md 12절 · lore/SYSTEMS.md 3 · 8절 — PLAN.md 단계 3)
+- [motion-preference.js](code/motion-preference.md) — Device accessibility preference only
 - [music.js](code/music.md) — 배경 음악 — 파일 없이 WebAudio로 합성하는 8비트풍 곡
 - [newsview.js](code/newsview.md) — 마을 소식 목록: 알림 띠를 누르면 공통 안내 창에 쌓인 소식을 한 번에 보여 준다
 - [patch.js](code/patch.md) — 패치 노트: 제품 버전은 sw.js/RULES.md와 일치

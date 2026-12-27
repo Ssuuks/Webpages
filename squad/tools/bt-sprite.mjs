@@ -47,7 +47,7 @@ export const SELECT = [
   ['좀비 달려듦', "f.foe === 'brute' ? FR.brute.lunge[0] : FR.foe.lunge[u > 0.5 ? 1 : 0]", '거구는 1번 하나, 그 밖은 4→5'],
   ['철창 병과 머리', 'drawCageHead(kind, cx, above, p.z)', '철창 쪽 길 옆 말풍선에 승인된 병과별 정면 SD에서 얼굴·모자만 잘라낸 전용 머리 표식'],
   ['보스 걷기', 'time * 4 * (b.enraged ? 1.25 : 1)', '4fps(격노 5fps)'],
-  ['톱날 회전', "atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3", '30fps'],
+  ['톱날 회전', "atlas.draw(ctx, 'saw', fieldSawFallbackPose(time,reduce)", '기본 30fps · 기기 동작 줄이기 15fps, 일시정지 고정'],
   ['굴러오는 통', '((Math.floor(-p.z / 0.1) % 4) + 4) % 4', '굴러온 거리 0.1m마다 다음 프레임(시간이 아니라 거리)'],
   ['드럼통 깜박임', '((time * 2.5 + p.id * 0.37) | 0) & 1', '2.5fps'],
   ['지뢰 불', "atlas.draw(ctx, 'landmine', lit ? 0 : 1", '켜짐 0, 꺼짐 1'],
