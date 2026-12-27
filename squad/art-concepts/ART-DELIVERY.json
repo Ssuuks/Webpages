@@ -32255,16 +32255,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/bori-bond05-doodles-v02.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_05-doodles-v02.jpg",
         "recordId": "br_bori_bond_05",
-        "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+        "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
       },
       "file": {
         "path": "squad/assets/town/story-bori-bond05-doodles.webp",
         "mime": "image/webp",
-        "bytes": 266096,
-        "sha256": "aafc29222cffbb48608568eb0fe5d57ee14f8490641fb9ad16c6a4201d6dc2bb",
-        "gitBlobSha": "9740c9ae0453e2c3dd7fac0e30b26604089ec05f",
+        "bytes": 476902,
+        "sha256": "5c683d680e985224fe8a38ac30c81fb339bed4ff1c2e52c1cd995e5b6ac03e00",
+        "gitBlobSha": "876b780bfdf513848c36a82d37e438a936024340",
         "width": 900,
         "height": 1600
       },
@@ -32289,16 +32289,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/bori-bond05-doodles-v02.webp"
+          "squad/art-concepts/bond-cg/v02/br_bori_bond_05-doodles-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/bori-bond05-doodles-v02.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_05-doodles-v02.jpg",
             "recordId": "br_bori_bond_05",
-            "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+            "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#보리"
       }
     },
     {
@@ -32357,16 +32357,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/bori-bond02-record-v02.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_02-record-v02.jpg",
         "recordId": "br_bori_bond_02",
-        "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+        "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
       },
       "file": {
         "path": "squad/assets/town/story-bori-bond02-record.webp",
         "mime": "image/webp",
-        "bytes": 181608,
-        "sha256": "5bb4e20e3738ec1774415ed538708e601eb50aae759491cc3346dcd1a963961f",
-        "gitBlobSha": "2ca5d6344f192b1d4997f2f9bb5ab6b02b0af364",
+        "bytes": 340460,
+        "sha256": "5ee46641b66e7db8d045fddc463eeec2729b9f17dbee10e5a91cf057e762f79d",
+        "gitBlobSha": "a22441a78db4aed1720d08b403ab9e8bd39e7992",
         "width": 900,
         "height": 1600
       },
@@ -32391,16 +32391,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/bori-bond02-record-v02.webp"
+          "squad/art-concepts/bond-cg/v02/br_bori_bond_02-record-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/ap-vn-bg/town-cg-refresh/v01/bori-bond02-record-v02.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_02-record-v02.jpg",
             "recordId": "br_bori_bond_02",
-            "commit": "ca4c46d1b770fe90dd9f0e09d181787e12978cbe"
+            "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#보리"
       }
     },
     {
@@ -36202,16 +36202,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_bori_bond_01-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_01-v02.jpg",
         "recordId": "br_bori_bond_01",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
       },
       "file": {
         "path": "squad/assets/town/story-bori-bond01.webp",
         "mime": "image/webp",
-        "bytes": 518928,
-        "sha256": "fc81d898dcf3809c6a9e937b8635398c26b64f2f5a5bee18de410043a7511645",
-        "gitBlobSha": "c3264e1e5c9fde0a5df1791ba761facaf8e45808",
+        "bytes": 483312,
+        "sha256": "fe4e5ae82b0e888675fc8bea5466d8bd02b953e9f81483b2ac118543d4115939",
+        "gitBlobSha": "0807222ac60582844808058250590249d9430570",
         "width": 900,
         "height": 1600
       },
@@ -36235,16 +36235,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_bori_bond_01-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_bori_bond_01-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_bori_bond_01-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_01-v02.jpg",
             "recordId": "br_bori_bond_01",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#보리"
       }
     },
     {
@@ -36252,16 +36252,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_bori_bond_03-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_03-v02.jpg",
         "recordId": "br_bori_bond_03",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
       },
       "file": {
         "path": "squad/assets/town/story-bori-bond03.webp",
         "mime": "image/webp",
-        "bytes": 349350,
-        "sha256": "d93c2b26f21bee99d4ddbfd152b35a36e8f5f9f9c8a9eced38d8cf6efa0a207d",
-        "gitBlobSha": "dfab58f85bdd5d4f97dcf154b76faccf458be904",
+        "bytes": 372646,
+        "sha256": "ed65febea16478685fa3eff7fec938156121294df5f90c84295e156cff27ec4a",
+        "gitBlobSha": "e646477a67867f2a0be15cc58f7fb3b0b41677d4",
         "width": 900,
         "height": 1600
       },
@@ -36285,16 +36285,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_bori_bond_03-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_bori_bond_03-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_bori_bond_03-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_03-v02.jpg",
             "recordId": "br_bori_bond_03",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#보리"
       }
     },
     {
@@ -36302,16 +36302,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_bori_bond_04-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_04-v02.jpg",
         "recordId": "br_bori_bond_04",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
       },
       "file": {
         "path": "squad/assets/town/story-bori-bond04.webp",
         "mime": "image/webp",
-        "bytes": 246484,
-        "sha256": "e7c1008f33bc51a1b8cc6f36ebe5186500b8b1083a9c5fceea66c347e595e3cc",
-        "gitBlobSha": "7c647624b6fc1423659aac9c4903871dd07920c6",
+        "bytes": 410452,
+        "sha256": "d2c7f875005d5b3e31ed40509444e1b71ae58e87cc20e531fac160cfaf067fc2",
+        "gitBlobSha": "6a94f5e0f59a3e0a578a6aa727fd5f4be49ffba5",
         "width": 900,
         "height": 1600
       },
@@ -36335,16 +36335,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_bori_bond_04-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_bori_bond_04-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_bori_bond_04-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_04-v02.jpg",
             "recordId": "br_bori_bond_04",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#보리"
       }
     },
     {
@@ -36352,16 +36352,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_bori_bond_05-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_05-v02.jpg",
         "recordId": "br_bori_bond_05",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
       },
       "file": {
         "path": "squad/assets/town/story-bori-bond05.webp",
         "mime": "image/webp",
-        "bytes": 412082,
-        "sha256": "1891de4faed6932bca80a68a9276e637f10e73b107f74d1b85b402964a0fc10b",
-        "gitBlobSha": "8a1628989f20d93b6f4611aff25347f3ff16c199",
+        "bytes": 558564,
+        "sha256": "e8b7a01ca96fc3c6f5ec1ccdcf6d4923bbb31083c9591801872a6cf69b07e4e0",
+        "gitBlobSha": "b2b4bc3d5d8de6fb9fcadb2802aad7a998f39fdb",
         "width": 900,
         "height": 1600
       },
@@ -36385,16 +36385,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_bori_bond_05-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_bori_bond_05-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_bori_bond_05-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_bori_bond_05-v02.jpg",
             "recordId": "br_bori_bond_05",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "80873a2598154edf01313edf1eb9e72e9f61784e"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#보리"
       }
     },
     {

@@ -641,7 +641,7 @@ file:squad/art-concepts/bg3-sd/penguin-v2.png		art-source-tree	8e332671f6f06e1f3
 file:squad/art-concepts/bg3-sd/puppy-click-v2.png		art-source-tree	1343f7d84a7d22d0ec90fc75ad40902dc1ce74f4	-
 file:squad/art-concepts/bond-cg/focus/boards/320.webp		art-source-tree	d17dd653ee23ca5be7be1d8ecc2c3ec338efe54b	-
 file:squad/art-concepts/bond-cg/focus/boards/bori-bond03.webp		art-source-tree	5572394eb449f775e65fde2b97b51cb1c78b8d01	-
-file:squad/art-concepts/bond-cg/focus/boards/bori.webp		art-source-tree	156b0968e31797198d06a54dad366633b200f0d4	-
+file:squad/art-concepts/bond-cg/focus/boards/bori.webp		art-source-tree	2c4963973eb9bb7647b0cbc8b0cd242afdf74c9b	-
 file:squad/art-concepts/bond-cg/focus/boards/cat.webp		art-source-tree	ae5b3faaaddffb1a773d759cd3610b567674b4fd	-
 file:squad/art-concepts/bond-cg/focus/boards/click-bond03.webp		art-source-tree	9a550956727e8ef4f2ea3cc55c0b80fdd3f06ad9	-
 file:squad/art-concepts/bond-cg/focus/boards/click.webp		art-source-tree	33d6a67b5329af311a27adb750972fa2c5f5c830	-
@@ -708,6 +708,12 @@ file:squad/art-concepts/bond-cg/v01/br_sprite_bond_02-v01.webp		art-source-tree	
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_03-v01.webp		art-source-tree	e40b29e759d3ec19ef0a6ee1200eb2d2a15ec25e	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_04-v01.webp		art-source-tree	307a71fa316579978a99c8cc8e543bc524548756	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_05-v01.webp		art-source-tree	2b7bf5d6b567a53e4024df788e5395d25cf5d276	-
+file:squad/art-concepts/bond-cg/v02/br_bori_bond_01-v02.jpg		art-source-tree	3d5c4ffe828e3df7164b31625dd94fe3e3b619c9	-
+file:squad/art-concepts/bond-cg/v02/br_bori_bond_02-record-v02.jpg		art-source-tree	e1d56fb8ddab28b9198c9e2f093e81e1fcb0a8ee	-
+file:squad/art-concepts/bond-cg/v02/br_bori_bond_03-v02.jpg		art-source-tree	ec5f97bd5a117e7fb152c21ebe58be3d3751534f	-
+file:squad/art-concepts/bond-cg/v02/br_bori_bond_04-v02.jpg		art-source-tree	31b5698c2674721950f29b25a1837e846d1fa162	-
+file:squad/art-concepts/bond-cg/v02/br_bori_bond_05-doodles-v02.jpg		art-source-tree	c3f9609f6d71c425cef37fc2b0bc66e342be680e	-
+file:squad/art-concepts/bond-cg/v02/br_bori_bond_05-v02.jpg		art-source-tree	2afa12dae8ea2ce1feb9f145eddb605ed5b4c9da	-
 file:squad/art-concepts/bond-cg/v02/br_cat_bond_01-v02.jpg		art-source-tree	5788de5e90a1d0b1a10d1efa0a80620f57b478c2	-
 file:squad/art-concepts/bond-cg/v02/br_cat_bond_02-v02.jpg		art-source-tree	add5d90b8f9c5ef8ef41f6004b949998cd96e156	-
 file:squad/art-concepts/bond-cg/v02/br_cat_bond_03-v02.jpg		art-source-tree	5d43d8204c1bb6908022cdd4412db845f2709516	-
@@ -2214,12 +2220,12 @@ file:squad/assets/town/join-backdrop-v01.webp	product.assets.town.join-backdrop-
 file:squad/assets/town/portraits.webp	product.assets.town.portraits	product-export	ec88e32e23442c1736ae89070edb719b980de1a9	current:assets/town/portraits.webp
 file:squad/assets/town/ridge.webp	product.assets.town.ridge	product-export	5b6e0ea4a548f2f22bea836f6bbcda694b71e2b1	current:assets/town/ridge.webp
 file:squad/assets/town/scene-gates.webp	product.assets.town.scene-gates	product-export	86d0dec6cc6bed4c982370d9459ff3c00ac74287	current:assets/town/scene-gates.webp
-file:squad/assets/town/story-bori-bond01.webp	approved:scene.br_bori_bond_01.cg.main,delivery:ap-vn.cg.bori-bond01.711e05330417,product.assets.town.story-bori-bond01	product-export	c3264e1e5c9fde0a5df1791ba761facaf8e45808	delivery:ap-vn.cg.bori-bond01.711e05330417
-file:squad/assets/town/story-bori-bond02-record.webp	approved:scene.br-bori-bond-02.cg.main,delivery:ap-vn.cg.bori-bond02-record.5bb4e20e3738,product.assets.town.story-bori-bond02-record	product-export	2ca5d6344f192b1d4997f2f9bb5ab6b02b0af364	delivery:ap-vn.cg.bori-bond02-record.5bb4e20e3738
-file:squad/assets/town/story-bori-bond03.webp	approved:scene.br_bori_bond_03.cg.main,delivery:ap-vn.cg.bori-bond03.89de0fec9338,product.assets.town.story-bori-bond03	product-export	dfab58f85bdd5d4f97dcf154b76faccf458be904	delivery:ap-vn.cg.bori-bond03.89de0fec9338
-file:squad/assets/town/story-bori-bond04.webp	approved:scene.br_bori_bond_04.cg.main,delivery:ap-vn.cg.bori-bond04.e7c1008f33bc,product.assets.town.story-bori-bond04	product-export	7c647624b6fc1423659aac9c4903871dd07920c6	delivery:ap-vn.cg.bori-bond04.e7c1008f33bc
-file:squad/assets/town/story-bori-bond05-doodles.webp	approved:scene.br_bori_bond_05.cg.main,delivery:ap-vn.cg.bori-bond05-doodles.aafc29222cff,product.assets.town.story-bori-bond05-doodles	product-export	9740c9ae0453e2c3dd7fac0e30b26604089ec05f	delivery:ap-vn.cg.bori-bond05-doodles.aafc29222cff
-file:squad/assets/town/story-bori-bond05.webp	approved:scene.br_bori_bond_05.cg.gaze,delivery:ap-vn.cg.bori-bond05.e1f7779d37b7,product.assets.town.story-bori-bond05	product-export	8a1628989f20d93b6f4611aff25347f3ff16c199	delivery:ap-vn.cg.bori-bond05.e1f7779d37b7
+file:squad/assets/town/story-bori-bond01.webp	approved:scene.br_bori_bond_01.cg.main,delivery:ap-vn.cg.bori-bond01.711e05330417,product.assets.town.story-bori-bond01	product-export	0807222ac60582844808058250590249d9430570	delivery:ap-vn.cg.bori-bond01.711e05330417
+file:squad/assets/town/story-bori-bond02-record.webp	approved:scene.br-bori-bond-02.cg.main,delivery:ap-vn.cg.bori-bond02-record.5bb4e20e3738,product.assets.town.story-bori-bond02-record	product-export	a22441a78db4aed1720d08b403ab9e8bd39e7992	delivery:ap-vn.cg.bori-bond02-record.5bb4e20e3738
+file:squad/assets/town/story-bori-bond03.webp	approved:scene.br_bori_bond_03.cg.main,delivery:ap-vn.cg.bori-bond03.89de0fec9338,product.assets.town.story-bori-bond03	product-export	e646477a67867f2a0be15cc58f7fb3b0b41677d4	delivery:ap-vn.cg.bori-bond03.89de0fec9338
+file:squad/assets/town/story-bori-bond04.webp	approved:scene.br_bori_bond_04.cg.main,delivery:ap-vn.cg.bori-bond04.e7c1008f33bc,product.assets.town.story-bori-bond04	product-export	6a94f5e0f59a3e0a578a6aa727fd5f4be49ffba5	delivery:ap-vn.cg.bori-bond04.e7c1008f33bc
+file:squad/assets/town/story-bori-bond05-doodles.webp	approved:scene.br_bori_bond_05.cg.main,delivery:ap-vn.cg.bori-bond05-doodles.aafc29222cff,product.assets.town.story-bori-bond05-doodles	product-export	876b780bfdf513848c36a82d37e438a936024340	delivery:ap-vn.cg.bori-bond05-doodles.aafc29222cff
+file:squad/assets/town/story-bori-bond05.webp	approved:scene.br_bori_bond_05.cg.gaze,delivery:ap-vn.cg.bori-bond05.e1f7779d37b7,product.assets.town.story-bori-bond05	product-export	b2b4bc3d5d8de6fb9fcadb2802aad7a998f39fdb	delivery:ap-vn.cg.bori-bond05.e1f7779d37b7
 file:squad/assets/town/story-c02-p01-driver-rescue.webp	approved:scene.c02-p01-driver-rescue.cg.main,delivery:ap-vn.cg.c02-p01-driver-rescue.e08e10e0bb20,product.assets.town.story-c02-p01-driver-rescue	product-export	461d6e49795509da8a50b3813e42bebf7c6f5ecd	delivery:ap-vn.cg.c02-p01-driver-rescue.e08e10e0bb20
 file:squad/assets/town/story-c02-p02-captain-relief.webp	approved:scene.c2-p02.bingsu-recovery.cg.main,delivery:ap-vn.cg.c02-p02-captain-relief.defe5d7f24bc,product.assets.town.story-c02-p02-captain-relief	product-export	2c3d8ab3a2e8b4b92edb868c0cd37ba5fe0472a4	delivery:ap-vn.cg.c02-p02-captain-relief.defe5d7f24bc
 file:squad/assets/town/story-c02-p03-sister-memorial.webp	approved:scene.c02-p03-sister-memorial.cg.main,delivery:ap-vn.cg.c02-p03-sister-memorial.d1b165d880e6,product.assets.town.story-c02-p03-sister-memorial	product-export	ee032752c75bef00e4e0bc7f4cfe149c0528c5b2	delivery:ap-vn.cg.c02-p03-sister-memorial.d1b165d880e6
