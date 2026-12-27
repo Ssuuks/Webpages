@@ -147,8 +147,9 @@ const EMPTY = ['rows','foes','props','saws','marks','divs','lanes','pads','winds
  * start = troops at departure, bossSecs = boss HP as seconds of the expected troops' fire, bossAttack = its attack instead of the definition's, bossBodies = {secs, share} of the walls and bodies it brings instead of the definition's, units = first-gate choices (one unit is
  * offered against a few troops, none makes it an ordinary row). pace = foe walking speed, pursuit = how hard foes follow sideways (the mode's default when absent). ramp = every gate multiplies the squad by about the same share, so a
  * small squad grows into a large one step by step; without it every gate brings the same number. blue = start and end of the blue cells as shares of their worth.
+ * afterHalf = HP shares of the waves right behind a ÷2 row in the first half of the rows, nearest first (waves are sized for the squad that chose well).
  */
-export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossBodies, units = ['sniper','rocket','medic'], ramp = false, blue = [BLUE_CELL.from, BLUE_CELL.to], pace = 1, pursuit} = {}) {
+export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossBodies, units = ['sniper','rocket','medic'], ramp = false, blue = [BLUE_CELL.from, BLUE_CELL.to], pace = 1, pursuit, afterHalf = []} = {}) {
   const g = seeded(r.seed ^ 0x9e37), v = r.vars, beats = mapPlan(r), lv = structuredClone(base), hpScale = mapHpScale(v.troops);
   for (const k of EMPTY) if (k in lv) lv[k] = [];
   for (const k of ['rows','foes','props','saws','rocks','mines', ...(r.pieces ? ['fires','winds','divs'] : [])]) lv[k] = [];
@@ -168,7 +169,7 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossB
   // Reinforcement crates count as growth too: `troops` is what gates and crates bring together.
   const men = Array.from({length: v.boxes}, (_, i) => pick(P.boxes, i, 'men')).filter(k => k === 'men').length + Array.from({length: v.traps}, (_, i) => pick(P.traps, i, '')).filter(k => k === 'fork').length;
   const DOUBLE = 1 + GATE_AIM, CRATE = 1 + CRATE_GAIN * CRATE_AIM, rate = Math.max(1.12, (v.troops / start / DOUBLE ** doubles / CRATE ** men / ACROSS_GAIN ** (kinds.length - grows.length)) ** (1 / Math.max(1, grows.length - doubles)));
-  let w = 0, sup = 0, trap = 0, wall = 0, box = 0;
+  let w = 0, sup = 0, trap = 0, wall = 0, box = 0, halved = NaN;
   for (const b of beats) {
     if (b.kind === 'supply') {
       const cell = (x0, x1, op, val, extra = {}) => ({op, v: val, v0: val, x0, x1, step: 0, acc: 0, cap: val, hitT: -9, ...extra});
@@ -188,7 +189,7 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossB
           const t = 2 * ROAD / 3, turn = Math.floor(g() * 3), three = [cells.blue(up), cells.blue(Math.max(2, Math.round(up * .35))), cells.red()];
           row.cells = [0, 1, 2].map(i => cell(q(-ROAD + i * t), q(-ROAD + (i + 1) * t), ...three[(i + turn) % 3])); n += up * GATE_AIM;
         }
-        else { pair(cells.blue(up), kind === 'div' ? ['div', 2] : kind === 'minus' ? cells.red() : cells.blue(Math.max(2, Math.round(up * .35)))); n += up * GATE_AIM; }
+        else { if (kind === 'div' && 2 * sup <= v.supply) halved = w; pair(cells.blue(up), kind === 'div' ? ['div', 2] : kind === 'minus' ? cells.red() : cells.blue(Math.max(2, Math.round(up * .35)))); n += up * GATE_AIM; }
       } else {
         const good = Math.round(gain * (.85 + g() * .3)), poor = Math.round(good * .35), left = g() < .5;
         row.cells = [cell(-ROAD, 0, 'add', left ? good : poor), cell(0, ROAD, 'add', left ? poor : good)];
@@ -199,7 +200,7 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossB
       const c = counts[w], form = forms[w], z = b.z + b.len * .45, cx = form === 'wide' ? 0 : (g() - .5) * 5;
       const list = bag.splice(0, c).sort((a, k) => MAP_FOES[k].toughness - MAP_FOES[a].toughness);
       const secs = form === 'wide' ? 1.75 : form === 'deep' ? 1.9 : 1.7;
-      const each = n * secs * v.tough / 100 / list.reduce((a, k) => a + MAP_FOES[k].toughness, 0);
+      const each = n * secs * v.tough / 100 * (afterHalf[w - halved] ?? 1) / list.reduce((a, k) => a + MAP_FOES[k].toughness, 0);
       list.forEach((key, i) => {
         let x, dz;
         if (form === 'wide') { const per = Math.min(8, Math.ceil(c / Math.ceil(c / 8))), row = Math.floor(i / per), m = Math.min(per, c - row * per); x = m < 2 ? 0 : -4.2 + 8.4 * (i % per) / (m - 1) + (row % 2 ? .4 : 0); dz = row * 1.5; }
