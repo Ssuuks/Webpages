@@ -172,6 +172,17 @@ test('M03 automatic defence charges the quoted price with the shown odds; a loss
   const noTower=structuredClone(s);noTower.fort.fac={};assert.equal(reduceDefense(noTower,ctx,cmd,port(w)).code,'BLOCKED');
  }
 });
+test('M03 a squad sent to wait stays waiting through automatic defence; the shown chance is the one that rolls',()=>{
+ // 2026-12-27: with places free, the automatic path refilled the team after the screen had shown the smaller team's chance.
+ const base=ctxAt(116),ctx={...base,progress:{...structuredClone(base.progress),endSeen:1,cyc:{2:{maxL:7}}}},w=rich(),s=sync(ctx,w),out=x=>x.guard.units.filter(u=>u.out).map(u=>u.id);
+ assert.equal(G.unitSlots(flat(ctx,s,w)),3);assert.equal(out(s).length,3);
+ const one=must(reduceDefense(s,ctx,{type:'set-team',uids:[out(s)[0]]},port(w))).defense;
+ const again=must(reduceDefense(one,ctx,{type:'sync-defense'},port(w)));assert.deepEqual(out(again.defense),out(one));assert.equal(again.outcome.changed,false);
+ const d=flat(ctx,one,w),due=G.raidDue(d);assert.ok(due);const shown=D.autoCalc(d,due.c,due.k).p;
+ assert.ok(shown<D.autoCalc(flat(ctx,s,w),due.c,due.k).p,'the fuller team has a better chance');
+ const a=must(reduceDefense(one,ctx,{type:'auto',c:due.c,k:due.k,rolls:[0.9999,0]},port(w)));
+ assert.equal(a.outcome.p,shown);assert.deepEqual(out(a.defense),out(one));
+});
 test('M03 facilities and squads grow on one price table: blueprint kept, stale and unpaid refused, also during an alarm',()=>{
  const ctx={...ctxAt(),progress:level(2,71)};const w=wallet({[C]:100000,[P]:1000,...Object.fromEntries(G.BLUEPRINTS.map(b=>['blueprint:'+b.id,1]))});
  const s=structuredClone(sync(ctx,w));assert.ok(G.raidDue(flat(ctx,s,w)));s.fort.fac={};
@@ -218,7 +229,7 @@ test('M03 a save from the days of recruiting keeps its squads and facilities, an
  const ctx=ctxAt(61),w=rich(),old={guard:{n:44,hurt:9,heal:2,gun:5,armor:4,kits:{},units:[{id:'u1',cls:'sniper',grade:5,lv:9,xp:200,kit:'scope',hurt:1},{id:'u2',cls:'engineer',grade:2,lv:3,xp:20,kit:'',hurt:0}],open:['sniper','engineer','heavy'],uid:2,train:4},
   raid:{c:1,done:{5:'direct',10:'lost'},rec:{},coin:[300],woke:7,pend:[{c:1,k:2}],news:[{k:2}]},fort:{fac:{tower:2,barricade:1},scar:['barricade'],sleep:4,fixed:{tower:1},gift:1}};
  const s=must(reduceDefense(old,ctx,{type:'sync-defense'},port(w))).defense;
- assert.deepEqual(s.fort,{fac:{tower:2,barricade:1},gift:1});assert.deepEqual(Object.keys(s.guard).sort(),['open','uid','units']);
+ assert.deepEqual(s.fort,{fac:{tower:2,barricade:1},gift:1});assert.deepEqual(Object.keys(s.guard).sort(),['open','slots','uid','units']); // slots: APPROVED-DIFF 2026-12-27, the count of places already seen
  assert.deepEqual(s.guard.units.slice(0,3).map(u=>[u.cls,u.grade]),[['sniper',3],['engineer',2],['heavy',1]]);
  assert.ok(!('pend' in s.raid)&&!('news' in s.raid));assert.equal(s.raid.woke,7);
  assert.deepEqual(must(reduceDefense(s,ctx,{type:'sync-defense'},port(w))).defense,s,'one pass is enough');
