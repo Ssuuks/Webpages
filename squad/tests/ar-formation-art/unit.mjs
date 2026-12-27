@@ -197,6 +197,26 @@ test('campfire heroes keep a still cut from the same motion for every mood, regi
   }
 });
 
+test('Bori signature selects the approved book-corrected three framing sources and replaces only the live campfire mood',()=>{
+  const pilot=JSON.parse(readFileSync(new URL('../../art-concepts/br-character/bori/manifest.json',import.meta.url))).motionPilot;
+  const paths=['expressionMotions','thighExpressionMotions','bustExpressionMotions'];
+  for(const collection of paths){
+    const entry=pilot[collection].find(e=>e.expression==='signature'),art=entry.images[0];
+    assert.equal(entry.artCanonStatus,'APPROVED_CANONICAL_ART_REFERENCE');
+    assert.equal(entry.archivedOriginal.storage,'GOOGLE_DRIVE_ARCHIVE');
+    assert.ok(art.path.endsWith('-display.webp'));
+    assert.equal(art.frameCount,30);assert.equal(art.durationMs,3000);
+    assert.equal(createHash('sha256').update(readFileSync(new URL('../../'+art.path.replace('squad/',''),import.meta.url))).digest('hex'),art.sha256);
+    assert.equal(entry.productApplied,collection==='expressionMotions');
+  }
+  const camp=pilot.expressionMotions.find(e=>e.expression==='signature');
+  assert.equal(camp.productMotion.sourceSha256,camp.images[0].sha256);
+  assert.equal(PRODUCT_IMAGE_ROLES['product.campfire.bori.signature.motion'],'./'+camp.productMotion.path.replace('squad/',''));
+  assert.equal(PRODUCT_IMAGE_ROLES['product.campfire.bori.signature.still'],'./'+camp.productStill.path.replace('squad/',''));
+  assert.ok(!Object.values(PRODUCT_IMAGE_ROLES).some(x=>x.includes('bori-signature-gemini-v02-transparent-v04-')));
+  assert.ok(!PRODUCT_IMAGE_ROLES['product.bust.bori.signature.motion'],'no new bust-signature UI role');
+});
+
 test('the campfire hero starts from the first frame, keeps playing across redraws, and changes with the situation',()=>bustStage(async({img,loads,done,wait})=>{
   const camp=(id,mood,kind)=>PRODUCT_IMAGE_ROLES[`product.campfire.${id}.${mood}.${kind}`],a=img();
   assert.ok(paintCamp(a,'bori','base'));assert.equal(a.src,camp('bori','base','still'));

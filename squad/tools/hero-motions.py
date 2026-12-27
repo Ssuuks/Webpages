@@ -1,4 +1,4 @@
-"""영웅 모션의 제작 정본(상반신 #707 무손실 WebP · 모닥불 전신 투명 GIF)에서 제품용 정지 컷(첫 프레임)과 가벼운 모션(WebP q80)을 만들고 제품에 등록한다.
+"""영웅 모션의 제작 정본(상반신 #707 무손실 WebP · 모닥불 전신 투명 GIF/WebP)에서 제품용 정지 컷(첫 프레임)과 가벼운 모션(WebP q80)을 만들고 제품에 등록한다.
 
   python3 squad/tools/hero-motions.py          만들고 등록(manifest · ART-DELIVERY · sw.js)
   python3 squad/tools/hero-motions.py --check  지금 파일이 등록 기록과 같은지만 본다
@@ -131,9 +131,10 @@ def main(check):
             base['path'].replace('-display.webp', '-product.webp'), base['status'] == 'ADOPTED', FIT_APPROVAL)
         for entry in pilot['expressionMotions']:
             if entry['expression'] in CAMP_USED:
-                source = next(i for i in entry['images'] if i['path'].endswith('-display.gif'))
-                add(entry, source, f"product.campfire.{hero}.{entry['expression']}", source['path'].replace('-display.gif', '-still.webp'),
-                    source['path'].replace('-display.gif', '-product.webp'), bool(entry.get('userApproval')), f'{CAMP_APPROVAL} {FIT_APPROVAL}')
+                source = next(i for i in entry['images'] if i['path'].endswith(('-display.gif', '-display.webp')))
+                stem = source['path'].rsplit('-display.',1)[0]
+                add(entry, source, f"product.campfire.{hero}.{entry['expression']}", stem + '-still.webp',
+                    stem + '-product.webp', bool(entry.get('userApproval')), f'{CAMP_APPROVAL} {FIT_APPROVAL}')
         if not check:
             pilot['bustExpressionCanon'].update(productApplied=True, productExpressions=list(USED))
             docs.append((path, doc))

@@ -4,7 +4,7 @@ export const VN_POSE_ART = {
     "happy": "./art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp",
     "sad": "./art-concepts/br-character/bori/bori-vn-pose-sad-v01.webp",
     "serious": "./art-concepts/br-character/bori/bori-vn-pose-serious-v01.webp",
-    "signature": "./art-concepts/br-character/bori/bori-vn-pose-signature-v01.webp"
+    "signature": "./art-concepts/br-character/bori/bori-signature-fullbody-v03.webp"
   },
   "cat": {
     "happy": "./art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp",
