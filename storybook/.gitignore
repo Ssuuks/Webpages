@@ -1,0 +1,6 @@
+# Local-only storybooks and family content. Do not commit these files.
+/local/
+/private/
+*.zip
+*.storybook
+.env*
