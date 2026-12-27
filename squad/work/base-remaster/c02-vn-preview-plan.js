@@ -201,7 +201,7 @@ export const C02_VN_PLAN = {
     daily(10,scene('c02p04_slot3','나까지 넷','safeReturn','c02p03_memorial','town-hq',[
       f('- **지원 세 번째 자리.**',0,'penguin',null,show('penguin:happy','mungchi')), f('- **지원 세 번째 자리.**',1,'mungchi',null,show('penguin','mungchi:happy')),
     ])),
-    daily(13,scene('c02p04_watch','경계 중','safeReturn','c02p03_memorial','town-plaza',[
+    daily(13,scene('c02p04_watch','경계 중','safeReturn','c02p03_memorial','town-gate',[
       f('- **경계 중.**','나비가 마을 어귀에 앉아 있었다.','narr',null,show('nabi:sad')),
       f('- **경계 중.**',0,'sprite',null,show('nabi:sad','sprite')),
       f('- **경계 중.**',1,'nabi',null,close('upper','nabi:sad')),
@@ -399,8 +399,8 @@ export const C02_VN_PLAN = {
       f('**주민 명부로 넘어가기 전.**',1,'penguin',null,show('penguin:serious','bori:sad')), f('**주민 명부로 넘어가기 전.**',2,'bori',null,show('penguin:serious','bori:sad')),
       f('**주민 명부로 넘어가기 전.**',3,'fox',null,close('upper','fox:happy')),
       f('7. 고갯마을.','추모비를 광장으로 옮겼다.','narr','town-memorial',{cue:fx(fade)}),
-      f('7. 고갯마을.',0,'sprite','town-memorial',close('upper','sprite:happy')), f('7. 고갯마을.','쪽지가 실종 보고서를 꺼냈다.','narr','town-memorial',show('cat')),
-      f('7. 고갯마을.',1,'cat','town-memorial',close('upper','cat:happy')), f('7. 고갯마을.','주민 명부에 내 이름이 적혔다.','narr','town-memorial',show()),
+      f('7. 고갯마을.',0,'sprite','town-square',close('upper','sprite:happy')), f('7. 고갯마을.','쪽지가 실종 보고서를 꺼냈다.','narr','town-square',show('cat')),
+      f('7. 고갯마을.',1,'cat','town-square',close('upper','cat:happy')), f('7. 고갯마을.','주민 명부에 내 이름이 적혔다.','narr','town-square',show()),
       f('9. 화면 글 ',0,'narr','black'),
     ]),
   ]),

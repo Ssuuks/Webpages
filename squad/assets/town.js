@@ -4,8 +4,9 @@
    판 규칙(core.js)은 건드리지 않는다 — 여기서 core에서 가져오는 것은 레벨 태그와 상한 식을 읽기만 한다. */
 import { levelTag, upgCap } from './core.js';
 import { heroCapC } from './roster.js';
-import { capStage, end2Done, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt } from './store.js';
-import { isWorldEnd, worldOf, levelAt, worldEnd } from './c1.js';
+import { capStage, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt } from './store.js';
+import { isWorldEnd, worldOf, levelAt, worldEnd, C1_LEVELS } from './c1.js';
+import { C02_REGIONS, C02_LEVELS } from './c02.js';
 
 /* 새벽 지도(STORY.md 8.2 — 7-E1): 원정 최고 기록에서 셈한다 — 저장하지 않는다. */
 export const DAWN = { mig: 10, loops: 5, mon: [2, 3, 5] };
@@ -66,18 +67,22 @@ export const townPop = (d) => townPopInfo(d).total;
 
 /* ---------- 마을 단계 = 이야기에서 마을이 커진 정도(6.3) ---------- */
 /* 겉모습만 정한다: 마을 배경 · 밤 행렬의 문. 강화 · 영웅 레벨 상한과 방어 · 분대 칸은 store.capStage가 따로 정한다.
-   after = 1회차에서 이 레벨을 깨면 커진다. 4단계는 2회차 엔딩. 저장하지 않고 진행에서 셈한다 */
+   clear = [회차, 레벨]을 깨면 커진다. gate = 밤 행렬에서 지키는 문 그림(0~3). 저장하지 않고 진행에서 셈한다 */
 export const TOWN_STAGES = [
   null,
-  { n: 1, name: '피난 캠프', tier: 'tent' },
-  { n: 2, name: '고갯마을', tier: 'wood', after: levelAt(2, 10) },   // 무너진 도시: 와장창을 물리치고 건축 자재 확보(L45)
-  { n: 3, name: '고갯읍', tier: 'stone', after: worldEnd(4) },   // 용암 협곡: 발전소 복구로 마을에 전기(L95)
-  { n: 4, name: '고갯성', tier: 'steel' },
+  { n: 1, name: '피난 캠프', tier: 'tent', gate: 0 },
+  { n: 2, name: '고갯마을', tier: 'wood', gate: 1, clear: [1, levelAt(2, 10)] },   // 무너진 도시: 와장창을 물리치고 건축 자재 확보(L45)
+  { n: 3, name: '고갯읍', tier: 'stone', gate: 2, clear: [1, C1_LEVELS] },   // 1장 엔딩: 공동시설과 포장길
+  { n: 4, name: '고갯성', tier: 'steel', gate: 3, clear: [2, C02_REGIONS[3].start + 12] },   // 2장 L53: 나비가 마을 어귀에서 경계를 선다
+  { n: 5, name: '생활 도시', tier: 'city', gate: 3, clear: [2, C02_LEVELS] },   // 2장 엔딩: 추모비를 광장으로 옮긴다
 ];
-/** 마을 성장 단계(1~4). */
-export const townStage = (d) => (end2Done(d) ? 4 : TOWN_STAGES.reduce((n, s) => (s?.after && (d.maxL | 0) > s.after ? s.n : n), 1));
-/** 지금 마을 단계의 이름과 모습. */
-export const townStageInfo = (d) => TOWN_STAGES[townStage(d)];
+/** 이 레벨을 깨면 마을에 전기가 들어온다(용암 협곡 발전소 복구, L95). 단계는 그대로고 불빛만 달라진다. */
+export const TOWN_POWER = worldEnd(4);
+const clearedLevel = (d, [c, L]) => ((c === 1 ? d.maxL : d.cyc?.[c]?.maxL) | 0) > L;
+/** 마을 성장 단계(1~5). */
+export const townStage = (d) => TOWN_STAGES.reduce((n, s) => (s?.clear && clearedLevel(d, s.clear) ? s.n : n), 1);
+/** 지금 마을 단계의 이름과 모습, 전기가 들어왔는지(lit). */
+export const townStageInfo = (d) => ({ ...TOWN_STAGES[townStage(d)], lit: clearedLevel(d, [1, TOWN_POWER]) });
 
 /* 출격 날짜(출격 1번 = 하루) */
 export const townDay = (d) => Math.max(0, (d.town && d.town.day) | 0);

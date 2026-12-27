@@ -45,7 +45,7 @@ const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {endlessBossDef,makeEndlessProduct} from './battle/endless-product.js';
-import { formationPortrait, paintedPortrait, VILLAGE_ART, VILLAGE_UI_ART, campMood, heroStillPolicy, paintBust, paintCamp, warmBusts } from './settlementart.js';
+import { formationPortrait, paintedPortrait, villagePlate, VILLAGE_UI_ART, campMood, heroStillPolicy, paintBust, paintCamp, warmBusts } from './settlementart.js';
 import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
@@ -82,7 +82,7 @@ const SKILL_FACE_CROP = Object.freeze({
   "eutteum": [0.47, 0.072, 0.31],
   "click": [0.5, 0.043, 0.27]
 });
-import { upgState, heroLimitOf, townPop, townPopInfo, townStageInfo } from './town.js';
+import { upgState, heroLimitOf, townPop, townPopInfo, townStageInfo, dayPhase } from './town.js';
 import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
 import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, pastStoryGroups, campfirePastRecords, HOME } from './townview.js';
 import { canSup, supLv, deckIds, resForRun, runSig, lapPick, sigLine, leadStar, joined as mateJoined } from './mates.js';
@@ -623,13 +623,15 @@ const entered = new Set();
 // CSS background URLs are absolute at paint time. Use the same cache keys
 // when warming registry paths; failed loads are retried upon a later visit.
 const villageUIImages = () => VILLAGE_UI_ART.map(src=>new URL(src,document.baseURI).href);
+const villagePlateImage = () => new URL(productImage(villagePlate(townStageInfo(data), dayPhase(data).id).art), document.baseURI).href;
 function coverEntry(id) {
+  if (id === 'scrResult' && !presettled() && !navigator.connection?.saveData) void warmImages([villagePlateImage()]);   // 돌아갈 마을 그림
   const icons = townSceneVisible || id === 'scrUpg' ? villageUIImages() : [];
   if (!Object.hasOwn(ENTRY_LABEL, id)) {
     if (icons.length && !imagesWarm(icons)) void warmImages(icons, true);
     return;
   }
-  const key = id === 'scrTown' ? `${id}:${$(id).dataset.tier}` : id;
+  const key = id === 'scrTown' ? `${id}:${$(id).dataset.plate}` : id;
   const first = !entered.has(key);
   if (first) entered.add(key);
   const art = [...new Set([...(first ? screenImages($(id)) : []), ...icons])];
@@ -2715,7 +2717,7 @@ function startRaid(level, st, meta) {
   syncCampaignView(s,battle);
   prevZ = s.squad.z;
   renderer.reset();
-  renderer.setRaidGate(townStageInfo(data).n - 1, st.raid?.front
+  renderer.setRaidGate(townStageInfo(data).gate, st.raid?.front
     ? Object.fromEntries(FACS.map(({id}) => [id, facLv(data,id)])) : {});
   sfx.click();
   begin(level.L);
@@ -6041,7 +6043,7 @@ function start() {
   goLanding();
   $('bootStatus').hidden = true;
   if (!presettled() && !navigator.connection?.saveData) {
-    const warmVillage = () => { if (mode === 'landing') void warmImages([...VILLAGE_ART,...villageUIImages()]); };
+    const warmVillage = () => { if (mode === 'landing') void warmImages([villagePlateImage(),...villageUIImages()]); };
     if (typeof requestIdleCallback === 'function') requestIdleCallback(warmVillage, {timeout:1500});
     else setTimeout(warmVillage, 400);
   }

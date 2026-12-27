@@ -39,7 +39,7 @@ export function createRaidView(ctx) {
   let busy = false;       // 저장을 기다리는 명령 하나
   let atlas;
   function drawGate(card) {
-    const canvas = $(card), tile = raidGateTile(townStageInfo(D()).n - 1);
+    const canvas = $(card), tile = raidGateTile(townStageInfo(D()).gate);
     const paint = () => {
       canvas.width = tile[2];
       canvas.height = tile[3];
