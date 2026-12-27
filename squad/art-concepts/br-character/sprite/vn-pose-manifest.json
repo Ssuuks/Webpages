@@ -176,5 +176,12 @@
         "reason": "forward-leaning signature pose; preserve foot baseline"
       }
     }
+  },
+  "canonicalSourceSet": {
+    "manifestPath": "squad/art-concepts/br-character/sprite/manifest.json",
+    "field": "fullbodyExpressionCanon",
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "productApplied": false,
+    "note": "2026-12-27 새 제작 정본. 이 문서의 normal/slots는 기존 실제 VN 표시 규격이며 제품 적용 승인 전에는 바꾸지 않는다."
   }
 }
