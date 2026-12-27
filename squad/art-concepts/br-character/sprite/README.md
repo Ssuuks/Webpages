@@ -18,6 +18,34 @@
 
 원본 PNG는 사용자 Library에 보존한다. 무손실 WebP 5장을 [VN 정지 표정](vn-pose-manifest.json)으로 파생했다. 합류 정지 그림은 기존 V08, 모닥불 동작은 기존 모션을 유지한다.
 
+## 전신 GIF 모션 정본 V09 · v06
+
+2026-12-27 09:32 KST 사용자 승인. [제작 manifest](manifest.json)의 `motionPilot.fullbodyExpressionCanon`은 승인된 전신 5종 모션의 원본 및 표시용 참조를 지정한다.
+
+| 표정 | 저장소 표시 참조 (WebP q92) |
+|---|---|
+| 기본 | [sprite-fullbody-base-v09-motion-v06-canon.webp](sprite-fullbody-base-v09-motion-v06-canon.webp) |
+| 기쁨 | [sprite-fullbody-happy-v09-motion-v06-canon.webp](sprite-fullbody-happy-v09-motion-v06-canon.webp) |
+| 슬픔 | [sprite-fullbody-sad-v09-motion-v06-canon.webp](sprite-fullbody-sad-v09-motion-v06-canon.webp) |
+| 진지 | [sprite-fullbody-serious-v09-motion-v06-canon.webp](sprite-fullbody-serious-v09-motion-v06-canon.webp) |
+| 대표 | [sprite-fullbody-signature-v09-motion-v06-canon.webp](sprite-fullbody-signature-v09-motion-v06-canon.webp) |
+
+360×640, 30프레임, 100ms/프레임, 3초 반복; 150프레임 알파 동일 검증. 승인 원본 무손실 WebP·검수용 GIF 및 Gemini 원본은 Drive 개인 보관소에 분리 보존. 기존 제품 모닥불/VN 연결은 변경하지 않음.
+
+## 허벅지선 정지 원화 V09
+
+2026-12-27 09:40 KST 승인. [제작 manifest](manifest.json)의 `thighExpressionCanon` 기준; 전신 원화의 픽셀·표정·장신구를 유지한 1024×1024 투명 크롭/축소.
+
+| 표정 | 정본 |
+|---|---|
+| 기본 | [sprite-thigh-base-v09-canon.webp](sprite-thigh-base-v09-canon.webp) |
+| 기쁨 | [sprite-thigh-happy-v09-canon.webp](sprite-thigh-happy-v09-canon.webp) |
+| 슬픔 | [sprite-thigh-sad-v09-canon.webp](sprite-thigh-sad-v09-canon.webp) |
+| 진지 | [sprite-thigh-serious-v09-canon.webp](sprite-thigh-serious-v09-canon.webp) |
+| 대표 | [sprite-thigh-signature-v09-canon.webp](sprite-thigh-signature-v09-canon.webp) |
+
+허벅지선 GIF는 각 정지 원화로 별도 생성; 기존 전신 모션에서 자르지 않으며 기존 제품 적용은 유지.
+
 ## 대화용 초상
 
 ![이슬 초상](../sprite-base-v02.webp)

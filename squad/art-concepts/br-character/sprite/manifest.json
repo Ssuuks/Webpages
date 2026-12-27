@@ -2098,6 +2098,366 @@
         "sad",
         "serious"
       ]
+    },
+    "fullbodyExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "approval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
+      "staticSourceField": "fullbodyExpressionCanon",
+      "defaultGenerationReference": "base",
+      "productApplied": false,
+      "rule": "전신 모션 제작·검수 정본은 v06. 손실 없는 승인본은 Drive, 저장소에는 q92 표시 참조본만 둔다. 기존 campfireMotion/expressionMotions의 실제 제품 연결 및 이전 이력, 상반신 모션은 유지. 제품에 연결하기 전 VN 크기와 바닥선에 맞춰 별도 검수/승인.",
+      "expressions": {
+        "base": {
+          "sourceStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-canon.webp",
+            "sha256": "75f51917fd99f9e3fe51e19d03eda7c9920aab828c5a8b921649e6ec08ded499",
+            "dimensions": [
+              919,
+              2048
+            ]
+          },
+          "generator": "Google Gemini",
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "sourceRaw": {
+            "entry": "base-raw.gif",
+            "sha256": "83a2e335d718ceaa2aac54c7b6d75f1f606b02e91b7b351f1969fe6880272765",
+            "bytes": 2475721,
+            "archive": {
+              "fileId": "13newMyRVCll9-hp0GnOZneSF8KsHNzDV",
+              "filename": "iseul-v09-fullbody-motion-v03-review-20261227.zip",
+              "archiveSha256": "4b28f01d7a686747ae671c4e137a8f390c50cbc590d54b7d42dbbbf1275ee788"
+            }
+          },
+          "approvedLossless": {
+            "entry": "base-outline-v06.webp",
+            "sha256": "b39bdbaf34a018a458e88e4f29099df9629a2ac65539379cb51c29d201d44a8f",
+            "bytes": 4511638,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "reviewGif": {
+            "entry": "base-outline-v06.gif",
+            "sha256": "f28fbdce45cb27b5317fdf0f4296fb2182a420b4dbde011e0f491327a7bb60ad",
+            "bytes": 1999085,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "sha256": "ef32742ccb912e7e25b71bed8edf597e42a22d59743329d7b408c6a6e08dac38",
+            "bytes": 1513896,
+            "gitBlobSha": "d5e1de8cb7131a0111475cf96f167f7a59a24b5d",
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 31.81,
+              "lightBackgroundVisualComparison": "PASS"
+            }
+          },
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+        },
+        "happy": {
+          "sourceStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-canon.webp",
+            "sha256": "49e52bf3b35d588ce2286b5d269dde7e65d89602bc83966add3d5c137d314573",
+            "dimensions": [
+              1027,
+              2042
+            ]
+          },
+          "generator": "Google Gemini",
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "sourceRaw": {
+            "entry": "happy-raw.gif",
+            "sha256": "0382ea56cc9ef2ebb26b4e73c04712df2c98be0960158daba4669541a1334b17",
+            "bytes": 2337533,
+            "archive": {
+              "fileId": "13newMyRVCll9-hp0GnOZneSF8KsHNzDV",
+              "filename": "iseul-v09-fullbody-motion-v03-review-20261227.zip",
+              "archiveSha256": "4b28f01d7a686747ae671c4e137a8f390c50cbc590d54b7d42dbbbf1275ee788"
+            }
+          },
+          "approvedLossless": {
+            "entry": "happy-outline-v06.webp",
+            "sha256": "727d89d2e5a6321b8b01187bb47118e49717fa8066d32a9ebf372b503ae653a2",
+            "bytes": 4837148,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "reviewGif": {
+            "entry": "happy-outline-v06.gif",
+            "sha256": "a32947c898b5625c7019129eaff7f5b1e1dd08aac4f3c1821ee9888a0f35cc6a",
+            "bytes": 2145813,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "sha256": "f42c70d80142c73a269f7a6a6325da1fa8c60bd1e806b552f9a9f9d384e3f3bc",
+            "bytes": 1618130,
+            "gitBlobSha": "75ed80b412e54863729efc20314d681e925b7087",
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 32.26,
+              "lightBackgroundVisualComparison": "PASS"
+            }
+          },
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+        },
+        "sad": {
+          "sourceStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-canon.webp",
+            "sha256": "60f240cb11e7bf41c7ec11d2f4270fc70e0b1a045b9fb8028161701267961d2b",
+            "dimensions": [
+              794,
+              2048
+            ]
+          },
+          "generator": "Google Gemini",
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "sourceRaw": {
+            "entry": "sad-raw.gif",
+            "sha256": "7cdc06b53fda908904e5936e00377285ff13b1f858ec6e4a38849855a1b5f950",
+            "bytes": 1942145,
+            "archive": {
+              "fileId": "13newMyRVCll9-hp0GnOZneSF8KsHNzDV",
+              "filename": "iseul-v09-fullbody-motion-v03-review-20261227.zip",
+              "archiveSha256": "4b28f01d7a686747ae671c4e137a8f390c50cbc590d54b7d42dbbbf1275ee788"
+            }
+          },
+          "approvedLossless": {
+            "entry": "sad-outline-v06.webp",
+            "sha256": "3d105f3b78c599aa995aa177bf04e23f08af82217fd1854cbfb4a6f852ff84f1",
+            "bytes": 3915484,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "reviewGif": {
+            "entry": "sad-outline-v06.gif",
+            "sha256": "cc97e13000064f4bf2edbd45d08ac30d429b589e3227fbb627cd0b337a994ea2",
+            "bytes": 1760323,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "sha256": "439cac833e47e15afabc8653a7c3abfaa3aea3650c60854c51cb6908c90b1069",
+            "bytes": 1258392,
+            "gitBlobSha": "c87725840b0ae0601f924ab43a7073105c22b24d",
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 32.27,
+              "lightBackgroundVisualComparison": "PASS"
+            }
+          },
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+        },
+        "serious": {
+          "sourceStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-canon.webp",
+            "sha256": "96283e9842eecd39a285705e56ff6ff591dabd61b8df7b06b5cfb896b6368cbe",
+            "dimensions": [
+              925,
+              2048
+            ]
+          },
+          "generator": "Google Gemini",
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "sourceRaw": {
+            "entry": "serious-raw.gif",
+            "sha256": "1ff03cb9d1c0a167c7fd19b5acb1eca605909b85a631dd84298b2405b757a2ee",
+            "bytes": 2356479,
+            "archive": {
+              "fileId": "13newMyRVCll9-hp0GnOZneSF8KsHNzDV",
+              "filename": "iseul-v09-fullbody-motion-v03-review-20261227.zip",
+              "archiveSha256": "4b28f01d7a686747ae671c4e137a8f390c50cbc590d54b7d42dbbbf1275ee788"
+            }
+          },
+          "approvedLossless": {
+            "entry": "serious-outline-v06.webp",
+            "sha256": "a86b901fb79fc06bf0a0d8fc3c96bb82170fc4fa924dbe2cee2f7cf5218c4c75",
+            "bytes": 4069118,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "reviewGif": {
+            "entry": "serious-outline-v06.gif",
+            "sha256": "a6cdaecf8241391c17932cdd0f799bfba22d226b27952c9e1acfd75df727bcf8",
+            "bytes": 1792615,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "sha256": "13c8a7ba98871379a6c7a6fb2e3bdc0121441488e8e3d444de76be200dbe86a1",
+            "bytes": 1395070,
+            "gitBlobSha": "e528c3b92e8e6a40eabf59eb4c964905dc0c3bc2",
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 31.75,
+              "lightBackgroundVisualComparison": "PASS"
+            }
+          },
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+        },
+        "signature": {
+          "sourceStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-canon.webp",
+            "sha256": "0638ac98e31ada160f86ba4c9207d9c5433595dee430c192f1fb4f84b579db26",
+            "dimensions": [
+              1053,
+              1991
+            ]
+          },
+          "generator": "Google Gemini",
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": [],
+          "sourceRaw": {
+            "entry": "signature-raw.gif",
+            "sha256": "bfc0e808267ce7733f7020bff5239833a1a6b01baf38b15111b3b78ef8c1c918",
+            "bytes": 2299442,
+            "archive": {
+              "fileId": "13newMyRVCll9-hp0GnOZneSF8KsHNzDV",
+              "filename": "iseul-v09-fullbody-motion-v03-review-20261227.zip",
+              "archiveSha256": "4b28f01d7a686747ae671c4e137a8f390c50cbc590d54b7d42dbbbf1275ee788"
+            }
+          },
+          "approvedLossless": {
+            "entry": "signature-outline-v06.webp",
+            "sha256": "6eb646ddf345e88ff454e9c861f244ee6b4ed4d4ad9cffd0558cf2af8b75dc6a",
+            "bytes": 3066704,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "reviewGif": {
+            "entry": "signature-outline-v06.gif",
+            "sha256": "2e0801ff201e959cbd4b117d1be46a92b1c08ddf288a3fcce940288f8559b4dd",
+            "bytes": 1990944,
+            "archive": {
+              "fileId": "1AjeZ_CBth0Ikm5I5pQvCmMdVDxHKc6Qt",
+              "filename": "iseul-v09-motion-canon-v06-20261227.zip",
+              "archiveSha256": "4037f51e6206095d267068c98dd4396386e92583ab09bb41f1812b5f67e96baa",
+              "bytes": 29976475
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "dimensions": [
+              360,
+              640
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "sha256": "cb48c78f87c4501c2e11c4fd033a4e59c9877a1dcbaa79883a661f06d74d2e5a",
+            "bytes": 1636652,
+            "gitBlobSha": "58c841f725552f8fdfa2b0278fb04cae0ced4b48",
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 31.28,
+              "lightBackgroundVisualComparison": "PASS"
+            }
+          },
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+        }
+      }
     }
   },
   "bondCgCanon": {
@@ -2346,9 +2706,10 @@
       }
     },
     "defaultGenerationReference": "base",
-    "rule": "V09 전신·표정 5종의 VN 파생은 vn-pose-manifest.json 참조. 기존 합류 및 모션은 유지.",
+    "rule": "V09 전신·표정 5종의 VN 파생은 vn-pose-manifest.json 참조. 합류 정지 그림은 유지.",
     "productApplied": true,
-    "sourceOriginals": "사용자 제공 PNG 원본은 ChatGPT Library 보존. WebP는 RGBA 픽셀 및 원본 크기 동일."
+    "sourceOriginals": "사용자 제공 PNG 원본은 ChatGPT Library 보존. WebP는 RGBA 픽셀 및 원본 크기 동일.",
+    "motionReference": "motionPilot.fullbodyExpressionCanon"
   },
   "sourceOriginalHistory": [
     {
@@ -2363,5 +2724,135 @@
       "gitBlobSha": "165c2787228e8aedf8f8a56ce68d0f6c150ce2d4",
       "sourceStatus": "원본 PNG 개인 보관; repository에는 WebP 및 검증 metadata만 등록"
     }
-  ]
+  ],
+  "thighExpressionCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "approval": "2026-12-27 09:40 KST 허벅지선 정지 원화 5종 사용자 승인",
+    "sourceField": "fullbodyExpressionCanon",
+    "defaultGenerationReference": "base",
+    "productApplied": false,
+    "rule": "허벅지선 전용 정지 원화. 기존 상반신·전신 제품 연결 유지; 허벅지선 GIF 별도 신규 생성 후 승인.",
+    "expressions": {
+      "base": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-canon.webp",
+        "sourceSha256": "75f51917fd99f9e3fe51e19d03eda7c9920aab828c5a8b921649e6ec08ded499",
+        "nativeCrop": [
+          0,
+          0,
+          919,
+          1340
+        ],
+        "scale": 0.7417910447761195,
+        "placement": [
+          171,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "061b5f1c31b3e22154610744e054bb7f4b37e7f570b3f80476b3167aaa535f5b",
+        "bytes": 632174,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-base-v09-canon.webp",
+        "gitBlobSha": "8106308c677e6b798d49f00e408dabaf542a6cd3",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      },
+      "happy": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-canon.webp",
+        "sourceSha256": "49e52bf3b35d588ce2286b5d269dde7e65d89602bc83966add3d5c137d314573",
+        "nativeCrop": [
+          0,
+          0,
+          1027,
+          1345
+        ],
+        "scale": 0.7390334572490707,
+        "placement": [
+          132,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "ab62da4a1910dab5f9a5b687e9c7b66c5a742dcd7aa7457efad16d2a84217e89",
+        "bytes": 670722,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-happy-v09-canon.webp",
+        "gitBlobSha": "ebf1a470abcf0209b8764b047d84d86c00833a1d",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      },
+      "sad": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-canon.webp",
+        "sourceSha256": "60f240cb11e7bf41c7ec11d2f4270fc70e0b1a045b9fb8028161701267961d2b",
+        "nativeCrop": [
+          0,
+          0,
+          794,
+          1385
+        ],
+        "scale": 0.7176895306859206,
+        "placement": [
+          227,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "8d6579729f211eb63dd2842170a43cd10c8ff70f3b4138215b811e5691034bc4",
+        "bytes": 518546,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-sad-v09-canon.webp",
+        "gitBlobSha": "72657b5f156209ef07794f49e1de818c14498d9d",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      },
+      "serious": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-canon.webp",
+        "sourceSha256": "96283e9842eecd39a285705e56ff6ff591dabd61b8df7b06b5cfb896b6368cbe",
+        "nativeCrop": [
+          0,
+          0,
+          925,
+          1370
+        ],
+        "scale": 0.7255474452554744,
+        "placement": [
+          176,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "39e721a15841cf76c7f99c6bd2bfc4d2a21a16b377617364aaea84a735dd30e6",
+        "bytes": 614322,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-serious-v09-canon.webp",
+        "gitBlobSha": "04dce095aaa041355696568be44b756cc910a124",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      },
+      "signature": {
+        "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-canon.webp",
+        "sourceSha256": "0638ac98e31ada160f86ba4c9207d9c5433595dee430c192f1fb4f84b579db26",
+        "nativeCrop": [
+          0,
+          0,
+          1053,
+          1280
+        ],
+        "scale": 0.7765625,
+        "placement": [
+          103,
+          30
+        ],
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sha256": "fa22cbbffdc358699f7b13bfbad76d969d8a566b8d00de1f46956f9c6685133e",
+        "bytes": 730030,
+        "path": "squad/art-concepts/br-character/sprite/sprite-thigh-signature-v09-canon.webp",
+        "gitBlobSha": "6fdf969548af81dbabce27cbcf5a55f7e97198c8",
+        "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+      }
+    }
+  }
 }
