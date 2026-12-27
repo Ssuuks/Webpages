@@ -19,6 +19,7 @@ export function raidSettlementFacts(result,sources,raid) {
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
   return Object.freeze({runId:result.runId,kind:result.mode.kind,level:result.mode.level,cycle:result.mode.cycle,k:raid.k,
     grade:result.mode.grade,outcome:result.outcome,cause:result.cause,troops:result.troops,kills,facilities,
+    ...(result.breach===undefined?{}:{breach:result.breach,breachLimit:result.mode.breach.limit}),
     townFacilities:Object.freeze(facilities.filter(f=>f.scope==='town')),runOnlyFacilities:Object.freeze(facilities.filter(f=>f.scope==='run-only'))});
 }
 
@@ -70,7 +71,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const start=screen.squad.n, hero=screen.hero?'bhero:'+screen.hero.id:undefined;
   const specials=screen.squad.sp.map(f=>'bspecial:'+f.k);
   const config={runId,seed:level.seed>>>0,squad:'bsquad:main',stage,
-    mode:{win:'boss',kind:'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.raid},
+    mode:{win:'boss',kind:'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag),pursuit:PURSUIT_MODE_SCALE.raid,...(front?{breach:{limit:front.breachLimit,depth:front.passed}}:{})},
     initial:{troops:start,cap:MAX_N,attackMul:1+.05*screen.fireLv,lossMul:(front?.bite??1)/(1+armorPerLevel*screen.raid.armor),
       ...(hero?{heroCharge:35}:{})},
     loadout:{specialCap:3,specials,specialLevels:Object.fromEntries(screen.squad.sp.map(f=>['bspecial:'+f.k,f.lv])),facilities,
@@ -87,7 +88,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const equip=b.command({kind:'setMods',add:[{src:'raid:launch',mod:'bmod:ally-saw-special-guard'}]});
   if(!equip.ok)throw new Error('Raid loadout: '+equip.reason);
   const folk=folkRunner(b,front);
-  return Object.freeze({folk:folk.view,folkJoined:folk.joined,view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>raidSettlementFacts(b.result(),sources,raid),
+  return Object.freeze({folk:folk.view,folkJoined:folk.joined,breachLimit:front?.breachLimit??0,view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>raidSettlementFacts(b.result(),sources,raid),
     rewardInfo:key=>rewards[key]?Object.freeze({...rewards[key]}):null,
     step(input){
       const f=b.facts();

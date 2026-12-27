@@ -95,7 +95,7 @@ import { canLead as mateCanLead, isAway as mateAway } from './mates.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, chiefSceneDue, bossBand, patName } from './chronicle.js';
-import { raidRecord, raidDue, raidBlocks, guardN, guardGear, facSum } from './guard.js';
+import { raidRecord, raidDue, raidBlocks, raidFall, guardN, guardGear, facSum } from './guard.js';
 import { FACS, facLv } from './defense.js';
 import { newsBand, labOpt } from './village.js';
 import { newsFeed, newsSeenAt, newsReadByList, renderNewsList } from './newsview.js';
@@ -494,7 +494,7 @@ const resourceHelp = {
   stars: ['별', '병력을 많이 남기면 더 받아요. 써도 줄지 않아요.'],
   folk: ['주민', () => {
     const p = townPopInfo(data), rest = p.quest + p.dawn + p.mig, row = (name, n) => `${name} ${n.toLocaleString('ko-KR')}명`;
-    return [row('레벨에서 구한 사람', p.rescued), row('되찾은 지역에서 온 사람', p.migrants), row('밤 행렬에서 구한 사람', p.woke), rest ? row('의뢰 · 원정 등', rest) : '', '별을 더 받으면 레벨에서 더 구해요.'].filter(Boolean).join('\n');
+    return [row('레벨에서 구한 사람', p.rescued), row('되찾은 지역에서 온 사람', p.migrants), row('밤 행렬에서 구한 사람', p.woke), rest ? row('의뢰 · 원정 등', rest) : '', p.gone ? row('끌려간 주민 −', p.gone) + ' (마을 방어에서 구하러 갈 수 있어요)' : '', '별을 더 받으면 레벨에서 더 구해요.'].filter(Boolean).join('\n');
   }, () => townPop(data)],
   guard: ['수비대 병력', '주민 10명마다 1명 늘어요.', () => guardN(data)],
   gear: ['수비대 장비', () => `방어 시설 2단계마다 1단계 올라요.\n지금 시설 모두 ${facSum(data)}단계`, () => guardGear(data)],
@@ -867,7 +867,7 @@ function renderTitle() {
   const raidFirst = raidBlocks(data, data.cycle, curProg().cur);
   $('btnPlay').querySelector('b').textContent = settlementPending()?'정착 이야기':raidFirst?'방어':'출격';
   $('sortieLevel').hidden = settlementPending() || raidFirst;
-  if (raidFirst) $('townPlan').textContent = '밤 행렬을 막아야 다음 레벨 출격 가능';
+  if (raidFirst) $('townPlan').textContent = raidFall(data) ? '밤 행렬을 다시 막거나 피해를 감수해야 출격 가능' : '밤 행렬을 막아야 다음 레벨 출격 가능';
   const eb = endlessBest();
   $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
   const r = pendingRun();
@@ -1422,6 +1422,8 @@ function defensePanels(prefix, onPanel) {
 const raidView = createRaidView({
   panels:defensePanels('rd', panel => raidView.guide(panel)), still: stillHero,
   data: () => data, defense: (c) => ownerAct('M03', c), purchaseFacility, storyFirst: (id) => storyFirst(id), settleAuto: settleAutoRaid, sfx, vibe, toast, story, goTitle: () => goTitle(), returnTown: () => goTitle(false, false, true),
+  leads: () => TRAIN_MATE_IDS.filter((id) => mateCanLead(data, id) && !mateAway(data, id)), faceEl: (id) => formationFaceEl(id, 2),
+  confirm: (title, text, label, fn) => { notice(title, text, [{ label, primary: true, fn }, { label: '취소' }]); armHistory(); },
   open: (name, id) => { mode = name; show(id); armHistory(); },
   withWriter: action => withRunSettlement(() => { if (app.active()) { toast('진행 중인 판을 먼저 끝내 주세요', 2200); return; } action(); }),
   start: (level, st, meta) => startRaid(level, st, meta),
@@ -2514,7 +2516,7 @@ let raidRetrying=false;
 function showPendingRaid(){
   const p=pendingRaidResult();
   if(!p)return false;
-  notice('방어전 결과 저장 필요','결과는 안전하게 보관됨\n다시 저장하면 보상을 받아요',[
+  notice('방어전 결과 저장 필요','결과는 안전하게 보관됨\n‘다시 저장’을 눌러 주세요',[
     {label:'다시 저장',primary:true,fn:async()=>{
       if(raidRetrying)return;raidRetrying=true;
       try{
@@ -4780,6 +4782,10 @@ function handleEvents(ev) {
         break;
       case 'cageOpen': sfx.crate(); break;
       case 'folkJoin': sfx.join(); vibe(20); break;
+      case 'breach':
+        sfx.deny(); vibe(15);
+        if (e.n === 1) toast(`적이 방어선을 넘었어요 · ${e.limit}마리면 방어 실패`, 2200);
+        break;
       case 'spGet':
         sfx.join();
         vibe(20);
@@ -5631,8 +5637,11 @@ function showHudCoins(amount) {
 // 출격 카드와 전투는 동일한 현재 판의 목표를 사용한다.
 function updateCampaignGoal() {
   const goal=s&&!s.endless&&!s.raid&&!support&&lv?starGoals(par,lv).three:0,goalEl=$('hudGoal');
-  goalEl.hidden=!goal;
-  if(goal){const text=`★★★ ${goal}명`;if(goalEl.textContent!==text)goalEl.textContent=text;goalEl.classList.toggle('met',s.squad.n>=goal);}
+  const line=s?.raid&&s.breachLimit?s.breachLimit:0;   // 방어전: 방어선을 넘은 적 / 방어 실패가 되는 수
+  goalEl.hidden=!goal&&!line;
+  goalEl.classList.toggle('danger',!!line&&s.breach>=line*.7);
+  if(line){const text=`돌파 ${s.breach??0}/${line}`;if(goalEl.textContent!==text)goalEl.textContent=text;goalEl.classList.remove('met');}
+  else if(goal){const text=`★★★ ${goal}명`;if(goalEl.textContent!==text)goalEl.textContent=text;goalEl.classList.toggle('met',s.squad.n>=goal);}
   else goalEl.classList.remove('met');
 }
 function updateHud() {

@@ -2,10 +2,11 @@
    - 행렬이 회차에서 처음 열리는 밤 그 지역 수문장의 행렬이 온다. 회차마다 12번(행렬 k = 1~12). 막는 법은 둘 — 직접(방어전 한 판) · 자동(defense.js).
    - 수비대는 원정대와 별도이고 마을과 함께 자란다. 따로 사지 않는다: 병력 = 주민의 10%, 장비 단계 = 지은 시설 단계의 합 ÷ 2, 함께 나가는 분대 수 = 마을 단계.
      그래서 병력 · 장비는 저장하지 않고 늘 지금 마을에서 센다(guardN · guardGear).
-   - 저장: guard { units: [{ id, cls, grade, out }], open: [열린 분대], uid }, raid { c, done, rec, coin, woke } — 설계도(bp)는 지갑(M04)에서 읽어 붙인다.
+   - 저장: guard { units: [{ id, cls, grade, out }], open: [열린 분대], uid, lead? }, raid { c, done, rec, coin, woke, fall?, gone? } — 설계도(bp)는 지갑(M04)에서 읽어 붙인다.
+   - 지면 고른다: 다시 막기(잃는 것 없음) · 피해 감수(주민 일부가 끌려가고 그 밤이 끝난다). fall = 마지막으로 진 방어 하나뿐이라 여러 번 져도 피해가 쌓이지 않는다.
    판 규칙(core.js)은 읽기만 한다(행렬 판 · 표 · 경보 레벨). */
 import { RAID, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, levelTag } from './core.js';
-import { townPop, RESCUE } from './town.js';
+import { townPop, townPopInfo, RESCUE } from './town.js';
 import { LAST_CAMPAIGN_CYCLE, maxCycle, capStage } from './store.js';
 import { BIOMES } from './roster.js';
 import { folkSize } from './mode/defense.js';
@@ -24,6 +25,10 @@ export const GUARD = {
   coinKeep: 5,                                  // B = 최근 캠페인 정산 다섯의 평균
   close: 0.15, fast: 0.6,                       // 기록: 아슬아슬(남은 병력 ≤ 시작 15%) · 우두머리 빨리(우두머리전 ≤ bossKill × 0.6초)
 };
+/* 막지 못한 밤의 피해 감수. 끌려가는 주민 = 지금 주민 × (base + 돌파 몫 × breach). 자동 방어는 돌파를 세지 않아 base만이다.
+   cap: 아직 돌아오지 못한 사람은 온 마을의 이 몫을 넘지 않는다 — 수비대(주민의 10%)가 80% 아래로 줄지 않아, 측정에서 이기던 세기가 남는다.
+   back: 구하러 다녀오는 값 = B × back × (끌려간 사람 ÷ 온 마을의 10%). 다음 밤을 막으면 값 없이 모두 돌아온다. */
+export const LOSS = { base: 0.05, breach: 0.05, cap: 0.2, back: 2 };
 /* 분대: 열림 = 그 행렬(k)을 막으면, good = 잘 맞는 행렬(자동 방어 상성 · 화면의 '오늘 밤 유리') */
 export const CLASSES = [
   { id: 'sniper', name: '저격조', sp: '저격수', k: 2, good: ['brute', 'elite'], what: '저격수가 멀리서 거구부터 쏴요' },
@@ -93,14 +98,15 @@ export function raidDue(d) {
   const done = R && R.c === c && R.done ? R.done[raidL(k)] : '';
   return done ? null : { c, k, L: raidL(k) };
 }
-/* 밤 행렬은 피할 수 없다(2026-12-25 사용자 결정): 경보가 울리면 막아 낼 때까지 아직 깨지 않은 레벨로 나갈 수 없다. 지면 다시 막는다.
+/* 밤 행렬은 피할 수 없다(2026-12-25 사용자 결정): 경보가 울리면 막아 낼 때까지 아직 깨지 않은 레벨로 나갈 수 없다.
+   지면 다시 막거나 피해를 감수하고 그 밤을 끝낸다(2026-12-28 사용자 결정) — 'lost'는 끝난 밤이지 막은 밤이 아니다.
    깬 레벨은 다시 나갈 수 있다 — 코인과 주민을 모아 마을을 키우는 길을 남겨, 진 뒤에 막히지 않게 한다. */
 export const raidBlocks = (d, c, L) => guardOn(d) && !!raidDue(d) && L >= cycMaxL(d, c);
-/* A real settlement (including an auto loss) can be a safe return.
-   Direct loss leaves the alert live; a skipped alert is not a defense. */
+/* The first alarm is over and the village is quiet again, held or not (SCENARIO P02 EP1: the chief takes office whether or not it was won).
+   A loss still waiting for the player's choice leaves the alert live; a skipped alert is not a defense. */
 export function firstRaidSafeReturn(d) {
   const r=d.raid;
-  return r?.c===1 && ['direct','auto','hire'].includes(r.done?.[raidL(1)]) && !raidDue(d);
+  return r?.c===1 && ['direct','auto','hire','lost'].includes(r.done?.[raidL(1)]) && !raidDue(d);
 }
 
 
@@ -118,6 +124,11 @@ export const unitSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, capStage(d))
 export function unitsOut(d) {
   const units = d.guard ? d.guard.units : [], slots = unitSlots(d);
   return units.length <= slots ? units.slice() : units.filter((u) => u.out).slice(0, slots);   // 자리가 남으면 고를 것 없이 모두 나간다
+}
+/** 방어전의 대장: 수비대에서 따로 고른 동료(합류해 있고 파견 중이 아니면), 없으면 편성의 대장. 원정 편성은 바꾸지 않는다. */
+export function guardLead(d) {
+  const id = d.guard?.lead;
+  return id && d.mates?.[id] && !(d.send ?? []).some((x) => x?.id === id) ? id : d.deck?.lead || '';
 }
 /* 방어전에 나가는 수비대(newRaid 옵션) */
 export function guardReady(d) {
@@ -155,6 +166,24 @@ export function recordSettle(d, coins) {
 /* ---------- 방어전 결과 ---------- */
 /** 그날 밤 걸어오는 홀린 주민 모두. 막으면 함께 싸웠든 마을로 바로 들어갔든 그대로 마을 주민이 된다(1 · 2장만, 구조처럼). */
 export const raidFolk = (d, c) => (c <= RESCUE.cycles ? RAID.folk.groups * folkSize(RAID.folk, guardN(d)) : 0);
+/** 피해를 감수하면 끌려갈 주민 수. fall = 진 방어 { breach, limit }(자동 방어는 0). */
+export function lossFolk(d, { breach = 0, limit = 0 } = {}) {
+  const { total, gone } = townPopInfo(d), part = limit > 0 ? Math.min(1, breach / limit) : 0;
+  const n = Math.max(1, Math.round(total * (LOSS.base + LOSS.breach * part)));
+  return Math.max(0, Math.min(n, Math.floor((total + gone) * LOSS.cap) - gone));
+}
+/** 끌려가 아직 돌아오지 못한 주민 수. */
+export const goneFolk = (d) => townPopInfo(d).gone;
+/** 끌려간 주민을 모두 구하러 다녀오는 값(코인). */
+export function rescueCost(d, B = baseB(d)) {
+  const { total, gone } = townPopInfo(d);
+  return gone ? Math.max(1, Math.ceil((B * LOSS.back * gone) / ((total + gone) * 0.1))) : 0;
+}
+/** 고르기를 기다리는, 이번 경보에서 마지막으로 진 방어. */
+export function raidFall(d) {
+  const f = d.raid?.fall, r = f && raidDue(d);
+  return r && r.c === f.c && r.k === f.k ? f : null;
+}
 /* 직접 막았을 때 받는 것(미리 보기 — 설계도는 '반드시'인지 '30%'인지. 설계도 칸은 자동 방어도 같다) */
 export function raidReward(d, c, k0, B = baseB(d)) {
   const k = raidK(k0);
@@ -244,5 +273,6 @@ export function syncRaid(d) {
     if (c > 1 || (x.afterL ? d.maxL > x.afterL : top > x.k)) openClass(d, x.id);
   }
   if (d.guard) fillNewSlots(d);
+  if (R.fall && !raidFall(d)) delete R.fall;   // 끝난 경보의 실패는 남기지 않는다
   return had !== JSON.stringify([d.raid, d.guard || null, d.fort || null]);
 }

@@ -106,6 +106,7 @@ body:has(#guide:not([hidden])) #skillBtn:not(.guide-shown),body:has(#guide:not([
 #hudGoal{margin-left:auto;font:700 13px/22px system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #hudGoal[hidden]{display:none}
 #hudGoal.met{color:#ffd84a}
+#hudGoal.danger{color:#ffb4a6}
 .live-hud-boss-active .hud-stage:has(#hudGoal:not([hidden])) .hud-lvl{display:none}   /* 보스전에는 레벨 번호보다 별 기준 */
 #hud.live-hud-product .hud-goal>.prog{height:12px;margin-top:3px}
 #hud.live-hud-product #bossBar{gap:2px 6px}

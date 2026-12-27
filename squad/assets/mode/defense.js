@@ -49,13 +49,17 @@ export function prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_S
   for (const u of Array.isArray(opt.units) ? opt.units : []) if (u && typeof u === 'object') best[u.cls] = Math.max(best[u.cls] || 0, whole(u.grade, 1, RAID.spLv.length));
   for (const cls of Object.keys(RAID_SP)) if (best[cls] && s.squad.sp.length < SP_MAX) s.squad.sp.push({ id: s.nextId++, k: RAID_SP[cls], cd: 0.6, lv: Math.min(spLvMax(s), RAID.spLv[best[cls] - 1]) });
   if (best.engineer) s.raid.wall = Math.max(2, Math.round(n * RAID.wall * best.engineer));
-  if (opt.fixedFront === true) initRaidFront(s,lv,{raidRow,raidK,dps,folk:opt.call?{...RAID.folk,reach:RAID.folk.call}:RAID.folk});
+  if (opt.fixedFront === true) initRaidFront(s,lv,{raidRow,raidK,dps,breach:RAID.breach,folk:opt.call?{...RAID.folk,reach:RAID.folk.call}:RAID.folk});
   if (Array.isArray(opt.facilities) && opt.facilities.length) s.raid.facilities=resolveFacilityLayout(opt.facilities);
   return s;
 }
 
 /* D8: stationary world. */
-const RAID_FRONT = Object.freeze({ spawnZ: 36, lineZ: -2 });
+/* passed: 이만큼 뒤로 가면 몸 전체가 방어선(lineZ)을 넘었고 더는 부대에 닿을 수 없다. */
+const RAID_FRONT = Object.freeze({ spawnZ: 36, lineZ: -2, passed: 3.2 });
+
+/** 방어선이 뚫리는 돌파 수: 그 밤에 오는 적의 일정 몫(바닥값 있음). 홀린 주민과 보스가 부른 것은 들어가지 않는다. */
+export const breachLimit = (breach, wave) => Math.max(breach.min, Math.ceil(wave * breach.share));
 
 /** 홀린 주민 한 무리의 사람 수(시작 병력에 비례). */
 export const folkSize = (folk, start) => Math.max(folk.min, Math.round(start * folk.frac));
@@ -70,7 +74,7 @@ export function planFolk(folk,{start,k,bossAt,spawnZ}) {
   }));
 }
 
-function initRaidFront(s,lv,{raidRow,raidK,dps,folk}) {
+function initRaidFront(s,lv,{raidRow,raidK,dps,folk,breach}) {
   const first = Math.min(...lv.foes.map(f => f.z)), last = Math.max(...lv.foes.map(f => f.z));
   const bossAt = s.arenaZ / s.speed;
   // Provisional stationary-wave budget, independent of the player's current upgrades.
@@ -90,7 +94,8 @@ function initRaidFront(s,lv,{raidRow,raidK,dps,folk}) {
     if (foe.elite === 'thief') { delete foe.elite; delete foe.row; delete foe.ci; foe.spd = FOE_BASE.grunt.spd + 2; }
     return { at, foe };
   }).sort((a, b) => a.at - b.at || a.foe.id - b.foe.id);
-  s.raid.front = { bite: tune.bite || 1, pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ,
+  s.raid.front = { bite: tune.bite || 1, pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, passed: RAID_FRONT.passed,
+    breachLimit: breachLimit(breach, pending.length),
     folkRule: folk, folk: planFolk(folk, { start: s.squad.n, k: raidK(s.raid.k), bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ }) };
   s.squad.z = 0;
   s.squad.vz = 0;

@@ -319,14 +319,17 @@ test('device move through the backup screen, direct and automatic defense and sh
   oneRecordedRun('defense');
   t.diagnostic('direct defense: ' + sq.state.phase);
   const directWon = sq.state.phase === 'won';
-  click('rrTown');
+  if (directWon) click('rrTown');
   await settle();
   await clearOverlays();
-  // The lost raid stays at the gate: send the guard alone until it holds (each try pays its price once).
+  // The lost raid stays at the gate: retry opens the preparation, and the guard goes alone until it holds (each try pays its price once).
   for (let tries = 0; !directWon && raidDue(sq.data) && tries < 40; tries++) {
-    click('raidBand');
+    assert.equal(el('rrAgain').hidden, false, 'a lost night offers the retry');
+    const asked = rev();
+    click('rrAgain');
     await settle();
     await clearOverlays();
+    assert.equal(rev(), asked, 'going back to the preparation writes nothing');
     const before = { rev: rev(), coins: view().coins };
     el('scrRaidRes').hidden = true;
     click('rdAuto');
@@ -334,7 +337,7 @@ test('device move through the backup screen, direct and automatic defense and sh
     assert.equal(el('scrRaidRes').hidden, false, 'automatic result shown after commit');
     assert.equal(rev(), before.rev + 1, 'settled in one transaction');
     assert.notEqual(view().coins, before.coins, 'price and reward applied');
-    click('rrTown');
+    if (!raidDue(sq.data)) click('rrTown');
     await settle();
     await clearOverlays();
   }
