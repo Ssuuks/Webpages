@@ -207,6 +207,8 @@
   --product-assets-pix-native-actors-boss-named-snow-8x1:url("pix/native-actors/boss-named-snow-8x1.png");
   --product-assets-pix-native-actors-boss-named-snow-king-8x1:url("pix/native-actors/boss-named-snow-king-8x1.png");
   --product-assets-pix-native-actors-enemy-bomb-8x1:url("pix/native-actors/enemy-bomb-8x1.png");
+  --product-assets-pix-native-actors-enemy-band-drum-8x1:url("pix/native-actors/enemy-band-drum-8x1.png");
+  --product-assets-pix-native-actors-enemy-band-walk-8x1:url("pix/native-actors/enemy-band-walk-8x1.png");
   --product-assets-pix-native-actors-enemy-brute-8x1:url("pix/native-actors/enemy-brute-8x1.png");
   --product-assets-pix-native-actors-enemy-cannon-8x1:url("pix/native-actors/enemy-cannon-8x1.png");
   --product-assets-pix-native-actors-enemy-cart-8x1:url("pix/native-actors/enemy-cart-8x1.png");
@@ -283,6 +285,8 @@
   --product-assets-ui-buttons-button-compact-navy:url("ui/buttons/button-compact-navy.png");
   --product-assets-ui-buttons-button-primary-gold:url("ui/buttons/button-primary-gold.png");
   --product-assets-ui-buttons-button-sortie-laurel:url("ui/buttons/button-sortie-laurel.svg");
+  --product-assets-ui-controls-control-checkbox-checked:url("ui/controls/control-checkbox-checked.png");
+  --product-assets-ui-controls-control-checkbox-unchecked:url("ui/controls/control-checkbox-unchecked.png");
   --product-assets-ui-icons-icon-menu-campfire:url("ui/icons/icon-menu-campfire.png");
   --product-assets-ui-icons-icon-roster-group-v01:url("ui/icons/icon-roster-group-v01.png");
   --product-assets-ui-icons-icon-growth-progress-v01:url("ui/icons/icon-growth-progress-v01.png");

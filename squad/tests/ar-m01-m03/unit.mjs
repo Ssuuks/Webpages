@@ -153,6 +153,21 @@ test('M03 alarm, settlement history, direct reward and defeat; a loss takes noth
  const w2=wallet({[C]:50000,[P]:1000,'blueprint:sandbag':1}),got=must(reduceDefense(s,ctx,{...cmd,rec:{},rolls:[0.1,0]},port(w2)));
  assert.equal(got.outcome.bp,'scope');assert.equal(got.drawsUsed,2);assert.equal(got.wallet.balances['blueprint:scope'],1);
 });
+test('M03 a night held by the automatic defence gives its blueprint like a direct win, and older automatic wins are made good once',()=>{
+ const ctx=ctxAt(61),w=rich(),s=structuredClone(sync(ctx,w)),d=flat(ctx,s,w),due=G.raidDue(d),own=G.BLUEPRINTS[due.k-1].id;
+ const run=(bal,rolls)=>must(reduceDefense(s,ctx,{type:'auto',c:due.c,k:due.k,rolls},port(wallet({[C]:100000,[P]:1000,...bal}))));
+ const a=run({},[0,0.9,0.9]);
+ assert.equal(a.outcome.won,true);assert.equal(a.outcome.bp,own);assert.equal(a.outcome.bp,G.raidReward(d,due.c,due.k).bp);
+ assert.equal(a.wallet.balances['blueprint:'+own],1);assert.equal(a.drawsUsed,1);
+ assert.equal(run({},[0.9999,0,0]).wallet.balances['blueprint:'+own]??0,0);
+ const held={['blueprint:'+own]:1},missing=G.BLUEPRINTS.find(b=>b.id!==own).id,again=run(held,[0,0.1,0]);
+ assert.equal(again.outcome.bp,missing);assert.equal(again.wallet.balances['blueprint:'+missing],1);assert.equal(again.drawsUsed,3);
+ assert.equal(run(held,[0,0.9,0]).outcome.bp,'');
+ // A save whose automatic win predates the rule: the next sync grants that night only, once.
+ const old={...a.defense},fix=must(reduceDefense(old,ctx,{type:'sync-defense'},port(w)));
+ assert.equal(fix.outcome.changed,true);assert.deepEqual(fix.changes.map(x=>[x.id,x.delta]),[['blueprint:'+own,1]]);
+ assert.deepEqual(must(reduceDefense(fix.defense,ctx,{type:'sync-defense'},port(fix.wallet))).changes,[]);
+});
 test('M03 automatic defence charges the quoted price with the shown odds; a loss costs only that price',()=>{
  for(const [L,roll] of [[116,0],[116,0.9999],[61,0]]){
   const ctx=ctxAt(L),w=rich(),s=structuredClone(sync(ctx,w)),d=flat(ctx,s,w),due=G.raidDue(d);assert.ok(due);assert.equal(D.autoOpen(d),true);

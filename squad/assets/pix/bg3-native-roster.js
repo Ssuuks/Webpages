@@ -41,8 +41,12 @@ export const NATIVE_ACTORS = [{"id":"infantry","group":"soldier","file":"soldier
 const NATIVE_FOE_WALKS = ['grunt','runner'].map(id => ({
   id:id+'-walk',group:'enemy',file:'enemy-'+id+'-walk-8x1.png',cell:64,foot:62,hold:false,
 }));
-// Recoloured at decode time; the look id is the foe id the screen adapter names.
-const NATIVE_FOE_LOOKS = [{id:'shield-ice',look:'sentry',group:'enemy',file:'enemy-shield-8x1.png',cell:64,foot:62,hold:false}];
+// The look id is a presentation alias; sentry is recoloured at decode time, band has authored poses.
+const NATIVE_FOE_LOOKS = [
+  {id:'shield-ice',look:'sentry',group:'enemy',file:'enemy-shield-8x1.png',cell:64,foot:62,hold:false},
+  {id:'band-walk',look:'band',group:'enemy',file:'enemy-band-walk-8x1.png',cell:64,foot:62,hold:false},
+  {id:'band-drum',look:'band-drum',group:'enemy',file:'enemy-band-drum-8x1.png',cell:64,foot:62,hold:false},
+];
 export const NATIVE_MUZZLES=Object.freeze({"infantry":[[42,12],[42,12],[42,12],[42,22],[42,13],[42,12],[42,12],[42,13]],"machine-gunner":[[41,13],[41,15],[41,13],[41,19],[41,18],[41,13],[41,12],[41,12]],"tractor":[[24,28],[24,28],[24,27],[24,29],[24,29],[22,28],[23,28],[24,27]],"tank":[[47,20],[46,20],[46,20],[47,25],[46,22],[46,20],[46,20],[46,20]],"marksman":[[42,10],[42,11],[42,12],[42,17],[42,11],[42,10],[42,11],[42,11]],"rocket":[[40,10],[40,10],[40,10],[40,11],[40,11],[40,10],[40,11],[40,10]]});
 // Presentation-only palette for the common zombie: cool ash skin against warm roads,
 // with the original plum hair/rags and shaded silhouette left distinct. Bake once.

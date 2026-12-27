@@ -42524,6 +42524,14 @@
       "source": "current:assets/pix/native-actors/enemy-bomb-8x1.png"
     },
     {
+      "id": "product.assets.pix.native-actors.enemy-band-drum-8x1",
+      "source": "current:assets/pix/native-actors/enemy-band-drum-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-band-walk-8x1",
+      "source": "current:assets/pix/native-actors/enemy-band-walk-8x1.png"
+    },
+    {
       "id": "product.assets.pix.native-actors.enemy-brute-8x1",
       "source": "current:assets/pix/native-actors/enemy-brute-8x1.png"
     },
@@ -42826,6 +42834,14 @@
     {
       "id": "product.assets.ui.buttons.button-sortie-laurel",
       "source": "current:assets/ui/buttons/button-sortie-laurel.svg"
+    },
+    {
+      "id": "product.assets.ui.controls.control-checkbox-checked",
+      "source": "current:assets/ui/controls/control-checkbox-checked.png"
+    },
+    {
+      "id": "product.assets.ui.controls.control-checkbox-unchecked",
+      "source": "current:assets/ui/controls/control-checkbox-unchecked.png"
     },
     {
       "id": "product.assets.ui.icons.icon-menu-campfire",

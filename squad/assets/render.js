@@ -25,7 +25,7 @@ import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-
 import { SPECIAL_ART, SPECIAL_CAPTIVE_SHEET, specialArt, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { Raster, frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS } from './pix/townprops.js';
-import { folkCell, FOLK_SHEET, FOLK_CELL, FOLK_FOOT, FOLK_TALL } from './pix/folk.js';
+import { folkCell, FOLK_SHEET, FOLK_CELL, FOLK_FOOT, FOLK_TALL, FOLK_DISPLAY_SCALE } from './pix/folk.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
@@ -64,6 +64,11 @@ export function drawCrateHit(ctx, paint, x, y, w, h, density, scratch) {
 
 // Presentation-only idle loops: use the first three held poses on an ordinary atlas,
 // or the eight walk-only poses when a dedicated gait is loaded. Never use a release pose for idle.
+// The conductor's shared march clock selects the authored walk / drum pose.
+export function nativeBandPose(march, t, reduced=false) {
+  if(march?.halt)return {look:'band-drum',frame:reduced?1:(Math.floor(t*12)&7)};
+  return {look:'band',frame:reduced||!march?0:(Math.floor(march.stride*8+1e-6)&7)};
+}
 export function nativeFoeIdleFrame(t, seed=0, walkOnly=false, reduced=false) {
   if (reduced) return 0;
   const i=(Math.floor(t*(walkOnly?6:4)+seed)) & (walkOnly?7:3);
@@ -4137,12 +4142,14 @@ export function createRenderer(cvs, opt = {}) {
     const spitFiring=f.kind==='spit'&&Number.isFinite(f.spitAge)&&f.spitAge<.27;
     const nativeWalkPose=!f.elite&&!f.lp&&!tell&&!spitFiring&&liveFoe&&(f.spd>0||f.march||!reduce);
     const walkArt=nativeWalkPose?pixelReady(pixelGrid?.foeWalks?.[f.kind]):null;
-    const lookArt=foeLook(f.look);
+    const bandPose=f.look==='band'?nativeBandPose(f.march,s.t,reduce||!liveFoe):null;
+    const bandArt=bandPose?foeLook(bandPose.look):null;
+    const lookArt=bandPose?bandArt:foeLook(f.look);
     const pxFoe=lookArt||walkArt||basePxFoe;
     notePixel(pxFoe);
     // Action and the synchronized conductor march always outrank incidental animation.
     // Only the sprite cell changes; no change to the foe's position, hit or next attack.
-    const nativeFoeFrame = spitFiring ? 4 : tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
+    const nativeFoeFrame = bandArt ? bandPose.frame : spitFiring ? 4 : tell ? (fr===FR.spit.tell[0]?2:4) : f.lp ? (f.lp===1?2:6)
       : f.march ? (2 + Math.floor(f.march.stride * 4 + 1e-6)) & 7
       : f.spd>0&&liveFoe?((s.t*10+f.seed)|0)&7:liveFoe?nativeFoeIdleFrame(s.t,f.seed,!!walkArt&&!lookArt,reduce):0;
     // Native HD3 is authored at display scale 1; legacy fallbacks keep their projected sizing.
@@ -4160,7 +4167,7 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle='#B9F25B';ellipse(pxs,y,r,r);
       ctx.fillStyle='#F4FFB0';ctx.fillRect(Math.round(pxs),Math.round(y),1,1);
     }
-    if (f.look === 'band') drawBandGear(pxs, pys, rr, f);
+    if (f.look === 'band' && !bandArt) drawBandGear(pxs, pys, rr, f); // fallback only while authored art is unavailable
     if (burning && st < 2) {
       // 타는 좀비: 몸 아래쪽에 불꽃 혀 두 개가 엇갈려 일렁인다(가까운 단계만 — 먼 것은 바닥 불꽃으로 충분하다)
       const ph = ((time * 8 + f.seed) | 0) & 1, hh = Math.round(rr.h * 0.35);
@@ -7001,10 +7008,10 @@ export function createRenderer(cvs, opt = {}) {
       if (i >= shown) continue;
       const dx = (i - (shown - 1) / 2) * 0.95, dz = i === 1 && shown > 2 ? 0.7 : 0;
       if (!project(view, g.x + dx, 0, z + dz)) continue;
-      const k = 1.7 * P.s / FOLK_TALL, size = Math.max(6, Math.round(FOLK_CELL * k)), x = Math.round(P.x - size / 2), y = Math.round(P.y - FOLK_FOOT * k), cell = folkCell(g.id, i, step), label = P.y - FOLK_TALL * k;
+      const k = 1.7 * P.s * FOLK_DISPLAY_SCALE / FOLK_TALL, size = Math.max(6, Math.round(FOLK_CELL * k)), x = Math.round(P.x - size / 2), y = Math.round(P.y - FOLK_FOOT * k), cell = folkCell(g.id, i, step), label = P.y - FOLK_TALL * k;
       shadowAt(g.x + dx, z + dz, 0.4, 'rgba(20,12,28,.35)');
       ctx.save();
-      ctx.globalAlpha = 0.16; ctx.fillStyle = '#FFD36B'; ellipse(x + size * 0.68, y + FOLK_FOOT * k, size * 0.24, size * 0.08);
+      ctx.globalAlpha = 0.16; ctx.fillStyle = '#FFD36B'; ellipse(x + size * 0.32, y + FOLK_FOOT * k, size * 0.24, size * 0.08);
       ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = k < 1;
       if (folkArt?.naturalWidth) ctx.drawImage(folkArt, cell.sx, cell.sy, FOLK_CELL, FOLK_CELL, x, y, size, size);
       ctx.restore();
