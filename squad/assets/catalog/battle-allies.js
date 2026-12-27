@@ -156,11 +156,12 @@ const gauge = cd => ({chargeMax:100,chargePerSec:100/cd,cost:100,cd});
 const aimedBasic = ['mungchi','bori','nabi','penguin','cat','sprite','puppy','eutteum'];
 const visual = ['pistolShot','boxingHit','smgBurst','longRifle','radioBarrage','crossbowBolt','rootSnare','spannerSlam','erosionTrap','impactShot','sonicWave'];
 const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
-const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd}={}) => {
-  const shared={label,...(crowd?{crowd}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
+const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd,levelGrowth=0.09}={}) => {
+  const shared={label,...(crowd?{crowd}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*levelGrowth),troopInfluence},
     basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(id==='puppy'?{clearFront:true}:{}),...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
+  // Defense uses a fixed Lv3 captain; keep its original level curve while the campaign/endless captain levels grow.
   const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
-  return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:variant(defense.actions,defense.mods,defense.duration)}:{})},'CD-HR');
+  return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:{...variant(defense.actions,defense.mods,defense.duration),power:{...shared.power,attackScale:curve(base,base*0.09)}}}:{})},'CD-HR');
 };
 const effectSupport = (id,name,mods,defense) => {
   const shared={label:name+' 지원',...gauge(600)};
@@ -199,8 +200,9 @@ export const battle = [
   hmod('fox-counter', [linear('loss.contact',0.45,0.027778)]),
   hmod('penguin-passive', [linear('attack.speed',1.15,0.03,targetSpecial('rocket'))]),
   hmod('cat-passive', [linear('gate.reduce',0.2,0.03)]),
-  hmod('cat-defense', [linear('facility.attack',1.12,0.04)]),
-  hmod('cat-siege', [linear('facility.attack',1.45,0.065)]),
+  // Defense specialists: strengthen actual facilities (including durability), not the squad's general damage resistance.
+  hmod('cat-defense', [linear('facility.attack',1.30,0.05),linear('facility.dur',1.40,0.05)]),
+  hmod('cat-siege', [linear('facility.attack',1.80,0.075)]),
   // 이슬 = 길의 위험물 하나만 확실히(2026-12-23, CD-BAL §3.14). 지원은 같은 특성의 패시브보다 살짝 아래.
   hmod('sprite-passive', [linear('loss.reduce',0.5,0.035,{causes:road})]),
   hmod('sprite-defense', [linear('loss.contact',0.12,0.025)]),
@@ -209,7 +211,8 @@ export const battle = [
   hmod('newt-work', [linear('attack.mul',1.25,0.055,{src:['special','hero']}),linear('attack.speed',1.15,0.04,{src:['special','hero']})]),
   hmod('newt-facility', [linear('facility.attack',1.25,0.06)]),
   hmod('puppy-passive', [linear('gain.mul',1.65,0.15,{causes:['crate']})]),
-  hmod('puppy-defense', [linear('gain.mul',1.2,0.045,{causes:['skill']})]),
+  // Resident meetings are crate gains in defense; skill and resident grants are disjoint causes.
+  hmod('puppy-defense', [linear('gain.mul',1.40,0.075,{causes:['skill']}),linear('gain.mul',1.25,0.05,{causes:['crate']})]),
   hmod('eutteum-knockback', [{ kind: 'attack.rider', ids: knockbackIds, src: ['body'] }]),
   hmod('eutteum-knockback-specials', [{ kind: 'attack.rider', ids: knockbackIds, src: ['special'], targetIds: ['bspecial:sniper','bspecial:rocket','bspecial:flame'] }]),
   hmod('eutteum-knockback-sniper', [{ kind: 'attack.rider', ids: knockbackIds, src: ['special'], targetIds: ['bspecial:sniper'] }]),
@@ -230,8 +233,8 @@ export const battle = [
   }),
   captain('fox','모루',15,2.2,0.22,[active('hero-fox'),scaled('fox-counter',3)],['fox-passive'],{duration:3}),
   captain('bori','보리',20,1.05,0.28,[active('hero-bori'),scaled('bori-guard',3)],['bori-passive'],{duration:3}),
-  captain('nabi','나비',15,1.75,0.3,[active('hero-nabi','highestHp')],['nabi-passive'],{duration:3,basicAim:'highestHp'}),
-  captain('penguin','방울',16,1.55,0.36,[active('hero-penguin','densest')],['penguin-passive'],{duration:1.5}),
+  captain('nabi','나비',15,1.75,0.3,[active('hero-nabi','highestHp')],['nabi-passive'],{duration:3,basicAim:'highestHp',levelGrowth:0.18,defense:{mods:['nabi-passive'],actions:[active('hero-nabi','highestHp')],duration:3}}),
+  captain('penguin','방울',16,1.55,0.36,[active('hero-penguin','densest')],['penguin-passive'],{duration:1.5,levelGrowth:0.15,defense:{mods:['penguin-passive'],actions:[active('hero-penguin','densest')],duration:1.5}}),
   captain('cat','쪽지',16,1.05,0.45,[{kind:'fieldAction',field:'gatePull'},{kind:'fieldAction',field:'pathGuard',dist:12}],['cat-passive'],{
     defense:{mods:['cat-defense'],actions:[scaled('cat-siege',5)],duration:5},
   }),

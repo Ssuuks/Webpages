@@ -523,3 +523,51 @@ test('body-role restore: all 28 product affinity cells and evolved body profiles
  }
  assert.equal(C.battle.get('bweapon','bweapon:marksman'),undefined);
 });
+
+test('hero level growth: Nabi and Bangul get stronger attack-mode levels without changing Lv1 or fixed-defense power',()=>{
+  for(const [id,base,growth] of [['nabi',1.75,.18],['penguin',1.55,.15]]){
+    const def=C.battle.require('bhero','bhero:'+id).data;
+    const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-6, id+': '+a+' != '+b);
+    approx(def.power.attackScale[0],base);
+    approx(def.power.attackScale[4],base*(1+4*growth));
+    approx(def.defense.power.attackScale[2],base*1.18);
+    approx(def.defense.power.attackScale[4],base*1.36);
+    assert.deepEqual(def.defense.actions,def.actions);
+    assert.deepEqual(def.defense.basic,def.basic);
+    const x=make({hero:id,initialKitLevel:1,stage:{foes:[]}}),y=make({hero:id,initialKitLevel:5,stage:{foes:[]}});
+    approx(heroAtk(y)/heroAtk(x),1+4*growth);
+    const d=make({hero:id,initialKitLevel:3,kitMode:'defense',stage:{foes:[]}});approx(heroAtk(d)/heroAtk(x),1.18);
+  }
+});
+
+test('Cat defense enhances actual facility attack and the finite countermeasure, not campaign gate skills',()=>{
+ const facilities=[{def:'bfacility:tower',x:0,z:0,level:1}], stage={foes:[]};
+ const base=make({facilities,stage}), c=make({hero:'cat',initialKitLevel:3,facilities,stage,kitMode:'defense'});
+ const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' != '+b);
+ run(c,1,false);run(base,1,false);
+ approx(c.state().raidFac.list[0].atk/base.state().raidFac.list[0].atk,1.40);
+ const n=run(c,1000,true);assert.equal(n.casts,1);
+ run(c,1,false);
+ approx(c.state().raidFac.list[0].atk/base.state().raidFac.list[0].atk,1.40*1.95);
+ const m=C.battle.require('bmod','bmod:ally-cat-defense').data;
+ approx(m.effects.find(e=>e.kind==='facility.dur').value[2],1.50);
+ assert.equal(c.state().raidFac.list[0].durMax,Math.round(.1*10*1.5));
+ run(c,320,false);
+ approx(c.state().raidFac.list[0].atk/base.state().raidFac.list[0].atk,1.40);
+ const attack=make({hero:'cat',initialKitLevel:3,facilities,stage,kitMode:'attack'});
+ run(attack,1,false);approx(attack.state().raidFac.list[0].atk/base.state().raidFac.list[0].atk,1);
+});
+
+test('Puppy defense augments actual resident gain and skill separately; command and campaign stay distinct',()=>{
+ const d=make({hero:'puppy',initialKitLevel:3,kitMode:'defense',stage:{foes:[]}});
+ const before=d.facts().n;
+ assert.ok(d.command({kind:'grantTroops',n:20,why:'crate'}).ok);assert.equal(d.facts().n,before+27);
+ const n=d.facts().n;assert.ok(d.command({kind:'grantTroops',n:20,why:'command'}).ok);assert.equal(d.facts().n,n+20);
+ run(d,850,false);
+ const at=d.facts().n,expected=Math.floor(Math.floor(at*.106)*1.55);
+ assert.equal(run(d,1,true).casts,1);
+ assert.equal(d.facts().n,at+expected);
+ const a=make({hero:'puppy',initialKitLevel:3,kitMode:'attack',stage:{foes:[]}});
+ const an=a.facts().n;assert.ok(a.command({kind:'grantTroops',n:20,why:'crate'}).ok);
+ assert.equal(a.facts().n,an+39);
+});
