@@ -182,6 +182,17 @@ function ensureRaid(d) {
 }
 /* 결성: 첫 경보에 수비대가 생긴다. 분대는 행렬을 막으며 하나씩 온다 */
 export const formGuard = () => ({ units: [], open: [], uid: 0 });
+/* 상한 단계가 오르면(2장 열림 · 별 모두 · 2장 엔딩) 출전 자리가 는다. 늘어난 만큼만, 는 그때 한 번 대기 중인 분대로 채운다.
+   그 밖의 빈자리는 플레이어가 비운 것이라 건드리지 않는다. guard.slots = 지금까지 본 자리 수(없던 저장은 지금 수만 적고 채우지 않는다) */
+function fillNewSlots(d) {
+  const g = d.guard, slots = unitSlots(d), had = g.slots ?? slots;
+  if (slots > had) {
+    const out = unitsOut(d);
+    let room = Math.min(slots - had, slots - out.length);
+    for (const u of g.units) u.out = out.includes(u) || room-- > 0;
+  }
+  g.slots = Math.max(slots, had);
+}
 /** 분대가 열리면 1등급으로 바로 합류한다. 자리가 있으면 오늘 밤부터 함께 나간다. */
 export function openClass(d, id) {
   const g = d.guard;
@@ -199,7 +210,7 @@ function modernize(d) {
   if (g && 'n' in g) {
     const slots = unitSlots(d);
     d.guard = { units: (g.units || []).filter((u) => CLASS[u.cls]).map((u, i) => ({ id: u.id, cls: u.cls, grade: Math.max(1, Math.min(GUARD.gradeMax, Math.ceil((u.grade | 0) * 0.6))), out: i < slots })),
-      open: [], uid: g.uid | 0, ...(g.bp ? { bp: g.bp } : {}) };
+      open: [], uid: g.uid | 0, slots, ...(g.bp ? { bp: g.bp } : {}) };
     for (const id of g.open || []) openClass(d, id);
   }
   if (f && 'scar' in f) d.fort = { fac: f.fac || {}, ...(f.gift ? { gift: 1 } : {}) };
@@ -221,5 +232,6 @@ export function syncRaid(d) {
   if (d.guard) for (const x of CLASSES) {
     if (c > 1 || (x.afterL ? d.maxL > x.afterL : top > x.k)) openClass(d, x.id);
   }
+  if (d.guard) fillNewSlots(d);
   return had !== JSON.stringify([d.raid, d.guard || null, d.fort || null]);
 }
