@@ -42524,6 +42524,14 @@
       "source": "current:assets/pix/native-actors/enemy-bomb-8x1.png"
     },
     {
+      "id": "product.assets.pix.native-actors.enemy-band-drum-8x1",
+      "source": "current:assets/pix/native-actors/enemy-band-drum-8x1.png"
+    },
+    {
+      "id": "product.assets.pix.native-actors.enemy-band-walk-8x1",
+      "source": "current:assets/pix/native-actors/enemy-band-walk-8x1.png"
+    },
+    {
       "id": "product.assets.pix.native-actors.enemy-brute-8x1",
       "source": "current:assets/pix/native-actors/enemy-brute-8x1.png"
     },
