@@ -4,3 +4,6 @@
 *.zip
 *.storybook
 .env*
+
+# Owner-approved sample only
+!/example/three-gifts.storybook.zip
