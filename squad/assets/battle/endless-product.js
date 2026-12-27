@@ -181,6 +181,9 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,gro
   const sync=(withEvents=false)=>{
     const st=update(),luckyEvents=withEvents?session.takeLuckyRewardEvents():[];
     syncCampaignView(st,asView,{events:withEvents,luckyRewardIds:luckyEvents.map(e=>e.receiptId)});
+    // Click is a committed selected rest/segment support, not a BR attack kit.
+    // Show her escort too, without spawning a simulation body or adding effects.
+    if(petsOf(m.policy).some(p=>p.id==='click'))st.supportHeroes.push({id:'click',sourceId:'segment:click',segmentOnly:true});
     st.stats.coins=m.crateCoins;st.stats.lost-=st.stats.lostBy.settled??0;const {settled,...losses}=st.stats.lostBy;st.stats.lostBy=losses;
     st.bossLedger=m.ledger;st.bossGrade=bossGrade(segInfo(m.segment).tag);st.squad.tier=m.gunStars;
     if(withEvents){

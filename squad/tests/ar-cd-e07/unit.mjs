@@ -646,3 +646,40 @@ test('E07: same-tick endless lucky crates retain every actual relic-adjusted res
   assert.ok(!r.screen.ev.some(e=>e.t==='crate'&&e.type==='lucky'));
   assert.deepEqual(r.checkpoint(),p.checkpoint(),'event queue must not alter continuation');
 });
+
+test('equipped passive support identities project without adding attack, hitbox or saved state',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const level=prepareLevel(5,1);
+  const opt={hero:{id:'bori',lv:4,charge:35},supports:[{id:'fox',lv:3},{id:'cat',lv:1},{id:'newt',lv:2}]};
+  const session=launch(5,1,opt),screen=newCampaignDisplay(level,{hero:opt.hero,pets:[{id:'click',lv:10}]});
+  syncCampaignView(screen,session);
+  const cp=session.checkpoint();
+  assert.deepEqual(screen.supportHeroes.map(x=>x.id),['fox','cat','newt']);
+  const ids=screen.supportHeroes.map(x=>x.sourceId);
+  assert.equal(new Set(ids).size,3);
+  assert.ok(session.view().bodies.every(b=>!b.role?.startsWith('support:')));
+  tick(session,90);syncCampaignView(screen,session,{events:true});
+  assert.ok(session.view().projectiles.every(x=>x.source!=='support'));
+  const resumed=restore(session), before=resumed.checkpoint();
+  syncCampaignView(newCampaignDisplay(level),resumed);
+  assert.deepEqual(resumed.checkpoint(),before);
+  assert.deepEqual(resumed.view().supports.map(x=>x.id),ids);
+  assert.deepEqual(cp.battle.forces.supports.map(x=>x.id),ids);
+  const noSupport=launch(5);
+  syncCampaignView(screen,noSupport);
+  assert.deepEqual(screen.supportHeroes,[]);
+});
+
+
+test('selected endless rest-only support is visible without creating a BR attack kit',async()=>{
+  const {newEndless}=await import('../../assets/core.js');
+  const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
+  const content=await createProductBattleContent();
+  const screen=newEndless({seed:151,start:64,fire:10,hero:{id:'mungchi',lv:5},pets:[{id:'click',lv:3},{id:'cat',lv:2}],build:2,unl:3,gun:'rifle'});
+  const product=makeEndlessProduct({content,screen,runId:'visible-rest-support'});
+  assert.deepEqual(product.screen.supportHeroes.map(x=>x.id),['cat','click']);
+  assert.ok(product.session.view().supports.every(k=>k.def!=='bsupport:click'));
+  const cp=product.checkpoint(),restored=makeEndlessProduct({content,checkpoint:structuredClone(cp),runId:'visible-rest-support'});
+  assert.deepEqual(restored.screen.supportHeroes,product.screen.supportHeroes);
+  assert.deepEqual(restored.checkpoint(),cp);
+});

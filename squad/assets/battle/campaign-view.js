@@ -117,6 +117,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
     sp:p.squad.specials.map(o=>({id:o.order,k:tail(o.kind),lv:o.lv,cd:0}))});
   if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act,skillGain:p.hero.skillGain??0,
     x:p.hero.x,z:p.hero.z,offsetZ:Number.isFinite(p.hero.z)?p.hero.z-p.squad.z:undefined});
+  screen.supportHeroes=(p.supports??[]).map(k=>({id:tail(k.def),sourceId:k.id}));
   // Only the active shot-gate projection writes cell values; the old
   // implementation scanned every cell and constructed keys on every tick.
   screen.rows.forEach((row,ri)=>{row.done=ri<p.field.row||p.phase!=='run';});

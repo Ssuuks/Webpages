@@ -1364,6 +1364,40 @@ export function bg3RearHeroFootY(preferredY, bodyRearY, hudTopY, cssPer) {
   if (!Number.isFinite(bodyRearY) || !(cssPer > 0)) return preferredY;
   return Math.min(hudTopY - 7/cssPer, Math.max(preferredY,bodyRearY + 24/cssPer));
 }
+// Rear escort slots are measured in the renderer's logical pixels, never
+// submitted to BR. Full HD3 cells fit three companions even at 320 CSS px.
+// The first feasible row is preferred; avoid the actual lead/special art and
+// skill control, allowing a staggered alternate row when a control blocks it.
+export function supportEscortSlots(count,cx,foot,viewW,floor,cssPer,obstacles=[],cell=22) {
+  if (!(count>0&&cssPer>0&&Number.isFinite(cx)&&Number.isFinite(foot))) return [];
+  const gap=3, half=cell/2, top=cell-1;
+  const safeFloor=floor-7/cssPer;
+  const preferred=Math.min(safeFloor,foot);
+  const out=[];
+  const blocked=(x,y,r)=>x-half-gap<r.right&&x+half+gap>r.left&&y-top-gap<r.bottom&&y+2+gap>r.top;
+  for(let i=0;i<count;i++){
+    const goal=cx+(i-(count-1)/2)*(cell+gap);
+    let best=null,score=Infinity;
+    const minX=Math.ceil(half+2),maxX=Math.floor(viewW-half-2);
+    for(let dy=0;dy<=2*cell+gap&&dy*3<score;dy+=3){
+      const y=Math.floor(preferred-dy);
+      if(y-top<2)continue;
+      // Visit possible centers by increasing distance from the desired slot;
+      // as soon as one fits, this row cannot offer a better result.
+      let left=Math.min(maxX,Math.floor(goal)),right=Math.max(minX,left+1);
+      while(left>=minX||right<=maxX){
+        const x=right>maxX||(left>=minX&&goal-left<=right-goal)?left--:right++;
+        const cost=Math.abs(x-goal)+dy*3;
+        if(cost>=score)break;
+        if(obstacles.some(r=>blocked(x,y,r))||out.some(p=>Math.abs(x-p.x)<cell+gap&&y-top-gap<p.y+2&&y+2+gap>p.y-top))continue;
+        best={x,y};score=cost;break;
+      }
+    }
+    if(!best)break;
+    out.push(best);
+  }
+  return out;
+}
 /* 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은
    서로 다른 프레임에 쏜다(한 프레임에 많아야 ⌈쏘는 수/주기⌉). 낮은 품질(low)은 짝수 프레임만, 그림마다 주기 두 배로 한 번(모두 쏜다) */
 // Visual origin only: attach the first visible body tracer to a real front-row
@@ -1810,6 +1844,8 @@ export function createRenderer(cvs, opt = {}) {
   }
   const badgeBody={left:Infinity,right:-Infinity,front:Infinity,rear:-Infinity};
   const badgePos={x:0,y:0,side:0};
+  const escortObstacles=[], escortDrawn=[];
+  function noteEscortObstacle(x,y,r){escortObstacles.push({left:x-r.ax,right:x-r.ax+r.w,top:y-r.ay,bottom:y-r.ay+r.h});}
   const vehicleBox={ax:0,w:0};
   function noteBadgeActor(x, r, foot) {
     const left = x - r.ax;
@@ -5218,6 +5254,7 @@ export function createRenderer(cvs, opt = {}) {
       : atlas.draw(ctx, sheet, fr, px, py, 0, variant, 1, sb);
     // A just-rescued specialist is animated in from its cage, not part of the row yet.
     if (o.inRow) noteBadgeActor(Math.round(px),r);
+    if(s.supportHeroes?.length)noteEscortObstacle(Math.round(px),Math.round(py)+sb,r);
     const point=bg3Anchors.get('sp:'+m.id);
     if(bg3Fx&&point&&m.k!=='flame')bg3Fx.muzzle(ctx,'sp:'+m.id,point.x,point.y,time,.32,{casing:!lowFx()});
     // 레벨(SIM 9): Lv2·Lv3은 머리 위 별
@@ -5226,7 +5263,7 @@ export function createRenderer(cvs, opt = {}) {
     // 저격수 조준 반짝임(쿨이 거의 다 찼을 때)
     if (m.k === 'sniper' && typeof m.cd === 'number' && m.cd < 0.18 && m.cd > 0 && (f60 & 2)) atlas.draw(ctx, 'glint', 0, px + 6, py - 14, 0, '', 1, sb);
   }
-  /* 지원 동료는 전장에 서지 않는다. 발동한 얼굴만 HUD 아래 왼쪽에 짧게 표시.
+  /* 지원 동료가 발동하면 얼굴도 HUD 아래 왼쪽에 짧게 표시.
      동시 발동은 서로 다른 칸, 같은 동료의 연속 발동은 기존 칸을 갱신한다.
      이미 구운 인간 초상만 사용하여 lateBakes와 추가 이미지 로딩을 피한다. */
   function drawSupportFaces() {
@@ -5367,6 +5404,7 @@ export function createRenderer(cvs, opt = {}) {
     if(opt.bg3Pilot && aim?.aimMuzzles)bg3HeroFire.visible=flash;
     const r = atlas.draw(ctx, art.back, fr, px, py+(flash&&age<2?1:0), 0, '', 1, hb);
     if (!lost) noteBadgeActor(Math.round(px),r);
+    if(s.supportHeroes?.length)noteEscortObstacle(Math.round(px),Math.round(py)+hb,r);
     if (bg3Fx && !lost && (h.act > 0 || time - castT < 0.6)) heroOver = { back: art.back, fr, x: px, y: py + (flash && age < 2 ? 1 : 0), hb, color: art.color || '#FFFFFF' };
     if(flash&&!bg3Fx&&muzzle) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, px + muzzle[0]/3, py + muzzle[1]/3 + hb);
     const point=bg3Anchors.get('hero');
@@ -5383,6 +5421,33 @@ export function createRenderer(cvs, opt = {}) {
     if (h.act > 0 && !lost) {
       if (h.id === 'mungchi' && !bg3Fx && beats(60 / 26) > 0) ring(qx, z, 0.4, R + 2.5, 0.5, '#FFD84A', { follow: true, thick: 2 });
       if (h.id === 'bori' && !bg3Fx) for (let k = beats(6); k > 0; k--) part(qx + (Math.random() - 0.5) * 2 * R, 1 + Math.random(), q.z + (Math.random() - 0.5) * R, 0, 1.6, 0, 0.9, '#FF6FA0', 1, 0, 'heart');
+    }
+  }
+
+  // Passive support companions reuse the approved hero art, but not the
+  // leader animation, aim/muzzle cache, firing, casting or hitbox path.
+  function drawSupportEscort(s,qx,R) {
+    const supports=s.supportHeroes??[];
+    if(!supports.length||sq.n<=0||s.phase==='lost'||s.phase==='aborted'||!project(view,qx,0,sq.z))return;
+    const cx=P.x, baseY=P.y;
+    const actors=supports.filter(h=>HERO_ART[h.id]).slice(0,3);
+    const floor=Math.min(BH,(depthHudTop??cssH)/cssPer);
+    const rear=Number.isFinite(badgeBody.rear)?badgeBody.rear:baseY;
+    const foot=rear+44/cssPer;
+    if(skillAvoidCss)escortObstacles.push(Object.fromEntries(Object.entries(skillAvoidCss).map(([k,v])=>[k,v/cssPer])));
+    const slots=supportEscortSlots(actors.length,cx,foot,BW,floor,cssPer,escortObstacles);
+    const moving=squadMarch(s.phase,sq.n);
+    for(let i=0;i<slots.length;i++){
+      const h=actors[i], art=HERO_ART[h.id], {x,y}=slots[i];
+      const frame=moving?FR.hero.walk[((time*10+i*2)|0)&3]:FR.hero.idle[0];
+      const hb=moving?bobY(walkBobDots((frame&3)*2)):0;
+      ctx.fillStyle='rgba(43,29,46,.28)';ellipse(x,y,5,1.5);
+      const r=atlas.draw(ctx,art.back,frame,x,y,0,'',1,hb);
+      if(atlas.isHD(art.back))notePixel(art.back);
+      escortDrawn.push({id:h.id,sheet:art.back,x,y});
+      // Include the escort width/feet only after positioning, so the count
+      // badge avoids it but the next frame's body depth is still body-only.
+      noteBadgeActor(x,r,y);
     }
   }
 
@@ -7239,7 +7304,7 @@ export function createRenderer(cvs, opt = {}) {
       depthFrontY = P.y;
       if (project(view,qx,0,sq.z-fGeo.D)) {
         depthRearY = P.y;
-        const reserve = s.hero?.offsetZ < 0 ? 31 : 12;
+        const reserve = s.supportHeroes?.length ? 56 : s.hero?.offsetZ < 0 ? 31 : 12;
         const limit = Math.min(BH,(depthHudTop ?? cssH)/cssPer) - reserve/cssPer;
         depthScale = bg3FormationDepthScale(depthFrontY,depthRearY,limit);
       }
@@ -7307,7 +7372,7 @@ export function createRenderer(cvs, opt = {}) {
     layerShots(s);
     prepareMuzzles(s, qx, R);
     const nOrd = sortItems();
-    badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity;
+    badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity; escortObstacles.length=0; escortDrawn.length=0;
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
     for (let j = 0; j < nOrd; j++) { const it = items[sortKeys[j] & 1023]; if (it.k === 10) drawScenery(it.o, it.i, it.x, it.z, bio.terrainArt); }
     for (let j = 0; j < nOrd; j++) {
@@ -7343,6 +7408,7 @@ export function createRenderer(cvs, opt = {}) {
         default:
       }
     }
+    drawSupportEscort(s,qx,R);
     drawFoeBars();
     // 오래된 렌더러 상태 정리
     if (lodScen.size > 400) lodScen.clear();
@@ -7507,7 +7573,7 @@ export function createRenderer(cvs, opt = {}) {
     portrait, petFace, icon, ready, prepBiome, prepBoss, prepareEntryArt, burst: burstCompat, float: floatCompat,
     get info() {
       return {
-        pixelGridDrawn:[...pixelShown],
+        pixelGridDrawn:[...pixelShown], supportEscortDrawn:escortDrawn.map(x=>({...x})),
         bodyTracerPresentation:{muzzles:bodyFrontMuzzles.length,drawn:bodyTracersDrawn,anchored:bodyTracersAnchored},
         graphics: opt.bg3Pilot ? 'hd3-preview' : nativeHD3 ? 'hd3' : 'legacy',
         fieldArt: fieldArt.info,

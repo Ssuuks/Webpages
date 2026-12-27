@@ -148,6 +148,9 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     }),
     hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses,...(skillGain>0?{skillGain}:{}),
       x:byId.get(hero.l2).x,z:byId.get(hero.l2).z} : null,
+    // The equipped support kits are non-targetable passive companions; their
+    // draw placement is not an engine position or a new attack source.
+    supports: st.forces.supports.map(k=>({id:k.id,def:k.def})),
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,
   });
 }

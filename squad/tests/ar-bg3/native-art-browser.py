@@ -72,6 +72,16 @@ with sync_playwright() as pw:
             info=page.evaluate("window.__bg3Lab().info")
             assert info['graphics']=='hd3' and info['squad']['displayScale']==1,info
             page.locator('#cv').screenshot(path=str(out/f'{width}px-product-{id}.png'))
+        if width in (320,390):
+            launch_lab(page,"scenario=empty&level=6&troops=205&hero=mungchi&support=cat")
+            page.wait_for_function("""()=>{const v=window.__bg3Lab?.();
+                return v?.view?.supports?.some(k=>k.def==='bsupport:cat') &&
+                    v?.info?.supportEscortDrawn?.some(k=>k.id==='cat'&&k.sheet==='hero_cat') &&
+                    v?.info?.pixelGridDrawn?.includes('hero_cat');
+            }""",timeout=45000)
+            info=page.evaluate("window.__bg3Lab().info")
+            assert len(info['supportEscortDrawn'])==1,info
+            page.locator('#cv').screenshot(path=str(out/f'{width}px-product-support-cat.png'))
         ctx.close()
         print(width,'gallery 44 + default-rendered native cannon/cart/mole/bomb PASS',flush=True)
     for reduce in ("no-preference","reduce"):
