@@ -7278,7 +7278,7 @@ export function createRenderer(cvs, opt = {}) {
     if(bg3Fx&&s.phase!=='won'&&s.phase!=='lost'){
       const h=s.hero;
       heroVfx.draw(ctx,(x,y,z)=>project(view,x,y,z)?{x:P.x,y:P.y,s:P.s}:null,time,
-        {id:h?.id,act:h?.act??0,cut:!!cut,R,squad:{x:qx,z:q.z},hero:h?{x:heroDrawX(s,qx,R,h),z:heroDrawZ(s,q,R,h)}:{x:qx,z:q.z}});
+        {id:h?.id,act:h?.act??0,cut:!!cut,live:s.phase==='run'||s.phase==='arena',R,squad:{x:qx,z:q.z},hero:h?{x:heroDrawX(s,qx,R,h),z:heroDrawZ(s,q,R,h)}:{x:qx,z:q.z}});
     }
     if(bg3Fx&&s.phase!=='won'&&s.phase!=='lost'){ // 이번 일제 사격에 쏜 병종을 소리로 알린다
       const v=bg3Fx.bodyVolley();

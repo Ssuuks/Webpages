@@ -85,7 +85,7 @@ with sync_playwright() as pw:
         phases={f[0] for f in frames}
         assert len({round(f[1],2) for f in frames})>1, 'left/right travel must still occur'
         if reduce=="reduce":
-            assert phases=={0},phases
+            assert len(phases)>=2, (reduce,phases)  # essential rotation continues at reduced speed
         else:
             assert len(phases)>=3,phases
         page.locator('#pause').click()

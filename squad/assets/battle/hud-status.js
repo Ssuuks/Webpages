@@ -28,7 +28,7 @@ const RATE=new Intl.NumberFormat('ko-KR',{minimumFractionDigits:1,maximumFractio
 // '처치 44' -> 이름은 작게, 값은 크게. 글자는 그대로 이어져 읽힌다.
 const setPair=(el,text)=>{
   if(el.dataset.pair===text)return;el.dataset.pair=text;
-  const cut=text.search(/Lv\d|[+\d—]/),value=document.createElement('b');
+  const cut=text.search(/Lv\d|[+−\d—]/),value=document.createElement('b');
   value.textContent=cut<0?'':text.slice(cut);el.replaceChildren(cut<0?text:text.slice(0,cut),value);
 };
 // 왼쪽 칸은 한 줄만: 등장 이름은 길 위 큰 글자가 이미 알리고, 여럿에게 걸린 효과는 대상 나열을 뺀다.
@@ -62,8 +62,13 @@ export function growthStatusModel(s){
   const primary=g.role==='operations'?'병력 '+number(s.squad.n)+'명'
     :g.role==='attack'?'처치 '+number(g.eligibleKills)
     :g.role==='defense'?'진군 '+number(Math.floor(g.distanceMm/1000))+'m':'';
-  const bonus=g.role==='attack'||g.role==='defense'||g.role==='operations'&&g.bonusPct>0?(g.capped?'최대 +':'+')+g.bonusPct+'%':'';
-  return {primary,peak:'구간 최고 '+number(g.segmentPeak)+'명',bonus,flash:s.growthFlashUntil>s.t};
+  // Operations' basic DPS is 0.20 × current troops (before level/cards/temporary
+  // modifiers), not a capped step bonus. Compare to the actual segment start.
+  // Click has a separate crowd bonus; keep its real capped bonus display intact.
+  const troopBased=g.role==='operations'&&s.hero?.id!=='click'&&Number.isFinite(g.segmentStart)&&g.segmentStart>0;
+  const bonus=troopBased?signedPct(s.squad.n/g.segmentStart-1):
+    (g.role==='attack'||g.role==='defense'||g.role==='operations'&&g.bonusPct>0)?(g.capped?'최대 +':'+')+g.bonusPct+'%':'';
+  return {primary,peak:'구간 최고 '+number(g.segmentPeak)+'명',bonus,troopBased,flash:s.growthFlashUntil>s.t};
 }
 
 export function leaderStatusModel(s){
@@ -158,9 +163,9 @@ export function mountLiveStatus(root,icon,portrait,slots){
     portrait?.classList.toggle('growth-highlight',flash);
     if(slots){
       // 영웅 레벨의 고정 효과는 위쪽, 전투 중 기본 공격 피해 증가는 성장 이름 아래에 둔다.
-      const cause=g?.bonus?GROWTH_CAUSE[leader?.primary]:null,lead=!!cause;
-      bonus.title='이번 전투에서 성장으로 추가되는 대장 기본 공격 피해';
-      setPair(bonus,lead?'추가 피해 '+g.bonus.replace('최대 ',''):'');bonus.hidden=!lead;
+      const cause=g?.bonus?(g.troopBased?'병력 비례 · 구간 시작 대비':GROWTH_CAUSE[leader?.primary]):null,lead=!!cause;
+      bonus.title=g?.troopBased?'구간 시작 병력 대비 기본 공격 피해 변화 (영웅 레벨·강화·별도 보너스 제외)':'이번 전투에서 성장으로 추가되는 대장 기본 공격 피해';
+      setPair(bonus,lead?(g.troopBased?'기본 피해 ':'추가 피해 ')+g.bonus.replace('최대 ',''):'');bonus.hidden=!lead;
       setText(source,lead?cause+(g.bonus.startsWith('최대')?' · 최대':''):'');source.hidden=!lead;
       bonus.classList.toggle('growth-max',lead&&g.bonus.startsWith('최대'));
       if(peakText)setPair(peak,g.peak.replace(/명$/,''));
