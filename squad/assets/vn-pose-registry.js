@@ -64,10 +64,10 @@ export const VN_POSE_ART = {
     "signature": "./art-concepts/br-character/puppy/puppy-vn-pose-signature-v01.webp"
   },
   "sprite": {
-    "happy": "./art-concepts/br-character/sprite/sprite-vn-pose-happy-v02-proportion.webp",
-    "sad": "./art-concepts/br-character/sprite/sprite-vn-pose-sad-v02-proportion.webp",
-    "serious": "./art-concepts/br-character/sprite/sprite-vn-pose-serious-v02-proportion.webp",
-    "signature": "./art-concepts/br-character/sprite/sprite-vn-pose-signature-v03-proportion.webp"
+    "happy": "./art-concepts/br-character/sprite/sprite-vn-happy-v09.webp",
+    "sad": "./art-concepts/br-character/sprite/sprite-vn-sad-v09.webp",
+    "serious": "./art-concepts/br-character/sprite/sprite-vn-serious-v09.webp",
+    "signature": "./art-concepts/br-character/sprite/sprite-vn-signature-v09.webp"
   }
 };
 export const VN_DIALOGUE_BASE_ART = {
@@ -75,7 +75,7 @@ export const VN_DIALOGUE_BASE_ART = {
   "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp",
   "newt": "./art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
   "penguin": "./art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp",
-  "sprite": "./art-concepts/br-character/sprite/sprite-vn-base-v02-proportion.webp"
+  "sprite": "./art-concepts/br-character/sprite/sprite-vn-base-v09.webp"
 };
 export const VN_FULLBODY_ART = {
   "bcast": "./art-concepts/br-character/bcast/bcast-fullbody-v01-transparent.png",

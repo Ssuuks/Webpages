@@ -4,8 +4,8 @@
   "region": "sand-pass",
   "status": "ADOPTED",
   "adoptedOn": "2026-12-27",
-  "adoption": "사용자 결정: 점검 후 정본으로 채택(#732). 제품 연결은 별도 PR.",
-  "productApplied": false,
+  "adoption": "사용자 결정: 점검 후 정본으로 채택(#732). 제품 연결은 ART-DELIVERY를 따른다.",
+  "productApplied": true,
   "sourceStatus": "ImageGen PNG / private Drive archive",
   "conversion": "ImageMagick 7, cropXYWH, +repage, webp:method=6 quality=94, no resize",
   "matrix": "MATRIX.md",
@@ -88,7 +88,7 @@
       "width": 1330,
       "height": 1182,
       "sourceRefs": [
-        "squad/assets/town/town-b-v4.webp",
+        "squad/archive/assets/town/town-b-v4.webp",
         "squad/art-concepts/common-emblem/squad-emblem-simple-v01.png"
       ],
       "prompt": "Full bleed 9:8 almost square diptych, TWO separate tall 9:16 mobile paintings of the very same map side by side, absolutely equal width, edge to edge touching at the vertical center, no separator or text. Duplicate the entire reference art in EACH half, exact camera and identical details. Time alone differs: LEFT sunny clear spring midday blue sky broken white clouds, lights off; RIGHT deep sapphire NIGHT sky with stars, electric lamps casting warm pools of light along the road, lit windows. Reproduce exquisite softly textured hand painted anime game landscape, restrained detail, pink blossom branch top left, river and distant hazy skyline left and mountains right, tiny far Ferris wheel. Match original camera and entire S curve asphalt road from the gate near bottom center to the HQ at upper left. Preserve in place the HQ with satellite dish and tiny navy golden winged star flag from emblem ref, training yard to left and round campfire plaza on right with red cross clinic to right, large garage on next level down with yellow loader, further downhill homes left, market right. No UI, lettering, border, labels, or watermarks. Edit this exact town into a fortified mountain pass. Keep the violet glowing scar on the distant ridge, all city buildings intact. Main focus: modern fortified defenses. Replace flimsy lower fence with a substantial continuous gray reinforced concrete rampart that follows the lower hillside, a clearly readable open fortified central gateway spanning the entrance road at 80-86% image height with sturdy lintel, two short square flanking observation towers with windows and guard rails, shutter raised, road passes through it. Add protective parapets along cliffs, strong lookout tower right. Keep it practical and friendly. No medieval, castle spires, weapons, war, sci-fi, graves, monuments or skyscrapers in town. Do not obscure the S road or village."
@@ -298,7 +298,7 @@
       "width": 781,
       "height": 1006,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v2_power_night_v01",
@@ -321,7 +321,7 @@
       "width": 781,
       "height": 1006,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v4_day_v01",
@@ -344,8 +344,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "applyHold": "HOME_CROP",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v4_night_v01",
@@ -368,8 +367,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "applyHold": "HOME_CROP",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v5_day_v01",
@@ -392,8 +390,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "applyHold": "HOME_CROP",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v5_night_v01",
@@ -416,8 +413,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "applyHold": "HOME_CROP",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v1_day_v01",
@@ -440,7 +436,7 @@
       "width": 733,
       "height": 1071,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v1_night_v01",
@@ -463,7 +459,7 @@
       "width": 733,
       "height": 1071,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v2_day_v01",
@@ -486,7 +482,7 @@
       "width": 781,
       "height": 1005,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v2_night_v01",
@@ -509,7 +505,7 @@
       "width": 781,
       "height": 1005,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v3_day_v01",
@@ -532,8 +528,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "applyHold": "HOME_CROP",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_v3_night_v01",
@@ -556,8 +551,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "applyHold": "HOME_CROP",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_soup_v01",
@@ -585,7 +579,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_yard_v01",
@@ -610,7 +604,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_fire_v01",
@@ -636,7 +630,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_range_v01",
@@ -662,7 +656,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_lane_v01",
@@ -689,7 +683,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_outage_v01",
@@ -714,7 +708,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_office_v01",
@@ -739,7 +733,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_garage_v01",
@@ -766,7 +760,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_gate_v01",
@@ -791,7 +785,7 @@
       "width": 941,
       "height": 1672,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_square_v01",
@@ -816,7 +810,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_clinic_v01",
@@ -841,7 +835,7 @@
       "width": 664,
       "height": 1182,
       "reviewStatus": "USER_ADOPTED_DESIGN",
-      "appliedStatus": false
+      "appliedStatus": true
     },
     {
       "assetId": "br_a3_sand_pass_diner_v01",
@@ -1190,7 +1184,7 @@
       "assetId": "product.background.town.v3.36193da5d607"
     },
     {
-      "path": "squad/assets/town/town-b-v4.webp",
+      "path": "squad/archive/assets/town/town-b-v4.webp",
       "bytes": 481730,
       "sha256": "f6c04617e892b4678402f630adb33f861aa1f23aa4b7a85a697ebdbd5e619f87",
       "gitBlobSha": "f962ce025bf74dfd40da2da950b3db8dcc0f1d3c",

@@ -1,6 +1,6 @@
 # 모래 고개 · 다섯 단계 공간 정본
 
-**정본 · 2026-12-27 사용자 채택**　|　제품 연결은 별도 PR　|　[장소와 시간대](MATRIX.md) · [장면별 프레임](scenes.tsv) · [제작 기록](manifest.json) · [비공개 원본 보관함](https://drive.google.com/drive/folders/1n1jLAO-TwofYkTg0s_i5Tw6r7mvc51W5)
+**정본 · 2026-12-27 사용자 채택**　|　[홈 적용](../../../work/village-design/VD06.md#모래-고개-다섯-단계-제품-배경) · [장면 연결](../../../work/product-design/AP-VN-BG.md#bg13-발전-단계에-맞춘-배경-11장-2026-12-27)　|　[장소와 시간대](MATRIX.md) · [장면별 프레임](scenes.tsv) · [제작 기록](manifest.json) · [비공개 원본 보관함](https://drive.google.com/drive/folders/1n1jLAO-TwofYkTg0s_i5Tw6r7mvc51W5)
 
 전경 12장과 VN 12장이 모래 고개의 마을·이야기 배경 정본이다. 다시 그리거나 다른 후보로 바꾸지 않고 이 폴더의 파일과 [제작 기록](manifest.json)의 SHA-256을 쓴다. 제품 납품·연결 상태는 [ART-DELIVERY](../../ART-DELIVERY.json)만 따른다. 비교판의 DRAFT 표시와 아래의 ‘후보·제안’은 채택 전 검수 기록이다. 후일담 국밥집(`vn/diner.webp`)은 그림만 정본이고 맞는 장면이 생길 때까지 배정하지 않는다.
 

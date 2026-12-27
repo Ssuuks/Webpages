@@ -17,7 +17,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
  assert.equal(defs.length,413);
- assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily'].includes(e.source.approval)));
+ assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily','user-approved-2026-12-27-bangul','user-approved-2026-12-27-bond-repeat'].includes(e.source.approval)));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
   assert.ok(d.data.frames.every(f=>f.visual.background||f.visual.cg));
@@ -117,7 +117,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2204);
+ assert.equal(frames.length,2232);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -210,7 +210,7 @@ test('real cast YAML parses approved original lines and rejects reference-only',
 
 test('P03 city entry and L45 transport follow the actual sortie and join order',()=>{
  const scenes=productNarrativeDefinitions(),get=id=>scenes.find(x=>x.id==='narrative-scene:'+id).data;
- assert.ok(get('br_p03_city_entry').frames.every(f=>f.visual.background==='town-soup'));
+ assert.ok(get('br_p03_city_entry').frames.every(f=>f.visual.background==='town-camp-soup'));
  const pre=get('br_cat_sortie'),join=get('join_cat'),home=get('c1p03_ep2');
  assert.equal(pre.trigger,'card');assert.equal(pre.condition.children.find(x=>x.metric.kind==='trigger-level').value,45);
  assert.equal(join.trigger,'event');
@@ -460,7 +460,7 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to one witnessed beat',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-night", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
+ const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-yard-fire", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);
@@ -496,10 +496,25 @@ test('first defense restores the established night backdrop and preserves the re
  assert.equal(woods.data.frames.length,5);
  assert.ok(woods.data.frames.every(f=>f.who!=='bogeul'));
  assert.match(raid.data.frames.at(-1).text,/마을은 저희가 지킬게요/);
- assert.ok(raid.data.frames.slice(0,-1).every(f=>f.visual.background==='town-night'));
- assert.equal(raid.data.frames.at(-1).visual.background,'town-plaza');
+ assert.ok(raid.data.frames.every(f=>f.visual.background==='town-yard-fire'));   // 같은 밤, 같은 모닥불 앞
  assert.ok(before.data.frames.some(f=>f.visual.background==='p01-dawn'));
  assert.ok(later.data.frames.every(f=>f.visual.background==='town-lit'));
+});
+
+test('마을 배경은 그 장면 때의 발전 단계를 따른다',()=>{
+ const defs=[...productNarrativeDefinitions(),...C02_PREVIEW_REGIONS.flatMap(r=>r.scenes.map(s=>({id:'narrative-scene:'+s.id,data:s})))];
+ const used=(id,from=0,to)=>[...new Set(defs.find(d=>d.id==='narrative-scene:'+id).data.frames.slice(from,to).map(f=>f.visual.background))];
+ for(const [ids,key] of [
+  [['c1p01_town_soup','c1p02_town_bell'],'town-camp-soup'],
+  [['br_p02_roof','br_p02_chief','br_p02_familiar_face'],'town-yard'],
+  [['c1p02_town_lamp'],'town-yard-fire'],[['c1p02_nabi_training'],'town-range'],[['c1_unlock_medic'],'town-clinic-front'],
+  [['c1p03_ep3','c1p03_ep7'],'town-lane'],[['br_cat_bond_03'],'town-office'],
+  [['c1p05_ep3','c1p05_ep3_l15','br_newt_bond_02'],'town-garage'],[['c02p04_watch'],'town-gate'],
+ ])for(const id of ids)assert.deepEqual(used(id),[key],id);
+ assert.deepEqual(used('c1p02_ep0',0,14),['town-camp-soup']);
+ assert.deepEqual(used('br_p05_volcano_entry'),['town-lit','town-lane-outage']);   // 전등이 꺼진 다음 줄부터 어둡다
+ assert.deepEqual(used('c1p02_town_crater'),['town-training']);   // 과녁이 사라진 장면이라 과녁이 그려진 빈터를 쓰지 않는다
+ assert.deepEqual(used('ending2',38,43),['town-memorial','town-square']);
 });
 
 test('power return and P06 restore the established lit village backdrop',()=>{
@@ -576,6 +591,38 @@ test('a visible person keeps one side while speakers change, and close framing i
  }
 });
 
+test('all 55 bonds show their own delivered illustrations on narration, with a background if the download fails',()=>{
+ const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
+ const lazy=read('sw.js').split('const TOWN_PLATES =')[1].split('].map')[0];
+ const bonds=productNarrativeDefinitions().filter(d=>/^narrative-scene:br_\w+_bond_0[1-5]$/.test(d.id));
+ assert.equal(bonds.length,55);
+ const seen=new Set();
+ for(const {id,data:{frames}} of bonds){
+  const scene=id.slice('narrative-scene:'.length);
+  const illustrations=frames.filter(f=>f.visual.cg);
+  const keys=new Set(illustrations.map(f=>f.visual.cg));
+  assert.equal(keys.size,['br_mungchi_bond_02','br_bori_bond_05'].includes(scene)?2:1,scene);
+  for(const {who,visual} of illustrations){
+   assert.equal(who,'narr',scene);
+   assert.deepEqual(visual.actors,[],scene);
+   assert.ok(visual.background&&visual.background!=='black',scene);
+  }
+  for(const key of keys){
+   assert.ok(!seen.has(key),key);
+   seen.add(key);
+   const role=ledger.runtimeImages.find(r=>r.id==='product.assets.town.story-'+key);
+   const asset=ledger.assets.find(a=>'delivery:'+a.assetId===role?.source);
+   assert.equal(asset?.semantic.sceneId,scene,key);
+   const binding=ledger.bindings.find(b=>b.assetId===asset.assetId);
+   assert.equal(binding.status,'APPROVED_ASSET',key);
+   assert.equal(binding.visibilityRef,'scene:'+scene,key);
+   assert.deepEqual([asset.file.width,asset.file.height],[900,1600],key);
+   assert.equal(asset.file.path,'squad/assets/town/story-'+key+'.webp');
+   assert.ok(lazy.includes("'./assets/town/story-"+key+".webp'"),key);
+  }
+ }
+});
+
 test('all 55 bond episodes are published, titled, told by the commander and gated without early reveals',()=>{
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.slice(16),d.data]));
  const mates=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt','puppy','eutteum','click'];
@@ -592,8 +639,16 @@ test('all 55 bond episodes are published, titled, told by the commander and gate
  assert.deepEqual(seen('br_puppy_bond_04'),['narrative-scene:lastline']);
  const text=id=>defs.get(id).frames.map(f=>f.text).join('\n');
  // How long Bangul was alone is never counted, and her answer finally comes from the commander.
- assert.doesNotMatch(text('br_penguin_bond_04'),/사흘|\d+일/);
- assert.match(text('br_penguin_bond_04'),/기지에 혼자 있을 때[\s\S]*수신 양호/);
+ assert.doesNotMatch(text('br_penguin_bond_03'),/사흘|\d+일/);
+ assert.match(text('br_penguin_bond_03'),/기지에 혼자 있을 때[\s\S]*수신 양호/);
+ // Later episodes pay off earlier ones: the photo from the first Ttalkkak bond, the flower from the third Yeongcha bond, a shift partner for Nabi.
+ assert.match(text('br_click_bond_01'),/하필 그때 셔터가 눌렸다/);assert.match(text('br_click_bond_05'),/뒤집힌 내 손[\s\S]*하필 그때 셔터가 눌렸다/);
+ assert.match(text('br_newt_bond_05'),/내가 준 꽃/);assert.match(text('br_nabi_bond_05'),/교대할 사람이 없었거든[\s\S]*십 분만/);
+ for(const id of ['br_click_bond_03','br_click_bond_04','br_click_bond_05'])assert.doesNotMatch(text(id),/빵|간식/);
+ // The three-press signal stays a secret until the last episode explains it.
+ assert.match(text('br_penguin_bond_04'),/버튼 세 번! 뜻은요…….[\s\S]*귓속말/);
+ for(const n of [1,2,3,4])assert.doesNotMatch(text('br_penguin_bond_0'+n),/보고 싶어요/);
+ assert.match(text('br_penguin_bond_05'),/치직, 치직, 치직[\s\S]*보고 싶어요/);
  for(const [id,line] of [['br_mungchi_bond_05',/너랑 같이하길 잘했다/],['br_fox_bond_02',/내 거예요/],['br_bori_bond_02',/다들 이름이 있었고/],['br_nabi_bond_05',/그냥 네 옆에 있고 싶어서/],
   ['br_cat_bond_03',/한마디라도 했어야/],['br_cat_bond_05',/회의가 없어도 만나러/],['br_sprite_bond_04',/혼자 할 때보다 훨씬 좋다/],['br_sprite_bond_05',/넌 이제 가족이야/],
   ['br_newt_bond_04',/마음 놓고 쉬어도 되겠군/],['br_puppy_bond_04',/무사히 집에 돌아갔으면/],['br_eutteum_bond_04',/그게 분해/],['br_click_bond_01',/우리 좀 귀엽지 않아/]])assert.match(text(id),line,id);

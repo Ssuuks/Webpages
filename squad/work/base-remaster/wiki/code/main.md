@@ -412,6 +412,7 @@
 | `upgText` |  |  | 강화 효과 글: 무한모드 몫(' · ' 뒤)은 무한모드가 열렸을 때만(훈련소와 같다) |
 | `usableRun` |  |  |  |
 | `vibe` |  |  |  |
+| `villagePlateImage` |  |  |  |
 | `villageUIImages` |  |  | CSS background URLs are absolute at paint time |
 | `waitingBonds` |  |  |  |
 | `wardText` |  |  | 57.6: 의무병 '방역'으로 안 받는 변이(받는 단계 0)의 글 — 독안개는 깔리지만(화면에 보인다) 병력이 안 준다 |
