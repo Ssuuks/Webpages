@@ -495,8 +495,10 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 }
 #campScene{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;flex:none;
   height:clamp(105px,26dvh,290px);padding-bottom:10px;text-shadow:0 1px 5px #000}
+/* 움직이는 인물에는 마스크를 걸지 않는다. 걸면 몸 뒤로 배경이 비친다. 인물은 틀 끝에서 자르고, 자른 선은 인물과 배경을 함께 덮는 그늘로 잇는다 */
 #campScene>img{position:absolute;z-index:-1;right:-4%;top:-14%;height:170%;width:70%;object-fit:contain;object-position:center top;
-  mask-image:linear-gradient(black 45%,transparent 69%);pointer-events:none}
+  clip-path:inset(0 0 calc(100% - 100%*113/170));pointer-events:none}
+#campScene::after{content:"";position:absolute;inset:0 -8% -1px;z-index:-1;background:linear-gradient(0deg,#081426 2px,transparent 30%);pointer-events:none}
 #campScene h3{margin:0 0 8px;color:#ffdf91;font:750 24px/1.25 var(--ui-system-font)}
 #campScene .mate-bond{margin:0;padding:0;width:49%;background:none;border:0;font:600 14px/1.4 var(--ui-system-font);color:white}
 #campScene .mate-bond>div{display:grid;gap:3px}
@@ -530,16 +532,21 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
   display:flex;flex-direction:column;position:relative;isolation:isolate;width:min(100%,460px);
   height:100%;max-height:100%;overflow:hidden;border:none;border-radius:0;box-shadow:none;
   padding:max(8px,env(safe-area-inset-top)) 5% max(10px,env(safe-area-inset-bottom));
-  background:linear-gradient(#08142333,#09162866 17%,#091628 40%),var(--result-scene) center top/cover no-repeat,#091628;
+  background:linear-gradient(#08142333,#09162866 17%,#091628 var(--result-dark,40%)),var(--result-scene) center top/cover no-repeat,#091628;
   color:#f5f8ff;font-family:var(--ui-system-font)
 }
 :is(#scrResult,#scrRaidRes) .result-head{position:relative;isolation:isolate;display:flex;flex:none;align-items:center;justify-content:flex-end;
-  flex-direction:column;height:clamp(175px,39dvh,340px);padding-bottom:6px;gap:3px}
+  flex-direction:column;height:var(--result-head,clamp(175px,39dvh,340px));padding-bottom:6px;gap:3px}
 /* 영웅 상반신: 원본마다 다른 머리 위 빈칸(--bust-top)을 빼서 머리끝을 틀 위에 맞춘다. --bust-size는 틀 높이 대비 인물 높이 */
 .bust{position:absolute;z-index:-1;top:calc(-100%*var(--bust-size,1)*var(--bust-top,0)/(1 - var(--bust-top,0)));height:calc(100%*var(--bust-size,1)/(1 - var(--bust-top,0)));
   width:auto;max-width:none;aspect-ratio:1;pointer-events:none}
 .bust[hidden]{display:none}
-.result-head .bust{--bust-size:.86;left:50%;transform:translateX(-50%);mask-image:linear-gradient(black 66%,transparent 96%)}
+.result-head{--bust-size:.86}
+.result-head .bust{left:50%;transform:translateX(-50%)}
+/* 인물이 서면 머리 부분 끝에서 배경도 함께 끝난다(그늘 아래로 배경이 다시 드러나지 않게) */
+.sheet:has(>.result-head>.bust:not([hidden])){--result-dark:calc(var(--result-head,clamp(175px,39dvh,340px)) + 8px)}
+.result-head:has(>.bust:not([hidden]))::after{content:"";position:absolute;inset:0 -6%;z-index:-1;pointer-events:none;
+  background:linear-gradient(transparent calc(100%*var(--bust-size) - 22%),#091628 calc(100%*var(--bust-size) - 1px))}
 #scrResult #resTitle::before{content:none}
 #scrResult.screen .sheet #resTitle,#scrRaidRes.screen .sheet #rrTitle,#scrPick.rest #pickRest #restHead{
   display:flex;align-items:center;justify-content:center;flex:none;width:min(92%,280px);aspect-ratio:720/209;height:auto;min-height:0;
@@ -576,16 +583,16 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 #scrResult .result-actions .row:has(>button[hidden]){grid-template-columns:1fr}
 #scrResult .result-extra:not(:has(button:not([hidden]))){display:none}
 #scrRaidRes{--result-scene:var(--product-assets-town-story-town-lit)}
-#scrRaidRes .result-head{height:clamp(150px,34dvh,300px)}
+#scrRaidRes{--result-head:clamp(150px,34dvh,300px)}
 #scrRaidRes .sheet #rrBody,#scrRaidRes .sheet #rrLine{background:none;border:0;overflow:visible;padding:8px 0}
 #scrRaidRes .sheet #rrBody li{margin-bottom:6px}
 #scrRaidRes .sheet #rrBody ul{padding-left:20px}
 #scrRaidRes .sheet #rrBody li:first-child{color:#ffdf91;font-weight:700}
 @media(max-height:620px){
-  #scrResult .result-head{height:38dvh}
+  #scrResult{--result-head:38dvh}
   #scrResult.screen .sheet #resTitle{width:min(84%,235px)}
   #scrResult #resStars span{width:22px;height:22px}
-  #scrRaidRes .result-head{height:30dvh}
+  #scrRaidRes{--result-head:30dvh}
 }
 
 .result-head:has(>img[hidden]){height:auto!important;padding-top:clamp(18px,6dvh,60px)}
@@ -1037,10 +1044,10 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
   #scrPet .radio-info>:is(p,.btn){grid-column:1/-1}
   #scrPet.ssd-frame.screen:not(#_#_)>.sheet .radio-info .btn{min-height:44px;margin-top:2px;border-block-width:6px}
   #scrPet .defense-tabs{margin-bottom:0}
-  .result-head .bust{--bust-size:.76}
+  .result-head{--bust-size:.76}
 }
 @media(max-height:620px){
-  #scrResult .bust{--bust-size:.66}
+  #scrResult .result-head{--bust-size:.66}
   .ssd-fixed .ssd-actor{--bust-size:1.05;right:17%}
 }
 
@@ -1142,10 +1149,11 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrRaid .raid-banner-art{overflow:visible}
 #scrRaid .raid-banner-art::after{display:none}
 #scrRaid .raid-banner-copy{padding:8px 0}
-#scrRaid .raid-banner-art[data-bust].raid-banner-art{isolation:isolate;overflow:hidden;min-height:clamp(112px,18dvh,150px)}
-#scrRaid .raid-banner-art[data-bust] canvas{z-index:-3;right:22%;opacity:.55}
+#scrRaid .sheet>.raid-banner-art[data-bust].raid-banner-art{isolation:isolate;overflow:hidden;min-height:clamp(112px,18dvh,150px);margin:0 -6%;padding:0 6%}
+#scrRaid .raid-banner-art[data-bust] canvas{z-index:-3;right:25%;opacity:.55}
 #scrRaid .raid-banner-art[data-bust] .raid-banner-copy{max-width:60%;padding:6px 0}
-#scrRaid .raid-banner-art[data-bust] .bust{right:-2%;mask-image:linear-gradient(black 72%,transparent 98%)}
+#scrRaid .raid-banner-art[data-bust] .bust{z-index:-2;right:4%}
+#scrRaid .raid-banner-art[data-bust]::after{display:block;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ssd-ink),transparent 32%)}
 #scrRaid .raid-banner-copy .raid-line .speaker-words{color:var(--ssd-text);font:600 13px/1.4 var(--ui-system-font)}
 #scrRaid .raid-banner-copy h2{color:#fffdfa;text-shadow:0 2px 3px #010815}
 #scrRaid .raid-banner-copy p{color:#ffda7c;font:600 13px/1.4 var(--ui-system-font)}

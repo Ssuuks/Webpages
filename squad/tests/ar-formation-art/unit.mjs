@@ -269,3 +269,11 @@ test('defense guides show only joined speakers; results stand the speaker or the
     for(const L of Object.values(RAID_LINES))if(L.mood)assert.ok(role(L.who,L.mood,'motion'),L.who+L.mood);
   }finally{globalThis.document=oldDoc;}
 }));
+test('hero figures are never faded with a mask, so the scene cannot show through their bodies',()=>{
+  for(const file of ['ssd7','settlement','ux-r']){
+    const css=readFileSync(new URL(`../../assets/${file}.css`,import.meta.url),'utf8').replace(/\/\*[\s\S]*?\*\//g,'');
+    for(const [,selector,body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if(/(\.bust|\.guide-bust|\.ssd-actor|#campScene>img)(?![\w-])/.test(selector)&&!/::(after|before)/.test(selector))
+        assert.doesNotMatch(body,/mask/,`${file}.css ${selector.trim()}: 인물 대신 인물과 배경을 함께 덮는 그늘을 쓴다`);
+  }
+});
