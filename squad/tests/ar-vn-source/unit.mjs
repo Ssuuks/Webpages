@@ -17,7 +17,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
  assert.equal(defs.length,413);
- assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily'].includes(e.source.approval)));
+ assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily','user-approved-2026-12-27-bangul','user-approved-2026-12-27-bond-repeat'].includes(e.source.approval)));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
   assert.ok(d.data.frames.every(f=>f.visual.background||f.visual.cg));
@@ -117,7 +117,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2204);
+ assert.equal(frames.length,2232);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -607,8 +607,16 @@ test('all 55 bond episodes are published, titled, told by the commander and gate
  assert.deepEqual(seen('br_puppy_bond_04'),['narrative-scene:lastline']);
  const text=id=>defs.get(id).frames.map(f=>f.text).join('\n');
  // How long Bangul was alone is never counted, and her answer finally comes from the commander.
- assert.doesNotMatch(text('br_penguin_bond_04'),/사흘|\d+일/);
- assert.match(text('br_penguin_bond_04'),/기지에 혼자 있을 때[\s\S]*수신 양호/);
+ assert.doesNotMatch(text('br_penguin_bond_03'),/사흘|\d+일/);
+ assert.match(text('br_penguin_bond_03'),/기지에 혼자 있을 때[\s\S]*수신 양호/);
+ // Later episodes pay off earlier ones: the photo from the first Ttalkkak bond, the flower from the third Yeongcha bond, a shift partner for Nabi.
+ assert.match(text('br_click_bond_01'),/하필 그때 셔터가 눌렸다/);assert.match(text('br_click_bond_05'),/뒤집힌 내 손[\s\S]*하필 그때 셔터가 눌렸다/);
+ assert.match(text('br_newt_bond_05'),/내가 준 꽃/);assert.match(text('br_nabi_bond_05'),/교대할 사람이 없었거든[\s\S]*십 분만/);
+ for(const id of ['br_click_bond_03','br_click_bond_04','br_click_bond_05'])assert.doesNotMatch(text(id),/빵|간식/);
+ // The three-press signal stays a secret until the last episode explains it.
+ assert.match(text('br_penguin_bond_04'),/버튼 세 번! 뜻은요…….[\s\S]*귓속말/);
+ for(const n of [1,2,3,4])assert.doesNotMatch(text('br_penguin_bond_0'+n),/보고 싶어요/);
+ assert.match(text('br_penguin_bond_05'),/치직, 치직, 치직[\s\S]*보고 싶어요/);
  for(const [id,line] of [['br_mungchi_bond_05',/너랑 같이하길 잘했다/],['br_fox_bond_02',/내 거예요/],['br_bori_bond_02',/다들 이름이 있었고/],['br_nabi_bond_05',/그냥 네 옆에 있고 싶어서/],
   ['br_cat_bond_03',/한마디라도 했어야/],['br_cat_bond_05',/회의가 없어도 만나러/],['br_sprite_bond_04',/혼자 할 때보다 훨씬 좋다/],['br_sprite_bond_05',/넌 이제 가족이야/],
   ['br_newt_bond_04',/마음 놓고 쉬어도 되겠군/],['br_puppy_bond_04',/무사히 집에 돌아갔으면/],['br_eutteum_bond_04',/그게 분해/],['br_click_bond_01',/우리 좀 귀엽지 않아/]])assert.match(text(id),line,id);

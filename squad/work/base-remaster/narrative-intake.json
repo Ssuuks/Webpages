@@ -28703,8 +28703,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/nabi.md",
         "regionId": "C2-P02",
-        "fingerprint": "0cc679efaf69699b",
-        "approval": "user-approved-2026-12-26-bond"
+        "fingerprint": "74c6ada48d0cbf1e",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "아무 일도 없어",
@@ -28742,7 +28742,11 @@
       },
       "visuals": [
         {
-          "background": "town-plaza",
+          "background": "town-watch",
+          "actors": []
+        },
+        {
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28753,7 +28757,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28764,7 +28768,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28775,7 +28779,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28786,7 +28790,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28797,7 +28801,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28808,7 +28812,18 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28819,7 +28834,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28830,7 +28845,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28841,18 +28856,7 @@
           ]
         },
         {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "nabi",
-              "slot": "center",
-              "art": "clean:nabi",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28863,7 +28867,7 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
@@ -28874,13 +28878,24 @@
           ]
         },
         {
-          "background": "town-plaza",
+          "background": "town-watch",
           "actors": [
             {
               "who": "nabi",
               "slot": "center",
               "art": "clean:nabi",
-              "expression": "happy"
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-watch",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "center",
+              "art": "clean:nabi",
+              "expression": "normal"
             }
           ]
         }
@@ -30927,11 +30942,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "b50d42b5a5c78fa8",
-        "approval": "VN-I02-user-approved-C1"
+        "fingerprint": "95161272a3051416",
+        "approval": "user-approved-2026-12-27-bangul"
       },
       "runtime": {
-        "title": "지휘관님 전용 주파수",
+        "title": "들리면 대답해 주세요!",
         "trigger": "event",
         "priority": 165,
         "condition": {
@@ -30999,40 +31014,7 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "serious"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "signature"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "happy"
             }
           ]
         },
@@ -31044,6 +31026,50 @@
               "slot": "center",
               "art": "clean:penguin",
               "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
             }
           ]
         },
@@ -31080,9 +31106,13 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "signature"
+              "expression": "happy"
             }
           ]
+        },
+        {
+          "background": "town-night",
+          "actors": []
         },
         {
           "background": "town-night",
@@ -31091,7 +31121,7 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "happy"
+              "expression": "signature"
             }
           ]
         }
@@ -31105,8 +31135,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "294abe07a2130ede",
-        "approval": "VN-I02-user-approved-C1"
+        "fingerprint": "e1e9c0f99d41bb60",
+        "approval": "user-approved-2026-12-27-bangul"
       },
       "runtime": {
         "title": "모자는 벗지 마세요!",
@@ -31210,72 +31240,6 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-dorm",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
               "expression": "serious"
             }
           ]
@@ -31287,6 +31251,76 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": []
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
               "expression": "sad"
             }
           ]
@@ -31299,6 +31333,17 @@
               "slot": "center",
               "art": "clean:penguin",
               "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-dorm",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
             }
           ]
         }
@@ -31312,11 +31357,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "de6b6c212bbfc21f",
-        "approval": "VN-I02-user-approved-C1"
+        "fingerprint": "6e1e5e3a6a828582",
+        "approval": "user-approved-2026-12-27-bangul"
       },
       "runtime": {
-        "title": "우리 둘만의 암호",
+        "title": "수신 양호",
         "trigger": "event",
         "priority": 167,
         "condition": {
@@ -31367,22 +31412,7 @@
       },
       "visuals": [
         {
-          "background": "town-plaza-bench",
-          "actors": []
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "serious"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
@@ -31393,40 +31423,18 @@
           ]
         },
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "happy"
+              "expression": "normal"
             }
           ]
         },
         {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
@@ -31437,86 +31445,156 @@
           ]
         },
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "sad"
             }
           ]
         },
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
               "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "left",
               "art": "clean:penguin",
               "expression": "serious"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "happy"
             }
           ]
         },
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
             }
           ]
         }
@@ -31530,11 +31608,11 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "224583d4ef407040",
-        "approval": "VN-I02-user-approved-C1"
+        "fingerprint": "9bd9e9d73e273244",
+        "approval": "user-approved-2026-12-27-bangul"
       },
       "runtime": {
-        "title": "수신 양호",
+        "title": "우리 둘만의 암호",
         "trigger": "event",
         "priority": 168,
         "condition": {
@@ -31586,69 +31664,7 @@
       "visuals": [
         {
           "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "sad"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "town-plaza",
@@ -31690,7 +31706,7 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "happy"
+              "expression": "signature"
             }
           ]
         },
@@ -31701,7 +31717,140 @@
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "sad"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-dining",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
               "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
             }
           ]
         }
@@ -31715,8 +31864,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/penguin.md",
         "regionId": "C1-P02",
-        "fingerprint": "44cd028fb4346285",
-        "approval": "VN-I02-user-approved-C1"
+        "fingerprint": "84423e5b09371bc6",
+        "approval": "user-approved-2026-12-27-bangul"
       },
       "runtime": {
         "title": "오늘 제일 좋은 소식",
@@ -31770,7 +31919,45 @@
       },
       "visuals": [
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
+          "actors": []
+        },
+        {
+          "background": "town-night",
+          "actors": []
+        },
+        {
+          "background": "town-night",
+          "actors": []
+        },
+        {
+          "background": "town-night",
+          "actors": []
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
@@ -31781,7 +31968,7 @@
           ]
         },
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
@@ -31792,7 +31979,40 @@
           ]
         },
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
@@ -31803,7 +32023,7 @@
           ]
         },
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
@@ -31814,29 +32034,7 @@
           ]
         },
         {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
@@ -31847,7 +32045,7 @@
           ]
         },
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
@@ -31858,46 +32056,13 @@
           ]
         },
         {
-          "background": "town-plaza-bench",
+          "background": "town-night",
           "actors": [
             {
               "who": "penguin",
               "slot": "center",
               "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
-            }
-          ]
-        },
-        {
-          "background": "town-plaza-bench",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "happy"
+              "expression": "signature"
             }
           ]
         }
@@ -41494,8 +41659,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/newt.md",
         "regionId": "C1-P05",
-        "fingerprint": "ac07e53a2446d5e1",
-        "approval": "VN-I02-user-approved-C1"
+        "fingerprint": "64df58947a9a8673",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "이런 아줌마가 뭐가 좋다고",
@@ -41550,6 +41715,17 @@
               "who": "newt",
               "slot": "center",
               "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
               "expression": "happy"
             }
           ]
@@ -41562,6 +41738,17 @@
               "slot": "center",
               "art": "clean:newt",
               "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-plaza",
+          "actors": [
+            {
+              "who": "newt",
+              "slot": "center",
+              "art": "clean:newt",
+              "expression": "happy"
             }
           ]
         },
@@ -49300,8 +49487,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "0901527cd49a2ed7",
-        "approval": "user-approved-2026-12-26-bond"
+        "fingerprint": "845d7f2dd10f5dd1",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "오히려 좋아",
@@ -49462,8 +49649,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "594070dab5425024",
-        "approval": "user-approved-2026-12-26-bond"
+        "fingerprint": "57802a978406e957",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "너니까 괜찮아",
@@ -49561,6 +49748,10 @@
         },
         {
           "background": "town-dorm",
+          "actors": []
+        },
+        {
+          "background": "town-dorm",
           "actors": [
             {
               "who": "click",
@@ -49624,8 +49815,8 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "48c14cc5f53285c2",
-        "approval": "user-approved-2026-12-26-bond"
+        "fingerprint": "2831c1d5b0bbf12a",
+        "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
         "title": "오늘은 데이트",
@@ -49739,6 +49930,28 @@
               "who": "click",
               "slot": "center",
               "art": "clean:click",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
               "expression": "happy"
             }
           ]
@@ -49805,7 +50018,40 @@
               "who": "click",
               "slot": "center",
               "art": "clean:click",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "click",
+              "slot": "center",
+              "art": "clean:click",
+              "expression": "sad"
             }
           ]
         },
