@@ -879,6 +879,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="prog" aria-hidden="true"><i id="hudBar"></i></div>
     <div id="bossBar" hidden><span id="bossName">보스</span><span id="bossPats" class="boss-pats" aria-label="보스 패턴"></span><div class="bar"><b id="bossGhost"></b><i id="bossFill"></i></div><span id="bossEta" hidden role="timer"><span id="bossEtaT"></span></span></div>
   </div><button id="btnPause" aria-label="일시정지" title="일시정지 (Esc)"></button></div>
+  <div id="battleRewardNotice" hidden role="status" aria-live="polite"></div>
   <!-- 왼쪽은 병력·무기 강화, 오른쪽은 영웅 성장 지표. -->
   <div class="hud-sides">
     <div class="hud-side" id="hudSideL">

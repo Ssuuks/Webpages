@@ -52,6 +52,45 @@ function effectDescription(e,fallback){
   if(e.kind==='gate.bonus')return e.of==='gain'?`게이트 증원 ${signedPct(v)}`:`게이트 증원 +${statFormat.format(v)}명`;
   return fallback;
 }
+// Committed results only: this is presentation, not a reward calculator.
+export function battleRewardNoticeModel(e, displayLevel = n => n) {
+  if (e?.t === 'spUp' && UNITS[e.k] && Number.isFinite(e.lv))
+    return {kind:'upgrade',text:`${UNITS[e.k].name} Lv${displayLevel(e.lv)} 강화!`};
+  if (e?.t === 'crate' && e.type === 'lucky' && Number.isInteger(e.size) && e.size >= 0 && e.size <= 3) {
+    const coin = Number.isSafeInteger(e.coin) && e.coin > 0 ? ` · 코인 +${number(e.coin)}` : ' · 코인 획득';
+    const text = ['꽝! 독가스 · 병력 감소','행운 소! 병력 증원'+coin,
+      '행운 중! 병력 증원','행운 대! 병력 증원 · 무기 보상'][e.size];
+    return {kind:e.size===0?'bad':'lucky',text};
+  }
+  return null;
+}
+// A notice earns its visible reading time. The pause/choice/guide/intro
+// overlays suspend it instead of letting a result expire out of sight.
+export function mountBattleRewardNotice(root, seconds = 2.8) {
+  let scope=null, active=null, queue=[];
+  const reset=()=>{scope=null;active=null;queue=[];root.hidden=true;};
+  const adopt=screen=>{if(screen!==scope){reset();scope=screen;}};
+  return {
+    reset,
+    push(screen, item) {
+      if(!screen || !item)return;
+      adopt(screen);
+      const next={...item,left:seconds};
+      if(!active)active=next;
+      else if(queue.length<24)queue.push(next);
+    },
+    update(screen,dt,visible,keep) {
+      if(!keep||!screen){reset();return;}
+      adopt(screen);
+      if(!visible){root.hidden=true;return;}
+      if(active&&!root.hidden)active.left-=Math.max(0,dt);
+      if(!active||active.left<=0)active=queue.shift()??null;
+      root.hidden=!active;
+      if(active){setText(root,active.text);root.dataset.kind=active.kind;}
+    },
+  };
+}
+
 // Actual current auto recovery capacity (periodic regeneration + auto heal pulses).
 // The one-decimal display rounds down, and does not predict total recovery over a future duration.
 const rateText=n=>RATE.format(Math.floor(Math.max(0,n)*10+1e-9)/10)+'명/초';
@@ -164,7 +203,7 @@ export function mountLiveStatus(root,icon,portrait,slots){
     if(slots){
       // 영웅 레벨의 고정 효과는 위쪽, 전투 중 기본 공격 피해 증가는 성장 이름 아래에 둔다.
       const cause=g?.bonus?(g.troopBased?'병력 비례 · 구간 시작 대비':GROWTH_CAUSE[leader?.primary]):null,lead=!!cause;
-      bonus.title=g?.troopBased?'구간 시작 병력 대비 기본 공격 피해 변화 (영웅 레벨·강화·별도 보너스 제외)':'이번 전투에서 성장으로 추가되는 대장 기본 공격 피해';
+      bonus.title=g?.troopBased?'구간 시작 병력 대비 기본 공격 피해 변화 (대장 레벨·강화·별도 보너스 제외)':'이번 전투에서 성장으로 추가되는 대장 기본 공격 피해';
       setPair(bonus,lead?(g.troopBased?'기본 피해 ':'추가 피해 ')+g.bonus.replace('최대 ',''):'');bonus.hidden=!lead;
       setText(source,lead?cause+(g.bonus.startsWith('최대')?' · 최대':''):'');source.hidden=!lead;
       bonus.classList.toggle('growth-max',lead&&g.bonus.startsWith('최대'));

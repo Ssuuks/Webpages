@@ -30,7 +30,7 @@ import {createProductBattleContent,productCombos,productContentDescriptions} fro
 import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView,bossPatternStates} from './battle/campaign-view.js';
 import {createDragInput} from './battle/drag-input.js';
-import {mountLiveStatus,mountRecovery,mountBossStatus,patIcon} from './battle/hud-status.js';
+import {mountLiveStatus,mountRecovery,mountBossStatus,patIcon,battleRewardNoticeModel,mountBattleRewardNotice} from './battle/hud-status.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stage-definition.js';
@@ -153,6 +153,7 @@ renderer.setLiveHud(true);
 const updateLiveStatus=mountLiveStatus($('hudLiveStatus'),(id,scale)=>renderer.icon(id,scale),$('skillFace'),
   {kills:$('hudKills'),distance:$('hudDistance'),effects:$('hudEffects'),hero:$('hudHero')});
 const updateRecovery=mountRecovery($('hudRecovery'));
+const battleRewardNotice=mountBattleRewardNotice($('battleRewardNotice'));
 const updateNearBoss=mountBossStatus($('hudBossNear'),(id,scale)=>renderer.icon(id,scale),$('skillBtn'),$('skillMode'));
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
@@ -4759,7 +4760,7 @@ function handleEvents(ev) {
           combosShown = true;
         } else if (e.type === 'gun') { sfx.power(e.tier | 0); if (music) music.boost(4); vibe(25); } else if (e.type === 'gunlv') { sfx.power(3); vibe(25); toast(`무기 상자 · ${GUNS[e.g] ? GUNS[e.g].name : '총'} Lv${e.lv}`, 1800); } else if (e.type === 'lucky') {
           sfx.power(e.size); vibe(e.size >= 3 ? [20, 30, 20, 30, 40] : 20);
-          toast(e.size >= 3 ? `행운 대! ★ +1 · 병력 +${pct(e.big || 0.4)}%` : e.size === 2 ? '행운 중 · 병력 +30%' : e.size === 1 ? '행운 소 · 코인 · 병력 +10%' : `꽝! 독가스 · 병력 −${pct(LANES.trap)}%`, 1800);
+          battleRewardNotice.push(s,battleRewardNoticeModel(e,LV));
         } else if (e.type === 'coin') sfx.coin(); else sfx.crate();
         break;
       case 'zone': if (s && (s.endless || s.cyc >= 2)) showZone(e); break;   // 46.3 · 72절: 2회차부터의 캠페인 판에도(함정 길 · 몰이 · 칸막이 · 행운 길)
@@ -4798,7 +4799,7 @@ function handleEvents(ev) {
         sfx.levelUp();
         vibe([15, 30, 15]);
         const U = UNITS[e.k];
-        if (U) toast(`${U.name} Lv${LV(e.lv)}! ${spUp(e.k, e.lv)}`, 2000);
+        if (U) battleRewardNotice.push(s,battleRewardNoticeModel(e,LV));
         tip('spUp', '같은 특수병을 또 구하면 레벨이 올라요');
         break;
       }
@@ -5593,9 +5594,11 @@ function frame(now) {
     }
     // 봇(__squad.auto)도 판을 이어 가게: 카드가 뜨고 잠시 뒤 첫 카드
     if (mode === 'pick' && window.__squad.auto && now - pickAt >= PICK_AUTO) choosePick(0);
+    battleRewardNotice.update(s,dtReal,mode==='play'&&!guideHold&&!renderer.bossIntroActive&&!renderer.skillIntroActive,!attract&&['play','pause','pick'].includes(mode));
     renderer.draw(s, Math.min(1, acc / DT), dtReal, prevZ);
     if (mode === 'play' || mode === 'pause' || mode === 'pick') { updateHud(); updateHeroUi(); updateSpChips(); }
   } else {
+    battleRewardNotice.reset();
     renderer.draw(idleState, 0, dtReal, 0);
   }
   updateTips(now);

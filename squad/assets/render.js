@@ -463,35 +463,194 @@ export function drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt) {
     }
   } finally { ctx.restore(); }
 }
+/** Small, layered pixel flames at fixed points inside the real ground area.
+ * The base of every tongue stays at the world position; only its height/sway changes.
+ * Even reduced-motion and low-VFX paths keep a few unmistakable flames. */
+// Drawn at native pixel resolution, three irregular silhouettes with no
+// rectangular pillar blocks. d=dark contour, o=orange, a=amber, y=hot core.
+const FIRE_TONGUE_FRAMES=[
+  ['     d   ','    do   ','    dod  ','   doad  ','   doaod ','  dooaod ',' dodoaood',' dooaaood','dooaayood','doaayyood',' doaayod ','  doood  '],
+  ['   d     ','   od    ','   dod   ','  doad   ','  doaodd ',' dooaaod ','dooaaoood','dooaayood','doaayyood','doaayyood',' doaaood ','  doood  '],
+  ['      d  ','     do  ','     dod ','    doaod','  ddoaaod',' dooaaood',' dooaayod','doaayyood','doaayyood','doaayyood',' doaaood ','  doood  '],
+];
+function drawBattleFireTongues(ctx, view, area, now, reduce, hostile) {
+  const {x,z,radius,from}=area, id=Number.isFinite(area.id)?area.id:0;
+  const count=reduce?5:8, frame=reduce?0:Math.floor((now-from)*6);
+  const palette=hostile?{d:'#6A1C10',o:'#F94F28',a:'#FFAC37',y:'#FFE384'}:{d:'#82411B',o:'#FA892E',a:'#FFD162',y:'#FFF3B6'};
+  for(let i=0;i<count;i++){
+    const angle=(id%17)*.37+i*Math.PI*2/count, r=radius*(i%3===0?.28:.74);
+    if(!project(view,x+Math.cos(angle)*r,.02,z+Math.sin(angle)*r))continue;
+    const sx=Math.round(P.x),sy=Math.round(P.y);
+    const h=Math.max(9,Math.min(28,Math.round(P.s*(.67+(i%3)*.12))));
+    const w=Math.max(5,Math.round(h*.75)),img=FIRE_TONGUE_FRAMES[(frame+i)%3],mirror=(i+id)&1;
+    for(let row=0;row<img.length;row++){
+      const y0=sy-h+Math.round(h*row/img.length),y1=sy-h+Math.round(h*(row+1)/img.length);
+      if(y1<=y0)continue;
+      const line=mirror?[...img[row]].reverse().join(''):img[row];
+      for(let u=0;u<line.length;){
+        const k=line[u];let v=u+1;while(v<line.length&&line[v]===k)v++;
+        if(palette[k]){
+          const x0=sx-Math.floor(w/2)+Math.round(w*u/9),x1=sx-Math.floor(w/2)+Math.round(w*v/9);
+          if(x1>x0){ctx.fillStyle=palette[k];ctx.fillRect(x0,y0,x1-x0,y1-y0);}
+        }
+        u=v;
+      }
+    }
+  }
+}
 /** 불 좀비의 발자국과 사망 불: 실제 피해 원의 시작·종료를 그대로 표시한다.
  * 저사양에서도 위험 범위와 불꽃은 남기고, 아군 화염병 던지기 이벤트는 만들지 않는다. */
 export function drawBattleEnemyFire(ctx, view, area, now, reduce=false) {
-  if (now > area.until) return;
-  const {x,z,radius,id,from,warning}=area, active=now>=from;
+  if (now < area.from-area.warning || now > area.until) return;
+  const {x,z,radius,from,warning}=area, active=now>=from;
   const progress=active?1:clamp(1-(from-now)/Math.max(warning,1e-6),0,1);
   ctx.save();
   try {
     if (!traceBattleGroundCircle(ctx,view,x,z,radius)) return;
-    ctx.fillStyle=active?FIRE_COL.deep:'#E84226';
-    ctx.globalAlpha=active?.68:.22+.2*progress; ctx.fill();
-    ctx.strokeStyle=active?'#FF7347':'#FF5A36';ctx.globalAlpha=1;ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle=active?'#AA2B1D':'#E84226';
+    ctx.globalAlpha=active?.84:.34+.2*progress; ctx.fill();
+    ctx.strokeStyle=active?'#FF7347':'#FF5A36';ctx.globalAlpha=1;ctx.lineWidth=2;ctx.stroke();
     if (!active) return;
-    if (traceBattleGroundCircle(ctx,view,x,z,radius*.62)) {
-      ctx.fillStyle=FIRE_COL.lo;ctx.globalAlpha=reduce?.8:.68+.14*Math.cos((now-from)*Math.PI*4);ctx.fill();
+    if (traceBattleGroundCircle(ctx,view,x,z,radius*.68)) {
+      ctx.fillStyle=FIRE_COL.lo;ctx.globalAlpha=reduce?.8:.74+.12*Math.cos((now-from)*Math.PI*4);ctx.fill();
     }
-    // A few bounded, deterministic pixel flames within the actual danger circle.
+    if (traceBattleGroundCircle(ctx,view,x,z,radius*.37)) {
+      ctx.fillStyle='#FFBE53';ctx.globalAlpha=.64;ctx.fill();
+    }
     ctx.globalAlpha=1;
-    for(let i=0;i<3;i++){
-      const a=(id*.71+i*Math.PI*2/3),r=radius*.44;
-      if(!project(view,x+Math.cos(a)*r,.02,z+Math.sin(a)*r))continue;
-      const sx=Math.round(P.x),sy=Math.round(P.y),size=Math.max(2,Math.min(7,Math.round(P.s*.18)));
-      const sway=reduce?0:((Math.floor((now-from)*8)+i+id)&1);
-      const height=size+sway;
-      ctx.fillStyle=FIRE_COL.lo;ctx.fillRect(sx-1,sy-height,3,height);
-      ctx.fillStyle=FIRE_COL.horn;ctx.fillRect(sx,sy-height+1,1,Math.max(1,height-2));
-      ctx.fillStyle=FIRE_COL.edge;ctx.fillRect(sx,sy-2,1,1);
-    }
+    drawBattleFireTongues(ctx,view,area,now,reduce,true);
   } finally {ctx.restore();}
+}
+/** 아군 화염병은 밝은 금·크림색 가장자리로 구별한다. 범위·수명은 BR의 실제 원이다. */
+export function drawBattleAllyFire(ctx, view, area, now, reduce=false) {
+  if (now < area.from || now > area.until) return;
+  const {x,z,radius,from}=area;
+  ctx.save();
+  try {
+    if (!traceBattleGroundCircle(ctx,view,x,z,radius)) return;
+    ctx.fillStyle='#F07826';ctx.globalAlpha=.72;ctx.fill();
+    ctx.strokeStyle='#FFF0BA';ctx.globalAlpha=1;ctx.lineWidth=2;ctx.stroke();
+    if (traceBattleGroundCircle(ctx,view,x,z,radius*.65)) {
+      ctx.fillStyle='#FFC15A';ctx.globalAlpha=reduce?.62:.56+.1*Math.cos((now-from)*Math.PI*3);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    drawBattleFireTongues(ctx,view,area,now,reduce,false);
+  } finally {ctx.restore();}
+}
+
+/** Draw a clipped convex floor polygon with integer scanlines, like groundQuad.
+ * Coordinates are caller-owned world positions inside a real hazard zone. */
+function lavaFloorPoly(ctx,view,points){
+  const near=view.camZ+1.5;
+  if(points.every(([,z])=>z<=near))return;
+  const p=[];
+  for(const [x,z] of points){
+    if(!project(view,x,.02,Math.max(z,near)))return;
+    p.push([P.x,P.y]);
+  }
+  const lo=Math.max(0,Math.round(Math.min(...p.map(v=>v[1])))),hi=Math.min(view.h,Math.round(Math.max(...p.map(v=>v[1]))));
+  for(let y=lo;y<hi;y++){
+    const at=y+.5, xs=[];
+    for(let i=0;i<p.length;i++){
+      const [a,b]=p[i],[c,d]=p[(i+1)%p.length];
+      if((b<=at&&d>at)||(d<=at&&b>at))xs.push(a+(c-a)*(at-b)/(d-b));
+    }
+    if(xs.length<2)continue;
+    const l=Math.max(0,Math.round(Math.min(...xs))),r=Math.min(view.w,Math.round(Math.max(...xs)));
+    if(r>l)ctx.fillRect(l,y,r-l,1);
+  }
+}
+// Zone shapes are static and bounded. Cache only the geometry, never the heat
+// phase or a canvas. Jittered nearest-site cells avoid the artificial tile grid.
+const lavaCellCache=new Map();
+function lavaCells(w,len,id){
+  const key=w+':'+len+':'+id;
+  if(lavaCellCache.has(key))return lavaCellCache.get(key);
+  const nx=Math.max(1,Math.min(10,Math.round(w/1.15))),nz=Math.max(1,Math.min(10,Math.round(len/1.35)));
+  const sites=[];
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+    const h=hashInt(id*131+i*17+j*7919);
+    sites.push({h,x:(i+.16+(h&31)*.68/31)*w/nx,z:(j+.16+((h>>>5)&31)*.68/31)*len/nz});
+  }
+  const cells=sites.map(a=>{
+    let points=[[0,0],[w,0],[w,len],[0,len]];
+    for(const b of sites){
+      if(a===b)continue;
+      const dx=b.x-a.x,dz=b.z-a.z,k=(dx*dx+dz*dz)*.5;
+      const d=([x,z])=>(x-a.x)*dx+(z-a.z)*dz-k;
+      const next=[];
+      for(let i=0;i<points.length;i++){
+        const p=points[i],q=points[(i+1)%points.length],pd=d(p),qd=d(q);
+        if(pd<=0)next.push(p);
+        if((pd<=0)!==(qd<=0)){
+          const t=pd/(pd-qd);next.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);
+        }
+      }
+      points=next;
+    }
+    return {...a,points};
+  });
+  if(lavaCellCache.size>=32)lavaCellCache.delete(lavaCellCache.keys().next().value);
+  lavaCellCache.set(key,cells);
+  return cells;
+}
+/** Volcanic crust, crooked glowing fissures and molten pockets; the hostile
+ * lava floor never uses the same texture as the friendly flame. No judgement
+ * changes: every floor polygon is contained in the original zone rectangle. */
+export function drawBattleLavaFloor(ctx,view,zn,time,reduce=false){
+  if(!(zn.w>0&&zn.len>0&&zn.t>0))return;
+  const {x,z,w,len}=zn, x0=x-w/2,x1=x+w/2,z0=z-len/2,z1=z+len/2;
+  if(z1<view.camZ+1.6)return;
+  const id=Number.isFinite(zn.id)?zn.id:0, phase=reduce?0:time,fade=clamp(zn.t/.5,0,1);
+  const breathe=.5+.5*Math.sin(phase*2.2+id*1.7);
+  const poly=(pts,col,alpha=1)=>{ctx.fillStyle=col;ctx.globalAlpha=alpha;lavaFloorPoly(ctx,view,pts);};
+  const quad=(a,b,c,d,col,alpha)=>{if(b>a&&d>c)poly([[a,c],[b,c],[b,d],[a,d]],col,alpha);};
+  ctx.save();
+  try{
+    quad(x0,x1,z0,z1,'#B63216',(.9+.1*breathe)*fade);
+    // The flowing ground peeks through irregular fissures between several
+    // polygonal obsidian plates. All paths are clipped to the original zone.
+    for(const {h,x:cx,z:cz,points} of lavaCells(w,len,id)){
+      if(points.length<3)continue;
+      const at=([px,pz],s=1)=>[x0+cx+(px-cx)*s,z0+cz+(pz-cz)*s];
+      const shape=s=>points.map(p=>at(p,s)),heat=.5+.5*Math.sin(phase*2.4+(h&63));
+      // Deep red cooling bed, orange fissures and hot yellow molten pockets.
+      poly(shape(1),h%3?'#CF4317':'#EB551A',fade);
+      if(h%5===0){
+        poly(shape(.86),'#FF7B21',(.78+.22*heat)*fade);
+        poly(shape(.59),'#FFBF41',(.7+.3*heat)*fade);
+        poly(shape(.29),'#FFECB0',(.5+.4*heat)*fade);
+      }else{
+        const shrink=.78+((h>>>8)&3)*.025;
+        poly(shape(shrink+.06),'#B13C1B',fade);
+        poly(shape(shrink),LAVA_COL.crust[1+(h%2)],fade);
+        // Lit rock bevel, chosen from the far edge of each asymmetrical cell.
+        for(let i=0;i<points.length;i++){
+          const p=points[i],q=points[(i+1)%points.length];
+          if((p[1]+q[1])*.5<cz+.025)continue;
+          poly([at(p,shrink),at(q,shrink),at(q,shrink*.86),at(p,shrink*.86)],'#64402E',.92*fade);
+        }
+        // Small internal cracks branch toward actual cell corners, not in
+        // repeated horizontal/vertical grid lines.
+        if((h>>>12)%3!==0){
+          const a=points[h%points.length],b=points[(h+2)%points.length],c=points[(h+3)%points.length];
+          poly([at(a,.54),at(b,.16),at(c,.58),at(c,.47),at(b,.07),at(a,.46)],'#D6531F',fade);
+          poly([at(a,.51),at(b,.15),at(c,.43),at(b,.10)],'#FF9B2E',(.42+.50*heat)*fade);
+        }
+        if((h>>>20)%4===0){
+          const p=points[h%points.length],b=points[(h+1)%points.length],c=points[(h+2)%points.length];
+          poly([at(p,.12),at(b,.08),at(c,.12),at(p,.19)],'#FFF09A',(.65+.32*heat)*fade);
+        }
+      }
+    }
+    // Strong, dark rock rim with a hot inset stripe: the drawn outer boundary
+    // and the actual damaging rectangle are the same, even at reduced quality.
+    const e=Math.min(.12,w/4,len/4),stripe=Math.min(.09,e);
+    for(const [a,b,c,d] of [[x0,x1,z0,z0+e],[x0,x1,z1-e,z1],[x0,x0+e,z0,z1],[x1-e,x1,z0,z1]])
+      quad(a,b,c,d,'#48180C',Math.max(.8,fade));
+    for(const [a,b,c,d] of [[x0+e,x1-e,z0+e,z0+e+stripe],[x0+e,x1-e,z1-e-stripe,z1-e],[x0+e,x0+e+stripe,z0+e,z1-e],[x1-e-stripe,x1-e,z0+e,z1-e]])
+      quad(a,b,c,d,'#FFAC43',.93);
+  }finally{ctx.restore();}
 }
 
 
@@ -5131,15 +5290,7 @@ export function createRenderer(cvs, opt = {}) {
     const embers = beats(36);
     for (const a of s.battleFlameZones ?? []) {
       if (s.t < a.from || s.t > a.until) continue;
-      // 둘레의 불꽃 혀 — 바닥 원만으로는 불로 안 읽힌다
-      for (let i = 0; i < 12; i++) {
-        const t = i * Math.PI / 6 + 0.26;
-        if (!project(view, a.x + Math.cos(t) * a.radius * 0.9, 0, a.z + Math.sin(t) * a.radius * 0.9)) continue;
-        const x = Math.round(P.x), y = Math.round(P.y), k = ((time * 10) | 0) + i * 7;
-        const h = Math.max(3, Math.round(P.s * (0.55 + (k % 3) * 0.18)));
-        ctx.fillStyle = '#FF7A3C'; ctx.fillRect(x - 1, y - (h >> 1), 3, h >> 1); ctx.fillRect(x - 1 + (k & 1), y - h, 2, h >> 1);
-        ctx.fillStyle = '#FFF4B0'; ctx.fillRect(x, y - (h >> 1), 1, h >> 1);
-      }
+      // 불꽃 혀는 기본 바닥 표시에서도 그린다. 여기서는 추가 잔불만 만든다.
       for (let i = 0; i < embers; i++) {
         const t = spEmber++ * 2.39996, r = a.radius * Math.sqrt((spEmber * 0.618034) % 1);
         part(a.x + Math.cos(t) * r, 0.2, a.z + Math.sin(t) * r, 0, 1.6 + (spEmber % 3) * 0.5, 0, 0.45, ['#FFF4B0', '#FFB347', '#FF7A3C'][spEmber % 3], 2 + (spEmber % 2), -1);
@@ -5809,48 +5960,7 @@ export function createRenderer(cvs, opt = {}) {
     const fade = clamp(zn.t / 0.5, 0, 1);
     const x0 = zn.x - zn.w / 2, x1 = zn.x + zn.w / 2, z0 = zn.z - zn.len / 2, z1 = zn.z + zn.len / 2;
     if (z1 < view.camZ + 1.6) return;
-    const breathe = 0.5 + 0.5 * Math.sin(time * 2.2 + zn.id * 1.7);
-    ctx.globalAlpha = (0.9 + 0.1 * breathe) * fade;
-    ctx.fillStyle = LAVA_COL.glow;
-    groundQuad(x0, x1, z0, z1, 0.015);
-    // 흐르는 밝은 줄기: 0.7m마다 하나, 초당 0.4m씩 분대 쪽으로 흘러내린다(멈춘 바닥이 아니라 녹은 것)
-    ctx.fillStyle = LAVA_COL.flow; ctx.globalAlpha = 0.75 * fade;
-    for (let zz = z1 - ((time * 0.4 + zn.id * 0.13) % 0.7); zz > z0; zz -= 0.7) groundQuad(x0, x1, Math.max(z0, zz - 0.16), zz, 0.017);
-    // 껍질 판: 0.9 × 1.1m쯤의 칸을 칸마다 다르게 안으로 줄여(금 폭이 고르지 않게) 놓는다. 셋에 하나는 판이 없는 녹은 웅덩이
-    const nx = Math.max(1, Math.round(zn.w / 0.9)), nz = Math.max(1, Math.round(zn.len / 1.1)), cw = zn.w / nx, cl = zn.len / nz;
-    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
-      const h = hashInt(zn.id * 131 + i * 17 + j * 7919);
-      const a = x0 + i * cw, b = a + cw, c = z0 + j * cl, d = c + cl;
-      const gi = (k) => 0.06 + ((h >>> k) & 7) * 0.02;   // 판 가장자리마다 금 폭 0.06~0.2m(고르지 않게 — 용암이 판 사이로)
-      if (h % 3 === 0) {   // 녹은 웅덩이: 일렁이는 주황, 가운데 노란 빛
-        const w = 0.5 + 0.5 * Math.sin(time * 3 + (h & 63));
-        ctx.globalAlpha = (0.65 + 0.35 * w) * fade; ctx.fillStyle = LAVA_COL.hot;
-        groundQuad(a + gi(3), b - gi(6), c + gi(9), d - gi(12), 0.02);
-        ctx.fillStyle = LAVA_COL.core; ctx.globalAlpha = (0.35 + 0.6 * w) * fade;
-        groundQuad(a + cw * 0.32, b - cw * 0.32, c + cl * 0.3, d - cl * 0.3, 0.022);
-        continue;
-      }
-      ctx.globalAlpha = 0.96 * fade; ctx.fillStyle = LAVA_COL.crust[h % 3];
-      const pa = a + gi(3), pb = b - gi(6), pc = c + gi(9), pd = d - gi(12);
-      if ((h >>> 15) % 3 === 0) {   // 판이 둘로 쪼개졌다(가로 금)
-        const m = pc + (pd - pc) * (0.35 + ((h >>> 17) & 3) * 0.08);
-        groundQuad(pa, pb, pc, m - 0.03, 0.02); groundQuad(pa, pb, m + 0.03, pd, 0.02);
-      } else groundQuad(pa, pb, pc, pd, 0.02);
-      ctx.fillStyle = LAVA_COL.crust[(h + 1) % 3]; ctx.globalAlpha = 0.9 * fade;   // 먼 쪽 가장자리의 밝은 돌결(평평한 판이 아니라 굳은 돌로)
-      groundQuad(pa, pb, pd - Math.min(0.12, (pd - pc) * 0.2), pd, 0.021);
-      if (((h >>> 20) & 7) === 0) { const w = 0.5 + 0.5 * Math.sin(time * 4 + h); ctx.fillStyle = LAVA_COL.hot; ctx.globalAlpha = w * fade; const ex = (pa + pb) / 2, ez = (pc + pd) / 2; groundQuad(ex - 0.06, ex + 0.06, ez - 0.06, ez + 0.06, 0.022); }   // 판 위 불씨 한 점
-    }
-    ctx.globalAlpha = fade;
-    drawFireSkin(x0,x1,z0,z1,fade);
-    ctx.globalAlpha = fade;
-    const e = 0.12;
-    ctx.fillStyle = LAVA_COL.rim;
-    groundQuad(x0, x1, z0, z0 + e, 0.025); groundQuad(x0, x1, z1 - e, z1, 0.025);
-    groundQuad(x0, x0 + e, z0, z1, 0.025); groundQuad(x1 - e, x1, z0, z1, 0.025);
-    ctx.fillStyle = LAVA_COL.line; ctx.globalAlpha = (0.5 + 0.4 * breathe) * fade;
-    groundQuad(x0 + e, x1 - e, z0 + e, z0 + e + 0.04, 0.026); groundQuad(x0 + e, x1 - e, z1 - e - 0.04, z1 - e, 0.026);
-    groundQuad(x0 + e, x0 + e + 0.04, z0 + e, z1 - e, 0.026); groundQuad(x1 - e - 0.04, x1 - e, z0 + e, z1 - e, 0.026);
-    ctx.globalAlpha = 1;
+    drawBattleLavaFloor(ctx,view,zn,time,reduce);
     if (reduce) return;
     const A = zn.w * zn.len * (0.4 + 0.6 * fade);
     const rx = () => x0 + 0.2 + Math.random() * Math.max(0.01, zn.w - 0.4), rz = () => z0 + 0.2 + Math.random() * Math.max(0.01, zn.len - 0.4);
@@ -6228,21 +6338,7 @@ export function createRenderer(cvs, opt = {}) {
     return p;
   }
   function drawBattleFlame(area, now) {
-    if(now<area.from || now>area.until) return;
-    const circle=(radius)=>Array.from({length:20},(_,i)=>{
-      const a=i*Math.PI/10;
-      return [area.x+Math.cos(a)*radius,area.z+Math.sin(a)*radius];
-    });
-    const blink=reduce ? .6 : .5+.2*Math.cos((now-area.from)*Math.PI*4);
-    ctx.save();
-    if(telePath(circle(area.radius),.021)){
-      ctx.fillStyle=FIRE_COL.lo;ctx.globalAlpha=blink;ctx.fill();
-      ctx.strokeStyle=FIRE_COL.edge;ctx.globalAlpha=.83;ctx.lineWidth=1;ctx.stroke();
-    }
-    if(telePath(circle(area.radius*.63),.023)){
-      ctx.fillStyle=FIRE_COL.hi;ctx.globalAlpha=.33;ctx.fill();
-    }
-    ctx.restore();
+    drawBattleAllyFire(ctx,view,area,now,reduce);
   }
   function teleEdge(poly) { for (let i = 0; i < poly.length; i++) hbLine(...poly[i], ...poly[(i + 1) % poly.length]); }
   function inPoly(poly, x, z) {

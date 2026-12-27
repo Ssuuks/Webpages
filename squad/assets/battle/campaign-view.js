@@ -6,6 +6,8 @@ import {strikeSpan} from './strike-aim.js';
 import {MORTAR_FLIGHT} from '../catalog/battle-facilities.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
+// Presentation only: restored/current receipts are seeded on every silent projection.
+const observedRewardClaims = new WeakMap();
 // Bodies a boss brings into its own fight: walls draw as the shipped road wall, decoys as the boss itself.
 const DUEL_WALLS = new Set(['wall','wall-weak']), DUEL_LOOK = {sentry:{look:'sentry'},snowball:{look:'snowball'},'hot-coal':{look:'coal'},band:{look:'band'},'hot-drum':{elite:'rolling-drum'}};
 const DECOY = 'decoy';
@@ -97,9 +99,9 @@ export function bossChargePose(motion, boss, now) {
 // 표시 전용: 병력이 많을수록 한 발의 무게를 크게 보여 준다(10명 0.2 → 약 3,000명 1). 피해 계산과 무관.
 export const hitForce=n=>Math.max(.2,Math.min(1,.2+.8*(Math.log10(Math.max(10,n))-1)/2.5));
 /** 전투 엔진의 최신 상태를 화면용 상태에 옮긴다. */
-export function syncCampaignView(screen, session, {events=false}={}) {
+export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[]}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
-  const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs;
+  const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs, oldProps=screen.props;
   // The runtime's terminal cause is the generic 'wipe'. Keep the specific
   // last loss/gate cue across the frozen result-animation ticks.
   const keepLoss=oldPhase==='lost'&&p.phase==='lost'&&p.tick>=oldTick&&p.cause==='wipe'&&screen.cause&&screen.cause!=='wipe';
@@ -133,6 +135,15 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   }
   // Duel scenery keeps its own projection; all actual consecutive-tick hits retain the flash and sound cue.
   const liveStep=events&&p.tick===oldTick+1;
+  // Campaign receipts are authoritative; a killed group sibling earns nothing.
+  // Endless instead has its own policy events (the relic may upgrade raw size).
+  const claimedBefore=observedRewardClaims.get(screen);
+  if(!screen.endless)observedRewardClaims.set(screen,new Set((p.rewards??[]).filter(r=>r.claimed).map(r=>r.id)));
+  const luckyClaims=liveStep&&claimedBefore&&!screen.endless
+    ? (p.rewards??[]).filter(r=>r.claimed&&!claimedBefore.has(r.id)).flatMap(r=>{
+      const reward=session.rewardInfo(r.key);
+      return reward?.type==='lucky'&&Number.isInteger(reward.size)&&reward.size>=0&&reward.size<=3?[{r,reward}]:[];
+    }) : [];
   const oldFoes=new Map((screen.foes??[]).map(f=>[f.id,f])); let foeHits=0;
   const sceneHp=new Map(screen.duelBodies??[]),scene=p.foes.filter(o=>tail(o.def)===DECOY||DUEL_WALLS.has(tail(o.def)));
   screen.duelBodies=scene.map(o=>{const was=sceneHp.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return [o.id,{hp:o.hp,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9}];});
@@ -240,7 +251,25 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         ev.push({t:'flame',x:area.x,z:area.z,x0:q.x,z0:q.z});
     }
     if(liveStep)for(const area of screen.pools)if(!priorPools.has(area.id))ev.push({t:'pool',x:area.x,z:area.z});
-    for(const c of session.cues()) {
+    const battleCues=session.cues(), luckyKills=new Set();
+    // Endless already knows the committed policy outcomes. Its existing
+    // lucky result event owns the sound/effect, just as the campaign event does.
+    for(const id of luckyRewardIds){
+      const i=battleCues.findIndex(c=>c.kind==='reward'&&c.id===id);
+      if(i>=0&&battleCues[i+1]?.kind==='kill'&&battleCues[i+1]?.def==='bprop:reward-crate')luckyKills.add(battleCues[i+1]);
+    }
+    for(const {r,reward} of luckyClaims){
+      const i=battleCues.findIndex(c=>c.kind==='reward'&&c.id===r.id&&c.key===r.key);
+      // Runtime emits the receipt immediately before the source kill. This
+      // preserves the actual box location even if it spawned and broke in one tick.
+      const kill=i>=0&&battleCues[i+1]?.kind==='kill'&&battleCues[i+1]?.def===r.def?battleCues[i+1]:null;
+      const prop=oldProps?.find(o=>o.id===r.id);
+      if(kill)luckyKills.add(kill);
+      ev.push({t:'crate',type:'lucky',size:reward.size,rawSize:reward.size,
+        grouped:!!reward.grouped,treasure:!!reward.treasure,coin:reward.size===1?13:0,
+        tier:q.tier,x:kill?.x??(prop?(prop.x0+prop.x1)/2:q.x),z:kill?.z??prop?.z??q.z,receiptId:r.id});
+    }
+    for(const c of battleCues) {
       if(c.kind==='troopPromotion'&&c.tick===p.tick&&screen.troopPromotionCue!==c.tick+':'+c.threshold){
         screen.troopPromotionCue=c.tick+':'+c.threshold;
         ev.push({t:'troopPromotion',threshold:c.threshold,name:c.name,pct:c.pct,x:q.x,z:q.z});
@@ -273,7 +302,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z,...(explosion?{explosive:true}:{})});
       } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
         const explosion=explosionCue(c);
-        if(explosion){if(liveStep)ev.push(explosion);}else ev.push({t:'propBreak',def:tail(c.def)});
+        if(explosion){if(liveStep)ev.push(explosion);}else if(!luckyKills.has(c))ev.push({t:'propBreak',def:tail(c.def)});
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;
