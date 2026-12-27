@@ -22383,14 +22383,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이번엔 반대쪽에서 한 입. 뭉치가 작아진 두 조각을 내려다봤다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "mungchi-bond01",
+            "actors": []
           }
         },
         {
@@ -22877,14 +22871,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "뭉치가 길게 숨을 내쉬었다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond03",
+            "actors": []
           }
         },
         {
@@ -23285,14 +23273,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "뭉치가 내 손을 잡았다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond04",
+            "actors": []
           }
         },
         {
@@ -23573,14 +23555,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "뭉치가 옆자리를 톡톡 두드렸다.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "center",
-                "art": "clean:mungchi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "mungchi-bond05",
+            "actors": []
           }
         },
         {
@@ -25968,14 +25944,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "두 손으로 모루의 손을 잡고 힘을 줬다. 팔이 꿈쩍도 안 했다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "fox-bond01",
+            "actors": []
           }
         },
         {
@@ -26196,14 +26166,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "좀비를 때려눕히던 주먹이 인형을 톡톡 두드렸다.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "fox-bond02",
+            "actors": []
           }
         },
         {
@@ -26409,14 +26373,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "모루가 글러브를 맞부딪치고 자세를 잡았다.",
           "visual": {
             "background": "town-training",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "fox-bond03",
+            "actors": []
           }
         },
         {
@@ -26667,14 +26625,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "모루가 그 차림으로 국솥을 번쩍 들어 옮겼다.",
           "visual": {
             "background": "town-dining",
-            "actors": [
-              {
-                "who": "fox",
-                "slot": "center",
-                "art": "clean:fox",
-                "expression": "normal"
-              }
-            ]
+            "cg": "fox-bond04",
+            "actors": []
           }
         },
         {
@@ -29130,14 +29082,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "탁자 한가득 몬스터 그림이 펼쳐져 있었다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond01",
+            "actors": []
           }
         },
         {
@@ -29729,14 +29675,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "보리가 껍질을 꼭 끌어안았다.",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "signature"
-              }
-            ]
+            "cg": "bori-bond03",
+            "actors": []
           }
         }
       ]
@@ -29979,14 +29919,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "보리의 볼이 살짝 붉어졌다.",
           "visual": {
             "background": "town-infirmary",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "signature"
-              }
-            ]
+            "cg": "bori-bond04",
+            "actors": []
           }
         },
         {
@@ -30169,14 +30103,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "보리와 눈이 마주쳤다.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "bori",
-                "slot": "center",
-                "art": "clean:bori",
-                "expression": "normal"
-              }
-            ]
+            "cg": "bori-bond05",
+            "actors": []
           }
         },
         {
@@ -32247,14 +32175,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "잠시 후, 나비가 만족스러운 표정을 지었다.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "happy"
-              }
-            ]
+            "cg": "nabi-bond01",
+            "actors": []
           }
         },
         {
@@ -32393,14 +32315,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "옆자리로 옮겨 앉자 나비도 앉았다.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond02",
+            "actors": []
           }
         },
         {
@@ -32539,14 +32455,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "나비가 옆에 앉아 일이 끝날 때까지 기다렸다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond03",
+            "actors": []
           }
         }
       ]
@@ -32655,14 +32565,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "나비가 손가락을 펴고 나를 봤다.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond04",
+            "actors": []
           }
         },
         {
@@ -32929,14 +32833,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "나비가 눈을 감았다. 내 소매가 잡혀 있었다.",
           "visual": {
             "background": "town-watch",
-            "actors": [
-              {
-                "who": "nabi",
-                "slot": "center",
-                "art": "clean:nabi",
-                "expression": "normal"
-              }
-            ]
+            "cg": "nabi-bond05",
+            "actors": []
           }
         },
         {
@@ -35194,14 +35092,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "버튼을 눌렀다. 치직.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "serious"
-              }
-            ]
+            "cg": "penguin-bond01",
+            "actors": []
           }
         },
         {
@@ -35485,14 +35377,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "뛰어갔다. 방울이 모자를 벗고 기다렸다.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "happy"
-              }
-            ]
+            "cg": "penguin-bond02",
+            "actors": []
           }
         },
         {
@@ -35782,14 +35668,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "방울이 한참 무전기를 내려다봤다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "sad"
-              }
-            ]
+            "cg": "penguin-bond03",
+            "actors": []
           }
         },
         {
@@ -36174,14 +36054,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "방울이 까치발을 들고 귓속말을 했다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
+            "cg": "penguin-bond04",
+            "actors": []
           }
         },
         {
@@ -36368,14 +36242,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "버튼을 눌렀다. 치직.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "penguin",
-                "slot": "center",
-                "art": "clean:penguin",
-                "expression": "normal"
-              }
-            ]
+            "cg": "penguin-bond05",
+            "actors": []
           }
         },
         {
@@ -39776,14 +39644,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "내 간식을 반으로 나눴다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
+            "cg": "cat-bond01",
+            "actors": []
           }
         },
         {
@@ -39997,14 +39859,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "쪽지가 그 기록 옆에 작은 별을 하나 더 그렸다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
+            "cg": "cat-bond02",
+            "actors": []
           }
         },
         {
@@ -40105,14 +39961,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "조용했다. 쪽지가 한참 서 있다가 손을 들었다.",
           "visual": {
             "background": "town-office",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "serious"
-              }
-            ]
+            "cg": "cat-bond03",
+            "actors": []
           }
         },
         {
@@ -40474,14 +40324,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "둘이 종이를 쫓다가 꽃이 핀 공터에 닿았다.",
           "visual": {
             "background": "town-herb",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
+            "cg": "cat-bond04",
+            "actors": []
           }
         },
         {
@@ -40777,14 +40621,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "둘만 남자 쪽지가 두툼해진 수첩을 꺼냈다.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "cat",
-                "slot": "center",
-                "art": "clean:cat",
-                "expression": "normal"
-              }
-            ]
+            "cg": "cat-bond05",
+            "actors": []
           }
         },
         {
@@ -43180,14 +43018,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "개구리가 폴짝 뛰었다. 한 발 물러났다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond01",
+            "actors": []
           }
         },
         {
@@ -43422,14 +43254,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "따라간 곳에는 버섯이 줄지어 올라와 있었다.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond02",
+            "actors": []
           }
         },
         {
@@ -43703,14 +43529,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이슬이 보물 바구니를 슬그머니 등 뒤로 숨겼다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "serious"
-              }
-            ]
+            "cg": "sprite-bond03",
+            "actors": []
           }
         },
         {
@@ -43984,14 +43804,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "이름을 묻지 않고 옆을 닦았다.",
           "visual": {
             "background": "p04-memorial-clean",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "normal"
-              }
-            ]
+            "cg": "sprite-bond04",
+            "actors": []
           }
         },
         {
@@ -44310,14 +44124,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "그러면서 큰 쪽을 내 앞에 놓았다.",
           "visual": {
             "background": "p04-forest",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "center",
-                "art": "clean:sprite",
-                "expression": "happy"
-              }
-            ]
+            "cg": "sprite-bond05",
+            "actors": []
           }
         }
       ]
@@ -46387,14 +46195,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "영차가 작은 수첩을 꺼냈다. 아재 개그가 빼곡했다.",
           "visual": {
             "background": "town-dining",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
+            "cg": "newt-bond01",
+            "actors": []
           }
         },
         {
@@ -46548,14 +46350,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "술상을 도로 가져가려 하자 영차가 재빨리 붙잡았다.",
           "visual": {
             "background": "town-garage",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "serious"
-              }
-            ]
+            "cg": "newt-bond02",
+            "actors": []
           }
         },
         {
@@ -46754,14 +46550,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "영차가 꽃을 받아 들고 시선을 피했다.",
           "visual": {
             "background": "town-night",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "signature"
-              }
-            ]
+            "cg": "newt-bond03",
+            "actors": []
           }
         },
         {
@@ -47005,14 +46795,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "영차가 웃으려다 눈물을 흘렸다. 수건으로 눈가를 닦았다.",
           "visual": {
             "background": "town-workshop",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "sad"
-              }
-            ]
+            "cg": "newt-bond04",
+            "actors": []
           }
         },
         {
@@ -47271,14 +47055,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "영차의 얼굴이 붉어졌다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "newt",
-                "slot": "center",
-                "art": "clean:newt",
-                "expression": "signature"
-              }
-            ]
+            "cg": "newt-bond05",
+            "actors": []
           }
         },
         {
@@ -49451,14 +49229,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "짤랑이 종이를 재빨리 뒤로 숨겼다.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "serious"
-              }
-            ]
+            "cg": "puppy-bond01",
+            "actors": []
           }
         },
         {
@@ -49582,14 +49354,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "짤랑이 동전을 건네려다 쏙 거뒀다.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "normal"
-              }
-            ]
+            "cg": "puppy-bond02",
+            "actors": []
           }
         },
         {
@@ -49743,14 +49509,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "짤랑이 빈칸을 가리키며 해맑게 웃었다.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "happy"
-              }
-            ]
+            "cg": "puppy-bond03",
+            "actors": []
           }
         },
         {
@@ -49911,14 +49671,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "웃음이 사라졌다.",
           "visual": {
             "background": "town-market",
-            "actors": [
-              {
-                "who": "puppy",
-                "slot": "center",
-                "art": "clean:puppy",
-                "expression": "sad"
-              }
-            ]
+            "cg": "puppy-bond04",
+            "actors": []
           }
         },
         {
@@ -50169,6 +49923,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "벽을 가득 채운 내 사진. 날짜별로 정리된 수십 권의 일기장.",
           "visual": {
             "background": "town-market",
+            "cg": "puppy-bond05",
             "actors": []
           }
         },
@@ -52287,14 +52042,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "으뜸이 매끈한 계란과 기계를 번갈아 봤다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "serious"
-              }
-            ]
+            "cg": "eutteum-bond01",
+            "actors": []
           }
         },
         {
@@ -52493,14 +52242,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "해가 저물고 마지막 퍼즐이 풀렸다. 으뜸이 판정표를 봤다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "serious"
-              }
-            ]
+            "cg": "eutteum-bond02",
+            "actors": []
           }
         },
         {
@@ -52684,14 +52427,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "으뜸을 빤히 바라봤다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond03",
+            "actors": []
           }
         },
         {
@@ -52920,14 +52657,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "으뜸이 내 종이를 빼곡하게 고쳤다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "serious"
-              }
-            ]
+            "cg": "eutteum-bond04",
+            "actors": []
           }
         },
         {
@@ -53051,14 +52782,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "으뜸이 나를 작업대로 불렀다. 계획서에 새 표지가 씌워져 있었다.",
           "visual": {
             "background": "town-lab",
-            "actors": [
-              {
-                "who": "eutteum",
-                "slot": "center",
-                "art": "clean:eutteum",
-                "expression": "normal"
-              }
-            ]
+            "cg": "eutteum-bond05",
+            "actors": []
           }
         },
         {
@@ -55279,14 +55004,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "찰칵. 하필 그때 셔터가 눌렸다.",
           "visual": {
             "background": "town-plaza-bench",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond01",
+            "actors": []
           }
         },
         {
@@ -55494,14 +55213,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "딸깍이 내 리본 끝을 뒤집었다. ‘1호’라고 적혀 있었다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond02",
+            "actors": []
           }
         },
         {
@@ -55678,14 +55391,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "딸깍이 젖은 앞머리를 손끝으로 정리해 보더니 웃었다.",
           "visual": {
             "background": "town-plaza",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond03",
+            "actors": []
           }
         },
         {
@@ -55915,14 +55622,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "딸깍이 탁자 위 카메라를 엎어 놓았다.",
           "visual": {
             "background": "town-dorm",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond04",
+            "actors": []
           }
         },
         {
@@ -56129,14 +55830,8 @@ export const productNarrativeDefinitions=()=>([
           "text": "갸루피스를 하려던 손이 내려갔다. 딸깍이 나를 돌아봤다.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "click",
-                "slot": "center",
-                "art": "clean:click",
-                "expression": "normal"
-              }
-            ]
+            "cg": "click-bond05",
+            "actors": []
           }
         },
         {

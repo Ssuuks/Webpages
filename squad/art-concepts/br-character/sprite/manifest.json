@@ -21,7 +21,7 @@
     "date": "2026-12-27",
     "revision": "v09",
     "userDecision": "이걸로 이슬 5장 정본 교체",
-    "superseded": "기존 V08 제작용 전신 기준 및 이전 전신 표정 제작 참조. 기존 제품 VN 슬롯과 모션은 별도 승인 이전 유지.",
+    "superseded": "기존 V08 제작용 전신과 표정 참조. 기존 합류 정지 그림과 모션은 유지.",
     "previous": {
       "status": "ADOPTED",
       "date": "2026-12-13",
@@ -168,8 +168,8 @@
       "subjectId": "sprite",
       "role": "representative-fullbody-clean-derivative",
       "file": "sprite-fullbody-v08-transparent.png",
-      "status": "SUPERSEDED",
-      "referenceOnly": true,
+      "status": "ADOPTED",
+      "referenceOnly": false,
       "assetKeys": [],
       "dimensions": [
         1024,
@@ -190,7 +190,7 @@
         "gitBlobSha": "da07cf8644ce30ab1e6f12acc4fc9e7a80790ab6",
         "sha256": "de210afe77a5b6acb663d12d7f6797d601d489667495637b19a29b63641e4ec8"
       },
-      "productApplied": false,
+      "productApplied": true,
       "revision": "clean-v01",
       "generatedOriginalSha256": "e4dff77c985ffaf60acf62fb4d3355f68f52aeefe6d432a02b44241ae18a4fa8",
       "review": {
@@ -219,7 +219,7 @@
         "approvalScope": "사용자 결정: 투명 마스터 완성, 후속 제작 기본 입력으로 채택. 제품 납품/표시 승인 아님."
       },
       "defaultGenerationReference": false,
-      "supersededBy": "sprite-fullbody-base-v09-canon.webp"
+      "adoptionScope": "기존 합류 정지 그림과 편성 초상용. VN과 후속 제작 기준은 V09."
     },
     {
       "subjectId": "sprite",
@@ -2105,17 +2105,17 @@
     "date": "2026-12-27",
     "userDecision": "이건 인연용 (2026-12-27 사용자 제공 5장; 01~04 재확인, 05 신규 원본 교체)",
     "scope": "이슬 인연 01~05 서사 그림 사용자 제공 정본",
-    "productApplied": false,
-    "referenceOnly": true,
-    "rule": "원본 구도/실제 픽셀을 보존한 제작 정본. 제품용 900×1600 표시 파생본 및 대사창 안전영역·실화면 검수와 binding은 별도. 기존 대사, 공개 조건 및 이슬의 16세 설정은 변경하지 않는다.",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "900×1600 배포 파생은 원본을 자르거나 늘리지 않고 가운데 정렬. 장면별 연결은 ART-DELIVERY.json 참조.",
     "entries": [
       {
         "sceneId": "br_sprite_bond_01",
         "title": "세상에서 제일 큰 개구리",
         "file": "../../bond-cg/v01/br_sprite_bond_01-v01.webp",
         "status": "ADOPTED",
-        "referenceOnly": true,
-        "productApplied": false,
+        "referenceOnly": false,
+        "productApplied": true,
         "dimensions": [
           832,
           1197
@@ -2136,15 +2136,16 @@
           "storage": "user-provided original PNG (Library)"
         },
         "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
-        "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치"
+        "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치",
+        "productAssetKey": "scene.br_sprite_bond_01.cg.main"
       },
       {
         "sceneId": "br_sprite_bond_02",
         "title": "비 오는 날의 탐험",
         "file": "../../bond-cg/v01/br_sprite_bond_02-v01.webp",
         "status": "ADOPTED",
-        "referenceOnly": true,
-        "productApplied": false,
+        "referenceOnly": false,
+        "productApplied": true,
         "dimensions": [
           1024,
           1536
@@ -2176,15 +2177,16 @@
           "storage": "user-provided original PNG (Library)",
           "reason": "사용자가 후속 배경 블러 버전 제공"
         },
-        "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치; 2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치"
+        "revisionNote": "사용자 후속 배경 블러 적용본을 최종 정본으로 선택; 원본과 픽셀 일치; 2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치",
+        "productAssetKey": "scene.br_sprite_bond_02.cg.main"
       },
       {
         "sceneId": "br_sprite_bond_03",
         "title": "주인 있는 보물",
         "file": "../../bond-cg/v01/br_sprite_bond_03-v01.webp",
         "status": "ADOPTED",
-        "referenceOnly": true,
-        "productApplied": false,
+        "referenceOnly": false,
+        "productApplied": true,
         "dimensions": [
           823,
           1205
@@ -2205,15 +2207,16 @@
           "storage": "user-provided original PNG (Library)"
         },
         "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
-        "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치"
+        "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치",
+        "productAssetKey": "scene.br_sprite_bond_03.cg.main"
       },
       {
         "sceneId": "br_sprite_bond_04",
         "title": "가족의 이름",
         "file": "../../bond-cg/v01/br_sprite_bond_04-v01.webp",
         "status": "ADOPTED",
-        "referenceOnly": true,
-        "productApplied": false,
+        "referenceOnly": false,
+        "productApplied": true,
         "dimensions": [
           832,
           1212
@@ -2234,15 +2237,16 @@
           "storage": "user-provided original PNG (Library)"
         },
         "verification": "decoded RGB pixel-for-pixel identical to supplied source; no crop, resize or art modification",
-        "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치"
+        "revisionNote": "2026-12-27 재제공본과 이전 승인 원본의 SHA-256 완전 일치",
+        "productAssetKey": "scene.br_sprite_bond_04.cg.main"
       },
       {
         "sceneId": "br_sprite_bond_05",
         "title": "우리 집에 가자",
         "file": "../../bond-cg/v01/br_sprite_bond_05-v01.webp",
         "status": "ADOPTED",
-        "referenceOnly": true,
-        "productApplied": false,
+        "referenceOnly": false,
+        "productApplied": true,
         "dimensions": [
           756,
           1344
@@ -2291,7 +2295,8 @@
             "reason": "사용자가 후속 배경 블러 버전 제공"
           },
           "reason": "2026-12-27 사용자가 새 빵 장면 PNG 제공"
-        }
+        },
+        "productAssetKey": "scene.br_sprite_bond_05.cg.main"
       }
     ]
   },
@@ -2341,8 +2346,8 @@
       }
     },
     "defaultGenerationReference": "base",
-    "rule": "후속 전신/표정 제작은 이 세트를 참조. 기존 v08, VN 제품 슬롯, 모션은 이전 이력으로 보존하며 제품 연결·변환 별도 승인.",
-    "productApplied": false,
+    "rule": "V09 전신·표정 5종의 VN 파생은 vn-pose-manifest.json 참조. 기존 합류 및 모션은 유지.",
+    "productApplied": true,
     "sourceOriginals": "사용자 제공 PNG 원본은 ChatGPT Library 보존. WebP는 RGBA 픽셀 및 원본 크기 동일."
   },
   "sourceOriginalHistory": [

@@ -116,6 +116,7 @@ cases.extend([
         {"text": "나중에 내가 더 유명해지면", "background": "town-plaza-open", "actor": "mungchi"},
     ]},
     {"name": "bori-bond05-doodles", "scene": "narrative-scene:br_bori_bond_05", "sizes": all_sizes, "steps": [
+        {"text": "보리와 눈이 마주쳤다.", "cg": "bori-bond05", "fallback": "town-plaza-bench", "count": 0},
         {"text": "보리의 눈이 점점 반짝였다.", "cg": "bori-bond05-doodles", "fallback": "town-plaza-bench", "count": 0},
         {"text": "오히려 좋은데요?", "background": "town-plaza-bench", "actor": "bori"},
     ]},
@@ -202,7 +203,8 @@ try:
                 page.goto(f"{base}/testlab/vn.html?scene={quote(case['scene'], safe='')}", wait_until="networkidle")
                 # Test Lab selects the canonical catalog ID (e.g. "prologue" -> "narrative-scene:prologue").
                 expect(page.locator("#scene")).to_have_value(re.compile(r"^(narrative-scene:)?" + re.escape(case["scene"].removeprefix("narrative-scene:")) + "$"))
-                expect(page.locator("#storyVN")).to_be_visible()
+                # The editor waits for the product renderer before starting playback.
+                expect(page.locator("#storyVN")).to_be_visible(timeout=30000)
                 expect(page.locator("#storyVN .vn-stage")).to_be_visible()
                 for index, step in enumerate(case["steps"]):
                     text = page.locator("#storyVN .vn-caption" if step.get("caption") else "#storyVN .vn-text")

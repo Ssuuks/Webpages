@@ -591,6 +591,38 @@ test('a visible person keeps one side while speakers change, and close framing i
  }
 });
 
+test('all 55 bonds show their own delivered illustrations on narration, with a background if the download fails',()=>{
+ const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
+ const lazy=read('sw.js').split('const TOWN_PLATES =')[1].split('].map')[0];
+ const bonds=productNarrativeDefinitions().filter(d=>/^narrative-scene:br_\w+_bond_0[1-5]$/.test(d.id));
+ assert.equal(bonds.length,55);
+ const seen=new Set();
+ for(const {id,data:{frames}} of bonds){
+  const scene=id.slice('narrative-scene:'.length);
+  const illustrations=frames.filter(f=>f.visual.cg);
+  const keys=new Set(illustrations.map(f=>f.visual.cg));
+  assert.equal(keys.size,['br_mungchi_bond_02','br_bori_bond_05'].includes(scene)?2:1,scene);
+  for(const {who,visual} of illustrations){
+   assert.equal(who,'narr',scene);
+   assert.deepEqual(visual.actors,[],scene);
+   assert.ok(visual.background&&visual.background!=='black',scene);
+  }
+  for(const key of keys){
+   assert.ok(!seen.has(key),key);
+   seen.add(key);
+   const role=ledger.runtimeImages.find(r=>r.id==='product.assets.town.story-'+key);
+   const asset=ledger.assets.find(a=>'delivery:'+a.assetId===role?.source);
+   assert.equal(asset?.semantic.sceneId,scene,key);
+   const binding=ledger.bindings.find(b=>b.assetId===asset.assetId);
+   assert.equal(binding.status,'APPROVED_ASSET',key);
+   assert.equal(binding.visibilityRef,'scene:'+scene,key);
+   assert.deepEqual([asset.file.width,asset.file.height],[900,1600],key);
+   assert.equal(asset.file.path,'squad/assets/town/story-'+key+'.webp');
+   assert.ok(lazy.includes("'./assets/town/story-"+key+".webp'"),key);
+  }
+ }
+});
+
 test('all 55 bond episodes are published, titled, told by the commander and gated without early reveals',()=>{
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.slice(16),d.data]));
  const mates=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt','puppy','eutteum','click'];

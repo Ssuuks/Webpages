@@ -133,10 +133,15 @@ with sync_playwright() as pw:
                 const css=getComputedStyle(world,'::before'), image=new Image();
                 image.src=css.backgroundImage.match(/url\\("([^"]+)"\\)/)[1];
                 await image.decode();
-                return {ratio:image.naturalWidth/image.naturalHeight,width:parseFloat(css.width),height:parseFloat(css.height)};
+                const top=world.getBoundingClientRect().top+new DOMMatrix(css.transform).m42;
+                const play=root.querySelector('#btnPlay').getBoundingClientRect().top;
+                return {ratio:image.naturalWidth/image.naturalHeight,width:parseFloat(css.width),height:parseFloat(css.height),top,play};
             }""",state)
             assert shown["width"] <= w+1, (w,h,state,shown)
             assert abs(shown["width"]/shown["height"]-shown["ratio"]) < .02, (w,h,state,shown)
+            if state["tier"] in ("stone", "steel", "city"):
+                # The gate and shopfronts lie in the bottom fifth of the painting.
+                assert shown["top"] + .90 * shown["height"] <= shown["play"], (w,h,state,shown)
             if os.getenv("VD07_REVIEW_DIR"):
                 page.screenshot(path=str(out/f"{state['plate']}-{w}x{h}.png"))
     town.evaluate("(root)=>root.dataset.tier='tent'")
