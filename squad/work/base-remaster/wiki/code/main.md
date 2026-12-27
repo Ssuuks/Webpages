@@ -248,6 +248,7 @@
 | `readView` |  |  |  |
 | `reconcileBoot` |  |  | 부팅 맞추기(옛 syncDefense · onBoot · 장면 정리 자리): M03 sync-defense → M05 boot-village → N01 reconcile-scenes 한 거래 |
 | `recoverDamagedSave` |  |  |  |
+| `reduceDeviceMotion` |  |  | 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 |
 | `refreshCard` |  |  |  |
 | `rejectLaunch` |  |  |  |
 | `releaseWake` |  |  |  |
@@ -365,8 +366,8 @@
 | `startLevel` |  |  | opts.support: 지원 병력 |
 | `startRaid` |  |  | 밤 행렬 방어전(단계 5 — raidview.js가 판을 만들어 넘긴다): 카드 없이 바로 |
 | `statOf` |  |  | 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음') |
-| `stillHero` |  |  | 동료 모션(모닥불 전신 · 결과 · 훈련소 · 무전탑 · 방어 화면 상반신)만 사용자가 설정으로 기기의 동작 감소를 재정의할 수 있다 |
-| `stillScreen` |  |  | 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 |
+| `stillHero` |  |  | 동료 모션(모닥불 전신 · 결과 · 훈련소 · 무전탑 · 방어 화면 상반신)은 기기 동작 감소의 전체 무시와 별개로 허용할 수도 있다 |
+| `stillScreen` |  |  |  |
 | `storageMode` |  |  |  |
 | `storageText` |  |  |  |
 | `storyBeforeResult` |  |  | 이긴 직후: 깬 뒤 장면 → 합류 장면과 합류 화면을 결과 화면보다 먼저 보여 준다(2026-12-25 사용자 지시) |

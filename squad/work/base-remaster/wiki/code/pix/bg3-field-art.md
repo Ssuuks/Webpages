@@ -14,6 +14,7 @@
 | `cageHeadBadge` | 공개 |  | Round badge coordinates to canvas pixels; keep the role head above the outlined HP |
 | `createFieldArt` | 공개 |  | 벽 · 상자 · 게이트 같은 길 위 물건의 그림을 불러와 그리는 도구를 만든다 |
 | `fieldAlphaBounds` | 공개 |  | Find fully visible subject and keep small alpha edge pixels inside this one cell |
+| `fieldSawFallbackPose` | 공개 |  | 기존 4칸 톱날 시트의 저사양/미로딩 대체도 정지시키지 않는다 |
 | `fieldSawPose` | 공개 |  |  |
 | `fieldSawStrip` |  |  |  |
 | `getModeledSaw` |  |  |  |

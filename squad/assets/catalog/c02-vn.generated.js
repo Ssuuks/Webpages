@@ -2073,14 +2073,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "나비가 먼저 총을 내렸다.",
             "visual": {
               "background": "p02-watchtower",
-              "actors": [
-                {
-                  "who": "nabi",
-                  "art": "nabi",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
+              "cg": "c02-p02-captain-relief"
             }
           },
           {
@@ -2104,14 +2097,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "방울이 뒤늦게 알아봤다.",
             "visual": {
               "background": "p02-watchtower",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "center",
-                  "expression": "sad"
-                }
-              ]
+              "cg": "c02-p02-captain-relief"
             }
           },
           {
@@ -2175,19 +2161,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "대장님, 교대 왔습니다.",
             "visual": {
               "background": "p02-watchtower",
-              "actors": [
-                {
-                  "who": "nabi",
-                  "art": "nabi",
-                  "slot": "left"
-                },
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "right",
-                  "expression": "serious"
-                }
-              ]
+              "cg": "c02-p02-captain-relief"
             }
           },
           {
@@ -2195,19 +2169,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "이제 쉬셔도 됩니다.",
             "visual": {
               "background": "p02-watchtower",
-              "actors": [
-                {
-                  "who": "nabi",
-                  "art": "nabi",
-                  "slot": "left"
-                },
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "right",
-                  "expression": "serious"
-                }
-              ]
+              "cg": "c02-p02-captain-relief"
             }
           },
           {
@@ -3300,20 +3262,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그때 더 할 수 있는 일이 있었는지는 저도 몰라요.",
             "visual": {
               "background": "p04-memorial",
-              "actors": [
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "left",
-                  "expression": "sad"
-                },
-                {
-                  "who": "bori",
-                  "art": "bori",
-                  "slot": "right",
-                  "expression": "sad"
-                }
-              ]
+              "cg": "c02-p03-sister-memorial"
             }
           },
           {
@@ -3321,20 +3270,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "우리 가족도 여기 있어.",
             "visual": {
               "background": "p04-memorial",
-              "actors": [
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "left",
-                  "expression": "sad"
-                },
-                {
-                  "who": "bori",
-                  "art": "bori",
-                  "slot": "right",
-                  "expression": "sad"
-                }
-              ]
+              "cg": "c02-p03-sister-memorial"
             }
           },
           {
@@ -3342,20 +3278,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "……네.",
             "visual": {
               "background": "p04-memorial",
-              "actors": [
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "left",
-                  "expression": "sad"
-                },
-                {
-                  "who": "bori",
-                  "art": "bori",
-                  "slot": "right",
-                  "expression": "sad"
-                }
-              ]
+              "cg": "c02-p03-sister-memorial"
             }
           },
           {
@@ -3363,20 +3286,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "조금만 더 있다 가도 돼?",
             "visual": {
               "background": "p04-memorial",
-              "actors": [
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "left",
-                  "expression": "sad"
-                },
-                {
-                  "who": "bori",
-                  "art": "bori",
-                  "slot": "right",
-                  "expression": "sad"
-                }
-              ]
+              "cg": "c02-p03-sister-memorial"
             }
           },
           {
@@ -8897,14 +8807,16 @@ export const C02_PREVIEW_REGIONS = [
             "who": "haru",
             "text": "고마워.",
             "visual": {
-              "background": "p06-reopened"
+              "background": "p06-reopened",
+              "cg": "c02-p06-farewell"
             }
           },
           {
             "who": "haru",
             "text": "이제 가.",
             "visual": {
-              "background": "p06-reopened"
+              "background": "p06-reopened",
+              "cg": "c02-p06-farewell"
             }
           },
           {

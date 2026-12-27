@@ -281,6 +281,7 @@
 - `raidPiece`
 - `rankUnits`
 - `rays`
+- `refreshDeviceMotion`
 - `remap`
 - `remapCrowd`
 - `renderBossTitle`
@@ -296,6 +297,7 @@
 - `selectVfx`
 - `setBossBand`
 - `setCard`
+- `setDeviceMotionOverride`
 - `setFormationHudTop`
 - `setFrozen`
 - `setHD`

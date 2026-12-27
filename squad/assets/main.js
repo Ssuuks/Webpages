@@ -1,4 +1,5 @@
 import {productImage} from './product-image-art.generated.js';
+import {deviceMotionReduced, syncDeviceMotionClass} from './motion-preference.js';
 import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP} from './join-art.js';
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
@@ -49,7 +50,6 @@ import { formationPortrait, paintedPortrait, villagePlate, VILLAGE_UI_ART, campM
 import { imagesWarm, warmImages } from './vn-player.js';
 import { createSceneCover, screenImages } from './scene-cover.js';
 import { resolvePoseArt } from './vn-pose.js';
-import { isImmediateAuto } from './battle/hero-auto.js';
 import { heroGrowthForPlayer, trainingCombatNotes, withNextValues, heroBasicStats, powerFormat } from './training-guide.js';
 // Battle-skill source expressions: serious slot only. Moru shares the V07 VN family.
 const SKILL_FACE_SOURCE = Object.freeze({
@@ -610,11 +610,12 @@ const TOPBAR_SCREENS = new Set(['scrSocial', 'scrLevels', 'scrPast', 'scrLog', '
 let townSceneVisible = false;
 let vnBattleReveal;
 /* 화면 가림막(scene-cover.js): 화면이 바뀌는 사이 뒤의 전투 캔버스나 그림 없는 화면이 비치지 않게 한다 */
-const stillScreen = () => !!data?.set?.low || autoLow || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-// 동료 모션(모닥불 전신 · 결과 · 훈련소 · 무전탑 · 방어 화면 상반신)만 사용자가 설정으로 기기의 동작 감소를 재정의할 수 있다.
+const reduceDeviceMotion = () => deviceMotionReduced(data?.set?.ignoreSystemReducedMotion);
+const stillScreen = () => !!data?.set?.low || autoLow || reduceDeviceMotion();
+// 동료 모션(모닥불 전신 · 결과 · 훈련소 · 무전탑 · 방어 화면 상반신)은 기기 동작 감소의 전체 무시와 별개로 허용할 수도 있다.
 // 저장 키 campfireMotion은 모닥불 전용이던 때의 이름 그대로 둔다(켜 둔 설정 유지).
 const stillHero = () => heroStillPolicy({low: !!data?.set?.low,autoLow,
-  reduce: !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,override: data?.set?.campfireMotion === true});
+  reduce: reduceDeviceMotion(),override: data?.set?.campfireMotion === true});
 const cover = createSceneCover($('sceneCover'), { still: stillScreen });
 const ENTRY_WAIT = 3000, BATTLE_WAIT = 5000, COVER_AFTER = 180;
 /* 큰 그림이 있는 첫 화면은 처음 들어갈 때 한 번, 실제로 쓰는 그림이 올 때까지 덮어 둔다 */
@@ -1239,7 +1240,7 @@ function faceEl(id, scale, cls = 'fallback') {
 const townFaceEl = (id, scale) => paintedPortrait(id, scale, faceEl(id, scale));
 // SSD7 훈련소: 고른 영웅의 전신(VN 진지한 표정)과 V3 대장 성장 유형(battle/growth.js, 캠페인 문턱) 한 줄
 const formationFaceEl = (id, scale, detail = false) => formationPortrait(id, scale, faceEl(id, scale), {
-  detail, motion:!data.set.low&&!autoLow, name:MATES[id]?.name??id,
+  detail, motion:!data.set.low&&!autoLow, ignoreDeviceMotion:()=>data.set.ignoreSystemReducedMotion, name:MATES[id]?.name??id,
 });
 function iconEl(k, scale) {
   try {
@@ -1359,6 +1360,7 @@ function renderTraining(id) {
 
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({
+  lowMotion: () => !!data.set.low || autoLow,
   bgm: (cue) => { storyCue = cue; updateMusic(); },
   data: () => data,
   scene: {
@@ -1812,7 +1814,7 @@ function openJoin(id, {storyReady=false} = {}) {
   $('joinStatus').textContent = '';
   el.dataset.id = id;
   el.dataset.receipt = receipt.token;
-  const stillOnly = data.set.low || autoLow || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const stillOnly = data.set.low || autoLow;
   joinPresentation?.destroy();
   joinPresentation=null;
   el.querySelector('.join-sheet').style.setProperty('--join-backdrop', `url("${JOIN_BACKDROP}")`);
@@ -1820,7 +1822,7 @@ function openJoin(id, {storyReady=false} = {}) {
   setJoinDetails(false, false);
   el.hidden = false;
   armHistory();
-  joinPresentation=createJoinPresentation(el,{id,stillOnly,
+  joinPresentation=createJoinPresentation(el,{id,stillOnly,ignoreDeviceMotion:()=>data.set.ignoreSystemReducedMotion,
     onReveal:()=> $('joinConfirm').focus({preventScroll:true}),
     onPlay:()=> $('joinSkip').focus({preventScroll:true})});
   joinPresentation.start();
@@ -2196,14 +2198,16 @@ const SETTINGS = [
   { id: 'shake', name: '화면 흔들림' },
   { id: 'preview', name: '게이트 결과 미리보기', note: '통과 후 병력을 게이트 아래에 표시해요' },
   { id: 'low', name: '저사양 모드', note: '총구 불꽃과 효과를 줄여요' },
+  { id: 'ignoreSystemReducedMotion', name: '기기 애니메이션 줄이기 무시', note: '게임의 연출과 화면 전환을 재생해요 (저사양·흔들림 설정은 별개)' },
   { id: 'campfireMotion', name: '동료 모션 항상 재생', note: '기기의 애니메이션 줄이기와 별개로 재생해요 (저사양 제외)' },
   { id: 'hitbox', name: '충돌 범위 보기', note: '피격 범위를 선으로 표시해요' },
 ];
 function applySettings() {
   setSoundOn(data.set.sound);
   if (music) music.setOn(data.set.music);
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  renderer.setShake(data.set.shake && !reduce);
+  syncDeviceMotionClass(data.set.ignoreSystemReducedMotion);
+  renderer.setDeviceMotionOverride(data.set.ignoreSystemReducedMotion);
+  renderer.setShake(data.set.shake);
   renderer.setPreview(data.set.preview);
   renderer.setQuality(data.set.low || autoLow ? 'low' : 'high');
   if (renderer.setHitbox) renderer.setHitbox(!!data.set.hitbox || hitboxParam);
@@ -4147,7 +4151,7 @@ async function beginOwned(L, {fromVN,stageNotice}) {
   // Presentation only: the committed first battle frame is revealed in place.
   // No timer delays launch or consumes input; all other exits cancel the veil.
   if (fromVN && !blurred && !document.hidden && !data.set.low && !autoLow &&
-      !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      !reduceDeviceMotion()) {
     vnBattleReveal = $('vnBattleVeil').animate?.([{opacity:.94},{opacity:0}],
       {duration:280,easing:'ease-out'});
   }
@@ -4389,7 +4393,7 @@ function pauseSkill(box) {
   button.append(formationFaceEl(h.id,1),title,detail,modeLabel);
   button.addEventListener('click',()=>{
     const auto=data.set.autoSkill;
-    const timing=isImmediateAuto('bhero:'+h.id)?'준비되는 즉시 사용':'필요한 순간에 사용';
+    const timing='필요한 순간에 사용';
     const input=FINE?'오른쪽 대장 버튼, Space 키 또는 마우스 우클릭':'오른쪽 대장 버튼';
     const notes=trainingCombatNotes(h.id,h.lv);
     popInfo(hero.skill.name,[
@@ -4731,7 +4735,7 @@ function handleEvents(ev) {
       case 'bossCast': sfx.bossCast(e.role); vibe(e.role === 'jab' ? 10 : e.role === 'line' ? 20 : 45); break;
       case 'propBreak': sfx.crate(); break;
       case 'bossHit': sfx.bossHit(e.k); break;
-      case 'bossBreak': sfx.bossBreak(); vibe(45); if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) slow(0.06, 70); break;   // 순간 멈춤
+      case 'bossBreak': sfx.bossBreak(); vibe(45); if (!reduceDeviceMotion()) slow(0.06, 70); break;   // 순간 멈춤
       case 'kill': sfx.kill(); seen(data, 'foe', e.kind); break;
       case 'bite': sfx.hurt(); break;
       case 'loss':

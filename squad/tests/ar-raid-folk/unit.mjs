@@ -9,7 +9,7 @@ import {createRaidSession} from '../../assets/battle/raid-session.js';
 import {syncCampaignView} from '../../assets/battle/campaign-view.js';
 import {planFolk} from '../../assets/mode/defense.js';
 import {readFileSync} from 'node:fs';
-import {folkCell,FOLK_SHEET,FOLK_LOOKS,FOLK_FRAMES,FOLK_CELL} from '../../assets/pix/folk.js';
+import {folkCell,folkWalkStep,FOLK_SHEET,FOLK_LOOKS,FOLK_FRAMES,FOLK_CELL} from '../../assets/pix/folk.js';
 
 const content=await createProductBattleContent();
 const ALL=['barricade','tower','lamp','bell','magazine','infirmary','mg_tower','mortar'];
@@ -95,4 +95,13 @@ test('주민 그림은 제품 캐시에 들어 있고 모든 칸이 시트 안�
   }
   assert.equal(seen.size,FOLK_LOOKS*FOLK_FRAMES);
   assert.equal(new Set([0,1,2].map(i=>folkCell(0,i,0).sy)).size,3,'한 무리의 세 사람은 서로 다르게 생겼다');
+});
+
+test('주민 걸음은 움직임 줄이기에서 멈추지 않고 모든 시트 칸을 순환한다',()=>{
+  for(const reduced of [false,true]){
+    const rate=reduced?6:9;
+    const frames=Array.from({length:FOLK_FRAMES},(_,i)=>folkCell(0,0,folkWalkStep((i+.2)/rate,reduced)).sx);
+    assert.deepEqual(frames,Array.from({length:FOLK_FRAMES},(_,i)=>i*FOLK_CELL));
+  }
+  assert.equal(folkWalkStep(1,true),6);assert.equal(folkWalkStep(1,false),9);
 });

@@ -134,7 +134,7 @@ export const visualClip = (visual, resolve) => (visual?.cgMotion ? resolve(visua
 // Waiting is capped; a slow image then appears on its own as before.
 const SWAP_WAIT = 1200, MOTION_WAIT = 2500, LOADING_AFTER = 150, LOADING_OVER = 400, PEEK_AHEAD = 3, MOTION_SCAN = 80;
 /** 이야기 화면(대사 · 인물 · 자동 · 기록 · 건너뛰기)을 만들어 붙인다. */
-export function mountVN(root, {read, send, resolve, name, color = () => null, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual, peek = null}) {
+export function mountVN(root, {read, send, resolve, name, color = () => null, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, reducedMotion = null, transformVisual = visual => visual, peek = null}) {
   root.classList.add('vn');
   root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
     <div class="vn-motion-area" aria-hidden="true" hidden></div>
@@ -191,7 +191,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     list.scrollTop=list.scrollHeight;
     $('[data-vn=log-close]').focus();
   }
-  const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!media.matches);
+  const allowMotion=()=>!document.hidden&&!lowMotion()&&(!respectReducedMotion||!(reducedMotion ? reducedMotion() : media.matches));
   function stopMotion(){clearTimeout(motionTimer);motionTimer=0;}
   const safeName = id => id==='narr' ? '' : name(id) || '';
   function picture(className, key, motionKey, fallbackKey, parent=stage, starts=null) {

@@ -1,3 +1,4 @@
+import {deviceMotionQuery, deviceMotionReduced} from './motion-preference.js';
 import {productImage, productImageByPath} from './product-image-art.generated.js';
 import {bossChargePose} from './battle/campaign-view.js';
 import {TROOP_PROMOTION_TRIAL,troopPromotionTier} from './battle/growth.js';
@@ -21,11 +22,11 @@ import { createHDSource } from './pix/hd.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
-import { createFieldArt, cageHeadBadge, cageCaptiveRect } from './pix/bg3-field-art.js';
+import { createFieldArt, cageHeadBadge, cageCaptiveRect, fieldSawFallbackPose } from './pix/bg3-field-art.js';
 import { SPECIAL_ART, SPECIAL_CAPTIVE_SHEET, specialArt, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { Raster, frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS } from './pix/townprops.js';
-import { folkCell, FOLK_SHEET, FOLK_CELL, FOLK_FOOT, FOLK_TALL, FOLK_DISPLAY_SCALE } from './pix/folk.js';
+import { folkCell, folkWalkStep, FOLK_SHEET, FOLK_CELL, FOLK_FOOT, FOLK_TALL, FOLK_DISPLAY_SCALE } from './pix/folk.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
@@ -65,9 +66,9 @@ export function drawCrateHit(ctx, paint, x, y, w, h, density, scratch) {
 // Presentation-only idle loops: use the first three held poses on an ordinary atlas,
 // or the eight walk-only poses when a dedicated gait is loaded. Never use a release pose for idle.
 // The conductor's shared march clock selects the authored walk / drum pose.
-export function nativeBandPose(march, t, reduced=false) {
-  if(march?.halt)return {look:'band-drum',frame:reduced?1:(Math.floor(t*12)&7)};
-  return {look:'band',frame:reduced||!march?0:(Math.floor(march.stride*8+1e-6)&7)};
+export function nativeBandPose(march, t, reduced=false, frozen=false) {
+  if(march?.halt)return {look:'band-drum',frame:frozen?1:(Math.floor(t*(reduced?8:12))&7)};
+  return {look:'band',frame:frozen||!march?0:(Math.floor(march.stride*8+1e-6)&7)};
 }
 export function nativeFoeIdleFrame(t, seed=0, walkOnly=false, reduced=false) {
   if (reduced) return 0;
@@ -1366,12 +1367,22 @@ export function createRenderer(cvs, opt = {}) {
   }
   const fieldArt = createFieldArt(nativeHD3 && hdParam !== '0' && opt.bg3FieldArt !== false, () => { dirty = true; });
   /* 움직임 줄이기: 켜고 끄는 것을 바로 따른다(T10) */
-  let reduce = false;
+  let reduce = false, nativeReduce = false, ignoreDeviceMotion = false;
+  function refreshDeviceMotion() {
+    reduce = deviceMotionReduced(ignoreDeviceMotion, nativeReduce);
+    if (reduce) trauma = 0;
+    dirty = true;
+  }
+  function setDeviceMotionOverride(ignore) {
+    ignoreDeviceMotion = ignore === true;
+    refreshDeviceMotion();
+  }
   try {
-    if (typeof matchMedia === 'function') {
-      const mq = matchMedia('(prefers-reduced-motion: reduce)');
-      reduce = !!mq.matches;
-      const onMq = (e) => { reduce = !!e.matches; if (reduce) trauma = 0; dirty = true; };
+    const mq = deviceMotionQuery();
+    if (mq) {
+      nativeReduce = !!mq.matches;
+      reduce = deviceMotionReduced(ignoreDeviceMotion, nativeReduce);
+      const onMq = e => { nativeReduce = !!e.matches; refreshDeviceMotion(); };
       if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
     }
   } catch { /* 없는 환경 */ }
@@ -3968,8 +3979,7 @@ export function createRenderer(cvs, opt = {}) {
     if (a < 1) ctx.globalAlpha = a;
     const sawY=P.y-Math.round(P.s*0.15);
     if(!fieldArt.saw(ctx,P.x,sawY,Math.max(2,P.s*1.4),time,reduce)){
-      if (reduce) atlas.draw(ctx, 'saw', 0, P.x, sawY, 0, '', projectedScale(want, 0.5));
-      else atlas.draw(ctx, 'saw', ((time * 30) | 0) & 3, P.x, sawY, 0, '', projectedScale(want, 0.5));
+      atlas.draw(ctx, 'saw', fieldSawFallbackPose(time,reduce), P.x, sawY, 0, '', projectedScale(want, 0.5));
     }
     ctx.globalAlpha = 1;
   }
@@ -4142,7 +4152,7 @@ export function createRenderer(cvs, opt = {}) {
     const spitFiring=f.kind==='spit'&&Number.isFinite(f.spitAge)&&f.spitAge<.27;
     const nativeWalkPose=!f.elite&&!f.lp&&!tell&&!spitFiring&&liveFoe&&(f.spd>0||f.march||!reduce);
     const walkArt=nativeWalkPose?pixelReady(pixelGrid?.foeWalks?.[f.kind]):null;
-    const bandPose=f.look==='band'?nativeBandPose(f.march,s.t,reduce||!liveFoe):null;
+    const bandPose=f.look==='band'?nativeBandPose(f.march,s.t,reduce,!liveFoe):null;
     const bandArt=bandPose?foeLook(bandPose.look):null;
     const lookArt=bandPose?bandArt:foeLook(f.look);
     const pxFoe=lookArt||walkArt||basePxFoe;
@@ -7002,7 +7012,7 @@ export function createRenderer(cvs, opt = {}) {
   let folkArt = null;
   function drawFolk(s, g, lag) {
     if (!folkArt && typeof Image === 'function') { folkArt = new Image(); folkArt.decoding = 'async'; folkArt.onload = () => { dirty = true; }; folkArt.src = new URL(FOLK_SHEET, new URL('../', import.meta.url)).href; }
-    const z = g.z + s.raid.front.folkRule.speed * lag, step = reduce ? 0 : Math.floor(s.t * 9), shown = Math.min(3, g.n);
+    const z = g.z + s.raid.front.folkRule.speed * lag, step = folkWalkStep(s.t,reduce), shown = Math.min(3, g.n);
     let top = null;
     for (const i of [1, 0, 2]) {   // 가운데 사람이 한 걸음 뒤
       if (i >= shown) continue;
@@ -7169,7 +7179,8 @@ export function createRenderer(cvs, opt = {}) {
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
     for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
     for (const g of s.folk ?? []) if (g.state === 'walk' && g.z < zMax && g.z > view.camZ + 1.5) push(g.z, 19, g);
-    const chargePose=reduce?null:bossChargePose(s.bossCharge,s.boss,s.t-lag);
+    // 돌진 위치·준비 동작은 위험을 읽는 정보이므로 장식 효과와 달리 줄이지 않는다.
+    const chargePose=bossChargePose(s.bossCharge,s.boss,s.t-lag);
     if (s.boss?.hp > 0) for (const o of s.bossClones ?? []) push(o.z, 15, o);
     if (s.boss && (s.boss.hp > 0 || bossDeath)) { const z=chargePose?.z??s.boss.z; push(z, 5, s.boss); push(z + 0.05, 11, null); }
     {
@@ -7391,7 +7402,7 @@ export function createRenderer(cvs, opt = {}) {
   function floatCompat(x, y, z, text, color) { float(x, y, z, String(text).replace('−', '-').replace('×', 'x').replace('÷', '/'), color || '#FFFFFF'); }
 
   const api = {
-    view, screen, resize, draw, events, takeCues, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setSupportFaceTop, setHitbox, setHD,
+    view, screen, resize, draw, events, takeCues, reset, setRaidGate, setQuality, setShake, setDeviceMotionOverride, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setSupportFaceTop, setHitbox, setHD,
     get hitbox() { return hitboxOn; },
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },

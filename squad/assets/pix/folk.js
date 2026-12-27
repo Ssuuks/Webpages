@@ -9,6 +9,8 @@ export const FOLK_CELL = 64;
 export const FOLK_FOOT = 62;
 export const FOLK_TALL = 52;
 export const FOLK_DISPLAY_SCALE = 0.95;
+/** 주민의 이동은 정보 전달용 동작이다. 움직임 줄이기는 걸음만 조금 느리게 표시한다. */
+export const folkWalkStep = (t,reduce=false) => Math.floor(t*(reduce?6:9));
 /** 한 무리의 i번째 사람이 지금 그릴 칸(px). 사람마다 생김새와 걸음이 어긋난다. */
 export function folkCell(group, i, step) {
   return { sx: ((step + i * 3) % FOLK_FRAMES) * FOLK_CELL, sy: ((group + i) % FOLK_LOOKS) * FOLK_CELL };

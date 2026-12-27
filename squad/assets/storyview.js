@@ -12,6 +12,7 @@ import { SCENE_ART, SCENE_CUTS, sceneBackground } from './settlementart.js';
 import { worldOf } from './c1.js';
 import { PAST_TYPES } from './townview.js';
 import { parseVNJSON } from './catalog/narrative-data.js';
+import {deviceMotionReduced} from './motion-preference.js';
 import { fetchAhead, imagesWarm, mountVN, visualClip, visualImages, visualMotions, warmImages } from './vn-player.js';
 import { cueAt } from './story-bgm.js';
 
@@ -78,6 +79,8 @@ export function createStoryView(ctx) {
      장면을 보는 순간 N01 start-scene이 '본 것'과 진행 중 장면을 함께 확정하고, 닫을 때 finish가 끝까지 읽음/건너뜀을 확정한다.
      지난 이야기 다시 보기는 아무것도 저장하지 않는다(재열람은 권위가 없다). */
   const D = () => ctx.data();
+  const lowMotion = () => !!D().set.low || !!ctx.lowMotion?.();
+  const reducedMotion = () => deviceMotionReduced(D().set.ignoreSystemReducedMotion);
   const root = () => $('scrStory');
   let queue = [];          // 다시 보기로 이어서 보여 줄 장면(저장 없음)
   let retry = null;        // 저장 거절 시 같은 작업만 다시 시도 (완료 콜백은 보류)
@@ -105,7 +108,8 @@ export function createStoryView(ctx) {
       resolve: vnArt,
       name: id => WHO[id]?.name ?? '',
       color: id => id==='cmd'?'#fff0ba':WHO[id]?.color,
-      lowMotion: () => !!D().set.low,
+      lowMotion,
+      reducedMotion,
       transformVisual: poseVisual,
       ...(cur.choice ? {onExit:()=>{if(!pumping)close();},exitLabel:'나중에'} : {}),
       read: () => {
@@ -163,7 +167,7 @@ export function createStoryView(ctx) {
     stopTyping();
     full = text;
     const el = $('storyText');
-    if (instant || D().set.low || window.matchMedia('(prefers-reduced-motion: reduce)').matches || text.length < 2) { el.textContent = text; shown = true; $('storyNext').hidden = false; return; }
+    if (instant || lowMotion() || reducedMotion() || text.length < 2) { el.textContent = text; shown = true; $('storyNext').hidden = false; return; }
     shown = false;
     $('storyNext').hidden = true;
     const chars = Array.from(text);
@@ -319,7 +323,7 @@ export function createStoryView(ctx) {
     const clip = v => { const r = visualClip(v, vnArt); return typeof r === 'string' ? r : r?.clip; };
     const cuts = visuals.map(v => visualImages(v, vnArt));
     return { first: cuts[0], lead: cuts.find(c => c.length) ?? [], stills: [...new Set(cuts.flat())],
-      motions: D().set.low ? [] : [...new Set(visuals.flatMap(v => [...visualMotions(v, vnArt), clip(v)]).filter(Boolean))] };
+      motions: lowMotion() || reducedMotion() ? [] : [...new Set(visuals.flatMap(v => [...visualMotions(v, vnArt), clip(v)]).filter(Boolean))] };
   }
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   /* 처음 보일 그림을 먼저, 나머지는 그 뒤에. 처음 그림이 늦어도 FIRST_ART_WAIT 뒤에는 나머지를 시작한다.

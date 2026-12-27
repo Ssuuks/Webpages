@@ -21,7 +21,9 @@
 @keyframes live-boss-warn{from{background:#181325d9}to{background:#60421be6;box-shadow:inset 0 0 7px #ffc93c}}
 @keyframes live-boss-fire{from{background:#9b6d35;box-shadow:inset 0 0 10px #fff1de}to{background:#382319dd}}
 .live-hud-paused .live-hud-boss-near>span,.bg3-hud-paused .live-hud-boss-near>span{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.live-hud-boss-near>span{animation:none!important}}
+@media(prefers-reduced-motion:reduce){
+ :where(:root:not(.ignore-system-reduced-motion)) .live-hud-boss-near>span {animation:none!important}
+}
 
 /* Product: preserve existing control IDs, skill/coin behavior and product CSS tokens. */
 #hud.live-hud-product{padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
@@ -55,7 +57,9 @@
 @keyframes live-skill-ready{50%{transform:translateY(calc(-50% - 4px))}}
 @keyframes live-skill-nope{25%{transform:translate(-4px,-50%)}75%{transform:translate(4px,-50%)}}
 @media(max-height:600px){#skillBtn,#skillMode{--skill-top:61%;--skill-size:76px}}
-@media(prefers-reduced-motion:reduce){#skillBtn.ready,#skillBtn.ready .face,#skillBtn.nope{animation:none}}
+@media(prefers-reduced-motion:reduce){
+ :where(:root:not(.ignore-system-reduced-motion)) #skillBtn.ready, :where(:root:not(.ignore-system-reduced-motion)) #skillBtn.ready .face, :where(:root:not(.ignore-system-reduced-motion)) #skillBtn.nope {animation:none}
+}
 #skillBtn #skillLbl{left:auto;right:0;transform:none;width:max-content;min-width:76px;max-width:112px;text-align:center;box-sizing:border-box;white-space:normal}
 /* The ready reinforcement number stays next to the skill name, not inside the mode toggle. */
 #skillBtn #skillLbl.has-gain{max-width:min(180px,calc(100vw - 24px));white-space:nowrap}
