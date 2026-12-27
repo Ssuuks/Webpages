@@ -221,6 +221,7 @@ export function createRaidView(ctx) {
     const auto = $('rdAuto'), on = autoOpen(d), coin = autoCost(d, B), short = on && shortfall(d, coin);
     const odds = on ? Math.round(100 * autoCalc(d, r.c, r.k).p) : 0;
     auto.disabled = busy || !on || !!short;
+    auto.toggleAttribute('data-locked', !on || !!short);   // 처리 중 잠깐 막힌 것과 정말 잠긴 것을 구분(회색은 잠겼을 때만)
     $('rdAutoOdds').textContent = on ? `막을 확률 ${odds}%` : autoWhy();
     $('rdAutoS').textContent = on ? (short ? `${short} 부족` : `${fmt(coin)}코인`) : '';
     $('rdGo').disabled = busy;

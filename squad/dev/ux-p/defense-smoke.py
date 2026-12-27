@@ -27,12 +27,16 @@ def check(page):
             }"""),name
             small=page.evaluate("""s=>[...document.querySelectorAll(s+' button')].filter(b=>b.offsetParent).map(b=>[b.textContent,b.getBoundingClientRect().height]).filter(x=>x[1]<43.5)""",screen)
             assert not small,(name,small)
+            assert loc('#rdTabs [aria-pressed=true]').evaluate("""tab=>{
+              const style=getComputedStyle(tab);
+              return tab.offsetHeight>=48 && style.borderBottomColor===style.color && style.borderBottomWidth==='2px';
+            }"""),name
     def talk(until):
         """이야기가 나오면 끝까지 넘긴다."""
         for _ in range(140):
-            nxt=loc('#storyVN [data-vn="next"]').first
+            nxt=loc('#storyVN [data-vn="skip"]').first
             if nxt.is_visible():nxt.tap()
-            elif loc(until).is_visible():return
+            elif loc(until).is_visible() and not loc("#storyVN").is_visible():return
             else:page.wait_for_timeout(150)
     expect(loc('#townPop')).to_contain_text('주민')
     loc('#townPop').tap()
@@ -45,6 +49,10 @@ def check(page):
     expect(loc('#scrRaid .village-tabs')).to_be_hidden()
     expect(loc('#rdGo')).to_be_in_viewport(ratio=1)
     expect(loc('#rdAuto')).to_be_disabled()
+    assert loc('#rdGo').evaluate("""b=>{   // 금색은 표준 3-slice: 높이 56 · 양옆 45, 처리 중에도 그대로
+      const ok=()=>{const s=getComputedStyle(b);return s.borderImageSource.includes('button-primary-gold')&&s.borderLeftWidth==='45px'&&s.borderRightWidth==='45px'&&b.offsetHeight===56;};
+      const idle=ok();b.disabled=true;const busy=ok();b.disabled=false;return idle&&busy;
+    }""")
     shot('night','#scrRaid')
     loc('#rdTabs [data-panel="units"]').tap(); shot('units','#scrRaid')
     loc('#rdTabs [data-panel="facs"]').tap(); shot('facs','#scrRaid')
@@ -69,6 +77,10 @@ def check(page):
     loc('#rdTabs [data-panel="units"]').tap()
     picks=loc('#rdBody .rd-pick')
     expect(loc('#rdBody .rd-pick[aria-pressed="true"]')).to_have_count(2)
+    assert picks.first.evaluate("""b=>{
+      const buy=b.parentElement.querySelector('.buy');
+      return b.offsetHeight>=48 && Math.abs(b.getBoundingClientRect().top-buy.getBoundingClientRect().top)<2;
+    }""")
     picks.first.tap(); page.wait_for_timeout(500)
     expect(loc('#rdBody .rd-pick[aria-pressed="true"]')).to_have_count(1)
     shot('late-units','#scrRaid')
@@ -78,6 +90,8 @@ def check(page):
         if not buy.count():break
         buy.tap(); page.wait_for_timeout(450); talk('#scrRaid')
     page.wait_for_timeout(2400)
+    talk('#scrRaid')
+    expect(loc('#storyVN')).to_be_hidden()
     shot('late-facs','#scrRaid')
     # 경보가 없는 마을: 이기거나 질 때까지 자동 방어를 누르고, 막으면 마을 화면으로
     for _ in range(12):
@@ -85,6 +99,7 @@ def check(page):
         loc('#rdAuto').tap(); expect(loc('#scrRaidRes')).to_be_visible(); page.wait_for_timeout(300)
         if loc('#rrTitle.won').count():break
         shot('auto-lost'); loc('#rrAgain').tap(); page.wait_for_timeout(300)
+    expect(loc('#scrRaidRes')).to_be_visible()
     shot('auto-result')
     if not loc('#rrTitle.won').count():return
     loc('#rrTown').tap(); page.wait_for_timeout(900)
