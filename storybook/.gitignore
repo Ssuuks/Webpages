@@ -7,3 +7,8 @@
 
 # Owner-approved sample only
 !/example/three-gifts.storybook.zip
+
+# Public storybook examples
+!/example/omnisword-1-fire.storybook.zip
+!/example/omnisword-2-sea.storybook.zip
+!/example/omnisword-3-sky.storybook.zip
