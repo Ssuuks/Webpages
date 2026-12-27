@@ -49,7 +49,10 @@ def check(page):
     expect(loc('#scrRaid .village-tabs')).to_be_hidden()
     expect(loc('#rdGo')).to_be_in_viewport(ratio=1)
     expect(loc('#rdAuto')).to_be_disabled()
-    assert loc('#rdGo').evaluate("b=>getComputedStyle(b).borderImageSource.includes('button-primary-gold')")
+    assert loc('#rdGo').evaluate("""b=>{   // 금색은 표준 3-slice: 높이 56 · 양옆 45, 처리 중에도 그대로
+      const ok=()=>{const s=getComputedStyle(b);return s.borderImageSource.includes('button-primary-gold')&&s.borderLeftWidth==='45px'&&s.borderRightWidth==='45px'&&b.offsetHeight===56;};
+      const idle=ok();b.disabled=true;const busy=ok();b.disabled=false;return idle&&busy;
+    }""")
     shot('night','#scrRaid')
     loc('#rdTabs [data-panel="units"]').tap(); shot('units','#scrRaid')
     loc('#rdTabs [data-panel="facs"]').tap(); shot('facs','#scrRaid')

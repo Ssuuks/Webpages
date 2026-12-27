@@ -1159,22 +1159,29 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrRaid .raid-readiness button{min-height:48px;color:inherit;cursor:pointer}
 #scrRaid .raid-readiness button[aria-expanded=true] span{color:#ffda7c}
 #scrRaid .raid-readiness b{text-decoration:underline dotted #ffda7c80;text-underline-offset:4px}
-#scrRaid .raid-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+/* 막는 방법은 위아래로: 금색 원화는 표준 3-slice(높이 56 · 양옆 45, UX-DESIGN-STANDARD §9)라 반 폭에 넣으면 월계수가 눌린다 */
+#scrRaid .raid-actions{grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
 #scrRaid .raid-actions[hidden]{display:none}
 #scrRaid .raid-action{
-  grid-template-columns:minmax(0,1fr);align-content:center;gap:2px;min-height:72px;padding:0 2px;
+  display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 4px;min-height:56px;padding:0 2px;
   border:solid transparent;border-width:10px 12px;border-radius:0;text-align:center;
-  background:none;border-image:var(--product-assets-ui-buttons-button-compact-navy) 10 12 fill;color:var(--ssd-text)
+  background:none;border-image:var(--product-assets-ui-buttons-button-compact-navy) 10 12 fill / 10px 12px stretch;color:var(--ssd-text)
 }
-#scrRaid .raid-action:disabled{border-image-source:var(--product-assets-ui-buttons-button-compact-disabled);color:var(--ssd-muted);opacity:1}
+#scrRaid #rdAuto[data-locked]{border-image-source:var(--product-assets-ui-buttons-button-compact-disabled);color:var(--ssd-muted)}
+#scrRaid .raid-action:disabled{opacity:1}
 #scrRaid .raid-action:active{transform:none;filter:brightness(.88)}
+#scrRaid .raid-action b{flex:1 0 100%}
 #scrRaid .raid-action small{color:inherit}
+#scrRaid #rdAutoS:not(:empty)::before{content:'· '}
 #scrRaid #rdAutoOdds{color:#9bdbff;font-weight:700}
-#scrRaid .raid-action:disabled #rdAutoOdds{color:#cbd6e6;font-weight:500}
+#scrRaid [data-locked] #rdAutoOdds{color:#cbd6e6;font-weight:500}
 #scrRaid .raid-action small:empty{display:none}
-#scrRaid .raid-action-direct:enabled{border-image:var(--product-assets-ui-buttons-button-primary-gold) 0 64 fill / 0 22px stretch;border-inline-width:20px;color:#2a1b08}
-#scrRaid .raid-action-direct:enabled small{color:#392407;font-size:12px}
-#scrRaid .raid-action:disabled{text-shadow:0 1px 3px #081426}
+/* 처리하는 동안(잠깐 disabled)에는 모양을 그대로 둬 누를 때마다 깜빡이지 않는다. 회색은 정말 잠겼을 때(data-locked)만 */
+#scrRaid .raid-action-direct{border-image:var(--product-assets-ui-buttons-button-primary-gold) 0 64 fill / 0 45px stretch;border-width:0 45px;height:56px;color:#2a1b08}
+#scrRaid .raid-action-direct small{color:#392407}
+/* 잠긴 까닭을 읽어야 하므로 회색 원화 위에 어두운 안판을 깔아 글자 대비 4.5:1을 지킨다(UX-07) */
+#scrRaid #rdAuto[data-locked]{position:relative;isolation:isolate;text-shadow:0 1px 3px #081426}
+#scrRaid #rdAuto[data-locked]::before{content:'';position:absolute;inset:-4px -6px;z-index:-1;border-radius:7px;background:#08142673}
 @media(max-height:640px){
   #scrRaid:not([data-alarm]) #rdArrival{display:none}
   #scrRaid:not([data-alarm]) .raid-banner-art[data-bust].raid-banner-art{min-height:96px}
