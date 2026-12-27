@@ -1179,10 +1179,15 @@ file:squad/art-concepts/br-character/sprite/sprite-base-v01-square-display.webp	
 file:squad/art-concepts/br-character/sprite/sprite-base-v01-square-product.webp	product.bust.sprite.base.motion	product-export	d17706c5009fe89455443b5cc1149e9347230a87	current:art-concepts/br-character/sprite/sprite-base-v01-square-product.webp
 file:squad/art-concepts/br-character/sprite/sprite-base-v01-square-still.webp	product.bust.sprite.base.still	product-export	2add8b4097e242376e025ccbe2ead0de2d796b33	current:art-concepts/br-character/sprite/sprite-base-v01-square-still.webp
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-canon.webp		art-source-tree	07c8ef4698f5630993a52e8e65e19743de163f6e	-
+file:squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-canon.webp		art-source-tree	d5e1de8cb7131a0111475cf96f167f7a59a24b5d	-
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-canon.webp		art-source-tree	bd146d24ff6020461ef3e7e98ecf3d9346057626	-
+file:squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-canon.webp		art-source-tree	75ed80b412e54863729efc20314d681e925b7087	-
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-canon.webp		art-source-tree	3627ec28b89b63ee12e056795a297e474e1889d3	-
+file:squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-canon.webp		art-source-tree	c87725840b0ae0601f924ab43a7073105c22b24d	-
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-canon.webp		art-source-tree	65a9134830c11686f47348e85b9f85322119ce64	-
+file:squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-canon.webp		art-source-tree	e528c3b92e8e6a40eabf59eb4c964905dc0c3bc2	-
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-canon.webp		art-source-tree	0e376985847b084cdc2559534b4f0b41eaac6a98	-
+file:squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-canon.webp		art-source-tree	58c841f725552f8fdfa2b0278fb04cae0ced4b48	-
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-v06.webp		art-source-tree	9bf9d4de96c3e0301bb95ba5b175f52573523427	-
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-v07.webp		art-source-tree	3fe261355c4afc4cc0832c5b148ad6044860d8db	-
 file:squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png	mate:sprite:join-still,product.art-concepts.br-character.sprite.sprite-fullbody-v08-transparent	product-export	15e77b2e4e850ad09d0127342f85129ba36782a9	join:mate:sprite:still

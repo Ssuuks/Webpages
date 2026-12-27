@@ -18,6 +18,20 @@
 
 원본 PNG는 사용자 Library에 보존하고, WebP는 무손실 RGBA·원래 캔버스 크기 유지. 기존 게임에서 쓰는 VN·합류·모닥불 모션과 인연 CG는 별도 승인 전 변경하지 않는다.
 
+## 전신 GIF 모션 정본 V09 · v06
+
+2026-12-27 09:32 KST 사용자 승인. [제작 manifest](manifest.json)의 `motionPilot.fullbodyExpressionCanon`은 승인된 전신 5종 모션의 원본 및 표시용 참조를 지정한다.
+
+| 표정 | 저장소 표시 참조 (WebP q92) |
+|---|---|
+| 기본 | [sprite-fullbody-base-v09-motion-v06-canon.webp](sprite-fullbody-base-v09-motion-v06-canon.webp) |
+| 기쁨 | [sprite-fullbody-happy-v09-motion-v06-canon.webp](sprite-fullbody-happy-v09-motion-v06-canon.webp) |
+| 슬픔 | [sprite-fullbody-sad-v09-motion-v06-canon.webp](sprite-fullbody-sad-v09-motion-v06-canon.webp) |
+| 진지 | [sprite-fullbody-serious-v09-motion-v06-canon.webp](sprite-fullbody-serious-v09-motion-v06-canon.webp) |
+| 대표 | [sprite-fullbody-signature-v09-motion-v06-canon.webp](sprite-fullbody-signature-v09-motion-v06-canon.webp) |
+
+360×640, 30프레임, 100ms/프레임, 3초 반복; 150프레임 알파 동일 검증. 승인 원본 무손실 WebP·검수용 GIF 및 Gemini 원본은 Drive 개인 보관소에 분리 보존. 기존 제품 모닥불/VN 연결은 변경하지 않음.
+
 ## 대화용 초상
 
 ![이슬 초상](../sprite-base-v02.webp)
