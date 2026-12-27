@@ -673,7 +673,7 @@
       "path": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-display.webp",
       "status": "ADOPTED",
       "referenceOnly": false,
-      "productApplied": true,
+      "productApplied": false,
       "assetKeys": [],
       "source": {
         "originalPath": "squad/art-concepts/br-character/sprite/iseul-walk-cutout-v09.gif",
@@ -750,7 +750,8 @@
         "loop": "infinite",
         "sourceSha256": "8ff3b9d494a6c9ed5518233302a8096d438b81629a74de79fce74bbc3afbb4d2",
         "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
-      }
+      },
+      "supersededBy": "motionPilot.fullbodyExpressionCanon"
     },
     "campfireMotionBeforeDisplayCleanup": {
       "assetId": "br_a1_sprite_walk_cutout_v09_transparent_v03_camp_webp",
@@ -924,7 +925,7 @@
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
-        "productApplied": true,
+        "productApplied": false,
         "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-product.webp",
@@ -945,7 +946,8 @@
           "loop": "infinite",
           "sourceSha256": "2772557ec3ca1f431337e759235ff7471dd76dc297249da7afeeaccaab3a119d",
           "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
-        }
+        },
+        "supersededBy": "motionPilot.fullbodyExpressionCanon"
       },
       {
         "expression": "sad",
@@ -1028,7 +1030,7 @@
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
-        "productApplied": true,
+        "productApplied": false,
         "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/sprite/iseul-sad-gemini-v01-transparent-v04-product.webp",
@@ -1049,7 +1051,8 @@
           "loop": "infinite",
           "sourceSha256": "e12f274cfcd3cda90a1da46d347ff78d75feec8025d53477f33040ecfeb48257",
           "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
-        }
+        },
+        "supersededBy": "motionPilot.fullbodyExpressionCanon"
       },
       {
         "expression": "serious",
@@ -1132,7 +1135,7 @@
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
-        "productApplied": true,
+        "productApplied": false,
         "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/sprite/iseul-serious-gemini-v02-transparent-v04-product.webp",
@@ -1153,7 +1156,8 @@
           "loop": "infinite",
           "sourceSha256": "577f327da063b45faf55535decd77654178e71ce456d5b832d20f138bd671148",
           "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
-        }
+        },
+        "supersededBy": "motionPilot.fullbodyExpressionCanon"
       },
       {
         "expression": "signature",
@@ -1236,7 +1240,7 @@
           ],
           "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
         },
-        "productApplied": true,
+        "productApplied": false,
         "productApproval": "2026-12-25 KST 사용자: 모닥불 첫 이미지를 모션과 잇고, 전신도 다른 감정으로 바꾸는 방안 검토 지시. 2026-12-26 KST 사용자: VN 키에 맞춘 크기 · 바닥선 · 반복 동작 시안 확인 후 PR 지시.",
         "productMotion": {
           "path": "squad/art-concepts/br-character/sprite/iseul-signature-gemini-v03-transparent-v05-product.webp",
@@ -1257,7 +1261,8 @@
           "loop": "infinite",
           "sourceSha256": "f12d9961b69348e3fc1b4d9fcc02472155a5fc5f575bf7d20b74f8c2c99c8cb3",
           "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
-        }
+        },
+        "supersededBy": "motionPilot.fullbodyExpressionCanon"
       }
     ],
     "bustExpressionMotions": [
@@ -2104,8 +2109,8 @@
       "approval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
       "staticSourceField": "fullbodyExpressionCanon",
       "defaultGenerationReference": "base",
-      "productApplied": false,
-      "rule": "전신 모션 제작·검수 정본은 v06. 손실 없는 승인본은 Drive, 저장소에는 q92 표시 참조본만 둔다. 기존 campfireMotion/expressionMotions의 실제 제품 연결 및 이전 이력, 상반신 모션은 유지. 제품에 연결하기 전 VN 크기와 바닥선에 맞춰 별도 검수/승인.",
+      "productApplied": true,
+      "rule": "모닥불 전신은 V09 모션 v06 표시 참조본을 VN 키와 바닥선에 맞춰 파생한다. 상반신 모션과 합류 정지 그림은 기존 등록 유지.",
       "expressions": {
         "base": {
           "sourceStill": {
@@ -2118,8 +2123,8 @@
           },
           "generator": "Google Gemini",
           "status": "APPROVED_CANONICAL_ART_REFERENCE",
-          "referenceOnly": true,
-          "productApplied": false,
+          "referenceOnly": false,
+          "productApplied": true,
           "assetKeys": [],
           "sourceRaw": {
             "entry": "base-raw.gif",
@@ -2173,9 +2178,49 @@
               "canvasAndTimingIdentical": true,
               "rgbPSNRdB": 31.81,
               "lightBackgroundVisualComparison": "PASS"
-            }
+            },
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": []
           },
-          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존.",
+          "productStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-still.webp",
+            "format": "WEBP",
+            "bytes": 45180,
+            "sha256": "71d5175f106d0d2221b1a6347606ae33179bd6c5f18d0769696736a9d5328e6e",
+            "gitBlobSha": "e8361e831e8f6babb96973fddc8056f4844007f2",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.base.still"
+            ],
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+          },
+          "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
+          "productMotion": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-product.webp",
+            "format": "WEBP",
+            "bytes": 1059832,
+            "sha256": "311da9c6388c48aeeb18adaca596d9586072e163fa41da504264107a8c2c1e37",
+            "gitBlobSha": "da0920872430b4135c043d564331532220a303d1",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.base.motion"
+            ],
+            "frameCount": 30,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "sourceSha256": "ef32742ccb912e7e25b71bed8edf597e42a22d59743329d7b408c6a6e08dac38",
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+          }
         },
         "happy": {
           "sourceStill": {
@@ -2188,8 +2233,8 @@
           },
           "generator": "Google Gemini",
           "status": "APPROVED_CANONICAL_ART_REFERENCE",
-          "referenceOnly": true,
-          "productApplied": false,
+          "referenceOnly": false,
+          "productApplied": true,
           "assetKeys": [],
           "sourceRaw": {
             "entry": "happy-raw.gif",
@@ -2243,9 +2288,49 @@
               "canvasAndTimingIdentical": true,
               "rgbPSNRdB": 32.26,
               "lightBackgroundVisualComparison": "PASS"
-            }
+            },
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": []
           },
-          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존.",
+          "productStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-still.webp",
+            "format": "WEBP",
+            "bytes": 46372,
+            "sha256": "ead4aecdf197b0fe856ee18b966a16b5d242bfd7862b6ae9efc77742e48b6a08",
+            "gitBlobSha": "35b4a387e08606302f3928dd735842594dd9f3e6",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.happy.still"
+            ],
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+          },
+          "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
+          "productMotion": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-product.webp",
+            "format": "WEBP",
+            "bytes": 1126934,
+            "sha256": "22e0c936dc9c7b3dd3f6330a530f8f1aefb1d61831b23ea71f7e3ad25d24c7cb",
+            "gitBlobSha": "38ef97b8b32da02917dfbb38477674869f8cc118",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.happy.motion"
+            ],
+            "frameCount": 30,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "sourceSha256": "f42c70d80142c73a269f7a6a6325da1fa8c60bd1e806b552f9a9f9d384e3f3bc",
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+          }
         },
         "sad": {
           "sourceStill": {
@@ -2258,8 +2343,8 @@
           },
           "generator": "Google Gemini",
           "status": "APPROVED_CANONICAL_ART_REFERENCE",
-          "referenceOnly": true,
-          "productApplied": false,
+          "referenceOnly": false,
+          "productApplied": true,
           "assetKeys": [],
           "sourceRaw": {
             "entry": "sad-raw.gif",
@@ -2313,9 +2398,49 @@
               "canvasAndTimingIdentical": true,
               "rgbPSNRdB": 32.27,
               "lightBackgroundVisualComparison": "PASS"
-            }
+            },
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": []
           },
-          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존.",
+          "productStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-still.webp",
+            "format": "WEBP",
+            "bytes": 37588,
+            "sha256": "bc07b7e8774d674c3a8d6530b2fadc62c3240280d258b59d58e0c8e0771f003d",
+            "gitBlobSha": "559681239d1f494d3c413eeb962ff3436971e134",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.sad.still"
+            ],
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+          },
+          "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
+          "productMotion": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-product.webp",
+            "format": "WEBP",
+            "bytes": 868830,
+            "sha256": "e0f877bfbda3dd0c780a85cee7954486a83788886ae040c4c8059fe802e6043e",
+            "gitBlobSha": "551d21105d3adbc021c5fe4d7ee1cc2a572081c5",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.sad.motion"
+            ],
+            "frameCount": 30,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "sourceSha256": "439cac833e47e15afabc8653a7c3abfaa3aea3650c60854c51cb6908c90b1069",
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+          }
         },
         "serious": {
           "sourceStill": {
@@ -2328,8 +2453,8 @@
           },
           "generator": "Google Gemini",
           "status": "APPROVED_CANONICAL_ART_REFERENCE",
-          "referenceOnly": true,
-          "productApplied": false,
+          "referenceOnly": false,
+          "productApplied": true,
           "assetKeys": [],
           "sourceRaw": {
             "entry": "serious-raw.gif",
@@ -2383,9 +2508,49 @@
               "canvasAndTimingIdentical": true,
               "rgbPSNRdB": 31.75,
               "lightBackgroundVisualComparison": "PASS"
-            }
+            },
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": []
           },
-          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존.",
+          "productStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-still.webp",
+            "format": "WEBP",
+            "bytes": 41936,
+            "sha256": "8b02b827d08df4957f8275d4e3643d74b535b121f22d17af1a1f2a661f6ac1da",
+            "gitBlobSha": "dd3871b2e97f75e91c3d4cd8dbc3bf8732874ebb",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.serious.still"
+            ],
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+          },
+          "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
+          "productMotion": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-product.webp",
+            "format": "WEBP",
+            "bytes": 952778,
+            "sha256": "38aec18593b7ce64a60a3699c89704ad9ad57891892e4ab2e5c2d98660957107",
+            "gitBlobSha": "7fdc392b956d7f26aa90fe686fddb4d95739f575",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.serious.motion"
+            ],
+            "frameCount": 30,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "sourceSha256": "13c8a7ba98871379a6c7a6fb2e3bdc0121441488e8e3d444de76be200dbe86a1",
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+          }
         },
         "signature": {
           "sourceStill": {
@@ -2398,8 +2563,8 @@
           },
           "generator": "Google Gemini",
           "status": "APPROVED_CANONICAL_ART_REFERENCE",
-          "referenceOnly": true,
-          "productApplied": false,
+          "referenceOnly": false,
+          "productApplied": true,
           "assetKeys": [],
           "sourceRaw": {
             "entry": "signature-raw.gif",
@@ -2453,9 +2618,49 @@
               "canvasAndTimingIdentical": true,
               "rgbPSNRdB": 31.28,
               "lightBackgroundVisualComparison": "PASS"
-            }
+            },
+            "referenceOnly": true,
+            "productApplied": false,
+            "assetKeys": []
           },
-          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존."
+          "postProcess": "v06: 단색 크로마키 제거, 1px 흑갈색 윤곽, 머리카락 사이/볼 옆 잔색 국소 보정. 원본·모션 타이밍·구도 보존.",
+          "productStill": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-still.webp",
+            "format": "WEBP",
+            "bytes": 46430,
+            "sha256": "b0aadc9c909cf01d9ada188a9a014f7700ea134bc63b4f9f06064e2669e7dd01",
+            "gitBlobSha": "543ef86713ba605b8ad54a2221a50a9ab36c57ec",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.signature.still"
+            ],
+            "derivation": "모션 첫 프레임, WebP q90(알파 100). 모션 대기·저사양·동작 줄이기·실패 때 표시."
+          },
+          "productApproval": "2026-12-27 09:32 KST 사용자 v06 5종 정본 승인",
+          "productMotion": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-product.webp",
+            "format": "WEBP",
+            "bytes": 1106524,
+            "sha256": "9282a0e416dcda7bde9470ff5ec96b70e660a4e30168555bd22e5548c23d1ea5",
+            "gitBlobSha": "2b675b53e2bb0b789c36c218bbead3c5d681f1f7",
+            "dimensions": [
+              360,
+              640
+            ],
+            "alpha": true,
+            "assetKeys": [
+              "product.campfire.sprite.signature.motion"
+            ],
+            "frameCount": 30,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "sourceSha256": "cb48c78f87c4501c2e11c4fd033a4e59c9877a1dcbaa79883a661f06d74d2e5a",
+            "derivation": "모닥불 전신을 VN 키 비율 · 바닥선에 맞춰 WebP q80(알파 100)으로 만듦. 캔버스·반복 동일, 프레임 순서는 hero-motions.py의 FIT_ORDER."
+          }
         }
       }
     }

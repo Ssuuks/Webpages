@@ -43716,43 +43716,43 @@
     },
     {
       "id": "product.campfire.sprite.base.motion",
-      "source": "current:art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-product.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-product.webp"
     },
     {
       "id": "product.campfire.sprite.base.still",
-      "source": "current:art-concepts/br-character/sprite/iseul-walk-cutout-v09-transparent-v04-camp-still.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-base-v09-motion-v06-still.webp"
     },
     {
       "id": "product.campfire.sprite.happy.motion",
-      "source": "current:art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-product.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-product.webp"
     },
     {
       "id": "product.campfire.sprite.happy.still",
-      "source": "current:art-concepts/br-character/sprite/iseul-happy-gemini-v01-transparent-v04-still.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-happy-v09-motion-v06-still.webp"
     },
     {
       "id": "product.campfire.sprite.sad.motion",
-      "source": "current:art-concepts/br-character/sprite/iseul-sad-gemini-v01-transparent-v04-product.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-product.webp"
     },
     {
       "id": "product.campfire.sprite.sad.still",
-      "source": "current:art-concepts/br-character/sprite/iseul-sad-gemini-v01-transparent-v04-still.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-sad-v09-motion-v06-still.webp"
     },
     {
       "id": "product.campfire.sprite.serious.motion",
-      "source": "current:art-concepts/br-character/sprite/iseul-serious-gemini-v02-transparent-v04-product.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-product.webp"
     },
     {
       "id": "product.campfire.sprite.serious.still",
-      "source": "current:art-concepts/br-character/sprite/iseul-serious-gemini-v02-transparent-v04-still.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-serious-v09-motion-v06-still.webp"
     },
     {
       "id": "product.campfire.sprite.signature.motion",
-      "source": "current:art-concepts/br-character/sprite/iseul-signature-gemini-v03-transparent-v05-product.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-product.webp"
     },
     {
       "id": "product.campfire.sprite.signature.still",
-      "source": "current:art-concepts/br-character/sprite/iseul-signature-gemini-v03-transparent-v05-still.webp"
+      "source": "current:art-concepts/br-character/sprite/sprite-fullbody-signature-v09-motion-v06-still.webp"
     },
     {
       "id": "product.bust.newt.base.motion",

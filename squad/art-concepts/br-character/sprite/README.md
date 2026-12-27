@@ -16,7 +16,7 @@
 | 진지 | [sprite-fullbody-serious-v09-canon.webp](sprite-fullbody-serious-v09-canon.webp) |
 | 대표 | [sprite-fullbody-signature-v09-canon.webp](sprite-fullbody-signature-v09-canon.webp) |
 
-원본 PNG는 사용자 Library에 보존한다. 무손실 WebP 5장을 [VN 정지 표정](vn-pose-manifest.json)으로 파생했다. 합류 정지 그림은 기존 V08, 모닥불 동작은 기존 모션을 유지한다.
+원본 PNG는 사용자 Library에 보존한다. 무손실 WebP 5장을 [VN 정지 표정](vn-pose-manifest.json)으로 파생했다. 합류 정지 그림은 기존 V08, 모닥불 동작은 아래 v06 전신 모션을 사용한다.
 
 ## 전신 GIF 모션 정본 V09 · v06
 
@@ -30,7 +30,7 @@
 | 진지 | [sprite-fullbody-serious-v09-motion-v06-canon.webp](sprite-fullbody-serious-v09-motion-v06-canon.webp) |
 | 대표 | [sprite-fullbody-signature-v09-motion-v06-canon.webp](sprite-fullbody-signature-v09-motion-v06-canon.webp) |
 
-360×640, 30프레임, 100ms/프레임, 3초 반복; 150프레임 알파 동일 검증. 승인 원본 무손실 WebP·검수용 GIF 및 Gemini 원본은 Drive 개인 보관소에 분리 보존. 기존 제품 모닥불/VN 연결은 변경하지 않음.
+360×640, 30프레임, 100ms/프레임, 3초 반복; 150프레임 알파 동일 검증. 승인 원본 무손실 WebP·검수용 GIF 및 Gemini 원본은 Drive 개인 보관소에 분리 보존. 모닥불은 v06에서 키와 발 위치를 맞춘 제품 WebP와 첫 프레임 정지 그림을 쓴다. 기본 모션도 30프레임 전부를 재생한다. 상반신과 전투는 기존 연결 유지.
 
 ## 허벅지선 정지 원화 V09
 
