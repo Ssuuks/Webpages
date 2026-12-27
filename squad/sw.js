@@ -191,7 +191,7 @@ const SHELL = [
   './art-concepts/br-character/gomgom/gomgom-fullbody-king-v01-transparent.png',
   './', './index.html', './manifest.webmanifest',
   './assets/vn-player.js', './assets/join-art.js', './assets/vn-surfaces.css', './assets/ux-r.css', './assets/ssd7.css',
-  './assets/ui/buttons/button-primary-gold.png', './assets/ui/buttons/button-compact-navy.png', './assets/ui/buttons/button-compact-disabled.png', './assets/ui/panels/panel-plain-navy.png',
+  './assets/ui/buttons/button-primary-gold.png', './assets/ui/buttons/button-compact-navy.png', './assets/ui/buttons/button-compact-disabled.png', './assets/ui/controls/control-checkbox-checked.png', './assets/ui/controls/control-checkbox-unchecked.png', './assets/ui/panels/panel-plain-navy.png',
   './assets/ui/icons/icon-menu-settings.png', './assets/ui/icons/icon-site-village-v01.png', './assets/ui/icons/icon-wallet-blueprint-v01.png',
   './assets/ui/buttons/button-sortie-laurel.svg', './assets/ui/icons/icon-roster-group-v01.png', './assets/ui/icons/icon-growth-progress-v01.png', './assets/ui/icons/icon-battle-attack.png', './assets/ui/icons/icon-wallet-coins-v01.png', './assets/ui/icons/icon-menu-map.png', './assets/ui/icons/icon-site-maintenance-v01.png', './assets/ui/icons/icon-site-headquarters-v01.png', './assets/ui/icons/icon-site-training-v01.png', './assets/ui/icons/icon-menu-campfire.png',
   './assets/ux-r-art/ux-r-tactical-category-v01.webp',

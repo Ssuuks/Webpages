@@ -2401,9 +2401,9 @@ file:squad/assets/ui/cards/stage-medal-locked-v01.png		asset-outside-export	2dff
 file:squad/assets/ui/cards/stage-medal-star-one-v01.png		asset-outside-export	80ecc201e4076113b473b8afba2e5c3193823c11	-
 file:squad/assets/ui/cards/stage-medal-star-three-v01.png		asset-outside-export	956e2dd577ed9ae5f897ffcb438c9c1e26dd904e	-
 file:squad/assets/ui/cards/stage-medal-star-two-v01.png		asset-outside-export	b5607850fbf846aa4c6021f97107c0407863305b	-
-file:squad/assets/ui/controls/control-checkbox-checked.png		asset-outside-export	9995e6ce4beef5ab5e00cac966c950c10a98fe59	-
+file:squad/assets/ui/controls/control-checkbox-checked.png	product.assets.ui.controls.control-checkbox-checked	product-export	9995e6ce4beef5ab5e00cac966c950c10a98fe59	current:assets/ui/controls/control-checkbox-checked.png
 file:squad/assets/ui/controls/control-checkbox-ivory.png		asset-outside-export	ed613d2bfed482c87bb4aaab17a93a0a73aec633	-
-file:squad/assets/ui/controls/control-checkbox-unchecked.png		asset-outside-export	c60a7dbb8fd58fa04bb7b33c1e9f0af4c2c464b3	-
+file:squad/assets/ui/controls/control-checkbox-unchecked.png	product.assets.ui.controls.control-checkbox-unchecked	product-export	c60a7dbb8fd58fa04bb7b33c1e9f0af4c2c464b3	current:assets/ui/controls/control-checkbox-unchecked.png
 file:squad/assets/ui/controls/control-radio-off.png		asset-outside-export	07d837abb711ddec03fadb60d415d1653e65551c	-
 file:squad/assets/ui/controls/control-radio-on.png		asset-outside-export	ce23a669bda90b7ce0e279f568eb2f10b0a3863e	-
 file:squad/assets/ui/controls/control-slider-knob.png		asset-outside-export	fdd2a5bce25a5cf391717fa6aa39a1920a93b630	-

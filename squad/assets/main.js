@@ -1386,7 +1386,7 @@ const story = createStoryView({
 /* 밤 행렬(raidview.js): 비상 띠 · 마을 방어 · 방어전 결과. 셈은 guard.js · defense.js, 판은 core.newRaid */
 /* 자동 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정). 확률 값은 명령과 함께 간다(재전달에도 같은 결과) */
 async function settleAutoRaid(expected) {
-  const r = await ownerAct('M03', { type: 'auto', c: expected.c, k: expected.k, rolls: [Math.random(), Math.random()] });
+  const r = await ownerAct('M03', { type: 'auto', c: expected.c, k: expected.k, rolls: [Math.random(), Math.random(), Math.random()] });   // 승패 · 설계도가 나오나 · 어느 설계도
   if (!r.ok) return { ok: false, stale: r.code === 'STALE', why: r.storage ? '' : r.code === 'STALE' ? '이미 끝난 행렬이에요' : (r.why || '지금은 맡길 수 없어요') };
   townTalked = false;
   return { ok: true, ...(r.value?.outcome || {}) };
