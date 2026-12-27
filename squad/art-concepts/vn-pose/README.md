@@ -16,6 +16,8 @@
 
 2026-12-24 사용자 승인 방향을 2026-12-26 생성 재개로 마무리. 방울·이슬은 나비보다 조금 작게, 영차는 모루와 같은 장신 그룹. 1024×1536 원본 PNG를 재생성 후 픽셀·알파 그대로 lossless WebP로 저장한다. 기존 합류·편성·전투 도트, VN 상반신/전신 애니메이션 파일은 교체하지 않는다. 원본 PNG는 비공개 보존. 전신 제품 경로와 안정적인 런타임 역할 ID만 업데이트. 구버전 정본은 저장소에 보존.
 
+이슬은 v2.149.5에서 #736의 V09 정본을 비율 그대로 높이 1410px로 줄이고 1024×1536 투명 캔버스에 아래 여백 18px로 맞췄다. 아래 이슬 해시는 제품 WebP(품질 94) 인코딩 직전 PNG 기준이다.
+
 | 영웅 | 표정 | 알파≥128 가시 영역 (x0,y0,x1,y1) | 원본 PNG SHA-256 |
 |---|---|---|---|
 | penguin | base | [281, 84, 748, 1509] | `93a61c9e52a226f1db009b9a67fcd1dae3dd7d4e77aefa60d775956eb9b1db47` |
@@ -23,11 +25,11 @@
 | penguin | sad | [319, 91, 669, 1497] | `21d256acf2de047b236ba8fb7bb46ec393058b24621e0151aa115104578f63b5` |
 | penguin | serious | [250, 93, 809, 1508] | `5ee2a0cc8a25c17d2eaf6cd6c899e715224cd2727585f7b2f48bc393d51e3d03` |
 | penguin | signature | [176, 64, 884, 1519] | `6463c47332a523ab74254b56a7c0e6dfe2d3c03c7144a9e8ed434b171f7bd9a1` |
-| sprite | base | [152, 118, 856, 1515] | `2ca80eddba2c4bba37dccc8a744efc855efce737b817ea7d5cd77fe59f7c578a` |
-| sprite | happy | [154, 81, 787, 1502] | `e835376d49cee2e9d5ca8ba40e2ee4fe3c93db5310151918db1187b26ae4320a` |
-| sprite | sad | [188, 101, 728, 1500] | `7bd5d0ab1161455f1afb52c55fa38bc8d8fe5c0635f361125d5cab8c665eb617` |
-| sprite | serious | [149, 82, 787, 1493] | `fefb8b190bd4460dfcff9994d75637c1b3654f0325b9c781d4db3f0c2cc33bec` |
-| sprite | signature | [149, 142, 869, 1504] | `77cb1d04a9c0c51bb6cfa2d1e0ddef9244ee69e0a5ede0ac1af97176efbb8f59` |
+| sprite | base | [199, 113, 824, 1515] | `5b04ead8417baa6cb5fe99ee8190c566c029182f2aec1c52b2a32906e8dd7cba` |
+| sprite | happy | [158, 113, 866, 1516] | `2302176021b2cdb1024fd4001ecedf5a91c2a41f82da0cb6184beced0fb5fc1b` |
+| sprite | sad | [240, 112, 783, 1516] | `0fd1a4e4c003b64a5bae6235f05ccf266edb7aff04ba8a7d036db8de6e137f11` |
+| sprite | serious | [194, 113, 829, 1516] | `bbb917f2649754185a0cc8b6b723ba395c5bcd4d78cd2178a2e66778b0f3cd2b` |
+| sprite | signature | [143, 115, 882, 1516] | `14356408e6643c0d72ecf2c2294eab28109b74e00d9a780b6d55b22355492738` |
 | newt | base | [154, 15, 854, 1517] | `1dd6c85cfddeec5affba1fa626d6f5f639adf05014d724644689bfe6b1590c7f` |
 | newt | happy | [103, 8, 828, 1501] | `da9972cadc198632cc90a2416ba677ad142f53a14ee8e0fc347d0cfbf8e3c199` |
 | newt | sad | [289, 26, 712, 1508] | `5c07cb75e12040daa3328992f867e00ee3825e8ad252dd74faf97684af10b17a` |

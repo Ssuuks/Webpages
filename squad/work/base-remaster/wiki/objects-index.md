@@ -84,5 +84,6 @@
 - [고갯마을](objects/villages/v2.md) · `village:V2`
 - [고갯읍](objects/villages/v3.md) · `village:V3`
 - [고갯성](objects/villages/v4.md) · `village:V4`
+- [생활 도시](objects/villages/v5.md) · `village:V5`
 
 기존 [영웅 11인](heroes-index.md)·[적/보스](combat-index.md)와 위 객체를 서로 연결해 질의 관련 페이지부터 읽는다.

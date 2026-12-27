@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import * as C from '../../assets/core.js';
 import * as S from '../../assets/store.js';
 import * as T from '../../assets/town.js';
+import { villagePlate, raidGateTile } from '../../assets/settlementart.js';
+import { PRODUCT_IMAGE_ROLES } from '../../assets/product-image-art.generated.js';
 import * as G from '../../assets/guard.js';
 import * as D from '../../assets/defense.js';
 import { FACILITY_BP } from '../../assets/facilities.js';
@@ -59,17 +61,32 @@ test('주민 수는 레벨마다의 합이고 1 · 2회차만 센다', () => {
   assert.equal(T.townPop(d), sum(3) * 2);
 });
 
-test('마을은 자재를 얻은 L45, 전기가 들어온 L95, 2장 엔딩에 커지고 상한 · 칸은 따로 간다', () => {
-  const at = (won) => { const d = S.defaults(); d.maxL = won + 1; return d; };
-  assert.deepEqual([0, 15, 44, 45, 94, 95, LAST].map((L) => T.townStageInfo(at(L)).tier), ['tent', 'tent', 'tent', 'wood', 'wood', 'stone', 'stone']);
-  const end2 = at(LAST); end2.cyc = { 2: { maxL: S.cycLevels(2) + 1, cur: 1, stars: {}, best: {}, fails: {} } };
-  assert.equal(T.townStageInfo(end2).tier, 'steel');
+test('마을은 L45 · 1장 엔딩 · 2장 L53 · 2장 엔딩에 커지고, 전기는 L95에 들어오며 상한 · 칸은 따로 간다', () => {
+  const at = (won, won2) => { const d = S.defaults(); d.maxL = won + 1; if (won2 != null) d.cyc = { 2: { maxL: won2 + 1, cur: 1, stars: {}, best: {}, fails: {} } }; return d; };
+  const seen = (d) => { const s = T.townStageInfo(d); return [s.tier, s.lit]; };
+  assert.deepEqual([0, 15, 44, 45, 94, 95, LAST - 1, LAST].map((L) => seen(at(L))),
+    [['tent', false], ['tent', false], ['tent', false], ['wood', false], ['wood', false], ['wood', true], ['wood', true], ['stone', true]]);
+  assert.deepEqual([0, 52, 53, S.cycLevels(2) - 1, S.cycLevels(2)].map((L) => seen(at(LAST, L))[0]), ['stone', 'stone', 'steel', 'steel', 'city']);
   // 별을 다 모아도 겉모습은 그대로고, 커진 마을이 1장의 상한과 칸을 올리지 않는다
   assert.equal(T.townStage(cleared(1)), T.townStage(cleared(3)));
   for (const L of [45, 95]) {
     assert.equal(S.capStage(at(L)), 1);
     assert.equal(G.unitSlots(at(L)), G.unitSlots(at(15)));
   }
+});
+
+test('마을 배경은 단계와 하루의 때마다 등록된 그림 한 장을 고른다', () => {
+  const stages = [...T.TOWN_STAGES.filter(Boolean), { ...T.TOWN_STAGES[2], lit: true }];
+  const seen = new Set();
+  for (const stage of stages) for (const { id } of T.DAY_PHASES) {
+    const { art, glow } = villagePlate(stage, id);
+    assert.ok(PRODUCT_IMAGE_ROLES[art], `${stage.name} ${id}: ${art}`);
+    assert.ok(!glow || id === 'dusk');
+    seen.add(art);
+  }
+  assert.equal(seen.size, 15);   // 낮 6 · 밤 6 · 노을 원화 3
+  assert.equal(villagePlate(stages.at(-1), 'night').art, 'product.assets.town.home-v2-power-night');
+  assert.ok(T.TOWN_STAGES.filter(Boolean).every((s) => raidGateTile(s.gate)[0] < 896));
 });
 
 test('하루의 때는 낮 → 노을 → 밤 → 새벽 → 낮', () => {
