@@ -645,9 +645,9 @@ file:squad/art-concepts/bond-cg/focus/boards/bori.webp		art-source-tree	156b0968
 file:squad/art-concepts/bond-cg/focus/boards/cat.webp		art-source-tree	e56a733cb4e354234a348a40d5c793c3fc92f8a1	-
 file:squad/art-concepts/bond-cg/focus/boards/click-bond03.webp		art-source-tree	9a550956727e8ef4f2ea3cc55c0b80fdd3f06ad9	-
 file:squad/art-concepts/bond-cg/focus/boards/click.webp		art-source-tree	c8c7a8ed77f34c2bb6676fd8536351300ec06ffb	-
-file:squad/art-concepts/bond-cg/focus/boards/eutteum.webp		art-source-tree	a0259eab41f76c9e01ac79833281df74f2dab85b	-
+file:squad/art-concepts/bond-cg/focus/boards/eutteum.webp		art-source-tree	de37142b6016c9b99385279412954cdfafbcda71	-
 file:squad/art-concepts/bond-cg/focus/boards/fox-bond01.webp		art-source-tree	34b26ed8be90359b63643473036f28c2ac80e08b	-
-file:squad/art-concepts/bond-cg/focus/boards/fox.webp		art-source-tree	1f5222478c2088f52c6250b7277493a2dcc43c4b	-
+file:squad/art-concepts/bond-cg/focus/boards/fox.webp		art-source-tree	b945247f646a281bb51ba69a4d6f700c84e6767c	-
 file:squad/art-concepts/bond-cg/focus/boards/mungchi-bond01.webp		art-source-tree	a00047faaa76e07fb54ed6d01fbb23790c268e83	-
 file:squad/art-concepts/bond-cg/focus/boards/mungchi.webp		art-source-tree	5b100cdd1409732de626c30a2cecca9b5a2b19c4	-
 file:squad/art-concepts/bond-cg/focus/boards/nabi.webp		art-source-tree	57b3c5675fc320eeea214362904f5e9f7308bb21	-
@@ -708,6 +708,11 @@ file:squad/art-concepts/bond-cg/v01/br_sprite_bond_02-v01.webp		art-source-tree	
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_03-v01.webp		art-source-tree	e40b29e759d3ec19ef0a6ee1200eb2d2a15ec25e	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_04-v01.webp		art-source-tree	307a71fa316579978a99c8cc8e543bc524548756	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_05-v01.webp		art-source-tree	2b7bf5d6b567a53e4024df788e5395d25cf5d276	-
+file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_01-v02.jpg		art-source-tree	8f80ac1946d6d38fe581089357b7e1a0b7118665	-
+file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_02-v02.jpg		art-source-tree	7901a1abd089ac9c30bee53d8f1607e1f04e0f49	-
+file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_03-v02.png		art-source-tree	f49f79bffa77437cf36194b801b767ee504c6a75	-
+file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_04-v02.png		art-source-tree	7a1a5119078d7b577463d648b7cdc4e15544feeb	-
+file:squad/art-concepts/bond-cg/v02/br_eutteum_bond_05-v02.jpg		art-source-tree	f7dc27f8898cde6a06adb5e84762fe3b0fdc6c7c	-
 file:squad/art-concepts/bond-cg/v02/br_fox_bond_01-v02.jpg		art-source-tree	a1e947cfbb32d7b78e2d19e4e6bf016c9455810b	-
 file:squad/art-concepts/bond-cg/v02/br_fox_bond_02-v02.jpg		art-source-tree	73b2424eefa417b0ecf0debd07c5a02bedd02cd5	-
 file:squad/art-concepts/bond-cg/v02/br_fox_bond_03-v02.jpg		art-source-tree	05ab1819b22ae17c899e499e0176112e0ff21378	-
@@ -2225,18 +2230,18 @@ file:squad/assets/town/story-click-bond03.webp	approved:scene.br_click_bond_03.c
 file:squad/assets/town/story-click-bond04.webp	approved:scene.br_click_bond_04.cg.main,delivery:ap-vn.cg.click-bond04.204853b8e5ac,product.assets.town.story-click-bond04	product-export	7b04c7510e844d131ca4b0d2bb0e3d3d2f1a9213	delivery:ap-vn.cg.click-bond04.204853b8e5ac
 file:squad/assets/town/story-click-bond05.webp	approved:scene.br_click_bond_05.cg.main,delivery:ap-vn.cg.click-bond05.e819ba482cfa,product.assets.town.story-click-bond05	product-export	9dd5692833851e0e3fb4cc1d23df6f403e87666d	delivery:ap-vn.cg.click-bond05.e819ba482cfa
 file:squad/assets/town/story-dawn.webp	product.assets.town.story-dawn	product-export	ab471ad2131fb4485b88765ca909c343779a316c	current:assets/town/story-dawn.webp
-file:squad/assets/town/story-eutteum-bond01.webp	approved:scene.br_eutteum_bond_01.cg.main,delivery:ap-vn.cg.eutteum-bond01.c4d3faa6af55,product.assets.town.story-eutteum-bond01	product-export	9362822392737a9fb3936f0e83fc40883fdc8425	delivery:ap-vn.cg.eutteum-bond01.c4d3faa6af55
-file:squad/assets/town/story-eutteum-bond02.webp	approved:scene.br_eutteum_bond_02.cg.main,delivery:ap-vn.cg.eutteum-bond02.33f0ec0c3cb0,product.assets.town.story-eutteum-bond02	product-export	ac9c0c05549354e69d6e537394ba0cb415d9a27e	delivery:ap-vn.cg.eutteum-bond02.33f0ec0c3cb0
-file:squad/assets/town/story-eutteum-bond03.webp	approved:scene.br_eutteum_bond_03.cg.main,delivery:ap-vn.cg.eutteum-bond03.2a1898d1bd7f,product.assets.town.story-eutteum-bond03	product-export	b0b86b44a0b11a547d45c4bd03ac7d419d378521	delivery:ap-vn.cg.eutteum-bond03.2a1898d1bd7f
-file:squad/assets/town/story-eutteum-bond04.webp	approved:scene.br_eutteum_bond_04.cg.main,delivery:ap-vn.cg.eutteum-bond04.46880b9e46eb,product.assets.town.story-eutteum-bond04	product-export	f3e8a80207190262877d056a38e54202b7db4fdc	delivery:ap-vn.cg.eutteum-bond04.46880b9e46eb
-file:squad/assets/town/story-eutteum-bond05.webp	approved:scene.br_eutteum_bond_05.cg.main,delivery:ap-vn.cg.eutteum-bond05.1b723d298287,product.assets.town.story-eutteum-bond05	product-export	9d35f813a2eef7a983abdd45d19214847a48201d	delivery:ap-vn.cg.eutteum-bond05.1b723d298287
+file:squad/assets/town/story-eutteum-bond01.webp	approved:scene.br_eutteum_bond_01.cg.main,delivery:ap-vn.cg.eutteum-bond01.c4d3faa6af55,product.assets.town.story-eutteum-bond01	product-export	00b892e7504c652a3fce44f22cc6eb636d458160	delivery:ap-vn.cg.eutteum-bond01.c4d3faa6af55
+file:squad/assets/town/story-eutteum-bond02.webp	approved:scene.br_eutteum_bond_02.cg.main,delivery:ap-vn.cg.eutteum-bond02.33f0ec0c3cb0,product.assets.town.story-eutteum-bond02	product-export	a8e7d2b9bcb898e17951898335efc005a3cb0867	delivery:ap-vn.cg.eutteum-bond02.33f0ec0c3cb0
+file:squad/assets/town/story-eutteum-bond03.webp	approved:scene.br_eutteum_bond_03.cg.main,delivery:ap-vn.cg.eutteum-bond03.2a1898d1bd7f,product.assets.town.story-eutteum-bond03	product-export	c01df2617f07e268338545ef41d8459dbff1e4fc	delivery:ap-vn.cg.eutteum-bond03.2a1898d1bd7f
+file:squad/assets/town/story-eutteum-bond04.webp	approved:scene.br_eutteum_bond_04.cg.main,delivery:ap-vn.cg.eutteum-bond04.46880b9e46eb,product.assets.town.story-eutteum-bond04	product-export	5b46676d1a2af48c3b460aecf18b057b6d716f65	delivery:ap-vn.cg.eutteum-bond04.46880b9e46eb
+file:squad/assets/town/story-eutteum-bond05.webp	approved:scene.br_eutteum_bond_05.cg.main,delivery:ap-vn.cg.eutteum-bond05.1b723d298287,product.assets.town.story-eutteum-bond05	product-export	959e05f394ebf3595f5750a50eafacac87f685dd	delivery:ap-vn.cg.eutteum-bond05.1b723d298287
 file:squad/assets/town/story-festival.webp	product.assets.town.story-festival	product-export	4381d6581dc4791c789ba8f37c095c067cc236c2	current:assets/town/story-festival.webp
-file:squad/assets/town/story-fox-bond01.webp	delivery:ap-vn.cg.fox-bond01.408a03d2924a,product.assets.town.story-fox-bond01	product-export	ebff8c7d2a9348393f868143ce1ad890e13386fa	delivery:ap-vn.cg.fox-bond01.408a03d2924a
-file:squad/assets/town/story-fox-bond02.webp	delivery:ap-vn.cg.fox-bond02.85c66944b9c3,product.assets.town.story-fox-bond02	product-export	1c70537c4993135375fe161f69225ad7dc054598	delivery:ap-vn.cg.fox-bond02.85c66944b9c3
-file:squad/assets/town/story-fox-bond03.webp	delivery:ap-vn.cg.fox-bond03.a4a5b3d66b80,product.assets.town.story-fox-bond03	product-export	f14cbf4656f481bb3750a9cade53a76611b2d762	delivery:ap-vn.cg.fox-bond03.a4a5b3d66b80
-file:squad/assets/town/story-fox-bond04.webp	delivery:ap-vn.cg.fox-bond04.eb1343dd2db7,product.assets.town.story-fox-bond04	product-export	f782c7a55e5d7e69aa5f42ef87492a63b1841e75	delivery:ap-vn.cg.fox-bond04.eb1343dd2db7
+file:squad/assets/town/story-fox-bond01.webp	approved:scene.br_fox_bond_01.cg.main,delivery:ap-vn.cg.fox-bond01.408a03d2924a,product.assets.town.story-fox-bond01	product-export	93a18d85e166da91c891eef1b95bfb384d56eb76	delivery:ap-vn.cg.fox-bond01.408a03d2924a
+file:squad/assets/town/story-fox-bond02.webp	approved:scene.br_fox_bond_02.cg.main,delivery:ap-vn.cg.fox-bond02.85c66944b9c3,product.assets.town.story-fox-bond02	product-export	8589b0fad81aca2611bbdaac03bc2d8945ac859f	delivery:ap-vn.cg.fox-bond02.85c66944b9c3
+file:squad/assets/town/story-fox-bond03.webp	approved:scene.br_fox_bond_03.cg.main,delivery:ap-vn.cg.fox-bond03.a4a5b3d66b80,product.assets.town.story-fox-bond03	product-export	7c1e86f6e4143cd8dac491046736fbb8c27d3942	delivery:ap-vn.cg.fox-bond03.a4a5b3d66b80
+file:squad/assets/town/story-fox-bond04.webp	approved:scene.br_fox_bond_04.cg.main,delivery:ap-vn.cg.fox-bond04.eb1343dd2db7,product.assets.town.story-fox-bond04	product-export	8fb06e6eaca138c7e7f2a2780ffe2a51bb2f72b9	delivery:ap-vn.cg.fox-bond04.eb1343dd2db7
 file:squad/assets/town/story-mask.webp	product.assets.town.story-mask	product-export	b784c5a416444f48387ba7633e441f343f9e8d52	current:assets/town/story-mask.webp
-file:squad/assets/town/story-moru-bond05-carry.webp	delivery:ap-vn.cg.moru-bond05-carry.0c55da21e4d7,product.assets.town.story-moru-bond05-carry	product-export	4b19ad7773842bb3f1777bddd97c4ac675aacc12	delivery:ap-vn.cg.moru-bond05-carry.0c55da21e4d7
+file:squad/assets/town/story-moru-bond05-carry.webp	approved:scene.br_fox_bond_05.cg.main,delivery:ap-vn.cg.moru-bond05-carry.0c55da21e4d7,product.assets.town.story-moru-bond05-carry	product-export	e9106c4cb3cb3f8fe458807c558c7c9f7d4af0af	delivery:ap-vn.cg.moru-bond05-carry.0c55da21e4d7
 file:squad/assets/town/story-moru-first-meeting-v10.webp	approved:scene.c1-p01.join.fox.cg.motion,delivery:ap-vn.cg.moru-first-meeting-v10	asset-outside-export	3fd1bf10acd3a17b67b37ac6f2fd0115481fb691	-
 file:squad/assets/town/story-mungchi-bond01.webp	approved:scene.br_mungchi_bond_01.cg.main,delivery:ap-vn.cg.mungchi-bond01.95fed45a4013,product.assets.town.story-mungchi-bond01	product-export	e759f000c742ec2858532decd9b9ad096499d04a	delivery:ap-vn.cg.mungchi-bond01.95fed45a4013
 file:squad/assets/town/story-mungchi-bond02-old-photo.webp	approved:scene.br_mungchi_bond_02.cg.photo-reveal,delivery:ap-vn.cg.mungchi-bond02-old-photo.ae400369bd06,product.assets.town.story-mungchi-bond02-old-photo	product-export	5fd2a2c2d9edeb22f3d6bfd94e1040e42fcc28e8	delivery:ap-vn.cg.mungchi-bond02-old-photo.ae400369bd06

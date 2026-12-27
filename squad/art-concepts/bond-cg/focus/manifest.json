@@ -97,50 +97,5 @@
     "changedBeforeEncoding": 0,
     "protectedPSNR": 41.99,
     "protectedMAE": 1.233
-  },
-  "eutteum-bond01": {
-    "bytes": 375348,
-    "sha256": "3a6657d5bcd66abbba324be5cce711cdb3acf97d319d6d0eddac1721cf989a2c",
-    "gitBlobSha": "9362822392737a9fb3936f0e83fc40883fdc8425",
-    "protectedPixels": 1298219,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 44.59,
-    "protectedMAE": 0.957
-  },
-  "eutteum-bond02": {
-    "bytes": 347406,
-    "sha256": "ad2aa9be141c4c227fda2a0f7810aa78f1c9e3612307e2f4c0f11b44b106f232",
-    "gitBlobSha": "ac9c0c05549354e69d6e537394ba0cb415d9a27e",
-    "protectedPixels": 1127184,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 43.54,
-    "protectedMAE": 1.05
-  },
-  "eutteum-bond03": {
-    "bytes": 430350,
-    "sha256": "071d0a8bc47d40bc1f556586f4bfc6a4725fa1a9203244af15a047e547824cd8",
-    "gitBlobSha": "b0b86b44a0b11a547d45c4bd03ac7d419d378521",
-    "protectedPixels": 1200176,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 43.68,
-    "protectedMAE": 1.042
-  },
-  "eutteum-bond04": {
-    "bytes": 400444,
-    "sha256": "791847a3ec39ddfd9404c563f13b5ccc8c21fc5e7de0dc1c3b8093d36e3247cc",
-    "gitBlobSha": "f3e8a80207190262877d056a38e54202b7db4fdc",
-    "protectedPixels": 1194662,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 43.84,
-    "protectedMAE": 1.053
-  },
-  "eutteum-bond05": {
-    "bytes": 466190,
-    "sha256": "0b96b50165ac89e05519b55623979cd63b44073bd79995ef499d69d528cdbe27",
-    "gitBlobSha": "9d35f813a2eef7a983abdd45d19214847a48201d",
-    "protectedPixels": 1169920,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 43.24,
-    "protectedMAE": 1.124
   }
 }
