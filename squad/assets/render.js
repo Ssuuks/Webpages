@@ -416,8 +416,23 @@ function traceBattleGroundCircle(ctx, view, x, z, radius) {
   ctx.closePath();
   return points;
 }
-export function drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt) {
-  const radius = pl.radius ?? POOL_R;
+/** Irregular, deterministic interior pigment; never expands the actual hazard radius. */
+function traceBattleGroundPatch(ctx, view, x, z, radius, id, scale=1) {
+  const points=[];
+  for(let i=0;i<20;i++){
+    const a=i*Math.PI/10;
+    const h=hashInt((id|0)*131+i*173);
+    const r=radius*scale*(.76+.24*(h&255)/255);
+    if(!project(view,x+r*Math.cos(a),.02,z+r*Math.sin(a)))return null;
+    points.push([P.x,P.y]);
+  }
+  ctx.beginPath();
+  points.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));
+  ctx.closePath();
+  return points;
+}
+export function drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt, reduce=false) {
+  const radius = pl.radius ?? POOL_R, id=pl.id|0;
   ctx.save();
   try {
     if (pl.t > 0) {
@@ -426,18 +441,21 @@ export function drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt) {
         ctx.fillStyle = '#B26BFF'; ctx.globalAlpha = pl.hit ? 0.12 : 0.18 + 0.2 * k; ctx.fill();
       }
       if (traceBattleGroundCircle(ctx, view, pl.x, pl.z, radius)) {
-        ctx.strokeStyle = (((time * 10) | 0) & 1) ? '#F1DCFF' : '#B26BFF';
+        ctx.strokeStyle = !reduce&&(((time * 10) | 0) & 1) ? '#F1DCFF' : '#B26BFF';
         ctx.globalAlpha = pl.hit ? 0.35 : 1; ctx.lineWidth = 1; ctx.stroke();
       }
       return;
     }
     const outer = traceBattleGroundCircle(ctx, view, pl.x, pl.z, radius);
     if (!outer) return;
-    ctx.fillStyle = '#6B2FB8'; ctx.globalAlpha = 0.62; ctx.fill();
-    if (traceBattleGroundCircle(ctx, view, pl.x, pl.z, radius * 0.62)) {
-      ctx.fillStyle = '#B26BFF'; ctx.globalAlpha = 0.8; ctx.fill();
+    ctx.fillStyle = '#41234F'; ctx.globalAlpha = .92; ctx.fill();
+    if (traceBattleGroundPatch(ctx,view,pl.x,pl.z,radius,id,.88)) {
+      ctx.fillStyle='#8240BA'; ctx.globalAlpha=.87;ctx.fill();
     }
-    // Reuse the same projected outline for texture, clipping, and the visible perimeter.
+    if (traceBattleGroundPatch(ctx,view,pl.x-radius*.13,pl.z+radius*.08,radius,id+19,.49)) {
+      ctx.fillStyle='#AB66DE';ctx.globalAlpha=.7;ctx.fill();
+    }
+    // Surface texture and reflective scum stay inside the exact world-circle.
     ctx.beginPath();
     outer.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
     ctx.closePath();
@@ -447,19 +465,21 @@ export function drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt) {
       if (x1 > x0 && y1 > y0) {
         ctx.save();
         try {
-          ctx.clip(); ctx.globalAlpha = 0.76;
+          ctx.clip(); ctx.globalAlpha = .28;
           fieldArt.fill(ctx, 'zone-poison', x0, y0, x1 - x0, y1 - y0);
         } finally { ctx.restore(); }
       }
     }
     ctx.globalAlpha = 1; ctx.strokeStyle = '#E5C8FF'; ctx.lineWidth = 1; ctx.stroke();
-    if (!pl.hit) {
-      ctx.fillStyle = '#F1DCFF';
-      for (let i = 0; i < 3; i++) {
-        const u = (time * 1.6 + i * 0.37 + (pl.id % 7) * 0.13) % 1;
-        const x = pl.x + (((pl.id * 5 + i * 11) % 9) / 4 - 1) * radius * 0.55;
-        if (project(view, x, 0.02, pl.z)) ctx.fillRect(Math.round(P.x), Math.round(P.y - u * 5), 1, 1);
-      }
+    if (!pl.hit) for (let i=0;i<3;i++){
+      const angle=(id%7)*.37+i*2.0944,r=radius*(.32+i*.13);
+      if(!project(view,pl.x+Math.cos(angle)*r,.02,pl.z+Math.sin(angle)*r))continue;
+      const u=reduce?.35:(time*1.4+i*.37+(id%7)*.13)%1;
+      const size=Math.max(2,Math.min(5, Math.round(P.s*.11)));
+      const px=Math.round(P.x-size/2),py=Math.round(P.y-u*size*.9);
+      ctx.fillStyle='#552376';ctx.fillRect(px,py,size,size);
+      ctx.fillStyle='#C687F3';ctx.fillRect(px+1,py+1,Math.max(1,size-2),Math.max(1,size-2));
+      ctx.fillStyle='#F1DCFF';ctx.fillRect(px,py,1,1);
     }
   } finally { ctx.restore(); }
 }
@@ -475,13 +495,14 @@ const FIRE_TONGUE_FRAMES=[
 ];
 function drawBattleFireTongues(ctx, view, area, now, reduce, hostile) {
   const {x,z,radius,from}=area, id=Number.isFinite(area.id)?area.id:0;
-  const count=reduce?5:8, frame=reduce?0:Math.floor((now-from)*6);
+  const death=hostile&&area.kind==='fire-death';
+  const count=death?(reduce?6:10):(reduce?5:8), frame=reduce?0:Math.floor((now-from)*6);
   const palette=hostile?{d:'#6A1C10',o:'#F94F28',a:'#FFAC37',y:'#FFE384'}:{d:'#82411B',o:'#FA892E',a:'#FFD162',y:'#FFF3B6'};
   for(let i=0;i<count;i++){
     const angle=(id%17)*.37+i*Math.PI*2/count, r=radius*(i%3===0?.28:.74);
     if(!project(view,x+Math.cos(angle)*r,.02,z+Math.sin(angle)*r))continue;
     const sx=Math.round(P.x),sy=Math.round(P.y);
-    const h=Math.max(9,Math.min(28,Math.round(P.s*(.67+(i%3)*.12))));
+    const h=Math.max(9,Math.min(28,Math.round(P.s*((death?.83:hostile?.62:.67)+(i%3)*.12))));
     const w=Math.max(5,Math.round(h*.75)),img=FIRE_TONGUE_FRAMES[(frame+i)%3],mirror=(i+id)&1;
     for(let row=0;row<img.length;row++){
       const y0=sy-h+Math.round(h*row/img.length),y1=sy-h+Math.round(h*(row+1)/img.length);
@@ -507,15 +528,16 @@ export function drawBattleEnemyFire(ctx, view, area, now, reduce=false) {
   ctx.save();
   try {
     if (!traceBattleGroundCircle(ctx,view,x,z,radius)) return;
-    ctx.fillStyle=active?'#AA2B1D':'#E84226';
+    const death=area.kind==='fire-death';
+    ctx.fillStyle=active?(death?'#61291C':'#AA2B1D'):'#E84226';
     ctx.globalAlpha=active?.84:.34+.2*progress; ctx.fill();
     ctx.strokeStyle=active?'#FF7347':'#FF5A36';ctx.globalAlpha=1;ctx.lineWidth=2;ctx.stroke();
     if (!active) return;
-    if (traceBattleGroundCircle(ctx,view,x,z,radius*.68)) {
-      ctx.fillStyle=FIRE_COL.lo;ctx.globalAlpha=reduce?.8:.74+.12*Math.cos((now-from)*Math.PI*4);ctx.fill();
+    if (traceBattleGroundPatch(ctx,view,x,z,radius,area.id,.87)) {
+      ctx.fillStyle=death?'#D64321':FIRE_COL.lo;ctx.globalAlpha=reduce?.8:.74+.12*Math.cos((now-from)*Math.PI*4);ctx.fill();
     }
-    if (traceBattleGroundCircle(ctx,view,x,z,radius*.37)) {
-      ctx.fillStyle='#FFBE53';ctx.globalAlpha=.64;ctx.fill();
+    if (traceBattleGroundPatch(ctx,view,x,z,radius,(area.id|0)+17,death?.56:.42)) {
+      ctx.fillStyle=death?'#FFD16A':'#FFBE53';ctx.globalAlpha=.64;ctx.fill();
     }
     ctx.globalAlpha=1;
     drawBattleFireTongues(ctx,view,area,now,reduce,true);
@@ -6214,7 +6236,7 @@ export function createRenderer(cvs, opt = {}) {
       }
     }
     if (s.pools) for (const pl of s.pools) {
-      if (pl.brToxic) { drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt); continue; }
+      if (pl.brToxic) { drawBattleToxicPool(ctx, view, pl, time, lag, fieldArt, reduce); continue; }
       if (!project(view, pl.x, 0.02, pl.z)) continue;
       const poolRadius = pl.radius ?? POOL_R;
       const rx = poolRadius * P.s, ry = poolRadius * P.s * 0.38;

@@ -107,6 +107,7 @@
 | `supportEscortSlots` | 공개 |  | Rear escort slots are measured in the renderer's logical pixels, never submitted to BR |
 | `towards` |  |  | 구성 a → b가 한쪽으로만 바뀌는가: dir 0이면 합치기·더하기만 |
 | `traceBattleGroundCircle` |  |  | BR 바닥 위험 영역은 실제 월드 원을 투영한다 |
+| `traceBattleGroundPatch` |  |  | Irregular, deterministic interior pigment; never expands the actual hazard radius |
 | `troopBoost` | 공개 |  | 지금 켜져 있는 병사 강화 효과(없으면 null) |
 | `walkBobDots` | 공개 |  |  |
 

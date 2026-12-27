@@ -555,7 +555,8 @@ export function createStoryView(ctx) {
     try{ result=await view.choice.answer(id); }
     catch{result={ok:false};}
     finally{if(generation===viewGeneration)pumping=false;}
-    if(cur!==view||generation!==viewGeneration||!result?.ok)return {ok:false};
+    if(cur!==view||generation!==viewGeneration)return {ok:false};
+    if(!result?.ok)return result??{ok:false};
     view.choice.done=result;
     const response = view.lines[0];
     const reply = typeof result.text==='string' ? result.text.trim() : '';

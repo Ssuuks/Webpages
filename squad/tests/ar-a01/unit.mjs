@@ -218,6 +218,25 @@ test('single writer: a second tab is read-only until explicit takeover; the old 
   assert.equal(a.view().set.sound,false);   // remote commit refreshed the read-only view
 });
 
+test('camp answer in two tabs rejects the reader and stale choice; the first accepted answer is saved once',async()=>{
+  const {campInfo,peekBond}=await import('../../assets/bond.js');
+  const adapter=createMemoryAdapter(),locks=lockHub(),chan=channelHub();
+  const a=await boot({adapter,lock:locks.lock('camp-a'),channel:chan(),writerId:'camp-a'});
+  for(let L=1;L<=20;L++)ok(await earn(a,'camp-tab-'+L,{L}));
+  const camp=campInfo(a.view());assert.equal(camp.due,true);
+  const index=peekBond(a.view(),camp.id).q|0,day=a.view().town.day;
+  const cmd={type:'owner',owner:'N02',command:{type:'answer-camp',id:'mate:'+camp.id,day,index,choice:0}};
+  const b=await boot({adapter,lock:locks.lock('camp-b'),channel:chan(),writerId:'camp-b'});
+  const before=a.revision;
+  assert.equal((await b.dispatch(cmd)).code,'read-only');assert.equal(a.revision,before);
+  const accepted=ok(await a.dispatch(cmd));assert.equal(a.revision,before+1);
+  const relationship=structuredClone(a.game().relationship),history=structuredClone(a.game().scene.history);
+  await b.takeover();await b.idle();
+  assert.equal((await b.dispatch({...cmd,command:{...cmd.command,choice:1}})).code,'STALE_CAMP');
+  assert.deepEqual(b.game().relationship,relationship);assert.deepEqual(b.game().scene.history,history);
+  assert.equal(peekBond(b.view(),camp.id).q,index+1);assert.ok(accepted.value?.outcome?.gain>0);
+});
+
 test('stale token from a raced writer is rejected and the tab becomes read-only',async()=>{
   const adapter=createMemoryAdapter();
   const a=await boot({adapter,writerId:'tab-a'});

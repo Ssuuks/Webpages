@@ -228,11 +228,17 @@ test('BR toxic warning and active outline project the actual world radius, with 
       assert.equal(c.fills.length,1);assert.equal(c.clips.length,0);assert.equal(texture.length,0);
       assert.ok(project(view,pl.x+pl.radius*.5,.02,pl.z));close(c.fills[0].points[0][0],P.x);close(c.fills[0].points[0][1],P.y);
     }else{
-      assert.equal(c.fills.length,2);assert.deepEqual(c.fills[0].points,pts);assert.equal(c.pixels.length,3);
+      assert.equal(c.fills.length,3);assert.deepEqual(c.fills[0].points,pts);assert.equal(c.pixels.length,9);
       assert.equal(c.clips.length,art?1:0);assert.equal(texture.length,art?1:0);
       if(art){assert.deepEqual(c.clips[0],pts);assert.equal(texture[0][0],'zone-poison');const ys=pts.map(p=>p[1]);close(texture[0][4],Math.max(...ys)-Math.min(...ys));}
     }
     assert.equal(c.ctx.globalAlpha,1);assert.equal(c.ctx.strokeStyle,'before');assert.equal(c.state.length,0);
+    if(phase==='active'){
+      const f1=canvas(),f2=canvas(),artNone={has:()=>false};
+      drawBattleToxicPool(f1.ctx,view,pl,.1,0,artNone,true);drawBattleToxicPool(f2.ctx,view,pl,.8,0,artNone,true);
+      assert.deepEqual(f1.pixels,f2.pixels,'reduced toxic bubbles stay visible and stationary');
+      assert.deepEqual(f1.strokes,f2.strokes,'reduced toxic outline remains stable');
+    }
   }
 });
 
@@ -281,9 +287,10 @@ test('hostile fire shows true warning and active world circle even in low qualit
   const {drawBattleEnemyFire,drawBattleAllyFire,lensOpt}=await import('../../assets/render.js');
   const {makeView,fitView,project,P}=await import('../../assets/view.js');
   const {ROAD}=await import('../../assets/core.js');
-  for(const [w,h] of [[320,568],[360,640],[390,844]])for(const radius of [.8,1.2])for(const reduce of [false,true]){
+  for(const [w,h] of [[320,568],[360,640],[390,844]])for(const kind of ['fire-trail','fire-death'])for(const reduce of [false,true]){
+    const radius=kind==='fire-death'?1.2:.8;
     const view=makeView();fitView(view,w,h,ROAD,0,lensOpt(w,h,0));view.camX=.2;view.camZ=100-view.back;
-    const area={id:42,x:1,z:104,radius,from:1,until:3,warning:.2};
+    const area={id:42,x:1,z:104,radius,kind,from:1,until:3,warning:.2};
     const draws=[],pixels=[];let path=[],saved=0;
     const ctx={save(){saved++;},restore(){saved--;},beginPath(){path=[];},moveTo(x,y){path=[[x,y]];},lineTo(x,y){path.push([x,y]);},closePath(){},fill(){draws.push({k:'fill',path:[...path],color:this.fillStyle,alpha:this.globalAlpha});},stroke(){draws.push({k:'stroke',path:[...path],color:this.strokeStyle});},fillRect(...a){pixels.push([...a,this.fillStyle]);}};
     for(const t of [.9,1,2.9,3.1]){
@@ -292,7 +299,7 @@ test('hostile fire shows true warning and active world circle even in low qualit
       const rim=draws.find(d=>d.k==='stroke');assert.equal(rim.path.length,40);
       assert.ok(['#FF7347','#FF5A36'].includes(rim.color));
       for(let i=0;i<4;i++){const a=i*Math.PI/2;assert.ok(project(view,area.x+radius*Math.cos(a),.02,area.z+radius*Math.sin(a)));assert.ok(Math.abs(rim.path[i*10][0]-P.x)<1e-7);assert.ok(Math.abs(rim.path[i*10][1]-P.y)<1e-7);}
-      if(t<area.from)assert.equal(pixels.length,0);else assert.ok(pixels.length>20&&pixels.length<600);
+      if(t<area.from)assert.equal(pixels.length,0);else {assert.ok(pixels.length>20&&pixels.length<800);assert.equal(draws[0].color,kind==='fire-death'?'#61291C':'#AA2B1D');}
       if(t>=area.from)assert.ok(pixels.some(p=>p[4]==='#FFE384'));
     }
     // Both visual states use the exact same real radius; friendly art remains

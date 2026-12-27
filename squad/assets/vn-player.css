@@ -67,6 +67,7 @@
 .vn-text{grid-row:2;min-height:0;margin:0;font-size:clamp(.94rem,4vw,1.12rem);line-height:var(--vn-line-height);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;text-shadow:0 1px 2px #000}
 .vn-panel footer{grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:.25rem;position:relative}
 .vn-status{font-size:.74rem;color:#ffd49e;margin:0;flex:1}
+.vn-panel:has(.vn-status:not(:empty)){grid-template-rows:0 calc(3 * var(--vn-line-height)) minmax(24px,auto)}
 .vn .vn-panel footer [data-vn=next]{min-width:44px;min-height:44px;position:relative;margin-right:-1rem;bottom:.45rem;border:0;background:none;color:white;font-size:.9rem;line-height:1;white-space:nowrap;text-shadow:0 1px 3px #000}
 .vn:has([data-vn=next]:enabled:not([hidden])):not(:has(.vn-log:not([hidden]))){cursor:pointer}
 .vn-options:empty{display:none}

@@ -86,7 +86,9 @@
 
 ## 불 좀비의 불바닥
 
-[불 좀비 능력 정의](../../../assets/catalog/battle-foes.js)의 fire-trail·fire-death → [L2 고정 펄스 영역](../../../assets/battle/l2/engine.js) → [BR 표시 투영](../../../assets/battle/projection.js)의 enemyFireZones → [전투 화면 연결](../../../assets/battle/campaign-view.js) → [실제 원의 예고·불꽃](../../../assets/render.js). 이동 중 불은 반경 0.8m·예고 0.1초·첫 펄스부터 마지막까지 1.5초, 사망 불은 반경 1.2m·예고 0.2초·2초다. 저사양에서도 위험 원이 남고 저장 재개 시 현재 영역만 복원된다. 아군 화염병의 투척이나 피해를 추가하지 않는다. [회귀 시험](../../../tests/ar-bg3-foes/unit.mjs).
+[불 좀비 능력 정의](../../../assets/catalog/battle-foes.js)의 fire-trail·fire-death → [L2 고정 펄스 영역](../../../assets/battle/l2/engine.js) → [BR 표시 투영](../../../assets/battle/projection.js)의 enemyFireZones → [전투 화면 연결](../../../assets/battle/campaign-view.js) → [실제 원의 예고·불꽃](../../../assets/render.js). 이동 중 불은 반경 0.8m·예고 0.1초·첫 펄스부터 마지막까지 1.5초, 사망 불은 반경 1.2m·예고 0.2초·2초다. 사망 불은 탄화 바닥과 밝은 불꽃으로 발자국 불보다 강하게 구분하며, 불규칙한 내부 그림은 실제 판정 원 안쪽에만 그린다. 저사양에서도 위험 원이 남고 저장 재개 시 현재 영역만 복원된다. 아군 화염병의 투척이나 피해를 추가하지 않는다. [회귀 시험](../../../tests/ar-bg3-foes/unit.mjs).
+
+오염 좀비 사망 웅덩이는 동일한 L2 고정 펄스 영역의 반경 1.5m·예고 0.8초·활성 2초를 그대로 쓰며, 바깥쪽 실제 위험 원 안쪽에 어두운 보라 얼룩과 작은 반사 방울을 표시한다. 동작 감소 시 방울은 고정하고 위험 원과 예고는 남긴다.
 
 ## 특수병과 철창·보급 상자
 

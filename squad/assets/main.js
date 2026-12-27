@@ -964,8 +964,9 @@ let campBusy = false;
 const campReplyText = result => result.gain > 0 ? `인연 +${result.gain}` : '대답을 나눴어요.';
 async function answerCampNow(i, shown = null, {inline=false} = {}) {
   if (campBusy) return { ok: false, why: 'busy' };
+  if (app.readOnly) { if (!inline) offerTakeover(); return { ok: false, code: 'read-only', storage: true }; }
   const info = campInfo(data);
-  if (!info.due || (shown && (info.id !== shown.id || (data.town.day | 0) !== shown.day || (peekBond(data, info.id).q | 0) !== shown.index))) { toast('지난 이야기예요', 1600); return { ok: false, why: 'stale' }; }
+  if (!info.due || (shown && (info.id !== shown.id || (data.town.day | 0) !== shown.day || (peekBond(data, info.id).q | 0) !== shown.index))) { toast('지난 이야기예요', 1600); return { ok: false, code: 'STALE_CAMP', why: 'stale' }; }
   const id = info.id, name = shown?.name || (MATES[id] ? MATES[id].name : '동료');
   campBusy = true;
   let r;
