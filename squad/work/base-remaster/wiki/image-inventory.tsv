@@ -639,7 +639,7 @@ file:squad/art-concepts/bg3-sd/nabi-v2.png		art-source-tree	5bf3fde765f3feffeee4
 file:squad/art-concepts/bg3-sd/penguin-before-after.jpg		art-source-tree	ce29ead4e557327b0b519dcf95c0e768456dce95	-
 file:squad/art-concepts/bg3-sd/penguin-v2.png		art-source-tree	8e332671f6f06e1f30dd0c76e9404448b826bf7d	-
 file:squad/art-concepts/bg3-sd/puppy-click-v2.png		art-source-tree	1343f7d84a7d22d0ec90fc75ad40902dc1ce74f4	-
-file:squad/art-concepts/bond-cg/focus/boards/320.webp		art-source-tree	b942d66fecc76fae034131528df5cf5c801cc76a	-
+file:squad/art-concepts/bond-cg/focus/boards/320.webp		art-source-tree	d17dd653ee23ca5be7be1d8ecc2c3ec338efe54b	-
 file:squad/art-concepts/bond-cg/focus/boards/bori-bond03.webp		art-source-tree	5572394eb449f775e65fde2b97b51cb1c78b8d01	-
 file:squad/art-concepts/bond-cg/focus/boards/bori.webp		art-source-tree	156b0968e31797198d06a54dad366633b200f0d4	-
 file:squad/art-concepts/bond-cg/focus/boards/cat.webp		art-source-tree	e56a733cb4e354234a348a40d5c793c3fc92f8a1	-
@@ -654,7 +654,7 @@ file:squad/art-concepts/bond-cg/focus/boards/nabi.webp		art-source-tree	bda0b257
 file:squad/art-concepts/bond-cg/focus/boards/newt-bond01.webp		art-source-tree	201862623190b3292dbb79d22e8e1f3468fe8e9c	-
 file:squad/art-concepts/bond-cg/focus/boards/newt.webp		art-source-tree	b3b60c5853af1d4223cc1ac247334713e34099fb	-
 file:squad/art-concepts/bond-cg/focus/boards/penguin.webp		art-source-tree	a70374fc734c5dc39dc43622518d4d0ea363f6b0	-
-file:squad/art-concepts/bond-cg/focus/boards/puppy.webp		art-source-tree	2e816efa7ff5a87136ce2dda0305a2650a044ba1	-
+file:squad/art-concepts/bond-cg/focus/boards/puppy.webp		art-source-tree	6ddae05b590da984731eed2c9f0095930696e337	-
 file:squad/art-concepts/bond-cg/focus/boards/sprite.webp		art-source-tree	61bb3b0ad983ce3018950ab99eb960533e0365c4	-
 file:squad/art-concepts/bond-cg/v01/br_bori_bond_01-v01.webp		art-source-tree	4119c0c866b87f1af477f0a0d09bf7f6ebd3b1ca	-
 file:squad/art-concepts/bond-cg/v01/br_bori_bond_03-v01.webp		art-source-tree	1da16efe3eeaee8588c0c3d2075745bf21ace7cb	-
@@ -708,6 +708,11 @@ file:squad/art-concepts/bond-cg/v01/br_sprite_bond_02-v01.webp		art-source-tree	
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_03-v01.webp		art-source-tree	e40b29e759d3ec19ef0a6ee1200eb2d2a15ec25e	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_04-v01.webp		art-source-tree	307a71fa316579978a99c8cc8e543bc524548756	-
 file:squad/art-concepts/bond-cg/v01/br_sprite_bond_05-v01.webp		art-source-tree	2b7bf5d6b567a53e4024df788e5395d25cf5d276	-
+file:squad/art-concepts/bond-cg/v02/br_penguin_bond_01-v02.png		art-source-tree	a976a958d4b730ee55326185de8423b054d0a3e4	-
+file:squad/art-concepts/bond-cg/v02/br_penguin_bond_02-v02.jpg		art-source-tree	b62e37595ef9abb2e782b1f888b19ac6c9ee8467	-
+file:squad/art-concepts/bond-cg/v02/br_penguin_bond_03-v02.jpg		art-source-tree	8cd52747afe85729ad3eac29cbcb0756b8646d52	-
+file:squad/art-concepts/bond-cg/v02/br_penguin_bond_04-v02.jpg		art-source-tree	c2ad936672463cd44269871095568bda174bd9a6	-
+file:squad/art-concepts/bond-cg/v02/br_penguin_bond_05-v02.jpg		art-source-tree	f1292c81f27821ddc2fd70334366f9208cfabede	-
 file:squad/art-concepts/bond-cg/v02/br_puppy_bond_01-v02.jpg		art-source-tree	8f52b4a30f2d18bcd2d2223c6c09a65695a968d2	-
 file:squad/art-concepts/bond-cg/v02/br_puppy_bond_02-v02.jpg		art-source-tree	e7adb83f4df95d801a020d0b8d5b01a01441590e	-
 file:squad/art-concepts/bond-cg/v02/br_puppy_bond_03-v02.jpg		art-source-tree	8c8a0e870d9a967922a11cad0d956a13e0891c34	-
@@ -2260,18 +2265,18 @@ file:squad/assets/town/story-p06-empty-costume.webp	approved:scene.c1-p06.empty-
 file:squad/assets/town/story-p06-entrance.webp	approved:background.vn.p06-entrance,delivery:ap-vn.bg.p06-entrance.8ac69f2cf915,product.assets.town.story-p06-entrance	product-export	97eb2c369144d994a36e4287215fb52218d0f908	delivery:ap-vn.bg.p06-entrance.8ac69f2cf915
 file:squad/assets/town/story-p06-plaza.webp	approved:background.vn.p06-plaza,delivery:ap-vn.bg.p06-plaza.0165fe8a7aaf,product.assets.town.story-p06-plaza	product-export	a66816f1748eb9af544443a522f45318ba7ae011	delivery:ap-vn.bg.p06-plaza.0165fe8a7aaf
 file:squad/assets/town/story-p06-reopened.webp	approved:background.vn.p06-reopened,delivery:ap-vn.bg.p06-reopened.c5e8c0a006ae,product.assets.town.story-p06-reopened	product-export	37dd8586db8ac5f962a8e75239a6ce96c1999c9d	delivery:ap-vn.bg.p06-reopened.c5e8c0a006ae
-file:squad/assets/town/story-penguin-bond01.webp	approved:scene.br_penguin_bond_01.cg.main,delivery:ap-vn.cg.penguin-bond01.bea1f6ee8e49,product.assets.town.story-penguin-bond01	product-export	deaaa92ddb92272bc3201a453a4ca6784a42a445	delivery:ap-vn.cg.penguin-bond01.bea1f6ee8e49
-file:squad/assets/town/story-penguin-bond02.webp	approved:scene.br_penguin_bond_02.cg.main,delivery:ap-vn.cg.penguin-bond02.c83849395dc6,product.assets.town.story-penguin-bond02	product-export	27c5a550f3707bbc3fa8e6c1d3dd0c267458d054	delivery:ap-vn.cg.penguin-bond02.c83849395dc6
-file:squad/assets/town/story-penguin-bond03.webp	approved:scene.br_penguin_bond_03.cg.main,delivery:ap-vn.cg.penguin-bond03.9c9ee7a8666a,product.assets.town.story-penguin-bond03	product-export	4c55aeedda97d70d34da57cb49ad636cfecce310	delivery:ap-vn.cg.penguin-bond03.9c9ee7a8666a
-file:squad/assets/town/story-penguin-bond04.webp	approved:scene.br_penguin_bond_04.cg.main,delivery:ap-vn.cg.penguin-bond04.41faaeb3efa0,product.assets.town.story-penguin-bond04	product-export	dc619e6b35a6d4af06f592c8c14c6a512aea4dff	delivery:ap-vn.cg.penguin-bond04.41faaeb3efa0
-file:squad/assets/town/story-penguin-bond05.webp	approved:scene.br_penguin_bond_05.cg.main,delivery:ap-vn.cg.penguin-bond05.ce48aaa2966a,product.assets.town.story-penguin-bond05	product-export	db5234f7414f21671c563b56784141c40b682e7f	delivery:ap-vn.cg.penguin-bond05.ce48aaa2966a
+file:squad/assets/town/story-penguin-bond01.webp	delivery:ap-vn.cg.penguin-bond01.bea1f6ee8e49,product.assets.town.story-penguin-bond01	product-export	deaaa92ddb92272bc3201a453a4ca6784a42a445	delivery:ap-vn.cg.penguin-bond01.bea1f6ee8e49
+file:squad/assets/town/story-penguin-bond02.webp	delivery:ap-vn.cg.penguin-bond02.c83849395dc6,product.assets.town.story-penguin-bond02	product-export	27c5a550f3707bbc3fa8e6c1d3dd0c267458d054	delivery:ap-vn.cg.penguin-bond02.c83849395dc6
+file:squad/assets/town/story-penguin-bond03.webp	delivery:ap-vn.cg.penguin-bond03.9c9ee7a8666a,product.assets.town.story-penguin-bond03	product-export	4c55aeedda97d70d34da57cb49ad636cfecce310	delivery:ap-vn.cg.penguin-bond03.9c9ee7a8666a
+file:squad/assets/town/story-penguin-bond04.webp	delivery:ap-vn.cg.penguin-bond04.41faaeb3efa0,product.assets.town.story-penguin-bond04	product-export	dc619e6b35a6d4af06f592c8c14c6a512aea4dff	delivery:ap-vn.cg.penguin-bond04.41faaeb3efa0
+file:squad/assets/town/story-penguin-bond05.webp	delivery:ap-vn.cg.penguin-bond05.ce48aaa2966a,product.assets.town.story-penguin-bond05	product-export	db5234f7414f21671c563b56784141c40b682e7f	delivery:ap-vn.cg.penguin-bond05.ce48aaa2966a
 file:squad/assets/town/story-procession.webp	product.assets.town.story-procession	product-export	2610bdffd8969b2c639d519a898979eabcb8fd18	current:assets/town/story-procession.webp
 file:squad/assets/town/story-prologue-awakening.webp	approved:scene.c1-p01.prologue.cg.awakening,delivery:ap-vn.cg.prologue-awakening,product.assets.town.story-prologue-awakening	product-export	a0d84cc4f719e869e4d005d6580f125753a6ba1b	delivery:ap-vn.cg.prologue-awakening
-file:squad/assets/town/story-puppy-bond01.webp	delivery:ap-vn.cg.puppy-bond01.6585c4ba4ab5,product.assets.town.story-puppy-bond01	product-export	2e2e38ba69e6c864e8a80e019e3ab600b51b110e	delivery:ap-vn.cg.puppy-bond01.6585c4ba4ab5
-file:squad/assets/town/story-puppy-bond02.webp	delivery:ap-vn.cg.puppy-bond02.f3c78513ace7,product.assets.town.story-puppy-bond02	product-export	e0a5222a63d73edd3cc100e78484bd43a69dbd63	delivery:ap-vn.cg.puppy-bond02.f3c78513ace7
-file:squad/assets/town/story-puppy-bond03.webp	delivery:ap-vn.cg.puppy-bond03.2688b3385fe8,product.assets.town.story-puppy-bond03	product-export	384f7a568fcccc482842b424cadf471b3bc28ce1	delivery:ap-vn.cg.puppy-bond03.2688b3385fe8
-file:squad/assets/town/story-puppy-bond04.webp	delivery:ap-vn.cg.puppy-bond04.6c14372c7902,product.assets.town.story-puppy-bond04	product-export	24babeb7547b4a34bd85ca88a4216176a523346b	delivery:ap-vn.cg.puppy-bond04.6c14372c7902
-file:squad/assets/town/story-puppy-bond05.webp	delivery:ap-vn.cg.puppy-bond05.1bf7a3c440b8,product.assets.town.story-puppy-bond05	product-export	e1e2f606404dba0ae3b42883a9b3eca2f1de95cd	delivery:ap-vn.cg.puppy-bond05.1bf7a3c440b8
+file:squad/assets/town/story-puppy-bond01.webp	approved:scene.br_puppy_bond_01.cg.main,delivery:ap-vn.cg.puppy-bond01.6585c4ba4ab5,product.assets.town.story-puppy-bond01	product-export	89f2619d440a8b99d39083fcb87ba06247becc2a	delivery:ap-vn.cg.puppy-bond01.6585c4ba4ab5
+file:squad/assets/town/story-puppy-bond02.webp	approved:scene.br_puppy_bond_02.cg.main,delivery:ap-vn.cg.puppy-bond02.f3c78513ace7,product.assets.town.story-puppy-bond02	product-export	30059e368ebf63263c70c4afad21b6dfbde46194	delivery:ap-vn.cg.puppy-bond02.f3c78513ace7
+file:squad/assets/town/story-puppy-bond03.webp	approved:scene.br_puppy_bond_03.cg.main,delivery:ap-vn.cg.puppy-bond03.2688b3385fe8,product.assets.town.story-puppy-bond03	product-export	19c50b51faeb183f86d087ffb41771e4c49f51b9	delivery:ap-vn.cg.puppy-bond03.2688b3385fe8
+file:squad/assets/town/story-puppy-bond04.webp	approved:scene.br_puppy_bond_04.cg.main,delivery:ap-vn.cg.puppy-bond04.6c14372c7902,product.assets.town.story-puppy-bond04	product-export	7fd50af550d118c1e1fb3a54446f4a42bb59d597	delivery:ap-vn.cg.puppy-bond04.6c14372c7902
+file:squad/assets/town/story-puppy-bond05.webp	approved:scene.br_puppy_bond_05.cg.main,delivery:ap-vn.cg.puppy-bond05.1bf7a3c440b8,product.assets.town.story-puppy-bond05	product-export	c89bb4e78916c89b25d1097a1a1356f55fa36c24	delivery:ap-vn.cg.puppy-bond05.1bf7a3c440b8
 file:squad/assets/town/story-sprite-bond01.webp	approved:scene.br_sprite_bond_01.cg.main,delivery:ap-vn.cg.sprite-bond01.2d3100beb499,product.assets.town.story-sprite-bond01	product-export	f2a8465fd4b3ae1e692b83f9df4808c69fc5281d	delivery:ap-vn.cg.sprite-bond01.2d3100beb499
 file:squad/assets/town/story-sprite-bond02.webp	approved:scene.br_sprite_bond_02.cg.main,delivery:ap-vn.cg.sprite-bond02.cd2569f444f8,product.assets.town.story-sprite-bond02	product-export	a0592e4541c6a30e70e3ccf8db7dff3085c3e4d3	delivery:ap-vn.cg.sprite-bond02.cd2569f444f8
 file:squad/assets/town/story-sprite-bond03.webp	approved:scene.br_sprite_bond_03.cg.main,delivery:ap-vn.cg.sprite-bond03.cec9cb5e768b,product.assets.town.story-sprite-bond03	product-export	6b61fcbeb55df9cda0f42fe75565bbdbf5d02a14	delivery:ap-vn.cg.sprite-bond03.cec9cb5e768b

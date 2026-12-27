@@ -2531,5 +2531,281 @@
         "serious"
       ]
     }
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-27",
+    "userDecision": "2026-12-27 사용자가 방울 인연 01 얼굴 보정 PNG와 02~05 JPEG 네 장을 #740에 반영하도록 지시",
+    "scope": "방울 인연 5편의 원화와 제품 파생본",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "사용자 승인 얼굴 보정 PNG 및 제공 JPEG 원본을 v02에 그대로 보존. 기존 v01·제품 ID·서사·공개 조건 보존. 900×1600 WebP q95, 제공된 초점·색·구도 유지.",
+    "entries": [
+      {
+        "sceneId": "br_penguin_bond_01",
+        "title": "들리면 대답해 주세요!",
+        "file": "../../bond-cg/v02/br_penguin_bond_01-v02.png",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          941,
+          1672
+        ],
+        "mode": "RGB",
+        "bytes": 2346108,
+        "sha256": "c4971dde3f95bd3bf3accb255932eebc96a93cdb3a061d44133299dcc8ba477b",
+        "gitBlobSha": "a976a958d4b730ee55326185de8423b054d0a3e4",
+        "encoding": "PNG approved face repair",
+        "verification": "사용자 승인 얼굴 보정 결과 원본 보존, 추가 블러 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_01-v01.webp",
+          "recordId": "br_penguin_bond_01",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-penguin-bond01.webp",
+          "mime": "image/webp",
+          "bytes": 333074,
+          "sha256": "bcf548465396b4407121a81bd616772e435857d22a793d16cb61888f448ce34f",
+          "gitBlobSha": "deaaa92ddb92272bc3201a453a4ca6784a42a445",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_penguin_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-penguin-bond01.webp",
+          "sourceSha256": "c4971dde3f95bd3bf3accb255932eebc96a93cdb3a061d44133299dcc8ba477b",
+          "nativeCrop": [
+            0.25,
+            0.0,
+            940.75,
+            1672.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 326252,
+          "sha256": "61570fc8764d7c1be57a2db616af10eb91cf0baad8aefe024390647dc46a4c98",
+          "gitBlobSha": "29d438b713e1c827b7d77e1f46f7a11bea59e579",
+          "psnrDbVsResampledCrop": 42.57,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_penguin_bond_02",
+        "title": "모자는 벗지 마세요!",
+        "file": "../../bond-cg/v02/br_penguin_bond_02-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 592808,
+        "sha256": "a9099b17047449333cd1ca2fdf533d6e8c745477239f6365cd987564f93b7c7e",
+        "gitBlobSha": "b62e37595ef9abb2e782b1f888b19ac6c9ee8467",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 신규 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_02-v01.webp",
+          "recordId": "br_penguin_bond_02",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-penguin-bond02.webp",
+          "mime": "image/webp",
+          "bytes": 325088,
+          "sha256": "1781246f807fc928474be6befbeec8f76107eabd55931c90bb69b8a13811f722",
+          "gitBlobSha": "27c5a550f3707bbc3fa8e6c1d3dd0c267458d054",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_penguin_bond_02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-penguin-bond02.webp",
+          "sourceSha256": "a9099b17047449333cd1ca2fdf533d6e8c745477239f6365cd987564f93b7c7e",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 394158,
+          "sha256": "f14699d5a1d9afbabac43b01bb623ed95a20c799421429ac892447e5cb5d0930",
+          "gitBlobSha": "a80f0fde67d83619559a0ab8a474ce286f00993e",
+          "psnrDbVsResampledCrop": 42.87,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_penguin_bond_03",
+        "title": "수신 양호",
+        "file": "../../bond-cg/v02/br_penguin_bond_03-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 542411,
+        "sha256": "f53b632a5d81aae316f3fa904a859055175070006d110bea81dd8b2b6db90a09",
+        "gitBlobSha": "8cd52747afe85729ad3eac29cbcb0756b8646d52",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 신규 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_03-v01.webp",
+          "recordId": "br_penguin_bond_03",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-penguin-bond03.webp",
+          "mime": "image/webp",
+          "bytes": 301544,
+          "sha256": "063fc46abc6cb3fb2869e3e431bf8f811fd5e6faa56e948977580617a21adf9a",
+          "gitBlobSha": "4c55aeedda97d70d34da57cb49ad636cfecce310",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_penguin_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-penguin-bond03.webp",
+          "sourceSha256": "f53b632a5d81aae316f3fa904a859055175070006d110bea81dd8b2b6db90a09",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 362112,
+          "sha256": "5122b6ef34b89acdff12fd5bce8546cd423f499faa34de60da14821655d409fc",
+          "gitBlobSha": "77724b233938b34fde823282a8f5c7bac6711fb3",
+          "psnrDbVsResampledCrop": 43.1,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_penguin_bond_04",
+        "title": "우리 둘만의 암호",
+        "file": "../../bond-cg/v02/br_penguin_bond_04-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 549632,
+        "sha256": "e72f02743d17f3fbef29ef5c49058e524acbb186908c2914860f3deed22f3a58",
+        "gitBlobSha": "c2ad936672463cd44269871095568bda174bd9a6",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 신규 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_04-v01.webp",
+          "recordId": "br_penguin_bond_04",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-penguin-bond04.webp",
+          "mime": "image/webp",
+          "bytes": 158100,
+          "sha256": "41faaeb3efa0fe18bbf686cafcad203a6f13dc7ce6df339e148e1b2da01ac3ae",
+          "gitBlobSha": "dc619e6b35a6d4af06f592c8c14c6a512aea4dff",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_penguin_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-penguin-bond04.webp",
+          "sourceSha256": "e72f02743d17f3fbef29ef5c49058e524acbb186908c2914860f3deed22f3a58",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 344188,
+          "sha256": "2c25bb0cd14ec8743cb87c4912c1a9cc1ae8a12acd1d16aaf6cb7ae845afd44f",
+          "gitBlobSha": "3dc480633dcef1542a024cca02ed706e84b50f33",
+          "psnrDbVsResampledCrop": 42.68,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_penguin_bond_05",
+        "title": "오늘 제일 좋은 소식",
+        "file": "../../bond-cg/v02/br_penguin_bond_05-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 600355,
+        "sha256": "02bae2679685364dae27f6d4a1aae094708d22cbe994afcf2b54a1f8dc38abb3",
+        "gitBlobSha": "f1292c81f27821ddc2fd70334366f9208cfabede",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 신규 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_05-v01.webp",
+          "recordId": "br_penguin_bond_05",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-penguin-bond05.webp",
+          "mime": "image/webp",
+          "bytes": 305770,
+          "sha256": "1eb8c5cb12fc987a9575a8e632b0e7fc460c87927aefe5cb6669ac500892ef2e",
+          "gitBlobSha": "db5234f7414f21671c563b56784141c40b682e7f",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_penguin_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-penguin-bond05.webp",
+          "sourceSha256": "02bae2679685364dae27f6d4a1aae094708d22cbe994afcf2b54a1f8dc38abb3",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 380640,
+          "sha256": "2c435172723f681f6f27efb47fa0991993a8e59bd8317b71c7fe571a62cafd8e",
+          "gitBlobSha": "d773ff07ea686c28243a4f94e59329bfe140cf9e",
+          "psnrDbVsResampledCrop": 42.55,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      }
+    ]
   }
 }

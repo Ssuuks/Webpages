@@ -36652,16 +36652,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_01-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_01-v02.png",
         "recordId": "br_penguin_bond_01",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
       },
       "file": {
         "path": "squad/assets/town/story-penguin-bond01.webp",
         "mime": "image/webp",
-        "bytes": 333074,
-        "sha256": "bcf548465396b4407121a81bd616772e435857d22a793d16cb61888f448ce34f",
-        "gitBlobSha": "deaaa92ddb92272bc3201a453a4ca6784a42a445",
+        "bytes": 326252,
+        "sha256": "61570fc8764d7c1be57a2db616af10eb91cf0baad8aefe024390647dc46a4c98",
+        "gitBlobSha": "29d438b713e1c827b7d77e1f46f7a11bea59e579",
         "width": 900,
         "height": 1600
       },
@@ -36685,16 +36685,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_penguin_bond_01-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_penguin_bond_01-v02.png"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_01-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_01-v02.png",
             "recordId": "br_penguin_bond_01",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#방울"
       }
     },
     {
@@ -36702,16 +36702,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_02-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_02-v02.jpg",
         "recordId": "br_penguin_bond_02",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
       },
       "file": {
         "path": "squad/assets/town/story-penguin-bond02.webp",
         "mime": "image/webp",
-        "bytes": 325088,
-        "sha256": "1781246f807fc928474be6befbeec8f76107eabd55931c90bb69b8a13811f722",
-        "gitBlobSha": "27c5a550f3707bbc3fa8e6c1d3dd0c267458d054",
+        "bytes": 394158,
+        "sha256": "f14699d5a1d9afbabac43b01bb623ed95a20c799421429ac892447e5cb5d0930",
+        "gitBlobSha": "a80f0fde67d83619559a0ab8a474ce286f00993e",
         "width": 900,
         "height": 1600
       },
@@ -36735,16 +36735,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_penguin_bond_02-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_penguin_bond_02-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_02-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_02-v02.jpg",
             "recordId": "br_penguin_bond_02",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#방울"
       }
     },
     {
@@ -36752,16 +36752,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_03-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_03-v02.jpg",
         "recordId": "br_penguin_bond_03",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
       },
       "file": {
         "path": "squad/assets/town/story-penguin-bond03.webp",
         "mime": "image/webp",
-        "bytes": 301544,
-        "sha256": "063fc46abc6cb3fb2869e3e431bf8f811fd5e6faa56e948977580617a21adf9a",
-        "gitBlobSha": "4c55aeedda97d70d34da57cb49ad636cfecce310",
+        "bytes": 362112,
+        "sha256": "5122b6ef34b89acdff12fd5bce8546cd423f499faa34de60da14821655d409fc",
+        "gitBlobSha": "77724b233938b34fde823282a8f5c7bac6711fb3",
         "width": 900,
         "height": 1600
       },
@@ -36785,16 +36785,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_penguin_bond_03-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_penguin_bond_03-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_03-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_03-v02.jpg",
             "recordId": "br_penguin_bond_03",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#방울"
       }
     },
     {
@@ -36802,16 +36802,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_04-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_04-v02.jpg",
         "recordId": "br_penguin_bond_04",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
       },
       "file": {
         "path": "squad/assets/town/story-penguin-bond04.webp",
         "mime": "image/webp",
-        "bytes": 158100,
-        "sha256": "41faaeb3efa0fe18bbf686cafcad203a6f13dc7ce6df339e148e1b2da01ac3ae",
-        "gitBlobSha": "dc619e6b35a6d4af06f592c8c14c6a512aea4dff",
+        "bytes": 344188,
+        "sha256": "2c25bb0cd14ec8743cb87c4912c1a9cc1ae8a12acd1d16aaf6cb7ae845afd44f",
+        "gitBlobSha": "3dc480633dcef1542a024cca02ed706e84b50f33",
         "width": 900,
         "height": 1600
       },
@@ -36835,16 +36835,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_penguin_bond_04-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_penguin_bond_04-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_04-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_04-v02.jpg",
             "recordId": "br_penguin_bond_04",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#방울"
       }
     },
     {
@@ -36852,16 +36852,16 @@
       "category": "cg",
       "owner": "A1",
       "sourceRef": {
-        "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_05-v01.webp",
+        "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_05-v02.jpg",
         "recordId": "br_penguin_bond_05",
-        "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
       },
       "file": {
         "path": "squad/assets/town/story-penguin-bond05.webp",
         "mime": "image/webp",
-        "bytes": 305770,
-        "sha256": "1eb8c5cb12fc987a9575a8e632b0e7fc460c87927aefe5cb6669ac500892ef2e",
-        "gitBlobSha": "db5234f7414f21671c563b56784141c40b682e7f",
+        "bytes": 380640,
+        "sha256": "2c435172723f681f6f27efb47fa0991993a8e59bd8317b71c7fe571a62cafd8e",
+        "gitBlobSha": "d773ff07ea686c28243a4f94e59329bfe140cf9e",
         "width": 900,
         "height": 1600
       },
@@ -36885,16 +36885,16 @@
         "adoption": "APPROVED",
         "evidenceRefs": [
           "squad/art-concepts/bond-cg/README.md",
-          "squad/art-concepts/bond-cg/v01/br_penguin_bond_05-v01.webp"
+          "squad/art-concepts/bond-cg/v02/br_penguin_bond_05-v02.jpg"
         ],
         "reviewedSourceRefs": [
           {
-            "path": "squad/art-concepts/bond-cg/v01/br_penguin_bond_05-v01.webp",
+            "path": "squad/art-concepts/bond-cg/v02/br_penguin_bond_05-v02.jpg",
             "recordId": "br_penguin_bond_05",
-            "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+            "commit": "4e4a320141fcf90436de1f688e9d2b5e6d8f0b1d"
           }
         ],
-        "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+        "approvalRef": "squad/art-concepts/bond-cg/README.md#방울"
       }
     },
     {
