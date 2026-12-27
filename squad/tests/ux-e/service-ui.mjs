@@ -74,11 +74,11 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  const view=create({data:()=>d,roster:p.send,village:p.send,sfx:{...p.sfx,buy(){},join(){}},toast:p.toast,renderTitle(){},faceEl:()=>document.createElement(),compact:String,petOpen:()=>petOpen,pickingForCard:()=>false,pickForCard:()=>false,heroLimit:()=>({cap:10}),seed:()=>7});
  // Before the first ending, a locked slot is an informational click only.
  view.setView('b');view.renderHouse();
- const deck=get('heroDeck');assert.equal(deck.children[1].children.at(-1).textContent,'1장 엔딩 필요');
- deck.children[1].click();assert.match(p.messages.at(-1),/1장 엔딩/);
+ const deck=get('heroDeck');assert.equal(deck.children[1].children.at(-1).textContent,'2장 시작 필요');
+ deck.children[1].click();assert.match(p.messages.at(-1),/2장 시작/);
  deck.children[2].click();assert.match(p.messages.at(-1),new RegExp('2장 레벨 '+c02RewardLevel('slot2')));
  deck.children[3].click();assert.match(p.messages.at(-1),new RegExp('2장 레벨 '+c02RewardLevel('slot3')));
- assert.equal(p.calls.length,0);assert.ok(walk(get('heroDetail')).some(e=>e.textContent==='지원: 1장 엔딩 필요'&&e.disabled));
+ assert.equal(p.calls.length,0);assert.ok(walk(get('heroDetail')).some(e=>e.textContent==='지원: 2장 시작 필요'&&e.disabled));
  petOpen=true;
  // Stale selection and even a stale deck slot must not reveal unjoined identities.
  view.setView('locked-hero');d.deck.sup=['locked-hero'];view.renderHouse();

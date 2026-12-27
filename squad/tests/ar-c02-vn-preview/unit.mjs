@@ -16,7 +16,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(productNarrativeDefinitions().length,413);
+  assert.equal(productNarrativeDefinitions().length,415);
   for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
@@ -234,6 +234,7 @@ test('early field beats are chapter cards, without adding hard dependencies to l
 });
 
 import {labOpen} from '../../assets/lab.js';
+import {supportOpen} from '../../assets/mates.js';
 test('P05 unlock reactions reuse authored lines and play one at a time between the confession and the parade',()=>{
   const shock=byId('br_eutteum_progress_c2_03'), research=byId('c02p05_research');
   for(const maxL of [70,71,75,76,80,81])assert.equal(labOpen({cyc:{2:{maxL}}}),maxL>=81);
@@ -341,7 +342,14 @@ test('star ammo opens with its sortie-prep scene once stars and progress are bot
   assert.equal(ammoOpenOf(save(91),'rapid'),false);
   assert.equal(ammoOpenOf(save(21,{seen:saw('rapid')}),'rapid'),true);
   assert.deepEqual(ammoEventReady(save(21,{seen:saw('rapid')})),[]);
-  assert.deepEqual(ids(save(1)),['pierce','slot1']);
+  // The first sortie choices come with their reasons: the gift at the party and the extra pair of hands at departure.
+  const gift='narrative-scene:br_eutteum_discover',depart='narrative-scene:prologue2';
+  assert.deepEqual(ids(save(1)),[]);
+  assert.deepEqual(ids(save(1,{seen:[gift]})),['pierce']);
+  assert.deepEqual(ids(save(1,{seen:[gift,depart]})),['pierce','slot1']);
+  assert.equal(supportOpen(save(1)),false);assert.equal(supportOpen(save(1,{seen:[depart]})),true);
+  assert.equal(supportOpen(save(2)),true,'a save already past the departure keeps its support');
+  assert.equal(supportOpen({...defaults(),story:{...defaults().story,seen:[depart]}}),false);
   assert.deepEqual(ids(save(76)),[]);
   assert.deepEqual(ids(save(76,{seen:saw('shock')})),['shock']);
   assert.deepEqual(ids(save(88,{seen:saw('shock')})),['shock'],'late stars still announce');

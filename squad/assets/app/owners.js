@@ -12,6 +12,7 @@ import {reduceScene} from '../domain/scene.js';
 import {reduceNotice} from '../domain/notice.js';
 import {walletPort} from './game.js';
 import {firstSettlementComplete} from '../c1.js';
+import {questsOpen} from '../quest.js';
 
 const copy=structuredClone;
 const MAX_STEPS=512;
@@ -64,7 +65,7 @@ function runOne(catalog,g,owner,command,{internal,revision}){
     }
     case 'M05':{
       const r=reduceVillage(g.village,{progress:g.progress,roster:g.roster,defense:g.defense,
-        bond:bondProjection(g.relationship),receipt:false},command,port);
+        bond:bondProjection(g.relationship),questsOpen:questsOpen({cyc:g.progress.cyc,story:{seen:g.scene.seen}}),receipt:false},command,port);
       if(!r.ok)fail(r,owner,command);
       g.village=r.village;return {steps:r.steps,events:r.events,outcome:r.outcome};
     }

@@ -16,17 +16,17 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,413);
- assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily','user-approved-2026-12-27-bangul','user-approved-2026-12-27-bond-repeat'].includes(e.source.approval)));
+ assert.equal(defs.length,415);
+ assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily','user-approved-2026-12-27-bangul','user-approved-2026-12-27-bond-repeat','pending-user-merge-2026-12-28'].includes(e.source.approval)));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
   assert.ok(d.data.frames.every(f=>f.visual.background||f.visual.cg));
  }
  for(const id of ['narrative-scene:prologue','narrative-scene:c1p02_ep0','narrative-scene:br_p03_city_entry','narrative-scene:br_p04_forest_entry','narrative-scene:br_p05_volcano_entry','narrative-scene:c1p06_ep1'])
   assert.ok(defs.some(d=>d.id===id),id);
- for(const id of ['br_cat_discover','br_sprite_discover','br_puppy_discover'])
+ for(const id of ['br_cat_discover','br_sprite_discover','br_puppy_discover','br_eutteum_discover'])
   assert.ok(defs.some(d=>d.id==='narrative-scene:'+id),id);
- for(const id of ['br_mungchi_discover','br_newt_discover','br_eutteum_discover'])
+ for(const id of ['br_mungchi_discover','br_newt_discover'])
   assert.ok(!defs.some(d=>d.id==='narrative-scene:'+id),id);
  const first=manifest.entries.find(e=>e.id==='prologue'),firstDef=defs.find(d=>d.id==='narrative-scene:prologue');
  const rows=parseSource(sourceBlock(read(first.source.path),first),first,manifest.voices);
@@ -44,9 +44,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 413 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 415 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,413);
+ assert.equal(manifest.entries.length,415);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -117,7 +117,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2232);
+ assert.equal(frames.length,2259);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -270,7 +270,12 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  assert.doesNotMatch(t('br_p06_empty_costume'),/빈 탈|안은 비어|쓰러지고 탈/);
  assert.match(t('c1p06_empty_costume_after'),/안은 비어 있(?:다|었다)/);
  assert.equal(value('c1p06_empty_costume_after','max-cleared-level'),115);
- assert.ok(s('c1p06_empty_costume_after').priority<s('ending1').priority&&s('ending1').priority<s('c1p06_ep9').priority);
+ assert.ok(s('c1p06_empty_costume_after').priority<s('ending1').priority&&s('ending1').priority<s('br_eutteum_discover').priority&&s('br_eutteum_discover').priority<s('c1p06_ep9').priority);
+ // The pierce ammo opens with the ending, so the one who brings it must be there. Support opens at the C02 departure, not here.
+ assert.equal(s('br_eutteum_discover').trigger,'ending');assert.match(t('br_eutteum_discover'),/선물이야[\s\S]*관통탄/);
+ assert.doesNotMatch(t('c1p06_ep9'),/같이 나갈 수 있어/);
+ // Jjallang says why she stays, and C02 picks up from the same sign.
+ assert.match(t('c1p06_empty_costume_after'),/치우고 갈게[\s\S]*팻말을 뒤집었다/);
  // Bingsu's two C01 hints are the ones C02 answers. The gap in the radio log had no answer, so it stays out.
  assert.doesNotMatch(t('dawn1_2'),/무전 기록|대침식|돌아봤다/);
  assert.match(t('boss_p02_l15'),/교대 왔다!.*……교대 아니야/s);

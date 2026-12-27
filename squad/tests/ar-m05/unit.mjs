@@ -162,6 +162,7 @@ test('M05 all 60 approved quest predicates use complete terminal facts and rejec
  const f=terminal(perfect);
  assert.equal(questDecision(state,board,campaign(4,f),port(w)).earned,true);
  assert.equal(questDecision(state,board,campaign(4,f,{prevStars:1}),port(w)).earned,false);
+ assert.equal(questDecision(state,{...board,questsOpen:false},campaign(4,f),port(w)).earned,false,'nobody has asked for anything yet');
 });
 test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
  const result={runId:'q27',mode:{kind:'learning',cycle:2,level:27,tag:'normal'},outcome:'won',

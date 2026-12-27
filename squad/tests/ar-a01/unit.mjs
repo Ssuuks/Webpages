@@ -881,7 +881,7 @@ test('C1 later anchors: scoped cards, first-clear scenes and no C2 reveal',async
   assert.ok(productFrames('join_newt').some(l=>l.text.includes('마을까지 제대로 보내려면 안쪽 설비를 되찾아야')));
   assert.ok(productFrames('confession').some(l=>l.text.includes('하루')));
   assert.ok(!productFrames('ending1').some(l=>l.text.includes('부활')));
-  assert.equal(productScene('br_eutteum_discover'),undefined); // C1-END candidate remains draft/HOLD.
+  assert.ok(productScene('br_eutteum_discover')); // 2026-12-28: the pierce gift now has its giver at the C1 ending.
 });
 test('C1 115 victory and original ending ID are the only owner path to the ending',async()=>{
   const {sceneNow}=await import('../../assets/app/commands.js');
@@ -909,6 +909,9 @@ test('C1 115 victory and original ending ID are the only owner path to the endin
   assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'ENDING_SCENE_PENDING');
   ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
   assert.equal(app.game().scene.history[id].skipped,true);
+  const gift='narrative-scene:br_eutteum_discover';
+  assert.equal(sceneNow(app.catalog,app.game()).nextId,gift);
+  await finishScene(app,gift,'eutteum-gift',true);
   assert.equal(sceneNow(app.catalog,app.game()).nextId,'narrative-scene:c1p06_ep9');
   const grant=ok(await app.dispatch({type:'campaign.ending',cycle:1}));
   assert.ok(grant.value.parts>0);

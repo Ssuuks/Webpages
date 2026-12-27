@@ -6,9 +6,9 @@ battle_row: "전열"
 v3_growth_role: "공격형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 67
+c01_scene_count: 68
 c02_regions: ["C02-P01","C02-P03","C02-P04","C02-P05","C02-P06"]
-c02_scene_count: 9
+c02_scene_count: 10
 join_kind: "clear"
 join_at: 5
 support_eligible: true
@@ -53,12 +53,12 @@ hd3_status: "제품 HD3 등록"
 - C1-P03 (5장면) · `br_p03_city_entry` · [원고](../../../../lore/SCENARIO.md)
 - C1-P04 (13장면) · `br_sprite_discover` · [원고](../../cast/sprite.md)
 - C1-P05 (6장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
-- C1-P06 (8장면) · `br_p06_empty_costume` · [원고](../../../../lore/SCENARIO.md)
+- C1-P06 (9장면) · `br_eutteum_discover` · [원고](../../cast/eutteum.md)
 
 ## C02 제품 서사 근거
 
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
-- [C02-P01](../objects/phases/c02-p01.md) (2장면) · `dawn2_1` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P01](../objects/phases/c02-p01.md) (3장면) · `prologue2` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P03](../objects/phases/c02-p03.md) (1장면) · `c02p03_kong` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P04](../objects/phases/c02-p04.md) (1장면) · `c02p04_evidence` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P05](../objects/phases/c02-p05.md) (2장면) · `c02p05_guest` · [원고](../../../../lore/SCENARIO.md)

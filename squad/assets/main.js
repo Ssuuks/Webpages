@@ -85,7 +85,7 @@ const SKILL_FACE_CROP = Object.freeze({
 import { upgState, heroLimitOf, townPop, townPopInfo, townStageInfo, dayPhase } from './town.js';
 import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
 import { createTownView, villageMenus, villageGroups, recordTabs, recordTitle, pastStoryGroups, campfirePastRecords, HOME } from './townview.js';
-import { canSup, supLv, deckIds, resForRun, runSig, lapPick, sigLine, leadStar, joined as mateJoined } from './mates.js';
+import { canSup, supportOpen, supLv, deckIds, resForRun, runSig, lapPick, sigLine, leadStar, joined as mateJoined } from './mates.js';
 import { createMatesView, joinCardQuote } from './matesview.js';
 import { createTrainingView } from './trainingview.js';
 import { fillBottomNav } from './bottomnav.js';
@@ -1875,7 +1875,7 @@ async function confirmJoin() {
 }
 
 /* ---------- 지원(단계 3 — 덱의 지원 칸, 판에는 지금 펫 자리로: 성 s = 펫 Lv 2s) ---------- */
-const petOpen = () => endlessOpen();
+const petOpen = () => endlessOpen() && (supportOpen(data) || endlessParam);
 /* 출격하는 지원(열린 칸까지 · 지원 솜씨가 있는 합류한 동료) — 첫 칸이 판의 s.pet */
 function petsForRun() {
   if (!petOpen()) return [];
@@ -1990,6 +1990,7 @@ async function openEndingScreen(c) {
     ['잡은 보스', `${st.bossKills | 0}`],
     ['최대 병력', `${fmtN(Math.floor(st.maxN) || 0)}명`],
   ];
+  if(c===1 && firstEnding && endingResult.ok)lines.push(['새 탄종 열림','관통탄 · 으뜸의 선물']);
   if(c===2 && firstEnding && endingResult.ok){
     if(ownedHero('eutteum') && canSup(data,'eutteum'))lines.push(['으뜸 합류','대장 · 지원']);
     if(ownedHero('click'))lines.push(['딸깍 · 전 판 ★★★','대장']);
