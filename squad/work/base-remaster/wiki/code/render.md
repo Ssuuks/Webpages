@@ -68,7 +68,8 @@
 | `lensOpt` | 공개 |  | 카메라 맞춤(순수 함수) |
 | `muzzleLean` | 공개 |  |  |
 | `muzzleOn` | 공개 |  |  |
-| `nativeFoeIdleFrame` | 공개 |  | Presentation-only idle loops: use the first three held poses on an ordinary atlas, or the eight walk-only… |
+| `nativeBandPose` | 공개 |  | Presentation-only idle loops: use the first three held poses on an ordinary atlas, or the eight walk-only… |
+| `nativeFoeIdleFrame` | 공개 |  |  |
 | `needFor` | 공개 |  | 그림 수 하한: 줄마다 두 장 이상(한 장으로는 양옆 끝, 특히 앞 모서리에 닿지 못한다 — 큰 좀비는 모서리에서 문다) |
 | `nextComp` | 공개 |  | 이어 가기(머뭇거림 — 한 명씩 늘고 줄 때 합치기·나누기는 많아야 한 번, 늘 n이 움직인 쪽으로): 이전 구성에서 병사만 더하고 뺀다 |
 | `packFillers` | 공개 |  |  |

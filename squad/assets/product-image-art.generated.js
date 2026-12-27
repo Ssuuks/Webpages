@@ -207,6 +207,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.pix.native-actors.boss-named-snow-8x1": "./assets/pix/native-actors/boss-named-snow-8x1.png",
   "product.assets.pix.native-actors.boss-named-snow-king-8x1": "./assets/pix/native-actors/boss-named-snow-king-8x1.png",
   "product.assets.pix.native-actors.enemy-bomb-8x1": "./assets/pix/native-actors/enemy-bomb-8x1.png",
+  "product.assets.pix.native-actors.enemy-band-drum-8x1": "./assets/pix/native-actors/enemy-band-drum-8x1.png",
+  "product.assets.pix.native-actors.enemy-band-walk-8x1": "./assets/pix/native-actors/enemy-band-walk-8x1.png",
   "product.assets.pix.native-actors.enemy-brute-8x1": "./assets/pix/native-actors/enemy-brute-8x1.png",
   "product.assets.pix.native-actors.enemy-cannon-8x1": "./assets/pix/native-actors/enemy-cannon-8x1.png",
   "product.assets.pix.native-actors.enemy-cart-8x1": "./assets/pix/native-actors/enemy-cart-8x1.png",
