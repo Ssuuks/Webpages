@@ -7,7 +7,7 @@ import {createCampaignSession,mainStoryLevel,restoreCampaignSession} from '../..
 import {createRaidSession} from '../../assets/battle/raid-session.js';
 import {C01_FIRST,C01_SCENES,c01Growth,c01Map,c01News,c01Troops,prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from '../../assets/mode/campaign-stage-definition.js';
-import {MAP_TYPES,buildMap,mapRecipe} from '../../assets/mode/map-types.js';
+import {MAP_TYPES,buildMap,mapPlan,mapRecipe} from '../../assets/mode/map-types.js';
 import {C1_LEVELS,P01_END,isC1NamedEncounter,isWorldEnd} from '../../assets/c1.js';
 import {BOSS_GAP,ROAD,START_N,buildRaid,newRaid,coinsFor,levelTag,prepareLevel,stageTag,starGoals} from '../../assets/core.js';
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
@@ -132,10 +132,22 @@ test('story stages of the first region are not won by standing still either',()=
 test('a stage may give its boss a heavier blow; other stages keep the definition',()=>{
   const arena=L=>{const level=prepareCampaignStageDefinition(L);return createCampaignSession({content,level,runId:'atk:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,start:32}).checkpoint().battle.config.mode.arena;};
   // APPROVED-DIFF 2026-12-26: L70's boss hits harder now that its road is easier and 산탄총 counts bosses apart; L70 12 → 13 and L90 14 → 12 now that the boss comes down.
-  assert.deepEqual([70,90,105].map(L=>arena(L).attack),[13,12,22]);
+  // APPROVED-DIFF 2026-12-26 (v2.151.0): L90 12 → 16, since its road is easier and more troops reach the boss (CD-BAL §3.20).
+  assert.deepEqual([70,90,105].map(L=>arena(L).attack),[13,16,22]);
   assert.equal('attack' in arena(71),false);
   const level={...prepareCampaignStageDefinition(90),bossAttack:-1};
   assert.throws(()=>createCampaignSession({content,level,runId:'bad',biome:'lava',bossGap:BOSS_GAP,start:32}),/arena/);
+});
+test('the two waves behind an early ÷2 row are lighter; a late ÷2 row and roads without one keep their foes',()=>{
+  const hp=(level,z0,z1)=>level.foes.filter(f=>f.z>z0&&f.z<z1).reduce((n,f)=>n+f.hp,0);
+  for(const [L,row] of [[17,0],[90,0],[40,1],[82,2],[43,5]]){
+    const {recipe,options}=c01Map(L),shell=structuredClone(levels[L-1]),plain=buildMap(recipe,shell,{...options,afterHalf:[]}),eased=buildMap(recipe,shell,options);
+    assert.equal(plain.rows.findIndex(r=>r.cells.some(c=>c.op==='div')),row,'L'+L);
+    const waves=mapPlan(recipe).filter(b=>b.kind==='wave'&&b.z>plain.rows[row].z).slice(0,2),share=waves.map(b=>hp(eased,b.z,b.z+b.len+12)/hp(plain,b.z,b.z+b.len+12));
+    if(row<3)assert.ok(share.length===2&&Math.abs(share[0]-.4)<.05&&Math.abs(share[1]-.7)<.05,`L${L} ${share}`);
+    else assert.deepEqual(eased.foes.map(f=>f.hp),plain.foes.map(f=>f.hp),'L'+L);
+    assert.equal(hp(eased,0,plain.rows[row].z),hp(plain,0,plain.rows[row].z),'before the row nothing changes, L'+L);
+  }
 });
 test('the sniper cage first stands on the stage after the captain with the long gun joins (#679 order)',()=>{
   const cages=Array.from({length:115},(_,i)=>i+1).filter(L=>prepareCampaignStageDefinition(L).props.some(p=>p.reward?.k==='sniper'));
