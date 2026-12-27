@@ -133,6 +133,18 @@ export const visualClip = (visual, resolve) => (visual?.cgMotion ? resolve(visua
 // A new visual is decoded off-stage and swapped in whole, so the stage never flashes empty between beats.
 // Waiting is capped; a slow image then appears on its own as before.
 const SWAP_WAIT = 1200, MOTION_WAIT = 2500, LOADING_AFTER = 150, LOADING_OVER = 400, PEEK_AHEAD = 3, MOTION_SCAN = 80;
+/** 저장/진행 거절의 원인은 사용자에게 필요한 다음 행동만 안내한다. */
+export function vnCommandErrorMessage(result) {
+  switch(result?.code) {
+    case 'read-only': return '다른 탭에서 진행 중이에요. 한 탭만 남기고 새로고침해 주세요.';
+    case 'stale-writer': return '다른 탭에서 진행이 바뀌었어요. 새로고침해 주세요.';
+    case 'STALE_CAMP': return '이미 지난 대화예요. 나중에를 눌러 돌아가세요.';
+    case 'quota': return '저장 공간이 부족해요. 공간을 확보한 뒤 다시 시도해 주세요.';
+    case 'permission': return '브라우저에서 저장을 허용한 뒤 다시 시도해 주세요.';
+    case 'damaged': return '저장을 읽지 못했어요. 세이브 관리에서 확인해 주세요.';
+    default: return '진행하지 못했어요. 다시 시도해 주세요.';
+  }
+}
 /** 이야기 화면(대사 · 인물 · 자동 · 기록 · 건너뛰기)을 만들어 붙인다. */
 export function mountVN(root, {read, send, resolve, name, color = () => null, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, transformVisual = visual => visual, peek = null}) {
   root.classList.add('vn');
@@ -502,9 +514,9 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     pending=true;status.textContent='';render();
     try{
       const r=await send({type,id:a.occurrenceId,sessionId:a.sessionId,cursor:a.cursor,...extra});
-      if(!destroyed && !r?.ok){stopAuto();status.textContent='진행하지 못했어요. 다시 시도해 주세요.';}
+      if(!destroyed && !r?.ok){stopAuto();status.textContent=vnCommandErrorMessage(r);}
     }catch{
-      if(!destroyed){stopAuto();status.textContent='진행하지 못했어요. 다시 시도해 주세요.';}
+      if(!destroyed){stopAuto();status.textContent=vnCommandErrorMessage();}
     }finally{
       if(!destroyed){
         pending=false;render();
