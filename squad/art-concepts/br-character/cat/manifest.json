@@ -1818,5 +1818,286 @@
     "approvedDate": "2026-12-18",
     "productApplied": false,
     "note": "석궁 전투 정면의 얼굴·머리통이 도트 정본. 후면 8프레임을 포함한 최신 3종 SD 세트가 도트화 입력. 기존 투명 Master/Clean의 다른 용도 및 제품 연결은 유지."
+  },
+  "bondCgCanon": {
+    "status": "APPROVED_CANONICAL_ART_REFERENCE",
+    "date": "2026-12-27",
+    "userDecision": "2026-12-27 사용자가 쪽지 인연 5장 #740 교체 지시",
+    "scope": "쪽지 인연 원화 및 제품 파생본",
+    "productApplied": true,
+    "referenceOnly": false,
+    "rule": "사용자 원본을 v02에 그대로 보존. 기존 제품 ID·서사·공개 조건 보존. 900×1600 WebP, 제공된 초점·색·구도 유지.",
+    "entries": [
+      {
+        "sceneId": "br_cat_bond_01",
+        "variant": "cat-bond01",
+        "title": "완벽한 배식",
+        "file": "../../bond-cg/v02/br_cat_bond_01-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 698287,
+        "sha256": "2c5d856fa7083805b67b88c9555b2e14cd0d6b9f35a7fafd519cfb0b5b971d14",
+        "gitBlobSha": "5788de5e90a1d0b1a10d1efa0a80620f57b478c2",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_cat_bond_01-v01.webp",
+          "recordId": "br_cat_bond_01",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-cat-bond01.webp",
+          "mime": "image/webp",
+          "bytes": 348130,
+          "sha256": "fccc26ed0483d97cb3ae5faf166bbfbb32cf16f796570481a5ae0aafbc24c2a9",
+          "gitBlobSha": "8df94f4920c69e49d82546e70e653206955ec33e",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_cat_bond_01.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-cat-bond01.webp",
+          "sourceSha256": "2c5d856fa7083805b67b88c9555b2e14cd0d6b9f35a7fafd519cfb0b5b971d14",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 436982,
+          "sha256": "4a1d312f11d81951530f7283bf228132b09b2b761e98c5f38ea35e69c869b683",
+          "gitBlobSha": "7309272ff1e1c32e77f55983eb29cf940c16f4ff",
+          "psnrDbVsResampledCrop": 40.99,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_cat_bond_02",
+        "variant": "cat-bond02",
+        "title": "업무 참고 자료",
+        "file": "../../bond-cg/v02/br_cat_bond_02-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          900,
+          1600
+        ],
+        "mode": "RGB",
+        "bytes": 491280,
+        "sha256": "2ea004df147ac4b996990e37b80ba9f579ef9d5ceb6b4fcb64c6f80e6b49f87c",
+        "gitBlobSha": "add5d90b8f9c5ef8ef41f6004b949998cd96e156",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_cat_bond_02-v01.webp",
+          "recordId": "br_cat_bond_02",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-cat-bond02.webp",
+          "mime": "image/webp",
+          "bytes": 167286,
+          "sha256": "8da31651e79382c786c97201719206f31b9499ce0f6f1497e413419eec5a5848",
+          "gitBlobSha": "db72632ca5b74d6ad8b6462220973ddfaa87bcf7",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_cat_bond_02.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-cat-bond02.webp",
+          "sourceSha256": "2ea004df147ac4b996990e37b80ba9f579ef9d5ceb6b4fcb64c6f80e6b49f87c",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            900.0,
+            1600.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 423810,
+          "sha256": "c938d700ab3927ddc315dc507b134c2be93fab9f4f73a5f54946a5cd04820381",
+          "gitBlobSha": "b7ed2191f2f7ee8dec39b739839ef0a143dd3d4e",
+          "psnrDbVsResampledCrop": 42.02,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_cat_bond_03",
+        "variant": "cat-bond03",
+        "title": "회의가 즐거운 이유",
+        "file": "../../bond-cg/v02/br_cat_bond_03-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 479113,
+        "sha256": "8986fc9aac5689ae9a840942a5b98cad64d5cad52113c4c618c1c085c08166cf",
+        "gitBlobSha": "5d43d8204c1bb6908022cdd4412db845f2709516",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_cat_bond_03-v01.webp",
+          "recordId": "br_cat_bond_03",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-cat-bond03.webp",
+          "mime": "image/webp",
+          "bytes": 262916,
+          "sha256": "73eddd45c5cf95adeef9f398be67861f7e1dfb1a199884159ab73feb14d0dfa1",
+          "gitBlobSha": "d9322d2ddfeaaef0e3d01e9c54130740995edaf0",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_cat_bond_03.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-cat-bond03.webp",
+          "sourceSha256": "8986fc9aac5689ae9a840942a5b98cad64d5cad52113c4c618c1c085c08166cf",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 291146,
+          "sha256": "7432e07a1c945025e29dd98e457c7146a1d88f5e6c0fde28cff4a906fcea71bc",
+          "gitBlobSha": "ecacd61a44a900cef22b08a2e9c2442fe8edd43e",
+          "psnrDbVsResampledCrop": 43.21,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_cat_bond_04",
+        "variant": "cat-bond04",
+        "title": "계획에 없던 소풍",
+        "file": "../../bond-cg/v02/br_cat_bond_04-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 803220,
+        "sha256": "9808c52e7e96c0c05580620bdb7d225cd76cdfbf6c54efd994963115a32736a0",
+        "gitBlobSha": "03c3a2e2f231bb40fc776b39e8320854f7df8320",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_cat_bond_04-v01.webp",
+          "recordId": "br_cat_bond_04",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-cat-bond04.webp",
+          "mime": "image/webp",
+          "bytes": 384116,
+          "sha256": "11c17e4b1fa4bf3924849116d324c3dbbd1087d0881858bec7292524c94d5065",
+          "gitBlobSha": "f16734681ead50bde633e21b9d878ecced67a731",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_cat_bond_04.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-cat-bond04.webp",
+          "sourceSha256": "9808c52e7e96c0c05580620bdb7d225cd76cdfbf6c54efd994963115a32736a0",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 488050,
+          "sha256": "3191cc734c9a616835ff653076b0c4c2efa57310f1f93612cd353aeed31fff93",
+          "gitBlobSha": "fb896db6fd2cb3d2f5865ad3792283c7442db495",
+          "psnrDbVsResampledCrop": 38.87,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      },
+      {
+        "sceneId": "br_cat_bond_05",
+        "variant": "cat-bond05",
+        "title": "공동 기획자",
+        "file": "../../bond-cg/v02/br_cat_bond_05-v02.jpg",
+        "status": "ADOPTED",
+        "referenceOnly": false,
+        "productApplied": true,
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "mode": "RGB",
+        "bytes": 600443,
+        "sha256": "9fd83646677d6e83f4ae4b1b83c69c696180c9460ee0abce36b30cc6aa05c2aa",
+        "gitBlobSha": "f9045fca5696648cc9d5d85ea36a5566e0152200",
+        "encoding": "JPEG exact user attachment",
+        "verification": "사용자 첨부 원본 바이트 보존, 추가 블러/재생성 없음",
+        "supersededSource": {
+          "path": "squad/art-concepts/bond-cg/v01/br_cat_bond_05-v01.webp",
+          "recordId": "br_cat_bond_05",
+          "commit": "44bc6b07e588a518e864d425b4951c6502b06771"
+        },
+        "supersededProduct": {
+          "path": "squad/assets/town/story-cat-bond05.webp",
+          "mime": "image/webp",
+          "bytes": 204696,
+          "sha256": "e865facb7215308826a89ae8bd154bf68af2f72f27e3c22eca3f94f471bf6ba6",
+          "gitBlobSha": "a2f6491214effb89c0fd1be4384ed16b1f44944d",
+          "width": 900,
+          "height": 1600
+        },
+        "productAssetKey": "scene.br_cat_bond_05.cg.main",
+        "productDerivative": {
+          "path": "squad/assets/town/story-cat-bond05.webp",
+          "sourceSha256": "9fd83646677d6e83f4ae4b1b83c69c696180c9460ee0abce36b30cc6aa05c2aa",
+          "nativeCrop": [
+            0.0,
+            0.0,
+            1080.0,
+            1920.0
+          ],
+          "dimensions": [
+            900,
+            1600
+          ],
+          "format": "WebP quality 95",
+          "bytes": 371494,
+          "sha256": "a41dacc0ef1c07015c64acd1f4da99c2128cfea7591a0649868b58fe9544f06d",
+          "gitBlobSha": "b2255c7204446f31823f2b574b483a1149e0dc92",
+          "psnrDbVsResampledCrop": 41.99,
+          "method": "비율 보존 중앙 9:16 크롭 → Lanczos 900×1600; 기존 초점 유지"
+        }
+      }
+    ]
   }
 }

@@ -25,32 +25,5 @@
     "changedBeforeEncoding": 0,
     "protectedPSNR": 43.37,
     "protectedMAE": 1.131
-  },
-  "cat-bond01": {
-    "bytes": 348130,
-    "sha256": "fccc26ed0483d97cb3ae5faf166bbfbb32cf16f796570481a5ae0aafbc24c2a9",
-    "gitBlobSha": "8df94f4920c69e49d82546e70e653206955ec33e",
-    "protectedPixels": 1132262,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 44.8,
-    "protectedMAE": 0.945
-  },
-  "cat-bond03": {
-    "bytes": 262916,
-    "sha256": "73eddd45c5cf95adeef9f398be67861f7e1dfb1a199884159ab73feb14d0dfa1",
-    "gitBlobSha": "d9322d2ddfeaaef0e3d01e9c54130740995edaf0",
-    "protectedPixels": 989493,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 44.73,
-    "protectedMAE": 0.865
-  },
-  "cat-bond04": {
-    "bytes": 384116,
-    "sha256": "11c17e4b1fa4bf3924849116d324c3dbbd1087d0881858bec7292524c94d5065",
-    "gitBlobSha": "f16734681ead50bde633e21b9d878ecced67a731",
-    "protectedPixels": 468314,
-    "changedBeforeEncoding": 0,
-    "protectedPSNR": 41.99,
-    "protectedMAE": 1.247
   }
 }
