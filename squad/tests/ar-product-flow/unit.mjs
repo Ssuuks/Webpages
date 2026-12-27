@@ -365,11 +365,24 @@ test('plaza talk and campfire go through N02 with the bond change and its notice
   assert.equal(talk.ok, true, JSON.stringify(talk));
   assert.equal(rev(), r0 + 1, 'one commit for talk, bond and notice');
   assert.notEqual(JSON.stringify(sq.village.bond(id)), b0, 'bond changed');
+  // Talking commits N02 first; a new daily scene then enqueues/starts asynchronously
+  // under N01. Loading its newly assigned art can outlast a fixed settle().
+  // Finish that separate player-visible scene before measuring a second N02 action.
+  if (talk.skipSpeak) {
+    for (let i = 0; i < 80 && el('scrStory').hidden; i++) await settle(100);
+    assert.equal(el('scrStory').hidden, false, 'the first talk opens its daily scene or replay');
+    assert.ok(await clearOverlays(), 'the first daily scene can be closed');
+    for (let i = 0; i < 80 && (sq.app.game().app.sceneSession || !el('scrStory').hidden); i++) await settle(100);
+    assert.equal(sq.app.game().app.sceneSession, null, 'the first scene has finished saving');
+    assert.equal(el('scrStory').hidden, true, 'the player has returned from the first scene');
+  }
   await settle();   // the talk marks its own bond news as read
-  const r1st = rev(), again = await sq.village.tapPlaza(id);
+  const r1st = rev(), b1st = JSON.stringify(sq.village.bond(id)), again = await sq.village.tapPlaza(id);
   t.diagnostic('second tap same day: ' + JSON.stringify(again));
   await settle();
   assert.equal(again.ok, false);
+  assert.equal(again.code, 'BLOCKED');
+  assert.equal(JSON.stringify(sq.village.bond(id)), b1st, 'second tap does not grant bond again');
   assert.equal(rev(), r1st, 'second tap same day commits nothing');
   await clearOverlays();
 

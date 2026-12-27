@@ -2663,6 +2663,516 @@
           }
         }
       }
+    },
+    "thighExpressionCanon": {
+      "status": "APPROVED_CANONICAL_ART_REFERENCE",
+      "approval": "2026-12-27 09:55 KST 사용자 허벅지선 GIF 5종 완본 승인",
+      "staticSourceField": "thighExpressionCanon",
+      "defaultGenerationReference": "base",
+      "productApplied": false,
+      "rule": "허벅지선 모션 정본은 해당 5종 v01; 전신 모션의 크롭 파생이 아닌 각 정지 원화 기반 새 생성. 승인 무손실 원본은 Drive, 저장소는 효율화 q92 WebP 참조. 기존 제품 적용과 상반신 모션은 유지.",
+      "expressions": {
+        "base": {
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "sourceStill": {
+            "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-canon.webp",
+            "sourceSha256": "75f51917fd99f9e3fe51e19d03eda7c9920aab828c5a8b921649e6ec08ded499",
+            "nativeCrop": [
+              0,
+              0,
+              919,
+              1340
+            ],
+            "scale": 0.7417910447761195,
+            "placement": [
+              171,
+              30
+            ],
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "sha256": "061b5f1c31b3e22154610744e054bb7f4b37e7f570b3f80476b3167aaa535f5b",
+            "bytes": 632174,
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-base-v09-canon.webp",
+            "gitBlobSha": "8106308c677e6b798d49f00e408dabaf542a6cd3",
+            "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+          },
+          "generator": "Google Gemini",
+          "generationSession": "75d566f5ab83279d",
+          "raw": {
+            "entry": "base-raw.gif",
+            "sha256": "7c242b04ae8f2a3a6d29879d0bb634a0883d0088dc72f0a8075eb3cb4720b199",
+            "bytes": 2345447,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            },
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "durationMs": 3000
+          },
+          "approvedLossless": {
+            "entry": "base-thigh-v01.webp",
+            "sha256": "8b528150c49aaef3d57f2ee107b300ecacc39c632280defc0a656f3224ba84d8",
+            "bytes": 2277510,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "reviewGif": {
+            "entry": "base-thigh-v01.gif",
+            "sha256": "cda3b64edee77d3e9e0d46758910e627cc1fb97b963b077855cec3f78cc05011",
+            "bytes": 1597166,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-base-v09-motion-v01-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "bytes": 1164026,
+            "sha256": "4625d8c599b841bb45c7677a35a902f07eb61eae811a03fb8e70f10cde3215b5",
+            "gitBlobSha": "4e38a274dfab09c56bb474461a801c13eb5c4f10",
+            "dimensions": [
+              360,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 31.3,
+              "visualComparison": "PASS"
+            }
+          },
+          "cropFromRaw": [
+            110,
+            0,
+            470,
+            360
+          ],
+          "postProcess": "고정 정사각 캐릭터 구도 크롭(프레임별 캐릭터 범위 내, 확대 없음); 크로마키·머리카락 잔녹색 보정 및 얇은 흑갈색 외곽선. 원본 GIF 전체 보존.",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": []
+        },
+        "happy": {
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "sourceStill": {
+            "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-happy-v09-canon.webp",
+            "sourceSha256": "49e52bf3b35d588ce2286b5d269dde7e65d89602bc83966add3d5c137d314573",
+            "nativeCrop": [
+              0,
+              0,
+              1027,
+              1345
+            ],
+            "scale": 0.7390334572490707,
+            "placement": [
+              132,
+              30
+            ],
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "sha256": "ab62da4a1910dab5f9a5b687e9c7b66c5a742dcd7aa7457efad16d2a84217e89",
+            "bytes": 670722,
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-happy-v09-canon.webp",
+            "gitBlobSha": "ebf1a470abcf0209b8764b047d84d86c00833a1d",
+            "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+          },
+          "generator": "Google Gemini",
+          "generationSession": "874140f9b2781f1d",
+          "raw": {
+            "entry": "happy-raw.gif",
+            "sha256": "65ee5d633c9d0d1962b80a0494b6843fdb3ab1c20ea41e57281167e3f15efef9",
+            "bytes": 2266115,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            },
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "durationMs": 3000
+          },
+          "approvedLossless": {
+            "entry": "happy-thigh-v01.webp",
+            "sha256": "18c26915c8f043b83932990942e59dc9d88b834572175742090c6bed24947265",
+            "bytes": 2059908,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "reviewGif": {
+            "entry": "happy-thigh-v01.gif",
+            "sha256": "abe64d38721832152b9265fb5156a2a3e46d2659d0c5b162e4bd61d2e97cc7c1",
+            "bytes": 1690308,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-happy-v09-motion-v01-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "bytes": 1214280,
+            "sha256": "8d0c11de7029ae81e299ee3f7ba6225210d67c1e68a4cd542769f839b65b918e",
+            "gitBlobSha": "3c3af2d4e9370bad211117ecec330d07212576bd",
+            "dimensions": [
+              360,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 31.28,
+              "visualComparison": "PASS"
+            }
+          },
+          "cropFromRaw": [
+            137,
+            0,
+            497,
+            360
+          ],
+          "postProcess": "고정 정사각 캐릭터 구도 크롭(프레임별 캐릭터 범위 내, 확대 없음); 크로마키·머리카락 잔녹색 보정 및 얇은 흑갈색 외곽선. 원본 GIF 전체 보존.",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": []
+        },
+        "sad": {
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "sourceStill": {
+            "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-sad-v09-canon.webp",
+            "sourceSha256": "60f240cb11e7bf41c7ec11d2f4270fc70e0b1a045b9fb8028161701267961d2b",
+            "nativeCrop": [
+              0,
+              0,
+              794,
+              1385
+            ],
+            "scale": 0.7176895306859206,
+            "placement": [
+              227,
+              30
+            ],
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "sha256": "8d6579729f211eb63dd2842170a43cd10c8ff70f3b4138215b811e5691034bc4",
+            "bytes": 518546,
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-sad-v09-canon.webp",
+            "gitBlobSha": "72657b5f156209ef07794f49e1de818c14498d9d",
+            "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+          },
+          "generator": "Google Gemini",
+          "generationSession": "89874055cbd4cb56",
+          "raw": {
+            "entry": "sad-raw.gif",
+            "sha256": "b83c0f53878e987cc1a5359b782957c2874eaaa761bf84dd70e66904c3865e62",
+            "bytes": 1669004,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            },
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "durationMs": 3000
+          },
+          "approvedLossless": {
+            "entry": "sad-thigh-v01.webp",
+            "sha256": "79994e58a57227abc5e724e84a9a7dba8c2cf4c67c7907cb41a865994b2f16b4",
+            "bytes": 2183466,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "reviewGif": {
+            "entry": "sad-thigh-v01.gif",
+            "sha256": "cdace879b3bfe13d2fe5c68b86b01ae82e5a4291131eff6bb61b5a12289cc13b",
+            "bytes": 1359721,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-sad-v09-motion-v01-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "bytes": 913608,
+            "sha256": "d21d22587eb7b58b421e1d2ccc92ebcd7b784d7d9135dfb3cea5f348c2c5a79d",
+            "gitBlobSha": "e82dcdd5628aa3a77ee1e393ed4d85bf76dcf966",
+            "dimensions": [
+              360,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 31.53,
+              "visualComparison": "PASS"
+            }
+          },
+          "cropFromRaw": [
+            112,
+            0,
+            472,
+            360
+          ],
+          "postProcess": "고정 정사각 캐릭터 구도 크롭(프레임별 캐릭터 범위 내, 확대 없음); 크로마키·머리카락 잔녹색 보정 및 얇은 흑갈색 외곽선. 원본 GIF 전체 보존.",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": []
+        },
+        "serious": {
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "sourceStill": {
+            "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-serious-v09-canon.webp",
+            "sourceSha256": "96283e9842eecd39a285705e56ff6ff591dabd61b8df7b06b5cfb896b6368cbe",
+            "nativeCrop": [
+              0,
+              0,
+              925,
+              1370
+            ],
+            "scale": 0.7255474452554744,
+            "placement": [
+              176,
+              30
+            ],
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "sha256": "39e721a15841cf76c7f99c6bd2bfc4d2a21a16b377617364aaea84a735dd30e6",
+            "bytes": 614322,
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-serious-v09-canon.webp",
+            "gitBlobSha": "04dce095aaa041355696568be44b756cc910a124",
+            "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+          },
+          "generator": "Google Gemini",
+          "generationSession": "2d0a1b3f4b3437d6",
+          "raw": {
+            "entry": "serious-raw.gif",
+            "sha256": "b94ee27138080be9dbfef72ced9623326db08b7c391bb43972c214a3df7084b6",
+            "bytes": 2069765,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            },
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "durationMs": 3000
+          },
+          "approvedLossless": {
+            "entry": "serious-thigh-v01.webp",
+            "sha256": "4fa33baf4fda8c8dd16f1147c7787f7a340a200c97ced661b1caa84cda5a5593",
+            "bytes": 2524084,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "reviewGif": {
+            "entry": "serious-thigh-v01.gif",
+            "sha256": "f77c77532eeeabe0c82b8099ffbcf3b322cc5d611a91cdf57d13e7118c3ffa97",
+            "bytes": 1571386,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-serious-v09-motion-v01-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "bytes": 1108858,
+            "sha256": "d9e1d7b74f4306b6f351482e4a473659ee312a4f83cfdff0dc9a3b763ea7ec13",
+            "gitBlobSha": "9a86ec7945c21d6b926ce0a372117d5bfc4ae4ce",
+            "dimensions": [
+              360,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 31.3,
+              "visualComparison": "PASS"
+            }
+          },
+          "cropFromRaw": [
+            116,
+            0,
+            476,
+            360
+          ],
+          "postProcess": "고정 정사각 캐릭터 구도 크롭(프레임별 캐릭터 범위 내, 확대 없음); 크로마키·머리카락 잔녹색 보정 및 얇은 흑갈색 외곽선. 원본 GIF 전체 보존.",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": []
+        },
+        "signature": {
+          "status": "APPROVED_CANONICAL_ART_REFERENCE",
+          "sourceStill": {
+            "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-signature-v09-canon.webp",
+            "sourceSha256": "0638ac98e31ada160f86ba4c9207d9c5433595dee430c192f1fb4f84b579db26",
+            "nativeCrop": [
+              0,
+              0,
+              1053,
+              1280
+            ],
+            "scale": 0.7765625,
+            "placement": [
+              103,
+              30
+            ],
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "sha256": "fa22cbbffdc358699f7b13bfbad76d969d8a566b8d00de1f46956f9c6685133e",
+            "bytes": 730030,
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-signature-v09-canon.webp",
+            "gitBlobSha": "6fdf969548af81dbabce27cbcf5a55f7e97198c8",
+            "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
+          },
+          "generator": "Google Gemini",
+          "generationSession": "b9f071e1e90d54c4",
+          "raw": {
+            "entry": "signature-raw.gif",
+            "sha256": "530a64ef5c3d43619c0863e6552d8ddbc887be2bdf96f4ca07d36e7b33706d98",
+            "bytes": 2496363,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            },
+            "dimensions": [
+              640,
+              360
+            ],
+            "frameCount": 30,
+            "durationMs": 3000
+          },
+          "approvedLossless": {
+            "entry": "signature-thigh-v01.webp",
+            "sha256": "fcc0627c77d1b91cbe52e5191a627bd9afd36e48980f50b7655d2a741f5097a8",
+            "bytes": 2198802,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "reviewGif": {
+            "entry": "signature-thigh-v01.gif",
+            "sha256": "8f7bffdc841dfcc2ac8c115530d55da8cbe2384153f077fab21429ddd45df425",
+            "bytes": 1770105,
+            "archive": {
+              "fileId": "1uE99sErO_or8YAw9PSLoVnbgFjQoByRY",
+              "filename": "iseul-v09-thigh-motion-v01-review-20261227.zip",
+              "archiveSha256": "aa79993dd8f87d990f758ae5cb866f0e5befe6b27ded3af633accac38cc8cc88",
+              "bytes": 29824683
+            }
+          },
+          "optimizedReference": {
+            "path": "squad/art-concepts/br-character/sprite/sprite-thigh-signature-v09-motion-v01-canon.webp",
+            "format": "animated WebP quality 92 / alpha 100",
+            "bytes": 1276518,
+            "sha256": "f452ec235c2f165a9bcd221ee3f768f6f0b9e325cf0efcdf415a006bbf39b05f",
+            "gitBlobSha": "949b1b9f4dde8388b732437dbee13cb25edd1934",
+            "dimensions": [
+              360,
+              360
+            ],
+            "frameCount": 30,
+            "frameDurationMs": 100,
+            "durationMs": 3000,
+            "loop": "infinite",
+            "alpha": true,
+            "verification": {
+              "alphaEveryFrameExact": true,
+              "canvasAndTimingIdentical": true,
+              "rgbPSNRdB": 30.94,
+              "visualComparison": "PASS"
+            }
+          },
+          "cropFromRaw": [
+            142,
+            0,
+            502,
+            360
+          ],
+          "postProcess": "고정 정사각 캐릭터 구도 크롭(프레임별 캐릭터 범위 내, 확대 없음); 크로마키·머리카락 잔녹색 보정 및 얇은 흑갈색 외곽선. 원본 GIF 전체 보존.",
+          "referenceOnly": true,
+          "productApplied": false,
+          "assetKeys": []
+        }
+      }
     }
   },
   "bondCgCanon": {
@@ -2936,7 +3446,7 @@
     "sourceField": "fullbodyExpressionCanon",
     "defaultGenerationReference": "base",
     "productApplied": false,
-    "rule": "허벅지선 전용 정지 원화. 기존 상반신·전신 제품 연결 유지; 허벅지선 GIF 별도 신규 생성 후 승인.",
+    "rule": "허벅지선 전용 정지 원화. 후속 허벅지선 GIF 제작/검수는 motionPilot.thighExpressionCanon. 기존 상반신·전신 제품 연결 유지; 제품 연결 별도 승인.",
     "expressions": {
       "base": {
         "sourcePath": "squad/art-concepts/br-character/sprite/sprite-fullbody-base-v09-canon.webp",
@@ -3058,6 +3568,7 @@
         "gitBlobSha": "6fdf969548af81dbabce27cbcf5a55f7e97198c8",
         "method": "승인 전신 V09 원본에서 허벅지선 크롭 후 Lanczos 축소, 1024 정사각 투명 여백. 재생성 없음."
       }
-    }
+    },
+    "motionReference": "motionPilot.thighExpressionCanon"
   }
 }
