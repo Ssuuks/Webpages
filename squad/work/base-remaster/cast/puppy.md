@@ -27,7 +27,7 @@
 ## B. 실제 능력과 계약
 | 항목 | 실제 소스와 해석 |
 |---|---|
-| 합류 | roster.js 163~170, 961, 968 및 mates.js 175~178. maxL>53, Lv1/1성, 기존 join_puppy when.join. 발견/정착 연출은 지급과 별개. |
+| 합류 | roster.js 163~170, 961, 968 및 mates.js 175~178. C2 maxL>63, Lv1/1성, 기존 join_puppy when.join. 발견/정착 연출은 지급과 별개. |
 | 흥정 | roster.js num.deal .2~.3, core.js gain 4032~4037: why='crate' 병력 증가에 반올림 배수, 연구소 crate 보정/상한 기존대로. 5396~5455 행운 길/금테/보급 중 실제 병력 획득에만 적용, 코인이나 장비 자체 배수 아님. |
 | 떨이 세일 | roster.js 168~170, core.js 6038~6061: 기본 CD16초, dur .5, q.z+22m, 현재 병력×.08~.12 nice()·최소5, 좌우 위치 clamp, HP=max(1,round(D*.5)), 사격으로 열리는 crate men, gain에서 흥정 적용. 자동 조건 run/비보스/arenaZ-q.z>32m. 레벨/공명 기존 heroV 경로, 보스에서 자동 보장 아님. |
 | 줍줍 | roster.js 277~280/302~308, mates.js supLv(성×2), core.js 3948~3979, 4192/5753. 지원 Lv1~10 확률 5~25%, 실제 1~5성은 Lv2/4/6/8/10(약 7.22~25%). 종료 승리·전멸에서 petEnd 1회(done; avg 제외), petPr 공명 확률 상한1, 발동시 1+petOver 배수(통상2, 공명 초과분 별도). main.js 2048~2052 및 3645~3646, 3728: 유효 지급일 때 코인 계산에만 적용, 정산 중복 방지 그대로. 실제 지원 편성 필요. |
@@ -70,15 +70,15 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "join_puppy"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P02 첫 출격 직전","notes":["P01 귀환 후 실제 NPC 정착과 별개. 2026-12-22 사용자 방향: 게임 지급을 이 장면에 맞춤 — C2 L15 승리로 합류하고 L16 첫 출격 전에 재생."],"flowCandidate":"H"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","anchor":"C2-P05 L63 승리 뒤","flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
-runtimeMapping: "C2-P02 첫 출격 직전 전투 합류. 실제 지급은 C2 L15 승리(c02-clear 15)."
+runtimeMapping: "C2-P05 L63 승리 뒤 전투 합류. 실제 지급은 C2 L63 승리(c02-clear 63)."
 event: "join"
 condition: "C2 approved combat grant(puppy) AND NOT seen(join_puppy)"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "C2-P02 첫 출격 직전 설계. 별·인연·선택 열람에 의존하지 않음."
+cycleLStars: "C2-P05 L63 승리 뒤 설계. 별·인연·선택 열람에 의존하지 않음."
 location: "마을 광장, 출격 보급 적재 지점"
 cast: ["narr","puppy"]
 purpose: "보급 담당에서 출격 동료로"
@@ -120,32 +120,6 @@ compactFallback: "……이번엔 내가 당겼네. 단골님, 이번엔 저도 
 
 C1 공원 재회 및 종료 반응은 마을 방문·정착·상점 접근·전투 지급과 독립. 새 적·화폐·거래·추적·이동 AI·보상·필수 CG 없음. 기존 인연 5편/모닥불 3편 원문과 조건 변경 없음.
 
-### br_puppy_settle — 새로운 손님
-
-```yaml
-sceneID: "br_puppy_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P01 구조 뒤 현실 귀환에서 마을 도착","notes":["초대 수락과 NPC 정착은 별개. 상점과 전투 소유도 별개."],"flowCandidate":"H"}
-owner: "puppy"
-status: "proposed"
-runtimeMapping: "C2-P01 현실 귀환 후 마을 도착. 진입 전 초대 수락은 SCENARIO, 정착은 이 컷 한 번."
-event: "settle"
-condition: "C1 ending1 completed AND NPC discovered(puppy) AND C2-P01 현실 귀환 및 마을 도착 AND NOT NPC settled(puppy)"
-requiredJoins: []
-requiredSeen: []
-cycleLStars: "C2-P01 종료 흐름. 별·전투 소유·선택 열람 무관."
-location: "현실 놀이공원 입구 → 마을 광장"
-cast: ["narr","puppy"]
-purpose: "공원 밖의 새로운 일상"
-conflictActionDecision: ["현실 입구에서 기다림","귀환한 부대를 만나 함께 나옴","마을 광장에 짐을 내려놓음"]
-lines: [{"who":"narr","text":"들것이 틈을 빠져나왔다. 기다리던 짤랑이 매표소 쪽을 한 번 돌아봤다."},{"who":"puppy","text":"오늘은 진짜 닫았어요. 저도 가요."},{"who":"narr","text":"마을에 닿았다. 짤랑이 광장 구석 빈자리에 짐을 내려놓았다."}]
-cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
-estimatedReadingSeconds: 22
-skipReplay: "승인 정착 사실은 열람/스킵과 독립, 다시보기 무보상. 상점/전투 지급은 별도."
-variants: "C1 종료 무렵 시작된 현실 인식 회복을 인수한다. 짤랑은 미러월드에 들어가지 않는다. 상점/전투 지급 독립."
-crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
-```
-
 ### br_puppy_bond_01 — 구조비 청구서
 
 ```yaml
@@ -158,7 +132,7 @@ event: "bond_01"
 condition: "joined(puppy) AND syncBond 순서 p>=0"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장 안전 자리 또는 초상/지문"
 cast: ["narr","puppy"]
 purpose: "구조비 청구서"
@@ -186,7 +160,7 @@ event: "bond_02"
 condition: "joined(puppy) AND syncBond 순서 p>=10"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장 안전 자리 또는 초상/지문"
 cast: ["narr","puppy"]
 purpose: "짤랑의 보물 상자"
@@ -214,7 +188,7 @@ event: "bond_03"
 condition: "joined(puppy) AND syncBond 순서 p>=30"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장 안전 자리 또는 초상/지문"
 cast: ["narr","puppy"]
 purpose: "단골 관리"
@@ -242,7 +216,7 @@ event: "bond_04"
 condition: "joined(puppy) AND syncBond 순서 p>=60 AND seen(lastline)"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장 안전 자리 또는 초상/지문"
 cast: ["narr","puppy"]
 purpose: "환불할 수 없는 표"
@@ -270,7 +244,7 @@ event: "bond_05"
 condition: "joined(puppy) AND syncBond 순서 p>=100 AND seen(ending1)"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "가게 안쪽(신규 실내 구현 없이 기존 안전 자리의 초상/지문으로 성립)"
 cast: ["narr","puppy"]
 purpose: "새로운 취미"
@@ -300,7 +274,7 @@ event: "camp"
 condition: "joined(puppy) AND campInfo.due AND 대상 puppy AND q=0"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "모닥불"
 cast: ["puppy"]
 purpose: "제일 비싼 것"
@@ -329,7 +303,7 @@ event: "camp"
 condition: "joined(puppy) AND campInfo.due AND 대상 puppy AND q=1"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "모닥불"
 cast: ["puppy"]
 purpose: "가게 이름"
@@ -358,7 +332,7 @@ event: "camp"
 condition: "joined(puppy) AND campInfo.due AND 대상 puppy AND q=2 AND seen(ending1)"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "모닥불"
 cast: ["puppy"]
 purpose: "기억하는 얼굴"
@@ -389,7 +363,7 @@ event: "plaza_visit_line"
 condition: "joined(puppy) AND plazaOpen AND 오늘 방문자=puppy"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "웃음 특가"
@@ -415,7 +389,7 @@ event: "plaza_visit_line"
 condition: "joined(puppy) AND plazaOpen AND 오늘 방문자=puppy"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "손님 많은 날"
@@ -441,7 +415,7 @@ event: "plaza_visit_line"
 condition: "joined(puppy) AND joined(mungchi) AND plazaOpen AND 오늘 방문자=puppy"
 requiredJoins: ["puppy","mungchi"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "한정 사진"
@@ -468,7 +442,7 @@ event: "plaza_visit_line"
 condition: "joined(puppy) AND joined(mungchi) AND plazaOpen AND 오늘 방문자=puppy"
 requiredJoins: ["puppy","mungchi"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "전량 매입"
@@ -495,7 +469,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "동전 세기"
@@ -521,7 +495,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "공짜 충격"
@@ -547,7 +521,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "동전 낙하"
@@ -573,7 +547,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "먼지 제거"
@@ -599,7 +573,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "shop1 열린 경우/광장"
 cast: ["puppy"]
 purpose: "진열 전문가"
@@ -625,7 +599,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "loading 또는 marketYard 열린 경우"
 cast: ["puppy"]
 purpose: "무거운 짐"
@@ -651,7 +625,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "흥정의 시작"
@@ -677,7 +651,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "shop1 열린 경우/광장"
 cast: ["puppy"]
 purpose: "가격표 검사"
@@ -703,7 +677,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "가짜 금화"
@@ -729,7 +703,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "분실물"
@@ -755,7 +729,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "장부 칸"
@@ -781,7 +755,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "특가 함정"
@@ -807,7 +781,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=3 (신규 guard HOLD)"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "단골 확인"
@@ -833,7 +807,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=3 (신규 guard HOLD)"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "새로운 기록"
@@ -859,7 +833,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=3 (신규 guard HOLD)"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "단골 몫"
@@ -885,7 +859,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=4 (신규 guard HOLD)"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "돈보다 소중한 것"
@@ -911,7 +885,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=5 AND seen(br_puppy_bond_05) (신규 guard HOLD)"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1","br_puppy_bond_05"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "하루의 일기"
@@ -937,7 +911,7 @@ event: "idle"
 condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=5 AND seen(br_puppy_bond_05) (신규 guard HOLD)"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1","br_puppy_bond_05"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "첫 영수증"
@@ -965,7 +939,7 @@ event: "optional_town_pair"
 condition: "joined(puppy) AND joined(mungchi) AND 둘 다 현장 가능·비경보 AND 안전 station"
 requiredJoins: ["puppy","mungchi"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장/열린 shop1"
 cast: ["narr","puppy","mungchi"]
 purpose: "한정판 굿즈"
@@ -991,7 +965,7 @@ event: "optional_town_pair"
 condition: "joined(puppy) AND joined(mungchi) AND 둘 다 현장 가능·비경보 AND 안전 station"
 requiredJoins: ["puppy","mungchi"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장"
 cast: ["narr","puppy","mungchi"]
 purpose: "표 검사 놀이"
@@ -1017,7 +991,7 @@ event: "pair_result"
 condition: "joined(puppy) AND joined(mungchi) AND 실제 덱 양쪽 s>=3 AND 첫 매치"
 requiredJoins: ["puppy","mungchi"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "결과 화면"
 cast: ["puppy","mungchi"]
 purpose: "사진값"
@@ -1045,7 +1019,7 @@ event: "progress"
 condition: "joined(puppy) AND 기존 해당 trigger"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 메인/마을 알림"
 cast: ["puppy"]
 purpose: "확실 경비"
@@ -1071,7 +1045,7 @@ event: "progress"
 condition: "joined(puppy) AND seen(ending1) AND 기존 해당 trigger"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 메인/마을 알림"
 cast: ["puppy"]
 purpose: "방송 인지"
@@ -1097,7 +1071,7 @@ event: "progress"
 condition: "joined(puppy) AND seen(ending1) AND 기존 해당 trigger"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 메인/마을 알림"
 cast: ["puppy"]
 purpose: "경비 소개"
@@ -1123,7 +1097,7 @@ event: "progress"
 condition: "joined(puppy) AND seen(ending1) AND 기존 해당 trigger"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 메인/마을 알림"
 cast: ["puppy"]
 purpose: "경비 귀환"
@@ -1149,7 +1123,7 @@ event: "progress"
 condition: "joined(puppy) AND seen(confession) AND 선택 반응/실제 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: ["confession"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장/초상"
 cast: ["puppy"]
 purpose: "사진 정리"
@@ -1175,7 +1149,7 @@ event: "progress"
 condition: "joined(puppy) AND seen(ending1) AND 선택 반응/실제 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장/초상"
 cast: ["puppy"]
 purpose: "창구의 손님"
@@ -1201,7 +1175,7 @@ event: "progress"
 condition: "joined(puppy) AND seen(lastline) AND 선택 반응/실제 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: ["lastline"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장/초상"
 cast: ["puppy"]
 purpose: "손님 이름"
@@ -1227,7 +1201,7 @@ event: "progress"
 condition: "joined(puppy) AND C2-P05 사고 인과 실제 공개 완료 AND 선택 반응/실제 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장/초상"
 cast: ["puppy"]
 purpose: "영업 재개 준비"
@@ -1253,7 +1227,7 @@ event: "progress"
 condition: "joined(puppy) AND seen(ending2) AND 선택 반응/실제 현장 가능·비경보"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending2"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장/초상"
 cast: ["puppy"]
 purpose: "새 손님"
@@ -1279,7 +1253,7 @@ event: "progress"
 condition: "joined(puppy) AND seen(ending2) AND 선택 반응/실제 현장 가능·비경보 AND cycle>=3"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending2"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장/초상"
 cast: ["puppy"]
 purpose: "단골 영업"
@@ -1307,7 +1281,7 @@ event: "call"
 condition: "joined(puppy) AND 기존 최초 호출"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 호출/결과/카드; 판 안 신규 글 금지"
 cast: ["puppy"]
 purpose: "출장비"
@@ -1333,7 +1307,7 @@ event: "star5"
 condition: "joined(puppy) AND 기존 5성 이벤트"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 호출/결과/카드; 판 안 신규 글 금지"
 cast: ["puppy"]
 purpose: "평생 단골"
@@ -1359,7 +1333,7 @@ event: "lead"
 condition: "joined(puppy) AND 실제 대장 결과 기본 외침"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 호출/결과/카드; 판 안 신규 글 금지"
 cast: ["puppy"]
 purpose: "흥정"
@@ -1385,7 +1359,7 @@ event: "support"
 condition: "joined(puppy) AND 실제 지원 편성/기존 표시 위치 확인"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 호출/결과/카드; 판 안 신규 글 금지"
 cast: ["puppy"]
 purpose: "짭짤한 장사"
@@ -1411,7 +1385,7 @@ event: "win"
 condition: "joined(puppy) AND 실제 대장 승리 AND s>=4"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 호출/결과/카드; 판 안 신규 글 금지"
 cast: ["puppy"]
 purpose: "장사 마감"
@@ -1438,7 +1412,7 @@ event: "shout"
 condition: "joined(puppy) AND 실제 대장 결과 AND s>=5"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 호출/결과/카드; 판 안 신규 글 금지"
 cast: ["puppy"]
 purpose: "평생 공짜"
@@ -1464,7 +1438,7 @@ event: "lose"
 condition: "joined(puppy) AND 실제 대장 패배/유효 결과"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 호출/결과/카드; 판 안 신규 글 금지"
 cast: ["puppy"]
 purpose: "빈손 귀환"
@@ -1490,7 +1464,7 @@ event: "supply"
 condition: "joined(puppy) AND 실제 일반/원정 sale 발동"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 호출/결과/카드; 판 안 신규 글 금지"
 cast: ["puppy"]
 purpose: "보급 상자"
@@ -1516,7 +1490,7 @@ event: "coin"
 condition: "joined(puppy) AND 실제 유효 정산 AND petCoinMul>1"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 호출/결과/카드; 판 안 신규 글 금지"
 cast: ["puppy"]
 purpose: "대박"
@@ -1544,7 +1518,7 @@ event: "fire"
 condition: "joined(puppy) AND 기존 ending2 불꽃 후일담 선정 조건"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "기존 불꽃놀이"
 cast: ["narr","puppy"]
 purpose: "평생"
@@ -1585,5 +1559,5 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 - 두 개그를 섞지 않는다. 돈 자랑은 본래 성격이라 회복 뒤에도 남고, 태연한 이상함(폐허 매표소에서 웃지도 동요하지도 않고 “아직 손님 한 분도 안 가셨는걸요.”)은 침식의 흔적이다. C1-P06에서는 내내, C2에서는 거의 나았는데 가끔만 나온다(2026-12-26 사용자 승인). C2에서는 쇳조각을 돈으로 치거나 괴물을 손님이라고 부르고, L90에 진짜 손님을 먼저 알아보면서 이 농담이 뒤집힌다. 희생자·침식 피해는 놀림 대상이 아니다.
 - **표정:** 태연한 대사에는 대표 표정(`signature`, 볼을 붉히고 동전을 쥔 그림)을 먼저 쓴다. 정신이 든 순간과 진심인 순간에만 다른 표정으로 바꾼다.
-- **보조 버릇 — 값 매기기(폄하형 반복):** 회복 뒤, 누가 허세·무용담·장담을 하면 같은 형식으로 값을 후려친다. 닢·동전 개수가 아니라 돈 가치로 바로 말한다(2026-12-21 사용자 교정). “그런 소리는 진짜 한 푼도 가치가 없네요.” 상황에 따라 값만 바뀐다(“그 장담, 밥값도 안 나오겠네요.”). C2-P02 보급 정비의 ‘수고비’가 첫 감정, C2-P04 출발의 영차 무용담이 두 번째다. 반복될수록 플레이어가 짤랑의 감정가를 기다리게 한다. 진심인 순간에만 “…이건 값 못 매겨요.”로 형식을 깬다.
+- **보조 버릇 — 값 매기기(폄하형 반복):** 회복 뒤, 누가 허세·무용담·장담을 하면 같은 형식으로 값을 후려친다. 닢·동전 개수가 아니라 돈 가치로 바로 말한다(2026-12-21 사용자 교정). “그런 소리는 진짜 한 푼도 가치가 없네요.” 상황에 따라 값만 바뀐다(“그 장담, 밥값도 안 나오겠네요.”). C2-P04 공원에서 만난 뒤 보급 정비의 ‘수고비’가 첫 감정이다. 반복될수록 플레이어가 짤랑의 감정가를 기다리게 한다. 진심인 순간에만 “…이건 값 못 매겨요.”로 형식을 깬다.
 - **보조 버릇:** 동전 두 닢을 두고 “부라는 게 숨긴다고 숨겨지는 것도 아니고.” 옆에서 뭉치가 “분명 불법적인 일을 하고 있을 거야.”(원본 밈 출처 미확인). 막내 이슬의 채집물을 후려치는 장난도 이쪽이다. C1-P06 침식 대사는 br_puppy_discover에 반영했다.

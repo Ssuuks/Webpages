@@ -184,7 +184,7 @@ export const HEROES = {
     name: '짤랑', role: '운영', color: '#FF9FD0',
     look: '분홍 양갈래 머리에 매표소 모자, 목에 건 동전 지갑, 기념품이 주렁주렁 달린 앞치마',
     line: '흥정은 예술이에요, 단골님~',
-    unlock: { type: 'c02-clear', text: '2장 레벨 15를 깨면 합류' },
+    unlock: { type: 'c02-clear', text: '2장 레벨 63을 깨면 합류' },
     num: { deal: [0.2, 0.3], sale: [0.08, 0.12], ahead: 22 },
     passive: { name: '흥정', text: (lv) => `보급 상자에서 얻는 병력 +${pctOf(kitMod('puppy-passive', 'gain.mul', lv) - 1)}%` },
     skill: { name: '떨이 세일', cd: kitHero('puppy').cd, dur: 0.5, text: (lv) => `지금 병력의 ${grantPct('puppy', lv)}% 즉시 합류\n상자나 철창을 부수면 스킬 충전 +${kitHero('puppy').chargeOnCrate}%` },
@@ -912,9 +912,6 @@ export function comboText(id, g2) {
   if (!g2 || COMBO_V2[id] == null || !COMBO_TEXT_V2[id]) return COMBOS[id].text();
   return COMBO_TEXT_V2[id](COMBO_V2[id]);
 }
-/* 펫 자리(여러 마리 출격): n번째 자리를 여는 코인 — 첫 자리는 처음부터. 단계 3부터 = 덱의 지원 칸(STORY.md 4.1 — 그대로) */
-export const PET_SLOTS = [0, 3000, 8000];
-
 /* ---------- 동료 아홉(STORY.md 4 · PLAN.md 단계 3) ----------
    누구든 대장으로도 지원으로도 나간다 — 대장 키트는 HEROES, 지원 솜씨는 PETS(단계 4부터 아홉 모두). id는 그대로(옛 저장의 heroes · pets와 같은 id). 차례 = 합류 차례.
    kind: 결(공격 · 방어 · 운영) · join: 합류(1회차 그 레벨을 깨면 / 별) · lead · sup: 그 자리에 나갈 수 있나 */

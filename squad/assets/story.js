@@ -634,8 +634,6 @@ export const BOND_LINES = {
     }
   ]
 };
-/** 합류하기 전에도 이 장면을 본 뒤부터 모닥불에서 만나 인연을 쌓는 동료. */
-export const BOND_MEET = { click: 'narrative-scene:br_click_settle' };
 /* 광장 방문 문구는 신규 카탈로그 원고에서 재생한다. */
 // Plaza dialogue is sourced from the approved catalog manuscript.
 export const PLAZA_LINES = {

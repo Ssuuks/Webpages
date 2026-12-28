@@ -5,7 +5,7 @@ Used by ux-r/mobile-review.py and ux-p/capture.py. No product test hooks or edit
 
 # Late save for layouts that must hold up to the C2 ending: the same owner fixture through the
 # whole of C1 (115 levels), scenes and join acknowledgements on the way, then the product's own
-# M02 commands buy the two remaining support slots, fill them and raise the leader.
+# M02 commands fill the support slot and raise the leader. Slots 2 and 3 come with the C2 story.
 LATE = """async (last=115) => {
   const {bootProductApp}=await import('/squad/assets/app/product.js');
   const {sceneNow}=await import('/squad/assets/app/commands.js');
@@ -35,7 +35,7 @@ LATE = """async (last=115) => {
     if(L%5===0)await scenes();
   }
   await scenes();
-  // The C1 ending acknowledged (as the ending screen does) opens the post-ending support slots.
+  // The C1 ending acknowledged (as the ending screen does) opens the first support slot.
   {const r=app.game().app.sceneRoute; if(r)ok(await app.dispatch({type:'scene.route.ack',id:r.id}),'route');}
   ok(await app.dispatch({type:'scene.enqueue',where:{kind:'ending',cycle:1}}),'enqueue ending');
   for(let i=0;i<20;i++){
@@ -48,8 +48,7 @@ LATE = """async (last=115) => {
   ok(await app.dispatch({type:'campaign.ending',cycle:1}),'ending');
   const M=c=>app.dispatch({type:'owner',owner:'M02',command:c});
   ok(await M({type:'set-lead',id:'mate:mungchi'}),'lead');
-  ok(await M({type:'buy-slot'}),'slot'); ok(await M({type:'buy-slot'}),'slot');
-  for(const id of ['fox','bori','nabi'])ok(await M({type:'toggle-support',id:'mate:'+id}),'sup');
+  ok(await M({type:'toggle-support',id:'mate:fox'}),'sup');
   for(let i=0;i<6;i++)ok(await M({type:'raise-lead',id:'mate:mungchi'}),'raise');
   for(const id of ['start','fire','coin'])for(let i=0;i<4;i++)await M({type:'raise-upgrade',id});
 }"""

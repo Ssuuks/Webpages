@@ -5,7 +5,7 @@ import { partsEvent } from './playlog.js';
    - 만족도 = 꾸미기 점수 + 생활 시설 점수 — 가진 것이 줄지 않으니 내려가지 않는다.
    - 판 규칙은 건드리지 않는다. */
 import { BIOMES, MATES, MATE_IDS } from './roster.js';
-import { endedCycles, maxCycle, allStars, placedN, capStage } from './store.js';
+import { callOpen, endedCycles, maxCycle, allStars, placedN, capStage } from './store.js';
 import { worldStart, worldEnd, settledBy } from './c1.js';
 import { townDay, BUILDINGS, dawnLoops, dawnPop, DAWN } from './town.js';
 import { guardOn, raidDue } from './guard.js';
@@ -106,12 +106,12 @@ export function decoOwned(d) {
   }
   return out;
 }
-/* 꾸미기를 놓을 수 있는 건물(화면의 잠금과 같다 — townview lockedById): 무전탑은 1회차 엔딩 뒤, 마을 방어는 수비대 결성 뒤 */
+/* 꾸미기를 놓을 수 있는 건물(화면의 잠금과 같다 — townview lockedById): 무전탑은 호출이 열린 뒤, 마을 방어는 수비대 결성 뒤 */
 /* BT-C: 첫 정착(P01 L15 승리) 전에는 마을이 없어 꾸미기도 놓지 못한다 */
 export const settledTown = (d) => maxCycle(d) > 1 || endedCycles(d) >= 1 || settledBy(d.maxL);
 export function placeOpen(d, bid) {
   if (!settledTown(d)) return false;
-  if (bid === 'radio') return endedCycles(d) >= 1;
+  if (bid === 'radio') return callOpen(d);
   if (bid === 'guard' || bid === 'fort') return guardOn(d);
   return PLACES.includes(bid);
 }

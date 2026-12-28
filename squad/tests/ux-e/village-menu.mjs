@@ -13,7 +13,7 @@ test('three stable village groups; unlock adds internal tabs only',()=>{
  const ids=flags=>groups(flags).map(x=>x.id);
  assert.deepEqual(ids({settled:false,guardOpen:true,petOpen:true}),[]);
  assert.deepEqual(ids({settled:true}),['operations','training','social']);
- const unlocked={settled:true,guardOpen:true,petOpen:true,endlessMapOpen:true};
+ const unlocked={settled:true,guardOpen:true,endlessMapOpen:true};
  assert.deepEqual(ids(unlocked),ids({settled:true}));
  const tabs=(id,flags)=>groups(flags).find(x=>x.id===id).tabs.map(x=>x.id);
  assert.deepEqual(tabs('operations',{settled:true}),['levels']);
@@ -23,9 +23,13 @@ test('three stable village groups; unlock adds internal tabs only',()=>{
  assert.deepEqual(tabs('training',{settled:true}),['status','hero','upg','ammo']); // SSD7(#613): 부대 현황이 훈련소 첫 탭
  assert.deepEqual(tabs('social',{settled:true}),['daily']);
  assert.deepEqual(recordTabs.map(t=>t.id),['past','log']);
- assert.deepEqual(tabs('operations',unlocked).filter(x=>['guard','pet'].includes(x)),['guard','pet']);
+ // No radio tab for the first ending or for a boss-free search.
+ d.endSeen=1;assert.ok(!tabs('operations',unlocked).includes('pet'));
+ d.endSeen=2;assert.ok(!tabs('operations',unlocked).includes('pet'));
  assert.deepEqual(tabs('operations',{settled:true,guardOpen:true}).slice(-1),['guard']);
- assert.deepEqual(tabs('operations',{settled:true,petOpen:true}).slice(-1),['pet']);
+ d.endless.best=1;
+ assert.deepEqual(tabs('operations',unlocked).filter(x=>['guard','pet'].includes(x)),['guard','pet']);
+ assert.deepEqual(tabs('operations',{settled:true}).slice(-1),['pet']);
  assert.ok(!villageMenus(d,unlocked).some(x=>['deco','roll'].includes(x.id)));
  assert.ok(tabs('operations',unlocked).includes('dawn'));
  assert.equal(villageMenus(d,{settled:true}).find(x=>x.id==='ammo').only,'ammo');

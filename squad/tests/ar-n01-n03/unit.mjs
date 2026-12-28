@@ -13,7 +13,7 @@ import {compileCatalog} from '../../assets/catalog/compile.js';
 import {narrativeContracts} from '../../assets/catalog/narrative-data.js';
 import * as C from '../../assets/chronicle.js';
 import * as B from '../../assets/bond.js';
-import {BOND_LINES,BOND_MEET,CAMP_LINES,SCENES} from '../../assets/story.js';
+import {BOND_LINES,CAMP_LINES,SCENES} from '../../assets/story.js';
 import {narrativeSceneId} from '../../assets/domain/scene.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 import {newsRows,newsHead,newsAction,inboxRows} from '../../assets/br.js';
@@ -138,18 +138,22 @@ test('bond spoiler gates: points alone never open them, and every gate is a scen
   for(const id of ['fox','penguin'])assert.ok(BOND_LINES[id].every(x=>!x.need),id);
   for(const [id,lines] of Object.entries(BOND_LINES))for(const x of lines)if(x.need)assert.ok(ids.has(x.need),id+' '+x.need);
 });
-test('Ttalkkak builds a bond by talking once settled, before joining the squad',()=>{
-  const settled=BOND_MEET.click;
+test('D8: settlement alone never opens daily talk or bonds before combat recruitment',()=>{
+  const settled='narrative-scene:br_click_settle';
   assert.ok(appCatalog.get('narrative-scene',settled));
   const c=context(),d=narrativeProjection(c);
   assert.equal(B.bonding(d,'click'),false);assert.equal(B.peekBond(d,'click'),null);
   const guest={...c,scene:{...c.scene,seen:[...c.scene.seen,settled]}};
   const g=narrativeProjection(guest);
   assert.equal(Object.hasOwn(g.mates,'click'),false);
-  assert.equal(B.bonding(g,'click'),true);assert.equal(B.bonding(g,'eutteum'),false);
+  assert.equal(B.bonding(g,'click'),false);assert.equal(B.bonding(g,'eutteum'),false);
   B.syncBond(g,[]);
-  assert.equal(B.bondInfo(g,'click').lv,1);
-  assert.deepEqual(B.bondInfo(g,'click').gains,{lead:0,sup:0,talk:2,camp:B.bondGains(g).camp});
+  assert.equal(B.bondInfo(g,'click'),null);
+  assert.equal(reduceRelationship(guest.relationship,guest,{type:'tap-plaza',id:'mate:click',day:0}).ok,false);
+  guest.roster=context(116,0,['click']).roster;
+  const joined=narrativeProjection(guest);B.syncBond(joined,[]);
+  assert.equal(B.bondInfo(joined,'click').lv,1);
+  assert.deepEqual(B.bondInfo(joined,'click').gains,B.bondGains(joined));
   let day=0,who;
   for(;day<200;day++){guest.village.town.day=day;who=B.plazaInfo(narrativeProjection(guest)).who.find(x=>x.id==='click');if(who)break;}
   assert.ok(who,'Ttalkkak visits the campfire');
@@ -158,7 +162,7 @@ test('Ttalkkak builds a bond by talking once settled, before joining the squad',
   // Someone who has neither joined nor settled still cannot be talked to.
   assert.equal(reduceRelationship(c.relationship,{...c,village:guest.village},{type:'tap-plaza',id:'mate:eutteum',day}).ok,false);
 });
-test('campfire questions: all eleven have three, every gate exists, and settled Ttalkkak takes her turn before joining',()=>{
+test('campfire questions: all eleven have three, every gate exists, and Ttalkkak takes her turn only after joining',()=>{
   const ids=new Set([...SCENES.map(x=>x.id),...appCatalog.list('narrative-scene').map(narrativeSceneId)]);
   assert.equal(Object.keys(CAMP_LINES).length,11);
   for(const [id,lines] of Object.entries(CAMP_LINES)){
@@ -170,8 +174,11 @@ test('campfire questions: all eleven have three, every gate exists, and settled 
       assert.equal(def.data.camp.choices.findIndex(x=>x.big),line.big,id+q);
     }
   }
-  const c=context(20,5,['mungchi']);c.scene={...c.scene,seen:[BOND_MEET.click]};
+  const c=context(20,5,['mungchi']);c.scene={...c.scene,seen:['narrative-scene:br_click_settle']};
   c.relationship={members:{'mate:mungchi':{p:0,s:1,t:-1,q:1}},campDay:0};
+  assert.notEqual(B.campInfo(narrativeProjection(c)).id,'click');
+  assert.equal(reduceRelationship(c.relationship,c,{type:'answer-camp',id:'mate:click',day:5,index:0,choice:0}).ok,false);
+  c.roster=context(20,5,['mungchi','click']).roster;
   const info=B.campInfo(narrativeProjection(c));
   assert.equal(info.due,true);assert.equal(info.id,'click');
   const r=reduceRelationship(c.relationship,c,{type:'answer-camp',id:'mate:click',day:5,index:0,choice:0});
@@ -451,10 +458,10 @@ test('all camp answers are archived atomically, replay the selected reply, and d
   const {execute,narrativeCtx}=await import('../../assets/app/owners.js');
   const {campfirePastRecords}=await import('../../assets/townview.js');
   for(const [mate,questions] of Object.entries(CAMP_LINES))for(const [index,line] of questions.entries())for(const choice of [0,1]){
-    // A single available talker; Click is deliberately only settled, not owned.
-    const ctx=context(116,5,mate==='click'?[]:[mate]);
+    // A single available talker; every talker must have joined (D8).
+    const ctx=context(116,5,[mate]);
     ctx.progress.endSeen=1;
-    ctx.scene={...ctx.scene,seen:[...new Set([...(line.need?[line.need]:[]),...(mate==='click'?[BOND_MEET.click]:[])])]};
+    ctx.scene={...ctx.scene,seen:[...new Set([...(line.need?[line.need]:[])])]};
     ctx.relationship={members:{['mate:'+mate]:{p:0,s:1,t:-1,q:index}},campDay:0};
     const base=structuredClone(createGame(appCatalog));
     for(const key of ['progress','roster','defense','village','relationship','scene'])base[key]=ctx[key];

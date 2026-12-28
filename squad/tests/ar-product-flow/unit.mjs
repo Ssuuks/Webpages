@@ -17,7 +17,7 @@ import { FACS } from '../../assets/defense.js';
 import { heroLvOf } from '../../assets/store.js';
 import { raidDue, guardLead } from '../../assets/guard.js';
 
-install();
+const { listeners } = install();
 globalThis.innerWidth = 200; globalThis.innerHeight = 400;   // nothing is looked at here: a small canvas keeps the run short
 const errors = [];
 const onErr = (e) => errors.push(e);
@@ -449,6 +449,15 @@ test('endless: launch, save and quit, then end the run from the title settles on
   await clearOverlays();
   const runs0 = view().endless.runs | 0, coins0 = view().coins, day0 = view().town.day;
   sq.startEndless();
+  // 새로 열린 것이 있으면 저절로 출발하지 않는다. 소개와 안내를 닫고 출격을 눌러야 시작한다(2026-12-29 사용자 결정: 침식 수색 첫 출발에 알린다).
+  await settle(600);
+  assert.equal(sq.mode, 'card', 'the first search waits for its notices');
+  await clearOverlays();
+  assert.equal(el('scrNotice').hidden, false, 'what opened is told before the first search');
+  for (const [type, fn] of listeners) if (type === 'popstate') fn({});   // 휴대폰의 뒤로 가기로 닫는다(이 가짜 화면은 안내의 단추를 그리지 않는다)
+  assert.equal(el('scrNotice').hidden, true);
+  assert.equal(sq.mode, 'card', 'closing the notice stays on the sortie card');
+  click('cardGo');
   assert.ok(await waitMode('play') || sq.mode === 'pick', 'endless started');
   const runId = sq.app.active()?.runId;
   assert.equal(sq.app.active()?.source, 'endless');

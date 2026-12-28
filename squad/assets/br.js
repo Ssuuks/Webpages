@@ -1,7 +1,7 @@
 import { FACILITY_UNLOCK } from './facilities.js';
 /* BR5/6/7 public read and acknowledgement contract. DOM-free. */
 import { MATES, MATE_IDS, HEROES, PETS } from './roster.js';
-import { heroLvOf, endedCycles } from './store.js';
+import { heroLvOf, endedCycles, callOpen, capStage, upgMaxAt, heroMaxAt } from './store.js';
 import { joined, canLead, canSup, isAway, supportOpen } from './mates.js';
 import { townStageInfo, dayPhase, BUILDINGS } from './town.js';
 import { raidDue, guardOn } from './guard.js';
@@ -46,7 +46,7 @@ export function confirmSettlement(d, token) {
 export function lifeSnapshot(d) {
   const visits = plazaInfo(d).who;
   const ids = [...new Set([...BUILDINGS.map(b => b.id),'quests','lab','shop'])];
-  const locked = { radio: endedCycles(d)<1, guard: !guardOn(d), fort: !guardOn(d), quests: !questsOpen(d), lab: !labOpen(d), shop: endedCycles(d)<1 };
+  const locked = { radio: !callOpen(d), guard: !guardOn(d), fort: !guardOn(d), quests: !questsOpen(d), lab: !labOpen(d), shop: endedCycles(d)<1 };
   return { stage: {...townStageInfo(d)}, phase: {...dayPhase(d)}, alarm: raidDue(d),
     mates: MATE_IDS.filter(id=>joined(d,id)).map(id=>({ id, away:isAway(d,id), present:!isAway(d,id), visitor:!isAway(d,id)&&visits.some(v=>v.id===id), bond:{...peekBond(d,id)} })),
     facilities: Object.fromEntries(ids.map(id=>[id,{locked:!!locked[id]}])),
@@ -131,27 +131,34 @@ export const MAJOR_UNLOCKS = Object.freeze([
   featureRow('mortar','박격포','마을 방어 시설로 지을 수 있어요','c1_unlock_mortar',true,'mortar',2),
   featureRow('magazine','탄약고','잠깐씩 모두가 더 빨리 쏴요','c1_unlock_magazine',true),
   {id:'pierce',cycle:2,L:0,icon:'fx_pierce',name:'관통탄',text:'으뜸의 선물이에요. 좀비를 뚫고 뒤까지 맞혀요',label:'탄종 고르기',section:'ldAmmoWrap',scene:'br_eutteum_discover'},
+  ...[1,2].map(ending=>({id:'cap'+ending,ending,cycle:2,L:0,event:true,icon:'crew',name:'강화 한도 상승',text:'부대와 대장을 더 강화할 수 있어요',label:'강화하기',section:'cardUpg'})),
   {id:'slot1',cycle:2,L:0,icon:'crew',name:'지원 동료 1명',text:'대장과 함께 출격할 동료를 골라요',label:'편성하기',section:'ldHeroWrap',scene:'prologue2'},
   {id:'endless',cycle:2,L:0,event:true,feature:'endless',icon:'map',name:'침식 수색',text:'끝없이 이어진 길을 어디까지 갈 수 있는지 탐색해요',label:'침식 수색 가기',opens:'dawn',scene:'c2_unlock_endless'},
-  {id:'dispatch',cycle:2,L:0,event:true,feature:'dispatch',icon:'map',name:'파견',text:'쉬는 동료를 이긴 지역에 보내 보급을 받아요',label:'파견 보내기',opens:'pet',panel:'send',scene:'c2_unlock_dispatch'},
+  {id:'dispatch',cycle:2,L:0,event:true,feature:'dispatch',icon:'map',name:'호출·파견',text:'부품으로 동료를 부르거나 이긴 지역에 동료를 보내요',label:'파견 보내기',opens:'pet',panel:'send',scene:'c2_unlock_dispatch'},
   {id:'quests',cycle:2,L:0,event:true,feature:'quests',icon:'map',name:'현장 의뢰',text:'지난 레벨에 다시 출격해 조건을 채우고 현장 노트를 모아요',label:'의뢰 보기',opens:'quests',scene:'c2_unlock_quests'},
   ammoRow('rapid','속사탄','쏘는 속도가 빨라져요','br_eutteum_progress_c2_01'),
-  {id:'slot2',cycle:2,L:c02RewardLevel('slot2'),icon:'crew',name:'지원 동료 2명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',section:'ldHeroWrap',scene:'c02p01_slot2'},
+  {id:'slot2',cycle:2,L:c02RewardLevel('slot2'),icon:'crew',name:'지원 동료 2명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',section:'ldHeroWrap',scene:'c02p06_slot2'},
   ammoRow('frost','빙결탄','맞은 좀비가 느려져요','br_eutteum_progress_c2_02'),
   ammoRow('acid','부식탄','계속 피해를 주고 벽과 보스에 강해요','br_eutteum_progress_c2_04'),
   ammoRow('burst','작렬탄','맞은 자리 둘레까지 터져요','br_eutteum_progress_c2_05'),
-  {id:'slot3',cycle:2,L:c02RewardLevel('slot3'),icon:'crew',name:'지원 동료 3명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',section:'ldHeroWrap',scene:'c02p04_slot3'},
+  {id:'slot3',cycle:2,L:c02RewardLevel('slot3'),icon:'crew',name:'지원 동료 3명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',section:'ldHeroWrap',scene:'c02p06_slot3'},
   ammoRow('shock','전격탄','옆 좀비에게 번개가 튀어요','br_eutteum_progress_c2_03'),
   {id:'research',cycle:2,L:0,event:true,feature:'lab',icon:'lab',name:'연구소',text:'현장 노트로 침식 수색 능력을 골라요',label:'연구소 가기',opens:'lab',scene:'c2_unlock_lab'},
 ].map(Object.freeze));
 /* 알리는 자리: section(출격 정비 창의 항목)이 있으면 출격 준비에서, 없으면 마을에서 알린다. 한쪽에서 바꿀 수 없는 것을 그쪽에 띄우지 않는다. */
-function openNotices(d) {
+function openNotices(d,endless=false) {
   const cleared=c=>((c===1?d.maxL:d.cyc?.[2]?.maxL)??1)-1;
   return MAJOR_UNLOCKS.filter(x=>!d.tips?.['open:'+x.id]&&(x.event||cleared(x.cycle)===x.L)&&(x.cycle===1||(d.endSeen|0)>=1)
-    &&(x.id!=='watchtower'||(d.fort?.fac?.tower??0)>0)&&(!x.feature||featureNew(d,x.feature))&&(!x.scene||isSeen(d,'narrative-scene:'+x.scene))).map(x=>({...x,tip:'open:'+x.id}));
+    &&(!x.ending||x.ending===d.endSeen)
+    &&(x.id!=='slot3'||endless&&d.endSeen>=2)
+    &&(x.id!=='watchtower'||(d.fort?.fac?.tower??0)>0)&&(!x.feature||featureNew(d,x.feature))&&(!x.scene||isSeen(d,'narrative-scene:'+x.scene))).map(x=>{
+      const stage=capStage(d);
+      const text=x.ending?`부대 강화 ${upgMaxAt(stage)}단계 · 대장 Lv${heroMaxAt(stage)}`:x.text;
+      return {...x,text,tip:'open:'+x.id};
+    });
 }
 /** 출격 준비에서 한 번 띄울 알림(새 탄종 · 지원 자리). */
-export const prepNotices = d => openNotices(d).filter(x=>x.section);
+export const prepNotices = (d,endless=false) => openNotices(d,endless).filter(x=>x.section);
 /** 알림은 봤지만 출격 정비에서 아직 확인하지 않은 것. 점으로 남는다. */
 export const prepNews = d => MAJOR_UNLOCKS.filter(x=>x.section&&d.tips?.['open:'+x.id]&&!d.tips?.['new:'+x.id]);
 /** 마을에서 한 번만 띄우는 큰 알림(새 기능 해금 · 밤 행렬 경보) 가운데 지금 보여 줄 것. */

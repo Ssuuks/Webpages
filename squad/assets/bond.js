@@ -9,7 +9,7 @@ import { townDay } from './town.js';
 import { isSeen } from './chronicle.js';
 import { joined } from './mates.js';
 import { MATES, MATE_IDS } from './roster.js';
-import { BOND_NAMES, BOND_LINES, BOND_MEET, PLAZA_LINES, PLAZA_SPOTS, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES } from './story.js';
+import { BOND_NAMES, BOND_LINES, PLAZA_LINES, PLAZA_SPOTS, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES } from './story.js';
 
 export const BOND = {
   need: [0, 40, 120, 240, 400],   // 많이 쓰고 많이 대화해야 오른다(2026-12-23 사용자 결정 — 앞서 0/10/30/60/100)
@@ -25,8 +25,8 @@ export const BOND = {
   raid: 2,             // 방어전을 대장으로 막았다
 };
 
-/** 인연을 쌓을 수 있는 동료인지 본다(합류했거나, 합류 전이라도 마을에 정착한 동료). */
-export const bonding = (d, id) => joined(d, id) || !!(Object.hasOwn(BOND_MEET, id) && isSeen(d, BOND_MEET[id]));
+/** 전투 합류 후에만 인연과 대화를 연다(D8). */
+export const bonding = joined;
 const emptyBond = () => ({ p: 0, s: 0, t: -1, q: 0 });
 export function bondOf(d, id) {
   if (!bonding(d, id)) return null;
@@ -211,7 +211,7 @@ export function bondInfo(d, id) {
     next: lv >= BOND.need.length ? null : BOND.need[lv],
     ready: score > lv,
     wait,
-    gains: joined(d, id) ? bondGains(d) : { ...bondGains(d), lead: 0, sup: 0 },   // 합류 전에는 대화로만 쌓는다
+    gains: bondGains(d),
     perks: { deco: score >= 2 ? `mate_${id}` : '', pair: lv >= 3, win: lv >= 4, shout: lv >= 5 },
     lines: (BOND_LINES[id] || []).slice(0, lv).map((ln) => ln.text),
   };
