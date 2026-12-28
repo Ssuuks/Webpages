@@ -75,7 +75,7 @@ export const PICK = {
   dawn2_2: 'sad', c02p03_approach: 'resolve', br_eutteum_progress_c2_02: 'day',
   c02p03_kong: 'day', c02p03_trace: 'sad', c02p03_memorial: 'sad',
   c02p04_depart: 'day', br_eutteum_progress_c2_04: 'day',
-  br_click_pair_puppy_01: 'day', c02p04_half: 'day', c02p04_slot3: 'day', c02p04_watch: 'day', c02p04_shutdown: 'tense', c02p04_evidence: 'sad',
+  br_click_pair_puppy_01: 'day', c02p04_half: 'day', c02p04_slot3: 'day', c02p04_watch: 'day', c02p04_shutdown: 'tense', c02p04_evidence: 'sad', c02p04_stamp: 'sad',
   c02p05_depart: 'tense', br_eutteum_progress_c2_05: 'day', c02p05_hq_approach: 'day',
   deulkkak: 'sad', c02p05_records: 'tense', lastline: 'sad',
   c02p05_guest: 'day', c02p06_bite: 'day', c02p06_late: 'day',

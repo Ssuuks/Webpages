@@ -77,6 +77,13 @@ export function beatsOf(who,text) {
 
 export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
   const defs=[], prior=new Set(), maps=new Set();
+  const indexed=lines.map((line,i)=>({line,at:i+1}));
+  const sectionOf=id=>{
+    const head='### C2-'+id.slice(4)+' ';
+    const start=indexed.findIndex(x=>x.line.startsWith(head));
+    const end=indexed.findIndex((x,i)=>i>start&&/^### C2-P0[1-6] /.test(x.line)&&!x.line.startsWith(head));
+    return start<0?[]:indexed.slice(start,end<0?undefined:end);
+  };
   const entries=Object.entries(plan);
   if(entries.length!==6)throw Error('Expected six C02 preview regions');
   const regions=entries.map(([id,r],i)=>{
@@ -84,11 +91,8 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
     if(id!=='C02-'+local||maps.has(r.mapId)||!Number.isSafeInteger(r.provisionalStageCount)||r.provisionalStageCount<1||
         !r.scenes?.length||!Array.isArray(r.rewardCandidates))throw Error('Invalid C02 preview region: '+id);
     maps.add(r.mapId);
-    const indexed=lines.map((line,i)=>({line,at:i+1}));
-    const start=indexed.findIndex(x=>x.line.startsWith('### C2-'+local+' '));
-    const end=indexed.findIndex((x,i)=>i>start&&/^### C2-P0[1-6] /.test(x.line)&&!x.line.startsWith('### C2-'+local+' '));
-    if(start<0)throw Error('No source heading: '+id);
-    const scope=indexed.slice(start,end<0?undefined:end);
+    const scope=sectionOf(id);
+    if(!scope.length)throw Error('No source heading: '+id);
     const rewardIds=new Set();
     const rewardCandidates=r.rewardCandidates.map(([key,label,afterStage])=>{
       if(!/^[a-z][a-z0-9-]*$/.test(key)||!label||rewardIds.has(key))throw Error('Invalid C02 reward candidate: '+key);
@@ -106,17 +110,20 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       if(s.afterStage!==undefined&&(s.phase!=='safeReturn'||!Number.isSafeInteger(s.afterStage)||s.afterStage<1||s.afterStage>r.provisionalStageCount))
         throw Error('Invalid C02 scene stage: '+s.id);
       if((s.optional||s.opens)&&!s.afterStage||r.scenes.some(x=>(x.optional||x.opens)&&x.id===s.after))throw Error('Invalid optional C02 scene: '+s.id);
-      if(s.joins&&(!Object.hasOwn(WHO,s.joins)||noPortrait.has(s.joins)||s.phase!=='entry'))throw Error('Invalid C02 join scene: '+s.id);
+      if(s.joins&&(!Object.hasOwn(WHO,s.joins)||noPortrait.has(s.joins)||!s.afterStage))throw Error('Invalid C02 join scene: '+s.id);
       if(productNarrativeDefinitions().some(x=>x.id==='narrative-scene:'+s.id))throw Error('C02 preview shadows a shipped scene: '+s.id);
       prior.add(s.id);
       const cast=s.cast?readCast(s.cast,s.id):null;
+      // Played in another region than the one that owns the text: the source section stays where it was written.
+      const from=s.from?sectionOf(s.from):scope;
+      if(s.from===id||!from.length)throw Error('Invalid C02 source region: '+s.id);
       const path=cast?.path??SOURCE,sourceLineNumbers=[];
       const authored=s.frames.flatMap(f=>{
         const row=cast?.rows[f.row];
         const castWho=Object.hasOwn(castSpeakerAliases,row?.who)?castSpeakerAliases[row.who]:row?.who;
         if(cast&&(!Number.isInteger(f.row)||castWho!==f.who||!Object.hasOwn(WHO,f.who)||
           typeof row?.text!=='string'||!row.text.trim()))throw Error('Invalid C02 cast excerpt: '+s.id+' row '+f.row);
-        const x=cast?{text:row.text,at:cast.at}:select(scope,f);
+        const x=cast?{text:row.text,at:cast.at}:select(from,f);
         sourceLineNumbers.push(x.at);
         const background=f.background??s.background;
         if(!knownBg.has(background))throw Error('Unshipped preview background: '+background);

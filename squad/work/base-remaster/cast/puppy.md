@@ -70,20 +70,20 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "join_puppy"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P02 첫 출격 직전","notes":["P01 귀환 후 실제 NPC 정착과 별개. 2026-12-22 사용자 방향: 게임 지급을 이 장면에 맞춤 — C2 L15 승리로 합류하고 L16 첫 출격 전에 재생."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P04 L43 승리 뒤","notes":["P01 귀환 후 실제 NPC 정착과 별개. 게임 지급을 이 장면에 맞춤 — 2026-12-28부터 C2 L43 승리로 합류하고 그 자리에서 재생. L1·L15·L28·L41에 먼저 보인 뒤 합류한다."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
-runtimeMapping: "C2-P02 첫 출격 직전 전투 합류. 실제 지급은 C2 L15 승리(c02-clear 15)."
+runtimeMapping: "C2-P04 L43 승리 뒤 전투 합류. 실제 지급도 C2 L43 승리(c02-clear 43)."
 event: "join"
 condition: "C2 approved combat grant(puppy) AND NOT seen(join_puppy)"
 requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "C2-P02 첫 출격 직전 설계. 별·인연·선택 열람에 의존하지 않음."
+cycleLStars: "C2-P04 L43 승리. 별·인연·선택 열람에 의존하지 않음."
 location: "마을 광장, 출격 보급 적재 지점"
-cast: ["narr","puppy"]
+cast: ["narr","puppy","mungchi"]
 purpose: "보급 담당에서 출격 동료로"
 conflictActionDecision: ["보급 상자가 밀려남","남아 있던 침식의 힘을 처음 의식적으로 사용","출격에 자발적으로 합류"]
-lines: [{"who":"narr","text":"보급 상자가 짐칸 끝으로 밀렸다. 짤랑이 손을 뻗자 상자가 거꾸로 미끄러져 돌아왔다."},{"who":"narr","text":"짤랑이 제 손바닥을 한 번 봤다."},{"who":"puppy","text":"……이번엔 내가 당겼네."},{"who":"puppy","text":"단골님, 이번엔 저도 같이 갈게요. 오늘부터 출격 서비스도 합니다~"}]
+lines: [{"who":"narr","text":"보급 상자가 짐칸 끝으로 밀렸다. 짤랑이 손을 뻗자 상자가 거꾸로 미끄러져 돌아왔다."},{"who":"narr","text":"짤랑이 제 손바닥을 한 번 봤다."},{"who":"mungchi","text":"…방금 그거, 네가 한 거야?"},{"who":"puppy","text":"그런가 봐. 공원에 너무 오래 있었나?"},{"who":"puppy","text":"…입구에서 기다리는 것도 너무 오래 했고."},{"who":"puppy","text":"단골님, 이번엔 저도 같이 갈게요. 오늘부터 출격 서비스도 합니다~"}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 18
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
@@ -91,7 +91,7 @@ variants: "C1 매표소 재회·정착 재생 없음. 전투 지급은 C2 milest
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "공원 매표소. 불 꺼진 창구 안에서 누가 손을 흔든다. / 마지막 표예요~ …어머, 뭉치? / 퍼레이드 뭉치가 대장이 됐어? …표 있으세요? 농담이에요. 들어와요."
-compactFallback: "……이번엔 내가 당겼네. 단골님, 이번엔 저도 같이 갈게요. 오늘부터 출격 서비스도 합니다~"
+compactFallback: "단골님, 이번엔 저도 같이 갈게요. 오늘부터 출격 서비스도 합니다~"
 ```
 
 ### C1 공원 재회 반응 — 기존 진행 연출 (2026-12-11 사용자 후속 방향)
@@ -133,15 +133,15 @@ condition: "C1 ending1 completed AND NPC discovered(puppy) AND C2-P01 현실 귀
 requiredJoins: []
 requiredSeen: []
 cycleLStars: "C2-P01 종료 흐름. 별·전투 소유·선택 열람 무관."
-location: "현실 놀이공원 입구 → 마을 광장"
+location: "현실 놀이공원 입구"
 cast: ["narr","puppy"]
 purpose: "공원 밖의 새로운 일상"
-conflictActionDecision: ["현실 입구에서 기다림","귀환한 부대를 만나 함께 나옴","마을 광장에 짐을 내려놓음"]
-lines: [{"who":"narr","text":"들것이 틈을 빠져나왔다. 기다리던 짤랑이 매표소 쪽을 한 번 돌아봤다."},{"who":"puppy","text":"오늘은 진짜 닫았어요. 저도 가요."},{"who":"narr","text":"마을에 닿았다. 짤랑이 광장 구석 빈자리에 짐을 내려놓았다."}]
+conflictActionDecision: ["현실 입구에서 기다림","귀환한 부대를 만나 함께 나옴"]
+lines: [{"who":"narr","text":"들것이 틈을 빠져나왔다. 기다리던 짤랑이 매표소 쪽을 한 번 돌아봤다."},{"who":"puppy","text":"오늘은 진짜 닫았어요. 저도 가요."}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 22
 skipReplay: "승인 정착 사실은 열람/스킵과 독립, 다시보기 무보상. 상점/전투 지급은 별도."
-variants: "C1 종료 무렵 시작된 현실 인식 회복을 인수한다. 짤랑은 미러월드에 들어가지 않는다. 상점/전투 지급 독립."
+variants: "2026-12-28: 마을에 짐을 내려놓는 두 컷은 덜어냈다. 마을에서 지내는 모습은 L28 `c02p04_half`에서 처음 보인다. C1 종료 무렵 시작된 현실 인식 회복을 인수한다. 짤랑은 미러월드에 들어가지 않는다. 상점/전투 지급 독립."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```

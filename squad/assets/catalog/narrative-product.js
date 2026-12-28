@@ -13076,8 +13076,8 @@ export const productNarrativeDefinitions=()=>([
     "source": "lore/SCENARIO.md:894 #8ff2e3742eba3bd2",
     "data": {
       "title": "솥 바닥이 보인다",
-      "trigger": "after",
-      "priority": 10,
+      "trigger": "card",
+      "priority": 0,
       "condition": {
         "kind": "all",
         "children": [
@@ -13088,6 +13088,14 @@ export const productNarrativeDefinitions=()=>([
             },
             "op": "eq",
             "value": 1
+          },
+          {
+            "kind": "compare",
+            "metric": {
+              "kind": "trigger-level"
+            },
+            "op": "eq",
+            "value": 56
           },
           {
             "kind": "compare",
@@ -13309,7 +13317,7 @@ export const productNarrativeDefinitions=()=>([
     "data": {
       "title": "숲으로",
       "trigger": "card",
-      "priority": 0,
+      "priority": 1,
       "condition": {
         "kind": "all",
         "children": [

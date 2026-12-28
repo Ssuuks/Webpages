@@ -11657,28 +11657,11 @@
       },
       "runtime": {
         "title": "솥 바닥이 보인다",
-        "trigger": "after",
-        "priority": 10,
-        "condition": {
-          "kind": "all",
-          "children": [
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "trigger-cycle"
-              },
-              "op": "eq",
-              "value": 1
-            },
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "eq",
-              "value": 55
-            }
-          ]
+        "trigger": "card",
+        "priority": 0,
+        "card": {
+          "world": 4,
+          "local": 1
         }
       },
       "visuals": [
@@ -11865,7 +11848,7 @@
       "runtime": {
         "title": "숲으로",
         "trigger": "card",
-        "priority": 0,
+        "priority": 1,
         "card": {
           "world": 4,
           "local": 1

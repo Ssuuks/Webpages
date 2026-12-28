@@ -321,6 +321,18 @@ test('F26-01/03: stale omit and recall are explicit candidate transitions',()=>{
   assert.deepEqual(scene(c,activeCmd(c,'skip-scene'),cat).continuation,{kind:'hub'});
 });
 
+test('a scene left waiting under a trigger it no longer uses still opens where it plays now',()=>{
+  // 20시 41분 moved from the L70 win to the L71 sortie. A save stopped between the two scenes holds the old entry.
+  const id='narrative-scene:c02p05_records',c=context(116);
+  Object.assign(c.progress,{endSeen:1,cycle:2,cyc:{2:{...structuredClone(createProgress()),maxL:71,cur:71}}});
+  c.scene=structuredClone(c.scene);c.scene.seen=['narrative-scene:deulkkak'];
+  c.scene.queue=[{id,sceneId:id,where:{kind:'after'},priority:0,recall:false,continuation:null}];
+  assert.equal(sceneQuery(c.scene,c,appCatalog).nextId,null);
+  scene(c,{type:'enqueue-scenes',where:{kind:'card',cycle:2,L:71},continuation:{kind:'card',cycle:2,L:71}},appCatalog);
+  assert.deepEqual(c.scene.queue.filter(e=>e.id===id).map(e=>e.where.kind),['card']);
+  assert.equal(sceneQuery(c.scene,c,appCatalog).nextId,id);
+});
+
 test('F28-02/04: real route acknowledgement, defer, stale target and acquisition projection',()=>{
   const c=context(1,0);
   let s=notice(createNotice(),c,{type:'project-events',receiptId:'route1',events:[

@@ -665,12 +665,27 @@ test('v2.128 saves keep their progress across the #645 support values',async()=>
   assert.equal((await adapter.read()).catalogDigest,(await appIdentity()).catalogDigest);
 });
 
+test('v2.160 saves open after Jjallang moved to L43, and whoever already had her keeps her',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {createGame}=await import('../../assets/app/game.js');
+  const {appIdentity,PRE_PUPPY_L43_IDENTITY}=await import('../../assets/app/catalog.js');
+  const adapter=createMemoryAdapter();
+  const old=createRepository({adapter,identity:PRE_PUPPY_L43_IDENTITY,writerId:'before',newLineage:()=>'v2160'});
+  const game=structuredClone(createGame(appCatalog));
+  Object.assign(game.progress,{maxL:116,cur:115,endSeen:1});
+  game.roster.members['mate:puppy']={level:3,star:2,resonance:0};game.roster.deck.lead='mate:puppy';
+  ok(await old.create(game));
+  const app=await boot({adapter,writerId:'after'});
+  assert.equal(app.status,'ready');assert.deepEqual(app.game(),game);
+  assert.equal((await adapter.read()).catalogDigest,(await appIdentity()).catalogDigest);
+});
+
 // Any change to wallet/roster definitions changes the save identity, and every existing save then opens as damaged.
 // When this fails: add the OLD value below as a PRE_*_IDENTITY in app/catalog.js, admit it in app/app.js, then update the pin.
 test('the permanent save identity changes only together with a declared predecessor',async()=>{
   const {appIdentity}=await import('../../assets/app/catalog.js');
-  assert.deepEqual({...await appIdentity()},{rulesVersion:1,catalogHash:'74c07c75',
-    catalogDigest:'bad59f926c19ec11801ecf78c48803c4d0dc7b2840c099fd6a7d43db65d4cf98'});
+  assert.deepEqual({...await appIdentity()},{rulesVersion:1,catalogHash:'aaca0074',
+    catalogDigest:'6f7a24b43286a40f6a2ac98d95c86943ac609b90b21adff3113145f052570722'});
 });
 
 test('an unreadable slot can always start over: unknown catalog, damaged body with receipts, invalid game',async()=>{
@@ -1038,6 +1053,12 @@ test('C1 forest and volcano entry use their own first-card anchor with no effect
     assert.equal(sceneUpcoming(a.catalog,a.game(),card),true);
     const c0=coins(a),roster=structuredClone(a.game().roster);
     ok(await a.dispatch({type:'scene.enqueue',where:card}));
+    if(L===55){   // the empty pot comes first: it is why they leave for the forest
+      const pot=sceneNow(a.catalog,a.game()).nextId;
+      assert.match(pot,/c1p03_ep7$/);
+      ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id:pot,sessionId:'pot'}}));
+      ok(await a.dispatch({type:'scene.finish',id:pot,sessionId:'pot',read:false}));
+    }
     assert.equal(sceneNow(a.catalog,a.game()).nextId,id);
     const sessionId='vn-region-'+next;
     ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));

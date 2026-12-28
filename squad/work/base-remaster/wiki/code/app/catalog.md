@@ -24,6 +24,7 @@ AR-I-A01: product composition root for the permanent save catalog
 | `APP_OWNERS` | 공개 |  |  |
 | `APP_STATE_VERSION` | 공개 |  |  |
 | `PRE_C02_ROSTER_IDENTITY` | 공개 |  | Additive roster release: exact permanent catalog identity of #627 e2b7551, before the two hero/signal… |
+| `PRE_PUPPY_L43_IDENTITY` | 공개 |  | Exact v2.160.2 predecessor before Jjallang's join moved from chapter two level 15 to 43 |
 | `PRE_PUPPY_RETIMING_IDENTITY` | 공개 |  | Exact v2.121.1/2 predecessor before the accepted Puppy recruitment retiming |
 | `PRE_SUPPORT_V3_IDENTITY` | 공개 |  | Exact v2.122.0~v2.128.0 predecessor before #645 changed two heroes' support values |
 | `VN_LOCAL_KEY` | 공개 |  | Only presentation data may cross the local editor boundary |

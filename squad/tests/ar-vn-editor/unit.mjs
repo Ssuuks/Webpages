@@ -79,7 +79,7 @@ test('batch follows standard order, unions inside filters and intersects dimensi
   assert.equal(selected.length,12); // 마을 귀환 장면 둘(뭉치·보리) 포함
   assert.equal(selected.reduce((sum,r)=>sum+r.content.frames.length,0),131);
   const c02=selectBatch(items,{from:{C:2}});
-  assert.equal(c02.length,44); // 2026-12-28: 파견·유물 소개는 엔딩 뒤 마을로 이동
+  assert.equal(c02.length,45); // 2026-12-28: 파견·유물 소개는 엔딩 뒤 마을로 이동, 도장 이야기를 한 장면으로 뗌
   for(const [id,region] of [
     ['br_eutteum_progress_c2_01',2],['br_eutteum_progress_c2_02',3],
     ['br_eutteum_progress_c2_04',4],['br_eutteum_progress_c2_05',5],['br_eutteum_progress_c2_03',6],
@@ -88,7 +88,7 @@ test('batch follows standard order, unions inside filters and intersects dimensi
   }
   assert.ok(c02.some(s=>s.id.endsWith(':prologue2')));
   assert.ok(c02.some(s=>s.id.endsWith(':ending2')));
-  assert.equal(c02.find(s=>s.id.endsWith(':lastline')).P,5);
+  assert.equal(c02.find(s=>s.id.endsWith(':lastline')).P,6); // plays after L72
   assert.throws(()=>selectBatch(items,{from:{L:5},to:{L:4}}));
   const loose=items.find(x=>x.L==null);
   assert.ok(!selectBatch(items,{from:{L:1}}).includes(loose));

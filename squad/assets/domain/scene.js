@@ -174,6 +174,9 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       const route=pendingRoute(s)??released;
       const head=s.queue.find(e=>runnable(queuePolicy(e,d,catalog,cmd.where)));
       if(head&&pendingRoute(s)&&!sameWhere(head.where,cmd.where))return reject('QUEUE_BUSY');
+      // A scene left waiting under a trigger it no longer uses starts over from the trigger that opens it now.
+      const opening=new Set(pending(d,s,cmd.where,catalog).map(e=>e.id));
+      s.queue=s.queue.filter(e=>!opening.has(e.id)||runnable(queuePolicy(e,d,catalog,cmd.where)));
       const queued=new Set(s.queue.map(x=>x.id));
       const next=pending(d,s,cmd.where,catalog).filter(e=>!queued.has(e.id)&&!state.seen.includes(e.id)).slice(0,cmd.where.limit??Infinity);
       const c=cmd.where.kind==='ending'?{kind:'ending-ack',cycle:cmd.where.cycle}:cmd.continuation??null;

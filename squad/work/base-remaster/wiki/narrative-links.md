@@ -9,7 +9,7 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **421개 장면 · 2321프레임 · 배경 키 58개 · 배우 아트 키 29개.** C02 별도 실제 등록: **44개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **421개 장면 · 2321프레임 · 배경 키 58개 · 배우 아트 키 29개.** C02 별도 실제 등록: **45개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
 C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · 대장과 동료 9 · 해금 장면 15 · 마을 귀환 9 · 합류 11 · 인연 55 · 모닥불 33 · 일상 212
 <!-- narrative-summary:end -->
@@ -106,7 +106,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · �
 | [`c1p03_ep4_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L20 승리 뒤 — 길과 표지판이 남았다.**` | `after` `(회차 = 1 그리고 클리어 = 55)` | 9 | `p03-office` · `p03-open-road` | `fullbody.jangchang.vn.king` · `clean:cat` · `fullbody.resident.vn.base` · `clean:mungchi` |
 | [`c1p03_ep5`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 — 오래된 경위서 / dawn1_3 후반` | `after` `(회차 = 1 그리고 클리어 = 55)` | 8 | `p03-archive` | `clean:mungchi` · `clean:cat` |
 | [`dawn1_3`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP6 — 송신탑의 불 / dawn1_3 종료` | `after` `(회차 = 1 그리고 클리어 = 55)` | 5 | `p03-open-road` | `clean:penguin` |
-| [`c1p03_ep7`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 — 솥 바닥이 보인다 / 귀환 후` | `after` `(회차 = 1 그리고 클리어 = 55)` | 10 | `town-lane` | `clean:fox` · `clean:mungchi` · `fullbody.resident.vn.base` · `clean:cat` · `clean:bori` |
+| [`c1p03_ep7`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 — 솥 바닥이 보인다 / 귀환 후` | `card` `(회차 = 1 그리고 진입 = 56 그리고 클리어 = 55)` | 10 | `town-lane` | `clean:fox` · `clean:mungchi` · `fullbody.resident.vn.base` · `clean:cat` · `clean:bori` |
 | [`c1p03_cat_before`](../../../assets/catalog/narrative-product.js) | [cat.md](../cast/cat.md) · `### c1p03_cat_before` | `card` `(회차 = 1 그리고 진입 = 40 그리고 클리어 = 39)` | 12 | `p03-office` | `clean:mungchi` · `clean:cat` |
 | [`br_cat_discover`](../../../assets/catalog/narrative-product.js) | [cat.md](../cast/cat.md) · `### br_cat_discover` | `after` `(회차 = 1 그리고 클리어 = 40)` | 17 | `p03-office` | `clean:mungchi` · `clean:cat` · `fullbody.resident.vn.base` |
 | [`br_cat_sortie`](../../../assets/catalog/narrative-product.js) | [cat.md](../cast/cat.md) · `### br_cat_sortie` | `card` `(회차 = 1 그리고 진입 = 45 그리고 클리어 = 44)` | 10 | `town-lit` | `clean:mungchi` · `clean:cat` |

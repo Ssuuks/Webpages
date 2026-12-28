@@ -92,3 +92,10 @@ export const PRE_SUPPORT_V3_IDENTITY=Object.freeze({
   rulesVersion:1,catalogHash:'b06e61be',
   catalogDigest:'5c69e00ac0ad41879c8bc52b0b824a651bdc53443c61acdf7c47f2480f881a91',
 });
+
+// Exact v2.160.2 predecessor before Jjallang's join moved from chapter two level 15 to 43.
+// Saves that already own her keep her.
+export const PRE_PUPPY_L43_IDENTITY=Object.freeze({
+  rulesVersion:1,catalogHash:'74c07c75',
+  catalogDigest:'bad59f926c19ec11801ecf78c48803c4d0dc7b2840c099fd6a7d43db65d4cf98',
+});

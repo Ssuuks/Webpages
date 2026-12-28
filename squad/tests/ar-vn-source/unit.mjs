@@ -569,8 +569,12 @@ test('C01 main line introduces each companion by name, in the commander\'s own v
 test('region endings play in story order: road out before home, inscription before leaving',()=>{
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.slice(16),d.data]));
  // plays after the departure: equal priorities would fall back to catalog order.
- for(const chain of [['c1p03_ep4_after','dawn1_3','c1p03_ep7'],['c1p03_ep5','dawn1_3'],['c1p04_ep6','c1p04_ep8']])
+ for(const chain of [['c1p03_ep4_after','dawn1_3'],['c1p03_ep5','dawn1_3'],['c1p04_ep6','c1p04_ep8']])
   for(let i=1;i<chain.length;i++)assert.ok(defs.get(chain[i-1]).priority<defs.get(chain[i]).priority,chain[i]);
+ // The empty pot is why they leave for the forest, so it opens the next region instead of closing a 32-beat city finale.
+ const pot=defs.get('c1p03_ep7'),forest=defs.get('br_p04_forest_entry');
+ assert.deepEqual([pot.trigger,forest.trigger],['card','card']);
+ assert.ok(pot.priority<forest.priority);
 });
 
 test('lights, shots and blows react on their own beat',()=>{
