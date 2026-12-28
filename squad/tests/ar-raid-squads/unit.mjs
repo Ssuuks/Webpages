@@ -16,7 +16,7 @@ const content=await createProductBattleContent();
 /** 한 판. units = 분대, tx = 서 있을 자리(없으면 자동 조작) */
 function play({k=8,c=1,size=1,units=[],tx,facilities},seen=()=>{}){
   const row=raidRow(c,k),level=buildRaid(k,c),scout=units.find(u=>u.cls==='scout');
-  const s=newRaid({k,c,n:Math.round(row.n*size),gun:row.gun,armor:row.armor,units,lead:{id:'mungchi'},fixedFront:true,...(scout?{flare:scout.grade}:{}),...(facilities?{facilities}:{})});
+  const s=newRaid({k,c,n:Math.round(row.n*size),gun:row.gun,armor:row.armor,units,lead:{id:'mungchi',lv:3},fixedFront:true,...(scout?{flare:scout.grade}:{}),...(facilities?{facilities}:{})});
   const b=createRaidSession({content,level,screen:s,runId:'squads',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
   for(let i=0;i<60*150&&!b.result();i++){syncCampaignView(s,b,{events:i>0});seen(s,b);b.step(tx===undefined?campaignBotInput(s):{tx,skill:false});}
   syncCampaignView(s,b,{events:true});seen(s,b);
