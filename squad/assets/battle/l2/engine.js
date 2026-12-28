@@ -1083,6 +1083,8 @@ function runtime(catalog, plans, state) {
         if(e.team===team&&e.alive&&e.hittable&&(!hpOnly||e.hp!==null))out.push(bodyView(e));
       return out;
     },
+    /** Read-only world velocity (m/s) of the move made since the last step; a teleport reads 0. */
+    motion(id) { const e = index.get(id); return e ? { vx: (e.x - e.px) / DT, vz: (e.z - e.pz) / DT } : { vx: 0, vz: 0 }; },
     entity(id) {
       const e = index.get(id); if (!e) return undefined;
       const s = stats(e);
