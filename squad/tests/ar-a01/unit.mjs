@@ -676,12 +676,25 @@ test('removing slot purchases preserves paid slots on reload',async()=>{
   assert.equal(app.status,'ready');assert.equal(app.view().pets.slots,3);
 });
 
+test('city join keeps a previously recruited Jjallang on reload',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {createGame}=await import('../../assets/app/game.js');
+  const {PRE_CITY_JOIN_IDENTITY}=await import('../../assets/app/catalog.js');
+  const adapter=createMemoryAdapter(),game=structuredClone(createGame(appCatalog));
+  Object.assign(game.progress,{maxL:116,cur:115,endSeen:1});
+  game.roster.members['mate:puppy']={level:3,star:2,resonance:0};
+  game.roster.deck.lead='mate:puppy';
+  ok(await createRepository({adapter,identity:PRE_CITY_JOIN_IDENTITY,writerId:'before'}).create(game));
+  const app=await boot({adapter,writerId:'after'});
+  assert.equal(app.status,'ready');assert.deepEqual(app.game().roster,game.roster);
+});
+
 // Any change to wallet/roster definitions changes the save identity, and every existing save then opens as damaged.
 // When this fails: add the OLD value below as a PRE_*_IDENTITY in app/catalog.js, admit it in app/app.js, then update the pin.
 test('the permanent save identity changes only together with a declared predecessor',async()=>{
   const {appIdentity}=await import('../../assets/app/catalog.js');
-  assert.deepEqual({...await appIdentity()},{rulesVersion:1,catalogHash:'9c9bf3a3',
-    catalogDigest:'b66ba697106dfcefb94de6eb4a3a22822fee1ba9920bcd27b7474288218c5c56'});
+  assert.deepEqual({...await appIdentity()},{rulesVersion:1,catalogHash:'3cfb2bbe',
+    catalogDigest:'026756cfbf11a6833e2761a6797912524c9b49ce9ec46f5e5d32a5e32e5ee2a5'});
 });
 
 test('an unreadable slot can always start over: unknown catalog, damaged body with receipts, invalid game',async()=>{

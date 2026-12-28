@@ -70,7 +70,7 @@ export const PICK = {
   /* 2장 */
   prologue2: 'day',
   c02p01_crossing: 'tense', br_eutteum_pair_mungchi_01: 'day', c02p06_slot2: 'day',
-  c02p01_roadblock: 'tense', dawn2_1: 'resolve', br_puppy_settle: 'day', c02p01_meal: 'day', br_click_discover: 'day',
+  c02p01_roadblock: 'tense', dawn2_1: 'resolve', c02p01_return: 'day', c02p01_meal: 'day', c02p04_park: 'day',
   join_puppy: 'day', c02p02_relay: 'tense', c02p02_rollcall: 'tense', br_click_settle: 'day', br_eutteum_progress_c2_01: 'day',
   dawn2_2: 'sad', c02p03_approach: 'resolve', br_eutteum_progress_c2_02: 'day',
   c02p03_kong: 'day', c02p03_trace: 'sad', c02p03_memorial: 'sad',

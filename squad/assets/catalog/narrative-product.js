@@ -50078,7 +50078,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_01",
-    "source": "work/base-remaster/cast/puppy.md:149 #83718794c4258fdb",
+    "source": "work/base-remaster/cast/puppy.md:123 #7c76504f471279f9",
     "data": {
       "title": "구조비 청구서",
       "trigger": "event",
@@ -50191,7 +50191,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_02",
-    "source": "work/base-remaster/cast/puppy.md:177 #707d57069b7acfc1",
+    "source": "work/base-remaster/cast/puppy.md:151 #40572ade9b137d3b",
     "data": {
       "title": "짤랑의 보물 상자",
       "trigger": "event",
@@ -50304,7 +50304,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_03",
-    "source": "work/base-remaster/cast/puppy.md:205 #51d116b1bcb348cd",
+    "source": "work/base-remaster/cast/puppy.md:179 #8ff2d90760c86a2b",
     "data": {
       "title": "단골 관리",
       "trigger": "event",
@@ -50441,7 +50441,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_04",
-    "source": "work/base-remaster/cast/puppy.md:233 #934c93366b3e8a06",
+    "source": "work/base-remaster/cast/puppy.md:207 #ca012e1bb6394184",
     "data": {
       "title": "환불할 수 없는 표",
       "trigger": "event",
@@ -50663,7 +50663,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_05",
-    "source": "work/base-remaster/cast/puppy.md:261 #02c9117ac7946c20",
+    "source": "work/base-remaster/cast/puppy.md:235 #66e1c8dc8ad52b10",
     "data": {
       "title": "새로운 취미",
       "trigger": "event",
@@ -50852,7 +50852,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_camp_01",
-    "source": "work/base-remaster/cast/puppy.md:291 #6b00e622d2c593e3",
+    "source": "work/base-remaster/cast/puppy.md:265 #0eae6ee42c91dca1",
     "data": {
       "title": "br_puppy_camp_01",
       "trigger": "event",
@@ -50913,7 +50913,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_camp_02",
-    "source": "work/base-remaster/cast/puppy.md:320 #ffefe0c22776dac0",
+    "source": "work/base-remaster/cast/puppy.md:294 #77905514226047b8",
     "data": {
       "title": "br_puppy_camp_02",
       "trigger": "event",
@@ -50974,7 +50974,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_camp_03",
-    "source": "work/base-remaster/cast/puppy.md:349 #037452d3e54d448b",
+    "source": "work/base-remaster/cast/puppy.md:323 #51488ba1ad6df32b",
     "data": {
       "title": "br_puppy_camp_03",
       "trigger": "event",
@@ -51035,7 +51035,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_01",
-    "source": "work/base-remaster/cast/puppy.md:380 #6de8cb23cdc582ba",
+    "source": "work/base-remaster/cast/puppy.md:354 #e252f07c882a37c2",
     "data": {
       "title": "br_puppy_daily_01",
       "trigger": "event",
@@ -51111,7 +51111,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_02",
-    "source": "work/base-remaster/cast/puppy.md:406 #73f9d51711bdd919",
+    "source": "work/base-remaster/cast/puppy.md:380 #a9ce44db14df911b",
     "data": {
       "title": "br_puppy_daily_02",
       "trigger": "event",
@@ -51194,7 +51194,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_03",
-    "source": "work/base-remaster/cast/puppy.md:432 #2add11c6ab1d0aaa",
+    "source": "work/base-remaster/cast/puppy.md:406 #c6ddb186564b9d7a",
     "data": {
       "title": "br_puppy_daily_03",
       "trigger": "event",
@@ -51284,7 +51284,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_04",
-    "source": "work/base-remaster/cast/puppy.md:459 #07e39a078b048a83",
+    "source": "work/base-remaster/cast/puppy.md:433 #82774398e1fe0d33",
     "data": {
       "title": "br_puppy_daily_04",
       "trigger": "event",
@@ -51374,7 +51374,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_05",
-    "source": "work/base-remaster/cast/puppy.md:486 #1a405c7bafea3971",
+    "source": "work/base-remaster/cast/puppy.md:460 #c48348eb6ac34281",
     "data": {
       "title": "br_puppy_daily_05",
       "trigger": "event",
@@ -51442,7 +51442,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_06",
-    "source": "work/base-remaster/cast/puppy.md:512 #8b381be9e0fff5a0",
+    "source": "work/base-remaster/cast/puppy.md:486 #c98a57bcab2f42c0",
     "data": {
       "title": "br_puppy_daily_06",
       "trigger": "event",
@@ -51517,7 +51517,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_07",
-    "source": "work/base-remaster/cast/puppy.md:538 #52cabbeebe75e85b",
+    "source": "work/base-remaster/cast/puppy.md:512 #2de968165b9b4255",
     "data": {
       "title": "br_puppy_daily_07",
       "trigger": "event",
@@ -51592,7 +51592,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_08",
-    "source": "work/base-remaster/cast/puppy.md:564 #1c00ec4242c375f9",
+    "source": "work/base-remaster/cast/puppy.md:538 #4406448fa8925027",
     "data": {
       "title": "br_puppy_daily_08",
       "trigger": "event",
@@ -51667,7 +51667,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_09",
-    "source": "work/base-remaster/cast/puppy.md:590 #c0793c7377146064",
+    "source": "work/base-remaster/cast/puppy.md:564 #8b034645822fa60e",
     "data": {
       "title": "br_puppy_daily_09",
       "trigger": "event",
@@ -51735,7 +51735,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_10",
-    "source": "work/base-remaster/cast/puppy.md:616 #5a21ec246cd6edb7",
+    "source": "work/base-remaster/cast/puppy.md:590 #af5dc098c6058c71",
     "data": {
       "title": "br_puppy_daily_10",
       "trigger": "event",
@@ -51810,7 +51810,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_11",
-    "source": "work/base-remaster/cast/puppy.md:642 #437cd0897521a8ad",
+    "source": "work/base-remaster/cast/puppy.md:616 #cb554eb2f4eba85d",
     "data": {
       "title": "br_puppy_daily_11",
       "trigger": "event",
@@ -51885,7 +51885,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_12",
-    "source": "work/base-remaster/cast/puppy.md:668 #58867ae4aa3408da",
+    "source": "work/base-remaster/cast/puppy.md:642 #091f4f6144220c7a",
     "data": {
       "title": "br_puppy_daily_12",
       "trigger": "event",
@@ -51960,7 +51960,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_13",
-    "source": "work/base-remaster/cast/puppy.md:694 #75b764968eff0c88",
+    "source": "work/base-remaster/cast/puppy.md:668 #3e48b3d77520e616",
     "data": {
       "title": "br_puppy_daily_13",
       "trigger": "event",
@@ -52028,7 +52028,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_14",
-    "source": "work/base-remaster/cast/puppy.md:720 #43f914a117c4cdee",
+    "source": "work/base-remaster/cast/puppy.md:694 #719154971efe7f58",
     "data": {
       "title": "br_puppy_daily_14",
       "trigger": "event",
@@ -52103,7 +52103,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_15",
-    "source": "work/base-remaster/cast/puppy.md:746 #77613b4185f7255c",
+    "source": "work/base-remaster/cast/puppy.md:720 #a1abee6d97be1dbc",
     "data": {
       "title": "br_puppy_daily_15",
       "trigger": "event",
@@ -52178,7 +52178,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_17",
-    "source": "work/base-remaster/cast/puppy.md:798 #9153ee8543b45554",
+    "source": "work/base-remaster/cast/puppy.md:772 #f76c7573e2e40f7c",
     "data": {
       "title": "br_puppy_daily_17",
       "trigger": "event",
@@ -52253,7 +52253,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_18",
-    "source": "work/base-remaster/cast/puppy.md:824 #6a049c902a7465ac",
+    "source": "work/base-remaster/cast/puppy.md:798 #841c070e3543fa44",
     "data": {
       "title": "br_puppy_daily_18",
       "trigger": "event",
@@ -52335,7 +52335,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_19",
-    "source": "work/base-remaster/cast/puppy.md:850 #dafa0becb5917814",
+    "source": "work/base-remaster/cast/puppy.md:824 #1db50369026b0bdc",
     "data": {
       "title": "br_puppy_daily_19",
       "trigger": "event",
@@ -52417,7 +52417,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_20",
-    "source": "work/base-remaster/cast/puppy.md:876 #1c1c9fe6f6d2e1df",
+    "source": "work/base-remaster/cast/puppy.md:850 #9c7569dd2b15add7",
     "data": {
       "title": "br_puppy_daily_20",
       "trigger": "event",
@@ -52492,7 +52492,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_21",
-    "source": "work/base-remaster/cast/puppy.md:902 #11c82dbe193e5151",
+    "source": "work/base-remaster/cast/puppy.md:876 #7ce85e4f8535a171",
     "data": {
       "title": "br_puppy_daily_21",
       "trigger": "event",
@@ -52574,7 +52574,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_22",
-    "source": "work/base-remaster/cast/puppy.md:928 #e43b3998b853c072",
+    "source": "work/base-remaster/cast/puppy.md:902 #f545a7a1839c3454",
     "data": {
       "title": "br_puppy_daily_22",
       "trigger": "event",
@@ -52663,7 +52663,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_daily_16",
-    "source": "work/base-remaster/cast/puppy.md:772 #b6471e18eb24569f",
+    "source": "work/base-remaster/cast/puppy.md:746 #89e20e1d3e9f64ef",
     "data": {
       "title": "br_puppy_daily_16",
       "trigger": "event",
@@ -55615,7 +55615,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_01",
-    "source": "work/base-remaster/cast/click.md:143 #d7f5137833564316",
+    "source": "work/base-remaster/cast/click.md:115 #d7f5137833564316",
     "data": {
       "title": "우리 좀 귀엽지 않아?",
       "trigger": "event",
@@ -55814,7 +55814,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_02",
-    "source": "work/base-remaster/cast/click.md:172 #7e732118fc74f31a",
+    "source": "work/base-remaster/cast/click.md:144 #7e732118fc74f31a",
     "data": {
       "title": "추구미가 너무 많아",
       "trigger": "event",
@@ -55981,7 +55981,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_03",
-    "source": "work/base-remaster/cast/click.md:201 #0cf64d0df6a874f2",
+    "source": "work/base-remaster/cast/click.md:173 #0cf64d0df6a874f2",
     "data": {
       "title": "오히려 좋아",
       "trigger": "event",
@@ -56156,7 +56156,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_04",
-    "source": "work/base-remaster/cast/click.md:230 #8ce95f2ab0880360",
+    "source": "work/base-remaster/cast/click.md:202 #8ce95f2ab0880360",
     "data": {
       "title": "너니까 괜찮아",
       "trigger": "event",
@@ -56333,7 +56333,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_05",
-    "source": "work/base-remaster/cast/click.md:259 #bff847c0a7f7c4ed",
+    "source": "work/base-remaster/cast/click.md:231 #bff847c0a7f7c4ed",
     "data": {
       "title": "오늘은 데이트",
       "trigger": "event",
@@ -56643,7 +56643,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_morning",
-    "source": "work/base-remaster/cast/click.md:383 #bc0d8b43d6df30dc",
+    "source": "work/base-remaster/cast/click.md:355 #bc0d8b43d6df30dc",
     "data": {
       "title": "아침 방송",
       "trigger": "event",
@@ -56741,7 +56741,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_food",
-    "source": "work/base-remaster/cast/click.md:411 #7f3dbf1b70e48428",
+    "source": "work/base-remaster/cast/click.md:383 #7f3dbf1b70e48428",
     "data": {
       "title": "빵 한 조각",
       "trigger": "event",
@@ -56839,7 +56839,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_fashion",
-    "source": "work/base-remaster/cast/click.md:439 #3e6943567907c688",
+    "source": "work/base-remaster/cast/click.md:411 #3e6943567907c688",
     "data": {
       "title": "오늘의 비주얼",
       "trigger": "event",
@@ -56922,7 +56922,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_shop",
-    "source": "work/base-remaster/cast/click.md:467 #c70c59d725868798",
+    "source": "work/base-remaster/cast/click.md:439 #c70c59d725868798",
     "data": {
       "title": "색깔별로",
       "trigger": "event",
@@ -57005,7 +57005,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_money",
-    "source": "work/base-remaster/cast/click.md:495 #8cc7d4bc515457a2",
+    "source": "work/base-remaster/cast/click.md:467 #8cc7d4bc515457a2",
     "data": {
       "title": "아까는 있었는데",
       "trigger": "event",
@@ -57088,7 +57088,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_town",
-    "source": "work/base-remaster/cast/click.md:523 #76bf7e706954fb35",
+    "source": "work/base-remaster/cast/click.md:495 #76bf7e706954fb35",
     "data": {
       "title": "우리 동네",
       "trigger": "event",
@@ -57171,7 +57171,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_plaza",
-    "source": "work/base-remaster/cast/click.md:551 #86fc8b140e47d54c",
+    "source": "work/base-remaster/cast/click.md:523 #86fc8b140e47d54c",
     "data": {
       "title": "자리 있어요",
       "trigger": "event",
@@ -57254,7 +57254,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_radio",
-    "source": "work/base-remaster/cast/click.md:579 #14de27f033b468bb",
+    "source": "work/base-remaster/cast/click.md:551 #14de27f033b468bb",
     "data": {
       "title": "신청곡 통",
       "trigger": "event",
@@ -57337,7 +57337,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_record",
-    "source": "work/base-remaster/cast/click.md:607 #a5e7501e995fb889",
+    "source": "work/base-remaster/cast/click.md:579 #a5e7501e995fb889",
     "data": {
       "title": "잡음 제거",
       "trigger": "event",
@@ -57435,7 +57435,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_notice",
-    "source": "work/base-remaster/cast/click.md:635 #3fd40174f2920d56",
+    "source": "work/base-remaster/cast/click.md:607 #3fd40174f2920d56",
     "data": {
       "title": "공지 읽기",
       "trigger": "event",
@@ -57533,7 +57533,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_party",
-    "source": "work/base-remaster/cast/click.md:663 #7c5ba945bbbb78d0",
+    "source": "work/base-remaster/cast/click.md:635 #7c5ba945bbbb78d0",
     "data": {
       "title": "저녁에 뭐 해",
       "trigger": "event",
@@ -57616,7 +57616,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_rest",
-    "source": "work/base-remaster/cast/click.md:691 #d1ade3263434a87a",
+    "source": "work/base-remaster/cast/click.md:663 #d1ade3263434a87a",
     "data": {
       "title": "잠깐 쉬어",
       "trigger": "event",
@@ -57699,7 +57699,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_return",
-    "source": "work/base-remaster/cast/click.md:719 #a15543614c7e74e7",
+    "source": "work/base-remaster/cast/click.md:691 #a15543614c7e74e7",
     "data": {
       "title": "왔다~!",
       "trigger": "event",
@@ -57782,7 +57782,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_night",
-    "source": "work/base-remaster/cast/click.md:747 #ea4ab28a98638de5",
+    "source": "work/base-remaster/cast/click.md:719 #ea4ab28a98638de5",
     "data": {
       "title": "좀 더 놀자",
       "trigger": "event",
@@ -57873,7 +57873,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_rain",
-    "source": "work/base-remaster/cast/click.md:775 #8e395170846ffae6",
+    "source": "work/base-remaster/cast/click.md:747 #8e395170846ffae6",
     "data": {
       "title": "빨래와 비",
       "trigger": "event",
@@ -57956,7 +57956,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_memo",
-    "source": "work/base-remaster/cast/click.md:803 #b385893b056ea6e0",
+    "source": "work/base-remaster/cast/click.md:775 #b385893b056ea6e0",
     "data": {
       "title": "오늘도 추억 하나",
       "trigger": "event",
@@ -58039,7 +58039,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_brunch",
-    "source": "work/base-remaster/cast/click.md:1139 #bf86e9779805eb0b",
+    "source": "work/base-remaster/cast/click.md:1111 #d9db55a091ac8267",
     "data": {
       "title": "브런치 야호",
       "trigger": "event",
@@ -58227,7 +58227,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_requests",
-    "source": "work/base-remaster/cast/click.md:1167 #430c4e1cbddfc99a",
+    "source": "work/base-remaster/cast/click.md:1139 #b5749b9a919645fe",
     "data": {
       "title": "신청곡 받아요",
       "trigger": "event",
@@ -58415,7 +58415,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_camp_01",
-    "source": "work/base-remaster/cast/click.md:290 #a4804587b3e8905e",
+    "source": "work/base-remaster/cast/click.md:262 #a4804587b3e8905e",
     "data": {
       "title": "br_click_camp_01",
       "trigger": "event",
@@ -58476,7 +58476,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_camp_02",
-    "source": "work/base-remaster/cast/click.md:321 #ce2012e4fe906a03",
+    "source": "work/base-remaster/cast/click.md:293 #ce2012e4fe906a03",
     "data": {
       "title": "br_click_camp_02",
       "trigger": "event",
@@ -58537,7 +58537,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_camp_03",
-    "source": "work/base-remaster/cast/click.md:352 #0ba52c25db2a58b9",
+    "source": "work/base-remaster/cast/click.md:324 #0ba52c25db2a58b9",
     "data": {
       "title": "br_click_camp_03",
       "trigger": "event",

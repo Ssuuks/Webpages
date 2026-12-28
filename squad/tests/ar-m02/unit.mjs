@@ -303,14 +303,14 @@ test('support slots replace only the target and preserve gaps across reload and 
   }
 });
 
-test('Jjallang joins at the C02 L15 clear, the scene she joins in, and never earlier by radio or signal',()=>{
+test('Jjallang joins at the C02 L63 clear, the scene she joins in, and never earlier by radio or signal',()=>{
   const id='mate:puppy',join=(s,f)=>must(doIt(s,f,{type:'join-progress'}));
-  const c1=facts({maxLevel:116,endedCycles:1,stars:345,cycle2MaxLevel:15});
+  const c1=facts({maxLevel:116,endedCycles:1,stars:345,cycle2MaxLevel:63});
   const before=join(createRoster(),c1).roster;
   assert.equal(before.members[id],undefined);
   assert.equal(called(before,c1)[id],undefined);
   assert.equal(doIt(before,c1,{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
-  const after=join(before,{...c1,cycle2MaxLevel:16});
+  const after=join(before,{...c1,cycle2MaxLevel:64});
   assert.deepEqual(after.outcome,[id]);
   assert.ok(called(after.roster,c1)[id]>0);
   // A save that already owns her keeps her.
@@ -328,7 +328,7 @@ test('C02 ownership gates: ending acknowledgement for Eutteum; every C01/C02 boa
   let s=reward(createRoster()).roster;
   assert.equal(s.members[e],undefined);
   assert.equal(s.members[c],undefined);
-  assert.equal(Object.keys(called(s,f())).length,9); // puppy joined at C02 L15
+  assert.equal(Object.keys(called(s,f())).length,9); // puppy joined at C02 L63
   for(const id of [e,c]) {
     assert.equal(doIt(s,f(),{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
     assert.equal(doIt(s,f(),mk('give-pick',id),wallet({[pick]:25})).code,'UNOWNED');

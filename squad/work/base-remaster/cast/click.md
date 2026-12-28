@@ -4,7 +4,7 @@
 
 ## 2026-12-11 BR-N4I 사용자 승인 — 등장·행적·공개
 
-현재 24세, 사고 당시 21세. 사고 당시 대기 안내 방송을 했으나 결과와 전체 인과는 알지 못했다. 사고 후 공원을 떠나 생활하다 대침식을 겪었다. 직업·거처·생존 경로 세부 HOLD. 숫자부대가 길을 열고 C2-P01의 미러 세계와 우락이의 회복을 경험한 뒤, 현실 놀이공원에서 자신의 목소리를 반복해서 듣고 그 근원을 찾아온 딸깍과 마주친다. 숫자부대에 구조를 요청하거나 찾아온 것이 아니다. C1 인물 등장 없음, 송신탑 장기 고립·중계 차단·사고 녹음 해독 폐기. 최초 발견과 C2-P05 운영 책임 단서 공개는 별개. 처음에는 자기 목소리라는 사실과 옛 방송 업무만 말하며, 실제 운명과 전체 인과를 미리 알지 않는다. 이후 자발적으로 동행·정착하고 2부의 분위기 메이커와 진실 발견의 동행자 역할. 최종 귀가 방송 및 올3성 전투 소유, 인연·모닥불 소유 조건 유지. [공통 연표](../TIMELINE.md) 참조.
+현재 24세, 사고 당시 21세. 사고 당시 대기 안내 방송을 했으나 결과와 전체 인과는 알지 못했다. 사고 후 공원을 떠나 생활하다 대침식을 겪었다. 직업·거처·생존 경로 세부 HOLD. C2-P01 틈을 건너기 전 현실 놀이공원에서 자신의 목소리를 반복해서 듣고 그 근원을 찾아온 딸깍과 마주친다. 숫자부대에 구조를 요청하거나 찾아온 것이 아니다. C1 인물 등장 없음, 송신탑 장기 고립·중계 차단·사고 녹음 해독 폐기. 최초 발견과 C2-P05 운영 책임 단서 공개는 별개. 처음에는 자기 목소리라는 사실과 옛 방송 업무만 말하며, 실제 운명과 전체 인과를 미리 알지 않는다. 이후 자발적으로 동행·정착하고 2부의 분위기 메이커와 진실 발견의 동행자 역할. 최종 귀가 방송 및 올3성 전투 소유, 인연·모닥불 소유 조건 유지. [공통 연표](../TIMELINE.md) 참조.
 
 2026-12-10 KST 사용자 방향 승인 인수. 기준 main `21add531adfb7befc899b4e22e2e0976b672c04b`, #184 머지 확인(140ba449). 독립 검토 원고. **2026-12-10 사용자 캐릭터·능력 구조 및 최종 인연 방향 승인, 대사 최종 정돈 완료. 세부 수치/공통 정본 구현은 별도 승인.** 제품 코드·공통 정본·기존 cast·PLAN·공용 manifest 불변. 인연1~5의 갸루피스·추구미·원영적 긍정·생얼·데이트와 설렘은 최종 채택 방향. 나이는 BR-N4I 사용자 승인으로 현재 24세 확정. 세부 복장/표시 구현은 후보이다.
 
@@ -35,8 +35,8 @@
 
 ## B. 정본 보존과 시설·해금·전투 설계
 
-- 사고 당시 대기 방송을 맡았고 사고 후 공원을 떠났다. C1 송신탑 불빛은 밤 방송 복선일 뿐이다. C2-P01 종료 뒤 현실 놀이공원에서 자발적으로 목소리를 찾아온 딸깍 발견, C2-P05 운영 책임의 단서 별도 공개. 마지막 방송·촌장 자인·41명과 하루의 배웅을 유지. 실제 공개 매체는 월드 상세에서 결정한다.
-- C2-P01 종료 뒤 NPC 발견 및 이후 마을 정착 → 전투 소유 독립 → 편성/강화. **C1 실제 모든 캠페인 레벨 3성 AND C2 실제 모든 캠페인 레벨 3성**일 때 히든 전투 동료 지급. C2 분량 미정. C3 순찰 불필요. 이전 저장 소급·재접속·마지막 별/엔딩 동일 정산 및 다중 획득은 멱등 처리. 엔딩 먼저 보게 할 추가 조건은 요구하지 않음; 최종 레벨 정산 시 보상과 장면 표시 분리, 엔딩 큐 먼저 표시할 수 있음. 기존 보유 권리·별·강화 상한 불변. NPC 등장 이전은 키트/실루엣/보상 항목/도감 빈칸·신호/랜덤·알림으로 히든 정체 노출 금지. NPC 정착 후에도 최초 획득 전까지 전투 가능성 숨김. 기존 allStars(d)의 한 회차 기준은 다른 기능에서 그대로 유지; 신규 조건 별도. mates.addSig/callOnce/givePick 등 선소유 우회 방지, 획득 이후 기존 성장 경로 합류 검토. 호출 확률/기존 권리 변경 별도 검증.
+- 사고 당시 대기 방송을 맡았고 사고 후 공원을 떠났다. C1 송신탑 불빛은 밤 방송 복선일 뿐이다. C2-P01 틈 앞 현실 놀이공원에서 자발적으로 목소리를 찾아온 딸깍 발견, C2-P05 운영 책임의 단서 별도 공개. 마지막 방송·촌장 자인·41명과 하루의 배웅을 유지. 실제 공개 매체는 월드 상세에서 결정한다.
+- C2-P01 틈 앞 발견 및 첫 귀환 때 동행 → 전투 소유 독립 → 편성/강화. **C1 실제 모든 캠페인 레벨 3성 AND C2 실제 모든 캠페인 레벨 3성**일 때 히든 전투 동료 지급. C2 분량 미정. C3 순찰 불필요. 이전 저장 소급·재접속·마지막 별/엔딩 동일 정산 및 다중 획득은 멱등 처리. 엔딩 먼저 보게 할 추가 조건은 요구하지 않음; 최종 레벨 정산 시 보상과 장면 표시 분리, 엔딩 큐 먼저 표시할 수 있음. 기존 보유 권리·별·강화 상한 불변. NPC 등장 이전은 키트/실루엣/보상 항목/도감 빈칸·신호/랜덤·알림으로 히든 정체 노출 금지. NPC 정착 후에도 최초 획득 전까지 전투 가능성 숨김. 기존 allStars(d)의 한 회차 기준은 다른 기능에서 그대로 유지; 신규 조건 별도. mates.addSig/callOnce/givePick 등 선소유 우회 방지, 획득 이후 기존 성장 경로 합류 검토. 호출 확률/기존 권리 변경 별도 검증.
 - 마을: 기존 STORY.md 무전탑 방울·딸깍 공동 담당, 방울은 외부 통신/신호·호출·파견, 딸깍은 주민 방송/음향/녹음. C2-P01 마을 NPC 정착 뒤에는 마을 방어 중 대피와 확인된 안전 복귀를 주민에게 알리는 방송도 맡는다. 방울의 외부 무전·수비대 현장 연락과 별개이며 전투 소유·편성 및 선택 생활 컷 열람과 무관하다. 방어 사건의 대사는 SCENARIO에서만 관리한다. 광장 DJ·사회·신청곡(가사/실존곡 필요 없음). 쪽지는 의뢰·공지 원고, 딸깍은 읽어 준다. 광장 의뢰 게시판 통합 방향은 총괄 정합 후보, 강제 신규 시설/경제 없음. 으뜸에게 기존 연구소 갈래·무기/탄종 연구 역할 이관, lab.js 노트/두 갈래/원정 효과 보존, 기존 해금 시점/정산/신호 보상 유지 우선. 영차는 장비 설치·안전, 보리는 환자/치료, 딸깍을 물리학자/전자전 전문가/종합 연구자로 확장하지 않음.
 - 개인 인연: **2026-12-29 사용자 결정(D8)이 12-26 결정을 대체한다.** 인연과 일상·특별 대화는 전투 합류 뒤에 열린다. 마을 정착만으로는 점수를 쌓지 않는다. 점수 문턱은 다른 동료와 같은 0/40/120/240/400, p/s/q/t 의미, 선택 열람·스킵/재생 읽기 전용 보존. NPC/전투 구분이 히든 노출을 일으키지 않도록 UI 검토. 폐기된 미소유 인연 후보는 archive/pre-refactor/cast/click.md에 보존.
 
@@ -52,51 +52,23 @@
 
 ## C. 장면 계약
 
-아래 안정 ID는 신규 문서 매핑이며 기존 story.js ID를 교체하지 않는다. D=NPC발견(br_click_discover의 실제 발견; deulkkak은 C2-P05 운영 책임 단서 공개 별도 앵커), S=정착/실제 현장/비경보, O=전투 소유, R=해당 모드·실제 결과 및 참여, E=2회차 엔딩 완료. 발견 장면의 의무 정보는 기존 메인 큐에 유지; 선택 생활/인연/합류 표시가 필수 서사·보상·진행을 막지 않는다. 지휘관은 말하지 않으며 POV/손짓도 비식별. 대사 상대는 실제 소유/현장 가드(으뜸은 NPC 정착 확인). 타 원고에 없는 상대 신규 대사는 교차 검수 후보이며 수정하지 않는다. 이름 없는 주민은 지문으로만 표현한다. 야호는 몇 번의 대표 인사에 한정. 게임 실제 소품/위치/시간대 미지원 시 초상과 지문/compact 대체. 브런치·사진·패션·방송 소품은 생활 연출이지 신규 시스템/아이템/카메라 기능의 요구가 아니다. 회수·수리한 작은 카메라는 총괄 승인 후보, 실제 사진과 지휘관 반사상은 보여주지 않음. 소품 미승인 시 기념 포즈와 CG로 대체. 인연5 설렘은 사용자 승인된 국소 예외로 총괄 공통 정본 정합 전까지 다른 캐릭터에 자동 확장하지 않음.
+아래 안정 ID는 신규 문서 매핑이며 기존 story.js ID를 교체하지 않는다. D=NPC발견(c02p01_crossing에서 만남; deulkkak은 C2-P05 운영 책임 단서 공개 별도 앵커), S=정착/실제 현장/비경보, O=전투 소유, R=해당 모드·실제 결과 및 참여, E=2회차 엔딩 완료. 발견 장면의 의무 정보는 기존 메인 큐에 유지; 선택 생활/인연/합류 표시가 필수 서사·보상·진행을 막지 않는다. 지휘관은 말하지 않으며 POV/손짓도 비식별. 대사 상대는 실제 소유/현장 가드(으뜸은 NPC 정착 확인). 타 원고에 없는 상대 신규 대사는 교차 검수 후보이며 수정하지 않는다. 이름 없는 주민은 지문으로만 표현한다. 야호는 몇 번의 대표 인사에 한정. 게임 실제 소품/위치/시간대 미지원 시 초상과 지문/compact 대체. 브런치·사진·패션·방송 소품은 생활 연출이지 신규 시스템/아이템/카메라 기능의 요구가 아니다. 회수·수리한 작은 카메라는 총괄 승인 후보, 실제 사진과 지휘관 반사상은 보여주지 않음. 소품 미승인 시 기념 포즈와 CG로 대체. 인연5 설렘은 사용자 승인된 국소 예외로 총괄 공통 정본 정합 전까지 다른 캐릭터에 자동 확장하지 않음.
 
 ## D. 발견·정착·전투 합류 및 인연
-
-### br_click_discover — 사람이다
-
-```yaml
-sceneID: "br_click_discover"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"BR-N4I_user_direction","anchor":"C2-P01 종료 후 현실 놀이공원","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
-owner: "click"
-status: "proposed"
-runtimeMapping: "신규 발견 사건; P03 운영 책임 단서 deulkkak과 분리; 실제 발견은 선택 열람/전투 소유와 독립"
-event: "discover"
-condition: "C2-P01 우락이 인간 회복 및 현실 귀환 뒤 놀이공원에서 실제 만남; 별·인연·선택 열람 조건 없음"
-requiredJoins: []
-requiredSeen: []
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
-location: "현실 놀이공원"
-cast: ["narr","click"]
-purpose: "자신의 목소리를 따라 스스로 찾아온 사람"
-conflictActionDecision: ["이상한 방송의 근원을 살피던 부대와 마주침","딸깍이 자기 목소리를 따라왔음을 밝힘","서로 인사하고 함께 알아보기로 함"]
-lines: [{"who":"narr","text":"며칠 뒤, 다시 공원에 갔다. 스피커에서 그 방송이 또 흘러나왔다. 헤드폰을 목에 건 여자가 스피커를 올려다보고 있었다."},{"who":"click","text":"어? 사람이다!"},{"who":"click","text":"혹시 그 방송 들었어요? 내 목소리가 자꾸 들려서 와 봤어."},{"who":"narr","text":"여자가 스피커를 가리켰다."},{"who":"click","text":"나 예전에 여기서 방송했거든. 근데 왜 아직도 나오는 거지?"},{"who":"click","text":"아, 맞다! 딸깍이라고 해요."},{"who":"click","text":"여기 뭐 알아보러 온 거예요? 나도 같이 봐도 돼요?"}]
-cue: "A2 현실 놀이공원 스피커 앞, 먼저 와서 살피던 딸깍의 놀람과 호기심; 기존 초상/배경 우선"
-estimatedReadingSeconds: 27
-skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
-variants: "실제 발견 및 동행은 메인 독립; C1 등장 금지. 방송의 반복과 자기 목소리만 확인. 피해자 운명·촌장 지시·사고 전체 인과·전투 소유 공개 금지. P03 deulkkak에서 운영 책임 단서 확인."
-crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md","story.js deulkkak"]
-originalLine: "…그 방송, 제 목소리예요. 기다리라고 한 거. / 잡음 걷어 낼게요. …들을 준비 됐어요? 저는 안 됐어요."
-compactFallback: "어? 사람이다! 내 목소리가 자꾸 들려서 와 봤어. 나 예전에 여기서 방송했거든. 딸깍이라고 해요!"
-```
 
 ### br_click_settle — 우리 동네 좋다
 
 ```yaml
 sceneID: "br_click_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-P01 종료 뒤 발견 및 마을 동행, P02 출격 전 NPC 정착","notes":["마을 동행 사실은 SCENARIO 메인 연결. 이 생활 컷의 미열람과 전투 소유는 정착의 전제 아님."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-P01 L10 마을 생활","notes":["마을 동행 사실은 SCENARIO 메인 연결. 이 생활 컷의 미열람과 전투 소유는 정착의 전제 아님."],"flowCandidate":"T"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 NPC 정착 큐; 전투 보상 아님"
 event: "settle"
 condition: "D AND 실제 첫 마을 정착 S"
 requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "마을 광장"
 cast: ["narr","click"]
 purpose: "우리 동네 좋다"
@@ -123,7 +95,7 @@ runtimeMapping: "신규 히든 획득 카드/합류 표시; 지급과 분리"
 event: "join"
 condition: "D AND O; C1 실제 모든 레벨 3성 AND C2 실제 모든 레벨 3성 지급 완료; 표시 큐"
 requiredJoins: ["click"]
-requiredSeen: ["br_click_discover"]
+requiredSeen: ["c02p01_return"]
 cycleLStars: "C1+C2 올3성 전투 소유 후; 실제 조건 추가"
 location: "광장 출격 준비 장소"
 cast: ["narr","click"]
@@ -839,8 +811,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(mungchi) 실제 정착·현장·비경보"
 requiredJoins: ["mungchi"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장"
 cast: ["mungchi","click","narr"]
 purpose: "축제 회의"
@@ -867,8 +839,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(fox) 실제 정착·현장·비경보"
 requiredJoins: ["fox"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "식당"
 cast: ["click","fox"]
 purpose: "브런치 국밥"
@@ -895,8 +867,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(bori) 실제 정착·현장·비경보"
 requiredJoins: ["bori"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장/보건소 앞"
 cast: ["click","bori","narr"]
 purpose: "화장품 상담"
@@ -923,8 +895,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(penguin) 실제 정착·현장·비경보"
 requiredJoins: ["penguin"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "무전탑"
 cast: ["penguin","click","narr"]
 purpose: "방송과 무전"
@@ -951,8 +923,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(nabi) 실제 정착·현장·비경보"
 requiredJoins: ["nabi"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장"
 cast: ["click","nabi","narr"]
 purpose: "춤은 안 춰"
@@ -979,8 +951,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(cat) 실제 정착·현장·비경보"
 requiredJoins: ["cat"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장"
 cast: ["cat","click","narr"]
 purpose: "공동시설"
@@ -1007,8 +979,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(sprite) 실제 정착·현장·비경보"
 requiredJoins: ["sprite"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장"
 cast: ["narr","click","sprite"]
 purpose: "꽃 장식"
@@ -1035,8 +1007,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(newt) 실제 정착·현장·비경보"
 requiredJoins: ["newt"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "무전탑"
 cast: ["newt","click","narr"]
 purpose: "수리의 대가"
@@ -1056,15 +1028,15 @@ compactFallback: "언니 전용 음악 틀어 줄게!"
 
 ```yaml
 sceneID: "br_click_pair_puppy_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"puppy","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Quality pass: independent multi-line optional scene reserved for growth. Only puppy must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."]}
+placement: {"state":"approved","kind":"pair","role":"TOWN_OPTIONAL","anchor":"C2-P04 L51"}
 owner: "click"
-status: "proposed"
-runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
+status: "approved"
+runtimeMapping: "L51 승리 뒤 선택 마을 장면"
 event: "optional_town_pair"
-condition: "D AND S AND 상대(puppy) 실제 정착·현장·비경보"
-requiredJoins: ["puppy"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "딸깍과 짤랑이 마을에 온 뒤"
+requiredJoins: []
+requiredSeen: ["c02p01_return","c02p04_park"]
+cycleLStars: "C2-P04 L51, 전투 별 조건 없음"
 location: "상점"
 cast: ["puppy","click"]
 purpose: "두 개 한정판"
@@ -1091,8 +1063,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(eutteum) 실제 정착·현장·비경보"
 requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "연구소 앞/광장"
 cast: ["eutteum","click","narr"]
 purpose: "어디까지 이해했어"
@@ -1119,8 +1091,8 @@ runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
 event: "optional_town_pair"
 condition: "D AND S AND 상대(chief) 실제 정착·현장·비경보"
 requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장"
 cast: ["chief","click","narr"]
 purpose: "밤에는 줄여"
@@ -1148,7 +1120,7 @@ event: "idle"
 condition: "전투 합류; 실제 방송/광장 현장 및 비경보"
 requiredJoins: ["click"]
 requiredSeen: []
-cycleLStars: "C2-P01 종료 뒤 발견 후, 전투 별 조건 없음"
+cycleLStars: "C2-P01 첫 귀환 후, 전투 별 조건 없음"
 location: "식당 앞 탁자/광장"
 cast: ["narr","click"]
 purpose: "브런치 야호"
@@ -1176,7 +1148,7 @@ event: "idle"
 condition: "전투 합류; 실제 방송/광장 현장 및 비경보"
 requiredJoins: ["click"]
 requiredSeen: []
-cycleLStars: "C2-P01 종료 뒤 발견 후, 전투 별 조건 없음"
+cycleLStars: "C2-P01 첫 귀환 후, 전투 별 조건 없음"
 location: "무전탑 방송 책상"
 cast: ["narr","click"]
 purpose: "신청곡 받아요"
@@ -1205,8 +1177,8 @@ runtimeMapping: "C2-P05 운영 책임 단서 공개 뒤 선택 반응; 메인 �
 event: "progress"
 condition: "D AND C2-P05 운영 책임 단서 실제 공개 완료"
 requiredJoins: []
-requiredSeen: ["br_click_discover","deulkkak"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return","deulkkak"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "무전탑"
 cast: ["click","narr"]
 purpose: "확인된 사실"
@@ -1233,8 +1205,8 @@ runtimeMapping: "lastline 후 선택 생활 반응; 숫자/정체 언급 없음"
 event: "progress"
 condition: "D AND lastline 실제 공개 완료 AND 추모비 현장"
 requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장 추모비"
 cast: ["narr","click"]
 purpose: "꽃 한 송이"
@@ -1261,8 +1233,8 @@ runtimeMapping: "C2-P05 사고 인과 공개 이후 선택 반응; 사고 원인
 event: "progress"
 condition: "D AND C2-P05 사고 인과 실제 공개 완료"
 requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "무전탑"
 cast: ["narr","click"]
 purpose: "잠깐 쉬어요"
@@ -1290,7 +1262,7 @@ event: "progress"
 condition: "기존 chief56 실제 due"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장/기존 고백 장소"
 cast: ["chief","click","mungchi","narr"]
 purpose: "읽은 건 저예요"
@@ -1318,7 +1290,7 @@ event: "progress"
 condition: "기존 ending2 실제 due"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "기존 놀이공원 방송실"
 cast: ["narr","click"]
 purpose: "이제 집으로"
@@ -1345,8 +1317,8 @@ runtimeMapping: "엔딩 후 NPC 생활 반응; 전투 보유 불필요"
 event: "progress"
 condition: "D AND S AND E"
 requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장"
 cast: ["narr","click"]
 purpose: "다음 아침"
@@ -1849,8 +1821,8 @@ runtimeMapping: "FIRE_LINES.click 후보; 기존 엔딩/선정 로직 보존"
 event: "fire"
 condition: "E AND D AND 실제 FIRE_LINES 선정 가드; 해당 선정 가능 자격"
 requiredJoins: ["click"]
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+requiredSeen: ["c02p01_return"]
+cycleLStars: "C2-P01 첫 귀환 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "마을 불꽃 이후"
 cast: ["narr","click"]
 purpose: "내일 또 놀자"
@@ -1875,7 +1847,7 @@ compactFallback: "아~ 오늘은 집에 가기 아깝다. 내일 또 놀자. 사
 | C1-P04 버섯 숲 | 비등장, 추모비의 정보 순서 유지. |
 | C1-P05 용암 협곡 | 비등장, 사고 원인 선공개 금지. |
 | C1-P06 한밤 놀이공원 | 승리 파티로 완결. 딸깍 없음, 미러/새 무전 선공개 금지. |
-| C2-P01 미러 모래 고개 | 우락이 회복 뒤 현실 놀이공원에서 자기 목소리를 따라온 딸깍 발견. NPC 동행 시작; 사고 책임 단서 미공개. |
+| C2-P01 미러 모래 고개 | 공원의 틈 앞에서 자기 목소리를 따라온 딸깍 발견. 첫 귀환에 동행; 사고 책임 단서 미공개. |
 | C2-P02 미러 눈보라 기지 | 방울·나비와 마지막 교대가 중심. 딸깍은 NPC 동행·생활 가능, 교대의 의미를 가로채지 않는다. |
 | C2-P03 미러 버섯 숲 | 41명과 실종 단서만. 지휘관 정체 총괄 전담. |
 | C2-P04 미러 용암 협곡 | 20:41·점검 연기 단초. 방송 증언이나 사고 전말은 아직 공개하지 않는다. |
