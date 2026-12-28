@@ -35,8 +35,8 @@ test('G01 launch options and real campaign terminal after JSON restore',()=>{
 test('G03 D8 rows, front, leader and layout',()=>{
   for(let c=1;c<=3;c++)for(let k=1;k<=12;k++){
     const row=raidRow(c,k);assert.ok(row.n>0);assert.ok(raidPlan(k,c).length>0);
-    const lv=buildRaid(k,c),s=newRaid({k,c,n:120,gun:3,armor:3,fixedFront:true,facilities:layout,units:[{cls:'engineer',grade:1}],lead:{id:'mungchi'}});
-    assert.equal(s.raid.k,k);assert.equal(s.raid.c,c);assert.equal(s.hero.lv,RAID.heroLv);assert.equal(s.rows.length,0);assert.equal(s.squad.vz,0);assert.equal(s.raid.front.bossAt,lv.arenaZ/lv.speed);
+    const lv=buildRaid(k,c),s=newRaid({k,c,n:120,gun:3,armor:3,fixedFront:true,facilities:layout,units:[{cls:'engineer',grade:1}],lead:{id:'mungchi',lv:k%10+1}});
+    assert.equal(s.raid.k,k);assert.equal(s.raid.c,c);assert.equal(s.hero.lv,k%10+1);assert.equal(s.rows.length,0);assert.equal(s.squad.vz,0);assert.equal(s.raid.front.bossAt,lv.arenaZ/lv.speed);
     assert.ok(s.raid.front.pending.length>0);assert.ok(s.raid.front.pending.every((f,i,p)=>f.at>=.5&&f.at<s.raid.front.bossAt&&f.foe.elite!=='thief'&&(i===0||p[i-1].at<=f.at)));
     assert.deepEqual(s.raid.facilities.map(f=>f.id),ids);assert.equal(s.raid.facilities[7].state,'INACTIVE');assert.ok(s.raid.wall>0);
   }

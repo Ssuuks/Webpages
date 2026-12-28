@@ -46578,6 +46578,7 @@
     },
     {
       "id": "product.assets.ux-r-art.ux-r-menu-icons-v01",
+      "scope": "repository",
       "source": "current:assets/ux-r-art/ux-r-menu-icons-v01.webp"
     },
     {

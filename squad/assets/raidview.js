@@ -1,6 +1,8 @@
 /* 밤 행렬 화면: 마을 비상(보랏빛 · 띠 · 북소리) · 마을 방어(오늘 밤 · 분대 · 시설을 한 화면에) · 방어전 결과.
    정본 work/defense-remaster/RESCUE-JOIN.md. 셈은 guard.js · defense.js(DOM 없음), 판 규칙은 core.js(newRaid · buildRaid), 대사는 story.js(RAID_LINES · raid_form).
    main.js는 createRaidView에 그리기 도구와 판 시작(start)을 넘기고, 마을을 그릴 때(renderBand) · 작전본부 메뉴(open) · 방어전 판 끝(finish)에서 부른다. */
+import { heroLvOf } from './store.js';
+import { trainingCombatNotes } from './training-guide.js';
 import { RAID, buildRaid, newRaid } from './core.js';
 import { breachLimit } from './mode/defense.js';
 import { MATES } from './roster.js';
@@ -40,7 +42,7 @@ const bpFrom = (d, id) => {
 
 /** 밤 행렬 경보 · 마을 방어 · 방어 결과 화면을 만든다. */
 export function createRaidView(ctx) {
-  /* ctx: { data(), defense(command) → M03, purchaseFacility(id, lv), storyFirst(feature), settleAuto(alert), sfx, vibe(p), toast(t, ms), story, open(mode, screenId),
+  /* ctx: { data(), defense(command) → M03, purchaseFacility(id, lv), storyFirst(feature), settleAuto(alert), sfx, vibe(p), toast(t, ms), success(t, ms), story, open(mode, screenId),
      goTitle(), returnTown() 전투를 마치고 돌아가기, leads() 방어전 대장이 될 수 있는 동료, faceEl(id), confirm(title, text, label, fn), start(level, state, meta), withWriter(fn), panels(reset, want) } */
   const D = () => ctx.data();
   let drumFor = '';       // 북소리를 이미 울린 경보(c:k — 한 세션에 한 번)
@@ -222,13 +224,24 @@ export function createRaidView(ctx) {
       b.setAttribute('aria-pressed', String(id === now));
       b.append(ctx.faceEl(id), el('span', '', MATES[id].name));
       b.addEventListener('click', () => {
-        if (id === now) return;
+        const reveal = () => {
+          if (guardLead(D()) !== id || $('scrRaid').hidden) return;
+          $('rdBody').querySelector('.rd-lead-skill')?.scrollIntoView?.({block:'nearest'});
+        };
+        if (id === now) { reveal(); return; }
         ctx.sfx.click();
-        void act(() => ctx.defense({ type: 'set-lead', id }));
+        void act(() => ctx.defense({ type: 'set-lead', id })).then(reveal);
       });
       row.append(b);
     }
-    s.append(el('h3', '', '대장'), el('p', 'muted', '방어전에만 적용 · 누구든 Lv3으로 나가요'), row);
+    const lv = now && heroLvOf(d, now);
+    const notes = lv && trainingCombatNotes(now, lv, 1, 'defense');
+    s.append(el('h3', '', '방어전 대장'), row);
+    if (notes) {
+      const detail = el('div', 'rd-lead-skill');
+      detail.append(el('b', '', `${MATES[now].name} Lv${lv} · ${notes.skillName}`), el('p', '', notes.skill));
+      s.append(detail);
+    }
   }
   function squads(body, d, kinds, B) {
     const s = section(body, 'units');
@@ -297,7 +310,7 @@ export function createRaidView(ctx) {
         if (!res.storage) { ctx.sfx.deny(); ctx.toast(res.why || '수비대 상태가 바뀌었어요. 다시 확인해 주세요.', 2200); }
         return;
       }
-      if (okText) { ctx.sfx.coin(); ctx.toast(okText, 1800); }
+      if (okText) { ctx.sfx.coin(); ctx.success(okText, 1800); }
     } catch (error) {
       console.warn('defense command failed', error);
       ctx.sfx.deny();
@@ -307,7 +320,7 @@ export function createRaidView(ctx) {
   /* 장비는 지은 시설 단계의 합에서 나오므로, 지어서 오르면 함께 알린다 */
   const build = (id, lv, name) => { const up = guardGear(D()); void act(async () => {
     const res = await ctx.purchaseFacility(id, lv);
-    if (res.ok) { ctx.sfx.coin(); ctx.toast(`${name} ${res.lv}단계!${guardGear(D()) > up ? ` 수비대 장비도 ${guardGear(D())}단계가 됐어요` : ''}`, 2200); }
+    if (res.ok) { ctx.sfx.coin(); ctx.success(`${name} ${res.lv}단계!${guardGear(D()) > up ? ` 수비대 장비도 ${guardGear(D())}단계가 됐어요` : ''}`, 2200); }
     return res;
   }); };
   const promote = (u, name) => void act(async () => { await ctx.storyFirst(u.cls); return ctx.defense({ type: 'promote', uid: u.id, expectedGrade: u.grade }); }, `${name} ${u.grade + 1}등급!`);
@@ -353,7 +366,15 @@ export function createRaidView(ctx) {
     return ul;
   }
   function gains(ul, res, joined = 0) {
-    li(ul, rewardText({ ...res, woke: 0 }));
+    const rewards = el('li', 'raid-rewards');
+    for (const [key, label, amount] of [['coins', '코인', res.coin], ['parts', '부품', res.parts]]) {
+      if (key === 'parts' && !amount) continue;
+      const item = el('span'), icon = el('i', 'hud-art hud-' + key);
+      icon.setAttribute('aria-hidden', 'true');
+      item.append(icon, label + ' +' + fmt(amount));
+      rewards.append(item);
+    }
+    ul.append(rewards);
     if (res.bp) li(ul, `${BP[res.bp].name} 설계도를 얻었어요`);
     if (res.woke) li(ul, `새 주민 +${res.woke}명${joined ? ` (함께 싸운 ${joined}명 포함)` : ''} — 밤 행렬에 홀린 사람을 구했어요`);
     if (res.back) li(ul, `끌려갔던 주민 ${fmt(res.back)}명도 함께 돌아왔어요`);
@@ -407,7 +428,9 @@ export function createRaidView(ctx) {
       const latest = due();
       if (!latest || latest.c !== r.c || latest.k !== r.k) { ctx.toast('이미 끝난 행렬이에요', 2400); return; }
       const d = D();
-      const st = newRaid({ ...guardReady(d), ...raidOpts(d), k: r.k, c: r.c, lead: guardLead(d) ? { id: guardLead(d) } : null, fixedFront: true });
+      const id = guardLead(d), lv = id && heroLvOf(d, id);
+      const lead = lv > 0 ? { id, lv } : null;
+      const st = newRaid({ ...guardReady(d), ...raidOpts(d), k: r.k, c: r.c, lead, fixedFront: true });
       ctx.start(buildRaid(r.k, r.c), st, { c: r.c, k: r.k, n: st.squad.n, name: raidInfo(r.c, r.k).name });
     });
   }

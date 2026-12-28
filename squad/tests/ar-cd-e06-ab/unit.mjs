@@ -536,7 +536,7 @@ test('Iseul and Jjallang join notes match their current sortie skills', async ()
   assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*14초/);
   assert.match(joinCombatNotes('puppy', 10).skill, /지금 병력의 19.7% 즉시/);
   assert.match(joinCombatNotes('puppy', 1).passive, /병력 \+65%/);
-  assert.equal(joinCombatNotes('bori', 1), null);
+  assert.match(joinCombatNotes('bori', 1).skill, /전투 손실 즉시 회복.*공격력 ×6/);
 });
 
 test('Moru receipt shares the detail skill shout and describes the live kit', async () => {
@@ -552,7 +552,7 @@ test('Moru receipt shares the detail skill shout and describes the live kit', as
   assert.equal(joinCardQuote(bonded, 'fox'), leadSkillShout(bonded, 'fox'));
   assert.equal(joinCardQuote(fresh, 'mungchi'), HEROES.mungchi.line);
   const first = joinCombatNotes('fox', 1);
-  assert.equal(first.skill, '앞의 적 밀치기 · 3초간 충돌 손실 −45% · 스킬 충전 15초');
+  assert.equal(first.skill, '앞의 적 2m 밀치기 · 3초간 충돌로 잃는 병력 −45% · 스킬 충전 15초');
   assert.match(first.passive, /5% 확률로 피해 2배/);
   assert.equal(first.supportName, '대장 화력');
   assert.match(first.support, /대장 공격력 \+10%/);
