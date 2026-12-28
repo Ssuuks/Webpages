@@ -325,7 +325,6 @@ function wantsPlayerAuto(ctx, k, d, foes) {
     n:sq.n, peak:sq.peak, pool:sq.pool, room:ctx.sqDef.nMax-sq.n,
     reference:troopReference(ctx),
     defense:ctx.cfg.loadout.kitMode === 'defense',
-    hasCombatSpecial:sq.sp.some(x => x.kind !== 'bspecial:medic'),
     hasField:field.length > 0, facility,
     field:() => field.some(a => (a.field !== 'gatePull' || gateNear()) && !ctx.fieldCheck(a)),
     // The main firing line points forward; passed enemies alone do not warrant a boost.
