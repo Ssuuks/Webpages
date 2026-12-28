@@ -407,7 +407,7 @@ def scenario(browser, base, width, height, css=None):
     step("raid", raid)
     context.close()
 
-    # Late save (whole of C1, three supports): training tabs as they look toward the C2 ending.
+    # Late save (whole of C1, one support): training tabs as they look toward the C2 ending.
     # 115 settled levels take minutes per viewport, so only the head page plays them (the
     # before column shows 없음) and the job stays inside its time limit.
     if base == before_url:
