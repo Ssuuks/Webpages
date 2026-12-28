@@ -23,7 +23,7 @@ const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   const d = ctx.def(defId);
   const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, r: d.r,
-    attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: (instance.speed ?? d.speed) * (d.moveScale ?? 1), killable: true, displaceable: true, hittable: true, guidance: 'full',
+    attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: (instance.speed ?? d.speed) * (d.moveScale ?? 1), killable: true, displaceable: d.pushable !== false, hittable: true, guidance: 'full',
     abilities: [{ ability: d.contact.ability, auto: false }, ...(d.move?.ability !== undefined ? [{ ability: d.move.ability, auto: false }] : []),
       ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
   const id = ctx.newId();

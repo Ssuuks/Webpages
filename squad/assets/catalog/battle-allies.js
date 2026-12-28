@@ -73,7 +73,7 @@ export const l2 = [
   ...Array.from({length:9},(_,i)=>effect('knockback-lv'+(i+2), { targetLabels: ['foe'], chance: (11+i)/100, op: { kind: 'displace', distance: M(2) }, limit: { targetCooldown: S(0.4) } }, 'HEROES')),
   effect('crit', { chance: 0.05, op: damage('unit', 1) }, 'PETS'),
   effect('push', { op: { kind: 'displace', distance: M(2) } }, 'HEROES'),
-  effect('stun', { op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
+  effect('stun', { targetLabels: ['foe', 'boss'], op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
   healing('special-medic', 0.7, 1, 'UNITS'),
   ...[1.2, 1.05, 0.9].map((p, i) => aimed('special-sniper' + (i ? '-lv' + (i + 1) : ''), 'sniper', 3, p, 40,
     { delivery: projectile(120, 40) }, 'UNITS')),
@@ -89,7 +89,7 @@ export const l2 = [
   aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35) }, delivery: projectile(120, 40) }, 'HEROES'),
   // CD-HR2 2026-12-21: 모루 keeps the push only. The stun is removed from the captain strike.
   cone('hero-fox', 4, 5, 'HEROES', ['l2effect:direct', E('push')]),
-  ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: near('point'), delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
+  ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: { ...near('point'), lead: true }, delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
   // A single hit per selected enemy; keep the nominal previous seven-hit damage ceiling (0.85 × 7).
   ability('hero-sprite', { ...atk('heavy'), coefficient: 5.95, range: M(20), targeting: near('point'), delivery: instant, shape: circle(3.3, 12),
     effects: ['l2effect:direct', E('root-snare-captain')] }, 'HEROES'),
