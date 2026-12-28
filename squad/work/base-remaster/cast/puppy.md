@@ -70,7 +70,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "join_puppy"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P04 L43 승리 뒤","notes":["P01 귀환 후 실제 NPC 정착과 별개. 게임 지급을 이 장면에 맞춤 — 2026-12-28부터 C2 L43 승리로 합류하고 그 자리에서 재생. L1·L15·L28·L41에 먼저 보인 뒤 합류한다."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"2026-12-21_user_direction","anchor":"C2-P04 L43 승리 뒤","notes":["P01 귀환 후 실제 NPC 정착과 별개. 게임 지급을 이 장면에 맞춤 — 2026-12-28부터 C2 L43 승리로 합류하고 그 자리에서 재생(L43은 Claude 제안). L1·L15·L28·L41에 먼저 보인 뒤 합류한다."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "C2-P04 L43 승리 뒤 전투 합류. 실제 지급도 C2 L43 승리(c02-clear 43)."

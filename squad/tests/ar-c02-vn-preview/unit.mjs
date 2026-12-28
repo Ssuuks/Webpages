@@ -127,7 +127,7 @@ test('Jjallang joins at L43, scene and join card together, after she has been se
   const mate=publishedCatalog.require('mate','mate:puppy').data, scene=byId('join_puppy'), L=43;
   assert.deepEqual([mate.joinKind,mate.joinAt],['c02-clear',L]);
   assert.equal(scene.joins,'puppy');assert.equal(scene.after,'c02p03_memorial');
-  // 2026-12-28 user decision: she no longer enters combat on the day she leaves the gate.
+  // The user found the L15 join abrupt (2026-12-28); L43 is a proposal. She no longer enters combat on the day she leaves the gate.
   const heard=scenes.slice(0,scenes.indexOf(scene)).filter(s=>s.frames.some(f=>f.who==='puppy')).map(s=>s.id);
   assert.deepEqual(heard,['c02p01_crossing','br_puppy_settle','c02p04_half','c02p04_depart']);
   assert.match(text('join_puppy'),/네가 한 거야\?.*입구에서 기다리는 것도 너무 오래 했고.*저도 같이 갈게요/);

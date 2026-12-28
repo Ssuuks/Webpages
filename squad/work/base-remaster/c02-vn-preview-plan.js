@@ -184,7 +184,7 @@ export const C02_VN_PLAN = {
       f('짤랑: “침식으로',0,'puppy','town-hq',{actors:['puppy:signature'],beats:{1:{actors:['puppy:signature'],cue:{framing:'upper'}}}}), f('영차: “허허, 그래도',0,'newt','town-hq',show('newt:happy')),
       f('쪽지: “그날 흔적은',0,'cat','town-hq',show('cat:serious')), f('영차: “섞여 있을지도',0,'newt','town-hq',show('newt:serious')),
     ]),
-    // 짤랑은 입구에서 기다리기만 하던 사람이다. L1·L15·L28·L41에서 차례로 보인 뒤에 함께 나간다(2026-12-28 사용자 지적).
+    // 짤랑은 입구에서 기다리기만 하던 사람이다. L1·L15·L28·L41에서 차례로 보인 뒤에 함께 나간다(지적은 사용자, L43 자리는 Claude 제안).
     // The grant sits on the same clear, so scene and card stay together.
     joinEvent(3,'puppy',castScene('puppy','join_puppy','오늘부터 출격 서비스','safeReturn','c02p03_memorial','town-plaza',[
       authored(0,'narr',null,{beats:{1:show('puppy')}}), authored(2,'mungchi',null,show('puppy','mungchi:serious')),
