@@ -4,9 +4,10 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-위 전용 경로에 속하지 않은 기존 원본 · 원본 2개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+위 전용 경로에 속하지 않은 기존 원본 · 원본 3개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - **squad/**
+  - [PRINCIPLES.md](../../../../PRINCIPLES.md)
   - **assets/**
     - **join-ui/**
       - [README.md](../../../../assets/join-ui/README.md)
