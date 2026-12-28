@@ -15,3 +15,9 @@
 - **캐릭터 제작 기본 입력:** AP1 11인의 후속 시각 에셋 생성은 개별 제작 manifest의 사용자 채택 Clean(`defaultGenerationReference: true`)에서 시작한다. 대표 Master는 불변 디자인 정본, 제품 납품/READY/binding은 별도다. [ART-PIPELINE §0](../base-remaster/ART-PIPELINE.md#투명-배경-우선-제작-2026-12-13-사용자-결정)의 예외 및 공개 가드를 따른다. 합격 Clean 재생성·과거 PR 반복 탐색 금지.
 - **캐릭터 GIF 사용처/로딩:** 편성·인연 조회·로딩 화면 또는 관련 에셋을 변경하기 전에 [ART-PIPELINE §GIF 사용처와 로딩 결정](../base-remaster/ART-PIPELINE.md#gif-사용처와-로딩-결정)과 해당 캐릭터의 제작 manifest를 읽는다. GIF 전체를 모델에 넣어 용도·구도·해금을 추론하지 않는다. 제품 슬롯과 승인 상태는 ART-DELIVERY를 따른다.
 - **애니메이션 후처리 Skill (단계별 승인):** [animated-webp-cleaner](../../../.agents/skills/animated-webp-cleaner/SKILL.md)는 후처리 참조·검증 도구. **2026-12-14 사용자 승인 갱신:** 쪽지 `jjokji_medium_plus_outline.webp` 및 `jjokji_blend_verified.webp`, 보리 `bori_air_noise_clean.webp`가 시각 품질 기준이다. 투명 애니메이션의 허공 저알파 잔상 제거 `air_noise.py`는 승인된 최종 단계로 사용한다. #370 미채택 자동 변환 및 원본 GIF→중간본 전체 자동화의 일괄 적용 HOLD는 유지한다. 이미 채택된 모션은 재처리하지 않는다. 원본 크기/프레임/시간/loop 보존, ImageGen 후처리·중복 보정 금지. U02 제품 승인 경계 유지.
+
+## 상위 원칙 F4~F5 적용
+
+- 용도가 다른 #380 계열 및 기존 전신·GIF는 유지한다. VN용 상반신 정지 원화는 별도 용도로 표정별 고해상도 원화를 사용하고 저화질 크롭으로 대체하지 않는다. 채택된 원화의 얼굴·복장·소품·비율 일관성을 확인한다.
+- 승인 원화의 구도를 유지하며 필요한 경우 배경 아웃포커싱과 최소 크롭을 사용한다. 생성 로고, 어색한 이목구비, 녹색 테두리 등 품질 결함을 검수한다. 도트는 승인 SD 정본과 발 기준·비율·모션을 유지하고 살아 있는 주민은 좀비와 색·실루엣을 확연히 구분한다.
+- 그림 변경은 후보 제작과 실제 제품 연결을 구분해 manifest·해시·제품 표시를 함께 확인한다. 원본 보존 및 제품 WebP 최적화는 기존 납품 계약에 따른다.
