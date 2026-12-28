@@ -22,7 +22,16 @@ const stat = (key, stat, multiplier, time) => def('l2effect', 'fac-' + key, {
 const TROOP_POWER = Object.freeze({ tower: 2, mg_tower: 0.05, mortar: 0.6 });
 /** 박격포탄이 떨어지기까지(초) — 판정과 포탄 그림이 같이 쓴다. */
 export const MORTAR_FLIGHT = 1.25;
+/** 정찰조 조명탄: 등급마다 느려지는 시간(초). 떨어질 때까지 flight초, 반지름 r은 길 폭을 덮는다. */
+export const SQUAD_FLARE = Object.freeze({ every: 10, flight: 0.6, r: 6, slow: 0.55, secs: Object.freeze([3, 4, 5]) });
+/** 공병조 바리케이드: 부서진 뒤 다시 세우기까지(초). */
+export const SQUAD_WALL_REBUILD = 8;
+const FLARES = SQUAD_FLARE.secs.map((secs, i) => ({ key: 'squad-flare-' + (i + 1), secs }));
 export const l2 = [
+  ...FLARES.flatMap(({ key, secs }) => [
+    ability(key,null,SQUAD_FLARE.every,34,near('point'),{ coefficient:0, targetLabels:['foe'], delivery:area(SQUAD_FLARE.flight,1,0,'fixed'), shape:circle(SQUAD_FLARE.r,32), effects:[E('squadFlareSlow-' + key.at(-1))] }),
+    stat('squadFlareSlow-' + key.at(-1),'moveSpeed',SQUAD_FLARE.slow,secs),
+  ]),
   ability('tower','sniper',3.5,22,near('target')),
   ability('mg_tower','light',0.4,16,near('target'),{ burst: { count: 3, interval: S(0.1) } }),
   ability('mortar','heavy',4,32,near('point'),{ delivery: area(MORTAR_FLIGHT,1,0,'fixed'), shape: circle(3.5,12) }),
@@ -34,6 +43,9 @@ const fac = (key, label, attack, behavior, extra = {}) => def('bfacility', key, 
   label, attack, behavior, dur: { value: 0.1, per: 'troops' }, ...extra,   // perTroop: 시작 병력 1명마다 공격력(attack은 바닥값)
 });
 export const battle = [
+  // 분대가 전투 동안만 놓는 것(마을 시설이 아니다): 공병조 바리케이드 · 정찰조 조명탄
+  def('bfacility','squad-wall',{label:'공병조',attack:1,behavior:{kind:'barricade',rebuild:SQUAD_WALL_REBUILD},dur:{value:0.02,per:'troops'}}),
+  ...FLARES.map(({key})=>def('bfacility',key,{label:'정찰조',attack:1,behavior:{kind:'attack'},ability:A(key),select:'densest'})),
   fac('barricade','목책',1,{kind:'barricade'},{dur:{value:0.18,per:'troops'}}),
   fac('tower','감시탑',4,{kind:'attack',mark:4},{ability:A('tower'),select:'nearest',breach:true,perTroop:TROOP_POWER.tower}),
   fac('lamp','조명등',1,{kind:'attack'},{ability:A('lamp'),breach:true}),
@@ -43,4 +55,4 @@ export const battle = [
   fac('mg_tower','기관총탑',1,{kind:'attack',markFirst:true},{ability:A('mg_tower'),select:'nearest',breach:true,perTroop:TROOP_POWER.mg_tower}),
   fac('mortar','박격포',12,{kind:'attack',minRange:8,markFirst:true},{ability:A('mortar'),select:'densest',breach:true,perTroop:TROOP_POWER.mortar}),
 ];
-export const bindings = Object.fromEntries(battle.map(x => ['facility:' + x.id.split(':')[1], [x.id, ...(x.data.ability ? [x.data.ability] : [])]]));
+export const bindings = Object.fromEntries(battle.filter(x => !x.id.startsWith('bfacility:squad-')).map(x => ['facility:' + x.id.split(':')[1], [x.id, ...(x.data.ability ? [x.data.ability] : [])]]));

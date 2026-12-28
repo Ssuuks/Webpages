@@ -170,6 +170,29 @@ export function createTrainingView(ctx) {
 
   // 출격과 훈련소가 같은 편성 순서와 자격 검사를 사용한다. 0은 대장, 1부터 지원.
   let trainingSlot = 0, sortieSlot = 0;
+  let trainingDetail = '', sortieDetail = '';
+  function skillDetail(notes, slot) {
+    const panel = el('div', 'ssd-skill-detail');
+    if (slot) {
+      panel.append(el('b', '', '지원 스킬'), el('p', '', twoLines(notes.support).replace(' (', '\n(')));
+    } else {
+      panel.append(el('b', '', `${notes.skillName || '대장 스킬'} · 충전 ${notes.cd}초`));
+      if (notes.skill) panel.append(el('p', '', twoLines(notes.skill)));
+      if (notes.passive) panel.append(el('b', '', notes.passiveName || '지속 효과'), el('p', '', twoLines(notes.passive)));
+    }
+    return panel;
+  }
+  function revealChoice(choices, id) {
+    const card = [...choices.children].find(b => b.dataset.mate === id);
+    const scroll = choices.closest('.ssd-scroll, #ldPanels');
+    if (!card || !scroll) return;
+    card.focus({preventScroll:true});
+    const detail = card.nextElementSibling;
+    const end = detail?.classList.contains('ssd-skill-detail') ? detail : card;
+    const top = card.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+    const bottom = end.getBoundingClientRect().bottom - scroll.getBoundingClientRect().top;
+    scroll.scrollTop += Math.min(top - 12, Math.max(0, bottom - scroll.clientHeight + 20));
+  }
   function memberAt(d, slot) {
     const id = slot === 0 ? d.deck.lead : d.deck.sup[d.deck.positions ? d.deck.positions.indexOf(slot - 1) : slot - 1];
     return id && ctx.joined(d, id) ? id : null;
@@ -188,7 +211,7 @@ export function createTrainingView(ctx) {
     button.addEventListener('click', onClick);
     return button;
   }
-  function rosterPicker(head, choices, slot, onSlot, onPick, leadOpen = true) {
+  function rosterPicker(head, choices, slot, onSlot, onPick, expanded, leadOpen = true) {
     const d = ctx.data(), slots = el('div', 'ssd-slots');
     const current = memberAt(d, slot);
     for (let i = leadOpen ? 0 : 1; i <= ctx.slots(); i++) {
@@ -212,13 +235,15 @@ export function createTrainingView(ctx) {
       const notes = ctx.combatNotes(d, x);
       const skill = notes?.skillName;
       const heading = el('span', 'ssd-candidate-title');
-      heading.append(el('b', '', ctx.MATES[x].name), el('span', '', 'Lv' + ctx.heroLv(d, x) + (skill ? ' · ' + skill : '')));
-      const summary = slot ? '★' + d.mates[x].star + ' · ' + twoLines(notes?.supportSummary || '지원') : notes?.leadSummary || ctx.MATES[x].kind;
+      heading.append(el('b', '', ctx.MATES[x].name), el('span', '', slot ? '★' + d.mates[x].star + ' · 지원' : 'Lv' + ctx.heroLv(d, x) + (skill ? ' · ' + skill : '')));
+      const summary = slot ? notes?.supportSummary || '지원' : notes?.leadSummary || ctx.MATES[x].kind;
       info.append(heading, el('small', '', keepTogether(summary)));
       const state = reason || (x === current ? '편성 중' : '선택');
       b.append(ctx.faceEl(x, 1), info, el('span', 'ssd-pick-state', state));
       b.addEventListener('click', () => { if (!busy) onPick(x); });
+      b.setAttribute('aria-expanded', String(!!notes && x === expanded));
       choices.append(b);
+      if (notes && x === expanded) choices.append(skillDetail(notes, slot));
     }
     if (!choices.childElementCount) choices.append(el('p', 'ssd-hint', '편성할 동료가 없어요.'));
   }
@@ -233,27 +258,34 @@ export function createTrainingView(ctx) {
     if (sortieSlot > ctx.slots()) sortieSlot = 0;
     if (!leadOpen) sortieSlot = Math.max(1, sortieSlot);
     const slot = sortieSlot, current = memberAt(ctx.data(), slot);
-    let detail = null;
+
     const select = async id => {
       if (busy) return;
-      if (id === current) { if (detail) detail.open = !detail.open; return; }
+      if (id === current) {
+        sortieDetail = sortieDetail === id ? '' : id;
+        redraw();
+        revealChoice(choices, id);
+        return;
+      }
       busy = true;
       try {
         const result = await ctx.roster(change(slot, id, current));
         if (result.ok) {
+          sortieDetail = id || '';
           ctx.sfx.click();
         } else if (!result.storage) ctx.toast(result.why || '편성을 다시 확인해 주세요.');
         redraw();
+        if (result.ok && id) revealChoice(choices, id);
       } finally { busy = false; }
     };
     rosterPicker(head, choices, slot, i => {
-      sortieSlot = i;
+      sortieSlot = i; sortieDetail = '';
       redraw();
       choices.closest('#ldPanels').scrollTop = 0;
-    }, select, leadOpen);
+    }, select, sortieDetail, leadOpen);
     const line = el('div', 'ssd-choice-info');
     const notes = current && ctx.combatNotes(ctx.data(), current);
-    const skill = slot ? notes?.support : notes?.skillName;
+    const skill = slot ? current && ctx.MATES[current].name + ' · 지원 ' + slot : notes?.skillName;
     line.append(el('span', '', skill || (slot ? '지원 동료 선택' : '대장 선택')));
     if (slot && current) {
       const remove = el('button', 'ssd-link', '빼기');
@@ -262,17 +294,6 @@ export function createTrainingView(ctx) {
       line.append(remove);
     }
     head.append(line);
-    if (current && notes) {
-      detail = el('details','ssd-sortie-detail');
-      detail.open = choices.querySelectorAll('button[data-mate]').length === 1;
-      detail.append(el('summary','',slot?'지원 효과 상세':`${notes.skillName || '대장 기술'} · 충전 ${notes.cd}초`));
-      if (slot) detail.append(el('p','',twoLines(notes.support)));
-      else {
-        if(notes.skill) detail.append(el('p','',twoLines(notes.skill)));
-        if(notes.passive) { detail.append(el('b','',notes.passiveName || '지속 효과'),el('p','',twoLines(notes.passive))); }
-      }
-      choices.append(detail);
-    }
   }
   function formation(box) {
     const d = ctx.data(), M = ctx.MATES;
@@ -292,7 +313,7 @@ export function createTrainingView(ctx) {
     text.append(el('div', 'ssd-kicker', `${isLead ? '대장' : inSup ? '지원' : '동료'} · ${growth ? growth[0] : M[id].kind}`));
     text.append(el('h2', '', M[id].name));
     // 시안처럼 이름 아래에는 대표 스킬 이름만, 성장 유형 설명과 레벨업은 모닥불의 성장에서
-    const skillName = ctx.combatNotes(d, id)?.skillName;
+    const skillName = slot ? '★' + d.mates[id].star + ' · 지원' : ctx.combatNotes(d, id)?.skillName;
     if (skillName) text.append(el('p', 'ssd-hint', skillName));
     {
       const more = el('button', 'ssd-link', '상세 · 레벨업 ›');
@@ -306,10 +327,16 @@ export function createTrainingView(ctx) {
     const refresh = () => render('scrHero', 'hero');
     rosterPicker(fixed, choices, slot, i => {
       box.querySelector('.ssd-scroll').scrollTop = 0;
-      trainingSlot = i;
+      trainingSlot = i; trainingDetail = '';
       view = memberAt(d, i) || available.find(x => x !== d.deck.lead && ctx.canSup(d, x) && !d.deck.sup.includes(x) && !ctx.isAway(d, x));
       refresh();
-    }, x => { ctx.sfx.click(); view = x; refresh(); });
+    }, x => {
+      ctx.sfx.click();
+      trainingDetail = trainingDetail === x ? '' : x;
+      view = x;
+      refresh();
+      revealChoice(box.querySelector('.ssd-choices'), x);
+    }, trainingDetail);
     if (id !== current) {
       const preview = [...choices.children].find(b => b.dataset.mate === id);
       preview?.classList.add('ssd-preview');
@@ -352,7 +379,7 @@ export function createTrainingView(ctx) {
       const blocked = st.maxed || st.locked;
       const fin = ctx.finalOf?.(u);
       if (fin) {   // 최종 강화(무한모드 효과): 같은 줄에 +N 단계와 가격
-        list.append(row({ lead: icon('upg-' + u.id), title: `${u.id === 'coin' ? '코인 보급' : u.name} · ${fin.name} +${fin.n}`, desc: `+${fin.n} → +${fin.n + 1} · 무한모드 ${fin.what} ${fin.next}`,
+        list.append(row({ lead: icon('upg-' + u.id), title: `${u.id === 'coin' ? '코인 보급' : u.name} · ${fin.name} +${fin.n}`, desc: `+${fin.n} → +${fin.n + 1} · 침식 수색 ${fin.what} ${fin.next}`,
           right: price(fin.cost), disabled: d.coins < fin.cost, onClick: () => ctx.buyFinal(u) }));
         continue;
       }
@@ -387,8 +414,9 @@ export function createTrainingView(ctx) {
     const scroll = box.querySelector('.ssd-scroll');
     if (scroll) scroll.scrollTop = top;
   }
-  return { render, sortie, track, growth, resetSortie() { sortieSlot = 0; },
+  return { render, sortie, track, growth, resetSortie() { sortieSlot = 0; sortieDetail = ''; },
     setView(id, slot) {
+      trainingDetail = '';
       trainingSlot = slot ?? supportNumber(ctx.data(), id);
       view = id;
     } };

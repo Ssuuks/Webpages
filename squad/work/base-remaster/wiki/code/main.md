@@ -87,7 +87,7 @@
 | `dismissTownNews` |  |  | ×: 띠에 보이는 소식 하나를 봤다고 표시한다 |
 | `endTutorial` |  |  |  |
 | `endlessBest` |  |  |  |
-| `endlessMapOpen` |  |  | BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만) |
+| `endlessMapOpen` |  |  | 무한모드 출격은 2장 엔딩 뒤 소개 장면부터(store.endlessEntered) |
 | `endlessOpen` |  |  |  |
 | `endlessScreen` |  |  |  |
 | `endlessUnlocksNow` |  |  | 이번 판에 여는 무한모드 빌드 해금 { unl, flame, relics, next }(store.endlessUnlocks — 저장에서 셈, 시험 주소가 있으면 그 값) |
@@ -312,8 +312,10 @@
 | `savedRestartCounts` |  |  |  |
 | `savedRunDisplay` |  |  |  |
 | `scr` |  |  | 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) |
+| `screenBiome` |  |  | 지금 판의 지역: 무한모드는 구간의 mapId(가상 레벨은 지역이 아니다), 나머지는 레벨 |
 | `seen` |  |  |  |
-| `segName` |  |  | 구간 이름: '3구간 · 무너진 도시' |
+| `segBiome` |  |  |  |
+| `segName` |  |  |  |
 | `segSpark` |  |  | 39.3 판 끝(무한모드): 구간마다 보스 앞 병력 곡선(작은 선 — 병력은 로그 눈금) |
 | `segToast` |  |  |  |
 | `selectLoadSection` |  |  |  |
@@ -322,7 +324,7 @@
 | `setGun` |  |  |  |
 | `setHudLevel` |  |  |  |
 | `setJoinDetails` |  |  |  |
-| `setSkillFace` |  |  |  |
+| `setSkillFace` |  |  | 영웅 버튼·특수병 칩 |
 | `settleAutoRaid` |  |  | 자동 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정) |
 | `settleEndless` |  |  | 무한모드 판 정산(전멸·포기·다시 시작): G02 판내 원장(보스별 적립) + 종료 사실 → M01 정산 계획을 앱 서비스가 한 번에 확정한다 |
 | `settleIfOver` |  |  | 승패가 정해진 뒤 결과 화면 전(1~2초 연출 중)에 페이지를 떠나면 그 자리에서 정산한다 |
@@ -348,7 +350,6 @@
 | `showTownNews` |  |  |  |
 | `showUnlocks` |  |  |  |
 | `showZone` |  |  |  |
-| `skillText` |  |  | 판 안의 스킬 설명: 긴 나팔(속사 + 뭉치 시너지)이 켜졌으면 스킬 길이를 그 값으로(roster의 글은 기본 길이를 적는다) |
 | `slow` |  |  |  |
 | `sortieAlerts` |  |  |  |
 | `spDesc` |  |  | 55절 · 94절: 어디에 보이나 |

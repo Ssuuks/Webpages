@@ -54,7 +54,7 @@ function planAbility(d, effects) {
     id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
     autoTrigger: x.autoTrigger ?? 'onTarget',
     mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
-    volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value,
+    volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value, reaim: x.burst.reaim === true,
     lane: x.volley.lane ? Object.freeze({ ...x.volley.lane }) : null,
     delivery: Object.freeze({ ...delivery, pierce: delivery.pierce ? delivery.pierce.maxTargets : 1, retain: delivery.pierce ? delivery.pierce.retain : 1,
       homing: delivery.homing ? Object.freeze({ turn: delivery.homing.turnRateDeg * DT, lost: delivery.homing.onLost }) : null }),
@@ -651,7 +651,37 @@ function runtime(catalog, plans, state) {
     }
     const d = p.delivery;
     // Point mode: every shot (incl. later burst shots after the source moved) heads for the committed point (E02-V3-03).
-    const [bx, bz] = p.mode === 'point' ? unit(act.px - src.x, act.pz - src.z, act.dx, act.dz) : [act.dx, act.dz];
+    let [bx, bz] = p.mode === 'point' ? unit(act.px - src.x, act.pz - src.z, act.dx, act.dz) : [act.dx, act.dz];
+    // Opt-in straight target burst: re-aim at each launch, not after launch.
+    // Keep the original live target when possible; otherwise choose the highest-HP
+    // eligible target ahead, then closer distance and stable entity id. Other bursts retain their committed heading.
+    if (p.reaim) {
+      const valid = e => eligible(src.team, src.id, p, e) && inRange(src, p, e) && (e.z - src.z) * facing(src) > 0;
+      let target = index.get(act.tgt);
+      if (!valid(target)) {
+        ensureGrid();
+        const R = p.range;
+        target = null;
+        let bestHp = -Infinity, bestDist = Infinity;
+        for (const i of grid.query(src.x - R, src.z - R, src.x + R, src.z + R)) {
+          const e = gridList[i];
+          if (!valid(e)) continue;
+          const hp = e.hp ?? 0, dist = nearOf(src.x, src.z, e);
+          if (!target || hp > bestHp || (hp === bestHp && (dist < bestDist || (dist === bestDist && e.id < target.id)))) {
+            target = e;
+            bestHp = hp;
+            bestDist = dist;
+          }
+        }
+      }
+      // No eligible enemy: release the reserved projectile records. Already fired
+      // projectiles and later scheduled launch opportunities are unaffected.
+      if (!target) { state.work -= p.volley; return; }
+      act.tgt = target.id;
+      act.px = target.x;
+      act.pz = target.z;
+      [bx, bz] = unit(target.x - src.x, target.z - src.z, act.dx, act.dz);
+    }
     // S9 (§6.15-2): parallel origins across the source width read from the CURRENT shape at shot creation.
     const lane = p.lane, w = lane ? (lane.from === 'body' ? bodyHalfX(src.r, src.sh) + lane.pad : lane.half) : 0;
     // A swept lane fires each activation from one sector of the width in turn. The turn is this source's own activation
@@ -1083,6 +1113,8 @@ function runtime(catalog, plans, state) {
         if(e.team===team&&e.alive&&e.hittable&&(!hpOnly||e.hp!==null))out.push(bodyView(e));
       return out;
     },
+    /** Read-only world velocity (m/s) of the move made since the last step; a teleport reads 0. */
+    motion(id) { const e = index.get(id); return e ? { vx: (e.x - e.px) / DT, vz: (e.z - e.pz) / DT } : { vx: 0, vz: 0 }; },
     entity(id) {
       const e = index.get(id); if (!e) return undefined;
       const s = stats(e);

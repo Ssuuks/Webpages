@@ -23,13 +23,13 @@ const UNLOCK={kind:'event',event:TOWN_UNLOCK,limit:1};
 const WHERE={kind:'event',event:TOWN_TALK,limit:1};
 
 test('village talk stays in the village, waits out an alarm and never gates another scene',()=>{
-  assert.deepEqual(talk.map(bare).sort(),['br_p02_familiar_face','br_p02_roof','c1p01_town_clinic','c1p01_town_soup','c1p02_nabi_training','c1p02_town_high_place','c1p04_scout_after']);
+  assert.deepEqual(talk.map(bare).sort(),['br_p02_familiar_face','br_p02_roof','c1p01_town_clinic','c1p01_town_soup','c1p02_nabi_training','c1p02_town_high_place','c1p03_town_bricks','c1p04_scout_after','c2_town_relics']);
   const ids=new Set(talk.flatMap(d=>[bare(d),d.id]));
   for(const d of talk){
     assert.equal(d.data.trigger,'event',bare(d));
     assert.ok(d.data.frames.every(f=>f.visual.background.startsWith('town-')),bare(d));
     assert.ok(rules(d).some(x=>x.fact?.kind==='no-alarm'),bare(d));
-    assert.ok(rules(d).some(x=>x.op==='lt'),bare(d)+' has an end');
+    if(bare(d)!=='c2_town_relics')assert.ok(rules(d).some(x=>x.op==='lt'),bare(d)+' has an end');   // after the ending no later chapter can be flooded
   }
   for(const d of defs)assert.doesNotMatch(JSON.stringify(d.data.condition),new RegExp('"id":"('+[...ids].join('|')+')"'),bare(d)+' depends on optional talk');
   // Before the elder takes the job she is just a resident; those scenes end at the first procession.
@@ -54,7 +54,7 @@ test('one return plays one scene; the next one waits for the next return',async(
   assert.equal(r.ok,true);assert.deepEqual(r.scene.queue.map(x=>x.id),['narrative-scene:c1p01_town_soup']);
 });
 
-const FEATURES=['sniper','heavy','engineer','medic','scout','bell','lamp','infirmary','mg_tower','mortar','magazine'];
+const FEATURES=['sniper','heavy','engineer','medic','scout','bell','lamp','infirmary','mg_tower','mortar','magazine','endless','dispatch','quests','lab'];
 const village=({L=36,C2=1,seen=[],open=[],units=[],fac={},tips={}}={})=>{
   const d={...defaults(),maxL:L,tips};
   if(C2>1){d.maxL=116;d.endSeen=1;d.cyc={2:{maxL:C2}};}
@@ -86,7 +86,8 @@ test('a feature is new from the moment it opens until it is promoted or built',(
   assert.equal(featureNew(village(),'bell'),true);assert.equal(featureNew(village({fac:{bell:1}}),'bell'),false,'already built');
   assert.equal(featureNew(village({L:116}),'mg_tower'),false);
   assert.equal(featureNew(village({C2:15}),'mg_tower'),false);assert.equal(featureNew(village({C2:16}),'mg_tower'),true);
-  assert.equal(featureNew(village({C2:70}),'mortar'),false);assert.equal(featureNew(village({C2:71}),'mortar'),true);
+  // APPROVED-DIFF (2026-12-28, user: "박격포 2장 마지막 밤 이전으로 해금 앞당기기"): L70 -> L40.
+  assert.equal(featureNew(village({C2:40}),'mortar'),false);assert.equal(featureNew(village({C2:41}),'mortar'),true);
   for(const id of ['mg_tower','mortar'])assert.ok(facUnlocked(village({L:21,fac:{[id]:1}}),id),'legacy built facility remains available');
   // Story order: the bell comes with Bangul (L30), the lamp after the watch lights die (L35), the infirmary mid-forest (L66).
   for(const [id,L] of [['bell',34],['lamp',36],['infirmary',67],['tower',25],['magazine',81]]){
@@ -95,7 +96,39 @@ test('a feature is new from the moment it opens until it is promoted or built',(
     assert.equal(facUnlocked(village({L:21}),id),false,id);
   }
   assert.equal(facUnlocked(village({L:21}),'barricade'),true);
-  const before=village();before.guard=null;for(const id of FEATURES)assert.equal(featureNew(before,id),false,id+' before the guard exists');
+  const before=village();before.guard=null;for(const id of FEATURES.filter(x=>!['endless','dispatch','quests','lab'].includes(x)))assert.equal(featureNew(before,id),false,id+' before the guard exists');
+});
+test('field requests stay out of sight until their scene is seen: board, sortie card, judgement and notice',async()=>{
+  const {questsReady,questsOpen,QUEST}=await import('../../assets/quest.js');
+  const {boardOpen}=await import('../../assets/fieldview.js');
+  const {villageGroups}=await import('../../assets/townview.js');
+  const at=(endSeen,seen=[],tips={})=>({...village({C2:91,seen,tips}),endSeen});
+  const tab=d=>villageGroups(d,{settled:true})[0].tabs.some(x=>x.id==='quests'), told=d=>majorNotices(d).some(x=>x.id==='quests');
+  // They are a reason to go back out, so they wait for the C02 ending even when every stage is won.
+  for(const [n,ready] of [[1,false],[2,true]]){
+    const d=at(n);assert.equal(questsReady(d),ready,'ending '+n);
+    assert.deepEqual([questsOpen(d),boardOpen(d),tab(d),told(d)],[false,false,false,false],'ending '+n+' before the scene');
+    assert.equal(featureNew(d,'quests'),ready);
+  }
+  const open=at(2,['c2_unlock_quests']);
+  assert.deepEqual([questsOpen(open),boardOpen(open),tab(open),told(open)],[true,true,true,true]);
+  assert.equal(questsOpen(at(1,['c2_unlock_quests'])),false);
+  assert.equal(told(at(2,['c2_unlock_quests'],{'open:quests':1})),false,'announced once');
+  // The laboratory follows the first finished request, never the ending alone.
+  const {labOpen}=await import('../../assets/lab.js');
+  for(const [d,open] of [[at(2),false],[{...at(1),quest:{1:1}},false],[{...at(2),quest:{1:1}},true]]){assert.equal(labOpen(d),open);assert.equal(featureNew(d,'lab'),open);}
+  assert.ok(majorNotices({...at(2,['c2_unlock_quests','c2_unlock_lab']),quest:{1:1}}).some(x=>x.id==='research'));
+  assert.equal(QUEST.scene,'narrative-scene:c2_unlock_quests');
+  // Endless opens with its own scene after the chapter-two ending, one return before the requests.
+  const {endlessReady,endlessEntered}=await import('../../assets/store.js');
+  for(const [n,seen,ready,entered] of [[1,['c2_unlock_endless'],false,false],[2,[],true,false],[2,['c2_unlock_endless'],true,true]]){
+    const d=at(n,seen);assert.deepEqual([endlessReady(d),endlessEntered(d),majorNotices(d).some(x=>x.id==='endless')],[ready,entered,entered]);}
+  const first=id=>unlock.find(d=>bare(d)===id).data.priority;assert.ok(first('c2_unlock_endless')<first('c2_unlock_dispatch')&&first('c2_unlock_dispatch')<first('c2_unlock_quests'));
+  // Dispatch follows the first boss beaten there; until then neither the tab name nor the notice mentions it.
+  for(const [best,open] of [[0,false],[1,true]]){
+    const d={...at(2,['c2_unlock_endless','c2_unlock_dispatch']),endless:{best}};
+    assert.equal(featureNew(d,'dispatch'),open);assert.equal(majorNotices(d).some(x=>x.id==='dispatch'),open);
+    assert.equal(villageGroups(d,{settled:true,petOpen:true})[0].tabs.find(x=>x.id==='pet').name,open?'호출·파견':'호출');}
 });
 test('winning the defence that opens a class makes its scene due, whatever the stage; one per return',async()=>{
   const app=await boot(), g=structuredClone(app.game());
@@ -157,7 +190,7 @@ for(const mode of ['read on return','hire or build at once'])test('sequential se
     if(L===25)assert.ok(app.view().mates?.nabi,'Nabi acquired before sniper unlock');
   }
   assert.equal(opened.get('sniper'),28);assert.equal(opened.get('heavy'),43);assert.equal(opened.get('scout'),60);assert.equal(opened.get('engineer'),22);assert.equal(opened.get('bell'),33);assert.equal(opened.get('magazine'),80);
-  assert.deepEqual([...opened.keys()].sort(),FEATURES.filter(id=>!['mg_tower','mortar'].includes(id)).sort());
+  assert.deepEqual([...opened.keys()].sort(),FEATURES.filter(id=>!['mg_tower','mortar','endless','dispatch','quests','lab'].includes(id)).sort());
   for(const x of MAJOR_UNLOCKS.filter(x=>x.feature&&x.cycle===1))assert.equal(seen.filter(id=>id==='narrative-scene:'+x.scene).length,1,x.scene);
 });
 test('the notice follows its scene only while the thing is really available and not yet taken',()=>{
@@ -188,6 +221,8 @@ test('the return flow runs talk before the notice, only after a finished sortie'
     'unlock scenes come first and survive a restart; daily talk stays return-only');
   assert.match(main,/let unlockOwed = true;/);
   assert.match(main,/clearRaidSettlement\(p\.id\);townTalked=false;/,'a defence win counts as a return');
+  const endless=main.slice(main.indexOf('async function settleEndless('),main.indexOf('function unlockedBy('));
+  assert.match(endless,/if \(!got\.ok\)[^\n]*return[^\n]*\n\s*townTalked = false;/,'so does a settled endless run, never a failed one');
   assert.equal(conditionValue({kind:'fact',fact:{kind:'feature-new',id:'heavy'}},()=>undefined),undefined);
 });
 
@@ -251,7 +286,7 @@ test('C02 attack facility story guards follow the actual reward level, not C1 pr
  const {narrativeFacts}=await import('../../assets/domain/narrative-condition.js');
  const d=defs.find(x=>bare(x)==='c1_unlock_mg_tower'),m=defs.find(x=>bare(x)==='c1_unlock_mortar');
  for(const x of [d,m])assert.ok(rules(x).some(r=>r.metric?.kind==='ended-cycles'&&r.op==='gte'&&r.value===1));
- for(const [id,L,def] of [['mg_tower',15,d],['mortar',70,m]]){
+ for(const [id,L,def] of [['mg_tower',15,d],['mortar',40,m]]){
    const check=C2=>{const v=village({C2});v.mates={nabi:{}};return conditionValue(def.data.condition,narrativeFacts(v,{event:TOWN_UNLOCK}));};
    assert.equal(check(L),false);assert.equal(check(L+1),true);
    assert.equal(featureNew(village({C2:L}),id),false);

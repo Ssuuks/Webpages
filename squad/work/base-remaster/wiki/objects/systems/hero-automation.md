@@ -11,8 +11,12 @@ aliases: ["hero-auto", "수동/자동", "자동 스킬", "스킬 버튼", "수�
 
 수동과 자동은 발동 시점만 다르고 효과는 같다. 전투 중 얼굴 위 버튼으로 바로 바꾼다. 자동은 대장별 조건이 맞을 때 쓰며, 방울은 포격의 실제 유효 표적이 있을 때 쓴다. 조건은 아래 `hero-auto.js`가 정하고 실제 발동 가능 여부는 전투 엔진이 다시 확인한다.
 
+나비의 연속 저격은 8회의 발사 때마다 앞의 기존 유효 표적 방향을 새로 계산한다. 기존 표적이 없으면 사거리 내 전방의 최고 체력 적, 가까운 거리, 고정 ID 순. 표적이 없으면 해당 발사를 생략하며 이미 날아간 탄은 직선 그대로다. 수동·자동 동일, 일반 탄과 다른 연속 공격은 이전 판정 유지.
+
 ## 원본
 
+- [assets/battle/l2/engine.js](../../../../../assets/battle/l2/engine.js)
+- [assets/catalog/battle-allies.js](../../../../../assets/catalog/battle-allies.js)
 - [assets/battle/hero-auto.js](../../../../../assets/battle/hero-auto.js)
 - [assets/battle/forces.js](../../../../../assets/battle/forces.js)
 - [assets/training-guide.js](../../../../../assets/training-guide.js)

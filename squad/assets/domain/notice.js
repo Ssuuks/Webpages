@@ -24,7 +24,7 @@ function cardFor(e,key){
   switch(e.type){
     case 'RunEnded':return {token:key,type:e.type,...fields(e,['runId','won','cycle','L','stars','coins','baseCoins','joyCoins','parts','firstClear','newStars','newAmmo','newGun','perfectNew','record','bosses','prev','msMul','msEggs','msRelics','bossParts','prevT','t','opened','paid'])};
     case 'RunAbandoned':return {token:key,type:e.type,...fields(e,['runId','cycle','L','countedFailure'])};
-    case 'DefenseResolved':return {token:key,type:e.type,...fields(e,['how','won','c','k','coin','parts','woke','open'])};
+    case 'DefenseResolved':return {token:key,type:e.type,...fields(e,['how','won','c','k','coin','parts','woke','open','gone'])};
     case 'DefenseTerminal':return {token:key,type:e.type,...fields(e,['runId','won','c','k','result'])};
     case 'FirstEndingGift':return {token:key,type:e.type,...fields(e,['cycle','parts'])};
     case 'FirstSignal':return {token:key,type:e.type,...fields(e,['id','source'])};

@@ -73,7 +73,7 @@ export const l2 = [
   ...Array.from({length:9},(_,i)=>effect('knockback-lv'+(i+2), { targetLabels: ['foe'], chance: (11+i)/100, op: { kind: 'displace', distance: M(2) }, limit: { targetCooldown: S(0.4) } }, 'HEROES')),
   effect('crit', { chance: 0.05, op: damage('unit', 1) }, 'PETS'),
   effect('push', { op: { kind: 'displace', distance: M(2) } }, 'HEROES'),
-  effect('stun', { op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
+  effect('stun', { targetLabels: ['foe', 'boss'], op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
   healing('special-medic', 0.7, 1, 'UNITS'),
   ...[1.2, 1.05, 0.9].map((p, i) => aimed('special-sniper' + (i ? '-lv' + (i + 1) : ''), 'sniper', 3, p, 40,
     { delivery: projectile(120, 40) }, 'UNITS')),
@@ -86,10 +86,10 @@ export const l2 = [
   // Main-kit attacks. Ability/visual IDs are content metadata; no character switch in Battle Runtime.
   cone('hero-mungchi', 6, 2, 'HEROES'),
   healing('hero-bori', 6, 1, 'HEROES'),
-  aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35) }, delivery: projectile(120, 40) }, 'HEROES'),
+  aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35), reaim:true }, delivery: projectile(120, 40) }, 'HEROES'),
   // CD-HR2 2026-12-21: 모루 keeps the push only. The stun is removed from the captain strike.
-  cone('hero-fox', 4, 5, 'HEROES', ['l2effect:direct', E('push')]),
-  ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: near('point'), delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
+  cone('hero-fox', 9, 5, 'HEROES', ['l2effect:direct', E('fox-finisher-push')]),
+  ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: { ...near('point'), lead: true }, delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
   // A single hit per selected enemy; keep the nominal previous seven-hit damage ceiling (0.85 × 7).
   ability('hero-sprite', { ...atk('heavy'), coefficient: 5.95, range: M(20), targeting: near('point'), delivery: instant, shape: circle(3.3, 12),
     effects: ['l2effect:direct', E('root-snare-captain')] }, 'HEROES'),
@@ -99,13 +99,15 @@ export const l2 = [
   effect('root-snare', { targetLabels:['foe'], op:{kind:'restrict',move:true,attack:false}, ...status(0.5) }, 'HEROES'),
   // Captain hit: only on the initial strike, not a repeating field or a boss/attack disable.
   effect('root-snare-captain', { targetLabels:['foe'], op:{kind:'restrict',move:true,attack:false}, ...status(2) }, 'HEROES'),
-  effect('spanner-push', { targetLabels:['foe'], op:{kind:'displace',distance:M(2)} }, 'HEROES'),
+  effect('fox-basic-push', { targetLabels:['foe'], op:{kind:'displace',distance:M(1.2)},limit:{targetCooldown:S(1)} }, 'HEROES'),
+  effect('fox-finisher-push', { targetLabels:['foe'], op:{kind:'displace',distance:M(4)} }, 'HEROES'),
+  effect('spanner-push', { targetLabels:['foe'], op:{kind:'displace',distance:M(3.5)} }, 'HEROES'),
   effect('trap-pull', { targetLabels:['foe'], op:{kind:'displace',distance:M(0.7),direction:'pull'} }, 'HEROES'),
   effect('personal-impact', { targetLabels:['foe'], op:{kind:'displace',distance:M(1)} }, 'HEROES'),
   effect('sonic-push', { targetLabels:['foe'], op:{kind:'displace',distance:M(0.8)} }, 'HEROES'),
   aimed('basic-mungchi','light',1.25,1.1,22,{delivery:projectile(55,22)},'HEROES'),
-  ability('basic-fox',{...atk('shotgun'),coefficient:0.6,period:S(0.32),range:M(4),
-    shape:{kind:'cone',radius:M(4),angleDeg:80,maxTargets:8}},'HEROES'),
+  ability('basic-fox',{...atk('shotgun'),coefficient:0.6,period:S(0.32),range:M(9),
+    shape:{kind:'cone',radius:M(9),angleDeg:100,maxTargets:8},effects:['l2effect:direct',E('fox-basic-push')]},'HEROES'),
   aimed('basic-bori','light',0.28,0.36,22,{delivery:projectile(55,22)},'HEROES'),
   aimed('basic-nabi','sniper',4,2.3,40,{delivery:projectile(125,40)},'HEROES'),
   ability('basic-penguin',{...atk('heavy'),coefficient:1.7,period:S(1.6),range:M(30),
@@ -113,8 +115,8 @@ export const l2 = [
   aimed('basic-cat','rifle',1.2,1.4,28,{delivery:projectile(40,28,3,0.6)},'HEROES'),
   ability('basic-sprite',{...atk('rifle'),coefficient:0.75,period:S(1.3),range:M(26),
     targeting:near('point'),shape:circle(1.2,4),effects:['l2effect:direct',E('acid-vine'),E('root-snare')]},'HEROES'),
-  ability('basic-newt',{...atk('heavy'),coefficient:2.1,period:S(1.6),range:M(7),
-    shape:{kind:'cone',radius:M(7),angleDeg:140,maxTargets:8},effects:['l2effect:direct',E('spanner-push')]},'HEROES'),
+  ability('basic-newt',{...atk('heavy'),coefficient:2.1,period:S(1.6),range:M(10),
+    shape:{kind:'cone',radius:M(10),angleDeg:140,maxTargets:8},effects:['l2effect:direct',E('spanner-push')]},'HEROES'),
   ability('basic-puppy',{...atk('light'),coefficient:0.35,period:S(2.5),range:M(24),
     targeting:near('point'),targetLabels:['foe'],delivery:area(0.2,3,0.4),shape:circle(2.5,8),
     effects:['l2effect:direct',E('trap-pull')]},'HEROES'),
@@ -154,11 +156,11 @@ const gauge = cd => ({chargeMax:100,chargePerSec:100/cd,cost:100,cd});
 const aimedBasic = ['mungchi','bori','nabi','penguin','cat','sprite','puppy','eutteum'];
 const visual = ['pistolShot','boxingHit','smgBurst','longRifle','radioBarrage','crossbowBolt','rootSnare','spannerSlam','erosionTrap','impactShot','sonicWave'];
 const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
-const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd}={}) => {
-  const shared={label,...(crowd?{crowd}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
+const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd,chargeOnCrate}={}) => {
+  const shared={label,...(crowd?{crowd}:{}),...(chargeOnCrate?{chargeOnCrate}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
     basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(id==='puppy'?{clearFront:true}:{}),...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
   const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
-  return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:variant(defense.actions,defense.mods,defense.duration)}:{})},'CD-HR');
+  return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:{...variant(defense.actions,defense.mods,defense.duration),...(defense.cd?gauge(defense.cd):{})}}:{})},'CD-HR');
 };
 const effectSupport = (id,name,mods,defense) => {
   const shared={label:name+' 지원',...gauge(600)};
@@ -197,8 +199,9 @@ export const battle = [
   hmod('fox-counter', [linear('loss.contact',0.45,0.027778)]),
   hmod('penguin-passive', [linear('attack.speed',1.15,0.03,targetSpecial('rocket'))]),
   hmod('cat-passive', [linear('gate.reduce',0.2,0.03)]),
-  hmod('cat-defense', [linear('facility.attack',1.12,0.04)]),
-  hmod('cat-siege', [linear('facility.attack',1.45,0.065)]),
+  // Defense specialists: strengthen actual facilities (including durability), not the squad's general damage resistance.
+  hmod('cat-defense', [linear('facility.attack',1.30,0.05),linear('facility.dur',1.40,0.05)]),
+  hmod('cat-siege', [linear('facility.attack',1.80,0.075)]),
   // 이슬 = 길의 위험물 하나만 확실히(2026-12-23, CD-BAL §3.14). 지원은 같은 특성의 패시브보다 살짝 아래.
   hmod('sprite-passive', [linear('loss.reduce',0.5,0.035,{causes:road})]),
   hmod('sprite-defense', [linear('loss.contact',0.12,0.025)]),
@@ -207,7 +210,8 @@ export const battle = [
   hmod('newt-work', [linear('attack.mul',1.25,0.055,{src:['special','hero']}),linear('attack.speed',1.15,0.04,{src:['special','hero']})]),
   hmod('newt-facility', [linear('facility.attack',1.25,0.06)]),
   hmod('puppy-passive', [linear('gain.mul',1.65,0.15,{causes:['crate']})]),
-  hmod('puppy-defense', [linear('gain.mul',1.2,0.045,{causes:['skill']})]),
+  // Resident meetings are crate gains in defense; skill and resident grants are disjoint causes.
+  hmod('puppy-defense', [linear('gain.mul',1.40,0.075,{causes:['skill']}),linear('gain.mul',1.25,0.05,{causes:['crate']})]),
   hmod('eutteum-knockback', [{ kind: 'attack.rider', ids: knockbackIds, src: ['body'] }]),
   hmod('eutteum-knockback-specials', [{ kind: 'attack.rider', ids: knockbackIds, src: ['special'], targetIds: ['bspecial:sniper','bspecial:rocket','bspecial:flame'] }]),
   hmod('eutteum-knockback-sniper', [{ kind: 'attack.rider', ids: knockbackIds, src: ['special'], targetIds: ['bspecial:sniper'] }]),
@@ -239,8 +243,9 @@ export const battle = [
   captain('newt','영차',18,1.3,0.48,[scaled('newt-work',4)],['newt-passive'],{duration:4,
     defense:{mods:['newt-passive'],actions:[scaled('newt-work',4),scaled('newt-facility',4)],duration:4},
   }),
-  captain('puppy','짤랑',14,0.95,0.44,[grant],['puppy-passive'],{
-    defense:{mods:['puppy-defense'],actions:[grant]},
+  // 짤랑 = 상자가 있는 길에서 강하다(2026-12-28, CD-BAL §3.25): 충전은 느리고, 상자·철창을 부술 때마다 절반이 찬다. 상자가 없는 마을 방어는 14초 그대로.
+  captain('puppy','짤랑',28,0.95,0.44,[grant],['puppy-passive'],{chargeOnCrate:50,
+    defense:{mods:['puppy-defense'],actions:[grant],cd:14},
   }),
   captain('eutteum','으뜸',17,1.5,0.42,[scaled('eutteum-haste',5),scaled('eutteum-knockback-specials',5)],['eutteum-knockback'],{duration:5}),
   captain('click','딸깍',22,1.18,0.9,[grant],[],{crowd:{bonusPct:50,fullRatio:4}}),

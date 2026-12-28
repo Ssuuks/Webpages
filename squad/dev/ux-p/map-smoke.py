@@ -48,6 +48,12 @@ def check(page):
     shot('map-load')
     tap('#ldOk')
     shot('map-card')
+    assert loc('#cardUpg').evaluate("""button=>{
+      const text = new Range();
+      text.selectNodeContents(button.firstChild);
+      const arrow = button.querySelector('.alert-mark').getBoundingClientRect();
+      return arrow.height > 0 && arrow.bottom <= text.getBoundingClientRect().top;
+    }"""), '강화 글자와 화살표 간격'
     expect(loc('#cardGo')).to_be_in_viewport(ratio=1)
     expect(loc('#cardL')).to_have_text('15')
     assert page.evaluate(state)==before

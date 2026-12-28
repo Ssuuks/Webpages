@@ -44,6 +44,10 @@ def check(page):
         expect(loc('#resourceHint')).to_contain_text(part)
     shot('village-folk'); loc('#townPop').tap(); expect(loc('#resourceHint')).to_be_hidden()
     shot('village-alarm')
+    assert page.evaluate("""()=>{
+      const pop = document.querySelector('#townPop').getBoundingClientRect();
+      return pop.height >= 48 && document.querySelector('#raidBand').getBoundingClientRect().top - pop.bottom >= 8;
+    }"""), '주민과 경보 터치 영역'
     loc('#raidBand').tap()
     talk('#scrRaid')
     expect(loc('#scrRaid .village-tabs')).to_be_hidden()
@@ -59,10 +63,12 @@ def check(page):
     wall=loc('#rdBody [data-facility="barricade"] .buy')
     if wall.is_enabled():
         wall.tap()
+        expect(loc('#toast.raid-only')).to_be_visible()
         expect(loc('#rdBody [data-facility="barricade"] b')).to_have_text('바리케이드 1단계')
         expect(loc('#rdTabs [data-panel="facs"]')).to_have_attribute('aria-pressed','true')
         shot('facs-built','#scrRaid')
     loc('#rdBack').tap()
+    assert not loc('#toast.raid-only').is_visible()
     expect(loc('#raidBand')).to_be_visible()
     # 7번째 밤까지 진행한 마을: 지나간 밤의 분대가 모두 합류해 있고, 고를 분대가 자리보다 많다
     page.evaluate(more,[22,70])
@@ -81,10 +87,20 @@ def check(page):
         loc(f'#scrRaid .raid-readiness [data-about="{key}"]').tap(); expect(loc('#resourceHint')).to_be_visible()
     shot('late-folk'); loc('#rdTitle').tap(); expect(loc('#resourceHint')).to_be_hidden()
     loc('#rdTabs [data-panel="units"]').tap()
+    leaders=loc('#rdBody .rd-lead')
+    if leaders.count()>1:
+        leader = leaders.last
+        leader.tap()
+        expect(leader).to_have_attribute('aria-pressed','true')
+        detail=loc('.rd-lead-skill')
+        expect(detail).to_contain_text(leader.inner_text().strip()+' Lv')
+        expect(detail).to_be_in_viewport(ratio=1)
+        shot('leader','#scrRaid')
     picks=loc('#rdBody .rd-pick')
     expect(loc('#rdBody .rd-pick[aria-pressed="true"]')).to_have_count(2)
+    picks.first.scroll_into_view_if_needed()
     assert picks.first.evaluate("""b=>{
-      // 출전 체크는 이름 줄에 있고, 목록을 열자마자 보인다
+      // 출전 체크는 이름 줄에 있고, 대장 목록을 지나 분대가 보이면 구매 버튼과 겹치지 않는다
       const r=b.getBoundingClientRect(),view=document.querySelector('#rdScroll').getBoundingClientRect(),buy=b.parentElement.querySelector('.buy').getBoundingClientRect();
       return r.height>=48 && r.bottom<=view.bottom && r.bottom<=buy.top+1;
     }""")
@@ -106,6 +122,13 @@ def check(page):
     for _ in range(12):
         if not loc('#rdAuto').is_enabled():break
         loc('#rdAuto').tap(); expect(loc('#scrRaidRes')).to_be_visible(); page.wait_for_timeout(300)
+        assert page.evaluate("""()=>{
+          const guard = document.querySelector('#rrGuard'), town = document.querySelector('#rrTown');
+          const a = getComputedStyle(guard), b = getComputedStyle(town);
+          return a.borderImageSource.includes('button-compact-navy') &&
+            a.borderImageSource === b.borderImageSource && guard.offsetHeight === town.offsetHeight && a.fontSize === b.fontSize &&
+            (document.querySelector('#rrAgain').hidden || getComputedStyle(document.querySelector('#rrAgain')).borderImageSource.includes('button-primary-gold'));
+        }"""), '방어 결과의 주 버튼과 보조 버튼'
         if loc('#rrTitle.won').count():break
         shot('auto-lost'); loc('#rrAgain').tap(); page.wait_for_timeout(300)
     expect(loc('#scrRaidRes')).to_be_visible()

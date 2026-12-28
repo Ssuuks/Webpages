@@ -12,7 +12,8 @@ const POLICY = Object.freeze({
   'bhero:penguin': v => v.aimedPoint(),
   'bhero:cat': v => v.hasField ? v.field() : v.facility(),
   'bhero:sprite': v => v.aimedArea(),
-  'bhero:newt': v => (v.hasCombatSpecial && v.engaged(20)) || (v.defense && v.facility()),
+  // The boost has covered his own strikes since 2026-12-21, so a squad without shooting 특수병 uses it too.
+  'bhero:newt': v => v.engaged(20) || (v.defense && v.facility()),
   // The grant is a share of the troops now: useful after attrition, or before an approaching encounter.
   // A division gate (÷) ahead cuts the squad on arrival: grant before it, not after the loss.
   'bhero:puppy': v => v.room > 0 && (v.n < v.peak || v.engaged(14) || v.divGateAhead(30)),

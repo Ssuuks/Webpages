@@ -95,6 +95,7 @@ function questState(q,f){
 export function questDecision(state,ctx,cmd,wallet){
   const q=own(Q.QUESTS,cmd.L)?Q.QUESTS[cmd.L]:null;
   if(!cmd.paid||!cmd.won||cmd.cycle!==Q.QUEST.cycle||!q||state.quest[cmd.L])return {ok:true,earned:false};
+  if(ctx.questsOpen===false)return {ok:true,earned:false};   // 소개 장면 전에는 의뢰를 맡은 적이 없다
   const d=projection(state,ctx,wallet);
   if(Q.boardShut(d,cmd))return {ok:true,earned:false};
   const f=questState(q,cmd.questFacts);

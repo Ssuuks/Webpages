@@ -59,6 +59,7 @@ test('catalog: invalid data, references and forbidden variable combinations are 
   rejects((ds, a) => { delete a('pistol').attackType; }, 'COMBINATION', 'damage without attack type');
   rejects((ds, a) => { a('warcry').attackType = 'l2attack:light'; }, 'COMBINATION', 'attack type without damage');
   rejects((ds, a) => { a('burst').burst.interval = S(0); }, 'COMBINATION', 'burst without interval');
+  rejects((ds, a) => { a('pistol').burst.reaim = true; }, 'COMBINATION', 'single/forward shot cannot opt into target burst reaim');
   rejects((ds, a) => { delete a('sniper').targeting.select; }, 'COMBINATION', 'target without select');
   rejects((ds, a) => { a('laser').shape = { kind: 'circle', radius: M(2), maxTargets: 3 }; }, 'COMBINATION', 'forward circle');
   rejects((ds, a) => { a('pistol').volley = { count: 1, spreadDeg: 10 }; }, 'COMBINATION', 'single volley spread');
@@ -91,6 +92,7 @@ test('catalog: invalid data, references and forbidden variable combinations are 
   rejects((ds, a) => { a('gas').delivery.pulses = 1e9; }, 'RANGE', 'pulse throughput cap');
   // E02-V3-01/03/05: volley x burst cap, point mode spread, follow-up effects limited to its hit pipeline
   rejects((ds, a) => { a('mortar').volley = { count: 64, spreadDeg: 0 }; a('mortar').burst = { count: 64, interval: S(DT) }; }, 'RANGE', 'volley x burst > cap');
+  rejects((ds, a) => { a('sniper').targeting.lead = true; }, 'COMBINATION', 'lead without a fixed delayed area');
   rejects((ds, a) => { a('airburst').volley = { count: 3, spreadDeg: 10 }; }, 'COMBINATION', 'point mode spread');
   rejects((ds, a, e) => { a('ricochet-shot').effects = ['l2effect:direct', 'l2effect:rally']; e('rally').trigger = 'activation'; e('rally').to = 'self'; }, 'COMBINATION', 'follow-up activation effect');
 });

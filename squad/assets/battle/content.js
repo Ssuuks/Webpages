@@ -168,7 +168,8 @@ const battleRules = {
   breward: { troops: { n: count1 }, special: { special: ref('bspecial') }, lose: { n: count1 }, none: {}, external: { key: str } },
   bfacBehavior: {
     attack: { minRange: opt(pos(60)), mark: opt(num({ min: 0.05, max: 60 })), markFirst: opt(bool) },
-    barricade: {},
+    // rebuild: a broken barricade stands again at full durability after this many seconds (absent = broken for the battle).
+    barricade: { rebuild: opt(num({ min: 0.5, max: 600 })) },
     supply: { every: num({ min: 0.1, max: 600 }) },
     restore: { below: opt(num({ probability: true })), every: opt(num({ min: 0.1, max: 600 })), frac: num({ probability: true }),
       budget: opt(num({ probability: true })), exclude: opt(arr(str, 1, 16)) },
@@ -205,7 +206,8 @@ function semanticKit(k, { fail }) {
   if (d.auto?.when === 'troopsBelow' && d.auto.frac === undefined) fail('auto.frac', 'REQUIRED', 'troopsBelow needs frac');
   }
 }
-const kitFields = { label: str, ability: opt(str), chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
+// chargeOnCrate: gauge gained at once when the squad opens a crate or a cage (its cooldown falls by the same share).
+const kitFields = { label: str, ability: opt(str), chargeOnCrate: opt(pos(1e6)), chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
   formation: opt(enm(['front','rear'])),
   basic: opt(obj({ ability: str, aim: opt(enm(TARGET_POLICIES)), visualKey: opt(str), clearFront: opt(bool) })),
   power: opt(obj({ attackScale: arr(num({ min: 0, max: 1e6 }), 1, 10), troopInfluence: num({ min: 0, max: 1 }) })),
@@ -305,6 +307,8 @@ export const battleContracts = Object.freeze({
       // seek: lateral drift (m/s) toward the squad for summoned bodies, which otherwise keep their line.
       // beat: marches in steps of `go` s with a halt of `rest` s between them, on the shared battle clock.
       beat: opt(obj({ go: num({ min: 0.05, max: 10 }), rest: num({ min: 0.05, max: 10 }) })),
+      // pushable: false = a heavy obstacle no knockback moves (a slab must stay in the row it came with).
+      pushable: opt(bool),
       // grow: a rolling body reaches radius `r` and `attack` x its spawn attack after `over` metres.
       grow: opt(obj({ over: pos(60), r: pos(8), attack: num({ min: 1, max: 10 }) })),
       seek: opt(pos(10)), steer: opt(obj({ speed: pos(100), distance: pos(60), react: opt(num({ min: 0, max: 3 })),

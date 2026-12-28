@@ -29,7 +29,7 @@ import { DT } from './kernel/contracts.js';
 
 export { hash, DT };
 
-import { HEROES, unitVal, SP_LV_MAX, heroCapC, HERO_LV_HARD, CAPS, finFireLv, PETS, PET_MAX_LV, AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, ENH, COMBO_IDS2, GUNS, gunVal, lvNext, RELIC_CUT, RELIC_REGION, LAB, LAB_RUN, LEARN, LEARN_IDS, MUT_NEED, STAR_TRAIT } from "./roster.js";
+import { BIOMES, HEROES, unitVal, SP_LV_MAX, heroCapC, HERO_LV_HARD, CAPS, finFireLv, PETS, PET_MAX_LV, AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, ENH, COMBO_IDS2, GUNS, gunVal, lvNext, RELIC_CUT, RELIC_REGION, LAB, LAB_RUN, LEARN, LEARN_IDS, MUT_NEED, STAR_TRAIT } from "./roster.js";
 
 import { CAL } from './caltable.js';
 
@@ -1788,12 +1788,12 @@ function bkScale(lv, f) {
   }
 }
 
-/* 구간 k(1부터)의 지역·등급·가상 레벨 */
+/* 구간 k(1부터)의 지역(biome 번호 · mapId)·등급·가상 레벨. L은 난이도를 셈하는 자리일 뿐 지역이 아니다 — 그림·보스·이름은 mapId로 고른다 */
 export function segInfo(k) {
   const n = Math.max(1, Math.floor(k));
   const bi = (n - 1) % 6;
   const tag = n % 6 === 0 ? 'super' : n % 6 === 3 ? 'hard' : '';
-  return { k: n, loop: Math.floor((n - 1) / 6), biome: bi, tag, L: 60 + 10 * bi + (tag === 'super' ? 10 : tag === 'hard' ? 5 : 2) };
+  return { k: n, loop: Math.floor((n - 1) / 6), biome: bi, mapId: BIOMES[bi].id, tag, L: 60 + 10 * bi + (tag === 'super' ? 10 : tag === 'hard' ? 5 : 2) };
 }
 
 /* 보스 b마리를 잡은 판에서 쓰러뜨린 대왕 수(6구간마다 대왕 — segInfo와 같은 규칙) */
@@ -1827,7 +1827,7 @@ const ENDLESS_MIX = { stake: 0.3, jack: 0.4, plain: 0.3 };
 
 function segParams(k) {
   const i = segInfo(k);
-  const p = levelParams(i.L, 2);   // 원정의 가상 레벨은 예전 10판 장 등급(BT-C의 1회차 지역 등급과 무관 — 원정 지도는 닫아 둠)
+  const p = levelParams(i.L, 2);   // 원정의 가상 레벨은 예전 10판 장 등급(BT-C의 1회차 지역 등급과 무관 — 난이도만 셈한다)
   const E = ENDLESS;
   p.endless = true;
   p.seg = i.k;
@@ -2918,7 +2918,7 @@ function newGame(lv, opt = {}) {
    - s.L = 우두머리 그림의 레벨(그 지역 정예 L10i+5, 마지막 행렬은 L60 대왕) — 렌더러가 지역 그림 · 왕관을 고른다.
      게이트는 캠페인 것(CHUNK.gate), 위협은 방어전 전용(RAID_CHUNK)으로만 만든다 — 캠페인 · 원정의 배치 · 난수는 그대로.
    - 분대 = 수비대: 시작 병력 · 장비(화력 단계) · 방탄(잃는 병사 ÷(1 + armor × 단계)) · 병과 조(저격 · 중화기 · 의무 = 특수병,
-     공병 = 앞의 손실을 먼저 받는 아군 바리케이드) · 대장(덱의 대장 — 레벨 · 성과 상관없이 Lv3). 강화 · 탄종 · 지원은 들지 않는다.
+     공병 = 앞의 손실을 먼저 받는 아군 바리케이드) · 대장(방어전에서 선택한 대장의 현재 레벨, 성 특성 제외). 강화 · 탄종 · 지원은 들지 않는다.
    - 상태: s.mode = 'raid', s.raid = { k, c, armor, wall } — 방어전 판에만 있다(캠페인 · 원정 해시 그대로) */
 export const RAID = {
   n: 12,
@@ -2936,11 +2936,17 @@ export const RAID = {
     king: ['horde', 'ambush', 'toxic', 'elite'],
   },
   mixOf: { 9: 2, 10: 2, 11: 3 },   // 겹침: 앞의 행렬(거구 ~ 큰 무리) 몇을 섞나
+  // 1장 끝의 겹침 세 밤(2026-12-28 사용자 결정: 후반 밤의 적 조합을 바꿔 시설 · 분대 선택을 살린다)은 뽑지 않고 정한다.
+  // mix = 섞인 행렬(화면의 글과 유리한 분대), plan = 오는 차례, foes = 졸개 learnEvery마리에 하나 섞이는 적(1장 길에서 이미 만난 것만)
+  nights: {
+    9: { mix: ['rush', 'ambush'], plan: ['rush', 'ambush', 'rush'], foes: ['cart'] },
+    10: { mix: ['brute', 'elite'], plan: ['bruteLine', 'elite', 'bruteLine'], foes: ['heal'] },
+    11: { mix: ['toxic', 'ambush'], plan: ['spit', 'toxic', 'ambush'], foes: [] },
+  },
   gate: 1.2,               // 게이트 줄이 노리는 골든 패스 성장(줄마다 — 방어전 게이트는 함정 없이 조금 키운다)
-  heroLv: 3,               // 대장은 레벨 · 성과 상관없이 Lv3 몫
   gunMax: 10,              // 공용 장비 단계 상한
   armor: 0.05,             // 장비 한 단계: 잃는 병사 ÷(1 + 0.05 × 단계)
-  wall: 0.05,              // 공병조: 아군 바리케이드가 먼저 받는 병사 = 시작 병력 × 0.05 × 등급(2명 이상)
+  wall: 0.02,              // 공병조: 바리케이드 하나가 먼저 받는 병사 = 시작 병력 × 0.02 × 등급(2명 이상). 부서지면 다시 세운다(catalog/battle-facilities.js squad-wall)
   spLv: [1, 2, 3],         // 분대 등급 → 특수병 레벨
   bossM: 0.6, bossKill: 6, bossC: 1.4,   // 우두머리 체력 = 골든 도착 병력 × bossM의 화력 × bossKill초, 닿기까지 bossC × bossKill초
   cycStep: 1.6,            // 표에 없는 회차: 표의 마지막 회차 줄 × cycStep^(넘친 회차 수)
@@ -2951,7 +2957,9 @@ export const RAID = {
   learnEvery: 6, learnMax: 2,
   muts: ['armor', 'rush', 'tunnel', 'sawroad', 'thieves', 'rollroad', 'minefield', 'fireroad'],   // 판을 만들 때 걸 수 있는 변이(roster.MUTATIONS — 1단계)
   mutN: (c) => (c >= 3 ? 2 : c === 2 ? 1 : 0),   // 2회차 하나 · 순찰(메아리 행렬) 둘
-  flare: 0.05,             // 정찰조 조명탄: 등급마다 우두머리 체력 −5%
+  flare: 0.05,             // 정찰조: 등급마다 우두머리 체력 −5%. 전투 중 조명탄은 catalog/battle-facilities.js squad-flare
+  // 돌파(2026-12-28): 부대에 닿지 않고 방어선을 넘은 적. 그 밤에 오는 적의 share만큼(min마리 이상) 넘으면 병력이 남아도 진다
+  breach: { share: 0.35, min: 10 },
   // 홀린 주민(2026-12-26 사용자 결정): 적 사이에 섞여 걸어오고, 맞으러 간 쪽이면 부대에 합류한다. 놓쳐도 마을로 들어가 손해가 없다.
   // groups 무리가 우두머리가 나오기 전에 고르게 온다. 한 무리 = 시작 병력 × frac(min명 이상), lanes = 걷는 자리(m), reach = 맞이하는 폭(m), call = 확성기가 있을 때의 폭
   folk: { groups: 4, frac: 0.1, min: 2, first: 3, speed: 4.5, reach: 1.8, call: 2.6, meetZ: 1.2, homeZ: -6, lanes: [-3, 2.8, -1.4, 3.2] },
@@ -3046,10 +3054,10 @@ const RAID_CHUNK = {
 
 /* 행렬 k · 회차 c의 판(레벨 한 판과 같은 모양의 객체). 같은 (k, c, 표) → 같은 판 */
 /* 2회차부터의 행렬(STORY.md 7.2): 그 장까지 배운 적(2회차 — 경보 레벨 앞에서 배운 것, 3회차부터 다) 가운데 둘, 변이 mutN개. 같은 (k, c) → 늘 같다.
-   { learn: 아는 것(2회차 — LEARN_IDS 순, 다 알면 null), foes: [적 id], muts: [변이 id] } — 1회차는 null */
+   { learn: 아는 것(2회차 — LEARN_IDS 순, 다 알면 null), foes: [적 id], muts: [변이 id] } — 1회차는 RAID.nights에 적을 적은 밤만, 나머지는 null */
 export function raidTwist(k0, c0 = 1) {
   const k = raidK(k0), c = Math.max(1, Math.floor(c0) || 1);
-  if (c < 2) return null;
+  if (c < 2) { const foes = RAID.nights[k]?.foes; return foes?.length ? { learn: null, foes: foes.slice(), muts: [] } : null; }
   const L = raidL(k);
   const knows = (id) => c > 2 || LEARN[id].L < L;
   const g = { rs: hash(VERSION, 'raidtwist', Math.min(c, 3), k) };
@@ -3138,7 +3146,7 @@ function buildRaid0(k0, c0) {
     arenaZ: 0, bossHp: 0, par: 0, arrive: 0, helpStart: 0,
     startE: n0, fireE: FE, heroE: null, marks: [], bare: true, raid: { k, c, mul },
   };
-  if (tw) { lv.cycle = c; if (tw.learn) lv.learn = tw.learn; lv.raid.foes = tw.foes; lv.raid.muts = tw.muts; }   // 2회차부터: 그 회차의 판 규칙 · 우두머리 패턴(newGame → s.cyc · s.learn)
+  if (tw) { if (c >= 2) lv.cycle = c; if (tw.learn) lv.learn = tw.learn; lv.raid.foes = tw.foes; lv.raid.muts = tw.muts; }   // 2회차부터: 그 회차의 판 규칙 · 우두머리 패턴(newGame → s.cyc · s.learn)
   lv.force = new Set();
   const ctx = { mulLeft: p.maxMul, reserve: 1, lessBad: look >= UNLOCK.div ? 1 : 0, late: false, last: false, force: lv.force, hold: [0, 0, 0], rows3: 0, mid3: 0, rows: 0 };
   let z = 34, ng = n0;

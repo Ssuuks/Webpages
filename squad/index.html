@@ -134,8 +134,7 @@ button {
   font-variant-numeric: tabular-nums; font-weight: 700; color: #FFD84A;
 }
 .coinchip::before {
-  content: ""; width: 14px; height: 14px; border-radius: 3px;
-  background: #FFD84A; box-shadow: inset -3px -3px 0 #D08A12, 0 0 0 2px #3A2306;
+  content: ""; width: 16px; height: 16px; flex: none;
 }
 
 /* 마을(첫 화면) — 화면 가득 둘러보는 마을(캔버스는 뒤, 굴리는 판 #townWorld가 그 위) · 위에 자원 · 단계 · 주민, 아래 띠에 이어하기 · 출격 · 메뉴 */
@@ -847,6 +846,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
 <link rel="stylesheet" href="./assets/vn-surfaces.css">
 <link rel="stylesheet" href="./assets/ux-r.css">
 <link rel="stylesheet" href="./assets/ssd7.css">
+<link rel="stylesheet" href="./assets/menu-icons.css">
 <link rel="stylesheet" href="./assets/product-image-art.generated.css">
 <link rel="stylesheet" href="./assets/product-brand-art.generated.css">
 <link rel="stylesheet" href="./assets/battle/hud-status.css">
@@ -908,7 +908,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
 <section id="scrLanding" class="screen" hidden aria-label="숫자부대 돌격">
   <div class="landing-actions stack">
     <button id="landingPlay" class="btn primary" data-focus>게임 시작</button>
-    <div class="row landing-sub"><button id="landingSet" class="btn"><i class="landing-icon" aria-hidden="true"></i>설정</button><button id="landingSave" class="btn"><i class="landing-icon" aria-hidden="true"></i>세이브 관리</button></div>
+    <div class="row landing-sub"><button id="landingSet" class="btn"><i class="landing-icon menu-emblem ssd-icon-settings" aria-hidden="true"></i>설정</button><button id="landingSave" class="btn"><i class="landing-icon menu-emblem ssd-icon-save" aria-hidden="true"></i>세이브 관리</button></div>
   </div>
 </section>
 <section id="scrTown" class="screen" hidden data-tier="tent">
@@ -963,23 +963,23 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="town-facilities" id="townMenu" hidden>
       <div class="town-facilities-head"><h2>메뉴</h2><button id="townMenuClose" type="button" aria-label="메뉴 닫기">×</button></div>
       <div id="endRow" hidden>
-        <button id="btnEndless" class="town-menu-action" type="button"><b>원정 지도</b><small id="tEndless"></small></button>
+        <button id="btnEndless" class="town-menu-action" type="button"><b>침식 수색</b><small id="tEndless"></small></button>
       </div>
-      <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
+      <button id="btnSet" class="town-menu-action" type="button"><i class="menu-emblem ssd-icon-settings" aria-hidden="true"></i><b>설정</b></button>
       <button id="btnLanding" class="town-menu-action" type="button"><b>타이틀로</b></button>
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
     </div>
     <div class="town-dock">
       <p class="town-plan"><span class="town-leader" id="tLeaderFace" aria-hidden="true"><i class="hud-art hud-guard"></i></span><b id="townPlan"></b></p>
-      <button id="btnTownLevels" class="town-op-btn" type="button"><i class="town-op-icon" aria-hidden="true"></i>지역</button>
-      <button id="btnTownGear" class="town-op-btn" type="button"><i class="town-op-icon" aria-hidden="true"></i>정비</button>
+      <button id="btnTownLevels" class="town-op-btn" type="button"><i class="town-op-icon menu-emblem ssd-icon-map" aria-hidden="true"></i>지역</button>
+      <button id="btnTownGear" class="town-op-btn" type="button"><i class="town-op-icon menu-emblem ssd-icon-gear" aria-hidden="true"></i>정비</button>
       <button id="btnPlay" class="btn primary" data-focus><i class="hud-art hud-sortie" aria-hidden="true"></i><span><b>출격</b><small id="sortieLevel"><span id="tCycle" hidden></span>레벨 <span id="tPlayL">1</span></small></span></button>
       <nav class="town-shortcuts" aria-label="마을 바로가기">
-        <button id="btnFacilities" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townFacilities"><i class="hud-art hud-map" aria-hidden="true"></i>시설</button>
+        <button id="btnFacilities" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townFacilities"><i class="hud-art hud-map menu-emblem" aria-hidden="true"></i>시설</button>
         <button id="btnTownCamp" class="town-shortcut town-camp-shortcut" type="button" aria-label="모닥불"><i aria-hidden="true">♨</i>모닥불<span class="nudge" aria-hidden="true"></span></button>
-        <button id="btnTownMates" class="town-shortcut" type="button"><i class="hud-art hud-mates" aria-hidden="true"></i>동료</button>
+        <button id="btnTownMates" class="town-shortcut" type="button"><i class="hud-art hud-mates menu-emblem" aria-hidden="true"></i>동료</button>
         <button id="btnTownGuard" class="town-shortcut" type="button"><i class="hud-art hud-guard" aria-hidden="true"></i>수비대</button>
-        <button id="btnTownMenu" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townMenu"><i class="hud-art hud-menu" aria-hidden="true"></i>메뉴</button>
+        <button id="btnTownMenu" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townMenu"><i class="hud-art hud-menu menu-emblem" aria-hidden="true"></i>메뉴</button>
       </nav>
     </div>
   </div>
@@ -1112,7 +1112,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
 <section id="scrQuests" class="screen dim ssd-frame field-screen" aria-labelledby="fieldQuestTitle" hidden>
   <div class="sheet field-sheet">
     <header class="field-head">
-      <div><i class="hud-art hud-map" aria-hidden="true"></i><h2 id="fieldQuestTitle">의뢰 게시판</h2></div>
+      <div><i class="hud-art hud-map menu-emblem" aria-hidden="true"></i><h2 id="fieldQuestTitle">의뢰 게시판</h2></div>
       <button class="btn small" data-back="title" data-focus>닫기</button>
     </header>
     <div class="ld-window ld-list"><div id="fieldQuestBody" class="field-body ssd-scroll">
@@ -1139,7 +1139,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="ld-window ld-list"><div id="fieldLabBody" class="field-body ssd-scroll">
       <div class="field-summary">
         <b id="fieldLabNotes"></b>
-        <p>단계별 1개 선택 · 무한모드 전용 (준비 중)</p>
+        <p>단계별 1개 선택 · 침식 수색 전용</p>
       </div>
       <ol class="field-list" id="fieldLabRows" aria-label="연구 단계"></ol>
     </div></div>
@@ -1149,7 +1149,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
 <section id="scrDawn" class="screen dim ssd-frame field-screen" aria-labelledby="fieldDawnTitle" hidden>
   <div class="sheet field-sheet">
     <header class="field-head">
-      <div><i class="hud-art hud-map" aria-hidden="true"></i><h2 id="fieldDawnTitle">새벽 지도</h2></div>
+      <div><i class="hud-art hud-map menu-emblem" aria-hidden="true"></i><h2 id="fieldDawnTitle">새벽 지도</h2></div>
       <button class="btn small" data-back="title" data-focus>닫기</button>
     </header>
     <div class="ld-window ld-list"><div id="fieldDawnBody" class="field-body ssd-scroll">
@@ -1157,10 +1157,10 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
         <div><dt>한 판에서 잡은 보스</dt><dd id="fieldDawnBest"></dd></div>
         <div><dt>부순 금관의 수</dt><dd id="fieldDawnKings"></dd></div>
       </dl>
-      <p class="field-dawn-help">원정에서 지역 보스를 쓰러뜨릴 때마다 그 땅에 새벽이 와요.</p>
+      <p class="field-dawn-help">끝없이 이어진 길을 탐색해요. 지역 보스를 이길 때마다 그 땅에 새벽이 와요.</p>
       <ol class="field-dawn-grid" id="fieldDawnLands" aria-label="지역별 새벽 기록"></ol>
     </div></div>
-    <footer class="field-actions"><button type="button" class="btn primary" id="fieldDawnStart">원정 출격</button></footer>
+    <footer class="field-actions"><button type="button" class="btn primary" id="fieldDawnStart">침식 수색 출격</button></footer>
   </div>
 </section>
 
@@ -1272,7 +1272,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <p class="muted" id="endEndlessInfo"></p>
     </div></div></div>
     <button id="endNext" class="btn primary" data-focus>2장 미러월드 시작</button>
-    <div class="row"><button id="endEndless" class="btn">무한모드</button><button id="endMenu" class="btn">마을로</button></div>
+    <div class="row"><button id="endEndless" class="btn">침식 수색</button><button id="endMenu" class="btn">마을로</button></div>
   </div>
 </section>
 
@@ -1319,7 +1319,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <p class="muted" id="logEmpty" hidden>이 버전에는 아직 플레이 기록이 없어요.</p>
     <h3 id="logRecent">최근 판</h3><ul id="logList" class="notes-list"></ul>
     <button id="logMore" class="btn small" aria-expanded="false" aria-controls="logList" hidden></button>
-    <h3>피해 순위 <small class="muted">무한모드 평균</small></h3><div id="logDmg" class="log-bars"></div>
+    <h3>피해 순위 <small class="muted">침식 수색 평균</small></h3><div id="logDmg" class="log-bars"></div>
     <h3>총별 기록 <small class="muted">잡은 보스 평균</small></h3><div id="logGun" class="log-bars"></div>
     <h3>주력 무기별 기록</h3><div id="logMain" class="log-bars"></div>
     <h3>총 · 탄 조합별 기록</h3><div id="logBuild" class="log-bars"></div>
@@ -1369,7 +1369,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
       <button type="button" data-about="guard" aria-expanded="false" aria-controls="resourceHint"><span>수비대 병력</span><b id="rdN"></b><small>명</small></button>
       <button type="button" data-about="gear" aria-expanded="false" aria-controls="resourceHint"><span>수비대 장비</span><b id="rdGear"></b><small>단계</small></button>
     </div>
-    <div class="defense-tabs" id="rdTabs" role="group" aria-label="마을 방어 항목"><button type="button" data-panel="night" aria-controls="rdBody">오늘 밤</button><button type="button" data-panel="units" aria-controls="rdBody">분대</button><button type="button" data-panel="facs" aria-controls="rdBody">시설</button></div>
+    <div class="defense-tabs" id="rdTabs" role="group" aria-label="마을 방어 항목"><button type="button" data-panel="night" aria-controls="rdBody">오늘 밤</button><button type="button" data-panel="units" aria-controls="rdBody">대장 · 분대</button><button type="button" data-panel="facs" aria-controls="rdBody">시설</button></div>
     <div class="ld-window ld-list"><div id="rdScroll" class="ssd-scroll"><div>
     <div id="rdBody"></div>
     </div></div></div>
@@ -1394,7 +1394,8 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
         </div>
       </div>
     </div>
-    <button id="rrAgain" class="btn primary" hidden>다시 막기</button>
+    <button id="rrAgain" class="btn primary" hidden><b>재도전</b><small>대장 교체 · 강화 후 처음부터</small></button>
+    <button id="rrAccept" class="btn" hidden><b>피해 감수</b><small id="rrAcceptS"></small></button>
     <button id="rrGuard" class="btn">마을 방어</button>
     <button id="rrTown" class="btn" data-focus>마을로</button>
   </div>

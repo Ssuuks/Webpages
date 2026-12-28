@@ -1,8 +1,7 @@
 /* 단계 8 마을 화면: 의뢰 게시판 · 연구소 · 새벽 지도. 판정과 저장은 엔진 함수로. */
 import { ROAD } from './core.js';
 import { BIOMES } from './roster.js';
-import { maxCycle } from './store.js';
-import { questInfo, notesInfo, QUEST, QUEST_REGIONS } from './quest.js';
+import { questInfo, notesInfo, questsOpen, QUEST, QUEST_REGIONS } from './quest.js';
 import { labInfo, labOpen, LAB_LOCK } from './lab.js';
 import { newsText } from './village.js';
 import { dawnMap } from './deco.js';
@@ -12,7 +11,7 @@ import { frameRaster } from './pix/raster.js';
 import { fitView, makeView } from './view.js';
 
 /** 현장 의뢰 게시판이 열렸는지 본다. */
-export const boardOpen = (d) => maxCycle(d) >= QUEST.cycle;
+export const boardOpen = (d) => questsOpen(d);
 const PAUSE = '밤 행렬을 막은 뒤 이용 가능';
 const LANDMARKS = ['cactus', 'pine', 'rubble', 'shroom', 'vent', 'booth'];
 const artCache = new Map();
@@ -57,7 +56,7 @@ function regionArt(i) {
 }
 
 function icon(name) {
-  const node = el('i', `hud-art hud-${name}`);
+  const node = el('i', `hud-art hud-${name} menu-emblem`);
   node.setAttribute('aria-hidden', 'true');
   return node;
 }
@@ -211,9 +210,9 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
       if (!boardOpen(data())) return;
       sfx.click();
       if (reset) {
-        const max = data().cyc?.[QUEST.cycle]?.maxL || 1;
-        const at = QUEST_REGIONS.findIndex(({ levels }) => max <= levels.at(-1));
-        region = at < 0 ? QUEST_REGIONS.length - 1 : at;
+        // 엔딩 뒤에 처음부터 다시 도는 목표라, 의뢰가 남은 첫 지역을 연다
+        const at = QUEST_REGIONS.findIndex(({ levels }) => levels.some((L) => !data().quest?.[L]));
+        region = Math.max(0, at);
       }
       renderBoard();
       open('quests', 'scrQuests');
@@ -229,8 +228,8 @@ export function createFieldView({ data, village, open, startQuest, startExpediti
     renderCard(d, cycle, L) {
       const card = $('cardQuest');
       const info = questInfo(d, cycle, L);
-      card.hidden = !info.on;
-      if (!info.on) return false;
+      card.hidden = !info.on || !boardOpen(d);
+      if (card.hidden) return false;
       const status = info.done ? '✓ 완료' : '선택 목표';
       card.replaceChildren(icon('map'), el('b', '', `의뢰 — ${info.name} · ${status}`), el('span', '', info.text));
       if (info.shut) card.append(el('span', 'field-card-pause', PAUSE));

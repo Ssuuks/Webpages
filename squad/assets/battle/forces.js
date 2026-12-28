@@ -11,7 +11,7 @@ import { heroDepthOffset, radiusWithCap } from './geometry.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
 import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
-import { inTargetRange, pickTarget, targetMetadata } from './targeting.js';
+import { inTargetRange, leadPool, pickTarget, targetMetadata } from './targeting.js';
 import { inCone } from './l2/geometry.js';
 import { shouldAutoActivateHero } from './hero-auto.js';
 import { bossExposed } from './boss-duel.js';
@@ -272,7 +272,7 @@ const candidates = (ctx, ability, foes) => {
 function aimOf(ctx, k, a, foes) {
   const ability = abilityOf(ctx, a.ability), mode = ability.targeting.mode;
   if (mode !== 'target' && mode !== 'point') return {};
-  let pool = candidates(ctx, a.ability, typeof foes==='function'?foes():foes);
+  let pool = leadPool(ctx, ability, candidates(ctx, a.ability, typeof foes==='function'?foes():foes));
   if (a.clearFront) {
     // A fixed trap's rear edge must clear the live squad shape at placement.
     const body = ctx.l2.body(ctx.st.forces.body.l2);
@@ -282,6 +282,13 @@ function aimOf(ctx, k, a, foes) {
   const origin = ctx.l2.body(k.l2);
   const t = pickTarget(origin, shotPool(ctx, origin, ability, pool), ability.range.value, a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
+}
+/** A crate or cage was opened: a captain whose kit says so gains gauge at once. */
+export function crateCharge(ctx) {
+  const k = ctx.st.forces.hero, d = k && ctx.kit(k.def);
+  if (!d?.chargeOnCrate) return;
+  k.charge = Math.min(d.chargeMax, k.charge + d.chargeOnCrate);
+  k.cd = Math.max(0, k.cd - d.cd * d.chargeOnCrate / d.cost);
 }
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */
 export function ready(k, d) { return kitActions(d).length > 0 && k.charge >= d.cost && k.cd <= 0 && k.act <= 0 && (d.uses === undefined || k.uses < d.uses); }
@@ -325,7 +332,6 @@ function wantsPlayerAuto(ctx, k, d, foes) {
     n:sq.n, peak:sq.peak, pool:sq.pool, room:ctx.sqDef.nMax-sq.n,
     reference:troopReference(ctx),
     defense:ctx.cfg.loadout.kitMode === 'defense',
-    hasCombatSpecial:sq.sp.some(x => x.kind !== 'bspecial:medic'),
     hasField:field.length > 0, facility,
     field:() => field.some(a => (a.field !== 'gatePull' || gateNear()) && !ctx.fieldCheck(a)),
     // The main firing line points forward; passed enemies alone do not warrant a boost.

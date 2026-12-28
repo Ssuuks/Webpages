@@ -105,7 +105,7 @@ test('대장 스킬은 준비된 순간에. 자동이면 써 버리기 전에',(
 test('본편과 무한모드의 성장 기준은 따로 배운다',()=>{
   const at=(id,role,endless)=>screen({t:4,...(endless?{endless:{seg:1}}:{}),hero:{id,lv:1,charge:0},growth:{role,bonusPct:0}}),known=seenSet('grow','grow-attack-campaign','grow-fox','grow-operations','grow-mungchi','stars');
   const next=nextGuide(at('fox','attack',true),{...known,since:4}),e=GROWTH_PACE.default,c=GROWTH_PACE.campaign;
-  assert.equal(next.id,'grow-attack-endless');assert.ok(!next.brief);assert.match(next.head,/무한모드/);
+  assert.equal(next.id,'grow-attack-endless');assert.ok(!next.brief);assert.match(next.head,/침식 수색/);
   assert.ok(next.text.includes(`${e.kills}마리마다 기본 공격 +${e.pct}%`));
   assert.equal(nextGuide(at('fox','attack'),{...known,since:4}),null,'본편은 이미 안다');
   assert.equal(nextGuide(at('mungchi','operations',true),{...known,since:4}),null,'병력 성장은 기준이 같다');
@@ -221,4 +221,20 @@ test('전투 화면은 이 모듈로만 고르고, 울리지 않는 옛 신호�
   assert.match(hud,/growth\.append\(peak,source,bonus\)/);assert.ok(PEAK_ROW.endsWith('span:first-child'));
   const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
   assert.ok(sw.includes("'./assets/battle/guides.js'"));
+});
+
+test('first and brief skill guides use the current battle kit',()=>{
+  for(const [id,attack,defense] of [
+    ['cat','게이트 강화','시설 공격 강화'],
+    ['sprite','이동 속박','범위 연속 공격'],
+    ['newt','대장·특수병 공격 강화','시설 공격 강화'],
+  ])for(const brief of [false,true]){
+    const hero={id,lv:3,charge:1},opts=seenSet('stars',...(brief?['skill']:[]));
+    const raid=nextGuide(screen({hero,raid:{k:1,c:1}}),opts);
+    const normal=nextGuide(screen({hero}),opts);
+    assert.equal(!!raid.brief,brief);
+    assert.ok(raid.text.includes(defense),raid.text);
+    if(id!=='newt')assert.ok(!raid.text.includes(attack),raid.text);
+    assert.ok(normal.text.includes(attack)&&!normal.text.includes(defense),normal.text);
+  }
 });

@@ -86,12 +86,12 @@ export function heroGrowthGuide(id,kind,{first=false,brief=false,moved=false}={}
   const step=role==='attack'?`${p.kills}마리마다`:`${p.mm/1000}m마다`,crowd=kits.get('bhero:'+id)?.crowd;
   const how=role==='operations'?'병력을 잃으면 기본 공격도 약해져요'+(crowd?`\n크게 불리면 최대 +${crowd.bonusPct}%까지 더 세져요`:'')
     :`${step} 기본 공격 +${p.pct}%\n최대 +${MAX_GROWTH_BONUS_PCT}%. 출격마다 새로 쌓여요`;
-  if(moved&&role!=='operations')return g(`${kind==='endless'?'무한모드':'본편'}의 성장 기준`,`강해지는 기준이 달라요 — ${name}: ${how}`);
+  if(moved&&role!=='operations')return g(`${kind==='endless'?'침식 수색':'본편'}의 성장 기준`,`강해지는 기준이 달라요 — ${name}: ${how}`);
   return first?g('대장의 성장',`대장은 전투 중에 강해져요 — ${name}: ${GROWS[role]}\n${how}`):g(`${name} · 새로운 성장`,`${GROWS[role]} — ${how}`);
 }
 /** 대장 스킬. 쓰는 법은 첫 대장에서 한 번만 멈춰 알리고, 다음 대장부터는 효과만 한 줄(brief). 효과 글은 훈련소와 같은 원본을 쓴다. */
-export function heroSkillGuide(id,level,{manual=true,brief=false}={}){
-  const n=HEROES[id]&&trainingCombatNotes(id,level);if(!n?.skill)return null;
+export function heroSkillGuide(id,level,{manual=true,brief=false,mode='attack'}={}){
+  const n=HEROES[id]&&trainingCombatNotes(id,level,1,mode);if(!n?.skill)return null;
   if(brief)return Object.freeze({text:`${n.skillName} · ${n.leadSummary}`,brief:true});
   return g('대장 스킬',`대장마다 스킬이 하나 있어요 — ${n.skillName}: ${n.leadSummary}\n${manual?'얼굴을 눌러 써요. ‘수동’을 누르면 자동':'지금은 자동이라 알아서 써요'}`);
 }
@@ -154,7 +154,7 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
   if(since<GUIDE_GAP)return out.sort((a,b)=>a.near-b.near)[0]??null;
   // 자동은 준비되자마자 써 버리므로 차기 조금 전에 알린다.
   if(h?.id&&!(h.act>0)&&!(h.cd>0)&&h.charge>=(manual?1:.85)&&!seen('skill-'+h.id))
-    add('skill-'+h.id,heroSkillGuide(h.id,h.lv,{manual,brief:seen('skill')}),hud('#skillBtn'),GUIDE_AHEAD,{also:['skill']});
+    add('skill-'+h.id,heroSkillGuide(h.id,h.lv,{manual,brief:seen('skill'),mode:s.raid?'defense':'attack'}),hud('#skillBtn'),GUIDE_AHEAD,{also:['skill']});
   // 되돌릴 수 없는 길이 먼저다. 더 가까운 좀비 안내에 밀리면 자리를 잡을 거리가 없어진다.
   if(out.length)return out.sort((a,b)=>!!b.must-!!a.must||a.near-b.near)[0];
   if(full)return null;
