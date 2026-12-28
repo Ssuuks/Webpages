@@ -459,6 +459,18 @@ test('HR2 fixed erosion area pulls toward area center, clamps, respects immunity
   assert.ok(s.entity(a).hp<100);assert.equal(s.entity(boss).hp,100);
   assert.equal(s.pending().length,0);
 });
+// 2026-12-28: 방울의 포격 요청은 1초 뒤에 떨어진다. 쏜 순간의 자리를 겨누면 걸어 내려오는 보스와 적이 이미 지나가 한 발도 안 맞았다.
+test('the radio barrage lands where a walking target will be; a standing one is still hit in place',()=>{
+  for(const speed of [.01,3,5]){
+    const b=createBattle({content:C,config:{runId:'lead',seed:7,squad:'bsquad:main',stage:{speed:0,rows:[],foes:[{...post,z:26,speed,hp:1e6}],props:[],window:{ahead:90,back:4}},
+      mode:{win:'none'},initial:{heroCharge:100},loadout:{hero:'bhero:penguin',specials:[],facilities:[],specialCap:4}}});
+    run(b,30);
+    const cues=[...run(b,1,{skill:true}),...run(b,120)];
+    assert.ok(cues.some(c=>c.kind==='allied'&&c.what==='skill'&&c.ok),'no cast at '+speed);
+    const hits=cues.filter(c=>c.kind==='heroSkillVfx'&&c.phase==='hit').length;
+    assert.equal(hits,6,'speed '+speed);
+  }
+});
 test('HR2 personal impact does not mutate shared 10% rider; newt and click use forward area knockback',()=>{
   const personal=C.l2.require('l2effect','l2effect:ally-personal-impact').data;
   const shared=C.l2.require('l2effect','l2effect:ally-knockback').data;

@@ -326,6 +326,24 @@ test('no free time: walking in or out and rolling walls or balls, the boss asks 
     assert.ok(longest<=60*3,id+' left '+(longest/60).toFixed(1)+' s free');assert.ok(quiet/seen<=.45,id+' free share '+(quiet/seen).toFixed(2));
   }
 });
+// 2026-12-28: 이슬의 덩굴이 벽 한 장만 2초 붙잡으면 나머지 줄은 지나가고, 빈 칸에서 돌아오던 부대가 늦게 온 벽에 병력의 3분의 1을 잃었다.
+test('a rolling wall is an obstacle: hero roots, stuns and pushes never pull one slab out of its row',()=>{
+  for(const id of ['bfoe:wall','bfoe:wall-weak']){const d=content.battle.require('bfoe',id).data;assert.equal(d.targetLabel,'prop',id);assert.equal(d.pushable,false,id);}
+  for(const hero of ['sprite','mungchi','fox','newt','eutteum']){
+    const level=structuredClone(prepareLevel(40,1));for(const k of EMPTY)level[k]=[];level.arenaZ=8;level.bossHp=9e5;
+    const s=createCampaignSession({content,level,runId:'wall-'+hero,biome:'desert',bossGap:BOSS_GAP,start:300,fire:0,weapon:'rifle',battleProfile:{bossId:'bboss:mid-demolition'},hero:{id:hero,lv:5,charge:100}});
+    const steer=arenaBot({react:.35});let rows=0;
+    for(let i=0;i<60*40&&!s.result();i++){
+      s.step({tx:s.view().boss?steer(s.view()):0,autoSkill:true});
+      const w=s.view().foes.filter(f=>f.def.startsWith('bfoe:wall')).map(f=>f.z).sort((a,b)=>a-b);
+      // Two rows may share the road; slabs of one row stay side by side.
+      for(let j=1;j<w.length;j++)assert.ok(w[j]-w[j-1]<.05||w[j]-w[j-1]>3,`${hero}: ${w.map(z=>z.toFixed(2))}`);
+      if(w.length>1)rows++;
+    }
+    assert.ok(rows>60,hero+' met no wall row');
+  }
+});
+
 test('a throw never traps the squad: none starts while a wall is too near to come back or still beside it, and dodging costs nothing',()=>{
   for(const id of ['mid-demolition','city']){
     // APPROVED-DIFF 2026-12-26: 40 → 45 s. The boss now stands nearer to the wall it rolled and waits for it a little more often.

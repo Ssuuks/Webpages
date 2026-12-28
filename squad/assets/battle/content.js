@@ -307,6 +307,8 @@ export const battleContracts = Object.freeze({
       // seek: lateral drift (m/s) toward the squad for summoned bodies, which otherwise keep their line.
       // beat: marches in steps of `go` s with a halt of `rest` s between them, on the shared battle clock.
       beat: opt(obj({ go: num({ min: 0.05, max: 10 }), rest: num({ min: 0.05, max: 10 }) })),
+      // pushable: false = a heavy obstacle no knockback moves (a slab must stay in the row it came with).
+      pushable: opt(bool),
       // grow: a rolling body reaches radius `r` and `attack` x its spawn attack after `over` metres.
       grow: opt(obj({ over: pos(60), r: pos(8), attack: num({ min: 1, max: 10 }) })),
       seek: opt(pos(10)), steer: opt(obj({ speed: pos(100), distance: pos(60), react: opt(num({ min: 0, max: 3 })),

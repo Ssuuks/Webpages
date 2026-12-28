@@ -123,7 +123,7 @@ export const C02_VN_PLAN = {
     ]),
   ]),
   'C02-P03': region('버섯 숲','forest',15,[
-    ['frost','빙결탄',5],['relics','침식 수색 유물',10],
+    ['frost','빙결탄',5],['relics','침식 수색 유물',10],['mortar','박격포',15],
   ],[
     scene('c02p03_approach','숲길 안내','entry','dawn2_2','p04-forest',[
       f('**숲길.**',0,'cat',null,show('cat:serious')), f('**숲길.**',1,'sprite',null,show('cat:serious','sprite:serious')),
@@ -224,7 +224,7 @@ export const C02_VN_PLAN = {
       f('(쪽지는 대답 대신','쪽지는 대답 대신 들고 있던 서류철을 끌어안았다.','narr','town-plaza',close('upper','cat:sad')),
     ]),
   ]),
-  'C02-P05': region('무너진 도시','city',15,[['burst','작렬탄',5],['mortar','박격포']],[
+  'C02-P05': region('무너진 도시','city',15,[['burst','작렬탄',5]],[
     scene('c02p05_depart','그날의 안내 방송','entry','c02p04_evidence','town-hq',[
       f('**출격 전 · 마을.**',0,'cat'), f('**출격 전 · 마을.**',1,'click',null,show('click:serious')), f('**출격 전 · 마을.**',2,'cat'),
       f('**출격 전 · 마을.**',3,'click',null,close('upper','click:sad')), f('**출격 전 · 마을.**',4,'cat'),

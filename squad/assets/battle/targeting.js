@@ -1,6 +1,7 @@
 // CD-E04 closed target policies for domain-targeted (grade B) sources: BA sources and BD facilities share this one
 // implementation (CD-E03 §6.9). Range entry and ordering use the L2 reach/near distance (§6.12-6). Pure, read-only.
 import { reach, near } from './l2/geometry.js';
+import { EDGE } from './geometry.js';
 
 /** Neighbour radius of the `densest` policy (CD-E05-A, provisional): centres within it count toward a candidate. */
 export const DENSE_R = 2.5;
@@ -27,6 +28,17 @@ const before = (a, b) => {
 export function inTargetRange(origin, e, range, mode = 'target') {
   if (mode === 'point') return Math.hypot(e.x - origin.x, e.z - origin.z) <= range;
   return reach(origin.x, origin.z, e.x, e.z, e.r, e.circles) <= range;
+}
+/** A fixed area lands after a warning. An ability that opts in (`targeting.lead`) is aimed where each target will be in
+ *  the middle of the strike, not where it stands now. A target that will have walked past the squad by then is left out.
+ *  Other abilities get the pool back untouched. */
+export function leadPool(ctx, ability, pool) {
+  if (!ability.targeting.lead) return pool;
+  const d = ability.delivery, time = d.delay.value + (d.pulses - 1) * d.interval.value / 2, front = ctx.st.squad.z;
+  return pool.map(e => {
+    const v = ctx.l2.motion(e.id);
+    return { ...e, x: Math.max(-EDGE, Math.min(EDGE, e.x + v.vx * time)), z: e.z + v.vz * time };
+  }).filter(e => e.z > front);
 }
 /** 사거리 안의 적 가운데 정책(가까운 적 · 밀집 등)에 맞는 하나를 고른다. */
 export function pickTarget(origin, candidates, range, policy, metadata = () => UNCLASSIFIED, mode = 'target') {

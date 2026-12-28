@@ -86,7 +86,8 @@ test('a feature is new from the moment it opens until it is promoted or built',(
   assert.equal(featureNew(village(),'bell'),true);assert.equal(featureNew(village({fac:{bell:1}}),'bell'),false,'already built');
   assert.equal(featureNew(village({L:116}),'mg_tower'),false);
   assert.equal(featureNew(village({C2:15}),'mg_tower'),false);assert.equal(featureNew(village({C2:16}),'mg_tower'),true);
-  assert.equal(featureNew(village({C2:70}),'mortar'),false);assert.equal(featureNew(village({C2:71}),'mortar'),true);
+  // APPROVED-DIFF (2026-12-28, user: "박격포 2장 마지막 밤 이전으로 해금 앞당기기"): L70 -> L40.
+  assert.equal(featureNew(village({C2:40}),'mortar'),false);assert.equal(featureNew(village({C2:41}),'mortar'),true);
   for(const id of ['mg_tower','mortar'])assert.ok(facUnlocked(village({L:21,fac:{[id]:1}}),id),'legacy built facility remains available');
   // Story order: the bell comes with Bangul (L30), the lamp after the watch lights die (L35), the infirmary mid-forest (L66).
   for(const [id,L] of [['bell',34],['lamp',36],['infirmary',67],['tower',25],['magazine',81]]){
@@ -285,7 +286,7 @@ test('C02 attack facility story guards follow the actual reward level, not C1 pr
  const {narrativeFacts}=await import('../../assets/domain/narrative-condition.js');
  const d=defs.find(x=>bare(x)==='c1_unlock_mg_tower'),m=defs.find(x=>bare(x)==='c1_unlock_mortar');
  for(const x of [d,m])assert.ok(rules(x).some(r=>r.metric?.kind==='ended-cycles'&&r.op==='gte'&&r.value===1));
- for(const [id,L,def] of [['mg_tower',15,d],['mortar',70,m]]){
+ for(const [id,L,def] of [['mg_tower',15,d],['mortar',40,m]]){
    const check=C2=>{const v=village({C2});v.mates={nabi:{}};return conditionValue(def.data.condition,narrativeFacts(v,{event:TOWN_UNLOCK}));};
    assert.equal(check(L),false);assert.equal(check(L+1),true);
    assert.equal(featureNew(village({C2:L}),id),false);
