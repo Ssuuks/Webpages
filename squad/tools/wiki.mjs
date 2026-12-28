@@ -3,7 +3,7 @@
 //   node squad/tools/wiki.mjs check          검사: 어긋난 곳을 한 번에 모두 보고한다(쓰지 않음)
 //   node squad/tools/wiki.mjs find <말…>     찾기: 이름·별칭·ID·코드 파일로 읽을 문서를 고른다
 //   node squad/tools/wiki.mjs code <이름>    코드: 함수·값 하나의 위치, 게임 사용 여부, 부르는 곳과 부르는 것(그때 계산)
-//   node squad/tools/wiki.mjs impact [기준]  영향: 기준(기본 origin/main) 이후 바뀐 파일을 근거로 삼는 손글 문서와, 설명 문서가 없는 새 코드 파일
+//   node squad/tools/wiki.mjs impact [기준] [--strict]  영향: 기준(기본 origin/main) 이후 바뀐 파일을 근거로 삼는 손글 문서와, 설명 문서가 없는 새 코드 파일. --strict는 답하지 않은 시스템 문서가 있으면 실패한다
 import {execFileSync} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {posix as path} from 'node:path';
@@ -90,6 +90,14 @@ export function impact(changed){
   return out.sort((a,b)=>Number(b.file.includes('/objects/'))-Number(a.file.includes('/objects/'))||b.hit.length-a.hit.length);
 }
 
+/** PR이 바꾼 전용 코드를 '원본'으로 드는 시스템 문서 중, 고치지도 확인했다고 남기지도 않은 것. 거의 모든 PR이 건드리는 공용 파일은 부르지 않는다. */
+const HUB=/\/(?:main|core|render|patch|story|store|roster|storyview|vn-player)\.js$|generated|\/pix\//;
+export function unanswered(changed,log){
+  const own=changed.filter(p=>/^squad\/assets\/.+\.js$/.test(p)&&!HUB.test(p));
+  const ok=new Set([...log.matchAll(/^위키 확인: *([\w-]+) *[—:-] *(\S.*)$/gm)].map(m=>m[1]));
+  return impact([...own,...changed.filter(p=>p.startsWith(W+'/'))]).filter(r=>r.file.startsWith(W+'/objects/systems/')&&!ok.has(path.basename(r.file,'.md')));
+}
+
 async function build(check){
   const failures=[];
   await import('./code-map.mjs').then(({analyze})=>analyze()).catch(e=>failures.push('코드 분석: '+e.message));
@@ -148,13 +156,18 @@ async function main([cmd='build',...args]){
     if(!hits.length){console.log('일치 문서 없음. '+W+'/index.md의 질문 표에서 시작하세요.');process.exitCode=1;return;}
     for(const h of hits)console.log(h.title+(h.id?' ('+h.id+')':'')+'\n  '+h.file+(h.heading?' → “'+h.heading.replace(/<!--.*?-->/g,'')+'”':'')+'\n  '+h.line);
   }else if(cmd==='impact'){
-    const base=args[0]??'origin/main';
+    const strict=args.includes('--strict'), base=args.find(a=>!a.startsWith('--'))??'origin/main';
     const changed=git('diff','--name-only','-z',git('merge-base',base,'HEAD').trim()).split('\0').filter(Boolean);
     const rows=impact(changed);
     console.log(rows.length?'이 변경의 파일을 근거로 드는 손글 위키 '+rows.length+'개. 설명이 여전히 맞는지 읽고, 틀리면 같은 PR에서 고친다.':'영향받는 손글 위키 없음.');
     for(const r of rows)console.log('- '+short(r.file)+' ← '+r.hit.map(p=>p.replace(/^squad\/(?:assets\/)?/,'')).join(', '));
     const cited=new Set(walk(W).filter(f=>!f.includes('/wiki/code')).flatMap(f=>linksOf(f,read(f)).map(l=>l.target)));
     const fresh=changed.filter(p=>/^squad\/assets\/(?!pix\/).+\.js$/.test(p)&&!/generated/.test(p)&&existsSync(root+p)&&!cited.has(p)&&!inBase(base,p));
+    const left=strict?unanswered(changed,git('log','--format=%B',base+'..HEAD')):[];
+    if(left.length){
+      console.log('\n막음: 이 PR이 바꾼 코드를 설명하는 문서 '+left.length+'개를 아직 답하지 않았다. 읽고 틀렸으면 고친다. 여전히 맞으면 커밋 메시지에 한 줄씩 남긴다.\n'+left.map(r=>'  위키 확인: '+path.basename(r.file,'.md')+' — <왜 그대로 맞는지>   ('+r.hit.map(x=>path.basename(x)).join(', ')+')').join('\n'));
+      process.exitCode=1;
+    }
     if(fresh.length)console.log('\n새 코드 파일인데 이를 설명하는 시스템 문서가 없음. 해당 시스템 문서의 ‘원본’에 추가한다.\n'+fresh.map(p=>'- '+p).join('\n'));
   }else{console.error('사용법: node squad/tools/wiki.mjs [build|check|find <말>|code <이름>|impact [기준]]');process.exitCode=2;}
 }

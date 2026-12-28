@@ -343,3 +343,14 @@ test('Code map separates what the game runs from what only remains in the source
     }
   }
 });
+
+test('A system page whose own code changed blocks until it is edited or answered; shared files never call it',async()=>{
+  const {unanswered}=await import('../../tools/wiki.mjs'),page='squad/work/base-remaster/wiki/objects/systems/boss-duel.md';
+  const names=(files,log='')=>unanswered(files,log).map(x=>x.file);
+  const duel='squad/assets/battle/boss-duel.js';
+  assert.ok(names([duel]).includes(page));
+  assert.ok(!names([duel,page]).includes(page),'edited');
+  assert.ok(!names([duel],'고침\n\n위키 확인: boss-duel — 수치만 바뀌고 설명은 그대로').includes(page),'answered');
+  assert.ok(names([duel],'위키 확인: boss-duel').includes(page),'an answer needs a reason');
+  assert.deepEqual(names(['squad/assets/main.js','squad/assets/patch.js','squad/sw.js']),[]);
+});

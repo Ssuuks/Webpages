@@ -239,10 +239,10 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
     if(skillTiming==='contextual'){input.skill=false;input.autoSkill=true;}
     if(skillTiming==='off')input.skill=false;
     s.step(input);
-    const v=s.view();peakActive=Math.max(peakActive,v.foes.length);if(t>=30)lowest=Math.min(lowest,v.n);
+    const v=s.view();options.onTick?.(v,s);peakActive=Math.max(peakActive,v.foes.length);if(t>=30)lowest=Math.min(lowest,v.n);
     if(v.phase==='arena'&&arenaAt===null)arenaAt=v.tick;
     let castNow=false;
-    for(const c of s.cues()){
+    for(const c of s.cues()){options.onCue?.(c);
       if(c.kind==='foeTrace')traces.push(c);
       if(c.kind==='allied'&&c.source==='hero'&&c.what==='skill'&&c.ok){heroActivations++;castNow=true;}
       if(c.kind==='skillSkipped'&&c.action==='l2Activate')heroWasted++;

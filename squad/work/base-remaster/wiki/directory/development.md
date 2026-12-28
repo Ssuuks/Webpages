@@ -4,7 +4,7 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-기획, 작업판, 진행·인수, 에이전트 운영 · 원본 82개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+기획, 작업판, 진행·인수, 에이전트 운영 · 원본 88개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - [AGENTS.md](../../../../../AGENTS.md)
 - [CLAUDE.md](../../../../../CLAUDE.md)
@@ -88,6 +88,13 @@
       - [G9.md](../../../gpt/G9.md)
       - [README.md](../../../gpt/README.md)
       - [REVIEW.md](../../../gpt/REVIEW.md)
+    - **rules/**
+      - [architecture.md](../../../rules/architecture.md)
+      - [art.md](../../../rules/art.md)
+      - [combat.md](../../../rules/combat.md)
+      - [narrative.md](../../../rules/narrative.md)
+      - [process.md](../../../rules/process.md)
+      - [ui.md](../../../rules/ui.md)
     - **village-design/**
       - [VD04-PRODUCT-PILOT.md](../../../village-design/VD04-PRODUCT-PILOT.md)
       - [VD06.md](../../../village-design/VD06.md)
