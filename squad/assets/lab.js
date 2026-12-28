@@ -1,12 +1,10 @@
-/* 연구소(STORY.md 10.1 — 8-E3) — DOM 없는 셈. 2장 L76 승리로 소개 장면과 함께 연다. 현장 노트(quest.notes)가 단계의 need에 닿으면 두 갈래 가운데 하나를 고른다(바꾸기 무료).
+/* 연구소(STORY.md 10.1 — 8-E3) — DOM 없는 셈. 2장 엔딩 뒤 첫 의뢰를 이루면 연다(노트를 모으는 의뢰 다음 차례 — 2026-12-28 사용자 결정). 현장 노트(quest.notes)가 단계의 need에 닿으면 두 갈래 가운데 하나를 고른다(바꾸기 무료).
    고른 것은 원정에만 든다: 판 안의 것은 labOpt → core opt.lab, 판 밖의 것(coin · sig)은 labMeta(원정 정산). 저장: lab ['', …] */
-import { c02RewardLevel } from './c02.js';
 import { notes } from './quest.js';
 import { addSig } from './mates.js';
 import { LAB_RUN } from './roster.js';
 
-export const LAB_OPEN = c02RewardLevel('research');   // 이 판을 이기면 연다(C02 보상 데이터)
-export const LAB_LOCK = `2장 레벨 ${LAB_OPEN} 클리어 필요`;
+export const LAB_LOCK = '첫 의뢰 완료 필요';
 export const LAB_ROWS = [
   { need: 5, a: { id: 'card4', name: '넓은 탁자', text: '첫 보스 뒤 카드 4장' }, b: { id: 'rr', name: '여분 주사위', text: '다시 뽑기 +1' } },
   { need: 12, a: { id: 'crate', name: '튼튼한 상자', text: '보급 상자 병력 +20%' }, b: { id: 'trap', name: '위험물 지도', text: '길의 위험물 손실 −20%' } },
@@ -17,8 +15,8 @@ export const LAB_ROWS = [
 ];
 export const LAB_META = { coin: 0.2, sig: 2 };   // [초안]
 
-/** 연구소가 열렸는지 본다(2회차 진행). */
-export const labOpen = (d) => (d.cyc?.[2]?.maxL ?? 1) > LAB_OPEN;
+/** 연구소가 열렸는지 본다(2장 엔딩 뒤 첫 의뢰를 이룸). */
+export const labOpen = (d) => (d.endSeen | 0) >= 2 && notes(d) > 0;
 export function labPicks(d) {
   const have = Array.isArray(d.lab) ? d.lab : [];
   const n = notes(d);

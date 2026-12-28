@@ -125,12 +125,6 @@ export const C02_REGION_DESIGN = [
         "scene": "br_eutteum_progress_c2_03"
       },
       {
-        "id": "research",
-        "label": "연구소",
-        "status": "pending",
-        "afterStage": 10
-      },
-      {
         "id": "execute",
         "label": "소멸탄 소개 후보 (지급 미정)",
         "status": "pending"

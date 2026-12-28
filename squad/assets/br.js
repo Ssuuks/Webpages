@@ -132,7 +132,7 @@ export const MAJOR_UNLOCKS = Object.freeze([
   featureRow('magazine','탄약고','잠깐씩 모두가 더 빨리 쏴요','c1_unlock_magazine',true),
   {id:'pierce',cycle:2,L:0,icon:'fx_pierce',name:'관통탄',text:'으뜸의 선물이에요. 좀비를 뚫고 뒤까지 맞혀요',label:'탄종 고르기',section:'ldAmmoWrap',scene:'br_eutteum_discover'},
   {id:'slot1',cycle:2,L:0,icon:'crew',name:'지원 동료 1명',text:'대장과 함께 출격할 동료를 골라요',label:'편성하기',section:'ldHeroWrap',scene:'prologue2'},
-  {id:'quests',cycle:2,L:0,event:true,feature:'quests',icon:'map',name:'현장 의뢰',text:'지난 레벨에 다시 출격해 조건을 채우고 보상을 받아요',label:'의뢰 보기',opens:'quests',scene:'c2_unlock_quests'},
+  {id:'quests',cycle:2,L:0,event:true,feature:'quests',icon:'map',name:'현장 의뢰',text:'지난 레벨에 다시 출격해 조건을 채우고 부품을 받아요',label:'의뢰 보기',opens:'quests',scene:'c2_unlock_quests'},
   ammoRow('rapid','속사탄','쏘는 속도가 빨라져요','br_eutteum_progress_c2_01'),
   {id:'slot2',cycle:2,L:c02RewardLevel('slot2'),icon:'crew',name:'지원 동료 2명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',section:'ldHeroWrap',scene:'c02p01_slot2'},
   ammoRow('frost','빙결탄','맞은 좀비가 느려져요','br_eutteum_progress_c2_02'),
@@ -141,7 +141,7 @@ export const MAJOR_UNLOCKS = Object.freeze([
   ammoRow('burst','작렬탄','맞은 자리 둘레까지 터져요','br_eutteum_progress_c2_05'),
   {id:'slot3',cycle:2,L:c02RewardLevel('slot3'),icon:'crew',name:'지원 동료 3명',text:'함께 출격할 자리가 하나 늘었어요',label:'편성하기',section:'ldHeroWrap',scene:'c02p04_slot3'},
   ammoRow('shock','전격탄','옆 좀비에게 번개가 튀어요','br_eutteum_progress_c2_03'),
-  {id:'research',cycle:2,L:c02RewardLevel('research'),icon:'lab',name:'연구소',text:'현장 노트로 무한모드 능력을 골라요',label:'연구소 가기',opens:'lab',scene:'c02p05_research'},
+  {id:'research',cycle:2,L:0,event:true,feature:'lab',icon:'lab',name:'연구소',text:'현장 노트로 무한모드 능력을 골라요',label:'연구소 가기',opens:'lab',scene:'c2_unlock_lab'},
 ].map(Object.freeze));
 /* 알리는 자리: section(출격 정비 창의 항목)이 있으면 출격 준비에서, 없으면 마을에서 알린다. 한쪽에서 바꿀 수 없는 것을 그쪽에 띄우지 않는다. */
 function openNotices(d) {
@@ -157,7 +157,7 @@ export const prepNews = d => MAJOR_UNLOCKS.filter(x=>x.section&&d.tips?.['open:'
 export function majorNotices(d) {
   const rows=openNotices(d).filter(x=>!x.section);
   const a=guardOn(d)?raidDue(d):null, tip=a&&'alarm:'+a.c+':'+a.k;
-  if(a&&!d.tips?.[tip])rows.push({id:'alarm',tip,icon:'alarm',name:'밤 행렬 경보',text:'좀비 무리가 마을로 오고 있어요',label:'막을 준비하기',opens:'alarm'});
+  if(a&&!d.tips?.[tip])rows.push({id:'alarm',tip,icon:'alarm',name:'밤 행렬 경보',text:'밤 방송이 들려요. 좀비 무리가 마을로 오고 있어요',label:'막을 준비하기',opens:'alarm'});
   return rows;
 }
 /** 밤 행렬이 왔을 때 수비대로 가는 바로가기(없으면 null). */

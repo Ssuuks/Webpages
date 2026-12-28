@@ -204,7 +204,7 @@ export const C02_VN_PLAN = {
       f('- **지원 세 번째 자리.**',0,'penguin',null,show('penguin:happy','mungchi')), f('- **지원 세 번째 자리.**',1,'mungchi',null,show('penguin','mungchi:happy')),
     ])),
     daily(13,scene('c02p04_watch','경계 중','safeReturn','c02p03_memorial','town-gate',[
-      f('- **경계 중.**','나비가 마을 어귀에 앉아 있었다.','narr',null,show('nabi:sad')),
+      f('- **경계 중.**','마을 어귀에 높은 문이 섰다. 나비가 그 앞에 앉아 있었다.','narr',null,{beats:{1:show('nabi:sad')}}),
       f('- **경계 중.**',0,'sprite',null,show('nabi:sad','sprite')),
       f('- **경계 중.**',1,'nabi',null,close('upper','nabi:sad')),
       f('- **경계 중.**',2,'sprite',null,show('nabi:sad','sprite')),
@@ -320,7 +320,7 @@ export const C02_VN_PLAN = {
     ]),
   ]),
   'C02-P06': region('놀이공원','park',20,[
-    ['shock','전격탄',5],['research','연구소',10],['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
+    ['shock','전격탄',5],['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
   ],[
     afterStage(2,scene('chief56','출구를 닫으라 한 사람','safeReturn','lastline','town-campfire',[
       f('1. 밤. 촌장이','촌장이 등불을 들고 광장 한가운데 섰다. 사람들이 모였다.','narr',null,show('chief:serious')), f('1. 밤. 촌장이',0,'chief',null,show('chief:serious')), f('2. 촌장 ',0,'chief',null,show('chief:serious')), f('3. 촌장 ',0,'chief',null,show('chief:serious')), f('4. 촌장 ',0,'chief',null,show('chief:serious')), f('5. 촌장이 나를','촌장이 나를 봤다.','narr',null,show('chief:serious')), f('5. 촌장이 나를',0,'chief',null,show('chief:serious')), f('6. 촌장 ',0,'chief',null,show('chief:serious')),
@@ -345,15 +345,7 @@ export const C02_VN_PLAN = {
       f('- **칼같은 약속.**',1,'puppy',null,show('mungchi:signature','puppy:signature')),
       f('- **칼같은 약속.**',2,'mungchi',null,close('upper','mungchi:sad')),
     ])),
-    afterStage(10,scene('c02p05_research','으뜸의 연구소','safeReturn','chief56','town-lab',[
-      f('- **연구소.** 으뜸: “연구소까지',0,'eutteum',null,show('eutteum:signature')),
-      f('- **연구소.** 으뜸: “연구소까지','책상에 약초가 수북했다.','narr',null,show('eutteum')),
-      f('- **연구소.** 으뜸: “연구소까지',1,'eutteum',null,close('upper','eutteum:serious')),
-      f('- **연구소.** 으뜸: “연구소까지',2,'sprite'),
-      f('- **연구소.** 으뜸: “연구소까지',3,'eutteum',null,close('upper','eutteum:sad')),
-      f('- **연구소.** 으뜸: “연구소까지',4,'sprite'),
-    ])),
-    daily(15,castScene('click','br_click_pair_penguin_01','방송과 무전','safeReturn','chief56','town-broadcast',[
+    daily(13,castScene('click','br_click_pair_penguin_01','방송과 무전','safeReturn','chief56','town-broadcast',[
       authored(0,'penguin',null,show('penguin','click')), authored(1,'click',null,show('penguin','click')), authored(2,'narr',null,show('penguin','click')), authored(3,'click',null,show('penguin','click')), authored(4,'penguin',null,show('penguin:happy','click')), authored(5,'click',null,close('upper','click:happy')),
     ])),
     // 마지막 출격 직전, 뭉치가 하루를 두고 흔들리는 밤. 엔딩을 본 저장에서 뒤늦게 나오지 않도록 지역이 끝나면 닫히는 daily로 둔다.

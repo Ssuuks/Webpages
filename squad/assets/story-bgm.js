@@ -43,7 +43,8 @@ export const PICK = {
   c1p02_ep2: 'tense', c1p02_nabi_training: 'day', c1p02_ep3: 'day', c1p02_arsenal: 'day',
   dawn1_2: 'sad',
   c1p01_town_soup: 'day', c1p01_town_clinic: 'day', c1p02_town_bell: 'day', c1p02_town_crater: 'day',
-  c1p02_town_lamp: 'day', c1p02_town_high_place: 'day',
+  c1p02_town_lamp: 'day', c1p02_town_high_place: 'day', c1p03_town_bricks: 'day', c1p03_broadcast_first: 'tense',
+  br_eutteum_discover: 'day', c1p06_ep9: 'day', c2_unlock_quests: 'day', c2_unlock_lab: 'day',
   c1_unlock_mg_tower: 'day', c1_unlock_engineer: 'day', c1_unlock_mortar: 'day', c1_unlock_medic: 'day', c1_unlock_sniper: 'day', c1_unlock_scout: 'day',
   c1p02_bingsu_before: 'tense',
   c1p02_bingsu_first: 'tense', c1p02_nabi_bingsu: 'tense', c1p02_penguin_bingsu: 'sad',
@@ -78,7 +79,7 @@ export const PICK = {
   c02p05_depart: 'tense', br_eutteum_progress_c2_05: 'day', c02p05_hq_approach: 'day',
   deulkkak: 'sad', c02p05_records: 'tense', lastline: 'sad',
   c02p05_guest: 'day', c02p06_bite: 'day', c02p06_late: 'day',
-  chief56: 'sad', br_eutteum_progress_c2_03: 'day', c02p05_research: 'day', br_click_pair_penguin_01: 'day', c02p06_haru: 'sad',
+  chief56: 'sad', br_eutteum_progress_c2_03: 'day', br_click_pair_penguin_01: 'day', c02p06_haru: 'sad',
   parade: 'resolve',
   ending2: [['', 'resolve'], ['하루야. 손님 다', 'sad']],
 };

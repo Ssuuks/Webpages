@@ -292,7 +292,7 @@ test('A question reaches the right page, and that page states the value the prod
     ['의무병 언제 나와','objects/specials/medic.md',['L'+UNLOCK.medic]],
     ['산탄총','objects/weapons/shotgun.md',['★'+GUNS.shotgun.stars]],
     ['파견','objects/systems/dispatch-research.md',['C02 L'+c02RewardLevel('dispatch')]],
-    ['연구소','objects/systems/dispatch-research.md',['C02 L'+c02RewardLevel('research')]],
+    ['연구소','objects/systems/dispatch-research.md',['C02 엔딩 뒤 첫 의뢰']],
     ['지원 칸','objects/systems/formation-roster.md',['C02 L'+c02RewardLevel('slot2'),'C02 L'+c02RewardLevel('slot3')]],
     ['짤랑','heroes/hero-puppy.md',['C02 L'+MATES_DATA.find(x=>x.key==='puppy').joinAt]],
     ['설인 패턴','encounters/bboss-mid-yeti.md',[yeti.kind??yeti.role]],

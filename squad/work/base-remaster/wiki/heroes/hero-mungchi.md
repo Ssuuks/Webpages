@@ -6,7 +6,7 @@ battle_row: "전열"
 v3_growth_role: "운영형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P01","C1-P02","C1-P03","C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 118
+c01_scene_count: 120
 c02_regions: ["C02-P01","C02-P02","C02-P03","C02-P04","C02-P05","C02-P06"]
 c02_scene_count: 25
 join_kind: "clear"
@@ -50,7 +50,7 @@ hd3_status: "제품 HD3 등록"
 
 - C1-P01 (37장면) · `br_bori_discover` · [원고](../../cast/bori.md)
 - C1-P02 (21장면) · `join_nabi` · [원고](../../cast/nabi.md)
-- C1-P03 (17장면) · `br_cat_discover` · [원고](../../cast/cat.md)
+- C1-P03 (19장면) · `br_cat_discover` · [원고](../../cast/cat.md)
 - C1-P04 (16장면) · `br_sprite_discover` · [원고](../../cast/sprite.md)
 - C1-P05 (12장면) · `join_newt` · [원고](../../cast/newt.md)
 - C1-P06 (15장면) · `br_eutteum_discover` · [원고](../../cast/eutteum.md)

@@ -50,7 +50,7 @@ const archiveTown = new Set([
   'br_eutteum_pair_mungchi_01','c02p01_slot2','c02p01_meal','br_click_settle',
   'c02p03_dispatch','c02p03_kong','c02p03_relics','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
   'c02p04_half','c02p04_slot3','c02p04_watch','c02p05_guest','br_cat_daily_19',
-  'c02p06_bite','c02p06_late','c02p05_research','br_click_pair_penguin_01'
+  'c02p06_bite','c02p06_late','br_click_pair_penguin_01'
 ]);
 const conditionLeaves = c => c?.children ? c.children.flatMap(conditionLeaves) : c ? [c] : [];
 /** 이미 본 특별·동료 대화는 모닥불의 해당 동료에서 다시 볼 수 있다. */
@@ -85,7 +85,7 @@ function archiveKey(def) {
   if(L==null&&feature) {
     const unit=CLASS[feature];
     if(unit)L=Math.max(RAID_AT[unit.k-1],unit.afterL??0);
-    else if(feature==='quests')L=C02_LEVELS;
+    else if(feature==='quests'||feature==='lab')L=C02_LEVELS;
     else if(FACILITY_C02_REWARD[feature])L=c02RewardLevel(FACILITY_C02_REWARD[feature]);
     else if(FACILITY_UNLOCK[feature])L=FACILITY_UNLOCK[feature]-1;
   }

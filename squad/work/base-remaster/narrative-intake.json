@@ -656,6 +656,190 @@
       }
     },
     {
+      "id": "c1p03_broadcast_first",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### BROADCAST-FIRST",
+        "until": "#### 해금 이야기 — 새로 열린 뒤 처음 마을에 돌아온 자리",
+        "regionId": "C1-P03",
+        "excludeLines": [
+          ""
+        ],
+        "fingerprint": "1ad922ea9c40c571"
+      },
+      "runtime": {
+        "title": "먼저 들리는 소리",
+        "trigger": "after",
+        "priority": 0,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-cycle"
+              },
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "eq",
+              "value": 38
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "serious"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "nabi",
+              "slot": "left",
+              "art": "clean:nabi",
+              "expression": "serious"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03",
+      "cues": {
+        "6": {
+          "effects": [
+            {
+              "type": "shake",
+              "target": "scene",
+              "intensity": "weak"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "boss_p03_l05",
       "publish": true,
       "source": {
@@ -3580,10 +3764,12 @@
         "heading": "#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬",
         "until": "#### EP2 — 경계탑 / L10 전후",
         "excludeLines": [
+          "치지직. 어디선가 방송이 흘러나왔다.",
+          "- 모루: “방금 누가 틀었어요?”",
+          "아무도 대답하지 않았다. 방송이 뚝 끊겼다.",
           "#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬",
           "",
           "원정에서 돌아와 부상자를 옮기던 참이었다. 마을 어귀에서 북소리가 났다. 등불을 든 사람들이 줄지어 올라왔다. 다들 눈을 감고 웃고 있었다.",
-          "치지직. 멀리서 방송이 들려왔다.",
           "- 밤 방송: “손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~”",
           "- 주민: “저 사람들, 우리 집 쪽으로 오는데요?”",
           "- 주민: “원정대는 지금 싸울 여력도 없잖아요!”",
@@ -3625,7 +3811,7 @@
           "- 할머니: “다 들어왔는지 확인하고 길을 막어!”"
         ],
         "regionId": "C1-P02",
-        "fingerprint": "2660d1c849fa6e36",
+        "fingerprint": "49a1d2e2464b4786",
         "inlineHeadings": [
           "**촌장 취임 — 첫 방어 경보의 안전 복귀 뒤(승리 여부 무관, 미해결 중 표시 금지).** 주민들이 하나둘 할머니를 찾아왔다."
         ]
@@ -3742,10 +3928,12 @@
         "heading": "#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬",
         "until": "#### EP2 — 경계탑 / L10 전후",
         "excludeLines": [
+          "치지직. 어디선가 방송이 흘러나왔다.",
+          "- 모루: “방금 누가 틀었어요?”",
+          "아무도 대답하지 않았다. 방송이 뚝 끊겼다.",
           "#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬",
           "",
           "원정에서 돌아와 부상자를 옮기던 참이었다. 마을 어귀에서 북소리가 났다. 등불을 든 사람들이 줄지어 올라왔다. 다들 눈을 감고 웃고 있었다.",
-          "치지직. 멀리서 방송이 들려왔다.",
           "- 밤 방송: “손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~”",
           "- 주민: “저 사람들, 우리 집 쪽으로 오는데요?”",
           "- 주민: “원정대는 지금 싸울 여력도 없잖아요!”",
@@ -3788,7 +3976,7 @@
           "- 할머니: “다 들어왔는지 확인하고 길을 막어!”"
         ],
         "regionId": "C1-P02",
-        "fingerprint": "2660d1c849fa6e36",
+        "fingerprint": "49a1d2e2464b4786",
         "inlineHeadings": [
           "**마을 선택 컷 — 낯익은 얼굴 (L6~9 이후 안전 방문, 1회, 메인 소유).** 촌장이 무거운 짐을 들다 멈췄다. 다가가서 대신 들었다."
         ]
@@ -3965,7 +4153,7 @@
           "- 다른 주민: “새로 온 사람들한테 내줘도 될까요?”"
         ],
         "regionId": "C1-P02",
-        "fingerprint": "2660d1c849fa6e36"
+        "fingerprint": "49a1d2e2464b4786"
       },
       "runtime": {
         "title": "raid_form",
@@ -4007,10 +4195,14 @@
         },
         {
           "background": "town-yard-fire",
+          "actors": []
+        },
+        {
+          "background": "town-yard-fire",
           "actors": [
             {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
+              "who": "bcast",
+              "art": "fullbody.bcast.vn.base",
               "expression": "normal",
               "slot": "center"
             }
@@ -4020,21 +4212,10 @@
           "background": "town-yard-fire",
           "actors": [
             {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "serious"
             }
           ]
         },
@@ -4046,8 +4227,30 @@
           "background": "town-yard-fire",
           "actors": [
             {
-              "who": "bcast",
-              "art": "fullbody.bcast.vn.base",
+              "who": "resident",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal",
+              "slot": "center"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "resident",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal",
+              "slot": "center"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "resident",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal",
               "slot": "center"
             }
@@ -4242,7 +4445,7 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "17": {
+        "19": {
           "framing": "upper"
         }
       }
@@ -7135,7 +7338,7 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "##### TOWN-P02-HIGH-PLACE",
-        "until": "#### 해금 이야기 — 새로 열린 뒤 처음 마을에 돌아온 자리",
+        "until": "##### TOWN-P03-BRICKS",
         "regionId": "C1-P02",
         "excludeLines": [
           ""
@@ -7362,6 +7565,158 @@
           "framing": "upper"
         }
       }
+    },
+    {
+      "id": "c1p03_town_bricks",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### TOWN-P03-BRICKS",
+        "until": "##### BROADCAST-FIRST",
+        "regionId": "C1-P03",
+        "excludeLines": [
+          ""
+        ],
+        "fingerprint": "0f6c43bb58bbf66e"
+      },
+      "runtime": {
+        "title": "열두 장",
+        "trigger": "event",
+        "priority": 306,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "town-talk"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "gte",
+              "value": 45
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "max-cleared-level"
+              },
+              "op": "lt",
+              "value": 75
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "no-alarm"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:cat"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lane",
+          "actors": []
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": []
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "signature"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "cat",
+              "slot": "right",
+              "art": "clean:cat",
+              "expression": "serious"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
     },
     {
       "id": "c1_unlock_sniper",
@@ -8217,12 +8572,12 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "##### UNLOCK-QUESTS",
-        "until": "##### UNLOCK-MEDIC",
+        "until": "##### UNLOCK-LAB",
         "regionId": "C2-P01",
         "excludeLines": [
           ""
         ],
-        "fingerprint": "4e236488586f75a3"
+        "fingerprint": "3d62e88a33406d94"
       },
       "runtime": {
         "title": "밥 먹다 붙인 부탁",
@@ -8265,6 +8620,10 @@
         }
       },
       "visuals": [
+        {
+          "background": "town-square",
+          "actors": []
+        },
         {
           "background": "town-dining",
           "actors": []
@@ -8458,6 +8817,149 @@
         }
       ],
       "visualDirection": "VN-I03"
+    },
+    {
+      "id": "c2_unlock_lab",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### UNLOCK-LAB",
+        "until": "##### UNLOCK-MEDIC",
+        "regionId": "C2-P06",
+        "excludeLines": [
+          ""
+        ],
+        "fingerprint": "1fb77495fe28319f"
+      },
+      "runtime": {
+        "title": "으뜸의 연구소",
+        "trigger": "event",
+        "priority": 306,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "town-unlock"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "lab"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:sprite"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-lab",
+          "actors": [
+            {
+              "who": "sprite",
+              "slot": "center",
+              "art": "clean:sprite",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03",
+      "cues": {
+        "3": {
+          "framing": "upper"
+        },
+        "5": {
+          "framing": "upper"
+        }
+      }
     },
     {
       "id": "c1_unlock_magazine",
@@ -19379,7 +19881,7 @@
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "d1290f275864c860"
+        "fingerprint": "d32dd6bf36a9a04f"
       },
       "runtime": {
         "title": "이제는 맡길 수 있다",
@@ -19401,64 +19903,129 @@
       },
       "visuals": [
         {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
+          "background": "town-lane",
           "actors": [
             {
               "who": "resident",
+              "slot": "center",
               "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "happy"
+            },
+            {
+              "who": "eutteum",
+              "slot": "right",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "eutteum",
+              "slot": "right",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lane",
+          "actors": [
+            {
+              "who": "eutteum",
+              "slot": "center",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": []
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "left",
+              "art": "clean:penguin",
+              "expression": "happy"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "chief",
+              "slot": "center",
+              "art": "fullbody.chief.vn.base",
+              "expression": "normal"
             }
           ]
         },
@@ -19499,6 +20066,17 @@
       "visualDirection": "VN-I03",
       "cues": {
         "6": {
+          "framing": "upper"
+        },
+        "7": {
+          "effects": [
+            {
+              "type": "fade",
+              "target": "scene"
+            }
+          ]
+        },
+        "12": {
           "framing": "upper"
         }
       }

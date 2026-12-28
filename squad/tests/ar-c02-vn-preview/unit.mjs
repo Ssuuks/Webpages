@@ -16,7 +16,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(productNarrativeDefinitions().length,415);
+  assert.equal(productNarrativeDefinitions().length,418);
   for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
@@ -236,17 +236,16 @@ test('early field beats are chapter cards, without adding hard dependencies to l
 import {labOpen} from '../../assets/lab.js';
 import {supportOpen} from '../../assets/mates.js';
 test('P05 unlock reactions reuse authored lines and play one at a time between the confession and the parade',()=>{
-  const shock=byId('br_eutteum_progress_c2_03'), research=byId('c02p05_research');
-  for(const maxL of [70,71,75,76,80,81])assert.equal(labOpen({cyc:{2:{maxL}}}),maxL>=81);
+  const shock=byId('br_eutteum_progress_c2_03');
+  // The laboratory spends what field requests earn, so it follows the first finished one after the ending.
+  for(const [endSeen,quest,open] of [[1,{1:1},false],[2,{},false],[2,{1:1},true]])assert.equal(labOpen({endSeen,quest,cyc:{2:{maxL:91}}}),open);
   assert.equal(shock.source.path,'work/base-remaster/cast/eutteum.md');
   assert.equal(shock.after,'chief56');
-  assert.equal(research.after,'chief56','the laboratory never waits for a star unlock');
   assert.equal(byId('chief56').after,'lastline');
   assert.ok(shock.frames.some(f=>f.who==='fox'&&f.text.includes('이리 줘')));
   assert.ok(shock.frames.some(f=>f.who==='narr'&&f.visual.background==='black'));
-  assert.match(text(research.id),/연구소까지.*내 천재성을.*내 설계도.*내일은 걷어 줄게/);
   assert.equal(byId('parade').after,'chief56');
-  for(const [s,L,previous] of [[shock,75,'chief56'],[research,80,'chief56']]){
+  for(const [s,L,previous] of [[shock,75,'chief56']]){
     const def=publishedCatalog.require('narrative-scene','narrative-scene:'+s.id).data;
     assert.deepEqual(def.condition.children.filter(x=>x.metric?.kind==='max-cleared-level').map(x=>x.value),[L]);
     assert.equal(def.condition.children.at(-1).fact.id,'narrative-scene:'+previous);
