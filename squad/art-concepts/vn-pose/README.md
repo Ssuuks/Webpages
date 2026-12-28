@@ -49,3 +49,9 @@
 2026-12-27 사용자 승인: 보리 특별 표정(한 권의 책, 내용은 보리 쪽으로만 보이고 독자에게는 표지와 책등만 보임)을 v03으로 교체. [전신](../br-character/bori/bori-signature-fullbody-v03.webp) · [허벅지 구도](../br-character/bori/bori-signature-thigh-v03.webp) · [상반신 재생성](../br-character/bori/bori-signature-bust-v04.webp) · [manifest](../br-character/bori/vn-pose-manifest.json). 허벅지 구도는 동일 픽셀 크롭, 상반신은 화질을 위해 1254×1254 정방형으로 다시 그린 별도 원화. PNG 원본은 Library 보존, 모든 파생 WebP는 무손실(완전 투명 픽셀 RGB만 0). 기존 모션 제작의 sourceStill과 전투·합류 그림은 유지. 전신 정지 VN 슬롯의 기존 binding만 교체, 두 파생본은 후속 모션·화면 제작 정본으로 등록하되 아직 제품 미연결.
 
 새 특별 표정 모션(2026-12-27, 사용자 제작 요청): [전신](../br-character/bori/bori-signature-fullbody-v04-display.webp), [허벅지](../br-character/bori/bori-signature-thigh-v05-display.webp), [상반신](../br-character/bori/bori-signature-bust-v05-display.webp). 얼굴 참고와 단색 크로마키 원화를 Gemini에 각각 전달, 30프레임·3초 반복. 원본 GIF는 전용 Drive 보관 후 SHA-256 대조. 무손실 투명 WebP와 고정 원본/크롭 증거는 보리 제작 manifest의 expressionMotions / thighExpressionMotions / bustExpressionMotions 및 signatureMotionCanon에 정본 확정. 사용자 승인에 따라 모닥불 대표 모션과 정지 첫 컷을 교체. 허벅지·상반신 대표 모션은 현재 제품 사용처 없이 정본 보관하며 기존 네 상반신 표정과 서사 정지 표시 규칙은 유지.
+
+## VN 상반신 정지 고해상도 정본
+
+2026-12-28 사용자 승인. 모루·나비·방울·쪽지·이슬·영차·짤랑·딸깍·으뜸 9인 × 기본/기쁨/슬픔/진지/특별 5종 = 45장. 전신 정본의 동일 인물·복장과 표정을 참조하여 독립적으로 재생성한 투명 PNG 원본(1024 또는 1254 정방형)은 사용자 비공개 Library에 보관한다. 원본명·SHA-256·치수 및 참조 전신 원화 고정 SHA, 제품 WebP 해시·치수·알파 경계는 각 `vn-pose-manifest.json`의 `upperSlots`에 기록했다. 딸깍의 새 슬픔/진지/특별만 기존 기본/기쁨과 얼굴 크기를 맞추기 위해 1254→952px 균일 축소 후 1024 정방형 캔버스 아래에 정렬(왜곡·크롭 없음). 모든 제품 WebP는 q94, 알파는 무손실. 머리·장신구·소품이 잘리지 않도록 안전 여백을 유지한다.
+
+제품의 새 `upper:<actor>:<expression>` 안정 키는 `ART-DELIVERY.json`의 `fullbody.<actor>.vn.upper.<expression>` 승인 역할 및 `VN_UPPER_ART` 생성 레지스트리에서 해석한다. **각본이 지정한 1인 상반신 정지 프레임만** 새 원화를 사용하며 다인·전신·허벅지·CG·명시적 모션·합류·전투·편성·모닥불·380px UI/GIF 규격과 기존 뭉치/보리 원화는 유지한다. 로드 오류 때 기존 전신 표정 및 구도 방식으로 복원한다. 대사·장면 발동·해금·보상·저장 및 전투 수치는 변경하지 않는다.

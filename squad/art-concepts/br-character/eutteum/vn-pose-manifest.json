@@ -92,5 +92,157 @@
       "review": "VISUAL_80_SELF_REVIEW",
       "product": "vn-pose-registry"
     }
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.eutteum.vn.upper.base",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-base-v01.webp",
+      "sha256": "a7f6979a225f7d02d889e88b5aa32e6ff02903cca88756b1858cf3148320fabb",
+      "bytes": 388622,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+      "sourceSha256": "fde18455c6481910c964fd10460794d0bd622082395bab8e314e9756bf912772",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "eutteum-vn-upper-base.png",
+      "originalPngSha256": "d58600366abcfda5a5ac8c81477ec0a2df07f785acff03433b32efbe5d083159",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        197,
+        37,
+        1163,
+        1254
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.eutteum.vn.upper.happy",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-happy-v01.webp",
+      "sha256": "d6263bcd2127a0ce60f3f15976478d8ec5103e41c3d79371091dcef3863461de",
+      "bytes": 406126,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-happy-v01.webp",
+      "sourceSha256": "c1f0f92b6b0cadb1140839bbf9efae418e12d80acd1306d4a363eadb1023317d",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "eutteum-vn-upper-happy.png",
+      "originalPngSha256": "db29c8d3302ddf5c8d1fa9cb906d3930a31a24610a7730cd4ea287ab9229f8d1",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        53,
+        22,
+        1177,
+        1254
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.eutteum.vn.upper.sad",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-sad-v01.webp",
+      "sha256": "fa13859e902e9b52924ded29844551647253069cc4b02f4f7c7e2826d2d3feee",
+      "bytes": 341556,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-sad-v01.webp",
+      "sourceSha256": "4614a620e0badbd00c4e996c0d2ba3a3b6c9191aa31788540e9037d19cf12ce2",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "eutteum-vn-upper-sad.png",
+      "originalPngSha256": "5a8d89b130091990d5d3caa0e41acd7c68b5bd655229eb9d266484b643cd10e4",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        309,
+        22,
+        1082,
+        1254
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.eutteum.vn.upper.serious",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-serious-v01.webp",
+      "sha256": "4c5edbf8020b3fc03fa75d4906a9588abdc59a8686cd4db5d57a9c0e54d87365",
+      "bytes": 377800,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp",
+      "sourceSha256": "9464e67052afac0076a84bbb5c1b0ddc8f28594f4b19bc9d9032726bf600ea2a",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "eutteum-vn-upper-serious.png",
+      "originalPngSha256": "a761f540bd51a79e6ea945201b4c453ca1c9451ec52da1ccb4451794d39c06b6",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        279,
+        21,
+        1117,
+        1254
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.eutteum.vn.upper.signature",
+      "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-signature-v01.webp",
+      "sha256": "8a745852d34c63fd5c81cf41c0b8fa175e9affdc04f16f5a93119172df7d34d8",
+      "bytes": 395120,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-signature-v01.webp",
+      "sourceSha256": "c56e3cb4e21eb3e2e309d0458f90b749d5374e99b4442e78b8f93fa58ab75be4",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "eutteum-vn-upper-signature.png",
+      "originalPngSha256": "8eefde0a4257aedcd5615e4e704396ef2e8e5a22abd1aee52254b57e7157ccde",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        110,
+        19,
+        1049,
+        1254
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    }
   }
 }

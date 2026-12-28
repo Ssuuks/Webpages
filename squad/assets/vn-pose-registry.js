@@ -70,6 +70,71 @@ export const VN_POSE_ART = {
     "signature": "./art-concepts/br-character/sprite/sprite-vn-signature-v09.webp"
   }
 };
+export const VN_UPPER_ART = {
+  "cat": {
+    "base": "./art-concepts/br-character/cat/cat-vn-upper-base-v01.webp",
+    "happy": "./art-concepts/br-character/cat/cat-vn-upper-happy-v01.webp",
+    "sad": "./art-concepts/br-character/cat/cat-vn-upper-sad-v01.webp",
+    "serious": "./art-concepts/br-character/cat/cat-vn-upper-serious-v01.webp",
+    "signature": "./art-concepts/br-character/cat/cat-vn-upper-signature-v01.webp"
+  },
+  "click": {
+    "base": "./art-concepts/br-character/click/click-vn-upper-base-v01.webp",
+    "happy": "./art-concepts/br-character/click/click-vn-upper-happy-v01.webp",
+    "sad": "./art-concepts/br-character/click/click-vn-upper-sad-v01.webp",
+    "serious": "./art-concepts/br-character/click/click-vn-upper-serious-v01.webp",
+    "signature": "./art-concepts/br-character/click/click-vn-upper-signature-v01.webp"
+  },
+  "eutteum": {
+    "base": "./art-concepts/br-character/eutteum/eutteum-vn-upper-base-v01.webp",
+    "happy": "./art-concepts/br-character/eutteum/eutteum-vn-upper-happy-v01.webp",
+    "sad": "./art-concepts/br-character/eutteum/eutteum-vn-upper-sad-v01.webp",
+    "serious": "./art-concepts/br-character/eutteum/eutteum-vn-upper-serious-v01.webp",
+    "signature": "./art-concepts/br-character/eutteum/eutteum-vn-upper-signature-v01.webp"
+  },
+  "fox": {
+    "base": "./art-concepts/br-character/moru-sol/moru-sol-vn-upper-base-v01.webp",
+    "happy": "./art-concepts/br-character/moru-sol/moru-sol-vn-upper-happy-v01.webp",
+    "sad": "./art-concepts/br-character/moru-sol/moru-sol-vn-upper-sad-v01.webp",
+    "serious": "./art-concepts/br-character/moru-sol/moru-sol-vn-upper-serious-v01.webp",
+    "signature": "./art-concepts/br-character/moru-sol/moru-sol-vn-upper-signature-v01.webp"
+  },
+  "nabi": {
+    "base": "./art-concepts/br-character/nabi/nabi-vn-upper-base-v01.webp",
+    "happy": "./art-concepts/br-character/nabi/nabi-vn-upper-happy-v01.webp",
+    "sad": "./art-concepts/br-character/nabi/nabi-vn-upper-sad-v01.webp",
+    "serious": "./art-concepts/br-character/nabi/nabi-vn-upper-serious-v01.webp",
+    "signature": "./art-concepts/br-character/nabi/nabi-vn-upper-signature-v01.webp"
+  },
+  "newt": {
+    "base": "./art-concepts/br-character/newt/newt-vn-upper-base-v01.webp",
+    "happy": "./art-concepts/br-character/newt/newt-vn-upper-happy-v01.webp",
+    "sad": "./art-concepts/br-character/newt/newt-vn-upper-sad-v01.webp",
+    "serious": "./art-concepts/br-character/newt/newt-vn-upper-serious-v01.webp",
+    "signature": "./art-concepts/br-character/newt/newt-vn-upper-signature-v01.webp"
+  },
+  "penguin": {
+    "base": "./art-concepts/br-character/penguin/penguin-vn-upper-base-v01.webp",
+    "happy": "./art-concepts/br-character/penguin/penguin-vn-upper-happy-v01.webp",
+    "sad": "./art-concepts/br-character/penguin/penguin-vn-upper-sad-v01.webp",
+    "serious": "./art-concepts/br-character/penguin/penguin-vn-upper-serious-v01.webp",
+    "signature": "./art-concepts/br-character/penguin/penguin-vn-upper-signature-v01.webp"
+  },
+  "puppy": {
+    "base": "./art-concepts/br-character/puppy/puppy-vn-upper-base-v01.webp",
+    "happy": "./art-concepts/br-character/puppy/puppy-vn-upper-happy-v01.webp",
+    "sad": "./art-concepts/br-character/puppy/puppy-vn-upper-sad-v01.webp",
+    "serious": "./art-concepts/br-character/puppy/puppy-vn-upper-serious-v01.webp",
+    "signature": "./art-concepts/br-character/puppy/puppy-vn-upper-signature-v01.webp"
+  },
+  "sprite": {
+    "base": "./art-concepts/br-character/sprite/sprite-vn-upper-base-v01.webp",
+    "happy": "./art-concepts/br-character/sprite/sprite-vn-upper-happy-v01.webp",
+    "sad": "./art-concepts/br-character/sprite/sprite-vn-upper-sad-v01.webp",
+    "serious": "./art-concepts/br-character/sprite/sprite-vn-upper-serious-v01.webp",
+    "signature": "./art-concepts/br-character/sprite/sprite-vn-upper-signature-v01.webp"
+  }
+};
 export const VN_DIALOGUE_BASE_ART = {
   "kongi": "./art-concepts/br-character/kongi/kongi-vn-base-v01.webp",
   "mungchi": "./art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp",

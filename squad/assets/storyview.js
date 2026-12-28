@@ -124,7 +124,7 @@ export function createStoryView(ctx) {
       // Upcoming beats of the same scene, for image warm-up only (no state, no options).
       peek: k => {
         const line = cur?.lines[cur.i + k];
-        return line ? { cursor:cur.i + k, who:line.who, text:line.text, expression:line.expression, visual:lineVisual(cur.sc, cur.lines, cur.i + k) } : null;
+        return line ? { cursor:cur.i + k, who:line.who, text:line.text, expression:line.expression, framing:line.framing, visual:lineVisual(cur.sc, cur.lines, cur.i + k) } : null;
       },
       send: cmd => {
         if(cur?.choice){
