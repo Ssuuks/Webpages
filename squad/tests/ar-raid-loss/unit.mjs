@@ -18,7 +18,7 @@ const LIMIT=(k,c)=>breachLimit(RAID.breach,buildRaid(k,c).foes.length);
 /** 한 판을 끝까지. at(screen) = 갈 자리. */
 function play({k,c=1,size=1,folk=true},at,seen=()=>{}){
   const row=raidRow(c,k),level=buildRaid(k,c);
-  const screen=newRaid({k,c,n:Math.round(row.n*size),gun:row.gun,armor:row.armor,units:row.units,lead:{id:'mungchi'},fixedFront:true});
+  const screen=newRaid({k,c,n:Math.round(row.n*size),gun:row.gun,armor:row.armor,units:row.units,lead:{id:'mungchi',lv:3},fixedFront:true});
   if(!folk)screen.raid.front.folk=[];
   const b=createRaidSession({content,level,screen,runId:'loss',biome:biomeOf(level.L).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
   for(let i=0;i<60*150&&!b.result();i++){syncCampaignView(screen,b,{events:i>0});seen(screen,b);b.step({tx:at(screen),skill:false});}

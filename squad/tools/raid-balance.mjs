@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 /* 방어전 24밤 측정(1·2장 × 12밤 × 수비대 규모 셋). 실제 방어전 판을 그대로 돌린다.
-   쓰는 법: node squad/tools/raid-balance.mjs [--root 저장소] [--cycle 1|2] [--nofolk] [--wave 적 체력 배수] [--sizes .65,.8,1] [--bot chase|dodge|still]
+   쓰는 법: node squad/tools/raid-balance.mjs [--root 저장소] [--cycle 1|2] [--hero-lv 1..10] [--nofolk] [--wave 적 체력 배수] [--sizes .65,.8,1] [--bot chase|dodge|still]
    봇 chase = 아래 기본 조작, dodge = 적을 피해 다니기만(돌파 규칙의 검사), still = 가운데 서 있기. 밤마다 O 이김 · B 방어선이 뚫림 · x 수비대 전멸.
    봇: 예고를 먼저 피하고, 주민이 가까우면 마중 나가고, 아니면 가장 가까운 적을 따라간다. 난수가 판에 거의 안 들어가 수비대 규모(80 · 100 · 120%)로 벌린다.
+   대장 뭉치는 기존 비교 기준인 Lv3이 기본이며 --hero-lv로 1~10을 지정할 수 있다. 제품 출전은 보유 레벨을 사용한다.
    시설은 그 밤까지 열린 것을 1장 1단계 · 2장 2단계로 가정한다. 승률은 사람 승률이 아니라 안끼리의 비교로 읽는다. */
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const arg=(k,d)=>{const i=process.argv.indexOf(k);return i<0?d:process.argv[i+1];};
+const heroLv=Number(arg('--hero-lv','3'));
+if(!Number.isInteger(heroLv)||heroLv<1||heroLv>10)throw new Error('--hero-lv는 1~10의 정수여야 합니다.');
+console.error(`측정 대장: 뭉치 Lv${heroLv}`);
 const root=path.resolve(arg('--root',path.join(path.dirname(fileURLToPath(import.meta.url)),'../..')));
 const get=p=>import(pathToFileURL(path.join(root,'squad/assets',p+'.js')).href);
 const [core,{biomeOf},{createProductBattleContent},{createRaidSession},{syncCampaignView,campaignBotInput},{FACILITY_UNLOCK,FACILITY_BP},{RAID_AT},{BLUEPRINTS,GUARD}]=
@@ -27,7 +31,7 @@ function built(c,k,gear){
 const sum=o=>Object.values(o??{}).reduce((a,b)=>a+b,0);
 function play(c,k,size,tune={}){
   const row=core.raidRow(c,k),n=Math.max(1,Math.round(row.n*size)),level=core.buildRaid(k,c);
-  const screen=core.newRaid({k,c,n,gun:row.gun,armor:row.armor,units:row.units,lead:{id:'mungchi'},fixedFront:true,facilities:built(c,k,row.gun)});
+  const screen=core.newRaid({k,c,n,gun:row.gun,armor:row.armor,units:row.units,lead:{id:'mungchi',lv:heroLv},fixedFront:true,facilities:built(c,k,row.gun)});
   const wave=waveMul*(tune.wave??1);
   screen.raid.front.bite*=tune.bite??1;
   if(wave!==1)for(const w of screen.raid.front.pending)w.foe.hp=w.foe.max=Math.max(1,Math.round(w.foe.hp*wave));

@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import { trainingCombatNotes } from '../../assets/matesview.js';
 import { heroGrowthForPlayer,heroGrowthOf,joinCombatNotes } from '../../assets/training-guide.js';
 
+test('support previews name the affected skill and scale with the support level', () => {
+  assert.equal(trainingCombatNotes('penguin', 1, 2).supportSummary, '대장 스킬 충전 속도 +19.5%');
+  const cat = trainingCombatNotes('cat', 1, 2);
+  assert.equal(cat.supportSummary, '다른 동료의 지원 스킬 +40% 강화');
+  assert.ok(cat.support.includes(cat.supportSummary));
+  assert.notEqual(trainingCombatNotes('cat', 1, 4).supportSummary, cat.supportSummary);
+});
+
 test('training shows the current Moru kit with separate lead and support levels', () => {
   const base = trainingCombatNotes('fox', 1, 2);
   assert.equal(base.cd, 15);
@@ -103,4 +111,57 @@ test('short effect copy keeps the reference troops, the mode, the gate kind and 
   // 분대는 자동 방어로 막아도 열린다(domain/defense.js opens)
   assert.match(raid,/번째 밤 행렬 방어 성공 필요/);
   for(const f of ['raidview.js','guard.js','domain/defense.js'])assert.doesNotMatch(await readFile(new URL('../../assets/'+f,import.meta.url),'utf8'),/직접 막기 필요/,f);
+});
+
+test('join and formation use the same current and next levels for every captain and support', async () => {
+  const {MATE_IDS, starPetLv, STAR_MAX} = await import('../../assets/roster.js');
+  for (const id of MATE_IDS) for (let star=1; star<=STAR_MAX; star++) for (const lv of [1, 2, 10]) {
+    const notes=trainingCombatNotes(id, lv, starPetLv(star));
+    const joined=joinCombatNotes(id, lv, starPetLv(star));
+    assert.equal(joined.skill, notes.skill+' · 스킬 충전 '+notes.cd+'초', id);
+    assert.equal(joined.passive, notes.passive, id);
+    assert.equal(joined.support, notes.support, id);
+    assert.equal(joined.supportName, notes.supportName, id);
+    for(const line of [notes.skill,notes.passive,notes.support]){
+      assert.ok(line, id);
+      assert.doesNotMatch(line,/NaN|undefined/,id);
+    }
+  }
+});
+
+test('ability descriptions use the catalog for distances, timing, recovery and defense mode', async () => {
+  const {l2,battle}=await import('../../assets/catalog/battle-allies.js');
+  const get=id=>l2.find(row=>row.id===id).data;
+  const blast=get('l2ability:ally-hero-penguin');
+  const shell=trainingCombatNotes('penguin',1).skill;
+  assert.ok(shell.includes(blast.delivery.delay.value+'초 뒤'));
+  assert.ok(shell.includes(blast.shape.radius.value+'m'));
+  assert.ok(shell.includes(blast.delivery.pulses+'회'));
+  const horn=trainingCombatNotes('mungchi',1).skill;
+  assert.ok(horn.includes(get('l2effect:ally-push').op.distance.value+'m'));
+  assert.ok(horn.includes(get('l2effect:ally-stun').duration.value+'초'));
+  const heal=get('l2ability:ally-hero-bori');
+  assert.ok(trainingCombatNotes('bori',1).skill.includes('×'+heal.coefficient));
+  assert.match(trainingCombatNotes('cat',1).skill,/게이트/);
+  const def=battle.find(x=>x.id==='bhero:cat').data.defense.actions[0];
+  const siege=battle.find(x=>x.id===def.mod).data.effects[0];
+  for (const lv of [1,2,10]) {
+    const text=trainingCombatNotes('cat',lv,2,'defense').skill;
+    assert.ok(text.includes(def.duration+'초간 시설 공격력 +'+Number(((siege.value[lv-1]-1)*100).toFixed(1))+'%'));
+    assert.doesNotMatch(text,/게이트/);
+  }
+});
+
+test('basic effects and end-of-run support use their own game data', async () => {
+  const { BUILD, PETS, petP, starPetLv } = await import('../../assets/roster.js');
+  for (let star=1;star<=5;star++) {
+    const lv=starPetLv(star);
+    const keep=BUILD.trim.keep*100+PETS.click.stay[lv-1];
+    assert.ok(trainingCombatNotes('click',1,lv).support.includes(keep+'%'));
+    const chance=Math.round(petP('puppy',lv)*1000)/10;
+    assert.ok(trainingCombatNotes('puppy',1,lv).support.includes('코인 2배 확률 '+chance+'%'));
+  }
+  for (const id of ['newt','eutteum','click']) assert.match(trainingCombatNotes(id,1).passive,/일반 적 밀치기/);
+  assert.match(trainingCombatNotes('puppy',1).passive,/일반 적 끌어당기기/);
+  assert.doesNotMatch(trainingCombatNotes('fox',1).passive,/밀치기/);
 });

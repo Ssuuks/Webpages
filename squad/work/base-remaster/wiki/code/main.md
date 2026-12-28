@@ -324,7 +324,7 @@
 | `setGun` |  |  |  |
 | `setHudLevel` |  |  |  |
 | `setJoinDetails` |  |  |  |
-| `setSkillFace` |  |  |  |
+| `setSkillFace` |  |  | 영웅 버튼·특수병 칩 |
 | `settleAutoRaid` |  |  | 자동 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정) |
 | `settleEndless` |  |  | 무한모드 판 정산(전멸·포기·다시 시작): G02 판내 원장(보스별 적립) + 종료 사실 → M01 정산 계획을 앱 서비스가 한 번에 확정한다 |
 | `settleIfOver` |  |  | 승패가 정해진 뒤 결과 화면 전(1~2초 연출 중)에 페이지를 떠나면 그 자리에서 정산한다 |
@@ -350,7 +350,6 @@
 | `showTownNews` |  |  |  |
 | `showUnlocks` |  |  |  |
 | `showZone` |  |  |  |
-| `skillText` |  |  | 판 안의 스킬 설명: 긴 나팔(속사 + 뭉치 시너지)이 켜졌으면 스킬 길이를 그 값으로(roster의 글은 기본 길이를 적는다) |
 | `slow` |  |  |  |
 | `sortieAlerts` |  |  |  |
 | `spDesc` |  |  | 55절 · 94절: 어디에 보이나 |

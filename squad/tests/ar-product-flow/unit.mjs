@@ -14,7 +14,8 @@ import { appCatalog } from '../../assets/app/catalog.js';
 import { createMemoryAdapter } from '../../assets/app/memory.js';
 import { encodeBackupCode } from '../../assets/app/backup.js';
 import { FACS } from '../../assets/defense.js';
-import { raidDue } from '../../assets/guard.js';
+import { heroLvOf } from '../../assets/store.js';
+import { raidDue, guardLead } from '../../assets/guard.js';
 
 install();
 globalThis.innerWidth = 200; globalThis.innerHeight = 400;   // nothing is looked at here: a small canvas keeps the run short
@@ -310,6 +311,10 @@ test('device move through the backup screen, direct and automatic defense and sh
   click('rdGo');
   assert.ok(await waitMode('play'), 'direct defense started');
   assert.equal(sq.state.mode, 'raid');
+  const leader = guardLead(sq.data);
+  assert.ok(leader);
+  assert.equal(sq.state.hero.id, leader);
+  assert.equal(sq.state.hero.lv, heroLvOf(sq.data, leader));
   // Starting over from the pause goes through the preparation, where the captain and the squads can change; nothing is written.
   const paused = rev();
   click('btnPause');
