@@ -17,7 +17,7 @@
 
 | 번호 | 원칙 | 지키는 장치 |
 | --- | --- | --- |
-| B1 | 캠페인과 무한모드는 같은 규칙과 수치를 쓴다. 남는 불균형은 조합으로 푼다 | 검사(탄종만): [ar-gun-choice](tests/ar-gun-choice/unit.mjs) “battle content and player text read the same ammo table” |
+| B1 | 캠페인과 무한모드는 같은 규칙과 수치를 쓴다. 남는 불균형은 조합으로 푼다. **예외:** 대장의 전투 중 성장 속도는 무한모드가 따로 쓴다(사용자가 해 보고 정함, 2026-12-28) | 검사(탄종과 예외만): [ar-gun-choice](tests/ar-gun-choice/unit.mjs) “battle content and player text read the same ammo table” · [ar-cd-bal](tests/ar-cd-bal/unit.mjs) “CD-BAL 6 growth pace” |
 | B2 | 영웅 승률을 평평하게 맞추지 않는다. 맵·적·특수병에 따라 특정 조합이 압도적으로 강해야 한다. 범용 조합이 모든 맵에서 1등이면 실패다 | 없음 |
 | B3 | 정상 성장과 적절한 플레이면 ★1은 된다. ★3은 특화 조합이 거의 독점해도 된다. 스토리 진행을 강제로 잠그지 않는다 | 없음 |
 | B4 | 수치로 약점을 덮지 않는다. 맵·상성·작동 구조가 제대로 도는지 먼저 본다 | 없음 |
