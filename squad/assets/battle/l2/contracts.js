@@ -159,6 +159,8 @@ function semanticAbility(a, { get, fail }) {
   if (!(a.range.value > 0)) fail('range.value', 'RANGE', 'positive range required');
   if ((mode === 'target' || mode === 'point') !== Object.hasOwn(a.targeting, 'select'))
     fail('targeting.select', 'COMBINATION', 'select is required for target/point and forbidden otherwise');
+  if (a.targeting.lead === true && (mode !== 'point' || a.filter !== 'hostile' || d !== 'area' || a.delivery.anchor !== 'fixed' || !(a.delivery.delay.value > 0)))
+    fail('targeting.lead', 'COMBINATION', 'lead is for hostile fixed areas that land after a delay');
   if (a.autoTrigger === 'continuous' && (mode !== 'forward' || d !== 'projectile'))
     fail('autoTrigger', 'COMBINATION', 'continuous fire requires a forward projectile');
   if (a.filter === 'self' && mode !== 'self') fail('filter', 'COMBINATION', 'self filter requires self targeting');
@@ -239,7 +241,7 @@ export const l2Contracts = Object.freeze({
       fields: {
         attackType: opt({ type: 'ref', namespace: 'l2attack' }), coefficient: factor,
         period: q('Sec'), range: len(),
-        targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)) }),
+        targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)), lead: opt({ type: 'boolean' }) }),
         autoTrigger: opt(enm(['continuous', 'onTarget'])),
         filter: enm(FILTERS),
         targetLabels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
