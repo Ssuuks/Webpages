@@ -1406,39 +1406,21 @@ export function bg3RearHeroFootY(preferredY, bodyRearY, hudTopY, cssPer) {
   if (!Number.isFinite(bodyRearY) || !(cssPer > 0)) return preferredY;
   return Math.min(hudTopY - 7/cssPer, Math.max(preferredY,bodyRearY + 24/cssPer));
 }
-// Rear escort slots are measured in the renderer's logical pixels, never
-// submitted to BR. Full HD3 cells fit three companions even at 320 CSS px.
-// The first feasible row is preferred; avoid the actual lead/special art and
-// skill control, allowing a staggered alternate row when a control blocks it.
-export function supportEscortSlots(count,cx,foot,viewW,floor,cssPer,obstacles=[],cell=22) {
+// Rear escorts share a single ordered row, moving with the formation.
+// Clamp the entire row as one group near the edge or fixed skill control;
+// never search individual alternate positions (which caused teleporting).
+export function supportEscortSlots(count,cx,foot,viewW,floor,cssPer,skill=null,cell=22) {
   if (!(count>0&&cssPer>0&&Number.isFinite(cx)&&Number.isFinite(foot))) return [];
-  const gap=3, half=cell/2, top=cell-1;
-  const safeFloor=floor-7/cssPer;
-  const preferred=Math.min(safeFloor,foot);
-  const out=[];
-  const blocked=(x,y,r)=>x-half-gap<r.right&&x+half+gap>r.left&&y-top-gap<r.bottom&&y+2+gap>r.top;
-  for(let i=0;i<count;i++){
-    const goal=cx+(i-(count-1)/2)*(cell+gap);
-    let best=null,score=Infinity;
-    const minX=Math.ceil(half+2),maxX=Math.floor(viewW-half-2);
-    for(let dy=0;dy<=2*cell+gap&&dy*3<score;dy+=3){
-      const y=Math.floor(preferred-dy);
-      if(y-top<2)continue;
-      // Visit possible centers by increasing distance from the desired slot;
-      // as soon as one fits, this row cannot offer a better result.
-      let left=Math.min(maxX,Math.floor(goal)),right=Math.max(minX,left+1);
-      while(left>=minX||right<=maxX){
-        const x=right>maxX||(left>=minX&&goal-left<=right-goal)?left--:right++;
-        const cost=Math.abs(x-goal)+dy*3;
-        if(cost>=score)break;
-        if(obstacles.some(r=>blocked(x,y,r))||out.some(p=>Math.abs(x-p.x)<cell+gap&&y-top-gap<p.y+2&&y+2+gap>p.y-top))continue;
-        best={x,y};score=cost;break;
-      }
-    }
-    if(!best)break;
-    out.push(best);
+  const half=cell/2, gap=3, width=count*cell+(count-1)*gap;
+  const y=Math.floor(Math.min(floor-7/cssPer,foot));
+  let min=2,max=viewW-2-width;
+  if(skill){ // reserve the fixed control lane even when the rear row moves vertically
+    const left=skill.left-gap-width,right=skill.right+gap;
+    if(left>=min)max=Math.min(max,left);
+    else if(right<=max)min=Math.max(min,right);
   }
-  return out;
+  const x0=clamp(Math.round(cx-width/2),min,Math.max(min,max));
+  return Array.from({length:count},(_,i)=>({x:x0+half+i*(cell+gap),y}));
 }
 /* 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은
    서로 다른 프레임에 쏜다(한 프레임에 많아야 ⌈쏘는 수/주기⌉). 낮은 품질(low)은 짝수 프레임만, 그림마다 주기 두 배로 한 번(모두 쏜다) */
@@ -1886,8 +1868,8 @@ export function createRenderer(cvs, opt = {}) {
   }
   const badgeBody={left:Infinity,right:-Infinity,front:Infinity,rear:-Infinity};
   const badgePos={x:0,y:0,side:0};
-  const escortObstacles=[], escortDrawn=[];
-  function noteEscortObstacle(x,y,r){escortObstacles.push({left:x-r.ax,right:x-r.ax+r.w,top:y-r.ay,bottom:y-r.ay+r.h});}
+  const escortDrawn=[];
+  let escortRearY=-Infinity;
   const vehicleBox={ax:0,w:0};
   function noteBadgeActor(x, r, foot) {
     const left = x - r.ax;
@@ -2655,6 +2637,17 @@ export function createRenderer(cvs, opt = {}) {
         case 'split':   // 분열 좀비가 갈라졌다: 주황 고리가 번진다
           burst(e.x, 0.6, e.z, 10, ELITE_COL.split.burst, 4, 3);
           ring(e.x, e.z, 0.3, 1.4, 0.3, ELITE_COL.split.ring);
+          break;
+        case 'foeCannonFire':
+          pushCue({t:'tankFire'});
+          burst(e.x,1.3,e.z,7,['#FFE2B0','#FF8A1F','#77717A'],2.5,2,.45);
+          break;
+        case 'foeCannonImpact':
+          pushCue({t:'shellHit'});
+          burst(e.x,.3,e.z,18,['#FFE2B0','#FF8A1F','#6E5555'],5,4,.65);
+          ring(e.x,e.z,.2,2,.35,'#FF9A45',{thick:2});
+          crackAt(e.x,e.z,2);
+          if(e.hit){screenFlash(.18,'255,80,50');shake(.28);}
           break;
         case 'spitHit':
           burst(e.x, 0.3, e.z, 14, ['#B9F25B', '#7FC93A', '#F4FFB0'], 3.5, 3);
@@ -5295,6 +5288,8 @@ export function createRenderer(cvs, opt = {}) {
     if (m.k === 'medic' && (bg3Fx?Math.min(ownerShotAge,time-healT):time-healT) < 0.25) variant = 'glow';
     if (time - breathT < 0.2) variant = 'white';   // 숨 돌리기: 특수병이 다 같이 반짝
     let py = P.y;
+    if(nativeHD3&&s.mode!=='raid'&&s.supportHeroes?.length&&z<q.z&&cssPer>0&&(!seen.hop||age>=.45))
+      py=Math.min(py,Math.min(BH,(depthHudTop??cssH)/cssPer)-51/cssPer);
     if (won) py -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
     const nativeSpecial=specialPixel(m.k);
     const action = ownerShotAge<.36 || (m.k==='rocket'&&time-rocketT<.36) || (m.k==='flame'&&time-flameT<.3);
@@ -5321,7 +5316,7 @@ export function createRenderer(cvs, opt = {}) {
       : atlas.draw(ctx, sheet, fr, px, py, 0, variant, 1, sb);
     // A just-rescued specialist is animated in from its cage, not part of the row yet.
     if (o.inRow) noteBadgeActor(Math.round(px),r);
-    if(s.supportHeroes?.length)noteEscortObstacle(Math.round(px),Math.round(py)+sb,r);
+    if(s.supportHeroes?.length&&o.inRow)escortRearY=Math.max(escortRearY,py);
     const point=bg3Anchors.get('sp:'+m.id);
     if(bg3Fx&&point&&m.k!=='flame')bg3Fx.muzzle(ctx,'sp:'+m.id,point.x,point.y,time,.32,{casing:!lowFx()});
     // 레벨(SIM 9): Lv2·Lv3은 머리 위 별
@@ -5447,7 +5442,7 @@ export function createRenderer(cvs, opt = {}) {
     let py = P.y;
     if (nativeHD3 && s.mode !== 'raid' && h.offsetZ < 0 && !lost && cssPer > 0) {
       const floor = Math.min(BH,(depthHudTop ?? cssH)/cssPer);
-      py = bg3RearHeroFootY(py,rear,floor,cssPer);
+      py = bg3RearHeroFootY(py,rear,floor-(s.supportHeroes?.length?44/cssPer:0),cssPer);
     }
     const ground = py;
     if (won) py -= Math.round(Math.abs(Math.sin(time * 7)) * 3);
@@ -5471,7 +5466,7 @@ export function createRenderer(cvs, opt = {}) {
     if(opt.bg3Pilot && aim?.aimMuzzles)bg3HeroFire.visible=flash;
     const r = atlas.draw(ctx, art.back, fr, px, py+(flash&&age<2?1:0), 0, '', 1, hb);
     if (!lost) noteBadgeActor(Math.round(px),r);
-    if(s.supportHeroes?.length)noteEscortObstacle(Math.round(px),Math.round(py)+hb,r);
+    if(s.supportHeroes?.length&&!lost)escortRearY=Math.max(escortRearY,o.ground);
     if (bg3Fx && !lost && (h.act > 0 || time - castT < 0.6)) heroOver = { back: art.back, fr, x: px, y: py + (flash && age < 2 ? 1 : 0), hb, color: art.color || '#FFFFFF' };
     if(flash&&!bg3Fx&&muzzle) atlas.draw(ctx, 'flash', age < 2 ? 0 : 1, px + muzzle[0]/3, py + muzzle[1]/3 + hb);
     const point=bg3Anchors.get('hero');
@@ -5499,10 +5494,10 @@ export function createRenderer(cvs, opt = {}) {
     const cx=P.x, baseY=P.y;
     const actors=supports.filter(h=>HERO_ART[h.id]).slice(0,3);
     const floor=Math.min(BH,(depthHudTop??cssH)/cssPer);
-    const rear=Number.isFinite(badgeBody.rear)?badgeBody.rear:baseY;
+    const rear=Math.max(Number.isFinite(badgeBody.rear)?badgeBody.rear:baseY,escortRearY);
     const foot=rear+44/cssPer;
-    if(skillAvoidCss)escortObstacles.push(Object.fromEntries(Object.entries(skillAvoidCss).map(([k,v])=>[k,v/cssPer])));
-    const slots=supportEscortSlots(actors.length,cx,foot,BW,floor,cssPer,escortObstacles);
+    const skill=skillAvoidCss?Object.fromEntries(Object.entries(skillAvoidCss).map(([k,v])=>[k,v/cssPer])):null;
+    const slots=supportEscortSlots(actors.length,cx,foot,BW,floor,cssPer,skill);
     const moving=squadMarch(s.phase,sq.n);
     for(let i=0;i<slots.length;i++){
       const h=actors[i], art=HERO_ART[h.id], {x,y}=slots[i];
@@ -5959,8 +5954,12 @@ export function createRenderer(cvs, opt = {}) {
     for (const sp of s.spits) {
       const T = sp.T || 1;
       const u = clamp(1 - (sp.t + lag) / T, 0, 1);
-      if (sp.brSpit && !Number.isFinite(sp.sx)) continue;
-      const x = sp.sx + (sp.x - sp.sx) * u, z = sp.sz + (sp.z - sp.sz) * u, y = 1.2 * (1 - u) + 5 * u * (1 - u);
+      if (sp.brSpit && !Number.isFinite(sp.sx) && !sp.shell) continue;
+      // A committed warning remains even after its caster disappears. Draw
+      // the last descent above the committed game tile when the source is gone.
+      const sx=Number.isFinite(sp.sx)?sp.sx:sp.x,sz=Number.isFinite(sp.sz)?sp.sz:sp.z;
+      const x=sx+(sp.x-sx)*u,z=sz+(sp.z-sz)*u;
+      const y=sp.shell?(Number.isFinite(sp.sx)?1.5*(1-u)+22*u*(1-u):5*(1-u)):1.2*(1-u)+5*u*(1-u);
       if (!project(view, x, y, z)) continue;
       const r = P.s > 10 ? 3 : 2;
       ctx.fillStyle = OUT; ellipse(P.x, P.y, r + (sp.shell ? 1 : 0), r + (sp.shell ? 1 : 0));
@@ -7414,7 +7413,7 @@ export function createRenderer(cvs, opt = {}) {
       depthFrontY = P.y;
       if (project(view,qx,0,sq.z-fGeo.D)) {
         depthRearY = P.y;
-        const reserve = s.supportHeroes?.length ? 56 : s.hero?.offsetZ < 0 ? 31 : 12;
+        const reserve = s.supportHeroes?.length ? (s.hero?.offsetZ<0?82:56) : s.hero?.offsetZ < 0 ? 31 : 12;
         const limit = Math.min(BH,(depthHudTop ?? cssH)/cssPer) - reserve/cssPer;
         depthScale = bg3FormationDepthScale(depthFrontY,depthRearY,limit);
       }
@@ -7485,7 +7484,7 @@ export function createRenderer(cvs, opt = {}) {
     layerShots(s);
     prepareMuzzles(s, qx, R);
     const nOrd = sortItems();
-    badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity; escortObstacles.length=0; escortDrawn.length=0;
+    badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity; escortRearY=-Infinity; escortDrawn.length=0;
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
     for (let j = 0; j < nOrd; j++) { const it = items[sortKeys[j] & 1023]; if (it.k === 10) drawScenery(it.o, it.i, it.x, it.z, bio.terrainArt); }
     for (let j = 0; j < nOrd; j++) {

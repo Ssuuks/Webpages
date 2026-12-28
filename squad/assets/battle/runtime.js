@@ -528,6 +528,10 @@ function runtime(cfg, content, st0, l20, ports) {
     if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) drop(o,'specialLeft');
     evs.forEach((ev, i) => {
       const who = roles[i];
+      if(ev.type==='shapeFx'&&ev.phase==='pulse'&&ev.ab==='l2ability:c-cannon'){
+        cues.push({kind:'foeCannonImpact',act:ev.act,x:ev.x,z:ev.z,
+          hit:evs.some(e=>e.type==='hit'&&e.act===ev.act&&e.tgt===body?.l2)});
+      }
       if (st.forces.hero?.l2 === ev.src && (ev.type === 'shapeFx' || ev.type === 'hit')) {
         const basic = ctx.kit(st.forces.hero.def).basic;
         if (basic?.visualKey && basic.ability === ev.ab)
@@ -766,9 +770,12 @@ function runtime(cfg, content, st0, l20, ports) {
     // R7 l2: exactly one step per live tick.
     const t0 = S.l2.tick;
     // New spit activations aim only forward; committed impacts remain fixed.
-    // Only lead-enabled fights predict movement and use the existing reduced damage.
-    S.l2.step({id:st.forces.body.l2,ability:'l2ability:c-spit',frontOnly:true,
-      vz:cfg.mode.spitLead?Math.max(0,(sq.z-prevZ)/DT):0,scale:0.3});
+    // Only lead-enabled spit fights predict movement. Cannon uses the same
+    // mobile-damage compensation; stationary defense retains its original damage.
+    const forward=Math.max(0,(sq.z-prevZ)/DT);
+    S.l2.step([{id:st.forces.body.l2,ability:'l2ability:c-spit',frontOnly:true,
+      vz:cfg.mode.spitLead?forward:0,scale:0.3},
+      {id:st.forces.body.l2,ability:'l2ability:c-cannon',frontOnly:true,vz:forward,scale:0.3}]);
     if (S.l2.tick !== t0 + 1) fault('l2 tick');
     if (barrier()) return end(); // C2
     // R8 patterns -> C3, then follow-up rounds (<= FOLLOW_MAX), remaining -> deferred.
