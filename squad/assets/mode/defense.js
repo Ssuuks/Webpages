@@ -42,12 +42,14 @@ export function prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_S
   const lead = opt.lead && HEROES[opt.lead.id] ? { id: opt.lead.id, lv: RAID.heroLv } : null;
   const s = newGame(lv, { start: n, fire: whole(opt.gun, 0, RAID.gunMax), hero: lead });
   s.mode = 'raid';
-  s.raid = { k: lv.raid.k, c: lv.raid.c, armor: whole(opt.armor, 0, RAID.gunMax), wall: 0 };
+  s.raid = { k: lv.raid.k, c: lv.raid.c, armor: whole(opt.armor, 0, RAID.gunMax), wall: 0, flare: 0, crew: {} };
+  if (opt.flare) s.raid.flare = whole(opt.flare, 0, RAID.spLv.length);
   if (opt.flare) s.bossHp = Math.max(30, Math.round(s.bossHp * (1 - RAID.flare * whole(opt.flare, 0, RAID.spLv.length))));
-  // 분대: 병과마다 하나(저격 → 중화기 → 의무 차례로 SP_MAX까지), 공병은 바리케이드
+  // 분대: 병과마다 하나(저격 → 중화기 → 의무 차례로 SP_MAX까지), 공병은 바리케이드, 정찰은 조명탄
   const best = {};
   for (const u of Array.isArray(opt.units) ? opt.units : []) if (u && typeof u === 'object') best[u.cls] = Math.max(best[u.cls] || 0, whole(u.grade, 1, RAID.spLv.length));
   for (const cls of Object.keys(RAID_SP)) if (best[cls] && s.squad.sp.length < SP_MAX) s.squad.sp.push({ id: s.nextId++, k: RAID_SP[cls], cd: 0.6, lv: Math.min(spLvMax(s), RAID.spLv[best[cls] - 1]) });
+  s.raid.crew = best;   // 함께 나간 분대와 등급(결과 화면의 활약)
   if (best.engineer) s.raid.wall = Math.max(2, Math.round(n * RAID.wall * best.engineer));
   if (opt.fixedFront === true) initRaidFront(s,lv,{raidRow,raidK,dps,breach:RAID.breach,folk:opt.call?{...RAID.folk,reach:RAID.folk.call}:RAID.folk});
   if (Array.isArray(opt.facilities) && opt.facilities.length) s.raid.facilities=resolveFacilityLayout(opt.facilities);

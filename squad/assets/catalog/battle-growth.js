@@ -72,7 +72,8 @@ export const bindings = {
   'relic:ward':ward.map(x=>x.id),
   'guardclass:sniper':['bspecial:sniper'],
   'guardclass:heavy':['bspecial:rocket'],
-  'guardclass:engineer':['bfacility:barricade'],
+  'guardclass:engineer':['bfacility:squad-wall'],
+  'guardclass:scout':[1,2,3].map(g=>'bfacility:squad-flare-'+g),
   'guardclass:medic':['bspecial:medic'],
 };
 

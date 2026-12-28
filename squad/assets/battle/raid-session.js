@@ -53,12 +53,14 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const facilities=layout.map(f=>({def:'bfacility:'+f.id,x:f.x,z:f.z,level:f.level,active:f.active}));
   const sources=layout.map(f=>({def:'bfacility:'+f.id,id:f.id,level:f.level,scope:'town'}));
   const raid=Object.freeze({k:screen.raid.k});
-  // Permanent town barricade stays first for the display/ledger mapping. The
-  // equipped engineer owns a separate run-only protection layer.
-  if(screen.raid.wall>0){
-    facilities.push({def:'bfacility:barricade',x:0,z:-2,level:1,active:true,durability:screen.raid.wall});
-    sources.push({def:'bfacility:barricade',id:'run-wall',level:1,scope:'run-only'});
-  }
+  // Squad gear follows the town prefix: it exists for this battle only and is never a town facility.
+  const crew=[], field=(cls,id,def,x,z,extra={},parts=[[0,0]])=>{
+    crew.push(Object.freeze({cls,id,index:facilities.length,x,z,parts}));
+    facilities.push({def:'bfacility:'+def,x,z,level:1,active:true,...extra});
+    sources.push({def:'bfacility:'+def,id,level:1,scope:'run-only'});
+  };
+  if(screen.raid.wall>0)field('engineer','run-wall','squad-wall',0,4.2,{durability:screen.raid.wall},[[-3,0],[0,0],[3,0]]);
+  if(front&&screen.raid.flare>0)field('scout','run-flare','squad-flare-'+screen.raid.flare,2.6,-3);
   const source={...level,rows:screen.rows,props:screen.props,foes:front?
     front.pending.map(w=>({...w.foe,at:w.at})):screen.foes,
     speed:front?0:level.speed,arenaZ:front?undefined:level.arenaZ,saws:screen.saws};
@@ -88,7 +90,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const equip=b.command({kind:'setMods',add:[{src:'raid:launch',mod:'bmod:ally-saw-special-guard'}]});
   if(!equip.ok)throw new Error('Raid loadout: '+equip.reason);
   const folk=folkRunner(b,front);
-  return Object.freeze({folk:folk.view,folkJoined:folk.joined,breachLimit:front?.breachLimit??0,view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>raidSettlementFacts(b.result(),sources,raid),
+  return Object.freeze({folk:folk.view,folkJoined:folk.joined,breachLimit:front?.breachLimit??0,crew:Object.freeze(crew),view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>raidSettlementFacts(b.result(),sources,raid),
     rewardInfo:key=>rewards[key]?Object.freeze({...rewards[key]}):null,
     step(input){
       const f=b.facts();

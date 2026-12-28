@@ -10,7 +10,7 @@ import { townPop, townStageInfo } from './town.js';
 import { RAID_GATES, dashText, defenseBadge, guideLine, raidGateTile, resultGuide, speakerLine } from './settlementart.js';
 import {
   GUARD, CLASSES, CLASS, classReward, BP, blueprintFrom, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardN, guardGear, unitSlots, unitsOut,
-  guardReady, guardLead, classOpen, hasScout, baseB, raidReward, raidFall, goneFolk, rescueCost,
+  guardReady, guardLead, classOpen, hasScout, baseB, raidReward, raidFall, goneFolk, rescueCost, crewResultStats,
 } from './guard.js';
 import {
   autoCalc, autoOpen, autoWhy, autoCost, sideReward, raidOpts, raidTwistInfo, raidKinds, unitGood, facLv, facCost, facUnlocked, squadCost,
@@ -418,6 +418,10 @@ export function createRaidView(ctx) {
   }
 
   /* ---------- 방어전 결과 ---------- */
+  const crewText = (c) => c.cls === 'medic' ? (c.healed ? `병사 ${c.healed}명 되살림` : '되살린 병사 없음')
+    : c.cls === 'engineer' ? (c.saved ? `병사 ${c.saved}명 지킴${c.rebuilt ? ` · 바리케이드 ${c.rebuilt}번 다시 세움` : ''}` : '바리케이드에 부딪친 적 없음')
+      : c.cls === 'scout' ? `조명탄 ${c.flares}번 · 보스 체력 −${Math.round(RAID.flare * c.grade * 100)}%`
+        : `피해 ${fmt(Math.round(c.damage))} (전체의 ${Math.round(c.share * 100)}%)`;
   function finish(s, run, res) {
     const won = s.phase === 'won', ul = resultBox(won);
     if (won) {
@@ -430,6 +434,12 @@ export function createRaidView(ctx) {
       result(RAID_LINES.lost, false, s.hero?.id);
       li(ul, fellText(res.fall));
       choices(res.fall);
+    }
+    const crew = crewResultStats(s);
+    if (crew.length) {
+      const rows = el('ul', 'facility-results');
+      $('rrBody').append(el('h3', '', '분대의 활약'), rows);
+      for (const c of crew) li(rows, `${CLASS[c.cls].name} ${c.grade}등급 · ${crewText(c)}`);
     }
     const stats = getFacilityResultStats(s);
     if (stats.length) {
