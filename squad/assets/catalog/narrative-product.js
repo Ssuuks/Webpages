@@ -9541,7 +9541,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c2_unlock_endless",
-    "source": "lore/SCENARIO.md:635 #4a9eb657a4130c28",
+    "source": "lore/SCENARIO.md:635 #98c89a665de6caaf",
     "data": {
       "title": "방송 다음에 온 대답",
       "trigger": "event",
@@ -9747,7 +9747,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "penguin",
-          "text": "그러니까요. 얼마나 먼지 저도 몰라요.",
+          "text": "그러니까요. 길이 끝도 없이 이어져요.",
           "visual": {
             "background": "town-comms",
             "actors": [

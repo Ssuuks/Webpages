@@ -871,7 +871,7 @@ function renderTitle() {
   $('sortieLevel').hidden = settlementPending() || raidFirst;
   if (raidFirst) $('townPlan').textContent = raidFall(data) ? '밤 행렬을 다시 막거나 피해를 감수해야 출격 가능' : '밤 행렬을 막아야 다음 레벨 출격 가능';
   const eb = endlessBest();
-  $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
+  $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '끝없이 이어진 길을 탐색해요';
   const r = pendingRun();
   $('resumeCard').hidden = !r;
   $('resumeConfirm').hidden = true;
@@ -2013,8 +2013,8 @@ async function openEndingScreen(c) {
   // 2회차 엔딩: 무한모드에 넷째 특수병 화염병이 합류한다(단계 해금 4단계 — store.endlessUnlocks의 flame, 끝낸 회차 2 이상)
   $('endEndlessInfo').hidden = !endlessMapOpen();   // 아직 안 열린 것은 예고하지 않는다
   $('endEndlessInfo').textContent = !endlessMapOpen() ? '' : c === 2 && endlessUnlocks(data, CARD.stageMax).flame ? `화염병 합류! 침식 수색의 특수병 카드·철창에서 만나요 — ${UNITS.flame.line} 뭉치와 함께면 돌격 나팔 동안 불 지대가 넓어져요.`
-    : c > 1 ? '침식 수색: 보스마다 카드를 골라 더 멀리 가요'
-    : '침식 수색이 열렸어요!\n보스를 잡고 카드를 골라 더 멀리 가세요.';
+    : c > 1 ? '침식 수색: 끝없이 이어진 길을 탐색해요'
+    : '침식 수색이 열렸어요!\n끝없이 이어진 길을 어디까지 갈 수 있는지 탐색해요.';
   $('endNext').textContent = c===1?'2장 미러월드 시작':'마을로';
   show('scrEnding');
   armHistory();
@@ -3369,7 +3369,7 @@ function startEndless(opts = {}) {
   $('cardEyebrow').textContent = '침식 수색';
   fogTold = false; mutNote = '';
   $('cardL').textContent = '∞';
-  $('cardRegion').textContent = `${BIOMES[0].name}부터 차례로`;
+  $('cardRegion').textContent = `${BIOMES[0].name}부터 끝없이 이어진 길`;
   $('cardTag').hidden = true;
   $('cardRescue').hidden = true;
   $('cardStory').hidden = true;
@@ -3382,7 +3382,7 @@ function startEndless(opts = {}) {
   const relNew = fresh ? '' : relicFreshText(relicsFresh(U), U) || (flameFresh(U) ? FLAME_GUIDE : '');
   $('cardNew').textContent = fresh ? STAGE_INFO[U.unl].guide : relNew || (U.unl ? STAGE_INFO[1].guide : '보스를 잡으면 곧바로 다음 지역! 병력·무기·특수병을 그대로 들고 가요');
   const eb = endlessBest();
-  $('cardBoss').textContent = eb.runs ? `최고 기록: 보스 ${eb.best} · 최대 병력 ${fmtN(eb.bestN)}명` : '죽을 때까지 몇 구간을 갈 수 있을까요?';
+  $('cardBoss').textContent = eb.runs ? `최고 기록: 보스 ${eb.best} · 최대 병력 ${fmtN(eb.bestN)}명` : '어디까지 탐색할 수 있을까요?';
   const nx = nextUnlockText(U.next);
   $('cardUnit').hidden = !nx;
   $('cardUnit').textContent = nx;

@@ -132,7 +132,7 @@ export const MAJOR_UNLOCKS = Object.freeze([
   featureRow('magazine','탄약고','잠깐씩 모두가 더 빨리 쏴요','c1_unlock_magazine',true),
   {id:'pierce',cycle:2,L:0,icon:'fx_pierce',name:'관통탄',text:'으뜸의 선물이에요. 좀비를 뚫고 뒤까지 맞혀요',label:'탄종 고르기',section:'ldAmmoWrap',scene:'br_eutteum_discover'},
   {id:'slot1',cycle:2,L:0,icon:'crew',name:'지원 동료 1명',text:'대장과 함께 출격할 동료를 골라요',label:'편성하기',section:'ldHeroWrap',scene:'prologue2'},
-  {id:'endless',cycle:2,L:0,event:true,feature:'endless',icon:'map',name:'침식 수색',text:'보스를 이길 때마다 카드를 골라 더 멀리 가요',label:'침식 수색 가기',opens:'dawn',scene:'c2_unlock_endless'},
+  {id:'endless',cycle:2,L:0,event:true,feature:'endless',icon:'map',name:'침식 수색',text:'끝없이 이어진 길을 어디까지 갈 수 있는지 탐색해요',label:'침식 수색 가기',opens:'dawn',scene:'c2_unlock_endless'},
   {id:'dispatch',cycle:2,L:0,event:true,feature:'dispatch',icon:'map',name:'파견',text:'쉬는 동료를 이긴 지역에 보내 보급을 받아요',label:'파견 보내기',opens:'pet',panel:'send',scene:'c2_unlock_dispatch'},
   {id:'quests',cycle:2,L:0,event:true,feature:'quests',icon:'map',name:'현장 의뢰',text:'지난 레벨에 다시 출격해 조건을 채우고 현장 노트를 모아요',label:'의뢰 보기',opens:'quests',scene:'c2_unlock_quests'},
   ammoRow('rapid','속사탄','쏘는 속도가 빨라져요','br_eutteum_progress_c2_01'),
