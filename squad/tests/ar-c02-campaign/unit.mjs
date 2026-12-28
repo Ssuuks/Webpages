@@ -3,7 +3,7 @@ import {sendOpen} from '../../assets/send.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {C02_LEVELS,C02_REGIONS,c02RegionAt,c02ChaptersCleared,c02Playable} from '../../assets/c02.js';
-import {c02BalanceIds,c02BossHpMul,c02RoadHp,C02_MAP_TYPES} from '../../assets/mode/c02-balance.js';
+import {c02BalanceIds,c02BossHpMul,c02RoadHp,C02_MAP_TYPES,C02_FOE_REPLACEMENTS,reuseC02Foes} from '../../assets/mode/c02-balance.js';
 import {prepareC02CampaignLevel,c02StageAt} from '../../assets/mode/c02-campaign.js';
 import {createCampaignSession,mainStoryLevel,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
@@ -31,17 +31,28 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
   for(let L=1;L<=C02_LEVELS;L++){
     const profile=c02StageAt(L), level=prepareC02CampaignLevel(L);
     const donor=mainStoryLevel(prepareDonorLevel(profile.sourceLevel));
+    const plan=C02_FOE_REPLACEMENTS[profile.id],changedIds=new Set(plan?.ids??(plan?[plan.id]:[]));
     if(!c02BalanceIds.includes(profile.id)&&!C02_MAP_TYPES[profile.id]){
       // APPROVED-DIFF (2026-12-26, full balance): C02 is fitted to the squad its open upgrades allow, so road foes carry one HP curve. Bodies, places and kinds stay the donor's.
       const hard=x=>Math.max(1,Math.round(x*c02RoadHp(L)));
-      assert.deepEqual(level.foes,donor.foes.map(f=>({...f,hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})})));
+      const scaled=donor.foes.map(f=>({...f,hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})}));
+      if(!plan)assert.deepEqual(level.foes,scaled);
+      else{
+        for(const id of changedIds){
+          const original=scaled.find(f=>f.id===id),replacement=level.foes.find(f=>f.id===id);
+          assert.equal(replacement.elite,plan.to);assert.equal(replacement.spd,plan.speed);
+          assert.equal(replacement.hp,original.hp);assert.equal(replacement.max,original.max);
+        }
+        assert.deepEqual(level.foes.filter(f=>!changedIds.has(f.id)),scaled.filter(f=>!changedIds.has(f.id)));
+      }
       assert.deepEqual(level.rows,donor.rows);
     }
     // APPROVED-DIFF (2026-12-22/23, user): twelve stages are drawn by map type instead of a donor road (ar-map-types).
     if(!C02_MAP_TYPES[profile.id]){
       // APPROVED-DIFF (2026-12-22): V3 covers all of C02, so every boss is fitted by one per-stage table.
       assert.equal(level.bossHp,Math.max(1,Math.round(donor.bossHp*c02BossHpMul(L))));
-      assert.deepEqual(level.foes.map(x=>[x.id,x.x,x.z,x.kind]),donor.foes.map(x=>[x.id,x.x,x.z,x.kind]));
+      const pathIdentity=x=>[x.id,x.x,x.z,x.kind];
+      assert.deepEqual(level.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity),donor.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity));
       assert.deepEqual(level.rows.map(x=>[x.id,x.z,x.cells.length]),donor.rows.map(x=>[x.id,x.z,x.cells.length]));
       assert.deepEqual(level.props,donor.props);
     }
@@ -51,9 +62,25 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
     assert.equal(mode.level,L);
     assert.equal(mode.cycle,2);
     assert.equal(mode.arena.boss,profile.bossId);
+    if(plan){
+      const projected=projectCampaignStage(content,level).stage;
+      assert.ok(projected.foes.filter(f=>f.def==='bfoe:'+plan.to).length>=changedIds.size);
+      if(plan.gate){const f=level.foes.find(x=>x.id===plan.id),r=level.rows.find(x=>x.id===plan.gate.id),c=r.cells[plan.gate.cell];
+        assert.equal(f.x,(c.x0+c.x1)/2);assert.equal(f.z,r.z-3);assert.equal(f.spd,0);assert.ok(r.cells.some((x,i)=>i!==plan.gate.cell&&(x.op==='add'&&x.v>0||x.op==='mul'&&x.v>1)));}
+    }
     session.step({dir:0});
     assert.equal(session.view().tick,1);
   }
+});
+
+test('C02 reuses six existing specialist foes and spreads cannon fire across the city without extra bodies',()=>{
+  const counts={};for(const plan of Object.values(C02_FOE_REPLACEMENTS))counts[plan.to]=(counts[plan.to]??0)+(plan.ids?.length??1);
+  assert.deepEqual(counts,{officer:2,healer:2,leap:2,mole:2,cannon:11,thief:2});
+  assert.equal(Object.keys(C02_FOE_REPLACEMENTS).length,17);
+  const first=prepareC02CampaignLevel(1);assert.equal(reuseC02Foes(first),first);
+  const stage=prepareC02CampaignLevel(73);
+  const donor=stage.foes.find(f=>f.id===C02_FOE_REPLACEMENTS[stage.stageId].id);
+  assert.throws(()=>reuseC02Foes({...stage,foes:stage.foes.filter(f=>f!==donor)}),/Unexpected C02 foe donor/);
 });
 
 test('C02 is fitted to the upgrades its opening sells, and a defeat below them recommends upgrading',async()=>{
