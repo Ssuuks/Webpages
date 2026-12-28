@@ -1,5 +1,5 @@
 """C1 L1 product journey with real IndexedDB and built-in combat driver."""
-import os
+import os,re
 from playwright.sync_api import sync_playwright, expect
 
 base=os.getenv('VN_PRODUCT_URL','http://127.0.0.1:8098/squad/')
@@ -33,11 +33,9 @@ with sync_playwright() as pw:
     p.evaluate('window.__squad.auto=false')
     snapshot=p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")
     assert p.evaluate("!!window.__squad.data.mates.mungchi")
-    expect(p.locator('#resPrimary')).to_have_text('다음 레벨')
-    expect(p.locator('#resMenu')).to_be_hidden()
-    assert p.locator('#cardGo').evaluate("el=>getComputedStyle(el,'::before').content") == 'none'
-    for selector in ('#resReplay','#resHelp'):
-        expect(p.locator(selector)).to_be_hidden()
+    expect(p.locator('#storyVN')).to_be_visible()
+    expect(p.locator('#scrJoin')).to_be_hidden()
+    expect(p.locator('#scrResult')).to_be_hidden()
     track_screens = """() => {
         window.__sortieScreensShown=[];
         for(const id of ['scrLevels','scrCard']) {
@@ -57,32 +55,24 @@ with sync_playwright() as pw:
         p.reload(wait_until='domcontentloaded')
         p.wait_for_function("window.__squad?.mode==='landing'")
         p.locator('#landingPlay').tap()
-    p.locator('#resPrimary').tap()
     vn=p.locator('#storyVN')
-    found_motion=False
+    found_scene=False
     for _ in range(55):
         p.clock.run_for(180)
         if p.locator('#scrJoin').is_visible():
             break
         if vn.is_visible() and vn.locator('[data-vn=next]').is_visible():
             if '여기 자리 있어' in vn.locator('.vn-text').inner_text():
-                motion=vn.locator('.vn-motion-window')
+                # The current join scene uses the adopted transparent still.
                 expect(p.locator('#scrJoin')).to_be_hidden()
-                expect(motion).to_be_visible()
+                expect(p.locator('#scrResult')).to_be_hidden()
+                expect(vn.locator('.vn-motion-window')).to_have_count(0)
                 expect(vn.locator('.vn-bg')).to_be_visible()
                 actor=vn.locator('.vn-actor[data-actor=mungchi]')
                 expect(actor).to_have_count(1)
-                expect(actor).to_be_hidden()
-                box=motion.bounding_box()
-                panel=vn.locator('.vn-who').bounding_box()
-                toolbar=vn.locator('.vn-toolbar').bounding_box()
-                assert 150<=box['width']<=175 and abs(box['height']/box['width']-4/3)<.03, box
-                p.wait_for_function("document.querySelector('.vn-motion-window')?.naturalWidth===270 && document.querySelector('.vn-motion-window')?.naturalHeight===480")
-                style=motion.evaluate("img=>{const s=getComputedStyle(img);return [s.objectFit,s.objectPosition]}")
-                assert style == ['cover','50% 0%'], style
-                assert toolbar['y']+toolbar['height']<box['y'] and box['y']+box['height']<panel['y'], (toolbar,box,panel)
-                assert 'story-mungchi-join-motion.webp' in (motion.get_attribute('data-clip-src') or motion.get_attribute('src'))
-                found_motion=True
+                expect(actor).to_be_visible()
+                p.wait_for_function("document.querySelector('.vn-actor[data-actor=mungchi]')?.naturalWidth>0")
+                found_scene=True
                 if refresh in ('motion-finish','motion-skip'):
                     choice=refresh
                     refresh=None
@@ -95,11 +85,13 @@ with sync_playwright() as pw:
                         vn.locator('[data-vn=skip]').tap()
                         break
             vn.locator('[data-vn=next]').tap()
-    assert found_motion, 'Mungchi motion did not play in the story before the acquisition card'
+    assert found_scene, 'Mungchi dialogue missing before the acquisition card'
     expect(p.locator('#scrJoin')).to_be_visible()
     expect(p.locator('#joinMotion')).to_be_hidden()
     expect(p.locator('#joinName')).to_have_text('뭉치')
-    p.wait_for_function("document.querySelector('#joinFace img')?.naturalWidth===1024")
+    p.wait_for_function("document.querySelector('#joinFace img')?.naturalWidth>0")
+    expect(p.locator('#scrResult')).to_be_hidden()
+    expect(p.locator('#joinFace img')).to_have_attribute('src',re.compile('mungchi-hero-v07-transparent[.]png'))
     if refresh=='card':
         reopen_game()
         expect(p.locator('#scrJoin')).to_be_visible()
@@ -112,7 +104,7 @@ with sync_playwright() as pw:
         p.evaluate("window.__sortieScreensShown.length=0")
     old=p.evaluate('window.__squad.br.acquisitions()[0].token')
     p.locator('#joinInspect').tap()
-    expect(p.locator('#joinDetails')).to_contain_text('패시브')
+    expect(p.locator('#joinDetails')).to_contain_text('지속 효과')
     assert not p.get_by_role('button',name='대장으로 출격',exact=True).is_visible()
     p.locator('#joinInspect').tap()
     expect(p.locator('#joinDetails')).to_be_hidden()
@@ -120,15 +112,30 @@ with sync_playwright() as pw:
     expect(p.locator('#scrJoin')).to_be_hidden()
     p.wait_for_function("t=>!(window.__squad.br.acquisitions().some(a=>a.token===t && !a.acknowledged))",arg=old)
     assert p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")==snapshot, (snapshot,p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}"""))
+    expect(p.locator('#scrResult')).to_be_visible()
+    expect(p.locator('#scrResult')).not_to_contain_text('새 동료')
+    expect(p.locator('#resPrimary')).to_have_text('다음 레벨')
+    expect(p.locator('#resMenu')).to_be_hidden()
+    assert p.locator('#cardGo').evaluate("el=>getComputedStyle(el,'::before').content") == 'none'
+    for selector in ('#resReplay','#resHelp'):
+        expect(p.locator(selector)).to_be_hidden()
+    p.locator('#resPrimary').tap()
     for _ in range(24):
         p.clock.run_for(250)
         if p.locator('#storyVN').is_visible():
             p.locator('#storyVN [data-vn=skip]').tap()
-        if p.evaluate("['play','card'].includes(window.__squad.mode)"):break
-    p.wait_for_function("window.__squad.mode==='play' && window.__squad.app.active()?.payload?.L===2")
-    assert set(p.evaluate("window.__sortieScreensShown")) == set()
+        if p.locator('#scrCard').is_visible():
+            break
+    # Mungchi is already in the deck, so L2 offers sortie preparation.
+    expect(p.locator('#scrCard')).to_be_visible()
+    expect(p.locator('#cardHero')).to_contain_text('뭉치')
+    expect(p.locator('#cardGo')).not_to_have_class(re.compile(r'\boff\b'))
+    p.locator('#cardGo').tap()
+    p.wait_for_function("window.__squad.mode==='play' && (window.__squad.app.active()?.level ?? window.__squad.state?.L)===2")
+    assert p.evaluate("window.__sortieScreensShown") == ['scrCard']
     p.reload(wait_until='domcontentloaded')
     p.wait_for_function("window.__squad?.mode==='landing'")
+    p.locator("#landingPlay").tap()
     p.clock.run_for(900)
     expect(p.locator('#scrJoin')).to_be_hidden()
     assert p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")==snapshot, (snapshot,p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}"""))
