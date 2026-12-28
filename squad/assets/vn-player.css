@@ -118,10 +118,10 @@
   width:auto;height:192cqh;max-height:none;max-width:none;object-position:center top;
 }
 .vn[data-cast="1"] .vn-stage .vn-actor.vn-thigh{height:130cqh}
-/* Native square upper portraits are already framed. Do not enlarge a full-body
-   crop or cut their hair, props or hands. Let the dialogue gradient cover the
-   waist edge; the old full-body CSS stays as the load-error fallback. */
+/* Native square upper portraits keep the close-up size of the full-body crop above, so a
+   close-up still reads as one and all eleven companions match. Height leads; hands and props
+   may leave the sides as before. The waist edge ends inside the dark dialogue panel. */
 .vn[data-cast="1"] .vn-stage .vn-actor.vn-upper.vn-upper-native{
-  top:auto;bottom:12cqh;left:50%;width:min(100%,38rem);height:auto;
-  max-height:calc(100% - var(--vn-actor-top) - 12cqh);max-width:100%;object-position:center bottom;
+  top:max(var(--vn-actor-top),10cqh);bottom:auto;left:50%;width:auto;max-width:none;
+  height:calc(94cqh - max(var(--vn-actor-top),10cqh));max-height:none;object-position:center top;
 }

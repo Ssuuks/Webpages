@@ -286,8 +286,9 @@ try:
                             expect(actor).to_have_class(re.compile(r"\bvn-upper-native\b"))
                             assert actor.evaluate("img => img.naturalWidth === img.naturalHeight && img.naturalWidth >= 1024")
                             bounds, clip_bounds = actor.bounding_box(), stage.bounding_box()
-                            assert bounds and clip_bounds and bounds["x"] >= clip_bounds["x"] - 1
-                            assert bounds["x"] + bounds["width"] <= clip_bounds["x"] + clip_bounds["width"] + 1
+                            # A close-up fills most of the stage height, centred; hands may leave the sides.
+                            assert bounds and clip_bounds and bounds["height"] >= clip_bounds["height"] * .7
+                            assert abs(bounds["x"] + bounds["width"] / 2 - clip_bounds["x"] - clip_bounds["width"] / 2) <= 1
                             assert bounds["y"] >= clip_bounds["y"] - 1
                             assert bounds["y"] + bounds["height"] <= clip_bounds["y"] + clip_bounds["height"] + 1
                     else:
