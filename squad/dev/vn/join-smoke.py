@@ -124,9 +124,15 @@ with sync_playwright() as pw:
         p.clock.run_for(250)
         if p.locator('#storyVN').is_visible():
             p.locator('#storyVN [data-vn=skip]').tap()
-        if p.evaluate("['play','card'].includes(window.__squad.mode)"):break
+        if p.locator('#scrCard').is_visible():
+            break
+    # Mungchi is already in the deck, so L2 offers sortie preparation.
+    expect(p.locator('#scrCard')).to_be_visible()
+    expect(p.locator('#cardHero')).to_contain_text('뭉치')
+    expect(p.locator('#cardGo')).not_to_have_class(re.compile(r'\boff\b'))
+    p.locator('#cardGo').tap()
     p.wait_for_function("window.__squad.mode==='play' && (window.__squad.app.active()?.level ?? window.__squad.state?.L)===2")
-    assert set(p.evaluate("window.__sortieScreensShown")) == set()
+    assert p.evaluate("window.__sortieScreensShown") == ['scrCard']
     p.reload(wait_until='domcontentloaded')
     p.wait_for_function("window.__squad?.mode==='landing'")
     p.locator("#landingPlay").tap()
