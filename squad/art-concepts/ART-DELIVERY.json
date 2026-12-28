@@ -7247,6 +7247,726 @@
       "owner": "A1",
       "status": "READY",
       "notes": "v2.149.5 제품 연결 · 보리와 눈이 마주쳤다.\n그림책을 보다가 눈이 마주치는 지문. 뒤의 그림책 삽화와 구분한다."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.base",
+      "assetKey": "fullbody.fox.vn.upper.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.happy",
+      "assetKey": "fullbody.fox.vn.upper.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.sad",
+      "assetKey": "fullbody.fox.vn.upper.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.serious",
+      "assetKey": "fullbody.fox.vn.upper.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.signature",
+      "assetKey": "fullbody.fox.vn.upper.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.base",
+      "assetKey": "fullbody.nabi.vn.upper.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.happy",
+      "assetKey": "fullbody.nabi.vn.upper.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.sad",
+      "assetKey": "fullbody.nabi.vn.upper.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.serious",
+      "assetKey": "fullbody.nabi.vn.upper.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.signature",
+      "assetKey": "fullbody.nabi.vn.upper.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/art-concepts/br-character/nabi/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.base",
+      "assetKey": "fullbody.penguin.vn.upper.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.happy",
+      "assetKey": "fullbody.penguin.vn.upper.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.sad",
+      "assetKey": "fullbody.penguin.vn.upper.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.serious",
+      "assetKey": "fullbody.penguin.vn.upper.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.signature",
+      "assetKey": "fullbody.penguin.vn.upper.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/art-concepts/br-character/penguin/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.base",
+      "assetKey": "fullbody.cat.vn.upper.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.happy",
+      "assetKey": "fullbody.cat.vn.upper.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.sad",
+      "assetKey": "fullbody.cat.vn.upper.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.serious",
+      "assetKey": "fullbody.cat.vn.upper.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.signature",
+      "assetKey": "fullbody.cat.vn.upper.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/art-concepts/br-character/cat/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.base",
+      "assetKey": "fullbody.sprite.vn.upper.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.happy",
+      "assetKey": "fullbody.sprite.vn.upper.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.sad",
+      "assetKey": "fullbody.sprite.vn.upper.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.serious",
+      "assetKey": "fullbody.sprite.vn.upper.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.signature",
+      "assetKey": "fullbody.sprite.vn.upper.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/art-concepts/br-character/sprite/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.base",
+      "assetKey": "fullbody.newt.vn.upper.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.happy",
+      "assetKey": "fullbody.newt.vn.upper.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.sad",
+      "assetKey": "fullbody.newt.vn.upper.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.serious",
+      "assetKey": "fullbody.newt.vn.upper.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.signature",
+      "assetKey": "fullbody.newt.vn.upper.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/art-concepts/br-character/newt/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.base",
+      "assetKey": "fullbody.puppy.vn.upper.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.happy",
+      "assetKey": "fullbody.puppy.vn.upper.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.sad",
+      "assetKey": "fullbody.puppy.vn.upper.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.serious",
+      "assetKey": "fullbody.puppy.vn.upper.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.signature",
+      "assetKey": "fullbody.puppy.vn.upper.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/art-concepts/br-character/puppy/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.base",
+      "assetKey": "fullbody.click.vn.upper.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.happy",
+      "assetKey": "fullbody.click.vn.upper.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.sad",
+      "assetKey": "fullbody.click.vn.upper.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.serious",
+      "assetKey": "fullbody.click.vn.upper.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.signature",
+      "assetKey": "fullbody.click.vn.upper.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/art-concepts/br-character/click/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.base",
+      "assetKey": "fullbody.eutteum.vn.upper.base",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.happy",
+      "assetKey": "fullbody.eutteum.vn.upper.happy",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.sad",
+      "assetKey": "fullbody.eutteum.vn.upper.sad",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.serious",
+      "assetKey": "fullbody.eutteum.vn.upper.serious",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.signature",
+      "assetKey": "fullbody.eutteum.vn.upper.signature",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "fullbody",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/art-concepts/br-character/eutteum/vn-pose-manifest.json"
+      ],
+      "owner": "A1",
+      "status": "READY",
+      "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
     }
   ],
   "assets": [
@@ -38396,6 +39116,2571 @@
         ],
         "approvalRef": "squad/art-concepts/bond-cg/README.md#딸깍"
       }
+    },
+    {
+      "assetId": "fullbody.fox.vn.upper.base.a6fcc30b89eb",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+        "recordId": "upperSlots.base",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 176702,
+        "sha256": "a6fcc30b89eb83aad9f20de2d73d5795db0049494659ffe3e966399160ba9096",
+        "gitBlobSha": "b00b1ab0ae8969232cba060408535fcf902d80df",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "fox",
+        "actorId": "fox",
+        "variant": "vn-upper",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-base-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+            "recordId": "upper-reference-base",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.fox.vn.upper.happy.1eb63c27e190",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+        "recordId": "upperSlots.happy",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 172176,
+        "sha256": "1eb63c27e190ceae5839009888183a793a6baf40990120caeb75d00311f5e697",
+        "gitBlobSha": "09aae667ce3f619dbc5b223b5c06dc2c64254502",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "fox",
+        "actorId": "fox",
+        "variant": "vn-upper",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-happy-v01.webp",
+            "recordId": "upper-reference-happy",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.fox.vn.upper.sad.583bfbac2035",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+        "recordId": "upperSlots.sad",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 152882,
+        "sha256": "583bfbac2035fd74457d96d5fd4eb7adda1356acb5b94c537e21a9b253cf022c",
+        "gitBlobSha": "53cd620884b415308f63c00741922bd1ede727ae",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "fox",
+        "actorId": "fox",
+        "variant": "vn-upper",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-sad-v01.webp",
+            "recordId": "upper-reference-sad",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.fox.vn.upper.serious.c6d12e594491",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+        "recordId": "upperSlots.serious",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 200482,
+        "sha256": "c6d12e59449123137e164405d06ee46ed8a96585243dac084e57b4205f909975",
+        "gitBlobSha": "fad1caa68431589b1d9ca2dae15d4f965ee7da90",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "fox",
+        "actorId": "fox",
+        "variant": "vn-upper",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-serious-v01.webp",
+            "recordId": "upper-reference-serious",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.fox.vn.upper.signature.2505dba40bfa",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+        "recordId": "upperSlots.signature",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 192536,
+        "sha256": "2505dba40bfa70356c33ed7f1a9b9ced806af8f2e574fc19f412c80802fcb4d0",
+        "gitBlobSha": "e834656b7abc1d3e5b992c7c6c5ff6583d2f9070",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "fox",
+        "actorId": "fox",
+        "variant": "vn-upper",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/moru-sol/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-signature-v01.webp",
+            "recordId": "upper-reference-signature",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.upper.base.12cab5081511",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "upperSlots.base",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 272478,
+        "sha256": "12cab50815117f6ecc46108eeec0acf9b443d618c87899dc86935969531e6060",
+        "gitBlobSha": "ccfb3acb517f0acb00542b0ad83405580c2d4b80",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-upper",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-upper-base-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+            "recordId": "upper-reference-base",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.upper.happy.35b6af6d55b1",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "upperSlots.happy",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 315064,
+        "sha256": "35b6af6d55b1a60a433d5731198b66cb467ff8b9b3e1234a6d9ef5a81bd490e0",
+        "gitBlobSha": "41e5a9918a7c5a09d1e45c128a0da82d984208af",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-upper",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-upper-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
+            "recordId": "upper-reference-happy",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.upper.sad.11d3e8ac97db",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "upperSlots.sad",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 287592,
+        "sha256": "11d3e8ac97db57bad8f62a9c7d57370496bca74a33dde9ed657f37f83a511cc6",
+        "gitBlobSha": "9e6fc37c998e6d9d8b416ff20a64242710b9e373",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-upper",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-upper-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp",
+            "recordId": "upper-reference-sad",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.upper.serious.10d04def2c7b",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "upperSlots.serious",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 311990,
+        "sha256": "10d04def2c7b2a3b193f8ef8adfd2a7dfe658bc9f60b0d585325f3cfcc34983e",
+        "gitBlobSha": "3f94885284fb53af1d3a5c68326fac26baef5c98",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-upper",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-upper-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp",
+            "recordId": "upper-reference-serious",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.nabi.vn.upper.signature.9e2bb13a69d8",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+        "recordId": "upperSlots.signature",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 277586,
+        "sha256": "9e2bb13a69d8b405408978e98591f470e1863a54d33de2b971451598a42c7e02",
+        "gitBlobSha": "a118e11bc0ab89e90bd7de33ac57d28ba84f437e",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "variant": "vn-upper",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/nabi/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/nabi/nabi-vn-upper-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp",
+            "recordId": "upper-reference-signature",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.upper.base.a1f6fbccecfc",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+        "recordId": "upperSlots.base",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 190578,
+        "sha256": "a1f6fbccecfc9eab487fce81f3e8fb01b91fcffc4f51e42ab7277e3a9517f1d2",
+        "gitBlobSha": "ed4c057dc40c4e49a5b1f15832e6e1d077e24ddb",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-upper",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/penguin/penguin-vn-upper-base-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp",
+            "recordId": "upper-reference-base",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.upper.happy.2a740cc22abd",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+        "recordId": "upperSlots.happy",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 212958,
+        "sha256": "2a740cc22abd0091e1f07623bb77b5a0a4e0e67608469256fa4944ef42d73401",
+        "gitBlobSha": "69d315e15dc0f11f11102e1cd8f87f79d658c8fc",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-upper",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/penguin/penguin-vn-upper-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v02-proportion.webp",
+            "recordId": "upper-reference-happy",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.upper.sad.c66dd4825520",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+        "recordId": "upperSlots.sad",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 167528,
+        "sha256": "c66dd4825520d5548c945f7b96822784e1e648a034e3ebee8ff2db7f2a32f985",
+        "gitBlobSha": "6cb3f538378fa6acee91af536ed0b4a4802dbda6",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-upper",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/penguin/penguin-vn-upper-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-sad-v02-proportion.webp",
+            "recordId": "upper-reference-sad",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.upper.serious.19c827b44a01",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+        "recordId": "upperSlots.serious",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 194550,
+        "sha256": "19c827b44a01525f5c891214e1e4890e5ccb24aee50c6335cb99d04e240a8b84",
+        "gitBlobSha": "372d4e203f5081ad8d5402ecac950fb78fdbf77d",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-upper",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/penguin/penguin-vn-upper-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-serious-v02-proportion.webp",
+            "recordId": "upper-reference-serious",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.penguin.vn.upper.signature.4b1253675c6d",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+        "recordId": "upperSlots.signature",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 222516,
+        "sha256": "4b1253675c6dc66c7c645df8ec1a0bae596c4b6a6607b3d95355a47f73173846",
+        "gitBlobSha": "d60e5f0bdf42cc333efdfa5ac8213e67d34d6158",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "variant": "vn-upper",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/penguin/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/penguin/penguin-vn-upper-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/penguin/penguin-vn-pose-signature-v02-proportion.webp",
+            "recordId": "upper-reference-signature",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.cat.vn.upper.base.bb0f129b0849",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+        "recordId": "upperSlots.base",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 228918,
+        "sha256": "bb0f129b0849cc667608e9a0e75f6565d2f5174fb08bedf36761387f14902ad7",
+        "gitBlobSha": "eaac0e617159879f0a580fb14ab8a247a57a0007",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-upper",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/cat/cat-vn-upper-base-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+            "recordId": "upper-reference-base",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.cat.vn.upper.happy.48123a0b56db",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+        "recordId": "upperSlots.happy",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 255652,
+        "sha256": "48123a0b56dbafc30bdb916fd1d59a70e754f8782cd1edda867135329eba0137",
+        "gitBlobSha": "a8ac221ed0a6c4f7c9f815c955b7ebf3a73af0ef",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-upper",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/cat/cat-vn-upper-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp",
+            "recordId": "upper-reference-happy",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.cat.vn.upper.sad.c41d2a17ee57",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+        "recordId": "upperSlots.sad",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 189198,
+        "sha256": "c41d2a17ee578b2fc6ccc250a8356497a7f4ba6aa2c7238ad0e7b65f169732aa",
+        "gitBlobSha": "fe708fc7c7635da58bab98999508b1f863a255c2",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-upper",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/cat/cat-vn-upper-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-vn-pose-sad-v01.webp",
+            "recordId": "upper-reference-sad",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.cat.vn.upper.serious.91b23364c952",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+        "recordId": "upperSlots.serious",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 242924,
+        "sha256": "91b23364c952e5a848abe44814a932d525df483ba123b3a60b931060eb4c16c4",
+        "gitBlobSha": "04718be9b927b684b16a1590694a25cb1aaf426e",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-upper",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/cat/cat-vn-upper-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-vn-pose-serious-v01.webp",
+            "recordId": "upper-reference-serious",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.cat.vn.upper.signature.7dddb2bd78fc",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+        "recordId": "upperSlots.signature",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 219538,
+        "sha256": "7dddb2bd78fc69e7de2bcaabd51e5bff3427385ed2ec1370ae61a98a0d6aa79c",
+        "gitBlobSha": "5a27b290cd6ffff872881e030e49f48205d1b94c",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "variant": "vn-upper",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/cat/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/cat/cat-vn-upper-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/cat/cat-vn-pose-signature-v01.webp",
+            "recordId": "upper-reference-signature",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.sprite.vn.upper.base.3d4521382376",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "recordId": "upperSlots.base",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 396794,
+        "sha256": "3d4521382376554796b0af8a39dc62a6d83ad653c0d4a531e7c2f0fa38f3899a",
+        "gitBlobSha": "55df577f527b6a806359b1713abacadf7e9961a0",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "sprite",
+        "actorId": "sprite",
+        "variant": "vn-upper",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/sprite/sprite-vn-upper-base-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-vn-base-v09.webp",
+            "recordId": "upper-reference-base",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.sprite.vn.upper.happy.2b0a0ed19651",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "recordId": "upperSlots.happy",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 366174,
+        "sha256": "2b0a0ed19651de9184aa4bbbe96d55a39528ae680fbf0b78bce1448c3aa89242",
+        "gitBlobSha": "97251e249f06ece30be93d18c9f133eb76aa111e",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "sprite",
+        "actorId": "sprite",
+        "variant": "vn-upper",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/sprite/sprite-vn-upper-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-vn-happy-v09.webp",
+            "recordId": "upper-reference-happy",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.sprite.vn.upper.sad.4c4978e89b18",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "recordId": "upperSlots.sad",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 332618,
+        "sha256": "4c4978e89b18f843b4318c5e85a4984939a8a2dab3d3cbbe1453e04de32cdf81",
+        "gitBlobSha": "81c0af24369a6abc8a347250f024b9db3b79e2a2",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "sprite",
+        "actorId": "sprite",
+        "variant": "vn-upper",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/sprite/sprite-vn-upper-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-vn-sad-v09.webp",
+            "recordId": "upper-reference-sad",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.sprite.vn.upper.serious.9d535f79c24c",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "recordId": "upperSlots.serious",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 338182,
+        "sha256": "9d535f79c24ce205780fbf9ac182b896fee121d6b3f790a0bc4874ecc0317a48",
+        "gitBlobSha": "cf89de7934db1ea53166bcc0aa516265b86c7a25",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "sprite",
+        "actorId": "sprite",
+        "variant": "vn-upper",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/sprite/sprite-vn-upper-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-vn-serious-v09.webp",
+            "recordId": "upper-reference-serious",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.sprite.vn.upper.signature.c7544c9f528b",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+        "recordId": "upperSlots.signature",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 347228,
+        "sha256": "c7544c9f528bee04bd9b328035ab0a137dfb31fcf0c3169524855835c96287f0",
+        "gitBlobSha": "e3468b7146634a21c1612ac5e332df7b8d3109ee",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "sprite",
+        "actorId": "sprite",
+        "variant": "vn-upper",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/sprite/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/sprite/sprite-vn-upper-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/sprite/sprite-vn-signature-v09.webp",
+            "recordId": "upper-reference-signature",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.newt.vn.upper.base.87edb0241199",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+        "recordId": "upperSlots.base",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-upper-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 331034,
+        "sha256": "87edb02411990308212437a2413cfc4b11a70575b04933334dab9f7bff60fa38",
+        "gitBlobSha": "06497fea4e9fd3a11d37d4bf2533850ef3405a26",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "newt",
+        "actorId": "newt",
+        "variant": "vn-upper",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/newt/newt-vn-upper-base-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
+            "recordId": "upper-reference-base",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.newt.vn.upper.happy.7a87c9ef436e",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+        "recordId": "upperSlots.happy",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-upper-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 347704,
+        "sha256": "7a87c9ef436eafadf9377a9bcca5848a76afeeb972bef9ef667f57d8ff498c45",
+        "gitBlobSha": "2df5d334e4114226e4ddf6ff476cde2dbe7b7519",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "newt",
+        "actorId": "newt",
+        "variant": "vn-upper",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/newt/newt-vn-upper-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v02-proportion.webp",
+            "recordId": "upper-reference-happy",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.newt.vn.upper.sad.f208d64136c4",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+        "recordId": "upperSlots.sad",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-upper-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 256828,
+        "sha256": "f208d64136c4ebc76a85d7b5d37f76306d6657d6313d4a0275eab3e2980b217b",
+        "gitBlobSha": "d94e24c84842e7ea0ea39172644352cf87e6945b",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "newt",
+        "actorId": "newt",
+        "variant": "vn-upper",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/newt/newt-vn-upper-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v02-proportion.webp",
+            "recordId": "upper-reference-sad",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.newt.vn.upper.serious.8587b06ed7fb",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+        "recordId": "upperSlots.serious",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-upper-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 343298,
+        "sha256": "8587b06ed7fb541934e4a931b8a5965a566a8687c8c84dc204cbda4ca48b184a",
+        "gitBlobSha": "7528a5403482837c289b9339112c2c133cf7235e",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "newt",
+        "actorId": "newt",
+        "variant": "vn-upper",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/newt/newt-vn-upper-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v02-proportion.webp",
+            "recordId": "upper-reference-serious",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.newt.vn.upper.signature.1ce44d3b1c23",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+        "recordId": "upperSlots.signature",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/newt/newt-vn-upper-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 351374,
+        "sha256": "1ce44d3b1c2383d614f07c15eb95616162034e5254c82d202431beb05fd770e4",
+        "gitBlobSha": "e4446c3a6dc1ca0e4e24874b96e78894eda19ee0",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "newt",
+        "actorId": "newt",
+        "variant": "vn-upper",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/newt/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/newt/newt-vn-upper-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v02-proportion.webp",
+            "recordId": "upper-reference-signature",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.upper.base.946880d1d36e",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+        "recordId": "upperSlots.base",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 275966,
+        "sha256": "946880d1d36eb38fc876b7bb8d7725fd86ec4f1d2aeb7be1639ade6ce13046b1",
+        "gitBlobSha": "d9fb82cf11ccad91cc33b382efc60cc882ba974e",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-upper",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/puppy/puppy-vn-upper-base-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+            "recordId": "upper-reference-base",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.upper.happy.c68997aaae8e",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+        "recordId": "upperSlots.happy",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 313018,
+        "sha256": "c68997aaae8eef6debb2ff0c67abb14114756e0d0f26f2efa54b3d2708b758eb",
+        "gitBlobSha": "e1cb31d595f366d5d45052fc75b9ef6cbe4314e2",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-upper",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/puppy/puppy-vn-upper-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-vn-pose-happy-v01.webp",
+            "recordId": "upper-reference-happy",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.upper.sad.10023a07321b",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+        "recordId": "upperSlots.sad",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 269900,
+        "sha256": "10023a07321b9dd69afec8ccd5c6e96c02043ab4e9a04783e2b332c1e6786e0d",
+        "gitBlobSha": "9d6e4ff49a79764ad09c512626eddae60a42978f",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-upper",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/puppy/puppy-vn-upper-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-vn-pose-sad-v01.webp",
+            "recordId": "upper-reference-sad",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.upper.serious.04882bfb578b",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+        "recordId": "upperSlots.serious",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 309872,
+        "sha256": "04882bfb578bcac7a13697ae998afa6f96246ebd4ec2a0c9bd1295c9f0834879",
+        "gitBlobSha": "7237337672d86ac7cb744da7c8c8886603658f89",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-upper",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/puppy/puppy-vn-upper-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-vn-pose-serious-v01.webp",
+            "recordId": "upper-reference-serious",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.puppy.vn.upper.signature.d1ebf5f94ee1",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+        "recordId": "upperSlots.signature",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 309344,
+        "sha256": "d1ebf5f94ee19f09242c3739d6a344657e057778536b297bf99c803b0bcb005c",
+        "gitBlobSha": "ff13c657a41a454bd0d54e69c8eabd3f1b6fc459",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "variant": "vn-upper",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/puppy/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/puppy/puppy-vn-upper-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/puppy/puppy-vn-pose-signature-v01.webp",
+            "recordId": "upper-reference-signature",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.click.vn.upper.base.f18629d1efe4",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+        "recordId": "upperSlots.base",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/click/click-vn-upper-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 242786,
+        "sha256": "f18629d1efe47824c5b175003eab013806c42000e149e39cd90cb30f61f563cc",
+        "gitBlobSha": "be25ff65be0d3972e7047fd8ca4ba39fc1aee831",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "click",
+        "actorId": "click",
+        "variant": "vn-upper",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/click/click-vn-upper-base-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+            "recordId": "upper-reference-base",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.click.vn.upper.happy.57e067901a00",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+        "recordId": "upperSlots.happy",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/click/click-vn-upper-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 235764,
+        "sha256": "57e067901a00112e1e87695e0b8d676e231d6ac52cba116d7bdbb7f0768f03f1",
+        "gitBlobSha": "8a376e99d5d04afe2c5533b8fd1e81b53711be28",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "click",
+        "actorId": "click",
+        "variant": "vn-upper",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/click/click-vn-upper-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/click/click-vn-pose-happy-v01.webp",
+            "recordId": "upper-reference-happy",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.click.vn.upper.sad.7457d896bc8a",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+        "recordId": "upperSlots.sad",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/click/click-vn-upper-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 199450,
+        "sha256": "7457d896bc8a4852545a2708c2d435698a22efc08d47a727cbb997fbc12247f4",
+        "gitBlobSha": "4ddde8c2e5dbfe76973feca0d36935611661468b",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "click",
+        "actorId": "click",
+        "variant": "vn-upper",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/click/click-vn-upper-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/click/click-vn-pose-sad-v01.webp",
+            "recordId": "upper-reference-sad",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.click.vn.upper.serious.0fc86d0f4941",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+        "recordId": "upperSlots.serious",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/click/click-vn-upper-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 233224,
+        "sha256": "0fc86d0f4941c3fd704ae4a5921979688980b703b92775144197cf03878841a6",
+        "gitBlobSha": "1c4ddf0b22020df96f0ce818e20461e94dd15809",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "click",
+        "actorId": "click",
+        "variant": "vn-upper",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/click/click-vn-upper-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/click/click-vn-pose-serious-v01.webp",
+            "recordId": "upper-reference-serious",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.click.vn.upper.signature.70e778d50051",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+        "recordId": "upperSlots.signature",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/click/click-vn-upper-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 227310,
+        "sha256": "70e778d5005159e5e58fa2be605d44aefb1ae92ab65a91bfe337fb73966fd662",
+        "gitBlobSha": "38bce6cb1248560c49f21d2e12e40f441b605d7f",
+        "width": 1024,
+        "height": 1024
+      },
+      "semantic": {
+        "subjectId": "click",
+        "actorId": "click",
+        "variant": "vn-upper",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/click/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/click/click-vn-upper-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/click/click-vn-pose-signature-v01.webp",
+            "recordId": "upper-reference-signature",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.upper.base.a7f6979a225f",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+        "recordId": "upperSlots.base",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-base-v01.webp",
+        "mime": "image/webp",
+        "bytes": 388622,
+        "sha256": "a7f6979a225f7d02d889e88b5aa32e6ff02903cca88756b1858cf3148320fabb",
+        "gitBlobSha": "6a3ba82a25e7758f6ed21b004fbcfaf47816da57",
+        "width": 1254,
+        "height": 1254
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-upper",
+        "expression": "base",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-base-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png",
+            "recordId": "upper-reference-base",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.upper.happy.d6263bcd2127",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+        "recordId": "upperSlots.happy",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-happy-v01.webp",
+        "mime": "image/webp",
+        "bytes": 406126,
+        "sha256": "d6263bcd2127a0ce60f3f15976478d8ec5103e41c3d79371091dcef3863461de",
+        "gitBlobSha": "4ac93ef5a14768e2a9fa7502ae9b3736499a8478",
+        "width": 1254,
+        "height": 1254
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-upper",
+        "expression": "happy",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-happy-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-happy-v01.webp",
+            "recordId": "upper-reference-happy",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.upper.sad.fa13859e902e",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+        "recordId": "upperSlots.sad",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-sad-v01.webp",
+        "mime": "image/webp",
+        "bytes": 341556,
+        "sha256": "fa13859e902e9b52924ded29844551647253069cc4b02f4f7c7e2826d2d3feee",
+        "gitBlobSha": "af25ea6e5246263be01b732521fb77e47d7e7f73",
+        "width": 1254,
+        "height": 1254
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-upper",
+        "expression": "sad",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-sad-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-sad-v01.webp",
+            "recordId": "upper-reference-sad",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.upper.serious.4c5edbf8020b",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+        "recordId": "upperSlots.serious",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-serious-v01.webp",
+        "mime": "image/webp",
+        "bytes": 377800,
+        "sha256": "4c5edbf8020b3fc03fa75d4906a9588abdc59a8686cd4db5d57a9c0e54d87365",
+        "gitBlobSha": "4f3e2bb202844b04be3c5608093f1aaba2b4df25",
+        "width": 1254,
+        "height": 1254
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-upper",
+        "expression": "serious",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-serious-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-serious-v01.webp",
+            "recordId": "upper-reference-serious",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
+    },
+    {
+      "assetId": "fullbody.eutteum.vn.upper.signature.8a745852d34c",
+      "category": "fullbody",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+        "recordId": "upperSlots.signature",
+        "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-signature-v01.webp",
+        "mime": "image/webp",
+        "bytes": 395120,
+        "sha256": "8a745852d34c63fd5c81cf41c0b8fa175e9affdc04f16f5a93119172df7d34d8",
+        "gitBlobSha": "ddb91155f4af81c825809234888a554eacb8e773",
+        "width": 1254,
+        "height": 1254
+      },
+      "semantic": {
+        "subjectId": "eutteum",
+        "actorId": "eutteum",
+        "variant": "vn-upper",
+        "expression": "signature",
+        "outfit": "default"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "filter": "linear",
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "squad/art-concepts/br-character/eutteum/vn-pose-manifest.json",
+          "squad/art-concepts/br-character/eutteum/eutteum-vn-upper-signature-v01.webp"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/br-character/eutteum/eutteum-vn-pose-signature-v01.webp",
+            "recordId": "upper-reference-signature",
+            "commit": "c0840821db319331521c9fe8e76c6e1fccf19c72"
+          }
+        ],
+        "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+      }
     }
   ],
   "bindings": [
@@ -41304,6 +44589,366 @@
       "visibilityRef": "scene:br_click_bond_05",
       "assetId": "ap-vn.cg.click-bond05.e819ba482cfa",
       "approvalRef": "squad/art-concepts/bond-cg/README.md#제품-연결"
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.base",
+      "assetKey": "fullbody.fox.vn.upper.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:fox",
+      "assetId": "fullbody.fox.vn.upper.base.a6fcc30b89eb",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.happy",
+      "assetKey": "fullbody.fox.vn.upper.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:fox",
+      "assetId": "fullbody.fox.vn.upper.happy.1eb63c27e190",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.sad",
+      "assetKey": "fullbody.fox.vn.upper.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:fox",
+      "assetId": "fullbody.fox.vn.upper.sad.583bfbac2035",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.serious",
+      "assetKey": "fullbody.fox.vn.upper.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:fox",
+      "assetId": "fullbody.fox.vn.upper.serious.c6d12e594491",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.fox.vn.upper.signature",
+      "assetKey": "fullbody.fox.vn.upper.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:fox",
+      "assetId": "fullbody.fox.vn.upper.signature.2505dba40bfa",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.base",
+      "assetKey": "fullbody.nabi.vn.upper.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.upper.base.12cab5081511",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.happy",
+      "assetKey": "fullbody.nabi.vn.upper.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.upper.happy.35b6af6d55b1",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.sad",
+      "assetKey": "fullbody.nabi.vn.upper.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.upper.sad.11d3e8ac97db",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.serious",
+      "assetKey": "fullbody.nabi.vn.upper.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.upper.serious.10d04def2c7b",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.nabi.vn.upper.signature",
+      "assetKey": "fullbody.nabi.vn.upper.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:nabi",
+      "assetId": "fullbody.nabi.vn.upper.signature.9e2bb13a69d8",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.base",
+      "assetKey": "fullbody.penguin.vn.upper.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.upper.base.a1f6fbccecfc",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.happy",
+      "assetKey": "fullbody.penguin.vn.upper.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.upper.happy.2a740cc22abd",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.sad",
+      "assetKey": "fullbody.penguin.vn.upper.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.upper.sad.c66dd4825520",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.serious",
+      "assetKey": "fullbody.penguin.vn.upper.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.upper.serious.19c827b44a01",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.penguin.vn.upper.signature",
+      "assetKey": "fullbody.penguin.vn.upper.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:penguin",
+      "assetId": "fullbody.penguin.vn.upper.signature.4b1253675c6d",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.base",
+      "assetKey": "fullbody.cat.vn.upper.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.upper.base.bb0f129b0849",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.happy",
+      "assetKey": "fullbody.cat.vn.upper.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.upper.happy.48123a0b56db",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.sad",
+      "assetKey": "fullbody.cat.vn.upper.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.upper.sad.c41d2a17ee57",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.serious",
+      "assetKey": "fullbody.cat.vn.upper.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.upper.serious.91b23364c952",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.cat.vn.upper.signature",
+      "assetKey": "fullbody.cat.vn.upper.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:cat",
+      "assetId": "fullbody.cat.vn.upper.signature.7dddb2bd78fc",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.base",
+      "assetKey": "fullbody.sprite.vn.upper.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:sprite",
+      "assetId": "fullbody.sprite.vn.upper.base.3d4521382376",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.happy",
+      "assetKey": "fullbody.sprite.vn.upper.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:sprite",
+      "assetId": "fullbody.sprite.vn.upper.happy.2b0a0ed19651",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.sad",
+      "assetKey": "fullbody.sprite.vn.upper.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:sprite",
+      "assetId": "fullbody.sprite.vn.upper.sad.4c4978e89b18",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.serious",
+      "assetKey": "fullbody.sprite.vn.upper.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:sprite",
+      "assetId": "fullbody.sprite.vn.upper.serious.9d535f79c24c",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.sprite.vn.upper.signature",
+      "assetKey": "fullbody.sprite.vn.upper.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:sprite",
+      "assetId": "fullbody.sprite.vn.upper.signature.c7544c9f528b",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.base",
+      "assetKey": "fullbody.newt.vn.upper.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:newt",
+      "assetId": "fullbody.newt.vn.upper.base.87edb0241199",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.happy",
+      "assetKey": "fullbody.newt.vn.upper.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:newt",
+      "assetId": "fullbody.newt.vn.upper.happy.7a87c9ef436e",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.sad",
+      "assetKey": "fullbody.newt.vn.upper.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:newt",
+      "assetId": "fullbody.newt.vn.upper.sad.f208d64136c4",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.serious",
+      "assetKey": "fullbody.newt.vn.upper.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:newt",
+      "assetId": "fullbody.newt.vn.upper.serious.8587b06ed7fb",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.newt.vn.upper.signature",
+      "assetKey": "fullbody.newt.vn.upper.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:newt",
+      "assetId": "fullbody.newt.vn.upper.signature.1ce44d3b1c23",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.base",
+      "assetKey": "fullbody.puppy.vn.upper.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.upper.base.946880d1d36e",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.happy",
+      "assetKey": "fullbody.puppy.vn.upper.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.upper.happy.c68997aaae8e",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.sad",
+      "assetKey": "fullbody.puppy.vn.upper.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.upper.sad.10023a07321b",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.serious",
+      "assetKey": "fullbody.puppy.vn.upper.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.upper.serious.04882bfb578b",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.puppy.vn.upper.signature",
+      "assetKey": "fullbody.puppy.vn.upper.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:puppy",
+      "assetId": "fullbody.puppy.vn.upper.signature.d1ebf5f94ee1",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.base",
+      "assetKey": "fullbody.click.vn.upper.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:click",
+      "assetId": "fullbody.click.vn.upper.base.f18629d1efe4",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.happy",
+      "assetKey": "fullbody.click.vn.upper.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:click",
+      "assetId": "fullbody.click.vn.upper.happy.57e067901a00",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.sad",
+      "assetKey": "fullbody.click.vn.upper.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:click",
+      "assetId": "fullbody.click.vn.upper.sad.7457d896bc8a",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.serious",
+      "assetKey": "fullbody.click.vn.upper.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:click",
+      "assetId": "fullbody.click.vn.upper.serious.0fc86d0f4941",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.click.vn.upper.signature",
+      "assetKey": "fullbody.click.vn.upper.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:click",
+      "assetId": "fullbody.click.vn.upper.signature.70e778d50051",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.base",
+      "assetKey": "fullbody.eutteum.vn.upper.base",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.upper.base.a7f6979a225f",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.happy",
+      "assetKey": "fullbody.eutteum.vn.upper.happy",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.upper.happy.d6263bcd2127",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.sad",
+      "assetKey": "fullbody.eutteum.vn.upper.sad",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.upper.sad.fa13859e902e",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.serious",
+      "assetKey": "fullbody.eutteum.vn.upper.serious",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.upper.serious.4c5edbf8020b",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.fullbody.eutteum.vn.upper.signature",
+      "assetKey": "fullbody.eutteum.vn.upper.signature",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "actor:eutteum",
+      "assetId": "fullbody.eutteum.vn.upper.signature.8a745852d34c",
+      "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
     }
   ],
   "specialArt": {
@@ -44449,6 +48094,186 @@
     {
       "id": "product.assets.town.story-click-bond05",
       "source": "delivery:ap-vn.cg.click-bond05.e819ba482cfa"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-sol-vn-upper-base-v01",
+      "source": "delivery:fullbody.fox.vn.upper.base.a6fcc30b89eb"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-sol-vn-upper-happy-v01",
+      "source": "delivery:fullbody.fox.vn.upper.happy.1eb63c27e190"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-sol-vn-upper-sad-v01",
+      "source": "delivery:fullbody.fox.vn.upper.sad.583bfbac2035"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-sol-vn-upper-serious-v01",
+      "source": "delivery:fullbody.fox.vn.upper.serious.c6d12e594491"
+    },
+    {
+      "id": "product.art-concepts.br-character.moru-sol.moru-sol-vn-upper-signature-v01",
+      "source": "delivery:fullbody.fox.vn.upper.signature.2505dba40bfa"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-upper-base-v01",
+      "source": "delivery:fullbody.nabi.vn.upper.base.12cab5081511"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-upper-happy-v01",
+      "source": "delivery:fullbody.nabi.vn.upper.happy.35b6af6d55b1"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-upper-sad-v01",
+      "source": "delivery:fullbody.nabi.vn.upper.sad.11d3e8ac97db"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-upper-serious-v01",
+      "source": "delivery:fullbody.nabi.vn.upper.serious.10d04def2c7b"
+    },
+    {
+      "id": "product.art-concepts.br-character.nabi.nabi-vn-upper-signature-v01",
+      "source": "delivery:fullbody.nabi.vn.upper.signature.9e2bb13a69d8"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-upper-base-v01",
+      "source": "delivery:fullbody.penguin.vn.upper.base.a1f6fbccecfc"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-upper-happy-v01",
+      "source": "delivery:fullbody.penguin.vn.upper.happy.2a740cc22abd"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-upper-sad-v01",
+      "source": "delivery:fullbody.penguin.vn.upper.sad.c66dd4825520"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-upper-serious-v01",
+      "source": "delivery:fullbody.penguin.vn.upper.serious.19c827b44a01"
+    },
+    {
+      "id": "product.art-concepts.br-character.penguin.penguin-vn-upper-signature-v01",
+      "source": "delivery:fullbody.penguin.vn.upper.signature.4b1253675c6d"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-upper-base-v01",
+      "source": "delivery:fullbody.cat.vn.upper.base.bb0f129b0849"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-upper-happy-v01",
+      "source": "delivery:fullbody.cat.vn.upper.happy.48123a0b56db"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-upper-sad-v01",
+      "source": "delivery:fullbody.cat.vn.upper.sad.c41d2a17ee57"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-upper-serious-v01",
+      "source": "delivery:fullbody.cat.vn.upper.serious.91b23364c952"
+    },
+    {
+      "id": "product.art-concepts.br-character.cat.cat-vn-upper-signature-v01",
+      "source": "delivery:fullbody.cat.vn.upper.signature.7dddb2bd78fc"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-upper-base-v01",
+      "source": "delivery:fullbody.sprite.vn.upper.base.3d4521382376"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-upper-happy-v01",
+      "source": "delivery:fullbody.sprite.vn.upper.happy.2b0a0ed19651"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-upper-sad-v01",
+      "source": "delivery:fullbody.sprite.vn.upper.sad.4c4978e89b18"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-upper-serious-v01",
+      "source": "delivery:fullbody.sprite.vn.upper.serious.9d535f79c24c"
+    },
+    {
+      "id": "product.art-concepts.br-character.sprite.sprite-vn-upper-signature-v01",
+      "source": "delivery:fullbody.sprite.vn.upper.signature.c7544c9f528b"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-upper-base-v01",
+      "source": "delivery:fullbody.newt.vn.upper.base.87edb0241199"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-upper-happy-v01",
+      "source": "delivery:fullbody.newt.vn.upper.happy.7a87c9ef436e"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-upper-sad-v01",
+      "source": "delivery:fullbody.newt.vn.upper.sad.f208d64136c4"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-upper-serious-v01",
+      "source": "delivery:fullbody.newt.vn.upper.serious.8587b06ed7fb"
+    },
+    {
+      "id": "product.art-concepts.br-character.newt.newt-vn-upper-signature-v01",
+      "source": "delivery:fullbody.newt.vn.upper.signature.1ce44d3b1c23"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-upper-base-v01",
+      "source": "delivery:fullbody.puppy.vn.upper.base.946880d1d36e"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-upper-happy-v01",
+      "source": "delivery:fullbody.puppy.vn.upper.happy.c68997aaae8e"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-upper-sad-v01",
+      "source": "delivery:fullbody.puppy.vn.upper.sad.10023a07321b"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-upper-serious-v01",
+      "source": "delivery:fullbody.puppy.vn.upper.serious.04882bfb578b"
+    },
+    {
+      "id": "product.art-concepts.br-character.puppy.puppy-vn-upper-signature-v01",
+      "source": "delivery:fullbody.puppy.vn.upper.signature.d1ebf5f94ee1"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-vn-upper-base-v01",
+      "source": "delivery:fullbody.click.vn.upper.base.f18629d1efe4"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-vn-upper-happy-v01",
+      "source": "delivery:fullbody.click.vn.upper.happy.57e067901a00"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-vn-upper-sad-v01",
+      "source": "delivery:fullbody.click.vn.upper.sad.7457d896bc8a"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-vn-upper-serious-v01",
+      "source": "delivery:fullbody.click.vn.upper.serious.0fc86d0f4941"
+    },
+    {
+      "id": "product.art-concepts.br-character.click.click-vn-upper-signature-v01",
+      "source": "delivery:fullbody.click.vn.upper.signature.70e778d50051"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-vn-upper-base-v01",
+      "source": "delivery:fullbody.eutteum.vn.upper.base.a7f6979a225f"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-vn-upper-happy-v01",
+      "source": "delivery:fullbody.eutteum.vn.upper.happy.d6263bcd2127"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-vn-upper-sad-v01",
+      "source": "delivery:fullbody.eutteum.vn.upper.sad.fa13859e902e"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-vn-upper-serious-v01",
+      "source": "delivery:fullbody.eutteum.vn.upper.serious.4c5edbf8020b"
+    },
+    {
+      "id": "product.art-concepts.br-character.eutteum.eutteum-vn-upper-signature-v01",
+      "source": "delivery:fullbody.eutteum.vn.upper.signature.8a745852d34c"
     }
   ]
 }

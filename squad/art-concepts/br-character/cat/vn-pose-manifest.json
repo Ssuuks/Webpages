@@ -92,5 +92,157 @@
       "review": "VISUAL_80_SELF_REVIEW",
       "product": "vn-pose-registry"
     }
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.cat.vn.upper.base",
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-base-v01.webp",
+      "sha256": "bb0f129b0849cc667608e9a0e75f6565d2f5174fb08bedf36761387f14902ad7",
+      "bytes": 228918,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png",
+      "sourceSha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "cat-vn-upper-base-v01.png",
+      "originalPngSha256": "bf592598226745ba52fa9bbb05d92f29b992710e9f08e80c2c65f0cc6d25c87e",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        211,
+        22,
+        903,
+        1022
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.cat.vn.upper.happy",
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-happy-v01.webp",
+      "sha256": "48123a0b56dbafc30bdb916fd1d59a70e754f8782cd1edda867135329eba0137",
+      "bytes": 255652,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/cat/cat-vn-pose-happy-v01.webp",
+      "sourceSha256": "35a4e16df410f01ed6d5e39d9f5fda80fd8f1fcac39b35c1f9e5377e915f3606",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "cat-vn-upper-happy-v01.png",
+      "originalPngSha256": "1903ec04cf90d511b35c0575841116b44630d3bafa9a89f0c7898ab472972479",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        34,
+        13,
+        950,
+        1015
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.cat.vn.upper.sad",
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-sad-v01.webp",
+      "sha256": "c41d2a17ee578b2fc6ccc250a8356497a7f4ba6aa2c7238ad0e7b65f169732aa",
+      "bytes": 189198,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/cat/cat-vn-pose-sad-v01.webp",
+      "sourceSha256": "ba89a91c3afd7a607a1c5beec6d289206b58d3df11a739430a6d85e9f2f8ac28",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "cat-vn-upper-sad-v01.png",
+      "originalPngSha256": "c883148673209712fcce203e6749c30b672df642b31f6e07f80128be1bb353eb",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        248,
+        29,
+        767,
+        1015
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.cat.vn.upper.serious",
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-serious-v01.webp",
+      "sha256": "91b23364c952e5a848abe44814a932d525df483ba123b3a60b931060eb4c16c4",
+      "bytes": 242924,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/cat/cat-vn-pose-serious-v01.webp",
+      "sourceSha256": "3cb222edc8609a3b75944363cec0e7f5ffc07902e37ca6b2223e718a3455139b",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "cat-vn-upper-serious-v01.png",
+      "originalPngSha256": "d20c2d0ccbcdb52e408aa5f9fe722addea3c6f73d5f3312b230900e879faa618",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        108,
+        25,
+        932,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.cat.vn.upper.signature",
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-signature-v01.webp",
+      "sha256": "7dddb2bd78fc69e7de2bcaabd51e5bff3427385ed2ec1370ae61a98a0d6aa79c",
+      "bytes": 219538,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/cat/cat-vn-pose-signature-v01.webp",
+      "sourceSha256": "919faacf1df8b2459d4a1de074273cb0fcb6561ea106ab726540470269e6549f",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "cat-vn-upper-signature-v01.png",
+      "originalPngSha256": "5d6f54789770d0f516d98c7ed03b116e8e9396d3e3c3d3d0229d594705c45ec0",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        132,
+        27,
+        923,
+        1010
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    }
   }
 }
