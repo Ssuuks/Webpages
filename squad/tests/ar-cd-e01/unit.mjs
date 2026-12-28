@@ -59,6 +59,7 @@ test('catalog: invalid data, references and forbidden variable combinations are 
   rejects((ds, a) => { delete a('pistol').attackType; }, 'COMBINATION', 'damage without attack type');
   rejects((ds, a) => { a('warcry').attackType = 'l2attack:light'; }, 'COMBINATION', 'attack type without damage');
   rejects((ds, a) => { a('burst').burst.interval = S(0); }, 'COMBINATION', 'burst without interval');
+  rejects((ds, a) => { a('pistol').burst.reaim = true; }, 'COMBINATION', 'single/forward shot cannot opt into target burst reaim');
   rejects((ds, a) => { delete a('sniper').targeting.select; }, 'COMBINATION', 'target without select');
   rejects((ds, a) => { a('laser').shape = { kind: 'circle', radius: M(2), maxTargets: 3 }; }, 'COMBINATION', 'forward circle');
   rejects((ds, a) => { a('pistol').volley = { count: 1, spreadDeg: 10 }; }, 'COMBINATION', 'single volley spread');

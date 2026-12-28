@@ -21,6 +21,8 @@ C01 경보는 L20·28·38·43·50·60·70·80·90·100·105·110 승리 뒤 순�
 
 직접 방어에서는 밤 행렬에 홀린 주민이 적 사이에 섞여 걸어온다(<!--fact:raid.folk-->4무리, 한 무리는 시작 병력의 10%(2명 이상)<!--/fact-->). 부대가 그쪽에 서 있으면 합류하고, 지나치면 마을로 들어간다. 놓쳐도 손해가 없고 표적도 아니다. 막으면 그날 걸어온 주민 모두가 새 주민이 된다(`raidFolk`, 자동 방어는 70%). 차례는 `planFolk`, 합류는 `folkRunner`가 정한다. 감시탑·기관총탑·박격포의 공격력은 시작 병력에 비례한다(`perTroop`). 수비대는 원정대와 별도다. 방향은 [방어전 개편](../../../../defense-remaster/RESCUE-JOIN.md)이 정한다.
 
+방어 대장 고정 Lv3 기준, 쪽지는 시설 공격 ×1.40 및 출격 시 시설 내구도 ×1.50(명시 내구도가 있는 공병 목책 제외), 5초 스킬 동안 시설 공격 추가 ×1.95다. 자체 병력 피해 감소는 추가하지 않았다. 짤랑은 주민 무리를 맞이해 얻는 전투 병력 ×1.35, 스킬 증원 ×1.55다. 주민의 마을 합류 인원이나 정산 보상은 바뀌지 않는다. 시설 자체 공격력·해금·비용은 변화 없음.
+
 ## 원본
 
 - [assets/defense.js](../../../../../assets/defense.js)
@@ -29,6 +31,7 @@ C01 경보는 L20·28·38·43·50·60·70·80·90·100·105·110 승리 뒤 순�
 - [assets/raidview.js](../../../../../assets/raidview.js)
 - [assets/domain/defense.js](../../../../../assets/domain/defense.js)
 - [assets/battle/raid-session.js](../../../../../assets/battle/raid-session.js)
+- [assets/catalog/battle-allies.js](../../../../../assets/catalog/battle-allies.js)
 - [assets/battle/facilities.js](../../../../../assets/battle/facilities.js)
 
 ## 관련 객체
