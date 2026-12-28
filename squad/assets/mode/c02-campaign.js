@@ -4,7 +4,7 @@ export {C02_LEVELS};
 import {chapterStageCandidates} from './chapter-stages.js';
 import {prepareDonorLevel,levelTag,levelTagInfo} from '../core.js';
 import {mainStoryLevel} from '../battle/campaign-session.js';
-import {tuneC02Stage,C02_MAP_TYPES,C02_CHASED,C02_START,c02BossAttack} from './c02-balance.js';
+import {tuneC02Stage,C02_MAP_TYPES,C02_CHASED,C02_START,c02BossAttack,reuseC02Foes} from './c02-balance.js';
 import {mapRecipe,buildMap,sendChasers} from './map-types.js';
 
 export const C02_STAGES=Object.freeze(C02_REGIONS.flatMap(region=>chapterStageCandidates(region,region.start-1,{finaleBossId:C02_FINAL_BOSS})));
@@ -35,5 +35,6 @@ export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   // reidentifying it. Never replay a C01 scope check against C02 progress.
   const donor=structuredClone(mainStoryLevel(prepareDonor(profile.sourceLevel,1)));
   const made=tuneC02Stage(identity(donor));
-  return C02_CHASED.has(L)?sendChasers(made):made;
+  // Preserve the approved chase wave exactly before replacing the remaining ordinary donor.
+  return reuseC02Foes(C02_CHASED.has(L)?sendChasers(made):made);
 }
