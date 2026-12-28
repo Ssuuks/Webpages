@@ -468,7 +468,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     center.textContent=centered?frame.text:'';
     // A voice heard without a body (the night broadcast): its colour marks it, and the log keeps its name.
     const heard=centered&&frame.who!=='narr';
-    center.style.color=heard?color(frame.who)||'':'';
+    center.classList.toggle('heard',heard);center.style.color=heard?color(frame.who)||'':'';
     center.classList.toggle('blackout',frame?.blackout??(!!frame?.text&&!frame?.emphasis));
     center.classList.toggle('impact',!!frame?.emphasis);
     root.classList.toggle('vn-centered',centered);

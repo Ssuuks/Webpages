@@ -110,6 +110,7 @@
 .vn-caption:not([hidden]){position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:8%;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;color:white;text-shadow:0 2px 6px #000,0 0 14px #000;font-size:clamp(1rem,4.3vw,1.18rem);cursor:pointer}
 .vn-caption.blackout{background:black}
 .vn-caption.impact{font-weight:900;font-size:clamp(1.55rem,7.5vw,2rem)}
+.vn-caption.heard{background:linear-gradient(to bottom,transparent 24%,#0a0618d9 42%,#0a0618d9 58%,transparent 76%);font-weight:600;font-size:clamp(1.1rem,5vw,1.4rem);text-wrap:balance}
 .vn.vn-centered .vn-text{visibility:hidden}
 
 /* Static portrait shots, independent of zoom animations and reduced motion. */
