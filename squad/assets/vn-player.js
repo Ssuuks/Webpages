@@ -212,6 +212,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     if (!src) return;
     const img = document.createElement('img');
     img.alt=''; img.className=className; img.decoding='async';
+    if(typeof key==='string'&&key.startsWith('upper:')&&src!==fallback)img.classList.add('vn-upper-native');
     const rendition = motionKey && resolve(motionKey);
     const motion = allowMotion() && (typeof rendition==='string' ? rendition : rendition?.animated);
     const sheet = allowMotion() && rendition?.sheet;
@@ -247,7 +248,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     }
     img.onerror=()=>{
       if(motion && img.getAttribute('src')===motion){img.src=src;return;}
-      if(fallback && img.getAttribute('src')!==fallback){img.src=fallback;return;}
+      if(fallback && img.getAttribute('src')!==fallback){img.classList.remove('vn-upper-native');img.src=fallback;return;}
       img.remove();
     };
     img.src=(sheet?src:motion) || src;
@@ -466,6 +467,9 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     const presented=quiet?{...frame,who:'narr'}:frame;
     center.hidden=!centered;
     center.textContent=centered?frame.text:'';
+    // A voice heard without a body (the night broadcast): its colour marks it, and the log keeps its name.
+    const heard=centered&&frame.who!=='narr';
+    center.classList.toggle('heard',heard);center.style.color=heard?color(frame.who)||'':'';
     center.classList.toggle('blackout',frame?.blackout??(!!frame?.text&&!frame?.emphasis));
     center.classList.toggle('impact',!!frame?.emphasis);
     root.classList.toggle('vn-centered',centered);
@@ -485,7 +489,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     playEffects();
     const scope=JSON.stringify([a?.occurrenceId,a?.sessionId]);
     if(scope!==logScope){stopAuto();logScope=scope;seen.clear();if(!log.hidden)toggleLog(false);}
-    if(frame&&shown&&!seen.has(key))seen.set(key,{name:speakerName,text:shown,accent:speaker.style.getPropertyValue('--accent'),centered,impact:centered&&frame.emphasis});
+    if(frame&&shown&&!seen.has(key))seen.set(key,{name:heard?safeName(frame.who):speakerName,text:shown,accent:speaker.style.getPropertyValue('--accent'),centered,impact:centered&&frame.emphasis});
     logButton.disabled=!seen.size||pending;
     const choices=frame?.options??[], answered=a?.recordedChoice;
     options.replaceChildren();

@@ -157,7 +157,7 @@ test('AB06 timed power, field skip and reinforcement',()=>{
   const cat=make({loadout:{hero:'bhero:cat'}});
   run(cat,1500);run(cat,1,{skill:true});assert.equal(cat.state().forces.hero.uses,1);
   const puppy=make({loadout:{hero:'bhero:puppy'}});
-  run(puppy,1500);run(puppy,1,{skill:true});
+  run(puppy,1700);run(puppy,1,{skill:true});   // APPROVED-DIFF (2026-12-28, user: "짤랑 28초+상자·철창 충전"): 14 s -> 28 s
   assert.equal(puppy.state().squad.n,11);   // 8% of 10 troops, at least oneassert.equal(puppy.state().squad.pool,0);
 });
 test('AB07 medic, Bori and support share one loss pool; no heal-generated reinforcement',()=>{
@@ -326,7 +326,7 @@ for (const h of heroes) test('HR production '+h+' basic damages a live target, l
  assert.ok(damage(lo)>0,JSON.stringify(lo.l2view().ledger()));assert.ok(damage(hi)>damage(lo));
  assert.equal(hi.state().forces.hero.uses,0);
  const b=make({loadout:{hero:id,kitLevels:{[id]:10},...(h==='click'?{referenceTroops:20}:{})}});
- run(b,1380);
+ run(b,h==='puppy'?1700:1380);   // 짤랑 charges in 28 s (2026-12-28)
  const before=b.state().squad.n, cues=run(b,1,{skill:true});
  assert.equal(b.state().forces.hero.uses,1);
  assert.ok(cues.some(c=>c.kind==='allied'&&c.what==='skill'&&c.ok));
@@ -459,6 +459,18 @@ test('HR2 fixed erosion area pulls toward area center, clamps, respects immunity
   assert.ok(s.entity(a).hp<100);assert.equal(s.entity(boss).hp,100);
   assert.equal(s.pending().length,0);
 });
+// 2026-12-28: 방울의 포격 요청은 1초 뒤에 떨어진다. 쏜 순간의 자리를 겨누면 걸어 내려오는 보스와 적이 이미 지나가 한 발도 안 맞았다.
+test('the radio barrage lands where a walking target will be; a standing one is still hit in place',()=>{
+  for(const speed of [.01,3,5]){
+    const b=createBattle({content:C,config:{runId:'lead',seed:7,squad:'bsquad:main',stage:{speed:0,rows:[],foes:[{...post,z:26,speed,hp:1e6}],props:[],window:{ahead:90,back:4}},
+      mode:{win:'none'},initial:{heroCharge:100},loadout:{hero:'bhero:penguin',specials:[],facilities:[],specialCap:4}}});
+    run(b,30);
+    const cues=[...run(b,1,{skill:true}),...run(b,120)];
+    assert.ok(cues.some(c=>c.kind==='allied'&&c.what==='skill'&&c.ok),'no cast at '+speed);
+    const hits=cues.filter(c=>c.kind==='heroSkillVfx'&&c.phase==='hit').length;
+    assert.equal(hits,6,'speed '+speed);
+  }
+});
 test('HR2 personal impact does not mutate shared 10% rider; newt and click use forward area knockback',()=>{
   const personal=C.l2.require('l2effect','l2effect:ally-personal-impact').data;
   const shared=C.l2.require('l2effect','l2effect:ally-knockback').data;
@@ -521,10 +533,10 @@ test('Iseul and Jjallang join notes match their current sortie skills', async ()
   const iseul = joinCombatNotes('sprite', 1);
   assert.equal(iseul.skill, '적이 몰린 곳을 공격 · 일반 적 2초 발 묶임 (공격 가능) · 스킬 충전 16초');
   assert.match(iseul.passive, /길의 위험물에 잃는 병력 −50%/);
-  assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*14초/);
+  assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*스킬 충전 28초$/);   // APPROVED-DIFF (2026-12-28): 14 s -> 28 s
   assert.match(joinCombatNotes('puppy', 10).skill, /지금 병력의 19.7% 즉시/);
   assert.match(joinCombatNotes('puppy', 1).passive, /병력 \+65%/);
-  assert.equal(joinCombatNotes('bori', 1), null);
+  assert.match(joinCombatNotes('bori', 1).skill, /전투 손실 즉시 회복.*공격력 ×6/);
 });
 
 test('Moru receipt shares the detail skill shout and describes the live kit', async () => {
@@ -540,7 +552,7 @@ test('Moru receipt shares the detail skill shout and describes the live kit', as
   assert.equal(joinCardQuote(bonded, 'fox'), leadSkillShout(bonded, 'fox'));
   assert.equal(joinCardQuote(fresh, 'mungchi'), HEROES.mungchi.line);
   const first = joinCombatNotes('fox', 1);
-  assert.equal(first.skill, '앞의 적 밀치기 · 3초간 충돌 손실 −45% · 스킬 충전 15초');
+  assert.equal(first.skill, '앞의 적 4m 밀치기 · 3초간 충돌로 잃는 병력 −45% · 스킬 충전 15초'); // APPROVED-DIFF #749: counter knockback 2m → 4m.
   assert.match(first.passive, /5% 확률로 피해 2배/);
   assert.equal(first.supportName, '대장 화력');
   assert.match(first.support, /대장 공격력 \+10%/);

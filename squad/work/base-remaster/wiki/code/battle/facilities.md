@@ -10,7 +10,7 @@ CD-E04/E05-C BD — raid/defence facilities (CD-E03 §7.5, E03-C): 8 kinds from 
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `absorbLoss` | 공개 |  | BS loss stage 4 (§7.1): a contact unit's whole soldiers k first meet READY barricades in loadout order… |
+| `absorbLoss` | 공개 |  | BS loss stage 4 (§7.1): a contact unit's whole soldiers k first meet READY barricades, the ones that can be… |
 | `attackOf` |  |  |  |
 | `baseAttack` |  |  | Base attack: the floor, or perTroop x squad start N when that is larger (same start the 'troops' durability… |
 | `breakFac` |  |  |  |

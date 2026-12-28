@@ -45,22 +45,39 @@ test('research choice pending lock, rejection, committed refresh',async()=>{
 test('village defence: building, promoting and picking squads lock while saving, show refusals and refresh',async()=>{
  const {document,get}=dom(),p=port();
  const squad=(id,cls,grade=1)=>({id,cls,grade}),d={coins:1000,parts:50,fort:{fac:{}},guard:{units:[squad('u1','sniper'),squad('u2','medic')],bp:{}},deck:{}};
- const CLASS={sniper:{id:'sniper',name:'저격조',what:''},medic:{id:'medic',name:'의무조',what:''}},FACS=[{id:'tower',name:'탑',direct:''}];let out=['u1'],due={c:1,k:1,L:5};
+ const CLASS={sniper:{id:'sniper',name:'저격조',what:''},medic:{id:'medic',name:'의무조',what:''}},FACS=[{id:'tower',name:'탑',direct:''}];let out=['u1'],due={c:1,k:1,L:5},lead='a',fall=null,gone=0;const asked=[],went=[];
  const canvas=()=>Object.assign(document.createElement(),{getContext:()=>({drawImage(){}})});
- const create=load('raidview.js','createRaidView',{document,...textKit,WHO:{},RAID_GATES:'',RAID_LINES:{sheet:{},boss:[]},SCENES:[],Image:class{addEventListener(){}},raidGateTile:()=>[0,0,1,1],townStageInfo:()=>({n:1}),townPop:()=>300,guardN:()=>30,guardGear:()=>1,baseB:()=>1,
+ const create=load('raidview.js','createRaidView',{document,heroLvOf:()=>5,trainingCombatNotes:()=>({skill:'시설 강화',skillName:'테스트'}),...textKit,WHO:{},RAID_GATES:'',RAID_LINES:{sheet:{},lost:{},boss:[]},SCENES:[],Image:class{addEventListener(){}},raidGateTile:()=>[0,0,1,1],townStageInfo:()=>({n:1}),townPop:()=>300,guardN:()=>30,guardGear:()=>1,baseB:()=>1,
   CLASSES:Object.values(CLASS),CLASS,classOpen:()=>true,classReward:()=>[],GUARD:{reward:{}},BLUEPRINTS:[],BP:{},RAID_CHUNK_NAME:{},raidInfo:()=>({name:'거구',what:'',lead:'',plan:[],region:0}),raidDue:()=>due,guardOn:()=>true,unitSlots:()=>1,unitsOut:x=>x.guard.units.filter(u=>out.includes(u.id)),guardReady:()=>({n:30}),hasScout:()=>false,raidReward:()=>({coin:1,parts:1}),
-  autoCalc:()=>({p:.7}),autoOpen:()=>true,autoWhy:()=>'',autoCost:()=>50,sideReward:()=>({coin:1,parts:1}),raidOpts:()=>({}),raidTwistInfo:()=>null,raidKinds:()=>({good:[]}),unitGood:()=>false,facLv:x=>x.fort.fac.tower|0,facCost:x=>x.fort.fac.tower?null:{lv:1,coin:100,parts:0,bpOk:true},facUnlocked:()=>true,squadCost:(x,u)=>({lv:u.grade+1,coin:200,parts:10,bpOk:true}),FACS,FAC:{tower:FACS[0]},syncDefense:()=>false,FACILITY_UNLOCK:{},FACILITY_C02_REWARD:{},defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:canvas});
+  autoCalc:()=>({p:.7}),autoOpen:()=>true,autoWhy:()=>'',autoCost:()=>50,sideReward:()=>({coin:1,parts:1}),raidOpts:()=>({}),raidTwistInfo:()=>null,raidKinds:()=>({good:[]}),unitGood:()=>false,facLv:x=>x.fort.fac.tower|0,facCost:x=>x.fort.fac.tower?null:{lv:1,coin:100,parts:0,bpOk:true},facUnlocked:()=>true,squadCost:(x,u)=>({lv:u.grade+1,coin:200,parts:10,bpOk:true}),FACS,FAC:{tower:FACS[0]},syncDefense:()=>false,RAID:{breach:{}},buildRaid:()=>({foes:[]}),breachLimit:()=>13,MATES:{a:{name:'가'},b:{name:'나'}},guardLead:()=>lead,raidFall:()=>fall,goneFolk:()=>gone,rescueCost:()=>300,FACILITY_UNLOCK:{},FACILITY_C02_REWARD:{},defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:canvas});
  get('rdGate').getContext=()=>({drawImage(){}});
- const view=create({data:()=>d,defense:p.send,purchaseFacility:async(id,lv)=>{const r=await p.send({type:'build-facility',id,expectedLv:lv});return r.ok?{ok:true,lv:1}:r;},storyFirst:async()=>{},sfx:p.sfx,toast:p.toast,open(){},goTitle(){},panels(){},story:{},settleAuto:p.send,start(){throw Error('launch during pending');},withWriter:f=>f()});
+ const successes=[];
+ const view=create({data:()=>d,success:t=>successes.push(t),defense:p.send,purchaseFacility:async(id,lv)=>{const r=await p.send({type:'build-facility',id,expectedLv:lv});return r.ok?{ok:true,lv:1}:r;},storyFirst:async()=>{},sfx:p.sfx,toast:p.toast,open(){},goTitle(){},returnTown:()=>went.push(1),leads:()=>['a','b'],faceEl:()=>document.createElement('i'),confirm:(title,text,label,fn)=>asked.push({title,text,fn}),panels(){},story:{},settleAuto:p.send,start(){throw Error('launch during pending');},withWriter:f=>f()});
  view.openSheet();const root=get('rdBody'),btn=t=>button(root,t),picks=()=>walk(root).filter(e=>e.className==='rd-pick');
  btn('짓기').click();btn('짓기').click();btn('2등급으로').click();get('rdGo').click();get('rdAuto').click();
  assert.deepEqual(p.calls,[{type:'build-facility',id:'tower',expectedLv:0}]);assert.ok(btn('짓기').disabled&&btn('2등급으로').disabled&&get('rdGo').disabled&&get('rdAuto').disabled);
  p.resolve({ok:false,why:'STALE'});await flush();assert.ok(p.messages.includes('STALE'));assert.equal(btn('짓기').disabled,false);
- btn('짓기').click();d.fort.fac.tower=1;p.resolve({ok:true});await flush();assert.ok(p.messages.some(x=>x.startsWith('탑 1단계!')));assert.ok(!walk(root).some(e=>e.textContent==='짓기'));
+ btn('짓기').click();d.fort.fac.tower=1;p.resolve({ok:true});await flush();assert.deepEqual(successes,['탑 1단계!']);assert.deepEqual(p.messages,['STALE']);assert.ok(!walk(root).some(e=>e.textContent==='짓기'));
  btn('2등급으로').click();await flush();assert.deepEqual(p.calls.at(-1),{type:'promote',uid:'u1',expectedGrade:1});p.resolve({ok:true});await flush();
  const n=p.calls.length;picks()[1].click();assert.equal(p.calls.length,n,'one place: the other squad steps back first');
  picks()[0].click();assert.deepEqual(p.calls.at(-1),{type:'set-team',uids:[]});out=[];p.resolve({ok:true});await flush();
  picks()[1].click();assert.deepEqual(p.calls.at(-1),{type:'set-team',uids:['u2']});out=['u2'];p.resolve({ok:true});await flush();assert.equal(picks()[1].attrs['aria-pressed'],'true');
+ // The defence captain is its own choice; the same one again asks for nothing.
+ const leads=()=>walk(root).filter(e=>e.className==='rd-lead');let at=p.calls.length;
+ leads()[0].click();assert.equal(p.calls.length,at);leads()[1].click();assert.deepEqual(p.calls.at(-1),{type:'set-lead',id:'b'});lead='b';p.resolve({ok:true});await flush();assert.equal(leads()[1].attrs['aria-pressed'],'true');
+ // Lost: two ways on, both with their outcome. Retry only opens the preparation; accepting asks once more and sends one command.
+ assert.equal(walk(root).some(e=>e.className==='rd-accept'),false,'no way out before a defeat');
+ get('rdAuto').click();fall={c:1,k:1,n:2,how:'auto',gone:15};p.resolve({ok:true,won:false,p:.7,fall});await flush();
+ assert.deepEqual(['rrAgain','rrAccept','rrGuard','rrTown'].map(id=>get(id).hidden),[false,false,true,true]);assert.match(get('rrAcceptS').textContent,/15명/);
+ const said=walk(get('rrBody')).map(e=>e.textContent).join('|');assert.match(said,/잃는 것 없음/);assert.match(said,/300명 중 15명이 끌려감/);
+ at=p.calls.length;get('rrAgain').click();assert.equal(p.calls.length,at,'retry writes nothing');assert.ok(walk(root).some(e=>e.className==='rd-accept'),'the choice waits in the preparation too');
+ get('rrAccept').click();assert.equal(p.calls.length,at);const yes=asked.at(-1).fn;yes();yes();yes();
+ assert.deepEqual(p.calls.slice(at),[{type:'accept-loss',c:1,k:1,n:2}]);assert.ok(get('rrAccept').disabled&&get('rrAgain').disabled);
+ due=null;fall=null;gone=15;p.resolve({ok:true});await flush();assert.equal(went.length,1);yes();assert.equal(went.length,1);
+ p.resolve({ok:false,code:'STALE'});await flush();assert.equal(went.length,2,'a stale answer goes home without a second loss');assert.equal(p.messages.at(-1),'이미 끝난 행렬이에요');
+ // Everyone taken away stays on top of every panel until they are fetched.
+ view.openSheet();btn('구하러 다녀오기').click();btn('구하러 다녀오기').click();assert.deepEqual(p.calls.at(-1),{type:'rescue-folk',expected:15});assert.equal(p.calls.filter(c=>c.type==='rescue-folk').length,1);
+ gone=0;p.resolve({ok:true});await flush();assert.equal(walk(root).some(e=>e.textContent==='구하러 다녀오기'),false);
 });
 
 test('mate leader cannot support itself; growth, lineup and dispatch use committed state',async()=>{
@@ -69,16 +86,16 @@ test('mate leader cannot support itself; growth, lineup and dispatch use committ
  const ids=['a','b','c','locked-hero'],MATES=Object.fromEntries(ids.map(id=>[id,{name:id,kind:'동료',lead:true,sup:true,joinText:'레벨 30을 깨면 합류'}]));
  const HEROES=Object.fromEntries(ids.map(id=>[id,{skill:{name:'skill',text:()=>''},passive:{name:'passive',text:()=>''}}]));
  const PETS=Object.fromEntries(ids.map(id=>[id,{text:()=>''}]));
- const create=load('matesview.js','createMatesView',{document,c02RewardLevel,heroBasicStats,joinCombatNotes,trainingCombatNotes:()=>({support:''}),statFormat,MATES,MATE_IDS:ids,HEROES,PETS,BIOMES:[{name:'사막'}],CAPS:{heroFinal:10},STAR_MAX:5,STAR_TRAIT:{first:{star:2,charge:0.5},quick:{star:3,cd:0.8}},CALL:{parts:10,pack:{coins:50,parts:10,per:2},sig:3,pick:5},PET_SLOTS:[0,100,200],heroCost:()=>100,heroLvOf:(x,id)=>x.lv[id],mateOf:(x,id)=>x.mates[id],joined:(x,id)=>!!x.mates[id],canLead:(x,id)=>!!x.mates[id],canSup:(x,id)=>!!x.mates[id],supLv:()=>1,nextStep:()=>({k:'star',to:2,cost:5}),sigLeft:()=>5,callOdds:()=>1/3,packLeft:()=>2,resPct:()=>({}),isAway:(x,id)=>x.send.some(t=>t.id===id),pityOf:()=>10,radioMemberIds:()=>ids,deckIds:x=>[x.deck.lead,...x.deck.sup],MATE_LINES:{},bondInfo:()=>null,pairLine:()=>null,shoutOf:()=>'',sendInfo:x=>({out:x.send,slots:2,open:true,can:ids.filter(id=>x.mates[id]&&id!==x.deck.lead&&!x.deck.sup.includes(id)&&!x.send.some(t=>t.id===id)),lands:[{name:'사막',to:0,loops:1,coin:300,sig:2,parts:0.3,deco:0.2,left:2}]})});
+ const create=load('matesview.js','createMatesView',{document,sendOpen:()=>true,c02RewardLevel,heroBasicStats,joinCombatNotes,trainingCombatNotes:()=>({support:'',skill:'',passive:''}),starPetLv:star=>2*star,statFormat,MATES,MATE_IDS:ids,HEROES,PETS,BIOMES:[{name:'사막'}],CAPS:{heroFinal:10},STAR_MAX:5,STAR_TRAIT:{first:{star:2,charge:0.5},quick:{star:3,cd:0.8}},CALL:{parts:10,pack:{coins:50,parts:10,per:2},sig:3,pick:5},PET_SLOTS:[0,100,200],heroCost:()=>100,heroLvOf:(x,id)=>x.lv[id],mateOf:(x,id)=>x.mates[id],joined:(x,id)=>!!x.mates[id],canLead:(x,id)=>!!x.mates[id],canSup:(x,id)=>!!x.mates[id],supLv:()=>1,nextStep:()=>({k:'star',to:2,cost:5}),sigLeft:()=>5,callOdds:()=>1/3,packLeft:()=>2,resPct:()=>({}),isAway:(x,id)=>x.send.some(t=>t.id===id),pityOf:()=>10,radioMemberIds:()=>ids,deckIds:x=>[x.deck.lead,...x.deck.sup],MATE_LINES:{},bondInfo:()=>null,pairLine:()=>null,shoutOf:()=>'',sendInfo:x=>({out:x.send,slots:2,open:true,can:ids.filter(id=>x.mates[id]&&id!==x.deck.lead&&!x.deck.sup.includes(id)&&!x.send.some(t=>t.id===id)),lands:[{name:'사막',to:0,loops:1,coin:300,sig:2,parts:0.3,deco:0.2,left:2}]})});
  let petOpen=false;
  const view=create({data:()=>d,roster:p.send,village:p.send,sfx:{...p.sfx,buy(){},join(){}},toast:p.toast,renderTitle(){},faceEl:()=>document.createElement(),compact:String,petOpen:()=>petOpen,pickingForCard:()=>false,pickForCard:()=>false,heroLimit:()=>({cap:10}),seed:()=>7});
  // Before the first ending, a locked slot is an informational click only.
  view.setView('b');view.renderHouse();
- const deck=get('heroDeck');assert.equal(deck.children[1].children.at(-1).textContent,'1장 엔딩 필요');
- deck.children[1].click();assert.match(p.messages.at(-1),/1장 엔딩/);
+ const deck=get('heroDeck');assert.equal(deck.children[1].children.at(-1).textContent,'2장 시작 필요');
+ deck.children[1].click();assert.match(p.messages.at(-1),/2장 시작/);
  deck.children[2].click();assert.match(p.messages.at(-1),new RegExp('2장 레벨 '+c02RewardLevel('slot2')));
  deck.children[3].click();assert.match(p.messages.at(-1),new RegExp('2장 레벨 '+c02RewardLevel('slot3')));
- assert.equal(p.calls.length,0);assert.ok(walk(get('heroDetail')).some(e=>e.textContent==='지원: 1장 엔딩 필요'&&e.disabled));
+ assert.equal(p.calls.length,0);assert.ok(walk(get('heroDetail')).some(e=>e.textContent==='지원: 2장 시작 필요'&&e.disabled));
  petOpen=true;
  // Stale selection and even a stale deck slot must not reveal unjoined identities.
  view.setView('locked-hero');d.deck.sup=['locked-hero'];view.renderHouse();

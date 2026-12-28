@@ -23,7 +23,7 @@ const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   const d = ctx.def(defId);
   const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, r: d.r,
-    attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: (instance.speed ?? d.speed) * (d.moveScale ?? 1), killable: true, displaceable: true, hittable: true, guidance: 'full',
+    attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: (instance.speed ?? d.speed) * (d.moveScale ?? 1), killable: true, displaceable: d.pushable !== false, hittable: true, guidance: 'full',
     abilities: [{ ability: d.contact.ability, auto: false }, ...(d.move?.ability !== undefined ? [{ ability: d.move.ability, auto: false }] : []),
       ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
   const id = ctx.newId();
@@ -73,6 +73,7 @@ export function verifyFoeExtras(need, ctx, f, e, d) {
     need(Math.abs(f.grow.z - e.z) <= w.ahead + w.back, at + '.grow.z', 'roll start near the body');
     need(e.r >= d.r - 1e-9 && e.r <= d.grow.r + 1e-9, at + '.grow', 'size between start and full');
   }
+  need(f.past === undefined || f.past === true && ctx.cfg.mode.breach !== undefined, at + '.past', 'crossed a defence line');
   if (f.recoil === undefined) return;
   const boss = ctx.st.foes.boss, p = boss && only(f.recoil, 'damage,pat,within') ? ctx.def(boss.def).patterns[f.recoil.pat] : null;
   need(!!p?.recoil && p.foe === f.def && f.recoil.within === p.recoil.within && Number.isFinite(f.recoil.damage) && f.recoil.damage > 0 && f.recoil.damage <= MAX_MAGNITUDE, at + '.recoil', 'recoil of a boss pattern');
@@ -252,6 +253,20 @@ export function consumeAndCull(ctx) {
       if (e) ctx.drop(f.l2);
     }
   }
+}
+/** Defence line: foes that walked `depth` m behind the squad this tick, each reported once. A foe that bit the squad is
+ *  consumed on contact and never gets here, so contact loss and a breach cannot both come from one foe. Bodies a boss
+ *  throws are its attack (their gaps are the dodge) and do not count. The foe walks on until the window drops it. */
+export function crossLine(ctx, depth) {
+  const out = [], line = ctx.st.squad.z - depth;
+  for (const f of ctx.st.foes.active) {
+    if (f.past || f.bit || f.origin === 'summon') continue;
+    const e = ctx.l2.body(f.l2);
+    if (!e || !e.alive || e.z >= line) continue;
+    f.past = true;
+    out.push({ def: f.def, x: e.x, z: e.z });
+  }
+  return out;
 }
 /** L2 kill of an active foe/boss (ev: the L2 kill event with its death point x/z, E05-B P2-1). Forgets the record and
  *  returns { boss, payloads } built now from the immutable death data (no L2 id inside), or null. */

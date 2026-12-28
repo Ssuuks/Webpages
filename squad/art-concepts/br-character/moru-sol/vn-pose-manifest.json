@@ -92,5 +92,157 @@
       "review": "VISUAL_80_SELF_REVIEW",
       "product": "vn-pose-registry"
     }
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.fox.vn.upper.base",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-base-v01.webp",
+      "sha256": "a6fcc30b89eb83aad9f20de2d73d5795db0049494659ffe3e966399160ba9096",
+      "bytes": 176702,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v07-transparent.png",
+      "sourceSha256": "35173ad3182f65210d200a2e5e7841c0a0a15d924c2aaae59814720617575359",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "moru-base-upper-hires.png",
+      "originalPngSha256": "0e9f29365f7f9101d1a53626963da70af46fff54dae0afa40e1598eef78e26a8",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        169,
+        79,
+        916,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.fox.vn.upper.happy",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-happy-v01.webp",
+      "sha256": "1eb63c27e190ceae5839009888183a793a6baf40990120caeb75d00311f5e697",
+      "bytes": 172176,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-happy-v01.webp",
+      "sourceSha256": "7b6556b7a8dbf241423cf47a2a89f265eb1dd1098d0e419843c37c413300e835",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "moru-happy-upper-hires.png",
+      "originalPngSha256": "28d5133be67a78be94d7c16d69b318c5b4c87d9ff824e35a02f557852a2301f3",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        188,
+        80,
+        873,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.fox.vn.upper.sad",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-sad-v01.webp",
+      "sha256": "583bfbac2035fd74457d96d5fd4eb7adda1356acb5b94c537e21a9b253cf022c",
+      "bytes": 152882,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-sad-v01.webp",
+      "sourceSha256": "394336d5bcf2ec154d37f48d87cf7961864dc60ebdea2d7f51deb9d6d9f436fc",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "moru-sad-upper-hires.png",
+      "originalPngSha256": "d1fd3450dddb3df85f625cb85df861de61b7f0dd905456667ee4c41191924548",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        218,
+        77,
+        794,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.fox.vn.upper.serious",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-serious-v01.webp",
+      "sha256": "c6d12e59449123137e164405d06ee46ed8a96585243dac084e57b4205f909975",
+      "bytes": 200482,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-serious-v01.webp",
+      "sourceSha256": "554f2b1c0955b59db39eb2e760cfc75e84b5bf11fd8bf93b6a2e9ba598d1afcc",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "moru-serious-upper-hires.png",
+      "originalPngSha256": "4d2f228a02986c86eeb2d308927884dc6e478fd0a17da615a98a1c024a4b8570",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        125,
+        78,
+        883,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.fox.vn.upper.signature",
+      "path": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-upper-signature-v01.webp",
+      "sha256": "2505dba40bfa70356c33ed7f1a9b9ced806af8f2e574fc19f412c80802fcb4d0",
+      "bytes": 192536,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/moru-sol/moru-sol-vn-pose-signature-v01.webp",
+      "sourceSha256": "ca19fde9056b1789b1ebf1f65b37462de130dc99922ac123bcfc95db76366720",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "moru-signature-upper-hires.png",
+      "originalPngSha256": "8379f28312e1c5707dfd8f4440c3368286278d921baf55a7525f0c3cf9a98ab2",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        114,
+        80,
+        960,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    }
   }
 }

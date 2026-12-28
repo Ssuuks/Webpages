@@ -51,8 +51,8 @@ export function defaults() {
     parts: 0,                        // 부품(알이 나오던 자리)
     call: { pity: 0, pick: 0, packDay: -1, packN: 0 },   // 무전탑: 천장 셈 · 고르는 신호(아직 안 준 것) · 부품 꾸러미를 산 날 · 그날 산 수
     /* 밤 행렬 · 수비대(guard.js): guard는 첫 경보에 생긴다(그 전에는 null). 병력 · 장비는 저장하지 않고 주민 수와 시설에서 셈한다 */
-    guard: null,                     // { units: [{ id, cls, grade 1~3, out 함께 나감 }], open: [합류한 분대], uid }
-    raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0 },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'auto' | 'pass'), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 구한 주민
+    guard: null,                     // { units: [{ id, cls, grade 1~3, out 함께 나감 }], open: [합류한 분대], uid, lead? 방어전 대장(없으면 편성의 대장) }
+    raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0 },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'auto' | 'lost' 피해 감수 | 'pass', fall? 마지막으로 진 방어, gone? 끌려간 주민), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 구한 주민
     fort: { fac: {} },               // 방어 시설: 시설id → 단계, gift(감시탑을 받았다)
     bond: {},                        // 인연(STORY.md 10.2 — bond.js): 동료id → { p 점수, s 알림을 낸 단계, t 광장에서 누른 날, q 들은 모닥불 수 }. 합류한 동료만
     quest: {},                       // 현장 의뢰(STORY.md 10.1 — quest.js): 2회차에서 이룬 레벨 → 1(현장 노트)
@@ -113,6 +113,12 @@ export function endlessUnlocks(d, stageMax = 1) {
   else if (unl >= 3) { const id = RELIC_IDS.find((r) => !relics.includes(r)); if (id) next = { relic: id, kings: RELICS[id].kings }; }
   return { unl, flame: ended >= 2, relics, next };
 }
+/* 무한모드 출격 자체는 2장 엔딩 뒤 소개 장면을 보면 열린다(2026-12-28 사용자 결정). 위 단계표는 그 안에서 무엇이 나오는지만 정한다 */
+export const ENDLESS_SCENE = 'narrative-scene:c2_unlock_endless';
+/** 무한모드를 소개할 때가 됐는지 본다(2장 엔딩 뒤). */
+export const endlessReady = (d) => (d.endSeen | 0) >= 2;
+/** 무한모드로 출격할 수 있는지 본다. */
+export const endlessEntered = (d) => endlessReady(d) && !!d.story?.seen?.includes(ENDLESS_SCENE);
 /* 72절: 무한모드가 아는 것(B1 — 2회차의 그 레벨을 깨야 무한모드에도 나온다). 2회차를 다 깼으면(끝낸 회차 2 이상) null = 다 안다(예전 무한모드 그대로).
    아니면 { id: true } — 2회차에서 깬 레벨(1..maxL−1)이 가르친 것만. 고르는 순서는 LEARN_IDS(판 안 지문이 저장마다 같게) */
 export function learnedOf(d) {
@@ -141,7 +147,7 @@ export const placedN = (d, bid) => { const p = d.town && d.town.place && d.town.
 
 /* 강화 */
 export const UPGRADES = [
-  { id: 'start', name: '시작 병력', max: 10, effect: (lv) => `${12 + 2 * lv}명으로 출발${lv ? ` · 무한모드 게이트 밖 손실 −${Math.round(100 * (1 - 1 / (1 + 0.007 * lv)))}%` : ''}` },   // 71절(66.2): 무한모드 방호(core BUILD.startDef)
+  { id: 'start', name: '시작 병력', max: 10, effect: (lv) => `${12 + 2 * lv}명으로 출발${lv ? ` · 침식 수색 게이트 밖 손실 −${Math.round(100 * (1 - 1 / (1 + 0.007 * lv)))}%` : ''}` },   // 71절(66.2): 무한모드 방호(core BUILD.startDef)
   { id: 'fire', name: '화력', max: 10, effect: (lv) => `총알 피해 +${5 * lv}%` },
   { id: 'coin', name: '보급', max: 10, effect: (lv) => `받는 코인 +${10 * lv}%` },
 ];

@@ -3,7 +3,8 @@ import {sendOpen} from '../../assets/send.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {C02_LEVELS,C02_REGIONS,c02RegionAt,c02ChaptersCleared,c02Playable} from '../../assets/c02.js';
-import {c02BalanceIds,c02BossHpMul,c02RoadHp,C02_MAP_TYPES} from '../../assets/mode/c02-balance.js';
+import {c02BalanceIds,c02BossHpMul,c02RoadHp,C02_MAP_TYPES,C02_CHASED} from '../../assets/mode/c02-balance.js';
+import {sendChasers} from '../../assets/mode/map-types.js';
 import {prepareC02CampaignLevel,c02StageAt} from '../../assets/mode/c02-campaign.js';
 import {createCampaignSession,mainStoryLevel,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
@@ -34,14 +35,17 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
     if(!c02BalanceIds.includes(profile.id)&&!C02_MAP_TYPES[profile.id]){
       // APPROVED-DIFF (2026-12-26, full balance): C02 is fitted to the squad its open upgrades allow, so road foes carry one HP curve. Bodies, places and kinds stay the donor's.
       const hard=x=>Math.max(1,Math.round(x*c02RoadHp(L)));
-      assert.deepEqual(level.foes,donor.foes.map(f=>({...f,hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})})));
+      // APPROVED-DIFF (2026-12-28, user: "소수 추격형 적이 전방에 빨리 나타나 달려들게"): on a 추격전 stage some 졸개 of that same road become 추격대.
+      const own=donor.foes.map(f=>({...f,hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})}));
+      assert.deepEqual(level.foes,C02_CHASED.has(L)?sendChasers({...level,foes:own}).foes:own);
       assert.deepEqual(level.rows,donor.rows);
     }
     // APPROVED-DIFF (2026-12-22/23, user): twelve stages are drawn by map type instead of a donor road (ar-map-types).
     if(!C02_MAP_TYPES[profile.id]){
       // APPROVED-DIFF (2026-12-22): V3 covers all of C02, so every boss is fitted by one per-stage table.
       assert.equal(level.bossHp,Math.max(1,Math.round(donor.bossHp*c02BossHpMul(L))));
-      assert.deepEqual(level.foes.map(x=>[x.id,x.x,x.z,x.kind]),donor.foes.map(x=>[x.id,x.x,x.z,x.kind]));
+      if(C02_CHASED.has(L))assert.equal(level.foes.length,donor.foes.length);
+      else assert.deepEqual(level.foes.map(x=>[x.id,x.x,x.z,x.kind]),donor.foes.map(x=>[x.id,x.x,x.z,x.kind]));
       assert.deepEqual(level.rows.map(x=>[x.id,x.z,x.cells.length]),donor.rows.map(x=>[x.id,x.z,x.cells.length]));
       assert.deepEqual(level.props,donor.props);
     }
@@ -109,7 +113,6 @@ test('actual settlement owner unlocks the next C02 level, pays once and never sk
     assert.equal(result.progress.cyc[2].maxL,L+1);
     assert.equal(planCampaignSettlement(result.progress,facts,{receipt:true}).already,true);
     if(L===10)assert.equal(chapterUnlocks(result.progress).slots,2);
-    if(L===27||L===28)assert.equal(sendOpen(result.progress),L===28);
     if(L===44)assert.equal(ammoOpenOf(result.progress,'acid'),false);
     if(L===45)assert.equal(ammoOpenOf(result.progress,'acid'),true);
     if(L===50)assert.equal(chapterUnlocks(result.progress).slots,3);
@@ -119,6 +122,8 @@ test('actual settlement owner unlocks the next C02 level, pays once and never sk
   assert.equal(levelValid(p,2,91),false);
   assert.equal(p.cyc[2].maxL,91);
   assert.equal(planEnding(p,2).ok,true);
+  // Dispatch only goes to regions beaten in endless, so no chapter-two stage opens it.
+  assert.equal(sendOpen(p),false);assert.equal(sendOpen({...p,endless:{best:1}}),true);
 });
 test('the product receives the compiled C02 introductions and ending without an extra set of frames',()=>{
   const defs=c02NarrativeDefinitions();

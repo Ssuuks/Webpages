@@ -9,7 +9,7 @@ import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
 import {actUpdate,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
-import {biomeOf,BOSS_PAT} from '../../assets/roster.js';
+import {BIOMES,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
 import {actorRegion} from '../../assets/pix/bg3-native-roster.js';
 import {C1_LEVELS,c1BossDef,isMidBossDef} from '../../assets/c1.js';
@@ -91,9 +91,9 @@ test('hits follow the troops that entered: sublinear, bounded, monotonic',()=>{
 
 test('the endless great king changes its fight twice and wears a sprite its region has loaded',()=>{
   assert.equal(endlessBossDef(6),'bboss:grand');assert.equal(endlessBossDef(12),'bboss:grand');
-  for(const seg of [1,2,3,4,5,7])assert.equal(endlessBossDef(seg),'bboss:'+biomeOf(segInfo(seg).L).id);
+  for(const seg of [1,2,3,4,5,7])assert.equal(endlessBossDef(seg),'bboss:'+BIOMES[segInfo(seg).biome].id);
   const d=content.battle.require('bboss','bboss:grand').data;
-  assert.equal(actorRegion({group:'boss-named',id:d.look}),biomeOf(segInfo(6).L).id);
+  assert.equal(actorRegion({group:'boss-named',id:segInfo(6).mapId+'-king'}),segInfo(6).mapId);   // endless-product.js dresses it in its region's king
   const phases=new Set(),used=new Set();play('grand',{seconds:120,hp:14000,troops:200,each:s=>{const b=s.view().boss;if(b){phases.add(b.phase);if(b.duel.act)used.add(b.duel.act);}}});
   assert.deepEqual([...phases],[0,1,2]);for(const r of ['rollcall','split','corner'])assert.ok(used.has(r),r+': '+[...used]);
 });
@@ -326,6 +326,24 @@ test('no free time: walking in or out and rolling walls or balls, the boss asks 
     assert.ok(longest<=60*3,id+' left '+(longest/60).toFixed(1)+' s free');assert.ok(quiet/seen<=.45,id+' free share '+(quiet/seen).toFixed(2));
   }
 });
+// 2026-12-28: 이슬의 덩굴이 벽 한 장만 2초 붙잡으면 나머지 줄은 지나가고, 빈 칸에서 돌아오던 부대가 늦게 온 벽에 병력의 3분의 1을 잃었다.
+test('a rolling wall is an obstacle: hero roots, stuns and pushes never pull one slab out of its row',()=>{
+  for(const id of ['bfoe:wall','bfoe:wall-weak']){const d=content.battle.require('bfoe',id).data;assert.equal(d.targetLabel,'prop',id);assert.equal(d.pushable,false,id);}
+  for(const hero of ['sprite','mungchi','fox','newt','eutteum']){
+    const level=structuredClone(prepareLevel(40,1));for(const k of EMPTY)level[k]=[];level.arenaZ=8;level.bossHp=9e5;
+    const s=createCampaignSession({content,level,runId:'wall-'+hero,biome:'desert',bossGap:BOSS_GAP,start:300,fire:0,weapon:'rifle',battleProfile:{bossId:'bboss:mid-demolition'},hero:{id:hero,lv:5,charge:100}});
+    const steer=arenaBot({react:.35});let rows=0;
+    for(let i=0;i<60*40&&!s.result();i++){
+      s.step({tx:s.view().boss?steer(s.view()):0,autoSkill:true});
+      const w=s.view().foes.filter(f=>f.def.startsWith('bfoe:wall')).map(f=>f.z).sort((a,b)=>a-b);
+      // Two rows may share the road; slabs of one row stay side by side.
+      for(let j=1;j<w.length;j++)assert.ok(w[j]-w[j-1]<.05||w[j]-w[j-1]>3,`${hero}: ${w.map(z=>z.toFixed(2))}`);
+      if(w.length>1)rows++;
+    }
+    assert.ok(rows>60,hero+' met no wall row');
+  }
+});
+
 test('a throw never traps the squad: none starts while a wall is too near to come back or still beside it, and dodging costs nothing',()=>{
   for(const id of ['mid-demolition','city']){
     // APPROVED-DIFF 2026-12-26: 40 → 45 s. The boss now stands nearer to the wall it rolled and waits for it a little more often.

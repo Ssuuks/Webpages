@@ -118,11 +118,8 @@
 #scrRaid .btn.primary:disabled{
   background:#49505d var(--product-assets-ux-r-art-ux-r-buttons-v01) center bottom/100% 300% no-repeat;color:#fff4db;
 }
-#scrTown[data-presettle] #btnSet::before,#scrLevels #btnPast::before{
-  content:"";display:inline-block;width:24px;height:24px;vertical-align:middle;flex:none;margin-right:4px;
-  background:var(--product-assets-ux-r-art-ux-r-menu-icons-v01) 0 0/500% 100% no-repeat;pointer-events:none;
-}
-#scrLevels #btnPast::before{background-position:50% 0}
+#btnSet>.menu-emblem{display:none}
+#scrTown[data-presettle] #btnSet>.menu-emblem{display:inline-block;flex:none;width:24px;height:24px;vertical-align:middle;margin-right:4px}
 #scrLevels .ux-region:is([data-ux-region="0"],[data-ux-region="1"],[data-ux-region="2"],[data-ux-region="3"],[data-ux-region="4"],[data-ux-region="5"]){
   --ux-banner-y:0%;min-height:62px;display:flex;align-items:flex-end;padding:9px;
   color:#fff4db;text-shadow:0 1px 4px #000,0 1px 8px #000;border:1px solid #b49a6980;border-radius:6px;
@@ -167,10 +164,6 @@
   background:var(--product-assets-ux-r-art-ux-r-management-nav-v01) 0 0/400% 100% no-repeat;pointer-events:none;
 }
 #resMenu::before{background-position:66.6667% 0}
-#scrSet>.sheet>h2::before{
-  content:"";display:inline-block;flex:none;width:27px;height:27px;margin-right:5px;vertical-align:middle;
-  background:var(--product-assets-ux-r-art-ux-r-management-nav-v01) 100% 0/400% 100% no-repeat;pointer-events:none;
-}
 @media(max-width:350px){#scrHero #heroDetail:not(:empty){border-width:9px;padding:5px}}
 
 /* UX-R-LAYOUT-02 — actual product composition, no changes to progression. */
@@ -304,9 +297,8 @@
 #scrTown[data-presettle] .town-shortcut{flex:1 1 76px;max-width:135px;min-height:48px;padding:5px 9px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;border:0;border-radius:0;background:transparent var(--product-assets-ux-r-art-ux-r-compact-buttons-v01) center top/100% 300% no-repeat;color:#fff4db;box-shadow:none;font:700 13px/1.2 var(--body)}
 #scrTown[data-presettle] #btnTownMenu{min-height:48px;width:auto;flex-direction:row}
 #scrTown[data-presettle] #btnTownMenu .hud-art,#scrTown[data-presettle] #btnTownMates .hud-art{
-  width:23px;height:23px;background:var(--product-assets-ux-r-art-ux-r-menu-icons-v01) 0 0/500% 100% no-repeat;filter:none
+  width:23px;height:23px;filter:none
 }
-#scrTown[data-presettle] #btnTownMates .hud-art{background-position:75% 0}
 #scrTown[data-presettle] #townMenu:not([hidden]){background:#101d30f5;border:10px solid transparent;border-image:var(--product-assets-ux-r-art-ux-r-navy-panel-v01) 36 stretch;padding:5px}
 #scrTown[data-presettle] #townMenu .town-menu-action{min-height:46px;background:#172b44;border:1px solid #b49a6950;border-radius:4px}
 @media(max-height:620px){
@@ -453,11 +445,10 @@
 /* 제목 오른쪽 행동(닫기·코인)은 끝으로 */
 :is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrSocial)>.sheet>h2>:is(#levelsBack,#heroBack,#setBack,.back,.coinchip){margin-left:auto}
 :is(#scrLevels,#scrHero,#scrSet,#scrLoad,#scrNotes,#scrLog,#scrPause,#scrNotice,#scrBackup,#scrCard,#scrLanding) :is(#levelsBack,#heroBack,#setBack)::before{width:20px;height:20px;margin-right:0}
-#scrSet>.sheet>h2::before{width:24px;height:24px;margin-right:0}
 
 /* 3. 버튼: 보조 = button.compact.navy 9-slice, 높이 48, 16/700 */
 :is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen) :is(.btn,.back,.card-hero):not(.primary):not(.lv):not(.ux-bond-stage):not(.ld-opt):not(.hero-pick):not(.deck-slot),
-#scrRaidRes #rrBarracks,#scrRaidRes:has(#rrAgain:not([hidden])) #rrTown,
+#scrRaidRes #rrGuard,#scrRaidRes #rrTown,#scrRaidRes #rrAccept,#scrRaid .rd-accept,
 #resumeCard .btn:not(.primary){
   display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
   min-height:48px;height:auto;padding:4px 8px;margin:0;
@@ -482,7 +473,7 @@ body :is(#resumeCard,#scrSet,#scrLog) :is(#resumeDrop,#resumeDropYes,#resetAsk,#
 
 /* 주 버튼 = button.primary.gold 3-slice(좌우 월계수 고정), 높이 56, 18/800, 맥락당 하나·가로 꽉 */
 :is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen) .btn.primary,
-#scrRaidRes #rrAgain,#scrRaidRes:has(#rrAgain[hidden]) #rrTown,
+#scrRaidRes #rrAgain,
 #resumeCard .btn.primary{
   display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
   width:100%;min-height:56px;height:56px;padding:0 4px;margin:0;

@@ -19,6 +19,7 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | `bodyAbility` | 공개 |  | Installed body ability for (weapon, profile key, N) |
 | `candidates` |  |  | Kit target candidates follow the ability's own L2 filter (V1-07): hostile -› enemies, friendly -› live… |
 | `cast` |  |  | One kit cast: ready first, then at most one L2 activation |
+| `crateCharge` | 공개 |  | A crate or cage was opened: a captain whose kit says so gains gauge at once |
 | `desired` | 공개 |  | Desired assembly of every source from (N, roster levels, mods) |
 | `dropSpecial` | 공개 |  | Special died/left: remove its source in the same barrier (tombstone keeps attribution, §6.5) |
 | `followSquad` | 공개 |  | R2: companions follow the squad (BS is the position owner; one-way move) |

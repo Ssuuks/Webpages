@@ -5,7 +5,7 @@ export { getDefenseLayout, getFacilityResultStats } from './facilities.js';
 /* 정본 work/defense-remaster/RESCUE-JOIN.md — DOM 없는 셈.
    - 자동 방어의 확률: P = 병력 × 장비(화력 · 방탄) 배율 × (1 + 함께 나가는 분대 몫의 합), R = (P + 시설 몫 Q) ÷ T, R → 확률(다섯 점을 곧게 잇는다).
      T(행렬의 위협) = 그 행렬 기본 수비대(raidtable.js — 방어전 표와 같은 수비대)의 P ÷ DEF.r0 — 기본 수비대는 시설 없이 R = r0.
-   - 지면 잃는 것은 자동 방어 값뿐이다. 경보는 남고, 이길 때까지 다시 막는다. 수비대 · 시설 · 주민은 줄지 않는다.
+   - 지면 그 자리에서 잃는 것은 자동 방어 값뿐이다. 경보는 남고, 다시 막거나 피해를 감수한다(guard.LOSS). 수비대 · 시설은 줄지 않는다.
    - 저장: fort { fac: { 시설id: 단계 }, gift(감시탑을 받았다) }.
    판 규칙(core.js)은 읽기만 한다(행렬 표 · 섞인 종류). */
 import { RAID, raidK, raidRow, raidMix, raidTwist } from './core.js';

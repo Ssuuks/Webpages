@@ -65,10 +65,10 @@ test('Bori waits for real recoverable loss; Click grants on usable room after co
   }
 });
 
-test('no wasted cast: out of reach, area against one grunt, low-value gates, medic-only or full squad',()=>{
+test('no wasted cast: out of reach, area against one grunt, low-value gates, nobody near or full squad',()=>{
   for(const [id,opts] of [
     ['fox',{foes:[unit(18)]}], ['nabi',{foes:[unit(58)]}],
-    ['sprite',{foes:[unit(12)]}], ['cat',{rows:[gate(35)]}], ['newt',{foes:[unit(10)],specials:['medic']}],
+    ['sprite',{foes:[unit(12)]}], ['cat',{rows:[gate(35)]}], ['newt',{foes:[unit(40)],specials:['medic']}],
     ['puppy',{foes:[unit(10)],n:40,cap:40}],
   ]){
     const b=go(mk(id,opts),AUTO,3);
@@ -81,6 +81,13 @@ test('Moru intercepts a target at the newly extended range without wasting charg
   const b=go(mk('fox',{foes:[unit(10)]}),AUTO,3);
   assert.equal(casts(b),1);
   assert.ok(charge(b)<100);
+});
+
+test('영차 fires alone or beside a medic: his own strikes are under the boost',()=>{
+  for(const specials of [[],['medic']]){
+    const b=go(mk('newt',{foes:[unit(10)],specials}),AUTO,3);
+    assert.equal(casts(b),1,specials.join()||'alone');
+  }
 });
 
 test('방울 holds a ready charge outside the barrage range; manual remains unconditional',()=>{
@@ -160,7 +167,8 @@ test('a foe already behind the firing line does not spend a forward buff',()=>{
 
 test('a slow-only lamp does not spend a facility attack boost',()=>{
   for(const id of ['cat','newt']){
-    const b=mk(id,{foes:[unit(6)],facilities:[{def:'bfacility:lamp',x:0,z:0,level:1}],kitMode:'defense'});
+    // 영차's boost also covers his own strikes, so his foe stands out of his reach here (2026-12-28).
+    const b=mk(id,{foes:[unit(id==='newt'?30:6)],facilities:[{def:'bfacility:lamp',x:0,z:0,level:1}],kitMode:'defense'});
     go(b,AUTO,8);
     assert.equal(casts(b),0,id);
     assert.equal(charge(b),100,id);
@@ -176,7 +184,7 @@ test('product caller separates manual and opt-in auto input and caches policy mo
 });
 
 // Independent spec check (2026-12-20): one synthetic observation per CD-HR2 row, no battle needed.
-const situation=o=>({n:40,peak:40,pool:0,room:5,reference:40,defense:false,hasCombatSpecial:false,hasField:false,
+const situation=o=>({n:40,peak:40,pool:0,room:5,reference:40,defense:false,hasField:false,
   cone:()=>false,engaged:()=>false,bossEngaged:()=>false,aimedTarget:()=>false,aimedPoint:()=>false,aimedArea:()=>false,
   field:()=>false,facility:()=>false,divGateAhead:()=>false,gateAhead:()=>false,propAhead:()=>false,...o});
 const auto=(id,o)=>shouldAutoActivateHero('bhero:'+id,situation(o));
@@ -199,8 +207,9 @@ test('spec rows: each captain fires only on its written situation (policy level)
   assert.equal(auto('cat',{hasField:true,field:()=>true}),true);
   assert.equal(auto('cat',{hasField:true,field:()=>false,facility:()=>true}),false,'field kit uses field, not facility');
   assert.equal(auto('cat',{hasField:false,facility:()=>true}),true,'defense kit uses an attack facility');
-  assert.equal(auto('newt',{hasCombatSpecial:true,engaged:()=>true}),true);
-  assert.equal(auto('newt',{hasCombatSpecial:false,engaged:()=>true}),false,'medic-only squad');
+  // APPROVED-DIFF (2026-12-28): the 2026-12-21 rework put his own strikes under the boost; the old 'shooting 특수병 only' gate kept it from ever firing without one.
+  assert.equal(auto('newt',{engaged:()=>true}),true,'also without a shooting special');
+  assert.equal(auto('newt',{}),false,'nobody ahead');
   assert.equal(auto('newt',{defense:true,facility:()=>true}),true);
   assert.equal(auto('puppy',{n:30}),true,'loss counts even without engagement');
   assert.equal(auto('puppy',{}),false,'full opening, no contact, no gate');

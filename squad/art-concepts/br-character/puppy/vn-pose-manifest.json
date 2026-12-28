@@ -92,5 +92,157 @@
       "review": "VISUAL_80_SELF_REVIEW",
       "product": "vn-pose-registry"
     }
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.puppy.vn.upper.base",
+      "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-base-v01.webp",
+      "sha256": "946880d1d36eb38fc876b7bb8d7725fd86ec4f1d2aeb7be1639ade6ce13046b1",
+      "bytes": 275966,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png",
+      "sourceSha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "puppy-base-vn-upper-candidate.png",
+      "originalPngSha256": "bf6514aaa2f5fc91eb4c9f89343d1321f4c8d687101fdc06379569a2952d0b7e",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        119,
+        60,
+        904,
+        1020
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.puppy.vn.upper.happy",
+      "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-happy-v01.webp",
+      "sha256": "c68997aaae8eef6debb2ff0c67abb14114756e0d0f26f2efa54b3d2708b758eb",
+      "bytes": 313018,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/puppy/puppy-vn-pose-happy-v01.webp",
+      "sourceSha256": "127a470eabaf648b3bbcef3dda7292bf113f993b2a79733f65a9040c2bcad106",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "puppy-happy-vn-upper-candidate.png",
+      "originalPngSha256": "2b359bffafd1edb9d4244b714c47b2eb15171629249f4c328153950401ba9cb1",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        96,
+        60,
+        931,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.puppy.vn.upper.sad",
+      "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-sad-v01.webp",
+      "sha256": "10023a07321b9dd69afec8ccd5c6e96c02043ab4e9a04783e2b332c1e6786e0d",
+      "bytes": 269900,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/puppy/puppy-vn-pose-sad-v01.webp",
+      "sourceSha256": "e562cc36934d168b5926cad0f28642777fa0741c27da24ea1f43415358581223",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "puppy-sad-vn-upper-candidate.png",
+      "originalPngSha256": "c101ea8d46c3d3d53ccfcba550cf1cdba4f3b320de286229cf04b0d29185ccbe",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        132,
+        64,
+        880,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.puppy.vn.upper.serious",
+      "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-serious-v01.webp",
+      "sha256": "04882bfb578bcac7a13697ae998afa6f96246ebd4ec2a0c9bd1295c9f0834879",
+      "bytes": 309872,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/puppy/puppy-vn-pose-serious-v01.webp",
+      "sourceSha256": "0e76b71b547870752128962c823a05c6df54d913cc9791cfe72f78d2a346d617",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "puppy-serious-vn-upper-candidate.png",
+      "originalPngSha256": "3f311c323929fa178b69d4b1044e5918a16f3c62885c1d278fe70acc46a40eca",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        89,
+        57,
+        935,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.puppy.vn.upper.signature",
+      "path": "squad/art-concepts/br-character/puppy/puppy-vn-upper-signature-v01.webp",
+      "sha256": "d1ebf5f94ee19f09242c3739d6a344657e057778536b297bf99c803b0bcb005c",
+      "bytes": 309344,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/puppy/puppy-vn-pose-signature-v01.webp",
+      "sourceSha256": "6cd9fb7bfb67c711d8ea8cf19f7c0573eed4b88e044d8bb9a13981e1ce593994",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "puppy-signature-vn-upper-candidate.png",
+      "originalPngSha256": "c319c71e457869a23a726a57bb152a0db824e9228d1ac749370f7d2e7b7d63c2",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        114,
+        61,
+        939,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    }
   }
 }

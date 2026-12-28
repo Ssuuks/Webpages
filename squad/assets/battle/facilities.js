@@ -62,6 +62,7 @@ export function setActive(ctx, index, active) {
 function breakFac(ctx, f, why) {
   f.state = 'BROKEN'; f.dur = 0; f.broke = { t: ctx.st.clock.t, why };
   if (f.l2 !== null) { ctx.drop(f.l2); f.l2 = null; }
+  if (ctx.def(f.def).behavior?.rebuild !== undefined) f.next = ctx.st.clock.t + ctx.def(f.def).behavior.rebuild;
   ctx.cue({ kind: 'facilityBreak', index: ctx.st.raidFac.list.indexOf(f), why });
 }
 const hostiles = ctx => ctx.l2.targetBodies('enemy',true);
@@ -119,12 +120,18 @@ export function runFacilities(ctx, q) {
 }
 /** R5 after the BS periodic heal: restore facilities return eligible losses through the BS gain path. bell (below):
  *  once, when N <= ceil(start x below); infirmary (every): each period within its budget. want = min(ceil(frac x start x
- *  powerScale), eligible, budget); the eligible ledger and the budget lose exactly what was healed (cap / wipe aware). */
+ *  powerScale), eligible, budget); the eligible ledger and the budget lose exactly what was healed (cap / wipe aware).
+ *  A broken facility with `rebuild` stands again here when its time has come. */
 export function restoreTick(ctx, gain) {
   const rf = ctx.st.raidFac, sq = ctx.st.squad, start = ctx.sqDef.start, t = ctx.st.clock.t, out = [];
   for (const f of rf.list) {
-    if (f.state !== 'READY') continue;
     const d = ctx.def(f.def);
+    if (f.state === 'BROKEN' && d.behavior?.rebuild !== undefined && !sq.wiped && t + 1e-9 >= f.next) {
+      f.state = 'READY'; f.dur = f.durMax; f.broke = null; f.next = null; f.c.acts++;
+      out.push({ kind: 'facilityRebuild', index: rf.list.indexOf(f) });
+      continue;
+    }
+    if (f.state !== 'READY') continue;
     if (kindOf(d) !== 'restore' || sq.wiped) continue;
     const b = d.behavior;
     if (b.below !== undefined) { if (f.used || sq.n > Math.ceil(start * b.below)) continue; }
@@ -140,18 +147,19 @@ export function restoreTick(ctx, gain) {
   }
   return out;
 }
-/** BS loss stage 4 (§7.1): a contact unit's whole soldiers k first meet READY barricades in loadout order (each absorbs
- *  up to its durability; 0 -> BROKEN); the rest reaches the squad (0 <= k' <= k). A breach (k' > 0 from a contact) costs
+/** BS loss stage 4 (§7.1): a contact unit's whole soldiers k first meet READY barricades, the ones that can be rebuilt
+ *  before the rest and in loadout order within each group (each absorbs up to its durability; 0 -> BROKEN); the rest reaches the squad (0 <= k' <= k). A breach (k' > 0 from a contact) costs
  *  the nearest breachable READY facility (|dx| to the unit source, then loadout order) min(k', durability); the squad
  *  still takes k'. Arithmetic on BD state plus the break removal. */
 export function absorbLoss(ctx, unit, k) {
   if (!unit.contact || !(k > 0)) return k;
-  const list = ctx.st.raidFac.list;
-  for (const f of list) {
+  const list = ctx.st.raidFac.list, again = f => ctx.def(f.def).behavior?.rebuild !== undefined;
+  for (const f of [...list.filter(again), ...list.filter(f => !again(f))]) {
     if (k <= 0) break;
     if (f.state !== 'READY' || kindOf(ctx.def(f.def)) !== 'barricade' || f.dur <= 0) continue;
     const take = Math.min(k, f.dur);
     f.dur -= take; f.c.absorbed += take; k -= take;
+    ctx.cue({ kind: 'facilityAbsorb', index: list.indexOf(f), n: take, x: unit.x });
     if (f.dur <= 0) breakFac(ctx, f, 'absorb');
   }
   if (k > 0) {

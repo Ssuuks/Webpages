@@ -73,7 +73,7 @@ export const l2 = [
   ...Array.from({length:9},(_,i)=>effect('knockback-lv'+(i+2), { targetLabels: ['foe'], chance: (11+i)/100, op: { kind: 'displace', distance: M(2) }, limit: { targetCooldown: S(0.4) } }, 'HEROES')),
   effect('crit', { chance: 0.05, op: damage('unit', 1) }, 'PETS'),
   effect('push', { op: { kind: 'displace', distance: M(2) } }, 'HEROES'),
-  effect('stun', { op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
+  effect('stun', { targetLabels: ['foe', 'boss'], op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
   healing('special-medic', 0.7, 1, 'UNITS'),
   ...[1.2, 1.05, 0.9].map((p, i) => aimed('special-sniper' + (i ? '-lv' + (i + 1) : ''), 'sniper', 3, p, 40,
     { delivery: projectile(120, 40) }, 'UNITS')),
@@ -89,7 +89,7 @@ export const l2 = [
   aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35), reaim:true }, delivery: projectile(120, 40) }, 'HEROES'),
   // CD-HR2 2026-12-21: 모루 keeps the push only. The stun is removed from the captain strike.
   cone('hero-fox', 9, 5, 'HEROES', ['l2effect:direct', E('fox-finisher-push')]),
-  ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: near('point'), delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
+  ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: { ...near('point'), lead: true }, delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
   // A single hit per selected enemy; keep the nominal previous seven-hit damage ceiling (0.85 × 7).
   ability('hero-sprite', { ...atk('heavy'), coefficient: 5.95, range: M(20), targeting: near('point'), delivery: instant, shape: circle(3.3, 12),
     effects: ['l2effect:direct', E('root-snare-captain')] }, 'HEROES'),
@@ -156,11 +156,11 @@ const gauge = cd => ({chargeMax:100,chargePerSec:100/cd,cost:100,cd});
 const aimedBasic = ['mungchi','bori','nabi','penguin','cat','sprite','puppy','eutteum'];
 const visual = ['pistolShot','boxingHit','smgBurst','longRifle','radioBarrage','crossbowBolt','rootSnare','spannerSlam','erosionTrap','impactShot','sonicWave'];
 const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
-const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd}={}) => {
-  const shared={label,...(crowd?{crowd}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
+const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd,chargeOnCrate}={}) => {
+  const shared={label,...(crowd?{crowd}:{}),...(chargeOnCrate?{chargeOnCrate}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
     basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(id==='puppy'?{clearFront:true}:{}),...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
   const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
-  return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:variant(defense.actions,defense.mods,defense.duration)}:{})},'CD-HR');
+  return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:{...variant(defense.actions,defense.mods,defense.duration),...(defense.cd?gauge(defense.cd):{})}}:{})},'CD-HR');
 };
 const effectSupport = (id,name,mods,defense) => {
   const shared={label:name+' 지원',...gauge(600)};
@@ -243,8 +243,9 @@ export const battle = [
   captain('newt','영차',18,1.3,0.48,[scaled('newt-work',4)],['newt-passive'],{duration:4,
     defense:{mods:['newt-passive'],actions:[scaled('newt-work',4),scaled('newt-facility',4)],duration:4},
   }),
-  captain('puppy','짤랑',14,0.95,0.44,[grant],['puppy-passive'],{
-    defense:{mods:['puppy-defense'],actions:[grant]},
+  // 짤랑 = 상자가 있는 길에서 강하다(2026-12-28, CD-BAL §3.25): 충전은 느리고, 상자·철창을 부술 때마다 절반이 찬다. 상자가 없는 마을 방어는 14초 그대로.
+  captain('puppy','짤랑',28,0.95,0.44,[grant],['puppy-passive'],{chargeOnCrate:50,
+    defense:{mods:['puppy-defense'],actions:[grant],cd:14},
   }),
   captain('eutteum','으뜸',17,1.5,0.42,[scaled('eutteum-haste',5),scaled('eutteum-knockback-specials',5)],['eutteum-knockback'],{duration:5}),
   captain('click','딸깍',22,1.18,0.9,[grant],[],{crowd:{bonusPct:50,fullRatio:4}}),
