@@ -22,11 +22,11 @@ test('hold x and side when the formation moves away; switch only when the chosen
   const out={side:0};
   place(out,bounds(65,110));const first={...out};
   place(out,bounds(95,140));assert.deepEqual(out,first);
-  place(out,bounds(50,100));assert.equal(out.side,-1);assert.ok(out.x<first.x);
+  place(out,bounds(50,100));assert.deepEqual(out,first);
   place(out,bounds(10,55));assert.equal(out.side,1);assert.equal(out.y,first.y);
   const right={...out};
   place(out,bounds(50,55));assert.deepEqual(out,right);
-  place(out,bounds(100,150));assert.equal(out.side,1);
+  place(out,bounds(100,150));assert.deepEqual(out,right);
   place(out,bounds(140,190));assert.equal(out.side,-1);assert.equal(out.y,first.y);
 });
 
@@ -63,4 +63,18 @@ test('fixed row remains inside the HUD at 320/360/390 viewport sizes and on empt
     place(out,bounds(10,width-10),{width,floor,h:20});
     assert.equal(out.y,y);
   }
+});
+
+test('normal centre travel and formation growth cannot move the anchored badge',()=>{
+  const out={side:0};
+  place(out,bounds(70,120)); const first={...out};
+  for(const [l,r] of [[65,115],[52,102],[80,130],[45,115],[0,195],[5,190],[62,115]]){
+    place(out,bounds(l,r),{extra:0});
+    assert.deepEqual(out,first);
+  }
+  place(out,bounds(2,50));assert.equal(out.side,1);
+  const switched={...out};
+  for(const [l,r] of [[12,62],[45,95],[75,125],[0,195],[5,190]])
+    {place(out,bounds(l,r));assert.deepEqual(out,switched);}
+  place(out,bounds(145,193));assert.equal(out.side,-1);
 });

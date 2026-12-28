@@ -284,19 +284,31 @@ export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, c
   };
   const prev=out.side===-1||out.side===1?out.side:0;
   const desired=side=>side<0?Math.floor(left-gap-w):Math.ceil(right+gap);
-  const candidate=side=>{
-    const x=prev===side&&Number.isFinite(out.x)
-      ? (side<0?Math.min(out.x,desired(side)):Math.max(out.x,desired(side)))
-      : desired(side);
-    return clear(x,side)?x:null;
+  // Hold an existing screen anchor even when the formation's edge moves.
+  // Only reaching the lane's screen edge can justify flipping the pointer.
+  // A temporary, very wide formation must not force alternating sides.
+  const fits=side=>clear(desired(side),side);
+  const rail=side=>{
+    const [min,max]=limits(side);
+    const x=side<0?Math.round(viewW*.13):Math.round(viewW*.87-w);
+    return clamp(x,min,Math.max(min,max));
   };
-  const order=prev?[prev,-prev]:[-1,1];
-  for(const side of order){
-    const x=candidate(side);
-    if(x!==null){Object.assign(out,{x,y,side});return true;}
+  const target=side=>side<0?Math.min(rail(side),desired(side)):Math.max(rail(side),desired(side));
+  const keep=prev&&Number.isFinite(out.x)&&clear(out.x,prev);
+  const [lo,hi]=prev?limits(prev):[0,viewW];
+  const edge=prev&&(prev<0?desired(prev)<lo:desired(prev)>hi);
+  if(keep&&(!edge||!fits(-prev))){
+    Object.assign(out,{y});return true;
   }
-  // Large formations can fill the viewport. Keep the count on the same row
-  // and pin it to an edge rather than jumping above/below or disappearing.
+  const order=prev?(edge&&fits(-prev)?[-prev,prev]:[prev,-prev]):[-1,1];
+  for(const side of order){
+    const x=target(side);
+    if(clear(x,side)){Object.assign(out,{x,y,side});return true;}
+    const adjacent=desired(side);
+    if(clear(adjacent,side)){Object.assign(out,{x:adjacent,y,side});return true;}
+  }
+  // Both outside-body lanes may be unavailable: keep the prior side and
+  // use its on-screen edge; only a real HUD obstruction can force a swap.
   for(const side of order){
     const [min,max]=limits(side);
     if(max<min)continue;
@@ -1409,18 +1421,38 @@ export function bg3RearHeroFootY(preferredY, bodyRearY, hudTopY, cssPer) {
 // Rear escorts share a single ordered row, moving with the formation.
 // Clamp the entire row as one group near the edge or fixed skill control;
 // never search individual alternate positions (which caused teleporting).
-export function supportEscortSlots(count,cx,foot,viewW,floor,cssPer,skill=null,cell=22) {
+export function supportEscortSlots(count,cx,foot,viewW,floor,cssPer,skill=null,cell=22,spriteTop=24,spriteBottom=2) {
   if (!(count>0&&cssPer>0&&Number.isFinite(cx)&&Number.isFinite(foot))) return [];
-  const half=cell/2, gap=3, width=count*cell+(count-1)*gap;
-  const y=Math.floor(Math.min(floor-7/cssPer,foot));
-  let min=2,max=viewW-2-width;
-  if(skill){ // reserve the fixed control lane even when the rear row moves vertically
-    const left=skill.left-gap-width,right=skill.right+gap;
-    if(left>=min)max=Math.min(max,left);
-    else if(right<=max)min=Math.max(min,right);
+  const gap=3,pad=2,clearance=Math.max(gap,Math.ceil(6/cssPer));
+  const rowWidth=count*cell+(count-1)*gap;
+  const bottomLimit=Math.floor(floor-Math.max(spriteBottom+1,7/cssPer));
+  let y=Math.floor(Math.min(bottomLimit,foot)),min=pad,max=viewW-pad-rowWidth,factor=1;
+  if(skill){
+    // Prefer a permanently clean rear band below the full live skill
+    // rectangle (button, toggle and labels), not merely below its centre.
+    const below=Math.ceil(skill.bottom+clearance+spriteTop);
+    if(below<=bottomLimit)y=Math.max(y,below);
+    else {
+      // No vertical clearance: reserve one horizontal lane for the entire
+      // row, including the widest/most asymmetric art's full footprint.
+      const lanes=[
+        [pad,Math.min(viewW-pad,Math.floor(skill.left-clearance))],
+        [Math.max(pad,Math.ceil(skill.right+clearance)),viewW-pad],
+      ].filter(([l,r])=>r>l).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
+      if(lanes.length){
+        const [l,r]=lanes[0];
+        factor=Math.min(1,(r-l)/rowWidth);
+        min=l;max=r-rowWidth*factor;
+      }else{
+        // Full-width overlay: place the row entirely above it rather than
+        // drawing sprites under a control.
+        y=Math.min(y,Math.floor(skill.top-clearance-spriteBottom));
+      }
+    }
   }
+  const width=rowWidth*factor,half=cell*factor/2;
   const x0=clamp(Math.round(cx-width/2),min,Math.max(min,max));
-  return Array.from({length:count},(_,i)=>({x:x0+half+i*(cell+gap),y}));
+  return Array.from({length:count},(_,i)=>({x:x0+half+i*(cell+gap)*factor,y,factor}));
 }
 /* 총구 불꽃 차례(순수 함수): 차례 ph(0, 1, 2…)인 그림이 60Hz 프레임 f60에 쏘는가 — 주기 period마다 한 번, 차례가 이어진 그림들은
    서로 다른 프레임에 쏜다(한 프레임에 많아야 ⌈쏘는 수/주기⌉). 낮은 품질(low)은 짝수 프레임만, 그림마다 주기 두 배로 한 번(모두 쏜다) */
@@ -5496,17 +5528,33 @@ export function createRenderer(cvs, opt = {}) {
     const floor=Math.min(BH,(depthHudTop??cssH)/cssPer);
     const rear=Math.max(Number.isFinite(badgeBody.rear)?badgeBody.rear:baseY,escortRearY);
     const foot=rear+44/cssPer;
-    const skill=skillAvoidCss?Object.fromEntries(Object.entries(skillAvoidCss).map(([k,v])=>[k,v/cssPer])):null;
-    const slots=supportEscortSlots(actors.length,cx,foot,BW,floor,cssPer,skill);
+    const skill=skillAvoidCss?{
+      left:(skillAvoidCss.escortLeft??skillAvoidCss.left)/cssPer,
+      right:(skillAvoidCss.escortRight??skillAvoidCss.right)/cssPer,
+      top:(skillAvoidCss.escortTop??skillAvoidCss.top)/cssPer,
+      bottom:(skillAvoidCss.escortBottom??skillAvoidCss.bottom)/cssPer,
+    }:null;
+    // Reserve the complete sprite rectangle across every frame used here.
+    // A centre-only 22px estimate clips wide weapon silhouettes at 320px.
+    let cell=22,spriteTop=24,spriteBottom=2;
+    for(const h of actors)for(const frame of [...FR.hero.walk.slice(0,4),FR.hero.idle[0]]){
+      const r=atlas.get(HERO_ART[h.id].back,frame),hd=r.hd;
+      for(const [w,h,ax,ay] of [[r.w,r.h,r.ax,r.ay],...(hd?[[hd.w/hd.s,hd.h/hd.s,hd.ax/hd.s,hd.ay/hd.s]]:[])]){
+        cell=Math.max(cell,2*Math.max(ax,w-ax)+2);
+        spriteTop=Math.max(spriteTop,ay+2);
+        spriteBottom=Math.max(spriteBottom,h-ay+2);
+      }
+    }
+    const slots=supportEscortSlots(actors.length,cx,foot,BW,floor,cssPer,skill,cell,spriteTop,spriteBottom);
     const moving=squadMarch(s.phase,sq.n);
     for(let i=0;i<slots.length;i++){
-      const h=actors[i], art=HERO_ART[h.id], {x,y}=slots[i];
+      const h=actors[i], art=HERO_ART[h.id], {x,y,factor}=slots[i];
       const frame=moving?FR.hero.walk[((time*10+i*2)|0)&3]:FR.hero.idle[0];
       const hb=moving?bobY(walkBobDots((frame&3)*2)):0;
-      ctx.fillStyle='rgba(43,29,46,.28)';ellipse(x,y,5,1.5);
-      const r=atlas.draw(ctx,art.back,frame,x,y,0,'',1,hb);
+      ctx.fillStyle='rgba(43,29,46,.28)';ellipse(x,y,5*factor,1.5*factor);
+      const r=atlas.draw(ctx,art.back,frame,x,y,0,'',factor,hb);
       if(atlas.isHD(art.back))notePixel(art.back);
-      escortDrawn.push({id:h.id,sheet:art.back,x,y});
+      escortDrawn.push({id:h.id,sheet:art.back,x,y,factor,width:cell*factor,top:spriteTop*factor,bottom:spriteBottom*factor});
       // Include the escort width/feet only after positioning, so the count
       // badge avoids it but the next frame's body depth is still body-only.
       noteBadgeActor(x,r,y);

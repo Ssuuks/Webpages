@@ -775,7 +775,7 @@ function runtime(cfg, content, st0, l20, ports) {
     const forward=Math.max(0,(sq.z-prevZ)/DT);
     S.l2.step([{id:st.forces.body.l2,ability:'l2ability:c-spit',frontOnly:true,
       vz:cfg.mode.spitLead?forward:0,scale:0.3},
-      {id:st.forces.body.l2,ability:'l2ability:c-cannon',frontOnly:true,vz:forward,scale:0.3}]);
+      {id:st.forces.body.l2,ability:'l2ability:c-cannon',frontOnly:true,vz:forward,scale:0.21}]);
     if (S.l2.tick !== t0 + 1) fault('l2 tick');
     if (barrier()) return end(); // C2
     // R8 patterns -> C3, then follow-up rounds (<= FOLLOW_MAX), remaining -> deferred.

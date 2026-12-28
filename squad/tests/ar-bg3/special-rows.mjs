@@ -72,3 +72,30 @@ test('rear escorts keep their order and one shared rear row through movement and
   }
   assert.deepEqual(supportEscortSlots(0,90,240,180,245,2),[]);
 });
+
+test('real skill gain/level bounds and wide rear art stay disjoint at 320/360/390', async()=>{
+  const {supportEscortSlots,pickBuffer}=await import('../../assets/render.js');
+  for(const [width,height] of [[320,568],[360,640],[390,844]])for(const dpr of [1,2,3]){
+    const {BW,cssPer}=pickBuffer(width,height,dpr);
+    const top=height*(height<=600?.61:.63)-(height<=600?38:40);
+    const bottom=top+(height<=600?76:80)+50;
+    const floor=(height-52)/cssPer;
+    for(const count of [1,2,3])for(const cell of [22,28,32]){
+      const skill={left:(width-10-180)/cssPer,right:(width-10)/cssPer,top:(top-56)/cssPer,bottom:bottom/cssPer};
+      let prev;
+      for(let x=BW*.05;x<=BW*.95;x++){
+        const slots=supportEscortSlots(count,x,floor-12/cssPer,BW,floor,cssPer,skill,cell,32,4);
+        assert.equal(slots.length,count);
+        for(const [i,p] of slots.entries()){
+          const half=cell*p.factor/2, upper=32*p.factor,lower=4*p.factor;
+          assert.ok(p.x-half>=1.999 && p.x+half<=BW-1.999);
+          assert.ok(p.y+lower<floor);
+          assert.ok(p.y-upper>=skill.bottom || p.y+lower<=skill.top ||
+            p.x+half<=skill.left || p.x-half>=skill.right, JSON.stringify({width,dpr,count,cell,p,skill}));
+          if(prev)assert.ok(Math.abs(p.x-prev[i].x)<=1.001,'group moves no faster than the formation');
+        }
+        prev=slots;
+      }
+    }
+  }
+});

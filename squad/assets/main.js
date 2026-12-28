@@ -5733,8 +5733,14 @@ function syncSkillAvoidRect() {
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
   const toggle=$('skillMode');
   const labels=[...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])'),...(!toggle.hidden?[toggle]:[])].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect());
-  renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:Math.min(r.top,...labels.map(x=>x.top))-c.top,
-    right:Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom:Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top});
+  const left=Math.min(r.left,...labels.map(x=>x.left))-c.left,top=Math.min(r.top,...labels.map(x=>x.top))-c.top;
+  const right=Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom=Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top;
+  // Reserve the widest optional gain label and both level badges for rear
+  // escorts throughout the fight, even if the text is temporarily hidden.
+  renderer.setSkillAvoidRect({left,top,right,bottom,
+    escortLeft:Math.min(left,r.right-c.left-Math.min(180,window.innerWidth-24)),
+    escortTop:Math.min(top,r.top-c.top-56),escortRight:right,
+    escortBottom:Math.max(bottom,r.bottom-c.top+50)});
 }
 function syncFormationHudTop() {
   const panel = document.querySelector('#hud .hud-bottom');

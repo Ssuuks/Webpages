@@ -48,7 +48,7 @@ export const C02_MAP_TYPES=Object.freeze({
   'C02-P01:4':{type:'rough',seed:101,bossSecs:19,vars:{troops:190,tough:150}},
   'C02-P01:7':{type:'swarm',seed:101,bossSecs:23,vars:{troops:190,tough:240}},
   'C02-P01:8':{type:'elite',seed:101,bossSecs:18,vars:{troops:190,tough:270,boxes:1}},
-  'C02-P01:13':{type:'trick',seed:101,bossSecs:20,vars:{troops:190,tough:240,boxes:1}},
+  'C02-P01:13':{type:'trick',seed:101,bossSecs:20,vars:{troops:230,tough:240,boxes:1}},
   // 보급로: one per later region, for 짤랑 (she joins after L15). Stages whose quest is two crates, or free of road pieces.
   'C02-P02:4':{type:'supply',seed:101,bossSecs:25.8,vars:{troops:190,tough:300}},
   'C02-P03:3':{type:'supply',seed:102,bossSecs:33.2,vars:{troops:190,tough:305}},
