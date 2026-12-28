@@ -1,5 +1,5 @@
 // 동료 · 강화 · 편성 · 호출의 상태와 규칙을 소유한다.
-import {c02WorldUnlocks,c02AmmoUnlocked,c02AmmoEvent} from '../c02.js';
+import {callOpen,c02WorldUnlocks,c02AmmoUnlocked,c02AmmoEvent} from '../c02.js';
 import { ValidationError, requireCount, requireUint32 } from '../kernel/contracts.js';
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
 
@@ -47,7 +47,7 @@ export function createRoster() {
     ownedSlots:1,gear:{campaign:null,endless:null,gun:null},
     call:{pity:0,packDay:null,packCount:0},firstSignal:{}});
 }
-export const supportSlotCount=(c,s,f)=>Math.max(s.ownedSlots,c02WorldUnlocks(f.cycle2MaxLevel).slots);
+export const supportSlotCount=(c,s,f)=>Math.max(s.ownedSlots,c02WorldUnlocks(f.cycle2MaxLevel,f.endSeen).slots);
 const supportsOpen=f=>f.endedCycles>=1;
 const stage=f=>f.endedCycles<1?1:f.endedCycles>=2?4:f.perfectCycle?3:2;
 const heroCap=l=>Math.min(5,2+worldOf(l));   // BT-C: 지역마다 +1(roster.heroCap과 같다)
@@ -155,7 +155,7 @@ const snapshotOf=(c,state,f,wallet,revision)=>({revision,parts:walletRead(wallet
  * A01/P01 checks the full token (including epoch/lineage) and cmdId on commit. */
 export function prepareSummon(c,state,f,wallet,{cmdId,count,seed,revision}) {
   if(typeof cmdId!=='string'||!cmdId.trim())throw new TypeError('cmdId required');
-  if(!validateRoster(c,state)||!factCheck(f)||!supportsOpen(f))throw new ValidationError('summon','unavailable');
+  if(!validateRoster(c,state)||!factCheck(f)||!callOpen(f))throw new ValidationError('summon','unavailable');
   u(revision);
   const expected=snapshotOf(c,state,f,wallet,revision), max=admittedCalls(c,count,expected.parts);
   const cursor=createRng(requireUint32(seed));
@@ -272,14 +272,14 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
     outcome={...a,star5:a.kind==='star'&&a.to===5}; break;
   }
   case 'buy-pack': {
-    if(!supportsOpen(f))return err('LOCKED');
+    if(!callOpen(f))return err('LOCKED');
     if(packLeft(c,state,f)<=0)return err('DAILY_LIMIT');
     add(coin,-r.packCoins);add(parts,r.packParts);
     if(next.call.packDay!==f.day){next.call.packDay=f.day;next.call.packCount=0;}
     outcome=++next.call.packCount; break;
   }
   case 'summon': {
-    if(!supportsOpen(f))return err('LOCKED');
+    if(!callOpen(f))return err('LOCKED');
     if(!validTape(command))return err('INVALID_DRAW_TAPE');
     const current=snapshotOf(c,state,f,wallet,revision);
     if(Object.keys(current).some(k=>current[k]!==command.expected[k]))return err('STALE_DRAW_PLAN');
@@ -345,12 +345,6 @@ export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
     slots[slots.indexOf(null)]=id;
     writeSlots(next.deck,slots);
     break;
-  }
-  case 'buy-slot': {
-    if(!supportsOpen(f))return err('LOCKED');
-    const slots=supportSlotCount(c,state,f);
-    if(slots>=r.slotCost.length)return err('FULL');
-    add(coin,-r.slotCost[slots]);outcome=next.ownedSlots=slots+1;break;
   }
   case 'set-ammo': {
     if(!['campaign','endless'].includes(command.mode))return err('INVALID_MODE');

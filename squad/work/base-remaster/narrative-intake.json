@@ -8828,7 +8828,7 @@
         "excludeLines": [
           ""
         ],
-        "fingerprint": "77c5dc0dc30d0693"
+        "fingerprint": "8aa59ac1a0130e84"
       },
       "runtime": {
         "title": "돌아오는 칸",
@@ -8872,6 +8872,13 @@
               "fact": {
                 "kind": "member-owned",
                 "id": "mate:sprite"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:penguin"
               }
             }
           ]
@@ -9006,6 +9013,17 @@
               "who": "cat",
               "slot": "center",
               "art": "clean:cat",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-hq",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
               "expression": "happy"
             }
           ]
@@ -20473,13 +20491,12 @@
         "heading": "#### EP9 — 이제는 맡길 수 있다 / C1 종료 해금",
         "until": "**해금 대화 보강 · P06.** 빈 탈·승리 축하가 닫힌 뒤 기존 EP9의 각 안내 바로 앞에만 분산한다.",
         "excludeLines": [
-          "호출 기능 접근 안내. 실제 신호·호출 비용/대상 및 첫 체험은 기존 정책/BR-C; 새 동료를 임의로 지급하지 않는다.",
           "완전 위임 접근 안내. 직접/자동 방어 유지, 완전 위임은 경보마다 플레이어가 수동 선택(상시 자동 위임 아님). 방어전 시간 미소비, 실제 성공/실패/미실시·정산은 BR-C. 신규 위임 비용/효과/성공 보장 없음.",
-          "두 기능은 C1 L20 승리/ending1 완료 milestone의 확정 접근(스킵 포함), 해당 대사 뒤 안내. 지원 첫 자리는 C2-P01 출발에서 이유와 함께 열린다(2026-12-28 사용자 지적 — 엔딩에서 갑자기 발표하지 않는다). 선택 인연·NPC 대사 실제 열람·구매/편성/별과 독립. 스킵·재접속 중복/누락 금지. 전투/경보/정산을 끼워 넣어 엔딩을 방해하지 않는다. C2 개시 무전은 없음. P02/05 통신 외형을 실제 호출로 착각하지 않는다.",
+          "완전 위임은 C1 P06 승리/ending1 완료 milestone의 확정 접근(스킵 포함), 해당 대사 뒤 안내. 지원 첫 자리는 C2-P01 출발에서 이유와 함께 열린다(2026-12-28 사용자 지적 — 엔딩에서 갑자기 발표하지 않는다). 선택 인연·NPC 대사 실제 열람·구매/편성/별과 독립. 스킵·재접속 중복/누락 금지. 전투/경보/정산을 끼워 넣어 엔딩을 방해하지 않는다. C2 개시 무전은 없음. P02/05 통신 외형을 실제 호출로 착각하지 않는다.",
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "d32dd6bf36a9a04f"
+        "fingerprint": "b447bf65679e1ce7"
       },
       "runtime": {
         "title": "이제는 맡길 수 있다",
@@ -20603,23 +20620,6 @@
           "background": "town-lit",
           "actors": [
             {
-              "who": "penguin",
-              "slot": "left",
-              "art": "clean:penguin",
-              "expression": "happy"
-            },
-            {
-              "who": "mungchi",
-              "slot": "right",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
               "who": "chief",
               "slot": "center",
               "art": "fullbody.chief.vn.base",
@@ -20674,7 +20674,7 @@
             }
           ]
         },
-        "12": {
+        "11": {
           "framing": "upper"
         }
       }
@@ -49398,7 +49398,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "de79bbd4d6d9cdfb",
+        "fingerprint": "d7f5137833564316",
         "approval": "user-approved-2026-12-26-bond"
       },
       "runtime": {
@@ -49552,7 +49552,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "f7a7508ee211d2b5",
+        "fingerprint": "7e732118fc74f31a",
         "approval": "user-approved-2026-12-26-bond"
       },
       "runtime": {
@@ -49682,7 +49682,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "845d7f2dd10f5dd1",
+        "fingerprint": "0cf64d0df6a874f2",
         "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
@@ -49820,7 +49820,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "57802a978406e957",
+        "fingerprint": "8ce95f2ab0880360",
         "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
@@ -49956,7 +49956,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "2831c1d5b0bbf12a",
+        "fingerprint": "bff847c0a7f7c4ed",
         "approval": "user-approved-2026-12-27-bond-repeat"
       },
       "runtime": {
@@ -50193,7 +50193,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "7fc738ffec264902",
+        "fingerprint": "bc0d8b43d6df30dc",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50214,8 +50214,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -50282,7 +50282,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "939ac9c90cc09766",
+        "fingerprint": "7f3dbf1b70e48428",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50303,8 +50303,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -50371,7 +50371,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "92deca2ea38393ca",
+        "fingerprint": "3e6943567907c688",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50392,8 +50392,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -50449,7 +50449,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "197cb38bd54f3396",
+        "fingerprint": "c70c59d725868798",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50470,8 +50470,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -50527,7 +50527,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "6e87aefa856c2db6",
+        "fingerprint": "8cc7d4bc515457a2",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50548,8 +50548,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -50605,7 +50605,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "f4fb0f837eeefa25",
+        "fingerprint": "76bf7e706954fb35",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50626,8 +50626,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -50683,7 +50683,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "c9767a5a65be0490",
+        "fingerprint": "86fc8b140e47d54c",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50704,8 +50704,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -50761,7 +50761,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "d1728c598f20d90b",
+        "fingerprint": "14de27f033b468bb",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50782,8 +50782,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -50839,7 +50839,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "0316e95a4fbffc25",
+        "fingerprint": "a5e7501e995fb889",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50860,8 +50860,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -50928,7 +50928,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "f666274eff3cb842",
+        "fingerprint": "3fd40174f2920d56",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -50949,8 +50949,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -51017,7 +51017,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "3b019fb9355f9608",
+        "fingerprint": "7c5ba945bbbb78d0",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51038,8 +51038,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -51095,7 +51095,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "0df29e6a5b731aba",
+        "fingerprint": "d1ade3263434a87a",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51116,8 +51116,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -51173,7 +51173,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "977b7c930450f07f",
+        "fingerprint": "a15543614c7e74e7",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51194,8 +51194,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -51251,7 +51251,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "96c9e41e2139cbff",
+        "fingerprint": "ea4ab28a98638de5",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51272,8 +51272,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -51333,7 +51333,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "6733fb5b5787552c",
+        "fingerprint": "8e395170846ffae6",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51354,8 +51354,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -51411,7 +51411,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "594b803a2e642eac",
+        "fingerprint": "b385893b056ea6e0",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51432,8 +51432,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -51489,7 +51489,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "86dcb892b6e419cd",
+        "fingerprint": "bf86e9779805eb0b",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51510,8 +51510,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -51644,7 +51644,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "b7e598bd95b15bb0",
+        "fingerprint": "430c4e1cbddfc99a",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51665,8 +51665,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             },
             {
@@ -51799,7 +51799,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "043b3e0e27ffe466",
+        "fingerprint": "a4804587b3e8905e",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51820,8 +51820,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             }
           ]
@@ -51849,7 +51849,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "e63084bff9bd69f7",
+        "fingerprint": "ce2012e4fe906a03",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51870,8 +51870,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             }
           ]
@@ -51899,7 +51899,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/click.md",
         "regionId": "C2-P01",
-        "fingerprint": "80539a62e231fd05",
+        "fingerprint": "0ba52c25db2a58b9",
         "approval": "user-approved-2026-12-26-daily"
       },
       "runtime": {
@@ -51920,8 +51920,8 @@
             {
               "kind": "fact",
               "fact": {
-                "kind": "scene-seen",
-                "id": "narrative-scene:br_click_settle"
+                "kind": "member-owned",
+                "id": "mate:click"
               }
             }
           ]

@@ -1,8 +1,8 @@
 /* 동료 숙소(scrHero) · 무전탑(scrPet) 화면(STORY.md 12절 · lore/SYSTEMS.md 3 · 8절 — PLAN.md 단계 3). 셈은 mates.js, 대사는 story.js.
    main.js는 ctx로 그리기 도구(얼굴 · 소리 · 알림 · 저장)만 넘긴다 — main.js를 키우지 않는다 */
-import { MATES, MATE_IDS, HEROES, PETS, BIOMES, CAPS, STAR_MAX, starPetLv, STAR_TRAIT, CALL, PET_SLOTS, heroCost } from './roster.js';
+import { MATES, MATE_IDS, HEROES, PETS, BIOMES, CAPS, STAR_MAX, starPetLv, STAR_TRAIT, CALL, heroCost } from './roster.js';
 import { heroLvOf } from './store.js';
-import { c02RewardLevel } from './c02.js';
+import { PET_TEAM_MAX } from './core.js';
 import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, packLeft, resPct, isAway, pityOf, radioMemberIds } from './mates.js';
 import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
@@ -30,8 +30,7 @@ export function createMatesView(ctx) {
   const formationFace = (id, scale, detail=false) => ctx.formationFaceEl?.(id,scale,detail) ?? face(id,scale);
   const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : el('span', 'fallback', '?'));   // 단계 4: 아홉 모두 30×30 얼굴
   const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
-  const slotHelp=i=>i===0?'지원 1칸: 2장 시작 필요':
-    `지원 ${i+1}칸: 코인 ${ko(PET_SLOTS[i])}${i>1?'(앞 칸 먼저)':''} 또는 2장 레벨 ${c02RewardLevel('slot'+(i+1))}`;
+  const slotHelp = i => i === 0 ? '2장 첫 출격을 준비하면 열려요' : '2장 이야기를 더 진행하면 열려요';
   const done = () => { ctx.renderTitle(); };
   const mate = (id) => 'mate:' + id;
   const legacyId = (x) => (typeof x === 'string' && x.startsWith('mate:') ? x.slice(5) : x);
@@ -228,19 +227,10 @@ export function createMatesView(ctx) {
     };
     deck.appendChild(slot(available.includes(d.deck.lead) ? d.deck.lead : '', '대장'));
     const n = slots();
-    for (let i = 0; i < PET_SLOTS.length; i++) {
+    for (let i = 0; i < PET_TEAM_MAX; i++) {
       const id = available.includes(d.deck.sup[i]) ? d.deck.sup[i] : '';
       if (i < n) deck.appendChild(slot(id || '', id ? `지원 ${i + 1}` : '빈 지원 칸'));
-      else if (!ctx.petOpen()) deck.appendChild(slot('', i===0?'2장 시작 필요':'잠김', () => {
-        ctx.toast(i===0?slotHelp(i):'2장 시작 필요\n'+slotHelp(i));
-      }));
-      else if (i === n) {
-        const cost = PET_SLOTS[i];
-        deck.appendChild(slot('', `칸 열기 ${ko(cost)}`, () => {
-          if (d.coins < cost) { ctx.sfx.deny(); ctx.toast(`지원 칸 추가: 코인 ${ko(cost)} 필요`); return; }
-          send(ctx.roster, { type: 'buy-slot' }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.buy(); done(); renderHouse(); });
-        }));
-      } else deck.appendChild(slot('', '잠김', () => ctx.toast(slotHelp(i))));
+      else deck.appendChild(slot('', '잠김', () => ctx.toast(slotHelp(i))));
     }
     // 고른 동료
     const id = view, M = MATES[id], m = mateOf(d, id);
@@ -301,7 +291,7 @@ export function createMatesView(ctx) {
         b.addEventListener('click', () => { send(ctx.roster, { type: 'toggle-support', id: mate(id) }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.click(); done(); renderHouse(); }); });
         act.appendChild(b);
       }
-      if (ctx.petOpen()) act.appendChild(el('p', 'muted', `신호 ${m.sig}${sigLeft(m) ? ` · 다음 ${nextStep(m).k === 'star' ? `${nextStep(m).to}성` : `공명 ${nextStep(m).to}`}까지 ${sigLeft(m)}` : ' · 무전탑에서 올릴 수 있어요'}`));
+      if (ctx.callOpen()) act.appendChild(el('p', 'muted', `신호 ${m.sig}${sigLeft(m) ? ` · 다음 ${nextStep(m).k === 'star' ? `${nextStep(m).to}성` : `공명 ${nextStep(m).to}`}까지 ${sigLeft(m)}` : ' · 무전탑에서 올릴 수 있어요'}`));
     }
     box.appendChild(act);
     addRoleDetails(box, id, m, detailsOpen);

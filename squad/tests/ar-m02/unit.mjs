@@ -21,6 +21,7 @@ const owned=(f=late)=>doIt(createRoster(),f,{type:'join-progress'}).roster;
 const value=(w,id)=>w.balances[id];
 // Who the radio can really call: forty ten-call batches through the shipped plan and reducer, seeds fixed.
 const called=(roster,f=late,c=catalog)=>{
+  f={...f,endless:{best:1}}; // Pool tests run with the radio unlocked.
   const n={};
   for(let seed=1;seed<=40;seed++){
     const w=wallet({[parts]:100},c),plan=prepareSummon(c,roster,f,port(w,c),{cmdId:'pool-'+seed,count:10,seed,revision:0});
@@ -70,6 +71,12 @@ test('five-star boundary opens resonance, exact signal costs stay in Wallet',()=
   assert.equal(value(w,'currency:signal:mungchi'),2);
   assert.equal(growthQuery(catalog,s,late,m).advancement.price,12);
 });
+test('first ending permits support but no summon, plan or parts pack before the first search boss',()=>{
+  const f={...late,endSeen:1,endless:{best:0}},s=owned(),w=wallet({[parts]:100,[coin]:10000});
+  assert.equal(doIt(s,f,mk('toggle-support',fox)).ok,true);
+  for(const type of ['buy-pack','summon'])assert.equal(doIt(s,f,{type},w).code,'LOCKED');
+  assert.throws(()=>prepareSummon(catalog,s,f,port(w),{cmdId:'locked',count:1,seed:7,revision:0}),/unavailable/);
+});
 test('summon buckets, batch truncation, radio threshold, no reroll on failed-commit replay',()=>{
   const defs=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt'].map(k=>'mate:'+k); // Puppy enters the pool once she has joined in C02.
   const n=called(owned());assert.deepEqual(Object.keys(n).sort(),[...defs].sort());
@@ -114,17 +121,19 @@ test('pack day limit resets and Wallet overflow rolls back both owner slices',()
   assert.deepEqual(doIt(s,late,{type:'buy-pack'},full),{ok:false,code:'OVERFLOW'});
   assert.equal(value(full,coin),600);
 });
-test('deck ownership, dispatch, capacity, removal, switching leader, free unlock and purchase',()=>{
+test('deck ownership, dispatch, capacity, removal, switching leader, story unlocks and rejected purchase',()=>{
   let s=owned();s=must(doIt(s,late,mk('set-lead',m))).roster;
   assert.equal(doIt(s,late,mk('toggle-support',m)).code,'ALREADY_LEADING');
   assert.equal(doIt(s,{...late,away:[fox]},mk('toggle-support',fox)).code,'AWAY');
   s=must(doIt(s,late,mk('toggle-support',fox))).roster;
   assert.equal(doIt(s,late,mk('toggle-support',b)).code,'FULL');
-  const f={...late,cycle2MaxLevel:16};
-  assert.equal(supportSlotCount(catalog,s,f),2);
-  const a=must(doIt(s,f,{type:'buy-slot'},wallet({[coin]:8000})));
-  assert.equal(a.roster.ownedSlots,3);assert.equal(value(a.wallet,coin),0);
-  s=must(doIt(a.roster,f,mk('set-lead',fox))).roster;
+  // Story progression replaces both coin purchases. L90 alone is not ending acknowledgement.
+  const f={...late,cycle2MaxLevel:71,endSeen:1};
+  for(const [max,endSeen,count] of [[70,1,1],[71,1,2],[91,1,2],[91,2,3]])
+    assert.equal(supportSlotCount(catalog,s,{...f,cycle2MaxLevel:max,endSeen}),count);
+  assert.equal(doIt(s,f,{type:'buy-slot'},wallet({[coin]:8000})).ok,false);
+  assert.equal(supportSlotCount(catalog,{...s,ownedSlots:3},f),3);
+  s=must(doIt(s,f,mk('set-lead',fox))).roster;
   assert.deepEqual(s.deck.support,[]);
   assert.equal(doIt(s,f,mk('set-lead','mate:missing')).code,'UNOWNED');
 });

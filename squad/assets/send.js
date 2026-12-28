@@ -4,7 +4,7 @@ import { partsEvent } from './playlog.js';
    send → deco 한 방향(deco는 send를 부르지 않는다). 판 규칙은 건드리지 않는다. */
 import { VERSION, hash } from './core.js';
 import { BIOMES, MATES, MATE_IDS } from './roster.js';
-import { placedN } from './store.js';
+import { placedN, dispatchReady } from './store.js';
 import { dawnLoops, townDay } from './town.js';
 import { addSig, deckIds, isAway, joined } from './mates.js';
 import { DECOS, decoOwned } from './deco.js';
@@ -21,7 +21,7 @@ export const SEND = {
 const SEND_LOCK = '침식 수색 첫 보스 승리 필요';
 export const slotsOf = (d) => SEND.slots + (placedN(d, 'radio') >= SEND.radioN ? 1 : 0);
 /** 파견을 쓸 수 있는지 본다. 보낼 곳이 침식 수색에서 이긴 지역뿐이라, 첫 보스를 이겨야 열린다(2026-12-28 사용자 결정). */
-export const sendOpen = (d) => (d.endless?.best | 0) > 0;
+export const sendOpen = dispatchReady;
 const loopOf = (d, to) => Math.min(5, dawnLoops(d, to));
 const ownedDecosIn = (d, to) => DECOS.filter((x) => x.biome === to && (x.kind === 'star' || x.kind === 'sp'));
 

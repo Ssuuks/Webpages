@@ -38,7 +38,7 @@
 - 사고 당시 대기 방송을 맡았고 사고 후 공원을 떠났다. C1 송신탑 불빛은 밤 방송 복선일 뿐이다. C2-P01 종료 뒤 현실 놀이공원에서 자발적으로 목소리를 찾아온 딸깍 발견, C2-P05 운영 책임의 단서 별도 공개. 마지막 방송·촌장 자인·41명과 하루의 배웅을 유지. 실제 공개 매체는 월드 상세에서 결정한다.
 - C2-P01 종료 뒤 NPC 발견 및 이후 마을 정착 → 전투 소유 독립 → 편성/강화. **C1 실제 모든 캠페인 레벨 3성 AND C2 실제 모든 캠페인 레벨 3성**일 때 히든 전투 동료 지급. C2 분량 미정. C3 순찰 불필요. 이전 저장 소급·재접속·마지막 별/엔딩 동일 정산 및 다중 획득은 멱등 처리. 엔딩 먼저 보게 할 추가 조건은 요구하지 않음; 최종 레벨 정산 시 보상과 장면 표시 분리, 엔딩 큐 먼저 표시할 수 있음. 기존 보유 권리·별·강화 상한 불변. NPC 등장 이전은 키트/실루엣/보상 항목/도감 빈칸·신호/랜덤·알림으로 히든 정체 노출 금지. NPC 정착 후에도 최초 획득 전까지 전투 가능성 숨김. 기존 allStars(d)의 한 회차 기준은 다른 기능에서 그대로 유지; 신규 조건 별도. mates.addSig/callOnce/givePick 등 선소유 우회 방지, 획득 이후 기존 성장 경로 합류 검토. 호출 확률/기존 권리 변경 별도 검증.
 - 마을: 기존 STORY.md 무전탑 방울·딸깍 공동 담당, 방울은 외부 통신/신호·호출·파견, 딸깍은 주민 방송/음향/녹음. C2-P01 마을 NPC 정착 뒤에는 마을 방어 중 대피와 확인된 안전 복귀를 주민에게 알리는 방송도 맡는다. 방울의 외부 무전·수비대 현장 연락과 별개이며 전투 소유·편성 및 선택 생활 컷 열람과 무관하다. 방어 사건의 대사는 SCENARIO에서만 관리한다. 광장 DJ·사회·신청곡(가사/실존곡 필요 없음). 쪽지는 의뢰·공지 원고, 딸깍은 읽어 준다. 광장 의뢰 게시판 통합 방향은 총괄 정합 후보, 강제 신규 시설/경제 없음. 으뜸에게 기존 연구소 갈래·무기/탄종 연구 역할 이관, lab.js 노트/두 갈래/원정 효과 보존, 기존 해금 시점/정산/신호 보상 유지 우선. 영차는 장비 설치·안전, 보리는 환자/치료, 딸깍을 물리학자/전자전 전문가/종합 연구자로 확장하지 않음.
-- 개인 인연: **2026-12-26 사용자 결정으로 BR-N3의 ‘전투 소유 이후 개방’을 대체한다.** 마을 정착 장면(`br_click_settle`)을 본 뒤에는 전투 합류 전에도 인연1~5·일상 대화·모닥불 특별 대화를 연다. 합류 전 인연 점수는 대화(+2)와 특별 대화(+4/+8)로만 오르고, 덱·호출·출격 점수·성장은 전투 합류 뒤에 열린다. 점수 문턱은 다른 동료와 같은 0/40/120/240/400, p/s/q/t 의미, 선택 열람·스킵/재생 읽기 전용 보존. NPC/전투 구분이 히든 노출을 일으키지 않도록 UI 검토. 폐기된 미소유 인연 후보는 archive/pre-refactor/cast/click.md에 보존.
+- 개인 인연: **2026-12-29 사용자 결정(D8)이 12-26 결정을 대체한다.** 인연과 일상·특별 대화는 전투 합류 뒤에 열린다. 마을 정착만으로는 점수를 쌓지 않는다. 점수 문턱은 다른 동료와 같은 0/40/120/240/400, p/s/q/t 의미, 선택 열람·스킵/재생 읽기 전용 보존. NPC/전투 구분이 히든 노출을 일으키지 않도록 UI 검토. 폐기된 미소유 인연 후보는 archive/pre-refactor/cast/click.md에 보존.
 
 ### 승인된 능력 구조 (수치·구현 HOLD)
 
@@ -145,15 +145,15 @@ compactFallback: "맨날 나 빼고 다니는 거 너무한 거 아냐? 나도 �
 ```yaml
 sceneID: "br_click_bond_01"
 placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 1단계"
+effectiveCondition: "전투 합류 뒤 인연 1단계"
 owner: "click"
 status: "approved"
-runtimeMapping: "BOND_LINES.click[0]; 합류 전 인연은 BOND_MEET.click"
+runtimeMapping: "BOND_LINES.click[0]"
 event: "bond"
-condition: "정착 장면(br_click_settle)을 본 뒤 인연 1단계; 전투 합류 전에도 대화로 쌓는다"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류 뒤 인연 1단계"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장 벤치"
 cast: ["narr","click"]
 purpose: "우리 좀 귀엽지 않아?"
@@ -174,15 +174,15 @@ compactFallback: "지휘관 씨, 갸루피스 알아? 아니아니, 손등이 �
 ```yaml
 sceneID: "br_click_bond_02"
 placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 2단계"
+effectiveCondition: "전투 합류 뒤 인연 2단계"
 owner: "click"
 status: "approved"
-runtimeMapping: "BOND_LINES.click[1]; 합류 전 인연은 BOND_MEET.click"
+runtimeMapping: "BOND_LINES.click[1]"
 event: "bond"
-condition: "정착 장면(br_click_settle)을 본 뒤 인연 2단계; 전투 합류 전에도 대화로 쌓는다"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류 뒤 인연 2단계"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장 테이블/실제 열린 휴게 공간"
 cast: ["narr","click"]
 purpose: "추구미가 너무 많아"
@@ -203,15 +203,15 @@ compactFallback: "에~ 나 추구미가 너무 많아. 어? 이거 같이 하면
 ```yaml
 sceneID: "br_click_bond_03"
 placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 3단계"
+effectiveCondition: "전투 합류 뒤 인연 3단계"
 owner: "click"
 status: "approved"
-runtimeMapping: "BOND_LINES.click[2]; 합류 전 인연은 BOND_MEET.click"
+runtimeMapping: "BOND_LINES.click[2]"
 event: "bond"
-condition: "정착 장면(br_click_settle)을 본 뒤 인연 3단계; 전투 합류 전에도 대화로 쌓는다"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류 뒤 인연 3단계"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장 인근 안전한 처마 아래"
 cast: ["narr","click"]
 purpose: "오히려 좋아"
@@ -232,15 +232,15 @@ compactFallback: "여기 시원하고, 비 오는 것도 예쁘고, 카메라도
 ```yaml
 sceneID: "br_click_bond_04"
 placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 4단계"
+effectiveCondition: "전투 합류 뒤 인연 4단계"
 owner: "click"
 status: "approved"
-runtimeMapping: "BOND_LINES.click[3]; 합류 전 인연은 BOND_MEET.click"
+runtimeMapping: "BOND_LINES.click[3]"
 event: "bond"
-condition: "정착 장면(br_click_settle)을 본 뒤 인연 4단계; 전투 합류 전에도 대화로 쌓는다"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류 뒤 인연 4단계"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "열린 숙소의 공용 공간"
 cast: ["narr","click"]
 purpose: "너니까 괜찮아"
@@ -261,15 +261,15 @@ compactFallback: "나 오늘 눈썹도 안 그렸어! 아~ 보지 마아…. …
 ```yaml
 sceneID: "br_click_bond_05"
 placement: {"state":"approved","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
-effectiveCondition: "정착 장면(br_click_settle)을 본 뒤 인연 5단계"
+effectiveCondition: "전투 합류 뒤 인연 5단계"
 owner: "click"
 status: "approved"
-runtimeMapping: "BOND_LINES.click[4]; 합류 전 인연은 BOND_MEET.click"
+runtimeMapping: "BOND_LINES.click[4]"
 event: "bond"
-condition: "정착 장면(br_click_settle)을 본 뒤 인연 5단계; 전투 합류 전에도 대화로 쌓는다"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류 뒤 인연 5단계"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "안전한 광장·마을 산책길, 마지막은 노을 드는 길"
 cast: ["narr","click"]
 purpose: "오늘은 데이트"
@@ -297,10 +297,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "CAMP_LINES.click[0] 신규 q 후보"
 event: "camp"
-condition: "정착 장면(br_click_settle)을 본 뒤 기존 모닥불 순번; 전투 합류 전에도 가능 AND campInfo.due AND 대상 click AND q=0"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류 뒤 기존 모닥불 순번 AND campInfo.due AND 대상 click AND q=0"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "모닥불"
 cast: ["click"]
 purpose: "다 같이 먹을까?"
@@ -328,10 +328,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "CAMP_LINES.click[1] 신규 q 후보"
 event: "camp"
-condition: "정착 장면(br_click_settle)을 본 뒤 기존 모닥불 순번; 전투 합류 전에도 가능 AND campInfo.due AND 대상 click AND q=1"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류 뒤 기존 모닥불 순번 AND campInfo.due AND 대상 click AND q=1"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "모닥불"
 cast: ["click"]
 purpose: "마을 자랑"
@@ -359,10 +359,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "CAMP_LINES.click[2] 신규 q 후보"
 event: "camp"
-condition: "정착 장면(br_click_settle)을 본 뒤 기존 모닥불 순번; 전투 합류 전에도 가능 AND campInfo.due AND 대상 click AND q=2"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류 뒤 기존 모닥불 순번 AND campInfo.due AND 대상 click AND q=2"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "모닥불"
 cast: ["click"]
 purpose: "오늘의 선곡"
@@ -384,15 +384,15 @@ big: 0
 
 ```yaml
 sceneID: "br_click_daily_morning"
-placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"전투 합류 뒤"}
 owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 날씨 언급 실제 조건 또는 삭제"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 날씨 언급 실제 조건 또는 삭제"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "무전탑"
 cast: ["narr","click"]
 purpose: "아침 방송"
@@ -412,15 +412,15 @@ compactFallback: "우리 마을 야호~! 오늘 날씨 좋으면 빨래도 널�
 
 ```yaml
 sceneID: "br_click_daily_food"
-placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"전투 합류 뒤"}
 owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 소품·식당 미지원 시 광장 간식"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 소품·식당 미지원 시 광장 간식"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "식당 앞"
 cast: ["narr","click"]
 purpose: "빵 한 조각"
@@ -440,15 +440,15 @@ compactFallback: "이거 진짜 맛있어! 지휘관 씨, 먹어 봐. 아, 나 �
 
 ```yaml
 sceneID: "br_click_daily_fashion"
-placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"전투 합류 뒤"}
 owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 평상시 비경보"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 평상시 비경보"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장"
 cast: ["narr","click"]
 purpose: "오늘의 비주얼"
@@ -473,10 +473,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 상점 실제 개방"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 상점 실제 개방"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "상점"
 cast: ["narr","click"]
 purpose: "색깔별로"
@@ -496,15 +496,15 @@ compactFallback: "에? 이거 색깔별로 있어? 하나만 사면 다른 색 �
 
 ```yaml
 sceneID: "br_click_daily_money"
-placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"전투 합류 뒤"}
 owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 개인 생활 농담; 플레이어 재화 실제 차감 없음"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 개인 생활 농담; 플레이어 재화 실제 차감 없음"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "상점 앞"
 cast: ["narr","click"]
 purpose: "아까는 있었는데"
@@ -529,10 +529,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 해당 시설 실제 존재 때만; 대체 '이 동네 좋다~'"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 해당 시설 실제 존재 때만; 대체 '이 동네 좋다~'"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장"
 cast: ["narr","click"]
 purpose: "우리 동네"
@@ -552,15 +552,15 @@ compactFallback: "여기 벤치까지 생겼어? 어머, 우리 동네 갈수록
 
 ```yaml
 sceneID: "br_click_daily_plaza"
-placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"전투 합류 뒤"}
 owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 군중 없으면 의자만 가리킴"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 군중 없으면 의자만 가리킴"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장"
 cast: ["narr","click"]
 purpose: "자리 있어요"
@@ -585,10 +585,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 가상 음반/곡 제목 없음, 실제 방송 서비스 조건"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 가상 음반/곡 제목 없음, 실제 방송 서비스 조건"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "무전탑"
 cast: ["narr","click"]
 purpose: "신청곡 통"
@@ -608,15 +608,15 @@ compactFallback: "어~ 이 곡 아는데! 저녁에 틀어 드릴게요. 놀러 
 
 ```yaml
 sceneID: "br_click_daily_record"
-placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P01 종료 뒤 발견·정착 이후"}
+placement: {"state":"approved","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"전투 합류 뒤"}
 owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 주민 방송 음향 점검; 사고 단서 수집·해독 없음"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 주민 방송 음향 점검; 사고 단서 수집·해독 없음"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "무전탑"
 cast: ["narr","click"]
 purpose: "잡음 제거"
@@ -641,10 +641,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 쪽지 실제 현장 불필요; 공지 내용은 기존 실제 상태"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 쪽지 실제 현장 불필요; 공지 내용은 기존 실제 상태"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "무전탑"
 cast: ["narr","click"]
 purpose: "공지 읽기"
@@ -669,10 +669,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 실제 축제 기능/시간 약속 없음"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 실제 축제 기능/시간 약속 없음"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장"
 cast: ["narr","click"]
 purpose: "저녁에 뭐 해"
@@ -697,10 +697,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 전투 결과 미단정"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 전투 결과 미단정"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장 벤치"
 cast: ["narr","click"]
 purpose: "잠깐 쉬어"
@@ -725,10 +725,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 실제 귀환, 승리 단정 금지"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 실제 귀환, 승리 단정 금지"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "귀환 장소"
 cast: ["narr","click"]
 purpose: "왔다~!"
@@ -753,10 +753,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 비경보/모닥불 가능"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 비경보/모닥불 가능"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "모닥불"
 cast: ["narr","click"]
 purpose: "좀 더 놀자"
@@ -781,10 +781,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 날씨 시스템 요구 없음; 상황 표현 지원될 때만"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 날씨 시스템 요구 없음; 상황 표현 지원될 때만"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장"
 cast: ["narr","click"]
 purpose: "빨래와 비"
@@ -809,10 +809,10 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
 event: "idle"
-condition: "D AND S; 사진 시스템 없음"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
-cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+condition: "전투 합류; 사진 시스템 없음"
+requiredJoins: ["click"]
+requiredSeen: []
+cycleLStars: "전투 합류 뒤"
 location: "광장"
 cast: ["narr","click"]
 purpose: "오늘도 추억 하나"
@@ -1145,9 +1145,9 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활 선택 확장 에피소드 후보; 기존 인연에서 이관, 점수/보상 없음"
 event: "idle"
-condition: "D AND S; 실제 방송/광장 현장 및 비경보"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
+condition: "전투 합류; 실제 방송/광장 현장 및 비경보"
+requiredJoins: ["click"]
+requiredSeen: []
 cycleLStars: "C2-P01 종료 뒤 발견 후, 전투 별 조건 없음"
 location: "식당 앞 탁자/광장"
 cast: ["narr","click"]
@@ -1173,9 +1173,9 @@ owner: "click"
 status: "approved"
 runtimeMapping: "NPC 생활 선택 확장 에피소드 후보; 기존 인연에서 이관, 점수/보상 없음"
 event: "idle"
-condition: "D AND S; 실제 방송/광장 현장 및 비경보"
-requiredJoins: []
-requiredSeen: ["br_click_discover"]
+condition: "전투 합류; 실제 방송/광장 현장 및 비경보"
+requiredJoins: ["click"]
+requiredSeen: []
 cycleLStars: "C2-P01 종료 뒤 발견 후, 전투 별 조건 없음"
 location: "무전탑 방송 책상"
 cast: ["narr","click"]
