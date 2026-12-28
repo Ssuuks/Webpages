@@ -5738,7 +5738,7 @@ function syncSkillAvoidRect() {
   // Reserve the widest optional gain label and both level badges for rear
   // escorts throughout the fight, even if the text is temporarily hidden.
   renderer.setSkillAvoidRect({left,top,right,bottom,
-    escortLeft:Math.min(left,r.right-c.left-Math.min(180,window.innerWidth-24)),
+    escortLeft:Math.min(left,r.right-c.left-Math.min(180,Math.max(0,c.right-c.left-24))),
     escortTop:Math.min(top,r.top-c.top-56),escortRight:right,
     escortBottom:Math.max(bottom,r.bottom-c.top+50)});
 }
