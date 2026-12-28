@@ -38,14 +38,17 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       const hard=x=>Math.max(1,Math.round(x*c02RoadHp(L)));
       const own=donor.foes.map(f=>({...f,hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})}));
       const scaled=C02_CHASED.has(L)?sendChasers({...level,foes:own}).foes:own;
-      if(!plan)assert.deepEqual(level.foes,scaled);
+      // APPROVED-DIFF 2026-12-28 (user: 적 병력을 늘려 쓸어버리는 쾌감, CD-BAL §3.27): hordes are added behind the donor's ids, and its plain walkers are thinned to 무리 좀비.
+      const thin=f=>f.z<level.arenaZ&&!f.elite&&!f.as&&(f.kind==='grunt'||f.kind==='runner')?{...f,as:f.kind==='grunt'?'mob':'mob-runner',hp:Math.max(1,Math.round(f.hp*600)/1000),max:Math.max(1,Math.round(f.max*600)/1000)}:f;
+      const kept=level.foes.filter(f=>f.id<donor.nextId);
+      if(!plan)assert.deepEqual(kept,scaled.map(thin));
       else{
         for(const id of changedIds){
           const original=scaled.find(f=>f.id===id),replacement=level.foes.find(f=>f.id===id);
           assert.equal(replacement.elite,plan.to);assert.equal(replacement.spd,plan.speed);
           assert.equal(replacement.hp,original.hp);assert.equal(replacement.max,original.max);
         }
-        assert.deepEqual(level.foes.filter(f=>!changedIds.has(f.id)),scaled.filter(f=>!changedIds.has(f.id)));
+        assert.deepEqual(kept.filter(f=>!changedIds.has(f.id)),scaled.filter(f=>!changedIds.has(f.id)).map(thin));
       }
       assert.deepEqual(level.rows,donor.rows);
     }
@@ -54,8 +57,9 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       // APPROVED-DIFF (2026-12-22): V3 covers all of C02, so every boss is fitted by one per-stage table.
       assert.equal(level.bossHp,Math.max(1,Math.round(donor.bossHp*c02BossHpMul(L))));
       const pathIdentity=x=>[x.id,x.x,x.z,x.kind];
-      if(C02_CHASED.has(L))assert.equal(level.foes.length,donor.foes.length);
-      else assert.deepEqual(level.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity),donor.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity));
+      const kept=level.foes.filter(f=>f.id<donor.nextId);
+      if(C02_CHASED.has(L))assert.equal(kept.length,donor.foes.length);
+      else assert.deepEqual(kept.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity),donor.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity));
       assert.deepEqual(level.rows.map(x=>[x.id,x.z,x.cells.length]),donor.rows.map(x=>[x.id,x.z,x.cells.length]));
       assert.deepEqual(level.props,donor.props);
     }
@@ -113,9 +117,10 @@ test('C02 targeted tuning changes only declared encounters and preserves donor g
     const level=prepareC02CampaignLevel(+L),base=mainStoryLevel(prepareLevel(source,1));
     assert.equal(level.sourceLevel,source);
     assert.equal(level.arenaZ,base.arenaZ);
-    assert.equal(level.foes.length,base.foes.length);
+    const kept=level.foes.filter(f=>f.id<base.nextId); // hordes are added behind the donor's ids (CD-BAL §3.27)
+    assert.equal(kept.length,base.foes.length);
     assert.equal(level.rows.length,base.rows.length);
-    if(+L===44)assert.ok(level.foes.some((f,i)=>f.hp<Math.round(base.foes[i].hp*c02RoadHp(44))));
+    if(+L===44)assert.ok(kept.some((f,i)=>f.elite&&f.hp<Math.round(base.foes[i].hp*c02RoadHp(44))));
   }
   assert.equal(prepareLevel(110,1).bossHp,10596);
 });
@@ -187,14 +192,13 @@ test('old cycle2 L60 never substitutes the parade skin on a reordered C02 stage'
   assert.notEqual(bossLookOf({cyc:2,L:60,mapId:'city'},'city'),PARADE_BOSS);
 });
 
-test('P02 frost subject is a single actual BR roadside foe, not more enemies or a C01 change',async()=>{
+test('P02 frost subject is an actual BR roadside foe in the donor\'s place, not a C01 change',async()=>{
   const base=mainStoryLevel(prepareLevel(21,1)), frost=prepareC02CampaignLevel(20);
   assert.equal(base.foes.find(f=>f.id===4).elite,'toxic');
-  assert.deepEqual(frost.foes.map(({hp,max,...f})=>f),base.foes.map(({hp,max,...f})=>f.id===4?{...f,elite:'ice'}:f));
+  assert.deepEqual(frost.foes.filter(f=>f.id<base.nextId).map(({hp,max,as,...f})=>f),base.foes.map(({hp,max,...f})=>f.id===4?{...f,elite:'ice'}:f));
   const content=await createProductBattleContent();
   const {stage}=projectCampaignStage(content,frost);
-  assert.equal(stage.foes.filter(f=>f.def==='bfoe:ice').length,1);
-  assert.ok(stage.foes.find(f=>f.def==='bfoe:ice').z<stage.arenaZ);
+  assert.ok(stage.foes.some(f=>f.def==='bfoe:ice'&&f.z<stage.arenaZ));
 });
 
 test('C02 completion ranks above arriving at L90 without admitting a third campaign',async()=>{

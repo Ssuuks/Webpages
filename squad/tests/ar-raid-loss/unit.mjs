@@ -59,8 +59,9 @@ test('같은 조작이면 돌파 수와 결과가 같고, 방어선은 방어전
   const a=play({k:3},dodge).r,b=play({k:3},dodge).r;
   assert.deepEqual([a.outcome,a.breach,a.troops],[b.outcome,b.breach,b.troops]);
   for(const c of [1,2])for(let k=1;k<=12;k++){
-    const wave=buildRaid(k,c).foes.length,limit=newRaid({k,c,n:50,gun:1,armor:1,fixedFront:true}).raid.front.breachLimit;
-    assert.equal(limit,LIMIT(k,c));assert.ok(limit>=RAID.breach.min&&limit<wave/2,`${c}-${k} ${limit}/${wave}`);
+    // APPROVED-DIFF 2026-12-28 (CD-BAL §3.28): chapter 2 splits plain foes into 무리 좀비, so the limit follows the bodies that really come.
+    const front=newRaid({k,c,n:50,gun:1,armor:1,fixedFront:true}).raid.front,wave=front.pending.length,limit=front.breachLimit;
+    assert.equal(limit,breachLimit(RAID.breach,wave));if(c===1)assert.equal(limit,LIMIT(k,c));assert.ok(limit>=RAID.breach.min&&limit<wave/2,`${c}-${k} ${limit}/${wave}`);
   }
 });
 

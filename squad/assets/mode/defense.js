@@ -78,6 +78,21 @@ export function planFolk(folk,{start,k,bossAt,spawnZ}) {
   }));
 }
 
+/* 무리 좀비로 나누는 보통 적과, 나뉜 몸이 벌려 서는 폭 · 뒤따르는 간격(초). */
+const MOB = Object.freeze({ grunt: 'mob', runner: 'mob-runner' }), MOB_STEP = 1.1, MOB_LATE = 0.16;
+/** 보통 적 하나를 crowd명의 약한 무리 좀비로 나눈다. 체력의 합은 그대로고, 정예 · 거구 · 독침병은 나누지 않는다. */
+export function spreadBodies(foes, crowd, nextId) {
+  let owed = 0;
+  return foes.flatMap((f) => {
+    if (crowd <= 1 || f.elite || f.as || !MOB[f.kind]) return [{ foe: f, late: 0 }];
+    owed += crowd;
+    const n = Math.max(1, Math.floor(owed)), side = f.id % 2 ? 1 : -1;
+    owed -= n;
+    return Array.from({ length: n }, (_, i) => ({ late: i * MOB_LATE,
+      foe: { ...f, id: i ? nextId() : f.id, as: MOB[f.kind], hp: f.hp / n, x: clamp(f.x + side * (i % 2 ? 1 : -1) * Math.ceil(i / 2) * MOB_STEP, -4.4, 4.4) } }));
+  });
+}
+
 function initRaidFront(s,lv,{raidRow,raidK,dps,folk,breach}) {
   const first = Math.min(...lv.foes.map(f => f.z)), last = Math.max(...lv.foes.map(f => f.z));
   const bossAt = s.arenaZ / s.speed;
@@ -90,8 +105,8 @@ function initRaidFront(s,lv,{raidRow,raidK,dps,folk,breach}) {
   const scale = refD * (12 + 18 * p) / Math.max(1, raw) * tune.wave;
   s.bossHp = Math.max(30, Math.round(s.bossHp * refD * (6 + 2 * p) / lv.bossHp * tune.boss));
   s.bossRef = ref.n;
-  const pending = s.foes.map((f) => {
-    const at = 0.5 + (f.z - first) / Math.max(1, last - first) * (bossAt - 11);
+  const pending = spreadBodies(s.foes, tune.crowd || 1, () => s.nextId++).map(({ foe: f, late }) => {
+    const at = 0.5 + (f.z - first) / Math.max(1, last - first) * (bossAt - 11) + late;
     const hp = Math.max(1, Math.round(f.hp * scale));
     const foe = { ...f, hp, max: hp, z: RAID_FRONT.spawnZ, awake: true, spd: f.kind === 'spit' ? 4 : f.spd + 2 };
     // Gate thieves have no gate to steal from; retain the enemy as a normal advancing grunt.

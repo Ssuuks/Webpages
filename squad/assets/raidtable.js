@@ -1,6 +1,6 @@
 /* 방어전 표 — 밤마다의 기준 수비대와 적의 세기. tools/raid-balance.mjs로 재서 맞춘다(--tune이 새 값을 적어 준다).
    n · gun · armor · units = 그 밤에 보통으로 자란 수비대: 병력은 별 1~2개 사이 주민의 10%, 장비는 그때까지 지을 만한 시설의 단계.
-   front = 그 수비대가 막는 판의 적 체력(wave) · 우두머리 체력(boss) · 적 공격(bite) 배수. 자동 방어의 위협도 이 수비대에서 셈한다(defense.threatOf).
+   front = 그 수비대가 막는 판의 적 체력(wave) · 우두머리 체력(boss) · 적 공격(bite) 배수, 보통 적 하나가 나뉘는 무리 좀비 수(crowd, 체력의 합은 그대로). 자동 방어의 위협도 이 수비대에서 셈한다(defense.threatOf).
    표에 없는 장은 마지막 장의 줄을 쓴다(mode/defense.selectRaidRow). SIM이 다르면 쓰지 않고 초안 식으로 만든다. */
 export const RAID_TABLE = {
   sim: 11,
@@ -15,23 +15,23 @@ export const RAID_TABLE = {
       7: { n: 48, gun: 4, armor: 4, units: [{ cls: 'sniper', grade: 1 }, { cls: 'heavy', grade: 1 }], front: { wave: 1.17, boss: 1 } },
       8: { n: 62, gun: 4, armor: 4, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 1 }], front: { wave: 1.56, boss: 1 } },
       9: { n: 68, gun: 5, armor: 5, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }], front: { wave: 1.27, boss: 1, bite: 1.6 } },
-      10: { n: 86, gun: 5, armor: 5, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }], front: { wave: 1.33, boss: 1, bite: 2.1 } },
+      10: { n: 86, gun: 5, armor: 5, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }], front: { wave: 1.33, boss: 1, bite: 2.5 } },
       11: { n: 91, gun: 6, armor: 6, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }], front: { wave: 1.12, boss: 1, bite: 1.8 } },
       12: { n: 96, gun: 6, armor: 6, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }], front: { wave: 1.42, boss: 1, bite: 1.5 } },
     },
     2: {
-      1: { n: 115, gun: 8, armor: 8, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.94, boss: 1, bite: 3.66 } },
-      2: { n: 122, gun: 8, armor: 8, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.95, boss: 1, bite: 3.47 } },
-      3: { n: 129, gun: 8, armor: 8, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.45, boss: 1.15, bite: 3.6 } },
-      4: { n: 138, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.35, boss: 1, bite: 2.14 } },
-      5: { n: 146, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.28, boss: 1, bite: 2.2 } },
-      6: { n: 154, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.6, boss: 1, bite: 3.59 } },
-      7: { n: 162, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.19, boss: 1, bite: 1.99 } },
-      8: { n: 175, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 2.22, boss: 1, bite: 1.95 } },
-      9: { n: 185, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 3 }, { cls: 'heavy', grade: 3 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 2.9, boss: 1, bite: 2.46 } },
-      10: { n: 194, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 3 }, { cls: 'heavy', grade: 3 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.54, boss: 1, bite: 2.47 } },
-      11: { n: 203, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 3 }, { cls: 'heavy', grade: 3 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.25, boss: 1, bite: 2.55 } },
-      12: { n: 220, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 3 }, { cls: 'heavy', grade: 3 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 2.39, boss: 1, bite: 2.02 } },
+      1: { n: 115, gun: 8, armor: 8, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.25, crowd: 3.6, boss: 1, bite: 3.66 } },
+      2: { n: 122, gun: 8, armor: 8, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.4, crowd: 4.2, boss: 1, bite: 3.47 } },
+      3: { n: 129, gun: 8, armor: 8, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.05, crowd: 3.2, boss: 1.15, bite: 3.6 } },
+      4: { n: 138, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1.05, crowd: 3.2, boss: 1, bite: 2.14 } },
+      5: { n: 146, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1, crowd: 2.8, boss: 1, bite: 2.2 } },
+      6: { n: 154, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1, crowd: 2.8, boss: 1, bite: 3.59 } },
+      7: { n: 162, gun: 9, armor: 9, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 0.8, crowd: 2.4, boss: 1, bite: 1.99 } },
+      8: { n: 175, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 2 }, { cls: 'heavy', grade: 2 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 0.75, crowd: 2.2, boss: 1, bite: 1.95 } },
+      9: { n: 185, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 3 }, { cls: 'heavy', grade: 3 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1, crowd: 2.6, boss: 1, bite: 2.46 } },
+      10: { n: 194, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 3 }, { cls: 'heavy', grade: 3 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 0.85, crowd: 3, boss: 1, bite: 2.47 } },
+      11: { n: 203, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 3 }, { cls: 'heavy', grade: 3 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 0.75, crowd: 3, boss: 1, bite: 2.55 } },
+      12: { n: 220, gun: 10, armor: 10, units: [{ cls: 'sniper', grade: 3 }, { cls: 'heavy', grade: 3 }, { cls: 'medic', grade: 2 }, { cls: 'engineer', grade: 2 }], front: { wave: 1, crowd: 2.2, boss: 1, bite: 2.02 } },
     },
   },
 };

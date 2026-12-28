@@ -28,7 +28,8 @@ const crewLog=log=>s=>{for(const e of s.ev)if(e.t.startsWith('crew'))log.push({a
 
 test('공병조 바리케이드는 부서져도 정한 시간 뒤에 다시 서서 또 막는다',()=>{
   const log=[];
-  const {s,r,facts}=play({k:10,c:2,units:U('engineer',3)},crewLog(log));
+  // APPROVED-DIFF(CD-BAL §3.28): 열째 밤은 이제 벽이 한 번만 부서져, 두 번 넘게 부서지는 여섯째 밤으로 본다. 규칙은 같다.
+  const {s,r,facts}=play({k:6,c:2,units:U('engineer',3)},crewLog(log));
   const only=t=>log.filter(e=>e.t===t),broke=only('crewBreak'),built=only('crewBuild');
   assert.ok(broke.length>=2&&built.length>=1,JSON.stringify({broke:broke.length,built:built.length}));
   built.forEach((e,i)=>assert.ok(Math.abs(e.at-broke[i].at-SQUAD_WALL_REBUILD)<.05,'부서진 뒤 정한 시간'));

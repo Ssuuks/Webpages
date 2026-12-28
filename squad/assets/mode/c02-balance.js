@@ -37,23 +37,24 @@ const C02_FIT=Object.freeze({
 const MID_BLOW=Object.freeze({'mid-demolition':.74,'mid-coal':.72,'mid-conductor':.92}),NAMED_BLOW=Object.freeze({desert:19.2,snow:13.2,city:16,forest:12.9,lava:16.4,park:14.9});
 /** The gate-keepers a fully upgraded squad beat standing still, against the rise above (1): harder where dodging squads kept their wins at every growth,
  *  lighter where a dodging squad that missed half of the warnings lost. Fitted by bots, CD-BAL §3.21. */
-const BLOW=Object.freeze({27:2.3, 29:1.3, 30:1.3, 31:1.6, 35:2.3, 43:1.3, 47:1.3, 49:.85, 51:1.3, 59:1.3, 64:.85, 66:1.3, 74:1.6, 76:1.6, 77:1.3, 79:1.3, 82:1.3, 86:1.3});
+const BLOW=Object.freeze({27:2.3, 29:1.3, 30:1.3, 31:1.6, 35:2.3, 43:1.3, 47:1.3, 49:.85, 51:1.3, 59:1.3, 64:.85, 66:1.3, 74:1.6, 76:2, 77:1.3, 79:1.3, 82:1.3, 86:1.3});
 export const c02BossAttack=(L,bossId)=>{const id=bossId.slice(6);return id.startsWith('mid-')?Math.round(across(L,18,34)*(MID_BLOW[id]??1)*(BLOW[L]??1)):NAMED_BLOW[id];};
 
 const GUARDED=Object.freeze({line:'상자가 많지만, 상자로 가는 길마다 위험물이 있어요',fits:Object.freeze({guns:Object.freeze([]),ammo:Object.freeze([]),heroes:Object.freeze(['puppy','sprite'])})});
 // Stages drawn by the map type generator (mode/map-types.js) instead of a C01 road (user decision 2026-12-22). A stage is
-// one type plus the few variables it needs: a seed, foe HP fitted by bots, a boss HP in seconds of fire, and a crate where its quest asks for one.
+// one type plus the few variables it needs: a seed, foe HP fitted by bots, a boss HP in seconds of fire, a crate where its quest asks for one,
+// and more, thinner bodies in the types that are not about few foes (`crowd`: the HP of a wave stays, CD-BAL §3.27).
 export const C02_MAP_TYPES=Object.freeze({
-  'C02-P01:3':{type:'basic',seed:101,bossSecs:21,vars:{troops:190,tough:205}},
-  'C02-P01:4':{type:'rough',seed:101,bossSecs:19,vars:{troops:190,tough:150}},
+  'C02-P01:3':{type:'basic',seed:101,bossSecs:21,vars:{troops:190,tough:205,crowd:14}},
+  'C02-P01:4':{type:'rough',seed:101,bossSecs:19,vars:{troops:190,tough:150,crowd:10}},
   'C02-P01:7':{type:'swarm',seed:101,bossSecs:23,vars:{troops:190,tough:240}},
   'C02-P01:8':{type:'elite',seed:101,bossSecs:18,vars:{troops:190,tough:270,boxes:1}},
   'C02-P01:13':{type:'trick',seed:101,bossSecs:20,vars:{troops:190,tough:240,boxes:1}},
   // 보급로: one per later region, for 짤랑 (she joins after L15). Stages whose quest is two crates, or free of road pieces.
-  'C02-P02:4':{type:'supply',seed:101,bossSecs:25.8,vars:{troops:190,tough:300}},
-  'C02-P03:3':{type:'supply',seed:102,bossSecs:33.2,vars:{troops:190,tough:305}},
-  'C02-P04:8':{type:'supply',seed:103,bossSecs:30,vars:{troops:190,tough:235}},
-  'C02-P05:4':{type:'supply',seed:107,bossSecs:33.6,vars:{troops:190,tough:340}},
+  'C02-P02:4':{type:'supply',seed:101,bossSecs:25.8,vars:{troops:190,tough:300,crowd:10}},
+  'C02-P03:3':{type:'supply',seed:102,bossSecs:33.2,vars:{troops:190,tough:305,crowd:10}},
+  'C02-P04:8':{type:'supply',seed:103,bossSecs:30,vars:{troops:190,tough:235,crowd:10}},
+  'C02-P05:4':{type:'supply',seed:107,bossSecs:33.6,vars:{troops:190,tough:340,crowd:10}},
   // The later three guard their crates: 이슬 opens the way, 짤랑 turns the crates into troops.
   'C02-P05:11':{type:'supply',seed:119,bossSecs:30.5,...GUARDED,vars:{troops:190,tough:220,guard:5}},
   'C02-P06:8':{type:'supply',seed:112,bossSecs:25.6,...GUARDED,vars:{troops:190,tough:230,guard:5}},

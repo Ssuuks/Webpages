@@ -10,7 +10,7 @@ import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
 import {hash} from '../kernel/hash.js';
 import {STAGE_ROUTES} from './stage-routes.js';
-import {PURSUIT_MODE_SCALE,FOE_ROAD_TUNING} from '../catalog/battle-foes.js';
+import {PURSUIT_MODE_SCALE,FOE_ROAD_TUNING,FOE_COIN_WORTH} from '../catalog/battle-foes.js';
 import {bodySize} from './boss-duel.js';
 
 export const CAMPAIGN_SESSION_VERSION = 2;
@@ -152,9 +152,11 @@ export function campaignSettlementFacts(result,rewards,activity={}) {
     else if (!receipt.claimed) unresolved.push(Object.freeze({key:receipt.key,type:r.type}));
   }
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
+  // Kill coins follow the road's worth, not its head count: a horde of thin bodies does not mint coins.
+  const coinKills=Math.floor(Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count*(FOE_COIN_WORTH[def]??1):0),0));
   return Object.freeze({runId:result.runId,kind:result.mode.kind,outcome:result.outcome,level:result.mode.level,cycle:result.mode.cycle,
     tag:result.mode.tag,grade:result.mode.grade,cause:result.cause,
-    troops:result.troops,kills,crateCoins,specials:result.specials.length,questFacts:questFactsFromBattle(result,key=>rewards[key],activity),unresolved:Object.freeze(unresolved)});
+    troops:result.troops,kills,...(coinKills===kills?{}:{coinKills}),crateCoins,specials:result.specials.length,questFacts:questFactsFromBattle(result,key=>rewards[key],activity),unresolved:Object.freeze(unresolved)});
 }
 
 const portsFor = (mode, rewards, traceFoes) => ({

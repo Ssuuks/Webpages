@@ -119,7 +119,7 @@ test('BT-AI-01 explicit pursuit-off comparison still uses reduced longitudinal s
 test('BT-AI-01 all production foes receive the scale once at spawn, including stage speed overrides; prop is exempt',()=>{
   for(const [id,d] of defs){
     const key=id.slice(5), scale=d.moveScale??(d.targetLabel==='prop'?1:.8); // bodies a boss brings keep their authored speed
-    if(key==='runner')assert.equal(scale,.9);else if(/sentry|decoy|wall|hot-drum|hot-coal|band|snowball|^cart$/.test(key))assert.equal(scale,1);else assert.equal(scale,d.targetLabel==='prop'?1:.8);
+    if(key==='runner'||key==='mob-runner')assert.equal(scale,.9);else if(/sentry|decoy|wall|hot-drum|hot-coal|band|snowball|^cart$/.test(key))assert.equal(scale,1);else assert.equal(scale,d.targetLabel==='prop'?1:.8);
     near(fixture(key).body.moveSpeed,d.speed*scale);
     near(fixture(key,{speed:4}).body.moveSpeed,4*scale);
   }
