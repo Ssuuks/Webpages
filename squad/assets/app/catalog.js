@@ -98,3 +98,7 @@ export const PRE_STORY_SLOTS_IDENTITY=Object.freeze({
   rulesVersion:1,catalogHash:'74c07c75',
   catalogDigest:'bad59f926c19ec11801ecf78c48803c4d0dc7b2840c099fd6a7d43db65d4cf98',
 });
+export const PRE_CITY_JOIN_IDENTITY=Object.freeze({
+  rulesVersion:1,catalogHash:'9c9bf3a3',
+  catalogDigest:'b66ba697106dfcefb94de6eb4a3a22822fee1ba9920bcd27b7474288218c5c56',
+});

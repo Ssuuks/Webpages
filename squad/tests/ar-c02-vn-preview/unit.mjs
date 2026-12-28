@@ -85,7 +85,7 @@ test('late chapter two keeps the order in which people learn things, and Haru st
 // 2026-12-26 사용자 승인: 2장의 가벼운 장면. 웃음은 정해진 자리에만 두고, 마지막에 한 번 뒤집힌다.
 test('light chapter-two beats set up the parade line and the ending, and stay out of the grave scenes',()=>{
   const at=id=>scenes.indexOf(byId(id));
-  for(const [id,after,stage] of [['c02p03_kong','dawn2_2',10],['c02p04_half','c02p03_memorial',3],['c02p04_watch','c02p03_memorial',13],
+  for(const [id,after,stage] of [['c02p03_kong','dawn2_2',10],['c02p04_half','c02p04_park',9],['c02p04_watch','c02p03_memorial',13],
     ['c02p05_guest','c02p04_evidence',7],['c02p06_bite','chief56',3],['c02p06_late','chief56',8]]){
     const s=byId(id);assert.deepEqual([s.after,s.afterStage,s.optional],[after,stage,true],id);
   }
@@ -111,30 +111,54 @@ test('a close shot holds through the sentences of one line',()=>{
   assert.deepEqual(f.map(x=>x.framing),['upper','upper']);
 });
 
-test('P01 return shows authored NPC settlement and Click discovery before P02 without a combat grant',()=>{
-  const puppy=byId('br_puppy_settle'),discover=byId('br_click_discover'),settle=byId('br_click_settle');
-  assert.equal(puppy.source.path,'work/base-remaster/cast/puppy.md');
-  assert.equal(puppy.after,'dawn2_1');
-  assert.match(text(puppy.id),/들것이 틈을 빠져나왔다.*오늘은 진짜 닫았어요.*광장 구석 빈자리에 짐을 내려놓았다/);
-  assert.equal(discover.source.path,'work/base-remaster/cast/click.md');
-  assert.match(text(discover.id),/내 목소리가 자꾸 들려서 와 봤어.*딸깍이라고 해요/);
-  assert.equal(settle.after,discover.id);
+test('Click hears her voice at the crack and returns after L1, before any rescue is known',()=>{
+  assert.match(text('c02p01_crossing'),/내 목소린데.*누가 틀고.*난 여기 있는데/);
+  const first=byId('c02p01_return'),settle=byId('br_click_settle');
+  assert.equal(first.after,'c02p01_crossing');assert.equal(first.afterStage,1);
+  assert.match(text(first.id),/마을로 같이 가자.*뭐가 있었어.*모래 고개.*침식이 훨씬 심해.*마을로 돌아왔다/);
+  assert.doesNotMatch(text(first.id),/사람|우락|기사님/);
+  assert.equal(settle.after,first.id);assert.equal(settle.afterStage,10);
   assert.match(text(settle.id),/여기 완전 살기 좋다.*빵을 반으로 나눴다/);
-  assert.equal(byId('dawn2_2').after,discover.id,'optional settlement read is not a required beat');
-  for(const s of [puppy,discover,settle])assert.doesNotMatch(text(s.id),/전투 합류|보상 지급|편성 해금/);
+  assert.equal(byId('c02p01_meal').after,'dawn2_1');
+  for(const s of [first,settle])assert.doesNotMatch(text(s.id),/전투 합류|보상 지급|편성 해금/);
 });
-test('Jjallang joins where her scene is: L15 clear, scene and join card together, before the first P02 sortie',async()=>{
+test('Jjallang returns at L47 and joins at L63 on the receipt, independent of optional reads',async()=>{
+  const park=byId('c02p04_park');
+  assert.equal(park.afterStage,7);assert.equal(park.after,'c02p04_depart');
+  assert.match(text(park.id),/마을로 온다며.*방송이 나오니까.*나도 그게 궁금해/);
+  for(const s of scenes.slice(0,scenes.indexOf(park)))assert.doesNotMatch(JSON.stringify(s.frames),/puppy|짤랑/,s.id);
+  for(const [id,stage] of [['c02p04_half',9],['br_click_pair_puppy_01',11]]){
+    assert.equal(byId(id).after,park.id);assert.equal(byId(id).afterStage,stage);
+  }
   const mate=publishedCatalog.require('mate','mate:puppy').data, scene=byId('join_puppy');
-  const p02=C02_REGIONS.find(r=>r.id==='C02-P02');
-  assert.deepEqual([mate.joinKind,mate.joinAt],['c02-clear',p02.start-1]);
-  assert.equal(scene.joins,'puppy');assert.equal(scene.after,'br_click_discover');
+  const city=C02_REGIONS.find(r=>r.id==='C02-P05');
+  assert.deepEqual([mate.joinKind,mate.joinAt],['c02-clear',63]);
+  assert.equal(city.start+scene.afterStage-1,mate.joinAt);
+  assert.equal(scene.joins,'puppy');assert.equal(scene.after,park.id);
   const def=publishedCatalog.require('narrative-scene','narrative-scene:join_puppy').data;
   assert.equal(def.trigger,'event');
   const [receipt,village]=def.condition.children[0].children;
   assert.equal(receipt.value,'join:puppy');
-  // A save that owned her before this change sees it once in the village, until P02 has started.
-  assert.deepEqual(village.children.map(x=>x.value??x.fact.id),['town-visit','mate:puppy',p02.start-1,p02.start]);
+  // A save that owned her before this change sees it once in the village, until L64 is cleared.
+  assert.deepEqual(village.children.map(x=>x.value??x.fact.id),['town-visit','mate:puppy',63,64]);
   assert.equal(village.children.at(-1).op,'lt');
+  const {boot}=await import('../ar-a01/fixtures.mjs');
+  const {sceneUpcoming}=await import('../../assets/app/commands.js');
+  const app=await boot(),g=structuredClone(app.game());
+  Object.assign(g.progress,{maxL:116,endSeen:1,cycle:2});
+  const c2=g.progress.cyc[2]={maxL:63,cur:63,stars:{},best:{},fails:{},roll:{}};
+  g.roster.members['mate:puppy']={level:1,star:1,resonance:0};
+  const eligible=event=>sceneUpcoming(app.catalog,g,{kind:'event',event,only:'join_puppy'});
+  assert.equal(eligible('join:puppy'),false,'the park encounter must be seen or skipped');
+  g.scene.seen=['narrative-scene:c02p04_park'];
+  assert.equal(eligible('town-visit'),false);
+  c2.maxL=64;
+  assert.equal(eligible('join:puppy'),true);
+  assert.equal(eligible('town-visit'),true);
+  c2.maxL=65;
+  assert.equal(eligible('town-visit'),false);
+  g.scene.seen.push('join_puppy');
+  assert.equal(eligible('join:puppy'),false);
 });
 test('P04 current shutdown leads to the documentary clue, not the P05 answer',()=>{
   const evidence=byId('c02p04_evidence');
@@ -218,7 +242,7 @@ test('early field beats are chapter cards, without adding hard dependencies to l
     assert.deepEqual(data.condition.children.slice(0,2).map(x=>x.value),[2,L]);
   }
   assert.equal(byId('dawn2_1').after,'c02p01_crossing');
-  assert.equal(byId('dawn2_2').after,'br_click_discover');
+  assert.equal(byId('dawn2_2').after,'c02p01_meal');
   assert.equal(byId('c02p03_trace').after,'dawn2_2');
   // 2026-12-25 user decision: the squad now hopes Bingsu is a person too, but nobody ties that person to the captain
   // until the face shows after the battle.
@@ -255,7 +279,7 @@ test('P05 unlock reactions reuse authored lines and play one at a time between t
 
 test('Eutteum introduces applicable research in the next region, after the event that inspired it, without a new combat or unlock gate',()=>{
   for(const [id,L,after,ammo] of [
-    ['br_eutteum_progress_c2_01',20,'br_click_discover','속사탄'],
+    ['br_eutteum_progress_c2_01',20,'c02p01_meal','속사탄'],
     ['br_eutteum_progress_c2_02',30,'dawn2_2','빙결탄'],
     ['br_eutteum_progress_c2_04',45,'c02p03_memorial',null],
     ['br_eutteum_progress_c2_05',60,'c02p04_evidence','작렬탄'],
@@ -269,7 +293,7 @@ test('Eutteum introduces applicable research in the next region, after the event
     assert.deepEqual(def.condition.children.slice(0,2).map(x=>[x.metric.kind,x.value]),[ammo?['trigger-event','sortie-prep']:['trigger-cycle',2],['max-cleared-level',L]]);
     assert.equal(def.condition.children.at(-1).fact.id,'narrative-scene:'+after);
   }
-  assert.equal(byId('c02p02_relay').after,'br_click_discover');
+  assert.equal(byId('c02p02_relay').after,'c02p01_meal');
   assert.equal(byId('c02p03_approach').after,'dawn2_2');
   assert.equal(byId('c02p05_hq_approach').after,'c02p04_evidence');
 });
@@ -388,8 +412,8 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
   Object.assign(g.progress,{maxL:116,endSeen:1,cycle:2,stars:fill(115)});
   g.progress.cyc[2]={maxL:21,cur:21,stars:fill(20),best:{},fails:{},roll:{}};
   const visit={kind:'event',event:'sortie-prep'};
-  assert.equal(sceneUpcoming(app.catalog,g,visit),false,'the discovery scene comes first');
-  g.scene.seen=['narrative-scene:br_click_discover'];
+  assert.equal(sceneUpcoming(app.catalog,g,visit),false,'the meal comes first');
+  g.scene.seen=['narrative-scene:c02p01_meal'];
   assert.equal(sceneUpcoming(app.catalog,g,visit),true);
   assert.equal(sceneUpcoming(app.catalog,g,{kind:'event',event:'town-visit'}),false);
   g.progress.cyc[2].maxL=20;assert.equal(sceneUpcoming(app.catalog,g,visit),false);
@@ -413,7 +437,7 @@ test('town talk is optional, never a required beat, and is not replayed once its
   assert.throws(()=>compileC02Preview({plan:bad}),/optional/);
 });
 
-test('C02 opens something or tells something every five stages except the former L10 support reveal',()=>{
+test('C02 opens something or tells something every five stages',()=>{
   let start=1;const at=new Set();
   for(const r of regions){
     const end=start+r.provisionalStageCount-1;
@@ -421,6 +445,6 @@ test('C02 opens something or tells something every five stages except the former
     start=end+1;
   }
   const list=[...at].sort((a,b)=>a-b);
-  // L10 no longer grants support. Keep the gap visible until a new scene is approved.
-  assert.deepEqual(list.slice(1).flatMap((L,i)=>L-list[i]>5?[[list[i],L]]:[]),[[5,15]]);
+  // Optional town life at L10 now fills the former support slot.
+  list.slice(1).forEach((L,i)=>assert.ok(L-list[i]<=5, list[i]+' → '+L));
 });

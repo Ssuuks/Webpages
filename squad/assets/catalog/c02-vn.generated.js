@@ -369,127 +369,49 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "narr",
-            "text": "매표소 팻말은 뒤집힌 그대로였다.",
+            "who": "click",
+            "text": "어? 이거 내 목소린데?",
             "visual": {
-              "background": "p06-entrance"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "짤랑이 짐 옆에 서 있었다.",
-            "visual": {
-              "background": "p06-entrance",
+              "background": "p06-plaza",
               "actors": [
                 {
-                  "who": "puppy",
-                  "art": "puppy",
+                  "who": "click",
+                  "art": "click",
                   "slot": "center"
                 }
               ]
             }
           },
           {
-            "who": "mungchi",
-            "text": "치우고 온다며! 왜 아직 여기 있어?",
+            "who": "penguin",
+            "text": "지금 저 방송, 누가 틀고 있어요?",
             "visual": {
-              "background": "p06-entrance",
+              "background": "p06-plaza",
               "actors": [
                 {
-                  "who": "puppy",
-                  "art": "puppy",
+                  "who": "click",
+                  "art": "click",
                   "slot": "left"
                 },
                 {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right"
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "right",
+                  "expression": "serious"
                 }
               ]
             }
           },
           {
-            "who": "puppy",
-            "text": "다 치웠지. 근데 저 방송이 잠시만 기다리라잖아.",
-            "visual": {
-              "background": "p06-entrance",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "left"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "…그래서 여태 기다렸어?",
-            "visual": {
-              "background": "p06-entrance",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "left"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "갔다 올 테니까, 이번엔 우리 마을로 같이 가자.",
-            "visual": {
-              "background": "p06-entrance",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "left"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "puppy",
-            "text": "좋아. 먼저 다녀와. 난 여기서 기다릴게.",
+            "who": "click",
+            "text": "그러니까. 난 여기 있는데.",
             "framing": "upper",
             "visual": {
-              "background": "p06-entrance",
+              "background": "p06-plaza",
               "actors": [
                 {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "signature"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "짤랑은 입구에 남았다.",
-            "visual": {
-              "background": "p06-entrance",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
+                  "who": "click",
+                  "art": "click",
                   "slot": "center"
                 }
               ]
@@ -542,6 +464,140 @@ export const C02_PREVIEW_REGIONS = [
             "text": "돌아갈 길부터 확인하고 정류장으로 갔다.",
             "visual": {
               "background": "p01-shuttle"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c02p01_return",
+        "title": "놀이공원 안에?",
+        "phase": "safeReturn",
+        "afterStage": 1,
+        "after": "c02p01_crossing",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            1851
+          ]
+        },
+        "frames": [
+          {
+            "who": "mungchi",
+            "text": "우리 마을로 같이 가자!",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right",
+                  "expression": "happy"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "좋아! 가면서 하나만 물어봐도 돼? 저 안에 뭐가 있었어?",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "모래 고개. 정류장까지 똑같더라.",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "놀이공원 안에?",
+            "framing": "upper",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "응. 근데 거긴 침식이 훨씬 심해.",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "딸깍도 함께 마을로 돌아왔다.",
+            "effects": [
+              {
+                "type": "fade",
+                "target": "scene"
+              }
+            ],
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
             }
           }
         ]
@@ -663,6 +719,108 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
+        "id": "br_click_settle",
+        "title": "우리 동네 좋다",
+        "phase": "safeReturn",
+        "afterStage": 10,
+        "optional": true,
+        "after": "c02p01_return",
+        "source": {
+          "path": "work/base-remaster/cast/click.md",
+          "lines": [
+            76
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "광장으로 나온 딸깍이 주민들에게 손을 흔들었다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "한 주민이 천을 널고 다른 주민이 빈 의자를 닦았다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "resident",
+                  "art": "resident",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "여기 완전 살기 좋다! 저기 뭐 만드는 데야?",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "밥은 어디서 먹어?",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "잠시 뒤 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눴다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "이거 맛있지 않아요? 내일도 여기서 봐요!",
+            "framing": "upper",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center",
+                  "expression": "happy"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "id": "c02p01_roadblock",
         "title": "정류장 앞",
         "phase": "preBoss",
@@ -670,7 +828,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1851
+            1853
           ]
         },
         "frames": [
@@ -804,7 +962,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1853
+            1855
           ]
         },
         "frames": [
@@ -1072,87 +1230,14 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
-        "id": "br_puppy_settle",
-        "title": "새로운 손님",
-        "phase": "safeReturn",
-        "after": "dawn2_1",
-        "source": {
-          "path": "work/base-remaster/cast/puppy.md",
-          "lines": [
-            140
-          ]
-        },
-        "frames": [
-          {
-            "who": "narr",
-            "text": "들것이 틈을 빠져나왔다.",
-            "visual": {
-              "background": "p06-entrance"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "기다리던 짤랑이 매표소 쪽을 한 번 돌아봤다.",
-            "visual": {
-              "background": "p06-entrance",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "puppy",
-            "text": "오늘은 진짜 닫았어요. 저도 가요.",
-            "framing": "upper",
-            "visual": {
-              "background": "p06-entrance",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "signature"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "마을에 닿았다.",
-            "visual": {
-              "background": "town-plaza"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "짤랑이 광장 구석 빈자리에 짐을 내려놓았다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "sad"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
         "id": "c02p01_meal",
         "title": "빈 그릇",
         "phase": "safeReturn",
-        "after": "br_puppy_settle",
+        "after": "dawn2_1",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1857
+            1859
           ]
         },
         "frames": [
@@ -1308,133 +1393,6 @@ export const C02_PREVIEW_REGIONS = [
             }
           }
         ]
-      },
-      {
-        "id": "br_click_discover",
-        "title": "사람이다",
-        "phase": "safeReturn",
-        "after": "c02p01_meal",
-        "source": {
-          "path": "work/base-remaster/cast/click.md",
-          "lines": [
-            76
-          ]
-        },
-        "frames": [
-          {
-            "who": "narr",
-            "text": "며칠 뒤, 다시 공원에 갔다.",
-            "visual": {
-              "background": "p06-plaza"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "스피커에서 그 방송이 또 흘러나왔다.",
-            "visual": {
-              "background": "p06-plaza"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "헤드폰을 목에 건 여자가 스피커를 올려다보고 있었다.",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "어? 사람이다!",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "혹시 그 방송 들었어요? 내 목소리가 자꾸 들려서 와 봤어.",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "여자가 스피커를 가리켰다.",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "나 예전에 여기서 방송했거든. 근데 왜 아직도 나오는 거지?",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "아, 맞다! 딸깍이라고 해요.",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center",
-                  "expression": "happy"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "여기 뭐 알아보러 온 거예요? 나도 같이 봐도 돼요?",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          }
-        ]
       }
     ]
   },
@@ -1454,108 +1412,10 @@ export const C02_PREVIEW_REGIONS = [
     ],
     "scenes": [
       {
-        "id": "join_puppy",
-        "title": "오늘부터 출격 서비스",
-        "phase": "entry",
-        "joins": "puppy",
-        "after": "br_click_discover",
-        "source": {
-          "path": "work/base-remaster/cast/puppy.md",
-          "lines": [
-            86
-          ]
-        },
-        "frames": [
-          {
-            "who": "narr",
-            "text": "보급 상자가 짐칸 끝으로 밀렸다.",
-            "visual": {
-              "background": "town-plaza"
-            }
-          },
-          {
-            "who": "narr",
-            "text": "짤랑이 손을 뻗자 상자가 거꾸로 미끄러져 돌아왔다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "짤랑이 제 손바닥을 한 번 봤다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
-            }
-          },
-          {
-            "who": "puppy",
-            "text": "……이번엔 내가 당겼네.",
-            "framing": "upper",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
-            }
-          },
-          {
-            "who": "puppy",
-            "text": "단골님, 이번엔 저도 같이 갈게요.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "signature"
-                }
-              ]
-            }
-          },
-          {
-            "who": "puppy",
-            "text": "오늘부터 출격 서비스도 합니다~",
-            "framing": "upper",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "signature"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
         "id": "c02p02_relay",
         "title": "눈보라 속 응답",
         "phase": "entry",
-        "after": "br_click_discover",
+        "after": "c02p01_meal",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
@@ -1745,114 +1605,12 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
-        "id": "br_click_settle",
-        "title": "우리 동네 좋다",
-        "phase": "safeReturn",
-        "afterStage": 3,
-        "optional": true,
-        "after": "br_click_discover",
-        "source": {
-          "path": "work/base-remaster/cast/click.md",
-          "lines": [
-            104
-          ]
-        },
-        "frames": [
-          {
-            "who": "narr",
-            "text": "광장으로 나온 딸깍이 주민들에게 손을 흔들었다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "한 주민이 천을 널고 다른 주민이 빈 의자를 닦았다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "resident",
-                  "art": "resident",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "여기 완전 살기 좋다! 저기 뭐 만드는 데야?",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "밥은 어디서 먹어?",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "잠시 뒤 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눴다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "이거 맛있지 않아요? 내일도 여기서 봐요!",
-            "framing": "upper",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center",
-                  "expression": "happy"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
         "id": "br_eutteum_progress_c2_01",
         "title": "으뜸의 속사탄",
         "phase": "safeReturn",
         "afterStage": 5,
         "opens": "rapid",
-        "after": "br_click_discover",
+        "after": "c02p01_meal",
         "source": {
           "path": "work/base-remaster/cast/eutteum.md",
           "lines": [
@@ -1959,7 +1717,7 @@ export const C02_PREVIEW_REGIONS = [
         "id": "c02p02_rollcall",
         "title": "아직 누굴 찾는 소리",
         "phase": "preBoss",
-        "after": "br_click_discover",
+        "after": "c02p01_meal",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
@@ -2069,7 +1827,7 @@ export const C02_PREVIEW_REGIONS = [
         "id": "dawn2_2",
         "title": "대답이 돌아오는 점호",
         "phase": "postClear",
-        "after": "br_click_discover",
+        "after": "c02p01_meal",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
@@ -2350,7 +2108,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1979
+            1978
           ]
         },
         "frames": [
@@ -2592,7 +2350,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1996
+            1995
           ]
         },
         "frames": [
@@ -2680,7 +2438,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1983
+            1982
           ]
         },
         "frames": [
@@ -2899,10 +2657,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1985,
-            1987,
-            1989,
-            1991
+            1984,
+            1986,
+            1988,
+            1990
           ]
         },
         "frames": [
@@ -3315,15 +3073,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2004,
+            2003,
+            2005,
             2006,
             2007,
             2008,
             2009,
-            2010,
-            2011,
-            2012,
-            2013
+            2010
           ]
         },
         "frames": [
@@ -3442,52 +3198,6 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "puppy",
-            "text": "침식으로 길이 다 바뀌었잖아요.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "signature"
-                }
-              ]
-            }
-          },
-          {
-            "who": "puppy",
-            "text": "그런 소리는 진짜 한 푼도 가치가 없네요.",
-            "framing": "upper",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "signature"
-                }
-              ]
-            }
-          },
-          {
-            "who": "newt",
-            "text": "허허, 그래도 술값은 쳐 주게!",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "newt",
-                  "art": "newt",
-                  "slot": "center",
-                  "expression": "happy"
-                }
-              ]
-            }
-          },
-          {
             "who": "cat",
             "text": "그날 흔적은 아직 남아 있을까요?",
             "visual": {
@@ -3520,16 +3230,148 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
-        "id": "c02p04_half",
-        "title": "반값",
+        "id": "c02p04_park",
+        "title": "다시 공원으로",
         "phase": "safeReturn",
-        "afterStage": 3,
-        "optional": true,
-        "after": "c02p03_memorial",
+        "afterStage": 7,
+        "after": "c02p04_depart",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2067
+            2064
+          ]
+        },
+        "frames": [
+          {
+            "who": "mungchi",
+            "text": "짤랑아! 우리 마을로 온다며?",
+            "visual": {
+              "background": "p06-entrance",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "응. 가고 있었어.",
+            "visual": {
+              "background": "p06-entrance",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "근데 왜 여기 있어?",
+            "visual": {
+              "background": "p06-entrance",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "방송이 나오니까 여기 또 오고 싶더라.",
+            "visual": {
+              "background": "p06-entrance",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "left",
+                  "expression": "serious"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "왜?",
+            "visual": {
+              "background": "p06-entrance",
+              "actors": [
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "……나도 그게 궁금해.",
+            "framing": "upper",
+            "visual": {
+              "background": "p06-entrance",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "그럼 이번엔 같이 가자.",
+            "visual": {
+              "background": "p06-entrance",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right",
+                  "expression": "happy"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "c02p04_half",
+        "title": "반값",
+        "phase": "safeReturn",
+        "afterStage": 9,
+        "optional": true,
+        "after": "c02p04_park",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            2068
           ]
         },
         "frames": [
@@ -3685,13 +3527,13 @@ export const C02_PREVIEW_REGIONS = [
         "id": "br_click_pair_puppy_01",
         "title": "두 개 한정판",
         "phase": "safeReturn",
-        "afterStage": 8,
+        "afterStage": 11,
         "optional": true,
-        "after": "c02p03_memorial",
+        "after": "c02p04_park",
         "source": {
           "path": "work/base-remaster/cast/click.md",
           "lines": [
-            1072
+            1044
           ]
         },
         "frames": [
@@ -3825,7 +3667,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2068
+            2069
           ]
         },
         "frames": [
@@ -3948,7 +3790,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2012,
+            2014,
             2015,
+            2016,
             2017,
             2018,
             2019,
@@ -3962,11 +3807,8 @@ export const C02_PREVIEW_REGIONS = [
             2027,
             2028,
             2029,
-            2030,
             2031,
-            2032,
-            2034,
-            2035
+            2032
           ]
         },
         "frames": [
@@ -4363,19 +4205,19 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2039,
-            2040,
-            2041,
+            2036,
+            2037,
+            2038,
+            2044,
+            2045,
+            2046,
             2047,
             2048,
             2049,
-            2050,
             2051,
-            2052,
+            2053,
             2054,
-            2056,
-            2057,
-            2058
+            2055
           ]
         },
         "frames": [
@@ -4731,7 +4573,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2078
+            2081
           ]
         },
         "frames": [
@@ -4936,7 +4778,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2149
+            2152
           ]
         },
         "frames": [
@@ -4987,6 +4829,105 @@ export const C02_PREVIEW_REGIONS = [
             "framing": "upper",
             "visual": {
               "background": "town-market",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "center",
+                  "expression": "signature"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "join_puppy",
+        "title": "오늘부터 출격 서비스",
+        "phase": "safeReturn",
+        "afterStage": 8,
+        "joins": "puppy",
+        "after": "c02p04_park",
+        "source": {
+          "path": "work/base-remaster/cast/puppy.md",
+          "lines": [
+            86
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "보급 상자가 짐칸 끝으로 밀렸다.",
+            "visual": {
+              "background": "town-plaza"
+            }
+          },
+          {
+            "who": "narr",
+            "text": "짤랑이 손을 뻗자 상자가 거꾸로 미끄러져 돌아왔다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "짤랑이 제 손바닥을 한 번 봤다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "……이번엔 내가 당겼네.",
+            "framing": "upper",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "단골님, 이번엔 저도 같이 갈게요.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "puppy",
+                  "art": "puppy",
+                  "slot": "center",
+                  "expression": "signature"
+                }
+              ]
+            }
+          },
+          {
+            "who": "puppy",
+            "text": "오늘부터 출격 서비스도 합니다~",
+            "framing": "upper",
+            "visual": {
+              "background": "town-plaza",
               "actors": [
                 {
                   "who": "puppy",
@@ -5097,7 +5038,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2080
+            2083
           ]
         },
         "frames": [
@@ -5380,8 +5321,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2084,
-            2086
+            2087,
+            2089
           ]
         },
         "frames": [
@@ -5677,14 +5618,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2094,
-            2095,
-            2096,
             2097,
             2098,
+            2099,
             2100,
             2101,
-            2102,
             2103,
             2104,
             2105,
@@ -5695,7 +5633,10 @@ export const C02_PREVIEW_REGIONS = [
             2110,
             2111,
             2112,
-            2113
+            2113,
+            2114,
+            2115,
+            2116
           ]
         },
         "frames": [
@@ -6175,9 +6116,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2119,
-            2120,
-            2121,
             2122,
             2123,
             2124,
@@ -6199,7 +6137,10 @@ export const C02_PREVIEW_REGIONS = [
             2140,
             2141,
             2142,
-            2143
+            2143,
+            2144,
+            2145,
+            2146
           ]
         },
         "frames": [
@@ -6755,7 +6696,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2154
+            2157
           ]
         },
         "frames": [
@@ -6785,13 +6726,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2222,
-            2223,
-            2224,
             2225,
             2226,
             2227,
-            2228
+            2228,
+            2229,
+            2230,
+            2231
           ]
         },
         "frames": [
@@ -7026,7 +6967,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2207
+            2210
           ]
         },
         "frames": [
@@ -7280,7 +7221,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2208
+            2211
           ]
         },
         "frames": [
@@ -7363,7 +7304,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "work/base-remaster/cast/click.md",
           "lines": [
-            932
+            904
           ]
         },
         "frames": [
@@ -7491,7 +7432,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2209
+            2212
           ]
         },
         "frames": [
@@ -7596,9 +7537,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2165,
-            2166,
-            2167,
             2168,
             2169,
             2170,
@@ -7613,9 +7551,9 @@ export const C02_PREVIEW_REGIONS = [
             2179,
             2180,
             2181,
-            2185,
-            2186,
-            2187,
+            2182,
+            2183,
+            2184,
             2188,
             2189,
             2190,
@@ -7623,7 +7561,10 @@ export const C02_PREVIEW_REGIONS = [
             2192,
             2193,
             2194,
-            2195
+            2195,
+            2196,
+            2197,
+            2198
           ]
         },
         "frames": [
@@ -8105,15 +8046,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2238,
-            2239,
-            2240,
             2241,
             2242,
             2243,
-            2199,
             2244,
-            2246
+            2245,
+            2246,
+            2202,
+            2247,
+            2249
           ]
         },
         "frames": [
@@ -8679,7 +8620,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2155
+            2158
           ]
         },
         "frames": [
