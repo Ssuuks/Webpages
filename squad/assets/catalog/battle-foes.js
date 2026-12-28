@@ -254,7 +254,7 @@ export const battle = [
   foe('healer', { tier: 3, targetPriority: 89, tags: ['support'], hp: 42, speed: 2, attack: 4, steer: PURSUIT.escort, abilities: [A('heal')] }),
   foe('thief', { tier: 2, targetPriority: 53, tags: ['drain'], hp: 36, speed: 0, drain: { reach: 4, frac: 0.35 } }),
   foe('firez', { tier: 2, targetPriority: 45, tags: ['melee', 'area'], hp: 48, speed: 2.8, attack: 4, steer: PURSUIT.mixed, abilities: [A('fire-trail')], death: [deathEvent('fire-death', 4)] }),
-  foe('mole', { tier: 3, targetPriority: 73, tags: ['burrow', 'area'], hp: 70, speed: 3.2, attack: 5, move: { kind: 'burrow', trigger: 10, time: 1.1, ability: A('emerge') } }),
+  foe('mole', { tier: 3, targetPriority: 73, tags: ['burrow', 'area'], hp: 70, speed: 3.2, attack: 5, move: { kind: 'burrow', trigger: 20, time: 1.1, ability: A('emerge') } }),
   foe('cannon', { tier: 3, targetPriority: 92, tags: ['ranged', 'area'], hp: 52, speed: 1.5, attack: 5, move: { kind: 'walk', stopAt: 20 }, abilities: [A('cannon')] }),
   foe('ice', { tier: 2, targetPriority: 62, tags: ['tank', 'control'], defense: 'shield', hp: 48, speed: 2.2, steer: PURSUIT.mixed, death: [deathEvent('ice-death', 0)] }),
   foe('officer', { tier: 3, targetPriority: 95, tags: ['support'], hp: 45, speed: 1.5, attack: 3, steer: PURSUIT.escort, abilities: [A('officer')] }),

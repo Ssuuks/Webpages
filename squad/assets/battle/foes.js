@@ -148,11 +148,11 @@ function walkRate(ctx, e, d, dist, mates) {
 /** R4 movement intent. walk: -z at the L2 effective move speed (stunned/rooted read 0), holding at stopAt.
  *  Optional bounded lateral pursuit is data-driven, only while ordinarily walking ahead of the squad.
  *  charge: at `trigger` distance the direction is fixed (telegraph) for `warn`, then a dash of `length` along it.
- *  leap: the landing point (squad position) is fixed at the telegraph start; after `warn` the foe lands there (place)
+ *  leap: the landing point (forward travel only, no lateral tracking) is fixed at the telegraph start; after `warn` the foe lands there (place)
  *  and fires its self ability; a foe that cannot move when the warn ends loses the leap.
  *  burrow: S8 'building' while underground (still hittable), the original class back on emerge (+ optional ability).
  *  evade: every `every` s a sidestep of dx to a side drawn from the ai stream. windAt(z): lateral push (BF data). */
-export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
+export function moveFoes(ctx, windAt = () => 0, pursuit = true, forwardSpeed = 0) {
   const t = ctx.st.clock.t, sq = ctx.st.squad, mul = moveMul(ctx), out = [];
   // pursuit: false/true or the mode's lateral scale (config.mode.pursuit); 0 keeps every foe on its authored lane.
   const scale = pursuit === true ? 1 : pursuit === false ? 0 : pursuit;
@@ -191,6 +191,10 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
           f.mv = null;
           ctx.l2.setDefense(f.l2, d.defense);
           if (mv.ability) { const r = ctx.l2.activate(f.l2, mv.ability); out.push({ kind: 'foeAct', act: 'emerge', ok: r.ok, reason: r.reason }); }
+        } else if (Number.isFinite(m.z)) {
+          z += (m.z-z)*Math.min(1,DT/(m.at-t));
+          ctx.l2.move(f.l2,m.x,z);
+          continue;
         } else if (canMove) z -= e.moveSpeed * mul * DT;
       }
       x = clampX(x + windAt(z) * DT);
@@ -202,8 +206,14 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
     if (mv && mv.kind !== 'walk' && !f.used && dist <= mv.trigger && canMove) {
       f.used = true;
       if (mv.kind === 'charge') { const l = dist || 1; f.mv = { k: 'charge', ph: 'warn', at: t + mv.warn, x: e.x, z: e.z, dx: (sq.x - e.x) / l, dz: (sq.z - e.z) / l, left: mv.length }; }
-      else if (mv.kind === 'leap') f.mv = { k: 'leap', at: t + mv.warn, x: sq.x, z: sq.z };
-      else { f.mv = { k: 'burrow', at: t + mv.time }; ctx.l2.setDefense(f.l2, 'building'); }
+      else if (mv.kind === 'leap') f.mv = { k: 'leap', at: t + mv.warn, x: sq.x, z: sq.z + forwardSpeed * mv.warn };
+      else {
+        // A moving squad crosses the original trigger point during the warning.
+        // Commit to the digger's lane. No lateral retargeting once it goes under.
+        const landing = forwardSpeed>0 ? {x:e.x,z:sq.z+forwardSpeed*mv.time} : {};
+        f.mv = { k:'burrow', at:t+mv.time, ...landing };
+        ctx.l2.setDefense(f.l2, 'building');
+      }
       out.push({ kind: 'foeAct', act: mv.kind, ok: true });
       continue;
     }
@@ -230,7 +240,7 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
 export function detectContacts(ctx, R) {
   const sq = ctx.st.squad, hx = hitHalf(R), hz = SQUAD_DEPTH * R, out = [];
   for (const f of ctx.st.foes.active) {
-    if (f.bit) continue;
+    if (f.bit || f.mv?.k==='burrow') continue;
     const e = ctx.l2.body(f.l2);
     if (!e || !e.alive) continue;
     if (touches(e.x - sq.x, e.z - sq.z, hx, hz, e.r, e.r)) {

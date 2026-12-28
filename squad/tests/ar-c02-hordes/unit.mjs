@@ -12,7 +12,7 @@ import {createProductBattleContent} from '../../assets/battle/product.js';
 import {runTrial} from '../../tools/combat-growth-sim.mjs';
 import {prepareDonorLevel} from '../../assets/core.js';
 import {mainStoryLevel} from '../../assets/battle/campaign-session.js';
-import {GEAR,layout,loadGame,runEncounter} from '../../tools/encounter-check.mjs';
+import {GEAR,layout,loadGame,runEncounter,campaignDifficulty} from '../../tools/encounter-check.mjs';
 import {roadX} from '../../tools/map-type-check.mjs';
 import {C1_LEVELS} from '../../assets/c1.js';
 import {prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
@@ -53,11 +53,22 @@ test('the walk hordes are sized by keeps the start and the end',()=>{
   const level=roads[0],end=level.par*.65,walk=troopWalk(level,32,end);
   assert.equal(walk(1),32);assert.ok(Math.abs(walk(level.arenaZ)/end-1)<1e-6);
 });
+test('보스 진입 110%와 움직이는 봇의 ★1 성공을 따로 판정한다',async()=>{
+  assert.deepEqual(campaignDifficulty(100,110,0),{par:100,arrivalTarget:110,arrivalMet:true,success:false});
+  assert.deepEqual(campaignDifficulty(145,159,1),{par:145,arrivalTarget:160,arrivalMet:false,success:true});
+  assert.equal(campaignDifficulty(145,160,3).arrivalMet,true);
+  assert.equal(campaignDifficulty(145,0,0).arrivalMet,false);
+  const game=await loadGame(),r=runEncounter(game,1);
+  assert.equal(r.par,game.core.parFor(game.level(1,2)));
+  assert.equal(r.arrivalMet,r.arrive*10>=r.par*11);
+  assert.equal(r.success,r.stars>=1);
+  assert.equal(r.success,r.won);
+});
 test('L10-12: the squad meets foes for most of the road and the first upgrades still pass',async()=>{
   const game=await loadGame();
   for(const L of [10,11,12]){
     for(const [gear,hero] of [['high','fox'],['low','mungchi']]){
-      const r=runEncounter(game,L,{gear,hero});
+      const r=runEncounter(game,L,{gear,hero,dodgeGimmicks:true});
       assert.ok(r.won,`L${L} ${gear} ${hero} ${r.fail}`);
       assert.ok(r.empty/r.road<(L===10?.45:.35),`L${L} ${gear}: ${r.empty} of ${r.road} s without a foe`);   // was .64-.80
       assert.ok(r.kills>=(L===10?80:250),`L${L} ${r.kills} kills`);                                           // was 18-47
@@ -106,10 +117,13 @@ test('방어전: the boss and the captain do their part',async()=>{
 });
 test('stages the first version took away are won again',async()=>{
   const game=await loadGame(),content=await createProductBattleContent();
-  for(const [L,gear,hero] of [[22,'low','mungchi'],[42,'low','penguin'],[61,'low','mungchi'],[87,'low','fox']])assert.ok(runEncounter(game,L,{gear,hero}).won,`L${L} ${gear} ${hero}`);
+  for(const [L,gear,hero] of [[22,'low','mungchi'],[42,'low','penguin'],[61,'low','mungchi'],[87,'low','fox']])assert.ok(runEncounter(game,L,{gear,hero,dodgeGimmicks:true}).won,`L${L} ${gear} ${hero}`);
   // APPROVED-DIFF 2026-12-28: this bot never steers away from a saw and now loses L61 with 뭉치; one that dodges wins it.
   assert.ok(runEncounter(game,61,{gear:'high',hero:'mungchi'}).won);
-  for(const [L,hero] of [[45,'mungchi'],[63,'penguin'],[76,'mungchi']]){
+  // L63 now has an actual cannon threat. The greedy trial ignores visible shell warnings;
+  // preserve the winning route using the same high upgrade and Bangul with an explicit dodge.
+  assert.ok(runEncounter(game,63,{gear:'high',hero:'penguin',dodgeGimmicks:true}).won,'L63 penguin visible warning');
+  for(const [L,hero] of [[45,'mungchi'],[76,'mungchi']]){
     const t=await runTrial({stageId:L,policy:'greedy',loadout:{start:52,fire:20,hero:{id:hero,lv:7,charge:35},weapon:'rifle',experimental:true},growthV3:true,traceFoes:false,restoreTick:0},content,prepareC02CampaignLevel(L),{campaignChapter:2,skillTiming:'contextual'});
     assert.equal(t.outcome,'won',`L${L} ${hero}`);
   }
@@ -147,4 +161,110 @@ test('시험판(testlab/play): a valid chapter 2 game for every pick, kept in me
   }
   assert.deepEqual(pick('?stage=999&night=0&gear=x&hero=y'),{stage:0,night:0,gear:'high',hero:'mungchi'});
   assert.equal(pick('?stage=90').stage,90);
+});
+
+test('모래 고개 세 길은 첫 증원 뒤 서로 다른 선두와 피할 수 있는 함정을 만난다',()=>{
+  for(const [L,leaders] of [[1,['leap','shield']],[2,['bomb','shield']],[6,['leap','bomb','shield']]]){
+    const level=prepareC02CampaignLevel(L);
+    assert.deepEqual(level,prepareC02CampaignLevel(L));
+    for(const kind of leaders)assert.ok(level.foes.some(f=>f.elite===kind&&f.z>level.rows[0].z&&f.z<level.arenaZ),L+' '+kind);
+    for(const f of level.foes.filter(f=>['leap','bomb'].includes(f.elite))){
+      const line=level.foes.filter(o=>o.elite===f.elite&&Math.abs(o.z-f.z)<1);
+      assert.ok(line.some(o=>o.x<-3)&&line.some(o=>o.x>3),L+' '+f.elite+' '+f.z);
+    }
+    const traps=L===2?level.rocks:level.mines;
+    assert.ok(traps.length>=4);
+    assert.ok(traps.every(t=>level.rows.every(r=>Math.abs(t.z-r.z)>9)));
+    assert.ok([-3,-2,-1,0,1,2,3].some(x=>traps.every(t=>Math.abs(x-t.x)>1.2)));
+  }
+});
+
+test('도약 예고는 전진할 곳에 고정된다. 직진하면 맞고 옆으로 비키면 피한다',async()=>{
+  const g=await loadGame(),level=g.level(1,2);
+  for(const dodge of [false,true]){
+    const s=g.create({content:g.content,level,runId:'leap',biome:level.mapId,bossGap:g.core.BOSS_GAP,
+      start:52,fire:20,weapon:'rifle',growthV3:g.growthV3Stage(1,2),troopPromotion:true,hero:{id:'mungchi',lv:7,charge:35}});
+    let tx=0,loss=0,landings=0;
+    const targets=new Map();
+    while(!s.result()&&s.view().phase!=='arena'&&s.view().tick<3600){
+      const v=s.view(),marks=v.telegraphs.filter(t=>t.kind==='leap');
+      if(v.tick%15===0)tx=roadX(level,v,'medic');
+      for(const mark of marks){
+        if(!targets.has(mark.at)){
+          assert.ok(mark.z>v.squad.z);
+          targets.set(mark.at,mark);
+        }
+        assert.deepEqual(mark,targets.get(mark.at));
+      }
+      if(dodge&&marks.length)tx=marks[0].x>0?-4:4;
+      s.step({tx,autoSkill:true});
+      const due=marks.some(t=>Math.abs(t.at-v.t)<.02);
+      for(const c of s.cues()){
+        if(c.kind==='foeAct'&&c.act==='leap'&&c.ok&&due)landings++;
+        if(c.kind==='loss'&&c.cause==='leap'){
+          assert.ok(due);
+          loss+=c.amount;
+        }
+      }
+    }
+    assert.ok(landings>0);
+    assert.equal(loss>0,!dodge);
+  }
+});
+
+test('모래 고개에서 도약과 자폭이 실제로 명중하고 움직이는 표준 부대가 통과한다',async()=>{
+  const g=await loadGame();
+  for(const L of [1,2,6]){
+    const r=runEncounter(g,L);
+    assert.ok(r.success,'L'+L);
+    assert.ok(r.hurt[L===1?'leap':'bomb']>0,'L'+L);
+  }
+});
+
+// Production catalog, actual simulation: check the outcome, not merely foeAct.
+test('대포·땅굴·도약·독침 예고는 전진 부대에 맞고 옆으로 피할 수 있다',async()=>{
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const content=await createProductBattleContent();
+  for(const [def,z,cause] of [['cannon',26,'cannon'],['mole',16,'mole'],['leap',23,'leap'],['spit',16,'spit']]){
+    const results=[];
+    for(const dodge of [false,true]){
+      let bt=createBattle({content,config:{runId:'gimmick:'+def,seed:7,squad:'bsquad:main',stage:{speed:8,rows:[],props:[],foes:[{def:'bfoe:'+def,x:0,z,hp:5000,attack:10}],window:{ahead:96,back:4}},mode:{win:'boss',kind:'campaign',level:5,spitLead:true,growthV3:30},initial:{troops:52},loadout:{specials:[],facilities:[],specialCap:4}}});
+      let first=null,tx=0,loss=0,restored=false;
+      for(let i=0;i<220&&!bt.result();i++){
+        const v=bt.view();const warning=[...v.telegraphs.filter(t=>['leap','burrow'].includes(t.kind)),...v.spitFlights].sort((a,b)=>a.at-b.at)[0];
+        if(warning){
+          first??=warning;
+          if(warning.at===first.at){assert.equal(warning.x,first.x);assert.equal(warning.z,first.z);}
+          if(def==='cannon')assert.equal(warning.shell,true);
+          if(!restored){bt=restoreBattle({content,checkpoint:bt.checkpoint()});restored=true;}
+          if(dodge)tx=warning.x>=0?-5:5;
+        }
+        bt.step({tx});
+        for(const c of bt.cues())if(c.kind==='loss'&&c.cause===cause)loss+=c.amount;
+      }
+      assert.ok(first&&restored,def);results.push(loss);
+    }
+    assert.ok(results[0]>0,def+' straight');assert.equal(results[1],0,def+' evade');
+  }
+});
+
+test('2장 L47: 잠복 예고를 보고 늦게 들어가면 출현 피해, 반대편에 있으면 회피',async()=>{
+  const game=await loadGame(),L=47,level=game.level(L,2),g=GEAR.low;
+  const losses=[];
+  for(const dodge of [false,true]){
+    const s=game.create({content:game.content,level,runId:'mole:'+L,biome:level.mapId,bossGap:game.core.BOSS_GAP,star3Troops:game.core.starGoals(game.core.parFor(level),level).three,start:g.start,fire:g.fire,weapon:'rifle',growthV3:game.growthV3Stage(L,2),spitLead:true,troopPromotion:true,hero:{id:'mungchi',lv:g.lv,charge:35},traceFoes:true});
+    let tx=0,loss=0,warn=false,emerge=false;
+    while(!s.result()&&s.view().phase!=='arena'&&s.view().tick<12000){
+      const v=s.view();if(v.tick%15===0)tx=roadX(level,v,'medic');
+      const w=v.telegraphs.find(t=>t.kind==='burrow');
+      if(w){warn=true;tx=dodge||w.at-v.t>.33?(w.x>0?-4.5:4.5):w.x;}
+      s.step({tx,autoSkill:true});
+      for(const c of s.cues()){
+        if(c.kind==='loss'&&c.cause==='mole')loss+=c.amount;
+        if(c.kind==='foeAct'&&c.act==='emerge'&&c.ok)emerge=true;
+      }
+    }
+    assert.ok(warn&&emerge,'real L47');losses.push(loss);
+  }
+  assert.ok(losses[0]>0);assert.equal(losses[1],0);
 });

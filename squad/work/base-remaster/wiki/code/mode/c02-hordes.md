@@ -16,6 +16,7 @@ C02 무리: 1회차 길을 빌린 2회차 레벨의 빈 구간을 약한 적의 
 | `most` |  |  | A horde is as wide as the squad can sweep (m, half width) and at most eight across |
 | `occupied` |  |  | Stretches no horde may stand on: gate rows with room to pick a cell, props and road hazards |
 | `q` |  |  | A horde is as wide as the squad can sweep (m, half width) and at most eight across |
+| `regionTraps` |  |  | 원래 있던 장애물과 게이트를 피해 무리 사이에 한 구간씩 놓는다 |
 | `troopWalk` | 공개 |  | Troops a run that takes the better cell each time has along the road, scaled so that it reaches the boss… |
 
 ## 값
@@ -24,4 +25,4 @@ C02 무리: 1회차 길을 빌린 2회차 레벨의 빈 구간을 약한 적의 
 | --- | --- | --- | --- |
 | `HORDE_KINDS` | 공개 |  | What walks among the plain bodies: 'runners' = share of 질주병, 'lead' = a special at the head of the horde,… |
 | `HORDE_PACE` | 공개 |  | One rhythm per road tag |
-| `REGION_HORDES` | 공개 |  | Which hordes a region sends, dealt in turn; each stage starts one further on |
+| `REGION_HORDES` | 공개 |  | 지역마다 선두와 함정을 함께 고른다 |

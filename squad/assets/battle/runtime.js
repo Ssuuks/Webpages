@@ -721,7 +721,8 @@ function runtime(cfg, content, st0, l20, ports) {
     followups.push(...BF.moveProps(ctx));
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
     BE.spawnWindow(ctx);
-    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z), cfg.mode.pursuit ?? 1)) cues.push(k);
+    const forwardSpeed = cfg.mode.spitLead ? Math.max(0, (sq.z - prevZ) / DT) : 0;
+    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z), cfg.mode.pursuit ?? 1, forwardSpeed)) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
     const bossContact = BE.bossUpdate(ctx);
     const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];
@@ -765,10 +766,10 @@ function runtime(cfg, content, st0, l20, ports) {
     if (barrier()) return end(); // C1b
     // R7 l2: exactly one step per live tick.
     const t0 = S.l2.tick;
-    // New spit activations aim only forward; committed impacts remain fixed.
-    // Only lead-enabled fights predict movement and use the existing reduced damage.
-    S.l2.step({id:st.forces.body.l2,ability:'l2ability:c-spit',frontOnly:true,
-      vz:cfg.mode.spitLead?Math.max(0,(sq.z-prevZ)/DT):0,scale:0.3});
+    // Both attacks lock in the predicted landing point at launch. Only spit has reduced damage.
+    const lead={id:st.forces.body.l2,frontOnly:true,vz:forwardSpeed};
+    S.l2.step([{...lead,ability:'l2ability:c-spit',scale:0.3},
+      {...lead,ability:'l2ability:c-cannon',scale:1}]);
     if (S.l2.tick !== t0 + 1) fault('l2 tick');
     if (barrier()) return end(); // C2
     // R8 patterns -> C3, then follow-up rounds (<= FOLLOW_MAX), remaining -> deferred.
@@ -1363,6 +1364,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const d = defOf(content, f.def, 'bfoe'), m = f.mv;
       need(typeof f.used === 'boolean' && (f.ev === null) === !d.evade, 'foes.active', 'movement record');
       need(m === null || (f.used && ['charge', 'leap', 'burrow'].includes(m.k) && m.k === d.move?.kind && Number.isFinite(m.at)), 'foes.active.mv', 'movement act');
+      if (m?.k === 'burrow' && ('x' in m || 'z' in m)) need(Number.isFinite(m.x)&&Number.isFinite(m.z),'foes.active.mv','fixed emergence point');
       if (m?.k === 'burrow') need(l2.entity(f.l2).defense === 'building', 'foes.active.mv', 'burrowed foe is S8 building');
       BE.verifyFoeExtras(need, ctx, f, l2.entity(f.l2), d);
     }

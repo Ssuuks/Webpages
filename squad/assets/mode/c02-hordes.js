@@ -1,6 +1,6 @@
 // C02 무리: 1회차 길을 빌린 2회차 레벨의 빈 구간을 약한 적의 큰 무리로 채운다(CD-BAL §3.27). Pure and seeded: same level, same hordes.
 // Bodies are added and the plain ones already there lose some HP. Gates, crates, the hazards already there, bosses, specials and every id on the road stay as they are.
-import {MAP_FOES,mapHpScale,seeded} from './map-types.js';
+import {MAP_FOES,mapHpScale,placeRoadTrap,seeded} from './map-types.js';
 
 /** One rhythm per road tag. `every` = metres between hordes, `size` = bodies a horde aims for, `beat` = its size and HP step by step (the last horde
  *  before the boss is always the big one), `secs` = seconds of the expected squad's fire a horde holds near the boss. */
@@ -20,22 +20,43 @@ export const HORDE_KINDS=Object.freeze({
   split:Object.freeze({runners:.1,lead:'split',per:10}),
   toxic:Object.freeze({runners:.1,lead:'toxic',per:11,tough:1.2}),
   blast:Object.freeze({runners:.2,lead:'bomb',per:11,tough:1.8}),
+  cart: Object.freeze({runners:.2,lead:'cart',per:14}),
+  spores:Object.freeze({runners:.15,lead:'mycelium',per:12}),
   fire: Object.freeze({runners:.1,lead:'firez',per:11,tough:1.5}),
 });
-/** Which hordes a region sends, dealt in turn; each stage starts one further on. */
+// 지역마다 선두와 함정을 함께 고른다. 같은 지역에서도 이웃한 길의 대응 순서가 달라진다.
 export const REGION_HORDES=Object.freeze({
-  'C02-P01':Object.freeze(['crowd','rush','guard']),
-  'C02-P02':Object.freeze(['crowd','frost','rush','guard']),
-  'C02-P03':Object.freeze(['crowd','leap','guard','split']),
-  'C02-P04':Object.freeze(['crowd','toxic','rush','split']),
-  'C02-P05':Object.freeze(['crowd','blast','rush','fire']),
-  'C02-P06':Object.freeze(['rush','split','crowd','guard','blast']),
+  'C02-P01':['guard','rush','leap','blast','guard','crowd'],
+  'C02-P02':['frost','rush','guard','frost','leap','crowd'],
+  'C02-P03':['spores','leap','split','rush','toxic','crowd'],
+  'C02-P04':['fire','rush','toxic','guard','split','crowd'],
+  'C02-P05':['blast','cart','rush','guard','fire','crowd'],
+  'C02-P06':['split','leap','rush','blast','guard','crowd'],
+});
+// These inherited routes already have heavy pressure before their boss.
+ // Keep one ambush wave, rather than stacking the same burst on every cycle.
+const SINGLE_AMBUSH=new Set([12,61]);
+const REGION_TRAPS={
+  'C02-P01':['mine','rock','wind'],
+  'C02-P02':['rock','wind','mine'],
+  'C02-P03':['wind','mine','rock'],
+  'C02-P04':['fire','rock','mine'],
+  'C02-P05':['mine','fire','rock'],
+  'C02-P06':['wind','fire','mine','rock'],
+};
+// 예상 병력에 따른 선두 체력 하한. 특정 무리의 선두만 버티게 하고 일반 적은 계속 쓸려 나간다.
+const LEAD_HP={shield:.36,leap:.55,bomb:.65,cart:.42,split:.2,firez:.27,ice:.26,toxic:.24,mycelium:.38};
+// 첫 세 판은 플레이 비교 기준으로 같은 무리와 같은 함정 위치를 쓴다.
+const PASS=Object.freeze({
+  'C02-P01:1':{kinds:['guard','leap','rush'],trap:'mine'},
+  'C02-P01:2':{kinds:['blast','guard','rush','blast'],trap:'rock'},
+  'C02-P01:6':{kinds:['leap','guard','blast','rush'],trap:'mine'},
 });
 /** Added plain bodies are 무리 좀비: a bite costs a share of the squad. Walkers already on the road stay ordinary foes with `soft` of their HP. */
 const MOB=Object.freeze({grunt:'mob',runner:'mob-runner'}),SOFT=.6;
 /** The squad hordes are sized for: few upgrades at departure, and this share of the level's par at the boss. A better squad mows them down.
  *  HP starts at `ease` of its full weight and rises along the road, most of it near the boss, where the squad has grown or has not; size follows the troops, between the two ends of `many`. */
-const SQUAD=Object.freeze({start:32,share:.55,fire:.8}),EASE=.08,MANY=Object.freeze({at:200,power:.95,min:.25,max:1.9,few:12}),LEAD_FROM=60;
+const SQUAD=Object.freeze({start:32,share:.55,fire:.8}),EASE=.08,MANY=Object.freeze({at:200,power:.95,min:.25,max:1.9,few:12});
 /** A saw swings over one half of the road in front of every third horde, up to `most` on a road with those already there: a squad has to move while it mows. */
 const SAW=Object.freeze({every:3,most:3,ahead:9,x:2.3,sway:2});
 /** A horde is as wide as the squad can sweep (m, half width) and at most eight across. Bodies within `near` m already count towards its size. */
@@ -53,43 +74,94 @@ export function troopWalk(level,start,end){
 /** Stretches no horde may stand on: gate rows with room to pick a cell, props and road hazards. */
 function occupied(level){
   const spans=[...level.rows.map(r=>[r.z-9,r.z+2]),...(level.props??[]).map(p=>[p.z-3,p.z+2]),...(level.divs??[]).map(d=>[d.z0-2,d.z1+2])];
-  for(const k of ['saws','rocks','mines','fires','zones','flames'])for(const h of level[k]??[])if(Number.isFinite(h.z))spans.push([h.z-2,h.z+(h.len??0)+2]);
+  for(const k of ['saws','rocks','mines','fires','zones','flames','winds','pads'])for(const h of level[k]??[])if(Number.isFinite(h.z))spans.push([h.z-2,h.z+(h.len??0)+2]);
   return (a,b)=>spans.find(([x,y])=>a<y&&b>x);
 }
+// 원래 있던 장애물과 게이트를 피해 무리 사이에 한 구간씩 놓는다.
+// 각 후보는 길의 절반 또는 지뢰 틈으로 통과할 수 있다. 바람은 다른 위험물 전에 끝난다.
+function regionTraps(level,turn){
+  // L87 already has five saws and several distinct special types; do not layer new hazards.
+  if(level.L===87)return level;
+  const order=REGION_TRAPS[level.stageId.slice(0,7)],g=seeded(level.seed^0x731a);
+  const open=Math.min(...level.rows.map(r=>r.z)),limit=level.tag==='rest'||SINGLE_AMBUSH.has(level.L)?1:2;
+  const out={...level};
+  for(const key of ['mines','rocks','winds','fires'])out[key]=[...level[key]??[]];
+  const placed=[];
+  for(let i=0;i<order.length&&placed.length<limit;i++){
+    const kind=order[(turn+i)%order.length],len={mine:0,rock:12,wind:16,fire:6}[kind];
+    const taken=occupied(out),choices=[];
+    for(let z=open+20;z+len<level.arenaZ-26;z+=2){
+      if(taken(z-7,z+len+7)||placed.some(p=>Math.abs(z-p)<75))continue;
+      if(level.foes.some(f=>f.z>z-2&&f.z<z+len+2))continue;
+      choices.push(z);
+    }
+    if(!choices.length)continue;
+    const z=choices[Math.floor(g()*choices.length)],side=g()<.5?-1:1;
+    if(kind==='wind')out.winds.push({z,len,v:side*3});
+    else if(kind==='fire')out.fires.push({z,len,w:4.4,x:side*2.6});
+    else placeRoadTrap(out,kind,z,g);
+    placed.push(z);
+  }
+  return out;
+}
+
 /** 빈 구간마다 약한 적의 무리를 세운다. 이미 적이 있는 자리는 모자란 수만 채운다. */
-export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE[''],kinds=REGION_HORDES[level.stageId.slice(0,7)]}={}){
+export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE[''],kinds=PASS[level.stageId]?.kinds??REGION_HORDES[level.stageId.slice(0,7)]}={}){
   const g=seeded((level.seed^0x4f1d)>>>0),troops=troopWalk(level,SQUAD.start,level.par*SQUAD.share),taken=occupied(level),scale=mapHpScale(Math.min(150,Math.round(level.par/5)*5));
   const road=level.foes.filter(f=>f.z<level.arenaZ),added=[],slots=Math.max(2,Math.round((level.arenaZ-56)/pace.every)),step=(level.arenaZ-56)/slots;
   // A small squad needs its few guns to raise the first gates: nothing stands before the first row.
   const open=Math.min(...level.rows.map(r=>r.z));
+  const pass=PASS[level.stageId];
+  const dense=level.L===87; // already a hazard-heavy route with an existing winning low-growth path
+  if(dense)kinds=['rush','split','crowd','guard','blast'];
+  const pressure=pass?1:level.tag==='rest'?.32:level.tag==='hard'?.58:.68;
   const saws=[...level.saws??[]];
-  let id=level.nextId,end=0;
+  let traps;
+  let id=level.nextId,end=0,ambushes=0;
   for(let i=0;i<=slots;i++){
     if(FIRST+i*step<open)continue;
-    const at=FIRST+i*step,n=troops(at),beat=i===slots?Math.max(...pace.beat):pace.beat[i%pace.beat.length],kind=HORDE_KINDS[kinds[(i+turn)%kinds.length]];
+    const at=FIRST+i*step,n=troops(at),beat=i===slots?Math.max(...pace.beat):pace.beat[i%pace.beat.length],kind0=HORDE_KINDS[kinds[(i+turn)%kinds.length]];
+    const ambush=kind0.lead==='leap'||kind0.lead==='bomb';
+    const kind=SINGLE_AMBUSH.has(level.L)&&ambush&&ambushes>=1?HORDE_KINDS.guard:kind0;
     const want=Math.max(MANY.few,Math.round(pace.size*beat*clamp((n/MANY.at)**MANY.power,MANY.min,MANY.max))),half=Math.min(HALF,1+.18*Math.sqrt(n)),wide=Math.max(3,Math.round(half/HALF*ACROSS)),cx=(g()*2-1)*(HALF-half);
     const depth=(Math.ceil(want/wide)-1)*ROW_GAP;
     let z=Math.max(end+8,at-depth/2),hit;
     for(let t=0;t<12&&(hit=taken(z,z+depth));t++)z=hit[1]+.1;
     if(hit||z+depth>level.arenaZ-CLEAR)continue;
+    const previous=end;
     end=z+depth;
     const count=want-road.filter(f=>f.z>z-NEAR&&f.z<end+NEAR).length;
     if(i%SAW.every===SAW.every-1&&saws.length<SAW.most&&!taken(z-SAW.ahead-4,z-2)){
       const side=g()<.5?-1:1,x=side*SAW.x;
-      saws.push({id:id++,z:q(z-SAW.ahead),x,xa:x-SAW.sway,xb:x+SAW.sway,spd:4.5,dir:side,w:1.1});
+      const length=pass?.trap==='rock'?12:0,start=z-SAW.ahead-length;
+      if(pass&&!traps&&start>previous+4&&!taken(start-4,z-2)){
+        traps={mines:[...level.mines??[]],rocks:[...level.rocks??[]]};
+        placeRoadTrap(traps,pass.trap,start,seeded(level.seed));
+      }else saws.push({id:id++,z:q(z-SAW.ahead),x,xa:x-SAW.sway,xb:x+SAW.sway,spd:4.5,dir:side,w:1.1});
     }
     if(count<4)continue;
     // The specials stand in front, the rest fills the rows behind them.
-    const leads=kind.lead&&n>=LEAD_FROM?Math.max(1,Math.round(count/kind.per)):0,runners=Math.round((count-leads)*kind.runners),list=Array.from({length:count},(_,j)=>j<leads?kind.lead:j<leads+runners?'runner':'grunt');
+    const ready=dense?n>=60:i>1;
+    if(SINGLE_AMBUSH.has(level.L)&&ready&&count>0&&ambush&&kind===kind0)ambushes++; // 첫 무리는 일반 적으로 둔다.
+    const paired=!dense&&(pass||level.tag!=='rest')&&(kind.lead==='leap'||kind.lead==='bomb');
+    const leads=kind.lead&&ready?Math.max(paired?2:1,Math.round(count/kind.per)):0;
+    const runners=Math.round((count-leads)*kind.runners),list=Array.from({length:count},(_,j)=>j<leads?kind.lead:j<leads+runners?'runner':'grunt');
     const each=n*SQUAD.fire*pace.secs*beat*(EASE+(1-EASE)*(z/level.arenaZ)**3)*(count/want)/list.reduce((a,k)=>a+MAP_FOES[k].toughness,0),per=Math.ceil(count/Math.ceil(count/wide));
     list.forEach((key,j)=>{
-      const f=MAP_FOES[key],row=Math.floor(j/per),m=Math.min(per,count-row*per),hp=most(each*f.toughness*(j<leads?kind.tough??1:1)/scale),x=cx+(m<2?0:-half+2*half*(j%per)/(m-1));
+      const f=MAP_FOES[key],row=Math.floor(j/per),m=Math.min(per,count-row*per);
+      const front=!dense&&j<leads;
+      const weight=front?Math.max(each,n*LEAD_HP[key]*pressure):each;
+      const hp=most(weight*f.toughness*(j<leads?kind.tough??1:1)/scale);
+      // 선두가 첫 줄 왼쪽에 몰리지 않게 길 양쪽으로 펼친다. 방패가 하나면 중앙에 둔다.
+      const x=front?(leads===1?0:-3.6+7.2*j/(leads-1))
+        :cx+(m<2?0:-half+2*half*(j%per)/(m-1));
       added.push({id:id++,kind:f.elite?'grunt':key,...(f.elite?{elite:key}:{as:MOB[key]}),x:q(clamp(x+(g()-.5)*.7,-4.4,4.4)),z:q(z+row*ROW_GAP+(g()-.5)*.8),hp,max:hp,alive:true,awake:false,hitT:-9,cd:0,
         seed:Math.floor(g()*1000),r:f.r,spd:f.spd,home:.9,homeDist:24});
     });
   }
   const thin=f=>f.z<level.arenaZ&&!f.elite&&!f.as&&MOB[f.kind]?{...f,hp:most(f.hp*SOFT),max:most(f.max*SOFT)}:f;
-  return {...level,saws,nextId:id,foes:[...level.foes.map(thin),...added].sort((a,b)=>a.z-b.z||a.id-b.id)};
+  const filled={...level,...traps,saws,nextId:id,foes:[...level.foes.map(thin),...added].sort((a,b)=>a.z-b.z||a.id-b.id)};
+  return pass?filled:regionTraps(filled,turn);
 }
 
 /** 2장 길의 자폭 좀비: 사격을 피해 비켜 오다 마지막에 달려든다. 겉모습과 체력은 같다. */
