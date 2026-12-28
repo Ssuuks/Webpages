@@ -222,3 +222,19 @@ test('전투 화면은 이 모듈로만 고르고, 울리지 않는 옛 신호�
   const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
   assert.ok(sw.includes("'./assets/battle/guides.js'"));
 });
+
+test('first and brief skill guides use the current battle kit',()=>{
+  for(const [id,attack,defense] of [
+    ['cat','게이트 강화','시설 공격 강화'],
+    ['sprite','이동 속박','범위 연속 공격'],
+    ['newt','대장·특수병 공격 강화','시설 공격 강화'],
+  ])for(const brief of [false,true]){
+    const hero={id,lv:3,charge:1},opts=seenSet('stars',...(brief?['skill']:[]));
+    const raid=nextGuide(screen({hero,raid:{k:1,c:1}}),opts);
+    const normal=nextGuide(screen({hero}),opts);
+    assert.equal(!!raid.brief,brief);
+    assert.ok(raid.text.includes(defense),raid.text);
+    if(id!=='newt')assert.ok(!raid.text.includes(attack),raid.text);
+    assert.ok(normal.text.includes(attack)&&!normal.text.includes(defense),normal.text);
+  }
+});

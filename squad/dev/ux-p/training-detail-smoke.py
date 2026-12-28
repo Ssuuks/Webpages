@@ -109,6 +109,22 @@ def check_candidate_rows(root):
             [row, title, title.lastElementChild, desc].every(el => el.scrollWidth <= el.clientWidth + 1);
     })""")
 
+def check_preview_positions(hero):
+    rows = hero.locator(".ssd-pick:enabled")
+    count = rows.count()
+    assert count >= 3
+    for index in (0, count // 2, count - 1):
+        row = rows.nth(index)
+        mate = row.get_attribute("data-mate")
+        detail = hero.locator(f'[data-mate="{mate}"] + .ssd-skill-detail')
+        if not detail.count():
+            row.tap()
+        expect(hero.locator(".ssd-skill-detail")).to_have_count(1)
+        expect(detail).to_be_in_viewport(ratio=1)
+        expect(row).to_be_in_viewport(ratio=1)
+    row.tap()
+    expect(hero.locator(".ssd-skill-detail")).to_have_count(0)
+
 def loadout(page):
     # M02 requires a completed first cycle for endless equipment changes.
     capture = (source.parent / "late_save.py").read_text(encoding="utf-8")
@@ -126,6 +142,7 @@ def loadout(page):
     expect(hero.locator('[data-slot="3"]')).to_have_attribute("aria-pressed", "true")
     hero.locator('[data-slot="2"]').tap()
     check_candidate_rows(hero)
+    check_preview_positions(hero)
     cat = hero.locator('.ssd-pick[data-mate="cat"]')
     cat.tap()
     detail = hero.locator('[data-mate="cat"] + .ssd-skill-detail')
@@ -199,4 +216,4 @@ def loadout(page):
 
 if __name__ == "__main__":
     run(scenario)
-    run(loadout, [(320, 568)])
+    run(loadout)

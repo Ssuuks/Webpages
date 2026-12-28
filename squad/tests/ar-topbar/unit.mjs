@@ -59,7 +59,7 @@ test('menu icons and wallet artwork are shared across screens and cached offline
     ['icon-roster-group-v01',['.ssd-icon-crew','.ssd-icon-upg-start','.hud-mates']],
     ['icon-site-training-v01',['[data-nav-group="training"] .village-group-icon','.ssd-icon-lab']],
     ['icon-site-headquarters-v01',['[data-nav-group="operations"] .village-group-icon','.ssd-icon-alarm']],
-    ['icon-wallet-coins-v01',['i.hud-art.hud-coins','.coinchip::before','#resRewards [data-icon=coins] span::before']],
+    ['icon-wallet-coins-v01',['.ssd-icon-upg-coin','i.hud-art.hud-coins','.coinchip::before','#resRewards [data-icon=coins] span::before']],
     ['icon-wallet-parts-v01',['i.hud-art.hud-parts','#resRewards [data-icon=parts] span::before']],
   ];
   for(const [asset,selectors] of roles){

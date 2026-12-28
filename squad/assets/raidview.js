@@ -2,6 +2,7 @@
    정본 work/defense-remaster/RESCUE-JOIN.md. 셈은 guard.js · defense.js(DOM 없음), 판 규칙은 core.js(newRaid · buildRaid), 대사는 story.js(RAID_LINES · raid_form).
    main.js는 createRaidView에 그리기 도구와 판 시작(start)을 넘기고, 마을을 그릴 때(renderBand) · 작전본부 메뉴(open) · 방어전 판 끝(finish)에서 부른다. */
 import { buildRaid, newRaid } from './core.js';
+import { heroLvOf } from './store.js';
 import { WHO, RAID_LINES, SCENES, raidLine } from './story.js';
 import { isSeen } from './chronicle.js';
 import { townPop, townStageInfo } from './town.js';
@@ -337,7 +338,9 @@ export function createRaidView(ctx) {
       const latest = due();
       if (!latest || latest.c !== r.c || latest.k !== r.k) { ctx.toast('이미 끝난 행렬이에요', 2400); return; }
       const d = D();
-      const st = newRaid({ ...guardReady(d), ...raidOpts(d), k: r.k, c: r.c, lead: d.deck?.lead ? { id: d.deck.lead } : null, fixedFront: true });
+      const id = d.deck?.lead, lv = id && heroLvOf(d, id);
+      const lead = lv > 0 ? { id, lv } : null;
+      const st = newRaid({ ...guardReady(d), ...raidOpts(d), k: r.k, c: r.c, lead, fixedFront: true });
       ctx.start(buildRaid(r.k, r.c), st, { c: r.c, k: r.k, n: st.squad.n, name: raidInfo(r.c, r.k).name });
     });
   }

@@ -1,5 +1,5 @@
 // 훈련소·출격 정비와 LLM 위키가 함께 사용하는 표시 원본. 전투 계산과 저장은 하지 않는다.
-import { HEROES, PETS, tidy } from './roster.js';
+import { HEROES, PETS, BUILD, petP, tidy } from './roster.js';
 import { heroGrowthRole, GROWTH_PACE, MAX_GROWTH_BONUS_PCT, WORLD_UNIT_MM } from './battle/growth.js';
 import { battle as alliedBattle, l2 as alliedL2 } from './catalog/battle-allies.js';
 import { l2 as commonL2 } from './catalog/battle-common.js';
@@ -31,7 +31,6 @@ const hitBonus = factor => factor === 1 ? '피해 2배' : `피해 +${statFormat.
 const per10 = perSecond => Math.round(tidy(perSecond * 100)) / 10;
 // 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%'
 const sameTarget = texts => texts.map((t, i) => { const who = t.match(/^(\S+) 공격/)?.[1]; return who && texts[i - 1]?.startsWith(who + ' 공격') ? t.slice(who.length + 1).replace(/^공격 속도/, '속도') : t; });
-const oneLine = text => text.replaceAll('\n', ' · ');
 // 합류 소개도 편성 화면과 같은 레벨별 설명에 충전 시간만 덧붙인다.
 export function joinCombatNotes(id, lv, supportLv = 1) {
   const notes = trainingCombatNotes(id, lv, supportLv);
@@ -125,14 +124,26 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1, mode = 'att
     }
     return [`사거리 ${n(b.range.value)}m에서 ${b.burst.count > 1 ? b.burst.count + '회 연속 공격' : '적 공격'}`];
   });
+  const basic = alliedAbilities.get(kit.basic?.ability);
+  const displacement = basic?.effects.map(id => alliedEffects.get(id)).find(e =>
+    e?.op.kind === 'displace' && e.targetLabels?.includes('foe') && !e.chance);
+  const passive = [];
+  if (kit.crowd) passive.push(`병력 비례 기본 공격 최대 +${n(kit.crowd.bonusPct)}%`);
+  if (displacement) passive.push(displacement.op.direction === 'pull'
+    ? '기본 공격으로 일반 적 끌어당기기' : '기본 공격으로 일반 적 밀치기');
+  passive.push(...lines(kit.passive, leadLevel));
   const support = alliedSupports.get('bsupport:' + id);
   const supportMods = support && kitForMode(support, mode).passive;
+  // 판 끝 코인과 무한모드 정비는 전투 밖에서 적용하는 보상 규칙이다.
+  const effects = supportMods ? lines(supportMods, supportLevel) : [];
+  const pet = PETS[id];
+  if (pet?.fx === 'coin') effects.push(`코인 2배 확률 ${pct(petP(id, supportLevel))}`);
+  if (pet?.stay) effects.push(`무한모드 전용 · 정비 후 넘친 병력 ${pct(BUILD.trim.keep + atLevel(pet.stay, supportLevel) / 100)} 유지`);
   return {
     supportName: id === 'fox' ? '대장 화력' : '지원 스킬',
     skillName: HEROES[id]?.skill?.name, passiveName: HEROES[id]?.passive?.name,
-    cd: kit.cd, skill: active.join(' · '), passive: [id === 'eutteum' ? '기본 공격으로 일반 적 밀치기' : '', lines(kit.passive, leadLevel).join(' · ')].filter(Boolean).join(' · ') || (id === 'click' ? oneLine(HEROES.click.passive.text(leadLevel)) : ''),
-    // 코인 두 배는 전투 효과가 아니라 판 끝 보상이라 전투 카탈로그에 없다.
-    support: supportMods ? [...lines(supportMods, supportLevel), ...(PETS[id]?.fx === 'coin' ? [PETS[id].text(supportLevel)] : [])].join(' · ') : PETS[id]?.stay ? PETS[id].text(supportLevel) : '지원 편성 불가',
+    cd: kit.cd, skill: active.join(' · '), passive: passive.join(' · '),
+    support: effects.join(' · ') || '지원 편성 불가',
     leadSummary: summarizeActions(kit.actions),
     supportSummary: !supportMods ? (PETS[id]?.stay ? '무한모드 정비 후 병력 유지' : '지원 편성 불가') : sameTarget(lines(supportMods, supportLevel, true)).join(' · '),
   };

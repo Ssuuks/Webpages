@@ -18,7 +18,8 @@ window.previewResult = variant => {
     return;
   }
   if(variant==='repair'){
-    fortView.finish({phase:'lost'},{});
+    const broken={id:'barricade',level:1,state:'BROKEN',contribution:{absorbed:4}};
+    raidView.finish({phase:'lost',raid:{c:1,k:1,front:true,facilities:[broken]},squad:{n:0}},{start:40},{});
     return;
   }
   if(variant.startsWith('raid')){
@@ -114,6 +115,8 @@ with sync_playwright() as pw:
                 expect(page.locator('#scrPause')).to_be_visible()
                 assert page.locator('#pSp').evaluate('el=>el.scrollTop')==offset
             elif root=='#scrRaidRes':
+                if variant=='repair':
+                    expect(screen.locator('.facility-results')).to_contain_text('파손 (다음 방어전 자동 복구)')
                 if variant=='raid-win':
                     for key in ('coins','parts'):
                         expect(page.locator('.raid-rewards .hud-'+key)).to_be_in_viewport(ratio=1)

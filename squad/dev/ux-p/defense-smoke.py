@@ -116,8 +116,8 @@ def check(page):
           const guard = document.querySelector('#rrGuard'), town = document.querySelector('#rrTown');
           const a = getComputedStyle(guard), b = getComputedStyle(town);
           return a.borderImageSource.includes('button-compact-navy') &&
-            (document.querySelector('#rrAgain').hidden ? b.borderImageSource.includes('button-primary-gold') :
-              a.borderImageSource === b.borderImageSource && guard.offsetHeight === town.offsetHeight && a.fontSize === b.fontSize);
+            a.borderImageSource === b.borderImageSource && guard.offsetHeight === town.offsetHeight && a.fontSize === b.fontSize &&
+            (document.querySelector('#rrAgain').hidden || getComputedStyle(document.querySelector('#rrAgain')).borderImageSource.includes('button-primary-gold'));
         }"""), '방어 결과의 주 버튼과 보조 버튼'
         if loc('#rrTitle.won').count():break
         shot('auto-lost'); loc('#rrAgain').tap(); page.wait_for_timeout(300)

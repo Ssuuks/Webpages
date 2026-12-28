@@ -448,7 +448,7 @@
 
 /* 3. 버튼: 보조 = button.compact.navy 9-slice, 높이 48, 16/700 */
 :is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen) :is(.btn,.back,.card-hero):not(.primary):not(.lv):not(.ux-bond-stage):not(.ld-opt):not(.hero-pick):not(.deck-slot),
-#scrRaidRes #rrGuard,#scrRaidRes:has(#rrAgain:not([hidden])) #rrTown,
+#scrRaidRes #rrGuard,#scrRaidRes #rrTown,
 #resumeCard .btn:not(.primary){
   display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
   min-height:48px;height:auto;padding:4px 8px;margin:0;
@@ -473,7 +473,7 @@ body :is(#resumeCard,#scrSet,#scrLog) :is(#resumeDrop,#resumeDropYes,#resetAsk,#
 
 /* 주 버튼 = button.primary.gold 3-slice(좌우 월계수 고정), 높이 56, 18/800, 맥락당 하나·가로 꽉 */
 :is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen) .btn.primary,
-#scrRaidRes #rrAgain,#scrRaidRes:has(#rrAgain[hidden]) #rrTown,
+#scrRaidRes #rrAgain,
 #resumeCard .btn.primary{
   display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
   width:100%;min-height:56px;height:56px;padding:0 4px;margin:0;

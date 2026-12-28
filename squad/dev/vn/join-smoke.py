@@ -33,11 +33,9 @@ with sync_playwright() as pw:
     p.evaluate('window.__squad.auto=false')
     snapshot=p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")
     assert p.evaluate("!!window.__squad.data.mates.mungchi")
-    expect(p.locator('#resPrimary')).to_have_text('다음 레벨')
-    expect(p.locator('#resMenu')).to_be_hidden()
-    assert p.locator('#cardGo').evaluate("el=>getComputedStyle(el,'::before').content") == 'none'
-    for selector in ('#resReplay','#resHelp'):
-        expect(p.locator(selector)).to_be_hidden()
+    expect(p.locator('#storyVN')).to_be_visible()
+    expect(p.locator('#scrJoin')).to_be_hidden()
+    expect(p.locator('#scrResult')).to_be_hidden()
     track_screens = """() => {
         window.__sortieScreensShown=[];
         for(const id of ['scrLevels','scrCard']) {
@@ -57,7 +55,6 @@ with sync_playwright() as pw:
         p.reload(wait_until='domcontentloaded')
         p.wait_for_function("window.__squad?.mode==='landing'")
         p.locator('#landingPlay').tap()
-    p.locator('#resPrimary').tap()
     vn=p.locator('#storyVN')
     found_motion=False
     for _ in range(55):
@@ -100,6 +97,7 @@ with sync_playwright() as pw:
     expect(p.locator('#joinMotion')).to_be_hidden()
     expect(p.locator('#joinName')).to_have_text('뭉치')
     p.wait_for_function("document.querySelector('#joinFace img')?.naturalWidth===1024")
+    expect(p.locator('#scrResult')).to_be_hidden()
     if refresh=='card':
         reopen_game()
         expect(p.locator('#scrJoin')).to_be_visible()
@@ -112,7 +110,7 @@ with sync_playwright() as pw:
         p.evaluate("window.__sortieScreensShown.length=0")
     old=p.evaluate('window.__squad.br.acquisitions()[0].token')
     p.locator('#joinInspect').tap()
-    expect(p.locator('#joinDetails')).to_contain_text('패시브')
+    expect(p.locator('#joinDetails')).to_contain_text('지속 효과')
     assert not p.get_by_role('button',name='대장으로 출격',exact=True).is_visible()
     p.locator('#joinInspect').tap()
     expect(p.locator('#joinDetails')).to_be_hidden()
@@ -120,6 +118,14 @@ with sync_playwright() as pw:
     expect(p.locator('#scrJoin')).to_be_hidden()
     p.wait_for_function("t=>!(window.__squad.br.acquisitions().some(a=>a.token===t && !a.acknowledged))",arg=old)
     assert p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}""")==snapshot, (snapshot,p.evaluate("""()=>{const g=window.__squad.app.game();return {members:g.roster.members,deck:g.roster.deck,coins:window.__squad.data.coins}}"""))
+    expect(p.locator('#scrResult')).to_be_visible()
+    expect(p.locator('#scrResult')).not_to_contain_text('새 동료')
+    expect(p.locator('#resPrimary')).to_have_text('다음 레벨')
+    expect(p.locator('#resMenu')).to_be_hidden()
+    assert p.locator('#cardGo').evaluate("el=>getComputedStyle(el,'::before').content") == 'none'
+    for selector in ('#resReplay','#resHelp'):
+        expect(p.locator(selector)).to_be_hidden()
+    p.locator('#resPrimary').tap()
     for _ in range(24):
         p.clock.run_for(250)
         if p.locator('#storyVN').is_visible():

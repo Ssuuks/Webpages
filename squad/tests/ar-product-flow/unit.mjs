@@ -14,6 +14,7 @@ import { appCatalog } from '../../assets/app/catalog.js';
 import { createMemoryAdapter } from '../../assets/app/memory.js';
 import { encodeBackupCode } from '../../assets/app/backup.js';
 import { FACS } from '../../assets/defense.js';
+import { heroLvOf } from '../../assets/store.js';
 import { raidDue } from '../../assets/guard.js';
 
 install();
@@ -308,6 +309,10 @@ test('device move through the backup screen, direct and automatic defense and sh
   click('rdGo');
   assert.ok(await waitMode('play'), 'direct defense started');
   assert.equal(sq.state.mode, 'raid');
+  const leader = sq.data.deck.lead;
+  assert.ok(leader);
+  assert.equal(sq.state.hero.id, leader);
+  assert.equal(sq.state.hero.lv, heroLvOf(sq.data, leader));
   sq.auto = true;
   for (let i = 0; i < 400 && el('scrRaidRes').hidden !== false && sq.mode !== 'title'; i++) await pump(60);
   sq.auto = false;
