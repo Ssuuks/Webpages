@@ -13,9 +13,7 @@
   font:700 16px/1.25 var(--body);color:var(--std-text);white-space:nowrap;
   text-shadow:0 2px 3px #010815,0 0 12px #010815c9;
 }
-#scrLanding .landing-icon{width:24px;height:24px;flex:none;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
-#landingSet .landing-icon{background-image:var(--product-assets-ui-icons-icon-menu-settings)}
-#landingSave .landing-icon{background-image:var(--product-assets-ui-icons-icon-wallet-blueprint-v01)}
+#scrLanding .landing-icon{width:24px;height:24px;flex:none;filter:drop-shadow(0 2px 2px #010915aa)}
 /* 화면이 짧아 시작 버튼이 로고(원화 높이의 77.9%에서 끝남)에 닿으면 원화만 그만큼 위로 올린다.
    원화 폭 = min(100vw, 56.25dvh)(contain), 버튼 묶음+여백 ≈ 162px + 아래 여백. 그라데이션 층은 그대로. index.html의 center top보다 앞서도록 body를 붙인다. */
 body #scrLanding{background-position:center,center calc(-1 * max(0px, min(138.5vw, 77.9dvh) + 162px + clamp(0px, 45dvh - 80vw, 76px) - 100dvh))}
@@ -40,7 +38,8 @@ body #scrLanding{background-position:center,center calc(-1 * max(0px, min(138.5v
 #scrTown[data-static-village] .town-chips b::after{display:none}
 #scrTown[data-static-village] .town-chips span{font:650 14px/1.3 var(--ui-system-font);color:var(--ssd-muted)}
 #scrTown[data-static-village] .town-chips #townDay{display:inline}
-#townPop{justify-self:start;min-height:44px;margin:-10px 0 -12px;padding:0;border:0;background:none;color:var(--ssd-text);font:650 14px/1.3 var(--ui-system-font);font-variant-numeric:tabular-nums;text-align:left;text-shadow:inherit;text-decoration:underline dotted #ffffff80;text-underline-offset:4px;cursor:pointer}
+/* 주민 글자의 높이는 유지하고 아래 경보·소식까지 누르는 칸 사이에 8px를 남긴다. */
+#townPop{justify-self:start;min-height:48px;margin:-12px 0 -2px;padding:0;border:0;background:none;color:var(--ssd-text);font:650 14px/1.3 var(--ui-system-font);font-variant-numeric:tabular-nums;text-align:left;text-shadow:inherit;text-decoration:underline dotted #ffffff80;text-underline-offset:4px;cursor:pointer}
 #townPop[hidden]{display:none}
 #scrTown[data-static-village] .town-chips{grid-template-columns:auto auto;column-gap:6px}
 #scrTown[data-static-village] .town-chips :is(b,#townPop){grid-column:1/-1}
@@ -80,9 +79,7 @@ body #scrTown[data-static-village] .town-strip{
 #scrTown[data-static-village] .town-op-btn[hidden]{display:none}
 #btnTownLevels{grid-area:levels}
 #btnTownGear{grid-area:gear}
-#scrTown[data-static-village] .town-op-icon{display:block;flex:none;width:25px;height:25px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
-#scrTown #btnTownLevels .town-op-icon{background-image:var(--product-assets-ui-icons-icon-menu-map)}
-#scrTown #btnTownGear .town-op-icon{background-image:var(--product-assets-ui-icons-icon-site-maintenance-v01)}
+#scrTown[data-static-village] .town-op-icon{display:block;flex:none;width:25px;height:25px;filter:drop-shadow(0 2px 2px #010915aa)}
 /* 이어할 판(SSD7): 출격 줄 위에 한 줄만 — 상태(흐린 글자) · 이어하기(금색 글자) · 포기. 기존 이어하기 카드와 같은 버튼·명령 */
 .resume-line{display:none}
 #scrTown[data-static-village] #townResumeSlot{order:0}
@@ -125,9 +122,9 @@ body #scrTown[data-static-village] .town-strip{
 #scrTown[data-static-village] .town-shortcut:not(#btnTownMenu){display:none}
 #scrTown[data-static-village] #btnTownMenu{
   position:fixed;z-index:4;top:max(10px,env(safe-area-inset-top));right:6%;width:48px;height:48px;min-width:48px;padding:0;
-  font-size:0;color:transparent;background:var(--product-assets-ui-icons-icon-menu-settings) center/36px no-repeat;border:0;box-shadow:none
+  font-size:0;color:transparent;background:none;border:0;box-shadow:none
 }
-#scrTown[data-static-village] #btnTownMenu i{display:none}
+#scrTown[data-static-village] #btnTownMenu i{position:absolute;inset:6px;width:36px;height:36px}
 /* 아래 네 칸은 아래쪽 공통 규칙(.village-groups)을 쓴다. 여기서는 묶음 상자만 비우고, 네 칸이 화면 끝에 붙게 한다 */
 body #scrTown[data-static-village] #townFacilities{order:2;position:static;width:100%;max-height:none;overflow:visible;padding:0;margin:0;border:0;background:none;box-shadow:none}
 #scrTown[data-static-village] .town-service-heading{display:none}
@@ -188,9 +185,7 @@ body #scrTown[data-static-village] .town-strip:has(>#townFacilities:not([hidden]
 }
 /* 전투 HUD의 .hud-coins 상자(테두리·바탕)가 코인 그림에 묻지 않게, 별은 옆 그림이 비치는 오른쪽 끝을 자른다 */
 i.hud-art.hud-coins{padding:0;border:0;border-radius:0;background-color:transparent}
-:is(.ssd-wallet,.town-res) i.hud-art{flex:none;background-image:var(--product-assets-town-hud-icons);background-size:400% 200%;background-repeat:no-repeat}
-:is(.ssd-wallet,.town-res) i.hud-coins{background-position:0 100%}
-:is(.ssd-wallet,.town-res) i.hud-parts{background-position:33.333% 100%}
+:is(.ssd-wallet,.town-res) i.hud-art{flex:none}
 :is(.ssd-wallet,.town-res) i.hud-stars{background-position:66.667% 100%}
 i.hud-art.hud-stars{clip-path:inset(0 17% 0 0)}
 .ssd-wallet button[data-resource][hidden]{display:none}
@@ -257,13 +252,10 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .village-tab-list>button>.alert-mark{position:absolute;top:1px;right:1px;margin:0}
 #campRoster .camp-page>.alert-mark{position:absolute;top:4px;right:4px;margin:0}
 #scrCard #cardUpg{position:relative}
-#cardUpg>.alert-mark{position:absolute;top:9px;right:9px;margin:0}
-.village-group-icon{display:block;flex:none;width:36px;height:36px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #010915aa)}
+/* 절대 위치는 버튼의 테두리(위 10px, 오른쪽 12px) 안에서 시작한다. */
+#cardUpg>.alert-mark{position:absolute;top:-2px;right:-2px;margin:0}
+.village-group-icon{display:block;flex:none;width:36px;height:36px;filter:drop-shadow(0 2px 2px #010915aa)}
 .village-groups>button:not([aria-current="page"]) .village-group-icon{opacity:.72}
-[data-nav-group="home"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-village-v01)}
-[data-nav-group="operations"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-headquarters-v01)}
-[data-nav-group="training"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-site-training-v01)}
-[data-nav-group="social"] .village-group-icon{background-image:var(--product-assets-ui-icons-icon-menu-campfire)}
 /* 본편 원래 목록은 시안 내용이 있을 때만 숨긴다 */
 #scrHero[data-ssd-train]>.sheet>:is(#heroDeck,#heroList,#heroDetail){display:none}
 #scrUpg[data-ssd-train]>.sheet>:is(.camp-roster,#upgList){display:none}
@@ -287,12 +279,7 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .ssd-end{flex:none;text-align:right;color:var(--ssd-accent);font:700 14px/1.2 var(--ui-system-font)}
 .ssd-price{display:inline-flex;align-items:center;gap:4px;color:var(--ssd-gold);font:800 14px/1 var(--ui-system-font);font-variant-numeric:tabular-nums}
 .ssd-price .hud-art{width:18px;height:18px}
-.ssd-icon{flex:none;width:32px;height:32px;background:center/contain no-repeat;filter:var(--ssd-lift)}
-.ssd-icon-crew,.ssd-icon-upg-start{background-image:var(--product-assets-ui-icons-icon-roster-group-v01)}
-.ssd-icon-gear{background-image:var(--product-assets-ui-icons-icon-site-maintenance-v01)}
-.ssd-icon-up{background-image:var(--product-assets-ui-icons-icon-growth-progress-v01)}
-.ssd-icon-upg-fire{background-image:var(--product-assets-ui-icons-icon-battle-attack)}
-.ssd-icon-upg-coin{background-image:var(--product-assets-ui-icons-icon-wallet-coins-v01)}
+.ssd-icon{flex:none;width:32px;height:32px;filter:var(--ssd-lift)}
 /* 얼굴: 승인 편성 초상(formationPortrait)을 둥글게 */
 /* 목록의 스크롤 경계에 닿아도 1px 금색 원이 잘리지 않도록 안쪽에 그린다. */
 .ssd-face{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#304965}
@@ -351,7 +338,7 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .ssd-candidate-title{display:flex;align-items:baseline;gap:5px;font-size:12px;white-space:nowrap}
 .ssd-candidate-title b{font-size:14px}
 .ssd-candidate-title>span,.ssd-candidate small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ssd-candidate small{font-weight:500;line-height:1.25;color:#cbd6e6}
+.ssd-candidate small{white-space:normal;word-break:keep-all;font-weight:500;line-height:1.25;color:#cbd6e6}
 .ssd-pick-state{margin-left:auto;flex:none;color:#abdfff;font-weight:700;font-size:12px}
 .ssd-pick[aria-pressed=true] .ssd-pick-state{color:var(--ssd-gold)}
 .ssd-pick:disabled .ssd-pick-state{color:#cbd6e6}
@@ -395,10 +382,15 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
   display:flex;flex-direction:column;overflow:hidden;gap:8px
 }
 #scrLoad.screen:not(.field-screen)>.sheet>h2,#scrLoad #ldOk{flex:none;margin:0}
-#scrLoad .ssd-sortie-detail{border-top:1px solid #ffffff33;padding:10px 2px;color:#e6efff;font-size:13px;line-height:1.45}
-#scrLoad .ssd-sortie-detail summary{font-weight:700;color:#ffe2a2;cursor:pointer}
-#scrLoad .ssd-sortie-detail p{margin:7px 0 10px}
-#scrLoad .ssd-sortie-detail b{color:#bcddff}
+.ssd-skill-detail{
+  margin-top:-4px;padding:9px 12px 11px;border-left:2px solid #9bdbff;
+  background:#11253c;color:#e6efff;font:500 13px/1.45 var(--ui-system-font);
+  text-align:left;word-break:keep-all;overflow-wrap:anywhere
+}
+.ssd-skill-detail b{display:block;color:#ffdf91}
+.ssd-skill-detail p{margin:3px 0 0;white-space:pre-line}
+.ssd-skill-detail p+b{margin-top:8px;color:#bcddff}
+.ssd-pick[aria-expanded=true]{border-color:#9bdbff}
 #scrResult .result-actions .row{flex-wrap:wrap}
 #scrResult .result-actions .row>.btn:not([hidden]){min-width:96px}
 #ldTabs{
@@ -562,6 +554,10 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 #scrResult #resStars span{width:26px;height:26px;font-size:0;transform:none;
   background:var(--product-assets-ui-icons-icon-status-star-v01) center/contain no-repeat;filter:grayscale(1) brightness(.45)}
 #scrResult #resStars span.on{filter:none}
+#scrCard #cardMix b{display:block;color:#ffdf91;font:800 19px/1.35 var(--ui-system-font);white-space:normal;word-break:keep-all}
+#scrRaidRes .raid-rewards{display:flex;flex-wrap:wrap;gap:6px 16px;margin-left:-20px}
+#scrRaidRes .raid-rewards span{display:inline-flex;align-items:center;gap:6px}
+#scrRaidRes .raid-rewards .hud-art{width:22px;height:22px}
 #scrResult #resScroll{padding:0}
 #scrResult .has-scroll #resScroll{padding-right:10px}
 :is(#scrResult,#scrRaidRes) .result-body{display:flow-root;overflow-wrap:anywhere;padding:4px 0}
@@ -570,8 +566,7 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 #resRewards span{flex:none;display:flex;align-items:center;gap:7px;color:#dce8f7}
 #resRewards b{min-width:0;text-align:right;word-break:keep-all;font-variant-numeric:tabular-nums}
 #resRewards .res-reward b{color:#ffdf91;font-size:17px}
-#resRewards .res-reward span::before{content:'';width:25px;height:25px;background:var(--product-assets-ui-icons-icon-wallet-coins-v01) center/contain no-repeat}
-#resRewards [data-icon=parts] span::before{background-image:var(--product-assets-ui-icons-icon-wallet-parts-v01)}
+#resRewards .res-reward span::before{content:'';width:25px;height:25px}
 #scrResult #resCause{margin:10px 0;padding:0;border:0;background:none;color:#ffb4ab;line-height:1.45}
 #scrResult #resCause span{font-size:14px;color:#d2dfed}
 #resDetails summary{min-height:48px;cursor:pointer;color:#a9ddff;line-height:48px;font-weight:700}
@@ -599,7 +594,6 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 #scrResult.screen .sheet #resTitle[data-endless]{font-size:20px}
 #scrResult #resDetails summary:focus-visible{outline-offset:-3px}
 #scrRaidRes .sheet #rrTitle{position:static}
-#scrRaidRes .sheet #rrTown{color:#ffdf91}
 
 /* 무한모드 보상 선택: 제목·다시 뽑기를 고정하고 카드만 세로로 넘긴다. */
 #scrPick.screen:not(.rest) .pick{
@@ -922,7 +916,7 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #scrCard #cardMix{color:#ffe0a0;background:#10223c;border:1px solid #48647d;border-radius:8px;
   padding:7px 2px;font:700 clamp(13px,3.65vw,16px)/1.4 var(--ui-system-font);white-space:nowrap}
 #scrCard #cardMix b,#scrCard #cardMix small{display:block}
-#scrCard #cardMix small{white-space:normal;word-break:keep-all;font:500 13px/1.45 var(--ui-system-font);color:#dfe9f5}
+#scrCard #cardMix small{white-space:normal;word-break:keep-all;font:500 14px/1.45 var(--ui-system-font);color:#dfe9f5}
 #scrCard:has(#cardMix:not([hidden])) #cardGo{margin-top:0}
 #scrCard #cardQuestBack:not([hidden]){min-height:44px}
 #scrEnding.screen>.ending{overflow:hidden;max-height:100%;gap:8px}
@@ -1236,6 +1230,8 @@ body:has(#scrPause:not([hidden])) #hud{visibility:hidden}
 #rdBody .rd-leads{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:4px 0 12px}
 #rdBody .rd-lead{display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;min-height:64px;padding:4px 0;border:1px solid #d9ecff30;border-radius:8px;background:none;color:var(--ssd-muted);font:600 13px/1.3 var(--ui-system-font)}
 #rdBody .rd-lead[aria-pressed=true]{border-color:var(--ssd-accent);color:var(--ssd-accent);background:#9bdbff14}
+#rdBody .rd-lead-skill{margin:0 0 12px;padding:10px 12px;border-left:2px solid var(--ssd-accent);background:#9bdbff0d;line-height:1.45;word-break:keep-all}
+#rdBody .rd-lead-skill p{margin:4px 0 0;color:var(--ssd-muted);font-size:14px}
 #rdBody .rd-lead:enabled:active{background:#9bdbff1a}
 /* 끌려간 주민: 어느 칸에서나 맨 위 */
 #rdBody .rd-gone{margin-bottom:8px}
@@ -1368,7 +1364,10 @@ body:has(#scrPick:not([hidden])) #zoneBanner{display:none}
 #scrPick.screen:not(#_) .pick .btn.pick-reroll:disabled{border-image-source:var(--product-assets-ui-buttons-button-compact-disabled);color:#c3cde0;opacity:1}
 
 /* 출격 카드: 맵 특성·의뢰·안내는 같은 폭의 글 줄. 버튼과 그림만 면을 가진다 */
-#scrCard #cardMix{border:0;border-block:1px solid #d9ecff30;border-radius:0;background:none}
+#scrCard #cardMix{border:0;border-block:1px solid #d9ecff30;border-radius:0;background:#10233b;padding:7px 5px}
+#scrCard #cardBoss b,#scrCard #cardBoss span{display:block}
+#scrCard #cardBoss b{font-size:14px;color:#fff}
+#scrCard #cardBoss{font-size:13px;line-height:1.4;margin-top:0;color:#dfe9f5}
 #scrCard .card-quest{
   width:100%;max-width:none;margin:0;padding:6px 0;border:0;border-bottom:1px solid #d9ecff30;border-radius:0;background:none;
   color:#dceaf8;font:500 13px/1.45 var(--ui-system-font)
@@ -1420,7 +1419,7 @@ body:has(#scrJoin:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top))}
 #joinMotionFrame:after{background:var(--product-assets-join-ui-motion-frame) center/100% 100% no-repeat}
 
 /* 짧은 글 두 줄: 첫 줄은 사실, 다음 줄은 할 일 */
-body :is(#toast,#raidBandS,#cardHero>span small,.ssd-candidate small,#townNewsText,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,#ldGunInfo,.ssd-ability p,.ssd-sortie-detail p,.upg-cap,.hero-cap,#endNextInfo,#bkErr,.ld-list small){white-space:pre-line}
+body :is(#toast,#raidBandS,#cardHero>span small,.ssd-candidate small,#townNewsText,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,#ldGunInfo,.ssd-ability p,.upg-cap,.hero-cap,#endNextInfo,#bkErr,.ld-list small){white-space:pre-line}
 /* 효과 목록: 한 줄에 하나, 왼쪽을 맞추고 줄 사이를 띄운다 */
 #scrNotice #noticeTitle{white-space:pre-line;text-wrap:balance}
 #scrNotice #noticeText.lines{display:grid;gap:8px;text-align:left;font-size:15px;line-height:1.45}
@@ -1446,9 +1445,6 @@ body :is(#toast,#raidBandS,#cardHero>span small,.ssd-candidate small,#townNewsTe
 .notice-row>.btn{grid-column:1/-1;margin-top:8px!important}
 .notice-icon{grid-row:1/3;width:44px;height:44px;display:grid;place-items:center;background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 0 8px #ffd98a80)}
 .notice-icon canvas{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
-.ssd-icon-map{background-image:var(--product-assets-ui-icons-icon-menu-map)}
-.ssd-icon-lab{background-image:var(--product-assets-ui-icons-icon-site-training-v01)}
-.ssd-icon-alarm{background-image:var(--product-assets-ui-icons-icon-site-headquarters-v01)}
 /* 이 팝업의 주인공은 바로가기다: 확인은 틀 없는 글자 버튼 */
 #scrNotice .notice-rows:not([hidden])+#noticeBtns .btn.btn{min-height:48px;border:0;border-image:none;background:none;color:#edcd91;font:700 16px/1.25 var(--ui-system-font)}
 body:has(#noticeRows:not([hidden])):has(#scrNotice:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top))}

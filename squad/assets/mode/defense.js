@@ -39,7 +39,7 @@ export function prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_S
   const whole = (v, a, b) => clamp(Math.floor(Number(v)) || a, a, b);
   const lv = buildRaid(opt.k, opt.c);
   const n = whole(opt.n, 1, MAX_N);
-  const lead = opt.lead && HEROES[opt.lead.id] ? { id: opt.lead.id, lv: RAID.heroLv } : null;
+  const lead = opt.lead && HEROES[opt.lead.id] ? { id: opt.lead.id, lv: whole(opt.lead.lv, 1, 10) } : null;
   const s = newGame(lv, { start: n, fire: whole(opt.gun, 0, RAID.gunMax), hero: lead });
   s.mode = 'raid';
   s.raid = { k: lv.raid.k, c: lv.raid.c, armor: whole(opt.armor, 0, RAID.gunMax), wall: 0, flare: 0, crew: {} };

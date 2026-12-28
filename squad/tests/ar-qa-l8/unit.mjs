@@ -11,10 +11,10 @@ function fixture(){
  const nodes=new Map(),timers=new Map();let next=0;
  const pane={scrollTop:340},nested={scrollTop:120};
  const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,style:{},dataset:{},scrollTop:0,
-  classList:{values:new Set(),contains(k){return this.values.has(k)},toggle(k,v){v?this.values.add(k):this.values.delete(k)}},querySelector:()=>null,querySelectorAll:()=>[pane,nested],
+  classList:{values:new Set(),contains(k){return this.values.has(k)},add(k){this.values.add(k)},remove(k){this.values.delete(k)},toggle(k,v){v?this.values.add(k):this.values.delete(k)}},querySelector:()=>null,querySelectorAll:()=>[pane,nested],
   setAttribute(k,v){this[k]=v;},textContent:''});return nodes.get(id)};
  const nop=()=>{};
- const g=vm.createContext({$,data:{coins:289,deck:{lead:'fox'}},mode:'card',s:null,SCREENS:['scrTown','scrCard','scrHero'],TOWN_SUBSCREENS:new Set(),
+ const g=vm.createContext({$,data:{coins:289,deck:{lead:'fox'}},mode:'card',s:null,SCREENS:['scrTown','scrCard','scrHero','scrRaid'],TOWN_SUBSCREENS:new Set(),
   townSceneVisible:false,vnBattleReveal:null,syncField:nop,coverEntry:nop,prepareStories:nop,closeResourceHint:nop,townView:{setActive:nop},renderVillageTabs:nop,TOPBAR_SCREENS:new Set(['scrHero']),topbar:{mount:nop,leave:nop},readNewsAt:nop,trainingView:{track:nop,setView:nop},matesView:{setView:nop},renderHero:nop,armHistory:nop,sfx:{click:nop},
   syncSkillMode:nop,syncSkillAvoidRect:nop,syncFormationHudTop:nop,renderer:{},updateMusic:nop,compact:String,heroTab:'hero',heroPickFromCard:false,
   setTimeout(fn){timers.set(++next,fn);return next;},clearTimeout(id){timers.delete(id);}});
@@ -45,11 +45,21 @@ test('reopening formation starts at the top without moving the scroll on in-scre
  pane.scrollTop=220;nested.scrollTop=43;g.openHero();
  assert.equal(pane.scrollTop,220);assert.equal(nested.scrollTop,43);
 });
-test('new companion receipt uses the accessible facility instead of a future training ground',()=>{
- const line=source.split('\n').find(l=>l.includes('if (otherMates.length) lines.push'));
- const g={otherMates:['fox'],MATES:{fox:{name:'모루'}},lines:[],presettled:()=>true};
- vm.runInNewContext(line,g);assert.equal(g.lines[0][1],'모루 — 동료 편성에서 만나요');
- g.presettled=()=>false;vm.runInNewContext(line,g);assert.equal(g.lines[1][1],'모루 — 훈련소에서 만나요');
+test('won campaign displays every pending acquisition before result, without stale join notices',async()=>{
+ const pending=['fox','bori'],seen=[];let resumeStory;
+ const g=vm.createContext({newlyEarned:()=>pending,openJoin:id=>{seen.push(id);return true;},
+  joinAfter:null,playDueStory:fn=>{resumeStory=fn;}});
+ vm.runInContext(slice('const storyBeforeResult =','/* 최초의 마을.')+';globalThis.start=storyBeforeResult;',g);
+ let finished=false;const result=g.start().then(()=>{finished=true;});
+ assert.deepEqual(seen,[],'story must be completed before acquisition');
+ await Promise.resolve();assert.equal(finished,false);
+ resumeStory();assert.deepEqual(seen,['fox']);await Promise.resolve();assert.equal(finished,false);
+ pending.shift();g.joinAfter();assert.deepEqual(seen,['fox','bori']);await Promise.resolve();assert.equal(finished,false);
+ pending.shift();g.joinAfter();await result;assert.equal(finished,true);
+ const render=slice('async function showCampaignResult(','function canAffordUpg()');
+ assert.match(render,/await storyBeforeResult\(\);/);
+ assert.ok(render.indexOf('await storyBeforeResult()')<render.indexOf('renderResultStats('),'acquisition precedes result rendering');
+ assert.doesNotMatch(render,/새 대장 합류|새 동료 합류|훈련소에서 만나요|동료 편성에서 만나요/);
 });
 
 test('formation informational toast never carries onto a sortie card or battle HUD',()=>{
@@ -57,6 +67,15 @@ test('formation informational toast never carries onto a sortie card or battle H
  assert.equal($('toast').hidden,false);g.show('scrHero');assert.equal($('toast').hidden,false);
  g.mode='card';g.show('scrCard');assert.equal($('toast').hidden,true);
  g.mode='play';g.toast('전투 알림');g.show(null);assert.equal($('toast').hidden,false);
+});
+
+test('defense success toast stays in preparation and a later general toast resets the scope',()=>{
+ const {g,$}=fixture();g.mode='raid';g.show('scrRaid');
+ g.toast('시설 완성');$('toast').classList.add('raid-only');
+ g.show('scrRaid');assert.equal($('toast').hidden,false);
+ g.show('scrTown');assert.equal($('toast').hidden,true);
+ g.mode='play';g.toast('전투 알림');assert.equal($('toast').classList.contains('raid-only'),false);
+ g.show(null);assert.equal($('toast').hidden,false);
 });
 
 
