@@ -2936,6 +2936,13 @@ export const RAID = {
     king: ['horde', 'ambush', 'toxic', 'elite'],
   },
   mixOf: { 9: 2, 10: 2, 11: 3 },   // 겹침: 앞의 행렬(거구 ~ 큰 무리) 몇을 섞나
+  // 1장 끝의 겹침 세 밤(2026-12-28 사용자 결정: 후반 밤의 적 조합을 바꿔 시설 · 분대 선택을 살린다)은 뽑지 않고 정한다.
+  // mix = 섞인 행렬(화면의 글과 유리한 분대), plan = 오는 차례, foes = 졸개 learnEvery마리에 하나 섞이는 적(1장 길에서 이미 만난 것만)
+  nights: {
+    9: { mix: ['rush', 'ambush'], plan: ['rush', 'ambush', 'rush'], foes: ['cart'] },
+    10: { mix: ['brute', 'elite'], plan: ['bruteLine', 'elite', 'bruteLine'], foes: ['heal'] },
+    11: { mix: ['toxic', 'ambush'], plan: ['spit', 'toxic', 'ambush'], foes: [] },
+  },
   gate: 1.2,               // 게이트 줄이 노리는 골든 패스 성장(줄마다 — 방어전 게이트는 함정 없이 조금 키운다)
   gunMax: 10,              // 공용 장비 단계 상한
   armor: 0.05,             // 장비 한 단계: 잃는 병사 ÷(1 + 0.05 × 단계)
@@ -3047,10 +3054,10 @@ const RAID_CHUNK = {
 
 /* 행렬 k · 회차 c의 판(레벨 한 판과 같은 모양의 객체). 같은 (k, c, 표) → 같은 판 */
 /* 2회차부터의 행렬(STORY.md 7.2): 그 장까지 배운 적(2회차 — 경보 레벨 앞에서 배운 것, 3회차부터 다) 가운데 둘, 변이 mutN개. 같은 (k, c) → 늘 같다.
-   { learn: 아는 것(2회차 — LEARN_IDS 순, 다 알면 null), foes: [적 id], muts: [변이 id] } — 1회차는 null */
+   { learn: 아는 것(2회차 — LEARN_IDS 순, 다 알면 null), foes: [적 id], muts: [변이 id] } — 1회차는 RAID.nights에 적을 적은 밤만, 나머지는 null */
 export function raidTwist(k0, c0 = 1) {
   const k = raidK(k0), c = Math.max(1, Math.floor(c0) || 1);
-  if (c < 2) return null;
+  if (c < 2) { const foes = RAID.nights[k]?.foes; return foes?.length ? { learn: null, foes: foes.slice(), muts: [] } : null; }
   const L = raidL(k);
   const knows = (id) => c > 2 || LEARN[id].L < L;
   const g = { rs: hash(VERSION, 'raidtwist', Math.min(c, 3), k) };
@@ -3139,7 +3146,7 @@ function buildRaid0(k0, c0) {
     arenaZ: 0, bossHp: 0, par: 0, arrive: 0, helpStart: 0,
     startE: n0, fireE: FE, heroE: null, marks: [], bare: true, raid: { k, c, mul },
   };
-  if (tw) { lv.cycle = c; if (tw.learn) lv.learn = tw.learn; lv.raid.foes = tw.foes; lv.raid.muts = tw.muts; }   // 2회차부터: 그 회차의 판 규칙 · 우두머리 패턴(newGame → s.cyc · s.learn)
+  if (tw) { if (c >= 2) lv.cycle = c; if (tw.learn) lv.learn = tw.learn; lv.raid.foes = tw.foes; lv.raid.muts = tw.muts; }   // 2회차부터: 그 회차의 판 규칙 · 우두머리 패턴(newGame → s.cyc · s.learn)
   lv.force = new Set();
   const ctx = { mulLeft: p.maxMul, reserve: 1, lessBad: look >= UNLOCK.div ? 1 : 0, late: false, last: false, force: lv.force, hold: [0, 0, 0], rows3: 0, mid3: 0, rows: 0 };
   let z = 34, ng = n0;
