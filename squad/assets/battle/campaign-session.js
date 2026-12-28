@@ -1,7 +1,7 @@
 // CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 executes the encounter.
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
-import {questFactsFromBattle} from './campaign-quest-facts.js';
+import {killWorth,questFactsFromBattle} from './campaign-quest-facts.js';
 import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {nice} from '../kernel/math.js';
 import {c1BossDef, c1BossHpMul, c1GrowthPilotOpening} from '../c1.js';
@@ -10,7 +10,7 @@ import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
 import {hash} from '../kernel/hash.js';
 import {STAGE_ROUTES} from './stage-routes.js';
-import {PURSUIT_MODE_SCALE,FOE_ROAD_TUNING,FOE_COIN_WORTH} from '../catalog/battle-foes.js';
+import {PURSUIT_MODE_SCALE,FOE_ROAD_TUNING} from '../catalog/battle-foes.js';
 import {bodySize} from './boss-duel.js';
 
 export const CAMPAIGN_SESSION_VERSION = 2;
@@ -153,7 +153,7 @@ export function campaignSettlementFacts(result,rewards,activity={}) {
   }
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
   // Kill coins follow the road's worth, not its head count: a horde of thin bodies does not mint coins.
-  const coinKills=Math.floor(Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count*(FOE_COIN_WORTH[def]??1):0),0));
+  const coinKills=killWorth(result.kills.byDef);
   return Object.freeze({runId:result.runId,kind:result.mode.kind,outcome:result.outcome,level:result.mode.level,cycle:result.mode.cycle,
     tag:result.mode.tag,grade:result.mode.grade,cause:result.cause,
     troops:result.troops,kills,...(coinKills===kills?{}:{coinKills}),crateCoins,specials:result.specials.length,questFacts:questFactsFromBattle(result,key=>rewards[key],activity),unresolved:Object.freeze(unresolved)});

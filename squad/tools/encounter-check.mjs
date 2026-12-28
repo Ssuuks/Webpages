@@ -4,7 +4,7 @@
      --root 를 바꾸면 같은 봇 · 시드 · 편성으로 다른 판(main 등)을 잰다. 결과는 판마다 JSON 한 줄.
      --static 은 전투 없이 배치만 센다.
    road 길 초 · empty 앞 40m에 적이 없는 초 · hush 그 가운데 가장 긴 구간 · fight 앞 24m에 적이 있는 초 · near 앞 9m · touch 닿은 적 · passed 옆으로 지나간 적
-   acts 도약 · 땅굴 · 돌진이 나간 수 · hurt 길에서 원인별로 잃은 병력 · dist 길의 적이 쓰러진 거리(중앙값) · share 피해 몫(본대 · 대장 · 특수병) · skill 대장 스킬 발동 수와 그때 앞 20m의 적 수
+   acts 도약 · 땅굴 · 돌진이 나간 수 · hurt 길에서 원인별로 잃은 병력 · dist 길의 적이 쓰러진 거리(중앙값) · share 피해 몫(본대 · 대장 · 특수병) · growth 보스 앞에서 대장의 전투 성장(%) · skill 대장 스킬 발동 수와 그때 앞 20m의 적 수
    사람의 체감이 아니라 전후를 비교하는 값이다. */
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -34,10 +34,10 @@ export function runEncounter(game,L,{chapter=2,gear='high',team='plain',hero='mu
   const {core}=game,{start,fire,lv}=typeof gear==='string'?GEAR[gear]:gear,{ammo,supports,unit}=typeof team==='string'?TEAMS[team](hero):team,par=core.parFor(level),goals=core.starGoals(par,level),duel=arenaBot({react:.5,miss:.25,seed});
   const s=game.create({content:game.content,level,runId:'encounter:'+L,biome:level.mapId??game.biomeOf(L).id,bossGap:core.BOSS_GAP,star3Troops:goals.three,start,fire,weapon,growthV3:game.growthV3Stage(L,chapter),spitLead:true,troopPromotion:true,
     hero:{id:hero,lv,charge:35},supports:supports.map(id=>({id,lv:Math.max(1,lv-2)})),...(ammo?{ammo:[{id:ammo}]}:{}),traceFoes:true});
-  let tx=0,arena=0,from=0,empty=0,hush=0,run=0,fight=0,near=0,touch=0,passed=0,acts=0,casts=0,targets=0;const hurt={},boss={},dist=[],roadDamage={};
+  let tx=0,arena=0,from=0,grown=0,empty=0,hush=0,run=0,fight=0,near=0,touch=0,passed=0,acts=0,casts=0,targets=0;const hurt={},boss={},dist=[],roadDamage={};
   while(!s.result()&&s.view().tick<60*220){
     const v=s.view(),duelNow=v.phase==='arena',z=v.squad.z;
-    if(duelNow){if(!from){arena=v.n;from=v.tick;Object.assign(roadDamage,s.checkpoint().battle.stats.damage);}tx=duel(v);}
+    if(duelNow){if(!from){arena=v.n;from=v.tick;grown=v.growth?.bonusPct??0;Object.assign(roadDamage,s.checkpoint().battle.stats.damage);}tx=duel(v);}
     else{
       if(v.tick%15===0)tx=roadX(level,v,unit);
       const ahead=v.foes.filter(f=>f.z>z-1&&f.z<z+40);
@@ -59,7 +59,7 @@ export function runEncounter(game,L,{chapter=2,gear='high',team='plain',hero='mu
   for(const [role,by] of Object.entries(roadDamage)){const k=role==='squad'?'body':role.split(':')[0],n=Object.entries(by).reduce((a,[d,x])=>a+(d.startsWith('bfoe:')?x:0),0);share[k]=(share[k]??0)+n;all+=n;}
   for(const k in share)share[k]=Math.round(100*share[k]/Math.max(1,all));
   const last=!won&&(Object.entries(from?boss:hurt).sort((a,b)=>b[1]-a[1])[0]?.[0]??result?.cause??'timeout');
-  return {L,chapter,gear:typeof gear==='string'?gear:'custom',team:typeof team==='string'?team:'custom',hero,seed,won,stars:won?core.starsFor(par,v.n,true,level):0,arrive:arena,left:v.n,
+  return {L,chapter,gear:typeof gear==='string'?gear:'custom',team:typeof team==='string'?team:'custom',hero,seed,won,stars:won?core.starsFor(par,v.n,true,level):0,growth:grown,arrive:arena,left:v.n,
     road:r1((from||v.tick)/60),empty:r1(empty/60),hush:r1(hush/60),fight:r1(fight/60),near:r1(near/60),kills:dist.length,touch,passed,acts,dist:r1(median(dist)),hurt,bossS:from?r1((v.tick-from)/60):null,bossHurt:Object.values(boss).reduce((a,b)=>a+b,0),share,skill:[casts,casts?r1(targets/casts):0],...(last?{fail:(from?'boss:':'road:')+last}:{})};
 }
 export const levelsOf=text=>text.split(',').flatMap(x=>{const [a,b=a]=x.split('-').map(Number);return Array.from({length:b-a+1},(_,i)=>a+i);});

@@ -38,8 +38,8 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       const hard=x=>Math.max(1,Math.round(x*c02RoadHp(L)));
       const own=donor.foes.map(f=>({...f,hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})}));
       const scaled=C02_CHASED.has(L)?sendChasers({...level,foes:own}).foes:own;
-      // APPROVED-DIFF 2026-12-28 (user: 적 병력을 늘려 쓸어버리는 쾌감, CD-BAL §3.27): hordes are added behind the donor's ids, and its plain walkers are thinned to 무리 좀비.
-      const thin=f=>f.z<level.arenaZ&&!f.elite&&!f.as&&(f.kind==='grunt'||f.kind==='runner')?{...f,as:f.kind==='grunt'?'mob':'mob-runner',hp:Math.max(1,Math.round(f.hp*600)/1000),max:Math.max(1,Math.round(f.max*600)/1000)}:f;
+      // APPROVED-DIFF 2026-12-28 (user: 적 병력을 늘려 쓸어버리는 쾌감, CD-BAL §3.27): hordes are added behind the donor's ids, and its plain walkers keep 60% of their HP. A 추격전 stays as it was.
+      const thin=f=>!C02_CHASED.has(L)&&f.z<level.arenaZ&&!f.elite&&!f.as&&(f.kind==='grunt'||f.kind==='runner')?{...f,hp:Math.max(1,Math.round(f.hp*600)/1000),max:Math.max(1,Math.round(f.max*600)/1000)}:f;
       const kept=level.foes.filter(f=>f.id<donor.nextId);
       if(!plan)assert.deepEqual(kept,scaled.map(thin));
       else{

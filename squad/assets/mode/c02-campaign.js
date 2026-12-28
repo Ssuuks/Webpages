@@ -38,6 +38,8 @@ export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   const made=tuneC02Stage(identity(donor));
   // Preserve the approved chase wave exactly before replacing the remaining ordinary donor.
   const road=reuseC02Foes(C02_CHASED.has(L)?sendChasers(made):made);
+  // A 추격전 stays as it was: a few fast ones ahead of thin waves is its whole point.
+  if(C02_CHASED.has(L))return road;
   // Hordes come last: they fill what is still empty and never touch a gate, special or id above.
   return addHordes(road,{turn:L});
 }

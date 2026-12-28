@@ -19,7 +19,7 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-import { createGrowth, crossedTroopPromotion, troopPromotionTier, distanceMm, crowdBonusPct, growthFacts, growthPace, heroGrowthRole, growthStep, nextGrowthSegment } from './growth.js';
+import { addKill, killCount, createGrowth, crossedTroopPromotion, troopPromotionTier, distanceMm, crowdBonusPct, growthFacts, growthPace, heroGrowthRole, growthStep, nextGrowthSegment } from './growth.js';
 
 export const BATTLE_STATE_VERSION = 6;
 const PRE_GROWTH_STATE_VERSION = 5;
@@ -564,7 +564,7 @@ function runtime(cfg, content, st0, l20, ports) {
         const fe = BE.onKill(ctx, ev, k);
         const growthCredit = !!fe?.growthEligible && (GROWTH_ALLIES.has(who.kind) ||
             (who.kind === 'event' && who.team === 'ally'));
-        if (growthCredit) st.growth.eligibleKills++;
+        if (growthCredit) st.growth.eligibleKills = addKill(st.growth.eligibleKills, fe.worth);
         if (fe && ctx.traceFoe) {
           const src = who.kind === 'hero' ? S.l2.body(ev.src) : null;
           const heroKillDistance = src && Number.isFinite(ev.x) && Number.isFinite(ev.z)
@@ -1163,7 +1163,7 @@ function runtime(cfg, content, st0, l20, ports) {
       int(p.untilTick,1,Math.min(Number.MAX_SAFE_INTEGER,c.tick+Math.round(tier.seconds/DT)),'growth.promotion.untilTick');
       need(TERMINAL.has(c.phase)||p.untilTick>c.tick,'growth.promotion.untilTick','only active on live snapshots');
     }
-    int(g.eligibleKills, 0, Number.MAX_SAFE_INTEGER, 'growth.eligibleKills');
+    need(killCount(g.eligibleKills), 'growth.eligibleKills', 'whole foes and twentieths of one');
     int(g.priorMm, 0, Number.MAX_SAFE_INTEGER, 'growth.priorMm');
     need(Number.isFinite(g.originZ) && g.originZ >= 0 && Number.isFinite(g.highZ) && g.highZ >= g.originZ &&
       g.highZ >= sq.z, 'growth.highZ', 'forward record must cover the origin and current position');

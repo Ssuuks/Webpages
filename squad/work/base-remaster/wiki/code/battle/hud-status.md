@@ -18,6 +18,7 @@ Shared read-only HUD presentation; never queries or advances the battle session
 | `effectDescription` |  |  |  |
 | `growthStatusModel` | 공개 |  |  |
 | `hudStatusModel` | 공개 |  |  |
+| `killsShown` |  |  | 화면의 처치 수. 본편은 실제로 쓰러뜨린 수, 침식 수색은 성장에 드는 수 |
 | `leaderLevelEffect` | 공개 |  | Only the permanent level's base-attack increase: no in-run growth or temporary modifiers |
 | `leaderStatusModel` | 공개 |  |  |
 | `live` |  |  |  |

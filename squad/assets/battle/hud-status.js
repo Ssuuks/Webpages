@@ -101,11 +101,14 @@ export function mountBattleRewardNotice(root, seconds = 2.8) {
 // The one-decimal display rounds down, and does not predict total recovery over a future duration.
 const rateText=n=>RATE.format(Math.floor(Math.max(0,n)*10+1e-9)/10)+'명/초';
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
+/** 화면의 처치 수. 본편은 실제로 쓰러뜨린 수, 침식 수색은 성장에 드는 수. */
+const killsShown=s=>s.endless?s.growth?.eligibleKills??s.stats?.kills:s.stats?.kills??s.growth?.eligibleKills;
 export function growthStatusModel(s){
   const g=live(s)&&s.growth;
   if(!g)return null;
+  // The road shows bodies killed; growth counts their worth (twenty horde bodies are one), so in a stage the two differ.
   const primary=g.role==='operations'?'병력 '+number(s.squad.n)+'명'
-    :g.role==='attack'?'처치 '+number(g.eligibleKills)
+    :g.role==='attack'?'처치 '+number(killsShown(s))
     :g.role==='defense'?'진군 '+number(Math.floor(g.distanceMm/1000))+'m':'';
   // Operations' basic DPS is 0.20 × current troops (before level/cards/temporary
   // modifiers), not a capped step bonus. Compare to the actual segment start.
@@ -123,7 +126,7 @@ export function leaderStatusModel(s){
   const g=s.growth;
   const value=n=>Number.isFinite(n)?number(Math.floor(n)):'—';
   return {level:hasLeader?`Lv${h.lv}`:null, primary:hasLeader?(g?.role??null):null,
-    troops:`병력 ${value(s.squad?.n)}`, kills:`처치 ${value(g?.eligibleKills??s.stats?.kills)}`,
+    troops:`병력 ${value(s.squad?.n)}`, kills:`처치 ${value(killsShown(s))}`,
     distance:`거리 ${value(g?g.distanceMm/1000:s.squad?.z)}m`};
 }
 
