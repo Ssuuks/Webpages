@@ -912,9 +912,6 @@ export function comboText(id, g2) {
   if (!g2 || COMBO_V2[id] == null || !COMBO_TEXT_V2[id]) return COMBOS[id].text();
   return COMBO_TEXT_V2[id](COMBO_V2[id]);
 }
-/* 펫 자리(여러 마리 출격): n번째 자리를 여는 코인 — 첫 자리는 처음부터. 단계 3부터 = 덱의 지원 칸(STORY.md 4.1 — 그대로) */
-export const PET_SLOTS = [0, 3000, 8000];
-
 /* ---------- 동료 아홉(STORY.md 4 · PLAN.md 단계 3) ----------
    누구든 대장으로도 지원으로도 나간다 — 대장 키트는 HEROES, 지원 솜씨는 PETS(단계 4부터 아홉 모두). id는 그대로(옛 저장의 heroes · pets와 같은 id). 차례 = 합류 차례.
    kind: 결(공격 · 방어 · 운영) · join: 합류(1회차 그 레벨을 깨면 / 별) · lead · sup: 그 자리에 나갈 수 있나 */

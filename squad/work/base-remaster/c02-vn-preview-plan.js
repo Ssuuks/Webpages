@@ -22,7 +22,7 @@ const region = (title,mapId,count,rewardCandidates,scenes) => ({title,mapId,prov
 // Reward: [id, label, stage in region]. Without a stage it opens when the region is cleared.
 export const C02_VN_PLAN = {
   'C02-P01': region('모래 고개','desert',15,[
-    ['slot2','지원 2칸',10],['mg-tower','기관총탑'],
+    ['mg-tower','기관총탑'],
   ], [
     scene('prologue2','늦은 손님','entry',null,'town-plaza',[
       f('**출발.**','뭉치가 신입에게 무용담을 늘어놓고 있었다.','narr',null,show('mungchi')),
@@ -46,10 +46,6 @@ export const C02_VN_PLAN = {
     ]),
     daily(5,castScene('eutteum','br_eutteum_pair_mungchi_01','으뜸어 사전','safeReturn','c02p01_crossing','town-plaza',[
       authored(0,'mungchi'), authored(1,'narr',null,{actors:['mungchi'],beats:{1:show('mungchi','eutteum')}}), authored(2,'eutteum',null,show('mungchi','eutteum')), authored(3,'mungchi',null,show('mungchi','eutteum')), authored(4,'narr',null,show('mungchi:signature')),
-    ])),
-    daily(10,scene('c02p01_slot2','두 번째 명패','safeReturn','c02p01_crossing','town-hq',[
-      f('- **지원 두 번째 자리.**','방울이 편성판에서 첫 명패를 빼려다 옆 칸에 새 명패를 꽂았다.','narr',null,show('penguin')),
-      f('  - 방울: “앗, 속보입니다. 지원 한 자리',0,'penguin',null,show('penguin:happy','cat')), f('  - 쪽지: “명패한테 무전할',0,'cat',null,show('penguin','cat')),
     ])),
     scene('c02p01_roadblock','정류장 앞','preBoss','c02p01_crossing','p01-shuttle',[
       f('**결전 직전.** 우락이가','우락이가 길을 막아섰다.','narr',null,{actors:['urak!king'],cue:fx(shake())}),
@@ -168,7 +164,7 @@ export const C02_VN_PLAN = {
     ]),
   ]),
   'C02-P04': region('용암 협곡','lava',15,[
-    ['acid','부식탄',5],['slot3','지원 3칸',10],['flame-trial','화염병 체험'],['upgrades','고급 정비'],
+    ['acid','부식탄',5],['flame-trial','화염병 체험'],['upgrades','고급 정비'],
   ],[
     scene('c02p04_depart','협곡으로 출발','entry','c02p03_memorial','town-hq',[
       f('(마을. 쪽지가','쪽지가 협곡 발전소에서 챙겨 온 일지를 펼쳤다.','narr','town-hq',show('cat')),
@@ -188,9 +184,6 @@ export const C02_VN_PLAN = {
     ])),
     daily(8,castScene('click','br_click_pair_puppy_01','두 개 한정판','safeReturn','c02p03_memorial','town-market',[
       authored(0,'puppy',null,show('puppy:signature','click')), authored(1,'click',null,show('puppy:signature','click')), authored(2,'puppy',null,show('puppy:signature','click')), authored(3,'click',null,show('puppy:signature','click:happy')), authored(4,'puppy',null,close('upper','puppy:serious')), authored(5,'click',null,show('puppy:signature','click:happy')),
-    ])),
-    daily(10,scene('c02p04_slot3','나까지 넷','safeReturn','c02p03_memorial','town-hq',[
-      f('- **지원 세 번째 자리.**',0,'penguin',null,show('penguin:happy','mungchi')), f('- **지원 세 번째 자리.**',1,'mungchi',null,show('penguin','mungchi:happy')),
     ])),
     daily(13,scene('c02p04_watch','경계 중','safeReturn','c02p03_memorial','town-gate',[
       f('- **경계 중.**','마을 어귀에 높은 문이 섰다. 나비가 그 앞에 앉아 있었다.','narr',null,{beats:{1:show('nabi:sad')}}),
@@ -224,7 +217,7 @@ export const C02_VN_PLAN = {
       f('(쪽지는 대답 대신','쪽지는 대답 대신 들고 있던 서류철을 끌어안았다.','narr','town-plaza',close('upper','cat:sad')),
     ]),
   ]),
-  'C02-P05': region('무너진 도시','city',15,[['burst','작렬탄',5]],[
+  'C02-P05': region('무너진 도시','city',15,[['slot2','지원 2칸'],['burst','작렬탄',5]],[
     scene('c02p05_depart','그날의 안내 방송','entry','c02p04_evidence','town-hq',[
       f('**출격 전 · 마을.**',0,'cat'), f('**출격 전 · 마을.**',1,'click',null,show('click:serious')), f('**출격 전 · 마을.**',2,'cat'),
       f('**출격 전 · 마을.**',3,'click',null,close('upper','click:sad')), f('**출격 전 · 마을.**',4,'cat'),
@@ -309,8 +302,11 @@ export const C02_VN_PLAN = {
     ]),
   ]),
   'C02-P06': region('놀이공원','park',20,[
-    ['shock','전격탄',5],['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
+    ['slot3','지원 3칸'],['shock','전격탄',5],['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
   ],[
+    scene('c02p06_slot2','셋이 가요','entry','lastline','town-hq',[
+      f('- **지원 두 번째 자리.**',0,'penguin',null,show('penguin:serious')),
+    ]),
     afterStage(2,scene('chief56','출구를 닫으라 한 사람','safeReturn','lastline','town-campfire',[
       f('1. 밤. 촌장이','촌장이 등불을 들고 광장 한가운데 섰다. 사람들이 모였다.','narr',null,show('chief:serious')), f('1. 밤. 촌장이',0,'chief',null,show('chief:serious')), f('2. 촌장 ',0,'chief',null,show('chief:serious')), f('3. 촌장 ',0,'chief',null,show('chief:serious')), f('4. 촌장 ',0,'chief',null,show('chief:serious')), f('5. 촌장이 나를','촌장이 나를 봤다.','narr',null,show('chief:serious')), f('5. 촌장이 나를',0,'chief',null,show('chief:serious')), f('6. 촌장 ',0,'chief',null,show('chief:serious')),
       f('7. 딸깍 ',0,'click',null,close('upper','click:sad')), f('7. 딸깍 ',1,'mungchi',null,close('upper','mungchi:sad')),
@@ -385,6 +381,9 @@ export const C02_VN_PLAN = {
       f('7. 고갯마을.',0,'sprite','town-square',close('upper','sprite:happy')), f('7. 고갯마을.','쪽지가 실종 보고서를 꺼냈다.','narr','town-square',show('cat')),
       f('7. 고갯마을.',1,'cat','town-square',close('upper','cat:happy')), f('7. 고갯마을.','주민 명부에 내 이름이 적혔다.','narr','town-square',show()),
       f('9. 화면 글 ',0,'narr','black'),
+    ]),
+    scene('c02p06_slot3','나까지 넷','endlessPrep','ending2','town-hq',[
+      f('- **지원 세 번째 자리.**',0,'penguin',null,show('penguin:happy','mungchi')), f('- **지원 세 번째 자리.**',1,'mungchi',null,show('penguin','mungchi:happy')),
     ]),
   ]),
 };

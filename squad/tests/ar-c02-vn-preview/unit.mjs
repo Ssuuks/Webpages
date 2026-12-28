@@ -331,7 +331,7 @@ test('star ammo opens with its sortie-prep scene once stars and progress are bot
   const known=new Set([...scenes.map(s=>s.id),...productNarrativeDefinitions().map(d=>d.id.slice('narrative-scene:'.length))]);
   for(const x of MAJOR_UNLOCKS){assert.ok(Number.isInteger(x.L),x.id);if(x.scene)assert.ok(known.has(x.scene),x.id);}
   const fill=(n,per)=>Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,per]));
-  const save=(maxL,{seen=[],tips={},per=3}={})=>{const d=({...defaults(),maxL:C1_LEVELS+1,endSeen:1,cycle:2,stars:fill(C1_LEVELS,per),cyc:{2:{maxL,cur:maxL,stars:fill(maxL-1,per)}},tips});d.story={...d.story,seen};return d;};
+  const save=(maxL,{seen=[],tips={},per=3}={})=>{const d=({...defaults(),maxL:C1_LEVELS+1,endSeen:1,cycle:2,stars:fill(C1_LEVELS,per),cyc:{2:{maxL,cur:maxL,stars:fill(maxL-1,per)}},tips:{'open:cap1':1,'new:cap1':1,...tips}});d.story={...d.story,seen};return d;};
   const ids=d=>{assert.deepEqual(majorNotices(d).filter(x=>x.section),[],'the village never announces sortie choices');return prepNotices(d).map(x=>x.id);}, saw=id=>[c02AmmoEvent(id)];
   // Stars early, progress late; and progress early, stars late.
   assert.ok(totalStars(save(11))>=AMMO.rapid.stars);assert.deepEqual(ammoEventReady(save(11)),[]);
@@ -356,7 +356,18 @@ test('star ammo opens with its sortie-prep scene once stars and progress are bot
   // Closing the notice keeps the mark until the item itself is looked at in the prep sheet.
   assert.deepEqual(prepNews(save(88,{seen:saw('shock'),tips:{'open:shock':1}})).map(x=>x.id),['shock']);
   assert.deepEqual(prepNews(save(88,{seen:saw('shock'),tips:{'open:shock':1,'new:shock':1}})),[]);
-  assert.deepEqual(ids(save(51,{seen:['narrative-scene:c02p04_slot3']})),['slot3']);
+  assert.deepEqual(ids(save(51)),[]);
+  assert.deepEqual(ids(save(71,{seen:['narrative-scene:c02p06_slot2']})),['slot2']);
+  const end=save(91,{seen:['narrative-scene:c02p06_slot3']});
+  assert.deepEqual(prepNotices(end,true),[]);
+  end.endSeen=2;
+  assert.deepEqual(ids(end),['cap2']);
+  assert.deepEqual(prepNotices(end,true).map(x=>x.id),['cap2','slot3']);
+  assert.match(prepNotices(end)[0].text,/30단계.*Lv9/);
+  for(const per of [2,3]){
+    const first=save(1,{per});first.tips={};
+    assert.match(prepNotices(first)[0].text,per===3?/25단계.*Lv8/:/20단계.*Lv7/);
+  }
 });
 
 test('the removed healing ammo never comes back in product text',async()=>{
@@ -387,8 +398,8 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
 
 test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
   const daily=scenes.filter(s=>s.optional);
-  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_kong',
-    'c02p04_half','br_click_pair_puppy_01','c02p04_slot3','c02p04_watch','c02p05_guest','br_cat_daily_19',
+  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','br_click_settle','c02p03_kong',
+    'c02p04_half','br_click_pair_puppy_01','c02p04_watch','c02p05_guest','br_cat_daily_19',
     'c02p06_bite','c02p06_late','br_click_pair_penguin_01','c02p06_haru']);
   for(const s of daily){
     assert.ok(!scenes.some(x=>x.after===s.id),s.id);
@@ -402,7 +413,7 @@ test('town talk is optional, never a required beat, and is not replayed once its
   assert.throws(()=>compileC02Preview({plan:bad}),/optional/);
 });
 
-test('C02 opens something or tells something at least every five stages',()=>{
+test('C02 opens something or tells something every five stages except the former L10 support reveal',()=>{
   let start=1;const at=new Set();
   for(const r of regions){
     const end=start+r.provisionalStageCount-1;
@@ -410,5 +421,6 @@ test('C02 opens something or tells something at least every five stages',()=>{
     start=end+1;
   }
   const list=[...at].sort((a,b)=>a-b);
-  list.slice(1).forEach((L,i)=>assert.ok(L-list[i]<=5,list[i]+' -> '+L));
+  // L10 no longer grants support. Keep the gap visible until a new scene is approved.
+  assert.deepEqual(list.slice(1).flatMap((L,i)=>L-list[i]>5?[[list[i],L]]:[]),[[5,15]]);
 });

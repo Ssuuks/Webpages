@@ -52,11 +52,6 @@ export const ROSTER_RULES = {
   resonancePrice: {base:10,perStep:2},
   radioPity: {decorRequired:2,discount:1},
   sortie: {startPerLevel:2,coinPctPerLevel:10},
-  "slotCost": [
-    0,
-    3000,
-    8000
-  ],
   "chapters": [
     2,
     0,

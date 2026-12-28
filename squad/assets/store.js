@@ -116,6 +116,7 @@ export function endlessUnlocks(d, stageMax = 1) {
 /* 무한모드 출격 자체는 2장 엔딩 뒤 소개 장면을 보면 열린다(2026-12-28 사용자 결정). 위 단계표는 그 안에서 무엇이 나오는지만 정한다 */
 export const ENDLESS_SCENE = 'narrative-scene:c2_unlock_endless';
 /** 무한모드를 소개할 때가 됐는지 본다(2장 엔딩 뒤). */
+export {dispatchReady, callOpen} from './c02.js';
 export const endlessReady = (d) => (d.endSeen | 0) >= 2;
 /** 무한모드로 출격할 수 있는지 본다. */
 export const endlessEntered = (d) => endlessReady(d) && !!d.story?.seen?.includes(ENDLESS_SCENE);
@@ -198,7 +199,7 @@ export const heroMaxAt = (stage) => (stage <= 1 ? HERO_MAX_LV : Math.min(CAPS.he
 /* A region clears only after its last C02 stage. */
 export const chapterEnds = d => c02ChaptersCleared(d.cyc?.[2]?.maxL??1);
 /** 2회차 진행으로 열린 것(지원 칸 · 무한모드 단계 · 탄종). */
-export const chapterUnlocks = d => c02WorldUnlocks(d.cyc?.[2]?.maxL??1);
+export const chapterUnlocks = d => c02WorldUnlocks(d.cyc?.[2]?.maxL??1,d.endSeen);
 
 /* 탄종이 열렸나: 관통·부식은 지역 진행, 속사·빙결·작렬·전격은 마을의 소개 장면을 본 뒤, 나머지는 별 문턱. ammoChapter = 그 탄종을 여는 2회차 장(없으면 0) */
 export const ammoOpenOf = (d, id) => ammoUnlockRegion(id)

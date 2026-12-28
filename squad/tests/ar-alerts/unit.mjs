@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {villageAlerts,prepAlerts,alertAt,paintMenuAlerts} from '../../assets/alerts.js';
 import {defaults} from '../../assets/store.js';
 const save=(o={})=>Object.assign(defaults(),{coins:0},o);
-const on={settled:true,guardOpen:true,petOpen:true};
+const on={settled:true,guardOpen:true};
 const read=name=>readFileSync(new URL('../../assets/'+name,import.meta.url),'utf8');
 
 test('nothing to do means no mark, and an unsettled village has none',()=>{
@@ -33,10 +33,10 @@ test('level-up is its own kind and yields to real news on the same button',()=>{
   assert.equal(alertAt(villageAlerts(d,{...on,bonds:[{id:'mungchi',lv:1}]}),'social'),'event');
 });
 test('call, star-up and defence building are growth; raid, recruit and returned news are events',()=>{
-  const at=(o,flags,...path)=>alertAt(villageAlerts(save(o),{...on,...flags}),...path);
+  const at=(o,flags,...path)=>alertAt(villageAlerts(save({endless:{best:1},...o}),{...on,...flags}),...path);
   assert.equal(at({parts:10},{},'operations','pet'),'growth');
   assert.equal(at({parts:9},{},'operations','pet'),'');
-  assert.equal(at({parts:10},{petOpen:false},'operations'),'');
+  assert.equal(at({parts:10,endSeen:1,endless:{best:0}},{},'operations'),'');
   assert.equal(at({parts:9,call:{...defaults().call,pick:5}},{},'operations','pet'),'growth');
   assert.equal(at({mates:{fox:{lv:1,star:2,sig:9,res:0}}},{},'operations','pet'),'growth');
   assert.equal(at({mates:{fox:{lv:1,star:2,sig:8,res:0}}},{},'operations','pet'),'');
@@ -65,7 +65,8 @@ test('the ammo scene plays on the sortie card and returns to it',()=>{
   assert.match(main,/function offerPrep\(\) \{\s*if \(mode !== 'card'/);
   assert.match(main,/focus\(\{ preventScroll: true \}\);\s*offerPrep\(\);/);
   assert.match(main,/const summary=\[[^\]]*'출격 준비'/,'the result names it above the folded details');
-  assert.match(main,/showUnlocks\(BR\.prepNotices\(data\), refreshCard, \(row\) => openLoad\(row\.section\)\)/);
+  assert.match(main,/if \(row\.section === 'cardUpg'\) \$\('cardUpg'\)\.click\(\);\s*else openLoad\(row\.section\)/);
+  assert.match(main,/showUnlocks\(BR\.prepNotices\(data\), refreshCard, openPrep\)/);
 });
 test('reading or finishing a job repaints the open menu in place, on every commit',t=>{
   const old=globalThis.document;t.after(()=>{globalThis.document=old;});

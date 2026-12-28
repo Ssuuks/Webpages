@@ -7,12 +7,6 @@ export const C02_PREVIEW_REGIONS = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "slot2",
-        "label": "지원 2칸",
-        "status": "pending",
-        "afterStage": 10
-      },
-      {
         "id": "mg-tower",
         "label": "기관총탑",
         "status": "pending"
@@ -27,7 +21,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1849
+            1847
           ]
         },
         "frames": [
@@ -238,7 +232,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "fox",
-            "text": "이번엔 한 명 더 같이 가요.",
+            "text": "이제부터는 둘이 같이 가요.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -305,7 +299,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1851
+            1849
           ]
         },
         "frames": [
@@ -669,97 +663,6 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
-        "id": "c02p01_slot2",
-        "title": "두 번째 명패",
-        "phase": "safeReturn",
-        "afterStage": 10,
-        "optional": true,
-        "after": "c02p01_crossing",
-        "source": {
-          "path": "lore/SCENARIO.md",
-          "lines": [
-            1895,
-            1896,
-            1897
-          ]
-        },
-        "frames": [
-          {
-            "who": "narr",
-            "text": "방울이 편성판에서 첫 명패를 빼려다 옆 칸에 새 명패를 꽂았다.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "penguin",
-            "text": "앗, 속보입니다. 지원 한 자리 더 생겼습니다.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left",
-                  "expression": "happy"
-                },
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "penguin",
-            "text": "이제 두 분 다 남으세요!",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left",
-                  "expression": "happy"
-                },
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "명패한테 무전할 필요는 없어요. 두 분한테는 해 주세요.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left"
-                },
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "right"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
         "id": "c02p01_roadblock",
         "title": "정류장 앞",
         "phase": "preBoss",
@@ -767,7 +670,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1853
+            1851
           ]
         },
         "frames": [
@@ -901,7 +804,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1855
+            1853
           ]
         },
         "frames": [
@@ -1249,7 +1152,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1859
+            1857
           ]
         },
         "frames": [
@@ -1656,7 +1559,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1930
+            1924
           ]
         },
         "frames": [
@@ -2060,7 +1963,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1932
+            1926
           ]
         },
         "frames": [
@@ -2170,9 +2073,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1942,
-            1946,
-            1947
+            1936,
+            1940,
+            1941
           ]
         },
         "frames": [
@@ -2447,7 +2350,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1985
+            1979
           ]
         },
         "frames": [
@@ -2689,7 +2592,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2002
+            1996
           ]
         },
         "frames": [
@@ -2777,7 +2680,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1989
+            1983
           ]
         },
         "frames": [
@@ -2996,10 +2899,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1991,
-            1993,
-            1995,
-            1997
+            1985,
+            1987,
+            1989,
+            1991
           ]
         },
         "frames": [
@@ -3393,12 +3296,6 @@ export const C02_PREVIEW_REGIONS = [
         "afterStage": 5
       },
       {
-        "id": "slot3",
-        "label": "지원 3칸",
-        "status": "pending",
-        "afterStage": 10
-      },
-      {
         "id": "flame-trial",
         "label": "화염병 체험",
         "status": "pending"
@@ -3418,15 +3315,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2004,
+            2006,
+            2007,
+            2008,
+            2009,
             2010,
+            2011,
             2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019
+            2013
           ]
         },
         "frames": [
@@ -3632,7 +3529,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2074
+            2067
           ]
         },
         "frames": [
@@ -3919,82 +3816,6 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
-        "id": "c02p04_slot3",
-        "title": "나까지 넷",
-        "phase": "safeReturn",
-        "afterStage": 10,
-        "optional": true,
-        "after": "c02p03_memorial",
-        "source": {
-          "path": "lore/SCENARIO.md",
-          "lines": [
-            2073
-          ]
-        },
-        "frames": [
-          {
-            "who": "penguin",
-            "text": "앗, 속보입니다!",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left",
-                  "expression": "happy"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "penguin",
-            "text": "이제 지원 동료 셋까지 같이 출격할 수 있어요!",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left",
-                  "expression": "happy"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "좋아! 그럼 나까지 넷이네!",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right",
-                  "expression": "happy"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
         "id": "c02p04_watch",
         "title": "경계 중",
         "phase": "safeReturn",
@@ -4004,7 +3825,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2075
+            2068
           ]
         },
         "frames": [
@@ -4127,7 +3948,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2015,
+            2017,
+            2018,
+            2019,
+            2020,
             2021,
+            2022,
             2023,
             2024,
             2025,
@@ -4138,14 +3965,8 @@ export const C02_PREVIEW_REGIONS = [
             2030,
             2031,
             2032,
-            2033,
             2034,
-            2035,
-            2036,
-            2037,
-            2038,
-            2040,
-            2041
+            2035
           ]
         },
         "frames": [
@@ -4542,19 +4363,19 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2045,
-            2046,
+            2039,
+            2040,
+            2041,
             2047,
-            2053,
+            2048,
+            2049,
+            2050,
+            2051,
+            2052,
             2054,
-            2055,
             2056,
             2057,
-            2058,
-            2060,
-            2062,
-            2063,
-            2064
+            2058
           ]
         },
         "frames": [
@@ -4889,6 +4710,11 @@ export const C02_PREVIEW_REGIONS = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
+        "id": "slot2",
+        "label": "지원 2칸",
+        "status": "pending"
+      },
+      {
         "id": "burst",
         "label": "작렬탄",
         "status": "pending",
@@ -4905,7 +4731,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2085
+            2078
           ]
         },
         "frames": [
@@ -5110,7 +4936,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2156
+            2149
           ]
         },
         "frames": [
@@ -5271,7 +5097,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2087
+            2080
           ]
         },
         "frames": [
@@ -5554,8 +5380,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2091,
-            2093
+            2084,
+            2086
           ]
         },
         "frames": [
@@ -5851,25 +5677,25 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2094,
+            2095,
+            2096,
+            2097,
+            2098,
+            2100,
             2101,
             2102,
             2103,
             2104,
             2105,
+            2106,
             2107,
             2108,
             2109,
             2110,
             2111,
             2112,
-            2113,
-            2114,
-            2115,
-            2116,
-            2117,
-            2118,
-            2119,
-            2120
+            2113
           ]
         },
         "frames": [
@@ -6349,6 +6175,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2119,
+            2120,
+            2121,
+            2122,
+            2123,
+            2124,
+            2125,
             2126,
             2127,
             2128,
@@ -6366,14 +6199,7 @@ export const C02_PREVIEW_REGIONS = [
             2140,
             2141,
             2142,
-            2143,
-            2144,
-            2145,
-            2146,
-            2147,
-            2148,
-            2149,
-            2150
+            2143
           ]
         },
         "frames": [
@@ -6883,6 +6709,11 @@ export const C02_PREVIEW_REGIONS = [
     "provisionalStageCount": 20,
     "rewardCandidates": [
       {
+        "id": "slot3",
+        "label": "지원 3칸",
+        "status": "pending"
+      },
+      {
         "id": "shock",
         "label": "전격탄",
         "status": "pending",
@@ -6917,6 +6748,35 @@ export const C02_PREVIEW_REGIONS = [
     ],
     "scenes": [
       {
+        "id": "c02p06_slot2",
+        "title": "셋이 가요",
+        "phase": "entry",
+        "after": "lastline",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            2154
+          ]
+        },
+        "frames": [
+          {
+            "who": "penguin",
+            "text": "공원 쪽은 침식이 훨씬 심해요. 이번엔 셋이 가요!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "id": "chief56",
         "title": "출구를 닫으라 한 사람",
         "phase": "safeReturn",
@@ -6925,13 +6785,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2222,
+            2223,
+            2224,
+            2225,
             2226,
             2227,
-            2228,
-            2229,
-            2230,
-            2231,
-            2232
+            2228
           ]
         },
         "frames": [
@@ -7166,7 +7026,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2211
+            2207
           ]
         },
         "frames": [
@@ -7420,7 +7280,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2212
+            2208
           ]
         },
         "frames": [
@@ -7631,7 +7491,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2213
+            2209
           ]
         },
         "frames": [
@@ -7736,6 +7596,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2165,
+            2166,
+            2167,
+            2168,
             2169,
             2170,
             2171,
@@ -7749,21 +7613,17 @@ export const C02_PREVIEW_REGIONS = [
             2179,
             2180,
             2181,
-            2182,
-            2183,
-            2184,
             2185,
+            2186,
+            2187,
+            2188,
             2189,
             2190,
             2191,
             2192,
             2193,
             2194,
-            2195,
-            2196,
-            2197,
-            2198,
-            2199
+            2195
           ]
         },
         "frames": [
@@ -8245,15 +8105,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2238,
+            2239,
+            2240,
+            2241,
             2242,
             2243,
+            2199,
             2244,
-            2245,
-            2246,
-            2247,
-            2203,
-            2248,
-            2250
+            2246
           ]
         },
         "frames": [
@@ -8807,6 +8667,80 @@ export const C02_PREVIEW_REGIONS = [
             "text": "그래도 우리는 마지막 한 사람까지 세기로 했다.",
             "visual": {
               "background": "black"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c02p06_slot3",
+        "title": "나까지 넷",
+        "phase": "endlessPrep",
+        "after": "ending2",
+        "source": {
+          "path": "lore/SCENARIO.md",
+          "lines": [
+            2155
+          ]
+        },
+        "frames": [
+          {
+            "who": "penguin",
+            "text": "앗, 속보입니다!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "penguin",
+            "text": "이제 지원 동료 셋까지 같이 출격할 수 있어요!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "mungchi",
+            "text": "좋아! 그럼 나까지 넷이네!",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "mungchi",
+                  "art": "mungchi",
+                  "slot": "right",
+                  "expression": "happy"
+                }
+              ]
             }
           }
         ]

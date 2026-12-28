@@ -9,7 +9,7 @@ export const catalogWith=(defs=[])=>compileCatalog({schemaVersion:1,rulesVersion
 export const catalog=catalogWith();
 export const facts=(patch={})=>({maxLevel:1,cycle2MaxLevel:0,endedCycles:0,stars:0,perfectCycle:false,
   day:0,radioDecor:0,away:[],...patch});
-export const late=facts({maxLevel:61,cycle2MaxLevel:0,endedCycles:1,stars:180});
+export const late=facts({endless:{best:1},maxLevel:61,cycle2MaxLevel:0,endedCycles:1,stars:180});
 export const wallet=(amounts={},c=catalog)=>{
   const result=planWalletChange(c,createWallet(c),Object.entries(amounts).map(([id,delta])=>({id,delta})));
   if(!result.ok)throw Error(JSON.stringify(result.error));

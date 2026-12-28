@@ -36,7 +36,7 @@ export const rosterSchemas={
     resonancePrice:obj({base:positive,perStep:positive}),
     radioPity:obj({decorRequired:positive,discount:positive}),
     sortie:obj({startPerLevel:count,coinPctPerLevel:count}),
-    slotCost:list(count,3),chapters:list(count,5),starCost:list(positive,4),heroCost:list(count,5),
+    chapters:list(count,5),starCost:list(positive,4),heroCost:list(count,5),
     stageUpg:list(positive,4),stageHero:list(positive,4),upgCapByLevel:list(positive,61),
     start:positive,heroFrom:positive,starFirst:positive,starQuick:positive,charge:p,cd:p,parts:positive,
     signal:positive,pity:positive,pick:positive,packCoins:positive,packParts:positive,packLimit:positive,

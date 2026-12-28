@@ -23,7 +23,7 @@ export class StepError extends Error{
 /** M02 progress/village facts derived from the provisional candidate. */
 export function rosterFactsOf(game){
   const pf=progressFacts(game.progress),vf=villageFacts(game.village);
-  return {maxLevel:pf.maxLevel,cycle2MaxLevel:pf.cycle2MaxLevel,currentCycle:game.progress.cycle,endSeen:game.progress.endSeen,endedCycles:pf.endedCycles,stars:pf.stars,
+  return {endless:{best:game.progress.endless.best},maxLevel:pf.maxLevel,cycle2MaxLevel:pf.cycle2MaxLevel,currentCycle:game.progress.cycle,endSeen:game.progress.endSeen,endedCycles:pf.endedCycles,stars:pf.stars,
     perfectCycle:pf.perfectCycle,bothStoryCampaignsPerfect:pf.bothStoryCampaignsPerfect,firstSettlementComplete:firstSettlementComplete(pf.maxLevel,game.scene),scenesSeen:game.scene?.seen??[],day:vf.day,radioDecor:vf.radioDecor,away:[...vf.away]};
 }
 /** 장면 · 인연 판정에 넘길 읽기 전용 문맥을 게임 상태에서 모은다. */

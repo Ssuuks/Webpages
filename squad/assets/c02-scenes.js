@@ -5,6 +5,7 @@ import {AMMO} from './roster.js';
 // Fired by the village screen itself, so it never delays the next sortie.
 export const TOWN_VISIT='town-visit';
 // Fired by the sortie card. Ammo is chosen there, so the scene that opens it plays there (2026-12-24 user decision).
+export const ENDLESS_PREP='endless-prep';
 export const SORTIE_PREP='sortie-prep';
 // C1 village talk. One scene per return from a sortie; the main line never depends on it.
 export const TOWN_TALK='town-talk';
@@ -21,11 +22,14 @@ export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
     const {start,end}=C02_REGIONS[index];
     return region.scenes.map(scene=>{
       const card=scene.phase==='entry'||scene.phase==='preBoss';
-      const trigger=scene.opens||scene.joins?'event':card?'card':scene.phase==='ending'?'ending':'after';
+      const endless=scene.phase==='endlessPrep';
+      const trigger=endless||scene.opens||scene.joins?'event':card?'card':scene.phase==='ending'?'ending':'after';
       const L=card&&scene.phase==='entry'?start:scene.afterStage?start+scene.afterStage-1:end;
       // A new companion's scene comes with the join receipt. A save that already had them sees it once in the
       // village, as long as the next region has not started.
-      const rules=scene.joins
+      const rules=endless
+        ?[eq('trigger-event',ENDLESS_PREP),clear(L)]
+        :scene.joins
         ?[{kind:'any',children:[eq('trigger-event','join:'+scene.joins),{kind:'all',children:[eq('trigger-event',TOWN_VISIT),
           {kind:'fact',fact:{kind:'member-owned',id:'mate:'+scene.joins}},clear(L-1),{...clear(L),op:'lt'}]}]}]
         :scene.opens
