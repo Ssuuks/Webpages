@@ -161,7 +161,8 @@ test('basic effects and end-of-run support use their own game data', async () =>
     const chance=Math.round(petP('puppy',lv)*1000)/10;
     assert.ok(trainingCombatNotes('puppy',1,lv).support.includes('코인 2배 확률 '+chance+'%'));
   }
-  for (const id of ['newt','eutteum','click']) assert.match(trainingCombatNotes(id,1).passive,/일반 적 밀치기/);
+  for (const id of ['fox','newt','eutteum','click']) assert.match(trainingCombatNotes(id,1).passive,/일반 적 밀치기/);
   assert.match(trainingCombatNotes('puppy',1).passive,/일반 적 끌어당기기/);
-  assert.doesNotMatch(trainingCombatNotes('fox',1).passive,/밀치기/);
+  // APPROVED-DIFF #749: Moru's basic attack now pushes ordinary foes.
+  assert.match(trainingCombatNotes('fox',1).passive,/일반 적 밀치기/);
 });
