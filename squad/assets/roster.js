@@ -234,7 +234,7 @@ export const FINALS = {
   fire: { name: '최종 화력', what: '부대 화력', v: (n) => `+${finPc(Math.pow(FIN.fire, n) - 1)}%` },
   coin: { name: '최종 보급', what: '받는 코인', v: (n) => `+${FIN.coin * n}%` },
 };
-for (const F of Object.values(FINALS)) F.text = (n) => `무한모드에서 ${F.what} ${F.v(n)}`;
+for (const F of Object.values(FINALS)) F.text = (n) => `침식 수색에서 ${F.what} ${F.v(n)}`;
 /* 최종 화력 N이면 판의 화력 단계(dps의 1 + 0.05·단계)를 이만큼으로 — (1 + 0.05·F) × fire^N = 1 + 0.05·F' */
 export const finFireLv = (F, n) => (n > 0 ? ((1 + 0.05 * F) * Math.pow(FIN.fire, n) - 1) / 0.05 : F);
 /* 유효 레벨: Lv5까지는 레벨 그대로, 그 위는 줄어드는 폭으로(끝 9) — e(6) 5.8, e(7) 6.44, e(9) 7.36, e(11) 7.95.
@@ -296,7 +296,7 @@ export const PETS = {
   newt: {
     name: '영차', biome: 'lava', fx: 'cheer', p: [0.1, 0.5], color: '#FF8A3C',
     line: '영차! 한 번 더!',
-    fxName: '기운 내', text: (lv) => `대장 스킬이 ${Math.round(3 * pp('newt', lv))}% 더 오래 가고, 좀비를 처치할 때 ${pp('newt', lv)}% 확률로 대장 게이지가 30% 더 차요(무한모드는 스킬 길이 그대로 · 개편 판은 게이지 20%, 한 번 차면 4초 쉬어요)`,
+    fxName: '기운 내', text: (lv) => `대장 스킬이 ${Math.round(3 * pp('newt', lv))}% 더 오래 가고, 좀비를 처치할 때 ${pp('newt', lv)}% 확률로 대장 게이지가 30% 더 차요(침식 수색은 스킬 길이 그대로 · 개편 판은 게이지 20%, 한 번 차면 4초 쉬어요)`,
   },
   puppy: {
     name: '짤랑', biome: 'park', fx: 'coin', p: [0.05, 0.25], color: '#FF9FD0',
@@ -312,7 +312,7 @@ export const PETS = {
   click: {
     name: '딸깍', fx: 'stay', stay: [5, 5, 6, 6, 7, 7, 8, 8, 9, 10], p: [0.05, 0.1], color: '#B8C4D6',
     line: '여기 있어~! 같이 가!',
-    fxName: '조금만 더 같이 가자', text: (lv) => `무한모드 전용 · 정비 후 넘친 병력 ${10 + PETS.click.stay[kitLv(lv) - 1]}% 유지`,
+    fxName: '조금만 더 같이 가자', text: (lv) => `침식 수색 전용 · 정비 후 넘친 병력 ${10 + PETS.click.stay[kitLv(lv) - 1]}% 유지`,
   },
   /* ---- 핵심 셋의 지원 솜씨(STORY.md 4.2 · PLAN.md 단계 4 — 새 fx id, 판 규칙은 core.js의 그 fx 길에서만). 옛 펫 틀 그대로(p: [Lv1, Lv10]) ---- */
   mungchi: {
@@ -365,7 +365,7 @@ const apc = (x) => Math.round(x * 100);
 export function ammoText(id) {
   const A = AMMO[id];
   if (!A) return { good: '기본 총알', bad: '' };
-  if (A.b2) return { good: A.chain ? '맞은 좀비에서 옆 좀비로 번개가 튀어요(무한모드 전용)' : A.acid ? '계속 피해를 줘요 · 벽·보스에 강해요(무한모드 전용)' : '체력 10% 이하인 일반 적을 바로 처치해요(무한모드 전용)', bad: '' };
+  if (A.b2) return { good: A.chain ? '맞은 좀비에서 옆 좀비로 번개가 튀어요(침식 수색 전용)' : A.acid ? '계속 피해를 줘요 · 벽·보스에 강해요(침식 수색 전용)' : '체력 10% 이하인 일반 적을 바로 처치해요(침식 수색 전용)', bad: '' };
   const good = A.pierce ? `좀비를 뚫고 뒤의 좀비 하나에 ${apc(A.pierce)}% 더`
     : A.splash ? `좀비에 맞으면 둘레 ${A.r}m에 ${apc(A.splash)}% 더`
       : A.slow ? `맞은 좀비가 ${A.T}초 동안 ${apc(A.slow)}% 느려져요`

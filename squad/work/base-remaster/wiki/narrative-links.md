@@ -9,9 +9,9 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **419개 장면 · 2305프레임 · 배경 키 58개 · 배우 아트 키 29개.** C02 별도 실제 등록: **46개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **421개 장면 · 2321프레임 · 배경 키 58개 · 배우 아트 키 29개.** C02 별도 실제 등록: **44개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
-C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · 대장과 동료 9 · 해금 장면 14 · 마을 귀환 8 · 합류 11 · 인연 55 · 모닥불 33 · 일상 212
+C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · 대장과 동료 9 · 해금 장면 15 · 마을 귀환 9 · 합류 11 · 인연 55 · 모닥불 33 · 일상 212
 <!-- narrative-summary:end -->
 
 - 연결 방향: **승인 원고 → 연결 대장 ID → 제품 장면 → [장면 조건](../../../assets/domain/narrative-condition.js)·[장면 큐](../../../assets/domain/scene.js) → [서사 화면](../../../assets/storyview.js)·[VN 플레이어](../../../assets/vn-player.js)**.
@@ -201,6 +201,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · �
 | [`c1_unlock_engineer`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-ENGINEER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:engineer)` | 10 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` · `clean:mungchi` |
 | [`c1_unlock_mortar`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MORTAR` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:mortar 그리고 member-owned:mate:nabi)` | 10 | `town-plaza` | `fullbody.chief.vn.base` · `fullbody.resident.vn.base` · `clean:nabi` · `clean:mungchi` |
 | [`c2_unlock_endless`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-ENDLESS` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:endless 그리고 member-owned:mate:penguin 그리고 member-owned:mate:nabi)` | 12 | `town-comms` | `clean:penguin` · `clean:mungchi` · `clean:nabi` |
+| [`c2_unlock_dispatch`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-DISPATCH` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:dispatch 그리고 member-owned:mate:cat 그리고 member-owned:mate:sprite)` | 11 | `town-hq` | `clean:cat` · `clean:mungchi` · `clean:sprite` |
 | [`c2_unlock_quests`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-QUESTS` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:quests 그리고 member-owned:mate:cat)` | 13 | `town-square` · `town-dining` | `clean:mungchi` · `clean:fox` · `clean:cat` |
 | [`c2_unlock_lab`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-LAB` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:lab 그리고 member-owned:mate:sprite)` | 7 | `town-lab` | `clean:eutteum` · `clean:sprite` |
 | [`c1_unlock_magazine`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MAGAZINE` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:magazine)` | 3 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` |
@@ -221,6 +222,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · �
 | [`c1p01_town_clinic`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P01-CLINIC` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 15 그리고 클리어 < 20 그리고 no-alarm 그리고 scene-seen:dawn1_1)` | 10 | `town-infirmary` | `fullbody.resident.vn.base` · `clean:bori` |
 | [`c1p02_town_high_place`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-HIGH-PLACE` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 35 그리고 클리어 < 56 그리고 no-alarm 그리고 member-owned:mate:penguin 그리고 member-owned:mate:nabi)` | 10 | `town-watch` | `clean:penguin` · `clean:nabi` |
 | [`c1p03_town_bricks`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P03-BRICKS` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 45 그리고 클리어 < 75 그리고 no-alarm 그리고 member-owned:mate:cat)` | 7 | `town-lane` | `clean:mungchi` · `clean:cat` · `clean:fox` |
+| [`c2_town_relics`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-C2-RELICS` | `event` `(이벤트 = town-talk 그리고 ended-cycles ≥ 1 그리고 no-alarm 그리고 scene-seen:narrative-scene:c2_unlock_dispatch 그리고 member-owned:mate:cat 그리고 member-owned:mate:sprite)` | 5 | `town-hq` | `clean:cat` · `clean:sprite` |
 | [`c1p04_scout_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 후반 — 숲길 지도 / 귀환` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 65 그리고 클리어 < 116 그리고 no-alarm 그리고 member-owned:mate:sprite 그리고 member-owned:mate:cat)` | 8 | `town-plaza` | `clean:sprite` · `fullbody.resident.vn.base` · `clean:cat` |
 
 ## 합류

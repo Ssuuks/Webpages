@@ -11,7 +11,7 @@ export const LAB_ROWS = [
   { need: 20, a: { id: 'sp2', name: '선임 특수병', text: '처음 얻는 특수병이 Lv2로 합류' }, b: { id: 'fx1', name: '탄약 연구', text: '출격 탄 효과 +1레벨' } },
   { need: 30, a: { id: 'men', name: '든든한 출발', text: '출발 병력 +10%' }, b: { id: 'gun2', name: '총기 손질', text: '총 Lv2로 출발' } },
   { need: 42, a: { id: 'tier', name: '별 하나 더', text: '총 ★ +1로 출발' }, b: { id: 'rr2', name: '주사위 한 줌', text: '다시 뽑기 +2' } },
-  { need: 55, a: { id: 'coin', name: '원정 장부', text: '무한모드 코인 +20%' }, b: { id: 'sig', name: '원정 무전', text: '무한모드에 나간 동료마다 신호 +2' } },
+  { need: 55, a: { id: 'coin', name: '수색 장부', text: '침식 수색 코인 +20%' }, b: { id: 'sig', name: '수색 무전', text: '침식 수색에 나간 동료마다 신호 +2' } },
 ];
 export const LAB_META = { coin: 0.2, sig: 2 };   // [초안]
 
@@ -63,5 +63,5 @@ export function labMeta(d, res, news = [], grant = {
 }
 /** 연구소 보상 알림 한 줄의 글. */
 export function newsText(n) {
-  return n && n.k === 'lab' ? `연구소 — ${n.coin ? `무한모드 코인 +${n.coin}` : `동료 신호 +${n.sig}`}` : '';
+  return n && n.k === 'lab' ? `연구소 — ${n.coin ? `침식 수색 코인 +${n.coin}` : `동료 신호 +${n.sig}`}` : '';
 }

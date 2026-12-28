@@ -147,7 +147,7 @@ export const placedN = (d, bid) => { const p = d.town && d.town.place && d.town.
 
 /* 강화 */
 export const UPGRADES = [
-  { id: 'start', name: '시작 병력', max: 10, effect: (lv) => `${12 + 2 * lv}명으로 출발${lv ? ` · 무한모드 게이트 밖 손실 −${Math.round(100 * (1 - 1 / (1 + 0.007 * lv)))}%` : ''}` },   // 71절(66.2): 무한모드 방호(core BUILD.startDef)
+  { id: 'start', name: '시작 병력', max: 10, effect: (lv) => `${12 + 2 * lv}명으로 출발${lv ? ` · 침식 수색 게이트 밖 손실 −${Math.round(100 * (1 - 1 / (1 + 0.007 * lv)))}%` : ''}` },   // 71절(66.2): 무한모드 방호(core BUILD.startDef)
   { id: 'fire', name: '화력', max: 10, effect: (lv) => `총알 피해 +${5 * lv}%` },
   { id: 'coin', name: '보급', max: 10, effect: (lv) => `받는 코인 +${10 * lv}%` },
 ];

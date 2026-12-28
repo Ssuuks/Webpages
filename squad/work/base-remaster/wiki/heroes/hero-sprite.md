@@ -8,7 +8,7 @@ c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P04","C1-P05","C1-P06"]
 c01_scene_count: 47
 c02_regions: ["C02-P03","C02-P04","C02-P05","C02-P06"]
-c02_scene_count: 9
+c02_scene_count: 7
 join_kind: "clear"
 join_at: 65
 support_eligible: true
@@ -37,7 +37,7 @@ hd3_status: "제품 HD3 등록"
 |---|---|
 | 대장 후보 | 끌어올려 · 범위 공격·이동 속박 |
 | 지원 후보 | 길의 위험물 손실 −40% |
-| 대장 성장 | 방어형 · 캠페인: 100m마다 +10% · 무한모드: 10m마다 +5% · 최대 +100% |
+| 대장 성장 | 방어형 · 캠페인: 100m마다 +10% · 침식 수색: 10m마다 +5% · 최대 +100% |
 | 지속 효과 · 밧줄 | 길의 위험물에 잃는 병력 −50% |
 | 스킬 · 끌어올려 | 기본 충전 16초 · 적이 몰린 곳을 공격 · 일반 적 2초 발 묶임 (공격 가능) |
 | 지원 효과 | 길의 위험물에 잃는 병력 −40% |
@@ -55,7 +55,7 @@ hd3_status: "제품 HD3 등록"
 ## C02 제품 서사 근거
 
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
-- [C02-P03](../objects/phases/c02-p03.md) (5장면) · `c02p03_approach` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P03](../objects/phases/c02-p03.md) (3장면) · `c02p03_approach` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P04](../objects/phases/c02-p04.md) (1장면) · `c02p04_watch` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P05](../objects/phases/c02-p05.md) (1장면) · `c02p05_records` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P06](../objects/phases/c02-p06.md) (2장면) · `parade` · [원고](../../../../lore/SCENARIO.md)

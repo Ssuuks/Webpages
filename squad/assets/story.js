@@ -15,7 +15,7 @@ export const MATE_LINES = {
   puppy: { call: '출장비는 외상으로 해 줄게요, 단골님~', star5: '단골님은 이제 평생 단골이에요. 할인은… 생각해 볼게요.' },
 };
 /* 처음 5성이 될 때 화면 글(STORY.md 4.5) */
-export const RES_OPEN = '공명 열림 · 무한모드 전용';
+export const RES_OPEN = '공명 열림 · 침식 수색 전용';
 
 
 /* ---------- 말하는 사람 ----------
@@ -58,18 +58,18 @@ export const WHO = {
 
 /* ---------- 장 끝 보상 띠(STORY.md 9절): 열린 것 · 처음 써 볼 곳. soon: 아직 없는 것(단계 7 · 8) — 띠에 오르지 않는다 ---------- */
 export const UNLOCK_ITEMS = {
-  cards2: { name: '무한모드 탄 효과', where: '무한모드에서 보스를 잡은 뒤 카드에 탄 효과가 나와요' },
+  cards2: { name: '침식 수색 탄 효과', where: '침식 수색에서 보스를 잡은 뒤 카드에 탄 효과가 나와요' },
   slot2: { name: '지원 칸 2', where: '동료 숙소 덱에서 지원 동료를 하나 더 태워요' },
-  shock: { name: '전격탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
+  shock: { name: '전격탄', where: '침식 수색 출격 준비의 탄종에서 골라요' },
   send: { name: '파견', where: '무전탑에서 덱 밖 동료를 보내요. 출격 세 번 뒤 돌아와요' },
-  relic3: { name: '무한모드 유물', where: '무한모드 3구간(정예) · 6구간(대왕) 뒤에 유물을 골라요' },
-  lab: { name: '연구소', where: '연구소에서 현장 노트로 원정 갈래를 골라요. 변경은 무료예요' },
-  acid: { name: '부식탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
-  cure: { name: '소멸탄', where: '무한모드 출격 준비의 탄종에서 골라요' },
+  relic3: { name: '침식 수색 유물', where: '침식 수색 3구간(정예) · 6구간(대왕) 뒤에 유물을 골라요' },
+  lab: { name: '연구소', where: '연구소에서 현장 노트로 침식 수색 능력을 골라요. 변경은 무료예요' },
+  acid: { name: '부식탄', where: '침식 수색 출격 준비의 탄종에서 골라요' },
+  cure: { name: '소멸탄', where: '침식 수색 출격 준비의 탄종에서 골라요' },
   slot3: { name: '지원 칸 3', where: '동료 숙소 덱에서 지원 동료를 하나 더 태워요' },
   capFinal: { name: '최대 강화', where: `강화 ${CAPS.upgFinal}단계 · 대장 Lv${CAPS.heroFinal}까지 올려요` },
-  flame: { name: '화염병', where: '무한모드 특수병 카드 · 철창에서 만나요' },
-  relicAll: { name: '유물 전부', where: '무한모드 유물 고르기에 모든 유물이 나와요' },
+  flame: { name: '화염병', where: '침식 수색 특수병 카드 · 철창에서 만나요' },
+  relicAll: { name: '유물 전부', where: '침식 수색 유물 고르기에 모든 유물이 나와요' },
   finPlus: { name: '최종 강화 +N', where: `강화 ${CAPS.upgFinal}단계 위로 +N을 끝없이 올려요` },
 };
 /* 장 c(1~5) 끝에 열리는 것의 이름표 순서(CHAPTER_UNLOCKS와 같은 차례) · 6 = 2회차 엔딩 */

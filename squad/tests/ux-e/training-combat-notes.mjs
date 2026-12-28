@@ -86,10 +86,10 @@ test('short effect copy keeps the reference troops, the mode, the gate kind and 
   const line=(mode,step,x)=>`${mode} ${step}마다 +${x.pct}%`;
   for(const id of Object.keys(HEROES)){
     const text=heroGrowthForPlayer(id)[1], role=heroGrowthOf(id)[0];
-    if(role==='공격형')assert.equal(text,[line('본편',`${p.kills}처치`,p),line('무한모드',`${e.kills}처치`,e)].join('\n'),id);
-    else if(role==='방어형')assert.equal(text,[line('본편',`${p.mm/WORLD_UNIT_MM}m 전진`,p),line('무한모드',`${e.mm/WORLD_UNIT_MM}m 전진`,e)].join('\n'),id);
+    if(role==='공격형')assert.equal(text,[line('본편',`${p.kills}처치`,p),line('침식 수색',`${e.kills}처치`,e)].join('\n'),id);
+    else if(role==='방어형')assert.equal(text,[line('본편',`${p.mm/WORLD_UNIT_MM}m 전진`,p),line('침식 수색',`${e.mm/WORLD_UNIT_MM}m 전진`,e)].join('\n'),id);
     if(role!=='운영형')assert.equal(heroGrowthForPlayer(id)[3],`최대 +${MAX_GROWTH_BONUS_PCT}%`,id);
-    if(role==='운영형')assert.match(text,/본편·무한모드 모두 병력이 많을수록/,id);
+    if(role==='운영형')assert.match(text,/본편·침식 수색 모두 병력이 많을수록/,id);
   }
   for(const text of [HEROES.click.skill.text(1),trainingCombatNotes('click',1).skill]){
     assert.match(text,/지금 병력의 8% 즉시 합류/);   // v2.133.0: 모든 모드가 지금 병력 기준

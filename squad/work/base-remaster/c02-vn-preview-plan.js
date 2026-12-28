@@ -123,7 +123,7 @@ export const C02_VN_PLAN = {
     ]),
   ]),
   'C02-P03': region('버섯 숲','forest',15,[
-    ['dispatch','파견',3],['frost','빙결탄',5],['relics','원정 유물 소개',10],
+    ['frost','빙결탄',5],['relics','침식 수색 유물',10],
   ],[
     scene('c02p03_approach','숲길 안내','entry','dawn2_2','p04-forest',[
       f('**숲길.**',0,'cat',null,show('cat:serious')), f('**숲길.**',1,'sprite',null,show('cat:serious','sprite:serious')),
@@ -131,25 +131,14 @@ export const C02_VN_PLAN = {
       f('**숲길.**',4,'cat',null,show('cat:serious','sprite:serious')), f('**숲길.**',5,'sprite',null,close('upper','sprite:serious')),
       f('**숲길.**','이슬이 앞장섰다. 나무 사이로 추모비가 보였다.','narr',null,{actors:['sprite:serious'],beats:{1:{background:'p04-memorial',actors:[]}}}),
     ]),
-    daily(3,scene('c02p03_dispatch','파견 첫 접수','safeReturn','dawn2_2','town-hq',[
-      f('- **파견 첫 접수.**','쪽지가 출발표 옆에 복귀란을 그었다.','narr',null,show('cat')), f('- **파견 첫 접수.**',0,'cat'),
-      f('- **파견 첫 접수.**',1,'mungchi',null,show('mungchi','sprite')), f('- **파견 첫 접수.**',2,'sprite',null,show('mungchi','sprite')),
-      f('- **파견 첫 접수.**','이슬이 또박또박 ‘버섯볶음’이라고 적었다.','narr',null,show('sprite')),
-      f('- **파견 첫 접수.**',3,'cat',null,show('cat','sprite')), f('- **파견 첫 접수.**',4,'sprite',null,close('upper','sprite:serious')),
-      f('- **파견 첫 접수.**',5,'mungchi',null,show('cat','mungchi')), f('- **파견 첫 접수.**',6,'cat',null,close('upper','cat:happy')),
-    ])),
     starEvent(5,'frost',castScene('eutteum','br_eutteum_progress_c2_02','으뜸의 빙결탄','safeReturn','dawn2_2','town-workshop',[
       authored(0,'eutteum'), authored(2,'nabi',null,close('upper','nabi')), authored(3,'eutteum',null,show('eutteum:serious')),
     ])),
-    daily(7,scene('c02p03_kong','길에서 따라왔어요','safeReturn','dawn2_2','town-plaza',[
+    daily(10,scene('c02p03_kong','길에서 따라왔어요','safeReturn','dawn2_2','town-plaza',[
       f('- **콩이.** (`c02p03_kong`','보리가 뭔가를 안고 돌아왔다.','narr',null,show('bori:happy')),
       f('- **콩이.** (`c02p03_kong`',0,'bori',null,show('bori:happy','kongi')),
       f('- **콩이.** (`c02p03_kong`',1,'fox',null,show('fox:serious','kongi')),
       f('- **콩이.** (`c02p03_kong`',2,'bori',null,show('bori','kongi')),
-    ])),
-    daily(10,scene('c02p03_relics','그건 돌이에요','safeReturn','dawn2_2','town-hq',[
-      f('- **원정 유물 첫 확인.**','이건 원정에서 확인한 유물이에요.','cat',null,show('cat','sprite')),
-      f('- **원정 유물 첫 확인.**',1,'sprite',null,show('cat','sprite')), f('- **원정 유물 첫 확인.**',2,'cat',null,show('cat','sprite')), f('- **원정 유물 첫 확인.**',3,'sprite',null,close('upper','sprite:happy')),
     ])),
     scene('c02p03_trace','숲길 표식','preBoss','dawn2_2','p04-forest',[
       f('**전투 직전 · 산림 초소.**','이슬이 초소 문기둥 앞에 멈췄다. 손톱만 한 표식이 새겨져 있었다.','narr',null,show('sprite:serious')),

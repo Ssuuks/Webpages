@@ -16,7 +16,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(productNarrativeDefinitions().length,419);
+  assert.equal(productNarrativeDefinitions().length,421);
   for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
@@ -85,7 +85,7 @@ test('late chapter two keeps the order in which people learn things, and Haru st
 // 2026-12-26 사용자 승인: 2장의 가벼운 장면. 웃음은 정해진 자리에만 두고, 마지막에 한 번 뒤집힌다.
 test('light chapter-two beats set up the parade line and the ending, and stay out of the grave scenes',()=>{
   const at=id=>scenes.indexOf(byId(id));
-  for(const [id,after,stage] of [['c02p03_kong','dawn2_2',7],['c02p04_half','c02p03_memorial',3],['c02p04_watch','c02p03_memorial',13],
+  for(const [id,after,stage] of [['c02p03_kong','dawn2_2',10],['c02p04_half','c02p03_memorial',3],['c02p04_watch','c02p03_memorial',13],
     ['c02p05_guest','c02p04_evidence',7],['c02p06_bite','chief56',3],['c02p06_late','chief56',8]]){
     const s=byId(id);assert.deepEqual([s.after,s.afterStage,s.optional],[after,stage,true],id);
   }
@@ -229,7 +229,7 @@ test('early field beats are chapter cards, without adding hard dependencies to l
   assert.match(text('c02p03_approach'),/따라와/);
   assert.doesNotMatch(text('c02p03_trace'),/따라와/);
   // 이슬 talks casually with the squad in both chapters; the one formal line is her running joke.
-  const formal=scenes.flatMap(s=>s.frames).filter(f=>f.who==='sprite'&&/(요|니다|세요)[.?!]?$/.test(f.text)).map(f=>f.text);
+  const formal=[...scenes.flatMap(s=>s.frames),...publishedCatalog.require('narrative-scene','narrative-scene:c2_unlock_dispatch').data.frames].filter(f=>f.who==='sprite'&&/(요|니다|세요)[.?!]?$/.test(f.text)).map(f=>f.text);
   assert.deepEqual(formal,['……이슬은 이 일을 기억할 것입니다.']);
 });
 
@@ -387,7 +387,7 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
 
 test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
   const daily=scenes.filter(s=>s.optional);
-  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_dispatch','c02p03_kong','c02p03_relics',
+  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_kong',
     'c02p04_half','br_click_pair_puppy_01','c02p04_slot3','c02p04_watch','c02p05_guest','br_cat_daily_19',
     'c02p06_bite','c02p06_late','br_click_pair_penguin_01','c02p06_haru']);
   for(const s of daily){

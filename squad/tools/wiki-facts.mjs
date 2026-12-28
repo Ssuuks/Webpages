@@ -43,7 +43,7 @@ need(acidByGun.every(Boolean),'부식탄 설명 형태가 바뀌었습니다: '+
 
 /** 탄종 효과 한 줄. 게임 화면이 쓰는 문장을 그대로 쓴다. */
 export const ammoEffect=key=>key==='acid'?ammoLiveText('acid',0).replace(/초당 .+?발분/,'초당 '+acidByGun.join('·')+'분')
-  :AMMO[key]&&(ammoLiveText(key,0)||ammoText(key,'rifle').good.replace(/\(무한모드 전용\)$/,''));
+  :AMMO[key]&&(ammoLiveText(key,0)||ammoText(key,'rifle').good.replace(/\(침식 수색 전용\)$/,''));
 
 export const FACTS={
   'c01.levels':C1_LEVELS+'판','c02.levels':C02_LEVELS+'판','story.levels':C1_LEVELS+C02_LEVELS+'판',
@@ -68,8 +68,8 @@ export const FACTS={
   'ammo.event':eventAmmo.join('·'),'ammo.acid':'C02 L'+level('acid'),
   'join.c01':joins('clear'),'join.stars':MATES_DATA.filter(m=>m.joinKind==='stars').map(m=>m.name+' 누적 ★'+m.joinAt).join('·'),'join.c02':joins('c02-clear'),
   'ammo.cure.stars':'★'+AMMO.cure.stars,
-  'unlock.slot2':'C02 L'+level('slot2'),'unlock.slot3':'C02 L'+level('slot3'),'unlock.dispatch':'C02 L'+level('dispatch'),
-  'unlock.relics':'C02 L'+level('relics'),'unlock.research':'C02 엔딩 뒤 첫 의뢰',
+  'unlock.slot2':'C02 L'+level('slot2'),'unlock.slot3':'C02 L'+level('slot3'),'unlock.dispatch':'침식 수색 첫 보스',
+  'unlock.relics':'C02 엔딩 뒤 침식 수색','unlock.research':'C02 엔딩 뒤 첫 의뢰',
   'facility.story':'감시탑 C01 L'+(FACILITY_UNLOCK.tower-1)+', 종탑 C01 L'+(FACILITY_UNLOCK.bell-1)+', 조명등 C01 L'+(FACILITY_UNLOCK.lamp-1)+', 의무실 C01 L'+(FACILITY_UNLOCK.infirmary-1)+', 탄약고 C01 L'+(FACILITY_UNLOCK.magazine-1),
   'facility.special':'기관총탑 C02 L'+level('mg-tower')+', 박격포 C02 L'+level('mortar'),
 };

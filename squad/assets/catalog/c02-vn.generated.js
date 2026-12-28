@@ -27,7 +27,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1828
+            1849
           ]
         },
         "frames": [
@@ -305,7 +305,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1830
+            1851
           ]
         },
         "frames": [
@@ -678,9 +678,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1875,
-            1876,
-            1877
+            1895,
+            1896,
+            1897
           ]
         },
         "frames": [
@@ -767,7 +767,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1832
+            1853
           ]
         },
         "frames": [
@@ -901,7 +901,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1834
+            1855
           ]
         },
         "frames": [
@@ -1249,7 +1249,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1838
+            1859
           ]
         },
         "frames": [
@@ -1656,7 +1656,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1910
+            1930
           ]
         },
         "frames": [
@@ -2060,7 +2060,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1912
+            1932
           ]
         },
         "frames": [
@@ -2170,9 +2170,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1922,
-            1926,
-            1927
+            1942,
+            1946,
+            1947
           ]
         },
         "frames": [
@@ -2419,12 +2419,6 @@ export const C02_PREVIEW_REGIONS = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "dispatch",
-        "label": "파견",
-        "status": "pending",
-        "afterStage": 3
-      },
-      {
         "id": "frost",
         "label": "빙결탄",
         "status": "pending",
@@ -2433,7 +2427,7 @@ export const C02_PREVIEW_REGIONS = [
       },
       {
         "id": "relics",
-        "label": "원정 유물 소개",
+        "label": "침식 수색 유물",
         "status": "pending",
         "afterStage": 10
       }
@@ -2447,7 +2441,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1965
+            1985
           ]
         },
         "frames": [
@@ -2606,224 +2600,6 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
-        "id": "c02p03_dispatch",
-        "title": "파견 첫 접수",
-        "phase": "safeReturn",
-        "afterStage": 3,
-        "optional": true,
-        "after": "dawn2_2",
-        "source": {
-          "path": "lore/SCENARIO.md",
-          "lines": [
-            1981
-          ]
-        },
-        "frames": [
-          {
-            "who": "narr",
-            "text": "쪽지가 출발표 옆에 복귀란을 그었다.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "오늘부터 파견 접수합니다.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "보낼 사람 이름 옆에 돌아오는 날도 적어 주세요.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "이슬아, 마을에선 이름 옆에 반찬도 적는 거야.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "left"
-                },
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "제일 좋아하는 걸로.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "left"
-                },
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "sprite",
-            "text": "그래?",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "left"
-                },
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "이슬이 또박또박 ‘버섯볶음’이라고 적었다.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "……그런 칸은 없어요.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "left"
-                },
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "sprite",
-            "text": "……이슬은 이 일을 기억할 것입니다.",
-            "framing": "upper",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "크흠.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "left"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "그나저나 나간다는 건 한 줄인데, 돌아오는 칸은 왜 이렇게 커?",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "left"
-                },
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "돌아와서 제일 먼저 볼 칸이니까요.",
-            "framing": "upper",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center",
-                  "expression": "happy"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
         "id": "br_eutteum_progress_c2_02",
         "title": "으뜸의 빙결탄",
         "phase": "safeReturn",
@@ -2901,13 +2677,13 @@ export const C02_PREVIEW_REGIONS = [
         "id": "c02p03_kong",
         "title": "길에서 따라왔어요",
         "phase": "safeReturn",
-        "afterStage": 7,
+        "afterStage": 10,
         "optional": true,
         "after": "dawn2_2",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1983
+            2002
           ]
         },
         "frames": [
@@ -2988,95 +2764,6 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
-        "id": "c02p03_relics",
-        "title": "그건 돌이에요",
-        "phase": "safeReturn",
-        "afterStage": 10,
-        "optional": true,
-        "after": "dawn2_2",
-        "source": {
-          "path": "lore/SCENARIO.md",
-          "lines": [
-            1982
-          ]
-        },
-        "frames": [
-          {
-            "who": "cat",
-            "text": "이건 원정에서 확인한 유물이에요.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "left"
-                },
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "sprite",
-            "text": "그럼 내가 그냥 주워 온 돌은?",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "left"
-                },
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "그건 돌이에요.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "left"
-                },
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "sprite",
-            "text": "다행이다. 문 고이는 데 쓰고 있었거든.",
-            "framing": "upper",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "sprite",
-                  "art": "sprite",
-                  "slot": "center",
-                  "expression": "happy"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
         "id": "c02p03_trace",
         "title": "숲길 표식",
         "phase": "preBoss",
@@ -3084,7 +2771,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1969
+            1989
           ]
         },
         "frames": [
@@ -3303,10 +2990,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1971,
-            1973,
-            1975,
-            1977
+            1991,
+            1993,
+            1995,
+            1997
           ]
         },
         "frames": [
@@ -3725,15 +3412,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1991,
-            1993,
-            1994,
-            1995,
-            1996,
-            1997,
-            1998,
-            1999,
-            2000
+            2010,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019
           ]
         },
         "frames": [
@@ -3939,7 +3626,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2055
+            2074
           ]
         },
         "frames": [
@@ -4235,7 +3922,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2054
+            2073
           ]
         },
         "frames": [
@@ -4311,7 +3998,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2056
+            2075
           ]
         },
         "frames": [
@@ -4434,25 +4121,25 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2002,
-            2004,
-            2005,
-            2006,
-            2007,
-            2008,
-            2009,
-            2010,
-            2011,
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
             2021,
-            2022
+            2023,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2040,
+            2041
           ]
         },
         "frames": [
@@ -4849,19 +4536,19 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2026,
-            2027,
-            2028,
-            2034,
-            2035,
-            2036,
-            2037,
-            2038,
-            2039,
-            2041,
-            2043,
-            2044,
-            2045
+            2045,
+            2046,
+            2047,
+            2053,
+            2054,
+            2055,
+            2056,
+            2057,
+            2058,
+            2060,
+            2062,
+            2063,
+            2064
           ]
         },
         "frames": [
@@ -5217,7 +4904,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2066
+            2085
           ]
         },
         "frames": [
@@ -5422,7 +5109,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2137
+            2156
           ]
         },
         "frames": [
@@ -5583,7 +5270,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2068
+            2087
           ]
         },
         "frames": [
@@ -5866,8 +5553,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2072,
-            2074
+            2091,
+            2093
           ]
         },
         "frames": [
@@ -6163,25 +5850,25 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2082,
-            2083,
-            2084,
-            2085,
-            2086,
-            2088,
-            2089,
-            2090,
-            2091,
-            2092,
-            2093,
-            2094,
-            2095,
-            2096,
-            2097,
-            2098,
-            2099,
-            2100,
-            2101
+            2101,
+            2102,
+            2103,
+            2104,
+            2105,
+            2107,
+            2108,
+            2109,
+            2110,
+            2111,
+            2112,
+            2113,
+            2114,
+            2115,
+            2116,
+            2117,
+            2118,
+            2119,
+            2120
           ]
         },
         "frames": [
@@ -6661,31 +6348,31 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2107,
-            2108,
-            2109,
-            2110,
-            2111,
-            2112,
-            2113,
-            2114,
-            2115,
-            2116,
-            2117,
-            2118,
-            2119,
-            2120,
-            2121,
-            2122,
-            2123,
-            2124,
-            2125,
             2126,
             2127,
             2128,
             2129,
             2130,
-            2131
+            2131,
+            2132,
+            2133,
+            2134,
+            2135,
+            2136,
+            2137,
+            2138,
+            2139,
+            2140,
+            2141,
+            2142,
+            2143,
+            2144,
+            2145,
+            2146,
+            2147,
+            2148,
+            2149,
+            2150
           ]
         },
         "frames": [
@@ -7237,13 +6924,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2207,
-            2208,
-            2209,
-            2210,
-            2211,
-            2212,
-            2213
+            2226,
+            2227,
+            2228,
+            2229,
+            2230,
+            2231,
+            2232
           ]
         },
         "frames": [
@@ -7478,7 +7165,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2192
+            2211
           ]
         },
         "frames": [
@@ -7732,7 +7419,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2193
+            2212
           ]
         },
         "frames": [
@@ -7943,7 +7630,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2194
+            2213
           ]
         },
         "frames": [
@@ -8048,23 +7735,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2150,
-            2151,
-            2152,
-            2153,
-            2154,
-            2155,
-            2156,
-            2157,
-            2158,
-            2159,
-            2160,
-            2161,
-            2162,
-            2163,
-            2164,
-            2165,
-            2166,
+            2169,
             2170,
             2171,
             2172,
@@ -8075,7 +7746,23 @@ export const C02_PREVIEW_REGIONS = [
             2177,
             2178,
             2179,
-            2180
+            2180,
+            2181,
+            2182,
+            2183,
+            2184,
+            2185,
+            2189,
+            2190,
+            2191,
+            2192,
+            2193,
+            2194,
+            2195,
+            2196,
+            2197,
+            2198,
+            2199
           ]
         },
         "frames": [
@@ -8557,15 +8244,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2223,
-            2224,
-            2225,
-            2226,
-            2227,
-            2228,
-            2184,
-            2229,
-            2231
+            2242,
+            2243,
+            2244,
+            2245,
+            2246,
+            2247,
+            2203,
+            2248,
+            2250
           ]
         },
         "frames": [

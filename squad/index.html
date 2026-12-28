@@ -963,7 +963,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="town-facilities" id="townMenu" hidden>
       <div class="town-facilities-head"><h2>메뉴</h2><button id="townMenuClose" type="button" aria-label="메뉴 닫기">×</button></div>
       <div id="endRow" hidden>
-        <button id="btnEndless" class="town-menu-action" type="button"><b>무한모드</b><small id="tEndless"></small></button>
+        <button id="btnEndless" class="town-menu-action" type="button"><b>침식 수색</b><small id="tEndless"></small></button>
       </div>
       <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
       <button id="btnLanding" class="town-menu-action" type="button"><b>타이틀로</b></button>
@@ -1139,7 +1139,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="ld-window ld-list"><div id="fieldLabBody" class="field-body ssd-scroll">
       <div class="field-summary">
         <b id="fieldLabNotes"></b>
-        <p>단계별 1개 선택 · 무한모드 전용</p>
+        <p>단계별 1개 선택 · 침식 수색 전용</p>
       </div>
       <ol class="field-list" id="fieldLabRows" aria-label="연구 단계"></ol>
     </div></div>
@@ -1157,10 +1157,10 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
         <div><dt>한 판에서 잡은 보스</dt><dd id="fieldDawnBest"></dd></div>
         <div><dt>부순 금관의 수</dt><dd id="fieldDawnKings"></dd></div>
       </dl>
-      <p class="field-dawn-help">무한모드에서 지역 보스를 이길 때마다 그 땅에 새벽이 와요.</p>
+      <p class="field-dawn-help">침식 수색에서 지역 보스를 이길 때마다 그 땅에 새벽이 와요.</p>
       <ol class="field-dawn-grid" id="fieldDawnLands" aria-label="지역별 새벽 기록"></ol>
     </div></div>
-    <footer class="field-actions"><button type="button" class="btn primary" id="fieldDawnStart">무한모드 출격</button></footer>
+    <footer class="field-actions"><button type="button" class="btn primary" id="fieldDawnStart">침식 수색 출격</button></footer>
   </div>
 </section>
 
@@ -1272,7 +1272,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <p class="muted" id="endEndlessInfo"></p>
     </div></div></div>
     <button id="endNext" class="btn primary" data-focus>2장 미러월드 시작</button>
-    <div class="row"><button id="endEndless" class="btn">무한모드</button><button id="endMenu" class="btn">마을로</button></div>
+    <div class="row"><button id="endEndless" class="btn">침식 수색</button><button id="endMenu" class="btn">마을로</button></div>
   </div>
 </section>
 
@@ -1319,7 +1319,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <p class="muted" id="logEmpty" hidden>이 버전에는 아직 플레이 기록이 없어요.</p>
     <h3 id="logRecent">최근 판</h3><ul id="logList" class="notes-list"></ul>
     <button id="logMore" class="btn small" aria-expanded="false" aria-controls="logList" hidden></button>
-    <h3>피해 순위 <small class="muted">무한모드 평균</small></h3><div id="logDmg" class="log-bars"></div>
+    <h3>피해 순위 <small class="muted">침식 수색 평균</small></h3><div id="logDmg" class="log-bars"></div>
     <h3>총별 기록 <small class="muted">잡은 보스 평균</small></h3><div id="logGun" class="log-bars"></div>
     <h3>주력 무기별 기록</h3><div id="logMain" class="log-bars"></div>
     <h3>총 · 탄 조합별 기록</h3><div id="logBuild" class="log-bars"></div>
