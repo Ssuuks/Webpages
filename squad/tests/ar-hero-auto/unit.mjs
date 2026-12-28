@@ -67,7 +67,7 @@ test('Bori waits for real recoverable loss; Click grants on usable room after co
 
 test('no wasted cast: out of reach, area against one grunt, low-value gates, nobody near or full squad',()=>{
   for(const [id,opts] of [
-    ['fox',{foes:[unit(10)]}], ['nabi',{foes:[unit(58)]}],
+    ['fox',{foes:[unit(18)]}], ['nabi',{foes:[unit(58)]}],
     ['sprite',{foes:[unit(12)]}], ['cat',{rows:[gate(35)]}], ['newt',{foes:[unit(40)],specials:['medic']}],
     ['puppy',{foes:[unit(10)],n:40,cap:40}],
   ]){
@@ -75,6 +75,12 @@ test('no wasted cast: out of reach, area against one grunt, low-value gates, nob
     assert.equal(casts(b),0,id);
     assert.equal(charge(b),100,id);
   }
+});
+
+test('Moru intercepts a target at the newly extended range without wasting charge',()=>{
+  const b=go(mk('fox',{foes:[unit(10)]}),AUTO,3);
+  assert.equal(casts(b),1);
+  assert.ok(charge(b)<100);
 });
 
 test('영차 fires alone or beside a medic: his own strikes are under the boost',()=>{

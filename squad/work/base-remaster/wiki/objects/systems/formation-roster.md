@@ -11,11 +11,14 @@ aliases: ["대장", "지원칸", "숙소", "무전탑", "편성", "지원", "지
 
 동료를 발견하는 것, NPC로 정착하는 것, 보유하는 것, 전투에 편성하는 것은 서로 다른 사건이다. 합류 조건은 [영웅 조회표](../../heroes-index.md)에서 본다. 지원 칸은 C02 첫 출발 장면(`prologue2`)을 본 뒤 1칸, <!--fact:unlock.slot2-->C02 L10<!--/fact--> 승리로 2칸, <!--fact:unlock.slot3-->C02 L50<!--/fact--> 승리로 3칸이다. 잠긴 영웅은 숙소와 무전탑에 나오지 않는다. 지원 효과는 대장 성장 유형과 별개다.
 
+특화 영웅은 평균 승률을 동일하게 만드는 대신 특화 조건(나비와 저격수·강한 단일 표적, 방울과 로켓병·밀집전, 보리와 실제 전투 손실·의무병)의 성능과 체감 성장으로 평가한다. 기존 대장 성장 곡선 유지, 방어전 대장은 Lv3 고정.
+
 ## 원본
 
 - [assets/domain/roster.js](../../../../../assets/domain/roster.js)
 - [assets/roster.js](../../../../../assets/roster.js)
 - [assets/catalog/roster-legacy-data.js](../../../../../assets/catalog/roster-legacy-data.js)
+- [assets/catalog/battle-allies.js](../../../../../assets/catalog/battle-allies.js)
 - [assets/training-guide.js](../../../../../assets/training-guide.js)
 - [assets/c02.js](../../../../../assets/c02.js)
 

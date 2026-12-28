@@ -28,7 +28,7 @@ export const SPECIAL_DAMAGE_COEFFICIENTS = Object.freeze({
 
 // CD-BAL hero presets (V3 only): basic-slot coefficient per captain on top of the CG-01 role budget (heroDps), default 1.
 // Compensates kits whose basic attack lands less often than the role budget assumes, measured on the standard presets:
-// 모루(fox, 4 m) and 영차(newt, 7 m) are melee reach; 나비(nabi) snipes one target at a time; Below 1: 짤랑(puppy) hits up to
+// 모루(fox, 9 m) and 영차(newt, 10 m) are melee reach; 나비(nabi) snipes one target at a time; Below 1: 짤랑(puppy) hits up to
 // eight foes three times per cast, each at the single-target budget, so its area basic is cut (2026-12-22, was 1.5).
 // Applied by forces.desired.
 export const HERO_DAMAGE_COEFFICIENTS = Object.freeze({ 'bhero:fox': 1.5, 'bhero:nabi': 1.5, 'bhero:newt': 2, 'bhero:puppy': 0.4 });

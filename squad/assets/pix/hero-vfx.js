@@ -126,7 +126,7 @@ export const HERO_FX = {
   /* 모루: 원투 주먹 · 카운터 — 도트 그림판(hero-fx-sheet.js)으로 그리는 첫 영웅 */
   fox: {
     sheet: true,   // 공용 빛기둥·고리 대신 자기 연출만 쓴다
-    reach: 5,      // 닿는 거리(m). 미리 구울 크기를 이만큼만 잡는다(없으면 길 끝까지)
+    reach: 9,      // 모루의 전방 충격파 사거리
     basic(e, add, n, fx) {
       const side = n & 1 ? 1 : -1, heavy = fx.act % 3 === 0;
       if (e.phase === 'instant') { fx.strike(side); return; }
@@ -137,6 +137,12 @@ export const HERO_FX = {
       add(.4, (t, u, w, sec) => {
         const q = at(t, e, .95), o = fist(t, w, arm); if (!q || !o) return;
         const a = heading(o, q), S = q.s * (heavy ? 1.3 : 1);
+        // 가까운 적은 직접 주먹, 먼 적은 주먹 충격파: 장갑이 떠서 날아가지 않는다.
+        if (Math.hypot(e.x-w.hero.x,e.z-w.hero.z)>5) {
+          if(sec<.12)t.streak(o.x,o.y,q.x,q.y,q.s*(sec<.067?.26:.1),sec>=.067);
+          t.fx.play(t.g,'fox','punch',sec-.034,q.x,q.y-q.s*.1,S,a,n%3);
+          return;
+        }
         // 먼지는 발밑, 주먹은 두 장면 만에 닿고 눌렸다가 바로 거둔다
         const d = t.p(e.x, 0, e.z); if (d) t.fx.play(t.g, 'fox', 'dust', sec - .06, d.x + arm * d.s * .35, d.y, d.s * .8, 0, n % 3);
         if (sec < .034) { t.streak(o.x, o.y, o.x + (q.x - o.x) * .6, o.y + (q.y - o.y) * .6, q.s * .3); t.fx.glove(t.g, o.x + (q.x - o.x) * .62, o.y + (q.y - o.y) * .62, q.s * .62, arm > 0); return; }
@@ -147,7 +153,7 @@ export const HERO_FX = {
       if (heavy) fx.shake(.1);
     },
     cast(add, at0, fx) {
-      const R = 5.2;
+      const R = 9;
       fx.strike(1, .3);
       add(.1, (t, u, w, sec) => { const o = fist(t, w, 1); if (o) t.fx.play(t.g, 'fox', 'gather', sec, o.x, o.y, o.s * 1.5, 0, 1); });
       add(1.1, (t, u) => t.gash(at0.x, at0.z + 2.9, 3.2, u, 5), .17);
@@ -227,7 +233,7 @@ export const HERO_FX = {
   },
   /* 영차: 스패너 · 노동요 */
   newt: {
-    sheet: true, reach: 7,
+    sheet: true, reach: 10,
     // The ready swing has no impact / shake / target cue and consumes no
     // combat cooldown. The real, full strike replaces it on the exact hit tick.
     ready(t, w, time) {
@@ -245,7 +251,7 @@ export const HERO_FX = {
         if (k < 4) t.swipe(x, z, 2.7, side * [-1.3, -1.2, -.5, .5][k], a, .85, 'newt', k > 2);
         t.fx.play(t.g, 'steel', 'spanner', .01, q.x, q.y, q.s * 1.25, Math.atan2(q.x - o.x, o.y - q.y), 0);
       });
-      wave(add, { x: x0, z: z0 }, 'newt', { from: 2, to: 7, half: 1.22, T: .34, h: .4, seed: n % 7, gap: .2, delay: .07 });
+      wave(add, { x: x0, z: z0 }, 'newt', { from: 2, to: 10, half: 1.22, T: .34, h: .4, seed: n % 7, gap: .2, delay: .07 });
       for (let i = 0; i < 4; i++) { const b = (i / 1.5 - 1) * .75; add(.38, (t, u, w, sec) => { const q = t.p(x0 + Math.sin(b) * 3.6, 0, z0 + Math.cos(b) * 3.6); if (q) t.fx.play(t.g, 'newt', 'dust', sec, q.x, q.y, q.s * .95, 0, i % 3); }, .1); }
       fx.later(.07, () => fx.shake(.14));
     },
